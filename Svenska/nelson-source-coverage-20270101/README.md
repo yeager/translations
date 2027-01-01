@@ -23,3 +23,5 @@ The updated catalog passed protected-token checks. L10n-lint reports 0 errors an
 The option follow-up corrected 12 further messages, retaining exact option names and values. See option-followup.json. The complete draft was rebuilt and checked again.
 
 The negation follow-up corrected 16 further diagnostics, including missing dependencies and failed operations. The updated draft passes the protected-token checks and has 0 lint errors and 112 warnings.
+
+The character-type follow-up revised 120 messages to use Swedish text-processing terms such as teckenvektor and teckenarray. Ten ambiguous cases were rewritten separately. character-review.json records the changes. The full catalog still requires semantic review. L10n-lint reports 0 errors and 115 warnings.

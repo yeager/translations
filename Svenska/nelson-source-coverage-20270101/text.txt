@@ -162,7 +162,7 @@ Kan inte starta ACP-agenten.
 Inget ACP-svar för metod %s.
 %s förväntas.
 Alternativ måste vara en skalär struct returneras av nelson.ai.options.
-prompt måste vara en karaktär vektor eller sträng skalär.
+prompt måste vara en teckenvektor eller sträng skalär.
 Inget färdighetspaket med namnet "%s" i katalogen.
 Ingen installerad färdighet som heter "%s".
 Streaming är inte tillgängligt i denna byggnad.
@@ -170,7 +170,7 @@ Streaming är inte tillgängligt i denna byggnad.
 Okänt verktyg: %s.
 AI-leverantören stöds inte.
 Namnvärdesargument förväntas.
-Alternativt namn måste vara en karaktär vektor eller sträng skalär.
+Alternativt namn måste vara en teckenvektor eller sträng skalär.
 Temperatur måste vara en icke-negativ numerisk skalärare.
 Tänk måste vara en logisk skalär.
 Alternativnamnet stöds inte.
@@ -266,14 +266,14 @@ Numeriskt eller logiskt värde förväntas.
 Riktiga numeriska eller logiska värden förväntas.
 Förväntad radräkning måste vara en icke-negativ finit integerskalare.
 Förväntad storlek måste vara en numerisk vektor.
-String, karaktär vektor, string array, eller cell av tecken vektorer förväntas.
+String, teckenvektor, strängarray, eller cell av tecken vektorer förväntas.
 Ogiltig glesa hitta resultat.
 isapproxnorm returnerar mer än ett utgångsargument.
 isapproxnorm måste returnera en logisk.
 isequalto returnerar fler än ett utdataargument.
 isequalto måste returnera ett logiskt värde.
-Förväntad typ måste vara en sträng, karaktär vektor, sträng array eller cell av karaktärsvektorer.
-Fältnamn måste vara en strängskalare eller karaktärsvektor.
+Förväntad typ måste vara en sträng, teckenvektor, strängarray eller cellarray med teckenvektorer.
+Fältnamn måste vara en strängskalare eller teckenvektor.
 Ogiltig predikatfunktion.
 Predikat måste vara ett funktionshandtag eller funktionsnamn.
 Predikat måste returnera en skalär logisk.
@@ -361,9 +361,9 @@ X längd måste matcha antalet rader i Y.
 %s måste vara en ändlig skalär.
 Okänt alternativ.
 Kan inte konvertera: %s
-Första argumentet måste vara en karaktär vektor eller sträng skalär.
+Första argumentet måste vara en teckenvektor eller sträng skalär.
 Inmatningen är inte giltig bas64.
-Första argumentet måste vara ett numeriskt, logiskt eller karaktärsarray.
+Första argumentet måste vara ett numeriskt, logiskt eller teckenarray.
 Den glesa typen stöds inte.
 Ingångar måste vara verkliga.
 Fel värde för argument #%d. Förväntat: positivt värde.
@@ -397,7 +397,7 @@ XData måste matcha YData-kolumner eller element.
 BoxStyle måste vara "fylld" eller "outline".
 %s måste vara en RGB triplet.
 Färger måste vara en färgsträng eller en RGB-matris.
-Etiketter måste vara karaktär, sträng, cellsträng eller numeriska värden.
+Etiketterna måste vara tecken, strängar, cellarrayer med strängar eller numeriska värden.
 Antal etiketter måste matcha antalet grupper.
 Orientering måste vara "vertikal" eller "horisontell".
 Positioner måste vara en ändlig numerisk vektor.
@@ -465,9 +465,9 @@ Kategorinamn måste matcha antalet värden.
 %s måste vara text.
 Kategorinamn måste vara unika.
 Kategori som inte hittats.
-Karaktärsarrayer måste lindas i en cell array eller string array.
+Teckenarrayer måste lindas i en cellarray eller strängarray.
 Kategoriska koder måste vara en full dubbel array.
-Det går inte att konkatenera cellarray och en kategorisk array om inte cellens array innehåller endast karaktärsvektorer.
+Det går inte att konkatenera cellarray och en kategorisk array om inte cellens array innehåller endast teckenvektorer.
 Vanliga arrayer måste ha samma kategorier, inklusive deras ordning.
 En eller flera av arrayerna är kategoriskt och antingen ordinalt eller skyddat, och arrayerna har inte alla samma uppsättningar av kategorier. Använd ADDCATS för att lägga till nya kategorier.
 Det går inte att konkatenera en strängarray och en kategorisk matris. Flera kategoriska värden som representeras som en strängarray omvandlas inte automatiskt. Konvertera med hjälp av den kategoriska funktionen.
@@ -562,8 +562,8 @@ Ogiltigt fristående mål.
 Den sparade körbarheten har ett annat startkontrakt.
 Saknar källsökning rot i bygga snapshot.
 Projektet har ingen sparad byggnad.
-Kan inte exportera ett alternativ som innehåller kontrollkaraktärer.
-Projektvägar kan inte innehålla nullkaraktärer.
+Kan inte exportera ett alternativ som innehåller kontrolltecken.
+Projektvägar kan inte innehålla nulltecken.
 Byggrapporten ändrades samtidigt som projektet återställdes.
 %s
 Det sparade byggmålet eller arkitekturen matchar inte projektet.
@@ -623,7 +623,7 @@ När nycklar anges måste värdena också anges.
 NaN-värderad nyckel är inte tillåten för denna behållare.
 Infödda behållare.Map-lagring förväntas.
 Ingen nyckel specificerad.
-När "UniformValues" är sant måste värdena vara alla karaktärsarrayer eller alla skalar av matchande typ.
+När "UniformValues" är sant måste värdena vara alla teckenarrayer eller alla skalar av matchande typ.
 containers.Map Objekt förväntat.
 Fastighet "%s" är endast lättläst.
 Typen kan inte användas som hashnyckel.
@@ -945,7 +945,7 @@ Endast enhetligt placerade "SamplePoints" stöds.
 Den 'legacy' flaggan kan inte kombineras med de 'sorted', 'stable', 'first' eller 'last' flaggor.
 Flaggan "legacy" kan inte kombineras med "TreatMissingAsDistinct".
 unikt alternativ måste vara 'rows', 'sorted', 'stable', 'first', 'last' eller 'legacy'
-unika alternativ måste vara karaktärsvektorer eller strängar
+unika alternativ måste vara teckenvektorer eller strängar
 Du kan ange antingen "sorterad" eller "stabil" men inte båda.
 "TreatMissingAsDistinct" måste följas av en logisk skalärare.
 Okänd namnvärde argument.
@@ -1029,7 +1029,7 @@ Texten lästes med formatet "%s", men "%s" kan också tillämpas. Använd altern
 Kan inte kombinera eller jämföra en datumtidsarray med en tidszon med en utan en tidszon.
 Pivotåret måste vara en heltalskalare.
 Det går inte att identifiera datum/tidsformat av ”%s”. Konvertera text till datum eller varaktighet.
-En tidszon måste anges som en strängskalare, icke-NaN-längdskalare eller karaktärsvektor.
+En tidszon måste anges som en strängskalare, icke-NaN-längdskalare eller teckenvektor.
 Kan inte läsa "%s" som en datumtid med formatet "%s".
 Det går inte att läsa texten som datumtidsvärden med formatet "%s".
 Kan inte skapa den angivna tidszonen: '%s'. Se datumtid.TimeZone-egendom för detaljer om att ange tidszoner.
@@ -1057,7 +1057,7 @@ Okänt kommandoalternativ.
 dbstop-villkoret '%s' stöds inte. Villkoren 'error' och 'caught error' stöds.
 Breakpoint uttryck "%s" resulterade i ett fel. felet var %s
 Breakpoint-uttrycket "%s" resulterade i ett icke-kalärt värde.
-Ogiltig argument typ: karaktär vektor eller sträng skalär förväntas.
+Ogiltig argument typ: teckenvektor eller sträng skalär förväntas.
 Evaluator är null.
 N måste vara ett positivt heltal.
 Inget aktivt breakpoint.
@@ -1190,7 +1190,7 @@ Ogiltigt värde för "%s".
 Ogiltigt värde för "%s".
 Ogiltigt värde för "%s".
 Namnvärdesargument förväntas.
-Sträng skalär eller karaktär vektor förväntas.
+Sträng skalär eller teckenvektor förväntas.
 Fel antal indataargument.
 Ogiltig typ för #%d argument: %s förväntas.
 En giltig fillista förväntades.
@@ -1205,7 +1205,7 @@ Kan inte få bibliotekssymboler: %s
 CMakeLists.txt saknas.
 %s
 Fel värde för argument #%d: integervärde förväntat.
-Fel värde för argument #%d: enskild karaktär förväntas.
+Fel värde för argument #%d. Ett enda tecken förväntades.
 Fel storlek för #%d argument. rad vektor förväntas.
 Fel typ för #%d argument. täta värden förväntas.
 Fel typ för #%d argument. numeriska värden förväntas.
@@ -1303,7 +1303,7 @@ Indexeringsargumenten måste ha samma längd.
 Inledande förhållanden har oförenlig storlek.
 Indataargumenten måste vara täta.
 Indataargumenten måste ha samma storlek.
-Input måste vara en karaktär array eller sträng.
+Input måste vara en teckenarray eller sträng.
 Inmatning måste vara av klass singel eller dubbel.
 Indataparametrarna måste vara skalärer.
 Integeringångar måste vara av samma klass.
@@ -1440,7 +1440,7 @@ fel antal kommandoradsalternativvärden.
 Fel värde för alternativet timeout.
 Icke-skalära arrayer med funktionshandtag är inte tillåtna. Använd cellarrayer i stället.
 Fel värde för ingångsargument: giltig felstruktur förväntad.
-Meddelandet måste anges som antingen en karaktärsvektor, strängskalare eller en meddelandestruktur.
+Meddelandet måste anges som antingen en teckenvektor, strängskalare eller en meddelandestruktur.
 Ingångsstrukturen måste vara skalär.
 Okänt alternativ.
 Ingångar måste vara enstaka eller dubbla arrayer.
@@ -1462,7 +1462,7 @@ Event slutar variabel måste vara en datumtid eller varaktighet kolumn vektor.
 Första ingången måste antingen vara en tidtabell eller det måste vara en datumtid eller varaktighet vektor.
 Event etiketter variabel får inte vara en datumtid, varaktighet eller kalenderVariabel.
 Event längder variabel måste vara en varaktighet eller kalender Varaktighet kolumn vektor.
-Ett bordsvariabelnamnsabonnemang måste vara en karaktärsvektor, string array eller cellsamling av karaktärsvektorer, med varje namn i prenumerationen som innehåller en eller flera tecken.
+Ett bordsvariabelnamnsabonnemang måste vara en teckenvektor, strängarray eller cellarray med teckenvektorer, med varje namn i prenumerationen som innehåller en eller flera tecken.
 Ogiltig argumentlista. Kontrollera att namn–värde-argument innehåller både namnet och värdet.
 Ogiltigt argument vid position 2. Funktionen kräver 0 till 1 positionsingång (er).
 Ogiltigt argument vid position 2. Funktionen kräver 0 till 1 positionsingång (er) innan namnet "%s".
@@ -1497,7 +1497,7 @@ Kan inte öppna exempel galleri.
 %s måste vara en vektor.
 X måste vara en enda eller dubbel array.
 Första argumentet måste vara ett enda figurhandtag.
-Andra argumentet måste vara ett filnamn som en karaktärsvektor eller strängskalare.
+Andra argumentet måste vara ett filnamn som en teckenvektor eller strängskalare.
 Indataargument #1: förväntat befintlig fil.
 Indataargument #2: förväntat befintlig katalog.
 nelson_f2c hittades inte.
@@ -1545,7 +1545,7 @@ Källkatalogen finns inte.
 Förväntat: befintlig fil.
 Källfilen finns inte.
 Det går inte att hämta den aktuella katalogen.
-Inmatning måste vara en karaktär vektor eller sträng skalär.
+Inmatning måste vara en teckenvektor eller sträng skalär.
 "f" förväntas.
 Åtkomst nekad.
 Källkatalogen %s finns inte eller är inte en katalog.
@@ -1555,8 +1555,8 @@ Range måste ha sex element.
 Range måste ha två eller sex element.
 Djup måste vara ett icke-negativt heltal eller Inf.
 Ogiltigt findobj-uttryck.
-Förväntad en karaktär vektor eller skalär sträng.
-Regelbundet uttryck måste vara en karaktär vektor, sträng array eller cell array.
+Förväntad en teckenvektor eller skalär sträng.
+Regelbundet uttryck måste vara en teckenvektor, strängarray eller cellarray.
 Ogiltigt regelbundet uttryck.
 Okänd färgläge: %s
 Okänd hinder: %s
@@ -1616,7 +1616,7 @@ Osignerade heltal stöds inte för GCD:s tre utgångssyntax.
 Fel datorer konvex skrovet. Poängen kan vara kollinear.
 Fel computing Delaunay triangulation. Poängen kan vara collinear.
 Filformat måste vara 'binary' eller 'text'.
-%s måste vara en karaktärsvektor eller cellsamling av karaktärsvektorer.
+%s måste vara en teckenvektor eller cellarray med teckenvektorer.
 %s måste ha minst två kolumner.
 Ogiltig punkt koordinerar buffert.
 Minst en punkt med två eller flera koordinater som förväntas.
@@ -1770,7 +1770,7 @@ ColorLimits måste vara en två-element ökande numerisk vektor.
 Colormap måste vara en Mx3-array av typ singel eller dubbel i intervallet [0 1], eller en Mx3-array av typ uint8.
 Värde måste vara en riktig numerisk skalärare eller vektor.
 Begränsningar måste vara två ökade datumtidsvärden.
-Värdet måste vara en "|" avgränsad karaktär vektor, karaktär matrix, sträng array, eller cell array av karaktär vektorer.
+Värdet måste vara en teckenvektor med avgränsaren '|', en teckenmatris, en strängarray eller en cellarray med teckenvektorer.
 Giltig figur och väg för ett stödt bildformat som förväntas.
 PNG, SVG eller PDF-format förväntas.
 Exportskala måste vara mellan en och fyra.
@@ -1806,10 +1806,10 @@ Förvänta ett n-by-3-array av RGB-triller eller färgnamn.
 Förvänta "numbered", en text, en cellsamling texter eller en string array.
 Tabellvariabler måste ha kompatibla radräkningar.
 Objektet tillhör en annan figur.
-Knappar måste vara en karaktär vektor, en sträng array eller en cell samling av karaktärsvektorer.
+Knappar måste vara en teckenvektor, en strängarray eller en cellarray med teckenvektorer.
 Triangelanslutning måste ha tre kolumner.
 Ogiltigt typnamn för grafikobjekt: %s
-Variabla namn måste vara karaktärsvektorer eller strängar.
+Variabla namn måste vara teckenvektorer eller strängar.
 Volymdata måste vara en numerisk 3-D-array.
 Ogiltig konvertering av handtag för webbgrafik.
 En enda zoomfaktor förväntas.
@@ -1841,7 +1841,7 @@ Positionsvärden måste vara numeriska.
 Bredd och höjd måste vara större än eller lika med 0.
 Egenskaper för klass %s:
 Ingen fastighet för klass %s:
-Fastighetsnamn måste vara en sträng skalär eller karaktär rad vektor.
+Fastighetsnamn måste vara en sträng skalär eller radvektor med tecken.
 Fastigheter/värdepar förväntas.
 Rangevärden måste öka och finita.
 Fastigheten är endast läst: %s
@@ -1875,7 +1875,7 @@ Förväntat: giltig färg.
 En RGB-trippel, en teckenvektor, en skalär sträng eller en cell med teckenrader förväntades.
 En Mx3-matris med RGB-tripplar, en teckenvektor, en cellmatris med teckenvektorer eller en strängarray förväntades.
 Ogiltigt argument #%d. 'one' eller 'multiple' förväntades.
-Ange färger med en 1-D-cell-array av karaktärsvektorer eller en 1-D-strängarray.
+Ange färger med en 1-D-cell-array av teckenvektorer eller en 1-D-strängarray.
 En färgspecifikation eller alternativet 'multiple' förväntades.
 Värdet är ur räckvidd %s = värde = %s.
 Streamline vertika måste vara numeriska arrayer med tre kolumner.
@@ -1889,7 +1889,7 @@ Kan inte göra figur som PNG.
 %s med egenskaper:
 Fel typ för indataargumenten.
 XData och YData måste ha samma antal element.
-Etiketter måste vara karaktär, sträng, cellsträng, kategoriska eller numeriska värden.
+Etiketterna måste vara tecken, strängar, cellarrayer med strängar, kategoriska eller numeriska värden.
 Antal etiketter måste matcha data.
 Typen stöds inte.
 Okänt kommandoalternativ.
@@ -2024,7 +2024,7 @@ ColorData måste anges som ett positionsargument.
 ColorVariable måste välja en numerisk vektor.
 Förälder är ett raderat grafikobjekt.
 Att lägga till en värmekarta till en axel stöds inte. Stäng av.
-Axis etiketter måste vara karaktär, sträng, cellsträng eller numeriska värden.
+Axelns etiketter måste vara tecken, strängar, cellarrayer med strängar eller numeriska värden.
 En värmekarta kan inte hålla en %s.
 %s måste vara en numerisk matris.
 ColorLimits måste vara en två-element ökande numerisk vektor.
@@ -2545,7 +2545,7 @@ Ogiltiga parametrar för breakpointjustering
 Dynamisk egendomsbeskrivningsåtkomst måste vara offentlig, privat eller skyddad.
 Dynamisk fastighetsbeskrivningsmetod måste vara ett funktionshandtag eller tomt.
 Dynamiskt fastighetsbeskrivningsvärde måste vara en skalär logisk.
-Dynamisk egendom validering uttryck måste vara en karaktär vektor eller tom.
+Dynamisk egendom validering uttryck måste vara en teckenvektor eller tom.
 Ogiltig superklass konstruktör samtal.
 Ogiltig superklass metod samtal.
 Typfunktionen är inte giltig.
@@ -2629,7 +2629,7 @@ Fel typ för argument #%d: %s förväntas.
 Fel värde för argument #%d.
 Checksum mismatch för inträde: %s
 Krypterad post behöver ett lösenord ("Password" -alternativ): %s
-Lösenord måste vara en karaktär vektor eller en sträng skalärare.
+Lösenord måste vara en teckenvektor eller en sträng skalärare.
 Källan måste vara ett filnamn eller uint8-data.
 Inte ett stöd arkiv: %s
 Kryptering av denna post stöds inte: %s
@@ -2639,7 +2639,7 @@ Fel lösenord för inträde: %s
 %s har %d-dimensioner i filen men %d-index gavs.
 Använd m.name eller m.name (i1, ..., iN) för att komma åt en variabel.
 Index för %s får inte vara tomt.
-Filnamn: sträng skalär eller karaktär vektor förväntas.
+Filnamn: sträng skalär eller teckenvektor förväntas.
 Variabel "%s" kan inte läsas: filen "%s" hittades inte.
 Behöver ett filnamn.
 Kan inte läsa fil: %s
@@ -2706,7 +2706,7 @@ Stäng filidentifieraren för ZIP-post %s först.
 Nivå måste vara ett heltal från %d till %d.
 Gamla och nya namn måste ha samma antal element.
 %s
-%s måste vara en karaktärsvektor eller en strängskalare.
+%s måste vara en teckenvektor eller en strängskalare.
 Arkiv byte kan bara öppnas med läge "r".
 Ett nytt minnesarkiv behöver läge "w".
 Endast ett minnesarkiv kan returneras som byte.
@@ -2828,7 +2828,7 @@ Förväntade axlar eller plot objekthandtag (er).
 Förväntat plot objekt handtag(s).
 Förväntat en strängskalare.
 Ogiltigt legendariskt argument.
-Etiketter måste vara karaktärsvektorer, strängarrayer eller cellarrayer av karaktärsvektorer.
+Etiketter måste vara teckenvektorer, strängarrayer eller cellarrayer av teckenvektorer.
 Plot objekt måste tillhöra en axel.
 Plot-objekt måste tillhöra målaxlarna.
 Fastigheten är endast läst: %s
@@ -2880,7 +2880,7 @@ Tolerans måste vara en icke-negativ skalärare.
 %s förväntas.
 %s måste vara en icke-negativ skalärare.
 %s måste vara en ändlig riktig skalärare.
-Alternativt värde måste vara en karaktär rad vektor eller en strängskalare.
+Alternativt värde måste vara en radvektor med tecken eller en strängskalare.
 PAGEMTIMES kräver 2 eller 4 argument.
 Function preconditioner adjoint stöds inte.
 Preconditioner dimensioner måste komma överens.
@@ -2947,8 +2947,8 @@ Förvandlingsvärdet måste vara verkligt och numeriskt.
 Saknar värde för omvandling "%s".
 Okänd omvandling "%s".
 Markdown generation misslyckas.
-Backspace-karaktär stöds inte.
-Input argument måste vara en sträng skalär eller rad karaktär vektor.
+Backstegstecknet stöds inte.
+Input argument måste vara en sträng skalär eller rad teckenvektor.
 Typen stöds inte.
 Materialvärden måste vara en tre, fyra eller fem elementvektor.
 Ogiltigt val för egenskapen.
@@ -2981,7 +2981,7 @@ Ett filnamn förväntades efter '-file'.
 Variabel är låst: %s
 #%d argument måste vara ett befintligt variabelt namn.
 Ytan Z måste innehålla mer än en rad eller kolumn.
-Identifier måste vara en karaktär vektor eller sträng skalär.
+Identifier måste vara en teckenvektor eller sträng skalär.
 Villkoret uppfylldes inte: %s, på rad %d i filen "%s".
 
 Villkoret uppfylldes inte: %s, på rad %d i filen "%s".
@@ -3062,7 +3062,7 @@ Fel antal utdataargument.
 Inkompatibelt hembibliotek: %s.
 Ansökan arkiv får inte redan existera.
 Runtime-läge måste paketeras eller installeras.
-Argument måste vara karaktärsvektorer eller skalära strängar.
+Argument måste vara teckenvektorer eller skalära strängar.
 Automatisk datadetektering måste vara en logisk skalärare.
 BuildOptions accepterar endast det valfria -förklara länk-argumentet.
 En tom väg är inte tillåten.
@@ -3091,7 +3091,7 @@ Saknar infödda applikationsextraktionskatalog.
 Ogiltig applikation hjälper text.
 Ansökningshjälp måste vara en befintlig UTF-8-fil.
 Ansökningshjälp måste innehålla giltig UTF-8-text.
-Ansökningshjälp får inte överstiga 1 MiB eller innehålla nullkaraktärer.
+Ansökningshjälp får inte överstiga 1 MiB eller innehålla nulltecken.
 Kan inte öppna applikationshjälpfil.
 Kan inte läsa applikationshjälp: %s
 Applikationsbilden ändrades under förpackningen.
@@ -3125,7 +3125,7 @@ En inbäddad runtime installer måste vara mindre än 2 GiB.
 Förväntat en befintlig byggrapportfil.
 Installationsinmatningen ändrades medan staging: %s.
 Installationsprogrammet måste innehålla den körbara inspelade i byggrapporten.
-Installationsskriptvärden kan inte innehålla kontrollkaraktärer.
+Installationsskriptvärden kan inte innehålla kontrolltecken.
 Det körbara startkontraktet matchar inte byggrapporten.
 Kort genväg måste identifiera en fil eller mapp som ingår i installationsprogrammet.
 Symboliska länkar stöds inte i macOS paket nyttolast.
@@ -3189,11 +3189,11 @@ ExtraFiles måste vara ett filnamn eller en vektor av filnamn.
 AppFile måste namnge en befintlig .m källfil.
 ApplicationName krävs.
 autodetektering och ingen kan inte kombineras med paketnamn.
-Bygg alternativnamn måste vara karaktärsvektorer eller skalära strängar.
+Bygg alternativnamn måste vara teckenvektorer eller skalära strängar.
 Byggalternativ kräver namnvärdepar eller en skalärstruct.
 Byggalternativ kräver namnvärdepar.
-%s måste vara en karaktärsvektor eller skalärsträng.
-%s innehåller ostödda kontrollkaraktärer.
+%s måste vara en teckenvektor eller skalärsträng.
+%s innehåller ostödda kontrolltecken.
 CustomHelpTextFile måste nämna en befintlig fil.
 DefaultInstallationDir måste vara absolut.
 DefaultInstallationDir måste vara en absolut målväg.
@@ -3507,7 +3507,7 @@ SSP kan inte importeras utan approximation:
 %s
 Okänd SSP namnrymd typ: %s
 Okänd elementtyp: %s
-Ett filnamn (karaktärsvektor eller strängskalare) förväntas.
+Ett filnamn (teckenvektor eller strängskalare) förväntas.
 En SSP-struktur (som returneras av NFlow.ssp.read) förväntas.
 Okänd SSP-dokumenttyp: %s
 En .nflow-fil eller namnet på en laddad modell som förväntas.
@@ -3668,7 +3668,7 @@ Ogiltig paketversion.
 Ett paketnamn förväntas.
 Okänd nmm_gui-metod: %s
 Hänvisning till icke-existerande fält %s
-En numerisk, logisk eller karaktär array förväntas.
+En numerisk, logisk eller teckenarray förväntas.
 Alternativet "%s" stöds inte.
 Alternativet "%s" stöds inte.
 Alternativet "%s" stöds inte.
@@ -3910,7 +3910,7 @@ Ogiltig datatyp. Det första och andra argumentet måste vara av typen integer e
 Kolon operands måste vara riktiga skalar.
 Dimensionsargumentet måste vara en positiv integerskalare eller vektor av positiva heltal.
 ärmember alternativet måste vara "rader".
-Mönster, strängskalare eller karaktärsvektor förväntas.
+Mönster, strängskalare eller teckenvektor förväntas.
 Ogiltigt intervall.
 Det andra argumentet måste vara en struktur med två fält som heter 'type' och 'subs'.
 Det första argumentet måste vara en struktur.
@@ -3928,7 +3928,7 @@ Matrix är rankad brist, rang = %d, tol = %e.
 Det går inte att konvertera NaN till ett logiskt värde.
 Minst ett indataargument måste vara skalärt.
 Operanderna till bitoperationerna måste vara numeriska.
-ärmember alternativet måste vara en karaktär vektor eller sträng.
+ärmember alternativet måste vara en teckenvektor eller sträng.
 Läget 'rows' fungerar endast för tvådimensionella matriser.
 Linjär ekvationslösare misslyckades.
 Indata måste vara täta.
@@ -3973,7 +3973,7 @@ Solver namn förväntas.
 Inmatningsmatriser måste vara i generaliserad Schur-form.
 Inmatningsmatriser måste vara fulla, av typ dubbel eller singel.
 Inmatning matris måste vara i Schur form.
-Andra argumentet måste vara en struktur, en sträng, en cellsamling av karaktärsvektorer eller en permutationsvektor.
+Andra argumentet måste vara en struktur, en sträng, en cellarray med teckenvektorer eller en permutationsvektor.
 Indataargumentet måste vara en reell numerisk skalär tolerans
 Kan inte konvertera RegQueryValueEx.
 Kan inte hämta KEY-information.
@@ -4031,7 +4031,7 @@ ParallelCoordinatesPlot kan inte vara ett barn av Axes.
 Ange "GroupVariable" med ett fastighetsnamn och värdepar.
 Data måste innehålla minst ett ändligt värde.
 Datavärden måste vara icke-negativa.
-Etiketter måste vara numeriska, karaktär, sträng eller cellsträngvärden.
+Etiketterna måste vara numeriska värden, tecken, strängar eller cellarrayer med strängar.
 Antal etiketter måste matcha antalet värden.
 Tröskelvärdet måste vara ett skalärt numeriskt värde mellan 0 och 1.
 Ogiltigt backgroundPool-handtag.
@@ -4099,8 +4099,8 @@ Antal preferenser och värden måste matcha.
 Föreställningar dialog är inte tillgänglig i denna uppbyggnad.
 Företrädesgrupp existerar inte: %s
 Ogiltiga preferenser grupp.
-Gruppnamn måste vara en karaktärsvektor eller en skalärsträng.
-%s måste vara en sträng, karaktär vektor eller cell array.
+Gruppnamn måste vara en teckenvektor eller en skalärsträng.
+%s måste vara en sträng, teckenvektor eller cellarray.
 Ogiltiga preferenser butik.
 Namnvärdesargument måste paras ihop.
 Kan inte hitta sökvägen till Nelsons inställningar.
@@ -4213,15 +4213,15 @@ JSON string förväntas.
 DictionaryNodeName och DictionarySelector stöds inte för JSON ordboksfiler.
 Oavslutad JSON-sträng.
 Oväntad tom linje upptäcks på rad %s.
-Kodning måste vara en sträng skalär eller karaktär vektor.
+Kodning måste vara en sträng skalär eller teckenvektor.
 Kan inte hitta eller öppna %s. Kontrollera sökvägen och filnamn eller filbehörigheter.
 Förväntad en enda fil. Mappar stöds inte.
 Kodningen "%s" är inte giltig.
-"filenam" måste vara en strängskalare eller karaktärsvektor.
-LineEnding måste vara en sträng array, karaktär vektor eller cell array av karaktärsvektorer.
+"filename" måste vara en strängskalare eller teckenvektor.
+LineEnding måste vara en strängarray, teckenvektor eller cellarray med teckenvektorer.
 %s måste vara ett av dessa värden: %s.
-Parameter namn måste vara en sträng skalär eller karaktär vektor.
-Whitespace måste vara en strängskalare eller karaktärsvektor.
+Parameter namn måste vara en sträng skalär eller teckenvektor.
+Whitespace måste vara en strängskalare eller teckenvektor.
 Alla parametrar måste ha ett associerat värde.
 Okänd parameter "%s".
 Ett OutputType-namn förväntades.
@@ -4355,7 +4355,7 @@ Urvalet måste vara en logisk vektor eller en vektor av klusterindex.
 Urvalet måste ha ett element för varje eigenvalue.
 Ordning misslyckades: vissa eigenvalues är för nära att byta.
 Kan inte jämföra versioner: %s
-Ett evenemangsnamn förväntas: karaktärsvektor eller skalärsträng.
+Ett evenemangsnamn förväntas: teckenvektor eller skalärsträng.
 Ett skalärt uihtml-objekt förväntas.
 SeriesIndex måste vara ett icke-negativt heltal eller 'none'.
 Förväntat egendomsnamn / värdepar, en struktur eller en cellsamling av egendomsnamn.
@@ -4448,7 +4448,7 @@ Varning: Den glesa matrisen konverterades till en tät matris för åtgärden.
 Index i glesa matriser måste vara positiva heltal.
 C måste vara en 2-D array.
 Ett måste vara en icke tom matris.
-C måste vara en icke tom numerisk, logisk eller karaktärsarray.
+C måste vara en icke tom numerisk, logisk eller teckenarray.
 Inmatning måste vara en m-by-3 eller m-by-4 matris.
 Antalet kolumner av den första ingången måste matcha antalet diagonaler.
 Full matris förväntas som första ingången.
@@ -4467,7 +4467,7 @@ SCALE måste vara lika med 0 eller 1.
 %s förväntas.
 Integrationsgränser måste vara numeriska skalar.
 Minst två provpunkter förväntas.
-Alternativt namn måste vara en karaktär vektor.
+Alternativt namn måste vara en teckenvektor.
 Alternativ måste ges som namn/värdepar.
 Ingångsargumenten måste vara singel eller dubbel.
 Okänt alternativnamn: %s
@@ -4480,7 +4480,7 @@ Provpunkter måste vara distinkta.
 Det ömsesidiga tillståndet måste vara i (0, 1).
 Inmatning måste vara en fyrkantig matris eller en storlek med en densitet.
 Endast typ 1 och 2 stöds.
-Cell samling av karaktärsvektorer förväntas.
+cellarray med teckenvektorer förväntas.
 En eller flera typer i cellen stöds inte.
 Det gick inte att öppna filen.
 Delimiter stöds inte.
@@ -4495,7 +4495,7 @@ Ogiltiga kolumner i JSON-tabellen.
 Ogiltig JSON Pointer: %s
 %s måste vara en icke-negativ heltalskalare.
 Ogiltigt värde för %s.
-Ogiltigt parameternamn. Parameternamnet måste vara en nonempty sträng eller karaktär array.
+Ogiltigt parameternamn. Parameternamnet måste vara en nonempty sträng eller teckenarray.
 Ogiltigt Range-värde.
 Kommentarer är inte tillåtna i JSON-filen (AllowComments är falsk).
 Funktion som inte finns: %s
@@ -4533,7 +4533,7 @@ Okänt variabelnamn '%s'.
 Variabla typer måste vara textvärden.
 För få indataargument.
 Antal typer måste matcha antalet valda variabler.
-Sträng skalär eller karaktär vektor förväntas.
+Sträng skalär eller teckenvektor förväntas.
 TextType stöds inte.
 Tidsvärdet måste vara skalärt.
 Typen stöds inte.
@@ -4553,8 +4553,8 @@ Matrix är singular och kanske inte har en kvadratisk rot.
 %s förväntas.
 Internt fel i sscanf.
 Tillåtet stackdjup överskreds …
-Karaktär rad vektor förväntas.
-Karaktär rad vektor eller cell samling av karaktär rad vektorer förväntas.
+Radvektor med tecken förväntas.
+Radvektor med tecken eller cellarray med radvektorer med tecken förväntas.
 Grupperade variabla väljare stöds endast för en tabellingång.
 Ogiltiga axlar hanterar.
 Ogiltiga axlar positioner.
@@ -4631,7 +4631,7 @@ TRANS och EMIS måste ha samma antal stater.
 %s har oförenlig storlek.
 %s måste vara en riktig numerisk matris.
 WEIGHTS måste innehålla icke-negativa värden med minst ett positivt värde.
-WFUN måste vara en karaktärsvektor, strängskalare eller funktionshandtag.
+WFUN måste vara en teckenvektor, strängskalare eller funktionshandtag.
 %s måste vara en riktig numerisk array.
 %s måste ha samma antal rader.
 Alla grupperingsvariabler måste ha samma antal element.
@@ -4812,7 +4812,7 @@ K måste vara mindre än den högsta möjliga rang.
 K får inte överstiga antalet rader i X.
 KeepIn och KeepOut får inte överlappa.
 KernelScale måste vara auto eller en positiv skalärare.
-Etiketter måste vara karaktär, sträng eller cellsträngvärden.
+Etiketterna måste vara tecken, strängar eller cellarrayer med strängar.
 Etiketter måste innehålla ett värde per observation.
 LAMBDA måste vara en icke-negativ numerisk array.
 Minst en %s krävs.
@@ -4823,7 +4823,7 @@ Minst två grupper med fler observationer än grupper krävs.
 %s måste vara en positiv integerskalare.
 M måste vara mindre än antalet variabler.
 Metodargument är ofullständigt.
-Metod måste vara en sträng skalär eller karaktär vektor.
+Metod måste vara en sträng skalär eller teckenvektor.
 Metodalternativ kräver ett värde.
 %s måste vara en positiv integerskalare.
 Modellmatris måste ha en kolumn per %s.
@@ -4933,14 +4933,14 @@ Skala måste vara en vektor med ett värde per kolumn.
 %s måste innehålla icke-negativa heltalsvärden.
 Små och största kan inte båda specificeras.
 Små eller största måste anges för att returnera index.
-Start måste vara en karaktärsvektor, strängskalare, matris eller 3-D-array.
+Start måste vara en teckenvektor, strängskalare, matris eller 3-D-array.
 Start cmdscale är inte giltigt med nollvikter.
 Börja måste ha kompatibla ändliga numeriska värden.
 %s har ett ogiltigt värde.
 %s måste vara en positiv integerskalare.
 Startrader måste vara rader från X.
 Start måste vara ett stöd värde eller en ändlig numerisk array.
-StatNames måste vara en karaktär vektor, string array eller cell array.
+StatNames måste vara en teckenvektor, strängarray eller cellarray.
 StatNames-poster måste vara textskalare.
 Statistik måste vara namn eller funktionshandtag.
 Studentiserade bootstrap konfidensintervaller stöds ännu inte.
@@ -5156,7 +5156,7 @@ Förväntat: giltigt variabelnamn.
 Matchningen mot formatet misslyckades.
 Minnestilldelning misslyckades - filen för stor.
 Inga fler data.
-Inget format karaktär vektor.
+Inget format teckenvektor.
 Inte implementerat för den begärda filidentifieraren.
 Inte implementerat för 'stdout', 'stderr' eller 'stdin'.
 Inte en vanlig fil.
@@ -5182,19 +5182,19 @@ Det första argumentet måste vara en cell med strängar (eller en sträng) och 
 Jämförelse mellan %s och %s stöds inte.
 Konvertering från cellen misslyckades. Element %d måste vara konvertibel till en strängskalare.
 PRECISION måste vara ett skalärt heltal >= 0.
-Curly brace uppdrag i en sträng förväntar sig en karaktär vektor.
+Curly brace uppdrag i en sträng förväntar sig en teckenvektor.
 Alla strängar och cellmatriser som används som indata måste ha samma storlek eller vara skalärer.
 Gränsen måste vara "start", "sluta" eller "antingen".
 Char-ingångar måste vara radvektorer.
-karaktär vektor eller cell av strängar förväntas.
+teckenvektor eller cell av strängar förväntas.
 "%s" förväntas.
 Det går inte att konvertera komplexa värden till char.
 Dynamiska regelbundna uttryck kräver en utvärderare.
 %s förväntas.
 'ForceCellOutput' förväntades som tredje indataargument.
-Ingångsargumentet måste vara en karaktärsvektor eller en strängskalare.
-Inmatning måste vara en karaktär vektor eller sträng skalär.
-Input matrix måste vara en numerisk array, karaktär array, eller string array.
+Ingångsargumentet måste vara en teckenvektor eller en strängskalare.
+Inmatning måste vara en teckenvektor eller sträng skalär.
+Input matrix måste vara en numerisk array, teckenarray, eller strängarray.
 Indatasträngarna måste ha en rad.
 Fel typ för argument #%d: %s förväntas.
 Ogiltiga avgränsardimensioner.
@@ -5202,36 +5202,36 @@ Ogiltig avgränsartyp.
 Ogiltiga indataargument. En cell eller en sträng förväntades.
 Alla indata måste vara strängar, teckenvektorer eller cellmatriser med teckenvektorer.
 Ogiltigt regelbundet uttryck
-Första argumentet måste vara en stråkarray eller en cellsamling av karaktärsvektorer.
+Första argumentet måste vara en stråkarray eller en cellarray med teckenvektorer.
 NaN och Inf är inte tillåtna.
 Antalet indataargument måste vara detsamma som antalet utdataargument.
-Sid måste vara "vänster", "rätt" eller "både" och dynakaraktären en enda karaktär.
+Side måste vara 'left', 'right' eller 'both' och utfyllnadstecknet måste vara ett enda tecken.
 Bredd måste vara en icke-negativ integerskalare.
 Värdet av typen "%s" är inte konvertibel till "mönster".
 Mönster förväntas.
 Mönsteruttryck och displaynamn måste vara textkalarer.
-Mönster, strängskalare eller karaktärsvektor förväntas.
+Mönster, strängskalare eller teckenvektor förväntas.
 Ersättningstext måste vara skalär eller ha samma antal element som matchad text.
 Förväntat: samma storlek.
 Det andra argumentet förväntades vara en enda sträng.
 Det andra indataargumentet måste bestå av positiva reella heltal.
 Alla tecken matris ingångar måste ha samma antal rader.
-String, karaktär vektor eller cellsamling av tecken vektorer förväntas.
-Sido måste vara "vänster", "rätt" eller "både" och remsakaraktären en enda karaktär.
-När delimitern är en stråkarray eller cellsamling av karaktärsvektorer, måste den vara skalär eller ha ett färre element än den första ingången.
-Första ingången måste vara en stråkarray eller cellsamling av karaktärsvektorer.
-Första argumentet måste vara en karaktär vektor, en sträng array eller en cell samling av karaktärsvektorer.
+String, teckenvektor eller cellarray med tecken vektorer förväntas.
+Side måste vara 'left', 'right' eller 'both' och tecknet som ska tas bort måste vara ett enda tecken.
+När delimitern är en stråkarray eller cellarray med teckenvektorer, måste den vara skalär eller ha ett färre element än den första ingången.
+Första ingången måste vara en stråkarray eller cellarray med teckenvektorer.
+Första argumentet måste vara en teckenvektor, en strängarray eller en cellarray med teckenvektorer.
 Det tredje argumentet måste vara en numerisk skalär.
-Delimitern måste vara antingen en karaktärsvektor, en cellsamling av karaktärsvektorer eller en string array.
+Delimitern måste vara antingen en teckenvektor, en cellarray med teckenvektorer eller en strängarray.
 DelimiterType måste vara "enkelt" eller "RegularExpression".
-Första ingången måste vara antingen en karaktärsvektor eller en strängskalare.
+Första ingången måste vara antingen en teckenvektor eller en strängskalare.
 CollapseDelimiters måste vara en logisk skalärare.
 Namnvärde par argument kräver ett namn följt av ett värde.
 Tredje argumentet måste vara en sträng för ”flexibel”.
-Endast karaktärsarrayer med upp till två dimensioner accepteras.
+Endast teckenarrayer med upp till två dimensioner accepteras.
 Typen stöds inte.
 Okänd regelbunden uttrycksalternativ.
-Ostödd karaktärskategori.
+Ostödd teckenkategori.
 Alternativet stöds inte.
 Mönstertilldelningen stöds inte.
 Ostödd mönsterindexering.
@@ -5317,7 +5317,7 @@ Indikatorvariabel måste innehålla text.
 Input måste vara ett tidsserieobjekt.
 Förväntat: numeriskt eller logiskt värde.
 Annan operand måste vara numerisk eller logisk.
-Parameter namn måste vara en karaktär vektor eller sträng skalär.
+Parameter namn måste vara en teckenvektor eller sträng skalär.
 %s måste vara en tidsplan.
 Värdet måste ha en av dessa typer: "tabell", "timetable".
 VariableNamesSource måste innehålla text.
@@ -5325,10 +5325,10 @@ X måste vara en tvådimensionell matris.
 Fastighetstyp måste vara "tabell" eller "variabel".
 Storlek måste vara en två-element numerisk vektor.
 Typ måste vara "full", "vänster" eller "rätt".
-Nya variabla namn måste vara en karaktärsvektor, strängarray eller cellarray av karaktärsvektorer.
+Nya variabla namn måste vara en teckenvektor, strängarray eller cellarray med teckenvektorer.
 Högerstabila nyckelvärden måste täcka alla vänsterstabila nyckelvärden.
 Operation kombinerar definierade och odefinierade bordsvariabla enheter.
-Ange det nya variabla namnet som en sträng eller en karaktärsvektor.
+Ange det nya variabla namnet som en sträng eller en teckenvektor.
 Namnet "%s" hittades inte i tabellen.
 Namnvärdet argument förväntas.
 Namnvärdesargument måste följas av ett värde.
@@ -5406,7 +5406,7 @@ Ogiltig shard-konfiguration.
 timeouts måste vara en numerisk vektor som matchar antalet jobb.
 Försök måste vara ett positivt heltal.
 Arbetarräkningen måste vara positiv.
-Worker payload måste vara en karaktär vektor eller skalär sträng.
+Worker payload måste vara en teckenvektor eller skalär sträng.
 jobbregister måste innehålla timeout, timeouts eller launcher_timeout.
 jobb måste innehålla körbara, process_argument och timeouts.
 Ingen giltig modul.
@@ -5445,9 +5445,9 @@ Smart Indent misslyckades: %1
 Smart Indent misslyckades.
 Ogiltig formatspecifikation.
 Förväntade en logisk skalärare.
-Förväntade en karaktär vektor, sträng eller cell av karaktär vektorer.
-Förväntade en karaktär vektor.
-Första argumentet måste vara en karaktärsvektor, en sträng eller en filidentifierare.
+Förväntade en teckenvektor, sträng eller cellarray med teckenvektorer.
+Förväntade en teckenvektor.
+Första argumentet måste vara en teckenvektor, en sträng eller en filidentifierare.
 Namnvärdesargument måste komma i par.
 Formatet måste innehålla minst en konverteringsspecifikator.
 Okänd alternativ "%s".
@@ -5476,7 +5476,7 @@ Brev av formatet "%s" är ur ordning: använd "%s".
 %s operands förväntas.
 Kalendern har inte initierats.
 Kan inte anropa toc.
-Callback måste vara en karaktärsvektor, strängskalare, funktionshandtag, cellarray eller tom.
+Callback måste vara en teckenvektor, strängskalare, funktionshandtag, cellarray eller tom.
 Kan inte ställa in denna fastighet medan timer körs.
 Kan inte ställa in en lätt egendom.
 %s
@@ -5489,7 +5489,7 @@ Misslyckades med att konvertera text till %s.
 Format "%s" upprepar ett brev.
 %s kolon operands förväntas.
 %s operands förväntas.
-#%d argument måste vara en skalär eller en karaktär vektor.
+#%d argument måste vara en skalär eller en teckenvektor.
 Förfluten tid är %s sekunder.
 Utvärderaren är inte definierad.
 Event hittades inte.
@@ -5678,7 +5678,7 @@ Förväntat: cell- eller strängarray.
 Försök att använda innehållsindexering på ett objekt som varken är en cellmatris eller en strängarray.
 Försök att använda innehållsindexering på ett objekt som inte är en cellmatris.
 I uttrycket A{I1,I2,...,IN} = B måste (I1,...,IN) hänvisa till ett enda element i cellmatrisen A.
-%s måste vara karaktärsvektorer.
+%s måste vara teckenvektorer.
 Förväntat: klass.
 När den kallas från utsidan av en klasskonstruktör måste CLASS-funktionen kallas med en ingång.
 Kan inte främja %s array.
@@ -5701,8 +5701,8 @@ Antal fältnamn måste matcha antalet värden i %s-konstruktör.
 Ingen sådan egendom: %s
 Kolumn "%s" inte finns i tabellen.
 Filnamn måste vara text.
-Filenam måste vara en karaktär vektor eller sträng skalär.
-Första argumentet måste vara en karaktär vektor eller en sträng skalärare.
+Filenam måste vara en teckenvektor eller sträng skalär.
+Första argumentet måste vara en teckenvektor eller en sträng skalärare.
 En flytande punkt eller logisk 2-D-matris förväntas.
 Argument #1 måste vara ett giltigt function_handle.
 Handtaget måste ha en %s.
@@ -5716,7 +5716,7 @@ Fel typ för argument. Handle förväntas.
 Kan inte göra bild med aktuell typ "%s".
 Imaginär del av komplext index ignoreras.
 #%d argument: integervärde förväntat.
-%s måste vara karaktärsvektorer.
+%s måste vara teckenvektorer.
 Dimensionsargumentet måste vara en positiv heltalsskalär inom indexeringsintervallet.
 Argumentet till diagonalkonstruktorn måste vara en vektor!
 Försök att växa array längs tvetydig dimension.
@@ -5747,7 +5747,7 @@ Inte tillräckligt höger sida värden för att tillfredsställa vänster sida u
 Indataargumenten måste vara numeriska.
 En numerisk eller logisk 2-D-matris förväntas.
 Endast en sträng förväntades som indataargument.
-Alternativ måste vara en karaktär vektor eller sträng skalär.
+Alternativ måste vara en teckenvektor eller sträng skalär.
 Kärnpunkter måste vara riktiga numeriska.
 riktiga täta enskilda eller dubbla rutnät och sökpunkter förväntas.
 %s måste vara en riktig numerisk vektor.
@@ -5756,7 +5756,7 @@ Förväntat: samma referenstyp.
 Ingångsargument måste ha samma typ.
 Förväntat: skalär.
 Scalarstruktur som krävs för detta uppdrag.
-Andra argumentet måste vara en karaktär vektor eller en sträng skalärare.
+Andra argumentet måste vara en teckenvektor eller en sträng skalärare.
 'single' eller 'double' förväntades som sista argument.
 Förväntat: gles matris.
 Sparse floating-point matrix förväntas.
@@ -5772,7 +5772,7 @@ Kan inte ändra storlek på glesa arrayer.
 drift kräver glesa matrix argument.
 Omformning är inte tillåten för glesa arrayer med N dimensioner.
 Sparse matrix stöds inte.
-String array, karaktär vektor eller cell array av tecken vektorer förväntas.
+strängarray, teckenvektor eller cellarray med tecken vektorer förväntas.
 Förväntat: strängarray.
 #%d argument: En sträng eller cell av strängar förväntas.
 Dimensioner av icke-kalära poster måste komma överens om strukturkonstruktion.
@@ -5796,7 +5796,7 @@ Fel typ för argument #%d: %s förväntas.
 Det andra argumentet måste vara 'all'.
 Tree eller TreeNode grafikobjekt förväntas.
 Ogiltig förälder: Figur eller UI container grafik objekt förväntas.
-Fastighetsnamn förväntas: karaktär vektor eller skalärsträng.
+Fastighetsnamn förväntas: teckenvektor eller skalärsträng.
 Förälder måste vara ett ButtonGroup-objekt.
 TabGroup förälder kan endast innehålla Tab-objekt.
 Förälder måste vara ett TabGroup-objekt.
@@ -5811,7 +5811,7 @@ Ogiltigt bildformat. En tredimensionell array med tre färgkanaler förväntades
 Figur, uipanel, uibuttongroup, uitab eller uicontrol grafiska objekt förväntas.
 "Value" måste vara en numerisk skalärare.
 "Value" måste vara en del av "objekt" eller "ItemsData".
-"Value" måste vara en karaktär vektor eller skalärsträng.
+"Value" måste vara en teckenvektor eller skalärsträng.
 Ogiltig förälder: behållare är inte knuten till en figur.
 Fastigheten är endast läst: %s
 "Value" måste vara en del av "objekt" eller "ItemsData".
@@ -5820,13 +5820,13 @@ Minst en preferensknapp förväntas.
 CheckboxState måste vara en logisk skalär, 'on' eller 'off'.
 DialogProps måste vara en struktur.
 HelpFcn måste vara text, ett funktionshandtag eller en cellarray vars första element är ett funktionshandtag.
-%s måste vara en karaktärsvektor eller en strängskalare.
-%s måste vara text, en string array eller en cellsamling av karaktärsvektorer.
+%s måste vara en teckenvektor eller en strängskalare.
+%s måste vara text, en strängarray eller en cellarray med teckenvektorer.
 Okänd preferensdialogalternativ.
 Ett giltigt uihtml-objekt förväntas.
 uihtml kräver WebView eller WebAssembly skrivbordet. Se hjälp uihtml.
 En skalär uihtml-identifierare förväntas.
-En karaktär vektor eller en skalär sträng förväntas.
+En teckenvektor eller en skalär sträng förväntas.
 Okänd uihtml spik kommandot.
 "Value" måste vara en del av "objekt" eller "ItemsData".
 Figurförälder förväntas för kontextmeny.
@@ -5937,7 +5937,7 @@ Värdet måste vara lika med eller mindre än det jämförda värdet.
 %s måste vara icke-negativ.
 %s måste vara en icke-negativ heltal.
 %s måste vara icke-positiv.
-%s måste innehålla text: en karaktärsvektor, string array eller cellsamling av karaktärsvektorer.
+%s måste innehålla text: en teckenvektor, strängarray eller cellarray med teckenvektorer.
 %s måste vara icke noll längd text.
 %s måste vara numerisk.
 Ogiltigt ingångsargument vid position %d. Värdet måste vara numeriskt.
@@ -5951,9 +5951,9 @@ Värdet måste vara en numerisk skalärare.
 %s måste vara en skalär eller tom.
 %s måste vara i sorterad ordning.
 %s måste vara en gles matris.
-%s måste innehålla text: en karaktärsvektor, string array eller cellsamling av karaktärsvektorer.
-%s måste vara en string array eller cell array av karaktärsvektorer.
-%s måste vara en karaktärsvektor eller strängskalare.
+%s måste innehålla text: en teckenvektor, strängarray eller cellarray med teckenvektorer.
+%s måste vara en strängarray eller cellarray med teckenvektorer.
+%s måste vara en teckenvektor eller strängskalare.
 Värdet måste vara av underliggande typ "%s".
 %s måste vara ett giltigt variabelt namn.
 %s måste vara en vektor.
@@ -5999,7 +5999,7 @@ Webbåtkomst är otillgänglig i denna runtime (ingen webbläsare nätverk stack
 Typen stöds inte. Endast char, string, numeric eller logical är tillåtna.
 %s måste vara "standard", tom eller en befintlig fil.
 %s måste vara ett funktionshandtag eller tomt.
-%s måste vara en M-by-2 strängarray eller cellsamling av karaktärsvektorer.
+%s måste vara en M-by-2 strängarray eller cellarray med teckenvektorer.
 Ogiltig storlek på HeaderFields.
 Ogiltigt värde för "%s".
 %s måste vara "auto" eller ett giltigt typ/subtypvärde.
@@ -6093,13 +6093,13 @@ Dictionary JSON-nycklar måste vara text, numeriska eller logiska skalärvärden
 Dictionary JSON-nycklar måste vara skalärvärden.
 Det går inte att skriva en ordbok när nyckel- och värdetyperna inte är inställda.
 Texten kan inte konverteras till kodningen "%s".
-Kodning måste vara en sträng skalär eller karaktär vektor.
+Kodning måste vara en sträng skalär eller teckenvektor.
 Kodningen "%s" är inte giltig.
-Ogiltigt argument vid position 2. Värde måste vara en icke-tomt karaktär vektor eller sträng skalär.
-LineEnding måste vara en nonempty karaktär vektor eller sträng skalär.
+Ogiltigt argument vid position 2. Värde måste vara en icke-tomt teckenvektor eller sträng skalär.
+LineEnding måste vara en nonempty teckenvektor eller sträng skalär.
 %s måste vara ett av dessa värden: %s.
-Parameter namn måste vara en sträng skalär eller karaktär vektor.
-Ogiltigt argument vid position 1. Värdet måste vara en karaktär vektor, sträng array eller cell samling av karaktärsvektorer.
+Parameter namn måste vara en sträng skalär eller teckenvektor.
+Ogiltigt argument vid position 1. Värdet måste vara en teckenvektor, strängarray eller cellarray med teckenvektorer.
 Alla parametrar måste ha ett associerat värde.
 Filen kunde inte öppnas för att skriva. Eventuella orsaker inkluderar ogiltigt filnamn, otillräckliga behörigheter och otillräckligt diskutrymme.
 Okänd parameter "%s".
@@ -6122,7 +6122,7 @@ Fil eller katalog finns inte: %s
 Filen är tom eller kan inte läsas: %s
 Omöjligt att ladda XSLT-stilar: %s
 Omöjligt att öppna eller parasera XML-fil: %s
-Ogiltigt parameternamn. Parameternamnet måste vara en nonempty sträng eller karaktär array.
+Ogiltigt parameternamn. Parameternamnet måste vara en nonempty sträng eller teckenarray.
 Namnvärdesargument måste paras ihop.
 Egenskapsnamnet stöds inte.
 Kan inte skriva temporär XML-källa.
@@ -6272,8 +6272,8 @@ Ett linjenummer på 1 eller mer förväntas som andra argument.
 En ny version är tillgänglig: %s
 Ett skalärt grafikobjekt hantera förväntas.
 Ett bord måste vara tvådimensionellt.
-Ett bordsvariabelt namn måste vara en strängskalare eller en karaktärsvektor.
-Ett bordsvariabelt abonnemang måste vara en numerisk array som innehåller verkliga positiva heltal, en logisk array, en karaktärsvektor, en stråkarray eller en cellsamling av karaktärsvektorer.
+Ett bordsvariabelt namn måste vara en strängskalare eller en teckenvektor.
+Ett bordsvariabelt abonnemang måste vara en numerisk array som innehåller verkliga positiva heltal, en logisk array, en teckenvektor, en stråkarray eller en cellarray med teckenvektorer.
 En tidtabell måste vara tvådimensionell.
 En tidtabell med %s radtider kan inte prenumereras med %s värden.
 En giltig befintlig katalog förväntas.
@@ -6997,7 +6997,7 @@ Nytt namn:
 Nytt manus
 Nytt skriptnamn:
 Nytt variabelnamn:
-Nya variabla namn måste vara en karaktärsvektor, strängarray eller cellarray av karaktärsvektorer.
+Nya variabla namn måste vara en teckenvektor, strängarray eller cellarray med teckenvektorer.
 Nyhetsflöde
 Nyheter foder Toolbar
 Nästa
@@ -7126,7 +7126,7 @@ Panelåtgärder
 Panelflikar
 Paneler sidebar
 Parameter
-Parameter namn måste vara en karaktär vektor eller sträng skalär.
+Parameter namn måste vara en teckenvektor eller sträng skalär.
 Förälder mapp
 Godkända:
 Klistra in
@@ -7424,7 +7424,7 @@ Källa
 Källkod
 Ange en färgarray som en m × 3-RGB-matris eller en m × n × 3-array med äkta färger.
 Ange en enda plats som ett positivt heltal, ett variabelt namn eller en logisk vektor som innehåller ett enda sant värde.
-Ange färger som en tre-kolumn matris av RGB triplets, en karaktär vektor, en cell-array av tecken vektorer, eller en sträng array.
+Ange färger som en tre-kolumn matris av RGB triplets, en teckenvektor, en cell-array av tecken vektorer, eller en strängarray.
 Ange dubbla eller enstaka värden i intervallet [0, 1].
 Ange antingen "före" eller "efter", men inte båda.
 Ange ett nytt variabelnamn för varje variabel som läggs till i tabellen.
@@ -7613,7 +7613,7 @@ Använd GET för att visa alla egenskaper
 Använd aktuell vy som referens
 Använd "Hide code" för att göra detta till en delbar vy. Typ "/" för att infoga en cell eller kontroll. Exportera till en Jupyter anteckningsbok från verktygsfältet.
 Använda en vartyp abonnemang som en plats stöds inte. Ange en plats som ett variabelt namn, ett positivt heltal eller en logisk vektor som innehåller ett enda sant värde.
-Att använda en vartyp abonnemang för att specificera variabler för att flytta stöds inte. Använd en karaktärsvektor, strängarray, cellarray av karaktärsvektorer eller numeriska eller logiska index.
+Att använda en vartyp abonnemang för att specificera variabler för att flytta stöds inte. Använd en teckenvektor, strängarray, cellarray med teckenvektorer eller numeriska eller logiska index.
 Användning av extraktevent och specificera PreserveEventVariables utan att tilldela den andra utgången till en arbetsyta variabel ändrar inte ingångstidtabellen.
 VOICES
 VOLUME
@@ -7734,7 +7734,7 @@ minimera huvudfönstret (endast i grafiskt gränssnitt)
 mock (ingen backend)
 module-lock.json saknas.
 module.json best-practice förslag:
-module.json: "filer" måste vara en rad karaktärsvektorer; inträde ignoreras.
+module.json: "filer" måste vara en rad teckenvektorer; inträde ignoreras.
 MSVC-kompilatorn upptäcktes och konfigurerades.
 Ingen fil
 inga IPC-funktioner
