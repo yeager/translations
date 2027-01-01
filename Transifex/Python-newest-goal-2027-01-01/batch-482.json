@@ -234,14 +234,14 @@
     "id": "o:python-doc:p:python-newest:r:howto--ipaddress:s:66ac9af284077cfd194b09393471115e:l:sv",
     "source": "When creating address/network/interface objects using the version-agnostic factory functions, any errors will be reported as :exc:`ValueError` with a generic error message that simply says the passed in value was not recognized as an object of that type. The lack of a specific error is because it's necessary to know whether the value is *supposed* to be IPv4 or IPv6 in order to provide more detail on why it has been rejected.",
     "previous": "När du skapar adress/nätverks/interface-objekt med hjälp av de versionsagnostiska fabriksfunktionerna kommer eventuella fel att rapporteras som :exc:`ValueError` med ett generiskt felmeddelande som helt enkelt säger att det inmatade värdet inte identifierades som ett objekt av den typen. Att det inte finns något specifikt fel beror på att det är nödvändigt att veta om värdet *förutsätts* vara IPv4 eller IPv6 för att kunna ge mer information om varför det har avvisats.",
-    "proposal": "När adress-, nätverks- eller gränssnittsobjekt skapas med de versionsoberoende fabriksfunktionerna rapporteras alla fel som :exc:§ValueError§ med ett allmänt felmeddelande som säger att värdet inte kunde tolkas som ett objekt av den typen. För att närmare förklara varför värdet avvisades måste man veta om det var *avsett* att vara IPv4 eller IPv6.",
+    "proposal": "När adress-, nätverks- eller gränssnittsobjekt skapas med de versionsoberoende fabriksfunktionerna rapporteras alla fel som :exc:`ValueError` med ett allmänt felmeddelande som säger att värdet inte kunde tolkas som ett objekt av den typen. För att närmare förklara varför värdet avvisades måste man veta om det var *avsett* att vara IPv4 eller IPv6.",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {
     "id": "o:python-doc:p:python-newest:r:howto--ipaddress:s:b8826ec375e8df576049605ae481a0d3:l:sv",
     "source": "To support use cases where it is useful to have access to this additional detail, the individual class constructors actually raise the :exc:`ValueError` subclasses :exc:`ipaddress.AddressValueError` and :exc:`ipaddress.NetmaskValueError` to indicate exactly which part of the definition failed to parse correctly.",
     "previous": "För att stödja användningsfall där det är användbart att ha tillgång till denna ytterligare detalj, ger de enskilda klasskonstruktörerna faktiskt upphov till underklasserna :exc:`ValueError` :exc:`ipaddress.AddressValueError` och :exc:`ipaddress.NetmaskValueError` för att ange exakt vilken del av definitionen som inte analyserades korrekt.",
-    "proposal": "För att ge tillgång till mer detaljerad information i sådana fall ger de enskilda klasskonstruktörerna upphov till underklasserna :exc:§ipaddress.AddressValueError§ och :exc:§ipaddress.NetmaskValueError§ till :exc:§ValueError§. De anger exakt vilken del av definitionen som inte kunde tolkas korrekt.",
+    "proposal": "För att ge tillgång till mer detaljerad information i sådana fall ger de enskilda klasskonstruktörerna upphov till underklasserna :exc:`ipaddress.AddressValueError` och :exc:`ipaddress.NetmaskValueError` till :exc:`ValueError`. De anger exakt vilken del av definitionen som inte kunde tolkas korrekt.",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {
@@ -262,7 +262,7 @@
     "id": "o:python-doc:p:python-newest:r:howto--ipaddress:s:df5899d7f13b4430803f74e12bbb7656:l:sv",
     "source": "However, both of the module specific exceptions have :exc:`ValueError` as their parent class, so if you're not concerned with the particular type of error, you can still write code like the following::",
     "previous": "Båda de modulspecifika undantagen har dock :exc:`ValueError` som sin överordnade klass, så om du inte är intresserad av den specifika typen av fel kan du fortfarande skriva kod som följande::",
-    "proposal": "Båda de modulspecifika undantagen har dock :exc:§ValueError§ som basklass, så om du inte behöver ta hänsyn till den specifika feltypen kan du skriva kod som följande::",
+    "proposal": "Båda de modulspecifika undantagen har dock :exc:`ValueError` som basklass, så om du inte behöver ta hänsyn till den specifika feltypen kan du skriva kod som följande::",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {
@@ -276,7 +276,7 @@
     "id": "o:python-doc:p:python-newest:r:howto--isolating-extensions:s:e9dbe2be54b28388fc1186e8e970eef5:l:sv",
     "source": "Traditionally, state belonging to Python extension modules was kept in C ``static`` variables, which have process-wide scope. This document describes problems of such per-process state and shows a safer way: per-module state.",
     "previous": "Traditionellt har tillstånd som tillhör Python-tilläggsmoduler förvarats i C ``static``\\-variabler, som har processomfattande räckvidd. Det här dokumentet beskriver problemen med sådan per-processstatus och visar ett säkrare sätt: per-modulstatus.",
-    "proposal": "Traditionellt har tillstånd som tillhör Python-tilläggsmoduler lagrats i C-variabler med §§static§§, som har processomfattande räckvidd. Det här dokumentet beskriver problemen med sådant processtillstånd och visar ett säkrare sätt att lagra tillstånd per modul.",
+    "proposal": "Traditionellt har tillstånd som tillhör Python-tilläggsmoduler lagrats i C-variabler med ``static``, som har processomfattande räckvidd. Det här dokumentet beskriver problemen med sådant processtillstånd och visar ett säkrare sätt att lagra tillstånd per modul.",
     "assessment": "Källtext och måltext jämförda radvis."
   }
 ]

@@ -10,14 +10,14 @@
     "id": "o:python-doc:p:python-newest:r:howto--unicode:s:8b89782112834b68f98c22ed7134bb7c:l:sv",
     "source": "In addition, one can create a string using the :func:`~bytes.decode` method of :class:`bytes`.  This method takes an *encoding* argument, such as ``UTF-8``, and optionally an *errors* argument.",
     "previous": "Dessutom kan man skapa en sträng med hjälp av :func:`~bytes.decode`\\-metoden i :class:`bytes`.  Denna metod tar ett *kodnings*\\-argument, till exempel ``UTF-8``, och eventuellt ett *fel*\\-argument.",
-    "proposal": "Dessutom kan du skapa en sträng med metoden :func:`~bytes.decode` hos :class:`bytes`. Metoden tar ett argument, *encoding*, som anger kodningen, till exempel §§UTF-8§§, och ett valfritt argument, *errors*.",
+    "proposal": "Dessutom kan du skapa en sträng med metoden :func:`~bytes.decode` hos :class:`bytes`. Metoden tar ett argument, *encoding*, som anger kodningen, till exempel ``UTF-8``, och ett valfritt argument, *errors*.",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {
     "id": "o:python-doc:p:python-newest:r:howto--unicode:s:524ea7b2471ee0873db8bc5a16eece97:l:sv",
     "source": "The *errors* argument specifies the response when the input string can't be converted according to the encoding's rules.  Legal values for this argument are ``'strict'`` (raise a :exc:`UnicodeDecodeError` exception), ``'replace'`` (use ``U+FFFD``, ``REPLACEMENT CHARACTER``), ``'ignore'`` (just leave the character out of the Unicode result), or ``'backslashreplace'`` (inserts a ``\\xNN`` escape sequence). The following examples show the differences::",
     "previous": "Argumentet *errors* anger svaret när indatasträngen inte kan konverteras enligt kodningens regler.  Legala värden för detta argument är ``'strict'`` (ger ett :exc:`UnicodeDecodeError` undantag), ``'replace'`` (använder ``U+FFFD``, ``REPLACEMENT CHARACTER``), ``'ignore'`` (lämnar bara tecknet utanför Unicode-resultatet), eller ``'backslashreplace'`` (infogar en ``xNN`` escape-sekvens). Följande exempel visar skillnaderna::",
-    "proposal": "Argumentet *errors* anger svaret när indatasträngen inte kan konverteras enligt kodningens regler.  Tillåtna värden för detta argument är ``'strict'`` (ger ett :exc:`UnicodeDecodeError` undantag), ``'replace'`` (använder ``U+FFFD``, ``REPLACEMENT CHARACTER``), ``'ignore'`` (lämnar bara tecknet utanför Unicode-resultatet), eller ``'backslashreplace'`` (infogar en ``xNN`` escape-sekvens). Följande exempel visar skillnaderna::",
+    "proposal": "Argumentet *errors* anger svaret när indatasträngen inte kan konverteras enligt kodningens regler.  Tillåtna värden för detta argument är ``'strict'`` (ger ett :exc:`UnicodeDecodeError` undantag), ``'replace'`` (använder ``U+FFFD``, ``REPLACEMENT CHARACTER``), ``'ignore'`` (lämnar bara tecknet utanför Unicode-resultatet), eller ``'backslashreplace'`` (infogar en ``\\xNN`` escape-sekvens). Följande exempel visar skillnaderna::",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {
@@ -59,7 +59,7 @@
     "id": "o:python-doc:p:python-newest:r:howto--unicode:s:cc5625fa649a5eb81f222424ea677e95:l:sv",
     "source": "The *errors* parameter is the same as the parameter of the :meth:`~bytes.decode` method but supports a few more possible handlers. As well as ``'strict'``, ``'ignore'``, and ``'replace'`` (which in this case inserts a question mark instead of the unencodable character), there is also ``'xmlcharrefreplace'`` (inserts an XML character reference), ``backslashreplace`` (inserts a ``\\uNNNN`` escape sequence) and ``namereplace`` (inserts a ``\\N{...}`` escape sequence).",
     "previous": "Parametern *errors* är densamma som parametern i metoden :meth:`~bytes.decode` men stöder några fler möjliga hanteringar. Förutom ``'strict'``, ``'ignore'`` och ``'replace'`` (som i det här fallet infogar ett frågetecken i stället för det okodbara tecknet), finns det också ``'xmlcharrefreplace'`` (infogar en XML-teckenreferens), ``backslashreplace`` (infogar en ``uNNNN`` escapesequence) och ``namereplace`` (infogar en ``N{...}`` escapesequence).",
-    "proposal": "Parametern *errors* är densamma som parametern i metoden :meth:`~bytes.decode` men stöder några fler möjliga hanteringar. Förutom ``'strict'``, ``'ignore'`` och ``'replace'`` (som i det här fallet infogar ett frågetecken i stället för det okodbara tecknet), finns det också ``'xmlcharrefreplace'`` (infogar en XML-teckenreferens), ``backslashreplace`` (infogar en ``uNNNN`` maskeringssekvens) och ``namereplace`` (infogar en ``N{...}`` maskeringssekvens).",
+    "proposal": "Parametern *errors* är densamma som parametern i metoden :meth:`~bytes.decode` men stöder några fler möjliga hanteringar. Förutom ``'strict'``, ``'ignore'`` och ``'replace'`` (som i det här fallet infogar ett frågetecken i stället för det okodbara tecknet), finns det också ``'xmlcharrefreplace'`` (infogar en XML-teckenreferens), ``backslashreplace`` (infogar en ``\\uNNNN`` maskeringssekvens) och ``namereplace`` (infogar en ``\\N{...}`` maskeringssekvens).",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {
@@ -87,7 +87,7 @@
     "id": "o:python-doc:p:python-newest:r:howto--unicode:s:a483b0a43724b9e9c8f405fadda2c7c5:l:sv",
     "source": "In Python source code, specific Unicode code points can be written using the ``\\u`` escape sequence, which is followed by four hex digits giving the code point.  The ``\\U`` escape sequence is similar, but expects eight hex digits, not four::",
     "previous": "I Python-källkod kan specifika Unicode-kodpunkter skrivas med hjälp av escape-sekvensen ``u``, som följs av fyra hexadecimaler som anger kodpunkten.  Escapesequencen ``U`` är liknande, men förväntar sig åtta hexadecimaler, inte fyra::",
-    "proposal": "I Python-källkod kan specifika Unicode-kodpunkter skrivas med hjälp av escape-sekvensen ``u``, som följs av fyra hexadecimaler som anger kodpunkten.  Escapesequencen ``U`` är liknande, men förväntar sig åtta hexadecimaler, inte fyra::",
+    "proposal": "I Python-källkod kan specifika Unicode-kodpunkter skrivas med hjälp av escape-sekvensen ``\\u``, som följs av fyra hexadecimaler som anger kodpunkten.  Escapesequencen ``\\U`` är liknande, men förväntar sig åtta hexadecimaler, inte fyra::",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {
@@ -269,7 +269,7 @@
     "id": "o:python-doc:p:python-newest:r:howto--unicode:s:cdeec04d1f33e154fcae8fcad95b4981:l:sv",
     "source": "The regular expressions supported by the :mod:`re` module can be provided either as bytes or strings.  Some of the special character sequences such as ``\\d`` and ``\\w`` have different meanings depending on whether the pattern is supplied as bytes or a string.  For example, ``\\d`` will match the characters ``[0-9]`` in bytes but in strings will match any character that's in the ``'Nd'`` category.",
     "previous": "De reguljära uttryck som stöds av modulen :mod:`re` kan anges antingen som bytes eller strängar.  Vissa av specialteckensekvenserna, t.ex. ``d`` och ``w``, har olika betydelse beroende på om mönstret anges som bytes eller strängar.  Till exempel kommer ``d`` att matcha tecknen ``[0-9]`` i byte men i strängar kommer det att matcha alla tecken som är i kategorin ``'Nd'``.",
-    "proposal": "De reguljära uttryck som stöds av modulen :mod:`re` kan anges antingen som bytes eller strängar.  Vissa av specialteckensekvenserna, t.ex. ``d`` och ``w``, har olika betydelse beroende på om mönstret anges som bytes eller strängar.  Till exempel kommer ``d`` att matcha tecknen ``[0-9]`` i byte men i strängar kommer det att matcha alla tecken som är i kategorin ``'Nd'``.",
+    "proposal": "De reguljära uttryck som stöds av modulen :mod:`re` kan anges antingen som bytes eller strängar.  Vissa av specialteckensekvenserna, t.ex. ``\\d`` och ``\\w``, har olika betydelse beroende på om mönstret anges som bytes eller strängar.  Till exempel kommer ``\\d`` att matcha tecknen ``[0-9]`` i byte men i strängar kommer det att matcha alla tecken som är i kategorin ``'Nd'``.",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {
