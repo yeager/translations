@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--capsule:s:3006f916218fbb357e42920e957e3e67:l:sv",
+    "source": "This subtype of :c:type:`PyObject` represents an opaque value, useful for C extension modules which need to pass an opaque value (as a :c:expr:`void*` pointer) through Python code to other C code.  It is often used to make a C function pointer defined in one module available to other modules, so the regular import mechanism can be used to access C APIs defined in dynamically loaded modules.",
+    "previous": "Den här undertypen av :c:type:`PyObject` representerar ett opakt värde. Det är användbart för C-tilläggsmoduler som behöver skicka ett opakt värde (som en :c:expr:`void*`-pekare) genom Python-kod till annan C-kod. Den används ofta för att göra en C-funktionspekare som definierats i en modul tillgänglig för andra moduler, så att den vanliga importmekanismen kan användas för att komma åt C-API:er i dynamiskt inlästa moduler.",
+    "proposal": "Den här undertypen av :c:type:`PyObject` representerar ett opakt värde. Det är användbart för C-tilläggsmoduler som behöver skicka ett opakt värde (som en :c:expr:`void*`-pekare) genom Pythonkod till annan C-kod. Det används ofta för att göra en C-funktionspekare som definierats i en modul tillgänglig för andra moduler, så att den vanliga importmekanismen kan användas för att komma åt C-API:er i dynamiskt inlästa moduler.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--capsule:s:f5e3b002cae5a8231ada23b3efc02c12:l:sv",
+    "source": "The type object corresponding to capsule objects. This is the same object as :class:`types.CapsuleType` in the Python layer.",
+    "previous": "Typobjektet som motsvarar kapselobjekt. Det är samma objekt som :class:`types.CapsuleType` i Python-lagret.",
+    "proposal": "Typobjektet som motsvarar kapselobjekt. Det är samma objekt som :class:`types.CapsuleType` i Python-lagret.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--capsule:s:91a83b2a251bc3a1c6a3f19b6d56e4c1:l:sv",
+    "source": "typedef void (*PyCapsule_Destructor)(PyObject *);",
+    "previous": "typedef void (*PyCapsule_Destructor)(PyObject *);",
+    "proposal": "typedef void (*PyCapsule_Destructor)(PyObject *);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--capsule:s:dd952ebbe76d7a045b83c5e150cad175:l:sv",
+    "source": "See :c:func:`PyCapsule_New` for the semantics of PyCapsule_Destructor callbacks.",
+    "previous": "Se :c:func:`PyCapsule_New` för semantiken för PyCapsule_Destructor callbacks.",
+    "proposal": "Se :c:func:`PyCapsule_New` för semantiken hos återanropsfunktioner av typen PyCapsule_Destructor.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--capsule:s:e802d0ebf58e42c8c074751dab335173:l:sv",
+    "source": "Return true if its argument is a :c:type:`PyCapsule`.  This function always succeeds.",
+    "previous": "Returnerar true om dess argument är en :c:type:`PyCapsule`.  Denna funktion lyckas alltid.",
+    "proposal": "Returnerar true om dess argument är en :c:type:`PyCapsule`.  Denna funktion lyckas alltid.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--capsule:s:6ac5fe46815f09a27d570e6719d26c5c:l:sv",
+    "source": "Create a :c:type:`PyCapsule` encapsulating the *pointer*.  The *pointer* argument may not be ``NULL``.",
+    "previous": "Skapa en :c:type:`PyCapsule` som kapslar in *pekaren*.  Argumentet *pekare* får inte vara ``NULL``.",
+    "proposal": "Skapa en :c:type:`PyCapsule` som kapslar in *pointer*.  Argumentet *pointer* får inte vara ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--capsule:s:a866e6d9fc2c884231b0aa0d8fdd7e51:l:sv",
+    "source": "On failure, set an exception and return ``NULL``.",
+    "previous": "Vid misslyckande, sätt ett undantag och returnera ``NULL``.",
+    "proposal": "Vid misslyckande, sätt ett undantag och returnera ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--capsule:s:8a46140f4a2532df291050c9383a8077:l:sv",
+    "source": "The *name* string may either be ``NULL`` or a pointer to a valid C string.  If non-``NULL``, this string must outlive the capsule.  (Though it is permitted to free it inside the *destructor*.)",
+    "previous": "Strängen *name* kan antingen vara ``NULL`` eller en pekare till en giltig C-sträng.  Om den inte är ``NULL`` måste denna sträng överleva kapseln.  (Det är dock tillåtet att frigöra den i *destructor*.)",
+    "proposal": "Strängen *name* kan antingen vara ``NULL`` eller en pekare till en giltig C-sträng.  Om den inte är ``NULL`` måste denna sträng överleva kapseln.  (Det är dock tillåtet att frigöra den i *destructor*.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--capsule:s:3494db6d816e05c72d9d40d80f11fcc8:l:sv",
+    "source": "If the *destructor* argument is not ``NULL``, it will be called with the capsule as its argument when it is destroyed.",
+    "previous": "Om argumentet *destructor* inte är ``NULL``, kommer den att anropas med kapseln som argument när den förstörs.",
+    "proposal": "Om argumentet *destructor* inte är ``NULL``, kommer den att anropas med kapseln som argument när den förstörs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--capsule:s:06c5a8b75c6dfbf3b802d42670483f27:l:sv",
+    "source": "If this capsule will be stored as an attribute of a module, the *name* should be specified as ``modulename.attributename``.  This will enable other modules to import the capsule using :c:func:`PyCapsule_Import`.",
+    "previous": "Om denna kapsel skall lagras som ett attribut i en modul, skall *namnet* anges som ``modulename.attributename``.  Detta gör det möjligt för andra moduler att importera kapseln med hjälp av :c:func:`PyCapsule_Import`.",
+    "proposal": "Om denna kapsel ska lagras som ett attribut i en modul, ska *name* anges som ``modulename.attributename``.  Detta gör det möjligt för andra moduler att importera kapseln med hjälp av :c:func:`PyCapsule_Import`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--capsule:s:36a8d9031a2039c4c1fe46a0a35c5691:l:sv",
+    "source": "Retrieve the *pointer* stored in the capsule.  On failure, set an exception and return ``NULL``.",
+    "previous": "Hämtar *pekaren* som finns lagrad i kapseln.  Vid misslyckande, sätt ett undantag och returnera ``NULL``.",
+    "proposal": "Hämta *pointer* som finns lagrad i kapseln.  Vid misslyckande, sätt ett undantag och returnera ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--capsule:s:a9ad9a09471659a3bf1bb51a1ac52739:l:sv",
+    "source": "The *name* parameter must compare exactly to the name stored in the capsule. If the name stored in the capsule is ``NULL``, the *name* passed in must also be ``NULL``.  Python uses the C function :c:func:`!strcmp` to compare capsule names.",
+    "previous": "Parametern *name* måste jämföras exakt med det namn som lagrats i kapseln. Om namnet som lagras i kapseln är ``NULL``, måste *name* som skickas in också vara ``NULL``.  Python använder C-funktionen :c:func:`!strcmp` för att jämföra kapselnamn.",
+    "proposal": "Parametern *name* måste stämma exakt överens med det namn som lagrats i kapseln. Om namnet som lagras i kapseln är ``NULL``, måste *name* som skickas in också vara ``NULL``.  Python använder C-funktionen :c:func:`!strcmp` för att jämföra kapselnamn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--capsule:s:d36422622b33fa3942828bb8ae0a4232:l:sv",
+    "source": "Return the current destructor stored in the capsule.  On failure, set an exception and return ``NULL``.",
+    "previous": "Returnerar den aktuella destruktorn som finns lagrad i kapseln.  Vid misslyckande, sätt ett undantag och returnera ``NULL``.",
+    "proposal": "Returnerar den aktuella destruktorn som finns lagrad i kapseln.  Vid misslyckande, sätt ett undantag och returnera ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--capsule:s:9a6cc4b7b268a504d202fe1687455445:l:sv",
+    "source": "It is legal for a capsule to have a ``NULL`` destructor.  This makes a ``NULL`` return code somewhat ambiguous; use :c:func:`PyCapsule_IsValid` or :c:func:`PyErr_Occurred` to disambiguate.",
+    "previous": "Det är lagligt för en kapsel att ha en ``NULL`` destruktor.  Detta gör att en ``NULL`` returkod är något tvetydig; använd :c:func:`PyCapsule_IsValid` eller :c:func:`PyErr_Occurred` för att reda ut det.",
+    "proposal": "En kapsel får ha en ``NULL``-destruktor.  Detta gör att en ``NULL``-returkod är något tvetydig; använd :c:func:`PyCapsule_IsValid` eller :c:func:`PyErr_Occurred` för att reda ut det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--capsule:s:b6736ccd55c801fbf5cf995a94f8eab3:l:sv",
+    "source": "Return the current context stored in the capsule.  On failure, set an exception and return ``NULL``.",
+    "previous": "Returnerar det aktuella sammanhanget som lagrats i kapseln.  Vid misslyckande anges ett undantag och ``NULL`` returneras.",
+    "proposal": "Returnerar det aktuella kontexten som lagrats i kapseln.  Vid misslyckande ställs ett undantag in och ``NULL`` returneras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--capsule:s:d2a9451cb75f0cc0962c21294477bacc:l:sv",
+    "source": "It is legal for a capsule to have a ``NULL`` context.  This makes a ``NULL`` return code somewhat ambiguous; use :c:func:`PyCapsule_IsValid` or :c:func:`PyErr_Occurred` to disambiguate.",
+    "previous": "Det är lagligt för en kapsel att ha en ``NULL`` kontext.  Detta gör att en ``NULL`` returkod är något tvetydig; använd :c:func:`PyCapsule_IsValid` eller :c:func:`PyErr_Occurred` för att reda ut det.",
+    "proposal": "En kapsel får ha en ``NULL``-kontext.  Detta gör att en ``NULL``-returkod är något tvetydig; använd :c:func:`PyCapsule_IsValid` eller :c:func:`PyErr_Occurred` för att reda ut det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--capsule:s:e6d40b29e9cf80f5210ad6a338fced91:l:sv",
+    "source": "Return the current name stored in the capsule.  On failure, set an exception and return ``NULL``.",
+    "previous": "Returnerar det aktuella namnet som lagrats i kapseln.  Vid misslyckande, sätt ett undantag och returnera ``NULL``.",
+    "proposal": "Returnerar det aktuella namnet som lagrats i kapseln.  Vid misslyckande, sätt ett undantag och returnera ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--capsule:s:401515bf133d9628067919e2bd13d883:l:sv",
+    "source": "It is legal for a capsule to have a ``NULL`` name.  This makes a ``NULL`` return code somewhat ambiguous; use :c:func:`PyCapsule_IsValid` or :c:func:`PyErr_Occurred` to disambiguate.",
+    "previous": "Det är lagligt för en kapsel att ha ett ``NULL`` namn.  Detta gör att en ``NULL`` returkod är något tvetydig; använd :c:func:`PyCapsule_IsValid` eller :c:func:`PyErr_Occurred` för att reda ut det.",
+    "proposal": "En kapsel får ha ett ``NULL``-namn.  Detta gör att en ``NULL``-returkod är något tvetydig; använd :c:func:`PyCapsule_IsValid` eller :c:func:`PyErr_Occurred` för att reda ut det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--capsule:s:5c3761241fce7d44d7ccc6bc905bd118:l:sv",
+    "source": "Import a pointer to a C object from a capsule attribute in a module.  The *name* parameter should specify the full name to the attribute, as in ``module.attribute``.  The *name* stored in the capsule must match this string exactly.",
+    "previous": "Importerar en pekare till ett C-objekt från ett kapselattribut i en modul.  Parametern *name* bör ange det fullständiga namnet på attributet, som i ``module.attribute``.  Det *namn* som lagras i kapseln måste matcha denna sträng exakt.",
+    "proposal": "Importerar en pekare till ett C-objekt från ett kapselattribut i en modul.  Parametern *name* bör ange det fullständiga namnet på attributet, som i ``module.attribute``.  Det *name* som lagras i kapseln måste matcha denna sträng exakt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--capsule:s:7d62fffc1e61478d7833fbece00affeb:l:sv",
+    "source": "This function splits *name* on the ``.`` character, and imports the first element. It then processes further elements using attribute lookups.",
+    "previous": "Denna funktion delar upp *namn* på tecknet ``.`` och importerar det första elementet. Den bearbetar sedan ytterligare element med hjälp av attributuppslagningar.",
+    "proposal": "Denna funktion delar upp *name* på tecknet ``.`` och importerar det första elementet. Den bearbetar sedan ytterligare element med hjälp av attributuppslagningar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
