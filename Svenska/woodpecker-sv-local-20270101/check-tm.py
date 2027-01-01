@@ -10,8 +10,4 @@ for f in glob.glob('/usr/share/swedish-tm/*.tmx'):
   e.clear()
   while e.getprevious() is not None:del e.getparent()[0]
 (r/'tm.json').write_text(json.dumps(hits,ensure_ascii=False,indent=2))
-terms={'release notes','api key','token','http header','list','bookmark'}
-with open('/usr/share/swedish-foss-terminology/termbank-flat.csv') as f:
- rows=[x for x in csv.DictReader(f) if x['source'].strip().lower() in terms]
-(r/'terms.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2))
-print('TM',len(hits),'terms',len(rows))
+print('TM',len(hits))
