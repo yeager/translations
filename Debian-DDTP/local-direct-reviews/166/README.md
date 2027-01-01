@@ -1,3 +1,3 @@
-# Held Swedish DDTP drafts
+# Swedish DDTP source comparisons
 
-Six drafts compared with the current signed English source and checked with five tools. The signed Swedish index had no matching description. Prior live holds are retained in the evidence. No live submission, independent account review, or publication is asserted. The local queue was left unchanged.
+Six high-popularity assistant-compared drafts were rechecked against current signed English sources and with five tools. The signed Swedish index had no matching description. No matching entries were found in the inspected live review workbenches. No live submission, independent account review, or publication is asserted. The local queue was left unchanged.
