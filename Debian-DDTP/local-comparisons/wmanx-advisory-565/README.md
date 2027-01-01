@@ -1,0 +1,1 @@
+Ubuntu-derived wmanx draft matched against signed Debian English and live description ID. Corrected the title to identify a word list. Five QA tools passed. Separate comparison and submission remain pending.
