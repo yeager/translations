@@ -1,0 +1,1 @@
+Ubuntu-derived wmanx draft. English specifies a list of Manx Gaelic words. The revised Swedish title reflects the word list. Public source ID 14456 checked. No published Swedish was found. Five QA tools ran with zero lint errors. Separate review and submission remain pending.
