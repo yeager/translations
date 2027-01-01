@@ -3,6 +3,7 @@ from pathlib import Path
 p=Path(__file__).resolve().parent
 base='https://babblebird.dev/api/projects/lantharos/luft/areas/'
 expected={
+'settings-network-wireguard':'Konfigurera WireGuard',
 'settings-users-fingerprint-remove-description':None,
 'settings-users-keys-card-added':'Du kan nu använda smartkortet för att logga in. När du tar ut det låses skärmen.',
 'settings-updates-channel-stable-unknown':'Det gick inte att söka efter en stabil version.',

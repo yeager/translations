@@ -1,8 +1,8 @@
 # Luft – svenska inställningar
 
-26 poster kontrollerades i Babblebirds officiella översättningsgränssnitt och lästes därefter tillbaka via det publika API:t. 15 poster har status translated och är inte inaktuella. 11 har fortfarande status review och stale. De senare behöll tidigare formuleringar vid granskningen och ska inte räknas som godkända i tjänsten.
+27 poster kontrollerades i Babblebirds officiella gränssnitt och lästes tillbaka via det publika API:t. Vid senaste återläsningen hade samtliga status translated och var inte inaktuella. Det innebär inte att de är formellt godkända eller införda i huvudgrenen.
 
-verification.json innehåller källtext, svensk text, fil och status vid återläsningen. verify.py kan upprepa läsningen. Ingen separat PR skapades.
+Elva äldre texter uppdaterades mot ändrade källor. WireGuard-etiketten behölls. Övriga poster ingick i den tidigare genomgången av systeminställningarna. verification.json innehåller källtext, svensk text, fil och status vid återläsningen. verify.py kan upprepa läsningen. Ingen separat PR skapades.
 
 ## Språkkontroller
 
