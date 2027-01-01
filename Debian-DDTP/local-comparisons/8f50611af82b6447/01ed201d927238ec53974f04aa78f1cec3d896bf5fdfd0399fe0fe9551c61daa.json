@@ -1,0 +1,88 @@
+{
+  "package": "eatmydata",
+  "source_sha256": "84cf8e35dc1b68a61648bb20daeb2a1394e2a3cb172dad48f84b82c78f7bd7e1",
+  "candidate_sha256": "896a16a5ba1dde23cb96ac3a60bee1148b423d977d2d601dc9d2baa2fc5c789c",
+  "comparison": {
+    "package": "eatmydata",
+    "source_sha256": "84cf8e35dc1b68a61648bb20daeb2a1394e2a3cb172dad48f84b82c78f7bd7e1",
+    "candidate_sha256": "896a16a5ba1dde23cb96ac3a60bee1148b423d977d2d601dc9d2baa2fc5c789c",
+    "origin": "offline-signed-cache",
+    "timestamp": 1798754521.0820677,
+    "model": "qwen3-local",
+    "protocol": "yeager-malin-source-v1",
+    "item": {
+      "package": "eatmydata",
+      "description_md5": "4dad1280628a46c312954a4d1ba76a96",
+      "description_id": null,
+      "source_sha256": "84cf8e35dc1b68a61648bb20daeb2a1394e2a3cb172dad48f84b82c78f7bd7e1",
+      "original_short": "Library and utilities designed to disable fsync and friends",
+      "original_long": " This package contains a small LD_PRELOAD library (libeatmydata) and a couple\n of helper utilities designed to transparently disable fsync and friends (like\n open(O_SYNC)). This has two side-effects: making software that writes data\n safely to disk a lot quicker and making this software no longer crash safe.\n .\n You will find eatmydata useful if particular software calls fsync(), sync()\n etc. frequently but the data it stores is not that valuable to you and you may\n afford losing it in case of system crash. Data-to-disk synchronization calls\n are typically very slow on modern file systems and their extensive usage might\n slow down software significantly. It does not make sense to accept such a hit\n in performance if data being manipulated is not very important.\n .\n On the other hand, do not use eatmydata when you care about what software\n stores or it manipulates important components of your system. The library is\n called libEAT-MY-DATA for a reason.",
+      "popcon_rank": 8497,
+      "candidate_short": "Bibliotek och verktyg utformade för att inaktivera fsync och liknande",
+      "candidate_long": " Detta paket innehåller ett litet LD_PRELOAD-bibliotek (libeatmydata) och ett\n par hjälpprogram som är utformade för att på ett transparent sätt inaktivera\n fsync och liknande (som open(O_SYNC)). Detta har två bieffekter: det gör\n programvara som skriver data säkert till disken mycket snabbare och gör att\n denna programvara inte längre är kraschsäker.\n .\n Du kommer att finna eatmydata användbart om viss programvara ofta anropar\n fsync(), sync() etc., men den data som lagras inte är så värdefull för dig och\n du har råd att förlora den i händelse av systemkrasch. Anrop för\n synkronisering av data till disk är vanligtvis mycket långsamma på moderna\n filsystem och deras omfattande användning kan sakta ner programvaran avsevärt.\n Det är inte meningsfullt att acceptera en sådan prestandaförlust om den data\n som hanteras inte är särskilt viktig.\n .\n Å andra sidan bör du inte använda eatmydata om du bryr dig om vilken\n programvara som lagrar eller manipulerar viktiga komponenter i ditt system.\n Biblioteket heter libEAT-MY-DATA av en anledning.",
+      "ubuntu_sources": [
+        "ddtp-ubuntu-main_ddtp-ubuntu-main-sv.po"
+      ],
+      "live_source_checked": false,
+      "language_checked": false,
+      "second_pass_checked": false,
+      "advisory_only": true,
+      "provenance": "ubuntu candidate; signed Debian source pending verification",
+      "draft_variant": "ubuntu",
+      "signed_release_sha256": "2183ecb654098fa500d1dfd3ceba3b7d10cd3a0f4d7fac8e30d56ebba9d0f018"
+    },
+    "first": [
+      {
+        "index": 0,
+        "verdict": "equivalent",
+        "reason": "Full match: disables fsync and similar; correct Swedish term used"
+      },
+      {
+        "index": 1,
+        "verdict": "equivalent",
+        "reason": "All claims preserved: LD_PRELOAD, libeatmydata, transparency, side-effects, speed, crash safety"
+      },
+      {
+        "index": 2,
+        "verdict": "equivalent",
+        "reason": "All technical claims matched: fsync(), sync(), performance, data value, modern filesystems"
+      },
+      {
+        "index": 3,
+        "verdict": "equivalent",
+        "reason": "Clear warning preserved: system components, important data, library name rationale"
+      }
+    ],
+    "second": [
+      {
+        "index": 0,
+        "verdict": "equivalent",
+        "reason": "Full meaning preserved: disables fsync and similar; correct terminology"
+      },
+      {
+        "index": 1,
+        "verdict": "equivalent",
+        "reason": "All technical terms (LD_PRELOAD, fsync, open(O_SYNC)) and effects accurately translated"
+      },
+      {
+        "index": 2,
+        "verdict": "equivalent",
+        "reason": "All claims about performance, data value, and system safety match exactly"
+      },
+      {
+        "index": 3,
+        "verdict": "equivalent",
+        "reason": "Correct warning about system-critical data and library name rationale"
+      }
+    ],
+    "status": "compared",
+    "compared_at": 1798754700.849248
+  },
+  "metadata": {
+    "local_comparison_passes": 2,
+    "second_pass_checked": true,
+    "independent_account_review": false
+  },
+  "publication_verified": false,
+  "independent_account_review": false
+}
