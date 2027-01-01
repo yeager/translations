@@ -1,0 +1,157 @@
+diff --git a/po/sv.po b/po/sv.po
+index a5adf05..5993680 100644
+--- a/po/sv.po
++++ b/po/sv.po
+@@ -1286,3 +1286,59 @@ msgstr "Ta bort"
+ #, c-format
+ msgid "Bind to F%d"
+ msgstr "Bind till F%d"
++
++#: ui/xui/update.cc
++msgid "An error has occured. Try again."
++msgstr "Ett fel uppstod. Försök igen."
++
++
++#: ui/xui/update.cc
++msgid "Checking for update..."
++msgstr "Söker efter uppdateringar..."
++
++
++#: ui/xui/update.cc
++msgid "Downloading update..."
++msgstr "Hämtar uppdateringen..."
++
++
++#: ui/xui/update.cc
++msgid "Update successful! Restart to launch updated version of xemu."
++msgstr ""
++"Uppdateringen lyckades! Starta om för att öppna den uppdaterade versionen av"
++" xemu."
++
++
++#: ui/xui/update.cc
++msgid "Update availability unknown."
++msgstr "Det är okänt om en uppdatering finns."
++
++
++#: ui/xui/update.cc
++msgid "This version of xemu is up to date."
++msgstr "Den här versionen av xemu är aktuell."
++
++
++#: ui/xui/update.cc
++msgid "An updated version of xemu is available!"
++msgstr "En nyare version av xemu är tillgänglig!"
++
++
++#: ui/xui/update.cc
++msgid "Release notes..."
++msgstr "Versionsinformation..."
++
++
++#: ui/xui/github-issue.cc
++msgid "Report GitHub Title Issue..."
++msgstr "Rapportera ett problem med speltiteln på GitHub..."
++
++
++#: ui/xui/notifications.cc
++msgid "Error"
++msgstr "Fel"
++
++
++#: ui/xui/snapshot-manager.cc
++msgid "DVD Drive Image"
++msgstr "DVD-enhetens skivavbild"
+diff --git a/ui/xui/github-issue.cc b/ui/xui/github-issue.cc
+index d049f48..e335f4d 100644
+--- a/ui/xui/github-issue.cc
++++ b/ui/xui/github-issue.cc
+@@ -192,7 +192,7 @@ void ShowReportGitHubIssueMenuItem()
+         title_available = xemu_get_xbe_info() != nullptr;
+     }
+ 
+-    if (ImGui::MenuItem("Report GitHub Title Issue...", NULL, false,
++    if (ImGui::MenuItem(_("Report GitHub Title Issue..."), NULL, false,
+                         title_available)) {
+         struct xbe *xbe = xemu_get_xbe_info();
+         if (!xbe) {
+diff --git a/ui/xui/notifications.cc b/ui/xui/notifications.cc
+index 3712736..2d9f2c4 100644
+--- a/ui/xui/notifications.cc
++++ b/ui/xui/notifications.cc
+@@ -67,11 +67,11 @@ void NotificationManager::Draw()
+     ImGuiIO& io = ImGui::GetIO();
+ 
+     if (m_error_queue.size() > 0) {
+-        ImGui::OpenPopup("Error");
++        ImGui::OpenPopup(_("Error"));
+         ImGui::SetNextWindowPos(ImVec2(io.DisplaySize.x/2, io.DisplaySize.y/2),
+                                 ImGuiCond_Always, ImVec2(0.5, 0.5));
+     }
+-    if (ImGui::BeginPopupModal("Error", NULL, ImGuiWindowFlags_AlwaysAutoResize))
++    if (ImGui::BeginPopupModal(_("Error"), NULL, ImGuiWindowFlags_AlwaysAutoResize))
+     {
+         ImGui::Text("%s", m_error_queue[0]);
+         ImGui::Dummy(ImVec2(0,16));
+diff --git a/ui/xui/snapshot-manager.cc b/ui/xui/snapshot-manager.cc
+index fde95cf..8aafa44 100644
+--- a/ui/xui/snapshot-manager.cc
++++ b/ui/xui/snapshot-manager.cc
+@@ -114,11 +114,11 @@ void SnapshotManager::Draw()
+ void SnapshotManager::DrawSnapshotDiscLoadDialog()
+ {
+     if (m_open_pending) {
+-        ImGui::OpenPopup("DVD Drive Image");
++        ImGui::OpenPopup(_("DVD Drive Image"));
+         m_open_pending = false;
+     }
+ 
+-    if (!ImGui::BeginPopupModal("DVD Drive Image", NULL, ImGuiWindowFlags_AlwaysAutoResize)) {
++    if (!ImGui::BeginPopupModal(_("DVD Drive Image"), NULL, ImGuiWindowFlags_AlwaysAutoResize)) {
+         return;
+     }
+ 
+diff --git a/ui/xui/update.cc b/ui/xui/update.cc
+index d49af95..aff162e 100644
+--- a/ui/xui/update.cc
++++ b/ui/xui/update.cc
+@@ -72,21 +72,21 @@ void AutoUpdateWindow::Draw()
+ 
+     const char *status_msg[] = {
+         "",
+-        "An error has occured. Try again.",
+-        "Checking for update...",
+-        "Downloading update...",
+-        "Update successful! Restart to launch updated version of xemu."
++        N_("An error has occured. Try again."),
++        N_("Checking for update..."),
++        N_("Downloading update..."),
++        N_("Update successful! Restart to launch updated version of xemu.")
+     };
+     const char *available_msg[] = {
+-        "Update availability unknown.",
+-        "This version of xemu is up to date.",
+-        "An updated version of xemu is available!",
++        N_("Update availability unknown."),
++        N_("This version of xemu is up to date."),
++        N_("An updated version of xemu is available!"),
+     };
+ 
+     if (updater.get_status() == UPDATER_IDLE) {
+-        ImGui::Text("%s", available_msg[updater.get_update_availability()]);
++        ImGui::Text("%s", _(available_msg[updater.get_update_availability()]));
+     } else {
+-        ImGui::Text("%s", status_msg[updater.get_status()]);
++        ImGui::Text("%s", _(status_msg[updater.get_status()]));
+     }
+ 
+     if (updater.is_update_available()) {
+@@ -97,7 +97,7 @@ void AutoUpdateWindow::Draw()
+ 
+         ImGui::Dummy(ImVec2(0.0f, ImGui::GetStyle().ItemSpacing.y));
+ 
+-        if (ImGui::SmallButton("Release notes...")) {
++        if (ImGui::SmallButton(_("Release notes..."))) {
+             SDL_OpenURL(updater.get_release_url().c_str());
+         }
+     }
