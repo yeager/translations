@@ -1,5 +1,5 @@
-# Nelson – svenska tidsdiagnoser
+# Nelson – tid och körmiljö
 
-16 meddelanden har rättats lokalt. Typnamn och egenskapsnamn har bevarats. Alla 7 664 nycklar och formatmarkörer stämmer med källorna.
+85 unika meddelanden granskades. 62 översättningar ändrades och 23 behölls. Granskningen omfattade tidsserier, datum, samplings- och körtidsdiagnoser. fixes.json innehåller samtliga granskade texter.
 
-msgfmt, l10n-lint, svlang, Hunspell, svensk FOSS-terminologi och översättningsminne kördes. Weblate har inte uppdaterats. 3 424 maskinutkast återstår enligt den lokala loggen.
+Alla 7 664 katalognycklar och skyddade formatmarkörer stämmer. Gettext, l10n-lint, svlang, Hunspell, svensk FOSS-terminologi, översättningsminne och Gitleaks kördes. L10n-lint rapporterade inga problem i ändringarna. Weblate är oförändrat. Den lokala loggen har 1 779 unika meddelanden kvar för semantisk granskning.

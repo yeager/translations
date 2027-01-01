@@ -10,7 +10,9 @@ fixes=json.loads((p/'fixes.json').read_text())
 changes=[];focus=polib.POFile();focus.metadata={'Language':'sv','Content-Type':'text/plain; charset=UTF-8'}
 for k,v in fixes.items():
  assert k in cache
- if cache[k]==v:continue
+ if cache[k]==v:
+  methods[k]='reviewed-override';overrides[k]=v
+  continue
  changes.append(dict(source=k,before=cache[k],after=v))
  cache[k]=v;methods[k]='reviewed-override';overrides[k]=v
  focus.append(polib.POEntry(msgid=k,msgstr=v))
