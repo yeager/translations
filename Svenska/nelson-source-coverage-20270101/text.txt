@@ -58,7 +58,7 @@ Indexering av uttryck stöds inte.
 Icke-linjära problem med heltalsvariabler stöds inte.
 Otillåten tilldelning till en OptimizationVariable.
 Variabla gränser måste vara skalär eller matcha den variabla storleken.
-Optimeringsvariabla dimensioner måste vara positiva heltal.
+Optimeringsvariablernas dimensioner måste vara positiva heltal.
 Variabelindexeringen stöds inte.
 Inga fler data att läsa.
 Alternativet för parquetDatastore stöds inte.
@@ -280,7 +280,7 @@ Predikat måste returnera en skalär logisk.
 Ogiltigt regelbundet uttryck.
 Strukturvärdet förväntas.
 Precision måste vara en icke-negativ finit numerisk skalär.
-Absolut tolerans måste vara en icke-negativ finit numerisk skalär.
+Den absoluta toleransen måste vara en icke-negativ, ändlig numerisk skalär.
 Tolerans måste vara en icke-negativ finit numerisk skalär.
 Hitta funktion som inte hittats.
 ärapproxnorm funktion som inte finns.
@@ -1359,7 +1359,7 @@ Glesa indata stöds inte.
 Tredje argumentet måste vara 'decimals' eller 'significant'.
 Tredje argumentet måste vara 'fix', 'round', 'floor' eller 'ceil'.
 Det tredje argumentet bör vara ett heltal.
-tolerans måste vara en icke-negativ finit skalär.
+toleransen måste vara en icke-negativ, ändlig skalär.
 %s måste vara en numerisk skalär.
 För många dimensioner!
 För många numeriska argument.
@@ -2295,7 +2295,7 @@ Tröskelvärdet måste innehålla icke-negativa ändliga värden.
 %s måste vara en ändlig numerisk skalär.
 Tröskelvärdet måste vara en skalär eller en 2-elementsvektor.
 %s måste vara en icke-negativ finit skalär.
-Tolerans måste vara en skalär eller en 2-element vektor i intervallet [0, 1].
+Toleransen måste vara en skalär eller en vektor med två element i intervallet [0, 1].
 %s måste vara %d-by-%d eller %d-by-%d.
 Transformationsmatris måste vara ändlig och nonsingulär.
 Transformationsmatrisen måste vara numerisk och reell.
@@ -2372,7 +2372,7 @@ Vinkeln måste vara en numerisk skalär.
 Vinkeln måste vara ett ändligt värde.
 Bounding box måste vara en sträng.
 Den avgränsande rutan måste vara 'loose' eller 'crop'.
-Interpoleringsmetod måste vara en sträng.
+Interpoleringsmetoden måste vara en sträng.
 Interpoleringsmetoden måste vara 'nearest', 'bilinear' eller 'bicubic'.
 Visar realdelen av komplexa indata.
 Ogiltigt argument upptäcktes.
@@ -2429,7 +2429,7 @@ Den 'cubic' metoden kräver att nätet har en enhetlig avstånd. Växla metoden 
 Provpunkter och frågor måste vara verkliga.
 De "kubiska" och "v5cubic" -metoderna stöder inte extrapolering.
 Numeriska indataargument förväntas.
-PP-formulär stöds för kontinuerliga interpoleringsmetoder.
+PP-form stöds för kontinuerliga interpoleringsmetoder.
 PP-formuläret stöds för vektorprovvärden.
 Provpunkter måste vara distinkta.
 Typen stöds inte.
@@ -2437,14 +2437,14 @@ Funktionen finns inte.
 Gridvektorer måste strikt öka.
 Grid vektorlängd och provvärdestorlek är oförenliga.
 Scalar extrapoleringsvärde förväntas.
-Interpoleringsmetod som förväntas.
+En interpoleringsmetod förväntas.
 Indataargumenten måste vara reella.
 Minst en interpolationsdimension förväntas.
 Query Points förväntas.
 Provpunkter måste strikt öka.
 Okänd interpoleringsmetod.
-Ostödd interpoleringsmetod.
-Vector V förväntas av inhemsk 1-D-interpoleringsmotor.
+Interpoleringsmetoden stöds inte.
+Den inbyggda motorn för endimensionell interpolering förväntar sig vektorn V.
 Antalet utgångspunkter måste vara minst antalet ingångspunkter.
 Gridvektorer måste vara strikt monotoniska.
 Rutnätsvektorerna måste vara täta numeriska vektorer med reella värden.
@@ -2816,7 +2816,7 @@ Fältnamnen måste vara skalära strängar eller teckenvektorer.
 Fel i Julia: %s
 Kan inte ange egenskapen i klassen 'JuliaEnvironment' eftersom den är skrivskyddad.
 Denna demo behöver en konfigurerad Julia-motor (se doc jlrun).
-Misslyckades med att konvergera i %d iterationer.
+Konvergens uppnåddes inte inom %d iterationer.
 Indata måste vara tvådimensionella.
 Kron: endast 2-D gpuArray stöds.
 Den inbyggda funktionen kron stöder täta matriser med reella värden av typen single eller double.
@@ -2920,7 +2920,7 @@ Kovariansutgången behöver en enda höger sida kolumn.
 Algoritmen måste vara 'chol' eller 'orth'.
 V måste vara en m × m-kovariansmatris eller en vektor med m icke-negativa vikter.
 Matrisen har inte full rang. Vissa koefficienter sätts till noll.
-Alternativ måste vara en tolerans eller "varna" / "nowarn".
+Alternativen måste vara en tolerans, ”warn” eller ”nowarn”.
 Inte full rang, rang = %d, tol = %e.
 Utgångsformen måste vara 'matrix' eller 'vector'.
 Pivotgränsen måste vara en skalär med tre utgångar eller färre.
@@ -3692,11 +3692,11 @@ Det enda stödda alternativet är 'rows'.
 Funktionsutvärderare är inte tillgänglig.
 Evaluatorn initieras inte.
 Ogiltigt ODE-problem.
-SUNDIALS KLU linjär lösare är inte tillgänglig.
+Den linjära SUNDIALS KLU-lösaren är inte tillgänglig.
 ODE problemstruktur förväntas.
 Förkonditioneraren för SUNDIALS stöds inte.
-Absolut tolerans storlek matchar inte statens storlek.
-Absolut toleransstorlek matchar inte det ursprungliga värdet.
+Den absoluta toleransens storlek stämmer inte med tillståndets.
+Den absoluta toleransens storlek stämmer inte med startvärdets.
 Angränsande känslighet med händelser stöds ännu inte.
 Endast slutliga angränsande mål stöds ännu.
 Den adjungerade skalärfunktionen måste returnera ett reellt värde av typen double.
@@ -3705,7 +3705,7 @@ Den adjungerade skalärfunktionen returnerade inget värde.
 Angränsad skalärfunktion måste returnera en skalär.
 Angränsande känsligheter använder inte känslighet initiala förhållanden.
 Angränsande känslighet kräver ObjectiveFcn eller QuadratureFcn.
-Anknytning känslighet kräver en SUNDIALS lösare.
+Adjungerade känsligheter kräver en SUNDIALS-lösare.
 tvetydigt %s-alternativnamn.
 tvetydigt %s-alternativnamn.
 tvetydigt %s-alternativnamn.
@@ -3720,20 +3720,20 @@ Jacobimatrisen för BVP-problemets differentialekvation har inkonsekventa dimens
 %s alternativ namn förväntas.
 %s alternativ struktur förväntas.
 BVP residual funktion måste returnera dubblar.
-BVP-lösare misslyckades med att möta den efterfrågade toleransen.
+BVP-lösaren kunde inte uppfylla den begärda toleransen.
 %s funktionshanterare förväntas.
 %s index är ogiltiga.
 ComputeConsistentInitialConditions måste vara ett skalärt logiskt värde.
 Konsekventa initiala förhållanden producerade en icke-finit kvarstående.
 Konsekventa inledande förhållanden kvarstående är för stor.
-SUNDIALS integration misslyckades.
+SUNDIALS-integrationen misslyckades.
 %s funktionshanterare förväntas.
 %s alternativ namn förväntas.
 %s alternativ struktur förväntas.
 %s-definitionsobjekt förväntas.
 Fördröjningsposter måste vara positiva.
 Fördröjningsekvationer stöder inte autoswitch bitar.
-Fördröjningsekvationer kräver en ODE, linjärt implicit eller helt implicit kvarstående lösare.
+Fördröjningsekvationer kräver en ODE-lösare, en linjärt implicit lösare eller en helt implicit residualbaserad lösare.
 %s-ekvationer med separerade komplexa delar stöds ännu inte.
 Fördröjningsfunktionen måste returnera ändliga numeriska värden.
 Utvärderingspunkter måste ligga inne i lösningsintervallet.
@@ -3755,11 +3755,11 @@ Historien måste utvärderas till ändliga numeriska värden.
 Historien måste vara numerisk, ett funktionshandtag, en cellarray eller en lösningsstruktur.
 Historien måste vara numerisk, ett funktionshandtag eller en lösningsstruktur.
 Historiens storlek matchar inte det ursprungliga värdet.
-SUNDIALS integration misslyckades.
+SUNDIALS-integrationen misslyckades.
 Implicit funktion returnerade inget värde.
 Implicit funktion måste returnera dubbla.
 Implicit funktion returnerade en vektor med oförenlig storlek.
-Specificerad lösare (%s) är oförenlig med specificerade alternativ (%s). Ange en eller annan.
+Den angivna lösaren (%s) är oförenlig med de angivna alternativen (%s). Ange antingen lösaren eller alternativen.
 Inkompatibla tid- och lösningsstorlekar.
 Initial gissning måste innehålla ändliga numeriska värden.
 Matrisen med begynnelsegissningar måste ha en kolumn per nätpunkt.
@@ -3771,7 +3771,7 @@ Initial tid måste vara en ändlig skalär.
 Initialt värde och initial sluttning måste ha samma längd.
 Ogiltigt argumentnamn "%s".
 %s index är ogiltiga.
-Fastigheten SolverOptions kan inte ändras när fastigheten Solver är "%s". Ställ in fastigheten Solver till "ode45" och försök igen.
+Egenskapen SolverOptions kan inte ändras när egenskapen Solver är ”%s”. Ange ”ode45” för Solver och försök igen.
 %s måste vara en numerisk eller logisk matris.
 %s måste vara numeriskt eller funktionshandtag.
 %s har ett ogiltigt värde.
@@ -3818,7 +3818,7 @@ ParameterIndices överskrider antalet parametrar.
 Parametrar måste vara en numerisk vektor för att utföra en känslighetsanalys.
 Positiv absolut tolerans förväntas.
 Preconditioner mönster har oförenlig storlek.
-SUNDIALS preconditioner kräver en iterativ linjär lösare.
+Förkonditioneraren för SUNDIALS kräver en iterativ linjär lösare.
 Preconditioner har oförenlig storlek.
 SUNDIALS preconditioner setup är för stor för tät arbetsyta.
 %s måste vara ett reellt värde av typen double.
@@ -3848,14 +3848,14 @@ Storleken på matrisen %s är oförenlig med kraven.
 %s-poster måste vara positiva konstanter.
 %s funktion har en ogiltig signatur.
 %s måste vara numeriskt eller funktionshandtag.
-Solver namn förväntas.
-Solver alternativ objekt förväntat.
+Ett lösarnamn förväntas.
+Ett objekt med lösaralternativ förväntas.
 En gles förkonditionerare kräver JPattern.
 Statsberoende fördröjning kräver ett känt förflutet tillstånd.
 Statliga vektorer måste ha samma storlek.
 SUNDIALS backend är inte tillgänglig.
 Det går inte att initiera SUNDIALS-lösaren.
-SUNDIALS integration misslyckades.
+SUNDIALS-integrationen misslyckades.
 Det går inte att fördela SUNDIALS minne.
 Det går inte att fördela SUNDIALS minne.
 SUNDIALS vektor array har oförenlig storlek.
@@ -3919,7 +3919,7 @@ Fel typ för argument #%d: %s förväntas.
 %s förväntas.
 Kan inte negera icke-numeriska typer.
 Fel värde för argument #%d.
-Linjära minst kvadrater lösare misslyckades.
+Lösaren för linjära minsta kvadratproblem misslyckades.
 Matrisdimensionerna måste stämma överens.
 Matrix är singular, nästan singular eller dåligt skalad, resultaten kan vara felaktiga. RCOND = NaN.
 Matrix är nästan singulär eller dåligt skalad, resultaten kan vara felaktiga. RCOND = %e.
@@ -3930,7 +3930,7 @@ Minst ett indataargument måste vara skalärt.
 Operanderna till bitoperationerna måste vara numeriska.
 ärmember alternativet måste vara en teckenvektor eller sträng.
 Läget 'rows' fungerar endast för tvådimensionella matriser.
-Linjär ekvationslösare misslyckades.
+Lösaren för linjära ekvationer misslyckades.
 Indata måste vara täta.
 Lösaren för glesa linjära ekvationssystem misslyckades.
 Transponering är inte definierad för en N-dimensionell array.
@@ -3941,13 +3941,13 @@ HiGHS backend är inte tillgängligt i denna byggnad.
 Ogiltigt antal kolumner för %s.
 Integerbegränsningsindex måste vara positiva heltalsvärden.
 Ogiltigt värde för "%s".
-Ogiltig optimering problemdata.
+Ogiltiga data för optimeringsproblemet.
 Ogiltig vektorlängd för %s.
 Objektiva koefficienter måste vara ändliga.
 Problemstruktur förväntas.
-HiGHS-lösare misslyckades.
-HiGHS-lösare kunde inte initialiseras.
-Oklart optimeringsalternativ "%s".
+HiGHS-lösaren misslyckades.
+HiGHS-lösaren kunde inte initieras.
+Tvetydigt optimeringsalternativ ”%s”.
 Lägre gränser får inte överstiga övre gränser.
 %s måste ha en kolumn för varje variabel.
 Funktionen för de icke-linjära bivillkoren måste returnera reella numeriska värden.
@@ -3955,21 +3955,21 @@ Funktionen för de icke-linjära bivillkoren måste returnera reella numeriska v
 Objektivet måste vara ett funktionshandtag eller ett funktionsnamn.
 %s måste returnera en numerisk skalär.
 Målfunktionen returnerade ett ogiltigt värde.
-Alternativ måste vara en skalär struktur eller optimeringsalternativ objekt.
-Problemlösare måste vara %s.
+Alternativen måste anges som en skalär struktur eller ett objekt med optimeringsalternativ.
+Problemlösaren måste vara %s.
 Problemstruktur måste innehålla %s-fält.
 %s måste vara en giltig approximation av Hessianen.
 %s måste vara en numerisk matris eller en textskalär.
 %s måste vara en numerisk skalär.
 %s minnesvärde måste vara en positiv skalär.
 Namnvärdesargument förväntas.
-Optimeringsproblem förväntas.
+Ett optimeringsproblem förväntas.
 Problemstruktur måste innehålla %s-fält.
 %s och höger sida dimensioner måste komma överens.
 Okänt optimeringsalternativ "%s".
 Alternativet "%s" stöds inte.
-Värde för optimeringsvariabel saknas.
-Solver namn förväntas.
+Värde för optimeringsvariabeln saknas.
+Ett lösarnamn förväntas.
 Inmatningsmatriser måste vara i generaliserad Schur-form.
 Indatamatriserna måste vara täta och av typen double eller single.
 Indatamatrisen måste vara på Schurform.
@@ -4267,7 +4267,7 @@ En skalär storlek kräver en vektor ingång.
 Okänt alternativ.
 Andra argumentet måste vara ett skalärt antal färger, en skalär tolerans eller en M-by-3 färgkarta.
 DITHER_OPTION måste vara ”dither” eller ”nodither”.
-N måste vara en heltal >= 1 eller en tolerans i intervallet (0, 1).
+N måste vara ett heltal >= 1 eller en tolerans i intervallet (0, 1).
 Måste vara en färgkartsmatris med tre kolumner.
 X måste ha samma dimensioner som Y eller vara en vektor med lika många rader som Y.
 "s" förväntas.
@@ -4461,11 +4461,11 @@ K måste vara lika med 1 eller 2.
 Täta typer förväntades för alla indataargument.
 Första argumentet måste vara ett funktionshandtag.
 Dimensionsargumentet måste vara en positiv heltalsskalär.
-Integrationsgränser måste vara numeriska skalär eller funktionshandtag.
+Integrationsgränserna måste vara numeriska skalärer eller funktionsreferenser.
 Avvecklingsfaktorn måste vara en icke-negativ integerskalare.
 SCALE måste vara lika med 0 eller 1.
 %s förväntas.
-Integrationsgränser måste vara numeriska skalar.
+Integrationsgränserna måste vara numeriska skalärer.
 Minst två provpunkter förväntas.
 Alternativt namn måste vara en teckenvektor.
 Alternativ måste ges som namn/värdepar.
@@ -5264,7 +5264,7 @@ LAPACK_%s fel.
 K måste vara en icke-negativ integerskalare.
 SubspaceDimension måste vara ett heltal mellan %d och %d.
 Tolerans måste vara en icke-negativ reell skalär.
-Endast %d av %d begärde singulära värden konvergerade. Singulära värden som inte konvergerar är NaN.
+Endast %d av de %d begärda singularvärdena konvergerade. Singularvärden som inte konvergerade är NaN.
 Okänt alternativ: giltiga alternativ är 'LeftStartVector', 'MaxIterations', 'RightStartVector', 'SubspaceDimension' och 'Tolerance'.
 X, Y och Z måste vara numeriska samlingar med samma antal element.
 X, Y och Z-data förväntas.
@@ -6764,7 +6764,7 @@ Fullständig åtkomst
 Full fönster
 Funktion
 Funktionslista
-Funktion tolerans nådde.
+Funktionstoleransen har uppnåtts.
 Fur Elise (Beethoven)
 Allmänt
 Git-revision:
@@ -6853,7 +6853,7 @@ KernelScale måste vara auto eller en positiv skalär.
 Nycklar
 Korobeiniki (folk)
 LEVEL
-LaTeX display ekvation
+Fristående LaTeX-ekvation
 Layout
 Layout namn:
 Längd (s)
@@ -7094,7 +7094,7 @@ Optimering slutförd: Den första ordningens optimalitetsmått, %e,
 is mindre än optioner.OptimalityTolerance = %e.
 Optimering slutförd: Den relativa första ordningens optimalitetsmått, %e, 
  är mindre än 1e-4*options.FunctionTolerance = %e.
-Optimering konvergerade.
+Optimeringen konvergerade.
 Optimering stannade eftersom normen för det aktuella steget, %e, 
 is mindre än optioner.StepTolerance = %e.
 Optimering stannade eftersom normen för sökriktningen, %e, 
@@ -7405,8 +7405,8 @@ SizeChangedFcn kallas inte medan AutoResizeChildren är 'on'.
 Slider
 Smart indrag
 Lös lösning
-Solver stoppas av en utgångsfunktion eller tomtfunktion.
-Solver stannade för tidigt.
+Lösaren stoppades av en utdatafunktion eller en plottningsfunktion.
+Lösaren stannade i förtid.
 Solver stannade för tidigt.
 
 %s stannade eftersom det översteg funktionsutvärderingsgränsen, 
@@ -7451,7 +7451,7 @@ Steg ut
 Step Out (Shift+F11)
 Stegrespons
 Stegsvar
-Toleransen för stegstorlek nådde.
+Toleransen för steglängden har uppnåtts.
 Stoppa
 Stoppa (Shift+F5)
 Stoppa körningen
@@ -7562,7 +7562,7 @@ Toggle
 Växla på/off
 Växla ordet wrap
 Toleransen överstiger hälften av det minsta intervallet mellan indextiderna och kan göra att dubblettrader väljs. Toleransen måste vara mindre än %s.
-Toleransvärdet måste vara en icke-negativ skalärperiod.
+Toleransvärdet måste vara en icke-negativ skalär tidslängd.
 För många värde-bara ingångar: på de flesta %d förväntas %d levereras. En vanlig orsak är ett felstavat egendomsnamn.
 Topp · XY
 Totalt (s)

@@ -73,3 +73,7 @@ The identifier review corrected 32 messages containing code names, including reg
 ## Matrix and numerical terminology follow-up
 
 The matrix-followup.json review records 66 corrections to mathematical diagnostics, including eigenvalues, Hermitian matrices and input validation. The rebuilt drafts retain all source keys. Format sequence and numeric literal checks passed. The full catalog still has l10n-lint warnings and 4,105 unique machine drafts requiring semantic review. These files have not been submitted to Weblate.
+
+## Solver terminology follow-up
+
+The solver-followup.json review records 48 further corrections to numerical solver, integration and tolerance messages. All named review tools were rerun. The catalog retains 109 lint warnings and 4,057 unique machine drafts requiring semantic review. No Weblate submission was made.
