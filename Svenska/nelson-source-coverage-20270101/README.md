@@ -63,3 +63,5 @@ The literal-alignment pass corrected quoted option and identifier values in 96 m
 The numeric-literal pass corrected four interval and exponent expressions. The new check-numeric-literals.py verifies 80 source expressions against the target. See numeric-literal-review.json. Semantic review remains incomplete.
 
 The precision-type review corrected 9 messages where single and double denote code types. See precision-type-review.json. Semantic review remains incomplete.
+
+The logical-type review revised 11 messages, including Dither and logical array types. See logical-review.json. Semantic review remains incomplete.
