@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:9756022a108f88648d1d33ab565bf718:l:sv",
+    "source": "This only made sense when you expected the dict to have the key almost all the time.  If that wasn't the case, you coded it like this::",
+    "previous": "Detta var bara meningsfullt när du förväntade dig att dict skulle ha nyckeln nästan hela tiden.  Om så inte var fallet kodade du det så här::",
+    "proposal": "Detta var bara meningsfullt när du förväntade dig att dict skulle ha nyckeln nästan hela tiden.  Om så inte var fallet kodade du det så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:9caf83e3b70f8f16b3dfd0c5f333bb63:l:sv",
+    "source": "For this specific case, you could also use ``value = dict.setdefault(key, getvalue(key))``, but only if the ``getvalue()`` call is cheap enough because it is evaluated in all cases.",
+    "previous": "För detta specifika fall kan du också använda ``value = dict.setdefault(key, getvalue(key))``, men bara om ``getvalue()``\\-anropet är tillräckligt billigt eftersom det utvärderas i alla fall.",
+    "proposal": "För detta specifika fall kan du också använda ``value = dict.setdefault(key, getvalue(key))``, men bara om ``getvalue()``\\-anropet är tillräckligt billigt eftersom det utvärderas i alla fall.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:ab62ecc22b03a2dc1a5a5aeb47ef2fde:l:sv",
+    "source": "Why isn't there a switch or case statement in Python?",
+    "previous": "Varför finns det inte en switch- eller case-sats i Python?",
+    "proposal": "Varför finns det inte en switch- eller case-sats i Python?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:51cd8fdfa380e7641fc117856b292b80:l:sv",
+    "source": "For cases where you need to choose from a very large number of possibilities, you can create a dictionary mapping case values to functions to call.  For example::",
+    "previous": "I fall där du måste välja bland ett mycket stort antal möjligheter kan du skapa en ordbok som mappar fallvärden till funktioner som ska anropas.  Till exempel::",
+    "proposal": "I fall där du måste välja bland ett mycket stort antal möjligheter kan du skapa en ordbok som mappar fallvärden till funktioner som ska anropas.  Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:76ea32f955439184f78dddd6e8c57f25:l:sv",
+    "source": "functions = {'a': function_1,\n             'b': function_2,\n             'c': self.method_1}\n\nfunc = functions[value]\nfunc()",
+    "previous": "functions = {'a': funktion_1,\n             'b': funktion_2,\n             'c': self.method_1}\n\nfunc = funktioner[värde]\nfunc()",
+    "proposal": "functions = {'a': function_1,\n             'b': function_2,\n             'c': self.method_1}\n\nfunc = functions[value]\nfunc()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:5ef18f33c2d06bedf3b969fa69e80e90:l:sv",
+    "source": "For calling methods on objects, you can simplify yet further by using the :func:`getattr` built-in to retrieve methods with a particular name::",
+    "previous": "För att anropa metoder på objekt kan du förenkla ytterligare genom att använda den inbyggda :func:`getattr` för att hämta metoder med ett visst namn::",
+    "proposal": "För att anropa metoder på objekt kan du förenkla ytterligare genom att använda den inbyggda :func:`getattr` för att hämta metoder med ett visst namn::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:bdf131f99072971283d4a89ca46cb8b9:l:sv",
+    "source": "class MyVisitor:\n    def visit_a(self):\n        ...\n\n    def dispatch(self, value):\n        method_name = 'visit_' + str(value)\n        method = getattr(self, method_name)\n        method()",
+    "previous": "class MyVisitor:\n    def visit_a(self):\n        ...\n\n    def dispatch(self, value):\n        method_name = 'visit_' + str(value)\n        method = getattr(self, method_name)\n        method()",
+    "proposal": "class MyVisitor:\n    def visit_a(self):\n        ...\n\n    def dispatch(self, value):\n        method_name = 'visit_' + str(value)\n        method = getattr(self, method_name)\n        method()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:76171e1c2d0e63740f39ba9d4907cba7:l:sv",
+    "source": "It's suggested that you use a prefix for the method names, such as ``visit_`` in this example.  Without such a prefix, if values are coming from an untrusted source, an attacker would be able to call any method on your object.",
+    "previous": "Vi föreslår att du använder ett prefix för metodnamnen, t.ex. ``visit_`` i det här exemplet.  Utan ett sådant prefix skulle en angripare kunna anropa vilken metod som helst på ditt objekt om värdena kommer från en icke betrodd källa.",
+    "proposal": "Vi föreslår att du använder ett prefix för metodnamnen, t.ex. ``visit_`` i det här exemplet.  Utan ett sådant prefix skulle en angripare kunna anropa vilken metod som helst på ditt objekt om värdena kommer från en icke betrodd källa.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:38d0bf399e3c52c9cc6a3c42426a9c6c:l:sv",
+    "source": "Imitating switch with fallthrough, as with C's switch-case-default, is possible, much harder, and less needed.",
+    "previous": "Att imitera switch med fallthrough, som med C:s switch-case-default, är möjligt, men mycket svårare och mindre nödvändigt.",
+    "proposal": "Att imitera switch med genomfall mellan fall (fallthrough), som i C:s switch-case-default, är möjligt men mycket svårare och mindre nödvändigt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:19505fc57e08bf42eae1eb4df4b12c1f:l:sv",
+    "source": "Can't you emulate threads in the interpreter instead of relying on an OS-specific thread implementation?",
+    "previous": "Kan du inte emulera trådar i tolken istället för att förlita dig på en OS-specifik trådimplementering?",
+    "proposal": "Kan du inte emulera trådar i tolken istället för att förlita dig på en OS-specifik trådimplementering?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:08b89c35056dafeb3ae9c585d8114d39:l:sv",
+    "source": "Answer 1: Unfortunately, the interpreter pushes at least one C stack frame for each Python stack frame.  Also, extensions can call back into Python at almost random moments.  Therefore, a complete threads implementation requires thread support for C.",
+    "previous": "Svar 1: Tyvärr skjuter tolken minst en C-stackram för varje Python-stackram.  Dessutom kan tillägg anropa tillbaka till Python vid nästan slumpmässiga tillfällen.  Därför kräver en fullständig implementering av trådar trådstöd för C.",
+    "proposal": "Svar 1: Tyvärr lägger tolken minst en C-stackram på stacken för varje Python-stackram. Dessutom kan tillägg anropa Python igen vid nästan godtyckliga tillfällen. Därför kräver en fullständig implementation av trådar trådstöd för C.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:312f30c73380fc68d397f3c937aca5c5:l:sv",
+    "source": "Answer 2: Fortunately, there is `Stackless Python <https://github.com/stackless-dev/stackless/wiki>`_, which has a completely redesigned interpreter loop that avoids the C stack.",
+    "previous": "Svar 2: Lyckligtvis finns det `Stackless Python <https://github.com/stackless-dev/stackless/wiki>`_, som har en helt omdesignad tolkslinga som undviker C-stacken.",
+    "proposal": "Svar 2: Lyckligtvis finns det `Stackless Python <https://github.com/stackless-dev/stackless/wiki>`_, som har en helt omdesignad tolkslinga som undviker C-stacken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:5b87683533f2fd74afe9f2c1de8b1db1:l:sv",
+    "source": "Why can't lambda expressions contain statements?",
+    "previous": "Varför kan inte lambda-uttryck innehålla uttalanden?",
+    "proposal": "Varför kan inte lambdauttryck innehålla satser?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:3f558a1b33fcc42dfb1ca8299eec0feb:l:sv",
+    "source": "Python lambda expressions cannot contain statements because Python's syntactic framework can't handle statements nested inside expressions.  However, in Python, this is not a serious problem.  Unlike lambda forms in other languages, where they add functionality, Python lambdas are only a shorthand notation if you're too lazy to define a function.",
+    "previous": "Lambdauttryck i Python kan inte innehålla satser eftersom Pythons syntaktiska ramverk inte kan hantera satser som är kapslade i uttryck.  I Python är detta dock inte ett allvarligt problem.  Till skillnad från lambda-former i andra språk, där de lägger till funktionalitet, är Python-lambdas bara en kortfattad notation om du är för lat för att definiera en funktion.",
+    "proposal": "Lambdauttryck i Python kan inte innehålla satser eftersom Pythons syntaktiska ramverk inte kan hantera satser som är kapslade i uttryck. I Python är detta dock inget allvarligt problem. Till skillnad från lambdaformer i andra språk, där de tillför funktionalitet, är Python-lambdauttryck bara en kortare notation för den som inte vill definiera en funktion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:4cb33043fc705981e091be1aa6f12e58:l:sv",
+    "source": "Functions are already first class objects in Python, and can be declared in a local scope.  Therefore the only advantage of using a lambda instead of a locally defined function is that you don't need to invent a name for the function -- but that's just a local variable to which the function object (which is exactly the same type of object that a lambda expression yields) is assigned!",
+    "previous": "Funktioner är redan förstaklassobjekt i Python och kan deklareras i ett lokalt scope.  Därför är den enda fördelen med att använda en lambda istället för en lokalt definierad funktion att du inte behöver hitta på ett namn för funktionen - men det är bara en lokal variabel som funktionsobjektet (som är exakt samma typ av objekt som ett lambdauttryck ger) tilldelas!",
+    "proposal": "Funktioner är redan förstaklassobjekt i Python och kan deklareras i ett lokalt omfång. Därför är den enda fördelen med att använda en lambda i stället för en lokalt definierad funktion att du inte behöver hitta på ett namn för funktionen. Men namnet är bara en lokal variabel som funktionsobjektet tilldelas, och det är exakt samma typ av objekt som ett lambdauttryck ger!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:17cafc615bea73210ad0a8fb317b3efa:l:sv",
+    "source": "Can Python be compiled to machine code, C or some other language?",
+    "previous": "Kan Python kompileras till maskinkod, C eller något annat språk?",
+    "proposal": "Kan Python kompileras till maskinkod, C eller något annat språk?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:b8c7cade374fc3421a17c571180f028e:l:sv",
+    "source": "`Cython <https://cython.org/>`_ compiles a modified version of Python with optional annotations into C extensions.  `Nuitka <https://nuitka.net/>`_ is an up-and-coming compiler of Python into C++ code, aiming to support the full Python language.",
+    "previous": "`Cython <https://cython.org/>`_ kompilerar en modifierad version av Python med valfria anteckningar till C-tillägg.  `Nuitka <https://nuitka.net/>`_ är en kommande kompilator av Python till C++-kod, med målet att stödja hela Python-språket.",
+    "proposal": "`Cython <https://cython.org/>`_ kompilerar en modifierad version av Python med valfria anteckningar till C-tillägg.  `Nuitka <https://nuitka.net/>`_ är en kommande kompilator av Python till C++-kod, med målet att stödja hela Python-språket.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:fbcc9c7eb008f588c8707e536b5f43cb:l:sv",
+    "source": "How does Python manage memory?",
+    "previous": "Hur hanterar Python minne?",
+    "proposal": "Hur hanterar Python minne?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:9c42d331b099365a86116a5e4a31cf1b:l:sv",
+    "source": "The details of Python memory management depend on the implementation.  The standard implementation of Python, :term:`CPython`, uses reference counting to detect inaccessible objects, and another mechanism to collect reference cycles, periodically executing a cycle detection algorithm which looks for inaccessible cycles and deletes the objects involved. The :mod:`gc` module provides functions to perform a garbage collection, obtain debugging statistics, and tune the collector's parameters.",
+    "previous": "Detaljerna i Pythons minneshantering beror på implementeringen.  Standardimplementationen av Python, :term:`CPython`, använder referensräkning för att upptäcka otillgängliga objekt och en annan mekanism för att samla in referenscykler genom att periodiskt köra en algoritm för cykeldetektering som letar efter otillgängliga cykler och raderar de inblandade objekten. Modulen :mod:`gc` innehåller funktioner för att utföra en skräpinsamling, få felsökningsstatistik och ställa in insamlarens parametrar.",
+    "proposal": "Detaljerna i Pythons minneshantering beror på implementeringen.  Standardimplementationen av Python, :term:`CPython`, använder referensräkning för att upptäcka otillgängliga objekt och en annan mekanism för att samla in referenscykler genom att periodiskt köra en algoritm för cykeldetektering som letar efter otillgängliga cykler och raderar de inblandade objekten. Modulen :mod:`gc` innehåller funktioner för att utföra en skräpinsamling, få felsökningsstatistik och ställa in insamlarens parametrar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:faq--design:s:bbe594a14035527c241bbccdebde804b:l:sv",
+    "source": "Other implementations (such as `Jython <https://www.jython.org>`_ or `PyPy <https://pypy.org>`_), however, can rely on a different mechanism such as a full-blown garbage collector.  This difference can cause some subtle porting problems if your Python code depends on the behavior of the reference counting implementation.",
+    "previous": "Andra implementationer (t.ex. `Jython <https://www.jython.org>`_ eller `PyPy <https://pypy.org>`_) kan dock förlita sig på en annan mekanism, t.ex. en fullfjädrad skräpsamlare.  Denna skillnad kan orsaka vissa subtila portningsproblem om din Python-kod är beroende av beteendet hos referensräkningsimplementeringen.",
+    "proposal": "Andra implementationer, som `Jython <https://www.jython.org>`_ eller `PyPy <https://pypy.org>`_, kan dock använda en annan mekanism, till exempel en fullständig skräpsamlare. Skillnaden kan orsaka svårupptäckta problem vid portning om din Python-kod beror på hur referensräkningen fungerar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
