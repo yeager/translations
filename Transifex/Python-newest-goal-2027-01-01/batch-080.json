@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:ba109c8da8ba69fb511496b38b9b683e:l:sv",
+    "source": "Note that :meth:`float.hex` is an instance method, while :meth:`float.fromhex` is a class method.",
+    "previous": "Observera att :meth:`float.hex` är en instansmetod, medan :meth:`float.fromhex` är en klassmetod.",
+    "proposal": "Observera att :meth:`float.hex` är en instansmetod, medan :meth:`float.fromhex` är en klassmetod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:e4388c87bc710f8b9f984c9e1522bfb1:l:sv",
+    "source": "Applying the reverse conversion to ``3740.0`` gives a different hexadecimal string representing the same number::",
+    "previous": "Genom att tillämpa den omvända konverteringen på ``3740.0`` får man en annan hexadecimal sträng som representerar samma nummer::",
+    "proposal": "Genom att tillämpa den omvända konverteringen på ``3740.0`` får man en annan hexadecimal sträng som representerar samma nummer::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:856ef3ea1cb2f317bd602de5157e068e:l:sv",
+    "source": "The :class:`!complex` type implements the :class:`numbers.Complex` :term:`abstract base class`. :class:`!complex` also has the following additional methods.",
+    "previous": "Typen :class:`!complex` implementerar :class:`numbers.Complex` :term:`abstract base class`. :class:`!complex` har även följande ytterligare metoder.",
+    "proposal": "Typen :class:`!complex` implementerar :class:`numbers.Complex` :term:`abstract base class`. :class:`!complex` har även följande ytterligare metoder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:0bb49551424c48f5cd0a0c11aad42ca2:l:sv",
+    "source": "For a general Python object ``x``, ``complex.from_number(x)`` delegates to ``x.__complex__()``.  If :meth:`~object.__complex__` is not defined then it falls back to :meth:`~object.__float__`.  If :meth:`!__float__` is not defined then it falls back to :meth:`~object.__index__`.",
+    "previous": "För ett allmänt Python-objekt ``x`` delegerar ``complex.from_number(x)`` till ``x.__complex__()``.  Om :meth:`~object.__complex__` inte är definierad så faller den tillbaka till :meth:`~object.__float__`.  Om :meth:`!__float__` inte är definierat faller det tillbaka till :meth:`~object.__index__`.",
+    "proposal": "För ett allmänt Python-objekt ``x`` delegerar ``complex.from_number(x)`` till ``x.__complex__()``.  Om :meth:`~object.__complex__` inte är definierad används i stället :meth:`~object.__float__`.  Om :meth:`!__float__` inte är definierat används i stället :meth:`~object.__index__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:e59ccdbae36cd78568969c25d878e40d:l:sv",
+    "source": "For numbers ``x`` and ``y``, possibly of different types, it's a requirement that ``hash(x) == hash(y)`` whenever ``x == y`` (see the :meth:`~object.__hash__` method documentation for more details).  For ease of implementation and efficiency across a variety of numeric types (including :class:`int`, :class:`float`, :class:`decimal.Decimal` and :class:`fractions.Fraction`) Python's hash for numeric types is based on a single mathematical function that's defined for any rational number, and hence applies to all instances of :class:`int` and :class:`fractions.Fraction`, and all finite instances of :class:`float` and :class:`decimal.Decimal`.  Essentially, this function is given by reduction modulo ``P`` for a fixed prime ``P``.  The value of ``P`` is made available to Python as the :attr:`~sys.hash_info.modulus` attribute of :data:`sys.hash_info`.",
+    "previous": "För talen ``x`` och ``y``, eventuellt av olika typer, är det ett krav att ``hash(x) == hash(y)`` när ``x == y`` (se :meth:`~object.__hash__` metoddokumentation för mer information).  För att underlätta implementering och effektivitet över en mängd olika numeriska typer (inklusive :class:`int`, :class:`float`, :class:`decimal.Decimal` och :class:`fractions.Fraction`) Pythons hash för numeriska typer baseras på en enda matematisk funktion som är definierad för alla rationella tal, och gäller därför för alla instanser av :class:`int` och :class:`fractions.Fraction`, och alla ändliga instanser av :class:`float` och :class:`decimal.Decimal`.  I huvudsak ges denna funktion genom reduktion modulo ``P`` för ett fast primtal ``P``.  Värdet av ``P`` görs tillgängligt för Python som attributet :attr:`~sys.hash_info.modulus` av :data:`sys.hash_info`.",
+    "proposal": "För talen ``x`` och ``y``, eventuellt av olika typer, är det ett krav att ``hash(x) == hash(y)`` när ``x == y`` (se :meth:`~object.__hash__` metoddokumentation för mer information).  För att underlätta implementering och effektivitet över en mängd olika numeriska typer (inklusive :class:`int`, :class:`float`, :class:`decimal.Decimal` och :class:`fractions.Fraction`) Pythons hash för numeriska typer baseras på en enda matematisk funktion som är definierad för alla rationella tal, och gäller därför för alla instanser av :class:`int` och :class:`fractions.Fraction`, och alla ändliga instanser av :class:`float` och :class:`decimal.Decimal`.  I huvudsak ges denna funktion genom reduktion modulo ``P`` för ett fast primtal ``P``.  Värdet av ``P`` görs tillgängligt för Python som attributet :attr:`~sys.hash_info.modulus` av :data:`sys.hash_info`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:6edec6ed2d996d900a53115ae2fa7673:l:sv",
+    "source": "Currently, the prime used is ``P = 2**31 - 1`` on machines with 32-bit C longs and ``P = 2**61 - 1`` on machines with 64-bit C longs.",
+    "previous": "För närvarande används primtalet ``P = 2**31 - 1`` på maskiner med 32-bitars C-längder och ``P = 2**61 - 1`` på maskiner med 64-bitars C-längder.",
+    "proposal": "För närvarande används primtalet ``P = 2**31 - 1`` på maskiner med 32-bitars C-typen long och ``P = 2**61 - 1`` på maskiner med 64-bitars C-typen long.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:9754ca4b5b121e6cb64c81cd60fd17fb:l:sv",
+    "source": "If ``x = m / n`` is a nonnegative rational number and ``n`` is not divisible by ``P``, define ``hash(x)`` as ``m * invmod(n, P) % P``, where ``invmod(n, P)`` gives the inverse of ``n`` modulo ``P``.",
+    "previous": "Om ``x = m / n`` är ett nonnegativt rationellt tal och ``n`` inte är delbart med ``P``, definiera ``hash(x)`` som ``m * invmod(n, P) % P``, där ``invmod(n, P)`` anger inversen av ``n`` modulo ``P``.",
+    "proposal": "Om ``x = m / n`` är ett nonnegativt rationellt tal och ``n`` inte är delbart med ``P``, definiera ``hash(x)`` som ``m * invmod(n, P) % P``, där ``invmod(n, P)`` anger inversen av ``n`` modulo ``P``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:8f9913aede7b62fb2ef4653a443f142c:l:sv",
+    "source": "If ``x = m / n`` is a nonnegative rational number and ``n`` is divisible by ``P`` (but ``m`` is not) then ``n`` has no inverse modulo ``P`` and the rule above doesn't apply; in this case define ``hash(x)`` to be the constant value ``sys.hash_info.inf``.",
+    "previous": "Om ``x = m / n`` är ett nonnegativt rationellt tal och ``n`` är delbart med ``P`` (men ``m`` inte är det) så har ``n`` ingen invers modulo ``P`` och regeln ovan gäller inte; i detta fall definieras ``hash(x)`` som det konstanta värdet ``sys.hash_info.inf``.",
+    "proposal": "Om ``x = m / n`` är ett nonnegativt rationellt tal och ``n`` är delbart med ``P`` (men ``m`` inte är det) så har ``n`` ingen invers modulo ``P`` och regeln ovan gäller inte; i detta fall definieras ``hash(x)`` som det konstanta värdet ``sys.hash_info.inf``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:69a13b360710d22155bc3a98e3e3a426:l:sv",
+    "source": "For a :class:`complex` number ``z``, the hash values of the real and imaginary parts are combined by computing ``hash(z.real) + sys.hash_info.imag * hash(z.imag)``, reduced modulo ``2**sys.hash_info.width`` so that it lies in ``range(-2**(sys.hash_info.width - 1), 2**(sys.hash_info.width - 1))``.  Again, if the result is ``-1``, it's replaced with ``-2``.",
+    "previous": "För ett :class:`complex`\\-tal ``z`` kombineras hashvärdena för de reella och imaginära delarna genom att beräkna ``hash(z.real) + sys.hash_info.imag * hash(z.imag)``, reducerat modulo ``2**sys.hash_info.width`` så att det ligger i ``range(-2**(sys.hash_info.width - 1), 2**(sys.hash_info.width - 1))``.  Återigen, om resultatet är ``\\-1`` ersätts det med ``\\-2``.",
+    "proposal": "För ett :class:`complex`\\-tal ``z`` kombineras hashvärdena för de reella och imaginära delarna genom att beräkna ``hash(z.real) + sys.hash_info.imag * hash(z.imag)``, reducerat modulo ``2**sys.hash_info.width`` så att det ligger i ``range(-2**(sys.hash_info.width - 1), 2**(sys.hash_info.width - 1))``.  Återigen, om resultatet är ``\\-1`` ersätts det med ``\\-2``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:649242ea67011e629ec82354b341cd01:l:sv",
+    "source": "To clarify the above rules, here's some example Python code, equivalent to the built-in hash, for computing the hash of a rational number, :class:`float`, or :class:`complex`::",
+    "previous": "För att klargöra ovanstående regler följer här ett exempel på Python-kod, motsvarande den inbyggda hashen, för att beräkna hashen för ett rationellt tal, :class:`float`, eller :class:`complex`::",
+    "proposal": "För att klargöra ovanstående regler följer här ett exempel på Python-kod, motsvarande den inbyggda hashfunktionen, för att beräkna hashvärdet för ett rationellt tal, :class:`float`, eller :class:`complex`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:07678a29cf915b4a001a778fd33892b4:l:sv",
+    "source": "import sys, math\n\ndef hash_fraction(m, n):\n    \"\"\"Compute the hash of a rational number m / n.\n\n    Assumes m and n are integers, with n positive.\n    Equivalent to hash(fractions.Fraction(m, n)).\n\n    \"\"\"\n    P = sys.hash_info.modulus\n    # Remove common factors of P.  (Unnecessary if m and n already coprime.)\n    while m % P == n % P == 0:\n        m, n = m // P, n // P\n\n    if n % P == 0:\n        hash_value = sys.hash_info.inf\n    else:\n        # Fermat's Little Theorem: pow(n, P-1, P) is 1, so\n        # pow(n, P-2, P) gives the inverse of n modulo P.\n        hash_value = (abs(m) % P) * pow(n, P - 2, P) % P\n    if m < 0:\n        hash_value = -hash_value\n    if hash_value == -1:\n        hash_value = -2\n    return hash_value\n\ndef hash_float(x):\n    \"\"\"Compute the hash of a float x.\"\"\"\n\n    if math.isnan(x):\n        return object.__hash__(x)\n    elif math.isinf(x):\n        return sys.hash_info.inf if x > 0 else -sys.hash_info.inf\n    else:\n        return hash_fraction(*x.as_integer_ratio())\n\ndef hash_complex(z):\n    \"\"\"Compute the hash of a complex number z.\"\"\"\n\n    hash_value = hash_float(z.real) + sys.hash_info.imag * hash_float(z.imag)\n    # do a signed reduction modulo 2**sys.hash_info.width\n    M = 2**(sys.hash_info.width - 1)\n    hash_value = (hash_value & (M - 1)) - (hash_value & M)\n    if hash_value == -1:\n        hash_value = -2\n    return hash_value",
+    "previous": "import sys, matematik\n\ndef hash_fraktion(m, n):\n    \"\"\"Beräkna hashvärdet av ett rationellt tal m / n.\n\n    Antar att m och n är heltal, med n positivt.\n    Likvärdig med hash(fractions.Fraction(m, n)).\n\n    \"\"\"\n    P = sys.hash_info.modulus\n    # Ta bort gemensamma faktorer i P. (Onödigt om m och n redan är coprime.)\n    while m % P == n % P == 0:\n        m, n = m // P, n // P\n\n    om n % P == 0:\n        hash_värde = sys.hash_info.inf\n    else:\n        # Fermats lilla sats: pow(n, P-1, P) är 1, så\n        # pow(n, P-2, P) ger inversen av n modulo P.\n        hash_value = (abs(m) % P) * pow(n, P - 2, P) % P\n    om m < 0:\n        hash_värde = -hash_värde\n    om hash_value == -1:\n        hash_värde = -2\n    returnera hash_värde\n\ndef hash_float(x):\n    \"\"\"Beräkna hashvärdet för en float x.\"\"\"\n\n    om math.isnan(x):\n        returnera objekt.__hash__(x)\n    elif math.isinf(x):\n        return sys.hash_info.inf if x > 0 else -sys.hash_info.inf\n    annat:\n        return hash_fraction(*x.as_integer_ratio())\n\ndef hash_komplex(z):\n    \"\"\"Beräkna hashvärdet för ett komplext tal z.\"\"\"\n\n    hash_value = hash_float(z.real) + sys.hash_info.imag * hash_float(z.imag)\n    # gör en signerad reduktion modulo 2**sys.hash_info.width\n    M = 2**(sys.hash_info.width - 1)\n    hash_värde = (hash_värde & (M - 1)) - (hash_värde & M)\n    om hash_value == -1:\n        hash_värde = -2\n    returnera hash_värde",
+    "proposal": "import sys, math\n\ndef hash_fraction(m, n):\n    \"\"\"Compute the hash of a rational number m / n.\n\n    Assumes m and n are integers, with n positive.\n    Equivalent to hash(fractions.Fraction(m, n)).\n\n    \"\"\"\n    P = sys.hash_info.modulus\n    # Remove common factors of P.  (Unnecessary if m and n already coprime.)\n    while m % P == n % P == 0:\n        m, n = m // P, n // P\n\n    if n % P == 0:\n        hash_value = sys.hash_info.inf\n    else:\n        # Fermat's Little Theorem: pow(n, P-1, P) is 1, so\n        # pow(n, P-2, P) gives the inverse of n modulo P.\n        hash_value = (abs(m) % P) * pow(n, P - 2, P) % P\n    if m < 0:\n        hash_value = -hash_value\n    if hash_value == -1:\n        hash_value = -2\n    return hash_value\n\ndef hash_float(x):\n    \"\"\"Compute the hash of a float x.\"\"\"\n\n    if math.isnan(x):\n        return object.__hash__(x)\n    elif math.isinf(x):\n        return sys.hash_info.inf if x > 0 else -sys.hash_info.inf\n    else:\n        return hash_fraction(*x.as_integer_ratio())\n\ndef hash_complex(z):\n    \"\"\"Compute the hash of a complex number z.\"\"\"\n\n    hash_value = hash_float(z.real) + sys.hash_info.imag * hash_float(z.imag)\n    # do a signed reduction modulo 2**sys.hash_info.width\n    M = 2**(sys.hash_info.width - 1)\n    hash_value = (hash_value & (M - 1)) - (hash_value & M)\n    if hash_value == -1:\n        hash_value = -2\n    return hash_value",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:6366e264a26e5535a3f9b481c29dcd9f:l:sv",
+    "source": "Boolean Type - :class:`bool`",
+    "previous": "Booleansk typ - :class:`bool`",
+    "proposal": "Booleansk typ - :class:`bool`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:86d2ba0ddd4298f90ec56dfb92ab25d8:l:sv",
+    "source": "Booleans represent truth values. The :class:`bool` type has exactly two constant instances: ``True`` and ``False``.",
+    "previous": "Booleaner representerar sanningsvärden. Typen :class:`bool` har exakt två konstanta instanser: ``True`` och ``False``.",
+    "proposal": "Booleska värden representerar sanningsvärden. Typen :class:`bool` har exakt två konstanta instanser: ``True`` och ``False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:295f8378f261658899a1352c637ed6ef:l:sv",
+    "source": "The built-in function :func:`bool`  converts any value to a boolean, if the value can be interpreted as a truth value (see section :ref:`truth` above).",
+    "previous": "Den inbyggda funktionen :func:`bool` konverterar ett värde till en boolean, om värdet kan tolkas som ett sanningsvärde (se avsnitt :ref:`truth` ovan).",
+    "proposal": "Den inbyggda funktionen :func:`bool` konverterar ett värde till ett booleskt värde, om värdet kan tolkas som ett sanningsvärde (se avsnitt :ref:`truth` ovan).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:690b21a3a0b66c047636dadb9af55f70:l:sv",
+    "source": "For logical operations, use the :ref:`boolean operators <boolean>` ``and``, ``or`` and ``not``. When applying the bitwise operators ``&``, ``|``, ``^`` to two booleans, they return a bool equivalent to the logical operations \"and\", \"or\", \"xor\". However, the logical operators ``and``, ``or`` and ``!=`` should be preferred over ``&``, ``|`` and ``^``.",
+    "previous": "För logiska operationer, använd :ref:`booleska operatorer <boolean>` ``and``, ``or`` och ``not``. När man använder de bitvisa operatorerna ``&amp;``, ``|``, ``^`` på två booleaner returnerar de en bool som motsvarar de logiska operationerna \"and\", \"or\", \"xor\". De logiska operatorerna ``och``, ``eller`` och ``!=`` bör dock föredras framför ``&amp;``, ``|`` och ``^``.",
+    "proposal": "För logiska operationer, använd :ref:`booleska operatorer <boolean>` ``and``, ``or`` och ``not``. När de bitvisa operatorerna ``&``, `|`, ``^`` tillämpas på två booleska värden returnerar de ett booleskt värde som motsvarar de logiska operationerna ”and”, ”or” och ”xor”. De logiska operatorerna ``and``, ``or`` och ``!=`` bör dock föredras framför ``&``, `|` och ``^``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:257b546a7cd4db564200e0fe2dc36695:l:sv",
+    "source": "The use of the bitwise inversion operator ``~`` is deprecated and will raise an error in Python 3.16.",
+    "previous": "Användningen av den bitvisa inversionsoperatorn ``~`` är föråldrad och kommer att ge upphov till ett fel i Python 3.16.",
+    "proposal": "Användningen av den bitvisa inversionsoperatorn ``~`` är föråldrad och kommer att ge upphov till ett fel i Python 3.16.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:a6e9f85ddf02365428595b4e00193490:l:sv",
+    "source": ":class:`bool` is a subclass of :class:`int` (see :ref:`typesnumeric`). In many numeric contexts, ``False`` and ``True`` behave like the integers 0 and 1, respectively. However, relying on this is discouraged; explicitly convert using :func:`int` instead.",
+    "previous": ":class:`bool` är en underklass till :class:`int` (se :ref:`typesnumeric`). I många numeriska sammanhang beter sig ``False`` och ``True`` som heltalen 0 respektive 1. Det är dock inte rekommenderat att förlita sig på detta; konvertera explicit med :func:`int` istället.",
+    "proposal": ":class:`bool` är en underklass till :class:`int` (se :ref:`typesnumeric`). I många numeriska sammanhang beter sig ``False`` och ``True`` som heltalen 0 respektive 1. Det är dock inte rekommenderat att förlita sig på detta; konvertera explicit med :func:`int` i stället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:f23b512d1ab0a355b67a6d4e4a32c7a2:l:sv",
+    "source": "Python supports a concept of iteration over containers.  This is implemented using two distinct methods; these are used to allow user-defined classes to support iteration.  Sequences, described below in more detail, always support the iteration methods.",
+    "previous": "Python stöder ett koncept för iteration över behållare.  Detta implementeras med hjälp av två olika metoder; dessa används för att låta användardefinierade klasser stödja iteration.  Sekvenser, som beskrivs mer i detalj nedan, stöder alltid iterationsmetoderna.",
+    "proposal": "Python stöder ett koncept för iteration över behållare.  Detta implementeras med hjälp av två olika metoder; dessa används för att låta användardefinierade klasser stödja iteration.  Sekvenser, som beskrivs mer i detalj nedan, stöder alltid iterationsmetoderna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:ec33ff4e4a04f2b69e5acabe4054db90:l:sv",
+    "source": "One method needs to be defined for container objects to provide :term:`iterable` support:",
+    "previous": "En metod måste definieras för containerobjekt för att ge stöd för :term:`iterable`:",
+    "proposal": "En metod måste definieras för containerobjekt för att ge stöd för :term:`iterable`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:4db48b9f60bdaeeb15113252c8602426:l:sv",
+    "source": "Return an :term:`iterator` object.  The object is required to support the iterator protocol described below.  If a container supports different types of iteration, additional methods can be provided to specifically request iterators for those iteration types.  (An example of an object supporting multiple forms of iteration would be a tree structure which supports both breadth-first and depth-first traversal.)  This method corresponds to the :c:member:`~PyTypeObject.tp_iter` slot of the type structure for Python objects in the Python/C API.",
+    "previous": "Returnerar ett :term:`iterator`\\-objekt.  Objektet måste ha stöd för iteratorprotokollet som beskrivs nedan.  Om en container stöder olika typer av iteration kan ytterligare metoder tillhandahållas för att specifikt begära iteratorer för dessa iterationstyper.  (Ett exempel på ett objekt som stöder flera former av iteration är en trädstruktur som stöder både bredd-först- och djup-först-traversering)  Denna metod motsvarar :c:member:`~PyTypeObject.tp_iter` slot i typstrukturen för Python-objekt i Python/C API.",
+    "proposal": "Returnerar ett :term:`iterator`\\-objekt.  Objektet måste ha stöd för iteratorprotokollet som beskrivs nedan.  Om en behållare stöder olika typer av iteration kan ytterligare metoder tillhandahållas för att specifikt begära iteratorer för dessa iterationstyper.  (Ett exempel på ett objekt som stöder flera former av iteration är en trädstruktur som stöder både bredden-först- och djupet-först-traversering).  Denna metod motsvarar :c:member:`~PyTypeObject.tp_iter` plats i typstrukturen för Python-objekt i Python/C API.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

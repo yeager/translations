@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:8bf82bb702df3321816df669ada5ee29:l:sv",
+    "source": "More precisely, if ``x`` is nonzero, then ``x.bit_length()`` is the unique positive integer ``k`` such that ``2**(k-1) <= abs(x) < 2**k``. Equivalently, when ``abs(x)`` is small enough to have a correctly rounded logarithm, then ``k = 1 + int(log(abs(x), 2))``. If ``x`` is zero, then ``x.bit_length()`` returns ``0``.",
+    "previous": "Närmare bestämt, om ``x`` inte är noll, så är ``x.bit_length()`` det unika positiva heltalet ``k`` så att ``2**(k-1) <= abs(x) < 2**k``. På motsvarande sätt gäller att när ``abs(x)`` är tillräckligt litet för att ha en korrekt avrundad logaritm, så är ``k = 1 + int(log(abs(x), 2))``. Om ``x`` är noll, så returnerar ``x.bit_length()`` ``0``.",
+    "proposal": "Närmare bestämt, om ``x`` inte är noll, så är ``x.bit_length()`` det unika positiva heltalet ``k`` så att ``2**(k-1) <= abs(x) < 2**k``. På motsvarande sätt gäller att när ``abs(x)`` är tillräckligt litet för att ha en korrekt avrundad logaritm, så är ``k = 1 + int(log(abs(x), 2))``. Om ``x`` är noll, så returnerar ``x.bit_length()`` ``0``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:feac4426e6ca2e7a8e1f76f96d5dda23:l:sv",
+    "source": "def bit_length(self):\n    s = bin(self)       # binary representation:  bin(-37) --> '-0b100101'\n    s = s.lstrip('-0b') # remove leading zeros and minus sign\n    return len(s)       # len('100101') --> 6",
+    "previous": "def bit_längd(self):\n    s = bin(self) # binär representation: bin(-37) --> '-0b100101'\n    s = s.lstrip('-0b') # ta bort ledande nollor och minustecken\n    return len(s) # len('100101') --> 6",
+    "proposal": "def bit_length(self):\n    s = bin(self) # binär representation: bin(-37) --> '-0b100101'\n    s = s.lstrip('-0b') # ta bort ledande nollor och minustecken\n    return len(s) # len('100101') --> 6",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:7c29537ae8789e09738524481eb0eba1:l:sv",
+    "source": "def bit_count(self):\n    return bin(self).count(\"1\")",
+    "previous": "def bit_count(self):\n    return bin(self).count(\"1\")",
+    "proposal": "def bit_count(self):\n    return bin(self).count(\"1\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:76d5dd74b6c2757246c9fb4481544348:l:sv",
+    "source": "The integer is represented using *length* bytes, and defaults to 1.  An :exc:`OverflowError` is raised if the integer is not representable with the given number of bytes.",
+    "previous": "Heltalet representeras med *längd* byte och standardvärdet är 1.  Ett :exc:`OverflowError` uppstår om heltalet inte kan representeras med det givna antalet byte.",
+    "proposal": "Heltalet representeras med *length* byte och standardvärdet är 1.  Ett :exc:`OverflowError` uppstår om heltalet inte kan representeras med det givna antalet byte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:04be212be920be37cf3663e97c6ffacd:l:sv",
+    "source": "The *byteorder* argument determines the byte order used to represent the integer, and defaults to ``\"big\"``.  If *byteorder* is ``\"big\"``, the most significant byte is at the beginning of the byte array.  If *byteorder* is ``\"little\"``, the most significant byte is at the end of the byte array.",
+    "previous": "Argumentet *byteorder* bestämmer den byteordning som används för att representera heltalet, och standardvärdet är ``\"big\"``.  Om *byteorder* är ``\"big\"`` ligger den mest signifikanta byten i början av bytearrayen.  Om *byteorder* är ``\"little\"`` ligger den mest signifikanta byten i slutet av bytearrayen.",
+    "proposal": "Argumentet *byteorder* bestämmer den byteordning som används för att representera heltalet, och standardvärdet är ``\"big\"``.  Om *byteorder* är ``\"big\"`` ligger den mest signifikanta byten i början av bytearrayen.  Om *byteorder* är ``\"little\"`` ligger den mest signifikanta byten i slutet av bytearrayen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:58a5927a55dfe13c769cf580d5981f4d:l:sv",
+    "source": "The *signed* argument determines whether two's complement is used to represent the integer.  If *signed* is ``False`` and a negative integer is given, an :exc:`OverflowError` is raised. The default value for *signed* is ``False``.",
+    "previous": "Argumentet *signed* avgör om tvåkomplement används för att representera heltalet.  Om *signed* är ``False`` och ett negativt heltal anges, uppstår ett :exc:`OverflowError`. Standardvärdet för *signed* är ``False``.",
+    "proposal": "Argumentet *signed* avgör om tvåkomplement används för att representera heltalet.  Om *signed* är ``False`` och ett negativt heltal anges, uppstår ett :exc:`OverflowError`. Standardvärdet för *signed* är ``False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:f3497fa8e8179f158d48831b4a02b641:l:sv",
+    "source": ">>> (65).to_bytes()\nb'A'",
+    "previous": ">>> (65).to_bytes()\nb'A'",
+    "proposal": ">>> (65).to_bytes()\nb'A'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:0755a4a81985cc4466ecf88c82794712:l:sv",
+    "source": "However, when using the default arguments, don't try to convert a value greater than 255 or you'll get an :exc:`OverflowError`.",
+    "previous": "När du använder standardargumenten ska du dock inte försöka konvertera ett värde som är större än 255, för då får du ett :exc:`OverflowError`.",
+    "proposal": "När du använder standardargumenten ska du dock inte försöka konvertera ett värde som är större än 255, för då får du ett :exc:`OverflowError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:b2cf4bceea43b4ffc204242f241f4667:l:sv",
+    "source": "Added default argument values for ``length`` and ``byteorder``.",
+    "previous": "Lagt till standardargumentvärden för ``length`` och ``byteorder``.",
+    "proposal": "Lagt till standardargumentvärden för ``length`` och ``byteorder``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:56a54ea62930c6ca465abf9582196846:l:sv",
+    "source": "The *byteorder* argument determines the byte order used to represent the integer, and defaults to ``\"big\"``.  If *byteorder* is ``\"big\"``, the most significant byte is at the beginning of the byte array.  If *byteorder* is ``\"little\"``, the most significant byte is at the end of the byte array.  To request the native byte order of the host system, use :data:`sys.byteorder` as the byte order value.",
+    "previous": "Argumentet *byteorder* bestämmer den byteordning som används för att representera heltalet, och standardvärdet är ``\"big\"``.  Om *byteorder* är ``\"big\"`` ligger den mest signifikanta byten i början av bytearrayen.  Om *byteorder* är ``\"little\"`` ligger den mest betydelsefulla byten i slutet av bytearrayen.  Om du vill begära värdsystemets inbyggda byteordning använder du :data:`sys.byteorder` som värde för byteordningen.",
+    "proposal": "Argumentet *byteorder* bestämmer den byteordning som används för att representera heltalet, och standardvärdet är ``\"big\"``.  Om *byteorder* är ``\"big\"`` ligger den mest signifikanta byten i början av bytearrayen.  Om *byteorder* är ``\"little\"`` ligger den mest signifikanta byten i slutet av bytearrayen.  Om du vill begära värdsystemets ursprungliga byteordning använder du :data:`sys.byteorder` som värde för byteordningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:0cebdd812e7b09c0b846b76192eaf938:l:sv",
+    "source": "Added default argument value for ``byteorder``.",
+    "previous": "Lagt till standardargumentvärde för ``byteorder``.",
+    "proposal": "Lagt till standardargumentvärde för ``byteorder``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:20ea0d581bde2ed3e5f85f72a4059453:l:sv",
+    "source": "Return a pair of integers whose ratio is equal to the original integer and has a positive denominator.  The integer ratio of integers (whole numbers) is always the integer as the numerator and ``1`` as the denominator.",
+    "previous": "Returnerar ett par heltal vars kvot är lika med det ursprungliga heltalet och har en positiv nämnare.  Heltalsförhållandet mellan heltal (hela tal) är alltid heltalet i täljaren och ``1`` i nämnaren.",
+    "proposal": "Returnerar ett par heltal vars kvot är lika med det ursprungliga heltalet och har en positiv nämnare.  Heltalsförhållandet mellan heltal (hela tal) är alltid heltalet i täljaren och ``1`` i nämnaren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:31c208ef3931fa21df8866a0107937c1:l:sv",
+    "source": "Returns ``True``. Exists for duck type compatibility with :meth:`float.is_integer`.",
+    "previous": "Returnerar ``True``. Existerar för kompatibilitet med :meth:`float.is_integer`.",
+    "proposal": "Returnerar ``True``. Existerar för kompatibilitet med :meth:`float.is_integer`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:03654977f9511c0bbc73ef57766c1f74:l:sv",
+    "source": "The float type implements the :class:`numbers.Real` :term:`abstract base class`. float also has the following additional methods.",
+    "previous": "Typen float implementerar :class:`numbers.Real` :term:`abstract base class`. float har också följande ytterligare metoder.",
+    "proposal": "Typen ``float`` implementerar :class:`numbers.Real` :term:`abstract base class`. ``float`` har också följande ytterligare metoder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:0e4ef4df3c06e874ab3cdfdb817b1920:l:sv",
+    "source": "If the argument is an integer or a floating-point number, a floating-point number with the same value (within Python's floating-point precision) is returned.  If the argument is outside the range of a Python float, an :exc:`OverflowError` will be raised.",
+    "previous": "Om argumentet är ett heltal eller ett flyttal, returneras ett flyttal med samma värde (inom Pythons flyttalsprecision).  Om argumentet ligger utanför intervallet för en Python-flottör, kommer ett :exc:`OverflowError` att uppstå.",
+    "proposal": "Om argumentet är ett heltal eller ett flyttal, returneras ett flyttal med samma värde (inom Pythons flyttalsprecision).  Om argumentet ligger utanför intervallet för ett Python-flyttal, kommer ett :exc:`OverflowError` att uppstå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:2b5d1fcde135b46b89591ed903846e5f:l:sv",
+    "source": "For a general Python object ``x``, ``float.from_number(x)`` delegates to ``x.__float__()``. If :meth:`~object.__float__` is not defined then it falls back to :meth:`~object.__index__`.",
+    "previous": "För ett allmänt Python-objekt ``x`` delegerar ``float.from_number(x)`` till ``x.__float__()``. Om :meth:`~object.__float__` inte är definierad faller den tillbaka till :meth:`~object.__index__`.",
+    "proposal": "För ett allmänt Python-objekt ``x`` delegerar ``float.from_number(x)`` till ``x.__float__()``. Om :meth:`~object.__float__` inte är definierad används i stället till :meth:`~object.__index__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:3fb65ef1e10520f59a57acee552d6bdf:l:sv",
+    "source": "Return a pair of integers whose ratio is exactly equal to the original float. The ratio is in lowest terms and has a positive denominator.  Raises :exc:`OverflowError` on infinities and a :exc:`ValueError` on NaNs.",
+    "previous": "Returnerar ett par heltal vars kvot är exakt lika med den ursprungliga floaten. Kvoten är i lägsta termer och har en positiv nämnare.  Utlöser :exc:`OverflowError` på oändligheter och ett :exc:`ValueError` på NaNs.",
+    "proposal": "Returnerar ett par heltal vars kvot är exakt lika med det ursprungliga flyttalet. Kvoten är i lägsta termer och har en positiv nämnare.  Utlöser :exc:`OverflowError` på oändligheter och ett :exc:`ValueError` på NaN-värden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:17901b45c2dda6e5ae018a163dee0879:l:sv",
+    "source": "Return ``True`` if the float instance is finite with integral value, and ``False`` otherwise::",
+    "previous": "Returnerar ``True`` om float-instansen är finit med integrerat värde, och ``False`` annars::",
+    "proposal": "Returnerar ``True`` om flyttalsinstansen är ändlig och har ett heltalsvärde, annars ``False``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:f3fbd3f31a8de17a23d60326afc2a059:l:sv",
+    "source": "Two methods support conversion to and from hexadecimal strings.  Since Python's floats are stored internally as binary numbers, converting a float to or from a *decimal* string usually involves a small rounding error.  In contrast, hexadecimal strings allow exact representation and specification of floating-point numbers.  This can be useful when debugging, and in numerical work.",
+    "previous": "Två metoder stöder konvertering till och från hexadecimala strängar.  Eftersom Pythons flyttal lagras internt som binära tal innebär konvertering av ett flyttal till eller från en *decimal* sträng vanligtvis ett litet avrundningsfel.  Däremot tillåter hexadecimala strängar exakt representation och specifikation av flyttal.  Detta kan vara användbart vid felsökning och i numeriskt arbete.",
+    "proposal": "Två metoder stöder konvertering till och från hexadecimala strängar.  Eftersom Pythons flyttal lagras internt som binära tal innebär konvertering av ett flyttal till eller från en *decimal* sträng vanligtvis ett litet avrundningsfel.  Däremot tillåter hexadecimala strängar exakt representation och specifikation av flyttal.  Detta kan vara användbart vid felsökning och i numeriskt arbete.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:bfe835f045d0131662a0e3de6d05e6da:l:sv",
+    "source": "Return a representation of a floating-point number as a hexadecimal string.  For finite floating-point numbers, this representation will always include a leading ``0x`` and a trailing ``p`` and exponent.",
+    "previous": "Returnerar en representation av ett flyttal som en hexadecimal sträng.  För finita flyttal kommer denna representation alltid att innehålla en inledande ``0x`` och en efterföljande ``p`` och exponent.",
+    "proposal": "Returnerar en representation av ett flyttal som en hexadecimal sträng.  För finita flyttal kommer denna representation alltid att innehålla en inledande ``0x`` och en efterföljande ``p`` och exponent.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
