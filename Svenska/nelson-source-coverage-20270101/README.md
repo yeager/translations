@@ -81,3 +81,7 @@ The solver-followup.json review records 48 further corrections to numerical solv
 ## File and filesystem follow-up
 
 The file-followup.json review records 81 corrections to file operations, application packaging, UI labels and code examples. Code options such as -file and -string are preserved. Full-catalog lint now reports 112 warnings and no errors. Format sequence and numeric literal checks passed. The catalog still contains 3,976 unique machine drafts requiring semantic review and has not been submitted to Weblate.
+
+## Graphics terminology follow-up
+
+The graphics-followup.json review records 79 corrections to figure, plotting, graphics object and UI messages. Format and numeric checks passed. Full-catalog lint reports 112 warnings and no errors. There are 3,897 unique machine drafts still requiring semantic review. No Weblate submission was made.

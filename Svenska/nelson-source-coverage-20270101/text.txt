@@ -176,13 +176,13 @@ Tänk måste vara en logisk skalär.
 Alternativnamnet stöds inte.
 "toplevel" förväntas som tredje argument.
 Samordnade vektorer måste ha samma antal element.
-Förväntat ett animerat grafikobjekt.
-Förväntat ett skalärt animerat grafikobjekt.
+Ett animatedline-grafikobjekt förväntas.
+Ett skalärt animatedline-grafikobjekt förväntas.
 Förväntade reella numeriska koordinater.
 MaximumNumPoints måste vara en positiv numerisk skalär.
 Nonnegativ skalärvärde förväntas.
 Positivt skalärt värde förväntas.
-Annotation förälder måste vara en figur.
+Överordnat objekt för en annotation måste vara en figur.
 Annotering typ måste vara en sträng.
 Linjeannoteringskoordinater måste vara numeriska tvåelementsvektorer.
 Shape annotation position måste vara en numerisk fyrelement vektor.
@@ -335,12 +335,12 @@ varaktighet på några sekunder förväntas.
 Varaktighet > 0 förväntat.
 Semi-axar måste vara numeriska.
 Det enda indataargumentet måste vara en matris med två kolumner eller en vektor med två element.
-Förälder måste vara ett figur- eller UI-containergrafikobjekt.
-Verktygsfält måste vara ett axelverktygsfälthandtag eller tomt.
+Det överordnade objektet måste vara ett grafikobjekt för en figur eller en UI-behållare.
+Verktygsfältet måste vara en referens till ett axelverktygsfält eller vara tomt.
 Enheter som inte stöds: %s
-Axes objekt har inte en giltig föräldersfigur.
+Axelobjektet saknar en giltig överordnad figur.
 Ett axelobjekt kan inte vara ett underobjekt till TabGroup.
-Ogiltig förälder: behållare är inte knuten till en figur.
+Ogiltigt överordnat objekt: behållaren är inte kopplad till någon figur.
 Okänt kommandoalternativ:%s
 Vektorn måste ha 4, 6 eller 8 element.
 Ett backgroundPool-handtag förväntades.
@@ -417,7 +417,7 @@ Egenskapen är skrivskyddad: %s
 %s måste vara ett grafikobjekt.
 Axes måste vara ett axelobjekt.
 Egenskapsnamnet måste vara en strängskalär.
-Ogiltig bubbla legend titel.
+Ogiltig titel för bubbeldiagrammets teckenförklaring.
 Egenskapen är skrivskyddad: %s
 Okänd egenskap: %s
 Värdet måste vara en 1x2 vektor av numerisk typ där det andra elementet är större än det första.
@@ -778,7 +778,7 @@ Form måste vara 'full', 'same' eller 'valid'.
 Indata måste vara arrayer med numeriska värden, tecken eller logiska värden.
 Kan inte kopiera figuren till klippbordet.
 Ogiltigt handtag.
-Kan inte kopiera root grafik objekt.
+Det går inte att kopiera rotgrafikobjektet.
 Autentisering misslyckades: nyckeln, nonce, tillhörande data eller krypterat meddelande är fel.
 Krypterat meddelande måste vara minst 16 byte (autentiseringstaggen).
 Kan inte fördela Argon2-arbetsområdet (%d KiB).
@@ -1496,7 +1496,7 @@ Kan inte öppna exempel galleri.
 %s måste vara fyrkantig.
 %s måste vara en vektor.
 X måste vara en array av typen single eller double.
-Första argumentet måste vara ett enda figurhandtag.
+Första argumentet måste vara en referens till en enda figur.
 Andra argumentet måste vara ett filnamn som en teckenvektor eller strängskalare.
 Indataargument #1: förväntat befintlig fil.
 Indataargument #2: förväntat befintlig katalog.
@@ -1624,7 +1624,7 @@ Minst en punkt med två eller flera koordinater som förväntas.
 Ogiltig indexering för scatteredInterpolant.
 Indataargument #%d: skalär förväntat.
 Namnvärdesargument förväntas.
-Plottning stöds endast för tvådimensionella ingångar.
+Plottning stöds endast för tvådimensionella indata.
 %s måste vara en numerisk matris med minst två kolumner.
 %s måste ha två eller tre kolumner.
 %s måste ha samma antal kolumner som poäng.
@@ -1700,7 +1700,7 @@ Det första argumentet måste vara ett funktionshandtag som inte tar några inda
 Andra argumentet måste vara ett icke-negativt heltal.
 Antalet avståndsvärden stämmer inte överens.
 Förväntade en skalär struktur.
-Förväntad text i renderer informationsfältet.
+Text förväntas i renderarens informationsfält.
 Återanropsvärdet måste vara en teckenvektor, ett funktionshandtag eller en cellmatris som innehåller en teckenvektor eller ett funktionshandtag.
 Objekt har inga data att titta på.
 Kan inte skriva fil: %s
@@ -1725,8 +1725,8 @@ Förväntat: ändligt värde.
 "%s" förväntas.
 Förväntat: grafikobjekt.
 Förväntat: grafikobjekt.
-Förväntat grafiskt objekthandtag (s).
-Förväntat grafiskt objekt eller webbgrafikhandtag.
+En eller flera referenser till grafikobjekt förväntas.
+Ett grafikobjekt eller en referens till ett webbgrafikobjekt förväntas.
 Förväntat: grafikobjekt.
 Förväntat: graphics_object.
 Ett handtag för egenskapen förväntades.
@@ -1737,10 +1737,10 @@ Nodhandtag förväntat för en trädhändelse.
 Värdet måste vara en reell numerisk vektor med %s-element.
 [x y] förväntat.
 Värdet bör vara ett positivt heltal > 0.
-Scalar grafikobjekt förväntas.
+Ett skalärt grafikobjekt förväntas.
 En sträng för egenskapen förväntades.
 UI-komponent förväntas.
-Kan inte exportera siffra.
+Det går inte att exportera figuren.
 Det går inte att läsa den exporterade figuren.
 FIG-fil förväntas.
 Omöjligt att skapa figur.
@@ -1756,7 +1756,7 @@ Figurobjekt ändrades; vyhistorien rensades.
 Ogiltigt val för egenskapen.
 För många indataargument.
 Indata måste vara ett handtag till ett axelobjekt.
-Okänd figur åtgärd.
+Okänd figuråtgärd.
 Fel typ för #%d argument.
 Axelobjektet tillhör en annan figur.
 Överordnat objekt måste anges med ett handtag till ett axelobjekt.
@@ -1771,10 +1771,10 @@ Colormap måste vara en M × 3-array av typen single eller double med värden i 
 Värdet måste vara en reell numerisk skalär eller vektor.
 Begränsningar måste vara två ökade datumtidsvärden.
 Värdet måste vara en teckenvektor med avgränsaren '|', en teckenmatris, en strängarray eller en cellarray med teckenvektorer.
-Giltig figur och väg för ett stödt bildformat som förväntas.
+En giltig figur och en sökväg för ett bildformat som stöds förväntas.
 PNG, SVG eller PDF-format förväntas.
 Exportskala måste vara mellan en och fyra.
-Ogiltigt figurhandtag.
+Ogiltig referens till en figur.
 Funktionen måste returnera reella numeriska värden.
 Förväntat: giltigt grafikobjekt.
 Gruppdata måste ha samma antal element som data.
@@ -1788,7 +1788,7 @@ Ogiltiga parameter–värde-par.
 NumBins måste vara en positiv skalär eller en tvåelementvektor.
 Värdet måste vara 'on' eller 'off'.
 Ogiltigt utdataargument.
-Pan överstiger det finita axelområdet.
+Panoreringen överskrider axlarnas ändliga intervall.
 Ogiltig parameter "%s".
 Överordnat objekt måste vara ett axelobjekt eller ett hggroup-objekt.
 Föräldrainmatning måste vara ett polaraxobjekt.
@@ -1848,7 +1848,7 @@ Egenskapen är skrivskyddad: %s
 Real numeriska data förväntas.
 Ett grafiskt axel-, diagram- eller figurobjekt förväntas.
 Replayer bunt som inte finns: %s. Bygg det med: npm spring build:replayer.
-Kan inte exportera figurscen.
+Det går inte att exportera figurens scen.
 Ett giltigt skalärt grafikobjekt förväntas som första argument.
 En riktig fyrelement numerisk vektor förväntas som andra argument.
 En logisk skalär förväntas som ett tredje argument.
@@ -1882,10 +1882,10 @@ Streamline vertika måste vara numeriska arrayer med tre kolumner.
 Logisk skalär förväntas.
 En, två, fyra, fem eller sex indataargument förväntas.
 Kan inte göra webbdisplay lista.
-Kan inte uppdatera figurvy.
-Web grafik hantera förväntat.
-Ogiltig webbsiffra nyckelhändelse.
-Kan inte göra figur som PNG.
+Det går inte att uppdatera figurvyn.
+En referens till ett webbgrafikobjekt förväntas.
+Ogiltig tangentbordshändelse för webbfiguren.
+Det går inte att rendera figuren som PNG.
 %s med egenskaper:
 Fel typ för indataargumenten.
 XData och YData måste ha samma antal element.
@@ -2022,7 +2022,7 @@ Inbyggda funktioner, MEX-funktioner och anonyma funktioner har inga kommentarer.
 Färgdata förväntas.
 ColorData måste anges som ett positionsargument.
 ColorVariable måste välja en numerisk vektor.
-Förälder är ett raderat grafikobjekt.
+Det överordnade objektet är ett borttaget grafikobjekt.
 Det går inte att lägga till en värmekarta i ett axelobjekt. Stäng av hold.
 Axelns etiketter måste vara tecken, strängar, cellarrayer med strängar eller numeriska värden.
 En värmekarta kan inte hålla en %s.
@@ -2030,7 +2030,7 @@ En värmekarta kan inte hålla en %s.
 ColorLimits måste vara en två-element ökande numerisk vektor.
 ColorVariable måste ha samma antal rader som XVariable och YVariable.
 Antal axeletiketter måste matcha färgdatastorleken.
-Förälder måste vara en figur, en ui behållare eller en lutad layout.
+Det överordnade objektet måste vara en figur, en UI-behållare eller en layout med rutor.
 Tabellvariablerna X och Y måste ha samma antal rader.
 %s måste vara en tre-element numerisk vektor.
 Tabell, x variabel och y variabel förväntas.
@@ -2123,7 +2123,7 @@ Den affina transformationsmatrisens sista kolumn måste vara [0 0 0 1].
 Antialiasering måste vara logisk eller på/av.
 %s struktureringselement kräver %s.
 Colormap måste vara en matris av typen double med värden i intervallet [0, 1].
-Colormap måste ha minst tre kolumner.
+Färgkartan måste ha minst tre kolumner.
 %s stöds inte.
 Connected-component ImageSize måste beskriva en 3-D-volym.
 Anslutna komponenter pixel index är ogiltiga.
@@ -2165,7 +2165,7 @@ Första argumentet måste vara en geometrisk omvandlingsstruktur.
 Första argumentet måste vara en numerisk eller logisk matris som representerar en bild.
 %s måste vara en icke-negativ finit skalär.
 %s måste vara av typen double, single eller logical.
-HSV färgkarta värden måste vara i intervallet [0, 1].
+HSV-färgkartans värden måste ligga i intervallet [0, 1].
 %s måste vara av typen double, single eller logical.
 %s måste vara en M-by-N-by-3-array.
 Bild måste vara en array.
@@ -2355,7 +2355,7 @@ Impossible read bildfil: %s
 Färgkartans parameter måste vara en sträng ('optimized' eller 'original').
 Parametern Antialiasing måste vara ett logiskt värde eller en sträng.
 Antialiasing måste vara 'true', 'false', 'on' eller 'off'.
-Colormap måste vara en Nx3 numerisk array.
+Färgkartan måste vara en numerisk N × 3-array.
 Colormap parameter måste vara 'optimized' eller 'original'.
 Parametern Dither måste vara ett logiskt värde.
 Indexerad bild måste vara numerisk.
@@ -2388,7 +2388,7 @@ Utdatastorleken måste innehålla tre dimensioner.
 Alpha stöds inte med uint16 bilddata.
 Kan inte spara bildfil: %s (%s)
 Färgkartan bör ha tre kolumner.
-En färgkarta kan endast användas med en MxN indexerad bild.
+En färgkarta kan bara användas med en indexerad M × N-bild.
 Fel storlek på AlphaMap.
 Fel värde för fördröjningstiden. Ett värde i [0, 655] förväntades.
 Bilddata måste ha formen MxN eller MxNx3.
@@ -2825,9 +2825,9 @@ Etiketter måste vara värden av typen datetime, duration, double eller single.
 Ingångar måste vara numeriska.
 Indataargument måste innehålla positiva heltal.
 Ett eller flera handtag till axel- eller plottobjekt förväntas.
-Förväntat plot objekt handtag(s).
+En eller flera referenser till plottobjekt förväntas.
 Förväntat en strängskalare.
-Ogiltigt legendariskt argument.
+Ogiltigt argument för teckenförklaringen.
 Etiketter måste vara teckenvektorer, strängarrayer eller cellarrayer av teckenvektorer.
 Plottobjektet måste tillhöra ett axelobjekt.
 Plot-objekt måste tillhöra målaxlarna.
@@ -3876,7 +3876,7 @@ Okänd egenskap för %s.
 Okänd %s alternativnamn.
 Okänd ODE-lösare.
 Okänd output callback flag.
-Okänd output plot typ.
+Okänd typ av utdataplott.
 Okänd egenskap för %s.
 Okänd egenskap för %s.
 %s-poster måste vara positiva konstanter.
@@ -4027,7 +4027,7 @@ GroupData måste ha ett element per rad.
 Antal koordinatetiketter måste matcha antalet variabler.
 Tabellen måste innehålla numeriska variabler.
 En numerisk matris eller tabell förväntades.
-ParallelCoordinatesPlot kan inte vara ett barn av Axes.
+ParallelCoordinatesPlot kan inte vara ett underordnat objekt till Axes.
 Ange 'GroupVariable' med ett par bestående av egenskapsnamn och värde.
 Data måste innehålla minst ett ändligt värde.
 Datavärden måste vara icke-negativa.
@@ -4043,7 +4043,7 @@ Alternativet för parquetwrite stöds inte.
 Ogiltigt alternativ för isonormals.
 Ogiltigt alternativ för isoyta.
 V måste vara en reell numerisk eller logisk 3-D-array.
-Skiva ytor måste ha samma storlek.
+Arrayerna för skivytorna måste ha samma storlek.
 För CDataMapping förväntades värdet scaled eller direct.
 Ogiltig EdgeColor-parameter.
 Ogiltig färgspecifikation för ytan.
@@ -4110,7 +4110,7 @@ Företräde finns inte: %s
 Värdet måste vara en cellarray med ett värde för varje preferens.
 Felaktigt värde för argument #%d: det finita värdet som förväntas.
 Fel värde för argument #%d: reellt värde förväntas.
-Förväntat figur grafik objekt.
+Ett figurgrafikobjekt förväntas.
 Ett filnamn krävs för att skriva ut till en fil.
 Argumentet för print stöds inte.
 Ogiltig upplösning: %s
@@ -4308,12 +4308,12 @@ Endast en struktur kan sparas med -struktur.
 Formatet stöds inte: %s
 Föräldrakatalogen finns inte: %s
 Det går inte att spara bilden.
-HTML-siffran export är otillgänglig (replayer VVS inte hittades).
+Export av figuren till HTML är inte tillgänglig (stödet för återuppspelning hittades inte).
 Figurnumret ligger utanför intervallet. Det måste vara mellan 1 och 2147483647.
 Ogiltigt handtag.
 Det går inte att spara bilden.
 Föräldrakatalogen finns inte: %s
-Förväntat grafikobjekt (er).
+Ett eller flera figurgrafikobjekt förväntas.
 Ogiltigt filnamn.
 Giltig version förväntas.
 Sökvägen sparades inte eftersom filen inte kunde skrivas: %s
@@ -4571,7 +4571,7 @@ XVariable måste innehålla ett namn eller ett namn per tabell.
 Logisk skalär förväntas.
 Inga variabler som kan plottas hittades.
 En tabell, en tidtabell eller en array som kan plottas förväntas.
-För många variabler att tomt.
+För många variabler att plotta.
 XVariable stöds endast när indata är en tabell.
 Ogiltig LineSpec-sträng.
 Y måste vara en vektor eller matris.
@@ -5452,19 +5452,19 @@ Namnvärdesargument måste komma i par.
 Formatet måste innehålla minst en konverteringsspecifikator.
 Okänd alternativ "%s".
 Ostödd konverteringsspecifikator: %%%s
-En siffra krävs för att tillämpa ett tema.
-Första argumentet måste vara ett grafikobjekthandtag.
+En figur krävs för att tillämpa ett tema.
+Första argumentet måste vara en referens till ett grafikobjekt.
 GridSize kan endast ställas in när alla plattor i layouten är tomma.
 %s måste vara en två-element positiv integervektor.
-Förälder måste vara en figur, en panel, en flik eller en TiledChartLayout.
+Det överordnade objektet måste vara en figur, en panel, en flik eller en TiledChartLayout.
 Ogiltigt föräldrahandtag.
 tiledlayout (m,n) kräver både m och n rutnät dimensioner.
 Egenskapen är skrivskyddad: %s
 Okänd egenskap: %s
-Argumentet måste vara ett grafikobjekt handtag eller TiledChartLayout med rad / kol.
+Argumentet måste vara en referens till ett grafikobjekt eller en TiledChartLayout med rad och kolumn.
 Ogiltigt antal argument.
 Rå- och kolumnargument måste ha samma antal element.
-Argumentet måste vara ett grafikobjekthandtag.
+Argumentet måste vara en referens till ett grafikobjekt.
 Ogiltigt antal argument.
 %s definieras inte för dessa operands.
 Alla ingångar måste vara tidsserieobjekt.
@@ -5794,25 +5794,25 @@ Fel typ för #%d argument.
 Fel typ för argument #%d: %s förväntas.
 Fel typ för argument #%d: %s förväntas.
 Det andra argumentet måste vara 'all'.
-Tree eller TreeNode grafikobjekt förväntas.
-Ogiltig förälder: Figur eller UI container grafik objekt förväntas.
+Ett grafikobjekt av typen Tree eller TreeNode förväntas.
+Ogiltigt överordnat objekt: ett grafikobjekt av typen figur eller UI-behållare förväntas.
 Ett egenskapsnamn förväntas: en teckenvektor eller en strängskalär.
 Förälder måste vara ett ButtonGroup-objekt.
 TabGroup förälder kan endast innehålla Tab-objekt.
 Förälder måste vara ett TabGroup-objekt.
 Förälder måste vara ett Tree eller TreeNode-objekt.
-Ogiltig förälder: behållare är inte knuten till en figur.
+Ogiltigt överordnat objekt: behållaren är inte kopplad till någon figur.
 Fel antal indataargument: par med egenskap och värde förväntas.
 Egenskapen är skrivskyddad: %s
-Figur, uipanel, uibuttongroup eller uitab förväntas.
+En figur, uipanel, uibuttongroup eller uitab förväntas.
 Förväntat: grafikobjekt av typen uicontrol.
 Ogiltigt bildformat. En array med värden i [0. 1.] förväntades.
 Ogiltigt bildformat. En tredimensionell array med tre färgkanaler förväntades.
-Figur, uipanel, uibuttongroup, uitab eller uicontrol grafiska objekt förväntas.
+Ett grafikobjekt av typen figure, uipanel, uibuttongroup, uitab eller uicontrol förväntas.
 "Value" måste vara en numerisk skalär.
 "Value" måste vara en del av "objekt" eller "ItemsData".
 "Value" måste vara en teckenvektor eller skalärsträng.
-Ogiltig förälder: behållare är inte knuten till en figur.
+Ogiltigt överordnat objekt: behållaren är inte kopplad till någon figur.
 Egenskapen är skrivskyddad: %s
 "Value" måste vara en del av "objekt" eller "ItemsData".
 'ValueIndex' måste vara ett giltigt index i 'Items'.
@@ -5830,9 +5830,9 @@ En teckenvektor eller en skalär sträng förväntas.
 Okänd uihtml spik kommandot.
 "Value" måste vara en del av "objekt" eller "ItemsData".
 Figurförälder förväntas för kontextmeny.
-Kontextmeny grafik objekt förväntas.
-Meny eller kontextmeny grafik objekt förväntas.
-Figur, kontextmeny eller menyförälder förväntas.
+Ett grafikobjekt för en kontextmeny förväntas.
+Ett grafikobjekt för en meny eller kontextmeny förväntas.
+En figur, kontextmeny eller ett överordnat menyobjekt förväntas.
 Förälder kan inte innehålla menyobjekt.
 Egenskapen är skrivskyddad: %s
 %s filer stöds inte.
@@ -6087,7 +6087,7 @@ Filnamnet är inte kopplat till något program.
 Argumentet 'name' kräver tre indataargument.
 Överordnat objekt måste vara en figur eller ett axelobjekt.
 Egenskapen är skrivskyddad: %s
-WordCloudChart kan inte vara ett barn av axlar.
+WordCloudChart kan inte vara ett underordnat objekt till Axes.
 Word-data förväntas.
 Dictionary JSON-nycklar måste vara text eller numeriska eller logiska skalärvärden.
 Dictionary JSON-nycklar måste vara skalärvärden.
@@ -6270,7 +6270,7 @@ Ett kolumnnummer på 1 eller mer förväntas som ett tredje argument.
 Ett filnamn förväntas som första argument.
 Ett linjenummer på 1 eller mer förväntas som andra argument.
 En ny version är tillgänglig: %s
-Ett skalärt grafikobjekt hantera förväntas.
+En referens till ett skalärt grafikobjekt förväntas.
 En tabell måste vara tvådimensionell.
 Ett tabellvariabelnamn måste vara en strängskalär eller en teckenvektor.
 Ett tabellvariabelindex måste vara en numerisk array med positiva reella heltal, en logisk array, en teckenvektor, en strängarray eller en cellarray med teckenvektorer.
@@ -6298,11 +6298,11 @@ Alla avsnitt
 Alla tabeller som horisontellt konkateneras måste ha samma radnamn.
 Alla noll
 Tillåt en gång
-Tillåt popup-fönster för att öppna figuren print förhandsgranskning.
+Tillåt popupfönster för att öppna figurens utskriftsförhandsvisning.
 Fråga alltid
 Alltid för denna fil
 Amplitud
-Ett axehandtag förväntas.
+En referens till ett axelobjekt förväntas.
 Ett oväntat fel inträffade när du utför kommandot.
 Ett oväntat fel inträffade när du bearbetade ett interprocessmeddelande.
 Applikationsfontstorlek:
@@ -6558,7 +6558,7 @@ Visa inte denna dialog igen.
 Dock in desktop
 Docka panel
 Dock redaktören i Nelson skrivbordet
-Dock figuren i Nelson skrivbordet
+Docka figuren i Nelsons skrivbord
 Dokumentation
 Dokumentationen öppnades på en ny flik i webbläsaren.
 Dokumentation: %s
@@ -6571,7 +6571,7 @@ Ladda ner
 Ladda ner %1
 Dra en låda för att zooma in; klicka för att zooma in, Skift-klicka för att zooma ut
 Drag och drop
-Dra provräkningen nedan och re-run - figuren visas inline.
+Dra i reglaget för antalet sampel nedan och kör igen – figuren visas direkt i dokumentet.
 Dra till Pan
 Drag att rotera
 Dragstångsorgel
@@ -6672,7 +6672,7 @@ Export
 Exportera PNG, SVG eller PDF till din dator som en nedladdning, utan skrivbordsgränssnittet
 Exportprofilerrapport
 Exportera konsoltext till …
-Exportsiffra
+Exportera figur
 Export är tillgänglig när utförandet har avslutats.
 Exportprofilrapport
 Exportera markerad text till …
@@ -6693,9 +6693,9 @@ feb
 Feed URL...
 Fält
 Figur %1
-Figur navigering
-Figur egenskaper
-Figur redo att skriva ut
+Figurnavigering
+Figuregenskaper
+Figuren är klar för utskrift
 Fil
 Filen %1 finns inte. Vill du skapa den?
 Filen %1 ändrades av ett annat program.
@@ -6730,7 +6730,7 @@ Hitta...
 Hitta:
 Hitta...
 Fit
-Fit (F): passa de valda axlarna till data och hålla den aktuella orienteringen. Dubbelklicka på en subplot för att passa den.
+Anpassa (F) axlarna i det valda deldiagrammet till data och behåll den aktuella orienteringen. Dubbelklicka på ett deldiagram för att anpassa det.
 Fix
 Fix Alla triviala kodfrågor
 Fix Code Problem
@@ -6952,7 +6952,7 @@ Moduler Registry
 mån
 Måndag
 Fler åtgärder
-Fler figur åtgärder
+Fler figuråtgärder
 Fler paneler
 Fler verktygsfältgrupper
 Flytta Bottom
@@ -7007,8 +7007,8 @@ Ingen C++ kompilator konfigurerad. Se: doc supported_compiler.
 Inga breakpoints
 Inga katalogtester tillgängliga.
 Ingen dokumentation hittades för "%1".
-Ingen exporterad siffra mottagen.
-Ingen siffra mottagen för utskrift.
+Ingen exporterad figur togs emot.
+Ingen figur togs emot för utskrift.
 Inga mappar
 Inga ytterligare framsteg möjlig.
 
@@ -7083,7 +7083,7 @@ Open Variable
 Öppna filer
 Öppna i Editor
 Öppna i Editor...
-Öppet i figurfönstret
+Öppna i figurfönster
 Öppna nya siffror dockade i skrivbordet
 Öppna panelen Kodfrågor för detaljer.
 Öppna variabler
@@ -7120,7 +7120,7 @@ Package Manager, %1 uppdateringar tillgängliga
 Paketet finns redan i registret: %s %s. Användkraft för att ersätta det.
 Paket krävs genom installerade moduler: %s. Använda kraft för att ta bort det.
 Paket
-Pan (P): dra för att flytta utsikten inuti yxorna; hålla subploten på plats
+Panorera (P): dra för att flytta vyn inom axlarna och behåll deldiagrammet på plats
 Pan · dra för att flytta utsikten
 Panelåtgärder
 Panelflikar
@@ -7165,8 +7165,8 @@ Kontrollera webbadressen eller internetanslutningen.
 Vänligen navigera till en cell eller välj objekt som du vill ersätta med saknade värden.
 Plot
 Diagramgalleri
-Plot detaljer bar
-Plot sin(x) från -pi till Pi
+Fält med plottdetaljer
+Plotta sin(x) från -pi till pi
 Plots
 Plots...
 Plottade objekt
@@ -7175,7 +7175,7 @@ Pole-Zero Map
 Potens
 Inställningar
 Förbereda %d tester för %d arbetare.
-Förbereda figur...
+Förbereder figur…
 Förbereda tester
 Förberedelse: %s
 Preset
@@ -7230,7 +7230,7 @@ Inspelning - spela något
 Redo
 Redo (Ctrl+Y)
 Redo (Ctrl/Cmd+Shift+Z)
-Redo figur redigering
+Gör om figurändring
 Redo förra undone förändring
 Uppdatera
 Refresh nuvarande variabel
@@ -7259,7 +7259,7 @@ Ersätt alla
 Ersätts av Tom
 Ersätts av Empty Fel
 Ersätt utvalda objekt med saknade värden
-Byt ut referensen för återställningsvy med den valda subplotens aktuella vy
+Ersätt referensvyn för Återställ vy med det valda deldiagrammets aktuella vy
 Ersätt...
 Ersätt:
 Rapportmapp
@@ -7274,13 +7274,13 @@ Restart måste vara en positiv integerskalare.
 Återställ standard
 Återställ storlek
 Återställ standardlayouten
-Återställ den sparade orienteringen, kameran och gränserna för den valda subploten
+Återställ den sparade orienteringen, kameran och gränserna för det valda deldiagrammet
 Återställ vy
 Återanvänd kalibrering: isolerad baslinje.
 Återanvänd kalibrering: försök
 Högerklicka för att visa / dö kolumner
 Root Locus
-Rotera (R): ändra 3D-orienteringen av den valda subplot
+Rotera (R): ändra 3D-orienteringen för det valda deldiagrammet
 Rotera · dra för att ändra utsikten
 Egenskapen RowTimes måste innehålla en tidpunkt för varje rad i tidtabellen.
 Kör
@@ -7523,7 +7523,7 @@ Dokumentet %1 har ändrats.
 Vill du spara ändringarna?
 Dokumentationsvisaren är inte tillgänglig i denna värd.
 Modulen dynamic_link krävs för att bygga denna insticksmodul.
-Siffrornas utskriftsförhandsvisning kunde inte laddas.
+Figurens utskriftsförhandsvisning kunde inte laddas.
 Filen kunde inte skrivas helt.
 Filen är skrivskyddad.
 Filen flyttas till papperskorgen.
@@ -7594,7 +7594,7 @@ Undo Senaste förändringen
 Undock
 Undock (separat fönster)
 Undock redaktören från Nelson skrivbordet
-Undock figuren från Nelson skrivbordet
+Frigör figuren från Nelsons skrivbord
 Unik
 Unix (LF)
 Okänd modulnamn:
@@ -7707,7 +7707,7 @@ visa det här hjälpmeddelandet
 skriver inte ut välkomsttext och version vid start
 e.g. resultat = slät($var) (använd $var och $out)
 tom
-Siffra figur
+figur
 fil att köra i en befintlig process
 fil att köra i en ny process
 från %1
@@ -7758,7 +7758,7 @@ Ping misslyckades: %1
 Tryck på en nyckel
 Profilering...
 Profilering...
-rendera siffror med webbbackend (inga Qt-figurfönster)
+rendera figurer med webbens bakände (inga Qt-figurfönster)
 Rendering...
 radvektor
 Prover
