@@ -1,0 +1,107 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:171260cc6650b4abe1b6dd784b7b715c:l:sv",
+    "source": ">>> third_value = next(generator_iterator)\nTraceback (most recent call last):\n  ...\nStopIteration\n>>> third_value = next(generator_iterator)\nTraceback (most recent call last):\n  ...\nStopIteration",
+    "previous": null,
+    "proposal": ">>> third_value = next(generator_iterator)\nTraceback (most recent call last):\n  ...\nStopIteration\n>>> third_value = next(generator_iterator)\nTraceback (most recent call last):\n  ...\nStopIteration",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:ceb22095278fabd8ae213f62a13b5f7b:l:sv",
+    "source": "Commonly, an iterator is consumed via a :keyword:`for` loop, which implicitly calls :func:`next` repeatedly, and handles :exc:`StopIteration`::",
+    "previous": null,
+    "proposal": "Vanligtvis konsumeras en iterator i en :keyword:`for`-loop, som implicit anropar :func:`next` upprepade gånger och hanterar :exc:`StopIteration`::",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:b1349cf12d7c71099879a971f209cf67:l:sv",
+    "source": ">>> for value in generator_function():\n...     print(\"value from generator:\", value)\ngenerator starting\nvalue from generator: 123\ngenerator at line 4\nvalue from generator: 456\ngenerator ending",
+    "previous": null,
+    "proposal": ">>> for value in generator_function():\n...     print(\"value from generator:\", value)\ngenerator starting\nvalue from generator: 123\ngenerator at line 4\nvalue from generator: 456\ngenerator ending",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:755c86c3b8f65623c883b8b45ad34082:l:sv",
+    "source": "In this example, the ``generator_function()`` call creates a new iterator with its own local execution state. The exhausted ``generator_iterator`` from earlier examples is not reused.",
+    "previous": null,
+    "proposal": "I det här exemplet skapar anropet till ``generator_function()`` en ny iterator med ett eget lokalt körningstillstånd. Den uttömda ``generator_iterator`` från de tidigare exemplen återanvänds inte.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:aa40437e65b17481fd0f6e0fa9f84e0c:l:sv",
+    "source": "One common use for generator functions is implementing the :meth:`~object.__iter__` method of custom iterable objects. For example::",
+    "previous": null,
+    "proposal": "En vanlig användning av generatorfunktioner är att implementera metoden :meth:`~object.__iter__` för egna itererbara objekt. Till exempel::",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:18da8fb09c784f89a3770ddeb688dbac:l:sv",
+    "source": ">>> class CardDeck:\n...     def __iter__(self):\n...         yield 'three of clubs'\n...         yield 'ace of hearts'\n\n>>> list(CardDeck())\n['three of clubs', 'ace of hearts']",
+    "previous": null,
+    "proposal": ">>> class CardDeck:\n...     def __iter__(self):\n...         yield 'three of clubs'\n...         yield 'ace of hearts'\n\n>>> list(CardDeck())\n['three of clubs', 'ace of hearts']",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:3b0a7bd27882423e32ad1a7bfaf28ad9:l:sv",
+    "source": "Generator finalization",
+    "previous": null,
+    "proposal": "Finalisering av generatorer",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:d914d2fcd9d0a48118debfcec1c10e99:l:sv",
+    "source": "If a generator iterator is not resumed before it is destroyed (:term:`garbage collected <garbage collection>`), its :meth:`~generator.close` method will be called, raising a :exc:`GeneratorExit` at the :keyword:`!yield` expression where the function is suspended. If that :keyword:`!yield` expression is in a :keyword:`try` construct, pending :keyword:`finally` clauses execute.",
+    "previous": null,
+    "proposal": "Om en generatoriterator inte återupptas innan den förstörs genom :term:`skräpinsamling <garbage collection>` anropas dess metod :meth:`~generator.close`, vilket reser :exc:`GeneratorExit` vid det :keyword:`!yield`-uttryck där funktionen pausades. Om det uttrycket finns i ett :keyword:`try`-block körs väntande :keyword:`finally`-satser.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:627ce91d191fff5b86b5c9c15b7a826c:l:sv",
+    "source": "CPython implementation detail",
+    "previous": null,
+    "proposal": "Implementeringsdetalj i CPython",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:6d9d4aea7171ac3c2d1103648e6d2c00:l:sv",
+    "source": "In the following example, ``iterator`` is garbage collected immediately after the ``del iterator`` statement, triggering the ``finally`` block::",
+    "previous": null,
+    "proposal": "I följande exempel skräpsamlas ``iterator`` omedelbart efter satsen ``del iterator``, vilket utlöser ``finally``-blocket::",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:d131a050807fe84a65e96c5e7e88b6e4:l:sv",
+    "source": ">>> def gen():\n...     try:\n...         yield 123\n...     finally:\n...         print('shutting down')\n...\n>>> iterator = gen()\n>>> next(iterator)\n123\n>>> del iterator\nshutting down",
+    "previous": null,
+    "proposal": ">>> def gen():\n...     try:\n...         yield 123\n...     finally:\n...         print('shutting down')\n...\n>>> iterator = gen()\n>>> next(iterator)\n123\n>>> del iterator\nshutting down",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:5608ed2799883b002ce3866dc6def916:l:sv",
+    "source": "On non-CPython implementations, or future versions of CPython, garbage collection (and thus printing the message) may happen at any later point, or even not at all.",
+    "previous": null,
+    "proposal": "I andra implementationer än CPython, eller i framtida versioner av CPython, kan skräpinsamlingen och därmed utskriften av meddelandet ske vid en senare tidpunkt eller inte alls.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:4831cf7b941f5d7832e0cc7aafb4088c:l:sv",
+    "source": "After :meth:`~generator.close` raises :exc:`!GeneratorExit`, the underlying function must not yield. If it does, :exc:`RuntimeError` is raised instead of suspending the function::",
+    "previous": null,
+    "proposal": "När :meth:`~generator.close` har rest :exc:`!GeneratorExit` får den underliggande funktionen inte ge något värde med yield. Om den gör det reses :exc:`RuntimeError` i stället för att funktionen pausas::",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:aef5dbb23be9c2cc46688f3f6c287d4c:l:sv",
+    "source": ">>> def gen():\n...     try:\n...         yield 123\n...     except GeneratorExit:\n...         pass  # ignore the exception\n...     yield 456\n...\n>>> iterator = gen()\n>>> next(iterator)\n123\n>>> iterator.close()\nTraceback (most recent call last):\nFile \"<python-input-4>\", line 1, in <module>\n   iterator.close()\n   ~~~~~~~~^^\nRuntimeError: generator ignored GeneratorExit",
+    "previous": null,
+    "proposal": ">>> def gen():\n...     try:\n...         yield 123\n...     except GeneratorExit:\n...         pass  # ignore the exception\n...     yield 456\n...\n>>> iterator = gen()\n>>> next(iterator)\n123\n>>> iterator.close()\nTraceback (most recent call last):\nFile \"<python-input-4>\", line 1, in <module>\n   iterator.close()\n   ~~~~~~~~^^\nRuntimeError: generator ignored GeneratorExit",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:84903a44f54f522a7d8e2a47614ae732:l:sv",
+    "source": "Generator iterator methods",
+    "previous": null,
+    "proposal": "Metoder för generatoriteratorer",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  }
+]

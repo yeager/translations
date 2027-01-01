@@ -1,0 +1,107 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:5978da01f5708c64778a58f53aeb52fe:l:sv",
+    "source": "where the optional ``sign`` may be either ``+`` or ``-``, ``integer`` and ``fraction`` are strings of hexadecimal digits, and ``exponent`` is a decimal integer with an optional leading sign.  Case is not significant, and there must be at least one hexadecimal digit in either the integer or the fraction.  This syntax is similar to the syntax specified in section 6.4.4.2 of the C99 standard, and also to the syntax used in Java 1.5 onwards.  In particular, the output of :meth:`float.hex` is usable as a hexadecimal floating-point literal in C or Java code, and hexadecimal strings produced by C's ``%a`` format character or Java's ``Double.toHexString`` are accepted by :meth:`float.fromhex`.",
+    "previous": null,
+    "proposal": "där det valfria ``sign`` kan vara ``+`` eller ``-``, ``integer`` och ``fraction`` är strängar med hexadecimala siffror och ``exponent`` är ett decimalt heltal med ett valfritt inledande tecken. Skillnaden mellan stora och små bokstäver saknar betydelse, och det måste finnas minst en hexadecimal siffra i heltalsdelen eller bråkdelen. Syntaxen liknar den som anges i avsnitt 6.4.4.2 i C99-standarden och den som används i Java från version 1.5. Utdata från :meth:`float.hex` kan i synnerhet användas som en hexadecimal flyttalsliteral i C- eller Java-kod. Hexadecimala strängar som produceras av C:s formattecken ``%a`` eller Javas ``Double.toHexString`` accepteras av :meth:`float.fromhex`.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:804c2e90582be61c59bce96c9fd0943b:l:sv",
+    "source": "Iteration-related types",
+    "previous": null,
+    "proposal": "Iterationstyper",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:1363e06aa9d3930aa649a9a84df83148:l:sv",
+    "source": "Iterables",
+    "previous": null,
+    "proposal": "Itererbara objekt",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:8289a270beb378d69a9e58d156ae77f6:l:sv",
+    "source": "Generator types",
+    "previous": null,
+    "proposal": "Generatortyper",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:3a4ca0efb19dac1609a971d8fba2a5ec:l:sv",
+    "source": "Python's :term:`generators <generator>` -- or more precisely, :term:`generator functions <generator function>` and :term:`generator iterators <generator iterator>` -- provide a convenient way to implement the iterator protocol.",
+    "previous": null,
+    "proposal": "Pythons :term:`generatorer <generator>`, eller mer precist :term:`generatorfunktioner <generator function>` och :term:`generatoriteratorer <generator iterator>`, ger ett enkelt sätt att implementera iteratorprotokollet.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:b7ada0f368347f72d9a5db6991dbec0d:l:sv",
+    "source": "A function that contains one or more :ref:`yield expressions <yieldexpr>` is a :term:`generator function`. For example::",
+    "previous": null,
+    "proposal": "En funktion som innehåller ett eller flera :ref:`yield-uttryck <yieldexpr>` är en :term:`generatorfunktion <generator function>`. Till exempel::",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:6dd90264598a83e54f4bec4b489c3df3:l:sv",
+    "source": ">>> def generator_function():\n...     print(\"generator starting\")\n...     yield 123\n...     print(\"generator at line 4\")\n...     yield 456\n...     print(\"generator ending\")",
+    "previous": null,
+    "proposal": ">>> def generator_function():\n...     print(\"generator starting\")\n...     yield 123\n...     print(\"generator at line 4\")\n...     yield 456\n...     print(\"generator ending\")",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:430ff1c2ffe3cac9516f05247b0f3191:l:sv",
+    "source": "Generator functions behave as regular :ref:`user-defined functions <user-defined-funcs>` (for example, they have the same attributes), except that calling a generator function returns a :term:`generator iterator`::",
+    "previous": null,
+    "proposal": "Generatorfunktioner beter sig som vanliga :ref:`användardefinierade funktioner <user-defined-funcs>`, till exempel har de samma attribut, men ett anrop till en generatorfunktion returnerar en :term:`generatoriterator <generator iterator>`::",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:9f1393f06b5feec14cf7702e7d416833:l:sv",
+    "source": ">>> generator_iterator = generator_function()\n>>> generator_iterator\n<generator object generator_function at ...>",
+    "previous": null,
+    "proposal": ">>> generator_iterator = generator_function()\n>>> generator_iterator\n<generator object generator_function at ...>",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:304cc60253183a2b152933347ba5151e:l:sv",
+    "source": "The iterator then allows control over the execution of the underlying function. Initially, the function is *suspended*. Execution starts when a :dfn:`consumer` asks the iterator to produce the next value, for example using the :func:`next` function (which calls the generator's :meth:`~generator.__next__` method). The execution starts at the beginning of the function body and proceeds to the first :keyword:`!yield` expression. The expression after the :keyword:`!yield` keyword is evaluated and returned to the consumer (here, the caller of ``next``)::",
+    "previous": null,
+    "proposal": "Iteratorn gör det sedan möjligt att styra körningen av den underliggande funktionen. Till en början är funktionen *pausad*. Körningen startar när en :dfn:`konsument <consumer>` ber iteratorn att producera nästa värde, till exempel med funktionen :func:`next`, som anropar generatorns metod :meth:`~generator.__next__`. Körningen börjar i början av funktionskroppen och fortsätter till det första :keyword:`!yield`-uttrycket. Uttrycket efter nyckelordet :keyword:`!yield` utvärderas och returneras till konsumenten, här den som anropar ``next``::",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:74a4d82fa09ad89199202fa7e8a2275a:l:sv",
+    "source": ">>> first_value = next(generator_iterator)\ngenerator starting\n>>> print(first_value)\n123",
+    "previous": null,
+    "proposal": ">>> first_value = next(generator_iterator)\ngenerator starting\n>>> print(first_value)\n123",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:22fd1833342a58a0598fddc5777edc3f:l:sv",
+    "source": "At this point, execution of the generator function is *suspended* again. By *suspended*, we mean that all local execution state is retained, including the current bindings of local variables, the \"instruction pointer\" (index of the :keyword:`!yield` expression at which execution is suspended), the internal evaluation stack, and the state of any exception handling.",
+    "previous": null,
+    "proposal": "Vid denna punkt pausas generatorfunktionens körning igen. Med *pausas* menas att hela det lokala körningstillståndet bevaras, inklusive de aktuella bindningarna för lokala variabler, »instruktionspekaren« (indexet för det :keyword:`!yield`-uttryck där körningen pausades), den interna utvärderingsstacken och tillståndet för eventuell undantagshantering.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:1174b4c1ba4c0708af4ba1d3ff5e89e2:l:sv",
+    "source": "When the iterator is asked to produce another value, execution is *resumed*: the function proceeds from the :keyword:`!yield` expression where it was suspended and continues until the next :keyword:`!yield` expression is encountered::",
+    "previous": null,
+    "proposal": "När iteratorn ombeds producera ett nytt värde *återupptas* körningen. Funktionen fortsätter från det :keyword:`!yield`-uttryck där den pausades och fortsätter tills nästa :keyword:`!yield`-uttryck påträffas::",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:1ea24dedef7782e3819dfebf76af32dd:l:sv",
+    "source": ">>> second_value = next(generator_iterator)\ngenerator at line 4\n>>> print(second_value)\n456",
+    "previous": null,
+    "proposal": ">>> second_value = next(generator_iterator)\ngenerator at line 4\n>>> print(second_value)\n456",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:d3f91a465bdc326b7c1bbab10f1a484b:l:sv",
+    "source": "If the generator function returns before a :keyword:`!yield` expression is encountered (either with a :keyword:`return` statement, or implicitly at the end of the function), the generator iterator becomes :term:`exhausted`. All further attempts to get the next value from it will raise a :exc:`StopIteration` exception::",
+    "previous": null,
+    "proposal": "Om generatorfunktionen returnerar innan ett :keyword:`!yield`-uttryck påträffas, antingen med en :keyword:`return`-sats eller implicit i slutet av funktionen, blir generatoriteratorn :term:`uttömd <exhausted>`. Alla ytterligare försök att hämta nästa värde från den reser ett :exc:`StopIteration`-undantag::",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  }
+]

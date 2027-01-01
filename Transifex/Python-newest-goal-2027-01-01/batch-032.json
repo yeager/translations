@@ -1,0 +1,107 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:3722dcfacbfefcd8873fff2fcabd4f7f:l:sv",
+    "source": "Sentinel objects are true and compare equal only to themselves.  They are intended to be compared with the :keyword:`is` operator.",
+    "previous": null,
+    "proposal": "Sentinelobjekt är sanna och jämförs som lika endast med sig själva. De är avsedda att jämföras med operatorn :keyword:`is`.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:f5c1f2e4521b590d1fa40b8d1a709e7c:l:sv",
+    "source": "``sentinel`` does not support subclassing.",
+    "previous": null,
+    "proposal": "``sentinel`` stöder inte underklassning.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:8e38402360737deab74d67907c11d820:l:sv",
+    "source": "Shallow and deep copies of a sentinel object return the object itself.",
+    "previous": null,
+    "proposal": "Ytliga och djupa kopior av ett sentinelobjekt returnerar objektet självt.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:603154020bfa85814ac2e79d71fd1692:l:sv",
+    "source": "Sentinels are conventionally assigned to a variable with a matching name. Sentinels defined in this way can be used in :term:`type hints <type hint>`::",
+    "previous": null,
+    "proposal": "Sentinelobjekt tilldelas enligt konventionen en variabel med motsvarande namn. Sentinelobjekt som definieras på detta sätt kan användas i :term:`typannoteringar <type hint>`::",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:4dbcddb3f02708844b25fd3746839874:l:sv",
+    "source": "MISSING = sentinel(\"MISSING\")\n\ndef next_value(default: int | MISSING = MISSING):\n    ...",
+    "previous": null,
+    "proposal": "MISSING = sentinel(\"MISSING\")\n\ndef next_value(default: int | MISSING = MISSING):\n    ...",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:12f32ba66e7a0668d1a0c2112689b415:l:sv",
+    "source": "Sentinel objects support the :ref:`| <bitwise>` operator for use in type expressions.",
+    "previous": null,
+    "proposal": "Sentinelobjekt stöder operatorn :ref:`| <bitwise>` för användning i typuttryck.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:6e0b3ceb4500411ac50218e612be329d:l:sv",
+    "source": ":mod:`Pickling <pickle>` is supported for sentinel objects that are placed in the global scope of a module under a name matching the sentinel's name, and for sentinels placed in class scopes with a name matching the :term:`qualified name` of the sentinel. Other sentinels, such as those defined in a function scope, are not picklable. The identity of the sentinel is preserved after pickling::",
+    "previous": null,
+    "proposal": ":mod:`Serialisering med pickle <pickle>` stöds för sentinelobjekt som placeras i en moduls globala namnrymd under ett namn som motsvarar objektets namn, och för sentinelobjekt i klassnamnrymder med ett namn som motsvarar objektets :term:`kvalificerade namn <qualified name>`. Andra sentinelobjekt, exempelvis de som definieras i en funktions namnrymd, kan inte serialiseras med pickle. Objektets identitet bevaras efter serialisering::",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:269ecb1fadd257d4410ce423210013f0:l:sv",
+    "source": "import pickle\n\nPICKLABLE = sentinel(\"PICKLABLE\")\n\nassert pickle.loads(pickle.dumps(PICKLABLE)) is PICKLABLE\n\nclass Cls:\n    PICKLABLE = sentinel(\"Cls.PICKLABLE\")\n\nassert pickle.loads(pickle.dumps(Cls.PICKLABLE)) is Cls.PICKLABLE",
+    "previous": null,
+    "proposal": "import pickle\n\nPICKLABLE = sentinel(\"PICKLABLE\")\n\nassert pickle.loads(pickle.dumps(PICKLABLE)) is PICKLABLE\n\nclass Cls:\n    PICKLABLE = sentinel(\"Cls.PICKLABLE\")\n\nassert pickle.loads(pickle.dumps(Cls.PICKLABLE)) is Cls.PICKLABLE",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:5e0c002ca4749f632295d3b4a229971d:l:sv",
+    "source": "Sentinel objects have the following attributes:",
+    "previous": null,
+    "proposal": "Sentinelobjekt har följande attribut:",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:8302c578cac8792b8e48ec4ca9b0490f:l:sv",
+    "source": "The sentinel's name.",
+    "previous": null,
+    "proposal": "Sentinelobjektets namn.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:7150359cc220d459fcaf9fc6a4e24173:l:sv",
+    "source": "The name of the module where the sentinel was created. This attribute is writable.",
+    "previous": null,
+    "proposal": "Namnet på modulen där sentinelobjektet skapades. Attributet är skrivbart.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:b3f5968962371cc0e2eb803cbbb297d7:l:sv",
+    "source": "Slice objects are also generated when :ref:`slicing syntax <slicings>` is used.  For example: ``a[start:stop:step]`` or ``a[start:stop, i]``.",
+    "previous": null,
+    "proposal": "Skivobjekt skapas också när :ref:`skivsyntax <slicings>` används. Till exempel ``a[start:stop:step]`` eller ``a[start:stop, i]``.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:7b67c8bdcdba3ea6e1122c65750df54c:l:sv",
+    "source": "See :func:`itertools.islice` for an alternate version that returns an :term:`iterator`.",
+    "previous": null,
+    "proposal": "Se :func:`itertools.islice` för en alternativ version som returnerar en :term:`iterator`.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:9270fc6d15eb57280c2150101629464b:l:sv",
+    "source": "These read-only attributes are set to the argument values (or their default).  They have no other explicit functionality; however, they are used by NumPy and other third-party packages.",
+    "previous": null,
+    "proposal": "Dessa skrivskyddade attribut sätts till argumentens värden eller deras standardvärden. De har ingen annan uttrycklig funktion, men används av NumPy och andra tredjepartspaket.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:baaab27dd4be897a786d5b77a5a317d6:l:sv",
+    "source": "The sort algorithm uses only ``<`` comparisons between items.  While defining an :meth:`~object.__lt__` method will suffice for sorting, :PEP:`8` recommends that all six :ref:`rich comparisons <comparisons>` be implemented.  This will help avoid bugs when using the same data with other ordering tools such as :func:`max` that rely on a different underlying method.  Implementing all six comparisons also helps avoid confusion for mixed type comparisons which can call the reflected :meth:`~object.__gt__` method.",
+    "previous": null,
+    "proposal": "Sorteringsalgoritmen använder bara ``<`` för jämförelser mellan element. Det räcker att definiera metoden :meth:`~object.__lt__` för sortering, men :PEP:`8` rekommenderar att alla sex :ref:`rika jämförelser <comparisons>` implementeras. Det hjälper till att undvika fel när samma data används med andra ordningsverktyg, exempelvis :func:`max`, som bygger på en annan underliggande metod. Att implementera alla sex jämförelser hjälper också till att undvika förvirring vid jämförelser mellan olika typer, som kan anropa den omvända metoden :meth:`~object.__gt__`.",
+    "assessment": "Nyöversatt och jämförd med källtexten."
+  }
+]
