@@ -1,0 +1,28 @@
+[
+  {
+    "component": "server",
+    "kind": "url",
+    "source": "Peach 设置文件。优先级：环境变量 > 本文件 > 程序默认值；手动修改后重启服务生效。\n本文件保存在 Peach 数据目录中；该目录由 PEACH_DATA_ROOT 或项目旁的 peach-data 决定。\nDocker：本文件位于 /data/config.toml；将 /data 放在数据卷中，重建容器时保留该卷。\nDocker 中的 /media 是容器内的媒体目录，宿主机目录由 Compose 挂载到这里。\nDocker 部署说明：https://github.com/peach-mitao/peach/blob/master/docs/zh-CN/deploy/DOCKER.md\n生成入口：peach init（Peach 数据目录：{{dataRoot}}）",
+    "target": "Peachs inställningsfil. Prioritet: miljövariabler > denna fil > inbyggda standardvärden. Starta om servern efter manuell redigering.\nFilen finns i Peachs datakatalog, som anges med PEACH_DATA_ROOT eller katalogen peach-data bredvid projektet.\nDocker: filen är /data/config.toml. Lagra /data på en volym och behåll volymen när behållaren återskapas.\nI Docker är /media mediekatalogen i behållaren. Compose monterar värddatorns katalog där.\nGuide för Docker: https://github.com/peach-mitao/peach/blob/master/docs/deploy/DOCKER.md\nGenereras med: peach init (Peachs datakatalog: {{dataRoot}})",
+    "missing": [
+      "https://github.com/peach-mitao/peach/blob/master/docs/zh-CN/deploy/DOCKER.md"
+    ],
+    "extra": [
+      "https://github.com/peach-mitao/peach/blob/master/docs/deploy/DOCKER.md"
+    ]
+  },
+  {
+    "component": "dev",
+    "kind": "url",
+    "source": "变更日志：从 Conventional Commits 起草，发布时把未发布节定版。\n\n格式遵循 Keep a Changelog 1.1.0（https://keepachangelog.com/zh-CN/1.1.0/），版本号遵循\nSemantic Versioning 2.0.0（https://semver.org/lang/zh-CN/spec/v2.0.0.html）：`## [Unreleased]`\n常在，每个发布一节 `## [X.Y.Z] - YYYY-MM-DD`，分组标题固定，底部给 compare 链接。\n\n草稿按提交主题分组，措辞要人改成使用者读得懂的话——规范的第一条原则就是变更日志写给\n人看，不是 `git log` 的转储。只改开发过程的提交（`docs`、`test`、`chore`、`refactor`）\n不进日志。定版时未发布节里人润色过的内容整段搬进版本节，那一节空着才用草稿兜底。\n\n每个条目再带一个区域标签：分组标题按变化性质分，标签按使用者看到的区域分。认得的 scope\n自动换成标签，草稿里还留着英文 scope 的条目就是等人定标签的。\n\n每一行英文在前、中文在后，中间用 ` / ` 隔开：`- **Playback**: English (#1). / **播放**：中文（#1）。`\nRelease 正文与应用内的更新说明都按第一个 ` / ` 拆成两种语言。\n\n    python scripts/changelog.py                                # 起草未发布区间\n    python scripts/changelog.py --range v0.16.0..v0.27.1       # 起草任意区间\n    python scripts/changelog.py --release 0.30.0 --apply       # 把未发布节定版为 0.30.0\n    python scripts/changelog.py --notes 0.30.0 --to NOTES.md   # 生成这一版的 Release 正文\n",
+    "target": "Ändringslogg: skapa utkast från Conventional Commits och färdigställ avsnittet Unreleased vid utgåva.\n\nFormatet följer Keep a Changelog 1.1.0 (https://keepachangelog.com/en/1.1.0/) och\nversionsnumren följer Semantic Versioning 2.0.0 (https://semver.org/spec/v2.0.0.html).\n`## [Unreleased]` finns alltid, varje utgåva får ett avsnitt `## [X.Y.Z] - YYYY-MM-DD`,\ngrupprubrikerna är fasta och jämförelselänkarna finns längst ned.\n\nUtkastet grupperar incheckningar efter ämne och en person måste skriva om texten så att användarna förstår den.\nSpecifikationens första princip är att ändringsloggen skrivs\nför människor och inte är en dump av `git log`. Incheckningar\nsom bara berör utvecklingsprocessen (`docs`, `test`, `chore`, `refactor`) tas inte med. Vid utgåvan flyttas det språkligt\nbearbetade innehållet i Unreleased till versionsavsnittet i sin helhet. Utkastet används bara om avsnittet är tomt.\n\nVarje post har också en områdestagg. Grupprubrikerna följer ändringens art och taggarna anger vilket område användaren ser. Kända scopes ersätts automatiskt med taggar. Utkast med engelskt scope väntar på att någon väljer en tagg.\n\nVarje rad har engelska först och kinesiska sedan, åtskilda med ` / `:\n`- **Playback**: English (#1). / **播放**：中文（#1）。` Utgåvenoteringar\noch appens ändringslogg delar varje rad vid första ` / `.\n\n    python scripts/changelog.py                                # skapa utkast för ej utgivet intervall\n    python scripts/changelog.py --range v0.16.0..v0.27.1       # skapa utkast för valfritt intervall\n    python scripts/changelog.py --release 0.30.0 --apply       # färdigställ Unreleased som 0.30.0\n    python scripts/changelog.py --notes 0.30.0 --to NOTES.md   # skapa utgåvenoteringar för versionen\n",
+    "missing": [
+      "https://keepachangelog.com/zh-CN/1.1.0/",
+      "https://semver.org/lang/zh-CN/spec/v2.0.0.html"
+    ],
+    "extra": [
+      "https://keepachangelog.com/en/1.1.0/",
+      "https://semver.org/spec/v2.0.0.html"
+    ]
+  }
+]
