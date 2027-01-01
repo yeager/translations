@@ -433,7 +433,7 @@ BVP restfunktion returnerade en vektor med oförenlig storlek.
 KINSOL misslyckades med att lösa BVP-nonlinearsystemet.
 Bild måste vara en 2-D logisk array.
 Kodblock för stort: dela upp det i mindre funktioner.
-BytecodeVM: Visa operand ur räckvidd.
+BytecodeVM: operanden för visning ligger utanför intervallet.
 BytecodeVM: operanden för for-slingan av typen double ligger utanför intervallet.
 BytecodeVM: Slutkontext stack underflow.
 BytecodeVM: fält konstant index ur räckvidd.
@@ -441,16 +441,16 @@ BytecodeVM: for-loopens operand ligger utanför intervallet.
 Bytecode konstant är inte ett ArrayOf-värde.
 BytecodeVM: ogiltig funktion konstant.
 Okänd bytekod artefakt operation.
-BytecodeVM: lokal operand ur räckvidd.
+BytecodeVM: den lokala operanden ligger utanför intervallet.
 BytecodeVM: lokal slot eller konstant index ur räckvidd.
 BytecodeVM: lokal slot ur sortimentet.
 BytecodeVM: namnindex ur räckvidd.
-BytecodeVM: namn operand ur räckvidd.
-BytecodeVM: intervall för loop operand ur räckvidd.
+BytecodeVM: namnoperanden ligger utanför intervallet.
+BytecodeVM: operanden för intervallbaserad for-slinga ligger utanför intervallet.
 BytecodeVM: Stack underflow.
 BytecodeVM: operationskoden hanteras inte.
-BytecodeVM: ostödd binär operatör.
-BytecodeVM: ostödd ternär operatör.
+BytecodeVM: den binära operatorn stöds inte.
+BytecodeVM: den ternära operatorn stöds inte.
 BytecodeVM: den unära operatorn stöds inte.
 dx, dy och dz förväntas.
 Ett grafikobjekt förväntas.
@@ -484,7 +484,7 @@ Kategoriska vanliga flaggor måste matcha.
 Vanliga kategoriska arrayer måste skyddas.
 Relationella jämförelser kräver vanliga kategoriska arrays.
 %s kräver vanliga kategoriska arrayer.
-Ostödd kategorisk jämförelse operatör.
+Jämförelseoperatorn för kategoriska värden stöds inte.
 Ostödd kategorisk ingångstyp.
 Ogiltigt alternativ för %s.
 Ogiltig kategori utgång typ.
@@ -657,7 +657,7 @@ Täljaren och nämnaren måste ha kompatibla storlekar.
 OUTPUTS1 och INPUTS2 måste vara vektorer med samma längd.
 Poler måste ha samma dimension som matris A
 Q bör vara en fyrkantig matris med samma antal kolumner som G.
-Element-vis produkt definieras inte för statliga modeller.
+Elementvis produkt är inte definierad för tillståndsmodeller.
 Koefficienter kan inte vara tomma.
 Alla modeller av en array kan inte raderas.
 Modellen har ingen uttrycklig form eftersom den inte är korrekt.
@@ -730,7 +730,7 @@ En approximationsorder per fördröjning förväntas.
 %s
 Komplexa poler måste anges i konjugata par.
 Matrices %s, %s och polerna %s måste vara numeriska.
-Pole multiplicitet kan inte överstiga rankningen av %s (%d).
+Polens multiplicitet får inte överstiga rangen för %s (%d).
 %s måste ha minst en nonzero-kolumn.
 Felaktigt värde för #%d-argumentet: "prewarp" -metod som förväntas.
 Varje frekvens kan endast ges en gång.
@@ -1145,7 +1145,7 @@ Datas storlek stämmer inte överens.
 Förväntat: samma storlek.
 Förväntat: samma storlek.
 Storlekskonflikt mellan argumenten.
-Storleksmatch på argument till aritmetisk operatör %s
+Argumenten till den aritmetiska operatorn %s har olika storlek
 Storlekskonflikt mellan argumenten till potensoperatorn (^).
 Storleksmatch på argument till %s
 Storleksmatch i uppdrag A(I) = B.
@@ -2919,9 +2919,9 @@ Utseendet har inte tillämpats.
 Kovariansutgången behöver en enda höger sida kolumn.
 Algoritmen måste vara "chol" eller "ort".
 V måste vara en m-by-m covariance matris eller en vektor av m icke-negativa vikter.
-Matrisen är rankad brist: vissa koefficienter är inställda på noll.
+Matrisen har inte full rang. Vissa koefficienter sätts till noll.
 Alternativ måste vara en tolerans eller "varna" / "nowarn".
-Rank brist, rang = %d, tol = %e.
+Inte full rang, rang = %d, tol = %e.
 Utgångsformen måste vara "matrix" eller "vektor".
 Pivotgränsen måste vara en skalär med tre utgångar eller färre.
 Tröskeln för pivot måste vara mellan 0 och 1.
@@ -3049,7 +3049,7 @@ Fel värde för #%d argument. En giltig ikon eller läge förväntas.
 Fel värde för #%d-argumentet. Ett giltigt läge som förväntas.
 Förväntat: tecken, cell eller sträng.
 Ingångar måste vara 2-D, eller minst en ingång måste vara skalär.
-Integer matris multiplikation kräver minst en skalär operand.
+Matrismultiplikation av heltal kräver minst en skalär operand.
 Den maximala namnlängden överskreds.
 För få indataargument.
 För många indataargument.
@@ -3891,7 +3891,7 @@ Indata av typen double måste vara icke-negativa heltal som är mindre än 2^64.
 Ett värde av typen double som kombineras med ett heltal måste vara ett heltal som ryms i heltalstypen.
 Bit position ur räckvidd.
 Förväntat: samma klasstyp.
-Komplext heltal som inte är tillåtet för aritmetisk operatör *
+Komplexa heltal är inte tillåtna för den aritmetiska operatorn *
 ctranspose är inte definierad för en N-dimensionell array.
 Fältnamnen i strukturerna måste stämma överens.
 funktion "%s" inte tillgänglig.
@@ -3923,8 +3923,8 @@ Linjära minst kvadrater lösare misslyckades.
 Matrisdimensionerna måste stämma överens.
 Matrix är singular, nästan singular eller dåligt skalad, resultaten kan vara felaktiga. RCOND = NaN.
 Matrix är nästan singulär eller dåligt skalad, resultaten kan vara felaktiga. RCOND = %e.
-Matrisens rang är otillräcklig med maskinprecision:
-Matrix är rankad brist, rang = %d, tol = %e.
+Matrisen har inte full rang med maskinprecision:
+Matrisen har inte full rang, rang = %d, tol = %e.
 Det går inte att konvertera NaN till ett logiskt värde.
 Minst ett indataargument måste vara skalärt.
 Operanderna till bitoperationerna måste vara numeriska.
@@ -4808,7 +4808,7 @@ KList måste anges för klustering av algoritmer.
 %s måste vara en icke-negativ numerisk vektor.
 %s måste vara en positiv integerskalare.
 K måste anges om inte Start är numerisk.
-K måste vara mindre än den högsta möjliga rang.
+K måste vara mindre än högsta möjliga rang.
 K får inte överstiga antalet rader i X.
 KeepIn och KeepOut får inte överlappa.
 KernelScale måste vara auto eller en positiv skalär.
@@ -5282,7 +5282,7 @@ Antalet tabellvariabler i en tilldelning måste stämma överens.
 Ta bort element i en tabellvariabel måste hålla antalet rader i tabellen.
 Dimensionsindexet överstiger antalet tabelldimensioner.
 %s måste matcha antalet rader.
-Array Operand storlek måste vara kompatibel med tabellen.
+Arrayoperandens storlek måste vara kompatibel med tabellens.
 Viktiga listor måste ha samma längd.
 NewVariableNames måste matcha antalet tillsatta variabler.
 oldNames och newNames måste ha samma längd.
@@ -6177,7 +6177,7 @@ Körningen av Future-objektet avbröts.
 %s utbud av överföringsfunktioner.
 %s utbud av noll-pole-gain modeller.
 %s-filen genererades inte.
-%s är inte full rang.
+%s har inte full rang.
 %s måste ha ett element per variabel.
 %s får inte finnas i listan över EventDataVariables.
 Namnen för %s måste vara icke-tomma och unika.
@@ -7172,7 +7172,7 @@ Plots...
 Plottade objekt
 Point %1 · %2
 Pole-Zero Map
-Kraftkraft
+Potens
 Inställningar
 Förbereda %d tester för %d arbetare.
 Förbereda figur...

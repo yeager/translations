@@ -47,3 +47,5 @@ The cell-array review revised 14 messages, preserving option names and using cel
 The timetable and variable-name review revised 15 messages, correcting nonempty and preserving technical identifiers. See timetable-review.json. Semantic review remains incomplete.
 
 The graphics review revised 29 messages distinguishing axes objects from coordinate axes and correcting plottable and handle terminology. See graphics-review.json. Semantic review remains incomplete.
+
+The operator review revised 21 messages concerning mathematical rank, operators and bytecode diagnostics. See operator-review.json. Semantic review remains incomplete.
