@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--extension-modules:s:6e671bc12a5eaa4aef4f5e17ede394da:l:sv",
+    "source": "``_testsinglephase`` is an internal module used in CPython's self-test suite; your installation may or may not include it.",
+    "previous": "``_testsinglephase`` är en intern modul som används i CPythons självtestsvit; din installation kanske eller kanske inte innehåller den.",
+    "proposal": "``_testsinglephase`` är en intern modul som används i CPythons egna tester. Den kan saknas i din installation.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--file:s:47a9dc60673f5e9f6a4d440807992379:l:sv",
+    "source": "These APIs are a minimal emulation of the Python 2 C API for built-in file objects, which used to rely on the buffered I/O (:c:expr:`FILE*`) support from the C standard library.  In Python 3, files and streams use the new :mod:`io` module, which defines several layers over the low-level unbuffered I/O of the operating system.  The functions described below are convenience C wrappers over these new APIs, and meant mostly for internal error reporting in the interpreter; third-party code is advised to access the :mod:`io` APIs instead.",
+    "previous": "Dessa API:er är en minimal emulering av Python 2 C API för inbyggda filobjekt, som tidigare förlitade sig på buffrad I/O (:c:expr:`FILE*`) från C-standardbiblioteket.  I Python 3 använder filer och strömmar den nya modulen :mod:`io`, som definierar flera lager över operativsystemets obuffrade I/O på låg nivå.  Funktionerna som beskrivs nedan är praktiska C-omslag över dessa nya API:er och är främst avsedda för intern felrapportering i tolken; tredjepartskod rekommenderas att komma åt :mod:`io` API:erna istället.",
+    "proposal": "Dessa API:er är en minimal emulering av C-API för Python 2 för inbyggda filobjekt, som tidigare förlitade sig på buffrad I/O (:c:expr:`FILE*`) från C-standardbiblioteket.  I Python 3 använder filer och strömmar den nya modulen :mod:`io`, som definierar flera lager över operativsystemets obuffrade I/O på låg nivå.  Funktionerna som beskrivs nedan är praktiska C-omslag över dessa nya API:er och är främst avsedda för intern felrapportering i tolken; tredjepartskod rekommenderas att komma åt API:erna för :mod:`io` i stället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--file:s:b23d7500932cc1e66328c65b20291322:l:sv",
+    "source": "Create a Python file object from the file descriptor of an already opened file *fd*.  The arguments *name*, *encoding*, *errors* and *newline* can be ``NULL`` to use the defaults; *buffering* can be *-1* to use the default. *name* is ignored and kept for backward compatibility. Return ``NULL`` on failure. For a more comprehensive description of the arguments, please refer to the :func:`io.open` function documentation.",
+    "previous": "Skapar ett Python-filobjekt från filbeskrivningen för en redan öppnad fil *fd*.  Argumenten *name*, *encoding*, *errors* och *newline* kan vara ``NULL`` för att använda standardvärdena; *buffering* kan vara *-1* för att använda standardvärdet. *name* ignoreras och behålls för bakåtkompatibilitet. Returnerar ``NULL`` vid misslyckande. För en mer omfattande beskrivning av argumenten, se dokumentationen för funktionen :func:`io.open`.",
+    "proposal": "Skapar ett Python-filobjekt från filbeskrivaren för en redan öppnad fil *fd*.  Argumenten *name*, *encoding*, *errors* och *newline* kan vara ``NULL`` för att använda standardvärdena; *buffering* kan vara *-1* för att använda standardvärdet. *name* ignoreras och behålls för bakåtkompatibilitet. Returnerar ``NULL`` vid misslyckande. För en mer omfattande beskrivning av argumenten, se dokumentationen för funktionen :func:`io.open`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--file:s:5a9f040d57d3c153324fe857cfe1f2eb:l:sv",
+    "source": "Ignore *name* attribute.",
+    "previous": "Ignorera attributet *name*.",
+    "proposal": "Ignorera attributet *name*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--file:s:a565e123142aff38e0d0376a144b3127:l:sv",
+    "source": "Return the file descriptor associated with *p* as an :c:expr:`int`.  If the object is an integer, its value is returned.  If not, the object's :meth:`~io.IOBase.fileno` method is called if it exists; the method must return an integer, which is returned as the file descriptor value.  Sets an exception and returns ``-1`` on failure.",
+    "previous": "Returnerar filbeskrivaren som är associerad med *p* som ett :c:expr:`int`.  Om objektet är ett heltal returneras dess värde.  Om inte, anropas objektets :meth:`~io.IOBase.fileno`\\-metod om den finns; metoden måste returnera ett heltal, vilket returneras som filbeskrivarens värde.  Ställer in ett undantag och returnerar ``\\-1`` om det misslyckas.",
+    "proposal": "Returnerar filbeskrivaren som är associerad med *p* som ett :c:expr:`int`.  Om objektet är ett heltal returneras dess värde.  Om inte, anropas objektets :meth:`~io.IOBase.fileno`\\-metod om den finns; metoden måste returnera ett heltal, vilket returneras som filbeskrivarens värde.  Ställer in ett undantag och returnerar ``\\-1`` om det misslyckas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--file:s:905198324d1eb17ce37ee038e4b2c188:l:sv",
+    "source": "Equivalent to ``p.readline([n])``, this function reads one line from the object *p*.  *p* may be a file object or any object with a :meth:`~io.IOBase.readline` method.  If *n* is ``0``, exactly one line is read, regardless of the length of the line.  If *n* is greater than ``0``, no more than *n* bytes will be read from the file; a partial line can be returned.  In both cases, an empty string is returned if the end of the file is reached immediately.  If *n* is less than ``0``, however, one line is read regardless of length, but :exc:`EOFError` is raised if the end of the file is reached immediately.",
+    "previous": "Denna funktion motsvarar ``p.readline([n])`` och läser en rad från objektet *p*.  *p* kan vara ett filobjekt eller ett objekt med en :meth:`~io.IOBase.readline`\\-metod.  Om *n* är ``0`` läses exakt en rad, oavsett hur lång raden är.  Om *n* är större än ``0`` kommer inte mer än *n* byte att läsas från filen; en partiell rad kan returneras.  I båda fallen returneras en tom sträng om slutet på filen nås omedelbart.  Om *n* är mindre än ``0`` läses dock en rad oavsett längd, men :exc:`EOFError` returneras om slutet på filen nås omedelbart.",
+    "proposal": "Denna funktion motsvarar ``p.readline([n])`` och läser en rad från objektet *p*.  *p* kan vara ett filobjekt eller ett objekt med en :meth:`~io.IOBase.readline`\\-metod.  Om *n* är ``0`` läses exakt en rad, oavsett hur lång raden är.  Om *n* är större än ``0`` kommer inte mer än *n* byte att läsas från filen; en del av en rad kan returneras.  I båda fallen returneras en tom sträng om slutet på filen nås omedelbart.  Om *n* är mindre än ``0`` läses dock en rad oavsett längd, men :exc:`EOFError` utlöses om slutet på filen nås omedelbart.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--file:s:a07c7ef5e302ea138b50fcc8ca0554b9:l:sv",
+    "source": "Overrides the normal behavior of :func:`io.open_code` to pass its parameter through the provided handler.",
+    "previous": "Åsidosätter det normala beteendet hos :func:`io.open_code` att skicka sin parameter genom den tillhandahållna hanteraren.",
+    "proposal": "Åsidosätter standardbeteendet hos :func:`io.open_code` genom att skicka dess parameter genom den angivna hanteraren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--file:s:bf68307bf69ce07b2055b9752fd2e2c5:l:sv",
+    "source": "The *handler* is a function of type:",
+    "previous": "*Hanteraren* är en funktion av typ:",
+    "proposal": "*handler* är en funktion av typ:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--file:s:7ada69a44160aa3bc40ffdf8e310927c:l:sv",
+    "source": "Equivalent of :c:expr:`PyObject *(\\*)(PyObject *path, void *userData)`, where *path* is guaranteed to be :c:type:`PyUnicodeObject`.",
+    "previous": "Motsvarar :c:expr:`PyObject *(\\*)(PyObject *path, void *userData)`, där *path* garanterat är :c:type:`PyUnicodeObject`.",
+    "proposal": "Motsvarar :c:expr:`PyObject *(\\*)(PyObject *path, void *userData)`, där *path* garanterat är :c:type:`PyUnicodeObject`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--file:s:1e2a5c8e6b99863eda26219835572010:l:sv",
+    "source": "As this hook is intentionally used during import, avoid importing new modules during its execution unless they are known to be frozen or available in ``sys.modules``.",
+    "previous": "Eftersom den här hooken avsiktligt används under import bör du undvika att importera nya moduler under dess exekvering om du inte vet att de är frysta eller finns tillgängliga i ``sys.modules``.",
+    "proposal": "Eftersom den här kroken avsiktligt används under import bör du undvika att importera nya moduler under dess exekvering om du inte vet att de är frysta eller finns tillgängliga i ``sys.modules``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--file:s:1505aa0a2ab1f8f94b09c88c9fc1e737:l:sv",
+    "source": "Once a hook has been set, it cannot be removed or replaced, and later calls to :c:func:`PyFile_SetOpenCodeHook` will fail. On failure, the function returns -1 and sets an exception if the interpreter has been initialized.",
+    "previous": "När en hook har ställts in kan den inte tas bort eller ersättas, och senare anrop till :c:func:`PyFile_SetOpenCodeHook` kommer att misslyckas. Om funktionen misslyckas returnerar den -1 och anger ett undantag om tolken har initialiserats.",
+    "proposal": "När en krok har ställts in kan den inte tas bort eller ersättas, och senare anrop till :c:func:`PyFile_SetOpenCodeHook` kommer att misslyckas. Om funktionen misslyckas returnerar den -1 och ställer in ett undantag om tolken har initialiserats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--file:s:9fd95d2e1df9e7ff8d1c65dd9282fd3c:l:sv",
+    "source": "This function is safe to call before :c:func:`Py_Initialize`.",
+    "previous": "Den här funktionen är säker att anropa före :c:func:`Py_Initialize`.",
+    "proposal": "Den här funktionen är säker att anropa före :c:func:`Py_Initialize`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--file:s:db94f7a2fcf314d877536a5812035c4a:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``setopencodehook`` with no arguments.",
+    "previous": "Utlöser en :ref:`auditing event <auditing>` ``setopencodehook`` utan argument.",
+    "proposal": "Utlöser en :ref:`auditing event <auditing>` ``setopencodehook`` utan argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--file:s:c8484f330617a99db0e71d65e9ccbb92:l:sv",
+    "source": "object",
+    "previous": "objekt",
+    "proposal": "objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--file:s:1ec3bfecf409569cee8f7787388bd40c:l:sv",
+    "source": "file",
+    "previous": "fil",
+    "proposal": "fil",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--file:s:58c95f8917f6dc3348e6d64c4ed5f245:l:sv",
+    "source": "EOFError (built-in exception)",
+    "previous": "EOFError (inbyggt undantag)",
+    "proposal": "EOFError (inbyggt undantag)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--file:s:c6799a31687ba130059c9c74bbcec7c7:l:sv",
+    "source": "Py_PRINT_RAW (C macro)",
+    "previous": "Py_PRINT_RAW (C-makro)",
+    "proposal": "Py_PRINT_RAW (C-makro)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--float:s:75446fd71d3107ce70b4ed555c673f3d:l:sv",
+    "source": "Floating-Point Objects",
+    "previous": "Flyttalsobjekt",
+    "proposal": "Flyttalsobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--float:s:8e83bbb94682ee993599c9e87647f3d4:l:sv",
+    "source": "This subtype of :c:type:`PyObject` represents a Python floating-point object.",
+    "previous": "Denna subtyp av :c:type:`PyObject` representerar ett Python-objekt med flyttal.",
+    "proposal": "Denna subtyp av :c:type:`PyObject` representerar ett Python-objekt med flyttal.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--float:s:6cdb8245bd92730c5fdd739bdd7e29b9:l:sv",
+    "source": "This instance of :c:type:`PyTypeObject` represents the Python floating-point type.  This is the same object as :class:`float` in the Python layer.",
+    "previous": "Denna instans av :c:type:`PyTypeObject` representerar Pythons flyttalstyp.  Detta är samma objekt som :class:`float` i Python-lagret.",
+    "proposal": "Denna instans av :c:type:`PyTypeObject` representerar Pythons flyttalstyp.  Detta är samma objekt som :class:`float` i Python-lagret.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
