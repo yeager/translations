@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:f7c49998f77476e474a78c043969374c:l:sv",
+    "source": "curses.nocbreak()\nstdscr.keypad(False)\ncurses.echo()",
+    "previous": "curses.nocbreak()\nstdscr.keypad(False)\ncurses.echo()",
+    "proposal": "curses.nocbreak()\nstdscr.keypad(False)\ncurses.echo()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:c20cf6a266b6624923e4df53fb9202b3:l:sv",
+    "source": "to reverse the curses-friendly terminal settings. Then call the :func:`~curses.endwin` function to restore the terminal to its original operating mode. ::",
+    "previous": "för att återställa de curses-vänliga terminalinställningarna. Anropa sedan funktionen :func:`~curses.endwin` för att återställa terminalen till dess ursprungliga driftläge. ::",
+    "proposal": "för att återställa de curses-vänliga terminalinställningarna. Anropa sedan funktionen :func:`~curses.endwin` för att återställa terminalen till dess ursprungliga driftläge. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:fc6757f31c464970740e30a509807c06:l:sv",
+    "source": "curses.endwin()",
+    "previous": "curses.endwin()",
+    "proposal": "curses.endwin()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:1760fa0a34ded2c8d78c93b0d425a1e0:l:sv",
+    "source": "A common problem when debugging a curses application is to get your terminal messed up when the application dies without restoring the terminal to its previous state.  In Python this commonly happens when your code is buggy and raises an uncaught exception.  Keys are no longer echoed to the screen when you type them, for example, which makes using the shell difficult.",
+    "previous": "Ett vanligt problem när man felsöker en curses-applikation är att terminalen blir rörig när applikationen dör utan att terminalen återställs till sitt tidigare tillstånd.  I Python händer detta ofta när din kod är buggig och ger upphov till ett undantag som inte fångats upp.  Tangenter ekar inte längre på skärmen när du skriver dem, till exempel, vilket gör det svårt att använda skalet.",
+    "proposal": "Ett vanligt problem när man felsöker en curses-applikation är att terminalen blir rörig när applikationen dör utan att terminalen återställs till sitt tidigare tillstånd.  I Python händer detta ofta när din kod är buggig och ger upphov till ett undantag som inte fångats upp.  Tangenter ekar inte längre på skärmen när du skriver dem, till exempel, vilket gör det svårt att använda skalet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:9988437ad54a55de7cff0017c61a1341:l:sv",
+    "source": "In Python you can avoid these complications and make debugging much easier by importing the :func:`curses.wrapper` function and using it like this::",
+    "previous": "I Python kan du undvika dessa komplikationer och göra felsökningen mycket enklare genom att importera funktionen :func:`curses.wrapper` och använda den så här::",
+    "proposal": "I Python kan du undvika dessa komplikationer och göra felsökningen mycket enklare genom att importera funktionen :func:`curses.wrapper` och använda den så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:e95e0f158f559137c80cbb69d3cbb92b:l:sv",
+    "source": "from curses import wrapper\n\ndef main(stdscr):\n    # Clear screen\n    stdscr.clear()\n\n    # This raises ZeroDivisionError when i == 10.\n    for i in range(0, 11):\n        v = i-10\n        stdscr.addstr(i, 0, '10 divided by {} is {}'.format(v, 10/v))\n\n        stdscr.refresh()\n        stdscr.getkey()\n\nwrapper(main)",
+    "previous": "from curses import wrapper\n\ndef main(stdscr):\n    # Clear screen\n    stdscr.clear()\n\n    # This raises ZeroDivisionError when i == 10.\n    for i in range(0, 11):\n        v = i-10\n        stdscr.addstr(i, 0, '10 divided by {} is {}'.format(v, 10/v))\n\n        stdscr.refresh()\n        stdscr.getkey()\n\nwrapper(main)",
+    "proposal": "from curses import wrapper\n\ndef main(stdscr):\n    # Clear screen\n    stdscr.clear()\n\n    # This raises ZeroDivisionError when i == 10.\n    for i in range(0, 11):\n        v = i-10\n        stdscr.addstr(i, 0, '10 divided by {} is {}'.format(v, 10/v))\n\n        stdscr.refresh()\n        stdscr.getkey()\n\nwrapper(main)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:a30ffebb537f65d2b49915475847f007:l:sv",
+    "source": "The :func:`~curses.wrapper` function takes a callable object and does the initializations described above, also initializing colors if color support is present.  :func:`!wrapper` then runs your provided callable. Once the callable returns, :func:`!wrapper` will restore the original state of the terminal.  The callable is called inside a :keyword:`try`...\\ :keyword:`except` that catches exceptions, restores the state of the terminal, and then re-raises the exception.  Therefore your terminal won't be left in a funny state on exception and you'll be able to read the exception's message and traceback.",
+    "previous": "Funktionen :func:`~curses.wrapper` tar ett anropbart objekt och gör de initialiseringar som beskrivs ovan, samt initialiserar färger om det finns färgstöd. :func:`!wrapper` kör sedan din tillhandahållna anropbara kod. När det anropbara objektet returneras återställer :func:`!wrapper` terminalens ursprungliga tillstånd.  Den anropbara funktionen anropas inuti en :keyword:`try`...\\ :keyword:`except` som fångar upp undantag, återställer terminalens tillstånd och sedan anropar undantaget igen.  Därför kommer din terminal inte att lämnas i ett konstigt tillstånd vid undantag och du kommer att kunna läsa undantagets meddelande och traceback.",
+    "proposal": "Funktionen :func:`~curses.wrapper` tar ett anropsbart objekt och utför initieringarna som beskrivs ovan. Den initierar också färger om det finns färgstöd. Därefter kör :func:`!wrapper` det anropsbara objektet. När objektets anrop återvänder återställer :func:`!wrapper` terminalens ursprungliga tillstånd. Anropet sker inuti en :keyword:`try`...\\ :keyword:`except`-konstruktion som fångar undantag, återställer terminalens tillstånd och sedan utlöser undantaget på nytt. Terminalen lämnas därför i fungerande skick även vid ett undantag, så att du kan läsa undantagets meddelande och stackspårning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:c9ff6c66784b75ca63f0be29bbe7c3e2:l:sv",
+    "source": "Windows and Pads",
+    "previous": "Fönster och pads",
+    "proposal": "Fönster och pads",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:d1c8a5f1e9c7f77009ed566e887ec586:l:sv",
+    "source": "Windows are the basic abstraction in curses.  A window object represents a rectangular area of the screen, and supports methods to display text, erase it, allow the user to input strings, and so forth.",
+    "previous": "Fönster är den grundläggande abstraktionen i curses.  Ett fönsterobjekt representerar ett rektangulärt område på skärmen och stöder metoder för att visa text, radera den, låta användaren mata in strängar och så vidare.",
+    "proposal": "Fönster är den grundläggande abstraktionen i curses.  Ett fönsterobjekt representerar ett rektangulärt område på skärmen och stöder metoder för att visa text, radera den, låta användaren mata in strängar och så vidare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:95999373761eed4bb4d3ee67990bf89a:l:sv",
+    "source": "The ``stdscr`` object returned by the :func:`~curses.initscr` function is a window object that covers the entire screen.  Many programs may need only this single window, but you might wish to divide the screen into smaller windows, in order to redraw or clear them separately. The :func:`~curses.newwin` function creates a new window of a given size, returning the new window object. ::",
+    "previous": "Objektet ``stdscr`` som returneras av funktionen :func:`~curses.initscr` är ett fönsterobjekt som täcker hela skärmen.  Många program behöver bara detta enda fönster, men du kanske vill dela upp skärmen i mindre fönster för att kunna rita om eller rensa dem separat. Funktionen :func:`~curses.newwin` skapar ett nytt fönster av en given storlek och returnerar det nya fönsterobjektet. ::",
+    "proposal": "Objektet ``stdscr`` som returneras av funktionen :func:`~curses.initscr` är ett fönsterobjekt som täcker hela skärmen.  Många program behöver bara detta enda fönster, men du kanske vill dela upp skärmen i mindre fönster för att kunna rita om eller rensa dem separat. Funktionen :func:`~curses.newwin` skapar ett nytt fönster av en given storlek och returnerar det nya fönsterobjektet. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:373df0ebf0e407b7a4b0841d023c454a:l:sv",
+    "source": "begin_x = 20; begin_y = 7\nheight = 5; width = 40\nwin = curses.newwin(height, width, begin_y, begin_x)",
+    "previous": "begin_x = 20; begin_y = 7\nheight = 5; width = 40\nwin = curses.newwin(height, width, begin_y, begin_x)",
+    "proposal": "begin_x = 20; begin_y = 7\nheight = 5; width = 40\nwin = curses.newwin(height, width, begin_y, begin_x)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:5ce111490a9d997845844d988397f387:l:sv",
+    "source": "Note that the coordinate system used in curses is unusual. Coordinates are always passed in the order *y,x*, and the top-left corner of a window is coordinate (0,0).  This breaks the normal convention for handling coordinates where the *x* coordinate comes first.  This is an unfortunate difference from most other computer applications, but it's been part of curses since it was first written, and it's too late to change things now.",
+    "previous": "Observera att det koordinatsystem som används i curses är ovanligt. Koordinater skickas alltid i ordningen *y,x*, och det övre vänstra hörnet av ett fönster är koordinat (0,0).  Detta bryter mot den normala konventionen för hantering av koordinater där *x*-koordinaten kommer först.  Detta är en olycklig skillnad mot de flesta andra datorprogram, men det har varit en del av curses sedan det först skrevs, och det är för sent att ändra på saker nu.",
+    "proposal": "Observera att det koordinatsystem som används i curses är ovanligt. Koordinater skickas alltid i ordningen *y,x*, och det övre vänstra hörnet av ett fönster är koordinat (0,0).  Detta bryter mot den normala konventionen för hantering av koordinater där *x*-koordinaten kommer först.  Detta är en olycklig skillnad mot de flesta andra datorprogram, men det har varit en del av curses sedan det först skrevs, och det är för sent att ändra på saker nu.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:35c35d477dc7399e3c0b44ac8ce0feba:l:sv",
+    "source": "Your application can determine the size of the screen by using the :data:`curses.LINES` and :data:`curses.COLS` variables to obtain the *y* and *x* sizes.  Legal coordinates will then extend from ``(0,0)`` to ``(curses.LINES - 1, curses.COLS - 1)``.",
+    "previous": "Ditt program kan bestämma skärmens storlek genom att använda variablerna :data:`curses.LINES` och :data:`curses.COLS` för att få storlekarna *y* och *x*.  Lagliga koordinater kommer då att sträcka sig från ``(0,0)`` till ``(curses.LINES - 1, curses.COLS - 1)``.",
+    "proposal": "Ditt program kan hämta skärmens storlek i y- och x-led från variablerna :data:`curses.LINES` och :data:`curses.COLS`. Giltiga koordinater sträcker sig då från ``(0,0)`` till ``(curses.LINES - 1, curses.COLS - 1)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:cbc5a6bd353696fd62b54c5154106e59:l:sv",
+    "source": "When you call a method to display or erase text, the effect doesn't immediately show up on the display.  Instead you must call the :meth:`~curses.window.refresh` method of window objects to update the screen.",
+    "previous": "När du anropar en metod för att visa eller radera text visas inte effekten omedelbart på skärmen.  Istället måste du anropa metoden :meth:`~curses.window.refresh` för fönsterobjekt för att uppdatera skärmen.",
+    "proposal": "När du anropar en metod för att visa eller radera text visas inte effekten omedelbart på skärmen.  Istället måste du anropa metoden :meth:`~curses.window.refresh` för fönsterobjekt för att uppdatera skärmen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:2b8ae3c815f0bb4e08bd3e51bba32c35:l:sv",
+    "source": "This is because curses was originally written with slow 300-baud terminal connections in mind; with these terminals, minimizing the time required to redraw the screen was very important.  Instead curses accumulates changes to the screen and displays them in the most efficient manner when you call :meth:`!refresh`.  For example, if your program displays some text in a window and then clears the window, there's no need to send the original text because they're never visible.",
+    "previous": "Detta beror på att curses ursprungligen skrevs med tanke på långsamma 300-baud terminalanslutningar; med dessa terminaler var det mycket viktigt att minimera den tid som krävdes för att rita om skärmen.  Istället ackumulerar curses ändringar på skärmen och visar dem på det mest effektiva sättet när du anropar :meth:`!refresh`.  Om ditt program t.ex. visar text i ett fönster och sedan rensar fönstret, behöver du inte skicka originaltexten eftersom den aldrig är synlig.",
+    "proposal": "Detta beror på att curses ursprungligen skrevs med tanke på långsamma 300-baud terminalanslutningar; med dessa terminaler var det mycket viktigt att minimera den tid som krävdes för att rita om skärmen.  Istället ackumulerar curses ändringar på skärmen och visar dem på det mest effektiva sättet när du anropar :meth:`!refresh`.  Om ditt program t.ex. visar text i ett fönster och sedan rensar fönstret, behöver du inte skicka originaltexten eftersom den aldrig är synlig.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:4209813b272bcf2100f3694cfde38965:l:sv",
+    "source": "In practice, explicitly telling curses to redraw a window doesn't really complicate programming with curses much. Most programs go into a flurry of activity, and then pause waiting for a keypress or some other action on the part of the user.  All you have to do is to be sure that the screen has been redrawn before pausing to wait for user input, by first calling :meth:`!stdscr.refresh` or the :meth:`!refresh` method of some other relevant window.",
+    "previous": "I praktiken är det inte särskilt komplicerat att programmera med curses om man uttryckligen säger till curses att rita om ett fönster. De flesta program går in i en febril aktivitet och pausar sedan i väntan på en tangenttryckning eller någon annan åtgärd från användarens sida.  Allt du behöver göra är att vara säker på att skärmen har ritats om innan du pausar för att vänta på användarinmatning, genom att först anropa :meth:`!stdscr.refresh` eller :meth:`!refresh`\\-metoden för något annat relevant fönster.",
+    "proposal": "I praktiken är det inte särskilt komplicerat att programmera med curses om man uttryckligen säger till curses att rita om ett fönster. De flesta program går in i en febril aktivitet och pausar sedan i väntan på en tangenttryckning eller någon annan åtgärd från användarens sida.  Allt du behöver göra är att vara säker på att skärmen har ritats om innan du pausar för att vänta på användarinmatning, genom att först anropa :meth:`!stdscr.refresh` eller :meth:`!refresh`\\-metoden för något annat relevant fönster.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:25292338d0b52c19eee1c55ce03d9916:l:sv",
+    "source": "A pad is a special case of a window; it can be larger than the actual display screen, and only a portion of the pad displayed at a time. Creating a pad requires the pad's height and width, while refreshing a pad requires giving the coordinates of the on-screen area where a subsection of the pad will be displayed.  ::",
+    "previous": "En pad är ett specialfall av ett fönster; den kan vara större än den faktiska skärmen och endast en del av padden visas åt gången. För att skapa en pad krävs paddens höjd och bredd, medan uppdatering av en pad kräver att koordinaterna anges för det område på skärmen där en del av padden ska visas:",
+    "proposal": "En pad är ett specialfall av ett fönster. Den kan vara större än själva skärmen, och bara en del av den visas åt gången. När du skapar en pad anger du dess höjd och bredd. När du uppdaterar den anger du koordinaterna för det område på skärmen där en del av den ska visas. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:3abe79616ea25533f7c06293920d1eec:l:sv",
+    "source": "pad = curses.newpad(100, 100)\n# These loops fill the pad with letters; addch() is\n# explained in the next section\nfor y in range(0, 99):\n    for x in range(0, 99):\n        pad.addch(y,x, ord('a') + (x*x+y*y) % 26)\n\n# Displays a section of the pad in the middle of the screen.\n# (0,0) : coordinate of upper-left corner of pad area to display.\n# (5,5) : coordinate of upper-left corner of window area to be filled\n#         with pad content.\n# (20, 75) : coordinate of lower-right corner of window area to be\n#          : filled with pad content.\npad.refresh( 0,0, 5,5, 20,75)",
+    "previous": "pad = curses.newpad(100, 100)\n# Dessa slingor fyller paddan med bokstäver; addch() förklaras\n# förklaras i nästa avsnitt\nför y i intervallet(0, 99):\n    for x in range(0, 99):\n        pad.addch(y,x, ord('a') + (x*x+y*y) % 26)\n\n# Visar ett utsnitt av paddan i mitten av skärmen.\n# (0,0) : koordinat för det övre vänstra hörnet av det område som ska visas.\n# (5,5) : koordinat för övre vänstra hörnet av fönsterområdet som ska fyllas\n# med pad-innehåll.\n# (20, 75) : koordinat för det nedre högra hörnet av fönsterytan som ska\n# : fyllas med pad-innehåll.\npad.refresh( 0,0, 5,5, 20,75)",
+    "proposal": "pad = curses.newpad(100, 100)\n# These loops fill the pad with letters; addch() is\n# explained in the next section\nfor y in range(0, 99):\n    for x in range(0, 99):\n        pad.addch(y,x, ord('a') + (x*x+y*y) % 26)\n\n# Displays a section of the pad in the middle of the screen.\n# (0,0) : coordinate of upper-left corner of pad area to display.\n# (5,5) : coordinate of upper-left corner of window area to be filled\n#         with pad content.\n# (20, 75) : coordinate of lower-right corner of window area to be\n#          : filled with pad content.\npad.refresh( 0,0, 5,5, 20,75)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:58ecbf2186c22ea1be2e35b0c8b026b8:l:sv",
+    "source": "The :meth:`!refresh` call displays a section of the pad in the rectangle extending from coordinate (5,5) to coordinate (20,75) on the screen; the upper left corner of the displayed section is coordinate (0,0) on the pad.  Beyond that difference, pads are exactly like ordinary windows and support the same methods.",
+    "previous": "Anropet :meth:`!refresh` visar en del av padden i den rektangel som sträcker sig från koordinat (5,5) till koordinat (20,75) på skärmen; det övre vänstra hörnet av den visade delen är koordinat (0,0) på padden.  Utöver denna skillnad är paddar precis som vanliga fönster och stöder samma metoder.",
+    "proposal": "Anropet :meth:`!refresh` visar en del av padden i den rektangel som sträcker sig från koordinat (5,5) till koordinat (20,75) på skärmen; det övre vänstra hörnet av den visade delen är koordinat (0,0) på padden.  Utöver denna skillnad är paddar precis som vanliga fönster och stöder samma metoder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:5e93a6b76d845fc7e718bb5217621a49:l:sv",
+    "source": "If you have multiple windows and pads on screen there is a more efficient way to update the screen and prevent annoying screen flicker as each part of the screen gets updated.  :meth:`!refresh` actually does two things:",
+    "previous": "Om du har flera fönster och pads på skärmen finns det ett mer effektivt sätt att uppdatera skärmen och förhindra irriterande skärmflimmer när varje del av skärmen uppdateras. :meth:`!refresh` gör faktiskt två saker:",
+    "proposal": "Om du har flera fönster och pads på skärmen finns det ett mer effektivt sätt att uppdatera skärmen och förhindra irriterande skärmflimmer när varje del av skärmen uppdateras. :meth:`!refresh` gör faktiskt två saker:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:4a228a33f6135b9e93f46ad176d89126:l:sv",
+    "source": "Characters can be displayed in different ways.  Status lines in a text-based application are commonly shown in reverse video, or a text viewer may need to highlight certain words.  curses supports this by allowing you to specify an attribute for each cell on the screen.",
+    "previous": "Tecken kan visas på olika sätt.  Statusrader i en textbaserad applikation visas ofta i omvänd video, eller så kan en textvisare behöva markera vissa ord. curses stöder detta genom att låta dig ange ett attribut för varje cell på skärmen.",
+    "proposal": "Tecken kan visas på olika sätt.  Statusrader i en textbaserad applikation visas ofta i omvänd video, eller så kan en textvisare behöva markera vissa ord. curses stöder detta genom att låta dig ange ett attribut för varje cell på skärmen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:6844fdcffb77e3377df767976166e6bf:l:sv",
+    "source": "An attribute is an integer, each bit representing a different attribute.  You can try to display text with multiple attribute bits set, but curses doesn't guarantee that all the possible combinations are available, or that they're all visually distinct.  That depends on the ability of the terminal being used, so it's safest to stick to the most commonly available attributes, listed here.",
+    "previous": "Ett attribut är ett heltal, där varje bit representerar ett annat attribut.  Du kan försöka visa text med flera attributbitar inställda, men curses garanterar inte att alla möjliga kombinationer är tillgängliga eller att de alla är visuellt distinkta.  Det beror på hur bra terminalen som används är, så det är säkrast att hålla sig till de vanligaste attributen, som listas här.",
+    "proposal": "Ett attribut är ett heltal, där varje bit representerar ett annat attribut.  Du kan försöka visa text med flera attributbitar inställda, men curses garanterar inte att alla möjliga kombinationer är tillgängliga eller att de alla är visuellt distinkta.  Det beror på hur bra terminalen som används är, så det är säkrast att hålla sig till de vanligaste attributen, som listas här.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:d5682e6409bded35ee5c6ca6c6297729:l:sv",
+    "source": "Attribute",
+    "previous": "Attribut",
+    "proposal": "Attribut",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:620b283896013605a00e9941b7e11703:l:sv",
+    "source": "Blinking text",
+    "previous": "Blinkande text",
+    "proposal": "Blinkande text",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:c86c7d309ac50ab670693cdc9c57a081:l:sv",
+    "source": "Extra bright or bold text",
+    "previous": "Extra ljus eller fet text",
+    "proposal": "Extra ljus eller fet text",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:877ae6d302e12df70f0cdf2fe3fe2f68:l:sv",
+    "source": "Half bright text",
+    "previous": "Halv ljus text",
+    "proposal": "Halvljus text",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:1b82780c5130e28bffb409d100e3353b:l:sv",
+    "source": "Reverse-video text",
+    "previous": "Text för omvänd video",
+    "proposal": "Text med omvänd video",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:aa9c61b5fe604da97831f4beb3b78b17:l:sv",
+    "source": "The best highlighting mode available",
+    "previous": "Det bästa markeringsläget som finns",
+    "proposal": "Det bästa markeringsläget som finns",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:c8ba7fb112fb76b64e767c10069ee8ab:l:sv",
+    "source": "Underlined text",
+    "previous": "Understruken text",
+    "proposal": "Understruken text",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:942010b96c6a8f0c7132f237d8b5266c:l:sv",
+    "source": "So, to display a reverse-video status line on the top line of the screen, you could code::",
+    "previous": "För att visa en statusrad med omvänd video på den övre raden på skärmen kan du alltså koda::",
+    "proposal": "För att visa en statusrad med omvänd video på den övre raden på skärmen kan du alltså koda::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:5d2f349bb1f6380a42e7f0ffa668e5e0:l:sv",
+    "source": "stdscr.addstr(0, 0, \"Current mode: Typing mode\",\n              curses.A_REVERSE)\nstdscr.refresh()",
+    "previous": "stdscr.addstr(0, 0,\"Aktuellt läge: Skrivläge\",\n              curses.A_REVERSE)\nstdscr.refresh()",
+    "proposal": "stdscr.addstr(0, 0, \"Current mode: Typing mode\",\n              curses.A_REVERSE)\nstdscr.refresh()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:7bf2961c81107da2476fd70fa9193d06:l:sv",
+    "source": "The curses library also supports color on those terminals that provide it. The most common such terminal is probably the Linux console, followed by color xterms.",
+    "previous": "Curses-biblioteket stöder också färg på de terminaler som tillhandahåller det. Den vanligaste sådana terminalen är förmodligen Linux-konsolen, följt av färg xterms.",
+    "proposal": "Biblioteket curses stöder också färg på de terminaler som erbjuder det. Vanligast är förmodligen Linux-konsolen, följd av xterm med färgstöd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:ad4fd5d81d9f8f7a192a8a048b93764a:l:sv",
+    "source": "To use color, you must call the :func:`~curses.start_color` function soon after calling :func:`~curses.initscr`, to initialize the default color set (the :func:`curses.wrapper` function does this automatically).  Once that's done, the :func:`~curses.has_colors` function returns TRUE if the terminal in use can actually display color.  (Note: curses uses the American spelling 'color', instead of the Canadian/British spelling 'colour'.  If you're used to the British spelling, you'll have to resign yourself to misspelling it for the sake of these functions.)",
+    "previous": "För att använda färg måste du anropa funktionen :func:`~curses.start_color` strax efter anropet av :func:`~curses.initscr`, för att initiera standardfärgsättningen (funktionen :func:`curses.wrapper` gör detta automatiskt).  När det är gjort returnerar funktionen :func:`~curses.has_colors` TRUE om terminalen som används faktiskt kan visa färg. (Obs: curses använder den amerikanska stavningen \"color\", istället för den kanadensiska/brittiska stavningen \"colour\".  Om du är van vid den brittiska stavningen får du finna dig i att stava det fel för dessa funktioners skull)",
+    "proposal": "För att använda färg måste du anropa funktionen :func:`~curses.start_color` strax efter anropet av :func:`~curses.initscr`, för att initiera standardfärgsättningen (funktionen :func:`curses.wrapper` gör detta automatiskt).  När det är gjort returnerar funktionen :func:`~curses.has_colors` TRUE om terminalen som används faktiskt kan visa färg. (Obs: curses använder den amerikanska stavningen \"color\", istället för den kanadensiska/brittiska stavningen \"colour\".  Om du är van vid den brittiska stavningen får du finna dig i att stava det fel för dessa funktioners skull)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:aa74d166f736c86a363ca5d82f7ad966:l:sv",
+    "source": "The curses library maintains a finite number of color pairs, containing a foreground (or text) color and a background color.  You can get the attribute value corresponding to a color pair with the :func:`~curses.color_pair` function; this can be bitwise-OR'ed with other attributes such as :const:`A_REVERSE`, but again, such combinations are not guaranteed to work on all terminals.",
+    "previous": "Curses-biblioteket har ett begränsat antal färgpar, som innehåller en förgrundsfärg (eller textfärg) och en bakgrundsfärg.  Du kan få fram attributvärdet som motsvarar ett färgpar med funktionen :func:`~curses.color_pair`; detta kan bitvis-OR:as med andra attribut som :const:`A_REVERSE`, men återigen, sådana kombinationer är inte garanterade att fungera på alla terminaler.",
+    "proposal": "Curses-biblioteket har ett begränsat antal färgpar, som innehåller en förgrundsfärg (eller textfärg) och en bakgrundsfärg.  Du kan få fram attributvärdet som motsvarar ett färgpar med funktionen :func:`~curses.color_pair`; detta kan bitvis-OR:as med andra attribut som :const:`A_REVERSE`, men återigen, sådana kombinationer är inte garanterade att fungera på alla terminaler.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:3c2a1af550e2acb4668eab78b294df6c:l:sv",
+    "source": "An example, which displays a line of text using color pair 1::",
+    "previous": "Ett exempel, som visar en textrad med färgparet 1::",
+    "proposal": "Ett exempel, som visar en textrad med färgparet 1::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:a4a2c901a2d79958cad203f16376ed10:l:sv",
+    "source": "stdscr.addstr(\"Pretty text\", curses.color_pair(1))\nstdscr.refresh()",
+    "previous": "stdscr.addstr(\"Fin text\", curses.color_pair(1))\nstdscr.refresh()",
+    "proposal": "stdscr.addstr(\"Pretty text\", curses.color_pair(1))\nstdscr.refresh()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:48d1c376de1bae3b0b0bb55f131c2f55:l:sv",
+    "source": "As I said before, a color pair consists of a foreground and background color. The ``init_pair(n, f, b)`` function changes the definition of color pair *n*, to foreground color f and background color b.  Color pair 0 is hard-wired to white on black, and cannot be changed.",
+    "previous": "Som jag sa tidigare består ett färgpar av en förgrunds- och en bakgrundsfärg. Funktionen ``init_pair(n, f, b)`` ändrar definitionen av färgparet *n*, till förgrundsfärgen f och bakgrundsfärgen b. Färgparet 0 är hårdkodat till vitt på svart och kan inte ändras.",
+    "proposal": "Som jag sa tidigare består ett färgpar av en förgrunds- och en bakgrundsfärg. Funktionen ``init_pair(n, f, b)`` ändrar definitionen av färgparet *n*, till förgrundsfärgen f och bakgrundsfärgen b. Färgparet 0 är hårdkodat till vitt på svart och kan inte ändras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:acd5d64e33f57bdf7e4762238d48c409:l:sv",
+    "source": "Colors are numbered, and :func:`start_color` initializes 8 basic colors when it activates color mode.  They are: 0:black, 1:red, 2:green, 3:yellow, 4:blue, 5:magenta, 6:cyan, and 7:white.  The :mod:`curses` module defines named constants for each of these colors: :const:`curses.COLOR_BLACK`, :const:`curses.COLOR_RED`, and so forth.",
+    "previous": "Färgerna är numrerade och :func:`start_color` initierar 8 grundfärger när den aktiverar färgläget.  Dessa är: 0:svart, 1:röd, 2:grön, 3:gul, 4:blå, 5:magenta, 6:cyan och 7:vit.  Modulen :mod:`curses` definierar namngivna konstanter för var och en av dessa färger: :const:`curses.COLOR_BLACK`, :const:`curses.COLOR_RED`, och så vidare.",
+    "proposal": "Färgerna är numrerade och :func:`start_color` initierar 8 grundfärger när den aktiverar färgläget.  Dessa är: 0:svart, 1:röd, 2:grön, 3:gul, 4:blå, 5:magenta, 6:cyan och 7:vit.  Modulen :mod:`curses` definierar namngivna konstanter för var och en av dessa färger: :const:`curses.COLOR_BLACK`, :const:`curses.COLOR_RED`, och så vidare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:896e5f4e5e263864139a1f10097a2db8:l:sv",
+    "source": "Let's put all this together. To change color 1 to red text on a white background, you would call::",
+    "previous": "Låt oss sätta ihop allt detta. För att ändra färg 1 till röd text på en vit bakgrund, skulle du ringa::",
+    "proposal": "Nu sätter vi ihop allt detta. För att ändra färgpar 1 till röd text på vit bakgrund anropar du::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--curses:s:e2b20c0acc45e5fc0a42b39eeb56cf5a:l:sv",
+    "source": "curses.init_pair(1, curses.COLOR_RED, curses.COLOR_WHITE)",
+    "previous": "curses.init_pair(1, curses.COLOR_RED, curses.COLOR_WHITE)",
+    "proposal": "curses.init_pair(1, curses.COLOR_RED, curses.COLOR_WHITE)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
