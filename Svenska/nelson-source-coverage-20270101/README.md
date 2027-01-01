@@ -93,3 +93,7 @@ The editor-followup.json review records 67 corrections to debugging, editor and 
 ## Array and data-type follow-up
 
 The array-followup.json review records 79 corrections to array validation, numeric types and control-system terminology. Some revise earlier overrides. All named review tools ran. Format and numeric checks passed. Full-catalog lint reports 109 warnings and no errors. There remain 3,745 unique machine drafts requiring semantic review. No Weblate submission was made.
+
+## Text processing follow-up
+
+The text-followup.json review records 57 corrections to string, encoding and text-validation messages. Code identifiers and version patterns are preserved. All named review tools ran. Format and numeric checks passed. Full-catalog lint reports 110 warnings and no errors. There remain 3,690 unique machine drafts requiring semantic review. No Weblate submission was made.

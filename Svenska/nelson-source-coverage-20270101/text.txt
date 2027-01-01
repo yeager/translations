@@ -132,11 +132,11 @@ WGSLKernel: %d-utgångar begärda, kärnan returnerar %d.
 WGSLKernel: kärnan har ingen enhetlig bindning som kallas "%s".
 %s förväntas.
 Attributnamnet måste vara text.
-Attribut måste vara en cell array eller string array.
+Attributen måste anges som en cellarray eller en strängarray.
 Felet i polernas lägen är större än 10 %
 Variabeln hittades inte.
 Målcellernas index måste anges som en N × 2-matris med positiva heltal.
-Kolumnmålsindex måste vara positiva heltal, en text, en string array eller en cellsamling texter.
+Kolumnindex för målet måste anges som positiva heltal, text, en strängarray eller en cellarray med texter.
 Row målindex måste vara ett positivt heltal eller en vektor av positiva heltal.
 Tabellmålindex måste vara ".
 Målet måste vara 'cell', 'row', 'column' eller 'table'.
@@ -183,7 +183,7 @@ MaximumNumPoints måste vara en positiv numerisk skalär.
 Nonnegativ skalärvärde förväntas.
 Positivt skalärt värde förväntas.
 Överordnat objekt för en annotation måste vara en figur.
-Annotering typ måste vara en sträng.
+Annotationstypen måste vara en sträng.
 Linjeannoteringskoordinater måste vara numeriska tvåelementsvektorer.
 Shape annotation position måste vara en numerisk fyrelement vektor.
 %s måste vara en numerisk vektor med fyra element.
@@ -259,8 +259,8 @@ tomma strängar som inte är tillåtna som förväntad substring.
 tomma strängar som inte är tillåtna som förväntat varningsmeddelande eller identifierare.
 Förväntad typlista får inte vara tom.
 Förväntad längd måste vara en icke-negativ finit integerskalare.
-Påstående budskap måste vara en sträng.
-Bekräftelsemeddelande eller identifierare måste vara en sträng.
+Meddelandet för påståendet måste vara en sträng.
+Påståendets meddelande eller identifierare måste vara en sträng.
 Förväntat antal element måste vara en icke-negativ finit integerskalare.
 Numeriskt eller logiskt värde förväntas.
 Reella numeriska eller logiska värden förväntas.
@@ -396,7 +396,7 @@ Ett egenskapsnamn förväntas.
 XData måste matcha YData-kolumner eller element.
 BoxStyle måste vara 'filled' eller 'outline'.
 %s måste vara en RGB triplet.
-Färger måste vara en färgsträng eller en RGB-matris.
+Färgerna måste anges som en färgsträng eller en RGB-matris.
 Etiketterna måste vara tecken, strängar, cellarrayer med strängar eller numeriska värden.
 Antal etiketter måste matcha antalet grupper.
 Orientering måste vara 'vertical' eller 'horizontal'.
@@ -797,10 +797,10 @@ Argument nr %d: ”-file” förväntas.
 #%d argument: "-hex" förväntas.
 Argument nr %d: ”-file” eller ”-string” förväntas.
 '%s' kan inte besvara nargin/nargout.
-#%d argument: hexadecimal tecken förväntas.
+Argument nr %d: hexadecimala tecken förväntas.
 Offentlig nyckel måste vara 32 byte (uint8 vektor) eller 64 hexadecimal tecken.
 Privat frö måste vara 32 byte (uint8 vektor) eller 64 hexadecimal tecken.
-Signatur måste vara 64 byte (uint8 vektor) eller 128 hexadecimal tecken.
+Signaturen måste vara 64 byte (uint8-vektor) eller 128 hexadecimala tecken.
 För få utdataargument.
 Filen finns inte.
 Funktionen finns inte.
@@ -1012,7 +1012,7 @@ Storleksargument måste summera till datastorleken.
 Storleksargument måste vara vektorer av icke-negativa heltal.
 Glesa indata stöds inte.
 Förväntat: struct([]).
-Text i andra ingången måste matcha fältnamn på strukturen.
+Texten i det andra indataargumentet måste stämma med strukturens fältnamn.
 Alla funktioner måste vara av samma datatyp när UniformOutput är sant.
 Okänt funktionsnamn.
 Okänd optionsnamn.
@@ -1028,7 +1028,7 @@ Ogiltigt datumformat (duplicerat fält): %s
 Texten lästes med formatet "%s", men "%s" kan också tillämpas. Använd alternativet "InputFormat" för att välja.
 Kan inte kombinera eller jämföra en datumtidsarray med en tidszon med en utan en tidszon.
 Pivotåret måste vara en heltalskalare.
-Det går inte att identifiera datum/tidsformat av ”%s”. Konvertera text till datum eller varaktighet.
+Det går inte att känna igen datum-/tidsformatet för ”%s”. Konvertera texten till datetime eller duration.
 En tidszon måste anges som en strängskalare, icke-NaN-längdskalare eller teckenvektor.
 Kan inte läsa "%s" som en datumtid med formatet "%s".
 Det går inte att läsa texten som datumtidsvärden med formatet "%s".
@@ -1042,7 +1042,7 @@ Ogiltig syntax för dbclear.
 '-completenames' förväntades eller ett skalärt heltal krävs.
 Ogiltig syntax för dbstatus.
 Ogiltigt strängargument för dbstep. Förväntat 'in' eller 'out'.
-Ogiltig argumenttyp för dbstep. Förväntad numerisk eller sträng.
+Ogiltig argumenttyp för dbstep. Ett numeriskt värde eller en sträng förväntas.
 Okänt läge för dbstep.
 Breakpoints kan endast ställas in i makrofunktioner.
 Villkoret "%s" innehåller ett syntaxfel.
@@ -1079,7 +1079,7 @@ Spacing måste vara en numerisk skalär.
 Kan inte ta bort grafikobjektet på rotnivån.
 Fel vid användning av diary.
 #%d argument 'get' förväntas.
-#%d argument en sträng förväntas.
+Argument nr %d: en sträng förväntas.
 #%d argument "Diary" eller "DiaryFile" förväntas.
 #%d argument 'on' eller 'off' förväntat.
 #%d argument 'set' förväntat.
@@ -1256,7 +1256,7 @@ K måste vara ett positivt heltal mindre än matrisdimensionen.
 %s måste vara en ändlig reell skalär.
 SubspaceDimension måste vara ett heltal mellan %d och %d.
 Tolerans måste vara en positiv reell skalär.
-VEM måste vara en sträng.
+WHICH måste vara en sträng.
 %s misslyckades.
 Inmatningsmatrisdimensionen måste vara större än en.
 Endast %d av de %d begärda egenvärdena konvergerade. Egenvärden som inte konvergerade är NaN.
@@ -2095,7 +2095,7 @@ Kan inte öppna målfilen.
 PDF-filen skapades inte.
 PDF kan inte skapas i det här motorläget.
 HTML betraktare är stängd.
-Textskalare förväntas.
+En textskalär förväntas.
 Heltal kan endast kombineras med heltal av samma klass eller skalärer av typen double.
 Kan inte öppna utdatafilen: 
 Case stöds inte.
@@ -2115,7 +2115,7 @@ En indexerad bild måste vara en array med heltalsvärden.
 Indatabilden måste vara en skalär bild med högst 4 dimensioner.
 RGB-bilden måste vara en numerisk, reell array.
 %s måste vara en sträng.
-%s alternativnamn måste vara en sträng.
+Alternativnamnet %s måste vara en sträng.
 Den affina transformationsmatrisens sista kolumn måste vara [0 0 1].
 Den affina transformationsmatrisens sista kolumn måste vara [0 0 0 1].
 %s måste vara en ändlig skalär i intervallet [%s].
@@ -2153,7 +2153,7 @@ Disk nedbrytning räkna måste vara 0, 4, 6 eller 8.
 %s måste vara en sträng.
 %s måste vara en sträng.
 Edge-metoden stöds inte för RGB- eller RGBA-bilder.
-%s alternativnamn måste vara en sträng.
+Alternativnamnet %s måste vara en sträng.
 %s-värden måste vara ändliga.
 Fyll värden måste vara numeriska eller logiska och verkliga.
 Fyllvärden måste vara skalär för 3-D-volymer.
@@ -2181,12 +2181,12 @@ Bilden måste vara av typen double, logical, uint8, uint16, int16 eller single.
 %s måste innehålla minst två dimensioner.
 %s måste innehålla positiva heltalsvärden.
 %s-värden måste vara ändliga.
-%s alternativnamn måste vara en sträng.
+Alternativnamnet %s måste vara en sträng.
 imref2d kräver endast bildstorlek eller båda X- och Y-argumenten.
 imref3d kräver endast bildstorlek eller X, Y och Z-världens argument.
-%s alternativnamn måste vara en sträng.
-%s alternativnamn måste vara en sträng.
-%s alternativnamn måste vara en sträng.
+Alternativnamnet %s måste vara en sträng.
+Alternativnamnet %s måste vara en sträng.
+Alternativnamnet %s måste vara en sträng.
 Indexerade bildvärden av typen double måste ligga i intervallet [%d, %d].
 En indexerad bild måste ha en datatyp av 'uint8', 'uint16', 'double' eller 'logical'.
 En indexerad bild måste ha en datatyp av 'uint8', 'uint16', 'double', 'single' eller 'logical'.
@@ -2257,7 +2257,7 @@ Registreringsmetriska måste innehålla ett typfält.
 %s måste vara en sträng.
 %s måste vara en sträng.
 Registreringsoptimering måste vara en struktur.
-%s alternativnamn måste vara en sträng.
+Alternativnamnet %s måste vara en sträng.
 %s måste vara en sträng.
 RGB-bilden måste vara av typen double, single, uint8 eller uint16.
 %s måste vara en M-by-N-by-3-array.
@@ -2826,7 +2826,7 @@ Ingångar måste vara numeriska.
 Indataargument måste innehålla positiva heltal.
 Ett eller flera handtag till axel- eller plottobjekt förväntas.
 En eller flera referenser till plottobjekt förväntas.
-Förväntat en strängskalare.
+En strängskalär förväntas.
 Ogiltigt argument för teckenförklaringen.
 Etiketter måste vara teckenvektorer, strängarrayer eller cellarrayer av teckenvektorer.
 Plottobjektet måste tillhöra ett axelobjekt.
@@ -2933,7 +2933,7 @@ Indata måste vara en ändlig reell skalär.
 Indexvärden måste vara positiva heltal inom datastorleken.
 Index måste vara numeriska eller logiska.
 Det logiska indexet måste ha samma antal element som indata.
-Maximal stränglängd måste vara en icke-negativ integerskalare.
+Den maximala stränglängden måste vara en icke-negativ heltalsskalär.
 Kan inte göra strängar unika inom den maximala stränglängden.
 Namnvärdesargument måste paras ihop.
 Prefix måste vara ett giltigt variabelt namn.
@@ -2941,7 +2941,7 @@ Alternativet "%s" stöds inte.
 Ostödd ersättningsstil.
 Rotationsvinkel måste vara en skalär.
 Skala måste vara en skalär eller en tre-element vektor.
-Förvandlingsnamn måste vara en sträng.
+Transformationsnamnet måste vara en sträng.
 Översättning måste vara en tre-element vektor.
 Förvandlingsvärdet måste vara verkligt och numeriskt.
 Saknar värde för omvandling "%s".
@@ -3090,7 +3090,7 @@ Ogiltigt ansökningsnamn: %s.
 Saknar infödda applikationsextraktionskatalog.
 Ogiltig hjälptext för programmet.
 Programmets hjälp måste vara en befintlig UTF-8-fil.
-Ansökningshjälp måste innehålla giltig UTF-8-text.
+Programmets hjälpinnehåll måste vara giltig UTF-8-text.
 Ansökningshjälp får inte överstiga 1 MiB eller innehålla nulltecken.
 Det går inte att öppna programmets hjälpfiler.
 Kan inte läsa applikationshjälp: %s
@@ -3431,7 +3431,7 @@ model måste vara ett namn, en referens eller sökvägen till en .nflow-fil.
 Parameternamn måste vara strängar.
 Sim förväntar sig namn/värdepar efter modellen.
 "Solver" måste vara en sträng.
-%s måste vara ett nummer eller en sträng.
+%s måste vara ett tal eller en sträng.
 "ZeroCrossControl" måste vara "UseLocalSettings", "EnableAll" eller "DisableAll".
 Simulering av %s misslyckades: %s
 Parametern "%s" stöds inte och ignoreras.
@@ -3467,7 +3467,7 @@ Okänd alternativ "%s".
 Kan inte ladda FMU: %s
 OpenModelica kunde inte bygga en FMU för modellen '%s'.
 %s
-Vägen måste vara en sträng.
+Sökvägen måste vara en sträng.
 Kunde inte skriva Modelica-konfigurationen till "%s".
 Kan inte bestämma modellnamnet Modelica; passera det uttryckligen som det andra argumentet.
 'Libraries' måste vara en sträng eller en strängcell.
@@ -3491,7 +3491,7 @@ FMI-versionen "%s" stöds inte.
 FMU stöder inte %s.
 Kan inte öppna modellfil: %s
 Kan inte göra en tillfällig modell för FMU-export.
-nflow_highlight: blocket måste vara en "modell / block" sträng.
+nflow_highlight: blocket måste vara en sträng av formen 'model/Block'.
 Ogiltigt handtag för nflow-modellen.
 nflow: första argumentet (modellfilnamn) måste vara en sträng.
 nflow: andra argumentet (modellnamn) måste vara en sträng.
@@ -3545,8 +3545,8 @@ Kan inte läsa variabel: %s
 Inget %s arkiv tillgängligt för %s %s.
 Paket arkiv som inte finns: %s
 Paketet är inte tillgängligt i cache.
-#%d argument: tecken förväntas.
-%s argument: tecken förväntas.
+Argument nr %d: tecken förväntas.
+Argumentet %s: tecken förväntas.
 %s kräver en C/C++-kompilator
 %s kräver %s %s, installerade versioner: %s
 %s kräver %s, installerade versioner: %s
@@ -3561,7 +3561,7 @@ etc/finish.m saknas.
 help-katalogen saknas.
 Installera planen är tom.
 En modulkatalog eller ett modulnamn förväntas.
-#%d argument: tecken eller struktur förväntas.
+Argument nr %d: tecken eller en struktur förväntas.
 Fel värde för input argument.
 alternativ 'dependencies': struct förväntas.
 Ogiltig beroendedeklaration: %s
@@ -3582,10 +3582,10 @@ module.json fältet måste vara en struktur: beroenden
 module.json fält saknas: %s
 module.json fält saknas: nyckelord
 Fältet i module.json måste vara en strängarray som inte är tom: files
-module.json-fältet måste vara en icke-tom cell av strängar: sökord
+Fältet i module.json måste vara en cellarray med strängar som inte är tom: keywords
 modul.json licens måste vara ett SPDX-uttryck.
 module.json saknas.
-modul.json fältet måste vara en icke-tom sträng: %s
+Fältet i module.json måste vara en sträng som inte är tom: %s
 modul.json-fältet måste vara en HTTP-URL: %s
 module-lock.json inbyggd felmatch.
 module-lock.json-fältet saknas: kontrollsummor
@@ -3607,8 +3607,8 @@ Nelson ABI stöds inte: %s
 Nelson-arkitektur stöds inte.
 Nelson version stöds inte: %s
 Inget kompatibelt paket: %s
-alternativet "%s": cell av strängar förväntas.
-alternativet "%s": tecken som förväntas.
+Alternativet ”%s”: en cellarray med strängar förväntas.
+Alternativet ”%s”: tecken förväntas.
 %s
 Package checksum inte matchar.
 Argument nr %d: ett paketfilnamn förväntas.
@@ -4020,7 +4020,7 @@ Kan inte sammanfoga utdata.
 Denna demo behöver en fungerande MPI-startare (se doc mpiexec).
 GroupVariable stöds endast för tabelldata som indata.
 %s måste vara en numerisk vektor.
-Koordinera etiketter måste vara text.
+Koordinatetiketterna måste vara text.
 Data måste vara en matris som inte är tom.
 DataNormalization måste vara 'range' eller 'none'.
 GroupData måste ha ett element per rad.
@@ -4209,7 +4209,7 @@ Den andra inmatningen måste vara en reell numerisk tolerans.
 Inmatningsmatrisen får inte innehålla NaN- eller Inf-värden.
 LAPACK_%s felkod: %d.
 JSON-objektet förväntas.
-JSON string förväntas.
+En JSON-sträng förväntas.
 DictionaryNodeName och DictionarySelector stöds inte för JSON ordboksfiler.
 Oavslutad JSON-sträng.
 Oväntad tom linje upptäcks på rad %s.
@@ -4333,7 +4333,7 @@ GroupData måste ha ett värde per observation.
 GroupVariable stöds endast för tabelldata som indata.
 BinWidths måste innehålla positiva ändliga värden.
 %s måste vara ett färgvärde.
-GroupData måste vara numerisk, logisk, kategorisk, sträng eller cellsträcka.
+GroupData måste innehålla numeriska, logiska eller kategoriska värden, strängar eller en cellarray med teckenvektorer.
 HistogramDisplayStyle måste vara "bar", "stairs" eller "smooth".
 NumBins-matrisen måste ha två rader.
 ScatterPlotLocation måste vara "SouthWest", "SouthEast", "NorthEast" eller "NorthWest".
@@ -4530,7 +4530,7 @@ Variabelurvalet måste anges med variabelnamn eller index.
 För få indataargument.
 Okänt variabelalternativ '%s'.
 Okänt variabelnamn '%s'.
-Variabla typer måste vara textvärden.
+Variabeltyperna måste anges som textvärden.
 För få indataargument.
 Antal typer måste matcha antalet valda variabler.
 Sträng skalär eller teckenvektor förväntas.
@@ -4605,7 +4605,7 @@ Fillmetod måste vara ett understödt metodnamn eller numerisk skalär.
 GROUP måste ha det förväntade antalet etiketter.
 %s måste vara en grupperingsvariabel.
 %s måste vara en vektor eller matris.
-%s måste vara en vektor eller text array.
+%s måste vara en vektor eller en textarray.
 %s måste vara ett funktionshandtag.
 %s måste vara en icke-negativ numerisk vektor.
 LAMBDARATIO måste vara i intervallet [0,1).
@@ -4851,7 +4851,7 @@ N måste vara en icke-negativ integer numerisk array.
 %s måste vara en icke-negativ heltalskalare.
 N måste vara en positiv integer numerisk array.
 Namnvärdesargument måste följas av ett värde.
-Namnvärdesargumentnamnet måste vara text.
+Namnet på namn–värde-argumentet måste vara text.
 Namnvärdesargument förväntas.
 Namnvärdesargument måste paras ihop.
 Namnvärdesargument måste komma i par.
@@ -4918,7 +4918,7 @@ Replikater måste matcha antalet Startsidor.
 %s måste vara en icke-negativ heltalskalare.
 %s måste vara en positiv integerskalare.
 %s måste vara en grupperingsvariabel.
-%s måste vara en vektor eller text array.
+%s måste vara en vektor eller en textarray.
 SamplePoints måste vara en ändlig reell numerisk vektor.
 SamplePoints måste ha ett element för varje ingångselement längs den operativa dimensionen.
 SamplePoints måste sorteras och innehålla unika värden.
@@ -4941,7 +4941,7 @@ Börja måste ha kompatibla ändliga numeriska värden.
 Startrader måste vara rader från X.
 Start måste vara ett stöd värde eller en ändlig numerisk array.
 StatNames måste vara en teckenvektor, strängarray eller cellarray.
-StatNames-poster måste vara textskalare.
+Poster i StatNames måste vara textskalärer.
 Statistik måste vara namn eller funktionshandtag.
 Studentiserade bootstrap konfidensintervaller stöds ännu inte.
 Stöd måste vara en två-element ökande vektor.
@@ -5077,7 +5077,7 @@ X måste ha samma antal kolumner som %s.
 X måste ha samma antal kolumner som %s.
 X måste vara en kvadratmatris när Xtype är covariance.
 X måste vara symmetrisk när Xtype är kovarians.
-%s måste vara en vektor eller text array.
+%s måste vara en vektor eller en textarray.
 X och Y måste ha %s.
 X och Y måste ha %s.
 %s måste innehålla ändliga värden.
@@ -5132,7 +5132,7 @@ Kan inte bestämma filstorlek.
 Kan inte öppna filen.
 Kan inte öppna filen: %s
 Tomt filnamn.
-Kodning av omvandlingsfel: %s
+Fel vid konvertering av teckenkodning: %s
 Kodningen stöds inte.
 Erronisk formatspecifikation %s
 Problem med filhanteraren.
@@ -5180,7 +5180,7 @@ Rörbredd måste vara skalär eller matcha streamline vertex räknas.
 Rörbredder måste matcha strömlinjevertiker.
 Det första argumentet måste vara en cell med strängar (eller en sträng) och det andra en sträng.
 Jämförelse mellan %s och %s stöds inte.
-Konvertering från cellen misslyckades. Element %d måste vara konvertibel till en strängskalare.
+Konverteringen från cellen misslyckades. Element %d måste kunna konverteras till en strängskalär.
 PRECISION måste vara ett skalärt heltal >= 0.
 Curly brace uppdrag i en sträng förväntar sig en teckenvektor.
 Alla strängar och cellmatriser som används som indata måste ha samma storlek eller vara skalärer.
@@ -5209,13 +5209,13 @@ Side måste vara 'left', 'right' eller 'both' och utfyllnadstecknet måste vara 
 Bredd måste vara en icke-negativ integerskalare.
 Värdet av typen '%s' kan inte konverteras till 'pattern'.
 Mönster förväntas.
-Mönsteruttryck och displaynamn måste vara textkalarer.
+Mönsteruttrycket och visningsnamnet måste vara textskalärer.
 Mönster, strängskalare eller teckenvektor förväntas.
-Ersättningstext måste vara skalär eller ha samma antal element som matchad text.
+Ersättningstexten måste vara en skalär eller ha lika många element som den matchade texten.
 Förväntat: samma storlek.
 Det andra argumentet förväntades vara en enda sträng.
 Det andra indataargumentet måste bestå av positiva reella heltal.
-Alla tecken matris ingångar måste ha samma antal rader.
+Alla teckenarrayer som anges som indata måste ha samma antal rader.
 String, teckenvektor eller cellarray med tecken vektorer förväntas.
 Side måste vara 'left', 'right' eller 'both' och tecknet som ska tas bort måste vara ett enda tecken.
 När delimitern är en stråkarray eller cellarray med teckenvektorer, måste den vara skalär eller ha ett färre element än den första ingången.
@@ -5401,7 +5401,7 @@ jobb måste vara en struktur.
 MaxWeight måste vara ett positivt heltal.
 MinGain måste vara mellan -1 och 1.
 omröstning timeout måste vara icke-negativ.
-RetryOnlyOn måste vara en sträng eller cell av strängar.
+RetryOnlyOn måste vara en sträng eller en cellarray med strängar.
 Ogiltig shard-konfiguration.
 timeouts måste vara en numerisk vektor som matchar antalet jobb.
 Försök måste vara ett positivt heltal.
@@ -5431,7 +5431,7 @@ Fel filändelse. .m eller .m förväntades.
 Ogiltigt indataargument. Ett numeriskt värde förväntades.
 Det sista argumentet måste vara en sträng eller en cell med strängar.
 Antal textetiketter måste matcha antalet positioner.
-Textetikett måste vara en sträng, en strängcell eller ett numeriskt värde.
+Textetiketten måste vara en sträng, en cellarray med strängar eller ett numeriskt värde.
 Vektorer x och %s måste vara samma längd.
 Kan inte redigera katalogen: %1
 Det går inte att läsa filen %1:
@@ -5614,10 +5614,10 @@ Ostödd %s.
 Det första argumentet måste vara ett funktionshandtag som inte tar några indataargument.
 Ogiltig egenskap: %s.
 Okänd egenskap för %s: %s
-Slutpunkterna kan inte entydigt tolkas som datum eller varaktigheter. Konvertera text eller numeriska ingångar till datum eller varaktighet.
+Ändpunkterna kan inte entydigt tolkas som datum och tider eller tidslängder. Konvertera text eller numeriska indata till datetime eller duration.
 Tidsintervall endpoints måste båda vara datumtider, både varaktigheter eller båda vara eventfilters.
 Ange tredje argument antingen som intervalltyp ('openright', 'openleft', 'open', 'closed') eller som en tidsenhet ('years', 'quarters', 'months', 'weeks', 'days', 'hours', 'minutes', 'seconds').
-Tidsintervall endpoints måste vara datum- eller varaktighetsskalare, eventfilter eller text som representerar datumtid eller varaktighetsskalare.
+Tidsintervallets ändpunkter måste vara skalärer av typen datetime eller duration, ett eventfilter eller text som anger sådana skalärer.
 Argumenten måste vara skalärer.
 Kan inte kombinera en datumtid som har en tidszon med en ozonerad datumtid.
 Varaktigheter och händelsefilter stöds inte när du anger en tidsenhet för ett tidsintervall. Använd datumtider när du anger tidsenhet.
@@ -5643,9 +5643,9 @@ Storlek måste vara en två-element numerisk vektor.
 Numeriska etiketter väljer rader av en tidtabell med numeriska radtider endast.
 Namnvärdesargument måste komma i par.
 Namnvärdesargument måste följas av ett värde.
-Namnvärdesargumentnamn måste vara textskalare.
+Namnen på namn–värde-argumenten måste vara textskalärer.
 Alla tidtabeller måste ha samma radtider.
-Text kan inte välja rader av en tidtabell med numeriska radtider: använd etiketter.
+Text kan inte välja rader i en tidtabell med numeriska radtider. Använd etiketter.
 TimeStep måste vara en skalär av typen duration, double eller single.
 Okänd alternativ "%s".
 Okänt tidssteg för en regelbunden tidtabell.
@@ -5774,7 +5774,7 @@ Omformning är inte tillåten för glesa arrayer med N dimensioner.
 Sparse matrix stöds inte.
 strängarray, teckenvektor eller cellarray med tecken vektorer förväntas.
 Förväntat: strängarray.
-#%d argument: En sträng eller cell av strängar förväntas.
+Argument nr %d: en sträng eller en cellarray med strängar förväntas.
 Dimensioner av icke-kalära poster måste komma överens om strukturkonstruktion.
 Första argumentet måste vara en struktur array.
 Kan inte tillämpa A.field_name = B på A eftersom A inte är en strukturarray.
@@ -5819,7 +5819,7 @@ Egenskapen är skrivskyddad: %s
 Minst en preferensknapp förväntas.
 CheckboxState måste vara en logisk skalär, 'on' eller 'off'.
 DialogProps måste vara en struktur.
-HelpFcn måste vara text, ett funktionshandtag eller en cellarray vars första element är ett funktionshandtag.
+HelpFcn måste vara text, en funktionsreferens eller en cellarray vars första element är en funktionsreferens.
 %s måste vara en teckenvektor eller en strängskalare.
 %s måste vara text, en strängarray eller en cellarray med teckenvektorer.
 Okänd preferensdialogalternativ.
@@ -5938,7 +5938,7 @@ Värdet måste vara lika med eller mindre än det jämförda värdet.
 %s måste vara en icke-negativ heltal.
 %s måste vara icke-positiv.
 %s måste innehålla text: en teckenvektor, strängarray eller cellarray med teckenvektorer.
-%s måste vara icke noll längd text.
+%s måste vara text med längden större än noll.
 %s måste vara numerisk.
 Ogiltigt indataargument vid position %d. Värdet måste vara numeriskt.
 %s måste vara numerisk eller logisk.
@@ -6072,7 +6072,7 @@ HTML rendering är inte tillgänglig på denna plattform.
 HTML rendering misslyckas.
 Logisk skalär förväntas.
 HTML tittaroperation misslyckades.
-Text argument förväntas.
+Ett textargument förväntas.
 Kommandot för HTML-visaren stöds inte.
 Viewer identifierare förväntas.
 Fall som inte hanteras.
@@ -6479,7 +6479,7 @@ the värdet av stegstorlek tolerans men begränsningar är inte
 satisfied till inom värdet av den begränsade toleransen.
 Omvandling till %s är inte möjligt.
 Omvandling till char från logisk är inte möjlig.
-Omvandling till sträng från %s är inte möjligt.
+Det går inte att konvertera från %s till en sträng.
 Konvertering till konstruktion från %s är inte möjligt.
 Kopiera
 Copy (Ctrl+C)
@@ -7500,14 +7500,14 @@ Textredigerare
 Textredigerare
 Textfält
 Textfiler
-Text/nummer fält
+Text-/nummerfält
 tors
 Egenskapen DimensionNames måste vara en strängarray eller en cellmatris där varje namn innehåller ett eller flera tecken.
 DimensionNames-egenskapen måste innehålla ett namn för varje dimension i tabellen.
 Redigeraren för anteckningsböcker kräver Nelsons skrivbord.
 Egenskapen RowNames måste vara en strängarray eller en cellmatris där varje namn innehåller ett eller flera tecken.
 Egenskapen RowNames måste innehålla ett namn för varje rad i tabellen.
-VERSION strängen måste vara av formen "större [.minor [.revision]]", såsom "7.0.1".
+VERSION-strängen måste ha formen 'major[.minor[.revision]]', till exempel '7.0.1'.
 Ansökningsfontfamiljen appliceras på nyöppnade fönster.
 De applikationsdefinierade uppgifterna finns inte.
 Arkivet skulle sakna katalogen help/ eftersom den kompilerade hjälpen (help/*.nhz) saknas. Bygg hjälpen innan du paketerar.
@@ -7556,7 +7556,7 @@ Tid (%s)
 Tid (s)
 Tidtabellen måste ha en händelsetabell tilldelad egenskapen Events.
 Radindex för en tidtabell måste vara en numerisk, logisk eller %s-array eller ett timerange-index.
-För att tilldela flera variabla namn, ange icke-tomma namn i en sträng array eller en cell samling av tecken vektorer.
+För att tilldela flera variabelnamn anger du namn som inte är tomma i en strängarray eller en cellarray med teckenvektorer.
 Till: Out (%d)
 Toggle
 Växla på/off
