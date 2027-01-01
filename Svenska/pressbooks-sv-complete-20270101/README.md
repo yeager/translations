@@ -13,3 +13,9 @@ prepare.py bygger hela pressbooks-sv_SE.po från current.po och tabellerna. chan
 
 ## Status
 Detta är ett komplett lokalt översättningsförslag. Det har inte laddats upp till Crowdin eller verifierats i ett körande WordPress. Automatiska kontroller bevisar inte att varje äldre formulering är semantiskt riktig. Projektets ordinarie katalog kan ändras innan import.
+
+## PHP och pågående PR
+
+En isolerad PHP 8.5.9-miljö med gettext körde 1 674 inbyggda uppslag och formatkontroller, inklusive pluralformer. native-php-test.py återskapar testet när den lokala PHP-miljön finns installerad i cachekatalogen.
+
+pr4646-additions.po innehåller separata förslag för två nya etiketter och den ändrade pluralnyckeln i PR 4646. Fyra PHP-kontroller passerade för dessa förslag. De nya nycklarna ingår inte i dev-katalogen förrän projektets källextraktion har uppdaterats. Fullständig WordPress-körning har inte gjorts.
