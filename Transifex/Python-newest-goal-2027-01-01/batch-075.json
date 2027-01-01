@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:dd002d225e0b87dab86bc502e0e0ee75:l:sv",
+    "source": "When the *name* variable is of the form ``package.module``, normally, the top-level package (the name up till the first dot) is returned, *not* the module named by *name*.  However, when a non-empty *fromlist* argument is given, the module named by *name* is returned.",
+    "previous": "När variabeln *name* är av formen ``package.module`` returneras normalt paketet på högsta nivån (namnet fram till första punkten), *inte* den modul som namnges av *name*.  Men när ett icke-tomt *fromlist*-argument anges, returneras den modul som namnges av *name*.",
+    "proposal": "När variabeln *name* är av formen ``package.module`` returneras normalt paketet på högsta nivån (namnet fram till första punkten), *inte* den modul som anges i *name*.  Men när ett icke-tomt *fromlist*-argument anges, returneras den modul som anges i *name*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:2faf9c02d01a2f1b1c2fcbc327b71342:l:sv",
+    "source": "For example, the statement ``import spam`` results in bytecode resembling the following code::",
+    "previous": "Till exempel resulterar uttalandet ``import spam`` i bytekod som liknar följande kod::",
+    "proposal": "Till exempel resulterar satsen ``import spam`` i bytekod som liknar följande kod::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:b2d6ea7f98193c19b0a88ddd0e0adf2a:l:sv",
+    "source": "The statement ``import spam.ham`` results in this call::",
+    "previous": "Satsen ``import spam.ham`` resulterar i detta anrop::",
+    "proposal": "Satsen ``import spam.ham`` resulterar i detta anrop::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:90092d2be42c4ee8d2777ff9c4e38273:l:sv",
+    "source": "Note how :func:`__import__` returns the toplevel module here because this is the object that is bound to a name by the :keyword:`import` statement.",
+    "previous": "Observera att :func:`__import__` returnerar toplevel-modulen här, eftersom det är det objekt som är bundet till ett namn av :keyword:`import`\\-satsen.",
+    "proposal": "Observera att :func:`__import__` returnerar modulen på högsta nivån här, eftersom det är det objekt som är bundet till ett namn av :keyword:`import`\\-satsen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:8420e99f7716cfec4df284620d06afd8:l:sv",
+    "source": "On the other hand, the statement ``from spam.ham import eggs, sausage as saus`` results in ::",
+    "previous": "Å andra sidan resulterar uttalandet ``from spam.ham import eggs, sausage as saus`` i ::",
+    "proposal": "Å andra sidan resulterar satsen ``from spam.ham import eggs, sausage as saus`` i ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:b0ba5a10aca9732c9388686ccce7632e:l:sv",
+    "source": "_temp = __import__('spam.ham', globals(), locals(), ['eggs', 'sausage'], 0)\neggs = _temp.eggs\nsaus = _temp.sausage",
+    "previous": "_temp = __import__('spam.ham', globals(), locals(), ['eggs', 'sausage'], 0)\nägg = _temp.ägg\nkorv = _temp.korv",
+    "proposal": "_temp = __import__('spam.ham', globals(), locals(), ['eggs', 'sausage'], 0)\neggs = _temp.eggs\nsaus = _temp.sausage",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:dd392acc29ad33a32d8cac78bbd0e1a7:l:sv",
+    "source": "Here, the ``spam.ham`` module is returned from :func:`__import__`.  From this object, the names to import are retrieved and assigned to their respective names.",
+    "previous": "Här returneras modulen ``spam.ham`` från :func:`__import__`.  Från detta objekt hämtas de namn som ska importeras och tilldelas sina respektive namn.",
+    "proposal": "Här returneras modulen ``spam.ham`` från :func:`__import__`.  Från detta objekt hämtas de namn som ska importeras och tilldelas sina respektive namn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:c8cc52541124a5610ea7f29530e9261a:l:sv",
+    "source": "If you simply want to import a module (potentially within a package) by name, use :func:`importlib.import_module`.",
+    "previous": "Om du bara vill importera en modul (eventuellt inom ett paket) med namn, använd :func:`importlib.import_module`.",
+    "proposal": "Om du bara vill importera en modul (eventuellt inom ett paket) med namn, använd :func:`importlib.import_module`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--functions:s:f91e28fd3ffa49d36db58e4f66381dfa:l:sv",
+    "source": "When the command line options :option:`-E` or :option:`-I` are being used, the environment variable :envvar:`PYTHONCASEOK` is now ignored.",
+    "previous": "När kommandoradsalternativen :option:`\\-E` eller :option:`\\-I` används, ignoreras nu miljövariabeln :envvar:`PYTHONCASEOK`.",
+    "proposal": "När kommandoradsalternativen :option:`\\-E` eller :option:`\\-I` används, ignoreras nu miljövariabeln :envvar:`PYTHONCASEOK`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:82f4c55e40ef96405117ef22f9c4fa15:l:sv",
+    "source": "Some collection classes are mutable.  The methods that add, subtract, or rearrange their members in place, and don't return a specific item, never return the collection instance itself but ``None``.",
+    "previous": "Vissa samlingsklasser är mutabla.  De metoder som lägger till, subtraherar eller omorganiserar sina medlemmar på plats, och inte returnerar ett specifikt objekt, returnerar aldrig själva samlingsinstansen utan ``None``.",
+    "proposal": "Vissa samlingsklasser är mutabla.  De metoder som lägger till, subtraherar eller omorganiserar sina medlemmar på plats, och inte returnerar ett specifikt objekt, returnerar aldrig själva samlingsinstansen utan ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:a6586b0f15552507a9d71130279722d5:l:sv",
+    "source": "Some operations are supported by several object types; in particular, practically all objects can be compared for equality, tested for truth value, and converted to a string (with the :func:`repr` function or the slightly different :func:`str` function).  The latter function is implicitly used when an object is written by the :func:`print` function.",
+    "previous": "Vissa operationer stöds av flera objekttyper; i synnerhet kan praktiskt taget alla objekt jämföras med avseende på likhet, testas för sanningsvärde och konverteras till en sträng (med funktionen :func:`repr` eller den något annorlunda funktionen :func:`str`).  Den senare funktionen används implicit när ett objekt skrivs ut med funktionen :func:`print`.",
+    "proposal": "Vissa operationer stöds av flera objekttyper; i synnerhet kan praktiskt taget alla objekt jämföras med avseende på likhet, testas för sanningsvärde och konverteras till en sträng (med funktionen :func:`repr` eller den något annorlunda funktionen :func:`str`).  Den senare funktionen används implicit när ett objekt skrivs ut med funktionen :func:`print`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:eac1a72c9c79cd0eb4f61dce3a041062:l:sv",
+    "source": "Any object can be tested for truth value, for use in an :keyword:`if` or :keyword:`while` condition or as operand of the Boolean operations below.",
+    "previous": "Alla objekt kan testas för sanningsvärde, för användning i ett :keyword:`if` eller :keyword:`while` villkor eller som operand i de booleska operationerna nedan.",
+    "proposal": "Alla objekt kan testas för sanningsvärde, för användning i ett :keyword:`if`- eller :keyword:`while`-villkor eller som operand i de booleska operationerna nedan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:714ee3fdaa70e5663aaa050b021401e6:l:sv",
+    "source": "constants defined to be false: ``None`` and ``False``",
+    "previous": "konstanter som definieras som falska: ``None`` och ``False``",
+    "proposal": "konstanter som definieras som falska: ``None`` och ``False``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:6c118b03a34783da76dc62b256375767:l:sv",
+    "source": "empty sequences and collections: ``''``, ``()``, ``[]``, ``{}``, ``set()``, ``range(0)``",
+    "previous": "tomma sekvenser och samlingar: ``''``, ``()``, ``[]``, ``{}``, ``set()``, ``range(0)``",
+    "proposal": "tomma sekvenser och samlingar: ``''``, ``()``, ``[]``, ``{}``, ``set()``, ``range(0)``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:45c2083b8bbe2fb5316ef233c45661bb:l:sv",
+    "source": "if *x* is false, then ``True``, else ``False``",
+    "previous": "om *x* är falskt, då ``True``, annars ``False``",
+    "proposal": "om *x* är falskt, då ``True``, annars ``False``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:cd1b229ac8010076a1512fdc6a0c0483:l:sv",
+    "source": "There are eight comparison operations in Python.  They all have the same priority (which is higher than that of the Boolean operations).  Comparisons can be chained arbitrarily; for example, ``x < y <= z`` is equivalent to ``x < y and y <= z``, except that *y* is evaluated only once (but in both cases *z* is not evaluated at all when ``x < y`` is found to be false).",
+    "previous": "Det finns åtta jämförelseoperationer i Python.  De har alla samma prioritet (som är högre än den för de booleska operationerna).  Jämförelser kan kedjas godtyckligt; till exempel är ``x < y <= z`` ekvivalent med ``x < y och y <= z``, förutom att *y* bara utvärderas en gång (men i båda fallen utvärderas *z* inte alls när ``x < y`` visar sig vara falskt).",
+    "proposal": "Det finns åtta jämförelseoperationer i Python.  De har alla samma prioritet (som är högre än den för de booleska operationerna).  Jämförelser kan kedjas godtyckligt; till exempel är ``x < y <= z`` ekvivalent med ``x < y and y <= z``, förutom att *y* bara utvärderas en gång (men i båda fallen utvärderas *z* inte alls när ``x < y`` visar sig vara falskt).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:0ecca260689dc436c952bc87b33b3fdd:l:sv",
+    "source": "Non-identical instances of a class normally compare as non-equal unless the class defines the :meth:`~object.__eq__` method.",
+    "previous": "Icke-identiska instanser av en klass jämförs normalt som icke-jämlika om inte klassen definierar metoden :meth:`~object.__eq__`.",
+    "proposal": "Icke-identiska instanser av en klass jämförs normalt som olika om inte klassen definierar metoden :meth:`~object.__eq__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:3adecc5403a76d2985de89c570101142:l:sv",
+    "source": "Instances of a class cannot be ordered with respect to other instances of the same class, or other types of object, unless the class defines enough of the methods :meth:`~object.__lt__`, :meth:`~object.__le__`, :meth:`~object.__gt__`, and :meth:`~object.__ge__` (in general, :meth:`~object.__lt__` and :meth:`~object.__eq__` are sufficient, if you want the conventional meanings of the comparison operators).",
+    "previous": "Instanser av en klass kan inte ordnas med avseende på andra instanser av samma klass eller andra typer av objekt, såvida inte klassen definierar tillräckligt många av metoderna :meth:`~object.__lt__`, :meth:`~object.__le__`, :meth:`~object.__gt__`, och :meth:`~object.__ge__` (i allmänhet räcker det med :meth:`~object.__lt__` och :meth:`~object.__eq__`, om man vill ha de konventionella betydelserna av jämförelseoperatorerna).",
+    "proposal": "Instanser av en klass kan inte ordnas med avseende på andra instanser av samma klass eller andra typer av objekt, såvida inte klassen definierar tillräckligt många av metoderna :meth:`~object.__lt__`, :meth:`~object.__le__`, :meth:`~object.__gt__`, och :meth:`~object.__ge__` (i allmänhet räcker det med :meth:`~object.__lt__` och :meth:`~object.__eq__`, om man vill ha de konventionella betydelserna av jämförelseoperatorerna).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:086457f3ecb93888e3940b96581b66cb:l:sv",
+    "source": "The behavior of the :keyword:`is` and :keyword:`is not` operators cannot be customized; also they can be applied to any two objects and never raise an exception.",
+    "previous": "Beteendet hos operatorerna :keyword:`is` och :keyword:`is not` kan inte anpassas; de kan också tillämpas på två valfria objekt och aldrig ge upphov till ett undantag.",
+    "proposal": "Beteendet hos operatorerna :keyword:`is` och :keyword:`is not` kan inte anpassas; de kan också tillämpas på två valfria objekt och aldrig ge upphov till ett undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:builtins--stdtypes:s:cc47f28e484a7ad040bdac8bac8bc1ff:l:sv",
+    "source": "Numeric Types --- :class:`int`, :class:`float`, :class:`complex`",
+    "previous": "Numeriska typer --- :class:`int`, :class:`float`, :class:`complex`",
+    "proposal": "Numeriska typer --- :class:`int`, :class:`float`, :class:`complex`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
