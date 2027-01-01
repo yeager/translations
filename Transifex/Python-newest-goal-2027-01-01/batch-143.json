@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--code:s:868d3c48f6169781f92def06abf21e6b:l:sv",
+    "source": "Apply the macro *V* to each suffix of :c:type:`PyCodeEvent` constants. Currently expands to ``V(CREATE) V(DESTROY)``. The macro *V* must accept one event name and supply any punctuation needed between expansions.",
+    "previous": "Använd makrot *V* på varje suffix i konstanterna :c:type:`PyCodeEvent`. För närvarande expanderas det till ``V(CREATE) V(DESTROY)``. Makrot *V* måste ta emot ett händelsenamn och lägga till eventuell interpunktion som behövs mellan expansionerna.",
+    "proposal": "Använd makrot *V* på varje suffix i konstanterna :c:type:`PyCodeEvent`. För närvarande expanderas det till ``V(CREATE) V(DESTROY)``. Makrot *V* måste ta emot ett händelsenamn och lägga till eventuell interpunktion som behövs mellan expansionerna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--code:s:874b575e4f75c2f6dd8b25bb158359ff:l:sv",
+    "source": "Type of a code object watcher callback function.",
+    "previous": "Typ av återuppringningsfunktion för en kodobjektsövervakare.",
+    "proposal": "Typ av återuppringningsfunktion för en kodobjektsövervakare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--code:s:2912d3151b4362528e047ff63f3aa060:l:sv",
+    "source": "If *event* is ``PY_CODE_EVENT_CREATE``, then the callback is invoked after *co* has been fully initialized. Otherwise, the callback is invoked before the destruction of *co* takes place, so the prior state of *co* can be inspected.",
+    "previous": "Om *event* är ``PY_CODE_EVENT_CREATE``, anropas återuppringningen efter att *co* har initialiserats helt och hållet. I annat fall anropas återuppringningen innan *co* förstörs, så att *co*s tidigare tillstånd kan inspekteras.",
+    "proposal": "Om *event* är ``PY_CODE_EVENT_CREATE``, anropas återanropsfunktionen efter att *co* har initialiserats helt och hållet. I annat fall anropas återanropsfunktionen innan *co* förstörs, så att det tidigare tillståndet hos *co* kan inspekteras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--code:s:6d8caca5ee1c93b930362c9406bde9fb:l:sv",
+    "source": "If *event* is ``PY_CODE_EVENT_DESTROY``, taking a reference in the callback to the about-to-be-destroyed code object will resurrect it and prevent it from being freed at this time. When the resurrected object is destroyed later, any watcher callbacks active at that time will be called again.",
+    "previous": "Om *event* är ``PY_CODE_EVENT_DESTROY`` kommer en referens i återuppringningen till det kodobjekt som ska förstöras att återuppliva det och förhindra att det frigörs vid den här tidpunkten. När det återupplivade objektet förstörs senare kommer alla watchers callbacks som är aktiva vid den tidpunkten att anropas igen.",
+    "proposal": "Om *event* är ``PY_CODE_EVENT_DESTROY`` kommer en referens i återanropsfunktionen till det kodobjekt som ska förstöras att återuppliva det och förhindra att det frigörs vid den här tidpunkten. När det återupplivade objektet förstörs senare kommer alla återanropsfunktioner för övervakare som är aktiva vid den tidpunkten att anropas igen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--code:s:12febeb7411f7796a415e9ace2a9e2d3:l:sv",
+    "source": "Users of this API should not rely on internal runtime implementation details. Such details may include, but are not limited to, the exact order and timing of creation and destruction of code objects. While changes in these details may result in differences observable by watchers (including whether a callback is invoked or not), it does not change the semantics of the Python code being executed.",
+    "previous": "Användare av detta API bör inte förlita sig på interna implementeringsdetaljer för körtiden. Sådana detaljer kan inkludera, men är inte begränsade till, den exakta ordningen och tidpunkten för skapande och förstörelse av kodobjekt. Även om ändringar i dessa detaljer kan resultera i skillnader som kan observeras av observatörer (inklusive om en återuppringning anropas eller inte), ändrar det inte semantiken i den Python-kod som exekveras.",
+    "proposal": "Användare av detta API bör inte förlita sig på interna implementeringsdetaljer för körtiden. Sådana detaljer kan inkludera, men är inte begränsade till, den exakta ordningen och tidpunkten för skapande och förstörelse av kodobjekt. Även om ändringar i dessa detaljer kan resultera i skillnader som kan observeras av observatörer (inklusive om en återanropsfunktion anropas eller inte), ändrar det inte semantiken i den Pythonkod som exekveras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--code:s:f139adcdc048d021678b8026b6af4bca:l:sv",
+    "source": "If the callback sets an exception, it must return ``-1``; this exception will be printed as an unraisable exception using :c:func:`PyErr_WriteUnraisable`. Otherwise it should return ``0``.",
+    "previous": "Om callbacken anger ett undantag måste den returnera ``-1``; detta undantag kommer att skrivas ut som ett undantag som inte kan bedömas med :c:func:`PyErr_WriteUnraisable`. Annars bör det returnera ``0``.",
+    "proposal": "Om återanropsfunktionen ställer in ett undantag måste den returnera ``-1``. Undantaget skrivs då ut som ett undantag som inte kan spridas vidare med hjälp av :c:func:`PyErr_WriteUnraisable`. Annars bör funktionen returnera ``0``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--code:s:1eaec3e8f85379eacada13c12705b39b:l:sv",
+    "source": "There may already be a pending exception set on entry to the callback. In this case, the callback should return ``0`` with the same exception still set. This means the callback may not call any other API that can set an exception unless it saves and clears the exception state first, and restores it before returning.",
+    "previous": "Det kan redan finnas ett väntande undantag inställt vid ingången till återuppringningen. I detta fall bör återuppringningen returnera ``0`` med samma undantag fortfarande inställt. Detta innebär att återuppringningen inte får anropa något annat API som kan ställa in ett undantag om det inte sparar och rensar undantagstillståndet först och återställer det innan det returneras.",
+    "proposal": "Det kan redan finnas ett väntande undantag inställt vid ingången till återanropsfunktionen. I detta fall bör återanropsfunktionen returnera ``0`` med samma undantag fortfarande inställt. Detta innebär att återanropsfunktionen inte får anropa något annat API som kan ställa in ett undantag om det inte sparar och rensar undantagstillståndet först och återställer det innan funktionen returnerar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--code:s:fa317f58b6665fccc08cb41e8bdf09a5:l:sv",
+    "source": "This is a function that does nothing.",
+    "previous": "Den här funktionen gör ingenting.",
+    "proposal": "Den här funktionen gör ingenting.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--code:s:3dbf9eaa22ec66140372b7bf2372e93a:l:sv",
+    "source": "This function now does nothing.",
+    "previous": "Den här funktionen gör numera ingenting.",
+    "proposal": "Den här funktionen gör numera ingenting.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--code:s:2c526681a89e862df8f9f5eb058594f8:l:sv",
+    "source": "Code Object Flags",
+    "previous": "Kod Objekt Flaggor",
+    "proposal": "Kodobjektens flaggor",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--code:s:0d8ceb02ea6291d4ecd32230914e9710:l:sv",
+    "source": "Code objects contain a bit-field of flags, which can be retrieved as the :attr:`~codeobject.co_flags` Python attribute (for example using :c:func:`PyObject_GetAttrString`), and set using a *flags* argument to :c:func:`PyUnstable_Code_New` and similar functions.",
+    "previous": "Kodobjekt innehåller ett bitfält med flaggor, som kan hämtas som Python-attributet :attr:`~codeobject.co_flags` (till exempel med :c:func:`PyObject_GetAttrString`) och ställas in med ett *flags*-argument till :c:func:`PyUnstable_Code_New` och liknande funktioner.",
+    "proposal": "Kodobjekt innehåller ett bitfält med flaggor, som kan hämtas som Python-attributet :attr:`~codeobject.co_flags` (till exempel med :c:func:`PyObject_GetAttrString`) och ställas in med ett *flags*-argument till :c:func:`PyUnstable_Code_New` och liknande funktioner.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--code:s:c907a021c935ae6144fa2ccadfe9360d:l:sv",
+    "source": "Flag",
+    "previous": "Flagga",
+    "proposal": "Flagga",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--code:s:1820140b00401cc864fbf436d472811c:l:sv",
+    "source": "Meaning",
+    "previous": "Betydelse",
+    "proposal": "Betydelse",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--code:s:e3c0ceba115b8b8ba2f3d40a2d9576e6:l:sv",
+    "source": "no effect (:py:data:`__future__.division`)",
+    "previous": "ingen effekt (:py:data:`__future__.division`)",
+    "proposal": "ingen effekt (:py:data:`__future__.division`)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--code:s:badcccc9b900e51d1ac00d9dd39ebb79:l:sv",
+    "source": "no effect (:py:data:`__future__.absolute_import`)",
+    "previous": "ingen effekt (:py:data:`__future__.absolute_import`)",
+    "proposal": "ingen effekt (:py:data:`__future__.absolute_import`)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--code:s:b614f747d70beccb4e8f82d5d78ad076:l:sv",
+    "source": "no effect (:py:data:`__future__.with_statement`)",
+    "previous": "ingen effekt (:py:data:`__future__.with_statement`)",
+    "proposal": "ingen effekt (:py:data:`__future__.with_statement`)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--code:s:bfa34579f5c35aacabd15407297b74e4:l:sv",
+    "source": "no effect (:py:data:`__future__.print_function`)",
+    "previous": "ingen effekt (:py:data:`__future__.print_function`)",
+    "proposal": "ingen effekt (:py:data:`__future__.print_function`)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--code:s:3f6d60af6395b3ca2d6ac8061d6565bf:l:sv",
+    "source": "no effect (:py:data:`__future__.unicode_literals`)",
+    "previous": "ingen effekt (:py:data:`__future__.unicode_literals`)",
+    "proposal": "ingen effekt (:py:data:`__future__.unicode_literals`)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--code:s:e80a2937907f5d31b7a4b130ab43e251:l:sv",
+    "source": "no effect (:py:data:`__future__.generator_stop`)",
+    "previous": "ingen effekt (:py:data:`__future__.generator_stop`)",
+    "proposal": "ingen effekt (:py:data:`__future__.generator_stop`)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--code:s:894ba81482ac841c47cfc9e535285b8f:l:sv",
+    "source": "Extra information",
+    "previous": "Extra information",
+    "proposal": "Ytterligare information",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
