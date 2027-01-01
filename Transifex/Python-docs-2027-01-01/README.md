@@ -21,3 +21,7 @@ Fem förslag i `proposals.po` och `proposals.json` gäller kodexempel i library/
 ## Komplettering för python-newest
 
 En separat lokal TMX-kopia från synkroniseringen innehöll 75 segment märkta python-newest. Åtta förslag från denna kopia finns i `tmx-proposals.po` och `tmx-proposals.json`. De gäller bland annat Sphinx-roller och terminologi. l10n-lint rapporterade noll fel och varningar för förslagen. Kopians fullständighet och aktuella status i Transifex har inte verifierats. Förslagen har inte skickats till Transifex.
+
+## Liveuppdatering via API
+
+Efter den lokala granskningen hämtades aktuella poster från Transifex API för 28 resurser, totalt 30 892 svenska översättningsplatser. Förslagen jämfördes med källtext och aktuell måltext. Sju ändringar och tre kompletteringar av kodexempel skrevs till Transifex och återlästes. Se `receipts.json` och `fill-receipts.json` för kvittenser. Alla tio har status verifierad i kvittenserna. Transifex anger fortfarande reviewed=false. Ingen massgodkänning gjordes. Detta ersätter tidigare uppgift om utebliven liveuppdatering.
