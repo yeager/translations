@@ -267,7 +267,7 @@ Reella numeriska eller logiska värden förväntas.
 Förväntad radräkning måste vara en icke-negativ finit integerskalare.
 Förväntad storlek måste vara en numerisk vektor.
 String, teckenvektor, strängarray, eller cell av tecken vektorer förväntas.
-Ogiltig glesa hitta resultat.
+Ogiltigt resultat från find för glesa data.
 isapproxnorm returnerar mer än ett utdataargument.
 isapproxnorm måste returnera en logisk.
 isequalto returnerar fler än ett utdataargument.
@@ -609,7 +609,7 @@ Gles representation stöds inte.
 Det sista argumentet måste ha en typ som stöds.
 För många dimensioner! Den aktuella gränsen är
 Typen stöds inte.
-Ostödd typ i sparse matrix.
+Typen i den glesa matrisen stöds inte.
 Den inbyggda åtgärden för containers.Map stöds inte.
 Tilldela hela värdet av en nyckel: endast en nivå av indexering stöds.
 Värdet på en nyckel kan inte indexeras direkt: lagra den i en variabel först.
@@ -834,7 +834,7 @@ Storleken måste vara en vektor med icke-negativa heltal och en post per indexko
 Fyllningsvärdet måste vara noll för glesutgång.
 Glesa utdata kräver resultat av typen double eller single.
 Glesa utdata kräver värden av typen double eller single.
-Sparse värden kräver en gles output.
+Glesa värden kräver glesa utdata.
 Alla indexvektorer i cellmatrisen måste ha samma längd.
 Indexen överskrider den begärda utdatastorleken.
 Indexen måste vara en icke-tom kolumnvektor eller en tvådimensionell matris.
@@ -932,10 +932,10 @@ Ogiltigt andra argument. För att passera extra argument, ring %s (A, [], ...).
 Ogiltig datatyp för den andra indataarrayen.
 "SmoothingFactor" måste vara en skalär mellan 0 och 1.
 Den glesa flaggan måste vara en logisk skalär.
-Sparse matrix stöder %s längs dimensionerna 1 eller 2.
-Sparse matrix stöder %s längs dimensionerna 1 eller 2.
-Sparse matrix stöder %s längs dimensionerna 1 eller 2.
-Sparse output kräver ett tvådimensionellt resultat.
+Gles matris stöder %s längs dimension 1 eller 2.
+Gles matris stöder %s längs dimension 1 eller 2.
+Gles matris stöder %s längs dimension 1 eller 2.
+Glesa utdata kräver ett tvådimensionellt resultat.
 Anger den operativa dimensionen stöds inte för två indataarrayer.
 Indexen måste vara positiva heltal.
 Trendtyp måste vara 'constant' eller 'linear'.
@@ -966,7 +966,7 @@ Alternativet stöds inte.
 Mängdoperationen stöds inte.
 Alternativet "%s" stöds inte.
 Alternativet "%s" stöds inte.
-Ostödd typ i sparse matrix.
+Typen i den glesa matrisen stöds inte.
 Värde som förväntas efter "Endpoints".
 Värde som förväntas efter parameternamn.
 Fönsterargument måste vara icke-negativa heltal.
@@ -1115,7 +1115,7 @@ Indexering med '%s' stöds inte.
 Alternativet stöds inte.
 Åtgärden för att lagra i ordboken stöds inte.
 %s måste vara en positiv integerskalare.
-Sparse arrays tillåter endast en skillnad längs dimension 1 eller 2.
+Glesa arrayer tillåter endast differensberäkning längs dimension 1 eller 2.
 A och B måste ha samma storlek.
 Tilldelningen A(:) = B kräver att A och B har samma storlek
 bitshift: arrays måste vara samma storlek eller man måste vara skalär.
@@ -1207,7 +1207,7 @@ CMakeLists.txt saknas.
 Fel värde för argument #%d: integervärde förväntat.
 Fel värde för argument #%d. Ett enda tecken förväntades.
 Fel storlek för #%d argument. rad vektor förväntas.
-Fel typ för #%d argument. täta värden förväntas.
+Fel typ för argument #%d. Täta värden förväntas.
 Fel typ för #%d argument. numeriska värden förväntas.
 Fel värde för #%d argument. giltigt intervall förväntas.
 Fel värde för argument #%d: integervärde förväntat.
@@ -1369,9 +1369,9 @@ Typcast: Indataargumentet måste vara icke-komplext.
 typcast: indataargumentet måste vara en numerisk skalär eller vektor.
 Odefinierad funktion "%s"
 Odefinierad funktion "%s" för komplexa indataargument.
-Odefinierad funktion "%s" för gles ingång argument.
+Funktionen '%s' är inte definierad för glesa indataargument.
 Odefinierad funktion "%s" för komplexa indataargument.
-Odefinierad funktion "%s" för gles ingång argument.
+Funktionen '%s' är inte definierad för glesa indataargument.
 Okänt alternativ.
 Värdet för 'Normalization' stöds inte.
 %s måste vara en numerisk skalär.
@@ -1679,7 +1679,7 @@ norm kräver en flytande punkt gpuArray.
 Endast 2-D gpuArray stöds.
 GpuArray förväntade sig.
 gpuArray: en gles gpuArray förväntas.
-gpuArray: blockutvinning behöver en gles gpuArray.
+gpuArray: blockextrahering kräver en gles gpuArray.
 På de flesta 32 kolumner i systemets sidor stöds på enheten.
 Sidor på 1 till 16 rader stöds på enheten.
 pagefun: ett funktionshandtag förväntat.
@@ -1687,7 +1687,7 @@ pagefun: Sidddimensionerna av argumenten måste matcha eller vara 1.
 Att arrangera en gpuArray över mer än 8 dimensioner stöds inte.
 Row index överstiger gpuArray-dimensioner.
 Arrayerna har storlekar som är oförenliga med den här åtgärden.
-gpuArray: en gles gpuArray har enstaka, komplexa eller logiska värden.
+gpuArray: en gles gpuArray innehåller värden av typen single, komplexa värden eller logiska värden.
 gpuArray: en gles matris behöver färre än 2 ^ 32 rader och kolumner.
 gpuArray: denna operation tar inte en gles gpuArray.
 gpuArray: glesa indata stöds inte.
@@ -2418,7 +2418,7 @@ Konvertering till %s från handtag är inte möjligt.
 Konvertering till %s från sträng är inte möjligt.
 Omvandling till %s från struct är inte möjligt.
 Ogiltig omvandling från komplex matris till "%s" matris.
-Konvertering till "%s" från gles matris är inte möjligt.
+Det går inte att konvertera en gles matris till '%s'.
 Odefinierad funktion "%s" för inmatningsargument av typen "%s".
 Ogiltig konvertering.
 Heltal som är större än eller lika med flintmax kanske inte kan representeras exakt som flyttalsvärden med dubbel precision.
@@ -2447,9 +2447,9 @@ Ostödd interpoleringsmetod.
 Vector V förväntas av inhemsk 1-D-interpoleringsmotor.
 Antalet utgångspunkter måste vara minst antalet ingångspunkter.
 Gridvektorer måste vara strikt monotoniska.
-Gridvektorer måste vara riktiga täta numeriska vektorer.
+Rutnätsvektorerna måste vara täta numeriska vektorer med reella värden.
 Fel antal frågor rutnät.
-Kärnpunkter måste vara riktiga täta numeriska arrays.
+Frågepunkterna måste vara täta numeriska arrayer med reella värden.
 PCHIP-metod stöds endast för 1-D-interpolering.
 Numeriska provvärden förväntas.
 Operanden till operatorn && måste kunna konverteras till logiska skalärvärden.
@@ -2768,7 +2768,7 @@ Provpunkternas vektorlängd måste vara %d, samma som storleken på indata i den
 Värdet för "MinSeparation" måste vara en numerisk skalär om "SamplePoints" -värden är numeriska.
 "MinSeparation" -värdet måste vara en varaktighetsskalare om "SamplePoints" -värdena är datum eller varaktigheter.
 Värdet för 'MinSeparation' måste vara en skalär av typen duration när det första indataargumentet är en tidtabell.
-Sparse input argument stöds inte.
+Glesa indataargument stöds inte.
 int64 och uint64 värden ovanför flintmax kan inte jämföras exakt.
 AbsoluteTolerance måste vara ett ändligt, reellt och icke-negativt värde av typen double eller single.
 Parameternamnet förväntas: "AbsoluteTolerance" eller "RelativeTolerance".
@@ -2908,7 +2908,7 @@ Det går inte att konvertera från typen 'graphics_object' till ett logiskt vär
 Det går inte att konvertera från typen 'handle' till ett logiskt värde.
 Det går inte att konvertera från typen 'string' till ett logiskt värde.
 Det går inte att konvertera från typen 'struct' till ett logiskt värde.
-Det går inte att konvertera från typen 'sparse integer' till ett logiskt värde.
+Det går inte att konvertera ett glest heltal till ett logiskt värde.
 Odefinierad funktion "%s" för inmatningsargument av typen "%s".
 Ogiltig konvertering.
 Indata efter 'like' är inte en logisk array.
@@ -2927,7 +2927,7 @@ Pivotgränsen måste vara en skalär med tre utgångar eller färre.
 Tröskeln för pivot måste vara mellan 0 och 1.
 Pivotgränsen måste vara en skalär eller en vektor av två element.
 Pivottröskeln måste vara av typen double eller single.
-Fyra eller fem utgångar behöver en gles matris.
+Fyra eller fem utdataargument kräver en gles matris.
 Funktionsmakrots namn hittades inte.
 Indata måste vara en ändlig reell skalär.
 Indexvärden måste vara positiva heltal inom datastorleken.
@@ -3040,7 +3040,7 @@ Förväntat: befintligt filnamn.
 Förväntat: filändelsen .m.
 Fel antal utdataargument.
 Heltalsargumenten till ^ måste båda vara skalärer. Använd .^ för elementvis potensberäkning.
-Potensoperatorn (^) stöder endast glesa, reella skalärer som exponenter.
+Potensoperatorn (^) stöder endast en gles, reell skalär som exponent.
 Kan inte tillämpa exponentialoperationen på n-dimensionella arrayer.
 Potensoperatorn (^) kan endast användas på skalärer och kvadratiska matriser.
 %s misslyckades.
@@ -3850,7 +3850,7 @@ SingularTerm kräver ett konsekvent vänstergränsvärde.
 %s måste vara numeriskt eller funktionshandtag.
 Solver namn förväntas.
 Solver alternativ objekt förväntat.
-Sparse preconditioner kräver JPattern.
+En gles förkonditionerare kräver JPattern.
 Statsberoende fördröjning kräver ett känt förflutet tillstånd.
 Statliga vektorer måste ha samma storlek.
 SUNDIALS backend är inte tillgänglig.
@@ -3932,7 +3932,7 @@ Operanderna till bitoperationerna måste vara numeriska.
 Läget 'rows' fungerar endast för tvådimensionella matriser.
 Linjär ekvationslösare misslyckades.
 Indata måste vara täta.
-Sparse linjär ekvation lösare misslyckades.
+Lösaren för glesa linjära ekvationssystem misslyckades.
 Transponering är inte definierad för en N-dimensionell array.
 Förväntat: samma typer.
 Typen stöds inte.
@@ -4171,7 +4171,7 @@ Alternativ måste vara "econ", "matrix" eller "vektor".
 Alternativ måste vara "econ", "matrix", "vektor" eller 0.
 Alternativ 0 får inte kombineras med andra alternativ. Använd "econ" istället.
 Ogiltigt argument i LAPACK QR rutin.
-Höger sida matris stöds endast om den första inmatningsmatrisen är gles.
+Matrisen i högerledet stöds endast om den första indatamatrisen är gles.
 Namnet hittades inte.
 MaxIntervalCount måste vara en positiv reell skalär.
 Waypoints måste vara en numerisk vektor.
@@ -5694,7 +5694,7 @@ Det går inte att konvertera från typen 'complex' till ett logiskt värde.
 Det går inte att konvertera NaN till ett logiskt värde.
 Konvertering från <missing> till en teckenvektor stöds inte.
 Indataargumentet måste vara tätt och reellt.
-täta enstaka eller dubbla provvärden förväntas.
+Täta provvärden av typen single eller double förväntas.
 Dubblerat fält upptäcktes.
 Kolumn '%s' existerar redan. Använd setTableColumn för att ändra.
 Antal fältnamn måste matcha antalet värden i %s-konstruktör.
@@ -5749,7 +5749,7 @@ En numerisk eller logisk 2-D-matris förväntas.
 Endast en sträng förväntades som indataargument.
 Alternativ måste vara en teckenvektor eller strängskalär.
 Frågepunkterna måste vara reella numeriska värden.
-riktiga täta enskilda eller dubbla rutnät och sökpunkter förväntas.
+Täta reella rutnät och frågepunkter av typen single eller double förväntas.
 %s måste vara en reell numerisk vektor.
 Kan inte göra riktigt med den aktuella typen "%s".
 Förväntat: samma referenstyp.
@@ -5759,9 +5759,9 @@ Scalarstruktur som krävs för detta uppdrag.
 Andra argumentet måste vara en teckenvektor eller en strängskalär.
 'single' eller 'double' förväntades som sista argument.
 Förväntat: gles matris.
-Sparse floating-point matrix förväntas.
+En gles flyttalsmatris förväntas.
 Glesa matriser stöder inte borttagning av N-dimensionella plan, endast tvådimensionella
-Multidimensionell indexering (mer än 2 dimensioner) inte laglig för glesa arrayer.
+Flerdimensionell indexering (fler än två dimensioner) är inte tillåten för glesa arrayer.
 %s stöds inte för glesa arrayer.
 Beräkning av storlek i byte stöds inte för glesa arrayer.
 Kan inte göra n-dimensionella arrayer glesa.
@@ -5769,7 +5769,7 @@ Kan inte skapa en gles representation.
 Kan inte göra strängar eller referenstyper glesa.
 Kan inte ändra storlek på glesa arrayer.
 Åtgärden stöder inte glesa matriser som argument.
-drift kräver glesa matrix argument.
+Åtgärden kräver glesa matriser som argument.
 Omformning är inte tillåten för glesa arrayer med N dimensioner.
 Sparse matrix stöds inte.
 strängarray, teckenvektor eller cellarray med tecken vektorer förväntas.
@@ -6456,7 +6456,7 @@ Kommentera ut / Avkommentera (Ctrl+/)
 Komplexa värden kan inte omvandlas till chars
 beräkna summan av heltalen från 1 till 100
 Datorisosurface...
-Försoning innebär omvandling till gles av en array med mer än 2 dimensioner.
+Sammanfogningen innebär att en array med fler än två dimensioner konverteras till gles form.
 Villkor
 Villkor: %1
 Konfigurera kontroll
@@ -6958,7 +6958,7 @@ Fler verktygsfältgrupper
 Flytta Bottom
 Flytta vänster
 Flytta rätt
-N-D sparse output arrays stöds inte.
+Glesa utdataarrayer med N dimensioner stöds inte.
 Namnet måste vara en sträng.
 Navita
 NFlow block-diagram redaktör

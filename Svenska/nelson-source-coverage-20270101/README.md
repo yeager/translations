@@ -55,3 +55,5 @@ The indexing review revised 21 messages, replacing mistranslations of subscript 
 The return-value review revised 11 messages, correcting function calls, recursion and returned values. See return-review.json. Semantic review remains incomplete.
 
 The parser review revised 21 messages, including XML and XSD diagnostics, smart indentation and loader tokens. See parser-review.json. Semantic review remains incomplete.
+
+The sparse-array review revised 29 messages, correcting technical terminology and data type names. See sparse-review.json. Semantic review remains incomplete.
