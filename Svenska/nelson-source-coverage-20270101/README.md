@@ -19,3 +19,5 @@ The rebuilt 7,664-key catalog passes the protected-token checks. L10n-lint repor
 The follow-up preserves literal option values in 54 messages, including values such as 'on', 'off', 'auto' and 'default'. The review corrected two cases where the parameter name and values appeared in a different order in Swedish. Three solver termination messages and eight technical messages were also revised. Paths and command arguments remain usable as written.
 
 The updated catalog passed protected-token checks. L10n-lint reports 0 errors and 111 warnings. These corrections do not establish full semantic review of the remaining machine-generated messages.
+
+The option follow-up corrected 12 further messages, retaining exact option names and values. See option-followup.json. The complete draft was rebuilt and checked again.

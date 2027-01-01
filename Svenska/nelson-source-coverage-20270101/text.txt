@@ -373,11 +373,11 @@ Z och W måste vara icke-negativ.
 %s måste vara 'auto' eller 'manual'.
 XLimits måste anges när XLimitsMode är "manuell".
 YLimits måste anges när YLimitsMode är "manuell".
-NumBins kan inte specificeras när NumBinsMode är "auto".
+NumBins kan inte anges när NumBinsMode är 'auto'.
 NumBins måste specificeras när NumBinsMode är "manuell".
 Numeriska X och Y-data förväntas.
-XLimits kan inte specificeras när XLimitsMode är "auto".
-YLimits kan inte specificeras när YLimitsMode är "auto".
+XLimits kan inte anges när XLimitsMode är 'auto'.
+YLimits kan inte anges när YLimitsMode är 'auto'.
 bitshift på int8/int16 gpuArray stöds inte; använd int32/uint32.
 Första argumentet måste vara ett grafikobjekt.
 Kommandoalternativet måste vara 'on' eller 'off'.
@@ -867,7 +867,7 @@ Fyll konstant måste vara en skalär eller en %d-element vektor.
 Dimensionsparametern stöds inte när det första argumentet är en tabell eller tidtabell.
 "EndValues" värde måste vara en skalär eller en %d-element vektor.
 Utgång av funktionshandtaget måste ha längd 1 eller måste ha längden på det saknade värdegapet.
-Fyllmetoden måste vara "konstant", "föregående", "nästa", "knn" eller ett funktionshandtag när du använder "MissingLocations" med heltal eller logiska ingångar.
+Fyllmetoden måste vara 'constant', 'previous', 'next', 'nearest', 'knn' eller ett funktionshandtag när 'MissingLocations' används med heltals- eller logiska indata.
 Fönsterlängd måste vara en ändlig positiv skalär eller 2-element vektor av ändliga icke-negativa skalärare.
 Fönsterlängd måste vara en ändlig positiv skalär eller 2-element vektor av ändliga icke-negativa skalärar av typlängd.
 "MaxGap" måste vara en positiv numerisk eller varaktighetskalare.
@@ -1628,7 +1628,7 @@ Plottning stöds endast för tvådimensionella ingångar.
 %s måste vara en numerisk matris med minst två kolumner.
 %s måste ha två eller tre kolumner.
 %s måste ha samma antal kolumner som poäng.
-"SolidIndex" parameter stöds endast när filformatet är "text".
+'SolidIndex'-parametern stöds endast när filformatet är 'text'.
 Triangulationsobjekt förväntas.
 Tvådimensionella poäng förväntas.
 Alternativet "%s" stöds inte.
@@ -1814,7 +1814,7 @@ Volymdata måste vara en numerisk 3-D-array.
 Ogiltig konvertering av handtag för webbgrafik.
 En enda zoomfaktor förväntas.
 Zoom faktor måste vara en positiv verklig skalärare.
-Flera värden kräver "Multiselect" inställd på "on".
+Flera värden kräver att 'Multiselect' är inställt på 'on'.
 %s måste vara en numerisk skalär.
 %s måste vara en positiv finit skalärare.
 %s måste vara ett positivt heltal.
@@ -2725,7 +2725,7 @@ En destination behövs när källan inte slutar med .zst.
 Inte giltig Zstandard data: %s
 Nivå måste vara ett heltal från %d till %d.
 Källan måste vara ett filnamn, uint8-data för att läsa eller [] för att skriva i minnet.
-Arbetare måste vara "auto" eller en heltal från 0 till 256.
+Workers måste vara 'auto' eller ett heltal från 0 till 256.
 Zstandard är inte tillgänglig i denna byggnad.
 Sökbara data kan inte läggas till.
 Dekomprimerad data överstiger MaxSize.
@@ -3995,7 +3995,7 @@ Okänd processåtgärd: %s.
 %s förväntas.
 Minnesallokeringsfel … Minnet kan ha tagit slut!
 Ett eller flera utdataargument tilldelades inte i anropet.
-Dimension måste vara "auto" eller positiva heltal som matchar längderna.
+Dimension måste vara 'auto' eller positiva heltal som motsvarar längderna.
 Längd måste vara en vektor av icke-negativa heltal.
 Alternativ måste vara namnvärdepar.
 Mönster måste vara "konstant", "kant", "cirkulär", "flip" eller "reflektera".
@@ -4279,7 +4279,7 @@ Förväntat: giltigt generatornamn.
 "%s" förväntas.
 Måste innehålla generatorinställningar som sparats tidigare.
 Typ av stat måste vara "%s".
-Generatorerna som fastställs av rand eller randn kan inte fröas av rng. Använd rng ("default") eller rng (frö, generator).
+Generatorerna som ställs in av rand eller randn kan inte initieras med rng. Använd rng('default') eller rng(seed, generator).
 Kontrollera felaktig argumentdatatyp eller saknas argument i samtal för att fungera "eig".
 Indata till funktionen roots får inte innehålla NaN eller Inf.
 Indata måste vara en vektor.
@@ -4503,7 +4503,7 @@ Det går inte att importera variabelt "%s": %s-värde som finns.
 Inf och NaN-värden är inte tillåtna i JSON-filen (AllowInfAndNaN är falsk).
 JSON-nyckeln hittades inte: %s
 JSON Pointer hittade inte: %s
-Upprepade JSON-noder hittades (RepeatedNodeRule är "error").
+Upprepade JSON-noder hittades (RepeatedNodeRule är 'error').
 Inga tabula data som finns i JSON-filen.
 Trailing kommatecken är inte tillåtna i JSON-filen (AllowTrailingCommas är falsk).
 Logisk skalärare förväntas.
@@ -4672,7 +4672,7 @@ ClusterPriors måste vara empiriska eller lika.
 Klustrande produktion måste innehålla K-kluster.
 %s måste ha en rad per observation.
 Koeff måste vara en icke-negativ finit skalär.
-ColorThreshold måste vara standard eller en ändlig numerisk skalär.
+ColorThreshold måste vara 'default' eller en ändlig numerisk skalär.
 Att kombinera "småste" objekt är inte tillåtet eftersom de är utformade för att vara skalär.
 Kompakt modell stöds inte för detta objekt.
 Komponent proportioner måste vara icke-negativa och kompatibla med MU.
@@ -5840,7 +5840,7 @@ Okänd preferens kommandot.
 Färg måste vara en RGB-trippel, en hexadecimal kod, ett färgnamn eller [].
 FontAngle måste vara 'normal', 'italic' eller ''.
 FontName måste vara en text eller ".
-FontWeight måste vara "normal", "bold" eller ".
+FontWeight måste vara 'normal', 'bold' eller ''.
 HorizontalAlignment måste vara "vänster", "center", "rätt" eller ".
 HorizontalClipping måste vara "vänster", "rätt" eller ".
 Ikonen måste vara ett filnamn, en bildarray eller ".
