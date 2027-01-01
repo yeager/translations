@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:16f6cdc9f8d48c7d7df78d9a8c62b9a9:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``cpython.PyConfig_Set`` with arguments ``name``, ``value``.",
+    "previous": "Utlöser en :ref:`auditing-händelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "proposal": "Utlöser en :ref:`granskningshändelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:0ccb6b8f1ae493af806ef674455ac63e:l:sv",
+    "source": "Add an int constant to *module*. The name and the value are taken from *macro*. For example ``PyModule_AddIntMacro(module, AF_INET)`` adds the int constant *AF_INET* with the value of *AF_INET* to *module*. Return ``-1`` with an exception set on error, ``0`` on success.",
+    "previous": "Lägg till en int-konstant i *modul*. Namnet och värdet hämtas från *macro*. Till exempel ``PyModule_AddIntMacro(module, AF_INET)`` lägger till int-konstanten *AF_INET* med värdet *AF_INET* till *modul*. Returnerar ``\\-1`` med en undantagsuppsättning vid fel, ``0`` vid framgång.",
+    "proposal": "Lägg till en int-konstant i *module*. Namnet och värdet hämtas från *macro*. Till exempel ``PyModule_AddIntMacro(module, AF_INET)`` lägger till int-konstanten *AF_INET* med värdet *AF_INET* till *module*. Returnerar ``-1`` och utlöser ett undantag vid fel, ``0`` vid framgång.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:69fcd7369dbf6d294abcf6d34b31b61b:l:sv",
+    "source": "Add a string constant to *module*.",
+    "previous": "Lägg till en strängkonstant i *modul*.",
+    "proposal": "Lägg till en strängkonstant i *module*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:a89e7751d1679281a32d7c4bca2729d5:l:sv",
+    "source": "Add a type object to *module*. The type object is finalized by calling internally :c:func:`PyType_Ready`. The name of the type object is taken from the last component of :c:member:`~PyTypeObject.tp_name` after dot. Return ``-1`` with an exception set on error, ``0`` on success.",
+    "previous": "Lägg till ett typobjekt till *modul*. Typobjektet färdigställs genom att internt anropa :c:func:`PyType_Ready`. Namnet på typobjektet hämtas från den sista komponenten i :c:member:`~PyTypeObject.tp_name` efter punkt. Returnerar ``\\-1`` med en exception set vid fel, ``0`` vid framgång.",
+    "proposal": "Lägg till ett typobjekt till *module*. Typobjektet färdigställs genom att internt anropa :c:func:`PyType_Ready`. Namnet på typobjektet hämtas från den sista komponenten i :c:member:`~PyTypeObject.tp_name` efter punkt. Returnerar ``-1`` och utlöser ett undantag vid fel, ``0`` vid framgång.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:529d208c8a8089b4be29e30ebfce4905:l:sv",
+    "source": "Add the functions from the ``NULL`` terminated *functions* array to *module*. Refer to the :c:type:`PyMethodDef` documentation for details on individual entries (due to the lack of a shared module namespace, module level \"functions\" implemented in C typically receive the module as their first parameter, making them similar to instance methods on Python classes).",
+    "previous": "Lägg till funktionerna från den ``NULL`` avslutade *functions*-arrayen till *module*. Se :c:type:`PyMethodDef`\\-dokumentationen för detaljer om enskilda poster (på grund av avsaknaden av ett delat modulnamnrum får \"funktioner\" på modulnivå som implementeras i C vanligtvis modulen som sin första parameter, vilket gör att de liknar instansmetoder i Python-klasser).",
+    "proposal": "Lägg till funktionerna från den ``NULL``-avslutade *functions*-arrayen till *module*. Se :c:type:`PyMethodDef`-dokumentationen för detaljer om enskilda poster (på grund av avsaknaden av ett delat modulnamnrum får \"funktioner\" på modulnivå som implementeras i C vanligtvis modulen som sin första parameter, vilket gör att de liknar instansmetoder i Python-klasser).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:094b162484c8437e2ab5c94e4b8e94fe:l:sv",
+    "source": "This function is called automatically when creating a module from ``PyModuleDef`` (such as when using :ref:`multi-phase-initialization`, ``PyModule_Create``, or ``PyModule_FromDefAndSpec``). Some module authors may prefer defining functions in multiple :c:type:`PyMethodDef` arrays; in that case they should call this function directly.",
+    "previous": "Denna funktion anropas automatiskt när en modul skapas från ``PyModuleDef`` (t.ex. när :ref:`multi-phase-initialization`, ``PyModule_Create`` eller ``PyModule_FromDefAndSpec`` används). Vissa modulförfattare kanske föredrar att definiera funktioner i flera :c:type:`PyMethodDef`\\-arrayer; i så fall bör de anropa denna funktion direkt.",
+    "proposal": "Denna funktion anropas automatiskt när en modul skapas från ``PyModuleDef`` (t.ex. när :ref:`multi-phase-initialization`, ``PyModule_Create`` eller ``PyModule_FromDefAndSpec`` används). Vissa modulförfattare kanske föredrar att definiera funktioner i flera :c:type:`PyMethodDef`-arrayer; i så fall bör de anropa denna funktion direkt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:d74c4230130fdc2778b796c29da37091:l:sv",
+    "source": "Set the docstring for *module* to *docstring*. This function is called automatically when creating a module from ``PyModuleDef`` (such as when using :ref:`multi-phase-initialization`, ``PyModule_Create``, or ``PyModule_FromDefAndSpec``).",
+    "previous": "Ställ in docstring för *modul* till *docstring*. Denna funktion anropas automatiskt när du skapar en modul från ``PyModuleDef`` (t.ex. när du använder :ref:`multi-phase-initialization`, ``PyModule_Create``, eller ``PyModule_FromDefAndSpec``).",
+    "proposal": "Ställ in docstring för *module* till *docstring*. Denna funktion anropas automatiskt när du skapar en modul från ``PyModuleDef`` (t.ex. när du använder :ref:`multi-phase-initialization`, ``PyModule_Create``, eller ``PyModule_FromDefAndSpec``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:58fe384a7753327068b77bfa9adcd648:l:sv",
+    "source": "Indicate that *module* does or does not support running without the global interpreter lock (GIL), using one of the values from :c:macro:`Py_mod_gil`. It must be called during *module*'s initialization function when using :ref:`single-phase-initialization`. If this function is not called during module initialization, the import machinery assumes the module does not support running without the GIL. This function is only available in Python builds configured with :option:`--disable-gil`. Return ``-1`` with an exception set on error, ``0`` on success.",
+    "previous": "Ange att *modul* stöder eller inte stöder körning utan det globala tolklåset (GIL), med hjälp av ett av värdena från :c:macro:`Py_mod_gil`. Den måste anropas under *modul*:s initialiseringsfunktion när :ref:`single-phase-initialization` används. Om denna funktion inte anropas under modulinitialiseringen, antar importmaskineriet att modulen inte stöder körning utan GIL. Denna funktion är endast tillgänglig i Python-byggnader som konfigurerats med :option:`\\--disable-gil`. Returnerar ``\\-1`` med en undantagsuppsättning vid fel, ``0`` vid framgång.",
+    "proposal": "Ange att *module* stöder eller inte stöder körning utan det globala tolklåset (GIL), med hjälp av ett av värdena från :c:macro:`Py_mod_gil`. Den måste anropas under *module*:s initialiseringsfunktion när :ref:`single-phase-initialization` används. Om denna funktion inte anropas under modulinitialiseringen, antar importmaskineriet att modulen inte stöder körning utan GIL. Denna funktion är endast tillgänglig i Python-versioner som konfigurerats med :option:`--disable-gil`. Returnerar ``-1`` och utlöser ett undantag vid fel, ``0`` vid framgång.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:96a33d31a6508905e66e7f53b00988c0:l:sv",
+    "source": "Module lookup (single-phase initialization)",
+    "previous": "Moduluppslagning (enfasig initialisering)",
+    "proposal": "Moduluppslagning (enfasig initialisering)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:b8604b5c3c90c02652470ce70d108a6f:l:sv",
+    "source": "The legacy :ref:`single-phase initialization <single-phase-initialization>` initialization scheme creates singleton modules that can be looked up in the context of the current interpreter. This allows the module object to be retrieved later with only a reference to the module definition.",
+    "previous": "Det äldre initialiseringsschemat :ref:`single-phase initialization <single-phase-initialization>` skapar singleton-moduler som kan sökas upp i den aktuella tolkens kontext. Detta gör att modulobjektet kan hämtas senare med endast en referens till moduldefinitionen.",
+    "proposal": "Det äldre initialiseringsschemat :ref:`single-phase initialization <single-phase-initialization>` skapar singleton-moduler som kan sökas upp i den aktuella tolkens kontext. Detta gör att modulobjektet kan hämtas senare med endast en referens till moduldefinitionen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:38ff8f21fb2e89df720a3e222111dd1f:l:sv",
+    "source": "Returns the module object that was created from *def* for the current interpreter. This method requires that the module object has been attached to the interpreter state with :c:func:`PyState_AddModule` beforehand. In case the corresponding module object is not found or has not been attached to the interpreter state yet, it returns ``NULL``.",
+    "previous": "Returnerar det modulobjekt som skapades från *def* för den aktuella tolken. Denna metod kräver att modulobjektet har kopplats till tolktillståndet med :c:func:`PyState_AddModule` i förväg. Om motsvarande modulobjekt inte hittas eller inte har kopplats till tolktillståndet ännu, returnerar den ``NULL``.",
+    "proposal": "Returnerar det modulobjekt som skapades från *def* för den aktuella tolken. Denna metod kräver att modulobjektet har kopplats till tolktillståndet med :c:func:`PyState_AddModule` i förväg. Om motsvarande modulobjekt inte hittas eller inte har kopplats till tolktillståndet ännu, returnerar den ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:b02ab2fb84dac334d51cd5f5abd5c808:l:sv",
+    "source": "Attaches the module object passed to the function to the interpreter state. This allows the module object to be accessible via :c:func:`PyState_FindModule`.",
+    "previous": "Kopplar modulobjektet som skickas till funktionen till tolkens tillstånd. Detta gör att modulobjektet kan nås via :c:func:`PyState_FindModule`.",
+    "proposal": "Kopplar modulobjektet som skickas till funktionen till tolkens tillstånd. Detta gör att modulobjektet kan nås via :c:func:`PyState_FindModule`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:be5eb4a7b28f7b9e0a69819d7c666d63:l:sv",
+    "source": "Python calls ``PyState_AddModule`` automatically after importing a module that uses :ref:`single-phase initialization <single-phase-initialization>`, so it is unnecessary (but harmless) to call it from module initialization code. An explicit call is needed only if the module's own init code subsequently calls ``PyState_FindModule``. The function is mainly intended for implementing alternative import mechanisms (either by calling it directly, or by referring to its implementation for details of the required state updates).",
+    "previous": "Python anropar automatiskt ``PyState_AddModule`` efter att ha importerat en modul som använder :ref:`enfasinitialisering <single-phase-initialization>`, så det är onödigt (men ofarligt) att anropa den från modulens initialiseringskod. Ett explicit anrop behövs endast om modulens egen init-kod därefter anropar ``PyState_FindModule``. Funktionen är huvudsakligen avsedd för att implementera alternativa importmekanismer (antingen genom att anropa den direkt eller genom att hänvisa till dess implementering för detaljer om nödvändiga tillståndsuppdateringar).",
+    "proposal": "Python anropar automatiskt ``PyState_AddModule`` efter att ha importerat en modul som använder :ref:`enfasinitialisering <single-phase-initialization>`, så det är onödigt (men ofarligt) att anropa den från modulens initialiseringskod. Ett explicit anrop behövs endast om modulens egen init-kod därefter anropar ``PyState_FindModule``. Funktionen är huvudsakligen avsedd för att implementera alternativa importmekanismer (antingen genom att anropa den direkt eller genom att hänvisa till dess implementering för detaljer om nödvändiga tillståndsuppdateringar).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:1acc907382399cf2a530eeed06c6dda6:l:sv",
+    "source": "The caller must have an :term:`attached thread state`.",
+    "previous": "Den som anropar måste ha en :term:`attached thread state`.",
+    "proposal": "Den som anropar måste ha en :term:`attached thread state`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:54cfa8cebbfd738a9e55adee97335623:l:sv",
+    "source": "Return ``-1`` with an exception set on error, ``0`` on success.",
+    "previous": "Returnerar ``\\-1`` med en exception set vid fel, ``0`` vid framgång.",
+    "proposal": "Returnerar ``-1`` med ett utlöst undantag vid fel, ``0`` vid framgång.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:8394d3d3082cbf1bc1e53a652fca36a0:l:sv",
+    "source": "Removes the module object created from *def* from the interpreter state. Return ``-1`` with an exception set on error, ``0`` on success.",
+    "previous": "Tar bort modulobjektet som skapats från *def* från tolkens tillstånd. Returnerar ``\\-1`` med en undantagsuppsättning vid fel, ``0`` vid framgång.",
+    "proposal": "Tar bort modulobjektet som skapats från *def* från tolkens tillstånd. Returnerar ``-1`` med ett utlöst undantag vid fel, ``0`` vid framgång.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:c8484f330617a99db0e71d65e9ccbb92:l:sv",
+    "source": "object",
+    "previous": "objekt",
+    "proposal": "objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:de9aaf3e8231034a063d2a3bbce1003a:l:sv",
+    "source": "module",
+    "previous": "modul",
+    "proposal": "modul",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:538b7e55b9c6c1a92e4504dd997d089e:l:sv",
+    "source": "ModuleType (in module types)",
+    "previous": "ModuleType (i modultyper)",
+    "proposal": "ModuleType (i modul types)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:c6fc3d7f6bc887336bccd3169d5bf27d:l:sv",
+    "source": "__name__ (module attribute)",
+    "previous": "__name__ (attribut för modul)",
+    "proposal": "__name__ (attribut för modul)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

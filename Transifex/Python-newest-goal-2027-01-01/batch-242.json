@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--init_config:s:16f6cdc9f8d48c7d7df78d9a8c62b9a9:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``cpython.PyConfig_Set`` with arguments ``name``, ``value``.",
+    "previous": "Utlöser en :ref:`auditing-händelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "proposal": "Utlöser en :ref:`granskningshändelse <auditing>` ``cpython.PyConfig_Set`` med argumenten ``name``, ``value``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:72de9f172ced7c0b795956bccd445aeb:l:sv",
+    "source": "Process any execution slots (:c:data:`Py_mod_exec`) given in *def*.",
+    "previous": "Behandla alla exekveringsplatser (:c:data:`Py_mod_exec`) som anges i *def*.",
+    "proposal": "Behandla alla exekveringsplatser (:c:data:`Py_mod_exec`) som anges i *def*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:58c78138fca7f3bcce140b560999b13b:l:sv",
+    "source": "Support functions",
+    "previous": "Stödfunktioner",
+    "proposal": "Stödfunktioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:536322731a7e6aeb51580448a7ec4cff:l:sv",
+    "source": "On success, return ``0``. On error, raise an exception and return ``-1``.",
+    "previous": "Vid framgång, returnera ``0``. Vid fel, skapa ett undantag och returnera ``\\-1``.",
+    "proposal": "Vid framgång, returnera ``0``. Vid fel, utlös ett undantag och returnera ``\\-1``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:6f05abfddd76e60c7e9eda325554fde8:l:sv",
+    "source": "Example usage::",
+    "previous": "Exempel på användning::",
+    "proposal": "Exempel på användning::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:6598641608f963a4229a5c0bcda06a11:l:sv",
+    "source": "static int\nadd_spam(PyObject *module, int value)\n{\n    PyObject *obj = PyLong_FromLong(value);\n    if (obj == NULL) {\n        return -1;\n    }\n    int res = PyModule_AddObjectRef(module, \"spam\", obj);\n    Py_DECREF(obj);\n    return res;\n }",
+    "previous": "static int\nadd_spam(PyObject *module, int value)\n{\n    PyObject *obj = PyLong_FromLong(value);\n    if (obj == NULL) {\n        return -1;\n    }\n    int res = PyModule_AddObjectRef(module, \"spam\", obj);\n    Py_DECREF(obj);\n    return res;\n }",
+    "proposal": "static int\nadd_spam(PyObject *module, int value)\n{\n    PyObject *obj = PyLong_FromLong(value);\n    if (obj == NULL) {\n        return -1;\n    }\n    int res = PyModule_AddObjectRef(module, \"spam\", obj);\n    Py_DECREF(obj);\n    return res;\n }",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:b7838b9b0851218ebafb3ef9e0e4b52e:l:sv",
+    "source": "To be convenient, the function accepts ``NULL`` *value* with an exception set. In this case, return ``-1`` and just leave the raised exception unchanged.",
+    "previous": "För att vara bekväm accepterar funktionen ``NULL`` *värde* med ett undantag. I detta fall returneras ``\\-1`` och det undantag som skapats lämnas oförändrat.",
+    "proposal": "För enkelhetens skull accepterar funktionen ``NULL`` *value* med ett undantag. I detta fall returneras ``\\-1`` och det utlösta undantaget lämnas oförändrat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:697adfd9099caaaf03109dfca7691785:l:sv",
+    "source": "The example can also be written without checking explicitly if *obj* is ``NULL``::",
+    "previous": "Exemplet kan också skrivas utan att uttryckligen kontrollera om *obj* är ``NULL``::",
+    "proposal": "Exemplet kan också skrivas utan att uttryckligen kontrollera om *obj* är ``NULL``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:34240fea85e280466ed81094f0f420d4:l:sv",
+    "source": "static int\nadd_spam(PyObject *module, int value)\n{\n    PyObject *obj = PyLong_FromLong(value);\n    int res = PyModule_AddObjectRef(module, \"spam\", obj);\n    Py_XDECREF(obj);\n    return res;\n }",
+    "previous": "static int\nadd_spam(PyObject *module, int value)\n{\n    PyObject *obj = PyLong_FromLong(value);\n    int res = PyModule_AddObjectRef(module, \"spam\", obj);\n    Py_XDECREF(obj);\n    return res;\n }",
+    "proposal": "static int\nadd_spam(PyObject *module, int value)\n{\n    PyObject *obj = PyLong_FromLong(value);\n    int res = PyModule_AddObjectRef(module, \"spam\", obj);\n    Py_XDECREF(obj);\n    return res;\n }",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:3378bf1a2a7ad4ba308270c8eb412923:l:sv",
+    "source": "Note that ``Py_XDECREF()`` should be used instead of ``Py_DECREF()`` in this case, since *obj* can be ``NULL``.",
+    "previous": "Observera att ``Py_XDECREF()`` bör användas i stället för ``Py_DECREF()`` i detta fall, eftersom *obj* kan vara ``NULL``.",
+    "proposal": "Observera att ``Py_XDECREF()`` bör användas i stället för ``Py_DECREF()`` i detta fall, eftersom *obj* kan vara ``NULL``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:88ebdd2493b12a89bfdce56a8408cb85:l:sv",
+    "source": "The number of different *name* strings passed to this function should be kept small, usually by only using statically allocated strings as *name*. For names that aren't known at compile time, prefer calling :c:func:`PyUnicode_FromString` and :c:func:`PyObject_SetAttr` directly. For more details, see :c:func:`PyUnicode_InternFromString`, which may be used internally to create a key object.",
+    "previous": "Antalet olika *name*-strängar som skickas till denna funktion bör hållas litet, vanligtvis genom att endast använda statiskt allokerade strängar som *name*. För namn som inte är kända vid kompileringstillfället är det bättre att anropa :c:func:`PyUnicode_FromString` och :c:func:`PyObject_SetAttr` direkt. För mer detaljer, se :c:func:`PyUnicode_InternFromString`, som kan användas internt för att skapa ett nyckelobjekt.",
+    "proposal": "Antalet olika *name*-strängar som skickas till denna funktion bör hållas litet, vanligtvis genom att endast använda statiskt allokerade strängar som *name*. För namn som inte är kända vid kompileringstillfället är det bättre att anropa :c:func:`PyUnicode_FromString` och :c:func:`PyObject_SetAttr` direkt. För mer detaljer, se :c:func:`PyUnicode_InternFromString`, som kan användas internt för att skapa ett nyckelobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:0a1a70f3cbdf9be59f835f5601cb5952:l:sv",
+    "source": "if (PyModule_Add(module, \"spam\", PyBytes_FromString(value)) < 0) {\n    goto error;\n}",
+    "previous": "if (PyModule_Add(module, \"spam\", PyBytes_FromString(value)) < 0) {\n    gå till fel;\n}",
+    "proposal": "if (PyModule_Add(module, \"spam\", PyBytes_FromString(value)) < 0) {\n    goto error;\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:9db5e60b7410dd0e9944e863b7f53289:l:sv",
+    "source": "The new :c:func:`PyModule_Add` or :c:func:`PyModule_AddObjectRef` functions are recommended, since it is easy to introduce reference leaks by misusing the :c:func:`PyModule_AddObject` function.",
+    "previous": "De nya funktionerna :c:func:`PyModule_Add` eller :c:func:`PyModule_AddObjectRef` rekommenderas, eftersom det är lätt att införa referensläckor genom att missbruka funktionen :c:func:`PyModule_AddObject`.",
+    "proposal": "De nya funktionerna :c:func:`PyModule_Add` eller :c:func:`PyModule_AddObjectRef` rekommenderas, eftersom det är lätt att införa referensläckor genom att missbruka funktionen :c:func:`PyModule_AddObject`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:b14d42fcb046078a9966347c37fac87a:l:sv",
+    "source": "Unlike other functions that steal references, ``PyModule_AddObject()`` only releases the reference to *value* **on success**.",
+    "previous": "Till skillnad från andra funktioner som stjäl referenser, släpper ``PyModule_AddObject()`` bara referensen till *värde* **vid framgång**.",
+    "proposal": "Till skillnad från andra funktioner som stjäl referenser, släpper ``PyModule_AddObject()`` bara referensen till *value* **vid framgång**.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:9ad572d436d07dac2092903f667ba855:l:sv",
+    "source": "This means that its return value must be checked, and calling code must :c:func:`Py_XDECREF` *value* manually on error.",
+    "previous": "Detta innebär att dess returvärde måste kontrolleras, och anropande kod måste :c:func:`Py_XDECREF` *värde* manuellt vid fel.",
+    "proposal": "Detta innebär att dess returvärde måste kontrolleras, och anropande kod måste :c:func:`Py_XDECREF` *värde* manuellt vid fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:0c14f890f87a1dcdc77e2ba7c8830465:l:sv",
+    "source": "PyObject *obj = PyBytes_FromString(value);\nif (PyModule_AddObject(module, \"spam\", obj) < 0) {\n    // If 'obj' is not NULL and PyModule_AddObject() failed,\n    // 'obj' strong reference must be deleted with Py_XDECREF().\n    // If 'obj' is NULL, Py_XDECREF() does nothing.\n    Py_XDECREF(obj);\n    goto error;\n}\n// PyModule_AddObject() stole a reference to obj:\n// Py_XDECREF(obj) is not needed here.",
+    "previous": "PyObject *obj = PyBytes_FromString(value);\nif (PyModule_AddObject(module, \"spam\", obj) < 0) {\n    // If 'obj' is not NULL and PyModule_AddObject() failed,\n    // 'obj' strong reference must be deleted with Py_XDECREF().\n    // If 'obj' is NULL, Py_XDECREF() does nothing.\n    Py_XDECREF(obj);\n    goto error;\n}\n// PyModule_AddObject() stole a reference to obj:\n// Py_XDECREF(obj) is not needed here.",
+    "proposal": "PyObject *obj = PyBytes_FromString(value);\nif (PyModule_AddObject(module, \"spam\", obj) < 0) {\n    // If 'obj' is not NULL and PyModule_AddObject() failed,\n    // 'obj' strong reference must be deleted with Py_XDECREF().\n    // If 'obj' is NULL, Py_XDECREF() does nothing.\n    Py_XDECREF(obj);\n    goto error;\n}\n// PyModule_AddObject() stole a reference to obj:\n// Py_XDECREF(obj) is not needed here.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:f58eefff5543dac8d62756da5f348952:l:sv",
+    "source": "Add an integer constant to *module* as *name*.  This convenience function can be used from the module's initialization function. Return ``-1`` with an exception set on error, ``0`` on success.",
+    "previous": "Lägg till en heltalskonstant till *modul* som *namn*.  Denna bekvämlighetsfunktion kan användas från modulens initialiseringsfunktion. Returnerar ``\\-1`` med ett undantag inställt vid fel, ``0`` vid framgång.",
+    "proposal": "Lägg till en heltalskonstant till *module* som *name*. Denna bekvämlighetsfunktion kan användas från modulens initialiseringsfunktion. Returnerar ``-1`` och utlöser ett undantag vid fel, eller ``0`` om anropet lyckas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:90988ac2c945a52a801cd264a7092a80:l:sv",
+    "source": "This is a convenience function that calls :c:func:`PyLong_FromLong` and :c:func:`PyModule_AddObjectRef`; see their documentation for details.",
+    "previous": "Detta är en bekvämlighetsfunktion som anropar :c:func:`PyLong_FromLong` och :c:func:`PyModule_AddObjectRef`; se deras dokumentation för detaljer.",
+    "proposal": "Detta är en bekvämlighetsfunktion som anropar :c:func:`PyLong_FromLong` och :c:func:`PyModule_AddObjectRef`. Se deras dokumentation för detaljer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:f00cdc4009d88296776fe2488f323a0e:l:sv",
+    "source": "Add a string constant to *module* as *name*.  This convenience function can be used from the module's initialization function.  The string *value* must be ``NULL``-terminated. Return ``-1`` with an exception set on error, ``0`` on success.",
+    "previous": "Lägg till en strängkonstant till *modul* som *namn*.  Denna bekvämlighetsfunktion kan användas från modulens initialiseringsfunktion.  Strängen *värde* måste vara ``NULL``\\-terminerad. Returnerar ``\\-1`` med en undantagsuppsättning vid fel, ``0`` vid framgång.",
+    "proposal": "Lägg till en strängkonstant till *module* som *name*.  Denna bekvämlighetsfunktion kan användas från modulens initialiseringsfunktion.  Strängen *value* måste vara ``NULL``\\-terminerad. Returnerar ``\\-1`` med ett undantag om ett fel inträffar, ``0`` vid framgång.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:c-api--module:s:efa2103bcb17a6607846d04f6f37072e:l:sv",
+    "source": "This is a convenience function that calls :c:func:`PyUnicode_InternFromString` and :c:func:`PyModule_AddObjectRef`; see their documentation for details.",
+    "previous": "Detta är en bekvämlighetsfunktion som anropar :c:func:`PyUnicode_InternFromString` och :c:func:`PyModule_AddObjectRef`; se deras dokumentation för detaljer.",
+    "proposal": "Detta är en bekvämlighetsfunktion som anropar :c:func:`PyUnicode_InternFromString` och :c:func:`PyModule_AddObjectRef`. Se deras dokumentation för detaljer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
