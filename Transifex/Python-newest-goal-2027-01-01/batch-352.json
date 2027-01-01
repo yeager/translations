@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--building:s:5c901ef234008cadd64769c0b747938c:l:sv",
+    "source": "Building, packaging and distributing extension modules is best done with third-party tools, and is out of scope of this document. One suitable tool is Setuptools, whose documentation can be found at https://setuptools.pypa.io/en/latest/setuptools.html.",
+    "previous": "Att bygga, paketera och distribuera tilläggsmoduler görs bäst med verktyg från tredje part och omfattas inte av det här dokumentet. Ett lämpligt verktyg är Setuptools, vars dokumentation finns på https://setuptools.pypa.io/en/latest/setuptools.html.",
+    "proposal": "Att bygga, paketera och distribuera tilläggsmoduler görs bäst med verktyg från tredje part och omfattas inte av det här dokumentet. Ett lämpligt verktyg är Setuptools, vars dokumentation finns på https://setuptools.pypa.io/en/latest/setuptools.html.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--building:s:50c051acf32581d8905e1ec1fb21c673:l:sv",
+    "source": "The :mod:`distutils` module, which was included in the standard library until Python 3.12, is now maintained as part of Setuptools.",
+    "previous": "Modulen :mod:`distutils`, som ingick i standardbiblioteket fram till Python 3.12, underhålls nu som en del av Setuptools.",
+    "proposal": "Modulen :mod:`distutils`, som ingick i standardbiblioteket fram till Python 3.12, underhålls nu som en del av Setuptools.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:42d8baded8a8f588a429c3419e38653e:l:sv",
+    "source": "Embedding Python in Another Application",
+    "previous": "Bädda in Python i en annan applikation",
+    "proposal": "Bädda in Python i en annan applikation",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:4e4c4541eabe2b6e637a699f5d6a20b9:l:sv",
+    "source": "The previous chapters discussed how to extend Python, that is, how to extend the functionality of Python by attaching a library of C functions to it.  It is also possible to do it the other way around: enrich your C/C++ application by embedding Python in it.  Embedding provides your application with the ability to implement some of the functionality of your application in Python rather than C or C++. This can be used for many purposes; one example would be to allow users to tailor the application to their needs by writing some scripts in Python.  You can also use it yourself if some of the functionality can be written in Python more easily.",
+    "previous": "I de föregående kapitlen diskuterades hur man utökar Python, det vill säga hur man utökar Pythons funktionalitet genom att koppla ett bibliotek med C-funktioner till det.  Det är också möjligt att göra tvärtom: berika din C/C++-applikation genom att bädda in Python i den.  Inbäddning ger din applikation möjlighet att implementera en del av funktionaliteten i din applikation i Python snarare än i C eller C++. Detta kan användas för många ändamål; ett exempel skulle kunna vara att låta användarna skräddarsy applikationen efter sina behov genom att skriva några skript i Python.  Du kan också använda det själv om en del av funktionaliteten lättare kan skrivas i Python.",
+    "proposal": "I de föregående kapitlen diskuterades hur man utökar Python, det vill säga hur man utökar Pythons funktionalitet genom att koppla ett bibliotek med C-funktioner till det. Det går också att göra tvärtom och utöka din C/C++-applikation genom att bädda in Python i den. Inbäddning ger applikationen möjlighet att implementera en del av sin funktionalitet i Python i stället för i C eller C++. Detta kan användas för många ändamål. Ett exempel är att låta användarna anpassa applikationen efter sina behov genom att skriva skript i Python. Du kan också själv använda det om en del av funktionaliteten lättare kan skrivas i Python.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:126cc29188ca2dac161499c7a562514d:l:sv",
+    "source": "Embedding Python is similar to extending it, but not quite.  The difference is that when you extend Python, the main program of the application is still the Python interpreter, while if you embed Python, the main program may have nothing to do with Python --- instead, some parts of the application occasionally call the Python interpreter to run some Python code.",
+    "previous": "Att bädda in Python liknar att utöka det, men inte riktigt.  Skillnaden är att när du utökar Python är applikationens huvudprogram fortfarande Python-tolken, medan om du bäddar in Python kanske huvudprogrammet inte har något att göra med Python --- istället kallar vissa delar av applikationen ibland Python-tolken för att köra lite Python-kod.",
+    "proposal": "Att bädda in Python liknar att utöka det, men det finns en skillnad. När du utökar Python är applikationens huvudprogram fortfarande Python-tolken. När du bäddar in Python kan huvudprogrammet däremot vara helt fristående från Python, medan vissa delar av applikationen ibland anropar Python-tolken för att köra Python-kod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:fb189a765a5642ddb637eb3818c1aae0:l:sv",
+    "source": "So if you are embedding Python, you are providing your own main program.  One of the things this main program has to do is initialize the Python interpreter.  At the very least, you have to call the function :c:func:`Py_Initialize`.  There are optional calls to pass command line arguments to Python.  Then later you can call the interpreter from any part of the application.",
+    "previous": "Så om du bäddar in Python tillhandahåller du ditt eget huvudprogram.  En av de saker som detta huvudprogram måste göra är att initiera Python-tolken.  Åtminstone måste du anropa funktionen :c:func:`Py_Initialize`.  Det finns valfria anrop för att skicka kommandoradsargument till Python.  Senare kan du anropa tolken från vilken del som helst av programmet.",
+    "proposal": "Så om du bäddar in Python tillhandahåller du ditt eget huvudprogram.  En av de saker som detta huvudprogram måste göra är att initiera Python-tolken.  Åtminstone måste du anropa funktionen :c:func:`Py_Initialize`.  Det finns valfria anrop för att skicka kommandoradsargument till Python.  Senare kan du anropa tolken från vilken del som helst av programmet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:650a8241334cca06d1ad5a417694da28:l:sv",
+    "source": "There are several different ways to call the interpreter: you can pass a string containing Python statements to :c:func:`PyRun_SimpleString`, or you can pass a stdio file pointer and a file name (for identification in error messages only) to :c:func:`PyRun_SimpleFile`.  You can also call the lower-level operations described in the previous chapters to construct and use Python objects.",
+    "previous": "Det finns flera olika sätt att anropa tolken: du kan skicka en sträng som innehåller Python-satser till :c:func:`PyRun_SimpleString`, eller så kan du skicka en stdio-filpekare och ett filnamn (endast för identifiering i felmeddelanden) till :c:func:`PyRun_SimpleFile`.  Du kan också anropa de operationer på lägre nivå som beskrivs i de föregående kapitlen för att konstruera och använda Python-objekt.",
+    "proposal": "Det finns flera olika sätt att anropa tolken: du kan skicka en sträng som innehåller Python-satser till :c:func:`PyRun_SimpleString`, eller så kan du skicka en stdio-filpekare och ett filnamn (endast för identifiering i felmeddelanden) till :c:func:`PyRun_SimpleFile`.  Du kan också anropa de operationer på lägre nivå som beskrivs i de föregående kapitlen för att konstruera och använda Python-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:33659ecba1740f022a1402a1f02a873e:l:sv",
+    "source": ":ref:`c-api-index`",
+    "previous": ":ref:`c-api-index`",
+    "proposal": ":ref:`c-api-index`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:76013393a4bc78cd2b056226c756df41:l:sv",
+    "source": "The details of Python's C interface are given in this manual. A great deal of necessary information can be found here.",
+    "previous": "Detaljerna i Pythons C-gränssnitt beskrivs i den här handboken. En stor del av den nödvändiga informationen finns här.",
+    "proposal": "Detaljerna i Pythons C-gränssnitt beskrivs i den här handboken. En stor del av den nödvändiga informationen finns här.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:1e8fea917aa209a561c24fc833d2a5f9:l:sv",
+    "source": "Very High Level Embedding",
+    "previous": "Inbäddning på mycket hög nivå",
+    "proposal": "Inbäddning på mycket hög nivå",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:ba934b96fcec28a40fbc570394aa9fde:l:sv",
+    "source": "The simplest form of embedding Python is the use of the very high level interface. This interface is intended to execute a Python script without needing to interact with the application directly. This can for example be used to perform some operation on a file. ::",
+    "previous": "Den enklaste formen av Python-inbäddning är att använda ett gränssnitt på mycket hög nivå. Detta gränssnitt är avsett att exekvera ett Python-skript utan att behöva interagera med applikationen direkt. Detta kan t.ex. användas för att utföra någon operation på en fil:",
+    "proposal": "Den enklaste formen av Python-inbäddning är att använda ett gränssnitt på mycket hög nivå. Detta gränssnitt är avsett att exekvera ett Python-skript utan att behöva interagera med applikationen direkt. Detta kan t.ex. användas för att utföra någon operation på en fil:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:8f92e5477034867f885ad3c8d36cd14e:l:sv",
+    "source": "#define PY_SSIZE_T_CLEAN\n#include <Python.h>\n\nint\nmain(int argc, char *argv[])\n{\n    PyStatus status;\n    PyConfig config;\n    PyConfig_InitPythonConfig(&config);\n\n    /* optional but recommended */\n    status = PyConfig_SetBytesString(&config, &config.program_name, argv[0]);\n    if (PyStatus_Exception(status)) {\n        goto exception;\n    }\n\n    status = Py_InitializeFromConfig(&config);\n    if (PyStatus_Exception(status)) {\n        goto exception;\n    }\n    PyConfig_Clear(&config);\n\n    PyRun_SimpleString(\"from time import time,ctime\\n\"\n                       \"print('Today is', ctime(time()))\\n\");\n    if (Py_FinalizeEx() < 0) {\n        exit(120);\n    }\n    return 0;\n\n  exception:\n     PyConfig_Clear(&config);\n     Py_ExitStatusException(status);\n}",
+    "previous": "#definiera PY_SSIZE_T_CLEAN\n#inkludera <Python.h>\n\nint\nmain(int argc, char *argv[])\n{\n    PyStatus status;\n    PyConfig config;\n    PyConfig_InitPythonConfig(&config);\n\n    /* valfritt men rekommenderas */\n    status = PyConfig_SetBytesString(&config, &config.program_name, argv[0]);\n    if (PyStatus_Exception(status)) {\n        goto undantag;\n    }\n\n    status = Py_InitializeFromConfig(&config);\n    if (PyStatus_Exception(status)) {\n        gå till undantaget;\n    }\n    PyConfig_Clear(&config);\n\n    PyRun_SimpleString(\"from time import time,ctime\\n\"\n                       \"print('Idag är', ctime(time()))\\n\");\n    if (Py_FinalizeEx() < 0) {\n        exit(120);\n    }\n    return 0;\n\n  undantag:\n     PyConfig_Clear(&config);\n     Py_ExitStatusException(status);\n}",
+    "proposal": "#define PY_SSIZE_T_CLEAN\n#include <Python.h>\n\nint\nmain(int argc, char *argv[])\n{\n    PyStatus status;\n    PyConfig config;\n    PyConfig_InitPythonConfig(&config);\n\n    /* optional but recommended */\n    status = PyConfig_SetBytesString(&config, &config.program_name, argv[0]);\n    if (PyStatus_Exception(status)) {\n        goto exception;\n    }\n\n    status = Py_InitializeFromConfig(&config);\n    if (PyStatus_Exception(status)) {\n        goto exception;\n    }\n    PyConfig_Clear(&config);\n\n    PyRun_SimpleString(\"from time import time,ctime\\n\"\n                       \"print('Today is', ctime(time()))\\n\");\n    if (Py_FinalizeEx() < 0) {\n        exit(120);\n    }\n    return 0;\n\n  exception:\n     PyConfig_Clear(&config);\n     Py_ExitStatusException(status);\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:bca95fa3495572ffb71e073b188d330f:l:sv",
+    "source": "``#define PY_SSIZE_T_CLEAN`` was used to indicate that ``Py_ssize_t`` should be used in some APIs instead of ``int``. It is not necessary since Python 3.13, but we keep it here for backward compatibility. See :ref:`arg-parsing-string-and-buffers` for a description of this macro.",
+    "previous": "``#define PY_SSIZE_T_CLEAN`` användes för att indikera att ``Py_ssize_t`` skulle användas i vissa API:er istället för ``int``. Det är inte nödvändigt sedan Python 3.13, men vi behåller det här för bakåtkompatibilitet. Se :ref:`arg-parsing-string-and-buffers` för en beskrivning av detta makro.",
+    "proposal": "``#define PY_SSIZE_T_CLEAN`` användes för att indikera att ``Py_ssize_t`` skulle användas i vissa API:er istället för ``int``. Det är inte nödvändigt sedan Python 3.13, men vi behåller det här för bakåtkompatibilitet. Se :ref:`arg-parsing-string-and-buffers` för en beskrivning av detta makro.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:8e5365c84e3a5c4617965b02fc59f2f1:l:sv",
+    "source": "Beyond Very High Level Embedding: An overview",
+    "previous": "Bortom inbäddning på mycket hög nivå: En översikt",
+    "proposal": "Bortom inbäddning på mycket hög nivå: En översikt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:13a4836b67c78ffc7779e29a5b81dec2:l:sv",
+    "source": "The high level interface gives you the ability to execute arbitrary pieces of Python code from your application, but exchanging data values is quite cumbersome to say the least. If you want that, you should use lower level calls. At the cost of having to write more C code, you can achieve almost anything.",
+    "previous": "Högnivågränssnittet ger dig möjlighet att exekvera godtyckliga bitar av Python-kod från din applikation, men att utbyta datavärden är minst sagt besvärligt. Om du vill ha det bör du använda anrop på lägre nivå. På bekostnad av att behöva skriva mer C-kod kan du uppnå nästan vad som helst.",
+    "proposal": "Högnivågränssnittet ger dig möjlighet att köra godtyckliga stycken Python-kod från applikationen, men att utbyta datavärden är minst sagt besvärligt. Om du vill göra det bör du använda anrop på lägre nivå. Med lite mer C-kod kan du åstadkomma nästan vad som helst.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:0f6cd22d1403f693b95fe208b7d814fe:l:sv",
+    "source": "It should be noted that extending Python and embedding Python is quite the same activity, despite the different intent. Most topics discussed in the previous chapters are still valid. To show this, consider what the extension code from Python to C really does:",
+    "previous": "Det bör noteras att utöka Python och bädda in Python är ganska samma aktivitet, trots den olika avsikten. De flesta ämnen som diskuterats i de tidigare kapitlen är fortfarande giltiga. För att visa detta kan du fundera på vad tilläggskoden från Python till C verkligen gör:",
+    "proposal": "Det bör noteras att det i stort sett är samma sak att utöka Python och att bädda in Python, trots de olika syftena. De flesta ämnen som diskuterats i de föregående kapitlen är fortfarande relevanta. För att visa detta kan vi se på vad tilläggskoden från Python till C faktiskt gör.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:e4cbdb2402b9caf5ee992f8846dd131e:l:sv",
+    "source": "Convert data values from Python to C,",
+    "previous": "Konvertera datavärden från Python till C,",
+    "proposal": "Konvertera datavärden från Python till C,",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:622bab222356e9e1a734215ee41dd5f5:l:sv",
+    "source": "Perform a function call to a C routine using the converted values, and",
+    "previous": "Utföra ett funktionsanrop till en C-rutin med hjälp av de konverterade värdena, och",
+    "proposal": "Utföra ett funktionsanrop till en C-rutin med hjälp av de konverterade värdena, och",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:81c79d1378ffad81c7d88fbad249ddc0:l:sv",
+    "source": "Convert the data values from the call from C to Python.",
+    "previous": "Konvertera datavärdena från anropet från C till Python.",
+    "proposal": "Konvertera datavärdena från anropet från C till Python.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:4e8fb403f4f1794d637af545209f3ce3:l:sv",
+    "source": "When embedding Python, the interface code does:",
+    "previous": "Vid inbäddning av Python gör gränssnittskoden det:",
+    "proposal": "Vid inbäddning av Python gör gränssnittskoden det:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

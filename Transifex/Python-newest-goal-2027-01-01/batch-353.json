@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:4e7cf19adec60cb1d04c6532a0915ced:l:sv",
+    "source": "Convert data values from C to Python,",
+    "previous": "Konvertera datavärden från C till Python,",
+    "proposal": "Konvertera datavärden från C till Python,",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:3ddadf82f8437f28c2a4eccd93710c0f:l:sv",
+    "source": "Perform a function call to a Python interface routine using the converted values, and",
+    "previous": "Utföra ett funktionsanrop till en Python-gränssnittsrutin med hjälp av de konverterade värdena, och",
+    "proposal": "Utföra ett funktionsanrop till en Python-gränssnittsrutin med hjälp av de konverterade värdena, och",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:48f333d91d7fd19ed0d0e66fd1aeabef:l:sv",
+    "source": "Convert the data values from the call from Python to C.",
+    "previous": "Konvertera datavärdena från anropet från Python till C.",
+    "proposal": "Konvertera datavärdena från anropet från Python till C.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:5532b8f150dd9a11b7e6bf4e447489fc:l:sv",
+    "source": "As you can see, the data conversion steps are simply swapped to accommodate the different direction of the cross-language transfer. The only difference is the routine that you call between both data conversions. When extending, you call a C routine, when embedding, you call a Python routine.",
+    "previous": "Som du kan se byts datakonverteringsstegen helt enkelt ut för att passa den olika riktningen för överföringen mellan språken. Den enda skillnaden är den rutin som du anropar mellan de båda datakonverteringarna. Vid utökning anropar du en C-rutin, vid inbäddning anropar du en Python-rutin.",
+    "proposal": "Som du ser byter datakonverteringsstegen helt enkelt plats för att passa överföringens riktning mellan språken. Den enda skillnaden är vilken rutin du anropar mellan de båda datakonverteringarna. När du utökar Python anropar du en C-rutin, och när du bäddar in Python anropar du en Python-rutin.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:d5f09187f001207429e6a542f0648146:l:sv",
+    "source": "This chapter will not discuss how to convert data from Python to C and vice versa.  Also, proper use of references and dealing with errors is assumed to be understood.  Since these aspects do not differ from extending the interpreter, you can refer to earlier chapters for the required information.",
+    "previous": "Detta kapitel kommer inte att diskutera hur man konverterar data från Python till C och vice versa.  Även korrekt användning av referenser och hantering av fel förutsätts vara förstått.  Eftersom dessa aspekter inte skiljer sig från att utöka tolken, kan du hänvisa till tidigare kapitel för den information som krävs.",
+    "proposal": "Detta kapitel behandlar inte hur man konverterar data från Python till C och vice versa. Det förutsätts också att du förstår hur referenser används korrekt och hur fel hanteras. Eftersom dessa aspekter är desamma som när man utökar tolken kan du läsa de tidigare kapitlen för den information som behövs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:0b89a192e9f40194b68f34e1a8363e33:l:sv",
+    "source": "Pure Embedding",
+    "previous": "Ren inbäddning",
+    "proposal": "Ren inbäddning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:580df7c2899c9dddd892fcf0313702cf:l:sv",
+    "source": "The first program aims to execute a function in a Python script. Like in the section about the very high level interface, the Python interpreter does not directly interact with the application (but that will change in the next section).",
+    "previous": "Det första programmet syftar till att exekvera en funktion i ett Python-skript. Precis som i avsnittet om gränssnittet på mycket hög nivå interagerar Python-tolken inte direkt med programmet (men det kommer att ändras i nästa avsnitt).",
+    "proposal": "Det första programmet syftar till att exekvera en funktion i ett Python-skript. Precis som i avsnittet om gränssnittet på mycket hög nivå interagerar Python-tolken inte direkt med programmet (men det kommer att ändras i nästa avsnitt).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:6f88c9853d96bc8cce3db304811ebfb3:l:sv",
+    "source": "The code to run a function defined in a Python script is:",
+    "previous": "Koden för att köra en funktion som definieras i ett Python-skript är:",
+    "proposal": "Koden för att köra en funktion som definieras i ett Python-skript är:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:8ace76087cfa9371ac5c98b78c1e2cc9:l:sv",
+    "source": "#define PY_SSIZE_T_CLEAN\n#include <Python.h>\n\nint\nmain(int argc, char *argv[])\n{\n    PyObject *pName, *pModule, *pFunc;\n    PyObject *pArgs, *pValue;\n    int i;\n\n    if (argc < 3) {\n        fprintf(stderr,\"Usage: call pythonfile funcname [args]\\n\");\n        return 1;\n    }\n\n    Py_Initialize();\n    pName = PyUnicode_DecodeFSDefault(argv[1]);\n    /* Error checking of pName left out */\n\n    pModule = PyImport_Import(pName);\n    Py_DECREF(pName);\n\n    if (pModule != NULL) {\n        pFunc = PyObject_GetAttrString(pModule, argv[2]);\n        /* pFunc is a new reference */\n\n        if (pFunc && PyCallable_Check(pFunc)) {\n            pArgs = PyTuple_New(argc - 3);\n            for (i = 0; i < argc - 3; ++i) {\n                pValue = PyLong_FromLong(atoi(argv[i + 3]));\n                if (!pValue) {\n                    Py_DECREF(pArgs);\n                    Py_DECREF(pModule);\n                    fprintf(stderr, \"Cannot convert argument\\n\");\n                    return 1;\n                }\n                /* pValue reference stolen here: */\n                PyTuple_SetItem(pArgs, i, pValue);\n            }\n            pValue = PyObject_CallObject(pFunc, pArgs);\n            Py_DECREF(pArgs);\n            if (pValue != NULL) {\n                printf(\"Result of call: %ld\\n\", PyLong_AsLong(pValue));\n                Py_DECREF(pValue);\n            }\n            else {\n                Py_DECREF(pFunc);\n                Py_DECREF(pModule);\n                PyErr_Print();\n                fprintf(stderr,\"Call failed\\n\");\n                return 1;\n            }\n        }\n        else {\n            if (PyErr_Occurred())\n                PyErr_Print();\n            fprintf(stderr, \"Cannot find function \\\"%s\\\"\\n\", argv[2]);\n        }\n        Py_XDECREF(pFunc);\n        Py_DECREF(pModule);\n    }\n    else {\n        PyErr_Print();\n        fprintf(stderr, \"Failed to load \\\"%s\\\"\\n\", argv[1]);\n        return 1;\n    }\n    if (Py_FinalizeEx() < 0) {\n        return 120;\n    }\n    return 0;\n}\n",
+    "previous": "#define PY_SSIZE_T_CLEAN\n#include <Python.h>\n\nint\nmain(int argc, char *argv[])\n{\n    PyObject *pName, *pModule, *pFunc;\n    PyObject *pArgs, *pValue;\n    int i;\n\n    if (argc < 3) {\n        fprintf(stderr,\"Usage: call pythonfile funcname [args]\\n\");\n        return 1;\n    }\n\n    Py_Initialize();\n    pName = PyUnicode_DecodeFSDefault(argv[1]);\n    /* Error checking of pName left out */\n\n    pModule = PyImport_Import(pName);\n    Py_DECREF(pName);\n\n    if (pModule != NULL) {\n        pFunc = PyObject_GetAttrString(pModule, argv[2]);\n        /* pFunc is a new reference */\n\n        if (pFunc && PyCallable_Check(pFunc)) {\n            pArgs = PyTuple_New(argc - 3);\n            for (i = 0; i < argc - 3; ++i) {\n                pValue = PyLong_FromLong(atoi(argv[i + 3]));\n                if (!pValue) {\n                    Py_DECREF(pArgs);\n                    Py_DECREF(pModule);\n                    fprintf(stderr, \"Cannot convert argument\\n\");\n                    return 1;\n                }\n                /* pValue reference stolen here: */\n                PyTuple_SetItem(pArgs, i, pValue);\n            }\n            pValue = PyObject_CallObject(pFunc, pArgs);\n            Py_DECREF(pArgs);\n            if (pValue != NULL) {\n                printf(\"Result of call: %ld\\n\", PyLong_AsLong(pValue));\n                Py_DECREF(pValue);\n            }\n            else {\n                Py_DECREF(pFunc);\n                Py_DECREF(pModule);\n                PyErr_Print();\n                fprintf(stderr,\"Call failed\\n\");\n                return 1;\n            }\n        }\n        else {\n            if (PyErr_Occurred())\n                PyErr_Print();\n            fprintf(stderr, \"Cannot find function \\\"%s\\\"\\n\", argv[2]);\n        }\n        Py_XDECREF(pFunc);\n        Py_DECREF(pModule);\n    }\n    else {\n        PyErr_Print();\n        fprintf(stderr, \"Failed to load \\\"%s\\\"\\n\", argv[1]);\n        return 1;\n    }\n    if (Py_FinalizeEx() < 0) {\n        return 120;\n    }\n    return 0;\n}\n",
+    "proposal": "#define PY_SSIZE_T_CLEAN\n#include <Python.h>\n\nint\nmain(int argc, char *argv[])\n{\n    PyObject *pName, *pModule, *pFunc;\n    PyObject *pArgs, *pValue;\n    int i;\n\n    if (argc < 3) {\n        fprintf(stderr,\"Usage: call pythonfile funcname [args]\\n\");\n        return 1;\n    }\n\n    Py_Initialize();\n    pName = PyUnicode_DecodeFSDefault(argv[1]);\n    /* Error checking of pName left out */\n\n    pModule = PyImport_Import(pName);\n    Py_DECREF(pName);\n\n    if (pModule != NULL) {\n        pFunc = PyObject_GetAttrString(pModule, argv[2]);\n        /* pFunc is a new reference */\n\n        if (pFunc && PyCallable_Check(pFunc)) {\n            pArgs = PyTuple_New(argc - 3);\n            for (i = 0; i < argc - 3; ++i) {\n                pValue = PyLong_FromLong(atoi(argv[i + 3]));\n                if (!pValue) {\n                    Py_DECREF(pArgs);\n                    Py_DECREF(pModule);\n                    fprintf(stderr, \"Cannot convert argument\\n\");\n                    return 1;\n                }\n                /* pValue reference stolen here: */\n                PyTuple_SetItem(pArgs, i, pValue);\n            }\n            pValue = PyObject_CallObject(pFunc, pArgs);\n            Py_DECREF(pArgs);\n            if (pValue != NULL) {\n                printf(\"Result of call: %ld\\n\", PyLong_AsLong(pValue));\n                Py_DECREF(pValue);\n            }\n            else {\n                Py_DECREF(pFunc);\n                Py_DECREF(pModule);\n                PyErr_Print();\n                fprintf(stderr,\"Call failed\\n\");\n                return 1;\n            }\n        }\n        else {\n            if (PyErr_Occurred())\n                PyErr_Print();\n            fprintf(stderr, \"Cannot find function \\\"%s\\\"\\n\", argv[2]);\n        }\n        Py_XDECREF(pFunc);\n        Py_DECREF(pModule);\n    }\n    else {\n        PyErr_Print();\n        fprintf(stderr, \"Failed to load \\\"%s\\\"\\n\", argv[1]);\n        return 1;\n    }\n    if (Py_FinalizeEx() < 0) {\n        return 120;\n    }\n    return 0;\n}\n",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:ca9bb1307126af668a85c4278c102c96:l:sv",
+    "source": "This code loads a Python script using ``argv[1]``, and calls the function named in ``argv[2]``.  Its integer arguments are the other values of the ``argv`` array.  If you :ref:`compile and link <compiling>` this program (let's call the finished executable :program:`call`), and use it to execute a Python script, such as:",
+    "previous": "Den här koden laddar ett Python-skript med hjälp av ``argv[1]`` och anropar funktionen som namnges i ``argv[2]``.  Dess heltalsargument är de andra värdena i ``argv``\\-arrayen.  Om du :ref:`kompilerar och länkar <compiling>` detta program (låt oss kalla den färdiga körbara filen :program:`call`), och använder den för att köra ett Python-skript, t.ex:",
+    "proposal": "Den här koden laddar ett Python-skript med hjälp av ``argv[1]`` och anropar funktionen vars namn finns i ``argv[2]``. Funktionens heltalsargument är de övriga värdena i ``argv``-arrayen. Om du :ref:`kompilerar och länkar <compiling>` detta program (låt oss kalla den färdiga körbara filen :program:`call`) och använder det för att köra ett Python-skript, till exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:62a5e78b27f048c99f35bbaeb631e6fe:l:sv",
+    "source": "then the result should be:",
+    "previous": "då borde resultatet bli:",
+    "proposal": "då borde resultatet bli:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:13f169588d6553966d7b9b87906a496a:l:sv",
+    "source": "$ call multiply multiply 3 2\nWill compute 3 times 2\nResult of call: 6",
+    "previous": "$ samtal multiplicera multiplicera 3 2\nBeräknar 3 gånger 2\nResultatet av anropet: 6",
+    "proposal": "$ call multiply multiply 3 2\nWill compute 3 times 2\nResult of call: 6",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:234a52f0afa1c7d321231c59b46600ec:l:sv",
+    "source": "Although the program is quite large for its functionality, most of the code is for data conversion between Python and C, and for error reporting.  The interesting part with respect to embedding Python starts with ::",
+    "previous": "Även om programmet är ganska stort för sin funktionalitet, är det mesta av koden för datakonvertering mellan Python och C, och för felrapportering.  Den intressanta delen när det gäller inbäddning av Python börjar med ::",
+    "proposal": "Även om programmet är ganska stort för sin funktionalitet, är det mesta av koden för datakonvertering mellan Python och C, och för felrapportering.  Den intressanta delen när det gäller inbäddning av Python börjar med ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:96b64dfdd50d775d83157c401a80c662:l:sv",
+    "source": "Py_Initialize();\npName = PyUnicode_DecodeFSDefault(argv[1]);\n/* Error checking of pName left out */\npModule = PyImport_Import(pName);",
+    "previous": "Py_Initialize();\npName = PyUnicode_DecodeFSDefault(argv[1]);\n/* Error checking of pName left out */\npModule = PyImport_Import(pName);",
+    "proposal": "Py_Initialize();\npName = PyUnicode_DecodeFSDefault(argv[1]);\n/* Error checking of pName left out */\npModule = PyImport_Import(pName);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:f364fa6b5417157f3179fe2398c31839:l:sv",
+    "source": "After initializing the interpreter, the script is loaded using :c:func:`PyImport_Import`.  This routine needs a Python string as its argument, which is constructed using the :c:func:`PyUnicode_DecodeFSDefault` data conversion routine. ::",
+    "previous": "Efter initiering av tolken laddas skriptet med hjälp av :c:func:`PyImport_Import`.  Denna rutin behöver en Python-sträng som sitt argument, vilken konstrueras med hjälp av datakonverteringsrutinen :c:func:`PyUnicode_DecodeFSDefault`. ::",
+    "proposal": "Efter att tolken har initierats laddas skriptet med :c:func:`PyImport_Import`. Rutinen behöver en Python-sträng som argument. Strängen skapas med datakonverteringsrutinen :c:func:`PyUnicode_DecodeFSDefault`. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:a68225e729895da8420e168a9b403eac:l:sv",
+    "source": "pFunc = PyObject_GetAttrString(pModule, argv[2]);\n/* pFunc is a new reference */\n\nif (pFunc && PyCallable_Check(pFunc)) {\n    ...\n}\nPy_XDECREF(pFunc);",
+    "previous": "pFunc = PyObject_GetAttrString(pModule, argv[2]);\n/* pFunc är en ny referens */\n\nif (pFunc && PyCallable_Check(pFunc)) {\n    ...\n}\nPy_XDECREF(pFunc);",
+    "proposal": "pFunc = PyObject_GetAttrString(pModule, argv[2]);\n/* pFunc is a new reference */\n\nif (pFunc && PyCallable_Check(pFunc)) {\n    ...\n}\nPy_XDECREF(pFunc);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:fd99d5cea663d30387895f1572ca425c:l:sv",
+    "source": "Once the script is loaded, the name we're looking for is retrieved using :c:func:`PyObject_GetAttrString`.  If the name exists, and the object returned is callable, you can safely assume that it is a function.  The program then proceeds by constructing a tuple of arguments as normal.  The call to the Python function is then made with::",
+    "previous": "När skriptet har laddats hämtas det namn vi letar efter med hjälp av :c:func:`PyObject_GetAttrString`.  Om namnet finns och objektet som returneras är anropsbart kan man lugnt anta att det är en funktion.  Programmet fortsätter sedan med att konstruera en tupel av argument som normalt.  Anropet till Python-funktionen görs sedan med::",
+    "proposal": "När skriptet har laddats hämtas det namn vi letar efter med :c:func:`PyObject_GetAttrString`. Om namnet finns och objektet som returneras är anropsbart kan man anta att det är en funktion. Programmet fortsätter sedan med att konstruera en tupel med argument på vanligt sätt. Python-funktionen anropas sedan med::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:d1d937bd083372b5906661c6a6c0273a:l:sv",
+    "source": "pValue = PyObject_CallObject(pFunc, pArgs);",
+    "previous": "pValue = PyObject_CallObject(pFunc, pArgs);",
+    "proposal": "pValue = PyObject_CallObject(pFunc, pArgs);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:911bd65aef66ff2a05f9e7737a65d35f:l:sv",
+    "source": "Upon return of the function, ``pValue`` is either ``NULL`` or it contains a reference to the return value of the function.  Be sure to release the reference after examining the value.",
+    "previous": "När funktionen returneras är ``pValue`` antingen ``NULL`` eller så innehåller den en referens till funktionens returvärde.  Var noga med att släppa referensen efter att ha undersökt värdet.",
+    "proposal": "När funktionen har returnerat är ``pValue`` antingen ``NULL`` eller en referens till funktionens returvärde. Se till att frigöra referensen när du har undersökt värdet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:07932f931d7fd65e1eb25ee4be7d9ad2:l:sv",
+    "source": "Extending Embedded Python",
+    "previous": "Utökning av inbäddad Python",
+    "proposal": "Utökning av inbäddad Python",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:37d4ab03a6f55c47d20e7e17b84d50f2:l:sv",
+    "source": "Until now, the embedded Python interpreter had no access to functionality from the application itself.  The Python API allows this by extending the embedded interpreter.  That is, the embedded interpreter gets extended with routines provided by the application. While it sounds complex, it is not so bad.  Simply forget for a while that the application starts the Python interpreter.  Instead, consider the application to be a set of subroutines, and write some glue code that gives Python access to those routines, just like you would write a normal Python extension.  For example::",
+    "previous": "Fram till nu har den inbäddade Python-tolken inte haft tillgång till funktionalitet från själva applikationen.  Python API tillåter detta genom att utöka den inbäddade tolken.  Det vill säga, den inbäddade tolken utökas med rutiner som tillhandahålls av applikationen. Även om det låter komplicerat är det inte så illa.  Glöm bara för ett tag att applikationen startar Python-tolken.  Betrakta istället applikationen som en uppsättning underrutiner och skriv lite limkod som ger Python tillgång till dessa rutiner, precis som du skulle skriva ett vanligt Python-tillägg.  Till exempel::",
+    "proposal": "Hittills har den inbäddade Python-tolken inte haft tillgång till funktionalitet från själva applikationen. Python-API:et möjliggör detta genom att utöka den inbäddade tolken med rutiner som applikationen tillhandahåller. Även om det låter komplicerat är det inte så illa. Bortse en stund från att applikationen startar Python-tolken. Betrakta i stället applikationen som en uppsättning underrutiner och skriv lite limkod som ger Python tillgång till dem, precis som när du skriver ett vanligt Python-tillägg. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:5330ebf27506156869bef643ac8b4d70:l:sv",
+    "source": "static int numargs=0;\n\n/* Return the number of arguments of the application command line */\nstatic PyObject*\nemb_numargs(PyObject *self, PyObject *args)\n{\n    if(!PyArg_ParseTuple(args, \":numargs\"))\n        return NULL;\n    return PyLong_FromLong(numargs);\n}\n\nstatic PyMethodDef emb_module_methods[] = {\n    {\"numargs\", emb_numargs, METH_VARARGS,\n     \"Return the number of arguments received by the process.\"},\n    {NULL, NULL, 0, NULL}\n};\n\nstatic struct PyModuleDef emb_module = {\n    .m_base = PyModuleDef_HEAD_INIT,\n    .m_name = \"emb\",\n    .m_size = 0,\n    .m_methods = emb_module_methods,\n};\n\nstatic PyObject*\nPyInit_emb(void)\n{\n    return PyModuleDef_Init(&emb_module);\n}",
+    "previous": "static int numargs=0;\n\n/* Return the number of arguments of the application command line */\nstatic PyObject*\nemb_numargs(PyObject *self, PyObject *args)\n{\n    if(!PyArg_ParseTuple(args, \":numargs\"))\n        return NULL;\n    return PyLong_FromLong(numargs);\n}\n\nstatic PyMethodDef emb_module_methods[] = {\n    {\"numargs\", emb_numargs, METH_VARARGS,\n     \"Return the number of arguments received by the process.\"},\n    {NULL, NULL, 0, NULL}\n};\n\nstatic struct PyModuleDef emb_module = {\n    .m_base = PyModuleDef_HEAD_INIT,\n    .m_name = \"emb\",\n    .m_size = 0,\n    .m_methods = emb_module_methods,\n};\n\nstatic PyObject*\nPyInit_emb(void)\n{\n    return PyModuleDef_Init(&emb_module);\n}",
+    "proposal": "static int numargs=0;\n\n/* Return the number of arguments of the application command line */\nstatic PyObject*\nemb_numargs(PyObject *self, PyObject *args)\n{\n    if(!PyArg_ParseTuple(args, \":numargs\"))\n        return NULL;\n    return PyLong_FromLong(numargs);\n}\n\nstatic PyMethodDef emb_module_methods[] = {\n    {\"numargs\", emb_numargs, METH_VARARGS,\n     \"Return the number of arguments received by the process.\"},\n    {NULL, NULL, 0, NULL}\n};\n\nstatic struct PyModuleDef emb_module = {\n    .m_base = PyModuleDef_HEAD_INIT,\n    .m_name = \"emb\",\n    .m_size = 0,\n    .m_methods = emb_module_methods,\n};\n\nstatic PyObject*\nPyInit_emb(void)\n{\n    return PyModuleDef_Init(&emb_module);\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:d16e3cb09a928777c81cfd67963ef602:l:sv",
+    "source": "Insert the above code just above the :c:func:`main` function. Also, insert the following two statements before the call to :c:func:`Py_Initialize`::",
+    "previous": "Infoga ovanstående kod precis ovanför funktionen :c:func:`main`. Infoga också följande två satser före anropet till :c:func:`Py_Initialize`::",
+    "proposal": "Infoga ovanstående kod precis ovanför funktionen :c:func:`main`. Infoga också följande två satser före anropet till :c:func:`Py_Initialize`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:3ba9b910501e247ab701769ec339358b:l:sv",
+    "source": "numargs = argc;\nPyImport_AppendInittab(\"emb\", &PyInit_emb);",
+    "previous": "numargs = argc;\nPyImport_AppendInittab(\"emb\", &PyInit_emb);",
+    "proposal": "numargs = argc;\nPyImport_AppendInittab(\"emb\", &PyInit_emb);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:f76321e440f8a106c3f7a9abbf38f62d:l:sv",
+    "source": "These two lines initialize the ``numargs`` variable, and make the :func:`!emb.numargs` function accessible to the embedded Python interpreter. With these extensions, the Python script can do things like",
+    "previous": "Dessa två rader initierar variabeln ``numargs`` och gör funktionen :func:`!emb.numargs`` tillgänglig för den inbäddade Python-tolken. Med dessa tillägg kan Python-skriptet göra saker som",
+    "proposal": "Dessa två rader initierar variabeln ``numargs`` och gör funktionen :func:`!emb.numargs` tillgänglig för den inbäddade Python-tolken. Med dessa tillägg kan Python-skriptet göra saker som",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:15fc442debbcc497db8a904da5d3989c:l:sv",
+    "source": "import emb\nprint(\"Number of arguments\", emb.numargs())",
+    "previous": "import emb\nprint(\"Number of arguments\", emb.numargs())",
+    "proposal": "import emb\nprint(\"Number of arguments\", emb.numargs())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:a052e6b85a282c84911892abaa84bc00:l:sv",
+    "source": "In a real application, the methods will expose an API of the application to Python.",
+    "previous": "I en verklig applikation kommer metoderna att exponera ett API för applikationen till Python.",
+    "proposal": "I en verklig applikation kommer metoderna att exponera ett av applikationens API:er för Python.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:cb1571cc58655e370ce8de940f27ad7f:l:sv",
+    "source": "Embedding Python in C++",
+    "previous": "Inbäddning av Python i C++",
+    "proposal": "Inbäddning av Python i C++",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:271e1a4beae153915170c424af7fa75f:l:sv",
+    "source": "It is also possible to embed Python in a C++ program; precisely how this is done will depend on the details of the C++ system used; in general you will need to write the main program in C++, and use the C++ compiler to compile and link your program.  There is no need to recompile Python itself using C++.",
+    "previous": "Det är också möjligt att bädda in Python i ett C++-program; exakt hur detta görs beror på detaljerna i det C++-system som används; i allmänhet måste du skriva huvudprogrammet i C++ och använda C++-kompilatorn för att kompilera och länka ditt program.  Det finns inget behov av att kompilera om Python själv med hjälp av C++.",
+    "proposal": "Det är också möjligt att bädda in Python i ett C++-program; exakt hur detta görs beror på detaljerna i det C++-system som används; i allmänhet måste du skriva huvudprogrammet i C++ och använda C++-kompilatorn för att kompilera och länka ditt program.  Det finns inget behov av att kompilera om Python själv med hjälp av C++.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:bfba91f7689c2a0c62e180c4723612d4:l:sv",
+    "source": "Compiling and Linking under Unix-like systems",
+    "previous": "Kompilering och länkning under Unix-liknande system",
+    "proposal": "Kompilering och länkning under Unix-liknande system",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:00acf2675b059916b1620360468d212c:l:sv",
+    "source": "It is not necessarily trivial to find the right flags to pass to your compiler (and linker) in order to embed the Python interpreter into your application, particularly because Python needs to load library modules implemented as C dynamic extensions (:file:`.so` files) linked against it.",
+    "previous": "Det är inte nödvändigtvis trivialt att hitta rätt flaggor att skicka till din kompilator (och länkare) för att bädda in Python-tolken i din applikation, särskilt eftersom Python måste ladda biblioteksmoduler som implementeras som dynamiska C-tillägg (:file:`.so`\\-filer) länkade mot den.",
+    "proposal": "Det är inte nödvändigtvis trivialt att hitta rätt flaggor att skicka till din kompilator (och länkare) för att bädda in Python-tolken i din applikation, särskilt eftersom Python måste ladda biblioteksmoduler som implementeras som dynamiska C-tillägg (:file:`.so`\\-filer) länkade mot den.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:4d47fd1a903b65d4fec7777578e9c067:l:sv",
+    "source": "To find out the required compiler and linker flags, you can execute the :file:`python{X.Y}-config` script which is generated as part of the installation process (a :file:`python3-config` script may also be available).  This script has several options, of which the following will be directly useful to you:",
+    "previous": "För att ta reda på vilka kompilator- och länkarflaggor som krävs kan du köra skriptet :file:`python{X.Y}-config` som genereras som en del av installationsprocessen (ett skript :file:`python3-config` kan också finnas tillgängligt).  Detta skript har flera alternativ, av vilka följande kommer att vara direkt användbara för dig:",
+    "proposal": "För att ta reda på vilka kompilator- och länkarflaggor som krävs kan du köra skriptet :file:`python{X.Y}-config` som genereras som en del av installationsprocessen (ett skript :file:`python3-config` kan också finnas tillgängligt).  Detta skript har flera alternativ, av vilka följande kommer att vara direkt användbara för dig:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:f888bfe61f4d58eb3ce00c85571051fd:l:sv",
+    "source": "``pythonX.Y-config --cflags`` will give you the recommended flags when compiling:",
+    "previous": "``pythonX.Y-config --cflags`` kommer att ge dig de rekommenderade flaggorna vid kompilering:",
+    "proposal": "``pythonX.Y-config --cflags`` kommer att ge dig de rekommenderade flaggorna vid kompilering:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:dcd3694cf77343ccb70c8014b7afc49f:l:sv",
+    "source": "$ /opt/bin/python3.11-config --cflags\n-I/opt/include/python3.11 -I/opt/include/python3.11 -Wsign-compare  -DNDEBUG -g -fwrapv -O3 -Wall",
+    "previous": "$ /opt/bin/python3.11-config --cflags\n-I/opt/include/python3.11 -I/opt/include/python3.11 -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall",
+    "proposal": "$ /opt/bin/python3.11-config --cflags\n-I/opt/include/python3.11 -I/opt/include/python3.11 -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:298a6cf78b1170898a1595b04ce1b1e3:l:sv",
+    "source": "``pythonX.Y-config --ldflags --embed`` will give you the recommended flags when linking:",
+    "previous": "``pythonX.Y-config --ldflags --embed`` kommer att ge dig de rekommenderade flaggorna när du länkar:",
+    "proposal": "``pythonX.Y-config --ldflags --embed`` kommer att ge dig de rekommenderade flaggorna när du länkar:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:1ef4b77375e890e85fb44884772e7cef:l:sv",
+    "source": "$ /opt/bin/python3.11-config --ldflags --embed\n-L/opt/lib/python3.11/config-3.11-x86_64-linux-gnu -L/opt/lib -lpython3.11 -lpthread -ldl  -lutil -lm",
+    "previous": "$ /opt/bin/python3.11-config --ldflags --embed\n-L/opt/lib/python3.11/config-3.11-x86_64-linux-gnu -L/opt/lib -lpython3.11 -lpthread -ldl -lutil -lm",
+    "proposal": "$ /opt/bin/python3.11-config --ldflags --embed\n-L/opt/lib/python3.11/config-3.11-x86_64-linux-gnu -L/opt/lib -lpython3.11 -lpthread -ldl -lutil -lm",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:c0dfbe9639b3bfb7e508b27ccd285610:l:sv",
+    "source": "To avoid confusion between several Python installations (and especially between the system Python and your own compiled Python), it is recommended that you use the absolute path to :file:`python{X.Y}-config`, as in the above example.",
+    "previous": "För att undvika förväxling mellan olika Python-installationer (och särskilt mellan systemets Python och ditt eget kompilerade Python) rekommenderas att du använder den absoluta sökvägen till :file:`python{X.Y}-config`, som i exemplet ovan.",
+    "proposal": "För att undvika förväxling mellan olika Python-installationer (och särskilt mellan systemets Python och ditt eget kompilerade Python) rekommenderas att du använder den absoluta sökvägen till :file:`python{X.Y}-config`, som i exemplet ovan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--embedding:s:ee5981b6c056432b202f1bbeafc17cb7:l:sv",
+    "source": "If this procedure doesn't work for you (it is not guaranteed to work for all Unix-like platforms; however, we welcome :ref:`bug reports <reporting-bugs>`) you will have to read your system's documentation about dynamic linking and/or examine Python's :file:`Makefile` (use :func:`sysconfig.get_makefile_filename` to find its location) and compilation options.  In this case, the :mod:`sysconfig` module is a useful tool to programmatically extract the configuration values that you will want to combine together.  For example:",
+    "previous": "Om den här proceduren inte fungerar för dig (det är inte garanterat att den fungerar för alla Unix-liknande plattformar; vi välkomnar dock :ref:`bug reports <reporting-bugs>`) måste du läsa ditt systems dokumentation om dynamisk länkning och/eller undersöka Pythons :file:`Makefile` (använd :func:`sysconfig.get_makefile_filename` för att hitta dess plats) och kompileringsalternativ.  I det här fallet är modulen :mod:`sysconfig` ett användbart verktyg för att programmatiskt extrahera de konfigurationsvärden som du vill kombinera tillsammans.  Till exempel",
+    "proposal": "Om den här proceduren inte fungerar för dig (det är inte garanterat att den fungerar för alla Unix-liknande plattformar; vi välkomnar dock :ref:`felrapporter <reporting-bugs>`) måste du läsa ditt systems dokumentation om dynamisk länkning och/eller undersöka Pythons :file:`Makefile` (använd :func:`sysconfig.get_makefile_filename` för att hitta dess plats) och kompileringsalternativ.  I det här fallet är modulen :mod:`sysconfig` ett användbart verktyg för att programmatiskt extrahera de konfigurationsvärden som du vill kombinera.  Till exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:bcde8fc6ba4e4928eb4748d538c68d4d:l:sv",
+    "source": "Errors and Exceptions",
+    "previous": "Fel och undantag",
+    "proposal": "Fel och undantag",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:extending--extending:s:947220b306d721081a5842cf0ad83a2a:l:sv",
+    "source": "An important convention throughout the Python interpreter is the following: when a function fails, it should set an exception condition and return an error value (usually ``-1`` or a ``NULL`` pointer).  Exception information is stored in three members of the interpreter's thread state.  These are ``NULL`` if there is no exception.  Otherwise they are the C equivalents of the members of the Python tuple returned by :meth:`sys.exc_info`.  These are the exception type, exception instance, and a traceback object.  It is important to know about them to understand how errors are passed around.",
+    "previous": "En viktig konvention i hela Python-tolken är följande: när en funktion misslyckas ska den sätta ett undantagstillstånd och returnera ett felvärde (vanligtvis ``\\-1`` eller en ``NULL``\\-pekare). Undantagsinformation lagras i tre medlemmar av tolkens trådstatus. Dessa är ``NULL`` om det inte finns något undantag. I annat fall är de C-motsvarigheterna till medlemmarna i Python-tuplen som returneras av :meth:`sys.exc_info`. Dessa är undantagstyp, undantagsinstans och ett spårningsobjekt. Det är viktigt att känna till dem för att förstå hur fel vidarebefordras.",
+    "proposal": "En viktig konvention i hela Python-tolken är följande. När en funktion misslyckas ska den ange ett undantagstillstånd och returnera ett felvärde (vanligtvis ``-1`` eller en ``NULL``-pekare). Undantagsinformation lagras i tre medlemmar av tolkens trådtillstånd. Dessa är ``NULL`` om det inte finns något undantag. I annat fall är de C-motsvarigheterna till medlemmarna i Python-tupeln som returneras av :meth:`sys.exc_info`. Dessa är undantagstypen, undantagsinstansen och ett spårningsobjekt. Det är viktigt att känna till dem för att förstå hur fel vidarebefordras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
