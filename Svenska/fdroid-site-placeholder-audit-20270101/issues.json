@@ -1,0 +1,196 @@
+[
+  {
+    "catalog": "docs",
+    "index": 257,
+    "type": "code",
+    "missing": [],
+    "added": [
+      "`logs/`"
+    ],
+    "source": "If the build was unsuccessful, you can find out why by looking at the output in the _logs/_ directory. If that isn't illuminating, try building the app the regular way, step by step: android update project, ndk-build, ant debug.",
+    "target": "Om bygget misslyckades kan du ta reda på varför genom att titta på utdata i katalogen `logs/`. Om det inte ger någon ledtråd kan du försöka bygga appen på vanligt sätt, steg för steg:  android update project, ndk-build och ant debug."
+  },
+  {
+    "catalog": "docs",
+    "index": 260,
+    "type": "code",
+    "missing": [],
+    "added": [
+      "`metadata/`"
+    ],
+    "source": "Another option for using `fdroid build` is to use a metadata file that is included in the app's source itself, rather than in a _metadata/_ folder with lots of other apps. The _.fdroid.yml_ metadata file should be in the root of your source repo.",
+    "target": "Ett annat sätt att använda `fdroid build` är att använda en metadatafil som ingår i själva appens källkod i stället för i en katalog `metadata/` med många andra appar. Metadatafilen _.fdroid.yml_ ska ligga i roten av ditt källkodsförråd."
+  },
+  {
+    "catalog": "docs",
+    "index": 458,
+    "type": "code",
+    "missing": [],
+    "added": [
+      "`srclib`"
+    ],
+    "source": "If the [_RepoType_](#RepoType) is `srclib`, then you must specify the name of the according srclib `.yml` file. For example if `srclibs/FooBar.yml` exist and you want to use this srclib, then you have to set _Repo_ to `FooBar`.",
+    "target": "Om [_RepoType_](#RepoType) är `srclib` måste du ange namnet på motsvarande `srclib`-fil med ändelsen `.yml`. Om till exempel `srclibs/FooBar.yml` finns och du vill använda det biblioteket ska du ange `FooBar` som värde för _Repo_."
+  },
+  {
+    "catalog": "docs",
+    "index": 471,
+    "type": "code",
+    "missing": [],
+    "added": [
+      "`commit`"
+    ],
+    "source": ":   The _commit_ parameter specifies the tag, commit or revision number\n    from which to build it in the source repository.\n",
+    "target": ":   Parametern `commit` anger vilken tagg, incheckning eller vilket\n    revisionsnummer i källkodsförrådet som bygget ska utgå från.\n"
+  },
+  {
+    "catalog": "docs",
+    "index": 495,
+    "type": "code",
+    "missing": [],
+    "added": [
+      "`project.properties`",
+      "`build.xml`"
+    ],
+    "source": "    In the case of an Ant project, it modifies _project.properties_ of the\n    app and possibly sub-projects. This is likely to cause the whole\n    _build.xml_ to be rewritten, which is fine if it's a 'standard'\n    Android file or doesn't already exist, but not a good idea if it's\n    heavily customised.\n",
+    "target": "    För ett Ant-projekt ändrar det `project.properties` för appen och\n    eventuellt underprojekten. Det leder sannolikt till att hela\n    `build.xml` skrivs om. Det är bra om det är\n    en ”standardfil” för Android eller om den inte\n    redan finns, men olämpligt om den är kraftigt anpassad.\n"
+  },
+  {
+    "catalog": "docs",
+    "index": 592,
+    "type": "code",
+    "missing": [
+      "`3 × number of operations`"
+    ],
+    "added": [
+      "`3 × antal operationer`"
+    ],
+    "source": "Currently the only supported format is `n`, where `n` is the number of versions to keep. Defaults to `3`. For apps with a list of [_VercodeOperation_](#VercodeOperation) the default is calculated as `3 × number of operations`, e.g. for an app with two operations, for two ABIs, 6 versions will be kept.",
+    "target": "Det enda format som för närvarande stöds är `n`, där `n` är antalet versioner som ska behållas. Standardvärdet är `3`. För appar med en lista över [_VercodeOperation_](#VercodeOperation) beräknas standardvärdet som `3 × antal operationer`. För en app med två operationer, för två ABI:er, behålls till exempel 6 versioner."
+  },
+  {
+    "catalog": "docs",
+    "index": 1037,
+    "type": "code",
+    "missing": [
+      "`Install`"
+    ],
+    "added": [
+      "`Installera`"
+    ],
+    "source": "When prompts, tap on `Install` F-Droid",
+    "target": "När du uppmanas att göra det trycker du på `Installera` för att installera F-Droid"
+  },
+  {
+    "catalog": "docs",
+    "index": 1038,
+    "type": "code",
+    "missing": [
+      "`Open`"
+    ],
+    "added": [
+      "`Öppna`"
+    ],
+    "source": "When prompts, tap on `Open` F-Droid",
+    "target": "När du uppmanas att göra det trycker du på `Öppna` för att öppna F-Droid"
+  },
+  {
+    "catalog": "docs",
+    "index": 1106,
+    "type": "code",
+    "missing": [],
+    "added": [
+      "`versionName`"
+    ],
+    "source": "Optionally link \"no longer maintained\" to where that statement is found (if not directly on the app's Readme/Website). Or add \"(its repo has been archived)\" – whichever fits. If the repo is gone altogether, instead remove the entries for `RepoType` and `RepoURL`, and at the very end of the metadata YAML add a line saying `NoSourceSince: 0.1.2` (where 0.1.2 should be the versionName of the last build available) – this will automatically translate into an Anti-Feature and thus be displayed prominently.  In the end make that an MR.",
+    "target": "Du kan länka ”underhålls inte längre” till källan för uppgiften om den inte finns direkt i appens README eller på webbplatsen. Lägg annars till ”(förrådet har arkiverats)” om det passar bättre. Om förrådet helt har försvunnit tar du i stället bort posterna för `RepoType` och `RepoURL` och lägger sist i metadatafilens YAML till raden `NoSourceSince: 0.1.2`. Ange `versionName` för det senaste tillgängliga bygget i stället för 0.1.2. Detta blir automatiskt en anti-funktion som visas tydligt. Skapa sedan en sammanslagningsbegäran."
+  },
+  {
+    "catalog": "docs",
+    "index": 1168,
+    "type": "code",
+    "missing": [],
+    "added": [
+      "`scanignore`"
+    ],
+    "source": "__Dependency Handling:__ Library dependencies must be built from source or provided in a trusted Maven repo. Prebuilt SDKs (Android/Flutter) are permitted to use scanignore until Debian packaging finishes.",
+    "target": "__Hantering av beroenden__ Biblioteksberoenden måste byggas från källkod eller tillhandahållas i ett betrott Maven-förråd. För färdigbyggda SDK:er för Android och Flutter får `scanignore` användas tills Debian-paketeringen är klar."
+  },
+  {
+    "catalog": "docs",
+    "index": 1488,
+    "type": "code",
+    "missing": [],
+    "added": [
+      "`build-id`"
+    ],
+    "source": "NDK _build-id_",
+    "target": "NDK:s `build-id`"
+  },
+  {
+    "catalog": "docs",
+    "index": 1489,
+    "type": "code",
+    "missing": [],
+    "added": [
+      "`build-id`"
+    ],
+    "source": "On different build machines, different NDK paths and different paths to the project (and thus to its `jni` directory) are used.  This leads to different paths to the source files in debug symbols, causing the linker to generate a different _build-id_, which is preserved after stripping.",
+    "target": "På olika byggdatorer används olika sökvägar till NDK och projektet, och därmed till dess `jni`-katalog. Det ger olika sökvägar till källfilerna i felsökningssymbolerna. Länkaren skapar då ett annat `build-id` som finns kvar efter rensningen."
+  },
+  {
+    "catalog": "docs",
+    "index": 1490,
+    "type": "code",
+    "missing": [],
+    "added": [
+      "`build-id`"
+    ],
+    "source": "One possible solution is passing `--build-id=none` to the linker which will disable _build-id_ generation completely.",
+    "target": "En möjlig lösning är att skicka `--build-id=none` till länkaren, vilket stänger av genereringen av `build-id` helt."
+  },
+  {
+    "catalog": "docs",
+    "index": 1664,
+    "type": "code",
+    "missing": [],
+    "added": [
+      "`rsync`"
+    ],
+    "source": "The only piece of that command that is customizable is the final path.  It can be any path but it must point to the `/fdroid/` directory and must have the trailing slash.  If any of the _rsync_ options are changed, it will break the sync setup.",
+    "target": "Den enda del av kommandot som kan anpassas är den sista sökvägen. Den kan vara valfri men måste peka på katalogen `/fdroid/` och avslutas med snedstreck. Om någon av `rsync`-flaggorna ändras slutar synkroniseringen att fungera."
+  },
+  {
+    "catalog": "docs",
+    "index": 1784,
+    "type": "code",
+    "missing": [],
+    "added": [
+      "`~/fdroid/config.yml`"
+    ],
+    "source": "Now edit _config.yml_ to set `serverwebroot`, it is in the form of a standard SCP file destination. Then `fdroid deploy` will do the publishing via rsync over ssh. So both computers will have to have ssh and rsync installed and setup. You can also use your own existing signing key rather than the one generated by `fdroid init`, just edit `repo_keyalias`, `keystore`, `keystorepass`, `keypass`, and `keydname` in _~/fdroid/config.yml_.",
+    "target": "Redigera nu _config.yml_ och ange `serverwebroot` i form av en vanlig SCP-destination. Därefter publicerar `fdroid deploy` via rsync över SSH. Båda datorerna behöver alltså ha SSH och rsync installerade och konfigurerade. Du kan också använda en befintlig egen signeringsnyckel i stället för den som `fdroid init` skapar. Redigera då `repo_keyalias`, `keystore`, `keystorepass`, `keypass` och `keydname` i `~/fdroid/config.yml`."
+  },
+  {
+    "catalog": "docs",
+    "index": 1795,
+    "type": "code",
+    "missing": [],
+    "added": [
+      "`my.keystore`"
+    ],
+    "source": "In the above, replace _my.keystore_ with the name of the keystore file to be created, and 'repokey' with a name to identify the repo index key by.  You'll be asked for a password for the keystore, AND a password for the key. They shouldn't be the same. In between, you'll be asked for some identifying details which will go in the certificate.",
+    "target": "Ersätt `my.keystore` ovan med namnet på nyckellagerfilen som ska skapas och ”repokey” med ett namn som identifierar förrådsindexets nyckel. Du får ange ett lösenord för nyckellagret och ett för nyckeln. De bör vara olika. Däremellan får du ange identifierande uppgifter som läggs in i certifikatet."
+  },
+  {
+    "catalog": "docs",
+    "index": 1978,
+    "type": "code",
+    "missing": [],
+    "added": [
+      "`fdroid verify`"
+    ],
+    "source": "The ultimate goal is a simple installation that any third party can make, that will continuously check for new published packages, make its own builds, and confirm that the binaries match exactly. There are many issues to resolve to get to this final destination, but the basic concept is already tested and working. (see the 'fdroid verify' command).",
+    "target": "Slutmålet är en enkel installation som vem som helst kan göra och som kontinuerligt kontrollerar nya publicerade paket, bygger dem själv och bekräftar att binärfilerna stämmer exakt. Många problem återstår att lösa innan vi når dit, men grundidén har redan testats och fungerar. Se kommandot `fdroid verify`."
+  }
+]
