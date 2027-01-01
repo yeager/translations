@@ -1,0 +1,98 @@
+[
+  {
+    "project": "retroarch",
+    "stringId": 6195815,
+    "source": "The lowest audio latency RetroArch will ask a driver for. Eight milliseconds by default, which is what it was fixed at for a long time: a setting of zero used to reach the drivers and they handled it inconsistently. Drivers that talk to the device directly - WASAPI in exclusive mode, ASIO, WDM-KS - can often negotiate a shorter period than that, so lowering this lets them. A driver that cannot go lower will not; it keeps its own hardware floor either way.",
+    "old": "Den lägsta ljudlatens som RetroArch begär från en drivrutin. Standardvärdet är åtta millisekunder, vilket länge var ett fast värde: inställningen noll skickades tidigare till drivrutinerna och hanterades olika av dem. Drivrutiner som kommunicerar direkt med enheten – WASAPI i exklusivt läge, ASIO och WDM-KS – kan ofta förhandla fram en kortare period, vilket blir möjligt om du sänker värdet. En drivrutin som inte kan gå lägre gör inte det utan behåller sin egen maskinvarugräns.",
+    "text": "Den lägsta ljudlatens som RetroArch begär från en drivrutin. Standardvärdet är åtta millisekunder, ett värde som länge var fast. Tidigare skickades värdet noll till drivrutinerna, som hanterade det olika. Drivrutiner som kommunicerar direkt med enheten, exempelvis WASAPI i exklusivt läge, ASIO och WDM-KS, kan ofta förhandla fram en kortare period om du sänker värdet. En drivrutin som inte kan gå lägre behåller sin egen maskinvarugräns oavsett inställningen.",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6198465,
+    "source": "Use a longer sinc filter when the configured output rate is at least twice the content rate. Overrides Resampler Quality for sinc only. Increases CPU use, memory and filter delay, especially with multiple channels. Uses software resampling instead of driver resampling while active. Requires a high output rate; fast-forward can reduce the actual resampling ratio.",
+    "old": "Använder ett längre sinc-filter när den inställda utmatningsfrekvensen är minst dubbelt så hög som innehållsfrekvensen. Åsidosätter omsamplingskvaliteten endast för sinc. Ökar processoranvändning, minne och filterfördröjning, särskilt med flera kanaler. Använder programvaruomsampling i stället för drivrutinsomsampling när funktionen är aktiv. Kräver en hög utmatningsfrekvens; snabbspolning kan minska det faktiska omsamplingsförhållandet.",
+    "text": "Använd ett längre sinc-filter när den inställda utmatningsfrekvensen är minst dubbelt så hög som innehållets frekvens. Åsidosätter omsamplingskvaliteten endast för sinc. Ökar processoranvändningen, minnesbehovet och filterfördröjningen, särskilt vid flera kanaler. När funktionen är aktiv används programvaruomsampling i stället för drivrutinens omsampling. Kräver hög utmatningsfrekvens. Snabbspolning kan minska det faktiska omsamplingsförhållandet.",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6198539,
+    "source": "Soften high frequencies during accelerated playback, with or without Pitch-Preserving Speed Changes. Supports the same content rates and source formats. Adds processing and prepared memory while enabled; normal-speed playback is unfiltered. This optional effect does not replace the resampler's anti-aliasing filter.",
+    "old": "Dämpar höga frekvenser vid accelererad uppspelning, med eller utan hastighetsändringar med bevarad tonhöjd. Har stöd för samma innehållsfrekvenser och källformat. Ökar bearbetning och förberett minne när funktionen är aktiverad; uppspelning i normal hastighet är ofiltrerad. Effekten ersätter inte omsamplarens antialiasfilter.",
+    "text": "Dämpa höga frekvenser vid accelererad uppspelning, med eller utan hastighetsändringar med bevarad tonhöjd. Samma innehållsfrekvenser och källformat stöds. Funktionen kräver extra bearbetning och minne när den är aktiverad. Uppspelning i normal hastighet filtreras inte. Effekten ersätter inte omsamplarens antialiasfilter.",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6199345,
+    "source": "Apply fast-forward audio handling to cores that render audio through their own callback. These cores produce audio in real time, so the speed is taken from the video's achieved rate. Off keeps their audio at real time, as stable RetroArch always did.",
+    "old": "Använd snabbspolningens ljudhantering för kärnor som återger ljud via egna återanrop. Dessa kärnor producerar ljud i realtid, så hastigheten hämtas från videons uppnådda takt. Av behåller ljudet i realtid, som stabila RetroArch alltid har gjort.",
+    "text": "Använd ljudhanteringen för snabbspolning även för kärnor som återger ljud via egna återanrop. Dessa kärnor producerar ljud i realtid, så hastigheten hämtas från videons faktiska uppspelningshastighet. När funktionen är avstängd spelas ljudet upp i realtid, som i den stabila versionen av RetroArch.",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6201971,
+    "source": "Synchronize video presentation to scanline position prediction based on core time. Requirements: VSync off, Frame Delay off, display Hz near 1x core FPS and GPU at max clocks.",
+    "old": "Synkronisera videopresentationen med förutsägelse av skannlinjeposition baserat på kärntid. Krav: VSync av, bildrutefördröjning av, bildskärmens Hz nära 1× kärnans FPS och GPU med maximal klockfrekvens.",
+    "text": "Synkronisera videovisningen med den förutsagda skanningslinjepositionen utifrån kärnans körtid. Krav: VSync och bildrutefördröjning avstängda, bildskärmsfrekvens nära 1× kärnans bildfrekvens och grafikprocessorn på maximal klockfrekvens.",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6201979,
+    "source": "Tell a Wayland compositor the brightness range the frame carries, so it maps HDR content from what is in the frame rather than from an assumption. Off, the frame is described as Windows-scRGB, as before. Takes effect when the video driver restarts.",
+    "old": "Informera en Wayland-kompositör om ljusstyrkeintervallet i bildrutan, så att HDR-innehåll mappas från bildrutan i stället för från ett antagande. När alternativet är av beskrivs bildrutan som Windows-scRGB, som tidigare. Verkställs när videodrivrutinen startas om.",
+    "text": "Informera en Wayland-kompositör om bildrutans ljusstyrkeintervall så att HDR-innehåll mappas utifrån bildrutans faktiska innehåll. När funktionen är avstängd beskrivs bildrutan som Windows-scRGB, som tidigare. Ändringen börjar gälla när videodrivrutinen startas om.",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6201981,
+    "source": "Required (Recommended)",
+    "old": "Krävs (Rekommenderas)",
+    "text": "Krävs (rekommenderas)",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6201983,
+    "source": "Optional (Warn Only)",
+    "old": "Valfritt (Varna endast)",
+    "text": "Valfritt (varna endast)",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6201985,
+    "source": "Disabled (Insecure)",
+    "old": "Inaktiverat (Osäkert)",
+    "text": "Inaktiverat (osäkert)",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6201989,
+    "source": "Controls how server certificates are checked on secure (HTTPS) connections used by Cloud Sync, RetroAchievements and the Online Updater. 'Required' rejects untrusted certificates and protects against man-in-the-middle attacks. Only lower this if you connect through a corporate proxy or to a self-signed host you trust.",
+    "old": "Styr hur servercertifikat kontrolleras vid säkra anslutningar (HTTPS) som används av Cloud Sync, RetroAchievements och Online Updater. Inställningen ”Krävs” avvisar icke-betrodda certifikat och skyddar mot MitM-angrepp. Sänk endast denna säkerhetsnivå om du ansluter via en företagsproxy eller till en värd med självsignerat certifikat som du litar på.",
+    "text": "Styr hur servercertifikat kontrolleras för säkra anslutningar (HTTPS) som används av Cloud Sync, RetroAchievements och Online Updater. ”Krävs” avvisar certifikat som inte är betrodda och skyddar mot angrepp där någon placerar sig mellan parterna. Sänk nivån endast om du ansluter via en företagsproxy eller till en värd med ett självsignerat certifikat som du litar på.",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6201997,
+    "source": "How many threads a CPU video filter may run on. 'Automatic' uses the cores left after the emulation, video, audio and task threads have theirs, at most 8, and fewer for light filters that run slower when spread out. Heavy filters such as NTSC gain the most from more threads. A running filter picks up the change straight away.",
+    "old": "Antalet trådar som ett CPU-videofilter får använda. ”Automatiskt” använder kärnor som återstår efter emulering, video, ljud och uppgiftstrådar, högst 8. Tunga filter som NTSC har mest nytta av fler trådar. Ändringen används direkt av ett aktivt filter.",
+    "text": "Antalet trådar som ett CPU-baserat videofilter får använda. ”Automatiskt” använder de kärnor som återstår när emulerings-, video-, ljud- och uppgiftstrådarna har fått sina, högst 8. Lätta filter får färre trådar eftersom de blir långsammare om arbetet sprids ut. Tunga filter som NTSC har störst nytta av fler trådar. Ett aktivt filter använder ändringen direkt.",
+    "status": "verified"
+  },
+  {
+    "project": "retroarch",
+    "stringId": 6201999,
+    "source": "Keep the main, video, audio and task threads on the fastest CPU cores of a mixed-core processor. Has no effect on processors whose cores are all alike. Takes effect on restart.",
+    "old": "Behåll huvud-, video-, ljud- och uppgiftstrådarna på de snabbaste CPU-kärnorna i processorer med blandade kärnor. Har ingen effekt på processorer med likadana kärnor. Verkställs efter omstart.",
+    "text": "Behåll huvud-, video-, ljud- och uppgiftstrådarna på de snabbaste processorkärnorna i en processor med olika typer av kärnor. Har ingen effekt om alla kärnor är likadana. Ändringen gäller efter omstart.",
+    "status": "verified"
+  }
+]
