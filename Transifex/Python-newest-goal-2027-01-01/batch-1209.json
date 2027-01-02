@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:c84958b4107e828f3c8a7be7fae22cf4:l:sv",
+    "source": ":program:`fish` and :program:`csh` activation scripts.",
+    "previous": ":program:`fish` och :program:`csh` aktiveringsskript.",
+    "proposal": "Aktiveringsskript för :program:`fish` och :program:`csh`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:794b3ee81b211302f9f592f8a18cddb5:l:sv",
+    "source": "PowerShell activation scripts installed under POSIX for PowerShell Core support.",
+    "previous": "PowerShell-aktiveringsskript installerade under POSIX för PowerShell Core-stöd.",
+    "proposal": "PowerShell-aktiveringsskript som installeras under POSIX för stöd för PowerShell Core.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:021c6562830dee1401fc1c292160a881:l:sv",
+    "source": "You don't specifically *need* to activate a virtual environment, as you can just specify the full path to that environment's Python interpreter when invoking Python. Furthermore, all scripts installed in the environment should be runnable without activating it.",
+    "previous": "Du behöver inte specifikt *aktivera* en virtuell miljö, eftersom du bara kan ange den fullständiga sökvägen till den miljöns Python-tolk när du anropar Python. Dessutom bör alla skript som är installerade i miljön kunna köras utan att den aktiveras.",
+    "proposal": "Du behöver inte specifikt *aktivera* en virtuell miljö, eftersom du bara kan ange den fullständiga sökvägen till den miljöns Python-tolk när du anropar Python. Dessutom bör alla skript som är installerade i miljön kunna köras utan att den aktiveras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:a653b8064a0b05a27691881a26ac12ab:l:sv",
+    "source": "In order to achieve this, scripts installed into virtual environments have a \"shebang\" line which points to the environment's Python interpreter, :samp:`#!/{<path-to-venv>}/bin/python`. This means that the script will run with that interpreter regardless of the value of :envvar:`PATH`. On Windows, \"shebang\" line processing is supported if you have the :ref:`launcher` installed. Thus, double-clicking an installed script in a Windows Explorer window should run it with the correct interpreter without the environment needing to be activated or on the :envvar:`PATH`.",
+    "previous": "För att uppnå detta har skript som installeras i virtuella miljöer en \"shebang\"-rad som pekar på miljöns Python-tolk, :samp:`#!/{<path-to-venv>}/bin/python`. Det innebär att skriptet kommer att köras med den tolken oavsett värdet på :envvar:`PATH`. På Windows stöds \"shebang\" radbehandling om du har :ref:`launcher` installerat. Om du dubbelklickar på ett installerat skript i ett Windows Explorer-fönster kommer det att köras med rätt tolk utan att miljön behöver vara aktiverad eller på :envvar:`PATH`.",
+    "proposal": "För att uppnå detta har skript som installeras i virtuella miljöer en \"shebang\"-rad som pekar på miljöns Python-tolk, :samp:`#!/{<path-to-venv>}/bin/python`. Det innebär att skriptet kommer att köras med den tolken oavsett värdet på :envvar:`PATH`. På Windows stöds behandling av shebang-rader om du har :ref:`launcher` installerat. Om du dubbelklickar på ett installerat skript i ett Windows Explorer-fönster kommer det att köras med rätt tolk utan att miljön behöver vara aktiverad eller på :envvar:`PATH`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:85bd2738e53b5598bb8593ba924e3ea5:l:sv",
+    "source": "When a virtual environment has been activated, the :envvar:`!VIRTUAL_ENV` environment variable is set to the path of the environment. Since explicitly activating a virtual environment is not required to use it, :envvar:`!VIRTUAL_ENV` cannot be relied upon to determine whether a virtual environment is being used.",
+    "previous": "När en virtuell miljö har aktiverats sätts miljövariabeln :envvar:`!VIRTUAL_ENV` till sökvägen för miljön. Eftersom det inte krävs någon explicit aktivering av en virtuell miljö för att använda den, kan man inte förlita sig på :envvar:`!VIRTUAL_ENV` för att avgöra om en virtuell miljö används.",
+    "proposal": "När en virtuell miljö har aktiverats sätts miljövariabeln :envvar:`!VIRTUAL_ENV` till sökvägen för miljön. Eftersom det inte krävs någon explicit aktivering av en virtuell miljö för att använda den, kan man inte förlita sig på :envvar:`!VIRTUAL_ENV` för att avgöra om en virtuell miljö används.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:45bf5d8db82d3e10417828b0c8ac9fe3:l:sv",
+    "source": "Because scripts installed in environments should not expect the environment to be activated, their shebang lines contain the absolute paths to their environment's interpreters. Because of this, environments are inherently non-portable, in the general case. You should always have a simple means of recreating an environment (for example, if you have a requirements file ``requirements.txt``, you can invoke ``pip install -r requirements.txt`` using the environment's ``pip`` to install all of the packages needed by the environment). If for any reason you need to move the environment to a new location, you should recreate it at the desired location and delete the one at the old location. If you move an environment because you moved a parent directory of it, you should recreate the environment in its new location. Otherwise, software installed into the environment may not work as expected.",
+    "previous": "Eftersom skript som installeras i miljöer inte bör förvänta sig att miljön ska aktiveras innehåller deras shebang-rader de absoluta sökvägarna till miljöns tolkar. På grund av detta är miljöer i sig inte portabla, i det allmänna fallet. Du bör alltid ha ett enkelt sätt att återskapa en miljö (om du till exempel har en kravfil ``requirements.txt`` kan du anropa ``pip install -r requirements.txt`` med hjälp av miljöns ``pip`` för att installera alla paket som behövs i miljön). Om du av någon anledning behöver flytta miljön till en ny plats, bör du återskapa den på den önskade platsen och ta bort den på den gamla platsen. Om du flyttar en miljö för att du har flyttat en överordnad katalog till den, bör du återskapa miljön på dess nya plats. Annars kan det hända att programvara som installerats i miljön inte fungerar som förväntat.",
+    "proposal": "Eftersom skript som installeras i miljöer inte bör förvänta sig att miljön ska aktiveras innehåller deras shebang-rader de absoluta sökvägarna till miljöns tolkar. På grund av detta är miljöer i sig inte portabla, i det allmänna fallet. Du bör alltid ha ett enkelt sätt att återskapa en miljö (om du till exempel har en kravfil ``requirements.txt`` kan du anropa ``pip install -r requirements.txt`` med hjälp av miljöns ``pip`` för att installera alla paket som behövs i miljön). Om du av någon anledning behöver flytta miljön till en ny plats, bör du återskapa den på den önskade platsen och ta bort den på den gamla platsen. Om du flyttar en miljö för att du har flyttat en överordnad katalog till den, bör du återskapa miljön på dess nya plats. Annars kan det hända att programvara som installerats i miljön inte fungerar som förväntat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:4d2b5ad8388c95b39c22dffc88f5cf45:l:sv",
+    "source": "You can deactivate a virtual environment by typing ``deactivate`` in your shell. The exact mechanism is platform-specific and is an internal implementation detail (typically, a script or shell function will be used).",
+    "previous": "Du kan inaktivera en virtuell miljö genom att skriva ``deactivate`` i ditt skal. Den exakta mekanismen är plattformsspecifik och är en intern implementeringsdetalj (vanligtvis används ett skript eller en skalfunktion).",
+    "proposal": "Du kan inaktivera en virtuell miljö genom att skriva ``deactivate`` i ditt skal. Den exakta mekanismen är plattformsspecifik och är en intern implementeringsdetalj (vanligtvis används ett skript eller en skalfunktion).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:851ccc31fa4c0012d6b307d57b2cecf7:l:sv",
+    "source": "API",
+    "previous": "API",
+    "proposal": "API",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:30e843f4fca13d12639e922c0d26f4a6:l:sv",
+    "source": "The high-level method described above makes use of a simple API which provides mechanisms for third-party virtual environment creators to customize environment creation according to their needs, the :class:`EnvBuilder` class.",
+    "previous": "Den högnivåmetod som beskrivs ovan använder sig av ett enkelt API som tillhandahåller mekanismer för tredjepartsskapare av virtuella miljöer för att anpassa skapandet av miljöer efter deras behov, :class:`EnvBuilder`\\-klassen.",
+    "proposal": "Klassen :class:`EnvBuilder` tillhandahåller det enkla API som används av högnivåmetoden ovan. Det gör det möjligt för tredje part att anpassa skapandet av virtuella miljöer efter sina behov.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:460f4dd86f79f26049b7a612a0143415:l:sv",
+    "source": "The :class:`EnvBuilder` class accepts the following keyword arguments on instantiation:",
+    "previous": "Klassen :class:`EnvBuilder` accepterar följande nyckelordsargument vid instansiering:",
+    "proposal": "Klassen :class:`EnvBuilder` accepterar följande nyckelordsargument vid instansiering:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:fc0e4a9491594b5bbb7de1ecb6fc4324:l:sv",
+    "source": "*system_site_packages* -- a boolean value indicating that the system Python site-packages should be available to the environment (defaults to ``False``).",
+    "previous": "*system_site_packages* -- ett booleskt värde som anger att systemets Python-site-paket ska vara tillgängliga för miljön (standard är ``False``).",
+    "proposal": "*system_site_packages* -- ett booleskt värde som anger att systemets Python-site-paket ska vara tillgängliga för miljön (standard är ``False``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:11c44e4e86bf4fac3049839af38a318c:l:sv",
+    "source": "*clear* -- a boolean value which, if true, will delete the contents of any existing target directory, before creating the environment.",
+    "previous": "*clear* -- ett booleskt värde som, om det är sant, raderar innehållet i en eventuell befintlig målkatalog innan miljön skapas.",
+    "proposal": "*clear* -- ett booleskt värde som, om det är sant, raderar innehållet i en eventuell befintlig målkatalog innan miljön skapas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:7d1d945a1c51471a7abd22a55864dfc0:l:sv",
+    "source": "*symlinks* -- a boolean value indicating whether to attempt to symlink the Python binary rather than copying.",
+    "previous": "*symlinks* -- ett booleanskt värde som anger om Python-binärfilen ska försöka symlänkas i stället för att kopieras.",
+    "proposal": "*symlinks* -- ett booleskt värde som anger om man ska försöka skapa en symbolisk länk till Python-binärfilen i stället för att kopieras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:0a870447713773b0c529e363b01b061d:l:sv",
+    "source": "*upgrade* -- a boolean value which, if true, will upgrade an existing environment with the running Python - for use when that Python has been upgraded in-place (defaults to ``False``).",
+    "previous": "*upgrade* -- ett booleskt värde som, om det är sant, kommer att uppgradera en befintlig miljö med den Python som körs - för användning när Python har uppgraderats på plats (standard är ``False``).",
+    "proposal": "*upgrade* -- ett booleskt värde som, om det är sant, kommer att uppgradera en befintlig miljö med den Python som körs - för användning när Python har uppgraderats på plats (standard är ``False``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:aea6e6682aa3c04399eae87db6e97cf5:l:sv",
+    "source": "*with_pip* -- a boolean value which, if true, ensures pip is installed in the virtual environment. This uses :mod:`ensurepip` with the ``--default-pip`` option.",
+    "previous": "*with_pip* -- ett booleskt värde som, om det är sant, säkerställer att pip är installerat i den virtuella miljön. Detta använder :mod:`ensurepip` med alternativet ``\\--default-pip``.",
+    "proposal": "*with_pip* -- ett booleskt värde som, om det är sant, säkerställer att pip är installerat i den virtuella miljön. Detta använder :mod:`ensurepip` med alternativet ``--default-pip``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:678fb619af83cef0f9f7f89aa2ddbbb5:l:sv",
+    "source": "*prompt* -- a string to be used after virtual environment is activated (defaults to ``None`` which means directory name of the environment would be used). If the special string ``\".\"`` is provided, the basename of the current directory is used as the prompt.",
+    "previous": "*prompt* -- en sträng som ska användas när den virtuella miljön aktiveras (standardvärdet är ``None``, vilket innebär att katalognamnet för miljön används). Om den speciella strängen ``\".\"`` anges, används basnamnet för den aktuella katalogen som prompt.",
+    "proposal": "*prompt* -- en sträng som ska användas när den virtuella miljön aktiveras (standardvärdet är ``None``, vilket innebär att katalognamnet för miljön används). Om den speciella strängen ``\".\"`` anges, används basnamnet för den aktuella katalogen som prompt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:098c3cacafab6dc3f4954cbeec6881b8:l:sv",
+    "source": "*upgrade_deps* -- Update the base venv modules to the latest on PyPI",
+    "previous": "*upgrade_deps* -- Uppdatera basmodulerna för venv till de senaste på PyPI",
+    "proposal": "*upgrade_deps* -- Uppdatera basmodulerna för venv till de senaste på PyPI",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:7e50188fdb69df99afeca7af88ce13d1:l:sv",
+    "source": "*scm_ignore_files* -- Create ignore files based for the specified source control managers (SCM) in the iterable. Support is defined by having a method named ``create_{scm}_ignore_file``. The only value supported by default is ``\"git\"`` via :meth:`create_git_ignore_file`.",
+    "previous": "*scm_ignore_files* -- Skapar ignoreringsfiler baserade på de angivna källkontrollhanterarna (SCM) i iterabeln. Stöd definieras genom att ha en metod med namnet ``create_{scm}_ignore_file``. Det enda värdet som stöds som standard är ``\"git\"`` via :meth:`create_git_ignore_file`.",
+    "proposal": "*scm_ignore_files* -- Skapar ignoreringsfiler för de angivna källkontrollhanterarna (SCM) i iterabeln. Stöd definieras genom att ha en metod med namnet ``create_{scm}_ignore_file``. Det enda värdet som stöds som standard är ``\"git\"`` via :meth:`create_git_ignore_file`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:67c3de063ef9c8afdeb6bd7d3ff3bb2e:l:sv",
+    "source": "Added the ``with_pip`` parameter",
+    "previous": "Lagt till parametern ``with_pip``",
+    "proposal": "Lagt till parametern ``with_pip``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:1890025706f3d5f8df56ec5fc09a1ce3:l:sv",
+    "source": "Added the ``prompt`` parameter",
+    "previous": "Lagt till parametern ``prompt``",
+    "proposal": "Lagt till parametern ``prompt``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:fea8a053866054e72aa2eadf3943b403:l:sv",
+    "source": "Added the ``upgrade_deps`` parameter",
+    "previous": "Lagt till parametern ``upgrade_deps``",
+    "proposal": "Lagt till parametern ``upgrade_deps``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:f692318ed0eea4c1cfb3667e4add9fef:l:sv",
+    "source": "Added the ``scm_ignore_files`` parameter",
+    "previous": "Lagt till parametern ``scm_ignore_files``",
+    "proposal": "Lagt till parametern ``scm_ignore_files``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:f9bc40f24160bf9d8a34a0af13b4b94f:l:sv",
+    "source": ":class:`EnvBuilder` may be used as a base class.",
+    "previous": ":class:`EnvBuilder` kan användas som basklass.",
+    "proposal": ":class:`EnvBuilder` kan användas som basklass.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:f742a697fdba5e930bc643eb210a72c9:l:sv",
+    "source": "Create a virtual environment by specifying the target directory (absolute or relative to the current directory) which is to contain the virtual environment.  The ``create`` method will either create the environment in the specified directory, or raise an appropriate exception.",
+    "previous": "Skapa en virtuell miljö genom att ange den målkatalog (absolut eller relativt den aktuella katalogen) som ska innehålla den virtuella miljön.  Metoden ``create`` kommer antingen att skapa miljön i den angivna katalogen eller ge upphov till ett lämpligt undantag.",
+    "proposal": "Skapa en virtuell miljö genom att ange den målkatalog (absolut eller relativt den aktuella katalogen) som ska innehålla den virtuella miljön.  Metoden ``create`` kommer antingen att skapa miljön i den angivna katalogen eller utlösa ett lämpligt undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:e0fd259bd23cb0b2571f02cd4ba75d5f:l:sv",
+    "source": "The ``create`` method of the :class:`EnvBuilder` class illustrates the hooks available for subclass customization::",
+    "previous": "Metoden ``create`` i klassen :class:`EnvBuilder` illustrerar de hooks som finns tillgängliga för anpassning av underklasser::",
+    "proposal": "Metoden ``create`` i klassen :class:`EnvBuilder` illustrerar de krokar som finns tillgängliga för anpassning av underklasser::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:8b95c6cb32a7af873ead48e9ead305bf:l:sv",
+    "source": "def create(self, env_dir):\n    \"\"\"\n    Create a virtualized Python environment in a directory.\n    env_dir is the target directory to create an environment in.\n    \"\"\"\n    env_dir = os.path.abspath(env_dir)\n    context = self.ensure_directories(env_dir)\n    self.create_configuration(context)\n    self.setup_python(context)\n    self.setup_scripts(context)\n    self.post_setup(context)",
+    "previous": "def create(self, env_dir):\n    \"\"\"\n    Skapa en virtualiserad Python-miljö i en katalog.\n    env_dir är målkatalogen för att skapa en miljö i.\n    \"\"\"\n    env_dir = os.path.abspath(env_dir)\n    context = self.ensure_directories(env_dir)\n    self.create_configuration(sammanhang)\n    self.setup_python(kontext)\n    self.setup_scripts(kontext)\n    self.post_setup(kontext)",
+    "proposal": "def create(self, env_dir):\n    \"\"\"\n    Skapa en virtualiserad Python-miljö i en katalog.\n    env_dir är målkatalogen för att skapa en miljö i.\n    \"\"\"\n    env_dir = os.path.abspath(env_dir)\n    context = self.ensure_directories(env_dir)\n    self.create_configuration(context)\n    self.setup_python(context)\n    self.setup_scripts(context)\n    self.post_setup(context)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:c79d91a4233adeb7bbbb03aa2860efc4:l:sv",
+    "source": "Each of the methods :meth:`ensure_directories`, :meth:`create_configuration`, :meth:`setup_python`, :meth:`setup_scripts` and :meth:`post_setup` can be overridden.",
+    "previous": "Var och en av metoderna :meth:`ensure_directories`, :meth:`create_configuration`, :meth:`setup_python`, :meth:`setup_scripts` och :meth:`post_setup` kan åsidosättas.",
+    "proposal": "Var och en av metoderna :meth:`ensure_directories`, :meth:`create_configuration`, :meth:`setup_python`, :meth:`setup_scripts` och :meth:`post_setup` kan åsidosättas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:3cef596533ceb7542a0c9f827122c91e:l:sv",
+    "source": "Creates the environment directory and all necessary subdirectories that don't already exist, and returns a context object.  This context object is just a holder for attributes (such as paths) for use by the other methods.  If the :class:`EnvBuilder` is created with the arg ``clear=True``, contents of the environment directory will be cleared and then all necessary subdirectories will be recreated.",
+    "previous": "Skapar miljökatalogen och alla nödvändiga underkataloger som inte redan finns, och returnerar ett kontextobjekt.  Detta kontextobjekt är bara en hållare för attribut (t.ex. sökvägar) som kan användas av de andra metoderna.  Om :class:`EnvBuilder` skapas med argumentet ``clear=True``, kommer innehållet i miljökatalogen att rensas och sedan kommer alla nödvändiga underkataloger att återskapas.",
+    "proposal": "Skapar miljökatalogen och alla nödvändiga underkataloger som inte redan finns, och returnerar ett kontextobjekt.  Detta kontextobjekt är bara en hållare för attribut (t.ex. sökvägar) som kan användas av de andra metoderna.  Om :class:`EnvBuilder` skapas med argumentet ``clear=True``, kommer innehållet i miljökatalogen att rensas och sedan kommer alla nödvändiga underkataloger att återskapas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:90eff12c49fd9ec4e46704615a684e4c:l:sv",
+    "source": "The returned context object is a :class:`types.SimpleNamespace` with the following attributes:",
+    "previous": "Det returnerade kontextobjektet är en :class:`types.SimpleNamespace` med följande attribut:",
+    "proposal": "Det returnerade kontextobjektet är en :class:`types.SimpleNamespace` med följande attribut:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:6ba790ff5d614493475f0fb310504cb7:l:sv",
+    "source": "``env_dir`` - The location of the virtual environment. Used for ``__VENV_DIR__`` in activation scripts (see :meth:`install_scripts`).",
+    "previous": "``env_dir`` - Platsen för den virtuella miljön. Används för ``__VENV_DIR__`` i aktiveringsskript (se :meth:`install_scripts`).",
+    "proposal": "``env_dir`` - Platsen för den virtuella miljön. Används för ``__VENV_DIR__`` i aktiveringsskript (se :meth:`install_scripts`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:e7ee97e56d6d0ca717a368844000d24f:l:sv",
+    "source": "``env_name`` - The name of the virtual environment. Used for ``__VENV_NAME__`` in activation scripts (see :meth:`install_scripts`).",
+    "previous": "``env_name`` - Namnet på den virtuella miljön. Används för ``__VENV_NAME__`` i aktiveringsskript (se :meth:`install_scripts`).",
+    "proposal": "``env_name`` - Namnet på den virtuella miljön. Används för ``__VENV_NAME__`` i aktiveringsskript (se :meth:`install_scripts`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:cebbcd46c187d1d94d963d1db4e3685b:l:sv",
+    "source": "``prompt`` - The prompt to be used by the activation scripts. Used for ``__VENV_PROMPT__`` in activation scripts (see :meth:`install_scripts`).",
+    "previous": "``prompt`` - Prompten som ska användas av aktiveringsskripten. Används för ``__VENV_PROMPT__`` i aktiveringsskript (se :meth:`install_scripts`).",
+    "proposal": "``prompt`` - Prompten som ska användas av aktiveringsskripten. Används för ``__VENV_PROMPT__`` i aktiveringsskript (se :meth:`install_scripts`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:1452cb1f9e839d748e369793605c81dd:l:sv",
+    "source": "``executable`` - The underlying Python executable used by the virtual environment. This takes into account the case where a virtual environment is created from another virtual environment.",
+    "previous": "``executable`` - Den underliggande Python-körbara filen som används av den virtuella miljön. Detta tar hänsyn till det fall då en virtuell miljö skapas från en annan virtuell miljö.",
+    "proposal": "``executable`` - Den underliggande körbara Python-filen som används av den virtuella miljön. Detta tar hänsyn till det fall då en virtuell miljö skapas från en annan virtuell miljö.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:0a70ce0d8fef354af51d1efc1b95e0f3:l:sv",
+    "source": "``inc_path`` - The include path for the virtual environment.",
+    "previous": "``inc_path`` - Inkluderingssökvägen för den virtuella miljön.",
+    "proposal": "``inc_path`` - Inkluderingssökvägen för den virtuella miljön.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:cef8fe4c202d961de12a72ceb6f09223:l:sv",
+    "source": "``lib_path`` - The purelib path for the virtual environment.",
+    "previous": "``lib_path`` - Sökvägen till purelib för den virtuella miljön.",
+    "proposal": "``lib_path`` - Sökvägen till purelib för den virtuella miljön.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:9b5f5a7009d0ca74533c8396d404e4f1:l:sv",
+    "source": "``bin_path`` - The script path for the virtual environment.",
+    "previous": "``bin_path`` - Skriptsökvägen för den virtuella miljön.",
+    "proposal": "``bin_path`` - Skriptsökvägen för den virtuella miljön.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:74a58767157c00b074d0f805cc1733f1:l:sv",
+    "source": "``bin_name`` - The name of the script path relative to the virtual environment location. Used for ``__VENV_BIN_NAME__`` in activation scripts (see :meth:`install_scripts`).",
+    "previous": "``bin_name`` - Namnet på skriptsökvägen i förhållande till den virtuella miljöns plats. Används för ``__VENV_BIN_NAME__`` i aktiveringsskript (se :meth:`install_scripts`).",
+    "proposal": "``bin_name`` - Namnet på skriptsökvägen i förhållande till den virtuella miljöns plats. Används för ``__VENV_BIN_NAME__`` i aktiveringsskript (se :meth:`install_scripts`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:50b789ee449fe0f38bead7084acea05a:l:sv",
+    "source": "``env_exe`` - The name of the Python interpreter in the virtual environment. Used for ``__VENV_PYTHON__`` in activation scripts (see :meth:`install_scripts`).",
+    "previous": "``env_exe`` - Namnet på Python-tolken i den virtuella miljön. Används för ``__VENV_PYTHON__`` i aktiveringsskript (se :meth:`install_scripts`).",
+    "proposal": "``env_exe`` - Namnet på Python-tolken i den virtuella miljön. Används för ``__VENV_PYTHON__`` i aktiveringsskript (se :meth:`install_scripts`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:1b1d5c6dfce51274b5fdac51713db89f:l:sv",
+    "source": "``env_exec_cmd`` - The name of the Python interpreter, taking into account filesystem redirections. This can be used to run Python in the virtual environment.",
+    "previous": "``env_exec_cmd`` - Namnet på Python-tolken, med hänsyn tagen till omdirigeringar i filsystemet. Detta kan användas för att köra Python i den virtuella miljön.",
+    "proposal": "``env_exec_cmd`` - Namnet på Python-tolken, med hänsyn tagen till omdirigeringar i filsystemet. Detta kan användas för att köra Python i den virtuella miljön.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--venv:s:6ae370c5c64c2b2c4a44ba8f265eb658:l:sv",
+    "source": "The *venv* :ref:`sysconfig installation scheme <installation_paths>` is used to construct the paths of the created directories.",
+    "previous": "*venv* :ref:`sysconfig-installationsschemat <installation_paths>` används för att konstruera sökvägarna till de skapade katalogerna.",
+    "proposal": "*venv* :ref:`sysconfig-installationsschemat <installation_paths>` används för att konstruera sökvägarna till de skapade katalogerna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
