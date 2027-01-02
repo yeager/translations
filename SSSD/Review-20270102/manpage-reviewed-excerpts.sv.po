@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: sssd-docs 2.3.0\n"
 "Report-Msgid-Bugs-To: sssd-devel@redhat.com\n"
 "POT-Creation-Date: 2026-12-21 17:22+0000\n"
-"PO-Revision-Date: 2027-01-02 13:22+0000\n"
+"PO-Revision-Date: 2027-01-02 13:36+0000\n"
 "Last-Translator: Daniel Nylander <po@danielnylander.se>\n"
 "Language-Team: Swedish <https://translate.fedoraproject.org/projects/sssd/sssd-manpage-master/sv/>\n"
 "Language: sv\n"
@@ -112,6 +112,11 @@ msgid ""
 msgstr ""
 "VARNING! Att inaktivera minnescachen försämrar SSSD:s prestanda avsevärt. "
 "Gör det endast vid testning."
+
+#. type: Content of: <varlistentry><listitem><para>
+#: include/override_homedir.xml:75
+msgid "This option can also be set per-domain."
+msgstr "Detta alternativ kan även ställas in per domän."
 
 #. type: Content of:
 #. <reference><refentry><refsect1><refsect2><variablelist><varlistentry><listitem><para>
@@ -542,6 +547,26 @@ msgstr ""
 "cachelagrar dem, så att senare anrop till initgroups() kan lägga till de "
 "ytterligare LDAP-grupperna för de lokala användarna."
 
+#. type: Content of: <reference><refentry><refsect1><para>
+#: sssd-ldap.5.xml:52
+msgid ""
+"All of the common configuration options that apply to SSSD domains also "
+"apply to LDAP domains. Refer to the <quote>DOMAIN SECTIONS</quote> section "
+"of the <citerefentry> <refentrytitle>sssd.conf</refentrytitle> "
+"<manvolnum>5</manvolnum> </citerefentry> manual page for full details.  Note"
+" that SSSD LDAP mapping attributes are described in the <citerefentry> "
+"<refentrytitle>sssd-ldap-attributes</refentrytitle> <manvolnum>5</manvolnum>"
+" </citerefentry> manual page.  <placeholder type=\"variablelist\" id=\"0\"/>"
+msgstr ""
+"Alla vanliga konfigurationsalternativ som gäller för SSSD-domäner gäller "
+"även för LDAP-domäner. Fullständig information finns i avsnittet "
+"<quote>DOMÄNAVSNITT</quote> på manualsidan <citerefentry> "
+"<refentrytitle>sssd.conf</refentrytitle> <manvolnum>5</manvolnum> "
+"</citerefentry>. Observera att SSSD:s LDAP-mappningsattribut beskrivs på "
+"manualsidan <citerefentry> <refentrytitle>sssd-ldap-"
+"attributes</refentrytitle> <manvolnum>5</manvolnum> </citerefentry>. "
+"<placeholder type=\"variablelist\" id=\"0\"/>"
+
 #. type: Content of:
 #. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
 #: sssd-ldap.5.xml:1847
@@ -694,6 +719,27 @@ msgstr ""
 " Om <command>sssd_krb5_locator_plugin</command> inte är tillgänglig på "
 "systemet måste du redigera /etc/krb5.conf så att filen motsvarar Kerberos-"
 "konfigurationen."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><refsect2><para><variablelist><varlistentry><listitem><para>
+#: sss-certmap.5.xml:108
+msgid ""
+"For the matching the subject name stored in the certificate in DER encoded "
+"ASN.1 is converted into a string according to RFC 4514. This means the most "
+"specific name component comes first. Please note that not all possible "
+"attribute names are covered by RFC 4514. The names included are 'CN', 'L', "
+"'ST', 'O', 'OU', 'C', 'STREET', 'DC' and 'UID'. Other attribute names might "
+"be shown differently on different platform and by different tools. To avoid "
+"confusion those attribute names are best not used or covered by a suitable "
+"regular-expression."
+msgstr ""
+"Vid matchning konverteras subjektnamnet, som lagras i certifikatet som DER-"
+"kodad ASN.1, till en sträng enligt RFC 4514. Det innebär att den mest "
+"specifika namnkomponenten står först. Observera att RFC 4514 inte omfattar "
+"alla möjliga attributnamn. Namnen som ingår är 'CN', 'L', 'ST', 'O', 'OU', "
+"'C', 'STREET', 'DC' och 'UID'. Andra attributnamn kan visas olika på olika "
+"plattformar och av olika verktyg. Undvik förvirring genom att inte använda "
+"sådana attributnamn eller täck dem med ett lämpligt reguljärt uttryck."
 
 #. type: Content of:
 #. <reference><refentry><refsect1><refsect2><para><variablelist><varlistentry><listitem><para>
@@ -893,6 +939,30 @@ msgstr ""
 "Följande alternativ kan anges i ett underdomänsavsnitt på en IPA-"
 "huvudserver:"
 
+#. type: Content of: <reference><refentry><refsect1><refsect2><para>
+#: sssd-ipa.5.xml:957
+msgid ""
+"Since any request for a user or a group identity from a trusted domain "
+"triggered from an IPA client is resolved by the IPA server, the "
+"<quote>ad_server</quote> and <quote>ad_site</quote> options only affect "
+"which AD DC will the authentication be performed against. In particular, the"
+" addresses resolved from these lists will be written to "
+"<quote>kdcinfo</quote> files read by the Kerberos locator plugin. Please "
+"refer to the <citerefentry> "
+"<refentrytitle>sssd_krb5_locator_plugin</refentrytitle> "
+"<manvolnum>8</manvolnum> </citerefentry> manual page for more details on the"
+" Kerberos locator plugin."
+msgstr ""
+"Eftersom IPA-servern hanterar varje begäran om en användar- eller "
+"gruppidentitet från en betrodd domän som initieras från en IPA-klient, "
+"påverkar alternativen <quote>ad_server</quote> och <quote>ad_site</quote> "
+"endast vilken AD DC autentiseringen utförs mot. Adresserna som löses från "
+"dessa listor skrivs särskilt till <quote>kdcinfo</quote>-filer som Kerberos-"
+"lokaliseringsinsticksmodulen läser. Mer information om insticksmodulen finns"
+" på manualsidan <citerefentry> "
+"<refentrytitle>sssd_krb5_locator_plugin</refentrytitle> "
+"<manvolnum>8</manvolnum> </citerefentry>."
+
 #. type: Content of:
 #. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
 #: sssd-ad.5.xml:146
@@ -1023,6 +1093,28 @@ msgstr ""
 
 #. type: Content of:
 #. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ad.5.xml:1010
+msgid ""
+"This option defines how access control is evaluated for PAM service names "
+"that are not explicitly listed in one of the ad_gpo_map_* options. This "
+"option can be set in two different manners. First, this option can be set to"
+" use a default logon right. For example, if this option is set to "
+"'interactive', it means that unmapped PAM service names will be processed "
+"based on the InteractiveLogonRight and DenyInteractiveLogonRight policy "
+"settings. Alternatively, this option can be set to either always permit or "
+"always deny access for unmapped PAM service names."
+msgstr ""
+"Det här alternativet anger hur åtkomststyrning utvärderas för PAM-"
+"tjänstenamn som inte uttryckligen listas i något av alternativen "
+"ad_gpo_map_*. Alternativet kan anges på två sätt. För det första kan du "
+"välja en standardinloggningsrätt. Om alternativet till exempel anges som "
+"'interactive' behandlas omappade PAM-tjänstenamn enligt "
+"principinställningarna InteractiveLogonRight och DenyInteractiveLogonRight. "
+"Alternativt kan det ange att åtkomst alltid ska beviljas eller nekas för "
+"omappade PAM-tjänstenamn."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
 #: sssd-ad.5.xml:1023
 msgid "Supported values for this option include:"
 msgstr "Värden som stöds för detta alternativ inkluderar:"
@@ -1147,6 +1239,17 @@ msgstr ""
 msgid "principal name"
 msgstr "principalnamn"
 
+#. type: Content of: <variablelist><varlistentry><listitem><para>
+#: include/krb5_options.xml:6
+msgid ""
+"Timeout in seconds after an online authentication request or change password"
+" request is aborted. If possible, the authentication request is continued "
+"offline."
+msgstr ""
+"Tidsgräns i sekunder efter vilken en autentiseringsbegäran när systemet är "
+"anslutet, eller en begäran om lösenordsändring, avbryts. Om möjligt "
+"fortsätter autentiseringsbegäran frånkopplad."
+
 #. type: Content of:
 #. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
 #: sssd-krb5.5.xml:253
@@ -1169,6 +1272,27 @@ msgstr ""
 "detta sätt hålls i klartext i kärnans nyckelring och är potentiellt "
 "åtkomliga för root-användaren (om än med svårighet)."
 
+#. type: Content of: <variablelist><varlistentry><listitem><para>
+#: include/krb5_options.xml:74 include/krb5_options.xml:145
+msgid ""
+"NOTE: It is not possible to mix units.  To set the renewable lifetime to one"
+" and a half hours, use '90m' instead of '1h30m'."
+msgstr ""
+"OBSERVERA: Det går inte att blanda enheter. Använd '90m' i stället för "
+"'1h30m' för att sätta den förnybara biljettens livslängd till en och en halv"
+" timme."
+
+#. type: Content of: <variablelist><varlistentry><listitem><para>
+#: include/krb5_options.xml:123
+msgid ""
+"The time in seconds between two checks if the TGT should be renewed. TGTs "
+"are renewed if about half of their lifetime is exceeded, given as an integer"
+" immediately followed by a time unit:"
+msgstr ""
+"Tiden mellan två kontroller av om TGT:n ska förnyas. Ange den som ett heltal"
+" omedelbart följt av en tidsenhet. TGT:er förnyas när ungefär hälften av "
+"deras livstid har passerat:"
+
 #. type: Content of:
 #. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
 #: sssd-krb5.5.xml:287
@@ -1185,6 +1309,15 @@ msgstr ""
 #: sssd-krb5.5.xml:325
 msgid "Specifies the server principal to use for FAST."
 msgstr "Anger den serverprincipal som ska användas för FAST."
+
+#. type: Content of: <variablelist><varlistentry><listitem><para>
+#: include/krb5_options.xml:163
+msgid ""
+"Specifies if the host and user principal should be canonicalized. This "
+"feature is available with MIT Kerberos 1.7 and later versions."
+msgstr ""
+"Anger om värdens och användarens principaler ska kanoniseras. Funktionen är "
+"tillgänglig i MIT Kerberos 1.7 och senare versioner."
 
 #. type: Content of:
 #. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
@@ -1374,15 +1507,16 @@ msgstr ""
 "För att aktivera detta måste alternativet "
 "<quote>ssh_use_certificate_keys</quote> ställas in på true (standard) i "
 "avsnittet [ssh] i <filename>sssd.conf</filename>. Om användarposten "
-"innehåller certifikat, se <quote>ldap_user_certificate</quote> i "
+"innehåller certifikat (se <quote>ldap_user_certificate</quote> i "
 "<citerefentry><refentrytitle>sssd-ldap</refentrytitle> "
-"<manvolnum>5</manvolnum></citerefentry>, eller om ett giltigt certifikat "
-"finns i en åsidosättandepost för användaren, se "
+"<manvolnum>5</manvolnum></citerefentry>) eller om ett certifikat finns i en "
+"åsidosättandepost för användaren, se "
 "<citerefentry><refentrytitle>sss_override</refentrytitle> "
 "<manvolnum>8</manvolnum></citerefentry> eller "
 "<citerefentry><refentrytitle>sssd-ipa</refentrytitle> "
 "<manvolnum>5</manvolnum></citerefentry>, extraherar SSSD den publika nyckeln"
-" ur certifikatet och konverterar den till det format som sshd förväntar sig."
+" ur certifikatet och konverterar den till det format som sshd förväntar sig,"
+" förutsatt att certifikatet är giltigt."
 
 #. type: Content of:
 #. <reference><refentry><refsect1><variablelist><varlistentry><listitem><para>
@@ -1415,6 +1549,28 @@ msgstr ""
 "få information om SSSD:s status, såsom aktiv server, automatupptäckta "
 "servrar, domäner och cachade objekt.  Dessutom kan det hantera SSSD:s "
 "datafiler för felsökning på ett sätt som är säkert medan SSSD körs."
+
+#. type: Content of: <reference><refentry><refsect1><para>
+#: sssd-session-recording.5.xml:23
+msgid ""
+"This manual page describes how to configure <citerefentry> "
+"<refentrytitle>sssd</refentrytitle> <manvolnum>8</manvolnum> </citerefentry>"
+" to work with <citerefentry> <refentrytitle>tlog-rec-session</refentrytitle>"
+" <manvolnum>8</manvolnum> </citerefentry>, a part of tlog package, to "
+"implement user session recording on text terminals.  For a detailed "
+"configuration syntax reference, refer to the <quote>FILE FORMAT</quote> "
+"section of the <citerefentry> <refentrytitle>sssd.conf</refentrytitle> "
+"<manvolnum>5</manvolnum> </citerefentry> manual page."
+msgstr ""
+"Denna manualsida beskriver hur <citerefentry> "
+"<refentrytitle>sssd</refentrytitle> <manvolnum>8</manvolnum> </citerefentry>"
+" konfigureras för att fungera med <citerefentry> <refentrytitle>tlog-rec-"
+"session</refentrytitle> <manvolnum>8</manvolnum> </citerefentry>, en del av "
+"paketet tlog, för att spela in användarsessioner på textterminaler. En "
+"detaljerad syntaxreferens för konfigurationen finns i avsnittet "
+"<quote>FILFORMAT</quote> på manualsidan <citerefentry> "
+"<refentrytitle>sssd.conf</refentrytitle> <manvolnum>5</manvolnum> "
+"</citerefentry>."
 
 #. type: Content of: <reference><refentry><refsect1><para>
 #: sssd-session-recording.5.xml:48
@@ -1707,6 +1863,156 @@ msgstr ""
 "på ett LDAP-attribut som lagrar datum och tid när det nuvarande lösenordet "
 "går ut."
 
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap-attributes.5.xml:363
+msgid ""
+"When using ldap_account_expire_policy=rhds or equivalent, this parameter "
+"determines if access is allowed or not."
+msgstr ""
+"När ldap_account_expire_policy=rhds eller likvärdigt används avgör denna "
+"parameter om åtkomst ska tillåtas eller inte."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap-attributes.5.xml:377
+msgid ""
+"When using ldap_account_expire_policy=nds, this attribute determines if "
+"access is allowed or not."
+msgstr ""
+"När ldap_account_expire_policy=nds används avgör detta attribut om åtkomst "
+"ska tillåtas eller inte."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap-attributes.5.xml:418
+msgid ""
+"The LDAP attribute that contains the user's Kerberos User Principal Name "
+"(UPN)."
+msgstr ""
+"LDAP-attributet som innehåller användarens Kerberos-principalnamn (UPN)."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap-attributes.5.xml:518
+msgid ""
+"If access_provider=ldap and ldap_access_order=authorized_service, SSSD will "
+"use the presence of the authorizedService attribute in the user's LDAP entry"
+" to determine access privilege."
+msgstr ""
+"Om access_provider=ldap och ldap_access_order=authorized_service används, "
+"använder SSSD förekomsten av attributet authorizedService i användarens "
+"LDAP-post för att avgöra åtkomstbehörigheten."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap-attributes.5.xml:530
+msgid ""
+"Please note that the ldap_access_order configuration option "
+"<emphasis>must</emphasis> include <quote>authorized_service</quote> in order"
+" for the ldap_user_authorized_service option to work."
+msgstr ""
+"Observera att konfigurationsalternativet ldap_access_order "
+"<emphasis>måste</emphasis> innehålla <quote>authorized_service</quote> för "
+"att alternativet ldap_user_authorized_service ska fungera."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap-attributes.5.xml:554
+msgid ""
+"If access_provider=ldap and ldap_access_order=host, SSSD will use the "
+"presence of the host attribute in the user's LDAP entry to determine access "
+"privilege."
+msgstr ""
+"Om access_provider=ldap och ldap_access_order=host används, använder SSSD "
+"förekomsten av attributet host i användarens LDAP-post för att avgöra "
+"åtkomstbehörigheten."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap-attributes.5.xml:565
+msgid ""
+"Please note that the ldap_access_order configuration option "
+"<emphasis>must</emphasis> include <quote>host</quote> in order for the "
+"ldap_user_authorized_host option to work."
+msgstr ""
+"Observera att konfigurationsalternativet ldap_access_order "
+"<emphasis>måste</emphasis> innehålla <quote>host</quote> för att "
+"alternativet ldap_user_authorized_host ska fungera."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap-attributes.5.xml:581
+msgid ""
+"If access_provider=ldap and ldap_access_order=rhost, SSSD will use the "
+"presence of the rhost attribute in the user's LDAP entry to determine access"
+" privilege. Similarly to host verification process."
+msgstr ""
+"Om access_provider=ldap och ldap_access_order=rhost används, använder SSSD "
+"förekomsten av attributet rhost i användarens LDAP-post för att avgöra "
+"åtkomstbehörigheten, på samma sätt som vid host-verifiering."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap-attributes.5.xml:593
+msgid ""
+"Please note that the ldap_access_order configuration option "
+"<emphasis>must</emphasis> include <quote>rhost</quote> in order for the "
+"ldap_user_authorized_rhost option to work."
+msgstr ""
+"Observera att konfigurationsalternativet ldap_access_order "
+"<emphasis>måste</emphasis> innehålla <quote>rhost</quote> för att "
+"alternativet ldap_user_authorized_rhost ska fungera."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap-attributes.5.xml:775
+msgid "Default: groupType in the AD provider, otherwise not set"
+msgstr "Standard: groupType i AD-leverantören, annars inte angivet"
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap-attributes.5.xml:791
+msgid "Default: ipaExternalMember in the IPA provider, otherwise unset."
+msgstr "Standard: ipaExternalMember i IPA-leverantören, annars inte angivet."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap-attributes.5.xml:1143
+msgid ""
+"The LDAP attribute that corresponds to the group name or group GID that "
+"commands may be run as."
+msgstr ""
+"LDAP-attributet som motsvarar namnet eller GID för den grupp som kommandon "
+"får köras som."
+
+#. type: Content of: <refsect1><title>
+#: include/service_discovery.xml:2
+msgid "SERVICE DISCOVERY"
+msgstr "TJÄNSTEUPPTÄCKT"
+
+#. type: Content of: <refsect1><refsect2><para>
+#: include/service_discovery.xml:25
+msgid ""
+"Please refer to the <quote>dns_discovery_domain</quote> parameter in the "
+"<citerefentry> <refentrytitle>sssd.conf</refentrytitle> "
+"<manvolnum>5</manvolnum> </citerefentry> manual page for more details."
+msgstr ""
+"Se parametern <quote>dns_discovery_domain</quote> på manualsidan "
+"<citerefentry> <refentrytitle>sssd.conf</refentrytitle> "
+"<manvolnum>5</manvolnum> </citerefentry> för fler detaljer."
+
+#. type: Content of: <refsect1><refsect2><para>
+#: include/failover.xml:10
+msgid ""
+"The list of servers is given as a comma-separated list; any number of spaces"
+" is allowed around the comma. The servers are listed in order of preference."
+" The list can contain any number of servers."
+msgstr ""
+"Listan med servrar ges som en kommaseparerad lista; godtyckligt antal "
+"mellanslag tillåts runt kommatecknet.  Servrarna listas i preferensordning."
+"  Listan kan innehålla obegränsat antal servrar."
+
 #. type: Content of: <refsect1><refsect2><para>
 #: include/failover.xml:16
 msgid ""
@@ -1726,10 +2032,179 @@ msgstr ""
 " de primära servrarna. Om det lyckas ersätts den aktiva reservservern av den"
 " primära servern."
 
+#. type: Content of: <refsect1><refsect2><para>
+#: include/failover.xml:29
+msgid ""
+"The failover mechanism distinguishes between a machine and a service. The "
+"back end first tries to resolve the hostname of a given machine; if this "
+"resolution attempt fails, the machine is considered offline. No further "
+"attempts are made to connect to this machine for any other service. If the "
+"resolution attempt succeeds, the back end tries to connect to a service on "
+"this machine. If the service connection attempt fails, then only this "
+"particular service is considered offline and the back end automatically "
+"switches over to the next service.  The machine is still considered online "
+"and might still be tried for another service."
+msgstr ""
+"Redundansmekanismen skiljer mellan en maskin och en tjänst. Den "
+"bakomliggande komponenten försöker först slå upp värdnamnet för en viss "
+"maskin. Om uppslaget misslyckas betraktas maskinen som frånkopplad och inga "
+"fler anslutningsförsök görs till den för andra tjänster. Om uppslaget lyckas"
+" försöker den bakomliggande komponenten ansluta till en tjänst på maskinen. "
+"Om anslutningsförsöket misslyckas betraktas endast den aktuella tjänsten som"
+" frånkopplad och komponenten växlar automatiskt till nästa tjänst. Maskinen "
+"betraktas fortfarande som ansluten och kan fortfarande provas för en annan "
+"tjänst."
+
+#. type: Content of: <refsect1><refsect2><para>
+#: include/failover.xml:42
+msgid ""
+"Further connection attempts are made to machines or services marked as "
+"offline after a specified period of time; this is currently hard coded to 30"
+" seconds."
+msgstr ""
+"Ytterligare anslutningsförsök görs till maskiner eller tjänster som har "
+"markerats som frånkopplade efter en angiven tid. Detta är för närvarande "
+"hårdkodat till 30 sekunder."
+
+#. type: Content of: <refsect1><para>
+#: include/ldap_id_mapping.xml:9
+msgid ""
+"NOTE: When ID-mapping is enabled, the uidNumber and gidNumber attributes are"
+" ignored. This is to avoid the possibility of conflicts between "
+"automatically-assigned and manually-assigned values. If you need to use "
+"manually-assigned values, ALL values must be manually-assigned."
+msgstr ""
+"OBSERVERA: När ID-mappning aktiveras ignoreras attributen uidNumber och "
+"gidNumber.  Detta är för att undvika risken för konflikter mellan "
+"automatiskt tilldelade och manuellt tilldelade värden.  Om du behöver "
+"använda manuellt tilldelade värden måste ALLA värden tilldelas manuellt."
+
+#. type: Content of: <refsect1><refsect2><para>
+#: include/ldap_id_mapping.xml:86
+msgid ""
+"NOTE: It is possible to encounter collisions in the hash and subsequent "
+"modulus. In these situations, we will select the next available slice, but "
+"it may not be possible to reproduce the same exact set of slices on other "
+"machines (since the order that they are encountered will determine their "
+"slice). In this situation, it is recommended to either switch to using "
+"explicit POSIX attributes in Active Directory (disabling ID-mapping) or "
+"configure a default domain to guarantee that at least one is always "
+"consistent. See <quote>Configuration</quote> for details."
+msgstr ""
+"OBSERVERA: Kollisioner kan uppstå i hashvärdet och den efterföljande "
+"moduloberäkningen. I dessa fall väljs nästa tillgängliga segment, men samma "
+"exakta uppsättning segment kan kanske inte återskapas på andra maskiner, "
+"eftersom ordningen i vilken de påträffas avgör deras segment. I den "
+"situationen rekommenderas antingen att byta till explicita POSIX-attribut i "
+"Active Directory, vilket inaktiverar ID-mappning, eller att konfigurera en "
+"standarddomän för att garantera att minst en alltid är konsekvent. Se "
+"<quote>Konfiguration</quote> för detaljer."
+
+#. type: Content of:
+#. <refsect1><refsect2><refsect3><variablelist><varlistentry><listitem><para>
+#: include/ldap_id_mapping.xml:179
+msgid ""
+"NOTE: The value of this option must be at least as large as the highest user"
+" RID planned for use on the Active Directory server. User lookups and login "
+"will fail for any user whose RID is greater than this value."
+msgstr ""
+"OBSERVERA: Värdet för detta alternativ måste vara minst lika stort som det "
+"högsta RID för en användare som planeras användas på Active Directory-"
+"servern. Användaruppslagningar och inloggningar misslyckas för användare "
+"vars RID är större än värdet."
+
+#. type: Content of:
+#. <refsect1><refsect2><refsect3><variablelist><varlistentry><listitem><para>
+#: include/ldap_id_mapping.xml:240
+msgid ""
+"NOTE: This algorithm is non-deterministic (it depends on the order that "
+"users and groups are requested). If this mode is required for compatibility "
+"with machines running winbind, it is recommended to also use the "
+"<quote>ldap_idmap_default_domain_sid</quote> option to guarantee that at "
+"least one domain is consistently allocated to slice zero."
+msgstr ""
+"OBSERVERA: Algoritmen är icke-deterministisk, eftersom den beror på i vilken"
+" ordning användare och grupper efterfrågas. Om läget krävs för "
+"kompatibilitet med maskiner som kör winbind rekommenderas även alternativet "
+"<quote>ldap_idmap_default_domain_sid</quote>, så att minst en domän "
+"konsekvent tilldelas segment noll."
+
+#. type: Content of: <listitem><para>
+#: include/debug_levels.xml:18
+msgid ""
+"In addition to changing the log level in the config file using the "
+"<quote>debug_level</quote> parameter, which is persistent, but requires SSSD"
+" restart, it is also possible to change the debug level on the fly using the"
+" <citerefentry> <refentrytitle>sss_debuglevel</refentrytitle> "
+"<manvolnum>8</manvolnum> </citerefentry> tool."
+msgstr ""
+"Du kan ändra loggnivån permanent i konfigurationsfilen med parametern "
+"<quote>debug_level</quote>, vilket kräver att SSSD startas om. Du kan också "
+"ändra felsökningsnivån under drift med verktyget <citerefentry> "
+"<refentrytitle>sss_debuglevel</refentrytitle> <manvolnum>8</manvolnum> "
+"</citerefentry>."
+
 #. type: Content of: <listitem><para>
 #: include/debug_levels.xml:29 include/debug_levels_tools.xml:10
 msgid "Currently supported debug levels:"
 msgstr "Felsökningsnivåer som för närvarande stöds:"
+
+#. type: Content of: <listitem><para>
+#: include/debug_levels.xml:72 include/debug_levels_tools.xml:53
+msgid ""
+"<emphasis>8</emphasis>, <emphasis>0x2000</emphasis>: Contents of function-"
+"internal variables that may be interesting."
+msgstr ""
+"<emphasis>8</emphasis>, <emphasis>0x2000</emphasis>: Innehållet i interna "
+"variabler som kan vara intressanta."
+
+#. type: Content of: <listitem><para>
+#: include/ldap_search_bases.xml:3
+msgid ""
+"An optional base DN, search scope and LDAP filter to restrict LDAP searches "
+"for this attribute type."
+msgstr ""
+"Ett valfritt bas-DN, ett sökomfång och ett LDAP-filter för att begränsa "
+"LDAP-sökningar för denna attributtyp."
+
+#. type: Content of: <refsect1><refsect2><itemizedlist><listitem><para>
+#: include/ad_modified_defaults.xml:63
+msgid "ldap_sasl_authid = sAMAccountName@REALM (typically SHORTNAME$@REALM)"
+msgstr "ldap_sasl_authid = sAMAccountName@REALM (vanligen SHORTNAME$@REALM)"
+
+#. type: Content of: <refsect1><refsect2><itemizedlist><listitem><para>
+#: include/ad_modified_defaults.xml:66
+msgid ""
+"The AD provider looks for a different principal than the LDAP provider by "
+"default, because in an Active Directory environment the principals are "
+"divided into two groups - User Principals and Service Principals. Only User "
+"Principal can be used to obtain a TGT and by default, computer object's "
+"principal is constructed from its sAMAccountName and the AD realm. The well-"
+"known host/hostname@REALM principal is a Service Principal and thus cannot "
+"be used to get a TGT with."
+msgstr ""
+"AD-leverantören söker som standard efter ett annat principalnamn än LDAP-"
+"leverantören, eftersom principalerna i en Active Directory-miljö delas in i "
+"två grupper: användarprincipaler och tjänsteprincipaler. Endast en "
+"användarprincipal kan användas för att hämta en TGT. Som standard "
+"konstrueras datorobjektets principalnamn av dess sAMAccountName och AD-"
+"realmet. Det välkända principalnamnet host/hostname@REALM är en "
+"tjänsteprincipal och kan därför inte användas för att hämta en TGT."
+
+#. type: Content of: <refsect1><refsect2><itemizedlist><listitem><para>
+#: include/ad_modified_defaults.xml:87
+msgid ""
+"The AD provider automatically sets \"fallback_homedir = /home/%d/%u\" to "
+"provide personal home directories for users without the homeDirectory "
+"attribute. If your AD Domain is properly populated with Posix attributes, "
+"and you want to avoid this fallback behavior, you can explicitly set "
+"\"fallback_homedir = %o\"."
+msgstr ""
+"AD-leverantören anger automatiskt \"fallback_homedir = /home/%d/%u\" för att"
+" tillhandahålla personliga hemkataloger för användare utan attributet "
+"homeDirectory. Om AD-domänen innehåller korrekta POSIX-attribut och du vill "
+"undvika detta reservbeteende kan du uttryckligen ange \"fallback_homedir = "
+"%o\"."
 
 #. type: Content of:
 #. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
@@ -1843,6 +2318,28 @@ msgstr ""
 "tjänstebiljett autentiseras användaren."
 
 #. type: Content of: <reference><refentry><refsect1><para>
+#: pam_sss_gss.8.xml:58
+msgid ""
+"To enable GSSAPI authentication in SSSD, set "
+"<option>pam_gssapi_services</option> option in [pam] or domain section of "
+"sssd.conf. The service credentials need to be stored in SSSD's keytab (it is"
+" already present if you use ipa or ad provider). The keytab location can be "
+"set with <option>krb5_keytab</option> option. See <citerefentry> "
+"<refentrytitle>sssd.conf</refentrytitle> <manvolnum>5</manvolnum> "
+"</citerefentry> and <citerefentry> <refentrytitle>sssd-krb5</refentrytitle> "
+"<manvolnum>5</manvolnum> </citerefentry> for more details on these options."
+msgstr ""
+"För att aktivera GSSAPI-autentisering i SSSD anger du alternativet "
+"<option>pam_gssapi_services</option> i avsnittet [pam] eller i ett "
+"domänavsnitt i sssd.conf. Tjänstens autentiseringsuppgifter måste lagras i "
+"SSSD:s keytab (den finns redan om du använder leverantören ipa eller ad). "
+"Platsen för keytab kan anges med alternativet <option>krb5_keytab</option>. "
+"Mer information om alternativen finns i <citerefentry> "
+"<refentrytitle>sssd.conf</refentrytitle> <manvolnum>5</manvolnum> "
+"</citerefentry> och <citerefentry> <refentrytitle>sssd-krb5</refentrytitle> "
+"<manvolnum>5</manvolnum> </citerefentry>."
+
+#. type: Content of: <reference><refentry><refsect1><para>
 #: pam_sss_gss.8.xml:104
 msgid "Only the <option>auth</option> module type is provided."
 msgstr "Endast modultypen <option>auth</option> tillhandahålls."
@@ -1902,11 +2399,46 @@ msgid ""
 "than <quote>dns_resolver_server_timeout</quote>."
 msgstr ""
 "För LDAP-baserade leverantörer utförs uppslagningsoperationen som en del av "
-"LDAP-anslutningsoperationen. Därför skall även tidsgränsen "
+"LDAP-anslutningsoperationen. Därför ska även tidsgränsen "
 "<quote>ldap_opt_timeout</quote> ställas in på ett större värde än "
-"<quote>dns_resolver_timeout</quote> som i sin tur skall ställas in på ett "
-"större värde än <quote>dns_resolver_op_timeout</quote> som skall vara större"
-" än <quote>dns_resolver_server_timeout</quote>."
+"<quote>dns_resolver_timeout</quote> som i sin tur ska ställas in på ett "
+"större värde än <quote>dns_resolver_op_timeout</quote> som ska vara större "
+"än <quote>dns_resolver_server_timeout</quote>."
+
+#. type: Content of: <listitem><para>
+#: include/debug_levels.xml:110 include/debug_levels_tools.xml:84
+msgid ""
+"<emphasis>Default</emphasis>: 0x0070 (i.e. fatal, critical and serious "
+"failures; corresponds to setting 2 in decimal notation)"
+msgstr ""
+"<emphasis>Standard</emphasis>: 0x0070 (det vill säga fatala, kritiska och "
+"allvarliga fel, motsvarande inställning 2 i decimalnotation)"
+
+#. type: Content of:
+#. <refsect1><refsect2><refsect3><variablelist><varlistentry><listitem><para>
+#: include/ldap_id_mapping.xml:123
+msgid ""
+"Specifies the lower (inclusive) bound of the range of POSIX IDs to use for "
+"mapping Active Directory user and group SIDs. It is the first POSIX ID which"
+" can be used for the mapping."
+msgstr ""
+"Anger den nedre gränsen (inklusive) för intervallet av POSIX-ID:n som "
+"används för att mappa användar- och grupp-SID:er i Active Directory. Det är "
+"det första POSIX-ID som kan användas för mappningen."
+
+#. type: Content of:
+#. <refsect1><refsect2><refsect3><variablelist><varlistentry><listitem><para>
+#: include/ldap_id_mapping.xml:147
+msgid ""
+"Specifies the upper (exclusive) bound of the range of POSIX IDs to use for "
+"mapping Active Directory user and group SIDs. It is the first POSIX ID which"
+" cannot be used for the mapping anymore, i.e. one larger than the last one "
+"which can be used for the mapping."
+msgstr ""
+"Anger den övre gränsen (exklusive) för intervallet av POSIX-ID:n som används"
+" för att mappa användar- och grupp-SID:er i Active Directory. Det är det "
+"första POSIX-ID som inte längre kan användas för mappningen, det vill säga "
+"ett större än det sista som kan användas."
 
 #. type: Content of:
 #. <reference><refentry><refsect1><refsect2><para><variablelist><varlistentry><listitem><para>
@@ -1932,6 +2464,49 @@ msgstr ""
 "av användarens TGT. Om PAC:en inte är tillgänglig kommer autentiseringen att"
 " misslyckas."
 
+#. type: Content of: <reference><refentry><refsect1><para>
+#: sssd_krb5_localauth_plugin.8.xml:22
+msgid ""
+"The Kerberos local authorization plugin "
+"<command>sssd_krb5_localauth_plugin</command> is used by libkrb5 to either "
+"find the local name for a given Kerberos principal or to check if a given "
+"local name and a given Kerberos principal relate to each other."
+msgstr ""
+"Insticksmodulen för lokal Kerberos-auktorisering "
+"<command>sssd_krb5_localauth_plugin</command> används av libkrb5 för att "
+"antingen hitta det lokala namnet för ett visst Kerberos-principal eller "
+"kontrollera om ett visst lokalt namn och ett visst Kerberos-principal hör "
+"ihop."
+
+#. type: Content of: <reference><refentry><refsect1><para>
+#: sssd_krb5_localauth_plugin.8.xml:29
+msgid ""
+"SSSD handles the local names for users from a remote source and can read the"
+" Kerberos user principal name from the remote source as well. With this "
+"information SSSD can easily handle the mappings mentioned above even if the "
+"local name and the Kerberos principal differ considerably."
+msgstr ""
+"SSSD hanterar lokala namn för användare från en fjärrkälla och kan även läsa"
+" användarens Kerberos-principalnamn från fjärrkällan. Med denna information "
+"kan SSSD enkelt hantera de ovan nämnda mappningarna, även om det lokala "
+"namnet och Kerberos-principalet skiljer sig avsevärt."
+
+#. type: Content of: <reference><refentry><refsect1><para>
+#: sssd_krb5_localauth_plugin.8.xml:36
+msgid ""
+"Additionally with the information read from the remote source SSSD can help "
+"to prevent unexpected or unwanted mappings in case the user part of the "
+"Kerberos principal accidentally corresponds to a local name of a different "
+"user. By default libkrb5 might just strip the realm part of the Kerberos "
+"principal to get the local name which would lead to wrong mappings in this "
+"case."
+msgstr ""
+"Med informationen från fjärrkällan kan SSSD dessutom förhindra oväntade "
+"eller oönskade mappningar om användardelen av Kerberos-principalet av "
+"misstag motsvarar en annan användares lokala namn. Som standard kan libkrb5 "
+"helt enkelt ta bort realmdelen av Kerberos-principalet för att få det lokala"
+" namnet, vilket i detta fall skulle leda till felaktiga mappningar."
+
 #. type: Content of:
 #. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
 #: sssd-ldap.5.xml:671
@@ -1942,6 +2517,21 @@ msgid ""
 msgstr ""
 "Anger hur länge (i sekunder) en inaktiv anslutning till en LDAP-server "
 "behålls. Om anslutningen är inaktiv längre än så stängs den."
+
+#. type: Content of: <variablelist><varlistentry><listitem><para>
+#: include/krb5_options.xml:38
+msgid ""
+"Please note that the ticket validation is the first step when checking the "
+"PAC (see 'pac_check' in the <citerefentry> "
+"<refentrytitle>sssd.conf</refentrytitle> <manvolnum>5</manvolnum> "
+"</citerefentry> manual page for details). If ticket validation is disabled "
+"the PAC checks will be skipped as well."
+msgstr ""
+"Observera att biljettvalideringen är första steget vid kontroll av PAC:n (se"
+" ”pac_check” på manualsidan <citerefentry> "
+"<refentrytitle>sssd.conf</refentrytitle> <manvolnum>5</manvolnum> "
+"</citerefentry> för detaljer). Om biljettvalideringen är avaktiverad kommer "
+"PAC-kontrollerna också att hoppas över."
 
 #. type: Content of:
 #. <reference><refentry><refsect1><refsect2><variablelist><varlistentry><listitem><para><variablelist><varlistentry><listitem><para>
@@ -2067,6 +2657,16 @@ msgid ""
 msgstr ""
 "Observera att 'access_provider = ipa' måste anges för att funktionen ska "
 "fungera."
+
+#. type: Content of:
+#. <refsect1><refsect2><refsect3><variablelist><varlistentry><listitem><para>
+#: include/ldap_id_mapping.xml:235
+msgid ""
+"When this option is configured, domains will be allocated starting with "
+"slice zero and increasing monotonically with each additional domain."
+msgstr ""
+"När alternativet konfigureras tilldelas domäner segment med början på noll. "
+"Segmentnumret ökar med varje ytterligare domän."
 
 #. type: Content of:
 #. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
@@ -2362,6 +2962,22 @@ msgstr ""
 "attribut/anspråk som ska returneras till den som gör anropet."
 
 #. type: Content of:
+#. <varlistentry><listitem><para><variablelist><varlistentry><listitem><para>
+#: include/override_homedir.xml:42
+msgid ""
+"This substitution is designed to be used in an IPA-AD trust scenario. If "
+"this substitution is used for the <emphasis>subdomain_homedir</emphasis> "
+"option, it propagates the home directory value from the AD domain to the IPA"
+" clients. In this scenario, the option must be set in the SSSD configuration"
+" on the IPA server where SSSD is running in server mode."
+msgstr ""
+"Denna ersättning är avsedd att användas i ett IPA-AD-förtroendescenario. Om "
+"denna ersättning används för alternativet "
+"<emphasis>subdomain_homedir</emphasis>, för den över värdet för hemkatalogen"
+" från AD-domänen till IPA-klienterna. I detta scenario måste alternativet "
+"ställas in i SSSD-konfigurationen på IPA-servern där SSSD körs i serverläge."
+
+#. type: Content of:
 #. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
 #: sssd-ipa.5.xml:466
 msgid "Deprecated. Use ldap_subid_ranges_search_base instead."
@@ -2426,6 +3042,27 @@ msgstr ""
 
 #. type: Content of:
 #. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ad.5.xml:1101
+msgid ""
+"The optional fourth string value identifies the helper binary which should "
+"be used for the renewal.  Currently <command>adcli</command> and "
+"<command>realm</command> are supported. If this value is missing or empty in"
+" the value string <command>realm</command> will be used. Since the helper is"
+" started as the user SSSD is running as there might be the chance that the "
+"renewal will fail if this user does not have permissions to modify the "
+"keytab file where the machine account credentials are stored. This will "
+"typically be the case for <command>adcli</command>."
+msgstr ""
+"Det valfria fjärde strängvärdet anger vilket hjälpprogram som ska användas "
+"för förnyelsen. För närvarande stöds <command>adcli</command> och "
+"<command>realm</command>. Om värdet saknas eller är tomt i värdesträngen "
+"används <command>realm</command>. Hjälpprogrammet startas som den användare "
+"som kör SSSD. Förnyelsen kan därför misslyckas om användaren saknar "
+"behörighet att ändra keytab-filen där maskinkontots inloggningsuppgifter "
+"lagras. Detta gäller vanligtvis <command>adcli</command>."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
 #: sssd-idp.5.xml:216
 msgid ""
 "Note: In previous versions of SSSD, this option was expected to already be "
@@ -2464,7 +3101,7 @@ msgid ""
 "idp_auth_scope = openid profile email\n"
 "idp_auth_user_identifier_attr = onPremisesImmutableId\n"
 msgstr ""
-"[domain/ad.exempel.se]\n"
+"[domain/ad.example.com]\n"
 "id_provider = ad\n"
 "auth_provider = idp\n"
 "access_provider = permit\n"
@@ -2521,6 +3158,29 @@ msgstr ""
 "tjänstebiljett räknas in i denna kvot."
 
 #. type: Content of: <reference><refentry><refsect1><para>
+#: sssd_krb5_localauth_plugin.8.xml:67
+msgid ""
+"This configuration snippet also disables the <command>an2ln</command> module"
+" provided by MIT Kerberos if SSSD is configured to use the AD or IPA "
+"provider. In those environments "
+"<command>sssd_krb5_localauth_plugin</command> can reliably map the system "
+"user names to Kerberos principals. A fallback to <command>an2ln</command> "
+"might cause issues in environments where users have the privilege to create "
+"Kerberos principals on their own which might collide with names of other "
+"users used in the system.  Other modules provided by MIT Kerberos, e.g.  "
+"<command>k5login</command> are not affected."
+msgstr ""
+"Detta konfigurationsutdrag inaktiverar även modulen <command>an2ln</command>"
+" från MIT Kerberos om SSSD är konfigurerat för att använda AD- eller IPA-"
+"leverantören. I dessa miljöer kan "
+"<command>sssd_krb5_localauth_plugin</command> tillförlitligt mappa systemets"
+" användarnamn till Kerberos-principaler. Att falla tillbaka på "
+"<command>an2ln</command> kan orsaka problem i miljöer där användare får "
+"skapa egna Kerberos-principaler som kan kollidera med andra användares namn "
+"i systemet. Andra moduler från MIT Kerberos, exempelvis "
+"<command>k5login</command>, påverkas inte."
+
+#. type: Content of: <reference><refentry><refsect1><para>
 #: sssd_krb5_localauth_plugin.8.xml:79
 msgid ""
 "Note: If using <quote>auth_provider = krb5</quote> then "
@@ -2547,6 +3207,17 @@ msgstr ""
 msgid ""
 "Default: 0 (only the root user is allowed to access the autofs responder)"
 msgstr "Standard: 0 (endast root-användaren tillåts komma åt autofs-svararen)"
+
+#. type: Content of: <variablelist><varlistentry><listitem><para>
+#: include/krb5_options.xml:29
+msgid ""
+"Entries where the principal name ends with a '$', i.e. AD's host accounts, "
+"are filtered because often AD does not issue service tickets for those "
+"principals. Only if is is the only entry it is tried."
+msgstr ""
+"Poster där principalnamnet slutar med ett ”$” – det vill säga AD-värdkonton "
+"– filtreras bort, eftersom AD ofta inte utfärdar tjänstebiljetter för dessa "
+"entiteter. En sådan post prövas endast om den är den enda tillgängliga."
 
 #. type: Content of:
 #. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
