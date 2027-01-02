@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email:s:6ddd9ed7dd4781c806d5559b07c59758:l:sv",
+    "source": "The overall structure of the email package can be divided into three major components, plus a fourth component that controls the behavior of the other components.",
+    "previous": "Den övergripande strukturen i e-postpaketet kan delas in i tre huvudkomponenter, plus en fjärde komponent som styr beteendet hos de andra komponenterna.",
+    "proposal": "Den övergripande strukturen i e-postpaketet kan delas in i tre huvudkomponenter, plus en fjärde komponent som styr beteendet hos de andra komponenterna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email:s:913e56ee766c6152d868a9ba28f69dc5:l:sv",
+    "source": "The central component of the package is an \"object model\" that represents email messages.  An application interacts with the package primarily through the object model interface defined in the :mod:`~email.message` sub-module.  The application can use this API to ask questions about an existing email, to construct a new email, or to add or remove email subcomponents that themselves use the same object model interface.  That is, following the nature of email messages and their MIME subcomponents, the email object model is a tree structure of objects that all provide the :class:`~email.message.EmailMessage` API.",
+    "previous": "Den centrala komponenten i paketet är en \"objektmodell\" som representerar e-postmeddelanden.  En applikation interagerar med paketet främst genom det gränssnitt för objektmodellen som definieras i undermodulen :mod:`~email.message`.  Programmet kan använda detta API för att ställa frågor om ett befintligt e-postmeddelande, för att konstruera ett nytt e-postmeddelande eller för att lägga till eller ta bort underkomponenter till e-postmeddelanden som själva använder samma objektmodellgränssnitt.  Det vill säga, i enlighet med e-postmeddelandenas natur och deras MIME-underkomponenter, är e-postobjektmodellen en trädstruktur av objekt som alla tillhandahåller :class:`~email.message.EmailMessage` API.",
+    "proposal": "Paketets centrala komponent är en ”objektmodell” som representerar e-postmeddelanden. Ett program samverkar med paketet främst genom objektmodellens gränssnitt som definieras i undermodulen :mod:`~email.message`. Programmet kan använda detta API för att ställa frågor om ett befintligt e-postmeddelande, skapa ett nytt eller lägga till eller ta bort underkomponenter som själva använder samma objektmodellgränssnitt. I enlighet med e-postmeddelandenas och deras MIME-underkomponenters natur är objektmodellen en trädstruktur där alla objekt tillhandahåller API:et :class:`~email.message.EmailMessage`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email:s:234f39e3fd24b995308b2ec521df47cc:l:sv",
+    "source": "The other two major components of the package are the :mod:`~email.parser` and the :mod:`~email.generator`.  The parser takes the serialized version of an email message (a stream of bytes) and converts it into a tree of :class:`~email.message.EmailMessage` objects.  The generator takes an :class:`~email.message.EmailMessage` and turns it back into a serialized byte stream.  (The parser and generator also handle streams of text characters, but this usage is discouraged as it is too easy to end up with messages that are not valid in one way or another.)",
+    "previous": "De andra två huvudkomponenterna i paketet är :mod:`~email.parser` och :mod:`~email.generator`.  Parsern tar den serialiserade versionen av ett e-postmeddelande (en ström av bytes) och omvandlar den till ett träd av :class:`~email.message.EmailMessage`\\-objekt.  Generatorn tar ett :class:`~email.message.EmailMessage` och omvandlar det tillbaka till en serialiserad byte-ström.  (Parsern och generatorn hanterar även strömmar av texttecken, men denna användning avrådes eftersom det är alltför lätt att få meddelanden som inte är giltiga på ett eller annat sätt)",
+    "proposal": "De andra två huvudkomponenterna i paketet är :mod:`~email.parser` och :mod:`~email.generator`. Parsern tar den serialiserade versionen av ett e-postmeddelande (en byteström) och omvandlar den till ett träd av :class:`~email.message.EmailMessage`-objekt. Generatorn tar ett :class:`~email.message.EmailMessage` och omvandlar det tillbaka till en serialiserad byteström. (Parsern och generatorn hanterar också strömmar av texttecken, men detta avråds eftersom det är alltför lätt att få meddelanden som på ett eller annat sätt är ogiltiga.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email:s:40b1c1c18a61796ec17ca2a7af5fa96f:l:sv",
+    "source": "The control component is the :mod:`~email.policy` module.  Every :class:`~email.message.EmailMessage`, every :mod:`~email.generator`, and every :mod:`~email.parser` has an associated :mod:`~email.policy` object that controls its behavior.  Usually an application only needs to specify the policy when an :class:`~email.message.EmailMessage` is created, either by directly instantiating an :class:`~email.message.EmailMessage`  to create a new email, or by parsing an input stream using a :mod:`~email.parser`.  But the policy can be changed when the message is serialized using a :mod:`~email.generator`. This allows, for example, a generic email message to be parsed from disk, but to serialize it using standard SMTP settings when sending it to an email server.",
+    "previous": "Kontrollkomponenten är modulen :mod:`~email.policy`.  Varje :class:`~email.message.EmailMessage`, varje :mod:`~email.generator` och varje :mod:`~email.parser` har ett associerat :mod:`~email.policy`\\-objekt som styr dess beteende.  Vanligtvis behöver en applikation bara ange policyn när ett :class:`~email.message.EmailMessage` skapas, antingen genom att direkt instansiera ett :class:`~email.message.EmailMessage` för att skapa ett nytt e-postmeddelande, eller genom att analysera en inmatningsström med hjälp av en :mod:`~email.parser`.  Men policyn kan ändras när meddelandet serialiseras med hjälp av en :mod:`~email.generator`. Detta gör att t.ex. ett generiskt e-postmeddelande kan analyseras från disk, men serialiseras med standard SMTP-inställningar när det skickas till en e-postserver.",
+    "proposal": "Styrkomponenten är modulen :mod:`~email.policy`. Varje :class:`~email.message.EmailMessage`, varje :mod:`~email.generator` och varje :mod:`~email.parser` har ett tillhörande :mod:`~email.policy`-objekt som styr dess beteende. Vanligtvis behöver ett program bara ange policyn när ett :class:`~email.message.EmailMessage` skapas, antingen genom att direkt instansiera ett :class:`~email.message.EmailMessage` för att skapa ett nytt e-postmeddelande eller genom att tolka en indataström med :mod:`~email.parser`. Policyn kan dock ändras när meddelandet serialiseras med :mod:`~email.generator`. Detta gör det till exempel möjligt att läsa in ett allmänt e-postmeddelande från disk men serialisera det med standardinställningar för SMTP när det skickas till en e-postserver.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email:s:ee7b2aa00aee09765799acbfd6471b2a:l:sv",
+    "source": "The next three sections cover the exceptions the package may raise and the defects (non-compliance with the RFCs) that the :mod:`~email.parser` may detect.  Then we cover the :mod:`~email.headerregistry` and the :mod:`~email.contentmanager` sub-components, which provide tools for doing more detailed manipulation of headers and payloads, respectively.  Both of these components contain features relevant to consuming and producing non-trivial messages, but also document their extensibility APIs, which will be of interest to advanced applications.",
+    "previous": "I de tre följande avsnitten beskrivs de undantag som paketet kan ge upphov till och de defekter (bristande överensstämmelse med RFC) som :mod:`~email.parser` kan upptäcka.  Därefter beskrivs underkomponenterna :mod:`~email.headerregistry` och :mod:`~email.contentmanager`, som tillhandahåller verktyg för mer detaljerad hantering av rubriker respektive nyttolaster.  Båda dessa komponenter innehåller funktioner som är relevanta för att konsumera och producera icke-triviala meddelanden, men dokumenterar också sina API:er för utvidgning, vilket kommer att vara av intresse för avancerade applikationer.",
+    "proposal": "De tre följande avsnitten behandlar de undantag som paketet kan kasta och de fel (avvikelser från RFC-standarderna) som :mod:`~email.parser` kan upptäcka. Därefter behandlas underkomponenterna :mod:`~email.headerregistry` och :mod:`~email.contentmanager`, som tillhandahåller verktyg för mer detaljerad hantering av huvuden respektive nyttolaster. Båda innehåller funktioner för att ta emot och skapa mer komplexa meddelanden och dokumenterar även sina utökningsbara API:er, som är av intresse för avancerade program.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email:s:512ca367423a25515b26df8f12ad5980:l:sv",
+    "source": "Following those is a set of examples of using the fundamental parts of the APIs covered in the preceding sections.",
+    "previous": "Därefter följer en uppsättning exempel på hur man använder de grundläggande delarna av de API:er som behandlas i de föregående avsnitten.",
+    "proposal": "Därefter följer en uppsättning exempel på hur man använder de grundläggande delarna av de API:er som behandlas i de föregående avsnitten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email:s:cf624b7dbcd980c0b6f1240d977068df:l:sv",
+    "source": "Docs reorganized and rewritten to promote the new :class:`~email.message.EmailMessage`/:class:`~email.policy.EmailPolicy` API.",
+    "previous": "Dokument omorganiserade och omskrivna för att främja det nya :class:`~email.message.EmailMessage`/:class:`~email.policy.EmailPolicy` API:et.",
+    "proposal": "Dokumentationen har omorganiserats och skrivits om för att lyfta fram det nya API:et :class:`~email.message.EmailMessage`/:class:`~email.policy.EmailPolicy`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email:s:3d969c0b9ec412561cf96a9218d3b180:l:sv",
+    "source": "Legacy API:",
+    "previous": "Äldre API:",
+    "proposal": "Äldre API:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email:s:e24def4b7dea198672fce7c6007bdd70:l:sv",
+    "source": "Module :mod:`smtplib`",
+    "previous": "Modul :mod:`smtplib`",
+    "proposal": "Modul :mod:`smtplib`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email:s:c68f4740e40c3372b9c8b7535c9641fe:l:sv",
+    "source": "SMTP (Simple Mail Transport Protocol) client",
+    "previous": "SMTP-klient (Simple Mail Transport Protocol)",
+    "proposal": "SMTP-klient (Simple Mail Transport Protocol)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email:s:e3274c063e33668952c7e1fa91ad870d:l:sv",
+    "source": "Module :mod:`poplib`",
+    "previous": "Modul :mod:`poplib`",
+    "proposal": "Modul :mod:`poplib`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email:s:1c125fc13dcd94aa836a759e024cc307:l:sv",
+    "source": "POP (Post Office Protocol) client",
+    "previous": "POP-klient (Post Office Protocol)",
+    "proposal": "POP-klient (Post Office Protocol)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email:s:0c46c7040c8b96c92b4f22574e7e9d55:l:sv",
+    "source": "Module :mod:`imaplib`",
+    "previous": "Modul :mod:`imaplib`",
+    "proposal": "Modul :mod:`imaplib`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email:s:887ae6cb68819a42bf77e4424851fedb:l:sv",
+    "source": "IMAP (Internet Message Access Protocol) client",
+    "previous": "IMAP-klient (Internet Message Access Protocol)",
+    "proposal": "IMAP-klient (Internet Message Access Protocol)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email:s:024e82b1f389651115325ddc8ccdad52:l:sv",
+    "source": "Module :mod:`mailbox`",
+    "previous": "Modul :mod:`mailbox`",
+    "proposal": "Modul :mod:`mailbox`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email:s:8022cdee94b754da3959bf3e9b89e727:l:sv",
+    "source": "Tools for creating, reading, and managing collections of messages on disk using a variety standard formats.",
+    "previous": "Verktyg för att skapa, läsa och hantera samlingar av meddelanden på disk med hjälp av olika standardformat.",
+    "proposal": "Verktyg för att skapa, läsa och hantera samlingar av meddelanden på disk med hjälp av olika standardformat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_charset:s:85c125d740f45bf8041d798e25f03bb2:l:sv",
+    "source": ":mod:`!email.charset`: Representing character sets",
+    "previous": ":mod:`!email.charset`: Representerar teckenuppsättningar",
+    "proposal": ":mod:`!email.charset`: Representerar teckenuppsättningar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_charset:s:708aa3caa6fcf18bf6deb6f1afc9c595:l:sv",
+    "source": "**Source code:** :source:`Lib/email/charset.py`",
+    "previous": "**Källkod:** :source:`Lib/email/charset.py`",
+    "proposal": "**Källkod:** :source:`Lib/email/charset.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_charset:s:3d6278ae4f256c1ffcd4582cfc2945b2:l:sv",
+    "source": "This module is part of the legacy (``Compat32``) email API.  In the new API only the aliases table is used.",
+    "previous": "Denna modul är en del av det äldre (``Compat32``) e-post-API:et.  I det nya API:et används endast aliastabellen.",
+    "proposal": "Denna modul är en del av det äldre (``Compat32``) e-post-API:et.  I det nya API:et används endast aliastabellen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_charset:s:4f45afdaf71846b82a85137fe9dc47b2:l:sv",
+    "source": "The remaining text in this section is the original documentation of the module.",
+    "previous": "Resterande text i detta avsnitt är modulens originaldokumentation.",
+    "proposal": "Resterande text i detta avsnitt är modulens originaldokumentation.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_charset:s:c8767e1fc780147e6235733260e4b8c3:l:sv",
+    "source": "This module provides a class :class:`Charset` for representing character sets and character set conversions in email messages, as well as a character set registry and several convenience methods for manipulating this registry. Instances of :class:`Charset` are used in several other modules within the :mod:`email` package.",
+    "previous": "Denna modul innehåller en klass :class:`Charset` för att representera teckenuppsättningar och teckenuppsättningskonverteringar i e-postmeddelanden, samt ett teckenuppsättningsregister och flera bekvämlighetsmetoder för att manipulera detta register. Instanser av :class:`Charset` används i flera andra moduler inom :mod:`email`\\-paketet.",
+    "proposal": "Denna modul innehåller en klass :class:`Charset` för att representera teckenuppsättningar och teckenuppsättningskonverteringar i e-postmeddelanden, samt ett teckenuppsättningsregister och flera bekvämlighetsmetoder för att manipulera detta register. Instanser av :class:`Charset` används i flera andra moduler inom :mod:`email`\\-paketet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_charset:s:24c0901230c1874007ea2421ccb92958:l:sv",
+    "source": "Map character sets to their email properties.",
+    "previous": "Mappa teckenuppsättningar till deras e-postegenskaper.",
+    "proposal": "Mappa teckenuppsättningar till deras e-postegenskaper.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_charset:s:de3aa98639b90b3144740f80566dfaa4:l:sv",
+    "source": "This class provides information about the requirements imposed on email for a specific character set.  It also provides convenience routines for converting between character sets, given the availability of the applicable codecs.  Given a character set, it will do its best to provide information on how to use that character set in an email message in an RFC-compliant way.",
+    "previous": "Denna klass ger information om de krav som ställs på e-post för en viss teckenuppsättning.  Den innehåller också praktiska rutiner för konvertering mellan olika teckenuppsättningar, förutsatt att tillämpliga codecs finns tillgängliga.  Givet en teckenuppsättning kommer den att göra sitt bästa för att tillhandahålla information om hur man använder den teckenuppsättningen i ett e-postmeddelande på ett RFC-kompatibelt sätt.",
+    "proposal": "Denna klass ger information om de krav som ställs på e-post för en viss teckenuppsättning. Den innehåller också praktiska rutiner för konvertering mellan teckenuppsättningar när tillämpliga kodekar finns tillgängliga. För en given teckenuppsättning försöker klassen ange hur den kan användas i ett e-postmeddelande enligt RFC-standarderna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_charset:s:c3c5b91cfd86e6f196ceaff0d177be70:l:sv",
+    "source": "Certain character sets must be encoded with quoted-printable or base64 when used in email headers or bodies.  Certain character sets must be converted outright, and are not allowed in email.",
+    "previous": "Vissa teckenuppsättningar måste kodas med quoted-printable eller base64 när de används i e-postens rubriker eller brödtexter.  Vissa teckenuppsättningar måste konverteras direkt och är inte tillåtna i e-post.",
+    "proposal": "Vissa teckenuppsättningar måste kodas med quoted-printable eller base64 när de används i e-postens rubriker eller brödtexter.  Vissa teckenuppsättningar måste konverteras direkt och är inte tillåtna i e-post.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_charset:s:3d52ef9cfce072a82a15a1c72a672360:l:sv",
+    "source": "Optional *input_charset* is as described below; it is always coerced to lower case.  After being alias normalized it is also used as a lookup into the registry of character sets to find out the header encoding, body encoding, and output conversion codec to be used for the character set.  For example, if *input_charset* is ``iso-8859-1``, then headers and bodies will be encoded using quoted-printable and no output conversion codec is necessary.  If *input_charset* is ``euc-jp``, then headers will be encoded with base64, bodies will not be encoded, but output text will be converted from the ``euc-jp`` character set to the ``iso-2022-jp`` character set.",
+    "previous": "Den valfria *input_charset* är som beskrivs nedan; den är alltid tvingad till gemener.  Efter att ha aliasnormaliserats används det också som en uppslagning i registret över teckenuppsättningar för att ta reda på kodningen av rubriker, kodningen av textmassan och den codec för utdatakonvertering som ska användas för teckenuppsättningen.  Om *input_charset* t.ex. är ``iso-8859-1`` kodas rubriker och brödtexter med quoted-printable och ingen codec för utdatakonvertering behövs.  Om *input_charset* är ``euc-jp`` kommer rubrikerna att kodas med base64, kropparna kommer inte att kodas, men utdatatexten kommer att konverteras från teckenuppsättningen ``euc-jp`` till teckenuppsättningen ``iso-2022-jp``.",
+    "proposal": "Det valfria argumentet *input_charset* beskrivs nedan och omvandlas alltid till gemener. Efter normalisering av alias används det också för att slå upp huvudkodning, brödtextkodning och kodek för utdatakonvertering i registret över teckenuppsättningar. Om *input_charset* till exempel är ``iso-8859-1`` kodas huvuden och brödtexter med quoted-printable och ingen kodek för utdatakonvertering behövs. Om det är ``euc-jp`` kodas huvuden med base64, brödtexter kodas inte, men utdatatexten konverteras från ``euc-jp`` till ``iso-2022-jp``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_charset:s:f485d958627faa821048a6e611a77546:l:sv",
+    "source": ":class:`Charset` instances have the following data attributes:",
+    "previous": ":class:`Charset`\\-instanser har följande dataattribut:",
+    "proposal": ":class:`Charset`\\-instanser har följande dataattribut:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_charset:s:63a44529b617607ee97abb23835c5083:l:sv",
+    "source": "The initial character set specified.  Common aliases are converted to their *official* email names (e.g. ``latin_1`` is converted to ``iso-8859-1``).  Defaults to 7-bit ``us-ascii``.",
+    "previous": "Den ursprungliga teckenuppsättningen som anges.  Vanliga alias konverteras till deras *officiella* e-postnamn (t.ex. konverteras ``latin_1`` till ``iso-8859-1``).  Standard är 7-bitars ``us-ascii``.",
+    "proposal": "Den ursprungliga teckenuppsättningen som anges.  Vanliga alias konverteras till deras *officiella* e-postnamn (t.ex. konverteras ``latin_1`` till ``iso-8859-1``).  Standard är 7-bitars ``us-ascii``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_charset:s:0bcfc02a45f358a369c36089df58946e:l:sv",
+    "source": "If the character set must be encoded before it can be used in an email header, this attribute will be set to ``charset.QP`` (for quoted-printable), ``charset.BASE64`` (for base64 encoding), or ``charset.SHORTEST`` for the shortest of QP or BASE64 encoding. Otherwise, it will be ``None``.",
+    "previous": "Om teckenuppsättningen måste kodas innan den kan användas i ett e-posthuvud, kommer detta attribut att sättas till ``charset.QP`` (för quoted-printable), ``charset.BASE64`` (för base64-kodning), eller ``charset.SHORTEST`` för den kortaste av QP- eller BASE64-kodning. Annars kommer det att vara ``None``.",
+    "proposal": "Om teckenuppsättningen måste kodas innan den kan användas i ett e-posthuvud sätts detta attribut till ``charset.QP`` (för quoted-printable), ``charset.BASE64`` (för base64-kodning) eller ``charset.SHORTEST`` för den kortaste av kodningarna QP och BASE64. Annars är det ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_charset:s:7662b3f0bd4cd7237f194f998a2bdf8c:l:sv",
+    "source": "Same as *header_encoding*, but describes the encoding for the mail message's body, which indeed may be different than the header encoding. ``charset.SHORTEST`` is not allowed for *body_encoding*.",
+    "previous": "Samma som *header_encoding*, men beskriver kodningen för e-postmeddelandets kropp, som faktiskt kan vara annorlunda än rubrikens kodning. ``charset.SHORTEST`` är inte tillåtet för *body_encoding*.",
+    "proposal": "Samma som *header_encoding*, men beskriver kodningen av meddelandets brödtext, som kan skilja sig från huvudets kodning. ``charset.SHORTEST`` är inte tillåtet för *body_encoding*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_charset:s:48590a2e73404b8d9438fcce6dae30c3:l:sv",
+    "source": "Some character sets must be converted before they can be used in email headers or bodies.  If the *input_charset* is one of them, this attribute will contain the name of the character set output will be converted to. Otherwise, it will be ``None``.",
+    "previous": "Vissa teckenuppsättningar måste konverteras innan de kan användas i e-postmeddelandenas rubriker eller brödtexter.  Om *input_charset* är en av dem, kommer detta attribut att innehålla namnet på den teckenuppsättning som utdata ska konverteras till. Annars kommer det att vara ``None``.",
+    "proposal": "Vissa teckenuppsättningar måste konverteras innan de kan användas i e-postmeddelandenas rubriker eller brödtexter.  Om *input_charset* är en av dem, kommer detta attribut att innehålla namnet på den teckenuppsättning som utdata ska konverteras till. Annars kommer det att vara ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_charset:s:90029383671e362e4c20ec3082b5aed0:l:sv",
+    "source": "The name of the Python codec used to convert the *input_charset* to Unicode.  If no conversion codec is necessary, this attribute will be ``None``.",
+    "previous": "Namnet på den Python-codec som används för att konvertera *input_charset* till Unicode.  Om ingen konverteringscodec är nödvändig, kommer detta attribut att vara ``None``.",
+    "proposal": "Namnet på den Python-kodek som används för att konvertera *input_charset* till Unicode. Om ingen konverteringskodek behövs är attributet ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_charset:s:dc980489ea0acfd912241aa04e9aa9d8:l:sv",
+    "source": "The name of the Python codec used to convert Unicode to the *output_charset*.  If no conversion codec is necessary, this attribute will have the same value as the *input_codec*.",
+    "previous": "Namnet på den Python-codec som används för att konvertera Unicode till *output_charset*.  Om ingen konverteringscodec är nödvändig kommer detta attribut att ha samma värde som *input_codec*.",
+    "proposal": "Namnet på den Python-kodek som används för att konvertera Unicode till *output_charset*. Om ingen konverteringskodek behövs har attributet samma värde som *input_codec*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_charset:s:add545e6e2818938aa0c314af88d02af:l:sv",
+    "source": ":class:`Charset` instances also have the following methods:",
+    "previous": ":class:`Charset`\\-instanser har också följande metoder:",
+    "proposal": ":class:`Charset`\\-instanser har också följande metoder:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_charset:s:28277ed4f154a2e663bca5073ffe77c1:l:sv",
+    "source": "Return the content transfer encoding used for body encoding.",
+    "previous": "Returnerar den kodning för innehållsöverföring som används för kodning av body.",
+    "proposal": "Returnera den innehållsöverföringskodning som används för brödtexten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_charset:s:0d06d08abdc4d824f4f979192a9fca16:l:sv",
+    "source": "This is either the string ``quoted-printable`` or ``base64`` depending on the encoding used, or it is a function, in which case you should call the function with a single argument, the Message object being encoded.  The function should then set the :mailheader:`Content-Transfer-Encoding` header itself to whatever is appropriate.",
+    "previous": "Detta är antingen strängen ``quoted-printable`` eller ``base64`` beroende på vilken kodning som används, eller så är det en funktion, i vilket fall du bör anropa funktionen med ett enda argument, meddelandeobjektet som skall kodas.  Funktionen bör sedan ställa in :mailheader:`Content-Transfer-Encoding`\\-rubriken själv till vad som är lämpligt.",
+    "proposal": "Detta är antingen strängen ``quoted-printable`` eller ``base64`` beroende på kodningen, eller en funktion. I det senare fallet ska funktionen anropas med ett enda argument, meddelandeobjektet som kodas. Funktionen ska sedan själv sätta huvudet :mailheader:`Content-Transfer-Encoding` till lämpligt värde.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_charset:s:d340a56c33e4283164331ba464a739b9:l:sv",
+    "source": "Returns the string ``quoted-printable`` if *body_encoding* is ``QP``, returns the string ``base64`` if *body_encoding* is ``BASE64``, and returns the string ``7bit`` otherwise.",
+    "previous": "Returnerar strängen ``quoted-printable`` om *body_encoding* är ``QP``, returnerar strängen ``base64`` om *body_encoding* är ``BASE64``, och returnerar strängen ``7bit`` annars.",
+    "proposal": "Returnerar strängen ``quoted-printable`` om *body_encoding* är ``QP``, returnerar strängen ``base64`` om *body_encoding* är ``BASE64``, och returnerar strängen ``7bit`` annars.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_charset:s:6591133a0e2d0345ec721a00975b2094:l:sv",
+    "source": "Return the output character set.",
+    "previous": "Returnera den utgående teckenuppsättningen.",
+    "proposal": "Returnera den utgående teckenuppsättningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_charset:s:95ca7f1f4c238192f41e5946255accb3:l:sv",
+    "source": "This is the *output_charset* attribute if that is not ``None``, otherwise it is *input_charset*.",
+    "previous": "Detta är attributet *output_charset* om det inte är ``None``, annars är det *input_charset*.",
+    "proposal": "Detta är attributet *output_charset* om det inte är ``None``, annars är det *input_charset*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_charset:s:8d4188a06dfd499b4ab47061e4a03d63:l:sv",
+    "source": "Header-encode the string *string*.",
+    "previous": "Header-kodar strängen *string*.",
+    "proposal": "Koda strängen *string* för ett meddelandehuvud.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_charset:s:524fbb582ceebc9c6679645d305a0a00:l:sv",
+    "source": "The type of encoding (base64 or quoted-printable) will be based on the *header_encoding* attribute.",
+    "previous": "Typen av kodning (base64 eller quoted-printable) baseras på attributet *header_encoding*.",
+    "proposal": "Typen av kodning (base64 eller quoted-printable) baseras på attributet *header_encoding*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
