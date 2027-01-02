@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:c6405e163475d4da7cf63da948470ad2:l:sv",
+    "source": "Common built-in types and functions can be used as type converters:",
+    "previous": "Vanliga inbyggda typer och funktioner kan användas som typomvandlare:",
+    "proposal": "Vanliga inbyggda typer och funktioner kan användas som typomvandlare:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:d6f9f72231f78666de41553a9e616af6:l:sv",
+    "source": "User defined functions can be used as well:",
+    "previous": "Användardefinierade funktioner kan också användas:",
+    "proposal": "Användardefinierade funktioner kan också användas:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:cb39c02577b9ae64a1689d49d79ba595:l:sv",
+    "source": ">>> def hyphenated(string):\n...     return '-'.join([word[:4] for word in string.casefold().split()])\n...\n>>> parser = argparse.ArgumentParser()\n>>> _ = parser.add_argument('short_title', type=hyphenated)\n>>> parser.parse_args(['\"The Tale of Two Cities\"'])\nNamespace(short_title='\"the-tale-of-two-citi')",
+    "previous": ">>> def bindestreck(sträng):\n... return '-'.join([ord[:4] för ord i string.casefold().split()])\n...\n>>> parser = argparse.ArgumentParser()\n>>> _ = parser.add_argument('short_title', type=hyphenated)\n>>> parser.parse_args([''Berättelsen om två städer''])\nNamespace(kort_titel='\"berättelsen-om-två-städer\"')",
+    "proposal": ">>> def hyphenated(string):\n...     return '-'.join([word[:4] for word in string.casefold().split()])\n...\n>>> parser = argparse.ArgumentParser()\n>>> _ = parser.add_argument('short_title', type=hyphenated)\n>>> parser.parse_args(['\"The Tale of Two Cities\"'])\nNamespace(short_title='\"the-tale-of-two-citi')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:b367b2952186b42c8b99543e8d780756:l:sv",
+    "source": "In general, the ``type`` keyword is a convenience that should only be used for simple conversions that can only raise one of the three supported exceptions. Anything with more interesting error-handling or resource management should be done downstream after the arguments are parsed.",
+    "previous": "I allmänhet är nyckelordet ``type`` en bekvämlighet som bara bör användas för enkla konverteringar som bara kan ge upphov till ett av de tre undantag som stöds. Allt med mer intressant felhantering eller resurshantering bör göras nedströms efter att argumenten har analyserats.",
+    "proposal": "I allmänhet är nyckelordet ``type`` en bekvämlighetsfunktion som bara bör användas för enkla konverteringar som endast kan ge upphov till ett av de tre undantag som stöds. Mer komplicerad felhantering eller resurshantering bör ske senare, efter att argumenten har tolkats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:ce3fc163d2f9d648b9b4f2e2bc635435:l:sv",
+    "source": "For example, JSON or YAML conversions have complex error cases that require better reporting than can be given by the ``type`` keyword.  A :exc:`~json.JSONDecodeError` would not be well formatted and a :exc:`FileNotFoundError` exception would not be handled at all.",
+    "previous": "Till exempel har JSON- eller YAML-konverteringar komplexa fel som kräver bättre rapportering än vad som kan ges av nyckelordet ``type``.  Ett :exc:`~json.JSONDecodeError` skulle inte vara välformaterat och ett :exc:`FileNotFoundError` undantag skulle inte hanteras alls.",
+    "proposal": "Konvertering av exempelvis JSON eller YAML har komplicerade felfall som kräver bättre felrapportering än vad nyckelordet ``type`` kan ge. Ett :exc:`~json.JSONDecodeError` skulle inte formateras väl och ett :exc:`FileNotFoundError` skulle inte hanteras alls.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:9b4f6a7a965fefdfec21a633828ef2d8:l:sv",
+    "source": "Even :class:`~argparse.FileType` has its limitations for use with the ``type`` keyword.  If one argument uses :class:`~argparse.FileType` and then a subsequent argument fails, an error is reported but the file is not automatically closed.  In this case, it would be better to wait until after the parser has run and then use the :keyword:`with`-statement to manage the files.",
+    "previous": "Även :class:`~argparse.FileType` har sina begränsningar för användning med nyckelordet ``type``.  Om ett argument använder :class:`~argparse.FileType` och sedan ett efterföljande argument misslyckas, rapporteras ett fel men filen stängs inte automatiskt.  I det här fallet är det bättre att vänta tills efter att parsern har körts och sedan använda :keyword:`with`-statement för att hantera filerna.",
+    "proposal": "Även :class:`~argparse.FileType` har begränsningar när den används med nyckelordet ``type``. Om ett argument använder :class:`~argparse.FileType` och ett senare argument misslyckas rapporteras ett fel, men filen stängs inte automatiskt. I det fallet är det bättre att vänta tills parsern har körts och sedan använda satsen :keyword:`with` för att hantera filerna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:eb5ceb250bbef8a0e6daca3c1f397cb6:l:sv",
+    "source": "For type checkers that simply check against a fixed set of values, consider using the choices_ keyword instead.",
+    "previous": "För typkontrollprogram som bara kontrollerar mot en fast uppsättning värden kan du överväga att använda nyckelordet choices_ i stället.",
+    "proposal": "För typkontrollprogram som bara kontrollerar mot en fast uppsättning värden kan du överväga att använda nyckelordet choices_ i stället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:4094f7eb4441216f2d7d35405573f9a5:l:sv",
+    "source": "Some command-line arguments should be selected from a restricted set of values. These can be handled by passing a sequence object as the *choices* keyword argument to :meth:`~ArgumentParser.add_argument`.  When the command line is parsed, argument values will be checked, and an error message will be displayed if the argument was not one of the acceptable values::",
+    "previous": "Vissa kommandoradsargument bör väljas från en begränsad uppsättning värden. Dessa kan hanteras genom att skicka ett sequence-objekt som argument för nyckelordet *choices* till :meth:`~ArgumentParser.add_argument`.  När kommandoraden analyseras kontrolleras argumentvärdena och ett felmeddelande visas om argumentet inte var ett av de godtagbara värdena::",
+    "proposal": "Vissa kommandoradsargument bör väljas ur en begränsad uppsättning värden. Detta kan hanteras genom att skicka ett sekvensobjekt som nyckelordsargumentet *choices* till :meth:`~ArgumentParser.add_argument`. När kommandoraden tolkas kontrolleras argumentvärdena och ett felmeddelande visas om argumentet inte var ett av de tillåtna värdena::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:5d8e26b384e322b8d04d109b9c0e743b:l:sv",
+    "source": ">>> parser = argparse.ArgumentParser(prog='game.py')\n>>> parser.add_argument('move', choices=['rock', 'paper', 'scissors'])\n>>> parser.parse_args(['rock'])\nNamespace(move='rock')\n>>> parser.parse_args(['fire'])\nusage: game.py [-h] {rock,paper,scissors}\ngame.py: error: argument move: invalid choice: 'fire' (choose from 'rock',\n'paper', 'scissors')",
+    "previous": ">>> parser = argparse.ArgumentParser(prog='game.py')\n>>> parser.add_argument('move', val=['sten', 'papper', 'sax'])\n>>> parser.parse_args(['rock'])\nNamnrymd(move='rock')\n>>> parser.parse_args(['fire'])\nanvändning: game.py [-h] {rock,paper,scissors}\ngame.py: error: argument move: ogiltigt val: 'fire' (välj från 'rock',\n'papper', 'sax')",
+    "proposal": ">>> parser = argparse.ArgumentParser(prog='game.py')\n>>> parser.add_argument('move', choices=['rock', 'paper', 'scissors'])\n>>> parser.parse_args(['rock'])\nNamespace(move='rock')\n>>> parser.parse_args(['fire'])\nusage: game.py [-h] {rock,paper,scissors}\ngame.py: error: argument move: invalid choice: 'fire' (choose from 'rock',\n'paper', 'scissors')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:14ed9da8975597aa5d5ad29b8cbd328e:l:sv",
+    "source": "Any sequence can be passed as the *choices* value, so :class:`list` objects, :class:`tuple` objects, and custom sequences are all supported.",
+    "previous": "Vilken sekvens som helst kan skickas som *choices*-värde, så :class:`list`-objekt, :class:`tuple`-objekt och anpassade sekvenser stöds alla.",
+    "proposal": "Vilken sekvens som helst kan skickas som *choices*-värde, så :class:`list`-objekt, :class:`tuple`-objekt och anpassade sekvenser stöds alla.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:c93a63417e0e397d476659b4d5c6f98d:l:sv",
+    "source": "Use of :class:`enum.Enum` is not recommended because it is difficult to control its appearance in usage, help, and error messages.",
+    "previous": "Användning av :class:`enum.Enum` rekommenderas inte eftersom det är svårt att kontrollera dess utseende i användnings-, hjälp- och felmeddelanden.",
+    "proposal": "Användning av :class:`enum.Enum` rekommenderas inte eftersom det är svårt att kontrollera dess utseende i användnings-, hjälp- och felmeddelanden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:1fcd5c9a1ab21fa81cc8c4c6f8399f12:l:sv",
+    "source": "Note that *choices* are checked after any type_ conversions have been performed, so objects in *choices* should match the type_ specified. This can make *choices* appear unfamiliar in usage, help, or error messages.",
+    "previous": "Observera att *choices* kontrolleras efter att eventuella typ_-konverteringar har utförts, så objekt i *choices* bör matcha den typ_ som anges. Detta kan göra att *choices* verkar obekanta i användnings-, hjälp- eller felmeddelanden.",
+    "proposal": "Observera att *choices* kontrolleras efter att eventuella konverteringar enligt type_ har utförts, så objekten i *choices* bör ha den angivna typen. Detta kan göra att *choices* ser ovana ut i användnings-, hjälp- eller felmeddelanden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:41e0d7422fef5ea9e6a1bc6ee24db7ee:l:sv",
+    "source": "To keep *choices* user-friendly, consider a custom type wrapper that converts and formats values, or omit type_ and handle conversion in your application code.",
+    "previous": "För att *choices* ska vara användarvänligt kan du överväga en anpassad typomvandlare som konverterar och formaterar värden, eller utelämna type_ och hantera konverteringen i din programkod.",
+    "proposal": "För att *choices* ska vara användarvänligt kan du överväga en anpassad typomvandlare som konverterar och formaterar värden, eller utelämna type_ och hantera konverteringen i din programkod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:e4de3cf68a6cc3fe88eee950d756b7d4:l:sv",
+    "source": "Formatted choices override the default *metavar* which is normally derived from *dest*.  This is usually what you want because the user never sees the *dest* parameter.  If this display isn't desirable (perhaps because there are many choices), just specify an explicit metavar_.",
+    "previous": "Formaterade val åsidosätter standardvärdet *metavar* som normalt härleds från *dest*.  Detta är vanligtvis vad du vill ha eftersom användaren aldrig ser parametern *dest*.  Om den här visningen inte är önskvärd (kanske för att det finns många valmöjligheter), ange bara en explicit metavar_.",
+    "proposal": "Formaterade val åsidosätter standardvärdet för *metavar*, som normalt härleds från *dest*. Detta är vanligtvis önskvärt eftersom användaren aldrig ser parametern *dest*. Om visningen är olämplig, kanske för att det finns många val, anger du helt enkelt ett uttryckligt metavar_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:f9c21b8df9976deb24a411a15d7f50be:l:sv",
+    "source": "In general, the :mod:`!argparse` module assumes that flags like ``-f`` and ``--bar`` indicate *optional* arguments, which can always be omitted at the command line. To make an option *required*, ``True`` can be specified for the ``required=`` keyword argument to :meth:`~ArgumentParser.add_argument`::",
+    "previous": "I allmänhet antar modulen :mod:`!argparse` att flaggor som ``-f`` och ``--bar`` anger *valfria* argument, som alltid kan utelämnas på kommandoraden. För att göra ett alternativ *krävt* kan ``True`` anges för nyckelordsargumentet ``required=`` till :meth:`~ArgumentParser.add_argument`::",
+    "proposal": "I allmänhet antar modulen :mod:`!argparse` att flaggor som ``-f`` och ``--bar`` anger *valfria* argument, som alltid kan utelämnas på kommandoraden. För att göra ett alternativ *krävt* kan ``True`` anges för nyckelordsargumentet ``required=`` till :meth:`~ArgumentParser.add_argument`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:b2af01a370ca73db6b1559a08bb28df6:l:sv",
+    "source": ">>> parser = argparse.ArgumentParser()\n>>> parser.add_argument('--foo', required=True)\n>>> parser.parse_args(['--foo', 'BAR'])\nNamespace(foo='BAR')\n>>> parser.parse_args([])\nusage: [-h] --foo FOO\n: error: the following arguments are required: --foo",
+    "previous": ">>> parser = argparse.ArgumentParser()\n>>> parser.add_argument('--foo', required=True)\n>>> parser.parse_args(['--foo', 'BAR'])\nNamespace(foo='BAR')\n>>> parser.parse_args([])\nanvändning: [-h] --foo FOO\n: fel: följande argument krävs: --foo",
+    "proposal": ">>> parser = argparse.ArgumentParser()\n>>> parser.add_argument('--foo', required=True)\n>>> parser.parse_args(['--foo', 'BAR'])\nNamespace(foo='BAR')\n>>> parser.parse_args([])\nusage: [-h] --foo FOO\n: error: the following arguments are required: --foo",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:a9afc785b6b5369daf4f7e5c1819cc57:l:sv",
+    "source": "As the example shows, if an option is marked as ``required``, :meth:`~ArgumentParser.parse_args` will report an error if that option is not present at the command line.",
+    "previous": "Som exemplet visar, om ett alternativ är markerat som ``required``, kommer :meth:`~ArgumentParser.parse_args` att rapportera ett fel om det alternativet inte finns på kommandoraden.",
+    "proposal": "Som exemplet visar, om ett alternativ är markerat som ``required``, kommer :meth:`~ArgumentParser.parse_args` att rapportera ett fel om det alternativet inte finns på kommandoraden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:0533b459185620be7f3732356bd0c1fc:l:sv",
+    "source": "Required options are generally considered bad form because users expect *options* to be *optional*, and thus they should be avoided when possible.",
+    "previous": "Obligatoriska alternativ anses i allmänhet vara dålig form eftersom användare förväntar sig att *alternativ* ska vara *valbara*, och därför bör de undvikas när det är möjligt.",
+    "proposal": "Obligatoriska alternativ anses i allmänhet vara dålig form eftersom användare förväntar sig att *alternativ* ska vara *valbara*, och därför bör de undvikas när det är möjligt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:a6a4415b86fe93b031c2109510ce397b:l:sv",
+    "source": "The ``help`` value is a string containing a brief description of the argument. When a user requests help (usually by using ``-h`` or ``--help`` at the command line), these ``help`` descriptions will be displayed with each argument.",
+    "previous": "Värdet ``help`` är en sträng som innehåller en kort beskrivning av argumentet. När en användare begär hjälp (vanligtvis genom att använda ``-h`` eller ``--help`` på kommandoraden) visas dessa ``help``-beskrivningar för varje argument.",
+    "proposal": "Värdet ``help`` är en sträng som innehåller en kort beskrivning av argumentet. När en användare begär hjälp (vanligtvis genom att använda ``-h`` eller ``--help`` på kommandoraden) visas dessa ``help``-beskrivningar för varje argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:15c80701a1619ea50cbf92116e663a76:l:sv",
+    "source": "The ``help`` strings can include various format specifiers to avoid repetition of things like the program name or the argument default_.  The available specifiers include the program name, ``%(prog)s`` and most keyword arguments to :meth:`~ArgumentParser.add_argument`, e.g. ``%(default)s``, ``%(type)s``, etc.::",
+    "previous": "Strängarna ``help`` kan innehålla olika formatspecifikatorer för att undvika upprepning av t.ex. programnamnet eller argumentet default_.  De tillgängliga specifikatorerna inkluderar programnamnet, ``%(prog)s`` och de flesta nyckelordsargument till :meth:`~ArgumentParser.add_argument`, t.ex. ``%(default)s``, ``%(type)s``, etc:",
+    "proposal": "Strängarna ``help`` kan innehålla olika formatspecifikatorer för att undvika att upprepa exempelvis programnamnet eller argumentets default_. De tillgängliga specifikatorerna omfattar programnamnet, ``%(prog)s`` och de flesta nyckelordsargument till :meth:`~ArgumentParser.add_argument`, t.ex. ``%(default)s`` och ``%(type)s``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:bb7c9a2b21ca03979b9ab279476ffa2a:l:sv",
+    "source": ">>> parser = argparse.ArgumentParser(prog='frobble')\n>>> parser.add_argument('bar', nargs='?', type=int, default=42,\n...                     help='the bar to %(prog)s (default: %(default)s)')\n>>> parser.print_help()\nusage: frobble [-h] [bar]\n\npositional arguments:\n bar     the bar to frobble (default: 42)\n\noptions:\n -h, --help  show this help message and exit",
+    "previous": ">>> parser = argparse.ArgumentParser(prog='frobble')\n>>> parser.add_argument('bar', nargs='?', type=int, default=42,\n... help='stapeln till %(prog)s (standard: %(default)s)')\n>>> parser.print_help()\nanvändning: frobble [-h] [bar]\n\npositionella argument:\n bar baren till frobble (standard: 42)\n\nalternativ:\n -h, --help visa detta hjälpmeddelande och avsluta",
+    "proposal": ">>> parser = argparse.ArgumentParser(prog='frobble')\n>>> parser.add_argument('bar', nargs='?', type=int, default=42,\n...                     help='the bar to %(prog)s (default: %(default)s)')\n>>> parser.print_help()\nusage: frobble [-h] [bar]\n\npositional arguments:\n bar     the bar to frobble (default: 42)\n\noptions:\n -h, --help  show this help message and exit",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:8592bb2c86774d202bdd2aaa4823cd29:l:sv",
+    "source": "As the help string supports %-formatting, if you want a literal ``%`` to appear in the help string, you must escape it as ``%%``.",
+    "previous": "Eftersom hjälpsträngen stöder %-f-matrisering måste du, om du vill att en bokstavlig ``%`` ska visas i hjälpsträngen, escapen den som ``%%``.",
+    "proposal": "Eftersom hjälpsträngen stöder %-formatering måste du skriva ``%%`` om ett bokstavligt ``%`` ska visas i hjälpsträngen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:58f22d78e56defa11eba838b9bee9c68:l:sv",
+    "source": ":mod:`!argparse` supports silencing the help entry for certain options, by setting the ``help`` value to ``argparse.SUPPRESS``::",
+    "previous": ":mod:`!argparse` stöder att tysta ner hjälptexten för vissa alternativ genom att ställa in värdet ``help`` till ``argparse.SUPPRESS``::",
+    "proposal": ":mod:`!argparse` stöder att tysta ner hjälptexten för vissa alternativ genom att ställa in värdet ``help`` till ``argparse.SUPPRESS``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:9952bd0618ad983946e83a096dd7261c:l:sv",
+    "source": ">>> parser = argparse.ArgumentParser(prog='frobble')\n>>> parser.add_argument('--foo', help=argparse.SUPPRESS)\n>>> parser.print_help()\nusage: frobble [-h]\n\noptions:\n  -h, --help  show this help message and exit",
+    "previous": ">>> parser = argparse.ArgumentParser(prog='frobble')\n>>> parser.add_argument('--foo', help=argparse.SUPPRESS)\n>>> parser.print_help()\nanvändning: frobble [-h]\n\nalternativ:\n  -h, --help visa detta hjälpmeddelande och avsluta",
+    "proposal": ">>> parser = argparse.ArgumentParser(prog='frobble')\n>>> parser.add_argument('--foo', help=argparse.SUPPRESS)\n>>> parser.print_help()\nusage: frobble [-h]\n\noptions:\n  -h, --help  show this help message and exit",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:ff7bb032dabe31be830d550a59a65ada:l:sv",
+    "source": "When :class:`ArgumentParser` generates help messages, it needs some way to refer to each expected argument.  By default, :class:`!ArgumentParser` objects use the dest_ value as the \"name\" of each object.  By default, for positional argument actions, the dest_ value is used directly, and for optional argument actions, the dest_ value is uppercased.  So, a single positional argument with ``dest='bar'`` will be referred to as ``bar``. A single optional argument ``--foo`` that should be followed by a single command-line argument will be referred to as ``FOO``.  An example::",
+    "previous": "När :class:`ArgumentParser` genererar hjälpmeddelanden behöver den något sätt att hänvisa till varje förväntat argument.  Som standard använder :class:`!ArgumentParser`-objekt dest_-värdet som \"namn\" för varje objekt.  Som standard används dest_-värdet direkt för åtgärder med positionella argument, och för åtgärder med valfria argument används dest_-värdet med versaler.  Ett enskilt positionellt argument med ``dest='bar'`` kommer alltså att kallas ``bar``. Ett enda valfritt argument ``--foo`` som ska följas av ett enda kommandoradsargument kommer att refereras till som ``FOO``.  Ett exempel::",
+    "proposal": "När :class:`ArgumentParser` genererar hjälpmeddelanden behöver den något sätt att hänvisa till varje förväntat argument.  Som standard använder :class:`!ArgumentParser`-objekt dest_-värdet som \"namn\" för varje objekt.  Som standard används dest_-värdet direkt för åtgärder med positionella argument, och för åtgärder med valfria argument används dest_-värdet med versaler.  Ett enskilt positionellt argument med ``dest='bar'`` kommer alltså att kallas ``bar``. Ett enda valfritt argument ``--foo`` som ska följas av ett enda kommandoradsargument kommer att refereras till som ``FOO``.  Ett exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:e3c6740e2a393df210c516fe85253b3e:l:sv",
+    "source": ">>> parser = argparse.ArgumentParser()\n>>> parser.add_argument('--foo')\n>>> parser.add_argument('bar')\n>>> parser.parse_args('X --foo Y'.split())\nNamespace(bar='X', foo='Y')\n>>> parser.print_help()\nusage:  [-h] [--foo FOO] bar\n\npositional arguments:\n bar\n\noptions:\n -h, --help  show this help message and exit\n --foo FOO",
+    "previous": ">>> parser = argparse.ArgumentParser()\n>>> parser.lägg_till_argument('--foo')\n>>> parser.lägg_till_argument('bar')\n>>> parser.parse_args('X --foo Y'.split())\nNamnrymd(bar='X', foo='Y')\n>>> parser.print_help()\nanvändning:  [-h] [--foo FOO] bar\n\npositionella argument:\n bar\n\nalternativ:\n -h, --help visa detta hjälpmeddelande och avsluta\n --foo FOO",
+    "proposal": ">>> parser = argparse.ArgumentParser()\n>>> parser.add_argument('--foo')\n>>> parser.add_argument('bar')\n>>> parser.parse_args('X --foo Y'.split())\nNamespace(bar='X', foo='Y')\n>>> parser.print_help()\nusage:  [-h] [--foo FOO] bar\n\npositional arguments:\n bar\n\noptions:\n -h, --help  show this help message and exit\n --foo FOO",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:d4860a74561e1f0ebfb705f4f2fea3fa:l:sv",
+    "source": "An alternative name can be specified with ``metavar``::",
+    "previous": "Ett alternativt namn kan anges med ``metavar``::",
+    "proposal": "Ett alternativt namn kan anges med ``metavar``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:bc99bc68aaecc7c4e548f53d1debb24e:l:sv",
+    "source": ">>> parser = argparse.ArgumentParser()\n>>> parser.add_argument('--foo', metavar='YYY')\n>>> parser.add_argument('bar', metavar='XXX')\n>>> parser.parse_args('X --foo Y'.split())\nNamespace(bar='X', foo='Y')\n>>> parser.print_help()\nusage:  [-h] [--foo YYY] XXX\n\npositional arguments:\n XXX\n\noptions:\n -h, --help  show this help message and exit\n --foo YYY",
+    "previous": ">>> parser = argparse.ArgumentParser()\n>>> parser.add_argument('--foo', metavar='YYY')\n>>> parser.add_argument('bar', metavar='XXX')\n>>> parser.parse_args('X --foo Y'.split())\nNamnrymd(bar='X', foo='Y')\n>>> parser.print_help()\nanvändning:  [-h] [--foo YYYY] XXX\n\npositionella argument:\n XXX\n\nalternativ:\n -h, --help visa detta hjälpmeddelande och avsluta\n --foo YYY",
+    "proposal": ">>> parser = argparse.ArgumentParser()\n>>> parser.add_argument('--foo', metavar='YYY')\n>>> parser.add_argument('bar', metavar='XXX')\n>>> parser.parse_args('X --foo Y'.split())\nNamespace(bar='X', foo='Y')\n>>> parser.print_help()\nusage:  [-h] [--foo YYY] XXX\n\npositional arguments:\n XXX\n\noptions:\n -h, --help  show this help message and exit\n --foo YYY",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:5cdafd366873a76cef1918f1d52ca7ad:l:sv",
+    "source": "Note that ``metavar`` only changes the *displayed* name - the name of the attribute on the :meth:`~ArgumentParser.parse_args` object is still determined by the dest_ value.",
+    "previous": "Observera att ``metavar`` endast ändrar det *visade* namnet - attributets namn på :meth:`~ArgumentParser.parse_args`-objektet bestäms fortfarande av dest_-värdet.",
+    "proposal": "Observera att ``metavar`` endast ändrar det *visade* namnet. Attributets namn på :meth:`~ArgumentParser.parse_args`-objektet bestäms fortfarande av värdet för dest_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:fd0b0b5bbdadf8992b419d1c37759164:l:sv",
+    "source": "Different values of ``nargs`` may cause the metavar to be used multiple times. Providing a tuple to ``metavar`` specifies a different display for each of the arguments::",
+    "previous": "Olika värden på ``nargs`` kan göra att metavar används flera gånger. Om man ger en tupel till ``metavar`` anges en annan visning för vart och ett av argumenten::",
+    "proposal": "Olika värden på ``nargs`` kan göra att metavar används flera gånger. Om man ger en tupel till ``metavar`` anges en annan visning för vart och ett av argumenten::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:2232d7beda77bc9c86611bdc88530b68:l:sv",
+    "source": ">>> parser = argparse.ArgumentParser(prog='PROG')\n>>> parser.add_argument('-x', nargs=2)\n>>> parser.add_argument('--foo', nargs=2, metavar=('bar', 'baz'))\n>>> parser.print_help()\nusage: PROG [-h] [-x X X] [--foo bar baz]\n\noptions:\n -h, --help     show this help message and exit\n -x X X\n --foo bar baz",
+    "previous": ">>> parser = argparse.ArgumentParser(prog='PROG')\n>>> parser.add_argument('-x', nargs=2)\n>>> parser.add_argument('--foo', nargs=2, metavar=('bar', 'baz'))\n>>> parser.print_help()\nanvändning: PROG [-h] [-x X X] [--foo bar baz]\n\nalternativ:\n -h, --help visa detta hjälpmeddelande och avsluta\n -x X X\n --foo bar baz",
+    "proposal": ">>> parser = argparse.ArgumentParser(prog='PROG')\n>>> parser.add_argument('-x', nargs=2)\n>>> parser.add_argument('--foo', nargs=2, metavar=('bar', 'baz'))\n>>> parser.print_help()\nusage: PROG [-h] [-x X X] [--foo bar baz]\n\noptions:\n -h, --help     show this help message and exit\n -x X X\n --foo bar baz",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:2d080c000c0bbcc1fab48ac5b647c947:l:sv",
+    "source": "Most :class:`ArgumentParser` actions add some value as an attribute of the object returned by :meth:`~ArgumentParser.parse_args`.  The name of this attribute is determined by the ``dest`` keyword argument of :meth:`~ArgumentParser.add_argument`.  For positional argument actions, ``dest`` is normally supplied as the first argument to :meth:`~ArgumentParser.add_argument`::",
+    "previous": "De flesta :class:`ArgumentParser`-åtgärder lägger till ett värde som ett attribut för det objekt som returneras av :meth:`~ArgumentParser.parse_args`.  Namnet på detta attribut bestäms av nyckelordsargumentet ``dest`` i :meth:`~ArgumentParser.add_argument`.  För åtgärder med positionella argument anges ``dest`` normalt som det första argumentet till :meth:`~ArgumentParser.add_argument`::",
+    "proposal": "De flesta :class:`ArgumentParser`-åtgärder lägger till ett värde som ett attribut för det objekt som returneras av :meth:`~ArgumentParser.parse_args`.  Namnet på detta attribut bestäms av nyckelordsargumentet ``dest`` i :meth:`~ArgumentParser.add_argument`.  För åtgärder med positionella argument anges ``dest`` normalt som det första argumentet till :meth:`~ArgumentParser.add_argument`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:85df12bea621993ad70753f989690838:l:sv",
+    "source": ">>> parser = argparse.ArgumentParser()\n>>> parser.add_argument('bar')\n>>> parser.parse_args(['XXX'])\nNamespace(bar='XXX')",
+    "previous": ">>> parser = argparse.ArgumentParser()\n>>> parser.lägg_till_argument('bar')\n>>> parser.parse_args(['XXX'])\nNamnrymd(bar='XXX')",
+    "proposal": ">>> parser = argparse.ArgumentParser()\n>>> parser.add_argument('bar')\n>>> parser.parse_args(['XXX'])\nNamespace(bar='XXX')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:9da1e67893a59bc090dfc3d2ca070cb0:l:sv",
+    "source": "``dest`` allows a custom attribute name to be provided::",
+    "previous": "``dest`` tillåter att ett anpassat attributnamn anges::",
+    "proposal": "``dest`` tillåter att ett anpassat attributnamn anges::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:b1627d578bce112817b6ffb7236e58cf:l:sv",
+    "source": ">>> parser = argparse.ArgumentParser()\n>>> parser.add_argument('--foo', dest='bar')\n>>> parser.parse_args('--foo XXX'.split())\nNamespace(bar='XXX')",
+    "previous": ">>> parser = argparse.ArgumentParser()\n>>> parser.add_argument('--foo', dest='bar')\n>>> parser.parse_args('--foo XXX'.split())\nNamnrymd(bar='XXX')",
+    "proposal": ">>> parser = argparse.ArgumentParser()\n>>> parser.add_argument('--foo', dest='bar')\n>>> parser.parse_args('--foo XXX'.split())\nNamespace(bar='XXX')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:faf437ff09c7aeef5762623d0075e8da:l:sv",
+    "source": "During a project's lifetime, some arguments may need to be removed from the command line. Before removing them, you should inform your users that the arguments are deprecated and will be removed. The ``deprecated`` keyword argument of :meth:`~ArgumentParser.add_argument`, which defaults to ``False``, specifies if the argument is deprecated and will be removed in the future. For arguments, if ``deprecated`` is ``True``, then a warning will be printed to :data:`sys.stderr` when the argument is used::",
+    "previous": "Under ett projekts livstid kan vissa argument behöva tas bort från kommandoraden. Innan du tar bort dem bör du informera dina användare om att argumenten är föråldrade och kommer att tas bort. Nyckelordsargumentet ``deprecated`` i :meth:`~ArgumentParser.add_argument`, som har ``False`` som standard, anger om argumentet är föråldrat och kommer att tas bort i framtiden. För argument, om ``deprecated`` är ``True``, kommer en varning att skrivas ut till :data:`sys.stderr` när argumentet används::",
+    "proposal": "Under ett projekts livstid kan vissa argument behöva tas bort från kommandoraden. Innan du tar bort dem bör du informera dina användare om att argumenten är föråldrade och kommer att tas bort. Nyckelordsargumentet ``deprecated`` i :meth:`~ArgumentParser.add_argument`, som har ``False`` som standard, anger om argumentet är föråldrat och kommer att tas bort i framtiden. För argument, om ``deprecated`` är ``True``, kommer en varning att skrivas ut till :data:`sys.stderr` när argumentet används::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:fe718b264b11d5969061cabc64929ae5:l:sv",
+    "source": ">>> import argparse\n>>> parser = argparse.ArgumentParser(prog='snake.py')\n>>> parser.add_argument('--legs', default=0, type=int, deprecated=True)\n>>> parser.parse_args([])\nNamespace(legs=0)\n>>> parser.parse_args(['--legs', '4'])\nsnake.py: warning: option '--legs' is deprecated\nNamespace(legs=4)",
+    "previous": ">>> import argparse\n>>> parser = argparse.ArgumentParser(prog='snake.py')\n>>> parser.add_argument('--legs', default=0, type=int, deprecated=True)\n>>> parser.parse_args([])\nNamnområde(ben=0)\n>>> parser.parse_args(['--legs', '4'])\nsnake.py: varning: alternativet '--legs' är föråldrat\nNamnrymd(ben=4)",
+    "proposal": ">>> import argparse\n>>> parser = argparse.ArgumentParser(prog='snake.py')\n>>> parser.add_argument('--legs', default=0, type=int, deprecated=True)\n>>> parser.parse_args([])\nNamespace(legs=0)\n>>> parser.parse_args(['--legs', '4'])\nsnake.py: warning: option '--legs' is deprecated\nNamespace(legs=4)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:ba071b8f0384544e2ec9b1731777e386:l:sv",
+    "source": "Action classes",
+    "previous": "Åtgärdsklasser",
+    "proposal": "Åtgärdsklasser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:970becb9a7a07aff69cf47b7090f6cf0:l:sv",
+    "source": ":class:`!Action` classes implement the Action API, a callable which returns a callable which processes arguments from the command-line. Any object which follows this API may be passed as the ``action`` parameter to :meth:`~ArgumentParser.add_argument`.",
+    "previous": ":class:`!Action`-klasser implementerar Action API, en anropsbar som returnerar en anropsbar som bearbetar argument från kommandoraden. Alla objekt som följer detta API kan skickas som parametern ``action`` till :meth:`~ArgumentParser.add_argument`.",
+    "proposal": ":class:`!Action`-klasser implementerar Action-API:t, ett anropbart objekt som returnerar ett anropbart objekt som behandlar argument från kommandoraden. Alla objekt som följer detta API kan skickas som parametern ``action`` till :meth:`~ArgumentParser.add_argument`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:966ac281e2dab60fdd6f2c447d142526:l:sv",
+    "source": ":class:`!Action` objects are used by an :class:`ArgumentParser` to represent the information needed to parse a single argument from one or more strings from the command line. The :class:`!Action` class must accept the two positional arguments plus any keyword arguments passed to :meth:`ArgumentParser.add_argument` except for the ``action`` itself.",
+    "previous": ":class:`!Action`-objekt används av en :class:`ArgumentParser` för att representera den information som behövs för att analysera ett enda argument från en eller flera strängar från kommandoraden. Klassen :class:`!Action` måste acceptera de två positionella argumenten plus alla nyckelordsargument som skickas till :meth:`ArgumentParser.add_argument` förutom själva ``action``.",
+    "proposal": ":class:`!Action`-objekt används av en :class:`ArgumentParser` för att representera den information som behövs för att analysera ett enda argument från en eller flera strängar från kommandoraden. Klassen :class:`!Action` måste acceptera de två positionella argumenten plus alla nyckelordsargument som skickas till :meth:`ArgumentParser.add_argument` förutom själva ``action``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
