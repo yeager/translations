@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:a908b595731de048a9c699008ed18dd5:l:sv",
+    "source": "Decorator for creating overloaded functions and methods.",
+    "previous": "Dekorator för att skapa överladdade funktioner och metoder.",
+    "proposal": "Dekorator för att skapa överladdade funktioner och metoder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:a59ccf478c3b2a4b9cf72591b57ed948:l:sv",
+    "source": "The ``@overload`` decorator allows describing functions and methods that support multiple different combinations of argument types. A series of ``@overload``-decorated definitions must be followed by exactly one non-``@overload``-decorated definition (for the same function/method).",
+    "previous": "Dekoratorn ``@overload`` gör det möjligt att beskriva funktioner och metoder som stöder flera olika kombinationer av argumenttyper. En serie definitioner med dekoratorn ``@overload`` måste följas av exakt en definition utan dekoratorn ``@overload`` (för samma funktion/metod).",
+    "proposal": "Dekoratorn ``@overload`` gör det möjligt att beskriva funktioner och metoder som stöder flera olika kombinationer av argumenttyper. En serie definitioner med dekoratorn ``@overload`` måste följas av exakt en definition utan dekoratorn ``@overload`` (för samma funktion/metod).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:51f97d431e072a10d48a3ff8dce0bd1b:l:sv",
+    "source": "``@overload``-decorated definitions are for the benefit of the type checker only, since they will be overwritten by the non-``@overload``-decorated definition. The non-``@overload``-decorated definition, meanwhile, will be used at runtime but should be ignored by a type checker.  At runtime, calling an ``@overload``-decorated function directly will raise :exc:`NotImplementedError`.",
+    "previous": "Definitioner med `@overload`\\-dekoration är endast till för typkontroll, eftersom de kommer att skrivas över av definitioner utan `@overload`\\-dekoration. Definitioner utan `@overload`\\-dekoration kommer däremot att användas vid körning, men bör ignoreras av typkontrollen. Vid körning kommer ett direkt anrop av en funktion med `@overload`\\-dekoration att generera :exc:`NotImplementedError`.",
+    "proposal": "Definitioner med dekoratorn ``@overload`` är endast till för typkontrolleraren, eftersom de skrivs över av definitionen utan ``@overload``. Definitionen utan ``@overload`` används däremot vid körning men bör ignoreras av en typkontrollerare. Vid körning ger ett direkt anrop till en funktion med dekoratorn ``@overload`` upphov till :exc:`NotImplementedError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:efa5a300ce9e5f811e2719e53b2253b1:l:sv",
+    "source": "An example of overload that gives a more precise type than can be expressed using a union or a type variable:",
+    "previous": "Ett exempel på överbelastning som ger en mer exakt typ än vad som kan uttryckas med hjälp av en union eller en typvariabel:",
+    "proposal": "Ett exempel på överbelastning som ger en mer exakt typ än vad som kan uttryckas med hjälp av en union eller en typvariabel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:b7df4bedc0974de24225a00b48454b99:l:sv",
+    "source": "@overload\ndef process(response: None) -> None:\n    ...\n@overload\ndef process(response: int) -> tuple[int, str]:\n    ...\n@overload\ndef process(response: bytes) -> str:\n    ...\ndef process(response):\n    ...  # actual implementation goes here",
+    "previous": "@överbelastning\ndef process(svar: None) -> None:\n    ...\n@överbelastning\ndef process(response: int) -> tuple[int, str]:\n    ...\n@överbelastning\ndef process(svar: bytes) -> str:\n    ...\ndef process(svar):\n    ...  # faktisk implementering går här",
+    "proposal": "@overload\ndef process(response: None) -> None:\n    ...\n@overload\ndef process(response: int) -> tuple[int, str]:\n    ...\n@overload\ndef process(response: bytes) -> str:\n    ...\ndef process(response):\n    ...  # actual implementation goes here",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:1528c1d4babed6c4c13930c430bd5f64:l:sv",
+    "source": "See :pep:`484` for more details and comparison with other typing semantics.",
+    "previous": "Se :pep:`484` för mer information och jämförelse med annan typningssemantik.",
+    "proposal": "Se :pep:`484` för mer information och jämförelse med annan typningssemantik.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:6f43be565203ef1d98842d3d27f3e516:l:sv",
+    "source": "Overloaded functions can now be introspected at runtime using :func:`get_overloads`.",
+    "previous": "Överladdade funktioner kan nu introspekteras vid körning med :func:`get_overloads`.",
+    "proposal": "Överlagrade funktioner kan nu inspekteras vid körning med :func:`get_overloads`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:4462855ba19f11455f2d2327c2f0387b:l:sv",
+    "source": "``get_overloads()`` can be used for introspecting an overloaded function at runtime.",
+    "previous": "``get_overloads()`` kan användas för att introspektera en överbelastad funktion under körning.",
+    "proposal": "``get_overloads()`` kan användas för att inspektera en överlagrad funktion vid körning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:87d0e9e433e0a30919ff8bdc43297978:l:sv",
+    "source": "Clear all registered overloads in the internal registry.",
+    "previous": "Rensa alla registrerade överbelastningar i det interna registret.",
+    "proposal": "Rensa alla registrerade överlagringar i det interna registret.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:45ce9f64e16edf8714f522be24c0358e:l:sv",
+    "source": "This can be used to reclaim the memory used by the registry.",
+    "previous": "Detta kan användas för att återta det minne som används av registret.",
+    "proposal": "Detta kan användas för att återta det minne som används av registret.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:bbb269559917c8807957db0d9a0e4b5e:l:sv",
+    "source": "Decorator to indicate final methods and final classes.",
+    "previous": "Dekorator för att ange slutgiltiga metoder och slutgiltiga klasser.",
+    "proposal": "Dekorator för att ange slutgiltiga metoder och klasser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:b9f1c74c6701443a69b5d60a4b11e919:l:sv",
+    "source": "Decorating a method with ``@final`` indicates to a type checker that the method cannot be overridden in a subclass. Decorating a class with ``@final`` indicates that it cannot be subclassed.",
+    "previous": "Att dekorera en metod med ``@final`` indikerar för en typkontrollant att metoden inte kan åsidosättas i en underklass. Att dekorera en klass med ``@final`` indikerar att den inte kan subklassas.",
+    "proposal": "Att dekorera en metod med ``@final`` indikerar för en typkontrollerare att metoden inte kan åsidosättas i en underklass. Att dekorera en klass med ``@final`` indikerar att den inte kan subklassas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:ddca386b4348e0c257a901e520103695:l:sv",
+    "source": "class Base:\n    @final\n    def done(self) -> None:\n        ...\nclass Sub(Base):\n    def done(self) -> None:  # Error reported by type checker\n        ...\n\n@final\nclass Leaf:\n    ...\nclass Other(Leaf):  # Error reported by type checker\n    ...",
+    "previous": "class Base:\n    @final\n    def done(self) -> None:\n        ...\nclass Sub(Base):\n    def done(self) -> None:  # Error reported by type checker\n        ...\n\n@final\nclass Leaf:\n    ...\nclass Other(Leaf):  # Error reported by type checker\n    ...",
+    "proposal": "class Base:\n    @final\n    def done(self) -> None:\n        ...\nclass Sub(Base):\n    def done(self) -> None:  # Error reported by type checker\n        ...\n\n@final\nclass Leaf:\n    ...\nclass Other(Leaf):  # Error reported by type checker\n    ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:a3ad1f1aaa2a8138f78c872573b476ce:l:sv",
+    "source": "The decorator will now attempt to set a ``__final__`` attribute to ``True`` on the decorated object. Thus, a check like ``if getattr(obj, \"__final__\", False)`` can be used at runtime to determine whether an object ``obj`` has been marked as final. If the decorated object does not support setting attributes, the decorator returns the object unchanged without raising an exception.",
+    "previous": "Dekoratorn kommer nu att försöka sätta attributet ``__final__`` till ``True`` på det dekorerade objektet. Således kan en kontroll som ``if getattr(obj, \"__final__\", False)`` användas vid runtime för att avgöra om ett objekt ``obj`` har markerats som final. Om det dekorerade objektet inte har stöd för att sätta attribut, returnerar dekoratorn objektet oförändrat utan att skapa ett undantag.",
+    "proposal": "Dekoratorn kommer nu att försöka sätta attributet ``__final__`` till ``True`` på det dekorerade objektet. Således kan en kontroll som ``if getattr(obj, \"__final__\", False)`` användas vid runtime för att avgöra om ett objekt ``obj`` har markerats som final. Om det dekorerade objektet inte har stöd för att sätta attribut, returnerar dekoratorn objektet oförändrat utan att skapa ett undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:dfab26fc5b811dff802c532622fc7bea:l:sv",
+    "source": "Decorator to indicate that annotations are not type hints.",
+    "previous": "Dekorator för att ange att annotationer inte är typtips.",
+    "proposal": "Dekorator för att ange att annoteringar inte är typangivelser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:ef02371a8f71f973548d131672f63208:l:sv",
+    "source": "This works as a class or function :term:`decorator`.  With a class, it applies recursively to all methods and classes defined in that class (but not to methods defined in its superclasses or subclasses). Type checkers will ignore all annotations in a function or class with this decorator.",
+    "previous": "Detta fungerar som en klass eller funktion :term:`decorator`.  För en klass gäller den rekursivt för alla metoder och klasser som definieras i den klassen (men inte för metoder som definieras i dess superklasser eller subklasser). Typkontrollanter ignorerar alla annoteringar i en funktion eller klass med denna dekorator.",
+    "proposal": "Detta fungerar som en klass eller funktion :term:`decorator`.  För en klass gäller den rekursivt för alla metoder och klasser som definieras i den klassen (men inte för metoder som definieras i dess superklasser eller subklasser). Typkontrollerare ignorerar alla annoteringar i en funktion eller klass med denna dekorator.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:e41b4482b161df250e254e5ccbf9d6ea:l:sv",
+    "source": "``@no_type_check`` mutates the decorated object in place.",
+    "previous": "``@no_type_check`` muterar det dekorerade objektet på plats.",
+    "proposal": "``@no_type_check`` muterar det dekorerade objektet på plats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:03a250628f92744b9a85f7d889ba6819:l:sv",
+    "source": "Decorator to indicate that a method in a subclass is intended to override a method or attribute in a superclass.",
+    "previous": "Dekorator för att ange att en metod i en subklass är avsedd att åsidosätta en metod eller ett attribut i en superklass.",
+    "proposal": "Dekorator för att ange att en metod i en subklass är avsedd att åsidosätta en metod eller ett attribut i en superklass.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:b4d6575abd731361d0d4481e6074e0e7:l:sv",
+    "source": "Type checkers should emit an error if a method decorated with ``@override`` does not, in fact, override anything. This helps prevent bugs that may occur when a base class is changed without an equivalent change to a child class.",
+    "previous": "Typkontroller bör avge ett felmeddelande om en metod som dekorerats med ``@override`` i själva verket inte åsidosätter något. Detta hjälper till att förhindra buggar som kan uppstå när en basklass ändras utan att en underordnad klass ändras på motsvarande sätt.",
+    "proposal": "Typkontrollerare bör avge ett felmeddelande om en metod som dekorerats med ``@override`` i själva verket inte åsidosätter något. Detta hjälper till att förhindra buggar som kan uppstå när en basklass ändras utan att en underordnad klass ändras på motsvarande sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:13fd1fc539ad88c6fe3d95353243fab8:l:sv",
+    "source": "class Base:\n    def log_status(self) -> None:\n        ...\n\nclass Sub(Base):\n    @override\n    def log_status(self) -> None:  # Okay: overrides Base.log_status\n        ...\n\n    @override\n    def done(self) -> None:  # Error reported by type checker\n        ...",
+    "previous": "class Base:\n    def log_status(self) -> None:\n        ...\n\nclass Sub(Base):\n    @override\n    def log_status(self) -> None:  # Okay: overrides Base.log_status\n        ...\n\n    @override\n    def done(self) -> None:  # Error reported by type checker\n        ...",
+    "proposal": "class Base:\n    def log_status(self) -> None:\n        ...\n\nclass Sub(Base):\n    @override\n    def log_status(self) -> None:  # Okay: overrides Base.log_status\n        ...\n\n    @override\n    def done(self) -> None:  # Error reported by type checker\n        ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:3006704f6cc2deedc514271bab6579b1:l:sv",
+    "source": "There is no runtime checking of this property.",
+    "previous": "Det finns ingen runtime-kontroll av denna egenskap.",
+    "proposal": "Denna egenskap kontrolleras inte vid körning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:0229dfaea3b838af78009975786b9de5:l:sv",
+    "source": "The decorator will attempt to set an ``__override__`` attribute to ``True`` on the decorated object. Thus, a check like ``if getattr(obj, \"__override__\", False)`` can be used at runtime to determine whether an object ``obj`` has been marked as an override.  If the decorated object does not support setting attributes, the decorator returns the object unchanged without raising an exception.",
+    "previous": "Dekoratorn kommer att försöka sätta ett ``__override__`` attribut till ``True`` på det dekorerade objektet. Således kan en kontroll som ``if getattr(obj, \"__override__\", False)`` användas vid körning för att avgöra om ett objekt ``obj`` har markerats som en åsidosättning.  Om det dekorerade objektet inte har stöd för att ställa in attribut, returnerar dekoratorn objektet oförändrat utan att skapa ett undantag.",
+    "proposal": "Dekoratorn kommer att försöka sätta ett ``__override__`` attribut till ``True`` på det dekorerade objektet. Således kan en kontroll som ``if getattr(obj, \"__override__\", False)`` användas vid körning för att avgöra om ett objekt ``obj`` har markerats som en åsidosättning.  Om det dekorerade objektet inte har stöd för att ställa in attribut, returnerar dekoratorn objektet oförändrat utan att skapa ett undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:e865472c4c7946da7dea1c3896e0f184:l:sv",
+    "source": "See :pep:`698` for more details.",
+    "previous": "Se :pep:`698` för mer information.",
+    "proposal": "Se :pep:`698` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:5e2b12a9a549bd9fe5986c83da6e0451:l:sv",
+    "source": "Decorator to mark a class or function as unavailable at runtime.",
+    "previous": "Dekorator för att markera att en klass eller funktion inte är tillgänglig vid körning.",
+    "proposal": "Dekorator för att markera att en klass eller funktion inte är tillgänglig vid körning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:9ea4b11506610a32fc968b7b0ac25b21:l:sv",
+    "source": "This decorator is itself not available at runtime. It is mainly intended to mark classes that are defined in type stub files if an implementation returns an instance of a private class::",
+    "previous": "Denna dekorator är i sig inte tillgänglig vid körning. Den är främst avsedd att markera klasser som definieras i typstub-filer om en implementation returnerar en instans av en privat klass::",
+    "proposal": "Denna dekorator är i sig inte tillgänglig vid körning. Den är främst avsedd att markera klasser som definieras i typstubbsfiler om en implementation returnerar en instans av en privat klass::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:72b2ab3a88feb48dcdb16fc37db7ca3a:l:sv",
+    "source": "@type_check_only\nclass Response:  # private or not available at runtime\n    code: int\n    def get_header(self, name: str) -> str: ...\n\ndef fetch_response() -> Response: ...",
+    "previous": "@typ_kontroll_endast\nklass Svar:  # privat eller inte tillgänglig vid körning\n    kod: int\n    def get_header(self, name: str) -> str: ...\n\ndef fetch_response() -> Svar: ...",
+    "proposal": "@type_check_only\nclass Response:  # private or not available at runtime\n    code: int\n    def get_header(self, name: str) -> str: ...\n\ndef fetch_response() -> Response: ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:52897f095174f82989b01e424bfc5f78:l:sv",
+    "source": "Note that returning instances of private classes is not recommended. It is usually preferable to make such classes public.",
+    "previous": "Observera att det inte är rekommenderat att returnera instanser av privata klasser. Det är oftast att föredra att göra sådana klasser publika.",
+    "proposal": "Observera att det inte är rekommenderat att returnera instanser av privata klasser. Det är oftast att föredra att göra sådana klasser publika.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:3a22ebc51bff13939cc29b0d3ef1149b:l:sv",
+    "source": "Introspection helpers",
+    "previous": "Hjälpmedel för introspektion",
+    "proposal": "Hjälpmedel för introspektion",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:8b6799c6a44b6782710aad7885a232f9:l:sv",
+    "source": "Forward references encoded as string literals or :class:`ForwardRef` objects are handled by evaluating them in *globalns*, *localns*, and (where applicable) *obj*'s :ref:`type parameter <type-params>` namespace. If *globalns* or *localns* is not given, appropriate namespace dictionaries are inferred from *obj*.",
+    "previous": "Framåtriktade referenser som kodas som stränglitteraler eller :class:`ForwardRef`\\-objekt hanteras genom att de utvärderas i *globalns*, *localns* och (i förekommande fall) *obj*:s :ref:`typparameter <type-params>` namnrymd. Om *globalns* eller *localns* inte anges, härleds lämpliga namnrymdsordböcker från *obj*.",
+    "proposal": "Framåtriktade referenser som kodas som stränglitteraler eller :class:`ForwardRef`\\-objekt hanteras genom att de utvärderas i *globalns*, *localns* och (i förekommande fall) *obj*:s :ref:`typparameter <type-params>` namnrymd. Om *globalns* eller *localns* inte anges, härleds lämpliga namnrymdsordböcker från *obj*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:7da5c6fea840ec1e4eabec19a8fb506a:l:sv",
+    "source": "``None`` is replaced with :class:`types.NoneType`.",
+    "previous": "``None`` ersätts med :class:`types.NoneType`.",
+    "proposal": "``None`` ersätts med :class:`types.NoneType`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:d3e6495d43c0a7d24184d0ae2241e859:l:sv",
+    "source": "Added ``include_extras`` parameter as part of :pep:`593`. See the documentation on :data:`Annotated` for more information.",
+    "previous": "Lade till parametern ``include_extras`` som en del av :pep:`593`. Se dokumentationen för :data:`Annotated` för mer information.",
+    "proposal": "Lade till parametern ``include_extras`` som en del av :pep:`593`. Se dokumentationen för :data:`Annotated` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:97428a960cdf820a9dbfc173905556f8:l:sv",
+    "source": "Previously, ``Optional[t]`` was added for function and method annotations if a default value equal to ``None`` was set. Now the annotation is returned unchanged.",
+    "previous": "Tidigare lades ``Optional[t]`` till för funktions- och metodannoteringar om ett standardvärde som var lika med ``None`` angavs. Nu returneras annoteringen oförändrad.",
+    "proposal": "Tidigare lades ``Optional[t]`` till för funktions- och metodannoteringar om ett standardvärde som var lika med ``None`` angavs. Nu returneras annoteringen oförändrad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:690fce0c3b8b964d76853cbd35c3e101:l:sv",
+    "source": "Get the unsubscripted version of a type: for a typing object of the form ``X[Y, Z, ...]`` return ``X``.",
+    "previous": "Hämta den osubscripterade versionen av en typ: för ett typobjekt av formen ``X[Y, Z, ...]`` returneras ``X``.",
+    "proposal": "Hämta versionen av en typ utan typargument. För ett typobjekt av formen ``X[Y, Z, ...]`` returneras ``X``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:303de34bbfee8dc8df6a8e84dd3e6ab6:l:sv",
+    "source": "If ``X`` is a typing-module alias for a builtin or :mod:`collections` class, it will be normalized to the original class. If ``X`` is an instance of :class:`ParamSpecArgs` or :class:`ParamSpecKwargs`, return the underlying :class:`ParamSpec`. Return ``None`` for unsupported objects.",
+    "previous": "Om ``X`` är ett typing-module alias för en inbyggd klass eller :mod:`collections` klass, kommer den att normaliseras till den ursprungliga klassen. Om ``X`` är en instans av :class:`ParamSpecArgs` eller :class:`ParamSpecKwargs`, returneras den underliggande :class:`ParamSpec`. Returnerar ``None`` för objekt som inte stöds.",
+    "proposal": "Om ``X`` är ett alias i modulen typing för en inbyggd klass eller en klass i :mod:`collections`, normaliseras det till den ursprungliga klassen. Om ``X`` är en instans av :class:`ParamSpecArgs` eller :class:`ParamSpecKwargs` returneras underliggande :class:`ParamSpec`. Returnerar ``None`` för objekt som inte stöds.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:9270850e97cefc83decc6aeb70938ddc:l:sv",
+    "source": "Examples:",
+    "previous": "Exempel:",
+    "proposal": "Exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:7c03e433db496171fb6041f8c34a3f3d:l:sv",
+    "source": "Get type arguments with all substitutions performed: for a typing object of the form ``X[Y, Z, ...]`` return ``(Y, Z, ...)``.",
+    "previous": "Hämta typargument med alla substitutioner utförda: för ett typobjekt av formen ``X[Y, Z, ...]`` returneras ``(Y, Z, ...)``.",
+    "proposal": "Hämta typargument efter att alla substitutioner har gjorts. För ett typobjekt av formen ``X[Y, Z, ...]`` returneras ``(Y, Z, ...)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:bca6c200b9aeecb6e63fa8ee7afc653f:l:sv",
+    "source": "If ``X`` is a union or :class:`Literal` contained in another generic type, the order of ``(Y, Z, ...)`` may be different from the order of the original arguments ``[Y, Z, ...]`` due to type caching. Return ``()`` for unsupported objects.",
+    "previous": "Om ``X`` är en union eller :class:`Literal` som ingår i en annan generisk typ, kan ordningen på ``(Y, Z, ...)`` skilja sig från ordningen på de ursprungliga argumenten ``[Y, Z, ...]`` på grund av typcaching. Returnera ``()`` för objekt som inte stöds.",
+    "proposal": "Om ``X`` är en union eller :class:`Literal` som ingår i en annan generisk typ, kan ordningen på ``(Y, Z, ...)`` skilja sig från ordningen på de ursprungliga argumenten ``[Y, Z, ...]`` på grund av typcaching. Returnera ``()`` för objekt som inte stöds.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:016d4ae7c70bc84e947eba55d00bd235:l:sv",
+    "source": "assert get_args(int) == ()\nassert get_args(Dict[int, str]) == (int, str)\nassert get_args(Union[int, str]) == (int, str)",
+    "previous": "assert get_args(int) == ()\nassert get_args(Dict[int, str]) == (int, str)\nassert get_args(Union[int, str]) == (int, str)",
+    "proposal": "assert get_args(int) == ()\nassert get_args(Dict[int, str]) == (int, str)\nassert get_args(Union[int, str]) == (int, str)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:1993b930c91a385fdad364d4d9e49b79:l:sv",
+    "source": "Return the set of members defined in a :class:`Protocol`.",
+    "previous": "Returnerar den uppsättning medlemmar som definieras i en :class:`Protocol`.",
+    "proposal": "Returnerar den uppsättning medlemmar som definieras i en :class:`Protocol`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:a2b89429880add026d138586ed7ca2ef:l:sv",
+    "source": "Raise :exc:`TypeError` for arguments that are not Protocols.",
+    "previous": "Utlös :exc:`TypeError` för argument som inte är protokoll.",
+    "proposal": "Ge upphov till :exc:`TypeError` för argument som inte är protokoll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
