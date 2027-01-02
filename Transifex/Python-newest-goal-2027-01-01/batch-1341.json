@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:6b61ec1285b917c5bc289ef196df72fe:l:sv",
+    "source": "After initialization, Python programs can modify :data:`sys.path`.  The directory containing the script being run is placed at the beginning of the search path, ahead of the standard library path. This means that scripts in that directory will be loaded instead of modules of the same name in the library directory. This is an error unless the replacement is intended.  See section :ref:`tut-standardmodules` for more information.",
+    "previous": "Efter initialisering kan Python-program ändra :data:`sys.path`.  Den katalog som innehåller det skript som körs placeras i början av sökvägen, före standardbibliotekets sökväg. Detta innebär att skript i den katalogen kommer att laddas istället för moduler med samma namn i bibliotekskatalogen. Detta är ett fel om inte ersättningen är avsedd.  Se avsnitt :ref:`tut-standardmodules` för mer information.",
+    "proposal": "Efter initialisering kan Python-program ändra :data:`sys.path`.  Den katalog som innehåller det skript som körs placeras i början av sökvägen, före standardbibliotekets sökväg. Detta innebär att skript i den katalogen kommer att laddas istället för moduler med samma namn i bibliotekskatalogen. Detta är ett fel om inte ersättningen är avsedd.  Se avsnitt :ref:`tut-standardmodules` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:b3ba0a1e77ee69aa96097b28f1a61249:l:sv",
+    "source": "\"Compiled\" Python files",
+    "previous": "\"Kompilerade\" Python-filer",
+    "proposal": "\"Kompilerade\" Python-filer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:5e886dca2c0ad451b904ef73c247a292:l:sv",
+    "source": "To speed up loading modules, Python caches the compiled version of each module in the ``__pycache__`` directory under the name :file:`module.{version}.pyc`, where the version encodes the format of the compiled file; it generally contains the Python version number.  For example, in CPython release 3.3 the compiled version of spam.py would be cached as ``__pycache__/spam.cpython-33.pyc``.  This naming convention allows compiled modules from different releases and different versions of Python to coexist.",
+    "previous": "För att påskynda laddning av moduler cachar Python den kompilerade versionen av varje modul i katalogen ``__pycache__`` under namnet :file:`module.{version}.pyc``, där versionen kodar formatet för den kompilerade filen; den innehåller vanligtvis Pythons versionsnummer.  Till exempel, i CPython version 3.3 skulle den kompilerade versionen av spam.py cachelagras som ``__pycache__/spam.cpython-33.pyc``.  Denna namngivningskonvention gör det möjligt för kompilerade moduler från olika utgåvor och olika versioner av Python att samexistera.",
+    "proposal": "För att påskynda laddning av moduler cachar Python den kompilerade versionen av varje modul i katalogen ``__pycache__`` under namnet :file:`module.{version}.pyc`, där versionen kodar formatet för den kompilerade filen; den innehåller vanligtvis Pythons versionsnummer.  Till exempel, i CPython version 3.3 skulle den kompilerade versionen av spam.py cachelagras som ``__pycache__/spam.cpython-33.pyc``.  Denna namngivningskonvention gör det möjligt för kompilerade moduler från olika utgåvor och olika versioner av Python att samexistera.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:1013f2ce12eaa9fa640c4654c02d86e8:l:sv",
+    "source": "Python checks the modification date of the source against the compiled version to see if it's out of date and needs to be recompiled.  This is a completely automatic process.  Also, the compiled modules are platform-independent, so the same library can be shared among systems with different architectures.",
+    "previous": "Python kontrollerar källans ändringsdatum mot den kompilerade versionen för att se om den är föråldrad och behöver kompileras om.  Detta är en helt automatisk process.  De kompilerade modulerna är dessutom plattformsoberoende, så samma bibliotek kan delas mellan system med olika arkitekturer.",
+    "proposal": "Python kontrollerar källans ändringsdatum mot den kompilerade versionen för att se om den är föråldrad och behöver kompileras om.  Detta är en helt automatisk process.  De kompilerade modulerna är dessutom plattformsoberoende, så samma bibliotek kan delas mellan system med olika arkitekturer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:e9d88b0dff0292d8c610a7f0a9647d29:l:sv",
+    "source": "Python does not check the cache in two circumstances.  First, it always recompiles and does not store the result for the module that's loaded directly from the command line.  Second, it does not check the cache if there is no source module.  To support a non-source (compiled only) distribution, the compiled module must be in the source directory, and there must not be a source module.",
+    "previous": "Python kontrollerar inte cacheminnet under två omständigheter.  För det första kompilerar den alltid om och lagrar inte resultatet för den modul som laddas direkt från kommandoraden.  För det andra kontrolleras inte cacheminnet om det inte finns någon källmodul.  För att stödja en distribution utan källkod (endast kompilerad) måste den kompilerade modulen finnas i källkatalogen och det får inte finnas någon källkodsmodul.",
+    "proposal": "Python kontrollerar inte cacheminnet under två omständigheter.  För det första kompilerar den alltid om och lagrar inte resultatet för den modul som laddas direkt från kommandoraden.  För det andra kontrolleras inte cacheminnet om det inte finns någon källmodul.  För att stödja en distribution utan källkod (endast kompilerad) måste den kompilerade modulen finnas i källkatalogen och det får inte finnas någon källkodsmodul.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:b9fe41491eed3789153d18efca18765d:l:sv",
+    "source": "Some tips for experts:",
+    "previous": "Några tips för experter:",
+    "proposal": "Några tips för experter:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:5c2d2f580424f99017403b40b1ab9e1e:l:sv",
+    "source": "You can use the :option:`-O` or :option:`-OO` switches on the Python command to reduce the size of a compiled module.  The ``-O`` switch removes assert statements, the ``-OO`` switch removes both assert statements and __doc__ strings.  Since some programs may rely on having these available, you should only use this option if you know what you're doing.  \"Optimized\" modules have an ``opt-`` tag and are usually smaller.  Future releases may change the effects of optimization.",
+    "previous": "Du kan använda switcharna :option:`-O` eller :option:`-OO` på Python-kommandot för att minska storleken på en kompilerad modul.  Med ``-O`` tas assert-satser bort, med ``-OO`` tas både assert-satser och __doc__-strängar bort.  Eftersom vissa program kan vara beroende av att ha dessa tillgängliga, bör du bara använda det här alternativet om du vet vad du gör.  \"Optimerade\" moduler har taggen ``opt-`` och är vanligtvis mindre.  Framtida utgåvor kan ändra effekterna av optimeringen.",
+    "proposal": "Du kan använda flaggorna :option:`-O` eller :option:`-OO` på Python-kommandot för att minska storleken på en kompilerad modul.  Med ``-O`` tas assert-satser bort, med ``-OO`` tas både assert-satser och ``__doc__``-strängar bort.  Eftersom vissa program kan vara beroende av att ha dessa tillgängliga, bör du bara använda det här alternativet om du vet vad du gör.  \"Optimerade\" moduler har taggen ``opt-`` och är vanligtvis mindre.  Framtida utgåvor kan ändra effekterna av optimeringen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:a1947910962399ab6faad3aae5149e4b:l:sv",
+    "source": "A program doesn't run any faster when it is read from a ``.pyc`` file than when it is read from a ``.py`` file; the only thing that's faster about ``.pyc`` files is the speed with which they are loaded.",
+    "previous": "Ett program körs inte snabbare när det läses från en ``.pyc``-fil än när det läses från en ``.py``-fil; det enda som är snabbare med ``.pyc``-filer är den hastighet med vilken de laddas.",
+    "proposal": "Ett program körs inte snabbare när det läses från en ``.pyc``-fil än när det läses från en ``.py``-fil; det enda som är snabbare med ``.pyc``-filer är den hastighet med vilken de laddas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:fdc4ec902100ee2d94e803161b1997f5:l:sv",
+    "source": "The module :mod:`compileall` can create .pyc files for all modules in a directory.",
+    "previous": "Modulen :mod:`compileall` kan skapa .pyc-filer för alla moduler i en katalog.",
+    "proposal": "Modulen :mod:`compileall` kan skapa .pyc-filer för alla moduler i en katalog.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:a5d6ffcc49397eea4df5f0f721742fba:l:sv",
+    "source": "There is more detail on this process, including a flow chart of the decisions, in :pep:`3147`.",
+    "previous": "Det finns mer information om denna process, inklusive ett flödesschema över besluten, i :pep:`3147`.",
+    "proposal": "Det finns mer information om denna process, inklusive ett flödesschema över besluten, i :pep:`3147`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:50aa1323d2d04852692f26691942928c:l:sv",
+    "source": "Standard Modules",
+    "previous": "Standardmoduler",
+    "proposal": "Standardmoduler",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:225cbdf398f026368a19a9a0dc482a73:l:sv",
+    "source": "Python comes with a library of standard modules, described in a separate document, the Python Library Reference (\"Library Reference\" hereafter).  Some modules are built into the interpreter; these provide access to operations that are not part of the core of the language but are nevertheless built in, either for efficiency or to provide access to operating system primitives such as system calls.  The set of such modules is a configuration option which also depends on the underlying platform.  For example, the :mod:`winreg` module is only provided on Windows systems. One particular module deserves some attention: :mod:`sys`, which is built into every Python interpreter.  The variables ``sys.ps1`` and ``sys.ps2`` define the strings used as primary and secondary prompts::",
+    "previous": "Python levereras med ett bibliotek av standardmoduler, som beskrivs i ett separat dokument, Python Library Reference (\"Library Reference\" hädanefter).  Vissa moduler är inbyggda i tolken; dessa ger tillgång till operationer som inte är en del av kärnan i språket men som ändå är inbyggda, antingen för effektivitet eller för att ge tillgång till operativsystemets primitiver såsom systemanrop.  Uppsättningen av sådana moduler är ett konfigurationsalternativ som också beror på den underliggande plattformen.  Modulen :mod:`winreg` finns till exempel bara på Windows-system. En särskild modul förtjänar lite uppmärksamhet: :mod:`sys`, som är inbyggd i alla Python-tolkar.  Variablerna ``sys.ps1`` och ``sys.ps2`` definierar de strängar som används som primär och sekundär uppmaning::",
+    "proposal": "Python levereras med ett bibliotek av standardmoduler, som beskrivs i ett separat dokument, Python Library Reference (\"Library Reference\" hädanefter).  Vissa moduler är inbyggda i tolken; dessa ger tillgång till operationer som inte är en del av kärnan i språket men som ändå är inbyggda, antingen för effektivitet eller för att ge tillgång till operativsystemets grundläggande funktioner såsom systemanrop.  Uppsättningen av sådana moduler är ett konfigurationsalternativ som också beror på den underliggande plattformen.  Modulen :mod:`winreg` finns till exempel bara på Windows-system. En särskild modul förtjänar lite uppmärksamhet: :mod:`sys`, som är inbyggd i alla Python-tolkar.  Variablerna ``sys.ps1`` och ``sys.ps2`` definierar de strängar som används som primär och sekundär prompt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:3fba776c79e7de05a26311911869ed97:l:sv",
+    "source": ">>> import sys\n>>> sys.ps1\n'>>> '\n>>> sys.ps2\n'... '\n>>> sys.ps1 = 'C> '\nC> print('Yuck!')\nYuck!\nC>",
+    "previous": ">>> import sys\n>>> sys.ps1\n'>>> '\n>>> sys.ps2\n'... '\n>>> sys.ps1 = 'C> '\nC> print('Usch!')\nUsch!\nC>",
+    "proposal": ">>> import sys\n>>> sys.ps1\n'>>> '\n>>> sys.ps2\n'... '\n>>> sys.ps1 = 'C> '\nC> print('Yuck!')\nYuck!\nC>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:82cb60a4dd0db14fb5b3d2df7c05b6f4:l:sv",
+    "source": "These two variables are only defined if the interpreter is in interactive mode.",
+    "previous": "Dessa två variabler definieras endast om tolken befinner sig i interaktivt läge.",
+    "proposal": "Dessa två variabler definieras endast om tolken befinner sig i interaktivt läge.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:03fc60aecc2953e084061e916a3eccd3:l:sv",
+    "source": "The variable ``sys.path`` is a list of strings that determines the interpreter's search path for modules. It is initialized to a default path taken from the environment variable :envvar:`PYTHONPATH`, or from a built-in default if :envvar:`PYTHONPATH` is not set.  You can modify it using standard list operations::",
+    "previous": "Variabeln ``sys.path`` är en lista med strängar som bestämmer tolkens sökväg för moduler. Den initialiseras till en standardsökväg som hämtas från miljövariabeln :envvar:`PYTHONPATH`, eller från en inbyggd standardsökväg om :envvar:`PYTHONPATH` inte är angiven.  Du kan ändra den med hjälp av standard listoperationer::",
+    "proposal": "Variabeln ``sys.path`` är en lista med strängar som bestämmer tolkens sökväg för moduler. Den initialiseras till en standardsökväg som hämtas från miljövariabeln :envvar:`PYTHONPATH`, eller från en inbyggd standardsökväg om :envvar:`PYTHONPATH` inte är angiven.  Du kan ändra den med hjälp av vanliga listoperationer::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:23cfe0139a692f7b5662aa00b7a36d24:l:sv",
+    "source": "The :func:`dir` Function",
+    "previous": "Funktionen :func:`dir",
+    "proposal": "Funktionen :func:`dir",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:e8152366d2e23ea90f2bbd2d22b4bdae:l:sv",
+    "source": "The built-in function :func:`dir` is used to find out which names a module defines.  It returns a sorted list of strings::",
+    "previous": "Den inbyggda funktionen :func:`dir` används för att ta reda på vilka namn en modul definierar.  Den returnerar en sorterad lista med strängar::",
+    "proposal": "Den inbyggda funktionen :func:`dir` används för att ta reda på vilka namn en modul definierar.  Den returnerar en sorterad lista med strängar::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:551baea883b49689b0336366c7cd61e9:l:sv",
+    "source": ">>> import fibo, sys\n>>> dir(fibo)\n['__name__', 'fib', 'fib2']\n>>> dir(sys)\n['__breakpointhook__', '__displayhook__', '__doc__', '__excepthook__',\n '__interactivehook__', '__loader__', '__name__', '__package__', '__spec__',\n '__stderr__', '__stdin__', '__stdout__', '__unraisablehook__',\n '_clear_type_cache', '_current_frames', '_debugmallocstats', '_framework',\n '_getframe', '_git', '_home', '_xoptions', 'abiflags', 'addaudithook',\n 'api_version', 'argv', 'audit', 'base_exec_prefix', 'base_prefix',\n 'breakpointhook', 'builtin_module_names', 'byteorder', 'call_tracing',\n 'callstats', 'copyright', 'displayhook', 'dont_write_bytecode', 'exc_info',\n 'excepthook', 'exec_prefix', 'executable', 'exit', 'flags', 'float_info',\n 'float_repr_style', 'get_asyncgen_hooks', 'get_coroutine_origin_tracking_depth',\n 'getallocatedblocks', 'getdefaultencoding', 'getdlopenflags',\n 'getfilesystemencodeerrors', 'getfilesystemencoding', 'getprofile',\n 'getrecursionlimit', 'getrefcount', 'getsizeof', 'getswitchinterval',\n 'gettrace', 'hash_info', 'hexversion', 'implementation', 'int_info',\n 'intern', 'is_finalizing', 'last_traceback', 'last_type', 'last_value',\n 'maxsize', 'maxunicode', 'meta_path', 'modules', 'path', 'path_hooks',\n 'path_importer_cache', 'platform', 'prefix', 'ps1', 'ps2', 'pycache_prefix',\n 'set_asyncgen_hooks', 'set_coroutine_origin_tracking_depth', 'setdlopenflags',\n 'setprofile', 'setrecursionlimit', 'setswitchinterval', 'settrace', 'stderr',\n 'stdin', 'stdout', 'thread_info', 'unraisablehook', 'version', 'version_info',\n 'warnoptions']",
+    "previous": ">>> import fibo, sys\n>>> dir(fibo)\n['__name__', 'fib', 'fib2']\n>>> dir(sys)\n['__breakpointhook__', '__displayhook__', '__doc__', '__excepthook__',\n '__interactivehook__', '__loader__', '__name__', '__package__', '__spec__',\n '__stderr__', '__stdin__', '__stdout__', '__unraisablehook__',\n '_clear_type_cache', '_current_frames', '_debugmallocstats', '_framework',\n '_getframe', '_git', '_home', '_xoptions', 'abiflags', 'addaudithook',\n 'api_version', 'argv', 'audit', 'base_exec_prefix', 'base_prefix',\n 'breakpointhook', 'builtin_module_names', 'byteorder', 'call_tracing',\n 'callstats', 'copyright', 'displayhook', 'dont_write_bytecode', 'exc_info',\n 'excepthook', 'exec_prefix', 'executable', 'exit', 'flags', 'float_info',\n 'float_repr_style', 'get_asyncgen_hooks', 'get_coroutine_origin_tracking_depth',\n \"getallocatedblocks\", \"getdefaultencoding\", \"getdlopenflags\",\n 'getfilesystemencodeerrors', 'getfilesystemencoding', 'getprofile',\n 'getrecursionlimit', 'getrefcount', 'getsizeof', 'getwitchinterval',\n 'gettrace', 'hash_info', 'hexversion', 'implementation', 'int_info',\n 'intern', 'is_finalizing', 'last_traceback', 'last_type', 'last_value',\n 'maxsize', 'maxunicode', 'meta_path', 'modules', 'path', 'path_hooks',\n 'path_importer_cache', 'platform', 'prefix', 'ps1', 'ps2', 'pycache_prefix',\n 'set_asyncgen_hooks', 'set_coroutine_origin_tracking_depth', 'setdlopenflags',\n 'setprofile', 'setrecursionlimit', 'setswitchinterval', 'settrace', 'stderr',\n 'stdin', 'stdout', 'thread_info', 'unraisablehook', 'version', 'version_info',\n 'warnoptions']",
+    "proposal": ">>> import fibo, sys\n>>> dir(fibo)\n['__name__', 'fib', 'fib2']\n>>> dir(sys)\n['__breakpointhook__', '__displayhook__', '__doc__', '__excepthook__',\n '__interactivehook__', '__loader__', '__name__', '__package__', '__spec__',\n '__stderr__', '__stdin__', '__stdout__', '__unraisablehook__',\n '_clear_type_cache', '_current_frames', '_debugmallocstats', '_framework',\n '_getframe', '_git', '_home', '_xoptions', 'abiflags', 'addaudithook',\n 'api_version', 'argv', 'audit', 'base_exec_prefix', 'base_prefix',\n 'breakpointhook', 'builtin_module_names', 'byteorder', 'call_tracing',\n 'callstats', 'copyright', 'displayhook', 'dont_write_bytecode', 'exc_info',\n 'excepthook', 'exec_prefix', 'executable', 'exit', 'flags', 'float_info',\n 'float_repr_style', 'get_asyncgen_hooks', 'get_coroutine_origin_tracking_depth',\n 'getallocatedblocks', 'getdefaultencoding', 'getdlopenflags',\n 'getfilesystemencodeerrors', 'getfilesystemencoding', 'getprofile',\n 'getrecursionlimit', 'getrefcount', 'getsizeof', 'getswitchinterval',\n 'gettrace', 'hash_info', 'hexversion', 'implementation', 'int_info',\n 'intern', 'is_finalizing', 'last_traceback', 'last_type', 'last_value',\n 'maxsize', 'maxunicode', 'meta_path', 'modules', 'path', 'path_hooks',\n 'path_importer_cache', 'platform', 'prefix', 'ps1', 'ps2', 'pycache_prefix',\n 'set_asyncgen_hooks', 'set_coroutine_origin_tracking_depth', 'setdlopenflags',\n 'setprofile', 'setrecursionlimit', 'setswitchinterval', 'settrace', 'stderr',\n 'stdin', 'stdout', 'thread_info', 'unraisablehook', 'version', 'version_info',\n 'warnoptions']",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:10ed3a9fc2f40419a08a6be1ee12d7bc:l:sv",
+    "source": "Without arguments, :func:`dir` lists the names you have defined currently::",
+    "previous": "Utan argument listar :func:`dir` de namn som du har definierat för närvarande::",
+    "proposal": "Utan argument listar :func:`dir` de namn som du har definierat för närvarande::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:36d3ba30d38b9fc9d1148b1085da5884:l:sv",
+    "source": ">>> a = [1, 2, 3, 4, 5]\n>>> import fibo\n>>> fib = fibo.fib\n>>> dir()\n['__builtins__', '__name__', 'a', 'fib', 'fibo', 'sys']",
+    "previous": ">>> a = [1, 2, 3, 4, 5]\n>>> importera fibo\n>>> fib = fibo.fib\n>>> dir()\n['__builtins__', '__name__', 'a', 'fib', 'fibo', 'sys']",
+    "proposal": ">>> a = [1, 2, 3, 4, 5]\n>>> import fibo\n>>> fib = fibo.fib\n>>> dir()\n['__builtins__', '__name__', 'a', 'fib', 'fibo', 'sys']",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:4bf218b8a5682e42c8a58fb0b694e363:l:sv",
+    "source": "Note that it lists all types of names: variables, modules, functions, etc.",
+    "previous": "Observera att den listar alla typer av namn: variabler, moduler, funktioner etc.",
+    "proposal": "Observera att den listar alla typer av namn: variabler, moduler, funktioner etc.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:d0ccc7c94ef84b63b74b4a75f46860e3:l:sv",
+    "source": ":func:`dir` does not list the names of built-in functions and variables.  If you want a list of those, they are defined in the standard module :mod:`builtins`::",
+    "previous": ":func:`dir` listar inte namnen på inbyggda funktioner och variabler.  Om du vill ha en lista över dessa finns de definierade i standardmodulen :mod:`builtins`::",
+    "proposal": ":func:`dir` listar inte namnen på inbyggda funktioner och variabler.  Om du vill ha en lista över dessa finns de definierade i standardmodulen :mod:`builtins`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:c075a396584e258e2f0df261154bfed1:l:sv",
+    "source": ">>> import builtins\n>>> dir(builtins)\n['ArithmeticError', 'AssertionError', 'AttributeError', 'BaseException',\n 'BlockingIOError', 'BrokenPipeError', 'BufferError', 'BytesWarning',\n 'ChildProcessError', 'ConnectionAbortedError', 'ConnectionError',\n 'ConnectionRefusedError', 'ConnectionResetError', 'DeprecationWarning',\n 'EOFError', 'Ellipsis', 'EnvironmentError', 'Exception', 'False',\n 'FileExistsError', 'FileNotFoundError', 'FloatingPointError',\n 'FutureWarning', 'GeneratorExit', 'IOError', 'ImportError',\n 'ImportWarning', 'IndentationError', 'IndexError', 'InterruptedError',\n 'IsADirectoryError', 'KeyError', 'KeyboardInterrupt', 'LookupError',\n 'MemoryError', 'NameError', 'None', 'NotADirectoryError', 'NotImplemented',\n 'NotImplementedError', 'OSError', 'OverflowError',\n 'PendingDeprecationWarning', 'PermissionError', 'ProcessLookupError',\n 'ReferenceError', 'ResourceWarning', 'RuntimeError', 'RuntimeWarning',\n 'StopIteration', 'SyntaxError', 'SyntaxWarning', 'SystemError',\n 'SystemExit', 'TabError', 'TimeoutError', 'True', 'TypeError',\n 'UnboundLocalError', 'UnicodeDecodeError', 'UnicodeEncodeError',\n 'UnicodeError', 'UnicodeTranslateError', 'UnicodeWarning', 'UserWarning',\n 'ValueError', 'Warning', 'ZeroDivisionError', '_', '__build_class__',\n '__debug__', '__doc__', '__import__', '__name__', '__package__', 'abs',\n 'all', 'any', 'ascii', 'bin', 'bool', 'bytearray', 'bytes', 'callable',\n 'chr', 'classmethod', 'compile', 'complex', 'copyright', 'credits',\n 'delattr', 'dict', 'dir', 'divmod', 'enumerate', 'eval', 'exec', 'exit',\n 'filter', 'float', 'format', 'frozenset', 'getattr', 'globals', 'hasattr',\n 'hash', 'help', 'hex', 'id', 'input', 'int', 'isinstance', 'issubclass',\n 'iter', 'len', 'license', 'list', 'locals', 'map', 'max', 'memoryview',\n 'min', 'next', 'object', 'oct', 'open', 'ord', 'pow', 'print', 'property',\n 'quit', 'range', 'repr', 'reversed', 'round', 'set', 'setattr', 'slice',\n 'sorted', 'staticmethod', 'str', 'sum', 'super', 'tuple', 'type', 'vars',\n 'zip']",
+    "previous": ">>> importera inbyggda program\n>>> dir(inbyggda)\n['ArithmeticError', 'AssertionError', 'AttributeError', 'BaseException',\n 'BlockingIOError', 'BrokenPipeError', 'BufferError', 'BytesWarning',\n 'ChildProcessError', 'ConnectionAbortedError', 'ConnectionError', 'ConnectionRefusedError'\n 'ConnectionRefusedError', 'ConnectionResetError', 'DeprecationWarning',\n 'EOFError', 'Ellipsis', 'EnvironmentError', 'Exception', 'False',\n 'FileExistsError', 'FileNotFoundError', 'FloatingPointError',\n 'FutureWarning', 'GeneratorExit', 'IOError', 'ImportError',\n 'ImportWarning', 'IndentationError', 'IndexError', 'InterruptedError',\n 'IsADirectoryError', 'KeyError', 'KeyboardInterrupt', 'LookupError',\n 'MemoryError', 'NameError', 'None', 'NotADirectoryError', 'NotImplemented',\n 'NotImplementedError', 'OSError', 'OverflowError',\n 'PendingDeprecationWarning', 'PermissionError', 'ProcessLookupError',\n 'ReferenceError', 'ResourceWarning', 'RuntimeError', 'RuntimeWarning',\n 'StopIteration', 'SyntaxError', 'SyntaxWarning', 'SystemError',\n 'SystemExit', 'TabError', 'TimeoutError', 'True', 'TypeError',\n 'UnboundLocalError', 'UnicodeDecodeError', 'UnicodeEncodeError',\n 'UnicodeError', 'UnicodeTranslateError', 'UnicodeWarning', 'UserWarning',\n 'ValueError', 'Warning', 'ZeroDivisionError', '_', '__build_class__',\n '__debug__', '__doc__', '__import__', '__name__', '__package__', 'abs',\n 'all', 'any', 'ascii', 'bin', 'bool', 'bytearray', 'bytes', 'callable',\n 'chr', 'classmethod', 'compile', 'complex', 'copyright', 'credits', 'delattr', 'dict\n 'delattr', 'dict', 'dir', 'divmod', 'enumerate', 'eval', 'exec', 'exit', 'filter', 'float', 'float\n 'filter', 'float', 'format', 'frozenset', 'getattr', 'globals', 'hasattr',\n 'hash', 'help', 'hex', 'id', 'input', 'int', 'isinstance', 'issubclass',\n 'iter', 'len', 'license', 'list', 'locals', 'map', 'max', 'memoryview',\n 'min', 'next', 'object', 'oct', 'open', 'ord', 'pow', 'print', 'property',\n 'quit', 'range', 'repr', 'reversed', 'round', 'set', 'setattr', 'slice',\n 'sorted', 'staticmethod', 'str', 'sum', 'super', 'tuple', 'type', 'vars',\n 'zip']",
+    "proposal": ">>> import builtins\n>>> dir(builtins)\n['ArithmeticError', 'AssertionError', 'AttributeError', 'BaseException',\n 'BlockingIOError', 'BrokenPipeError', 'BufferError', 'BytesWarning',\n 'ChildProcessError', 'ConnectionAbortedError', 'ConnectionError',\n 'ConnectionRefusedError', 'ConnectionResetError', 'DeprecationWarning',\n 'EOFError', 'Ellipsis', 'EnvironmentError', 'Exception', 'False',\n 'FileExistsError', 'FileNotFoundError', 'FloatingPointError',\n 'FutureWarning', 'GeneratorExit', 'IOError', 'ImportError',\n 'ImportWarning', 'IndentationError', 'IndexError', 'InterruptedError',\n 'IsADirectoryError', 'KeyError', 'KeyboardInterrupt', 'LookupError',\n 'MemoryError', 'NameError', 'None', 'NotADirectoryError', 'NotImplemented',\n 'NotImplementedError', 'OSError', 'OverflowError',\n 'PendingDeprecationWarning', 'PermissionError', 'ProcessLookupError',\n 'ReferenceError', 'ResourceWarning', 'RuntimeError', 'RuntimeWarning',\n 'StopIteration', 'SyntaxError', 'SyntaxWarning', 'SystemError',\n 'SystemExit', 'TabError', 'TimeoutError', 'True', 'TypeError',\n 'UnboundLocalError', 'UnicodeDecodeError', 'UnicodeEncodeError',\n 'UnicodeError', 'UnicodeTranslateError', 'UnicodeWarning', 'UserWarning',\n 'ValueError', 'Warning', 'ZeroDivisionError', '_', '__build_class__',\n '__debug__', '__doc__', '__import__', '__name__', '__package__', 'abs',\n 'all', 'any', 'ascii', 'bin', 'bool', 'bytearray', 'bytes', 'callable',\n 'chr', 'classmethod', 'compile', 'complex', 'copyright', 'credits',\n 'delattr', 'dict', 'dir', 'divmod', 'enumerate', 'eval', 'exec', 'exit',\n 'filter', 'float', 'format', 'frozenset', 'getattr', 'globals', 'hasattr',\n 'hash', 'help', 'hex', 'id', 'input', 'int', 'isinstance', 'issubclass',\n 'iter', 'len', 'license', 'list', 'locals', 'map', 'max', 'memoryview',\n 'min', 'next', 'object', 'oct', 'open', 'ord', 'pow', 'print', 'property',\n 'quit', 'range', 'repr', 'reversed', 'round', 'set', 'setattr', 'slice',\n 'sorted', 'staticmethod', 'str', 'sum', 'super', 'tuple', 'type', 'vars',\n 'zip']",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:0337ae8b57045a90772b942be9f07b6a:l:sv",
+    "source": "Packages",
+    "previous": "Paket",
+    "proposal": "Paket",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:608a732b68ec91a7d41e65a93b21c6e7:l:sv",
+    "source": "Packages are a way of structuring Python's module namespace by using \"dotted module names\".  For example, the module name :mod:`!A.B` designates a submodule named ``B`` in a package named ``A``.  Just like the use of modules saves the authors of different modules from having to worry about each other's global variable names, the use of dotted module names saves the authors of multi-module packages like NumPy or Pillow from having to worry about each other's module names.",
+    "previous": "Paket är ett sätt att strukturera Pythons modulnamnrymd genom att använda \"prickade modulnamn\".  Till exempel, modulnamnet :mod:`!A.B` betecknar en undermodul med namnet ``B`` i ett paket med namnet ``A``.  Precis som användningen av moduler gör att författarna till olika moduler inte behöver bekymra sig om varandras globala variabelnamn, gör användningen av prickade modulnamn att författarna till multimodulpaket som NumPy eller Pillow inte behöver bekymra sig om varandras modulnamn.",
+    "proposal": "Paket är ett sätt att strukturera Pythons modulnamnrymd genom att använda \"modulnamn med punkter\".  Till exempel, modulnamnet :mod:`!A.B` betecknar en undermodul med namnet ``B`` i ett paket med namnet ``A``.  Precis som användningen av moduler gör att författarna till olika moduler inte behöver bekymra sig om varandras globala variabelnamn, gör användningen av modulnamn med punkter att författarna till multimodulpaket som NumPy eller Pillow inte behöver bekymra sig om varandras modulnamn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:cb5813cfd24e4eec6f58bd0218919271:l:sv",
+    "source": "Suppose you want to design a collection of modules (a \"package\") for the uniform handling of sound files and sound data.  There are many different sound file formats (usually recognized by their extension, for example: :file:`.wav`, :file:`.aiff`, :file:`.au`), so you may need to create and maintain a growing collection of modules for the conversion between the various file formats. There are also many different operations you might want to perform on sound data (such as mixing, adding echo, applying an equalizer function, creating an artificial stereo effect), so in addition you will be writing a never-ending stream of modules to perform these operations.  Here's a possible structure for your package (expressed in terms of a hierarchical filesystem):",
+    "previous": "Anta att du vill utforma en samling moduler (ett \"paket\") för enhetlig hantering av ljudfiler och ljuddata.  Det finns många olika ljudfilformat (som vanligtvis känns igen på filtillägget, t.ex. :file:`.wav`, :file:`.aiff`, :file:`.au`), så du kan behöva skapa och underhålla en växande samling moduler för konvertering mellan olika filformat. Det finns också många olika operationer som du kan vilja utföra på ljuddata (t.ex. mixa, lägga till eko, använda en equalizerfunktion, skapa en artificiell stereoeffekt), så du kommer dessutom att skriva en aldrig sinande ström av moduler för att utföra dessa operationer.  Här är en möjlig struktur för ditt paket (uttryckt i termer av ett hierarkiskt filsystem):",
+    "proposal": "Anta att du vill utforma en samling moduler (ett \"paket\") för enhetlig hantering av ljudfiler och ljuddata.  Det finns många olika ljudfilformat (som vanligtvis känns igen på filtillägget, t.ex. :file:`.wav`, :file:`.aiff`, :file:`.au`), så du kan behöva skapa och underhålla en växande samling moduler för konvertering mellan olika filformat. Det finns också många olika operationer som du kan vilja utföra på ljuddata (t.ex. mixa, lägga till eko, använda en equalizerfunktion, skapa en artificiell stereoeffekt), så du kommer dessutom att skriva en aldrig sinande ström av moduler för att utföra dessa operationer.  Här är en möjlig struktur för ditt paket (uttryckt i termer av ett hierarkiskt filsystem):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:ab21341b4c7e5961cf6ab00865a905f8:l:sv",
+    "source": "sound/                          Top-level package\n      __init__.py               Initialize the sound package\n      formats/                  Subpackage for file format conversions\n              __init__.py\n              wavread.py\n              wavwrite.py\n              aiffread.py\n              aiffwrite.py\n              auread.py\n              auwrite.py\n              ...\n      effects/                  Subpackage for sound effects\n              __init__.py\n              echo.py\n              surround.py\n              reverse.py\n              ...\n      filters/                  Subpackage for filters\n              __init__.py\n              equalizer.py\n              vocoder.py\n              karaoke.py\n              ...",
+    "previous": "sound/ Paket på högsta nivå\n      __init__.py Initiera ljudpaketet\n      formats/ Underpaket för konvertering av filformat\n              __init__.py\n              wavread.py\n              wavwrite.py\n              aiffread.py\n              aiffwrite.py\n              auread.py\n              auwrite.py\n              ...\n      effects/ Underpaket för ljudeffekter\n              __init__.py\n              echo.py\n              surround.py\n              reverse.py\n              ...\n      filters/ Underförpackning för filter\n              __init__.py\n              equalizer.py\n              vocoder.py\n              karaoke.py\n              ...",
+    "proposal": "sound/                          Paket på högsta nivå\n      __init__.py               Initiera ljudpaketet\n      formats/                  Underpaket för konvertering av filformat\n              __init__.py\n              wavread.py\n              wavwrite.py\n              aiffread.py\n              aiffwrite.py\n              auread.py\n              auwrite.py\n              ...\n      effects/                  Underpaket för ljudeffekter\n              __init__.py\n              echo.py\n              surround.py\n              reverse.py\n              ...\n      filters/                  Underpaket för filter\n              __init__.py\n              equalizer.py\n              vocoder.py\n              karaoke.py\n              ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:f4c13202f05e3c798c35d6adc26ef2c2:l:sv",
+    "source": "When importing the package, Python searches through the directories on ``sys.path`` looking for the package subdirectory.",
+    "previous": "Vid import av paketet söker Python igenom katalogerna på ``sys.path`` och letar efter paketets underkatalog.",
+    "proposal": "Vid import av paketet söker Python igenom katalogerna på ``sys.path`` och letar efter paketets underkatalog.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:47355dc7ccda00ef133af43c9117079a:l:sv",
+    "source": "The :file:`__init__.py` files are required to make Python treat directories containing the file as packages (unless using a :term:`namespace package`, a relatively advanced feature). This prevents directories with a common name, such as ``string``, from unintentionally hiding valid modules that occur later on the module search path. In the simplest case, :file:`__init__.py` can just be an empty file, but it can also execute initialization code for the package or set the ``__all__`` variable, described later.",
+    "previous": "Filerna :file:`__init__.py` krävs för att Python ska behandla kataloger som innehåller filen som paket (om inte :term:`namespace package` används, vilket är en relativt avancerad funktion). Detta förhindrar att kataloger med ett gemensamt namn, t.ex. ``string``, oavsiktligt döljer giltiga moduler som finns längre fram i sökvägen för moduler. I det enklaste fallet kan :file:`__init__.py` bara vara en tom fil, men den kan också exekvera initialiseringskod för paketet eller ställa in variabeln ``__all__``, som beskrivs senare.",
+    "proposal": "Filerna :file:`__init__.py` krävs för att Python ska behandla kataloger som innehåller filen som paket (om ett :term:`namespace package` används, vilket är en relativt avancerad funktion). Detta förhindrar att kataloger med ett gemensamt namn, t.ex. ``string``, oavsiktligt döljer giltiga moduler som finns längre fram i sökvägen för moduler. I det enklaste fallet kan :file:`__init__.py` bara vara en tom fil, men den kan också exekvera initialiseringskod för paketet eller ställa in variabeln ``__all__``, som beskrivs senare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:19d5385b2825f6e7df48bf9a1c6c22fd:l:sv",
+    "source": "Users of the package can import individual modules from the package, for example::",
+    "previous": "Användare av paketet kan importera enskilda moduler från paketet, till exempel::",
+    "proposal": "Användare av paketet kan importera enskilda moduler från paketet, till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:71bb679b6461be2bdf0075df8fd7a9a7:l:sv",
+    "source": "This loads the submodule :mod:`!sound.effects.echo`.  It must be referenced with its full name. ::",
+    "previous": "Detta laddar undermodulen :mod:`!sound.effects.echo`.  Den måste refereras till med sitt fullständiga namn. ::",
+    "proposal": "Detta laddar undermodulen :mod:`!sound.effects.echo`.  Den måste refereras till med sitt fullständiga namn. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:3c505050e087c1977a8b6942c200124e:l:sv",
+    "source": "sound.effects.echo.echofilter(input, output, delay=0.7, atten=4)",
+    "previous": "sound.effects.echo.echofilter(input, output, delay=0.7, atten=4)",
+    "proposal": "sound.effects.echo.echofilter(input, output, delay=0.7, atten=4)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:6a01c572611733a5d3a07040b720cf5d:l:sv",
+    "source": "An alternative way of importing the submodule is::",
+    "previous": "Ett alternativt sätt att importera undermodulen är::",
+    "proposal": "Ett alternativt sätt att importera undermodulen är::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:efaeb53187cf878c61a2fddfdb3fb78e:l:sv",
+    "source": "This also loads the submodule :mod:`!echo`, and makes it available without its package prefix, so it can be used as follows::",
+    "previous": "Detta laddar också undermodulen :mod:`!echo` och gör den tillgänglig utan dess paketprefix, så att den kan användas på följande sätt::",
+    "proposal": "Detta laddar också undermodulen :mod:`!echo` och gör den tillgänglig utan dess paketprefix, så att den kan användas på följande sätt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:4bc88a9a158e9054c6fa631758c1060b:l:sv",
+    "source": "echo.echofilter(input, output, delay=0.7, atten=4)",
+    "previous": "echo.echofilter(input, output, delay=0,7, atten=4)",
+    "proposal": "echo.echofilter(input, output, delay=0.7, atten=4)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:63e37ab39964505d96bb4482ac237778:l:sv",
+    "source": "Yet another variation is to import the desired function or variable directly::",
+    "previous": "Ytterligare en variant är att importera den önskade funktionen eller variabeln direkt::",
+    "proposal": "Ytterligare en variant är att importera den önskade funktionen eller variabeln direkt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:aa2cd201798064c0c3aefd748f0d4d0e:l:sv",
+    "source": "Again, this loads the submodule :mod:`!echo`, but this makes its function :func:`!echofilter` directly available::",
+    "previous": "Återigen laddar detta undermodulen :mod:`!echo`, men detta gör dess funktion :func:`!echofilter` direkt tillgänglig::",
+    "proposal": "Återigen laddar detta undermodulen :mod:`!echo`, men nu blir dess funktion :func:`!echofilter` direkt tillgänglig::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:093df8eb3eafdc8417a1d9b13bc35b0d:l:sv",
+    "source": "echofilter(input, output, delay=0.7, atten=4)",
+    "previous": "ekofilter(ingång, utgång, fördröjning=0,7, atten=4)",
+    "proposal": "echofilter(input, output, delay=0.7, atten=4)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:c9bbe4e92e9160ad176c71f9b9d57f5c:l:sv",
+    "source": "Note that when using ``from package import item``, the item can be either a submodule (or subpackage) of the package, or some  other name defined in the package, like a function, class or variable.  The ``import`` statement first tests whether the item is defined in the package; if not, it assumes it is a module and attempts to load it.  If it fails to find it, an :exc:`ImportError` exception is raised.",
+    "previous": "Observera att när du använder ``from package import item`` kan objektet vara antingen en undermodul (eller ett underpaket) i paketet eller något annat namn som definieras i paketet, t.ex. en funktion, klass eller variabel.  Satsen ``import`` testar först om objektet är definierat i paketet; om inte, antar den att det är en modul och försöker ladda den.  Om den inte hittar den, utlöses ett :exc:`ImportError`-undantag.",
+    "proposal": "Observera att när du använder ``from package import item`` kan objektet vara antingen en undermodul (eller ett underpaket) i paketet eller något annat namn som definieras i paketet, t.ex. en funktion, klass eller variabel.  Satsen ``import`` testar först om objektet är definierat i paketet; om inte, antar den att det är en modul och försöker ladda den.  Om den inte hittar den, utlöses ett :exc:`ImportError`-undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:5375be8557e81776319b56ce1da40088:l:sv",
+    "source": "Contrarily, when using syntax like ``import item.subitem.subsubitem``, each item except for the last must be a package; the last item can be a module or a package but can't be a class or function or variable defined in the previous item.",
+    "previous": "Om man däremot använder en syntax som ``import item.subitem.subsubitem`` måste varje objekt utom det sista vara ett paket; det sista objektet kan vara en modul eller ett paket men kan inte vara en klass, funktion eller variabel som definieras i det föregående objektet.",
+    "proposal": "Om man däremot använder en syntax som ``import item.subitem.subsubitem`` måste varje objekt utom det sista vara ett paket; det sista objektet kan vara en modul eller ett paket men kan inte vara en klass, funktion eller variabel som definieras i det föregående objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
