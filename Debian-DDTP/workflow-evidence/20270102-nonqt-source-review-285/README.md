@@ -1,3 +1,3 @@
 # Non-Qt source review 285
 
-Eight descriptive drafts compared with canonical signed English and corrected locally. All five QA reports current, zero lint errors. Requeued for separate local comparison. Advisory only, no account approval or live submission claimed.
+Guarded single-draft correction to batch 282. Restored the rich-client application platform concept in the OpenJFX synopsis and body. All five QA reports current, zero lint errors or warnings. Requeued for separate local comparison. Advisory only, no account approval or live submission claimed.
