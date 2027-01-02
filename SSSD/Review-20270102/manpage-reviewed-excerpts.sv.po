@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: sssd-docs 2.3.0\n"
 "Report-Msgid-Bugs-To: sssd-devel@redhat.com\n"
 "POT-Creation-Date: 2026-12-21 17:22+0000\n"
-"PO-Revision-Date: 2027-01-02 11:04+0000\n"
+"PO-Revision-Date: 2027-01-02 11:08+0000\n"
 "Last-Translator: Daniel Nylander <po@danielnylander.se>\n"
 "Language-Team: Swedish <https://translate.fedoraproject.org/projects/sssd/sssd-manpage-master/sv/>\n"
 "Language: sv\n"
@@ -228,6 +228,20 @@ msgstr ""
 "användarposten även används av ett gruppobjekt, motsvarar användarens "
 "primära GID det gruppobjektet."
 
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd.conf.5.xml:4471
+msgid ""
+"When a user or group is looked up by name in the proxy provider, a second "
+"lookup by ID is performed to \"canonicalize\" the name in case the requested"
+" name was an alias. Setting this option to true would cause the SSSD to "
+"perform the ID lookup from cache for performance reasons."
+msgstr ""
+"När en användare eller grupp slås upp efter namn i proxyleverantören görs en"
+" andra uppslagning efter ID för att ”kanonisera” namnet om det begärda "
+"namnet var ett alias. Om alternativet ställs in på true utför SSSD ID-"
+"uppslagningen från cachen av prestandaskäl."
+
 #. type: Content of: <reference><refentry><refsect1><refsect2><para>
 #: sssd.conf.5.xml:4551
 msgid ""
@@ -243,6 +257,34 @@ msgstr ""
 "operativsystemet via NSS-svararen. Dessutom begär programdomänen attributet "
 "telephoneNumber, lagrar det som attributet phone i cachen och gör attributet"
 " phone nåbart via D-Bus-gränssnittet."
+
+#. type: Content of: <reference><refentry><refsect1><para>
+#: sssd.conf.5.xml:4601
+msgid ""
+"For more details about these options see their individual description in the"
+" manual page."
+msgstr ""
+"Mer information om alternativen finns i respektive beskrivning på "
+"manualsidan."
+
+#. type: Content of: <reference><refentry><refsect1><para>
+#: sssd.conf.5.xml:4720
+msgid ""
+"With the growing number of authentication methods and the possibility that "
+"there are multiple ones for a single user the heuristic used by pam_sss to "
+"select the prompting might not be suitable for all use cases. The following "
+"options should provide a better flexibility here."
+msgstr ""
+"Med det växande antalet autentiseringsmetoder och möjligheten att flera "
+"metoder kan gälla för en användare kanske den heuristik som pam_sss använder"
+" för att välja vilka frågor som ska visas inte passar alla användningsfall. "
+"Följande alternativ ger större flexibilitet."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap.5.xml:126
+msgid "The scope can be one of \"base\", \"onelevel\" or \"subtree\"."
+msgstr "Sökomfånget kan vara ett av ”base”, ”onelevel” eller ”subtree”."
 
 #. type: Content of:
 #. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
@@ -561,6 +603,13 @@ msgstr ""
 " onödiga DNS-uppslagningar i sådana miljöer."
 
 #. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para><variablelist><varlistentry><listitem><para>
+#: sssd.conf.5.xml:4818
+msgid "to change the message of the touch prompt."
+msgstr ""
+"för att ändra meddelandet som uppmanar användaren att röra vid enheten."
+
+#. type: Content of:
 #. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
 #: sssd.conf.5.xml:4787
 msgid ""
@@ -603,6 +652,34 @@ msgid ""
 msgstr ""
 "Observera att detta alternativ är föråldrat och att domain_resolution_order "
 "bör användas."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap.5.xml:168
+msgid ""
+"SSSD reads RootDSE to get information about LDAP and its capabilities. By "
+"default, this is done anonymously. However, this may not be permitted by the"
+" LDAP server. In such cases we can use this option to influence SSSD "
+"behavior."
+msgstr ""
+"SSSD läser RootDSE för att få information om LDAP och dess funktioner. Som "
+"standard görs detta anonymt. Detta kanske dock inte tillåts av LDAP-servern."
+" I sådana fall kan detta alternativ användas för att påverka SSSD:s "
+"beteende."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para><itemizedlist><listitem><para>
+#: sssd-ldap.5.xml:278
+msgid ""
+"exop_force - Try Password Modify Extended Operation (RFC 3062) even if there"
+" are no grace logins left.  Depending on the type and configuration of the "
+"LDAP server the password change might fail because an authenticated bind is "
+"not possible."
+msgstr ""
+"exop_force - Försök med Password Modify Extended Operation (RFC 3062) även "
+"om det inte finns några återstående inloggningar under fristen.  Beroende på"
+" typen och konfigurationen av LDAP-servern kan lösenordsändringen misslyckas"
+" eftersom en autentiserad bindning inte är möjlig."
 
 #. type: Content of: <reference><refentry><refsect1><title>
 #: sssd.conf.5.xml:108
