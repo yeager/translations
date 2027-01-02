@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:ba8ddde4e0f762f9535b663d49aaa4c9:l:sv",
+    "source": "The protocol, options, cipher and other settings may change to more restrictive values anytime without prior deprecation.  The values represent a fair balance between compatibility and security.",
+    "previous": "Protokoll, alternativ, chiffer och andra inställningar kan ändras till mer restriktiva värden när som helst utan föregående avskrivning.  Värdena representerar en rättvis balans mellan kompatibilitet och säkerhet.",
+    "proposal": "Protokollet, alternativen, chiffret och övriga inställningar kan när som helst ändras till mer restriktiva värden utan föregående utfasning. Värdena ger en rimlig avvägning mellan kompatibilitet och säkerhet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:6e28ec3bdd25dabd5ee993f9971e6a87:l:sv",
+    "source": "If your application needs specific settings, you should create a :class:`SSLContext` and apply the settings yourself.",
+    "previous": "Om din applikation behöver specifika inställningar bör du skapa en :class:`SSLContext` och tillämpa inställningarna själv.",
+    "proposal": "Om din applikation behöver specifika inställningar bör du skapa en :class:`SSLContext` och tillämpa inställningarna själv.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:5c876984615f7f2414d4c42e266e758c:l:sv",
+    "source": "If you find that when certain older clients or servers attempt to connect with a :class:`SSLContext` created by this function that they get an error stating \"Protocol or cipher suite mismatch\", it may be that they only support SSL3.0 which this function excludes using the :data:`OP_NO_SSLv3`. SSL3.0 is widely considered to be `completely broken <https://en.wikipedia.org/wiki/POODLE>`_. If you still wish to continue to use this function but still allow SSL 3.0 connections you can re-enable them using::",
+    "previous": "Om du upptäcker att när vissa äldre klienter eller servrar försöker ansluta med en :class:`SSLContext` som skapats av den här funktionen får de felmeddelandet \"Protocol or cipher suite mismatch\", kan det bero på att de endast stöder SSL3.0 som den här funktionen utesluter med :data:`OP_NO_SSLv3`. SSL3.0 anses allmänt vara `helt trasigt <https://en.wikipedia.org/wiki/POODLE>`_. Om du fortfarande vill fortsätta att använda den här funktionen men ändå tillåta SSL 3.0-anslutningar kan du återaktivera dem med hjälp av::",
+    "proposal": "Om vissa äldre klienter eller servrar får felmeddelandet \"Protocol or cipher suite mismatch\" när de försöker ansluta med en :class:`SSLContext` som skapats av den här funktionen, kan det bero på att de endast stöder SSL 3.0, som funktionen utesluter med :data:`OP_NO_SSLv3`. SSL 3.0 anses allmänt vara `helt osäkert <https://en.wikipedia.org/wiki/POODLE>`_. Om du ändå vill fortsätta använda funktionen och tillåta SSL 3.0-anslutningar kan du återaktivera dem med::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:0546625f21b480f4a65ea701d7f04f83:l:sv",
+    "source": "ctx = ssl.create_default_context(Purpose.CLIENT_AUTH)\nctx.options &= ~ssl.OP_NO_SSLv3",
+    "previous": "ctx = ssl.create_default_context(Purpose.CLIENT_AUTH)\nctx.options &= ~ssl.OP_NO_SSLv3",
+    "proposal": "ctx = ssl.create_default_context(Purpose.CLIENT_AUTH)\nctx.options &= ~ssl.OP_NO_SSLv3",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:d6d36dbddcabbea17166eee40046adc8:l:sv",
+    "source": "This context enables :data:`VERIFY_X509_STRICT` by default, which may reject pre-:rfc:`5280` or malformed certificates that the underlying OpenSSL implementation otherwise would accept. While disabling this is not recommended, you can do so using::",
+    "previous": "Detta sammanhang aktiverar :data:`VERIFY_X509_STRICT` som standard, vilket kan avvisa pre-:rfc:`5280` eller missbildade certifikat som den underliggande OpenSSL-implementationen annars skulle acceptera. Det är inte rekommenderat att inaktivera detta, men du kan göra det med hjälp av::",
+    "proposal": "Den här kontexten aktiverar :data:`VERIFY_X509_STRICT` som standard. Det kan leda till att certifikat från tiden före :rfc:`5280` eller felaktigt utformade certifikat avvisas trots att den underliggande OpenSSL-implementationen annars skulle godta dem. Det rekommenderas inte att inaktivera detta, men du kan göra det så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:86f00a8dd93aba2291aa6d7ff5f32e0a:l:sv",
+    "source": "ctx = ssl.create_default_context()\nctx.verify_flags &= ~ssl.VERIFY_X509_STRICT",
+    "previous": "ctx = ssl.create_default_context()\nctx.verify_flags &= ~ssl.VERIFY_X509_STRICT",
+    "proposal": "ctx = ssl.create_default_context()\nctx.verify_flags &= ~ssl.VERIFY_X509_STRICT",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:db6c153a37043be3931ad1b2100e1343:l:sv",
+    "source": "RC4 was dropped from the default cipher string.",
+    "previous": "RC4 togs bort från standardchiffersträngen.",
+    "proposal": "RC4 togs bort från standardchiffersträngen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:dcf54c91ae190d3e3bf918568edaf1c7:l:sv",
+    "source": "ChaCha20/Poly1305 was added to the default cipher string.",
+    "previous": "ChaCha20/Poly1305 har lagts till i standardchiffersträngen.",
+    "proposal": "ChaCha20/Poly1305 har lagts till i standardchiffersträngen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:4e6574e735b15ed118cace7214cf2c51:l:sv",
+    "source": "3DES was dropped from the default cipher string.",
+    "previous": "3DES togs bort från standardchiffersträngen.",
+    "proposal": "3DES togs bort från standardchiffersträngen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:5f04694485b8d2b5bc1ac8cf5e253ff9:l:sv",
+    "source": "Support for key logging to :envvar:`SSLKEYLOGFILE` was added.",
+    "previous": "Stöd för nyckelloggning till :envvar:`SSLKEYLOGFILE` har lagts till.",
+    "proposal": "Stöd för nyckelloggning till :envvar:`SSLKEYLOGFILE` har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:09bf10f9765318a178a5c6b6a6d403e9:l:sv",
+    "source": "The context now uses :data:`PROTOCOL_TLS_CLIENT` or :data:`PROTOCOL_TLS_SERVER` protocol instead of generic :data:`PROTOCOL_TLS`.",
+    "previous": "Kontexten använder nu protokollet :data:`PROTOCOL_TLS_CLIENT` eller :data:`PROTOCOL_TLS_SERVER` i stället för det generiska protokollet :data:`PROTOCOL_TLS`.",
+    "proposal": "Kontexten använder nu protokollet :data:`PROTOCOL_TLS_CLIENT` eller :data:`PROTOCOL_TLS_SERVER` i stället för det generiska protokollet :data:`PROTOCOL_TLS`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:de8c2497fbfeb5c5b379ca5ac57cf06f:l:sv",
+    "source": "The context now uses :data:`VERIFY_X509_PARTIAL_CHAIN` and :data:`VERIFY_X509_STRICT` in its default verify flags.",
+    "previous": "Kontexten använder nu :data:`VERIFY_X509_PARTIAL_CHAIN` och :data:`VERIFY_X509_STRICT` i sina standardverifieringsflaggor.",
+    "proposal": "Kontexten använder nu :data:`VERIFY_X509_PARTIAL_CHAIN` och :data:`VERIFY_X509_STRICT` i sina standardverifieringsflaggor.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:38f9b7a0259983b2ee4ba0bced82774b:l:sv",
+    "source": "Exceptions",
+    "previous": "Undantag",
+    "proposal": "Undantag",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:2d1bc6face2cd474b20f4aa4da1a48c2:l:sv",
+    "source": "Raised to signal an error from the underlying SSL implementation (currently provided by the OpenSSL library).  This signifies some problem in the higher-level encryption and authentication layer that's superimposed on the underlying network connection.  This error is a subtype of :exc:`OSError`.  The error code and message of :exc:`SSLError` instances are provided by the OpenSSL library.",
+    "previous": "Utlöses för att signalera ett fel från den underliggande SSL-implementeringen (som för närvarande tillhandahålls av OpenSSL-biblioteket).  Detta innebär något problem i krypterings- och autentiseringslagret på högre nivå som läggs ovanpå den underliggande nätverksanslutningen.  Det här felet är en subtyp av :exc:`OSError`.  Felkoden och meddelandet för :exc:`SSLError`\\-instanser tillhandahålls av OpenSSL-biblioteket.",
+    "proposal": "Utlöses för att signalera ett fel från den underliggande SSL-implementeringen (som för närvarande tillhandahålls av OpenSSL-biblioteket).  Detta anger ett problem i krypterings- och autentiseringslagret på högre nivå som läggs ovanpå den underliggande nätverksanslutningen.  Det här felet är en subtyp av :exc:`OSError`.  Felkoden och meddelandet för :exc:`SSLError`\\-instanser tillhandahålls av OpenSSL-biblioteket.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:c9dca39679ec5ecde0ffca4e2214dfe8:l:sv",
+    "source": ":exc:`SSLError` used to be a subtype of :exc:`socket.error`.",
+    "previous": ":exc:`SSLError` brukade vara en subtyp av :exc:`socket.error`.",
+    "proposal": ":exc:`SSLError` var tidigare en underklass till :exc:`socket.error`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:7ea11dbd552c76d258fc6c42b2af4a75:l:sv",
+    "source": "A string mnemonic designating the OpenSSL submodule in which the error occurred, such as ``SSL``, ``PEM`` or ``X509``.  The range of possible values depends on the OpenSSL version.",
+    "previous": "En sträng som betecknar den OpenSSL-submodul där felet inträffade, t.ex. ``SSL``, ``PEM`` eller ``X509``.  Mängden möjliga värden beror på OpenSSL-versionen.",
+    "proposal": "En sträng som betecknar den OpenSSL-submodul där felet inträffade, t.ex. ``SSL``, ``PEM`` eller ``X509``.  Mängden möjliga värden beror på OpenSSL-versionen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:aa008cc92b462cf05ff84157b82d7ada:l:sv",
+    "source": "A string mnemonic designating the reason this error occurred, for example ``CERTIFICATE_VERIFY_FAILED``.  The range of possible values depends on the OpenSSL version.",
+    "previous": "En sträng som anger orsaken till att felet uppstod, till exempel ``CERTIFICATE_VERIFY_FAILED``.  Mängden möjliga värden beror på OpenSSL-versionen.",
+    "proposal": "En sträng som anger orsaken till att felet uppstod, till exempel ``CERTIFICATE_VERIFY_FAILED``.  Mängden möjliga värden beror på OpenSSL-versionen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:ec125888a626cf19d5455d49b94d4c87:l:sv",
+    "source": "A subclass of :exc:`SSLError` raised when trying to read or write and the SSL connection has been closed cleanly.  Note that this doesn't mean that the underlying transport (read TCP) has been closed.",
+    "previous": "En underklass av :exc:`SSLError` som uppstår när man försöker läsa eller skriva och SSL-anslutningen har stängts på ett korrekt sätt.  Observera att detta inte betyder att den underliggande transporten (läs TCP) har stängts.",
+    "proposal": "En underklass av :exc:`SSLError` som uppstår när man försöker läsa eller skriva och SSL-anslutningen har stängts på ett korrekt sätt.  Observera att detta inte betyder att den underliggande transporten (läs TCP) har stängts.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:27c065e4c8fb3d70ef6118c0e7eb45b9:l:sv",
+    "source": "A subclass of :exc:`SSLError` raised by a :ref:`non-blocking SSL socket <ssl-nonblocking>` when trying to read or write data, but more data needs to be received on the underlying TCP transport before the request can be fulfilled.",
+    "previous": "En underklass till :exc:`SSLError` som orsakas av en :ref:`icke-blockerande SSL-socket <ssl-nonblocking>` när den försöker läsa eller skriva data, men mer data måste tas emot på den underliggande TCP-transporten innan begäran kan uppfyllas.",
+    "proposal": "En underklass till :exc:`SSLError` som utlöses när en :ref:`icke-blockerande SSL-socket <ssl-nonblocking>` försöker läsa eller skriva data, men mer data måste tas emot på den underliggande TCP-transporten innan begäran kan uppfyllas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:e4fc3bc094d8f0e15cd933de5dbef882:l:sv",
+    "source": "A subclass of :exc:`SSLError` raised by a :ref:`non-blocking SSL socket <ssl-nonblocking>` when trying to read or write data, but more data needs to be sent on the underlying TCP transport before the request can be fulfilled.",
+    "previous": "En underklass till :exc:`SSLError` som uppstår när ett :ref:`icke-blockerande SSL-uttag <ssl-nonblocking>` försöker läsa eller skriva data, men mer data måste skickas på den underliggande TCP-transporten innan begäran kan uppfyllas.",
+    "proposal": "En underklass till :exc:`SSLError` som utlöses när en :ref:`icke-blockerande SSL-socket <ssl-nonblocking>` försöker läsa eller skriva data, men mer data måste skickas på den underliggande TCP-transporten innan begäran kan uppfyllas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:f73b64628b06ed58ecd52dfc8d42cf11:l:sv",
+    "source": "A subclass of :exc:`SSLError` raised when a system error was encountered while trying to fulfill an operation on a SSL socket.  Unfortunately, there is no easy way to inspect the original errno number.",
+    "previous": "En underklass till :exc:`SSLError` som uppstår när ett systemfel uppstår när man försöker utföra en åtgärd på ett SSL-uttag.  Tyvärr finns det inget enkelt sätt att inspektera det ursprungliga errno-numret.",
+    "proposal": "En underklass till :exc:`SSLError` som utlöses när ett systemfel inträffar vid ett försök att utföra en operation på en SSL-socket. Det finns tyvärr inget enkelt sätt att undersöka det ursprungliga errno-värdet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:95c60b7d05ea35ca4f1b4039b273e1fb:l:sv",
+    "source": "A subclass of :exc:`SSLError` raised when the SSL connection has been terminated abruptly.  Generally, you shouldn't try to reuse the underlying transport when this error is encountered.",
+    "previous": "En underklass till :exc:`SSLError` som uppstår när SSL-anslutningen har avslutats abrupt.  Generellt sett bör du inte försöka återanvända den underliggande transporten när detta fel uppstår.",
+    "proposal": "En underklass till :exc:`SSLError` som uppstår när SSL-anslutningen har avslutats abrupt.  Generellt sett bör du inte försöka återanvända den underliggande transporten när detta fel uppstår.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:28a25aace5e75316511e14ac0f8848e5:l:sv",
+    "source": "A subclass of :exc:`SSLError` raised when certificate validation has failed.",
+    "previous": "En underklass av :exc:`SSLError` som uppstår när certifikatvalideringen misslyckats.",
+    "proposal": "En underklass av :exc:`SSLError` som uppstår när certifikatvalideringen misslyckats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:66acab13ef241de563ddd3ede90372b8:l:sv",
+    "source": "A numeric error number that denotes the verification error.",
+    "previous": "Ett numeriskt felnummer som anger verifieringsfelet.",
+    "proposal": "Ett numeriskt felnummer som anger verifieringsfelet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:21dbf5e86d2d02a0c8a85acfd2e573f0:l:sv",
+    "source": "A human readable string of the verification error.",
+    "previous": "En mänskligt läsbar sträng av verifieringsfelet.",
+    "proposal": "En sträng som är läsbar för människor och beskriver verifieringsfelet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:40f3770ad05af2f7e0a69530338dd827:l:sv",
+    "source": "An alias for :exc:`SSLCertVerificationError`.",
+    "previous": "Ett alias för :exc:`SSLCertVerificationError`.",
+    "proposal": "Ett alias för :exc:`SSLCertVerificationError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:92a164fee146fb3a4bf0fcf4e3cedbe1:l:sv",
+    "source": "The exception is now an alias for :exc:`SSLCertVerificationError`.",
+    "previous": "Undantaget är nu ett alias för :exc:`SSLCertVerificationError`.",
+    "proposal": "Undantaget är nu ett alias för :exc:`SSLCertVerificationError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:86707178f99bc952f9c10dbcd65c72c1:l:sv",
+    "source": "Random generation",
+    "previous": "Slumpmässig generering",
+    "proposal": "Slumpmässig generering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:831a07caa48eb4cbd012b254f9a2f530:l:sv",
+    "source": "Return *num* cryptographically strong pseudo-random bytes. Raises an :class:`SSLError` if the PRNG has not been seeded with enough data or if the operation is not supported by the current RAND method. :func:`RAND_status` can be used to check the status of the PRNG and :func:`RAND_add` can be used to seed the PRNG.",
+    "previous": "Returnerar *num* kryptografiskt starka pseudoslumpmässiga bytes. Utlöser ett :class:`SSLError` om PRNG inte har laddats med tillräckligt med data eller om operationen inte stöds av den aktuella RAND-metoden. :func:`RAND_status` kan användas för att kontrollera statusen för PRNG och :func:`RAND_add` kan användas för att ladda PRNG.",
+    "proposal": "Returnerar *num* kryptografiskt starka pseudoslumpmässiga byte. Utlöser ett :class:`SSLError` om PRNG inte har initierats med tillräckligt med data eller om operationen inte stöds av den aktuella RAND-metoden. :func:`RAND_status` kan användas för att kontrollera statusen för PRNG och :func:`RAND_add` för att tillföra initieringsdata.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:88126510083a7edf0365147771a5eb68:l:sv",
+    "source": "For almost all applications :func:`os.urandom` is preferable.",
+    "previous": "För nästan alla tillämpningar är :func:`os.urandom` att föredra.",
+    "proposal": "För nästan alla tillämpningar är :func:`os.urandom` att föredra.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:5cbcbef550363825324351b3cf7573db:l:sv",
+    "source": "Read the Wikipedia article, `Cryptographically secure pseudorandom number generator (CSPRNG) <https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator>`_, to get the requirements of a cryptographically strong generator.",
+    "previous": "Läs Wikipedia-artikeln `Cryptographically secure pseudorandom number generator (CSPRNG) <https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator>`_ för att få information om kraven på en kryptografiskt stark generator.",
+    "proposal": "Läs Wikipedia-artikeln `Cryptographically secure pseudorandom number generator (CSPRNG) <https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator>`_ för att få information om kraven på en kryptografiskt stark generator.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:8009c2037a3c86812ba9f562b734c054:l:sv",
+    "source": "Mix the given *bytes* into the SSL pseudo-random number generator.  The parameter *entropy* (a float) is a lower bound on the entropy contained in string (so you can always use ``0.0``).  See :rfc:`1750` for more information on sources of entropy.",
+    "previous": "Blanda de angivna *bytes* i SSL:s pseudoslumpmässiga nummergenerator.  Parametern *entropy* (en float) är en nedre gräns för entropin i strängen (så du kan alltid använda ``0.0``).  Se :rfc:`1750` för mer information om källor till entropi.",
+    "proposal": "Blanda in angivna *bytes* i SSL:s pseudoslumpgenerator. Parametern *entropy* (ett flyttal) är en nedre gräns för entropin i strängen (så du kan alltid använda ``0.0``). Se :rfc:`1750` för mer information om entropikällor.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:25db4d06e164578c083e565c361f7c47:l:sv",
+    "source": "Writable :term:`bytes-like object` is now accepted.",
+    "previous": "Skrivbar :term:`bytesliknande objekt` är nu accepterad.",
+    "proposal": "Skrivbara :term:`bytesliknande objekt` accepteras nu.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:34a84aa3924f64a89ac5a9cfb53631aa:l:sv",
+    "source": "Certificate handling",
+    "previous": "Hantering av certifikat",
+    "proposal": "Hantering av certifikat",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:8b7441d44d1c3ad47835fe91ef72f4e2:l:sv",
+    "source": "Here's an example:",
+    "previous": "Här är ett exempel:",
+    "proposal": "Här är ett exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:f4464afabb58783eab2a749d65d344d3:l:sv",
+    "source": "\"notBefore\" or \"notAfter\" dates must use GMT (:rfc:`5280`).",
+    "previous": "\"notBefore\"- eller \"notAfter\"-datum måste använda GMT (:rfc:`5280`).",
+    "proposal": "\"notBefore\"- eller \"notAfter\"-datum måste använda GMT (:rfc:`5280`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:a8398de969eec9ba5e3c4f899e6660a6:l:sv",
+    "source": "Interpret the input time as a time in UTC as specified by 'GMT' timezone in the input string. Local timezone was used previously. Return an integer (no fractions of a second in the input format)",
+    "previous": "Tolkar inmatningstiden som en tid i UTC enligt tidszonen \"GMT\" i inmatningssträngen. Lokal tidszon användes tidigare. Returnera ett heltal (inga bråkdelar av en sekund i inmatningsformatet)",
+    "proposal": "Tolkar inmatningstiden som en tid i UTC enligt tidszonen \"GMT\" i inmatningssträngen. Lokal tidszon användes tidigare. Returnera ett heltal (inga bråkdelar av en sekund i inmatningsformatet).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:457d6cba891d8b2910bfb868653c3841:l:sv",
+    "source": "This function is now IPv6-compatible.",
+    "previous": "Denna funktion är nu IPv6-kompatibel.",
+    "proposal": "Denna funktion är nu IPv6-kompatibel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:fab83dc2503b5d8088cea6eb5787b980:l:sv",
+    "source": "The default *ssl_version* is changed from :data:`PROTOCOL_SSLv3` to :data:`PROTOCOL_TLS` for maximum compatibility with modern servers.",
+    "previous": "Standard *ssl_version* ändras från :data:`PROTOCOL_SSLv3` till :data:`PROTOCOL_TLS` för maximal kompatibilitet med moderna servrar.",
+    "proposal": "Standard *ssl_version* ändras från :data:`PROTOCOL_SSLv3` till :data:`PROTOCOL_TLS` för maximal kompatibilitet med moderna servrar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:00021b6f52793d64729577c78eaf7bf5:l:sv",
+    "source": "The *timeout* parameter was added.",
+    "previous": "Parametern *timeout* har lagts till.",
+    "proposal": "Parametern *timeout* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
