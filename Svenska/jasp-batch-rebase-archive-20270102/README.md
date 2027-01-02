@@ -28,4 +28,4 @@ Audit R has 32 remaining proposed messages. Weblate rejected the upload with HTT
 
 ## Further JASP catalogs
 
-Predictive Analytics 126 Swedish entries were prepared and checked, but Weblate returned HTTP 403 (locked). Summary Statistics QML and Audit R remain locked on retry. Summary Statistics R (7) and BFpack R (2) were verified live. BAIN R had four remaining proposed entries after concurrent propagation. Its upload returned a task handle, but subsequent polling returned 503 or completed=false with progress 0. A live file check still showed zero of the four changes. Do not resubmit until the existing task is resolved.
+Predictive Analytics 126 Swedish entries were prepared and checked, but Weblate returned HTTP 403 (locked). Summary Statistics QML and Audit R remain locked on retry. Summary Statistics R (7) and BFpack R (2) were verified live. BAIN R had four remaining proposed entries after concurrent propagation. Its upload returned a task handle, but subsequent polling returned 503 or completed=false with progress 0. A live file check still showed zero of the four changes. The task subsequently completed and all four values were verified live.
