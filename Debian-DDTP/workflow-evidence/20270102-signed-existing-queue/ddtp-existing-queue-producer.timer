@@ -1,0 +1,11 @@
+[Unit]
+Description=Periodically capture unindexed Swedish DDTP owner revisions
+
+[Timer]
+OnBootSec=20min
+OnUnitInactiveSec=5min
+RandomizedDelaySec=30
+Unit=ddtp-existing-queue-producer.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,9 @@
+[Unit]
+Description=Capture exact signed Swedish DDTP owner revisions for gated review
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/yeager/Dokument/ChatGPT/Ubuntu
+ExecStart=/usr/bin/python3 -u /home/yeager/Dokument/ChatGPT/Ubuntu/ddtp_existing_queue_producer.py --limit 10
+TimeoutStartSec=35min
+Nice=10
