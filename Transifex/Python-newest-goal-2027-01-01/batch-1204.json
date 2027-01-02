@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:7b04b766a492258f92c4c21e2b2d221b:l:sv",
+    "source": ":func:`build_opener` provides many handlers by default, including a :class:`ProxyHandler`.  By default, :class:`ProxyHandler` uses the environment variables named ``<scheme>_proxy``, where ``<scheme>`` is the URL scheme involved.  For example, the :envvar:`!http_proxy` environment variable is read to obtain the HTTP proxy's URL.",
+    "previous": ":func:`build_opener` tillhandahåller många hanterare som standard, inklusive en :class:`ProxyHandler`.  Som standard använder :class:`ProxyHandler` miljövariablerna med namnet ``<scheme>_proxy``, där ``<scheme>`` är det aktuella URL-schemat.  Till exempel läses miljövariabeln :envvar:`!http_proxy` för att få HTTP-proxyns URL.",
+    "proposal": ":func:`build_opener` tillhandahåller många hanterare som standard, inklusive en :class:`ProxyHandler`.  Som standard använder :class:`ProxyHandler` miljövariablerna med namnet ``<scheme>_proxy``, där ``<scheme>`` är det aktuella URL-schemat.  Till exempel läses miljövariabeln :envvar:`!http_proxy` för att få HTTP-proxyns URL.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:225b4e8146b4dc9e16849943e9e62df6:l:sv",
+    "source": "This example replaces the default :class:`ProxyHandler` with one that uses programmatically supplied proxy URLs, and adds proxy authorization support with :class:`ProxyBasicAuthHandler`. ::",
+    "previous": "Detta exempel ersätter standard :class:`ProxyHandler` med en som använder programmatiskt angivna proxy-URL:er och lägger till stöd för proxyauktorisering med :class:`ProxyBasicAuthHandler`. ::",
+    "proposal": "Detta exempel ersätter standard :class:`ProxyHandler` med en som använder programmatiskt angivna proxy-URL:er och lägger till stöd för proxyauktorisering med :class:`ProxyBasicAuthHandler`. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:34411d2c00092784572322511d00cf48:l:sv",
+    "source": "proxy_handler = urllib.request.ProxyHandler({'http': 'http://www.example.com:3128/'})\nproxy_auth_handler = urllib.request.ProxyBasicAuthHandler()\nproxy_auth_handler.add_password('realm', 'host', 'username', 'password')\n\nopener = urllib.request.build_opener(proxy_handler, proxy_auth_handler)\n# This time, rather than install the OpenerDirector, we use it directly:\nwith opener.open('http://www.example.com/login.html') as f:\n   print(f.read().decode('utf-8'))",
+    "previous": "proxy_handler = urllib.request.ProxyHandler({'http': 'http://www.example.com:3128/'})\nproxy_auth_handler = urllib.request.ProxyBasicAuthHandler()\nproxy_auth_handler.add_password('realm', 'host', 'username', 'password')\n\nopener = urllib.request.build_opener(proxy_handler, proxy_auth_handler)\n# Den här gången använder vi OpenerDirector direkt i stället för att installera den:\nmed opener.open('http://www.example.com/login.html') som f:\n   print(f.read().decode('utf-8'))",
+    "proposal": "proxy_handler = urllib.request.ProxyHandler({'http': 'http://www.example.com:3128/'})\nproxy_auth_handler = urllib.request.ProxyBasicAuthHandler()\nproxy_auth_handler.add_password('realm', 'host', 'username', 'password')\n\nopener = urllib.request.build_opener(proxy_handler, proxy_auth_handler)\n# Den här gången använder vi OpenerDirector direkt i stället för att installera den:\nwith opener.open('http://www.example.com/login.html') as f:\n   print(f.read().decode('utf-8'))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:87df9e4a23be06636b7bd3e4e164bb39:l:sv",
+    "source": "import urllib.error\nimport urllib.request\nfrom pypac import get_pac\nfrom pypac.resolver import ProxyResolver\n\nclass PACProxyHandler(urllib.request.ProxyHandler):\n\n    def __init__(self, resolver):\n        self.resolver = resolver\n        # An empty mapping suppresses the <protocol>_open methods that\n        # ProxyHandler would make from a static proxies mapping.\n        super().__init__({})\n\n    def _pac_open(self, req, protocol):\n        proxy = self.resolver.get_proxy(req.full_url)\n        if proxy is None:\n            raise urllib.error.URLError('no proxy available')\n        if proxy == 'DIRECT':\n            return None  # continue with the remaining handlers\n        if proxy.startswith('socks'):\n            raise urllib.error.URLError('SOCKS proxies are not supported')\n        return self.proxy_open(req, proxy, protocol)\n\n    def http_open(self, req):\n        return self._pac_open(req, 'http')\n\n    def https_open(self, req):\n        return self._pac_open(req, 'https')\n\nopener = urllib.request.build_opener(PACProxyHandler(ProxyResolver(get_pac())))\nwith opener.open('http://www.example.com/') as f:\n    print(f.read().decode('utf-8'))",
+    "previous": "import urllib.error\nimport urllib.request\nfrom pypac import get_pac\nfrom pypac.resolver import ProxyResolver\n\nclass PACProxyHandler(urllib.request.ProxyHandler):\n\n    def __init__(self, resolver):\n        self.resolver = resolver\n        # En tom avbildning undertrycker metoderna <protocol>_open som\n        # ProxyHandler skulle skapa från en statisk proxyavbildning.\n        super().__init__({})\n\n    def _pac_open(self, req, protocol):\n        proxy = self.resolver.get_proxy(req.full_url)\n        if proxy is None:\n            raise urllib.error.URLError('ingen proxy tillgänglig')\n        if proxy == 'DIRECT':\n            return None  # fortsätt med återstående hanterare\n        if proxy.startswith('socks'):\n            raise urllib.error.URLError('SOCKS-proxyservrar stöds inte')\n        return self.proxy_open(req, proxy, protocol)\n\n    def http_open(self, req):\n        return self._pac_open(req, 'http')\n\n    def https_open(self, req):\n        return self._pac_open(req, 'https')\n\nopener = urllib.request.build_opener(PACProxyHandler(ProxyResolver(get_pac())))\nwith opener.open('http://www.example.com/') as f:\n    print(f.read().decode('utf-8'))",
+    "proposal": "import urllib.error\nimport urllib.request\nfrom pypac import get_pac\nfrom pypac.resolver import ProxyResolver\n\nclass PACProxyHandler(urllib.request.ProxyHandler):\n\n    def __init__(self, resolver):\n        self.resolver = resolver\n        # En tom avbildning undertrycker metoderna <protocol>_open som\n        # ProxyHandler skulle skapa från en statisk proxyavbildning.\n        super().__init__({})\n\n    def _pac_open(self, req, protocol):\n        proxy = self.resolver.get_proxy(req.full_url)\n        if proxy is None:\n            raise urllib.error.URLError('no proxy available')\n        if proxy == 'DIRECT':\n            return None  # fortsätt med återstående hanterare\n        if proxy.startswith('socks'):\n            raise urllib.error.URLError('SOCKS proxies are not supported')\n        return self.proxy_open(req, proxy, protocol)\n\n    def http_open(self, req):\n        return self._pac_open(req, 'http')\n\n    def https_open(self, req):\n        return self._pac_open(req, 'https')\n\nopener = urllib.request.build_opener(PACProxyHandler(ProxyResolver(get_pac())))\nwith opener.open('http://www.example.com/') as f:\n    print(f.read().decode('utf-8'))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:b4637c84112c5fc8980444c9ce049173:l:sv",
+    "source": "Note that a PAC file may also select a SOCKS proxy, which :mod:`urllib.request` cannot use, and that the :envvar:`no_proxy` environment variable and the operating system's proxy bypass list still apply to requests the PAC file assigned to a proxy.",
+    "previous": "Observera att en PAC-fil även kan välja en SOCKS-proxy, som :mod:`urllib.request` inte kan använda. Miljövariabeln :envvar:`no_proxy` och operativsystemets lista över undantag från proxyanvändning gäller fortfarande för begäranden som PAC-filen tilldelar en proxy.",
+    "proposal": "Observera att en PAC-fil även kan välja en SOCKS-proxy, som :mod:`urllib.request` inte kan använda. Miljövariabeln :envvar:`no_proxy` och operativsystemets lista över undantag från proxyanvändning gäller fortfarande för begäranden som PAC-filen tilldelar en proxy.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:cb1f06e67a2633718a6d93abec922a43:l:sv",
+    "source": "Adding HTTP headers:",
+    "previous": "Lägga till HTTP-rubriker:",
+    "proposal": "Lägga till HTTP-rubriker:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:583179938a482297d12ebb0e2365a6a8:l:sv",
+    "source": "Use the *headers* argument to the :class:`Request` constructor, or::",
+    "previous": "Använd *headers*-argumentet till :class:`Request`-konstruktören, eller::",
+    "proposal": "Använd *headers*-argumentet till :class:`Request`-konstruktören, eller::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:d473ebb1fa7bfd0cc720016c58e471a2:l:sv",
+    "source": "import urllib.request\nreq = urllib.request.Request('http://www.example.com/')\nreq.add_header('Referer', 'https://www.python.org/')\n# Customize the default User-Agent header value:\nreq.add_header('User-Agent', 'urllib-example/0.1 (Contact: . . .)')\nwith urllib.request.urlopen(req) as f:\n    print(f.read().decode('utf-8'))",
+    "previous": "import urllib.request\nreq = urllib.request.Request('http://www.example.com/')\nreq.add_header('Referer', 'https://www.python.org/')\n# Anpassa standardvärdet för User-Agent-huvudet:\nreq.add_header('User-Agent', 'urllib-example/0.1 (Contact: . . .)')\nwith urllib.request.urlopen(req) as f:\n    print(f.read().decode('utf-8'))",
+    "proposal": "import urllib.request\nreq = urllib.request.Request('http://www.example.com/')\nreq.add_header('Referer', 'https://www.python.org/')\n# Anpassa standardvärdet för User-Agent-huvudfältet:\nreq.add_header('User-Agent', 'urllib-example/0.1 (Contact: . . .)')\nwith urllib.request.urlopen(req) as f:\n    print(f.read().decode('utf-8'))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:6df6a7f9ff8f2386b8a29cacfc9ffead:l:sv",
+    "source": ":class:`OpenerDirector` automatically adds a :mailheader:`User-Agent` header to every :class:`Request`.  To change this::",
+    "previous": ":class:`OpenerDirector` lägger automatiskt till en :mailheader:`User-Agent` header till varje :class:`Request`.  För att ändra detta::",
+    "proposal": ":class:`OpenerDirector` lägger automatiskt till en :mailheader:`User-Agent` header till varje :class:`Request`.  För att ändra detta::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:2ef3bbee948ef6caedb06ef007c9ea0e:l:sv",
+    "source": "Also, remember that a few standard headers (:mailheader:`Content-Length`, :mailheader:`Content-Type` and :mailheader:`Host`) are added when the :class:`Request` is passed to :func:`urlopen` (or :meth:`OpenerDirector.open`).",
+    "previous": "Kom också ihåg att några standardrubriker (:mailheader:`Content-Length`, :mailheader:`Content-Type` och :mailheader:`Host`) läggs till när :class:`Request` skickas till :func:`urlopen` (eller :meth:`OpenerDirector.open`).",
+    "proposal": "Kom också ihåg att några standardhuvudfält (:mailheader:`Content-Length`, :mailheader:`Content-Type` och :mailheader:`Host`) läggs till när :class:`Request` skickas till :func:`urlopen` (eller :meth:`OpenerDirector.open`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:1d303c6f348ae672799936dc8f03132e:l:sv",
+    "source": "Here is an example session that uses the ``GET`` method to retrieve a URL containing parameters::",
+    "previous": "Här är ett exempel på en session som använder metoden ``GET`` för att hämta en URL som innehåller parametrar::",
+    "proposal": "Här är ett exempel på en session som använder metoden ``GET`` för att hämta en URL som innehåller parametrar::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:ce34a8a81d1299b6980238ddb415b60f:l:sv",
+    "source": "The following example uses the ``POST`` method instead. Note that params output from urlencode is encoded to bytes before it is sent to urlopen as data::",
+    "previous": "I följande exempel används istället metoden ``POST``. Notera att params-utdata från urlencode kodas till bytes innan det skickas till urlopen som data::",
+    "proposal": "I följande exempel används istället metoden ``POST``. Notera att params-utdata från urlencode kodas till bytes innan det skickas till urlopen som data::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:958cc339e041227968bce6c0820567f3:l:sv",
+    "source": "The following example uses an explicitly specified HTTP proxy, overriding environment settings::",
+    "previous": "I följande exempel används en explicit angiven HTTP-proxy som åsidosätter miljöinställningarna::",
+    "proposal": "I följande exempel används en explicit angiven HTTP-proxy som åsidosätter miljöinställningarna::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:d45106afc1a348941bedd861fd79b15b:l:sv",
+    "source": "The following example uses no proxies at all, overriding environment settings::",
+    "previous": "I följande exempel används inga proxyservrar alls, utan miljöinställningarna åsidosätts::",
+    "proposal": "I följande exempel används inga proxyservrar alls, utan miljöinställningarna åsidosätts::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:dabed6189a5804f9cffb170a680b4eca:l:sv",
+    "source": "Legacy interface",
+    "previous": "Äldre gränssnitt",
+    "proposal": "Äldre gränssnitt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:4dfe987ce05504ed92b2ec037ebbf407:l:sv",
+    "source": "The following functions and classes are ported from the Python 2 module ``urllib`` (as opposed to ``urllib2``).  They might become deprecated at some point in the future.",
+    "previous": "Följande funktioner och klasser är portade från Python 2-modulen ``urllib`` (i motsats till ``urllib2``).  De kan komma att bli föråldrade någon gång i framtiden.",
+    "proposal": "Följande funktioner och klasser är portade från Python 2-modulen ``urllib`` (i motsats till ``urllib2``).  De kan komma att bli föråldrade någon gång i framtiden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:5c916a74289cdaddb84fdb1329c6a8e1:l:sv",
+    "source": "Copy a network object denoted by a URL to a local file. If the URL points to a local file, the object will not be copied unless filename is supplied. Return a tuple ``(filename, headers)`` where *filename* is the local file name under which the object can be found, and *headers* is whatever the :meth:`!info` method of the object returned by :func:`urlopen` returned (for a remote object). Exceptions are the same as for :func:`urlopen`.",
+    "previous": "Kopierar ett nätverksobjekt som anges med en URL till en lokal fil. Om URL:en pekar på en lokal fil kommer objektet inte att kopieras om inte filnamnet anges. Returnerar en tupel ``(filename, headers)`` där *filnamn* är det lokala filnamnet under vilket objektet kan hittas, och *headers* är vad :meth:`!info`-metoden för objektet som returnerades av :func:`urlopen` returnerade (för ett fjärrobjekt). Undantag är desamma som för :func:`urlopen`.",
+    "proposal": "Kopierar ett nätverksobjekt som anges med en URL till en lokal fil. Om URL:en pekar på en lokal fil kommer objektet inte att kopieras om inte filnamnet anges. Returnerar en tupel ``(filename, headers)`` där *filename* är det lokala filnamnet under vilket objektet kan hittas, och *headers* är vad :meth:`!info`-metoden för objektet som returnerades av :func:`urlopen` returnerade (för ett fjärrobjekt). Undantag är desamma som för :func:`urlopen`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:088b7df4adac59a917c390e57051666d:l:sv",
+    "source": "The second argument, if present, specifies the file location to copy to (if absent, the location will be a tempfile with a generated name). The third argument, if present, is a callable that will be called once on establishment of the network connection and once after each block read thereafter.  The callable will be passed three arguments; a count of blocks transferred so far, a block size in bytes, and the total size of the file.  The third argument may be ``-1`` on older FTP servers which do not return a file size in response to a retrieval request.",
+    "previous": "Det andra argumentet, om det finns, anger den filplats som ska kopieras till (om det inte finns någon plats kommer platsen att vara en tempfil med ett genererat namn). Det tredje argumentet, om det finns, är en callable som kommer att anropas en gång när nätverksanslutningen upprättas och en gång efter varje block som läses därefter.  Anropet får tre argument: ett antal block som hittills har överförts, blockstorleken i byte och filens totala storlek.  Det tredje argumentet kan vara ``-1`` på äldre FTP-servrar som inte returnerar en filstorlek som svar på en hämtningsbegäran.",
+    "proposal": "Det andra argumentet, om det finns, anger den filplats som ska kopieras till (om det inte finns någon plats kommer platsen att vara en tempfil med ett genererat namn). Det tredje argumentet, om det finns, är ett anropbart objekt som kommer att anropas en gång när nätverksanslutningen upprättas och en gång efter varje block som läses därefter.  Det anropbara objektet får tre argument: ett antal block som hittills har överförts, blockstorleken i byte och filens totala storlek.  Det tredje argumentet kan vara ``-1`` på äldre FTP-servrar som inte returnerar en filstorlek som svar på en hämtningsbegäran.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:33045ae1dacefa841055334436ccb016:l:sv",
+    "source": "The following example illustrates the most common usage scenario::",
+    "previous": "Följande exempel illustrerar det vanligaste användningsscenariot::",
+    "proposal": "Följande exempel illustrerar det vanligaste användningsscenariot::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:f18288ea1ad386c4ccc2698bc4a229f9:l:sv",
+    "source": "If the *url* uses the :file:`http:` scheme identifier, the optional *data* argument may be given to specify a ``POST`` request (normally the request type is ``GET``).  The *data* argument must be a bytes object in standard :mimetype:`application/x-www-form-urlencoded` format; see the :func:`urllib.parse.urlencode` function.",
+    "previous": "Om *url* använder schemaidentifieraren :file:`http:` kan det valfria *data*-argumentet anges för att specificera en ``POST``-begäran (normalt är begärandetypen ``GET``).  Argumentet *data* måste vara ett bytesobjekt i standardformatet :mimetype:`application/x-www-form-urlencoded`; se funktionen :func:`urllib.parse.urlencode`.",
+    "proposal": "Om *url* använder schemaidentifieraren :file:`http:` kan det valfria *data*-argumentet anges för att specificera en ``POST``-begäran (normalt är begärandetypen ``GET``).  Argumentet *data* måste vara ett bytesobjekt i standardformatet :mimetype:`application/x-www-form-urlencoded`; se funktionen :func:`urllib.parse.urlencode`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:0bef31c83ffc060411b719cbbbedef6a:l:sv",
+    "source": ":func:`urlretrieve` will raise :exc:`~urllib.error.ContentTooShortError` when it detects that the amount of data available  was less than the expected amount (which is the size reported by a  *Content-Length* header). This can occur, for example, when the  download is interrupted.",
+    "previous": ":func:`urlretrieve` ger upphov till :exc:`~urllib.error.ContentTooShortError` när den upptäcker att mängden tillgängliga data var mindre än den förväntade mängden (vilket är den storlek som rapporteras av en *Content-Length*-header). Detta kan t.ex. inträffa när nedladdningen avbryts.",
+    "proposal": ":func:`urlretrieve` ger upphov till :exc:`~urllib.error.ContentTooShortError` när den upptäcker att mängden tillgängliga data var mindre än den förväntade mängden (vilket är den storlek som rapporteras av ett *Content-Length*-huvudfält). Detta kan t.ex. inträffa när nedladdningen avbryts.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:7c10dfafb3fa347d7d1296c48189f614:l:sv",
+    "source": "The *Content-Length* is treated as a lower bound: if there's more data  to read, urlretrieve reads more data, but if less data is available,  it raises the exception.",
+    "previous": "*Content-Length* behandlas som en nedre gräns: om det finns mer data att läsa, läser urlretrieve mer data, men om mindre data finns tillgängliga, uppstår ett undantag.",
+    "proposal": "*Content-Length* behandlas som en nedre gräns: om det finns mer data att läsa, läser urlretrieve mer data, men om mindre data finns tillgängliga, uppstår ett undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:085686cfc75f9b3ecc5c12ccb4009a9f:l:sv",
+    "source": "You can still retrieve the downloaded data in this case, it is stored in the :attr:`!content` attribute of the exception instance.",
+    "previous": "Du kan fortfarande hämta de nedladdade uppgifterna i det här fallet, de lagras i attributet :attr:`!content` i undantagsinstansen.",
+    "proposal": "Du kan fortfarande hämta de nedladdade uppgifterna i det här fallet. De lagras i attributet :attr:`!content` i undantagsinstansen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:95d2d37e27cc79835afb3cdab0295b55:l:sv",
+    "source": "If no *Content-Length* header was supplied, urlretrieve can not check the size of the data it has downloaded, and just returns it.  In this case you just have to assume that the download was successful.",
+    "previous": "Om ingen *Content-Length*-header har angetts kan urlretrieve inte kontrollera storleken på de data den har hämtat, utan returnerar dem bara.  I det här fallet får man anta att nedladdningen lyckades.",
+    "proposal": "Om ingen *Content-Length*-header har angetts kan urlretrieve inte kontrollera storleken på de data den har hämtat, utan returnerar dem bara.  I det här fallet får man anta att nedladdningen lyckades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:3dd14be9adad468e559bfc046c28a571:l:sv",
+    "source": "Cleans up temporary files that may have been left behind by previous calls to :func:`urlretrieve`.  It also resets the default global opener installed by :func:`install_opener`.",
+    "previous": "Rensar temporära filer som kan ha lämnats kvar av tidigare anrop till :func:`urlretrieve`. Återställer också den globala standardöppnaren som installerats av :func:`install_opener`.",
+    "proposal": "Rensar temporära filer som kan ha lämnats kvar av tidigare anrop till :func:`urlretrieve`. Återställer också den globala standardöppnaren som installerats av :func:`install_opener`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:38ec5d26a4d77baa00c9485411cc006f:l:sv",
+    "source": ":mod:`!urllib.request` Restrictions",
+    "previous": ":mod:`!urllib.request`-begränsningar",
+    "proposal": ":mod:`!urllib.request`-begränsningar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:35f877f933eab563be3373bc2ad40515:l:sv",
+    "source": "Currently, only the following protocols are supported: HTTP (versions 0.9 and 1.0), FTP, local files, and data URLs.",
+    "previous": "För närvarande stöds endast följande protokoll: HTTP (version 0.9 och 1.0), FTP, lokala filer och data-URL:er.",
+    "proposal": "För närvarande stöds endast följande protokoll: HTTP (version 0.9 och 1.0), FTP, lokala filer och data-URL:er.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:add6c06774d2acb11cfe848c17441337:l:sv",
+    "source": "Added support for data URLs.",
+    "previous": "Stöd för data-URL:er har lagts till.",
+    "proposal": "Stöd för data-URL:er har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:93a7d1ab687b16db54cc4ff366ced530:l:sv",
+    "source": "The caching feature of :func:`urlretrieve` has been disabled until someone finds the time to hack proper processing of Expiration time headers.",
+    "previous": "Cachningsfunktionen i :func:`urlretrieve` har inaktiverats tills någon hittar tid att hacka korrekt bearbetning av Expiration time-rubriker.",
+    "proposal": "Cachningsfunktionen i :func:`urlretrieve` har inaktiverats tills någon får tid att implementera korrekt hantering av huvudfält för utgångstid.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:37c6d491d8f8ce7e7e4d4253805af5fd:l:sv",
+    "source": "There should be a function to query whether a particular URL is in the cache.",
+    "previous": "Det bör finnas en funktion för att fråga om en viss URL finns i cacheminnet.",
+    "proposal": "Det bör finnas en funktion för att fråga om en viss URL finns i cacheminnet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:dacccf70d41c0718fbab5a1caef2dc1c:l:sv",
+    "source": "For backward compatibility, if a URL appears to point to a local file but the file can't be opened, the URL is re-interpreted using the FTP protocol.  This can sometimes cause confusing error messages.",
+    "previous": "Om en URL verkar peka på en lokal fil men filen inte kan öppnas tolkas URL:en på nytt med FTP-protokollet av bakåtkompatibilitetsskäl.  Detta kan ibland orsaka förvirrande felmeddelanden.",
+    "proposal": "Om en URL verkar peka på en lokal fil men filen inte kan öppnas tolkas URL:en på nytt med FTP-protokollet av bakåtkompatibilitetsskäl.  Detta kan ibland orsaka förvirrande felmeddelanden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:6c750686977209d6ed2a9ac2c622d03b:l:sv",
+    "source": "The :func:`urlopen` and :func:`urlretrieve` functions can cause arbitrarily long delays while waiting for a network connection to be set up.  This means that it is difficult to build an interactive web client using these functions without using threads.",
+    "previous": "Funktionerna :func:`urlopen` och :func:`urlretrieve` kan orsaka godtyckligt långa fördröjningar i väntan på att en nätverksanslutning skall upprättas.  Detta innebär att det är svårt att bygga en interaktiv webbklient med hjälp av dessa funktioner utan att använda trådar.",
+    "proposal": "Funktionerna :func:`urlopen` och :func:`urlretrieve` kan orsaka godtyckligt långa fördröjningar i väntan på att en nätverksanslutning skall upprättas.  Detta innebär att det är svårt att bygga en interaktiv webbklient med hjälp av dessa funktioner utan att använda trådar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:0de77bd8ff42938607c4ec8d6bc2582f:l:sv",
+    "source": "The data returned by :func:`urlopen` or :func:`urlretrieve` is the raw data returned by the server.  This may be binary data (such as an image), plain text or (for example) HTML.  The HTTP protocol provides type information in the reply header, which can be inspected by looking at the :mailheader:`Content-Type` header.  If the returned data is HTML, you can use the module :mod:`html.parser` to parse it.",
+    "previous": "De data som returneras av :func:`urlopen` eller :func:`urlretrieve` är de rådata som returneras av servern.  Det kan vara binära data (t.ex. en bild), vanlig text eller (t.ex.) HTML.  HTTP-protokollet tillhandahåller typinformation i svarshuvudet, som kan inspekteras genom att titta på :mailheader:`Content-Type` -huvudet.  Om de returnerade uppgifterna är HTML kan du använda modulen :mod:`html.parser` för att analysera dem.",
+    "proposal": "De data som returneras av :func:`urlopen` eller :func:`urlretrieve` är de rådata som returneras av servern.  Det kan vara binära data (t.ex. en bild), vanlig text eller (t.ex.) HTML.  HTTP-protokollet tillhandahåller typinformation i svarshuvudfältet, som kan inspekteras genom att titta på :mailheader:`Content-Type`-huvudfältet.  Om de returnerade uppgifterna är HTML kan du använda modulen :mod:`html.parser` för att tolka dem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:683a74ed0518469b7fb99afcc7f4a35f:l:sv",
+    "source": "The code handling the FTP protocol cannot differentiate between a file and a directory.  This can lead to unexpected behavior when attempting to read a URL that points to a file that is not accessible.  If the URL ends in a ``/``, it is assumed to refer to a directory and will be handled accordingly.  But if an attempt to read a file leads to a 550 error (meaning the URL cannot be found or is not accessible, often for permission reasons), then the path is treated as a directory in order to handle the case when a directory is specified by a URL but the trailing ``/`` has been left off.  This can cause misleading results when you try to fetch a file whose read permissions make it inaccessible; the FTP code will try to read it, fail with a 550 error, and then perform a directory listing for the unreadable file. If fine-grained control is needed, consider using the :mod:`ftplib` module.",
+    "previous": "Koden som hanterar FTP-protokollet kan inte skilja mellan en fil och en katalog.  Detta kan leda till oväntat beteende när man försöker läsa en URL som pekar på en fil som inte är tillgänglig.  Om URL:en slutar med ``/`` antas den hänvisa till en katalog och hanteras därefter.  Men om ett försök att läsa en fil leder till ett 550-fel (vilket innebär att URL:en inte kan hittas eller inte är tillgänglig, ofta av behörighetsskäl), behandlas sökvägen som en katalog för att hantera fallet när en katalog anges av en URL men den efterföljande ``/`` har utelämnats.  Detta kan leda till missvisande resultat när du försöker hämta en fil som inte kan läsas på grund av läsbehörigheter. FTP-koden försöker läsa den, misslyckas med ett 550-fel och utför sedan en kataloglistning för den oläsbara filen. Om du behöver mer detaljerad kontroll bör du överväga att använda modulen :mod:`ftplib`.",
+    "proposal": "Koden som hanterar FTP-protokollet kan inte skilja mellan en fil och en katalog.  Detta kan leda till oväntat beteende när man försöker läsa en URL som pekar på en fil som inte är tillgänglig.  Om URL:en slutar med ``/`` antas den hänvisa till en katalog och hanteras därefter.  Men om ett försök att läsa en fil leder till ett 550-fel (vilket innebär att URL:en inte kan hittas eller inte är tillgänglig, ofta av behörighetsskäl), behandlas sökvägen som en katalog för att hantera fallet när en katalog anges av en URL men den efterföljande ``/`` har utelämnats.  Detta kan leda till missvisande resultat när du försöker hämta en fil som inte kan läsas på grund av saknad läsbehörighet. FTP-koden försöker läsa den, misslyckas med ett 550-fel och utför sedan en kataloglistning för den oläsbara filen. Om du behöver mer detaljerad kontroll bör du överväga att använda modulen :mod:`ftplib`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:51e5463945d5497726d0332455eede14:l:sv",
+    "source": ":mod:`!urllib.response` --- Response classes used by urllib",
+    "previous": ":mod:`!urllib.response` – svars­klasser som används av urllib",
+    "proposal": ":mod:`!urllib.response` – svars­klasser som används av urllib",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:dcad9757a77144057fae19f39f93e191:l:sv",
+    "source": "The :mod:`!urllib.response` module defines functions and classes which define a minimal file-like interface, including ``read()`` and ``readline()``. Functions defined by this module are used internally by the :mod:`!urllib.request` module. The typical response object is a :class:`urllib.response.addinfourl` instance:",
+    "previous": "Modulen :mod:`!urllib.response` definierar funktioner och klasser som ger ett minimalt filgränssnitt, däribland ``read()`` och ``readline()``. Funktionerna används internt av modulen :mod:`!urllib.request`. Det vanliga svarsobjektet är en instans av :class:`urllib.response.addinfourl`:",
+    "proposal": "Modulen :mod:`!urllib.response` definierar funktioner och klasser som ger ett minimalt filgränssnitt, däribland ``read()`` och ``readline()``. Funktionerna används internt av modulen :mod:`!urllib.request`. Det typiska svarsobjektet är en instans av :class:`urllib.response.addinfourl`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:bcd630328ba9316ab204beea37a56aab:l:sv",
+    "source": "URL of the resource retrieved, commonly used to determine if a redirect was followed.",
+    "previous": "URL för den hämtade resursen, används vanligen för att avgöra om en omdirigering följdes.",
+    "proposal": "URL för den hämtade resursen, används vanligen för att avgöra om en omdirigering följdes.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:ae7a80214e42d46f32a898fc79d00288:l:sv",
+    "source": "Returns the headers of the response in the form of an :class:`~email.message.Message` instance.",
+    "previous": "Returnerar svarshuvudena som en instans av :class:`~email.message.Message`.",
+    "proposal": "Returnerar svarshuvudfälten som en instans av :class:`~email.message.Message`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:47180c5990904a0039279204985d262f:l:sv",
+    "source": "Status code returned by server.",
+    "previous": "Statuskod som returneras av servern.",
+    "proposal": "Statuskod som returneras av servern.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:7f58976f7aa0bebafa13151f299bc455:l:sv",
+    "source": "Deprecated in favor of :attr:`~addinfourl.url`.",
+    "previous": "Föråldrad till förmån för :attr:`~addinfourl.url`.",
+    "proposal": "Föråldrad till förmån för :attr:`~addinfourl.url`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
