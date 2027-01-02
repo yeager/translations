@@ -4993,5 +4993,1615 @@
     "source_sha256": "296b5c209306a40b5e8aeb24820b92e2a4fd0b1ab6c00839f22cfa358e3a8bde",
     "draft": "Använd alternativet ensamt för att fråga efter funktionerna i virt-get-kernel-binärfilen. Vanliga utdata ser ut så här:",
     "status": "locally_compared"
+  },
+  "44285629": {
+    "source_sha256": "c7ee9a45a5522dc82558b23f61fdb28cb861816dc2b15e9dd6adfde66d1d1b08",
+    "draft": "virt-inspector – visa operativsystemets version och annan information om en virtuell maskin",
+    "status": "locally_compared"
+  },
+  "44285634": {
+    "source_sha256": "cb49b917fed48953aa743280d4b085d3779d53f3c215529e472fbdb1cd949d22",
+    "draft": "B<virt-inspector> undersöker en virtuell maskin eller diskavbildning och försöker avgöra operativsystemets version och annan information om den virtuella maskinen.",
+    "status": "locally_compared"
+  },
+  "44285635": {
+    "source_sha256": "dd744c66379b02e81ecf52ad55b0eb69727b26f061edfab45883aa4d05b07c35",
+    "draft": "Virt-inspector skapar XML-utdata som kan användas av andra program.",
+    "status": "locally_compared"
+  },
+  "44285636": {
+    "source_sha256": "34ebe18dae6bbc1065fc46d678398b2ee263511689fe92877cd24267e965624a",
+    "draft": "Vid normal användning anger du C<virt-inspector -d domname>, där C<domname> är libvirt-domänen (se C<virsh list --all>).",
+    "status": "locally_compared"
+  },
+  "44285637": {
+    "source_sha256": "6d5a306fa7cabb49bd7b7be71cc699354828c0f1b080bd57420ba0fb727f34cd",
+    "draft": "Du kan också köra virt-inspector direkt på diskavbildningar från en enda virtuell maskin. Använd C<virt-inspector -a disk.img>. I sällsynta fall har en domän flera blockenheter. Ange då flera I<-a>-alternativ efter varandra, där det första motsvarar gästens F</dev/sda>, det andra gästens F</dev/sdb> och så vidare.",
+    "status": "locally_compared"
+  },
+  "44285638": {
+    "source_sha256": "2419f9811fc2899c790b1155c4fdf74d497d1397aaefe8e475e355c4501fe648",
+    "draft": "Du kan också köra virt-inspector på installationsdiskar, live-cd-skivor, startbara USB-minnen och liknande.",
+    "status": "locally_compared"
+  },
+  "44285639": {
+    "source_sha256": "be5c038483bf5e7c71b64919e473a53707e026505a7272a689fe5ce0042b43f6",
+    "draft": "Virt-inspector kan bara undersöka och rapportera om I<en domän åt gången>. För att undersöka flera virtuella maskiner måste du köra virt-inspector flera gånger, till exempel i en for-loop i ett skalskript.",
+    "status": "locally_compared"
+  },
+  "44285640": {
+    "source_sha256": "cc9f551b324aaa9f16781aa082cbf41f0e63d48e41774f9d0556370742f1a3fd",
+    "draft": "Eftersom virt-inspector behöver direkt åtkomst till gästernas avbildningar fungerar det normalt inte över fjärranslutningar till libvirt.",
+    "status": "locally_compared"
+  },
+  "44285641": {
+    "source_sha256": "e03a48674001a5051bf470f409b72118a098549fbb2481df60b67a8fd3fd4ed0",
+    "draft": "All information från virt-inspector är också tillgänglig via libguestfs kärn-API för inspektion (se L<guestfs(3)/INSPECTION>). Samma information kan hämtas med guestfish eller via libguestfs-bindningar i många programspråk (se L</GETTING INSPECTION DATA FROM THE LIBGUESTFS API>).",
+    "status": "locally_compared"
+  },
+  "44285642": {
+    "source_sha256": "2a59690867a97114e074e87926ea8b703f542264e0b2a2cb2eb828f677ee21b4",
+    "draft": "Ytterligare information om starthanteraren, kärnan och drivrutinerna i en gäst finns med L<virt-drivers(1)>.",
+    "status": "locally_compared"
+  },
+  "44285643": {
+    "source_sha256": "c8094b306e3e0bd8d47590bc98927ea6c8b938c6154c1dc2ff6227901201fd9f",
+    "draft": "Libvirt används bara om du anger ett C<domname> på kommandoraden. Om du anger gästens blockenheter direkt (I<-a>) används libvirt inte alls.",
+    "status": "locally_compared"
+  },
+  "44285644": {
+    "source_sha256": "cc0b49d90b286b712594a95ab77d71ad0b845b8352bfafa46a1c668c0bee404d",
+    "draft": "När virt-inspector frågar efter nycklar och lösenfraser stängs ekot normalt av så att du inte ser vad du skriver. Om du inte är orolig för Tempest-attacker och ingen annan är i rummet kan du ange flaggan för att se vad du skriver.",
+    "status": "locally_compared"
+  },
+  "44285645": {
+    "source_sha256": "e171c3b57463219a3a735ad1481878e5ec0de93e6f37b78f9d097000ed24ccea",
+    "draft": "Ange formatet för diskavbildningarna på kommandoraden. Om det utelämnas identifieras formatet automatiskt från diskavbildningens innehåll.",
+    "status": "locally_compared"
+  },
+  "44285646": {
+    "source_sha256": "77dc73922b6bc6b1381384fdf43aaf502174a8f70d55ba1be8a26f43cb106fa0",
+    "draft": "Om diskavbildningar begärs från libvirt frågar programmet libvirt efter informationen. I så fall ignoreras värdet på formatparametern.",
+    "status": "locally_compared"
+  },
+  "44285647": {
+    "source_sha256": "8c5e1ede38890ee76bf5d78a8699efd1ef6a0c9304355cf53f69b06da64a7d40",
+    "draft": "Om du arbetar med opålitliga gästlägesavbildningar i råformat bör du se till att alltid ange formatet.",
+    "status": "locally_compared"
+  },
+  "44285649": {
+    "source_sha256": "c90571228053368cf06f92232e457fa431cb4aa093555baeaf25f18a37db92a0",
+    "draft": "Som standard innehåller utdata från virt-inspector en lista över alla installerade program i gästen, om den finns tillgänglig.",
+    "status": "locally_compared"
+  },
+  "44285650": {
+    "source_sha256": "489c0925a9e924cd2f5e74b32f3cb94b611f2c8a3cb5d237d514e34de230dbf9",
+    "draft": "Ange det här alternativet för att utesluta denna del ur den resulterande XML-filen.",
+    "status": "locally_compared"
+  },
+  "44285652": {
+    "source_sha256": "630ec9d12e9394070d50321ff87d754eddf8337c29cf11a3ae909dde74e9fe1c",
+    "draft": "Som standard innehåller utdata från virt-inspector gästens ikon om den finns tillgänglig (se L</icon>).",
+    "status": "locally_compared"
+  },
+  "44285654": {
+    "source_sha256": "f110fec08a5b4fea834baaa255c5c2f31d5cd294caa5b0669329b92a6a1050cd",
+    "draft": "Gör en XPath-fråga mot XML-data på standardindata och skriv resultatet till standardutdata. I det här läget kör virt-inspector bara en XPath-fråga och alla andra inspektionsfunktioner är avstängda. Se L</XPATH QUERIES> nedan för exempel.",
+    "status": "locally_compared"
+  },
+  "44285655": {
+    "source_sha256": "b0a7b79d1c09a570bc8e8a0f4eb7683f2a5fce358876253cd1d87c1b81c4be53",
+    "draft": "Tidigare versioner av virt-inspector tillät dig att skriva antingen:",
+    "status": "locally_compared"
+  },
+  "44285657": {
+    "source_sha256": "840bbe4ee30ee1d93968b94cce504de284a417f29120083fd65d4a60f095e170",
+    "draft": "XML-formatet för virt-inspector beskrivs exakt i en RELAX NG-schemafil F<virt-inspector.rng> som medföljer libguestfs. Det här avsnittet ger bara en översikt.",
+    "status": "locally_compared"
+  },
+  "44285658": {
+    "source_sha256": "a7dfd1667f1b866ad880c0706078b9e8af47de9b23cadb1721957d8d21589e2d",
+    "draft": "Elementet på högsta nivån är E<lt>operatingsystemsE<gt> och innehåller ett eller flera E<lt>operatingsystemE<gt>-element. Fler än ett sådant element visas bara om den virtuella maskinen har flera startbara operativsystem, vilket är mycket sällsynt i praktiken.",
+    "status": "locally_compared"
+  },
+  "44285660": {
+    "source_sha256": "0cd631a2e60500c5eb65e658742f3e139f917e9d82da35cbca2500b5e5dd2782",
+    "draft": "I taggen E<lt>operatingsystemE<gt> finns olika valfria fält som beskriver operativsystemet, dess arkitektur, den beskrivande strängen ”product name”, operativsystemets typ och så vidare, som i det här exemplet:",
+    "status": "locally_compared"
+  },
+  "44285662": {
+    "source_sha256": "fc11c48301a2e882f71ca0cbe559f4385d6e30d4506424610483701b2abe7333",
+    "draft": "Kortfattat är E<lt>nameE<gt> operativsystemets klass, till exempel C<linux> eller C<windows>, E<lt>distroE<gt> är distributionen, till exempel C<fedora> (många andra känns också igen), och E<lt>archE<gt> är gästens arkitektur. Övriga fält förklarar sig till stor del själva. Eftersom fälten kommer direkt från libguestfs inspektions-API finns exakt information i L<guestfs(3)/INSPECTION>.",
+    "status": "locally_compared"
+  },
+  "44285663": {
+    "source_sha256": "6b2d9af928dd1a7942c4de3fb2b153a510484e4bf6174614e6ee819f45de23a7",
+    "draft": "Elementet E<lt>rootE<gt> är rotfilsystemets enhet, sett från libguestfs. Blockenheterna kan ha helt andra namn inuti den virtuella maskinen.",
+    "status": "locally_compared"
+  },
+  "44285665": {
+    "source_sha256": "9267b97b319136f0e1378c6b7b042d7d9a35df84c9812f849fe33e0f596c41a7",
+    "draft": "Un*x-liknande gäster har vanligtvis flera filsystem som monteras på olika monteringspunkter. De beskrivs i elementet E<lt>mountpointsE<gt>, som ser ut så här:",
+    "status": "locally_compared"
+  },
+  "44285667": {
+    "source_sha256": "85f0dec82590a9a1d76de35d1f49834edbc51b86e4042e4eed3c69f81390ce6c",
+    "draft": "Som med E<lt>rootE<gt> anges enheterna ur libguestfs perspektiv och kan ha helt andra namn inuti gästen. Bara monterbara filsystem finns i listan, inte exempelvis växlingsenheter.",
+    "status": "locally_compared"
+  },
+  "44285669": {
+    "source_sha256": "033155ab3912d563ea8dbec267be3d30c2bb482eaef5a9243308b34974996b02",
+    "draft": "E<lt>filesystemsE<gt> liknar E<lt>mountpointsE<gt> men omfattar I<alla> filsystem som tillhör gästen, även växlingsutrymme och tomma partitioner. För en gäst med flera startbara operativsystem omfattas de filsystem som tillhör eller delas med detta operativsystem.",
+    "status": "locally_compared"
+  },
+  "44285670": {
+    "source_sha256": "47207021173928b8e01bcc8f045ce53f2cc1756a8ee2c620ebe8ebbe920708a8",
+    "draft": "Du kan se något i den här stilen:",
+    "status": "locally_compared"
+  },
+  "44285672": {
+    "source_sha256": "147665f2f5a26c56dd19b10764e7340c1f54ec85d4f1552d03fdbb46d537632d",
+    "draft": "De valfria elementen inuti E<lt>filesystemE<gt> är filsystemstypen, etiketten och UUID:t.",
+    "status": "locally_compared"
+  },
+  "44285674": {
+    "source_sha256": "debd2b077598d5575fb399fb9dea7856b452b3594bb858433b0ebb46b7a74246",
+    "draft": "De relaterade elementen E<lt>package_formatE<gt>, E<lt>package_managementE<gt> och E<lt>applicationsE<gt> beskriver program som installerats i den virtuella maskinen.",
+    "status": "locally_compared"
+  },
+  "44285675": {
+    "source_sha256": "e8c697c87c999b0ae36829cb641c341c1c6c2498c68c59905b760dc1bd408cd8",
+    "draft": "E<lt>package_formatE<gt> beskriver, om det finns, paketsystemet som används. Typiska värden är C<rpm> och C<deb>.",
+    "status": "locally_compared"
+  },
+  "44285676": {
+    "source_sha256": "71c3aeb9ce866b43526b95d0c328442711d472084e7d578befe64b6a60e0d824",
+    "draft": "E<lt>package_managementE<gt> beskriver, om det finns, pakethanteraren. Typiska värden är C<yum>, C<up2date> och C<apt>.",
+    "status": "locally_compared"
+  },
+  "44285677": {
+    "source_sha256": "d04601b201bda9f5363c054d700fa6a8610335fa93b2a5706e9bdd30339b8283",
+    "draft": "E<lt>applicationsE<gt> listar installerade paket eller program.",
+    "status": "locally_compared"
+  },
+  "44285679": {
+    "source_sha256": "5a59a53499df4dfe51a246d60f688e83678e073c01129b359a6182acaefd58a3",
+    "draft": "Fälten för version och utgåva kanske inte finns för vissa typer av gäster. Andra fält är möjliga, se L<guestfs(3)/guestfs_inspect_list_applications>.",
+    "status": "locally_compared"
+  },
+  "44285681": {
+    "source_sha256": "79031434589aca394e0199727128d1499d587e61cafc24191ef438a80ffeea19",
+    "draft": "För operativsystem som Windows, vilka använder enhetsbokstäver, kan virt-inspector ta reda på hur bokstäverna motsvarar filsystem.",
+    "status": "locally_compared"
+  },
+  "44285683": {
+    "source_sha256": "cf928600193ddb38a6272588e529f1b88323cb55ed631bfa7f81403e8218182a",
+    "draft": "I exemplet ovan motsvarar enhet C filsystemet på den andra partitionen på den första disken, och enhet E motsvarar filsystemet på den första partitionen på den andra disken.",
+    "status": "locally_compared"
+  },
+  "44285684": {
+    "source_sha256": "c96e40c8398beb3425589cfe5d65825282d2eb12df5dd7b560ed7a8f931304a0",
+    "draft": "Observera att detta bara omfattar permanenta lokala filsystemsmappningar, inte exempelvis nätverksdelningar. Dessutom kanske NTFS-volymernas monteringspunkter inte listas här.",
+    "status": "locally_compared"
+  },
+  "44285686": {
+    "source_sha256": "2d6b11e2a98352e7cadcdf988b67bcf8cb13b431b1fcd7ff021e296fbcf3c4ba",
+    "draft": "Virt-inspector kan ibland extrahera en ikon eller logotyp för gästen. Ikonen returneras som base64-kodade PNG-data. Den kan vara mycket stor och hålla hög kvalitet.",
+    "status": "locally_compared"
+  },
+  "44285688": {
+    "source_sha256": "5aad8f7037fa77965340d8ab3db50bb5c3657963361c69724e136f684614e691",
+    "draft": "För att visa ikonen måste du extrahera den och omvandla base64-data till en binär fil. Använd en XPath-fråga eller en redigerare för att extrahera data och sedan programmet L<base64(1)> från coreutils för att omvandla dem till en PNG-fil.",
+    "status": "locally_compared"
+  },
+  "44285690": {
+    "source_sha256": "b1d605b70db61dbd235d497ef0dc02275b4d948f12018525db99585d0329750d",
+    "draft": "XPATH-FRÅGOR",
+    "status": "locally_compared"
+  },
+  "44285691": {
+    "source_sha256": "9a7e6fddee961c1b36535ee32bfcf64550fa395a6b49e97df885f614c07d82e2",
+    "draft": "Virt-inspector har inbyggt stöd för XPath-frågor. Stödet finns direkt i virt-inspector eftersom det saknas bra och allmänt tillgängliga kommandoradsprogram för XPath-frågor. Det enda bra är L<xmlstarlet(1)>, och det finns inte på Red Hat Enterprise Linux.",
+    "status": "locally_compared"
+  },
+  "44285692": {
+    "source_sha256": "edff254d65ae583d44a86e716f7c9b1d606c1a41c635c6c215d38a2f753a4f91",
+    "draft": "Använd I<--xpath> för att göra en XPath-fråga. I det här läget läser virt-inspector bara XML från standardindata och skriver frågeresultatet till standardutdata. Alla andra inspektionsfunktioner är avstängda.",
+    "status": "locally_compared"
+  },
+  "44285696": {
+    "source_sha256": "64884a07e742cfd2301f946856b11bdff1f3e568917b624d9c181aa0bbdfbdaa",
+    "draft": "HÄMTA INSPEKTIONSDATA FRÅN LIBGUESTFS-API:T",
+    "status": "locally_compared"
+  },
+  "44285697": {
+    "source_sha256": "946e234d900e3e350e5bbc7e68d5400291ce1d05d192ca7f8a1d8a6813d0c69d",
+    "draft": "I tidiga versioner av libguestfs var virt-inspector ett stort Perl-skript med många heuristiker för att undersöka gäster. Det medförde flera problem. För att undersöka gäster från andra verktyg, som guestfish, behövde vi anropa Perl-skriptet, och Perl fick en särställning framför andra språk som libguestfs stöder.",
+    "status": "locally_compared"
+  },
+  "44285698": {
+    "source_sha256": "074904d4fce39d8645e93c524739b8b3e7114da7ac703c5084009ad56ae726ec",
+    "draft": "I libguestfs 1.8 hade vi skrivit om Perl-koden i C och införlivat allt i kärnans libguestfs-API (L<guestfs(3)>). Nu är virt-inspector ett tunt C-program ovanpå kärnans C-API. All inspektionsinformation är tillgänglig från alla programspråk som libguestfs stöder och från guestfish.",
+    "status": "locally_compared"
+  },
+  "44285699": {
+    "source_sha256": "19199290dc812b24115917eb719c929f204b19cff8509982e01236db961c7bdc",
+    "draft": "För en beskrivning av C-API:t för inspektion, läs L<guestfs(3)/INSPECTION>.",
+    "status": "locally_compared"
+  },
+  "44285700": {
+    "source_sha256": "93a4f093998f51e6ccdb9afd52d4eb14773c4daa19866ee35c91dff5f0306eed",
+    "draft": "För exempelkod som använder C-API:t för inspektion, leta efter F<inspect-vm.c> som medföljer libguestfs.",
+    "status": "locally_compared"
+  },
+  "44285701": {
+    "source_sha256": "4b434476c160286f86a38ea3f54244170e79e73678e74ab33027bfe2a1b31990",
+    "draft": "F<inspect-vm.c> har också översatts till andra språk. F<inspect_vm.pl> är till exempel Perl-översättningen, och det finns andra för OCaml, Python osv. Se L<guestfs(3)/USING LIBGUESTFS WITH OTHER PROGRAMMING LANGUAGES> för en lista över manualsidor med exempelkoden.",
+    "status": "locally_compared"
+  },
+  "44285702": {
+    "source_sha256": "21e8979b9b982e3386a4a0f45dcde79f85e76e5ef1bb545e21e97df1da23e620",
+    "draft": "HÄMTA INSPEKTIONSDATA FRÅN GUESTFISH",
+    "status": "locally_compared"
+  },
+  "44285703": {
+    "source_sha256": "7eac0d56b9b0d44500aa61852468f70d35feb0e863727d7f32eaf0c183a8d5e4",
+    "draft": "Om du använder guestfish-alternativet I<-i> anropas det huvudsakliga C-API:t för inspektion, L<guestfs(3)/guestfs_inspect_os>. Det motsvarar guestfish-kommandot C<inspect-os>. Du kan också anropa kommandot för hand.",
+    "status": "locally_compared"
+  },
+  "44285704": {
+    "source_sha256": "bda325c114c741da907b79f6065f05c051ea3c660968f9bb337bea6baef3d354",
+    "draft": "C<inspect-os> undersöker den aktuella diskavbildningen och returnerar en lista över operativsystem som hittats. Varje operativsystem representeras av sin rotfilsystemsenhet. Oftast skriver kommandot ingenting om inga operativsystem hittas, eller en enda rotenhet. Det kan dock skriva flera rader om det finns flera operativsystem eller om en installations-cd är ansluten till gästen.",
+    "status": "locally_compared"
+  },
+  "44285706": {
+    "source_sha256": "2c509833a0818c2d429b34eebdf085cf1e4cc750250de7dbebbf955a15e30e61",
+    "draft": "Med rotenheten kan du hämta mer information om gästen:",
+    "status": "locally_compared"
+  },
+  "44285708": {
+    "source_sha256": "cd90bd3e45e9e9416986bc7696f1ea8f7e05c25bb30cfb3aed329bad9f15abd6",
+    "draft": "Begränsningar i guestfish gör det svårt att tilldela rotenheten till en variabel, eftersom guestfish saknar variabler. För att göra detta reproducerbart är det bättre att skriva ett skript i något av de andra språk som libguestfs-API:t stöder.",
+    "status": "locally_compared"
+  },
+  "44285709": {
+    "source_sha256": "e996aa677d1ea3aeb8cc922e4614dd63dffb7f2fd0dfafc020297c1f9f246889",
+    "draft": "För att lista program måste du först montera diskarna:",
+    "status": "locally_compared"
+  },
+  "44285711": {
+    "source_sha256": "263c286636713cd6b733540d7cc9c102bfaaea6d30f57e7bd7942555e5773014",
+    "draft": "och sedan anropa API:t inspect-list-applications:",
+    "status": "locally_compared"
+  },
+  "44285713": {
+    "source_sha256": "9868f1c410576c68c5332de9d3d4c8dcbeb8e4925a81f4c5d0c50395c91fe8c6",
+    "draft": "För att visa en ikon för gästen måste filsystemen också vara monterade som ovan. Sedan kan du göra följande:",
+    "status": "locally_compared"
+  },
+  "44285715": {
+    "source_sha256": "d045f4d68ac625f0f20fc0ca82458a3999968e3a4b714a0acf3796598c308ec6",
+    "draft": "ÄLDRE VERSIONER AV VIRT-INSPECTOR",
+    "status": "locally_compared"
+  },
+  "44285716": {
+    "source_sha256": "03d76c77815498dce5f94e9a702654b07a69a2090be326f112b43c1d93f7e16d",
+    "draft": "Som beskrivits ovan levererades tidiga versioner av libguestfs med ett annat virt-inspector-program skrivet i Perl. XML-utdata från Perl-versionen skilde sig åt och den kunde också skriva ut andra format, till exempel text.",
+    "status": "locally_compared"
+  },
+  "44285717": {
+    "source_sha256": "f42ece2c2b584b28bd9bd3aef400e6ef3c7c6e6b723a5f959c869614ec9339ae",
+    "draft": "Det äldre virt-inspector stöds inte längre och levereras inte med libguestfs.",
+    "status": "locally_compared"
+  },
+  "44285718": {
+    "source_sha256": "b4dff2500ee3f0664c4f5c9a5b1f0640d5b692da51e0f9223152ce1cfbe86007",
+    "draft": "För att göra det hela mer förvirrande levererar vi i Red Hat Enterprise Linux 6 två versioner av virt-inspector med olika namn:",
+    "status": "locally_compared"
+  },
+  "44285722": {
+    "source_sha256": "be44424b5a4d66078801c9ff07ba1a5a1b90280455c26ad49d65e235215aaefd",
+    "draft": "virt-log – visa loggfiler från en virtuell maskin",
+    "status": "locally_compared"
+  },
+  "44285725": {
+    "source_sha256": "ab0437f44de7b3b4f81aa8e0e00c4612176efe72ce1e52e32e666d09cb9aa4af",
+    "draft": "C<virt-log> är ett kommandoradsverktyg som visar loggfiler från den angivna virtuella maskinen (eller diskavbildningen).",
+    "status": "locally_compared"
+  },
+  "44285726": {
+    "source_sha256": "fcdbd1d4b51b2d5b3a3fb759f75484e37825b4a916c512bf34dca45690f78f86",
+    "draft": "Verktyget kan läsa och visa både vanliga textloggfiler, till exempel F</var/log/messages>, och binära format som systemd-journalen.",
+    "status": "locally_compared"
+  },
+  "44285727": {
+    "source_sha256": "ec91c9ec4f270e820e376133ee6c1e3157e8d887ddcca6ccd4ab1e6845403058",
+    "draft": "För att visa andra filtyper, använd L<virt-cat(1)>. För att följa textloggfiler, använd L<virt-tail(1)>. För att kopiera filer från en virtuell maskin, använd L<virt-copy-out(1)>. För att visa innehållet i Windows-registret, använd L<virt-win-reg(1)>.",
+    "status": "locally_compared"
+  },
+  "44285728": {
+    "source_sha256": "fcc85bde7f3fe053c09f7c3b652d8a63c04c64040cfd6d142adfd2ca9fb7520f",
+    "draft": "Visa hela loggarna från en gäst:",
+    "status": "locally_compared"
+  },
+  "44285730": {
+    "source_sha256": "5fcfae2da0287768299bc61cfd491be78fab9bdbd3179072b2143b25bb5c6ba8",
+    "draft": "Ta reda på vilken DHCP-IP-adress en virtuell maskin fick:",
+    "status": "locally_compared"
+  },
+  "44285732": {
+    "source_sha256": "c86ae3ad5902177ff70b59cf15f4c212fc9a155144955033e5f2a23e69c37ca9",
+    "draft": "När virt-log frågar efter nycklar och lösenfraser stängs ekot normalt av så att du inte ser vad du skriver. Om du inte är orolig för Tempest-attacker och ingen annan är i rummet kan du ange flaggan för att se vad du skriver.",
+    "status": "locally_compared"
+  },
+  "44285736": {
+    "source_sha256": "15d99f8e92873e994afd90e2be815a6927f2e6297976cae99ded8cba0acd26be",
+    "draft": "virt-ls – lista filer i en virtuell maskin",
+    "status": "locally_compared"
+  },
+  "44285741": {
+    "source_sha256": "18750af0956a15e2261dc92f6fb403bc0c6f5d56531b8eafe99784c7d04f63f9",
+    "draft": "C<virt-ls> listar filnamn, filstorlekar, kontrollsummor, utökade attribut och annat från en virtuell maskin eller diskavbildning.",
+    "status": "locally_compared"
+  },
+  "44285742": {
+    "source_sha256": "cb3ae2b619f9abbf6d270a3e5bb265fad431cc0cad97a35c6387f99d952efd7d",
+    "draft": "Du kan ange flera katalognamn, och då sammanfogas utdata från dem.",
+    "status": "locally_compared"
+  },
+  "44285743": {
+    "source_sha256": "d21c880b77c5ad1de95b8b5a73a2c74ce92c12a854dbb1873281fda96691fd40",
+    "draft": "För att lista kataloger från en libvirt-gäst använder du I<-d> för att ange gästens namn. För en diskavbildning använder du I<-a>.",
+    "status": "locally_compared"
+  },
+  "44285744": {
+    "source_sha256": "6dee16de3290880b7f628d16d4a6bbee884d08df0e2ad0440582d6d0a6948bfa",
+    "draft": "C<virt-ls> kan utföra många enkla fillistningar. För mer komplicerade fall kan du behöva använda L<guestfish(1)> eller skriva ett program direkt mot L<guestfs(3)>-API:t.",
+    "status": "locally_compared"
+  },
+  "44285745": {
+    "source_sha256": "e42b5081d737462838f0b09afdfbf0b0491f10600af5c0fa0b27057253b1805c",
+    "draft": "Hämta en lista över alla filer och kataloger i en virtuell maskin:",
+    "status": "locally_compared"
+  },
+  "44285753": {
+    "source_sha256": "876e9d78d03d6495aacac555f35054bb15049bd2e4ddafc11a5a38f606b764a6",
+    "draft": "Lista alla vanliga filer vars filnamn slutar på ”.png”:",
+    "status": "locally_compared"
+  },
+  "44285755": {
+    "source_sha256": "e89664666bd6d1e7240e3dd522778fa3dfcccc689b857df87d72b60d4a280219",
+    "draft": "För att visa filer större än 10 MB i hemkatalogerna:",
+    "status": "locally_compared"
+  },
+  "44285757": {
+    "source_sha256": "fd0dc2f1aa308c9cd81a6ca93b26d1035fbadd8f085a4d5f72b1fffde72d767e",
+    "draft": "Hitta allt som ändrats de senaste sju dagarna:",
+    "status": "locally_compared"
+  },
+  "44285759": {
+    "source_sha256": "62f7f4889073aea58f20cfd342b7a422c8f1103e856a0b99147af4a5e4006968",
+    "draft": "Hitta vanliga filer som ändrats de senaste 24 timmarna:",
+    "status": "locally_compared"
+  },
+  "44285761": {
+    "source_sha256": "75b8c60f84e328214f012dae15a46f4b22142dbae0fd1e27fc3f764660f0747d",
+    "draft": "SKILLNADER I ÖGONBLICKSBILDER OCH UNDERLIGGANDE FILER",
+    "status": "locally_compared"
+  },
+  "44285762": {
+    "source_sha256": "73f1a019743a3990ec9c8bd3ed9730b6f8c6161a53576167be24212d1baf816c",
+    "draft": "Det går att använda virt-ls för att söka efter skillnader, men sedan libguestfs E<ge> 1.26 finns ett nytt verktyg med namnet L<virt-diff(1)>.",
+    "status": "locally_compared"
+  },
+  "44285763": {
+    "source_sha256": "94d671bca6c2dd83d4e709b31348ba1ccf9bc0d1b92d3c924bf5d509588f86d2",
+    "draft": "UTDATALÄGEN",
+    "status": "locally_compared"
+  },
+  "44285764": {
+    "source_sha256": "df774eb57a14120ba443f7b1fe798e1d8b0772c015b01563a58a82eeb9f24b18",
+    "draft": "C<virt-ls> har fyra utdatalägen som styrs av olika kombinationer av alternativen I<-l> och I<-R>.",
+    "status": "locally_compared"
+  },
+  "44285765": {
+    "source_sha256": "7a6c42a68156bd73a2861ff5812fa7b81386579bc70574fb4775c682f1e6b635",
+    "draft": "ENKEL LISTNING",
+    "status": "locally_compared"
+  },
+  "44285766": {
+    "source_sha256": "5fc7bb82cfe02eb9cf2f03185365bb3286312778f86343398f11e067b0999c86",
+    "draft": "En enkel listning liknar det vanliga kommandot L<ls(1)>:",
+    "status": "locally_compared"
+  },
+  "44285768": {
+    "source_sha256": "70e8f64d41adcdf03854743805b7503573de9e6ca8c087f3360e121f6cb63249",
+    "draft": "UTFÖRLIG LISTNING",
+    "status": "locally_compared"
+  },
+  "44285769": {
+    "source_sha256": "26ac5063bdc462f8344c35ed3b7757ecbf027975e6376812c33944af01997279",
+    "draft": "Med alternativet I<-l> (I<--long>) liknar utdata kommandot C<ls -l>, närmare bestämt funktionen C<guestfs_ll>.",
+    "status": "locally_compared"
+  },
+  "44285771": {
+    "source_sha256": "e545a72551237a559709ec9bf597106337fa7e742d37fb91fd0b31941655419b",
+    "draft": "Det här är användbart för att visa en katalog, men försök inte tolka dessa utdata i ett annat program. Använd L</RECURSIVE LONG LISTING> i stället.",
+    "status": "locally_compared"
+  },
+  "44285772": {
+    "source_sha256": "f2ccd77a91d0fdf44b9db55780867aef65b4003c389572f5cb6923ffaf302fc6",
+    "draft": "REKURSIV LISTNING",
+    "status": "locally_compared"
+  },
+  "44285773": {
+    "source_sha256": "6e715ad490b7c7a9d60988073ad8d60da44df1bd1e15ebca629d91b8a8038ee1",
+    "draft": "Med alternativet I<-R> (I<--recursive>) listar C<virt-ls> filernas och katalogernas namn rekursivt:",
+    "status": "locally_compared"
+  },
+  "44285775": {
+    "source_sha256": "fa0f2227d37c349657800d46d3e1f41d4f756d12a6640974be348d93936487da",
+    "draft": "För att skapa dessa utdata kör C<virt-ls> funktionen C<guestfs_find0> och omvandlar tecknen C<\\0> till C<\\n>.",
+    "status": "locally_compared"
+  },
+  "44285776": {
+    "source_sha256": "b87cc6dc4bd884532607fef05b1bcb4c4c9e071fa08b0201fe64d14de289a755",
+    "draft": "REKURSIV UTFÖRLIG LISTNING",
+    "status": "locally_compared"
+  },
+  "44285777": {
+    "source_sha256": "d403278b440b446bb920e8e9cade962b426abe5373e7538f73a02e63849ac2ef",
+    "draft": "Med alternativen I<-lR> tillsammans visas katalogerna rekursivt med filstatistik och valfritt andra uppgifter som kontrollsummor och utökade attribut.",
+    "status": "locally_compared"
+  },
+  "44285778": {
+    "source_sha256": "5bb50b75ff37753e577dfdbd9ea320079d7b67a670e0f9d5163474bb191e46a1",
+    "draft": "De flesta av C<virt-ls> mer intressanta funktioner är bara tillgängliga i läget I<-lR>.",
+    "status": "locally_compared"
+  },
+  "44285779": {
+    "source_sha256": "a45e5c4e1d6f3aef3ee77481695c2eb7e9312fb8cc24d840b20898a03a857986",
+    "draft": "Fälten är normalt blankstegsseparerade. Filnamnen omges B<inte> av citattecken, så utdata kan inte användas i ett annat program eftersom filnamn kan innehålla blanksteg och andra olämpliga tecken. Om gästen är opålitlig kan någon som vet att du använder C<virt-ls> för att analysera den lura dig genom att skapa filnamn med inbäddade radbrytningar. Använd alternativet I<--csv> (kommaseparerade värden) för att tolka utdata B<säkert> i ett annat program.",
+    "status": "locally_compared"
+  },
+  "44285780": {
+    "source_sha256": "7cd9c7583bd29091e4548534652ae7c46867fa286fe870f24f0ad0d6b21c633b",
+    "draft": "Observera att det här utdataformatet inte har något samband med kommandot C<ls -lR>.",
+    "status": "locally_compared"
+  },
+  "44285782": {
+    "source_sha256": "5638806134720afc39d2f8a27a0bf96311442f16b1dd37f9a5d2569c30891028",
+    "draft": "Dessa grundläggande fält visas alltid.",
+    "status": "locally_compared"
+  },
+  "44285784": {
+    "source_sha256": "adc3386035dd91ca4993850223646beb548b76f79f647f58a113b3db3ed21f37",
+    "draft": "Filtypen är en av följande. C<-> (vanlig fil), C<d> (katalog), C<c> (teckenenhet), C<b> (blockenhet), C<p> (namngivet rör), C<l> (symbolisk länk), C<s> (socket) eller C<u> (okänd).",
+    "status": "locally_compared"
+  },
+  "44285786": {
+    "source_sha256": "768ee77d3283927632f338d0fec147d6b84252aea5d8b4a46179900a0ea34802",
+    "draft": "Unix-rättigheterna visas som ett fyrsiffrigt oktalt tal.",
+    "status": "locally_compared"
+  },
+  "44285788": {
+    "source_sha256": "4f91b6013c96fbc45f9668eb4fba0d8dc5287053878afe235142a68144b9f2b5",
+    "draft": "Filens storlek visas i byte om inte alternativet I<-h> eller I<--human-readable> anges. Då visas den i lättläst form.",
+    "status": "locally_compared"
+  },
+  "44285790": {
+    "source_sha256": "88d30e99307d9bf6d684b29ecf84636ff60c06f539b04d89183e74b82004dd91",
+    "draft": "Filens eller katalogens fullständiga sökväg.",
+    "status": "locally_compared"
+  },
+  "44285792": {
+    "source_sha256": "b50127f1863257a4eb46d13d156b8a6d3591983532074f43f0fe62311b2cd18c",
+    "draft": "Länkens mål, endast för symboliska länkar.",
+    "status": "locally_compared"
+  },
+  "44285793": {
+    "source_sha256": "043bd5aef73a88fd7c7db2e4fd396308dafab792115b2f08b48602619fb92577",
+    "draft": "I läget I<-lR> kan ytterligare kommandoradsalternativ visa fler fält.",
+    "status": "locally_compared"
+  },
+  "44285794": {
+    "source_sha256": "87efbd5792e37be040d4e4aec26fb351350e7afcf33bb541da3cfac45e504d2d",
+    "draft": "Med flaggan I<--uids> visas dessa extra fält före sökvägen.",
+    "status": "locally_compared"
+  },
+  "44285797": {
+    "source_sha256": "ea11e7bc30a0d4854b0a6cdd9b23392a96665552ff87ee1f4237e6ab04251eeb",
+    "draft": "Filägarens UID och GID visas numeriskt. Observera att dessa bara är meningsfulla i en Unix-liknande gäst.",
+    "status": "locally_compared"
+  },
+  "44285798": {
+    "source_sha256": "3018150f792a4bb4656c7a14cd6ad7e0ef6ce3c7aef3176b7aa4e82b2ce78142",
+    "draft": "Med flaggan I<--times> visas dessa extra fält.",
+    "status": "locally_compared"
+  },
+  "44285800": {
+    "source_sha256": "5f5623c5bd3c167de6e531bb838d1bde33e901288a9a1a53fa26acf403a66744",
+    "draft": "Tidpunkten för senaste åtkomst.",
+    "status": "locally_compared"
+  },
+  "44285802": {
+    "source_sha256": "f2247d31a35e725a0275593b0102d89e195c5bc4e7c20eb2131956b9edec9ad4",
+    "draft": "Tidpunkten för senaste ändring.",
+    "status": "locally_compared"
+  },
+  "44285804": {
+    "source_sha256": "6e4b8305d298b28faaf5c0c0c1f764934b93811c7cb717ceb515b36eca63444c",
+    "draft": "Tidpunkten för senaste statusändring.",
+    "status": "locally_compared"
+  },
+  "44285805": {
+    "source_sha256": "d4a14cca097748f24212b8e06a105bcb0e220649783ef40143c62c13358dd7dc",
+    "draft": "Tidsfälten visas som datum och tider i strängform, om inte någon av flaggorna I<--time-t>, I<--time-relative> eller I<--time-days> anges.",
+    "status": "locally_compared"
+  },
+  "44285806": {
+    "source_sha256": "3d3ac3ce3b7d773e3388c98118f3c2354d1b075c8b150ac8334b3f5e431da9a9",
+    "draft": "Med flaggan I<--extra-stats> visas dessa extra fält.",
+    "status": "locally_compared"
+  },
+  "44285808": {
+    "source_sha256": "7a7e3ec6707c0b0084e94e14271d9e331d56dc90eabea17c99fff037082f63ac",
+    "draft": "Enheten som innehåller filen, visad som major:minor. Detta kanske inte motsvarar enheterna så som gästen känner till dem.",
+    "status": "locally_compared"
+  },
+  "44285810": {
+    "source_sha256": "36115681094b5161ec4df615608960c7bca13c706887b7a2a1e4b3a1032f45df",
+    "draft": "Inodnumret.",
+    "status": "locally_compared"
+  },
+  "44285812": {
+    "source_sha256": "d5006ebe961c6480b28cbb37263b8e1135be244e3fa67cd8b656fc0b37c53a23",
+    "draft": "Antalet hårda länkar.",
+    "status": "locally_compared"
+  },
+  "44285814": {
+    "source_sha256": "ef37f85be04bd1a02e8906bd0e2f93d09a2fbd8ec97725e0d068e6bb12829592",
+    "draft": "För block- och teckenspecialfiler, enheten (visad som major:minor).",
+    "status": "locally_compared"
+  },
+  "44285816": {
+    "source_sha256": "354f4a42e88edc1d1d15b3e71c6918cf10b419e5adcb61b1998371baf22e45fe",
+    "draft": "Antalet block på 512 byte som tilldelats filen.",
+    "status": "locally_compared"
+  },
+  "44285817": {
+    "source_sha256": "b80de2d8850030146af8588211b804380ec3d28a51ba0acedcaebbe0210a4ae1",
+    "draft": "Med flaggan I<--checksum> visas kontrollsumman för filinnehållet, endast för vanliga filer. Beräkningen kan ta avsevärd tid.",
+    "status": "locally_compared"
+  },
+  "44285818": {
+    "source_sha256": "87e493c95846bd7045294be660ec6b93f2df0b2e1cb6ac0ebfc53cf0f4eac1de",
+    "draft": "Visa kontrollsumman för vanliga filers innehåll. Utan argument används I<md5> som standard. Med ett argument kan du välja typ av kontrollsumma.",
+    "status": "locally_compared"
+  },
+  "44285819": {
+    "source_sha256": "59a645862eb0bed077ace14cff9ce5d293dc8494f0784be67d2807d225831c23",
+    "draft": "Alternativet påverkar bara utdataläget I<-lR>. Se L</RECURSIVE LONG LISTING> ovan.",
+    "status": "locally_compared"
+  },
+  "44285820": {
+    "source_sha256": "5f50c4e5435a6b505c3730ca15aeede6334e8aa4928d149cfff4d456ba85ef05",
+    "draft": "När virt-ls frågar efter nycklar och lösenfraser stängs ekot normalt av så att du inte ser vad du skriver. Om du inte är orolig för Tempest-attacker och ingen annan är i rummet kan du ange flaggan för att se vad du skriver.",
+    "status": "locally_compared"
+  },
+  "44285825": {
+    "source_sha256": "d0225357e6e53a508fd787730e4df3125ac060307b200e11dff2e2174037b02b",
+    "draft": "Välj läge. Utan något av alternativen skapar C<virt-ls> en enkel, platt lista över filerna i den angivna katalogen. Se L</SIMPLE LISTING>.",
+    "status": "locally_compared"
+  },
+  "44285826": {
+    "source_sha256": "62ad05c8bb84eb7cb2d393a0312fdd66fe03a2b812885497b30ed5ab1cc71ab8",
+    "draft": "C<virt-ls -l> skapar en ”lång listning” med fler detaljer. Se L</LONG LISTING>.",
+    "status": "locally_compared"
+  },
+  "44285827": {
+    "source_sha256": "3c5cc6eb438615e33f9fefa0ed0d871431e4a104f196f1828e9f5564a101a584",
+    "draft": "C<virt-ls -R> skapar en rekursiv fillista från den angivna katalogen. Se L</RECURSIVE LISTING>.",
+    "status": "locally_compared"
+  },
+  "44285828": {
+    "source_sha256": "9b41bc7dc813fd78af63903e07f3cd01ac067a5d9449e8842f776ddfaf68eb08",
+    "draft": "C<virt-ls -lR> skapar en rekursiv lång listning som är lättare att tolka. Se L</RECURSIVE LONG LISTING>.",
+    "status": "locally_compared"
+  },
+  "44285829": {
+    "source_sha256": "ef04d33be67e56f43e7a1f8e88eaf1f71194294d5e24ed25899d43541d00ffde",
+    "draft": "Tidigare versioner av virt-ls tillät dig att skriva antingen:",
+    "status": "locally_compared"
+  },
+  "44285833": {
+    "source_sha256": "3b1dd35a93cba2733adcc94f5ae9201b74fee027cf58ab29045a57194bcae885",
+    "draft": "virt-make-fs – skapa ett filsystem från ett tar-arkiv eller filer",
+    "status": "locally_compared"
+  },
+  "44285837": {
+    "source_sha256": "284284884105bad15f96bbc149ffa7ae6508a3fb56e64c415824b3b8d0dbe38d",
+    "draft": "Virt-make-fs är ett kommandoradsverktyg som skapar ett filsystem från ett tar-arkiv eller filer i en katalog. Det liknar verktyg som L<mkisofs(1)>, L<genisoimage(1)> och L<mksquashfs(1)>. Till skillnad från dessa kan det skapa vanliga filsystemstyper som ext2/3 eller NTFS. Det kan vara användbart när du vill ansluta filsystemen till befintliga virtuella maskiner, till exempel för att importera stora mängder skrivskyddade data.",
+    "status": "locally_compared"
+  },
+  "44285838": {
+    "source_sha256": "9a722e30f03506a287d93d4d112fabd1a9320cacf80914de4c49048bd5bb7f28",
+    "draft": "För att skapa tomma diskar, använd L<virt-format(1)>. För komplexa layouter, använd L<guestfish(1)>.",
+    "status": "locally_compared"
+  },
+  "44285839": {
+    "source_sha256": "7b5db4f4521c51601e4f07a98c2d3f860c2e92ee71aa1ff6959984f53b130627",
+    "draft": "Grundläggande användning:",
+    "status": "locally_compared"
+  },
+  "44285841": {
+    "source_sha256": "fc1e685b13c1971d69e93d053c6c3f0ab20b31ce12bd00068bfd6653fd6c0080",
+    "draft": "där C<input> antingen är en katalog med filer som du vill lägga till eller ett tar-arkiv, okomprimerat eller gzip-komprimerat. Indatatypen identifieras automatiskt. Utdatafilen F<output.img> blir som standard en gles ext2-avbildning i råformat om du inte anger ytterligare flaggor (se L</OPTIONS> nedan).",
+    "status": "locally_compared"
+  },
+  "44285842": {
+    "source_sha256": "bc469c8a748d10181f3133d313b63eca636094461ce9617d9030936f7b9147cf",
+    "draft": "FILSYSTEMSTYP",
+    "status": "locally_compared"
+  },
+  "44285843": {
+    "source_sha256": "402487b149fd445750959ec60acae0c93e2349c1824ae53199df37d2bf760bb5",
+    "draft": "Standardtypen är C<ext2>. Nästan alla filsystemstyper som libguestfs stöder kan användas, men I<inte> skrivskyddade format som ISO9660. Här är några av de vanligaste alternativen.",
+    "status": "locally_compared"
+  },
+  "44285845": {
+    "source_sha256": "7dfa3cc0ba348dd6253142d6a0e6631fa551e6e43b692e43f9aa83f93c0d59bc",
+    "draft": "Observera att ext3-filsystem innehåller en journal, vanligtvis på 1–32 MB. Om du inte använder filsystemet på ett sätt som kräver journalen blir detta bara onödigt utrymme.",
+    "status": "locally_compared"
+  },
+  "44285847": {
+    "source_sha256": "5ca0ca5c6555fe6bf4d4c3eaf486e5e1276c54393f29370ea4913da1afab9746",
+    "draft": "Användbart vid export av data till en Windows-gäst.",
+    "status": "locally_compared"
+  },
+  "44285849": {
+    "source_sha256": "452cd790ff141009966d7077e472c88fde1419ad961cd7ad2b78dd7da63c6a45",
+    "draft": "Mindre extra lagringsbehov än C<ext2>, men vissa begränsningar för filnamnslängd och filsystemets totala storlek.",
+    "status": "locally_compared"
+  },
+  "44285850": {
+    "source_sha256": "f2e8378c30d317abfcddf9e67472c7569cfaf24573095ccead2969adae665cff",
+    "draft": "EXEMPEL",
+    "status": "locally_compared"
+  },
+  "44285852": {
+    "source_sha256": "6c2ad902e5d89be38da91ebb0de84ba13c9451003e5faba949aa1f3bf37a83ab",
+    "draft": "MED ELLER UTAN PARTITION",
+    "status": "locally_compared"
+  },
+  "44285853": {
+    "source_sha256": "ee6674527c8c4a7db3234f9f6e59618ace7db75f2c9e92d2bd0f3105a32a53b0",
+    "draft": "Virt-make-fs kan lägga till en partitionstabell på utdatadisken.",
+    "status": "locally_compared"
+  },
+  "44285854": {
+    "source_sha256": "c4a1edc385823e50736c00c1e50a393ef6a55156794e6536f55031b0b16b9618",
+    "draft": "En partition kan göra diskavbildningen mer kompatibel med vissa virtualiserade operativsystem som inte förväntar sig ett filsystem direkt på en blockenhet. Linux bryr sig inte och hanterar båda typerna.",
+    "status": "locally_compared"
+  },
+  "44285855": {
+    "source_sha256": "2b62c79685138d39b07e3a8bda7030b01f429d66047751b8945c11f099b59c0b",
+    "draft": "Om det finns en partitionstabell är utdatakopians filsystem däremot inte direkt åtkomligt som ett enda filsystem. Du kan till exempel inte köra L<fsck(8)> direkt på en partitionerad diskavbildning. Verktyg som L<guestfish(1)> och L<virt-resize(1)> kan dock fortfarande användas.",
+    "status": "locally_compared"
+  },
+  "44285856": {
+    "source_sha256": "c7404f8f16a41efd9335ff5aaf4e17cefb5e5ce9fcecccd6611300322810da6e",
+    "draft": "Lägg till en MBR-partition:",
+    "status": "locally_compared"
+  },
+  "44285858": {
+    "source_sha256": "13b0a6a1ee3e794136adfd74ad5a2042c7b58df5a1a1ce6798c4e30127cc123a",
+    "draft": "Om utdatans diskavbildning kan bli en terabyte eller större är det bättre att använda en EFI/GPT-kompatibel partitionstabell:",
+    "status": "locally_compared"
+  },
+  "44285860": {
+    "source_sha256": "536a5763cfc441b2422e275a841a51ca54c7aa2d71201c7e70f043bb3e97346c",
+    "draft": "EXTRA UTRYMME",
+    "status": "locally_compared"
+  },
+  "44285861": {
+    "source_sha256": "57f5fce2cbd089b7cf0af761f3a4c9d767a74d3854a800c90dda28d50a6b3407",
+    "draft": "Till skillnad från format som tar och squashfs behöver ett filsystem inte vara precis så stort som filerna det innehåller. Det kan finnas extra utrymme. Beroende på hur utdata ska användas kan du vilja minimera utrymmet eller lämna plats för fler filer senare. Virt-make-fs minimerar som standard det extra utrymmet, men du kan använda flaggan I<--size> för att lämna plats i filsystemet.",
+    "status": "locally_compared"
+  },
+  "44285862": {
+    "source_sha256": "4d7dbf2089005084cacd9cc14303bf841fbe366155c014bbb02a8fedda7ad9a1",
+    "draft": "Ett annat sätt att lämna extra utrymme utan att göra utdataavbildningen större är att använda ett annat diskavbildningsformat än standardformatet ”raw”. I<--format=qcow2> använder qemu/KVM:s inbyggda qcow2-format. Kontrollera att hypervisorn stöder det innan du använder det. Då kan du välja ett stort I<--size>, men det extra utrymmet allokeras inte i avbildningen förrän du försöker lagra något där.",
+    "status": "locally_compared"
+  },
+  "44285863": {
+    "source_sha256": "d94ebde5715d1cf83ea0935cec16eafe33f31ab77ce0c95f86189b1c4e20a1a5",
+    "draft": "Du kan också använda lokala kommandon som L<resize2fs(8)> och L<virt-resize(1)> för att ändra storleken på befintliga filsystem eller köra virt-make-fs igen för att bygga en ny avbildning från grunden.",
+    "status": "locally_compared"
+  },
+  "44285865": {
+    "source_sha256": "46fa83aaf5e09abf3e2deb20cacc12a85e79569f34ca3f645a36f0dc43e71c7a",
+    "draft": "Parametern anger sektorstorleken för utdatans diskavbildning.",
+    "status": "locally_compared"
+  },
+  "44285866": {
+    "source_sha256": "68f2c83059df5f2755d41eb656a535e03afd03b2fd64f14b470b82bc692a46ba",
+    "draft": "Standardvärdet är C<512> byte.",
+    "status": "locally_compared"
+  },
+  "44285867": {
+    "source_sha256": "cb66ca748c62d4f38fa1b5ad3125ec934786b3b63ca5aa882dc8239c27307786",
+    "draft": "Se även L<guestfs(3)/guestfs_add_drive_opts>.",
+    "status": "locally_compared"
+  },
+  "44285869": {
+    "source_sha256": "ef1ff0d63e7a51446ace2ee18310cac384a7752327850da60ec4dad6839ca1e0",
+    "draft": "Skapa en virtuell diskettenhet.",
+    "status": "locally_compared"
+  },
+  "44285870": {
+    "source_sha256": "5ba26b767a8a34abb7a2de82f5f5eff4648eed0845fc268d8b4bc23f022d8bdb",
+    "draft": "Detta förväljer för närvarande storleken (1440 K), partitionstypen (MBR) och filsystemstypen (VFAT). I framtiden kan det också välja geometrin.",
+    "status": "locally_compared"
+  },
+  "44285875": {
+    "source_sha256": "9b2da279a764b7d8fd6cb9681999ce056f69516251f7d330375ea4215d26de39",
+    "draft": "Använd alternativet I<--size> eller I<-s> för att välja storleken på utdataavbildningen.",
+    "status": "locally_compared"
+  },
+  "44285876": {
+    "source_sha256": "b876d82bafb1b1d0c2fdb4e121230f2a36a0d0b6e08e12860299d596f7aeb417",
+    "draft": "Om alternativet I<inte> anges blir utdataavbildningen precis tillräckligt stor för alla filer, med mycket lite oanvänt utrymme.",
+    "status": "locally_compared"
+  },
+  "44285877": {
+    "source_sha256": "ca8d3844384325feb23811bf43fd44df7458fad58c818af8fdfd5d2f16058033",
+    "draft": "För en fast storlek anger du ett absolut tal följt av b/K/M/G/T/P/E för byte, kilobyte, megabyte, gigabyte, terabyte, petabyte eller exabyte. Storleken måste räcka till alla indatafiler, annars uppstår ett fel.",
+    "status": "locally_compared"
+  },
+  "44285878": {
+    "source_sha256": "7627b649c8dff1f7551b955422a7a15dc8eeec1b8a886c5363b418b0eccabc68",
+    "draft": "För att lämna extra utrymme anger du C<+> (plustecken) och ett tal följt av b/K/M/G/T/P/E för byte, kilobyte, megabyte, gigabyte, terabyte, petabyte eller exabyte. I<--size=+200M> betyder till exempel tillräckligt utrymme för indatafilerna plus ungefär 200 MB ledigt utrymme.",
+    "status": "locally_compared"
+  },
+  "44285879": {
+    "source_sha256": "0a7cf2bf210eeb22a35de0102e0346ecc3ca58fbb71a9c6d7825ae102fe3da24",
+    "draft": "Observera att virt-make-fs uppskattar det lediga utrymmet och därför inte skapar filsystem med exakt det begärda lediga utrymmet. Det är mycket mer resurs- och tidskrävande att skapa ett filsystem med exakt önskat ledigt utrymme.",
+    "status": "locally_compared"
+  },
+  "44285882": {
+    "source_sha256": "de30a81e64ce9362147f14372994816b2b1a1ae64501f06ae07c4798de8a7be8",
+    "draft": "Välj format för utdataavbildningen.",
+    "status": "locally_compared"
+  },
+  "44285883": {
+    "source_sha256": "81b049b7d86d4272eb6a0ad1eeb0db8c38684c9d905e2c6abe196f11694e2d3b",
+    "draft": "Standardvärdet är C<raw> (gles diskavbildning i råformat).",
+    "status": "locally_compared"
+  },
+  "44285886": {
+    "source_sha256": "d3c7f22239a4620b51b8e9f114147826c509556424c55db89a4778cf826a08c3",
+    "draft": "Välj typ av filsystem för utdata.",
+    "status": "locally_compared"
+  },
+  "44285887": {
+    "source_sha256": "c7d4e91cf75060288b1f4714845eae25603474e0cc44e507762b2239fb5dddd7",
+    "draft": "Standardvärdet är C<ext2>.",
+    "status": "locally_compared"
+  },
+  "44285888": {
+    "source_sha256": "76c6fab6c07fd8f4eb0a524c33a6a11236af414928475f9f2a1a801c297c32eb",
+    "draft": "Alla filsystem som libguestfs stöder för läsning och skrivning kan användas här.",
+    "status": "locally_compared"
+  },
+  "44285890": {
+    "source_sha256": "1cde4e9d5bdc4391db824a6f0a2740e2828575e9504bb135c3dff2a44bc07204",
+    "draft": "Om flaggan anges läggs en MBR-partitionstabell till i utdataavbildningen.",
+    "status": "locally_compared"
+  },
+  "44285891": {
+    "source_sha256": "9c58b35ba15182e75d257ed3d57f329d74cf14a6a187730ed15b7b41b42ae076",
+    "draft": "Du kan ändra partitionstabellens typ, till exempel till I<--partition=gpt> för stora diskar.",
+    "status": "locally_compared"
+  },
+  "44285892": {
+    "source_sha256": "7771555cfd415bfb65422d89c4525530bc9f238556eca1220063d0acf18047d7",
+    "draft": "För MBR anger virt-make-fs automatiskt partitionstypens byte.",
+    "status": "locally_compared"
+  },
+  "44285893": {
+    "source_sha256": "b0b05f3fcd5c1d256806033015a7211cf9c03c4e504cde10ec428f9ac790f76c",
+    "draft": "Aktivera felsökningsinformation.",
+    "status": "locally_compared"
+  },
+  "44285894": {
+    "source_sha256": "3d29baecc0c636da75ec5b9097f1329374b6029b10d2cba0e8b05027a6eb7fab",
+    "draft": "Aktivera spårning av libguestfs.",
+    "status": "locally_compared"
+  },
+  "44285896": {
+    "source_sha256": "8937f9cb2b9c2b41b86a65f254a6376a8cbdfb6fad2c69efb01a4d135320cfd2",
+    "draft": "virt-resize – ändra storlek på en virtuell maskins disk",
+    "status": "locally_compared"
+  },
+  "44285898": {
+    "source_sha256": "825c56ab9b91d6f1184d10823a9d5a756f50219f23f5b6a34b1558534fad6a34",
+    "draft": "Virt-resize kan ändra storleken på en virtuell maskins disk, göra den större eller mindre som helhet och ändra storleken på eller ta bort dess partitioner.",
+    "status": "locally_compared"
+  },
+  "44285899": {
+    "source_sha256": "b1a9e9262420a9701aca77240953c5f81a0c888c691951dfcf5e6da31ed4c96d",
+    "draft": "Virt-resize kan B<inte> ändra storleken på diskavbilder på plats. Det B<bör inte> användas på virtuella maskiner som körs. Stäng av maskinen innan du ändrar storleken för att få konsekventa resultat.",
+    "status": "locally_compared"
+  },
+  "44285900": {
+    "source_sha256": "f4c7cd5230cd51bef6e3d37855bc311a33d758b2f3cbdec9e6b334dbb9f54aeb",
+    "draft": "Om du inte känner till de närbesläktade verktygen L<virt-filesystems(1)> och L<virt-df(1)> rekommenderar vi att du först läser deras manualsidor.",
+    "status": "locally_compared"
+  },
+  "44285901": {
+    "source_sha256": "31cf1261baa53c77b21bb0780a5563d8d15208a49bbbab5ed8731c8a96e90b55",
+    "draft": "Det här exemplet tar C<olddisk> och skapar en storleksändrad C<newdisk> genom att utöka en av gästens partitioner till att fylla de extra 5 GB:",
+    "status": "locally_compared"
+  },
+  "44285905": {
+    "source_sha256": "88ce712912a148554fe0fae432982e42ab604c2273ae9c93f5a428b52cbbf2b2",
+    "draft": "Som ovan, men gör /boot-partitionen 200 MB större och ge återstående utrymme till /dev/sda2:",
+    "status": "locally_compared"
+  },
+  "44285907": {
+    "source_sha256": "983d290683b731b31df3531f1965bb04c09dadc95b2c0a7586d9001f85462df6",
+    "draft": "Som i det första exemplet, men utöka en logisk volym som sista steg. Det är vad du vanligtvis använder för Linux-gäster med LVM:",
+    "status": "locally_compared"
+  },
+  "44285909": {
+    "source_sha256": "9d990322a7a6981a1c372bae126c8a3fad850d39820d945b84e67f0249c098d9",
+    "draft": "Som i det första exemplet, men utdataformatet blir qcow2 i stället för en rå disk:",
+    "status": "locally_compared"
+  },
+  "44285911": {
+    "source_sha256": "d035432e75c95cf5a674767d45904a91455c79c01edddbec8c9da3fb6accf74e",
+    "draft": "DETALJERAD ANVÄNDNING",
+    "status": "locally_compared"
+  },
+  "44285912": {
+    "source_sha256": "ab5bd7e6476934ffcc4745f5e517f2fb688238429b9193c0344c2b79c3445981",
+    "draft": "UTÖKA EN VIRTUELL MASKINS DISK",
+    "status": "locally_compared"
+  },
+  "44285913": {
+    "source_sha256": "7f6d5b33b8b297e73402198acf0b3c89ec51e3c76041c86e0e5bf04d042f4ea3",
+    "draft": "1. Stäng av den virtuella maskinen",
+    "status": "locally_compared"
+  },
+  "44285914": {
+    "source_sha256": "6004ae20ab0efdc0d80625c58198f350904efc277a887e86f44f360311301a4b",
+    "draft": "2. Hitta indatans diskavbildning",
+    "status": "locally_compared"
+  },
+  "44285915": {
+    "source_sha256": "dac1c8752885c7295e87a3bc405869382b2a85142bc07535e7faafb5ed316fa3",
+    "draft": "Hitta indatans diskavbildning, alltså filen eller enheten på värden som innehåller gästens disk. Om libvirt hanterar gästen kan du använda C<virsh dumpxml> så här för att hitta avbildningens namn:",
+    "status": "locally_compared"
+  },
+  "44285917": {
+    "source_sha256": "9d72660cdc40ae257ec3e9ffd2797425ce594c19c326787806da52b5b6342929",
+    "draft": "3. Kontrollera nuvarande storlekar",
+    "status": "locally_compared"
+  },
+  "44285918": {
+    "source_sha256": "92334d14bed3ea6ea0dc7510a0ef25056a4d274b5ffb58879cd69a3fdf4c25b4",
+    "draft": "Använd L<virt-filesystems(1)> för att visa nuvarande partitioner och storlekar:",
+    "status": "locally_compared"
+  },
+  "44285920": {
+    "source_sha256": "c40b700fe966a9e617177d2fb1347653c503fd8ca2168caea51e7af413756fb8",
+    "draft": "(Det här exemplet gäller en virtuell maskin med en disk på 8 GB som vi vill utöka till 10 GB.)",
+    "status": "locally_compared"
+  },
+  "44285921": {
+    "source_sha256": "be7e077ed89dfa1ebf591887faf5570829df59d363d51e11423a17f28321a888",
+    "draft": "4. Skapa utdatadisken",
+    "status": "locally_compared"
+  },
+  "44285922": {
+    "source_sha256": "a07211383aedd5a65723ed4c3cc43a6080dd0df7839252aa1f8ebec56c8a6c88",
+    "draft": "Virt-resize kan inte ändra diskar på plats. Du måste ha utrymme för att lagra den storleksändrade utdatadisken.",
+    "status": "locally_compared"
+  },
+  "44285923": {
+    "source_sha256": "11fde261e406bbb5b9667f85202dcc81895f20d1265dcc2883a89c5bdf77ab8c",
+    "draft": "För att lagra den storleksändrade diskavbildningen i en fil, skapa en fil med lämplig storlek:",
+    "status": "locally_compared"
+  },
+  "44285925": {
+    "source_sha256": "45222165da591db65cc5434f4e6655fb33e2e377445eb9871998accd69355c27",
+    "draft": "Eller använd L<lvcreate(1)> för att skapa en logisk volym:",
+    "status": "locally_compared"
+  },
+  "44285927": {
+    "source_sha256": "8d842af045fa43dd0765d68c2e8ad7260c1f4a124f0a311dc232783ea1021c49",
+    "draft": "Eller använd vol-create-as i L<virsh(1)> för att skapa en libvirt-lagringsvolym:",
+    "status": "locally_compared"
+  },
+  "44285929": {
+    "source_sha256": "2a5991582a686120768547e789924acebfcd2f2156bd289966e3f6405dd84285",
+    "draft": "5. Ändra storlek",
+    "status": "locally_compared"
+  },
+  "44285930": {
+    "source_sha256": "c61e5b00706e23f405ebb6bdccf79d2c838002dca48fc76caaa86684090b8176",
+    "draft": "Virt-resize tar två obligatoriska parametrar, indatadisken och utdatadisken. Båda kan exempelvis vara en enhet, en fil eller en URI till en fjärrdisk. Utdatadisken är den som skapades i föregående steg.",
+    "status": "locally_compared"
+  },
+  "44285932": {
+    "source_sha256": "84fdb68d697147855f2b63c971c94ca202da8ac4847cda4b7b74a8f3ded335dc",
+    "draft": "Kommandot kopierar bara diskavbildningen C<indisk> till C<outdisk> I<utan> att ändra storlek på eller ändra befintliga partitioner. Om C<outdisk> är större skapas en extra tom partition sist på disken som täcker det extra utrymmet. Om C<outdisk> är mindre visas ett fel.",
+    "status": "locally_compared"
+  },
+  "44285933": {
+    "source_sha256": "6e0c7d28d8d4ccd22256e6b7e6e0e011b056fc6d2cc131a8dd832033d9e20a4f",
+    "draft": "Vanligtvis vill du utöka befintliga partitioner i diskavbildningen genom att ange ytterligare alternativ (hela listan finns i L</OPTIONS> nedan).",
+    "status": "locally_compared"
+  },
+  "44285934": {
+    "source_sha256": "5e396117c6b7a9e2036b3ae11c186f5a23a79f38bea00019684212ecef58f097",
+    "draft": "L</--expand> är det mest användbara alternativet. Det utökar den angivna partitionen på disken så att den fyller det extra utrymmet:",
+    "status": "locally_compared"
+  },
+  "44285936": {
+    "source_sha256": "9b6850755edfffaa84dfa925eace1724527033cbce7871c0397085521fa7e884",
+    "draft": "(I det här fallet skapas I<ingen> extra partition sist på disken eftersom inget utrymme blir oanvänt.)",
+    "status": "locally_compared"
+  },
+  "44285937": {
+    "source_sha256": "c368a39349954d2dafee20c7743967ef48a6a4ba40aae56478c58218b86c9316",
+    "draft": "L</--resize> är det andra vanliga alternativet. Följande ökar storleken på /dev/sda1 med 200 M och utökar /dev/sda2 så att den fyller återstående utrymme:",
+    "status": "locally_compared"
+  },
+  "44285939": {
+    "source_sha256": "d900d55547ac0899bb0b300d7cc350fe19bb38254c90d5a2da89ac5017b92a96",
+    "draft": "Om den utökade partitionen i avbildningen innehåller ett filsystem eller en fysisk LVM-volym ändrar virt-resize storleken på innehållet om det stöder det. Det motsvarar att anropa ett kommando som L<pvresize(8)>, L<resize2fs(8)>, L<ntfsresize(8)>, L<btrfs(8)>, L<xfs_growfs(8)> eller L<resize.f2fs(8)>. För vissa filsystem stöder virt-resize inte detta, så du måste ändra deras storlek medan gästen körs efter starten.",
+    "status": "locally_compared"
+  },
+  "44285941": {
+    "source_sha256": "7a1439f99e0ec4f55c96548821e946d8420df1743e505424ce05ca2e5bcbbb02",
+    "draft": "Indatadisken kan anges som en URI för att använda en fjärrdisk som källa. URI-formatet är kompatibelt med guestfish. Se L<guestfish(1)/ADDING REMOTE STORAGE>.",
+    "status": "locally_compared"
+  },
+  "44285942": {
+    "source_sha256": "29d4a1993b01413c0d5df3406b8a22f05ce9c5bee744f0f173ac3d5c44b88f6a",
+    "draft": "Övriga alternativ beskrivs nedan.",
+    "status": "locally_compared"
+  },
+  "44285943": {
+    "source_sha256": "406c2b5880892b094861d05808922da8f61f03e49d9d46c82c05b17f385b577f",
+    "draft": "6. Testa",
+    "status": "locally_compared"
+  },
+  "44285944": {
+    "source_sha256": "84dbd473dfa48f48ccd412606ca3d743a9f83c8133188dcb6e499e3c85a7bcc6",
+    "draft": "Testa den nya diskavbildningen noggrant I<innan> du gör dig av med den gamla.",
+    "status": "locally_compared"
+  },
+  "44285945": {
+    "source_sha256": "5294c32ef4b9191671587213aa16efbff9dc1563043c95861fc603c2d6bdde76",
+    "draft": "Om du använder libvirt redigerar du XML-filen så att den pekar på den nya disken:",
+    "status": "locally_compared"
+  },
+  "44285947": {
+    "source_sha256": "69457e377c80054839f9482ac799413ca2befbce3b4cd7e5962a8d4631a93a99",
+    "draft": "Ändra E<lt>source ...E<gt>, se L<http://libvirt.org/formatdomain.html#elementsDisks>",
+    "status": "locally_compared"
+  },
+  "44285948": {
+    "source_sha256": "44e9549741aeae8a226fec9bc92afbff981b1c576d31abda6e59bb1efadc68c9",
+    "draft": "Starta sedan domänen med den nya storleksändrade disken:",
+    "status": "locally_compared"
+  },
+  "44285950": {
+    "source_sha256": "8d7928ebfa9626fdfdf53eb0136cffeb5d6a5285e0c20c30741681678dc118f4",
+    "draft": "och kontrollera att den fortfarande fungerar. Se även avsnittet L</NOTES> nedan för mer information.",
+    "status": "locally_compared"
+  },
+  "44285951": {
+    "source_sha256": "50b235cdabff0ffa89126682baeda7bfd82eed44428cc050844babe1d0c72b82",
+    "draft": "7. Ändra storlek på logiska volymer med mera i gästen",
+    "status": "locally_compared"
+  },
+  "44285952": {
+    "source_sha256": "0bae5e3fcc3ebcf56ea2d95fc21b95ab9eb1e8aefb668a8d152cec88b6f11188",
+    "draft": "(Detta kan också göras när gästen är avstängd med L<guestfish(1)>)",
+    "status": "locally_compared"
+  },
+  "44285953": {
+    "source_sha256": "4d4300c9ffab441c1ff552da01804f15536566c4fc87245a83cb510d20850e8c",
+    "draft": "När gästen har startat bör det nya utrymmet vara tillgängligt, åtminstone för filsystem vars storlek virt-resize kan ändra och för fysiska volymer. Du kan behöva ändra storleken på logiska volymer inuti de fysiska volymerna och på filsystem som virt-resize inte kan utöka.",
+    "status": "locally_compared"
+  },
+  "44285954": {
+    "source_sha256": "cc83eff6162958a20103892fd06ae4bfddf22070c50ad989c69140ef809e2d95",
+    "draft": "KRYMPA EN VIRTUELL MASKINS DISK",
+    "status": "locally_compared"
+  },
+  "44285955": {
+    "source_sha256": "8056e10c47a109e2a2a35bc62388252738cfdcff10ad8dc44fe97f501d9462b9",
+    "draft": "Att krympa är något mer komplicerat än att utöka. Här ges bara en översikt.",
+    "status": "locally_compared"
+  },
+  "44285956": {
+    "source_sha256": "817df798b763eb3af0cf5426825b3ff95f05b5338a5a1cc07fcb64c664b2d499",
+    "draft": "För det första försöker virt-resize inte krympa innehållet i några partitioner, såsom fysiska volymer och filsystem. Du måste krympa innehållet innan du skickar diskavbildningen till virt-resize, som kontrollerar att innehållet har krympts korrekt.",
+    "status": "locally_compared"
+  },
+  "44285957": {
+    "source_sha256": "3271735a931f2376950b93e6688700ccf9666f2c0af6f5c83764b5925bf8957e",
+    "draft": "(Krympningen kan också göras när gästen är avstängd med L<guestfish(1)>)",
+    "status": "locally_compared"
+  },
+  "44285958": {
+    "source_sha256": "7c2707d073b962e85d5d2a6a4a3cac5d4b192420a519f3ba4ae006cfd289fefa",
+    "draft": "När du har krympt de fysiska volymerna och filsystemen stänger du av gästen och följer steg 3 och 4 ovan för att allokera en ny diskavbildning.",
+    "status": "locally_compared"
+  },
+  "44285959": {
+    "source_sha256": "3d551a8c7b86fc65703eb61972a680fc36180d0660b060576300097598d03081",
+    "draft": "Kör sedan virt-resize med I<--shrink>, I<--resize> eller båda alternativen.",
+    "status": "locally_compared"
+  },
+  "44285960": {
+    "source_sha256": "f4d822db21dac9c6fc9b859cffd11e875f6a779f84338a5537ca133df9fd0ddd",
+    "draft": "IGNORERA ELLER TA BORT PARTITIONER",
+    "status": "locally_compared"
+  },
+  "44285961": {
+    "source_sha256": "94ebb0db67a35cc92af5c53fdb1ddcb904b5799b1649af8e929f98c1f17eca7b",
+    "draft": "Virt-resize ger också ett bekvämt sätt att ignorera eller ta bort partitioner när du kopierar från indata- till utdatadisken. Att ignorera en partition påskyndar kopieringen om dess befintliga innehåll saknar betydelse. Om du tar bort en partition försvinner den helt, men efterföljande partitioner numreras också om, vilket kan göra att vissa gäster inte går att starta.",
+    "status": "locally_compared"
+  },
+  "44285962": {
+    "source_sha256": "480ceff0a89d60c9780c0114856f0462cc8588185921dbc83368b7c28da3da6d",
+    "draft": "QCOW2 OCH ICKE GLESANDE RÅFORMAT",
+    "status": "locally_compared"
+  },
+  "44285963": {
+    "source_sha256": "4486cbd33e5a652551159136d5f8163cc6003292ad7b9a9914ef07d64f95382c",
+    "draft": "Om indatadisken har qcow2-format kanske du föredrar samma format för utdata. Virt-resize kan också konvertera formatet under körning. Utdataformatet bestäms helt enkelt av formatet på den tomma utdatabehållare du anger. För att skapa qcow2-utdata använder du därför:",
+    "status": "locally_compared"
+  },
+  "44285965": {
+    "source_sha256": "a9a045b421093d113646239a60f2c73a0bae06abcfa949f7dd303ca3e8450579",
+    "draft": "i stället för truncate-kommandot.",
+    "status": "locally_compared"
+  },
+  "44285966": {
+    "source_sha256": "65b20a09e0fdd281c222f3da71982610875f3cafed17a3b068c47c783c2bba62",
+    "draft": "För att på motsvarande sätt få råutdata utan gles lagring använder du:",
+    "status": "locally_compared"
+  },
+  "44285968": {
+    "source_sha256": "b66e0825ab70ef0d6b8d0b73d68187b1c8d4187201d6adb3c583411fee117b7e",
+    "draft": "(på äldre system utan kommandot L<fallocate(1)> använder du C<dd if=/dev/zero of=outdisk bs=1M count=..>)",
+    "status": "locally_compared"
+  },
+  "44285969": {
+    "source_sha256": "6d1e551ea3826bf2bf051115de242ddda021401bbc1de4a45f9fad28531abcb5",
+    "draft": "LOGISKA PARTITIONER",
+    "status": "locally_compared"
+  },
+  "44285970": {
+    "source_sha256": "0a4516fb9c03472fc3567403f9825204864138ca7c5ce7a75d39fb83e3249ea5",
+    "draft": "Logiska partitioner, exempelvis F</dev/sda5+> på diskar med DOS-partitionstabeller, kan inte ändra storlek.",
+    "status": "locally_compared"
+  },
+  "44285971": {
+    "source_sha256": "19738726ec71bcbfe1a7281287983c171beb07d0265dde25e947e2608a31fdfb",
+    "draft": "För att förstå detta har först en av de fyra partitionerna F</dev/sda1-4> MBR-partitionstypen C<05> eller C<0f>. Den kallas B<den utökade partitionen>. Använd L<virt-filesystems(1)> för att se MBR-partitionstypen.",
+    "status": "locally_compared"
+  },
+  "44285972": {
+    "source_sha256": "df65d618fcfc1eb4d08391762b3cf495b81fa120b52ca7ed0bd6ccd6abde726f",
+    "draft": "Logiska partitioner finns inuti den utökade partitionen.",
+    "status": "locally_compared"
+  },
+  "44285973": {
+    "source_sha256": "866eb61212b68169fff968c1b8147beca1de10c95afa81f0fa9b6892a19f5ff8",
+    "draft": "Den utökade partitionen kan utökas men inte krympas, om du inte tvingar det, vilket avråds. När den utökade partitionen kopieras följer alla dess logiska partitioner automatiskt med. Virt-resize undersöker inte den utökade partitionen utan kopierar de logiska partitionerna utan att granska dem.",
+    "status": "locally_compared"
+  },
+  "44285974": {
+    "source_sha256": "5581a8541a011c39c29083c45057aa12d1c91d918a0d744e8011450177f05583",
+    "draft": "Du kan inte alls ange en logisk partition (F</dev/sda5+>) på kommandoraden. Det ger ett fel.",
+    "status": "locally_compared"
+  },
+  "44285978": {
+    "source_sha256": "f9bedfaaad924e503506ffef27c3f06a0a5badbae8f725273eae876c92913b4b",
+    "draft": "Justera den första partitionen för bättre prestanda (se även alternativet I<--alignment>).",
+    "status": "locally_compared"
+  },
+  "44285979": {
+    "source_sha256": "6b83781c2b6497a6e78f7fcfb423b592415ebf769c5b5619f02ffea0c526d159",
+    "draft": "Standardvärdet är I<--align-first auto>, som bara justerar den första partitionen om det är säkert. Det innebär att vi måste kunna rätta starthanteraren automatiskt, vilket för närvarande bara går för Windows-gäster.",
+    "status": "locally_compared"
+  },
+  "44285980": {
+    "source_sha256": "cd3ac45655d1f7953e95c1754ddc1781f608163aaad771b4a4d0cf26568aca8b",
+    "draft": "I<--align-first never> innebär att den första partitionen aldrig flyttas. Det är det säkraste alternativet. Prova detta om gästen inte startar efter storleksändringen.",
+    "status": "locally_compared"
+  },
+  "44285981": {
+    "source_sha256": "482e413d8671c72e59688a1985a03c83903ee38b428b502d4b158f2aa4d258a9",
+    "draft": "I<--align-first always> innebär att den första partitionen alltid justeras om det behövs. För vissa gäster förstör detta starthanteraren så att gästen inte kan starta.",
+    "status": "locally_compared"
+  },
+  "44285983": {
+    "source_sha256": "584b0cc9e4d745bbd09d367ed51900b459b1e1b076b1c187e459fd7874e31bb2",
+    "draft": "Ställ in partitionernas justering till C<N> sektorer. Standardvärdet i virt-resize E<lt> 1.13.19 var 64 sektorer och är därefter 128 sektorer.",
+    "status": "locally_compared"
+  },
+  "44285984": {
+    "source_sha256": "c636ecd9d0b858305d3188e7174ef57437cc6f273a58fc1bca7749c5cf7d6063",
+    "draft": "Om sektorstorleken i gästen är 512 byte finns här några lämpliga värden.",
+    "status": "locally_compared"
+  },
+  "44285985": {
+    "source_sha256": "867a4b3bc6f61825c84facc76a7ceeda82526f8a13c76f891aa346e3fc666958",
+    "draft": "I<--alignment 1> (512 byte)",
+    "status": "locally_compared"
+  },
+  "44285986": {
+    "source_sha256": "d147b2ee9c81d10a7d4af0c993aa1b549bc2be6d278422c575bdcfe50f6a94bc",
+    "draft": "Partitionerna skulle packas så tätt som möjligt men vara helt ojusterade. I vissa fall kan detta ge mycket dåliga prestanda. Se L<virt-alignment-scan(1)> för mer information.",
+    "status": "locally_compared"
+  },
+  "44285987": {
+    "source_sha256": "eea527448723546dbfd60efe33972a31ba473c69bf50c17dfdd8e9948bebc76a",
+    "draft": "I<--alignment 8> (4 K)",
+    "status": "locally_compared"
+  },
+  "44285988": {
+    "source_sha256": "aa56f0d7846985a445470bd1a8971b4c7aad8bcb07c58b3563c11e10d103846b",
+    "draft": "Detta är den minsta godtagbara justeringen för rimliga prestanda på moderna värdar.",
+    "status": "locally_compared"
+  },
+  "44285990": {
+    "source_sha256": "8a52f40d8ed2f45a297888cd74adaeedb4691f13ac09c2d1bec918162e957388",
+    "draft": "Den här justeringen ger bra prestanda när värden använder avancerad nätverkslagring.",
+    "status": "locally_compared"
+  },
+  "44285991": {
+    "source_sha256": "d687e697f9a2f8fd4aa31e4efab4427d4ccebc27dd8c5eef00189e3349063c45",
+    "draft": "I<--alignment 2048> (1 M)",
+    "status": "locally_compared"
+  },
+  "44285992": {
+    "source_sha256": "11c1460cad47853784c9fdb2cfe24ea395f69a40f36fe2e9b0d46b421698f925",
+    "draft": "Det här är standardjusteringen för alla nyinstallerade gäster sedan omkring 2008.",
+    "status": "locally_compared"
+  },
+  "44285995": {
+    "source_sha256": "bd077ce109a3e5642472c29888b83945d2127b4cbcba8cf8be31dfc394c435af",
+    "draft": "(Föråldrat, använd alternativet I<-v> i stället)",
+    "status": "locally_compared"
+  },
+  "44285996": {
+    "source_sha256": "9df62d17507fbb15e915487b42da0805a1c9fc937d7d31cfb0d86d9d3ac0d029",
+    "draft": "Aktivera felsökningsmeddelanden.",
+    "status": "locally_compared"
+  },
+  "44285998": {
+    "source_sha256": "680f07dfebcf12bae99fb25ce927cf5bf105e7a0bf519d756d31446e24efca33",
+    "draft": "Ta bort den angivna partitionen. Det vore mer korrekt att säga ”kopiera inte över den”, eftersom virt-resize inte ändrar något på plats och den ursprungliga diskavbildningen lämnas orörd.",
+    "status": "locally_compared"
+  },
+  "44285999": {
+    "source_sha256": "b8acf7ad32f0dee4c1e18dcb4087f782a5ef43efef0019210adaac348d8b4cf6",
+    "draft": "Observera att allt innehåll i en partition också tas bort när du tar bort den. Dessutom numreras efterföljande partitioner I<om>, vilket lätt kan göra att gästen inte kan starta.",
+    "status": "locally_compared"
+  },
+  "44286000": {
+    "source_sha256": "64a689cc7d5f76cbad22264e7e352cca3300a64a3494c5de496616c115a7e27e",
+    "draft": "Du kan ange det här alternativet flera gånger.",
+    "status": "locally_compared"
+  },
+  "44286002": {
+    "source_sha256": "572e75924a75cde41a192715dfd7c613ebfc459728b5112ff5b9641f15bbe591",
+    "draft": "Utöka den angivna partitionen så att den använder allt extra utrymme som återstår efter andra begärda storleksändringar.",
+    "status": "locally_compared"
+  },
+  "44286003": {
+    "source_sha256": "04c22c067484cf39653625d4ea3bc80b215725252bf68278c4cda582d5dc4715",
+    "draft": "Om virt-resize stöder det utökar det partitionens direkta innehåll. Om partitionen är en fysisk LVM-volym utökas exempelvis volymen så att den får plats, som vid ett anrop till L<pvresize(8)>. Annat innehåll som virt-resize inte känner till lämnas orört.",
+    "status": "locally_compared"
+  },
+  "44286004": {
+    "source_sha256": "b5b20a02adcb65c82650914383a18a93798158508ca0f13cbfe5085bc83687d2",
+    "draft": "För närvarande kan virt-resize ändra storlek på följande.",
+    "status": "locally_compared"
+  },
+  "44286005": {
+    "source_sha256": "4b77b8217576438c7fdf770aff8b2720fac7c2406cdeadcfc001ec86b404d32c",
+    "draft": "Filsystemen ext2, ext3 och ext4.",
+    "status": "locally_compared"
+  },
+  "44286006": {
+    "source_sha256": "57747309cb70d7a2b87e9775e35a10d1e8bbed00775fa65d5263e10bf2fe8add",
+    "draft": "NTFS-filsystem om libguestfs kompilerats med stöd för NTFS.",
+    "status": "locally_compared"
+  },
+  "44286007": {
+    "source_sha256": "4f725b779fdaaefd126767ab78ec68c5ff2ec0d37f8500352bb41fea2c90affa",
+    "draft": "Filsystemet måste ha stängts av korrekt när det senast användes. Dessutom markerar L<ntfsresize(8)> det storleksändrade filsystemet som i behov av en konsistenskontroll, så Windows kontrollerar disken vid första starten efter ändringen.",
+    "status": "locally_compared"
+  },
+  "44286008": {
+    "source_sha256": "44e525e7a1ba0683fe0b15f00f1dd9eedf1a7094c04ad7f7e3cacc9afc61ad57",
+    "draft": "Fysiska LVM-volymer. Virt-resize ändrar vanligtvis inte storleken på något inuti den fysiska volymen, men se alternativet I<--LV-expand>. Du kan också ändra storleken på logiska volymer efter önskemål efter starten.",
+    "status": "locally_compared"
+  },
+  "44286009": {
+    "source_sha256": "889e2ad11917e7e0e075c374ecbd6ff224ed1b7591f07ffc38318121148880c2",
+    "draft": "Btrfs-filsystem om libguestfs kompilerats med stöd för btrfs.",
+    "status": "locally_compared"
+  },
+  "44286010": {
+    "source_sha256": "49f85d7dad4327d01e809df8cb8c87205df771524fadf9f93d2acc5de8ff2995",
+    "draft": "XFS-filsystem om libguestfs kompilerats med stöd för XFS.",
+    "status": "locally_compared"
+  },
+  "44286011": {
+    "source_sha256": "51ede4ef074c0c0538928346ccae73ca8fa944294d777d9d533fbcd6e3624e77",
+    "draft": "Linux-växlingspartitioner.",
+    "status": "locally_compared"
+  },
+  "44286012": {
+    "source_sha256": "63f1f704e4d3c511618ef289da1a77b43bd46bde17470970b2abfc27ed1b99ce",
+    "draft": "Observera att libguestfs I<förstör> det befintliga växlingsinnehållet genom att återskapa det med C<mkswap>. Detta bör därför inte användas när gästen är försatt i viloläge.",
+    "status": "locally_compared"
+  },
+  "44286013": {
+    "source_sha256": "f185e60cec11fe824505903f6f12757218cb1658d2b2a7ddad19ab2a9381dfda",
+    "draft": "F2fs-filsystem om libguestfs kompilerats med stöd för f2fs.",
+    "status": "locally_compared"
+  },
+  "44286014": {
+    "source_sha256": "e04d8d0544109424d96c3021095fafda845b9d4437a58859812288e8fe633829",
+    "draft": "Observera att du inte kan använda I<--expand> och I<--shrink> tillsammans.",
+    "status": "locally_compared"
+  },
+  "44286016": {
+    "source_sha256": "4b7dd9a4cf6d73b2286b75a27f79b8e2ae8e17ff717726fe21f89b8e42528958",
+    "draft": "Ange formatet för indatans diskavbildning. Om flaggan inte anges identifieras formatet automatiskt från avbildningen.",
+    "status": "locally_compared"
+  },
+  "44286017": {
+    "source_sha256": "5577476cf7a2df90f3d752ae04b06b59de25e9079e8e961a25d86e8e3c91725a",
+    "draft": "Observera att det här alternativet I<inte> påverkar utdataformatet. Se L</QCOW2 AND NON-SPARSE RAW FORMATS>.",
+    "status": "locally_compared"
+  },
+  "44286019": {
+    "source_sha256": "14b66b85110142d91594205295e020ce36806f2d83df260748141e4218a10f35",
+    "draft": "Ignorera den angivna partitionen. Den tilldelas då utrymme på måldisken, men innehållet kopieras inte från källdisken. Partitionens innehåll blir tomt, enbart nollbyte.",
+    "status": "locally_compared"
+  },
+  "44286021": {
+    "source_sha256": "b909e775268040d927ea187aa209e1f0af034a3328fdd7aaf8554ee944d79704",
+    "draft": "Det här alternativet utökar som sista steg den logiska volymen så att den fyller allt tillgängligt utrymme i volymgruppen. Ett vanligt exempel för en Linux-gäst med en enda fysisk volym F</dev/sda2> och en root-enhet med namnet F</dev/vg_guest/lv_root> är följande:",
+    "status": "locally_compared"
+  },
+  "44286023": {
+    "source_sha256": "3b463cee7519f3f2efcef6b4a06be4f59017a64564c977dca316e083cfce3789",
+    "draft": "Först utökas partitionen och den fysiska volymen, sedan utökas root-enheten så att den fyller det extra utrymmet i den fysiska volymen.",
+    "status": "locally_compared"
+  },
+  "44286024": {
+    "source_sha256": "ca00b1106c9578b24514ac3636b1740b6cc2fea82e5047c89db5aeb2135495eb",
+    "draft": "Innehållets storlek i den logiska volymen ändras också om virt-resize stöder det. Med I<--no-expand-content> kan du hindra virt-resize från att försöka utöka innehållet.",
+    "status": "locally_compared"
+  },
+  "44286025": {
+    "source_sha256": "8c8b5cd00c4bc509f1e9ac8de8227c6fd6a8afb2b06bcb63c7bea94415f1bd71",
+    "draft": "Använd L<virt-filesystems(1)> för att lista filsystemen i gästen.",
+    "status": "locally_compared"
+  },
+  "44286026": {
+    "source_sha256": "f232ed9a9d5c40d24faa37f93485ec1d50ff2fde762b32c570b30b9f7c494c27",
+    "draft": "Du kan ange alternativet flera gånger, men det är bara meningsfullt om de logiska volymerna finns i olika volymgrupper.",
+    "status": "locally_compared"
+  },
+  "44286027": {
+    "source_sha256": "ac438ff0e1a982ec24329f7fab2fb43b63fcf6bfe2828262e0a13695f9072aee",
+    "draft": "Skriv ut en sammanfattning av vad som skulle göras, men gör ingenting.",
+    "status": "locally_compared"
+  },
+  "44286029": {
+    "source_sha256": "4e3f8b192db2a6ea92764dc3324d84f6cb6a228620bddb94ef3ca959eaa89b83",
+    "draft": "Som standard kopierar virt-resize några sektorer i början av disken, fram till den första partitionen. Dessa sektorer innehåller vanligtvis huvudstartposten (MBR) och starthanteraren, som behövs för att gästen ska starta korrekt.",
+    "status": "locally_compared"
+  },
+  "44286030": {
+    "source_sha256": "71367d0008c40e202e28d58a2e73559311759a4e3cdf8e5385881c98a4fe5a76",
+    "draft": "Om du anger flaggan görs inte denna första kopiering. Då kan du behöva installera om starthanteraren.",
+    "status": "locally_compared"
+  },
+  "44286032": {
+    "source_sha256": "fb585d2e50dc05638a3cde7c7d704ec1630f2d346a506e2430e42c141661a268",
+    "draft": "Som standard skapar virt-resize en extra partition om det finns oanvänt utrymme efter alla storleksändringar. Använd alternativet för att hindra att partitionen skapas. Det extra utrymmet blir då otillgängligt tills du kör fdisk, parted eller något annat partitioneringsverktyg i gästen.",
+    "status": "locally_compared"
+  },
+  "44286033": {
+    "source_sha256": "9573c2d7162186eb810abe990f09e6c48b31d05a9311168b893094410534149c",
+    "draft": "Observera att ingen extra partition skapas om det överblivna utrymmet är mindre än 10 MB.",
+    "status": "locally_compared"
+  },
+  "44286035": {
+    "source_sha256": "0b20ed3b99c775e670745ef84592fb7114849c9d48432bd43664c8ff0a90ee63",
+    "draft": "Som standard försöker virt-resize utöka partitionernas direkta innehåll om det stöder det (se alternativet I<--expand> ovan).",
+    "status": "locally_compared"
+  },
+  "44286036": {
+    "source_sha256": "1c4150b1a855db508e29073e4d6c41e1f1901e409adba257d9fea358354a2d9c",
+    "draft": "Med alternativet I<--no-expand-content> försöker virt-resize inte göra detta.",
+    "status": "locally_compared"
+  },
+  "44286038": {
+    "source_sha256": "62d4ea65e69047815d0680693173d1ac5e3bc6305c310f3d31ebb7bbe93bafb1",
+    "draft": "Stäng av gles kopiering. Se L</SPARSE COPYING> nedan.",
+    "status": "locally_compared"
+  },
+  "44286040": {
+    "source_sha256": "05a375a4e44e331021e8564b218c98ff454010f21eda5f16a862a0f3d006c9bb",
+    "draft": "Skicka alternativet I<--force> till L<ntfsresize(8)> så att storleken kan ändras även om NTFS-disken markerats som i behov av en konsistenskontroll. Du behöver alternativet om du vill ändra storleken på en Windows-gäst flera gånger utan att starta Windows mellan gångerna.",
+    "status": "locally_compared"
+  },
+  "44286042": {
+    "source_sha256": "d715fd3cf8b1e72ca7ab0bfd43e386c7ea4a2e2e39c1bc9850967b3049075699",
+    "draft": "Ange formatet för utdatans diskavbildning. Om flaggan inte anges identifieras formatet automatiskt från avbildningen.",
+    "status": "locally_compared"
+  },
+  "44286043": {
+    "source_sha256": "21f446b7c49b31bb4880475d7ae5211b29a267ea105272c429d8bb8e266b4c9e",
+    "draft": "Observera att alternativet I<inte skapar> utdataformatet. Det anger bara för libguestfs vilket format det är så att det slipper gissa. Du måste fortfarande skapa utdatadisken i rätt format. Se L</QCOW2 AND NON-SPARSE RAW FORMATS>.",
+    "status": "locally_compared"
+  },
+  "44286044": {
+    "source_sha256": "eca1fd3ae397559d5ffa8a03909147046853b0de54957fb58c7d1777b898eef3",
+    "draft": "Skriv inte ut sammanfattningen.",
+    "status": "locally_compared"
+  },
+  "44286046": {
+    "source_sha256": "928ccee765ab5c57c01234d42abcf3bcc22160dc0e60904182a39c1544a04978",
+    "draft": "Ändra storleken på den angivna partitionen genom att utöka eller krympa den till angiven storlek.",
+    "status": "locally_compared"
+  },
+  "44286047": {
+    "source_sha256": "81cac79c8ec270819fdd62bdd17746fcd4a0b15f6a9339bca2bf231129c5d825",
+    "draft": "C<SIZE> kan anges som ett absolut tal följt av b/K/M/G för byte, kilobyte, megabyte eller gigabyte, som en procentandel av nuvarande storlek eller som ett relativt tal eller procenttal. Till exempel:",
+    "status": "locally_compared"
+  },
+  "44286055": {
+    "source_sha256": "c8e40e530db4ee7531de6268ecdf067f1e774d6790d07bbf24018256527a538f",
+    "draft": "Du kan öka storleken på alla partitioner. Virt-resize utökar partitionens direkta innehåll om det stöder det (se I<--expand> ovan).",
+    "status": "locally_compared"
+  },
+  "44286056": {
+    "source_sha256": "b1b9c5c44cf50c824b81c44ab0e4208239cd0cae7d4ab28a2a26690533f219ab",
+    "draft": "Du kan bara I<minska> storleken på partitioner som innehåller filsystem eller fysiska volymer som redan har krympts. Virt-resize kontrollerar detta innan det fortsätter och skriver annars ut ett fel (se även I<--resize-force>).",
+    "status": "locally_compared"
+  },
+  "44286058": {
+    "source_sha256": "755e701dc321e6793cb32d59cb1a52f891f593975336f89e28a9436e0b2953b4",
+    "draft": "Detta är samma som I<--resize>, men låter dig minska storleken på valfri partition. I allmänhet förlorar du då data som fanns sist i partitionen. Det kanske inte spelar någon roll om du till exempel krymper en oanvänd partition eller en som enkelt kan återskapas, som en växlingspartition.",
+    "status": "locally_compared"
+  },
+  "44286059": {
+    "source_sha256": "86ebe6b940950cbe203a92c199d3b6be539e0cf054014b9e8d86b612d7d9b515",
+    "draft": "Se även alternativet I<--ignore>.",
+    "status": "locally_compared"
+  },
+  "44286061": {
+    "source_sha256": "89176d7fe19bf7b74a8c49b22ca4e32b3f14ad5a53a5db9acbb38f52ebe1e801",
+    "draft": "Krymp den angivna partitionen tills hela diskavbildningen ryms på målet. Partitionen B<måste> innehålla ett filsystem eller en fysisk volym som redan har krympts med ett annat verktyg, till exempel L<guestfish(1)> eller andra verktyg för körande system. Virt-resize kontrollerar detta och ger ett fel om det inte har gjorts.",
+    "status": "locally_compared"
+  },
+  "44286062": {
+    "source_sha256": "4b9434ddcd8e8e8b6245c31a99375e823ecf459ac4e36f41cff0f878fa787d95",
+    "draft": "Den mängd som hela disken måste krympas med efter övriga begärda åtgärder kallas ”underskottet”. En ren kopiering från en diskavbildning på 5 GB till en på 4 GB ger till exempel ett underskott på 1 GB. Virt-resize skulle då ge ett fel om användaren inte angav en partition att krympa med mer än en gigabyte ledigt utrymme.",
+    "status": "locally_compared"
+  },
+  "44286066": {
+    "source_sha256": "35591dfeca4e7783323835df22d6e683ccdeac994aee8ee3a4ff03d3a7a182ef",
+    "draft": "Konfigurera hur virt-resize ska bete sig när ett filsystem ska utökas men varken libguestfs har stöd för det eller virt-resize känner till något sätt att utöka dess innehåll.",
+    "status": "locally_compared"
+  },
+  "44286067": {
+    "source_sha256": "584a8c39dc529fb97f9b9a672d1b59d68853ca5d24747f3d6215862e0be1d35f",
+    "draft": "Med I<--unknown-filesystems ignore> ignorerar virt-resize sådana filsystem utan att skriva ut något om dem.",
+    "status": "locally_compared"
+  },
+  "44286068": {
+    "source_sha256": "5222619dd8c1fb503373285df66e7994f1bbc60233e1c001eff9e1bd92661365",
+    "draft": "Med I<--unknown-filesystems warn>, standardbeteendet, varnar virt-resize för varje filsystem som inte kan utökas men fortsätter att ändra diskens storlek.",
+    "status": "locally_compared"
+  },
+  "44286069": {
+    "source_sha256": "c238c28b7ffd963bda5c713eec234236692fd20e2ab86ea0f2505cebf616859e",
+    "draft": "Med I<--unknown-filesystems error> avbryter virt-resize med ett fel vid det första filsystem som inte kan utökas.",
+    "status": "locally_compared"
+  },
+  "44286070": {
+    "source_sha256": "32a27bc3ed5a0e9c87590a73e95af46dc652f68f6093d44ce7133eb253fe11dd",
+    "draft": "Se även L</\"unknown/unavailable method for expanding the TYPE filesystem on DEVICE/LV\">.",
+    "status": "locally_compared"
+  },
+  "44286071": {
+    "source_sha256": "770e48322da33f6262d298986195bbd5195f92f59d37e6b8f722d1e21e0c89c7",
+    "draft": "Alternativet I<--machine-readable> kan göra utdata mer maskinläsbara, vilket är användbart när virt-resize anropas från andra program, grafiska gränssnitt osv.",
+    "status": "locally_compared"
+  },
+  "44286072": {
+    "source_sha256": "981623c7261209ef5c23619c79d4bb2f6c4fb92e8ac74e7f9e5e749ec9f0711c",
+    "draft": "Det finns två sätt att använda alternativet.",
+    "status": "locally_compared"
+  },
+  "44286073": {
+    "source_sha256": "902764314ea7592b9c694ddbb4713c61f2d8ccb6974b761c1d64b2f5b14edef9",
+    "draft": "Använd först alternativet ensamt för att fråga efter funktionerna i virt-resize-binärfilen. Vanliga utdata ser ut så här:",
+    "status": "locally_compared"
+  },
+  "44286075": {
+    "source_sha256": "eda30bb78e7af80658573dae8e36c39409d4840671ac4ad91ac2a922707c72da",
+    "draft": "Använd sedan alternativet med andra alternativ för att göra programmets vanliga utdata mer maskinläsbara.",
+    "status": "locally_compared"
+  },
+  "44286076": {
+    "source_sha256": "b1820d023f7847891471bd7f1157a213ad88332fa1941f72d4e8afa8a7420481",
+    "draft": "För närvarande innebär detta följande.",
+    "status": "locally_compared"
+  },
+  "44286077": {
+    "source_sha256": "840c94f1957fc38a18edd568c1dcbdfc96a110ddb8aa27b4efb1b64fc9cc5e0b",
+    "draft": "Förloppsmeddelanden kan tolkas från standardutdata med följande reguljära uttryck:",
+    "status": "locally_compared"
+  },
+  "44286079": {
+    "source_sha256": "f22d4f9f5861836b92f21032e6c72bb9a26092c7044b73cf583d925fe3e5863d",
+    "draft": "Det anropande programmet bör behandla meddelanden till standardutdata, utom förloppsmeddelanden, som statusmeddelanden. De kan loggas eller visas för användaren, eller båda delarna.",
+    "status": "locally_compared"
+  },
+  "44286080": {
+    "source_sha256": "34960dba6e806f8a4cd850c22595988651c8e4317fa7047ad9da210061930c03",
+    "draft": "Det anropande programmet bör behandla meddelanden till standardfel som felmeddelanden. Dessutom avslutas virt-resize med en statuskod som inte är noll om ett allvarligt fel inträffar.",
+    "status": "locally_compared"
+  },
+  "44286081": {
+    "source_sha256": "ad1f876850272dddec40c3dc5bcb57375ff87f36dc7d3beafb333aba4081171a",
+    "draft": "Programversioner före 1.13.9 stödde inte alternativet I<--machine-readable> och returnerar ett fel.",
+    "status": "locally_compared"
+  },
+  "44286082": {
+    "source_sha256": "7bfab6c61f7782c3e365e62af6893210c76baaae9c8f15320512d797bb6fa66e",
+    "draft": "ANMÄRKNINGAR",
+    "status": "locally_compared"
+  },
+  "44286083": {
+    "source_sha256": "ae75e3e2344c89875e4d3c8f8ad952e4d9829b7240e6a815d4d358800680fbaf",
+    "draft": "”Partition 1 does not end on cylinder boundary.”",
+    "status": "locally_compared"
+  },
+  "44286084": {
+    "source_sha256": "1963ea1c25aa5346c3317c372aa5229ba82e965db1b12f8f5f7c500f93fbcf7b",
+    "draft": "Virt-resize justerar partitioner till multiplar av 128 sektorer (se parametern I<--alignment>). Det innebär vanligtvis att partitionerna inte följer den gamla CHS-geometrin. CHS-geometrin saknar dock betydelse för diskar som tillverkats sedan tidigt 1990-tal, och än mer för virtuella hårddiskar. Inget modernt operativsystem kräver att partitioner justeras efter cylindrar.",
+    "status": "locally_compared"
+  },
+  "44286085": {
+    "source_sha256": "6225d6f7859973e12afb6b12844ff0ec980309253ecd03573fed1b5bbb6a4e55",
+    "draft": "GÄSTENS START FASTNAR VID ”GRUB”",
+    "status": "locally_compared"
+  },
+  "44286086": {
+    "source_sha256": "7a7853ef249bbd49e4501672948dfad290b0af00449f1846dbc596fe0e4e1da1",
+    "draft": "Om en Linux-gäst inte startar efter storleksändringen och starten fastnar efter att C<GRUB> skrivits på konsolen kan du prova att installera om grub.",
+    "status": "locally_compared"
+  },
+  "44286088": {
+    "source_sha256": "b90dfd17f509ad8fd8cfa34b5ba55aee9c9d6b48310a54b961979f98650993ff",
+    "draft": "För mer flexibel omkonfigurering av gästen, till exempel om du behöver ange andra parametrar till grub-install, använd L<virt-rescue(1)>.",
+    "status": "locally_compared"
+  },
+  "44286089": {
+    "source_sha256": "4aa4b21fd368f2d6e330e24db416ae303680b503b84875c1bcd397a11d91446b",
+    "draft": "ÄNDRA STORLEK PÅ WINDOWS STARTPARTITIONER",
+    "status": "locally_compared"
+  },
+  "44286090": {
+    "source_sha256": "215e6cc4a47a7d9f8500c81f02b5c69109aff4c11de235770e758f84ca3575d7",
+    "draft": "Från och med Windows Vista övergick Microsoft till en separat startpartition. I dessa virtuella maskiner är F</dev/sda1> vanligtvis startpartitionen och F</dev/sda2> huvudenheten (C:). Om storleken på den första startpartitionen ändras kan starthanteraren misslyckas med felet C<0xC0000225>. Att ändra storleken på den andra partitionen, C:, bör fungera.",
+    "status": "locally_compared"
+  },
+  "44286091": {
+    "source_sha256": "64498c4c077f0ea3846a84e4a5d5ee6429c4c3c2ff83cbdb0bd15c5a2f2db40e",
+    "draft": "WINDOWS CHKDSK",
+    "status": "locally_compared"
+  },
+  "44286092": {
+    "source_sha256": "b56d7694737f830d38607c78dd55f44b1457c48d872eec1442d9322aa2c8b5b4",
+    "draft": "Windows-diskar som använder NTFS måste vara konsistenta innan virt-resize kan användas. Om ntfsresize misslyckas kan du prova att starta den ursprungliga virtuella maskinen och köra C<chkdsk /f> på alla NTFS-partitioner och sedan stänga av maskinen ordentligt. Mer information finns på L<https://bugzilla.redhat.com/show_bug.cgi?id=975753>.",
+    "status": "locally_compared"
+  },
+  "44286093": {
+    "source_sha256": "97a74851a09e837961a61034bdf97ad291791c8a8bd08b1d451f0006ae020898",
+    "draft": "I<Efter storleksändringen> kan Windows starta en lång ”chkdsk” vid första starten om NTFS-partitioner har utökats. Det är bara en säkerhetskontroll och inget att oroa sig för såvida den inte hittar fel.",
+    "status": "locally_compared"
+  },
+  "44286094": {
+    "source_sha256": "20e6f4fc0676779be3be5828e0aa8e465a3808f853211414011761827e129b4f",
+    "draft": "WINDOWS BLÅSKÄRM MED UNMOUNTABLE_BOOT_VOLUME",
+    "status": "locally_compared"
+  },
+  "44286095": {
+    "source_sha256": "b52efd62181d86079640b07da62c109c4c0802a8ff5eaf1f64c51fc047ee0ed7",
+    "draft": "Efter att ha förberett en Windows-gäst med sysprep och sedan ändrat dess storlek med virt-resize kan gästen misslyckas med att starta och visa en blåskärm med C<UNMOUNTABLE_BOOT_VOLUME>. Felet orsakas av C<ExtendOemPartition=1> i sysprep.inf. Att ta bort raden före sysprep bör rätta problemet.",
+    "status": "locally_compared"
+  },
+  "44286096": {
+    "source_sha256": "250b1176c03e874ae22bcb0a86fc9b5890351723c9c921da9af899a9fb3cceda",
+    "draft": "WINDOWS 8",
+    "status": "locally_compared"
+  },
+  "44286097": {
+    "source_sha256": "26013a78b1ec670961b9c7a9a01f281ceae0584a3a9210ebe9d5c2539b0af4a3",
+    "draft": "Windows 8:s ”snabb start” kan hindra virt-resize från att ändra storleken på NTFS-partitioner. Se L<guestfs(3)/WINDOWS HIBERNATION AND WINDOWS 8 FAST STARTUP>.",
+    "status": "locally_compared"
+  },
+  "44286098": {
+    "source_sha256": "55702229bdf22cdd4c187cf9fe358753251513662d770d7f957dc2afe8a0e8b9",
+    "draft": "GLES KOPIERING",
+    "status": "locally_compared"
+  },
+  "44286099": {
+    "source_sha256": "8ce50a9726c1e5d617bfaa2221ae069ee120cdd69101dc6db0aacf08928cf0ec",
+    "draft": "Skapa en ny, nollställd måldiskavbildning för virt-resize.",
+    "status": "locally_compared"
+  },
+  "44286100": {
+    "source_sha256": "e06f1cd5509a64f0acfbe5b2a49beca6e24a95c18d3cddd3f5c1ed10b21cfb93",
+    "draft": "Virt-resize använder som standard gles kopiering. Det innebär att helt nollställda block på källdisken inte kopieras. Det förbättrar hastighet och effektivitet men ger felaktiga resultat om målavbildningen innehåller data som inte nollställts.",
+    "status": "locally_compared"
+  },
+  "44286101": {
+    "source_sha256": "e1e77a68f7679f0f57116f90603c65d06c39cf92996efcb563fd588ed8201855",
+    "draft": "Detta kan framför allt bli ett problem om målet är en värdpartition, till exempel S<C<virt-resize source.img /dev/sda4>>, eftersom vanliga partitioneringsverktyg brukar lämna kvar data som redan fanns på disken.",
+    "status": "locally_compared"
+  },
+  "44286102": {
+    "source_sha256": "ef54eeef52efcd0b387b1816dd0ceb37e526e5e860ade375c646f02565be350a",
+    "draft": "Om du måste återanvända ett mål som redan innehåller data bör du använda I<--no-sparse>. Det kan vara mycket långsammare.",
+    "status": "locally_compared"
+  },
+  "44286103": {
+    "source_sha256": "3922f3c0ca94908c73d63eef92a4bf245f0e3a472347c1f39ed5f1f4e7c01944",
+    "draft": "”unknown/unavailable method for expanding the TYPE filesystem on DEVICE/LV”",
+    "status": "locally_compared"
+  },
+  "44286104": {
+    "source_sha256": "ec85d7ac68dd5f5d4e0e958c0533e681bd47a591317e04299e725f8b590071d5",
+    "draft": "Virt-resize ombads utöka en partition eller logisk volym med ett filsystem av typen C<TYPE>, men det finns ingen tillgänglig eller känd metod för att utöka det filsystemet.",
+    "status": "locally_compared"
+  },
+  "44286105": {
+    "source_sha256": "07fb00cfff86315406bef74aa7ccad8c63e049caa45dee76df66a25526d35ba3",
+    "draft": "Det kan bero på något av följande.",
+    "status": "locally_compared"
+  },
+  "44286106": {
+    "source_sha256": "fa6a6520f4c2083462d60d9776a8a3f0b1d37abd3df50a8b92268ab6346ffc4e",
+    "draft": "Filsystemet är inte tillgängligt i libguestfs eftersom rätt paket med dess verktyg saknas på värden. Detta gäller vanligtvis filsystemen C<btrfs>, C<ntfs>, C<xfs> och C<f2fs>.",
+    "status": "locally_compared"
+  },
+  "44286107": {
+    "source_sha256": "cbeb2e1de5f072e6e0f65abd64f99489787ab5c9be6fbedd73f4c283201842f0",
+    "draft": "Kontrollera resultaten av följande.",
+    "status": "locally_compared"
   }
 }
