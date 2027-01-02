@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:8ec1dc14a0677fc9ef12f397a216699d:l:sv",
+    "source": "Determine if a type is a :class:`Protocol`.",
+    "previous": "Avgör om en typ är en :class:`Protocol`.",
+    "proposal": "Avgör om en typ är en :class:`Protocol`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:b424ef6e3b14cfd3192d89a755820bd9:l:sv",
+    "source": "Check if a type is a :class:`TypedDict`.",
+    "previous": "Kontrollera om en typ är en :class:`TypedDict`.",
+    "proposal": "Kontrollera om en typ är en :class:`TypedDict`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:0fc85372bebf1aa3f6085ec770983e94:l:sv",
+    "source": "class Film(TypedDict):\n    title: str\n    year: int\n\nassert is_typeddict(Film)\nassert not is_typeddict(list | str)\n\n# TypedDict is a factory for creating typed dicts,\n# not a typed dict itself\nassert not is_typeddict(TypedDict)",
+    "previous": "class Film(TypedDict):\n    title: str\n    year: int\n\nassert is_typeddict(Film)\nassert not is_typeddict(list | str)\n\n# TypedDict is a factory for creating typed dicts,\n# not a typed dict itself\nassert not is_typeddict(TypedDict)",
+    "proposal": "class Film(TypedDict):\n    title: str\n    year: int\n\nassert is_typeddict(Film)\nassert not is_typeddict(list | str)\n\n# TypedDict is a factory for creating typed dicts,\n# not a typed dict itself\nassert not is_typeddict(TypedDict)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:079bbe7fc44f8babc412fde8237609fd:l:sv",
+    "source": "Class used for internal typing representation of string forward references.",
+    "previous": "Klass som används för intern typningsrepresentation av strängens framåtriktade referenser.",
+    "proposal": "Klass som används för intern representation av framåtriktade referenser i form av strängar vid typning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:7f4e470172a8302dbd40a6ec4b90fa4c:l:sv",
+    "source": "For example, ``List[\"SomeClass\"]`` is implicitly transformed into ``List[ForwardRef(\"SomeClass\")]``.  :class:`!ForwardRef` should not be instantiated by a user, but may be used by introspection tools.",
+    "previous": "Exempelvis omvandlas ``List[\"SomeClass\"]`` implicit till ``List[ForwardRef(\"SomeClass\")]``. :class:`!ForwardRef` bör inte instansieras av en användare, men kan användas av introspektionsverktyg.",
+    "proposal": "Exempelvis omvandlas ``List[\"SomeClass\"]`` underförstått till ``List[ForwardRef(\"SomeClass\")]``. :class:`!ForwardRef` bör inte instansieras av en användare, men kan användas av introspektionsverktyg.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:8a5e97bd77c3a4c938cb056c548e4379:l:sv",
+    "source": ":pep:`585` generic types such as ``list[\"SomeClass\"]`` will not be implicitly transformed into ``list[ForwardRef(\"SomeClass\")]`` and thus will not automatically resolve to ``list[SomeClass]``.",
+    "previous": ":pep:`585` generiska typer som ``list[\"SomeClass\"]`` kommer inte att implicit transformeras till ``list[ForwardRef(\"SomeClass\")]`` och kommer därför inte automatiskt att lösas upp till ``list[SomeClass]``.",
+    "proposal": ":pep:`585` generiska typer som ``list[\"SomeClass\"]`` kommer inte att underförstått omvandlas till ``list[ForwardRef(\"SomeClass\")]`` och kommer därför inte automatiskt att lösas upp till ``list[SomeClass]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:40984cb81c179473152a4b8c903f5741:l:sv",
+    "source": "This is now an alias for :class:`annotationlib.ForwardRef`. Several undocumented behaviors of this class have been changed; for example, after a ``ForwardRef`` has been evaluated, the evaluated value is no longer cached.",
+    "previous": "Detta är nu ett alias för :class:`annotationlib.ForwardRef`. Flera odokumenterade beteenden hos denna klass har ändrats; till exempel, efter att en ``ForwardRef`` har utvärderats, cachelagras inte längre det utvärderade värdet.",
+    "proposal": "Detta är nu ett alias för :class:`annotationlib.ForwardRef`. Flera odokumenterade beteenden hos denna klass har ändrats; till exempel, efter att en ``ForwardRef`` har utvärderats, cachelagras inte längre det utvärderade värdet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:30137ba8c153e788947f432d928b3412:l:sv",
+    "source": "Evaluate an :class:`annotationlib.ForwardRef` as a :term:`type hint`.",
+    "previous": "Utvärdera en :class:`annotationlib.ForwardRef` som en :term:`type hint`.",
+    "proposal": "Utvärdera en :class:`annotationlib.ForwardRef` som en :term:`type hint`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:7b526ae66e92f7f5d5459ef528224cbe:l:sv",
+    "source": "This is similar to calling :meth:`annotationlib.ForwardRef.evaluate`, but unlike that method, :func:`!evaluate_forward_ref` also recursively evaluates forward references nested within the type hint.",
+    "previous": "Detta liknar anropet av :meth:`annotationlib.ForwardRef.evaluate`, men till skillnad från den metoden utvärderar :func:`!evaluate_forward_ref` även framåtriktade referenser som är kapslade i typtipset rekursivt.",
+    "proposal": "Detta liknar ett anrop till :meth:`annotationlib.ForwardRef.evaluate`, men till skillnad från den metoden utvärderar :func:`!evaluate_forward_ref` även framåtriktade referenser som är kapslade i typangivelsen rekursivt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:1ce0a05d427d860fb2c0fed5ba92e5bf:l:sv",
+    "source": "See the documentation for :meth:`annotationlib.ForwardRef.evaluate` for the meaning of the *owner*, *globals*, *locals*, *type_params*, and *format* parameters.",
+    "previous": "Se dokumentationen för :meth:`annotationlib.ForwardRef.evaluate` för betydelsen av parametrarna *owner*, *globals*, *locals*, *type_params* och *format*.",
+    "proposal": "Se dokumentationen för :meth:`annotationlib.ForwardRef.evaluate` för betydelsen av parametrarna *owner*, *globals*, *locals*, *type_params* och *format*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:91f300d50054bc00956e1460aa8baf5a:l:sv",
+    "source": "A sentinel object used to indicate that a type parameter has no default value. For example:",
+    "previous": "Ett sentinel-objekt som används för att ange att en typ-parameter inte har något standardvärde. Ett exempel:",
+    "proposal": "Ett särskilt markörobjekt som anger att en typparameter saknar standardvärde. Till exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:79deecfc12a2e34785e1f7a436eeb888:l:sv",
+    "source": "Constant",
+    "previous": "Konstant",
+    "proposal": "Konstant",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:8fc196969deff62dcc5771479791ffa8:l:sv",
+    "source": "A module which is expensive to import, and which only contain types used for typing annotations, can be safely imported inside an ``if TYPE_CHECKING:`` block.  This prevents the module from actually being imported at runtime; annotations aren't eagerly evaluated (see :pep:`649`) so using undefined symbols in annotations is harmless--as long as you don't later examine them. Your static type analysis tool will set ``TYPE_CHECKING`` to ``True`` during static type analysis, which means the module will be imported and the types will be checked properly during such analysis.",
+    "previous": "En modul som är dyr att importera och som endast innehåller typer som används för typannoteringar kan importeras säkert inuti ett ``if TYPE_CHECKING:``\\ -block. Detta förhindrar att modulen faktiskt importeras vid körning; annoteringar utvärderas inte ivrigt (se :pep:`649`) så det är ofarligt att använda odefinierade symboler i annoteringar – så länge du inte undersöker dem senare. Ditt statiska typanalysverktyg kommer att ställa in ``TYPE_CHECKING`` till ``True`` under statisk typanalys, vilket innebär att modulen kommer att importeras och typerna kommer att kontrolleras korrekt under sådan analys.",
+    "proposal": "En modul som är dyr att importera och som endast innehåller typer som används för typannoteringar kan importeras säkert i ett ``if TYPE_CHECKING:``\\ -block. Detta förhindrar att modulen faktiskt importeras vid körning; annoteringar utvärderas inte ivrigt (se :pep:`649`) så det är ofarligt att använda odefinierade symboler i annoteringar – så länge du inte undersöker dem senare. Ditt statiska typanalysverktyg kommer att ställa in ``TYPE_CHECKING`` till ``True`` under statisk typanalys, vilket innebär att modulen kommer att importeras och typerna kommer att kontrolleras korrekt under sådan analys.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:eb55eb4e0d28f544013d1adeaf8b078a:l:sv",
+    "source": "If you occasionally need to examine type annotations at runtime which may contain undefined symbols, use :meth:`annotationlib.get_annotations` with a ``format`` parameter of :attr:`annotationlib.Format.STRING` or :attr:`annotationlib.Format.FORWARDREF` to safely retrieve the annotations without raising :exc:`NameError`.",
+    "previous": "Om du ibland behöver undersöka typannoteringar vid körning som kan innehålla odefinierade symboler, använd :meth:`annotationlib.get_annotations` med en ``format`` parameter av :attr:`annotationlib.Format.STRING` eller :attr:`annotationlib.Format.FORWARDREF` för att säkert hämta annoteringarna utan att ge upphov till :exc:`NameError`.",
+    "proposal": "Om du ibland behöver undersöka typannoteringar vid körning som kan innehålla odefinierade symboler, använd :meth:`annotationlib.get_annotations` med en ``format`` parameter av :attr:`annotationlib.Format.STRING` eller :attr:`annotationlib.Format.FORWARDREF` för att säkert hämta annoteringarna utan att ge upphov till :exc:`NameError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:f2e8a3054a0a1cda14f270dd48154fe4:l:sv",
+    "source": "Deprecated aliases",
+    "previous": "Föråldrade alias",
+    "proposal": "Föråldrade alias",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:21a40ba8121be1803edc4b4c79eb6cfa:l:sv",
+    "source": "This module defines several deprecated aliases to pre-existing standard library classes. These were originally included in the :mod:`!typing` module in order to support parameterizing these generic classes using ``[]``. However, the aliases became redundant in Python 3.9 when the corresponding pre-existing classes were enhanced to support ``[]`` (see :pep:`585`).",
+    "previous": "Denna modul definierar flera föråldrade alias till redan existerande standardbiblioteksklasser. Dessa ingick ursprungligen i modulen :mod:`!typing` för att stödja parametrisering av dessa generiska klasser med hjälp av ``[]``. Aliasen blev dock överflödiga i Python 3.9 när de motsvarande befintliga klasserna förbättrades för att stödja ``[]`` (se :pep:`585`).",
+    "proposal": "Denna modul definierar flera föråldrade alias till redan existerande standardbiblioteksklasser. Dessa ingick ursprungligen i modulen :mod:`!typing` för att stödja parametrisering av dessa generiska klasser med hjälp av ``[]``. Aliasen blev dock överflödiga i Python 3.9 när de motsvarande befintliga klasserna förbättrades för att stödja ``[]`` (se :pep:`585`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:ccc665a77ea19d71d37a4cb82aec141b:l:sv",
+    "source": "The redundant types are deprecated as of Python 3.9. However, while the aliases may be removed at some point, removal of these aliases is not currently planned. As such, no deprecation warnings are currently issued by the interpreter for these aliases.",
+    "previous": "De överflödiga typerna är föråldrade från och med Python 3.9. Men även om alias kan tas bort vid någon tidpunkt, är det för närvarande inte planerat att ta bort dessa alias. Därför utfärdas för närvarande inga deprecation-varningar av tolken för dessa alias.",
+    "proposal": "De överflödiga typerna är föråldrade från och med Python 3.9. Men även om alias kan tas bort vid någon tidpunkt, är det för närvarande inte planerat att ta bort dessa alias. Därför utfärdas för närvarande inga varningar om föråldring av tolken för dessa alias.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:1b80ae417b5ff80cad8c3600d06dfec5:l:sv",
+    "source": "If at some point it is decided to remove these deprecated aliases, a deprecation warning will be issued by the interpreter for at least two releases prior to removal. The aliases are guaranteed to remain in the :mod:`!typing` module without deprecation warnings until at least Python 3.14.",
+    "previous": "Om det vid någon tidpunkt beslutas att ta bort dessa föråldrade aliaser, kommer en varning om föråldring att utfärdas av tolken i minst två utgåvor innan borttagningen. Aliasen kommer garanterat att finnas kvar i :mod:`!typing`\\-modulen utan deprecation-varningar fram till åtminstone Python 3.14.",
+    "proposal": "Om det vid någon tidpunkt beslutas att ta bort dessa föråldrade aliaser, kommer en varning om föråldring att utfärdas av tolken i minst två utgåvor innan borttagningen. Aliasen kommer garanterat att finnas kvar i :mod:`!typing`\\-modulen utan varningar om föråldring fram till åtminstone Python 3.14.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:6d17cc718e9d61ea0f9b194a6cc76ae7:l:sv",
+    "source": "Type checkers are encouraged to flag uses of the deprecated types if the program they are checking targets a minimum Python version of 3.9 or newer.",
+    "previous": "Typkontrollanter uppmanas att flagga användningar av de föråldrade typerna om programmet de kontrollerar riktar sig till en minsta Python-version av 3.9 eller nyare.",
+    "proposal": "Typkontrollerare uppmanas att flagga användning av de föråldrade typerna om programmet de kontrollerar riktar sig till Python 3.9 eller senare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:e16de8352747b88e714a4b2bbd4c9adf:l:sv",
+    "source": "Aliases to built-in types",
+    "previous": "Aliaser till inbyggda typer",
+    "proposal": "Alias för inbyggda typer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:75e48a961bde3bd5e6fccfd77a7398d0:l:sv",
+    "source": "Deprecated alias to :class:`dict`.",
+    "previous": "Föråldrat alias till :class:`dict`.",
+    "proposal": "Föråldrat alias till :class:`dict`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:8c07ddad7fc4a282b7357d2daa1257c0:l:sv",
+    "source": "Note that to annotate arguments, it is preferred to use an abstract collection type such as :class:`~collections.abc.Mapping` rather than to use :class:`dict` or :class:`!typing.Dict`.",
+    "previous": "Observera att för att annotera argument är det bättre att använda en abstrakt samlingstyp som :class:`~collections.abc.Mapping` än att använda :class:`dict` eller :class:`!typing.Dict`.",
+    "proposal": "Observera att för att annotera argument är det bättre att använda en abstrakt samlingstyp som :class:`~collections.abc.Mapping` än att använda :class:`dict` eller :class:`!typing.Dict`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:be4426ca0c78c27af74761a2f3a05d15:l:sv",
+    "source": ":class:`builtins.dict <dict>` now supports subscripting (``[]``). See :pep:`585` and :ref:`types-genericalias`.",
+    "previous": " :class:`builtins.dict <dict>` stöder nu subskription (``[]``). Se :pep:`585` och :ref:`types-genericalias`.",
+    "proposal": ":class:`builtins.dict <dict>` stöder nu subskription (``[]``). Se :pep:`585` och :ref:`types-genericalias`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:86739e360463fc01bde4e328242319f7:l:sv",
+    "source": "Deprecated alias to :class:`list`.",
+    "previous": "Föråldrat alias till :class:`list`.",
+    "proposal": "Föråldrat alias till :class:`list`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:4d7613361f293bb9bbb0a2870f779c5b:l:sv",
+    "source": "Note that to annotate arguments, it is preferred to use an abstract collection type such as :class:`~collections.abc.Sequence` or :class:`~collections.abc.Iterable` rather than to use :class:`list` or :class:`!typing.List`.",
+    "previous": "Observera att för att annotera argument är det bättre att använda en abstrakt samlingstyp som :class:`~collections.abc.Sequence` eller :class:`~collections.abc.Iterable` än att använda :class:`list` eller :class:`!typing.List`.",
+    "proposal": "Observera att för att annotera argument är det bättre att använda en abstrakt samlingstyp som :class:`~collections.abc.Sequence` eller :class:`~collections.abc.Iterable` än att använda :class:`list` eller :class:`!typing.List`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:11447c4f831b1fa62a2a9bc9db9c42a2:l:sv",
+    "source": ":class:`builtins.list <list>` now supports subscripting (``[]``). See :pep:`585` and :ref:`types-genericalias`.",
+    "previous": ":class:`builtins.list <list>` stöder nu subskription (``[]``). Se :pep:`585` och :ref:`types-genericalias`.",
+    "proposal": ":class:`builtins.list <list>` stöder nu subskription (``[]``). Se :pep:`585` och :ref:`types-genericalias`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:766bcb5a4669bb17e2392e92806bac8e:l:sv",
+    "source": "Deprecated alias to :class:`builtins.set <set>`.",
+    "previous": "Föråldrat alias till :class:`builtins.set <set>`.",
+    "proposal": "Föråldrat alias till :class:`builtins.set <set>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:91bd46731edfa93125af60829f457cd6:l:sv",
+    "source": "Note that to annotate arguments, it is preferred to use an abstract collection type such as :class:`collections.abc.Set` rather than to use :class:`set` or :class:`typing.Set`.",
+    "previous": "Observera att för att annotera argument är det bättre att använda en abstrakt samlingstyp som :class:`collections.abc.Set` än att använda :class:`set` eller :class:`typing.Set`.",
+    "proposal": "Observera att för att annotera argument är det bättre att använda en abstrakt samlingstyp som :class:`collections.abc.Set` än att använda :class:`set` eller :class:`typing.Set`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:4683aaa8e17cf5f675e139c31fd9f88b:l:sv",
+    "source": ":class:`builtins.set <set>` now supports subscripting (``[]``). See :pep:`585` and :ref:`types-genericalias`.",
+    "previous": " :class:`builtins.set <set>` stöder nu subskription (``[]``). Se :pep:`585` och :ref:`types-genericalias`.",
+    "proposal": " :class:`builtins.set <set>` stöder nu subskription (``[]``). Se :pep:`585` och :ref:`types-genericalias`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:a1fb60649d6b9b727e564dc58a0f5cc1:l:sv",
+    "source": "Deprecated alias to :class:`builtins.frozenset <frozenset>`.",
+    "previous": "Föråldrat alias till :class:`builtins.frozenset <frozenset>`.",
+    "proposal": "Föråldrat alias till :class:`builtins.frozenset <frozenset>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:6bba61769748cd4ecd52165d165eb056:l:sv",
+    "source": ":class:`builtins.frozenset <frozenset>` now supports subscripting (``[]``). See :pep:`585` and :ref:`types-genericalias`.",
+    "previous": ":class:`builtins.frozenset <frozenset>` har nu stöd för subscripting (``[]``). Se :pep:`585` och :ref:`types-genericalias`.",
+    "proposal": ":class:`builtins.frozenset <frozenset>` har nu stöd för subskription (``[]``). Se :pep:`585` och :ref:`types-genericalias`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:b035be7812cb16fde50330d0c709e873:l:sv",
+    "source": "Deprecated alias for :class:`tuple`.",
+    "previous": "Föråldrat alias för :class:`tuple`.",
+    "proposal": "Föråldrat alias för :class:`tuple`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:f1e49d2822b3b282d14fa4fcef1169c0:l:sv",
+    "source": ":class:`tuple` and ``Tuple`` are special-cased in the type system; see :ref:`annotating-tuples` for more details.",
+    "previous": ":class:`tuple` och ``Tuple`` är specialfall i typsystemet; se :ref:`annotating-tuples` för mer information.",
+    "proposal": ":class:`tuple` och ``Tuple`` är specialfall i typsystemet; se :ref:`annotating-tuples` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:c3fea97b2d49c6c6f1f784b1c94fd83a:l:sv",
+    "source": ":class:`builtins.tuple <tuple>` now supports subscripting (``[]``). See :pep:`585` and :ref:`types-genericalias`.",
+    "previous": " :class:`builtins.tuple <tuple>` har nu stöd för subskription (``[]``). Se :pep:`585` och :ref:`types-genericalias`.",
+    "proposal": ":class:`builtins.tuple <tuple>` har nu stöd för subskription (``[]``). Se :pep:`585` och :ref:`types-genericalias`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:90a24658579cb5b5ac3585aa7ff46601:l:sv",
+    "source": "Deprecated alias to :class:`type`.",
+    "previous": "Föråldrat alias till :class:`type`.",
+    "proposal": "Föråldrat alias till :class:`type`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:2e742e3b9901a13bcac0dd1851d717a0:l:sv",
+    "source": "See :ref:`type-of-class-objects` for details on using :class:`type` or ``typing.Type`` in type annotations.",
+    "previous": "Se :ref:`type-of-class-objects` för detaljer om hur man använder :class:`type` eller ``typing.Type`` i typannoteringar.",
+    "proposal": "Se :ref:`type-of-class-objects` för detaljer om hur man använder :class:`type` eller ``typing.Type`` i typannoteringar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:da37e10d4f20db6ab2e4c4c8c993e206:l:sv",
+    "source": ":class:`builtins.type <type>` now supports subscripting (``[]``). See :pep:`585` and :ref:`types-genericalias`.",
+    "previous": ":class:`builtins.type <type>` stöder nu subskription (``[]``). Se :pep:`585` och :ref:`types-genericalias`.",
+    "proposal": ":class:`builtins.type <type>` stöder nu subskription (``[]``). Se :pep:`585` och :ref:`types-genericalias`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:c101c3a926a59e5af31a2cdd0017a4c2:l:sv",
+    "source": "Deprecated alias to :class:`collections.defaultdict`.",
+    "previous": "Föråldrat alias till :class:`collections.defaultdict`.",
+    "proposal": "Föråldrat alias till :class:`collections.defaultdict`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:c1a1bf8485607ae86cb65d171ec3f9f1:l:sv",
+    "source": ":class:`collections.defaultdict` now supports subscripting (``[]``). See :pep:`585` and :ref:`types-genericalias`.",
+    "previous": ":class:`collections.defaultdict` har nu stöd för subskription (``[]``). Se :pep:`585` och :ref:`types-genericalias`.",
+    "proposal": ":class:`collections.defaultdict` har nu stöd för subskription (``[]``). Se :pep:`585` och :ref:`types-genericalias`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:5bfe2d9e431876c0ee6fbaf7e82992f1:l:sv",
+    "source": "Deprecated alias to :class:`collections.OrderedDict`.",
+    "previous": "Föråldrat alias till :class:`collections.OrderedDict`.",
+    "proposal": "Föråldrat alias till :class:`collections.OrderedDict`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
