@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:b452b79132f4ab95fd6071340f00c011:l:sv",
+    "source": "Support for raw socket access has been added to the :mod:`socket` module, contributed by Grant Edwards.",
+    "previous": "Stöd för rå socket-åtkomst har lagts till i modulen :mod:`socket`, med bidrag från Grant Edwards.",
+    "proposal": "Stöd för åtkomst till råa socketar har lagts till i modulen :mod:`socket`, med bidrag från Grant Edwards.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:7ca19234d2d0496e44b465ee794c5d30:l:sv",
+    "source": "The :mod:`pstats` module now contains a simple interactive statistics browser for displaying timing profiles for Python programs, invoked when the module is run as a script.  Contributed by  Eric S. Raymond.",
+    "previous": "Modulen :mod:`pstats` innehåller nu en enkel interaktiv statistikbläddrare för visning av tidsprofiler för Python-program, som startas när modulen körs som ett skript.  Bidrag från Eric S. Raymond.",
+    "proposal": "Modulen :mod:`pstats` innehåller nu en enkel interaktiv statistikvisare för visning av tidsprofiler för Python-program, som startas när modulen körs som ett skript.  Bidrag från Eric S. Raymond.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:70bf0516dcec47c169673f9b5f292623:l:sv",
+    "source": "A new implementation-dependent function, ``sys._getframe([depth])``, has been added to return a given frame object from the current call stack. :func:`sys._getframe` returns the frame at the top of the call stack;  if the optional integer argument *depth* is supplied, the function returns the frame that is *depth* calls below the top of the stack.  For example, ``sys._getframe(1)`` returns the caller's frame object.",
+    "previous": "En ny implementationsberoende funktion, ``sys._getframe([depth])``, har lagts till för att returnera ett givet ramobjekt från den aktuella anropsstacken. :func:`sys._getframe` returnerar ramen högst upp i anropsstacken; om det valfria heltalsargumentet *depth* anges, returnerar funktionen den ram som ligger *depth* anrop under toppen av stacken.  Exempel: ``sys._getframe(1)`` returnerar anroparens ramobjekt.",
+    "proposal": "En ny implementationsberoende funktion, ``sys._getframe([depth])``, har lagts till för att returnera ett givet ramobjekt från den aktuella anropsstacken. :func:`sys._getframe` returnerar ramen högst upp i anropsstacken; om det valfria heltalsargumentet *depth* anges, returnerar funktionen den ram som ligger *depth* anrop längre ned i stacken.  Exempel: ``sys._getframe(1)`` returnerar anroparens ramobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:4b89b370d15b1b9a9e8eb981a214f5b4:l:sv",
+    "source": "This function is only present in CPython, not in Jython or the .NET implementation.  Use it for debugging, and resist the temptation to put it into production code.",
+    "previous": "Den här funktionen finns bara i CPython, inte i Jython eller .NET-implementeringen.  Använd den för felsökning och motstå frestelsen att lägga in den i produktionskoden.",
+    "proposal": "Den här funktionen finns bara i CPython, inte i Jython eller .NET-implementeringen.  Använd den för felsökning och undvik att använda den i produktionskod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:5edc71c9e24169e9183a0c4fcd7d8a8d:l:sv",
+    "source": "Other Changes and Fixes",
+    "previous": "Övriga ändringar och korrigeringar",
+    "proposal": "Övriga ändringar och korrigeringar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:d2528186541c121a5693c98189cee6e3:l:sv",
+    "source": "There were relatively few smaller changes made in Python 2.1 due to the shorter release cycle.  A search through the CVS change logs turns up 117 patches applied, and 136 bugs fixed; both figures are likely to be underestimates.  Some of the more notable changes are:",
+    "previous": "Det gjordes relativt få mindre ändringar i Python 2.1 på grund av den kortare utgivningscykeln.  En sökning genom CVS-ändringsloggarna visar 117 tillämpade korrigeringar och 136 åtgärdade buggar; båda siffrorna är sannolikt underskattningar.  Några av de mer anmärkningsvärda ändringarna är:",
+    "proposal": "Det gjordes relativt få mindre ändringar i Python 2.1 på grund av den kortare utgivningscykeln.  En sökning genom CVS-ändringsloggarna visar 117 tillämpade korrigeringar och 136 åtgärdade buggar; båda siffrorna är sannolikt underskattningar.  Några av de mer anmärkningsvärda ändringarna är:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:ec65ee67d74db4e8f714bf9387ef6339:l:sv",
+    "source": "A specialized object allocator is now optionally available, that should be faster than the system :c:func:`malloc` and have less memory overhead.  The allocator uses C's :c:func:`!malloc` function to get large pools of memory, and then fulfills smaller memory requests from these pools.  It can be enabled by providing the :option:`!--with-pymalloc` option to the :program:`configure` script; see :file:`Objects/obmalloc.c` for the implementation details.",
+    "previous": "En specialiserad objektallokering är nu tillgänglig som tillval, som bör vara snabbare än systemets :c:func:`malloc` och ha mindre minnesoverhead.  Allokatorn använder C:s :c:func:`!malloc`-funktion för att hämta stora minnespooler, och uppfyller sedan mindre minnesförfrågningar från dessa pooler.  Den kan aktiveras genom att ange alternativet :option:`!--with-pymalloc` till skriptet :program:`configure`; se :file:`Objects/obmalloc.c` för implementeringsdetaljer.",
+    "proposal": "En specialiserad objektallokerare är nu tillgänglig som tillval, som bör vara snabbare än systemets :c:func:`malloc` och ha mindre extra minnesåtgång.  Allokatorn använder C:s :c:func:`!malloc`-funktion för att hämta stora minnespooler, och tillgodoser sedan mindre minnesbegäranden från dessa pooler.  Den kan aktiveras genom att ange alternativet :option:`!--with-pymalloc` till skriptet :program:`configure`; se :file:`Objects/obmalloc.c` för implementeringsdetaljer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:558e7dc6cc4e9fa00eb95d61ff86c273:l:sv",
+    "source": "Authors of C extension modules should test their code with the object allocator enabled, because some incorrect code may break, causing core dumps at runtime. There are a bunch of memory allocation functions in Python's C API that have previously been just aliases for the C library's :c:func:`malloc` and :c:func:`free`, meaning that if you accidentally called mismatched functions, the error wouldn't be noticeable.  When the object allocator is enabled, these functions aren't aliases of :c:func:`!malloc` and :c:func:`!free` any more, and calling the wrong function to free memory will get you a core dump.  For example, if memory was allocated using :c:macro:`PyMem_New`, it has to be freed using :c:func:`PyMem_Del`, not :c:func:`!free`.  A few modules included with Python fell afoul of this and had to be fixed; doubtless there are more third-party modules that will have the same problem.",
+    "previous": "Författare av C-tilläggsmoduler bör testa sin kod med objektallokeringen aktiverad, eftersom en del felaktig kod kan gå sönder och orsaka kärndumpar vid körning. Det finns ett gäng minnesallokeringsfunktioner i Pythons C API som tidigare bara har varit alias för C-bibliotekets :c:func:`malloc` och :c:func:`free`, vilket innebär att om du av misstag anropade felaktiga funktioner skulle felet inte märkas.  När objektallokeraren är aktiverad är dessa funktioner inte längre alias för :c:func:`!malloc` och :c:func:`!free`, och om du anropar fel funktion för att frigöra minne får du en kärndump.  Till exempel, om minne allokerades med :c:macro:`PyMem_New`, måste det frigöras med :c:func:`PyMem_Del`, inte :c:func:`!free`.  Några moduler som ingår i Python drabbades av detta och måste åtgärdas; utan tvekan finns det fler moduler från tredje part som kommer att ha samma problem.",
+    "proposal": "Utvecklare av C-tilläggsmoduler bör testa sin kod med objektallokeringen aktiverad, eftersom en del felaktig kod kan gå sönder och orsaka kärndumpar vid körning. Det finns flera minnesallokeringsfunktioner i Pythons C API som tidigare bara har varit alias för C-bibliotekets :c:func:`malloc` och :c:func:`free`, vilket innebär att om du av misstag anropade felaktiga funktioner skulle felet inte märkas.  När objektallokeraren är aktiverad är dessa funktioner inte längre alias för :c:func:`!malloc` och :c:func:`!free`, och om du anropar fel funktion för att frigöra minne får du en kärndump.  Till exempel, om minne allokerades med :c:macro:`PyMem_New`, måste det frigöras med :c:func:`PyMem_Del`, inte :c:func:`!free`.  Några moduler som ingår i Python drabbades av detta och måste åtgärdas; utan tvekan finns det fler moduler från tredje part som kommer att ha samma problem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:fa322d823b55b695be954942416dc809:l:sv",
+    "source": "The object allocator was contributed by Vladimir Marangozov.",
+    "previous": "Objektfördelaren har utvecklats av Vladimir Marangozov.",
+    "proposal": "Objektallokeraren bidrog Vladimir Marangozov med.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:de3ba88753ca9bb58ca5d1f83162a6eb:l:sv",
+    "source": "The speed of line-oriented file I/O has been improved because people often complain about its lack of speed, and because it's often been used as a naïve benchmark.  The :meth:`readline` method of file objects has therefore been rewritten to be much faster.  The exact amount of the speedup will vary from platform to platform depending on how slow the C library's :c:func:`!getc` was, but is around 66%, and potentially much faster on some particular operating systems. Tim Peters did much of the benchmarking and coding for this change, motivated by a discussion in comp.lang.python.",
+    "previous": "Hastigheten för linjeorienterad fil-I/O har förbättrats eftersom folk ofta klagar på dess bristande hastighet och eftersom den ofta har använts som ett naivt riktmärke.  Metoden :meth:`readline` för filobjekt har därför skrivits om för att bli mycket snabbare.  Den exakta hastigheten varierar från plattform till plattform beroende på hur långsam C-bibliotekets :c:func:`!getc` var, men den ligger runt 66%, och potentiellt mycket snabbare på vissa operativsystem. Tim Peters gjorde mycket av benchmarkingen och kodningen för den här ändringen, motiverad av en diskussion i comp.lang.python.",
+    "proposal": "Hastigheten för linjeorienterad fil-I/O har förbättrats eftersom folk ofta klagar på dess bristande hastighet och eftersom den ofta har använts som ett naivt riktmärke.  Metoden :meth:`readline` för filobjekt har därför skrivits om för att bli mycket snabbare.  Den exakta hastigheten varierar från plattform till plattform beroende på hur långsam C-bibliotekets :c:func:`!getc` var, men förbättringen ligger runt 66 %, och potentiellt mycket snabbare på vissa operativsystem. Tim Peters gjorde mycket av prestandamätningarna och kodningen för den här ändringen, motiverad av en diskussion i comp.lang.python.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:f92616b7f207f252eb011be5054d07bc:l:sv",
+    "source": "A new module and method for file objects was also added, contributed by Jeff Epler. The new method, :meth:`!xreadlines`, is similar to the existing :func:`!xrange` built-in.  :func:`!xreadlines` returns an opaque sequence object that only supports being iterated over, reading a line on every iteration but not reading the entire file into memory as the existing :meth:`!readlines` method does. You'd use it like this::",
+    "previous": "En ny modul och metod för filobjekt har också lagts till, med bidrag från Jeff Epler. Den nya metoden, :meth:`!xreadlines`, liknar den befintliga inbyggda :func:`!xrange`. :func:`!xreadlines` returnerar ett ogenomskinligt sekvensobjekt som endast stöder iteration över, läser en rad vid varje iteration men inte läser hela filen i minnet som den befintliga :meth:`!readlines`-metoden gör. Du skulle använda den så här::",
+    "proposal": "En ny modul och metod för filobjekt har också lagts till, med bidrag från Jeff Epler. Den nya metoden, :meth:`!xreadlines`, liknar den befintliga inbyggda :func:`!xrange`. :func:`!xreadlines` returnerar ett sekvensobjekt vars inre representation är dold som bara stöder iteration, läser en rad vid varje iteration men inte läser hela filen i minnet som den befintliga :meth:`!readlines`-metoden gör. Du skulle använda den så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:d0eafb3ff0364b6a9451af8b303afaaf:l:sv",
+    "source": "for line in sys.stdin.xreadlines():\n    # ... do something for each line ...\n    ...",
+    "previous": "för rad i sys.stdin.xreadlines():\n    # ... gör något för varje rad ...\n    ...",
+    "proposal": "for line in sys.stdin.xreadlines():\n    # ... gör något för varje rad ...\n    ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:eb0df9a75b6c1573a2c0c5c5c07789ef:l:sv",
+    "source": "For a fuller discussion of the line I/O changes, see the python-dev summary for January 1--15, 2001 at https://mail.python.org/pipermail/python-dev/2001-January/.",
+    "previous": "För en mer utförlig diskussion om ändringarna av linje-I/O, se python-dev-sammandraget för 1--15 januari 2001 på https://mail.python.org/pipermail/python-dev/2001-January/.",
+    "proposal": "För en mer utförlig diskussion om ändringarna av linje-I/O, se python-dev-sammandraget för 1--15 januari 2001 på https://mail.python.org/pipermail/python-dev/2001-January/.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:29002a4f90fb8353006590d17ccd60e8:l:sv",
+    "source": "A new method, :meth:`~dict.popitem`, was added to dictionaries to enable destructively iterating through the contents of a dictionary; this can be faster for large dictionaries because there's no need to construct a list containing all the keys or values. ``D.popitem()`` removes a random ``(key, value)`` pair from the dictionary ``D`` and returns it as a 2-tuple.  This was implemented mostly by Tim Peters and Guido van Rossum, after a suggestion and preliminary patch by Moshe Zadka.",
+    "previous": "En ny metod, :meth:`~dict.popitem`, lades till i dictionaries för att göra det möjligt att destruktivt iterera genom innehållet i en dictionary; detta kan vara snabbare för stora dictionaries eftersom det inte finns något behov av att konstruera en lista som innehåller alla nycklar eller värden. ``D.popitem()`` tar bort ett slumpmässigt ``(nyckel, värde)``-par från ordboken ``D`` och returnerar det som en 2-tupel.  Detta implementerades huvudsakligen av Tim Peters och Guido van Rossum, efter ett förslag och en preliminär patch av Moshe Zadka.",
+    "proposal": "En ny metod, :meth:`~dict.popitem`, lades till i ordböcker för att göra det möjligt att destruktivt iterera genom innehållet i en ordbok; detta kan vara snabbare för stora ordböcker eftersom det inte finns något behov av att konstruera en lista som innehåller alla nycklar eller värden. ``D.popitem()`` tar bort ett slumpmässigt ``(nyckel, värde)``-par från ordboken ``D`` och returnerar det som en 2-tupel.  Detta implementerades till största delen av Tim Peters och Guido van Rossum, efter ett förslag och en preliminär patch av Moshe Zadka.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:6288525a752ca4b34c537dd8751cf206:l:sv",
+    "source": "Modules can now control which names are imported when ``from module import *`` is used, by defining an ``__all__`` attribute containing a list of names that will be imported.  One common complaint is that if the module imports other modules such as :mod:`sys` or :mod:`string`, ``from module import *`` will add them to the importing module's namespace.  To fix this, simply list the public names in ``__all__``::",
+    "previous": "Moduler kan nu kontrollera vilka namn som importeras när ``from module import *`` används, genom att definiera ett ``__all__``-attribut som innehåller en lista med namn som ska importeras.  Ett vanligt klagomål är att om modulen importerar andra moduler som :mod:`sys` eller :mod:`string`, kommer ``from module import *`` att lägga till dem i den importerande modulens namnrymd.  För att åtgärda detta listar du helt enkelt de offentliga namnen i ``__all__``::",
+    "proposal": "Moduler kan nu kontrollera vilka namn som importeras när ``from module import *`` används, genom att definiera ett ``__all__``-attribut som innehåller en lista med namn som ska importeras.  Ett vanligt klagomål är att om modulen importerar andra moduler som :mod:`sys` eller :mod:`string`, kommer ``from module import *`` att lägga till dem i den importerande modulens namnrymd.  För att åtgärda detta listar du helt enkelt de offentliga namnen i ``__all__``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:0b1c682dd5d584145f69f0c2d4a40e53:l:sv",
+    "source": "# List public names\n__all__ = ['Database', 'open']",
+    "previous": "# Lista offentliga namn\n__all__ = ['Database', 'open']",
+    "proposal": "# Lista offentliga namn\n__all__ = ['Database', 'open']",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:dafc1f6237d3ff91daaab36946ae3151:l:sv",
+    "source": "A stricter version of this patch was first suggested and implemented by Ben Wolfson, but after some python-dev discussion, a weaker final version was checked in.",
+    "previous": "En strängare version av denna patch föreslogs och implementerades först av Ben Wolfson, men efter en del diskussioner på Python-dev checkades en svagare slutlig version in.",
+    "proposal": "En strängare version av denna patch föreslogs och implementerades först av Ben Wolfson, men efter en del diskussioner på Python-dev checkades en svagare slutlig version in.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:52902b8b5dd6639adeb50967dcf00137:l:sv",
+    "source": "Applying :func:`repr` to strings previously used octal escapes for non-printable characters; for example, a newline was ``'\\012'``.  This was a vestigial trace of Python's C ancestry, but today octal is of very little practical use.  Ka-Ping Yee suggested using hex escapes instead of octal ones, and using the ``\\n``, ``\\t``, ``\\r`` escapes for the appropriate characters, and implemented this new formatting.",
+    "previous": "När :func:`repr` applicerades på strängar användes tidigare oktala escapes för icke-tryckbara tecken; till exempel var en ny rad ``'\\012'``.  Detta var en kvarleva från Pythons C-förfäder, men idag har oktal mycket liten praktisk användning.  Ka-Ping Yee föreslog att man skulle använda hex-escapes i stället för oktal-escapes och använda escapen ``\\n``, ``t``, ``r`` för lämpliga tecken, och implementerade denna nya formatering.",
+    "proposal": "När :func:`repr` applicerades på strängar användes tidigare oktala escapes för icke-tryckbara tecken; till exempel var en radbrytning ``'\\012'``.  Detta var en kvarleva från Pythons C-förfäder, men idag har oktal mycket liten praktisk användning.  Ka-Ping Yee föreslog att man skulle använda hexadecimala escape-sekvenser i stället för oktala escape-sekvenser och använda escapen ``\\n``, ``\\t``, ``\\r`` för lämpliga tecken, och implementerade denna nya formatering.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:4bd47393c7d6c4d0175b5f5f317fb962:l:sv",
+    "source": "Syntax errors detected at compile-time can now raise exceptions containing the filename and line number of the error, a pleasant side effect of the compiler reorganization done by Jeremy Hylton.",
+    "previous": "Syntaxfel som upptäcks vid kompilering kan nu ge upphov till undantag som innehåller filnamnet och radnumret för felet, en trevlig bieffekt av den omorganisation av kompilatorn som Jeremy Hylton har gjort.",
+    "proposal": "Syntaxfel som upptäcks vid kompilering kan nu ge upphov till undantag som innehåller filnamnet och radnumret för felet, en trevlig bieffekt av den omorganisation av kompilatorn som Jeremy Hylton har gjort.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:4ef3fcf5650bf20f484d33d0fddf08f1:l:sv",
+    "source": "C extensions which import other modules have been changed to use :c:func:`PyImport_ImportModule`, which means that they will use any import hooks that have been installed.  This is also encouraged for third-party extensions that need to import some other module from C code.",
+    "previous": "C-tillägg som importerar andra moduler har ändrats så att de använder :c:func:`PyImport_ImportModule`, vilket innebär att de kommer att använda alla importkrokar som har installerats.  Detta uppmuntras även för tredjepartstillägg som behöver importera någon annan modul från C-kod.",
+    "proposal": "C-tillägg som importerar andra moduler har ändrats så att de använder :c:func:`PyImport_ImportModule`, vilket innebär att de kommer att använda alla importkrokar som har installerats.  Detta uppmuntras även för tredjepartstillägg som behöver importera någon annan modul från C-kod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:64a223e35efe58980fb737d251331ef5:l:sv",
+    "source": "The size of the Unicode character database was shrunk by another 340K thanks to Fredrik Lundh.",
+    "previous": "Storleken på Unicodes teckendatabas krympte med ytterligare 340K tack vare Fredrik Lundh.",
+    "proposal": "Storleken på Unicodes teckendatabas krympte med ytterligare 340K tack vare Fredrik Lundh.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:1f839ba25c73cf1e2150e6381af0f8a0:l:sv",
+    "source": "Some new ports were contributed: MacOS X (by Steven Majewski), Cygwin (by Jason Tishler); RISCOS (by Dietmar Schwertberger); Unixware 7  (by Billy G. Allie).",
+    "previous": "Några nya portar har bidragit: MacOS X (av Steven Majewski), Cygwin (av Jason Tishler); RISCOS (av Dietmar Schwertberger); Unixware 7 (av Billy G. Allie).",
+    "proposal": "Bidrag till nya plattformar kom för MacOS X (Steven Majewski), Cygwin (Jason Tishler), RISCOS (Dietmar Schwertberger) och Unixware 7 (Billy G. Allie).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:a5e11c22259f85cb3d238047a9a75665:l:sv",
+    "source": "And there's the usual list of minor bugfixes, minor memory leaks, docstring edits, and other tweaks, too lengthy to be worth itemizing; see the CVS logs for the full details if you want them.",
+    "previous": "Dessutom finns den vanliga listan med mindre buggfixar, mindre minnesläckor, redigeringar av dokumentsträngar och andra justeringar, som är för långa för att vara värda att specificera; se CVS-loggarna för fullständiga detaljer om du vill ha dem.",
+    "proposal": "Dessutom finns den vanliga listan med mindre felrättningar, mindre minnesläckor, redigeringar av dokumentsträngar och andra justeringar, som är för lång för att vara värda att specificera; se CVS-loggarna för fullständiga detaljer om du vill ha dem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:08ab55662e189451ba047f86a814a382:l:sv",
+    "source": "Acknowledgements",
+    "previous": "Tack till",
+    "proposal": "Tack till",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:cd00b0b91b69f15aaa01d2941198f969:l:sv",
+    "source": "The author would like to thank the following people for offering suggestions on various drafts of this article: Graeme Cross, David Goodger, Jay Graves, Michael Hudson, Marc-André Lemburg, Fredrik Lundh, Neil Schemenauer, Thomas Wouters.",
+    "previous": "Författaren vill tacka följande personer för att ha kommit med förslag på olika utkast till denna artikel: Graeme Cross, David Goodger, Jay Graves, Michael Hudson, Marc-André Lemburg, Fredrik Lundh, Neil Schemenauer, Thomas Wouters.",
+    "proposal": "Författaren vill tacka följande personer för att ha kommit med förslag på olika utkast till denna artikel: Graeme Cross, David Goodger, Jay Graves, Michael Hudson, Marc-André Lemburg, Fredrik Lundh, Neil Schemenauer, Thomas Wouters.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_2:s:73551e32cb8c9879be490e15af0cb1b6:l:sv",
+    "source": "What's New in Python 2.2",
+    "previous": "Vad är nytt i Python 2.2",
+    "proposal": "Vad är nytt i Python 2.2",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_2:s:91401f053501b716b4a695b048c9b827:l:sv",
+    "source": "Author",
+    "previous": "Författare",
+    "proposal": "Författare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_2:s:90daa127dbca7b602a1f3c7509d2b1b3:l:sv",
+    "source": "A.M. Kuchling",
+    "previous": "A.M. Kuchling",
+    "proposal": "A.M. Kuchling",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_2:s:98b74440fab1e5968a4cf4748dee6524:l:sv",
+    "source": "Introduction",
+    "previous": "Introduktion",
+    "proposal": "Introduktion",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_2:s:20884745f37a5b693a06466453fe13d0:l:sv",
+    "source": "This article explains the new features in Python 2.2.2, released on October 14, 2002.  Python 2.2.2 is a bugfix release of Python 2.2, originally released on December 21, 2001.",
+    "previous": "Den här artikeln förklarar de nya funktionerna i Python 2.2.2, som släpptes den 14 oktober 2002.  Python 2.2.2 är en buggfixversion av Python 2.2, som ursprungligen släpptes den 21 december 2001.",
+    "proposal": "Den här artikeln förklarar de nya funktionerna i Python 2.2.2, som släpptes den 14 oktober 2002.  Python 2.2.2 är en rättelseutgåva av Python 2.2, som ursprungligen släpptes den 21 december 2001.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_2:s:a287b11d97176c267a997f335905b21d:l:sv",
+    "source": "Python 2.2 can be thought of as the \"cleanup release\".  There are some features such as generators and iterators that are completely new, but most of the changes, significant and far-reaching though they may be, are aimed at cleaning up irregularities and dark corners of the language design.",
+    "previous": "Python 2.2 kan betraktas som en \"uppstädningsversion\".  Det finns några funktioner som generatorer och iteratorer som är helt nya, men de flesta av ändringarna, även om de är betydande och långtgående, syftar till att rensa upp oegentligheter och mörka hörn i språkdesignen.",
+    "proposal": "Python 2.2 kan ses som en utgåva som städar upp i språket. Vissa funktioner, som generatorer och iteratorer, är helt nya, men de flesta ändringarna syftar till att rätta till inkonsekvenser och förtydliga oklara delar av språket, även om ändringarna i sig är betydande och långtgående.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_2:s:5ff870517af8990c757169dd5238e59e:l:sv",
+    "source": "This article doesn't attempt to provide a complete specification of the new features, but instead provides a convenient overview.  For full details, you should refer to the documentation for Python 2.2, such as the `Python Library Reference <https://docs.python.org/2.2/lib/lib.html>`_ and the `Python Reference Manual <https://docs.python.org/2.2/ref/ref.html>`_.  If you want to understand the complete implementation and design rationale for a change, refer to the PEP for a particular new feature.",
+    "previous": "Den här artikeln är inte ett försök att ge en fullständig specifikation av de nya funktionerna, utan ger istället en praktisk översikt.  För fullständiga detaljer bör du läsa dokumentationen för Python 2.2, till exempel `Python Library Reference <https://docs.python.org/2.2/lib/lib.html>`_ och `Python Reference Manual <https://docs.python.org/2.2/ref/ref.html>`_.  Om du vill förstå den fullständiga implementeringen och designrationalen för en ändring, se PEP för en viss ny funktion.",
+    "proposal": "Den här artikeln är inte ett försök att ge en fullständig specifikation av de nya funktionerna, utan ger i stället en praktisk översikt.  För fullständiga detaljer bör du läsa dokumentationen för Python 2.2, till exempel `Python Library Reference <https://docs.python.org/2.2/lib/lib.html>`_ och `Python Reference Manual <https://docs.python.org/2.2/ref/ref.html>`_.  Om du vill förstå den fullständiga implementeringen och motiveringen till utformningen för en ändring, se PEP för en viss ny funktion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_2:s:32e227e8aed21a46f4ae0332476410e3:l:sv",
+    "source": "PEPs 252 and 253: Type and Class Changes",
+    "previous": "PEP 252 och 253: Ändringar av typ och klass",
+    "proposal": "PEP 252 och 253: Ändringar av typer och klasser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_2:s:09457b9fd6f712102a0301cb50cac6fb:l:sv",
+    "source": "The largest and most far-reaching changes in Python 2.2 are to Python's model of objects and classes.  The changes should be backward compatible, so it's likely that your code will continue to run unchanged, but the changes provide some amazing new capabilities. Before beginning this, the longest and most complicated section of this article, I'll provide an overview of the changes and offer some comments.",
+    "previous": "De största och mest långtgående förändringarna i Python 2.2 gäller Pythons modell för objekt och klasser.  Ändringarna bör vara bakåtkompatibla, så det är troligt att din kod kommer att fortsätta att köras oförändrad, men ändringarna ger några fantastiska nya funktioner. Innan jag börjar med detta, det längsta och mest komplicerade avsnittet i den här artikeln, ska jag ge en översikt över ändringarna och ge några kommentarer.",
+    "proposal": "De största och mest långtgående förändringarna i Python 2.2 gäller Pythons modell för objekt och klasser.  Ändringarna bör vara bakåtkompatibla, så det är troligt att din kod kommer att fortsätta att köras oförändrad, men ändringarna ger några fantastiska nya funktioner. Innan jag börjar med artikelns längsta och mest komplicerade avsnitt, ska jag ge en översikt över ändringarna och ge några kommentarer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_2:s:eeee5b0124d334d656cafec41ac29bf9:l:sv",
+    "source": "A long time ago I wrote a web page listing flaws in Python's design.  One of the most significant flaws was that it's impossible to subclass Python types implemented in C.  In particular, it's not possible to subclass built-in types, so you can't just subclass, say, lists in order to add a single useful method to them. The :mod:`!UserList` module provides a class that supports all of the methods of lists and that can be subclassed further, but there's lots of C code that expects a regular Python list and won't accept a :class:`~collections.UserList` instance.",
+    "previous": "För länge sedan skrev jag en webbsida som listade brister i Pythons design.  En av de mest betydande bristerna var att det är omöjligt att subklassa Python-typer som implementerats i C. I synnerhet är det inte möjligt att subklassa inbyggda typer, så du kan inte bara subklassa, säg, listor för att lägga till en enda användbar metod till dem. Modulen :mod:`!UserList` tillhandahåller en klass som stöder alla metoder för listor och som kan subklassas ytterligare, men det finns massor av C-kod som förväntar sig en vanlig Python-lista och inte accepterar en :class:`~collections.UserList`-instans.",
+    "proposal": "För länge sedan skrev jag en webbsida som listade brister i Pythons design.  En av de mest betydande bristerna var att det är omöjligt att subklassa Python-typer som implementerats i C. I synnerhet är det inte möjligt att subklassa inbyggda typer, du kan till exempel inte skapa en underklass till listor för att lägga till en enda användbar metod till dem. Modulen :mod:`!UserList` tillhandahåller en klass som stöder alla metoder för listor och som kan subklassas ytterligare, men det finns mycket C-kod som förväntar sig en vanlig Python-lista och inte accepterar en :class:`~collections.UserList`-instans.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_2:s:4fbe444b8ac67c4fab010d6951739d01:l:sv",
+    "source": "Python 2.2 fixes this, and in the process adds some exciting new capabilities. A brief summary:",
+    "previous": "Python 2.2 åtgärdar detta och lägger samtidigt till några spännande nya funktioner. En kort sammanfattning:",
+    "proposal": "Python 2.2 åtgärdar detta och lägger samtidigt till några spännande nya funktioner. En kort sammanfattning:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_2:s:519b1a6ecdf6576316438739e8a5d54d:l:sv",
+    "source": "You can subclass built-in types such as lists and even integers, and your subclasses should work in every place that requires the original type.",
+    "previous": "Du kan subklassa inbyggda typer som listor och till och med heltal, och dina subklasser ska fungera på alla ställen som kräver den ursprungliga typen.",
+    "proposal": "Du kan subklassa inbyggda typer som listor och till och med heltal, och dina subklasser ska fungera på alla ställen som kräver den ursprungliga typen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_2:s:5f23e6f1e533250a152035a00197df0b:l:sv",
+    "source": "It's now possible to define static and class methods, in addition to the instance methods available in previous versions of Python.",
+    "previous": "Det är nu möjligt att definiera statiska metoder och klassmetoder, utöver de instansmetoder som fanns i tidigare versioner av Python.",
+    "proposal": "Det är nu möjligt att definiera statiska metoder och klassmetoder, utöver de instansmetoder som fanns i tidigare versioner av Python.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_2:s:ea1af7d0d6b0fcd6c68f19e901a4ab32:l:sv",
+    "source": "It's also possible to automatically call methods on accessing or setting an instance attribute by using a new mechanism called :dfn:`properties`.  Many uses of :meth:`~object.__getattr__` can be rewritten to use properties instead, making the resulting code simpler and faster.  As a small side benefit, attributes can now have docstrings, too.",
+    "previous": "Det är också möjligt att automatiskt anropa metoder för att komma åt eller ställa in ett instansattribut genom att använda en ny mekanism som kallas :dfn:`properties`.  Många användningar av :meth:`~object.__getattr__` kan skrivas om för att använda egenskaper istället, vilket gör den resulterande koden enklare och snabbare.  Som en liten sidofördel kan attribut nu också ha docstrings.",
+    "proposal": "Det är också möjligt att automatiskt anropa metoder för att komma åt eller ställa in ett instansattribut genom att använda en ny mekanism som kallas :dfn:`properties`.  Många användningar av :meth:`~object.__getattr__` kan skrivas om för att använda egenskaper i stället, vilket gör den resulterande koden enklare och snabbare.  Som en liten sidofördel kan attribut nu också ha dokumentationssträngar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_2:s:d29c3ceb97eddda5fd45a3c6b475e67a:l:sv",
+    "source": "The list of legal attributes for an instance can be limited to a particular set using :dfn:`slots`, making it possible to safeguard against typos and perhaps make more optimizations possible in future versions of Python.",
+    "previous": "Listan över lagliga attribut för en instans kan begränsas till en viss uppsättning med hjälp av :dfn:`slots`, vilket gör det möjligt att skydda sig mot typfel och kanske göra fler optimeringar möjliga i framtida versioner av Python.",
+    "proposal": "Listan över tillåtna attribut för en instans kan begränsas till en viss uppsättning med hjälp av :dfn:`slots`, vilket gör det möjligt att skydda sig mot skrivfel och kanske göra fler optimeringar möjliga i framtida versioner av Python.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
