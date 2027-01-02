@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:35753c7c27204291dbe9e7145daa1b1b:l:sv",
+    "source": ">>> aRepr.indent = 4\n>>> print(aRepr.repr(example))\n[\n    1,\n    'spam',\n    {\n        'a': 2,\n        'b': 'spam eggs',\n        'c': {\n            3: 4.5,\n            6: [],\n        },\n    },\n    'ham',\n]",
+    "previous": ">>> aRepr.indent = 4\n>>> print(aRepr.repr(example))\n[\n    1,\n    'spam',\n    {\n        'a': 2,\n        'b': 'spam eggs',\n        'c': {\n            3: 4.5,\n            6: [],\n        },\n    },\n    'ham',\n]",
+    "proposal": ">>> aRepr.indent = 4\n>>> print(aRepr.repr(example))\n[\n    1,\n    'spam',\n    {\n        'a': 2,\n        'b': 'spam eggs',\n        'c': {\n            3: 4.5,\n            6: [],\n        },\n    },\n    'ham',\n]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:e69672fa4ff45c965cf4712359f034c2:l:sv",
+    "source": "The equivalent to the built-in :func:`repr` that uses the formatting imposed by the instance.",
+    "previous": "Motsvarigheten till den inbyggda :func:`repr` som använder den formatering som instansen föreskriver.",
+    "proposal": "Motsvarigheten till den inbyggda :func:`repr` som använder den formatering som instansen föreskriver.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:e7dc71387a8211f16fc844a753124852:l:sv",
+    "source": "Recursive implementation used by :meth:`.repr`.  This uses the type of *obj* to determine which formatting method to call, passing it *obj* and *level*.  The type-specific methods should call :meth:`repr1` to perform recursive formatting, with ``level - 1`` for the value of *level* in the recursive  call.",
+    "previous": "Rekursiv implementering som används av :meth:`.repr`.  Den använder typen av *obj* för att avgöra vilken formateringsmetod som ska anropas, och skickar *obj* och *level* till den.  De typspecifika metoderna bör anropa :meth:`repr1` för att utföra rekursiv formatering, med ``level - 1`` för värdet på *level* i det rekursiva anropet.",
+    "proposal": "Rekursiv implementering som används av :meth:`.repr`.  Den använder typen av *obj* för att avgöra vilken formateringsmetod som ska anropas, och skickar *obj* och *level* till den.  De typspecifika metoderna bör anropa :meth:`repr1` för att utföra rekursiv formatering, med ``level - 1`` för värdet på *level* i det rekursiva anropet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:597096e55a62437f077f75678ae5e4d7:l:sv",
+    "source": "Formatting methods for specific types are implemented as methods with a name based on the type name.  In the method name, **TYPE** is replaced by ``'_'.join(type(obj).__name__.split())``. Dispatch to these methods is handled by :meth:`repr1`. Type-specific methods which need to recursively format a value should call ``self.repr1(subobj, level - 1)``.",
+    "previous": "Formateringsmetoder för specifika typer implementeras som metoder med ett namn som baseras på typnamnet.  I metodnamnet ersätts **TYPE** med ``'_'.join(type(obj).__name__.split())``. Dispatch till dessa metoder hanteras av :meth:`repr1`. Typspecifika metoder som behöver formatera ett värde rekursivt bör anropa ``self.repr1(subobj, level - 1)``.",
+    "proposal": "Formateringsmetoder för specifika typer implementeras som metoder med ett namn som baseras på typnamnet.  I metodnamnet ersätts **TYPE** med ``'_'.join(type(obj).__name__.split())``. Dispatch till dessa metoder hanteras av :meth:`repr1`. Typspecifika metoder som behöver formatera ett värde rekursivt bör anropa ``self.repr1(subobj, level - 1)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:82500a4c86f7e119a96f9cc2f959c3d1:l:sv",
+    "source": "Subclassing Repr Objects",
+    "previous": "Underklassificering av Repr-objekt",
+    "proposal": "Underklassificering av Repr-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:8c5c57d734827c81a008c983ed3bb1da:l:sv",
+    "source": "The use of dynamic dispatching by :meth:`Repr.repr1` allows subclasses of :class:`Repr` to add support for additional built-in object types or to modify the handling of types already supported. This example shows how special support for file objects could be added:",
+    "previous": "Användningen av dynamisk dispatching av :meth:`Repr.repr1` gör det möjligt för subklasser av :class:`Repr` att lägga till stöd för ytterligare inbyggda objekttyper eller att modifiera hanteringen av typer som redan stöds. Detta exempel visar hur specialstöd för filobjekt kan läggas till:",
+    "proposal": "Den dynamiska fördelningen av metodanrop i :meth:`Repr.repr1` gör att underklasser till :class:`Repr` kan lägga till stöd för fler inbyggda objekttyper eller ändra hanteringen av typer som redan stöds. Exemplet visar hur särskilt stöd för filobjekt kan läggas till:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:c0df7179437391c9ed6bc8df66e83e89:l:sv",
+    "source": "import reprlib\nimport sys\n\nclass MyRepr(reprlib.Repr):\n\n    def repr_TextIOWrapper(self, obj, level):\n        if obj.name in {'<stdin>', '<stdout>', '<stderr>'}:\n            return obj.name\n        return repr(obj)\n\naRepr = MyRepr()\nprint(aRepr.repr(sys.stdin))         # prints '<stdin>'",
+    "previous": "import reprlib\nimport sys\n\nclass MyRepr(reprlib.Repr):\n\n    def repr_TextIOWrapper(self, obj, level):\n        if obj.name in {'<stdin>', '<stdout>', '<stderr>'}:\n            return obj.name\n        return repr(obj)\n\naRepr = MyRepr()\nprint(aRepr.repr(sys.stdin))         # prints '<stdin>'",
+    "proposal": "import reprlib\nimport sys\n\nclass MyRepr(reprlib.Repr):\n\n    def repr_TextIOWrapper(self, obj, level):\n        if obj.name in {'<stdin>', '<stdout>', '<stderr>'}:\n            return obj.name\n        return repr(obj)\n\naRepr = MyRepr()\nprint(aRepr.repr(sys.stdin))         # prints '<stdin>'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:0c21a85fce112b4fafd47482413b1b54:l:sv",
+    "source": "<stdin>",
+    "previous": "<stdin>",
+    "proposal": "<stdin>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:fadd9aa641e4d404b3a14ef66a6517ce:l:sv",
+    "source": "placeholder",
+    "previous": "platshållare",
+    "proposal": "platshållare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:327bd6bb6b678798eb9b267855991555:l:sv",
+    "source": ":mod:`!resource` --- Resource usage information",
+    "previous": ":mod:`!resource` --- Information om resursanvändning",
+    "proposal": ":mod:`!resource` --- Information om resursanvändning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:d611b1c327fd0d2bc10c9a0dc3da1406:l:sv",
+    "source": "This module provides basic mechanisms for measuring and controlling system resources utilized by a program.",
+    "previous": "Denna modul ger grundläggande mekanismer för att mäta och kontrollera systemresurser som används av ett program.",
+    "proposal": "Denna modul ger grundläggande mekanismer för att mäta och kontrollera systemresurser som används av ett program.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:8c751c4aab0db0b811cdfbddf0b4ea56:l:sv",
+    "source": "Availability",
+    "previous": "Tillgänglighet",
+    "proposal": "Tillgänglighet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:507beb8748ce2ba03cfc991d4dd6bd14:l:sv",
+    "source": "Symbolic constants are used to specify particular system resources and to request usage information about either the current process or its children.",
+    "previous": "Symboliska konstanter används för att ange särskilda systemresurser och för att begära användningsinformation om antingen den aktuella processen eller dess barn.",
+    "proposal": "Symboliska konstanter används för att ange särskilda systemresurser och för att begära användningsinformation om antingen den aktuella processen eller dess barn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:dc035944f033168d770aad21626dbae3:l:sv",
+    "source": "An :exc:`OSError` is raised on syscall failure.",
+    "previous": "Ett :exc:`OSError` utlöses när syscall misslyckas.",
+    "proposal": "Ett :exc:`OSError` utlöses när syscall misslyckas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:d598ded2e63dc44171114dccef3932ee:l:sv",
+    "source": "A deprecated alias of :exc:`OSError`.",
+    "previous": "Ett föråldrat alias för :exc:`OSError`.",
+    "proposal": "Ett föråldrat alias för :exc:`OSError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:68f85cf6c4376e597408114650e58787:l:sv",
+    "source": "Following :pep:`3151`, this class was made an alias of :exc:`OSError`.",
+    "previous": "Efter :pep:`3151` gjordes denna klass till ett alias för :exc:`OSError`.",
+    "proposal": "Efter :pep:`3151` blev denna klass ett alias för :exc:`OSError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:6c011995445bd6a2fc29b53a18111bae:l:sv",
+    "source": "Resource Limits",
+    "previous": "Begränsningar av resurser",
+    "proposal": "Resursgränser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:c4b3bbbd0d11fe36e19dfb6e37bce073:l:sv",
+    "source": "Resources usage can be limited using the :func:`setrlimit` function described below. Each resource is controlled by a pair of limits: a soft limit and a hard limit. The soft limit is the current limit, and may be lowered or raised by a process over time. The soft limit can never exceed the hard limit. The hard limit can be lowered to any value greater than the soft limit, but not raised. (Only processes with the effective UID of the super-user can raise a hard limit.)",
+    "previous": "Resursanvändningen kan begränsas med hjälp av funktionen :func:`setrlimit` som beskrivs nedan. Varje resurs styrs av ett par gränser: en mjuk gräns och en hård gräns. Den mjuka gränsen är den aktuella gränsen och kan sänkas eller höjas av en process över tiden. Den mjuka gränsen kan aldrig överskrida den hårda gränsen. Den hårda gränsen kan sänkas till ett värde som är större än den mjuka gränsen, men inte höjas. (Endast processer med superanvändarens effektiva UID kan höja en hård gräns)",
+    "proposal": "Resursanvändningen kan begränsas med hjälp av funktionen :func:`setrlimit` som beskrivs nedan. Varje resurs styrs av ett par gränser: en mjuk gräns och en hård gräns. Den mjuka gränsen är den aktuella gränsen och kan sänkas eller höjas av en process över tiden. Den mjuka gränsen kan aldrig överskrida den hårda gränsen. Den hårda gränsen kan sänkas till ett värde som är större än den mjuka gränsen, men inte höjas. (Endast processer med superanvändarens effektiva UID kan höja en hård gräns)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:cb4ae17bc471aeaf756241dafba8bd43:l:sv",
+    "source": "The specific resources that can be limited are system dependent. They are described in the :manpage:`getrlimit(2)` man page.  The resources listed below are supported when the underlying operating system supports them; resources which cannot be checked or controlled by the operating system are not defined in this module for those platforms.",
+    "previous": "De specifika resurser som kan begränsas är systemberoende. De beskrivs i :manpage:`getrlimit(2)` man page.  De resurser som anges nedan stöds när det underliggande operativsystemet stöder dem; resurser som inte kan kontrolleras eller styras av operativsystemet definieras inte i den här modulen för dessa plattformar.",
+    "proposal": "Vilka resurser som kan begränsas beror på systemet. De beskrivs i manualsidan :manpage:`getrlimit(2)`. Resurserna nedan stöds när det underliggande operativsystemet stöder dem. Resurser som operativsystemet inte kan kontrollera eller begränsa definieras inte i modulen för dessa plattformar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:c7f3c25543bf464c8bcac5743f6e6213:l:sv",
+    "source": "Constant used to represent the limit for an unlimited resource.",
+    "previous": "Konstnär som används för att representera gränsen för en obegränsad resurs.",
+    "proposal": "Konstant som används för att representera gränsen för en obegränsad resurs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:fd7ea2a1b637bdc1bc70095fe840c73d:l:sv",
+    "source": "Returns a tuple ``(soft, hard)`` with the current soft and hard limits of *resource*. Raises :exc:`ValueError` if an invalid resource is specified, or :exc:`error` if the underlying system call fails unexpectedly.",
+    "previous": "Returnerar en tupel ``(soft, hard)`` med de aktuella soft- och hard-gränserna för *resource*. Utlöser :exc:`ValueError` om en ogiltig resurs anges, eller :exc:`error` om det underliggande systemanropet misslyckas oväntat.",
+    "proposal": "Returnerar en tupel ``(soft, hard)`` med de aktuella mjuka och hårda gränserna för *resource*. Utlöser :exc:`ValueError` om en ogiltig resurs anges, eller :exc:`error` om det underliggande systemanropet misslyckas oväntat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:016b9751c9c7c5a7029814b6a601edb0:l:sv",
+    "source": "``setrlimit`` may also raise :exc:`error` if the underlying system call fails.",
+    "previous": "``setrlimit`` kan också ge upphov till :exc:`error` om det underliggande systemanropet misslyckas.",
+    "proposal": "``setrlimit`` kan också ge upphov till :exc:`error` om det underliggande systemanropet misslyckas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:3967ec4be273be305e9cd9e50128fa71:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``resource.setrlimit`` with arguments ``resource``, ``limits``.",
+    "previous": "Utlöser en :ref:`auditing event <auditing>` ``resource.setrlimit`` med argumenten ``resource``, ``limits``.",
+    "proposal": "Utlöser en :ref:`auditing event <auditing>` ``resource.setrlimit`` med argumenten ``resource``, ``limits``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:5d6ed5c22f51bf2850d1b17346bac6ff:l:sv",
+    "source": "Combines :func:`setrlimit` and :func:`getrlimit` in one function and supports to get and set the resources limits of an arbitrary process. If *pid* is 0, then the call applies to the current process. *resource* and *limits* have the same meaning as in :func:`setrlimit`, except that *limits* is optional.",
+    "previous": "Kombinerar :func:`setrlimit` och :func:`getrlimit` i en funktion och stöder hämtning och inställning av resursgränserna för en godtycklig process. Om *pid* är 0 gäller anropet för den aktuella processen. *resource* och *limits* har samma betydelse som i :func:`setrlimit`, förutom att *limits* är valfritt.",
+    "proposal": "Kombinerar :func:`setrlimit` och :func:`getrlimit` i en funktion och stöder hämtning och inställning av resursgränserna för en godtycklig process. Om *pid* är 0 gäller anropet för den aktuella processen. *resource* och *limits* har samma betydelse som i :func:`setrlimit`, förutom att *limits* är valfritt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:1f2674536e608d14b10c302fb3b6c0db:l:sv",
+    "source": "When *limits* is not given the function returns the *resource* limit of the process *pid*. When *limits* is given the *resource* limit of the process is set and the former resource limit is returned.",
+    "previous": "När *limits* inte anges returnerar funktionen *resurs*gränsen för processen *pid*. När *limits* anges sätts processens *resurs*-gräns och den tidigare resursgränsen returneras.",
+    "proposal": "När *limits* inte anges returnerar funktionen *resurs*gränsen för processen *pid*. När *limits* anges sätts processens *resurs*-gräns och den tidigare resursgränsen returneras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:6863527191b3c60f9fd62f6e485724e6:l:sv",
+    "source": "Raises :exc:`ProcessLookupError` when *pid* can't be found and :exc:`PermissionError` when the user doesn't have ``CAP_SYS_RESOURCE`` for the process.",
+    "previous": "Utlöser :exc:`ProcessLookupError` när *pid* inte kan hittas och :exc:`PermissionError` när användaren inte har ``CAP_SYS_RESOURCE`` för processen.",
+    "proposal": "Utlöser :exc:`ProcessLookupError` när *pid* inte kan hittas och :exc:`PermissionError` när användaren inte har ``CAP_SYS_RESOURCE`` för processen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:65c35a809da21912c279ee70a2619409:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``resource.prlimit`` with arguments ``pid``, ``resource``, ``limits``.",
+    "previous": "Utlöser en :ref:`auditing event <auditing>` ``resource.prlimit`` med argumenten ``pid``, ``resource``, ``limits``.",
+    "proposal": "Utlöser en :ref:`auditing event <auditing>` ``resource.prlimit`` med argumenten ``pid``, ``resource``, ``limits``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:be2897e8e9317e968ff1363042c4317a:l:sv",
+    "source": "These symbols define resources whose consumption can be controlled using the :func:`setrlimit` and :func:`getrlimit` functions described below. The values of these symbols are exactly the constants used by C programs.",
+    "previous": "Dessa symboler definierar resurser vars förbrukning kan kontrolleras med hjälp av funktionerna :func:`setrlimit` och :func:`getrlimit` som beskrivs nedan. Värdena på dessa symboler är exakt de konstanter som används av C-program.",
+    "proposal": "Dessa symboler definierar resurser vars förbrukning kan kontrolleras med hjälp av funktionerna :func:`setrlimit` och :func:`getrlimit` som beskrivs nedan. Värdena på dessa symboler är exakt de konstanter som används av C-program.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:3982e18db5e3652b1ef00236e98533c8:l:sv",
+    "source": "The Unix man page for :manpage:`getrlimit(2)` lists the available resources. Note that not all systems use the same symbol or same value to denote the same resource.  This module does not attempt to mask platform differences --- symbols not defined for a platform will not be available from this module on that platform.",
+    "previous": "Unix man page för :manpage:`getrlimit(2)` listar de tillgängliga resurserna. Observera att inte alla system använder samma symbol eller samma värde för att beteckna samma resurs.  Den här modulen försöker inte maskera plattformsskillnader --- symboler som inte är definierade för en plattform kommer inte att vara tillgängliga från den här modulen på den plattformen.",
+    "proposal": "Unix manualsida för :manpage:`getrlimit(2)` listar de tillgängliga resurserna. Alla system använder dock inte samma symbol eller värde för att beteckna samma resurs. Modulen försöker inte dölja plattformsskillnaderna. Symboler som inte är definierade för en plattform är inte tillgängliga från modulen på den plattformen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:c271e4a9f7f4077d75929b0af19253dd:l:sv",
+    "source": "The maximum size (in bytes) of a core file that the current process can create. This may result in the creation of a partial core file if a larger core would be required to contain the entire process image.",
+    "previous": "Den maximala storleken (i byte) på en core-fil som den aktuella processen kan skapa. Detta kan resultera i att en partiell core-fil skapas om en större core skulle krävas för att innehålla hela processbilden.",
+    "proposal": "Den maximala storleken (i byte) på en core-fil som den aktuella processen kan skapa. Detta kan resultera i att en partiell core-fil skapas om en större core skulle krävas för att innehålla hela processbilden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:1c47887a90e25893ede7c7757d7b27ae:l:sv",
+    "source": "The maximum size of a file which the process may create.",
+    "previous": "Den maximala storleken på en fil som processen kan skapa.",
+    "proposal": "Den maximala storleken på en fil som processen kan skapa.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:26fe4537d93bbb8d8b1033fb0a7d6061:l:sv",
+    "source": "The maximum size (in bytes) of the process's heap.",
+    "previous": "Den maximala storleken (i byte) på processens heap.",
+    "proposal": "Den maximala storleken (i byte) på processens heap.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:d6ba36e491f119358dcd62fd53bf65ea:l:sv",
+    "source": "The maximum size (in bytes) of the call stack for the current process.  This only affects the stack of the main thread in a multi-threaded process.",
+    "previous": "Den maximala storleken (i byte) på anropsstacken för den aktuella processen.  Detta påverkar endast stacken för huvudtråden i en flertrådad process.",
+    "proposal": "Den maximala storleken (i byte) på anropsstacken för den aktuella processen.  Detta påverkar endast stacken för huvudtråden i en flertrådad process.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:c4e5323af47556af23f3082d40c0882c:l:sv",
+    "source": "The maximum resident set size that should be made available to the process.",
+    "previous": "Den maximala storleken på invånaruppsättningen som ska göras tillgänglig för processen.",
+    "proposal": "Den största mängd fysiskt minne som processen bör få ha resident.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:9126ee93e1c44846cbdc7492d71a50e2:l:sv",
+    "source": "The maximum number of processes the current process may create.",
+    "previous": "Det maximala antalet processer som den aktuella processen får skapa.",
+    "proposal": "Det maximala antalet processer som den aktuella processen får skapa.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:837b5af33f3e728afe6c4112c683a78a:l:sv",
+    "source": "The maximum number of open file descriptors for the current process.",
+    "previous": "Det maximala antalet öppna filbeskrivare för den aktuella processen.",
+    "proposal": "Det maximala antalet öppna filbeskrivare för den aktuella processen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:41278895e6eab025b44be996943cbfb8:l:sv",
+    "source": "The BSD name for :const:`RLIMIT_NOFILE`.",
+    "previous": "BSD-namnet för :const:`RLIMIT_NOFILE`.",
+    "proposal": "BSD-namnet för :const:`RLIMIT_NOFILE`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:1e3208d673b583eb5d8402e4e9c7b438:l:sv",
+    "source": "The maximum address space which may be locked in memory.",
+    "previous": "Den maximala adressrymd som kan låsas i minnet.",
+    "proposal": "Den maximala adressrymd som kan låsas i minnet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:d60a722ae07ef0d40dcd6e30f54d3619:l:sv",
+    "source": "The maximum area (in bytes) of address space which may be taken by the process.",
+    "previous": "Den maximala ytan (i byte) av adressutrymmet som kan tas i anspråk av processen.",
+    "proposal": "Den största del av adressutrymmet (i byte) som processen får ta i anspråk.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--resource:s:4981189ae40b55c53c2b49ac2ae013b5:l:sv",
+    "source": "The number of bytes that can be allocated for POSIX message queues.",
+    "previous": "Det antal byte som kan allokeras till POSIX-meddelandeköer.",
+    "proposal": "Det antal byte som kan allokeras till POSIX-meddelandeköer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
