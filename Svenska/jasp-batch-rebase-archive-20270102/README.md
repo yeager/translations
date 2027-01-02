@@ -25,3 +25,7 @@ Survival 81, Robust 57, Process 53, Factor 52 and Reliability 62 Swedish entries
 Meta-Analysis and Regression R messages were reviewed for statistical terminology, HTML and format arguments. Concurrent Weblate propagation filled some entries before submission. Four Meta-Analysis plural entries and one Regression plural entry initially remained empty because ordinary msgstr verification does not cover msgstr[n]. These were corrected and both forms verified using fix-plurals.py. The source Regression Plot entry has the unusual plural source Partial Regression Plot; the proposed forms preserve that distinction.
 
 Audit R has 32 remaining proposed messages. Weblate rejected the upload with HTTP 403 because the translation is locked. The candidate is archived. All 213 originally focused R messages passed l10n-lint after corrections, and the format token check passed. Plural verification is recorded separately in the plural result files.
+
+## Further JASP catalogs
+
+Predictive Analytics 126 Swedish entries were prepared and checked, but Weblate returned HTTP 403 (locked). Summary Statistics QML and Audit R remain locked on retry. Summary Statistics R (7) and BFpack R (2) were verified live. BAIN R had four remaining proposed entries after concurrent propagation. Its upload returned a task handle, but subsequent polling returned 503 or completed=false with progress 0. A live file check still showed zero of the four changes. Do not resubmit until the existing task is resolved.
