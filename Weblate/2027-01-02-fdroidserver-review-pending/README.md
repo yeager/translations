@@ -5,8 +5,7 @@ The complete 618-entry catalog was reviewed against upstream source
 618 processed, 603 skipped, zero unmatched and 15 updated. A fresh export
 confirmed 15 of 17 proposed changes. The two remaining strings were
 approved and could only be changed by reviewers. Suggestions were submitted
-in the browser. The plural suggestion was verified in the UI. The commit
-label suggestion could not be independently verified before rate limiting.
+in the browser. The plural and commit-label suggestions were verified in the UI. The commit
 
 The candidate and readback are complete PO files. Automated checks used
 msgfmt, l10n-lint, svlang, Hunspell Swedish, Swedish FOSS terminology and
