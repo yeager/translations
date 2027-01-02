@@ -1938,5 +1938,250 @@
     "source_sha256": "71bc482d8529723332597c705232c9fcea10d7111d42fc918ee66297659de011",
     "draft": "Libguestfs kräver supermin 5. Om supermin 5 inte har porterats till din distribution, se frågan nedan.",
     "status": "locally_compared"
+  },
+  "44270392": {
+    "source_sha256": "3e2ec68640763eb18d049bd46933fe78a99bc7396c1b2def41b7608e81cbafad",
+    "draft": "Kompilera först qemu, supermin och/eller kärnan från källkoden. Du behöver I<inte> köra C<make install> för dem.",
+    "status": "locally_compared"
+  },
+  "44270393": {
+    "source_sha256": "24207d638b9ac71201751723043873368b40005d5e0a4dbbf503591217dc5071",
+    "draft": "Skapa två filer i libguestfs källkodskatalog. C<localconfigure> ska innehålla följande:",
+    "status": "locally_compared"
+  },
+  "44270395": {
+    "source_sha256": "7b2d3b8a268548f9c70574c6f1a0d416e6b288dda93546ccb32ee4bf1dc12f58",
+    "draft": "Gör C<localconfigure> körbar.",
+    "status": "locally_compared"
+  },
+  "44270396": {
+    "source_sha256": "a03f41fbd809cd9b51378b9ef9d9108ac6667ef3775362320922212df498dc27",
+    "draft": "C<localenv> ska innehålla följande:",
+    "status": "locally_compared"
+  },
+  "44270398": {
+    "source_sha256": "98361fba3c837d66388b00198ac9243bba9f711054c1b4fe082987729b43c9a9",
+    "draft": "Avkommentera och justera raderna efter behov för att använda de alternativa program som du har kompilerat.",
+    "status": "locally_compared"
+  },
+  "44270399": {
+    "source_sha256": "626e078c2be361853fa9bc61ec07170aa3cffd316fb58de8925d94ac074210d8",
+    "draft": "Använd C<./localconfigure> i stället för C<./configure>, men kompilera i övrigt libguestfs som vanligt.",
+    "status": "locally_compared"
+  },
+  "44270400": {
+    "source_sha256": "48b8a2ffcf55c23b0901d32860ae51a85bf617d30d7dbef9ba62e0118b82389e",
+    "draft": "Hur kompilerar och installerar jag libguestfs utan supermin?",
+    "status": "locally_compared"
+  },
+  "44270401": {
+    "source_sha256": "9c0a59e53f16cdf9a3da629300e1e8ac505942892b23caa8602b88d6bffac648",
+    "draft": "Om supermin 5 stöder din distribution men du saknar en tillräckligt ny version av supermin, se föregående fråga.",
+    "status": "locally_compared"
+  },
+  "44270402": {
+    "source_sha256": "79baeeb9f12c6805440f711a9cc45ab5ded39dca6e1d45bbb70e5f6fa8c42b4c",
+    "draft": "Om supermin 5 inte alls stöder din distribution behöver du använda ”metoden med ett fast hjälpsystem”, där du använder ett förkompilerat binärt hjälpsystem. För att bygga libguestfs utan supermin behöver du ange C<--disable-appliance --disable-daemon> till antingen F<./configure> eller F<./configure> (beroende på om du bygger från git eller från arkiv). När du sedan använder libguestfs B<måste> du sätta miljövariabeln C<LIBGUESTFS_PATH> till katalogen med ett förkompilerat hjälpsystem, vilket också beskrivs i L<guestfs-internals(1)/FIXED APPLIANCE>.",
+    "status": "locally_compared"
+  },
+  "44270403": {
+    "source_sha256": "49cf8d46a25606426bc4aea7761235453bcaf667097594ed8ebc67a901c8deef",
+    "draft": "För förkompilerade hjälpsystem, se även L<http://libguestfs.org/download/binaries/appliance/>.",
+    "status": "locally_compared"
+  },
+  "44270404": {
+    "source_sha256": "ff2d1e1f6778dd46641667613c350b64e1a0c56294decc1cb29cf490c921e07a",
+    "draft": "Vi välkomnar programfixar som porterar supermin till fler Linuxdistributioner.",
+    "status": "locally_compared"
+  },
+  "44270405": {
+    "source_sha256": "6bd8ed8dacc78068ee070616bbcf411601e39b2d8af573dba0ba290c26b20d2f",
+    "draft": "Hur lägger jag till stöd för sVirt?",
+    "status": "locally_compared"
+  },
+  "44270406": {
+    "source_sha256": "d59aeb1ec91d71e37f06ac1960a6976cfc6d8a5dde344fd02711367635280020",
+    "draft": "B<Observera för Fedora/RHEL-användare:> Den här konfigurationen är standard från och med S<Fedora 18> och S<RHEL 7>. Om du hittar några problem, meddela oss eller rapportera ett fel.",
+    "status": "locally_compared"
+  },
+  "44270407": {
+    "source_sha256": "16ba6d3676b6076eca366d50b72a6c3518d48c859e4eb7d630b35b21fdd0bc13",
+    "draft": "L<SVirt|http://selinuxproject.org/page/SVirt> tillhandahåller ett härdat hjälpsystem med SELinux, vilket gör det mycket svårt för en illasinnad diskavbild att ”bryta sig ut” ur libguestfs isolering och skada värden. Även med standardversionen av libguestfs vore detta svårt, men sVirt ger värden ytterligare ett skydd och skyddar framför allt virtuella maskiner på samma värd från varandra.",
+    "status": "locally_compared"
+  },
+  "44270408": {
+    "source_sha256": "6ceee09bf3ce3b8806b709f1f3f5a6761bba33dd9a22b0cadc0353ea4a743aa6",
+    "draft": "För att aktivera sVirt behöver du för närvarande libvirt E<ge> 0.10.2 (helst 1.0 eller senare), libguestfs E<ge> 1.20 och SELinux-policyerna från en nyare Fedora-version. Om du inte kör S<Fedora 18+> behöver du ändra SELinux-policyn. Kontakta oss på e-postlistan.",
+    "status": "locally_compared"
+  },
+  "44270409": {
+    "source_sha256": "97408e6ac805cd33eae9a677f0ab8c2af209b0a6e385257850adedf5d720fdf7",
+    "draft": "När kraven är uppfyllda, gör följande:",
+    "status": "locally_compared"
+  },
+  "44270411": {
+    "source_sha256": "27940c60dd0190a2f0ab7e4fb924acba4b905f043fa74953f8901925292bf568",
+    "draft": "Ställ SELinux i Enforcing-läge så bör sVirt användas automatiskt.",
+    "status": "locally_compared"
+  },
+  "44270412": {
+    "source_sha256": "329dcbb5d196c5291dd41e81ca54b2c2bd58c1dcd45adab8617824463554a9e8",
+    "draft": "Alla, eller nästan alla, funktioner i libguestfs bör fungera under sVirt. Det finns en känd begränsning: L<virt-rescue(1)> använder inte libvirt (och därmed inte sVirt), utan startar qemu direkt. Du får därför för närvarande inget sVirt-skydd när du använder virt-rescue.",
+    "status": "locally_compared"
+  },
+  "44270414": {
+    "source_sha256": "59ab5984c5f5a96254dd69a6e7f045297835e9097c504499064c740ac222d34a",
+    "draft": "I teorin bör sVirt stödja AppArmor, men vi har inte provat det. Det kommer nästan säkert att kräva ändringar i libvirt och att en AppArmor-policy skrivs.",
+    "status": "locally_compared"
+  },
+  "44270415": {
+    "source_sha256": "5641409516fef1535fac3db956979c3c5a51e2840f097b731f3528e08bc7426a",
+    "draft": "Libguestfs har en väldigt lång lista med beroenden!",
+    "status": "locally_compared"
+  },
+  "44270416": {
+    "source_sha256": "f8f908db88098d73f90731ab8e90336db7f23c3a313f1841b20afb0695d0045d",
+    "draft": "Grundbiblioteket har inte särskilt många beroenden, men det finns tre orsaker till den långa listan med övriga beroenden:",
+    "status": "locally_compared"
+  },
+  "44270417": {
+    "source_sha256": "c977dbe785221d34114d345fdf8ff4e18bb4af66750751dbea29407f9738735f",
+    "draft": "1.",
+    "status": "locally_compared"
+  },
+  "44270418": {
+    "source_sha256": "c5bde5e80663831701431105ae5da6126fb88d8f527620049034f3a07c2765f9",
+    "draft": "Libguestfs måste kunna läsa och ändra många olika diskformat. Stöd för XFS kräver till exempel XFS-verktygen.",
+    "status": "locally_compared"
+  },
+  "44270419": {
+    "source_sha256": "6bc54f13bea593dc5e1c8e6b16249e669d1ce99cbeac65f2a10f36e1d86f1fd4",
+    "draft": "2.",
+    "status": "locally_compared"
+  },
+  "44270420": {
+    "source_sha256": "cf02ef088056bb4acd49976bd93b79a5c3061ae02087ba0ccb75f699ddf33273",
+    "draft": "Det finns språkbindningar för många olika språk, och alla kräver egna utvecklingsverktyg. Alla språkbindningar utom C är valfria.",
+    "status": "locally_compared"
+  },
+  "44270421": {
+    "source_sha256": "267c23695b6e8fc29bd88b9f5d1962d3d208fa9c2fafd974614e6ab3b84fa55c",
+    "draft": "3.",
+    "status": "locally_compared"
+  },
+  "44270422": {
+    "source_sha256": "3670168bac64447775f756b9ba32e5af53c69fc2ed0a4e467d8265120ae56f23",
+    "draft": "Det finns några valfria biblioteksfunktioner som kan inaktiveras.",
+    "status": "locally_compared"
+  },
+  "44270423": {
+    "source_sha256": "1d6b882cdd778670d8c65d5ed1c9c75ba95e4ff2d12cc80b52d2d244c7e9e439",
+    "draft": "Sedan libguestfs E<ge> 1.26 går det att dela upp hjälpsystemets beroenden (punkt 1 ovan) och till exempel ha C<libguestfs-xfs> som ett separat underpaket för hantering av XFS-diskavbilder. Vi uppmuntrar paketansvariga i distributionerna att dela upp grundpaketet för libguestfs i mindre underpaket.",
+    "status": "locally_compared"
+  },
+  "44270424": {
+    "source_sha256": "3c70b37c037fa2c532421b2b2a61c19208677b4a9142dee3b41e0e4c3f9bd744",
+    "draft": "Fel vid start på Fedora E<ge> 18, RHEL E<ge> 7",
+    "status": "locally_compared"
+  },
+  "44270425": {
+    "source_sha256": "6e4588aa5b96fea77b572d50fb7840cd863d5ba12d6f70111fbbe81fd70f8525",
+    "draft": "I Fedora E<ge> 18 och RHEL E<ge> 7 använder libguestfs libvirt för att hantera hjälpsystemet. Tidigare (och i originalversionen) kör libguestfs qemu direkt:",
+    "status": "locally_compared"
+  },
+  "44270428": {
+    "source_sha256": "bdf1986f264d6db80ec778bcd0fd3fc4c0ee47aae892489406da457df0ba15fa",
+    "draft": "Libvirt-bakänden är mer avancerad och stöder bland annat SELinux/sVirt (se ovan). Den är dock mer komplex och därmed mindre robust.",
+    "status": "locally_compared"
+  },
+  "44270429": {
+    "source_sha256": "bfd8f5264af76b197cefb918ff527980d7e5b76cf58de37ab82ff144f0864622",
+    "draft": "Om du har behörighetsproblem med libvirt-bakänden kan du byta till den direkta bakänden genom att sätta följande miljövariabel:",
+    "status": "locally_compared"
+  },
+  "44270430": {
+    "source_sha256": "35a3a3568114d4491ecd39c8cb72f40de4c6dab8ac62562b2a081ffdadbf62c6",
+    "draft": "innan du kör något libguestfs-program eller virt-verktyg.",
+    "status": "locally_compared"
+  },
+  "44270431": {
+    "source_sha256": "31f92b62159170eceef14aa66674e8d318b5e82ab7e5c58699766089f770c18f",
+    "draft": "Hur byter jag till ett fast eller förbyggt hjälpsystem?",
+    "status": "locally_compared"
+  },
+  "44270432": {
+    "source_sha256": "c4ea8ef9604d69a40f095c60f02346f947cbd28864fa755828dd3d671088807a",
+    "draft": "Det kan förbättra stabiliteten och prestandan för libguestfs på Fedora och RHEL.",
+    "status": "locally_compared"
+  },
+  "44270433": {
+    "source_sha256": "1c9969058cf2a48df550b0b385f9d9dbca87d652f3b44c6b50f5d7d53e97290a",
+    "draft": "När du har installerat libguestfs kan du när som helst köra följande kommandon som root:",
+    "status": "locally_compared"
+  },
+  "44270435": {
+    "source_sha256": "85ceca2773f81ab27243a4909c8ace403ab5d74855aecb8a777c56ae0782d858",
+    "draft": "Sätt nu följande miljövariabel innan du använder libguestfs eller något virt-verktyg:",
+    "status": "locally_compared"
+  },
+  "44270436": {
+    "source_sha256": "0154d05aa1fe742f2ec62eacd897edd4f203eeb6c5678696b476c1c669e83267",
+    "draft": "Du kan förstås välja vilken katalog som helst. Du kan dela hjälpsystemet mellan maskiner med samma arkitektur (till exempel alla x86-64), men observera att libvirt hindrar dig från att dela hjälpsystemet via NFS på grund av behörighetsproblem. Byt då till den direkta bakänden eller undvik NFS.",
+    "status": "locally_compared"
+  },
+  "44270437": {
+    "source_sha256": "b31db4bc942c607eb8563ace807a1a07361eaf3a1decdd7dd21d6afe0d65a01b",
+    "draft": "Hur kan jag snabba upp byggen av libguestfs?",
+    "status": "locally_compared"
+  },
+  "44270438": {
+    "source_sha256": "50363d08f43939a05cc55c9cf9d09d348fa726df307147a793d834061c1f5fb2",
+    "draft": "Det viktigaste du kan göra är att installera och konfigurera Squid korrekt. Standardkonfigurationen som följer med Squid är dålig, så du behöver konfigurera den.",
+    "status": "locally_compared"
+  },
+  "44270439": {
+    "source_sha256": "44bab1976ed619e89f8e0e9ce5f1a49483879bd14aae209f38247c5749499c09",
+    "draft": "En bra utgångspunkt för att konfigurera Squid finns här: L<https://fedoraproject.org/wiki/Extras/MockTricks#Using_Squid_to_Speed_Up_Mock_package_downloads>",
+    "status": "locally_compared"
+  },
+  "44270440": {
+    "source_sha256": "3d72a3444903ee098dd25ada46bd3a8e5133a1cf79e6c24bdd595567bf86dd37",
+    "draft": "Kontrollera att Squid körs och att miljövariablerna C<$http_proxy> och C<$ftp_proxy> pekar på den.",
+    "status": "locally_compared"
+  },
+  "44270394": {
+    "source_sha256": "9e62cc325605054d3f2d4e78ad0d86435e39003142bf68aafb792f3537917d43",
+    "draft": " source localenv\n #export PATH=/tmp/qemu/x86_64-softmmu:$PATH\n ./configure --prefix /usr \"$@\"\n\n",
+    "status": "locally_compared"
+  },
+  "44270397": {
+    "source_sha256": "0704bc0061463be90a5eacaea9dea3d0508b7b622f8e9b4ea9d58a4052afbad9",
+    "draft": " #export SUPERMIN=/tmp/supermin/src/supermin\n #export LIBGUESTFS_HV=/tmp/qemu/x86_64-softmmu/qemu-system-x86_64\n #export SUPERMIN_KERNEL=/tmp/linux/arch/x86/boot/bzImage\n #export SUPERMIN_KERNEL_VERSION=4.XX.0\n #export SUPERMIN_MODULES=/tmp/lib/modules/4.XX.0\n\n",
+    "status": "locally_compared"
+  },
+  "44270410": {
+    "source_sha256": "ce4d6ab7bf4c3e9f3d169ca7c0928f0f5cc1eb824ad30851fb90bc4ddc8853fd",
+    "draft": " ./configure --with-default-backend=libvirt       # libguestfs >= 1.22\n ./configure --with-default-attach-method=libvirt # libguestfs <= 1.20\n make\n\n",
+    "status": "locally_compared"
+  },
+  "44270413": {
+    "source_sha256": "bffad786ad271a17ca41c687575d116d71ef79e0b802e69e9d64c8593c9a11b9",
+    "draft": "You can check if sVirt is being used by enabling libvirtd logging (see F</etc/libvirt/libvirtd.log>), killing and restarting libvirtd, and checking the log files for S<\"Setting SELinux context on ...\"> messages.",
+    "status": "locally_compared"
+  },
+  "44270426": {
+    "source_sha256": "35dce332ade613182e7e5dda5ddc4db72aa5139b1e6c4a43cc46c3e9371af2a9",
+    "draft": " ┌──────────────────────────────────┐\n │ libguestfs                       │\n ├────────────────┬─────────────────┤\n │ direct backend │ libvirt backend │\n └────────────────┴─────────────────┘\n        ↓                  ↓\n    ┌───────┐         ┌──────────┐\n    │ qemu  │         │ libvirtd │\n    └───────┘         └──────────┘\n                           ↓\n                       ┌───────┐\n                       │ qemu  │\n                       └───────┘\n \n",
+    "status": "locally_compared"
+  },
+  "44270427": {
+    "source_sha256": "29a2a0f5dc98f69f0486d35df87a00947d6f4c4510f6089c1ddb52993d452940",
+    "draft": "    upstream          Fedora 18+\n    non-Fedora         RHEL 7+\n    non-RHEL\n\n",
+    "status": "locally_compared"
+  },
+  "44270434": {
+    "source_sha256": "3c4284666ffb17bba7dad3fc13e3d87194bc82593daebdfe4ad9052111dedf0a",
+    "draft": " mkdir -p /usr/local/lib/guestfs/appliance\n libguestfs-make-fixed-appliance /usr/local/lib/guestfs/appliance\n ls -l /usr/local/lib/guestfs/appliance\n\n",
+    "status": "locally_compared"
   }
 }

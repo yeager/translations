@@ -3395,6 +3395,546 @@ msgstr ""
 "distribution, se frågan nedan."
 
 #. type: textblock
+#: docs/guestfs-faq.pod:398
+#, fuzzy
+msgid ""
+"First compile qemu, supermin and/or the kernel from source.  You do I<not> "
+"need to C<make install> them."
+msgstr ""
+"Kompilera först qemu, supermin och/eller kärnan från källkoden. Du behöver "
+"I<inte> köra C<make install> för dem."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:401
+#, fuzzy
+msgid ""
+"In the libguestfs source directory, create two files.  C<localconfigure> "
+"should contain:"
+msgstr ""
+"Skapa två filer i libguestfs källkodskatalog. C<localconfigure> ska "
+"innehålla följande:"
+
+#. type: verbatim
+#: docs/guestfs-faq.pod:404
+#, no-wrap, fuzzy
+msgid ""
+" source localenv\n"
+" #export PATH=/tmp/qemu/x86_64-softmmu:$PATH\n"
+" ./configure --prefix /usr \"$@\"\n"
+"\n"
+msgstr ""
+" source localenv\n"
+" #export PATH=/tmp/qemu/x86_64-softmmu:$PATH\n"
+" ./configure --prefix /usr \"$@\"\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:408
+#, fuzzy
+msgid "Make C<localconfigure> executable."
+msgstr "Gör C<localconfigure> körbar."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:410
+#, fuzzy
+msgid "C<localenv> should contain:"
+msgstr "C<localenv> ska innehålla följande:"
+
+#. type: verbatim
+#: docs/guestfs-faq.pod:412
+#, no-wrap, fuzzy
+msgid ""
+" #export SUPERMIN=/tmp/supermin/src/supermin\n"
+" #export LIBGUESTFS_HV=/tmp/qemu/x86_64-softmmu/qemu-system-x86_64\n"
+" #export SUPERMIN_KERNEL=/tmp/linux/arch/x86/boot/bzImage\n"
+" #export SUPERMIN_KERNEL_VERSION=4.XX.0\n"
+" #export SUPERMIN_MODULES=/tmp/lib/modules/4.XX.0\n"
+"\n"
+msgstr ""
+" #export SUPERMIN=/tmp/supermin/src/supermin\n"
+" #export LIBGUESTFS_HV=/tmp/qemu/x86_64-softmmu/qemu-system-x86_64\n"
+" #export SUPERMIN_KERNEL=/tmp/linux/arch/x86/boot/bzImage\n"
+" #export SUPERMIN_KERNEL_VERSION=4.XX.0\n"
+" #export SUPERMIN_MODULES=/tmp/lib/modules/4.XX.0\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:418
+#, fuzzy
+msgid ""
+"Uncomment and adjust these lines as required to use the alternate programs "
+"you have compiled."
+msgstr ""
+"Avkommentera och justera raderna efter behov för att använda de alternativa "
+"program som du har kompilerat."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:421
+#, fuzzy
+msgid ""
+"Use C<./localconfigure> instead of C<./configure>, but otherwise you compile"
+" libguestfs as usual."
+msgstr ""
+"Använd C<./localconfigure> i stället för C<./configure>, men kompilera i "
+"övrigt libguestfs som vanligt."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:426
+#, fuzzy
+msgid "How can I compile and install libguestfs without supermin?"
+msgstr "Hur kompilerar och installerar jag libguestfs utan supermin?"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:428
+#, fuzzy
+msgid ""
+"If supermin 5 supports your distro, but you don’t happen to have a new "
+"enough supermin installed, then see the previous question."
+msgstr ""
+"Om supermin 5 stöder din distribution men du saknar en tillräckligt ny "
+"version av supermin, se föregående fråga."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:431
+#, fuzzy
+msgid ""
+"If supermin 5 doesn't support your distro at all, you will need to use the "
+"\"fixed appliance method\" where you use a pre-compiled binary appliance.  "
+"To build libguestfs without supermin, you need to pass C<--disable-appliance"
+" --disable-daemon> to either F<./configure> or F<./configure> (depending "
+"whether you are building respectively from git or from tarballs).  Then, "
+"when using libguestfs, you B<must> set the C<LIBGUESTFS_PATH> environment "
+"variable to the directory of a pre-compiled appliance, as also described in "
+"L<guestfs-internals(1)/FIXED APPLIANCE>."
+msgstr ""
+"Om supermin 5 inte alls stöder din distribution behöver du använda ”metoden "
+"med ett fast hjälpsystem”, där du använder ett förkompilerat binärt "
+"hjälpsystem. För att bygga libguestfs utan supermin behöver du ange "
+"C<--disable-appliance --disable-daemon> till antingen F<./configure> eller "
+"F<./configure> (beroende på om du bygger från git eller från arkiv). När du "
+"sedan använder libguestfs B<måste> du sätta miljövariabeln "
+"C<LIBGUESTFS_PATH> till katalogen med ett förkompilerat hjälpsystem, vilket "
+"också beskrivs i L<guestfs-internals(1)/FIXED APPLIANCE>."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:441
+#, fuzzy
+msgid ""
+"For pre-compiled appliances, see also: "
+"L<http://libguestfs.org/download/binaries/appliance/>."
+msgstr ""
+"För förkompilerade hjälpsystem, se även "
+"L<http://libguestfs.org/download/binaries/appliance/>."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:444
+#, fuzzy
+msgid "Patches to port supermin to more Linux distros are welcome."
+msgstr ""
+"Vi välkomnar programfixar som porterar supermin till fler "
+"Linuxdistributioner."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:446
+#, fuzzy
+msgid "How can I add support for sVirt?"
+msgstr "Hur lägger jag till stöd för sVirt?"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:448
+#, fuzzy
+msgid ""
+"B<Note for Fedora/RHEL users:> This configuration is the default starting "
+"with S<Fedora 18> and S<RHEL 7>.  If you find any problems, please let us "
+"know or file a bug."
+msgstr ""
+"B<Observera för Fedora/RHEL-användare:> Den här konfigurationen är standard "
+"från och med S<Fedora 18> och S<RHEL 7>. Om du hittar några problem, meddela"
+" oss eller rapportera ett fel."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:452
+#, fuzzy
+msgid ""
+"L<SVirt|http://selinuxproject.org/page/SVirt> provides a hardened appliance "
+"using SELinux, making it very hard for a rogue disk image to \"escape\" from"
+" the confinement of libguestfs and damage the host (it's fair to say that "
+"even in standard libguestfs this would be hard, but sVirt provides an extra "
+"layer of protection for the host and more importantly protects virtual "
+"machines on the same host from each other)."
+msgstr ""
+"L<SVirt|http://selinuxproject.org/page/SVirt> tillhandahåller ett härdat "
+"hjälpsystem med SELinux, vilket gör det mycket svårt för en illasinnad "
+"diskavbild att ”bryta sig ut” ur libguestfs isolering och skada värden. Även"
+" med standardversionen av libguestfs vore detta svårt, men sVirt ger värden "
+"ytterligare ett skydd och skyddar framför allt virtuella maskiner på samma "
+"värd från varandra."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:460
+#, fuzzy
+msgid ""
+"Currently to enable sVirt you will need libvirt E<ge> 0.10.2 (1.0 or later "
+"preferred), libguestfs E<ge> 1.20, and the SELinux policies from recent "
+"Fedora.  If you are not running S<Fedora 18+>, you will need to make changes"
+" to your SELinux policy - contact us on the mailing list."
+msgstr ""
+"För att aktivera sVirt behöver du för närvarande libvirt E<ge> 0.10.2 (helst"
+" 1.0 eller senare), libguestfs E<ge> 1.20 och SELinux-policyerna från en "
+"nyare Fedora-version. Om du inte kör S<Fedora 18+> behöver du ändra SELinux-"
+"policyn. Kontakta oss på e-postlistan."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:465
+#, fuzzy
+msgid "Once you have the requirements, do:"
+msgstr "När kraven är uppfyllda, gör följande:"
+
+#. type: verbatim
+#: docs/guestfs-faq.pod:467
+#, no-wrap, fuzzy
+msgid ""
+" ./configure --with-default-backend=libvirt       # libguestfs >= 1.22\n"
+" ./configure --with-default-attach-method=libvirt # libguestfs <= 1.20\n"
+" make\n"
+"\n"
+msgstr ""
+" ./configure --with-default-backend=libvirt       # libguestfs >= 1.22\n"
+" ./configure --with-default-attach-method=libvirt # libguestfs <= 1.20\n"
+" make\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:471
+#, fuzzy
+msgid "Set SELinux to Enforcing mode, and sVirt should be used automatically."
+msgstr "Ställ SELinux i Enforcing-läge så bör sVirt användas automatiskt."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:473
+#, fuzzy
+msgid ""
+"All, or almost all, features of libguestfs should work under sVirt.  There "
+"is one known shortcoming: L<virt-rescue(1)> will not use libvirt (hence "
+"sVirt), but falls back to direct launch of qemu.  So you won't currently get"
+" the benefit of sVirt protection when using virt-rescue."
+msgstr ""
+"Alla, eller nästan alla, funktioner i libguestfs bör fungera under sVirt. "
+"Det finns en känd begränsning: L<virt-rescue(1)> använder inte libvirt (och "
+"därmed inte sVirt), utan startar qemu direkt. Du får därför för närvarande "
+"inget sVirt-skydd när du använder virt-rescue."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:478
+#, fuzzy
+msgid ""
+"You can check if sVirt is being used by enabling libvirtd logging (see "
+"F</etc/libvirt/libvirtd.log>), killing and restarting libvirtd, and checking"
+" the log files for S<\"Setting SELinux context on ...\"> messages."
+msgstr ""
+"You can check if sVirt is being used by enabling libvirtd logging (see "
+"F</etc/libvirt/libvirtd.log>), killing and restarting libvirtd, and checking"
+" the log files for S<\"Setting SELinux context on ...\"> messages."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:482
+#, fuzzy
+msgid ""
+"In theory sVirt should support AppArmor, but we have not tried it.  It will "
+"almost certainly require patching libvirt and writing an AppArmor policy."
+msgstr ""
+"I teorin bör sVirt stödja AppArmor, men vi har inte provat det. Det kommer "
+"nästan säkert att kräva ändringar i libvirt och att en AppArmor-policy "
+"skrivs."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:486
+#, fuzzy
+msgid "Libguestfs has a really long list of dependencies!"
+msgstr "Libguestfs har en väldigt lång lista med beroenden!"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:488
+#, fuzzy
+msgid ""
+"The base library doesn't depend on very much, but there are three causes of "
+"the long list of other dependencies:"
+msgstr ""
+"Grundbiblioteket har inte särskilt många beroenden, men det finns tre "
+"orsaker till den långa listan med övriga beroenden:"
+
+#. type: =item
+#: docs/guestfs-faq.pod:493 docs/guestfs-faq.pod:720 docs/guestfs-faq.pod:926
+#: docs/guestfs-hacking.pod:381 docs/guestfs-performance.pod:165
+#: docs/guestfs-performance.pod:207 docs/guestfs-recipes.pod:455
+#: docs/guestfs-security.pod:177 docs/internal-documentation.pod:195
+#: docs/internal-documentation.pod:306 docs/internal-documentation.pod:1362
+#: docs/internal-documentation.pod:1488 lib/guestfs.pod:1603
+#: lib/guestfs.pod:1943 rescue/virt-rescue.pod:410
+#, fuzzy
+msgid "1."
+msgstr "1."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:495
+#, fuzzy
+msgid ""
+"Libguestfs has to be able to read and edit many different disk formats.  For"
+" example, XFS support requires XFS tools."
+msgstr ""
+"Libguestfs måste kunna läsa och ändra många olika diskformat. Stöd för XFS "
+"kräver till exempel XFS-verktygen."
+
+#. type: =item
+#: docs/guestfs-faq.pod:498 docs/guestfs-faq.pod:730 docs/guestfs-faq.pod:930
+#: docs/guestfs-hacking.pod:407 docs/guestfs-performance.pod:171
+#: docs/guestfs-performance.pod:214 docs/guestfs-recipes.pod:461
+#: docs/guestfs-security.pod:181 docs/internal-documentation.pod:200
+#: docs/internal-documentation.pod:313 docs/internal-documentation.pod:1367
+#: docs/internal-documentation.pod:1494 lib/guestfs.pod:1607
+#: lib/guestfs.pod:1947 rescue/virt-rescue.pod:418
+#, fuzzy
+msgid "2."
+msgstr "2."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:500
+#, fuzzy
+msgid ""
+"There are language bindings for many different languages, all requiring "
+"their own development tools.  All language bindings (except C) are optional."
+msgstr ""
+"Det finns språkbindningar för många olika språk, och alla kräver egna "
+"utvecklingsverktyg. Alla språkbindningar utom C är valfria."
+
+#. type: =item
+#: docs/guestfs-faq.pod:504 docs/guestfs-faq.pod:735 docs/guestfs-faq.pod:934
+#: docs/guestfs-hacking.pod:419 docs/guestfs-performance.pod:220
+#: docs/guestfs-recipes.pod:467 docs/internal-documentation.pod:205
+#: docs/internal-documentation.pod:323 docs/internal-documentation.pod:1372
+#: docs/internal-documentation.pod:1502 lib/guestfs.pod:1611
+#: lib/guestfs.pod:1953 rescue/virt-rescue.pod:427
+#, fuzzy
+msgid "3."
+msgstr "3."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:506
+#, fuzzy
+msgid "There are some optional library features which can be disabled."
+msgstr "Det finns några valfria biblioteksfunktioner som kan inaktiveras."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:510
+#, fuzzy
+msgid ""
+"Since libguestfs E<ge> 1.26 it is possible to split up the appliance "
+"dependencies (item 1 in the list above) and thus have (eg)  C<libguestfs-"
+"xfs> as a separate subpackage for processing XFS disk images.  We encourage "
+"downstream packagers to start splitting the base libguestfs package into "
+"smaller subpackages."
+msgstr ""
+"Sedan libguestfs E<ge> 1.26 går det att dela upp hjälpsystemets beroenden "
+"(punkt 1 ovan) och till exempel ha C<libguestfs-xfs> som ett separat "
+"underpaket för hantering av XFS-diskavbilder. Vi uppmuntrar paketansvariga i"
+" distributionerna att dela upp grundpaketet för libguestfs i mindre "
+"underpaket."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:516
+#, fuzzy
+msgid "Errors during launch on Fedora E<ge> 18, RHEL E<ge> 7"
+msgstr "Fel vid start på Fedora E<ge> 18, RHEL E<ge> 7"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:518
+#, fuzzy
+msgid ""
+"In Fedora E<ge> 18 and RHEL E<ge> 7, libguestfs uses libvirt to manage the "
+"appliance.  Previously (and upstream) libguestfs runs qemu directly:"
+msgstr ""
+"I Fedora E<ge> 18 och RHEL E<ge> 7 använder libguestfs libvirt för att "
+"hantera hjälpsystemet. Tidigare (och i originalversionen) kör libguestfs "
+"qemu direkt:"
+
+#. type: verbatim
+#: docs/guestfs-faq.pod:522
+#, no-wrap, fuzzy
+msgid ""
+" ┌──────────────────────────────────┐\n"
+" │ libguestfs                       │\n"
+" ├────────────────┬─────────────────┤\n"
+" │ direct backend │ libvirt backend │\n"
+" └────────────────┴─────────────────┘\n"
+"        ↓                  ↓\n"
+"    ┌───────┐         ┌──────────┐\n"
+"    │ qemu  │         │ libvirtd │\n"
+"    └───────┘         └──────────┘\n"
+"                           ↓\n"
+"                       ┌───────┐\n"
+"                       │ qemu  │\n"
+"                       └───────┘\n"
+" \n"
+msgstr ""
+" ┌──────────────────────────────────┐\n"
+" │ libguestfs                       │\n"
+" ├────────────────┬─────────────────┤\n"
+" │ direct backend │ libvirt backend │\n"
+" └────────────────┴─────────────────┘\n"
+"        ↓                  ↓\n"
+"    ┌───────┐         ┌──────────┐\n"
+"    │ qemu  │         │ libvirtd │\n"
+"    └───────┘         └──────────┘\n"
+"                           ↓\n"
+"                       ┌───────┐\n"
+"                       │ qemu  │\n"
+"                       └───────┘\n"
+" \n"
+
+#. type: verbatim
+#: docs/guestfs-faq.pod:536
+#, no-wrap, fuzzy
+msgid ""
+"    upstream          Fedora 18+\n"
+"    non-Fedora         RHEL 7+\n"
+"    non-RHEL\n"
+"\n"
+msgstr ""
+"    upstream          Fedora 18+\n"
+"    non-Fedora         RHEL 7+\n"
+"    non-RHEL\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:540
+#, fuzzy
+msgid ""
+"The libvirt backend is more sophisticated, supporting SELinux/sVirt (see "
+"above) and more.  It is, however, more complex and so less robust."
+msgstr ""
+"Libvirt-bakänden är mer avancerad och stöder bland annat SELinux/sVirt (se "
+"ovan). Den är dock mer komplex och därmed mindre robust."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:544
+#, fuzzy
+msgid ""
+"If you have permissions problems using the libvirt backend, you can switch "
+"to the direct backend by setting this environment variable:"
+msgstr ""
+"Om du har behörighetsproblem med libvirt-bakänden kan du byta till den "
+"direkta bakänden genom att sätta följande miljövariabel:"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:549
+#, fuzzy
+msgid "before running any libguestfs program or virt tool."
+msgstr "innan du kör något libguestfs-program eller virt-verktyg."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:551
+#, fuzzy
+msgid "How can I switch to a fixed / prebuilt appliance?"
+msgstr "Hur byter jag till ett fast eller förbyggt hjälpsystem?"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:553
+#, fuzzy
+msgid ""
+"This may improve the stability and performance of libguestfs on Fedora and "
+"RHEL."
+msgstr ""
+"Det kan förbättra stabiliteten och prestandan för libguestfs på Fedora och "
+"RHEL."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:556
+#, fuzzy
+msgid ""
+"Any time after installing libguestfs, run the following commands as root:"
+msgstr ""
+"När du har installerat libguestfs kan du när som helst köra följande "
+"kommandon som root:"
+
+#. type: verbatim
+#: docs/guestfs-faq.pod:559
+#, no-wrap, fuzzy
+msgid ""
+" mkdir -p /usr/local/lib/guestfs/appliance\n"
+" libguestfs-make-fixed-appliance /usr/local/lib/guestfs/appliance\n"
+" ls -l /usr/local/lib/guestfs/appliance\n"
+"\n"
+msgstr ""
+" mkdir -p /usr/local/lib/guestfs/appliance\n"
+" libguestfs-make-fixed-appliance /usr/local/lib/guestfs/appliance\n"
+" ls -l /usr/local/lib/guestfs/appliance\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:563
+#, fuzzy
+msgid ""
+"Now set the following environment variable before using libguestfs or any "
+"virt tool:"
+msgstr ""
+"Sätt nu följande miljövariabel innan du använder libguestfs eller något "
+"virt-verktyg:"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:568
+#, fuzzy
+msgid ""
+"Of course you can change the path to any directory you want.  You can share "
+"the appliance across machines that have the same architecture (eg. all "
+"x86-64), but note that libvirt will prevent you from sharing the appliance "
+"across NFS because of permissions problems (so either switch to the direct "
+"backend or don't use NFS)."
+msgstr ""
+"Du kan förstås välja vilken katalog som helst. Du kan dela hjälpsystemet "
+"mellan maskiner med samma arkitektur (till exempel alla x86-64), men "
+"observera att libvirt hindrar dig från att dela hjälpsystemet via NFS på "
+"grund av behörighetsproblem. Byt då till den direkta bakänden eller undvik "
+"NFS."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:574
+#, fuzzy
+msgid "How can I speed up libguestfs builds?"
+msgstr "Hur kan jag snabba upp byggen av libguestfs?"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:576
+#, fuzzy
+msgid ""
+"By far the most important thing you can do is to install and properly "
+"configure Squid.  Note that the default configuration that ships with Squid "
+"is rubbish, so configuring it is not optional."
+msgstr ""
+"Det viktigaste du kan göra är att installera och konfigurera Squid korrekt. "
+"Standardkonfigurationen som följer med Squid är dålig, så du behöver "
+"konfigurera den."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:580
+#, fuzzy
+msgid ""
+"A very good place to start with Squid configuration is here: "
+"L<https://fedoraproject.org/wiki/Extras/MockTricks#Using_Squid_to_Speed_Up_Mock_package_downloads>"
+msgstr ""
+"En bra utgångspunkt för att konfigurera Squid finns här: "
+"L<https://fedoraproject.org/wiki/Extras/MockTricks#Using_Squid_to_Speed_Up_Mock_package_downloads>"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:583
+#, fuzzy
+msgid ""
+"Make sure Squid is running, and that the environment variables "
+"C<$http_proxy> and C<$ftp_proxy> are pointing to it."
+msgstr ""
+"Kontrollera att Squid körs och att miljövariablerna C<$http_proxy> och "
+"C<$ftp_proxy> pekar på den."
+
+#. type: textblock
 #: docs/guestfs-release-notes-1.34.pod:353
 #, fuzzy
 msgid ""
