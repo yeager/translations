@@ -1,0 +1,13 @@
+[Unit]
+Description=Refresh signed Debian Forky translation indexes
+StartLimitIntervalSec=1h
+StartLimitBurst=4
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/yeager/Dokument/ChatGPT/Ubuntu
+ExecStart=/usr/bin/python3 /home/yeager/Dokument/ChatGPT/Ubuntu/ddtp_refresh_debian_index.py --force
+ExecStartPost=/usr/bin/systemctl --user start --no-block ddtp-refresh-work-queue.service
+TimeoutStartSec=10min
+Restart=on-failure
+RestartSec=15min
