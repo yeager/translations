@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:f660b1dcaf571944e8fefbb5ee250d4c:l:sv",
+    "source": "The ``ForkingUnixStreamServer`` and ``ForkingUnixDatagramServer`` classes were added.",
+    "previous": "Klasserna ``ForkingUnixStreamServer`` och ``ForkingUnixDatagramServer`` lades till.",
+    "proposal": "Klasserna ``ForkingUnixStreamServer`` och ``ForkingUnixDatagramServer`` lades till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:d3666153d8227b6e8b18ddfef518c8fb:l:sv",
+    "source": "To implement a service, you must derive a class from :class:`BaseRequestHandler` and redefine its :meth:`~BaseRequestHandler.handle` method. You can then run various versions of the service by combining one of the server classes with your request handler class.  The request handler class must be different for datagram or stream services.  This can be hidden by using the handler subclasses :class:`StreamRequestHandler` or :class:`DatagramRequestHandler`.",
+    "previous": "För att implementera en tjänst måste du härleda en klass från :class:`BaseRequestHandler` och omdefiniera dess :meth:`~BaseRequestHandler.handle`\\-metod. Du kan sedan köra olika versioner av tjänsten genom att kombinera en av serverklasserna med din request handler-klass.  Klassen för hantering av begäran måste vara olika för datagram- och strömtjänster.  Detta kan döljas genom att använda hanterarsubklasserna :class:`StreamRequestHandler` eller :class:`DatagramRequestHandler`.",
+    "proposal": "För att implementera en tjänst måste du härleda en klass från :class:`BaseRequestHandler` och omdefiniera dess metod :meth:`~BaseRequestHandler.handle`. Du kan sedan köra olika versioner av tjänsten genom att kombinera en av serverklasserna med din klass för hantering av begäranden. Klassen måste vara olika för datagram- och strömtjänster. Skillnaden kan döljas med hjälp av underklasserna :class:`StreamRequestHandler` eller :class:`DatagramRequestHandler`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:bc99f31db74afb3f69114717230952c9:l:sv",
+    "source": "Of course, you still have to use your head!  For instance, it makes no sense to use a forking server if the service contains state in memory that can be modified by different requests, since the modifications in the child process would never reach the initial state kept in the parent process and passed to each child.  In this case, you can use a threading server, but you will probably have to use locks to protect the integrity of the shared data.",
+    "previous": "Naturligtvis måste du fortfarande använda ditt huvud!  Det är till exempel inte meningsfullt att använda en forking-server om tjänsten innehåller tillstånd i minnet som kan ändras av olika förfrågningar, eftersom ändringarna i barnprocessen aldrig skulle nå det ursprungliga tillståndet som förvaras i moderprocessen och skickas till varje barn.  I det här fallet kan du använda en threading-server, men du måste förmodligen använda lås för att skydda integriteten hos de delade data.",
+    "proposal": "Om tjänsten har tillstånd i minnet som olika begäranden kan ändra är det till exempel inte meningsfullt att använda en server som skapar underprocesser med fork. Ändringarna i barnprocessen skulle aldrig nå det ursprungliga tillstånd som finns kvar i föräldraprocessen och skickas till varje barn. Du kan i stället använda en trådbaserad server, men behöver då sannolikt lås för att skydda delade datas integritet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:4cdf65be7ddf7cc7c1ae51a8d40880ef:l:sv",
+    "source": "On the other hand, if you are building an HTTP server where all data is stored externally (for instance, in the file system), a synchronous class will essentially render the service \"deaf\" while one request is being handled -- which may be for a very long time if a client is slow to receive all the data it has requested.  Here a threading or forking server is appropriate.",
+    "previous": "Om du å andra sidan bygger en HTTP-server där all data lagras externt (t.ex. i filsystemet), kommer en synkron klass i princip att göra tjänsten \"döv\" medan en förfrågan hanteras - vilket kan ta mycket lång tid om en klient är långsam med att få all data som den har begärt.  Här är en threading- eller forking-server lämplig.",
+    "proposal": "Om du å andra sidan bygger en HTTP-server där alla data lagras externt, till exempel i filsystemet, blir en synkron tjänst i praktiken ”döv” medan den hanterar en begäran. Det kan ta lång tid om klienten tar emot alla begärda data långsamt. Då passar en trådbaserad server eller en server som använder fork.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:c4851ffd500bf29127b3925eb4006fb1:l:sv",
+    "source": "In some cases, it may be appropriate to process part of a request synchronously, but to finish processing in a forked child depending on the request data.  This can be implemented by using a synchronous server and doing an explicit fork in the request handler class :meth:`~BaseRequestHandler.handle` method.",
+    "previous": "I vissa fall kan det vara lämpligt att behandla en del av en begäran synkront, men att avsluta behandlingen i en förgrenad underordnad del beroende på begärandedata.  Detta kan implementeras genom att använda en synkron server och göra en explicit förgrening i klassen för hantering av begäran :meth:`~BaseRequestHandler.handle` method.",
+    "proposal": "I vissa fall kan det vara lämpligt att behandla en del av en begäran synkront och slutföra behandlingen i en barnprocess beroende på begärans data. Det kan göras med en synkron server som uttryckligen anropar fork i metoden :meth:`~BaseRequestHandler.handle` i klassen för hantering av begäranden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:246b0eb80101192dcf3b651fd4a08e33:l:sv",
+    "source": "Another approach to handling multiple simultaneous requests in an environment that supports neither threads nor :func:`~os.fork` (or where these are too expensive or inappropriate for the service) is to maintain an explicit table of partially finished requests and to use :mod:`selectors` to decide which request to work on next (or whether to handle a new incoming request).  This is particularly important for stream services where each client can potentially be connected for a long time (if threads or subprocesses cannot be used).",
+    "previous": "En annan metod för att hantera flera samtidiga förfrågningar i en miljö som varken stöder trådar eller :func:`~os.fork` (eller där dessa är för dyra eller olämpliga för tjänsten) är att upprätthålla en explicit tabell över delvis avslutade förfrågningar och att använda :mod:`selectors` för att bestämma vilken förfrågan som ska bearbetas härnäst (eller om en ny inkommande förfrågan ska hanteras).  Detta är särskilt viktigt för strömtjänster där varje klient potentiellt kan vara ansluten under lång tid (om trådar eller underprocesser inte kan användas).",
+    "proposal": "En annan metod för att hantera flera samtidiga förfrågningar i en miljö som varken stöder trådar eller :func:`~os.fork` (eller där dessa är för dyra eller olämpliga för tjänsten) är att upprätthålla en explicit tabell över delvis avslutade förfrågningar och att använda :mod:`selectors` för att bestämma vilken förfrågan som ska bearbetas härnäst (eller om en ny inkommande förfrågan ska hanteras).  Detta är särskilt viktigt för strömtjänster där varje klient potentiellt kan vara ansluten under lång tid (om trådar eller underprocesser inte kan användas).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:74ab70ccceb091c63e3798695d0ba6c4:l:sv",
+    "source": "Server Objects",
+    "previous": "Serverobjekt",
+    "proposal": "Serverobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:ee39131f15264081eed26c48608f847d:l:sv",
+    "source": "This is the superclass of all Server objects in the module.  It defines the interface, given below, but does not implement most of the methods, which is done in subclasses.  The two parameters are stored in the respective :attr:`server_address` and :attr:`RequestHandlerClass` attributes.",
+    "previous": "Detta är superklassen för alla Server-objekt i modulen.  Den definierar det gränssnitt som anges nedan, men implementerar inte de flesta metoderna, vilket görs i underklasser.  De två parametrarna lagras i respektive attribut :attr:`server_address` och :attr:`RequestHandlerClass`.",
+    "proposal": "Detta är superklassen för alla Server-objekt i modulen.  Den definierar det gränssnitt som anges nedan, men implementerar inte de flesta metoderna, vilket görs i underklasser.  De två parametrarna lagras i respektive attribut :attr:`server_address` och :attr:`RequestHandlerClass`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:9d54a9139cc833dd26c239b723d5ac9e:l:sv",
+    "source": "Return an integer file descriptor for the socket on which the server is listening.  This function is most commonly passed to :mod:`selectors`, to allow monitoring multiple servers in the same process.",
+    "previous": "Returnerar en heltalsfilbeskrivning för det uttag som servern lyssnar på.  Denna funktion skickas oftast till :mod:`selectors`, för att möjliggöra övervakning av flera servrar i samma process.",
+    "proposal": "Returnerar en filbeskrivare i form av ett heltal för den socket som servern lyssnar på. Funktionen skickas oftast till :mod:`selectors` för att möjliggöra övervakning av flera servrar i samma process.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:16c6f504a4288a26b8cb53395cac3555:l:sv",
+    "source": "Process a single request.  This function calls the following methods in order: :meth:`get_request`, :meth:`verify_request`, and :meth:`process_request`.  If the user-provided :meth:`~BaseRequestHandler.handle` method of the handler class raises an exception, the server's :meth:`handle_error` method will be called.  If no request is received within :attr:`timeout` seconds, :meth:`handle_timeout` will be called and :meth:`handle_request` will return.",
+    "previous": "Behandla en enskild begäran.  Denna funktion anropar följande metoder i ordning: :meth:`get_request`, :meth:`verify_request`, och :meth:`process_request`.  Om den användartillhandahållna metoden :meth:`~BaseRequestHandler.handle` i klassen handler ger upphov till ett undantag, anropas serverns metod :meth:`handle_error`.  Om ingen begäran tas emot inom :attr:`timeout` sekunder, anropas :meth:`handle_timeout` och :meth:`handle_request` returneras.",
+    "proposal": "Behandla en enskild begäran.  Denna funktion anropar följande metoder i ordning: :meth:`get_request`, :meth:`verify_request`, och :meth:`process_request`.  Om den användartillhandahållna metoden :meth:`~BaseRequestHandler.handle` i klassen handler ger upphov till ett undantag, anropas serverns metod :meth:`handle_error`.  Om ingen begäran tas emot inom :attr:`timeout` sekunder, anropas :meth:`handle_timeout` och :meth:`handle_request` returneras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:7037f069ef9f4fd91a1acdf229c1e0f4:l:sv",
+    "source": "Handle requests until an explicit :meth:`shutdown` request.  Poll for shutdown every *poll_interval* seconds. Ignores the :attr:`timeout` attribute.  It also calls :meth:`service_actions`, which may be used by a subclass or mixin to provide actions specific to a given service.  For example, the :class:`ForkingMixIn` class uses :meth:`service_actions` to clean up zombie child processes.",
+    "previous": "Hantera förfrågningar fram till en explicit :meth:`shutdown`\\-förfrågan.  Pollar för avstängning varje *poll_interval* sekund. Ignorerar attributet :attr:`timeout`.  Den anropar också :meth:`service_actions`, som kan användas av en subklass eller mixin för att tillhandahålla åtgärder som är specifika för en viss tjänst.  Till exempel använder klassen :class:`ForkingMixIn` :meth:`service_actions` för att rensa upp zombiebarnprocesser.",
+    "proposal": "Hantera förfrågningar fram till en explicit :meth:`shutdown`\\-förfrågan.  Pollar för avstängning varje *poll_interval* sekund. Ignorerar attributet :attr:`timeout`.  Den anropar också :meth:`service_actions`, som kan användas av en subklass eller mixin för att tillhandahålla åtgärder som är specifika för en viss tjänst.  Till exempel använder klassen :class:`ForkingMixIn` :meth:`service_actions` för att rensa upp zombiebarnprocesser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:fa793b85f283b4136bbe571f3506965e:l:sv",
+    "source": "Added ``service_actions`` call to the ``serve_forever`` method.",
+    "previous": "Lagt till anropet ``service_actions`` till metoden ``serve_forever``.",
+    "proposal": "Lagt till anropet ``service_actions`` till metoden ``serve_forever``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:a5c0ac7d53cc7c0c84500816763f0e2e:l:sv",
+    "source": "This is called in the :meth:`serve_forever` loop. This method can be overridden by subclasses or mixin classes to perform actions specific to a given service, such as cleanup actions.",
+    "previous": "Detta anropas i :meth:`serve_forever`\\-loopen. Denna metod kan åsidosättas av subklasser eller mixin-klasser för att utföra åtgärder som är specifika för en viss tjänst, t.ex. rensningsåtgärder.",
+    "proposal": "Detta anropas i :meth:`serve_forever`\\-loopen. Denna metod kan åsidosättas av subklasser eller mixin-klasser för att utföra åtgärder som är specifika för en viss tjänst, t.ex. rensningsåtgärder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:b36806aba0795222745fa1913e7ceab9:l:sv",
+    "source": "Tell the :meth:`serve_forever` loop to stop and wait until it does. :meth:`shutdown` must be called while :meth:`serve_forever` is running in a different thread otherwise it will deadlock.",
+    "previous": "Be :meth:`serve_forever`\\-loopen att sluta och vänta tills den gör det. :meth:`shutdown` måste anropas medan :meth:`serve_forever` körs i en annan tråd annars kommer den att låsa sig.",
+    "proposal": "Be :meth:`serve_forever`\\-loopen att sluta och vänta tills den gör det. :meth:`shutdown` måste anropas medan :meth:`serve_forever` körs i en annan tråd annars kommer den att låsa sig.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:4248d450744451ac41fdb3b334bf13ee:l:sv",
+    "source": "Clean up the server. May be overridden.",
+    "previous": "Städa upp på servern. Kan åsidosättas.",
+    "proposal": "Städa upp på servern. Kan åsidosättas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:6486e16c1860c0a184f8d6c96fa80d08:l:sv",
+    "source": "The family of protocols to which the server's socket belongs.  Common examples are :const:`socket.AF_INET`, :const:`socket.AF_INET6`, and :const:`socket.AF_UNIX`.  Subclass the TCP or UDP server classes in this module with class attribute ``address_family = AF_INET6`` set if you want IPv6 server classes.",
+    "previous": "Den familj av protokoll som serverns socket tillhör.  Vanliga exempel är :const:`socket.AF_INET`, :const:`socket.AF_INET6` och :const:`socket.AF_UNIX`.  Underordna TCP- eller UDP-serverklasserna i den här modulen med klassattributet ``address_family = AF_INET6`` inställt om du vill ha IPv6-serverklasser.",
+    "proposal": "Den familj av protokoll som serverns socket tillhör.  Vanliga exempel är :const:`socket.AF_INET`, :const:`socket.AF_INET6` och :const:`socket.AF_UNIX`.  Underordna TCP- eller UDP-serverklasserna i den här modulen med klassattributet ``address_family = AF_INET6`` inställt om du vill ha IPv6-serverklasser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:54fc9db331ad996e6b17e6dd0e26875b:l:sv",
+    "source": "The user-provided request handler class; an instance of this class is created for each request.",
+    "previous": "Den användartillhandahållna klassen för hantering av begäran; en instans av denna klass skapas för varje begäran.",
+    "proposal": "Den användartillhandahållna klassen för hantering av begäran; en instans av denna klass skapas för varje begäran.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:b93b1a3d13a7cf1f1223781f3e26b82f:l:sv",
+    "source": "The address on which the server is listening.  The format of addresses varies depending on the protocol family; see the documentation for the :mod:`socket` module for details.  For internet protocols, this is a tuple containing a string giving the address, and an integer port number: ``('127.0.0.1', 80)``, for example.",
+    "previous": "Den adress som servern lyssnar på.  Adressernas format varierar beroende på protokollfamilj; se dokumentationen för modulen :mod:`socket` för mer information.  För internetprotokoll är detta en tupel som innehåller en sträng som anger adressen och ett heltals portnummer: ``('127.0.0.1', 80)``, till exempel.",
+    "proposal": "Den adress som servern lyssnar på.  Adressernas format varierar beroende på protokollfamilj; se dokumentationen för modulen :mod:`socket` för mer information.  För internetprotokoll är detta en tupel som innehåller en sträng som anger adressen och ett heltals portnummer: ``('127.0.0.1', 80)``, till exempel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:5b03bbe9c318036dc7e7115162672017:l:sv",
+    "source": "The socket object on which the server will listen for incoming requests.",
+    "previous": "Det socket-objekt som servern ska lyssna på för inkommande förfrågningar.",
+    "proposal": "Det socket-objekt som servern ska lyssna på för inkommande förfrågningar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:41bc90a25635bd2cc08ffc35aefccf87:l:sv",
+    "source": "The server classes support the following class variables:",
+    "previous": "Serverklasserna har stöd för följande klassvariabler:",
+    "proposal": "Serverklasserna har stöd för följande klassvariabler:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:da7f53c750a342ef0d70f9b194941a40:l:sv",
+    "source": "Whether the server will allow the reuse of an address.  This defaults to :const:`False`, and can be set in subclasses to change the policy.",
+    "previous": "Om servern tillåter återanvändning av en adress.  Standardvärdet är :const:`False`, och kan ställas in i underklasser för att ändra policyn.",
+    "proposal": "Om servern tillåter återanvändning av en adress.  Standardvärdet är :const:`False`, och kan ställas in i underklasser för att ändra policyn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:fc4e3403370c6a557314547dd7602001:l:sv",
+    "source": "The size of the request queue.  If it takes a long time to process a single request, any requests that arrive while the server is busy are placed into a queue, up to :attr:`request_queue_size` requests.  Once the queue is full, further requests from clients will get a \"Connection denied\" error.  The default value is usually 5, but this can be overridden by subclasses.",
+    "previous": "Storleken på förfrågningskön.  Om det tar lång tid att behandla en enskild begäran placeras alla begäranden som kommer in medan servern är upptagen i en kö, upp till :attr:`request_queue_size` begäranden.  När kön är full kommer ytterligare förfrågningar från klienter att få felmeddelandet \"Connection denied\".  Standardvärdet är vanligtvis 5, men detta kan åsidosättas av underklasser.",
+    "proposal": "Storleken på förfrågningskön.  Om det tar lång tid att behandla en enskild begäran placeras alla begäranden som kommer in medan servern är upptagen i en kö, upp till :attr:`request_queue_size` begäranden.  När kön är full kommer ytterligare förfrågningar från klienter att få felmeddelandet \"Connection denied\".  Standardvärdet är vanligtvis 5, men detta kan åsidosättas av underklasser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:90a5490de022591b3659c155124c3253:l:sv",
+    "source": "The type of socket used by the server; :const:`socket.SOCK_STREAM` and :const:`socket.SOCK_DGRAM` are two common values.",
+    "previous": "Den typ av socket som används av servern; :const:`socket.SOCK_STREAM` och :const:`socket.SOCK_DGRAM` är två vanliga värden.",
+    "proposal": "Den typ av socket som används av servern; :const:`socket.SOCK_STREAM` och :const:`socket.SOCK_DGRAM` är två vanliga värden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:87a7c9089048e90b7b0f56ed0510866e:l:sv",
+    "source": "Timeout duration, measured in seconds, or :const:`None` if no timeout is desired.  If :meth:`handle_request` receives no incoming requests within the timeout period, the :meth:`handle_timeout` method is called.",
+    "previous": "Timeout-tid, mätt i sekunder, eller :const:`None` om ingen timeout önskas.  Om :meth:`handle_request` inte får några inkommande förfrågningar inom timeout-perioden anropas metoden :meth:`handle_timeout`.",
+    "proposal": "Timeout-tid, mätt i sekunder, eller :const:`None` om ingen timeout önskas.  Om :meth:`handle_request` inte får några inkommande förfrågningar inom timeout-perioden anropas metoden :meth:`handle_timeout`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:7ade7c42a6c63d9928e4efe3826fedbb:l:sv",
+    "source": "There are various server methods that can be overridden by subclasses of base server classes like :class:`TCPServer`; these methods aren't useful to external users of the server object.",
+    "previous": "Det finns olika servermetoder som kan åsidosättas av underklasser av basserverklasser som :class:`TCPServer`; dessa metoder är inte användbara för externa användare av serverobjektet.",
+    "proposal": "Det finns olika servermetoder som kan åsidosättas av underklasser av basserverklasser som :class:`TCPServer`; dessa metoder är inte användbara för externa användare av serverobjektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:25b2efc7a3ea460f8599c00aa7822575:l:sv",
+    "source": "Actually processes the request by instantiating :attr:`RequestHandlerClass` and calling its :meth:`~BaseRequestHandler.handle` method.",
+    "previous": "Behandlar faktiskt begäran genom att instansiera :attr:`RequestHandlerClass` och anropa dess :meth:`~BaseRequestHandler.handle`\\-metod.",
+    "proposal": "Behandlar faktiskt begäran genom att instansiera :attr:`RequestHandlerClass` och anropa dess :meth:`~BaseRequestHandler.handle`\\-metod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:29a9b3b0485d3ae5bb90c235b717ffb1:l:sv",
+    "source": "Must accept a request from the socket, and return a 2-tuple containing the *new* socket object to be used to communicate with the client, and the client's address.",
+    "previous": "Måste acceptera en begäran från sockeln och returnera en 2-tupel som innehåller det *nya* socketobjektet som ska användas för att kommunicera med klienten och klientens adress.",
+    "proposal": "Måste acceptera en begäran från sockeln och returnera en 2-tupel som innehåller det *nya* socketobjektet som ska användas för att kommunicera med klienten och klientens adress.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:8dc377608e2891ca912fbf486e9931ff:l:sv",
+    "source": "This function is called if the :meth:`~BaseRequestHandler.handle` method of a :attr:`RequestHandlerClass` instance raises an exception.  The default action is to print the traceback to standard error and continue handling further requests.",
+    "previous": "Denna funktion anropas om metoden :meth:`~BaseRequestHandler.handle` i en instans av :attr:`RequestHandlerClass` ger upphov till ett undantag.  Standardåtgärden är att skriva ut spårningen till standardfelet och fortsätta att hantera ytterligare förfrågningar.",
+    "proposal": "Denna funktion anropas om metoden :meth:`~BaseRequestHandler.handle` i en instans av :attr:`RequestHandlerClass` ger upphov till ett undantag.  Standardåtgärden är att skriva ut spårningen till standardfelet och fortsätta att hantera ytterligare förfrågningar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:275f60e748b512270d1ba308dc3b8d91:l:sv",
+    "source": "Now only called for exceptions derived from the :exc:`Exception` class.",
+    "previous": "Anropas nu endast för undantag som härrör från klassen :exc:`Exception`.",
+    "proposal": "Anropas nu endast för undantag som härrör från klassen :exc:`Exception`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:4104fe45185dfd07604ce712527f5ca3:l:sv",
+    "source": "This function is called when the :attr:`timeout` attribute has been set to a value other than :const:`None` and the timeout period has passed with no requests being received.  The default action for forking servers is to collect the status of any child processes that have exited, while in threading servers this method does nothing.",
+    "previous": "Denna funktion anropas när attributet :attr:`timeout` har angetts till ett annat värde än :const:`None` och timeout-perioden har löpt ut utan att några begäranden har tagits emot.  Standardåtgärden för forking-servrar är att samla in status för alla underordnade processer som har avslutats, medan den här metoden inte gör någonting i threading-servrar.",
+    "proposal": "Denna funktion anropas när attributet :attr:`timeout` har angetts till ett annat värde än :const:`None` och timeout-perioden har löpt ut utan att några begäranden har tagits emot.  Standardåtgärden för forking-servrar är att samla in status för alla underordnade processer som har avslutats, medan den här metoden inte gör någonting i threading-servrar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:3c757acb8f993b9d8e356ec32b632e7f:l:sv",
+    "source": "Calls :meth:`finish_request` to create an instance of the :attr:`RequestHandlerClass`.  If desired, this function can create a new process or thread to handle the request; the :class:`ForkingMixIn` and :class:`ThreadingMixIn` classes do this.",
+    "previous": "Anropar :meth:`finish_request` för att skapa en instans av :attr:`RequestHandlerClass`.  Om så önskas kan denna funktion skapa en ny process eller tråd för att hantera begäran; klasserna :class:`ForkingMixIn` och :class:`ThreadingMixIn` gör detta.",
+    "proposal": "Anropar :meth:`finish_request` för att skapa en instans av :attr:`RequestHandlerClass`.  Om så önskas kan denna funktion skapa en ny process eller tråd för att hantera begäran; klasserna :class:`ForkingMixIn` och :class:`ThreadingMixIn` gör detta.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:cb9e75fdcc981a35b938912d2f268525:l:sv",
+    "source": "Called by the server's constructor to activate the server.  The default behavior for a TCP server just invokes :meth:`~socket.socket.listen` on the server's socket.  May be overridden.",
+    "previous": "Anropas av serverkonstruktören för att aktivera servern.  Standardbeteendet för en TCP-server anropar bara :meth:`~socket.socket.listen` på serverns socket.  Kan åsidosättas.",
+    "proposal": "Anropas av serverkonstruktören för att aktivera servern.  Standardbeteendet för en TCP-server anropar bara :meth:`~socket.socket.listen` på serverns socket.  Kan åsidosättas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:5fdee347e5ec964528b5b039f36a17f7:l:sv",
+    "source": "Called by the server's constructor to bind the socket to the desired address. May be overridden.",
+    "previous": "Anropas av serverkonstruktören för att binda sockeln till önskad adress. Kan åsidosättas.",
+    "proposal": "Anropas av serverkonstruktören för att binda sockeln till önskad adress. Kan åsidosättas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:f31e904ce63b82ece10ebf4e9be6b4f0:l:sv",
+    "source": "Must return a Boolean value; if the value is :const:`True`, the request will be processed, and if it's :const:`False`, the request will be denied.  This function can be overridden to implement access controls for a server. The default implementation always returns :const:`True`.",
+    "previous": "Måste returnera ett booleskt värde; om värdet är :const:`True` kommer begäran att behandlas, och om det är :const:`False` kommer begäran att nekas.  Denna funktion kan åsidosättas för att implementera åtkomstkontroller för en server. Standardimplementeringen returnerar alltid :const:`True`.",
+    "proposal": "Måste returnera ett booleskt värde; om värdet är :const:`True` kommer begäran att behandlas, och om det är :const:`False` kommer begäran att nekas.  Denna funktion kan åsidosättas för att implementera åtkomstkontroller för en server. Standardimplementeringen returnerar alltid :const:`True`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:3a57a23b59da00d3aabd1ac6e6c0e5bf:l:sv",
+    "source": "Support for the :term:`context manager` protocol was added.  Exiting the context manager is equivalent to calling :meth:`server_close`.",
+    "previous": "Stöd för protokollet :term:`context manager` har lagts till.  Att avsluta kontexthanteraren är likvärdigt med att anropa :meth:`server_close`.",
+    "proposal": "Stöd för protokollet :term:`context manager` har lagts till.  Att avsluta kontexthanteraren är likvärdigt med att anropa :meth:`server_close`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:5c85d9c6cfd3d158fe6b141f717356ba:l:sv",
+    "source": "Request Handler Objects",
+    "previous": "Objekt för hantering av begäran",
+    "proposal": "Objekt för hantering av begäran",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:e83e01ec81fe4b4eeaa6af7a96d7715d:l:sv",
+    "source": "This is the superclass of all request handler objects.  It defines the interface, given below.  A concrete request handler subclass must define a new :meth:`handle` method, and can override any of the other methods.  A new instance of the subclass is created for each request.",
+    "previous": "Detta är superklassen för alla request handler-objekt.  Den definierar det gränssnitt som anges nedan.  En konkret subklass av request handler måste definiera en ny :meth:`handle`\\-metod och kan åsidosätta alla andra metoder.  En ny instans av subklassen skapas för varje begäran.",
+    "proposal": "Detta är superklassen för alla request handler-objekt.  Den definierar det gränssnitt som anges nedan.  En konkret subklass av request handler måste definiera en ny :meth:`handle`\\-metod och kan åsidosätta alla andra metoder.  En ny instans av subklassen skapas för varje begäran.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:6da96474afe08f00c18e624561596e14:l:sv",
+    "source": "Called before the :meth:`handle` method to perform any initialization actions required.  The default implementation does nothing.",
+    "previous": "Anropas före :meth:`handle`\\-metoden för att utföra eventuella initialiseringsåtgärder som krävs.  Standardimplementationen gör ingenting.",
+    "proposal": "Anropas före :meth:`handle`\\-metoden för att utföra eventuella initialiseringsåtgärder som krävs.  Standardimplementationen gör ingenting.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:6f766c3a9a1974bd7794a743413fa7e1:l:sv",
+    "source": "This function must do all the work required to service a request.  The default implementation does nothing.  Several instance attributes are available to it; the request is available as :attr:`request`; the client address as :attr:`client_address`; and the server instance as :attr:`server`, in case it needs access to per-server information.",
+    "previous": "Denna funktion måste göra allt arbete som krävs för att hantera en begäran.  Standardimplementationen gör ingenting.  Flera instansattribut är tillgängliga för den; begäran är tillgänglig som :attr:`request`; klientadressen som :attr:`client_address`; och serverinstansen som :attr:`server`, om den behöver tillgång till information per server.",
+    "proposal": "Denna funktion måste göra allt arbete som krävs för att hantera en begäran.  Standardimplementationen gör ingenting.  Flera instansattribut är tillgängliga för den; begäran är tillgänglig som :attr:`request`; klientadressen som :attr:`client_address`; och serverinstansen som :attr:`server`, om den behöver tillgång till information per server.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socketserver:s:26c94cd7a6028fb8d9c300d60561231b:l:sv",
+    "source": "The type of :attr:`request` is different for datagram or stream services.  For stream services, :attr:`request` is a socket object; for datagram services, :attr:`request` is a pair of string and socket.",
+    "previous": "Typen av :attr:`request` är olika för datagram- och strömtjänster.  För strömtjänster är :attr:`request` ett socket-objekt; för datagramtjänster är :attr:`request` ett par av string och socket.",
+    "proposal": "Typen av :attr:`request` skiljer sig mellan datagram- och strömtjänster. För strömtjänster är :attr:`request` ett socketobjekt. För datagramtjänster är det ett par bestående av en sträng och en socket.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
