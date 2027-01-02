@@ -18,3 +18,5 @@ Hela svenska PO-filer skickades till respektive komponent via uppladdningsformul
 Övriga 15 Euro Office-komponenter skickades i sin helhet. Weblate rapporterade 0 uppdaterade för var och en och 0 okända strängar.
 
 Låsta komponenter och komponenter med ofullständig granskning skickades inte som färdiga. För detaljer se STATUS.md. Status gäller observationerna vid importtillfället.
+
+NanoKVM/web: 4 119 behandlade, 4 108 överhoppade, 0 okända, 10 uppdaterade.

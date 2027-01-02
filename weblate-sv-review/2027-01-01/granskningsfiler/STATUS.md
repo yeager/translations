@@ -7,7 +7,7 @@ Status bygger på lokala ögonblicksbilder och dokumenterade återläsningar. We
 | Projekt | Dokumenterade språkgranskade rader | Publicering och återstående arbete |
 |---|---:|---|
 | discord-tickets | 299 / 299 | 187 förslag registrerade. Förslag kräver röster för att bli översättningar. |
-| euro-office | 21747 / 21747 | Alla lokala komponentrader språkgranskade. Flera ändringar återlästa. Enstaka äldre matchnings- och återläsningsavvikelser behöver följas upp. |
+| euro-office | 21747 / 21747 | Alla lokala komponentrader språkgranskade. Flera ändringar återlästa. Fem äldre matchningsavvikelser återlästa som redan på plats och en textjustering verifierad. |
 | fathom | 2603 / 2603 | Alla lokala rader granskade. 2 603 ändringar verifierade på Weblate. |
 | fsfe | 2028 / 2028 | Lokala rader granskade. Vissa komponenter låsta eller kräver förslag; en äldre återläsningsavvikelse återstår. |
 | gpaste | 416 / 416 | Alla 416 lokala rader granskade. 153 ändringar verifierade och 10 redan på plats vid återläsning. |
@@ -35,9 +35,9 @@ Ingen fullständig radgranskning är dokumenterad för dessa projekt i del 2. Pu
 | opensudokuce | 907 | 52 / 38 / 0 |
 | openwrt | 14148 | 24 / 1 / 0 |
 | pikaos | 3359 | 2229 / 5 / 0 |
-| rethink-dns-firewall | 2362 | 5 / 28 / 0 |
+| rethink-dns-firewall | 2362 | 497 / 30 / 0 |
 | rpgworldapp | 8075 | 2494 / 0 / 0 |
-| rust-coreutils | 2206 | 74 / 5 / 2 |
+| rust-coreutils | 2206 | 155 / 35 / 2 |
 | speakthat | 2108 | 1999 / 0 / 0 |
 | stashix | 1237 | 1236 / 0 / 0 |
 | tinymediamanager | 3413 | 1910 / 0 / 0 |
@@ -60,3 +60,7 @@ Del 3 har följande dokumenterade genomgångar. Återstående rader och publicer
 hunspell-sv, l10n-lint, swedish-tm, svlang och swedish-foss-terminology användes för maskinkontroller av ögonblicksbilderna. Rapporter för de granskade lokala måltexterna finns i separata verktygsarkiv. Träffar är signaler för bedömning, inte automatiskt fel.
 
 Del 2 och 3 bygger på respektive chatts sparade statusfiler. De är inte en ny livekontroll. Övriga komponenter utan svensk översättning kan behöva skapas separat.
+
+## Scribus, kompletterande granskning
+
+62 poster har tom källtext i Weblates ögonblicksbild. Kontextnycklarna har granskats separat och förslag finns i scribus-supplement.po och scribus-supplement-audit.json. Källtexterna är härledda och behöver jämföras med uppströmskällan. Komponenten är låst. Filerna är inte avsedda för direktimport.
