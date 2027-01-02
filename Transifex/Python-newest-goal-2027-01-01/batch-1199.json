@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:f9fed8f07993d900f4017af874b7ec08:l:sv",
+    "source": "The following classes are provided:",
+    "previous": "Följande klasser erbjuds:",
+    "proposal": "Följande klasser erbjuds:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:7638012eeb72faf5543f17577948fd32:l:sv",
+    "source": "This class is an abstraction of a URL request.",
+    "previous": "Denna klass är en abstraktion av en URL-begäran.",
+    "proposal": "Denna klass är en abstraktion av en URL-begäran.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:10d991136c44f7ce693a16457655a885:l:sv",
+    "source": "*url* should be a string containing a valid, properly encoded URL.",
+    "previous": "*url* ska vara en sträng som innehåller en giltig, korrekt kodad URL.",
+    "proposal": "*url* ska vara en sträng som innehåller en giltig, korrekt kodad URL.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:2de66413eafddc373132476aa87f62d7:l:sv",
+    "source": "*data* must be an object specifying additional data to send to the server, or ``None`` if no such data is needed.  Currently HTTP requests are the only ones that use *data*.  The supported object types include bytes, file-like objects, and iterables of bytes-like objects. If no ``Content-Length`` nor ``Transfer-Encoding`` header field has been provided, :class:`HTTPHandler` will set these headers according to the type of *data*.  ``Content-Length`` will be used to send bytes objects, while ``Transfer-Encoding: chunked`` as specified in :rfc:`7230`, Section 3.3.1 will be used to send files and other iterables.",
+    "previous": "*data* måste vara ett objekt som anger ytterligare data som ska skickas till servern, eller ``None`` om inga sådana data behövs.  För närvarande är HTTP-förfrågningar de enda som använder *data*.  De objekttyper som stöds är bytes, filliknande objekt och iterabler av bytesliknande objekt. Om inget ``Content-Length`` eller ``Transfer-Encoding`` rubrikfält har tillhandahållits, kommer :class:`HTTPHandler`` att ställa in dessa rubriker enligt typen av *data*.  ``Content-Length`` kommer att användas för att skicka bytesobjekt, medan ``Transfer-Encoding: chunked`` enligt specifikationen i :rfc:`7230`, avsnitt 3.3.1 kommer att användas för att skicka filer och andra iterabler.",
+    "proposal": "*data* måste vara ett objekt som anger ytterligare data som ska skickas till servern, eller ``None`` om inga sådana data behövs.  För närvarande är HTTP-förfrågningar de enda som använder *data*.  De objekttyper som stöds är bytes, filliknande objekt och iterabler av bytesliknande objekt. Om inget ``Content-Length`` eller ``Transfer-Encoding`` rubrikfält har tillhandahållits, kommer :class:`HTTPHandler`` att ställa in dessa rubriker enligt typen av *data*.  ``Content-Length`` kommer att användas för att skicka bytesobjekt, medan ``Transfer-Encoding: chunked`` enligt specifikationen i :rfc:`7230`, avsnitt 3.3.1 kommer att användas för att skicka filer och andra iterabler.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:f203666aabe547ac7887b05d27049b85:l:sv",
+    "source": "For an HTTP POST request method, *data* should be a buffer in the standard :mimetype:`application/x-www-form-urlencoded` format.  The :func:`urllib.parse.urlencode` function takes a mapping or sequence of 2-tuples and returns an ASCII string in this format. It should be encoded to bytes before being used as the *data* parameter.",
+    "previous": "För en HTTP POST-begäran bör *data* vara en buffert i standardformatet :mimetype:`application/x-www-form-urlencoded`.  Funktionen :func:`urllib.parse.urlencode` tar en mappning eller en sekvens av 2-tupler och returnerar en ASCII-sträng i detta format. Den bör kodas till bytes innan den används som *data*-parameter.",
+    "proposal": "För en HTTP POST-begäran bör *data* vara en buffert i standardformatet :mimetype:`application/x-www-form-urlencoded`.  Funktionen :func:`urllib.parse.urlencode` tar en mappning eller en sekvens av 2-tupler och returnerar en ASCII-sträng i detta format. Den bör kodas till bytes innan den används som *data*-parameter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:f3c51a97bcbae863f091beac673d12dc:l:sv",
+    "source": "*headers* should be a dictionary, and will be treated as if :meth:`add_header` was called with each key and value as arguments. This is often used to \"spoof\" the ``User-Agent`` header value, which is used by a browser to identify itself -- some HTTP servers only allow requests coming from common browsers as opposed to scripts. For example, Mozilla Firefox may identify itself as ``\"Mozilla/5.0 (X11; U; Linux i686) Gecko/20071127 Firefox/2.0.0.11\"``, while :mod:`urllib`'s default user agent string is ``\"Python-urllib/2.6\"`` (on Python 2.6). All header keys are sent in camel case.",
+    "previous": "*headers* bör vara en ordbok och kommer att behandlas som om :meth:`add_header` hade anropats med varje nyckel och värde som argument. Detta används ofta för att \"förfalska\" ``User-Agent``-headervärdet, som används av en webbläsare för att identifiera sig själv - vissa HTTP-servrar tillåter bara förfrågningar som kommer från vanliga webbläsare i motsats till skript. Till exempel kan Mozilla Firefox identifiera sig som ``\"Mozilla/5.0 (X11; U; Linux i686) Gecko/20071127 Firefox/2.0.0.11\"``, medan :mod:`urllib`:s standardiserade användaragentsträng är ``\"Python-urllib/2.6\"`` (på Python 2.6). Alla rubriknycklar skickas i kamelbokstäver.",
+    "proposal": "*headers* bör vara en ordbok och kommer att behandlas som om :meth:`add_header` hade anropats med varje nyckel och värde som argument. Detta används ofta för att \"förfalska\" ``User-Agent``-headervärdet, som används av en webbläsare för att identifiera sig själv - vissa HTTP-servrar tillåter bara förfrågningar som kommer från vanliga webbläsare i motsats till skript. Till exempel kan Mozilla Firefox identifiera sig som ``\"Mozilla/5.0 (X11; U; Linux i686) Gecko/20071127 Firefox/2.0.0.11\"``, medan :mod:`urllib`:s standardiserade användaragentsträng är ``\"Python-urllib/2.6\"`` (på Python 2.6). Alla rubriknycklar skickas i kamelbokstäver.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:654c44c261b24f33cd18af04183f301d:l:sv",
+    "source": "An appropriate ``Content-Type`` header should be included if the *data* argument is present.  If this header has not been provided and *data* is not ``None``, ``Content-Type: application/x-www-form-urlencoded`` will be added as a default.",
+    "previous": "Ett lämpligt ``Content-Type``-huvud bör inkluderas om *data*-argumentet finns.  Om detta huvud inte har angetts och *data* inte är ``None``, kommer ``Content-Type: application/x-www-form-urlencoded`` att läggas till som standard.",
+    "proposal": "Ett lämpligt ``Content-Type``-huvud bör inkluderas om *data*-argumentet finns.  Om detta huvud inte har angetts och *data* inte är ``None``, kommer ``Content-Type: application/x-www-form-urlencoded`` att läggas till som standard.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:d37e67657e961bf2a0134ec723396e47:l:sv",
+    "source": "The next two arguments are only of interest for correct handling of third-party HTTP cookies:",
+    "previous": "De två följande argumenten är endast av intresse för korrekt hantering av HTTP-cookies från tredje part:",
+    "proposal": "De två följande argumenten är endast av intresse för korrekt hantering av HTTP-cookies från tredje part:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:6b4dc5ac71a2ee04120977744b334744:l:sv",
+    "source": "*origin_req_host* should be the request-host of the origin transaction, as defined by :rfc:`2965`.  It defaults to ``http.cookiejar.request_host(self)``.  This is the host name or IP address of the original request that was initiated by the user. For example, if the request is for an image in an HTML document, this should be the request-host of the request for the page containing the image.",
+    "previous": "*origin_req_host* bör vara request-host för ursprungstransaktionen, enligt definitionen i :rfc:`2965`.  Standardvärdet är ``http.cookiejar.request_host(self)``.  Detta är värdnamnet eller IP-adressen för den ursprungliga begäran som initierades av användaren. Om begäran t.ex. gäller en bild i ett HTML-dokument bör detta vara request-host för begäran om den sida som innehåller bilden.",
+    "proposal": "*origin_req_host* bör vara värden för begäran för ursprungstransaktionen, enligt definitionen i :rfc:`2965`.  Standardvärdet är ``http.cookiejar.request_host(self)``.  Detta är värdnamnet eller IP-adressen för den ursprungliga begäran som initierades av användaren. Om begäran t.ex. gäller en bild i ett HTML-dokument bör detta vara värden för begäran för begäran om den sida som innehåller bilden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:8d21e184a349e6ac8410c6a09abcd8d9:l:sv",
+    "source": "*unverifiable* should indicate whether the request is unverifiable, as defined by :rfc:`2965`.  It defaults to ``False``.  An unverifiable request is one whose URL the user did not have the option to approve.  For example, if the request is for an image in an HTML document, and the user had no option to approve the automatic fetching of the image, this should be true.",
+    "previous": "*unverifiable* bör ange om begäran är overifierbar, enligt definitionen i :rfc:`2965`.  Standardvärdet är ``False``.  En begäran som inte kan verifieras är en begäran vars URL användaren inte hade möjlighet att godkänna.  Om begäran t.ex. gäller en bild i ett HTML-dokument och användaren inte hade någon möjlighet att godkänna automatisk hämtning av bilden, bör detta vara sant.",
+    "proposal": "*unverifiable* bör ange om begäran är overifierbar, enligt definitionen i :rfc:`2965`.  Standardvärdet är ``False``.  En begäran som inte kan verifieras är en begäran vars URL användaren inte hade möjlighet att godkänna.  Om begäran t.ex. gäller en bild i ett HTML-dokument och användaren inte hade någon möjlighet att godkänna automatisk hämtning av bilden, bör detta vara sant.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:863b241dbc90b6dc96d1c07e4b2dc30b:l:sv",
+    "source": "*method* should be a string that indicates the HTTP request method that will be used (e.g. ``'HEAD'``).  If provided, its value is stored in the :attr:`~Request.method` attribute and is used by :meth:`get_method`. The default is ``'GET'`` if *data* is ``None`` or ``'POST'`` otherwise. Subclasses may indicate a different default method by setting the :attr:`~Request.method` attribute in the class itself.",
+    "previous": "*method* bör vara en sträng som anger vilken HTTP-förfrågningsmetod som ska användas (t.ex. ``'HEAD'``).  Om den tillhandahålls lagras dess värde i attributet :attr:`~Request.method` och används av :meth:`get_method`. Standardvärdet är ``'GET'`` om *data* är ``None`` eller ``'POST'`` annars. Subklasser kan ange en annan standardmetod genom att ställa in attributet :attr:`~Request.method` i själva klassen.",
+    "proposal": "*method* bör vara en sträng som anger vilken HTTP-förfrågningsmetod som ska användas (t.ex. ``'HEAD'``).  Om den tillhandahålls lagras dess värde i attributet :attr:`~Request.method` och används av :meth:`get_method`. Standardvärdet är ``'GET'`` om *data* är ``None`` eller ``'POST'`` annars. Subklasser kan ange en annan standardmetod genom att ställa in attributet :attr:`~Request.method` i själva klassen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:1b54cd7e2ea4c69403f3cb9c78660521:l:sv",
+    "source": "The request will not work as expected if the data object is unable to deliver its content more than once (e.g. a file or an iterable that can produce the content only once) and the request is retried for HTTP redirects or authentication.  The *data* is sent to the HTTP server right away after the headers.  There is no support for a 100-continue expectation in the library.",
+    "previous": "Begäran kommer inte att fungera som förväntat om dataobjektet inte kan leverera sitt innehåll mer än en gång (t.ex. en fil eller en iterabel som bara kan producera innehållet en gång) och begäran omprövas för HTTP-omdirigeringar eller autentisering.  *Data* skickas till HTTP-servern direkt efter rubrikerna.  Det finns inget stöd för en 100-continue-förväntan i biblioteket.",
+    "proposal": "Begäran kommer inte att fungera som förväntat om dataobjektet inte kan leverera sitt innehåll mer än en gång (t.ex. en fil eller en iterabel som bara kan producera innehållet en gång) och begäran omprövas för HTTP-omdirigeringar eller autentisering.  *Data* skickas till HTTP-servern direkt efter rubrikerna.  Det finns inget stöd för en 100-continue-förväntan i biblioteket.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:ee1a816175c1ad555e278b32edd1a570:l:sv",
+    "source": ":attr:`Request.method` argument is added to the Request class.",
+    "previous": ":attr:`Request.method`-argumentet läggs till i Request-klassen.",
+    "proposal": ":attr:`Request.method`-argumentet läggs till i Request-klassen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:ec90af9f117d112a3760ee828e10883d:l:sv",
+    "source": "Default :attr:`Request.method` may be indicated at the class level.",
+    "previous": "Standard :attr:`Request.method` kan anges på klassnivå.",
+    "proposal": "Standard :attr:`Request.method` kan anges på klassnivå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:3f493142b8b81ddea8f68ca7d4b06f47:l:sv",
+    "source": "Do not raise an error if the ``Content-Length`` has not been provided and *data* is neither ``None`` nor a bytes object. Fall back to use chunked transfer encoding instead.",
+    "previous": "Ge inte felmeddelanden om ``Content-Length`` inte har angetts och *data* varken är ``None`` eller ett bytes-objekt. Fall tillbaka till att använda chunked transfer encoding istället.",
+    "proposal": "Utlös inte ett fel om ``Content-Length`` saknas och *data* varken är ``None`` eller ett bytes-objekt. Använd i stället chunked transfer encoding.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:8d23545bd892f49c474f96b7c03140b7:l:sv",
+    "source": "The :class:`OpenerDirector` class opens URLs via :class:`BaseHandler`\\ s chained together. It manages the chaining of handlers, and recovery from errors.",
+    "previous": "Klassen :class:`OpenerDirector` öppnar URL:er via :class:`BaseHandler` som kedjats ihop. Den hanterar kedjandet av handlers och återställning efter fel.",
+    "proposal": "Klassen :class:`OpenerDirector` öppnar URL:er via :class:`BaseHandler` som kedjats ihop. Den hanterar kedjandet av hanterare och återställning efter fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:5451aa9faceedc89c7fb7f49de8f3729:l:sv",
+    "source": "This is the base class for all registered handlers --- and handles only the simple mechanics of registration.",
+    "previous": "Detta är basklassen för alla registrerade handläggare --- och hanterar endast de enkla mekanikerna för registrering.",
+    "proposal": "Detta är basklassen för alla registrerade hanterare och sköter endast den grundläggande registreringen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:b7ade8332781e7d812120853ff6d2112:l:sv",
+    "source": "A class which defines a default handler for HTTP error responses; all responses are turned into :exc:`~urllib.error.HTTPError` exceptions.",
+    "previous": "En klass som definierar en standardhanterare för HTTP-felsvar; alla svar förvandlas till :exc:`~urllib.error.HTTPError`-undantag.",
+    "proposal": "En klass som definierar en standardhanterare för HTTP-felsvar; alla svar förvandlas till :exc:`~urllib.error.HTTPError`-undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:9a84bde0edb1264734bdbbba1e2eccad:l:sv",
+    "source": "A class to handle redirections.",
+    "previous": "En klass för att hantera omdirigeringar.",
+    "proposal": "En klass för att hantera omdirigeringar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:ade7dbdf61f846f4b15d39c3a3a9e0a3:l:sv",
+    "source": "A class to handle HTTP Cookies.",
+    "previous": "En klass för att hantera HTTP-cookies.",
+    "proposal": "En klass för att hantera HTTP-cookies.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:53a3365222c78f28401bc4dd807e0479:l:sv",
+    "source": "Cause requests to go through a proxy. If *proxies* is given, it must be a dictionary mapping protocol names to URLs of proxies. The default is to read the list of proxies from the environment variables ``<protocol>_proxy``.  If no proxy environment variables are set, then in a Windows environment proxy settings are obtained from the registry's Internet Settings section, and in a macOS environment proxy information is retrieved from the System Configuration Framework.",
+    "previous": "Gör att förfrågningar går via en proxy. Om *proxies* anges måste det vara en ordbok som mappar protokollnamn till webbadresser för proxyer. Standardinställningen är att läsa listan över proxyer från miljövariablerna ``<protocol>_proxy``.  Om inga miljövariabler för proxy anges hämtas proxyinställningar i en Windows-miljö från registrets avsnitt Internetinställningar och i en macOS-miljö hämtas proxyinformation från System Configuration Framework.",
+    "proposal": "Gör att förfrågningar går via en proxy. Om *proxies* anges måste det vara en ordbok som mappar protokollnamn till webbadresser för proxyer. Standardinställningen är att läsa listan över proxyer från miljövariablerna ``<protocol>_proxy``.  Om inga miljövariabler för proxy anges hämtas proxyinställningar i en Windows-miljö från registrets avsnitt Internetinställningar och i en macOS-miljö hämtas proxyinformation från System Configuration Framework.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:6445dc1433a0b8fa73bea38643142c85:l:sv",
+    "source": "To disable autodetected proxy pass an empty dictionary.",
+    "previous": "För att inaktivera autodetekterad proxy skicka en tom ordbok.",
+    "proposal": "För att inaktivera automatisk proxyidentifiering, skicka en tom ordbok.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:8c3c783ea16fb29554c310db967533dd:l:sv",
+    "source": "The :envvar:`no_proxy` environment variable can be used to specify hosts which shouldn't be reached via proxy; if set, it should be a comma-separated list of hostname suffixes, optionally with ``:port`` appended, for example ``cern.ch,ncsa.uiuc.edu,some.host:8080``.",
+    "previous": "Miljövariabeln :envvar:`no_proxy` kan användas för att ange värdar som inte ska nås via proxy; om den är inställd ska den vara en kommaseparerad lista med värdnamnssuffix, eventuellt med ``:port`` tillagt, till exempel ``cern.ch,ncsa.uiuc.edu,some.host:8080``.",
+    "proposal": "Miljövariabeln :envvar:`no_proxy` kan användas för att ange värdar som inte ska nås via proxy; om den är inställd ska den vara en kommaseparerad lista med värdnamnssuffix, eventuellt med ``:port`` tillagt, till exempel ``cern.ch,ncsa.uiuc.edu,some.host:8080``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:24a6066bb6f6ca85d8bcaa71be3acded:l:sv",
+    "source": "``HTTP_PROXY`` will be ignored if a variable ``REQUEST_METHOD`` is set; see the documentation on :func:`~urllib.request.getproxies`.",
+    "previous": "``HTTP_PROXY`` ignoreras om en variabel ``REQUEST_METHOD`` är inställd; se dokumentationen för :func:`~urllib.request.getproxies`.",
+    "proposal": "``HTTP_PROXY`` ignoreras om en variabel ``REQUEST_METHOD`` är inställd; se dokumentationen för :func:`~urllib.request.getproxies`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:d16a2c7ecb34129cbd360bb0c33f3dcf:l:sv",
+    "source": "Because *proxies* holds at most one proxy for each protocol, it cannot use a proxy auto-config (PAC) file, which selects a proxy for each URL.  See :ref:`this example <urllib-request-pac>` for one way to use a PAC file.",
+    "previous": "Eftersom *proxies* innehåller högst en proxy per protokoll kan det inte använda en fil för automatisk proxykonfiguration (PAC), som väljer en proxy för varje webbadress. Se :ref:`this example <urllib-request-pac>` för ett sätt att använda en PAC-fil.",
+    "proposal": "Eftersom *proxies* innehåller högst en proxy per protokoll kan det inte använda en fil för automatisk proxykonfiguration (PAC), som väljer en proxy för varje webbadress. Se :ref:`this example <urllib-request-pac>` för ett sätt att använda en PAC-fil.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:3e9a185cab39fa4ac9724d0ea730cd3e:l:sv",
+    "source": "Keep a database of  ``(realm, uri) -> (user, password)`` mappings.",
+    "previous": "Förvara en databas med ``(realm, uri) -> (user, password)`` mappningar.",
+    "proposal": "Håll en databas med ``(realm, uri) -> (user, password)`` mappningar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:83a40a1e22029680d6670d7acfa579e5:l:sv",
+    "source": "Keep a database of  ``(realm, uri) -> (user, password)`` mappings. A realm of ``None`` is considered a catch-all realm, which is searched if no other realm fits.",
+    "previous": "Förvara en databas med ``(realm, uri) -> (user, password)`` mappningar. En sfär med ``None`` anses vara en catch-all-sfär, som söks om ingen annan sfär passar.",
+    "proposal": "Håll en databas med ``(realm, uri) -> (user, password)`` mappningar. Ett autentiseringsområde med ``None`` anses vara ett generellt autentiseringsområde, som söks om inget annat område passar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:8a69eb451e834c39b5bb4b3e197ce51d:l:sv",
+    "source": "A variant of :class:`HTTPPasswordMgrWithDefaultRealm` that also has a database of ``uri -> is_authenticated`` mappings.  Can be used by a BasicAuth handler to determine when to send authentication credentials immediately instead of waiting for a ``401`` response first.",
+    "previous": "En variant av :class:`HTTPPasswordMgrWithDefaultRealm` som också har en databas med ``uri -> is_authenticated`` mappningar.  Kan användas av en BasicAuth-hanterare för att avgöra när autentiseringsuppgifter ska skickas omedelbart istället för att vänta på ett ``401``-svar först.",
+    "proposal": "En variant av :class:`HTTPPasswordMgrWithDefaultRealm` som också har en databas med ``uri -> is_authenticated``-mappningar.  Kan användas av en BasicAuth-hanterare för att avgöra när autentiseringsuppgifter ska skickas omedelbart istället för att vänta på ett ``401``-svar först.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:67eb889be2607a74baa8be8fe66db404:l:sv",
+    "source": "This is a mixin class that helps with HTTP authentication, both to the remote host and to a proxy. *password_mgr*, if given, should be something that is compatible with :class:`HTTPPasswordMgr`; refer to section :ref:`http-password-mgr` for information on the interface that must be supported.  If *password_mgr* also provides ``is_authenticated`` and ``update_authenticated`` methods (see :ref:`http-password-mgr-with-prior-auth`), then the handler will use the ``is_authenticated`` result for a given URI to determine whether or not to send authentication credentials with the request.  If ``is_authenticated`` returns ``True`` for the URI, credentials are sent.  If ``is_authenticated`` is ``False``, credentials are not sent, and then if a ``401`` response is received the request is re-sent with the authentication credentials.  If authentication succeeds, ``update_authenticated`` is called to set ``is_authenticated`` ``True`` for the URI, so that subsequent requests to the URI itself or any path below it will automatically include the authentication credentials.",
+    "previous": "Det här är en mixinklass för HTTP-autentisering mot både fjärrvärden och en proxy. *password_mgr* ska, om det anges, vara kompatibelt med :class:`HTTPPasswordMgr`. Se :ref:`http-password-mgr` för gränssnittet som måste stödjas. Om *password_mgr* även tillhandahåller metoderna ``is_authenticated`` och ``update_authenticated`` (se :ref:`http-password-mgr-with-prior-auth`) använder hanteraren resultatet från ``is_authenticated`` för en viss URI för att avgöra om autentiseringsuppgifter ska skickas med begäran. Om ``is_authenticated`` returnerar ``True`` för URI:n skickas uppgifterna. Om värdet är ``False`` skickas de inte. Vid ett svar med status ``401`` skickas begäran på nytt med autentiseringsuppgifterna. Om autentiseringen lyckas anropas ``update_authenticated`` så att ``is_authenticated`` blir ``True`` för URI:n. Därefter inkluderas uppgifterna automatiskt vid begäranden till URI:n eller någon av dess undersökvägar.",
+    "proposal": "Det här är en mixinklass för HTTP-autentisering mot både fjärrvärden och en proxy. *password_mgr* ska, om det anges, vara kompatibelt med :class:`HTTPPasswordMgr`. Se :ref:`http-password-mgr` för gränssnittet som måste stödjas. Om *password_mgr* även tillhandahåller metoderna ``is_authenticated`` och ``update_authenticated`` (se :ref:`http-password-mgr-with-prior-auth`) använder hanteraren resultatet från ``is_authenticated`` för en viss URI för att avgöra om autentiseringsuppgifter ska skickas med begäran. Om ``is_authenticated`` returnerar ``True`` för URI:n skickas uppgifterna. Om värdet är ``False`` skickas de inte. Vid ett svar med status ``401`` skickas begäran på nytt med autentiseringsuppgifterna. Om autentiseringen lyckas anropas ``update_authenticated`` så att ``is_authenticated`` blir ``True`` för URI:n. Därefter inkluderas uppgifterna automatiskt vid begäranden till URI:n eller någon av dess undersökvägar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:3a8db4dc670976c86f3caf9b944d0488:l:sv",
+    "source": "Added ``is_authenticated`` support.",
+    "previous": "Stöd för ``is_authenticated`` har lagts till.",
+    "proposal": "Stöd för ``is_authenticated`` har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:cd8a0cef6266a5dd9f5b13c6925840d0:l:sv",
+    "source": "Handle authentication with the remote host. *password_mgr*, if given, should be something that is compatible with :class:`HTTPPasswordMgr`; refer to section :ref:`http-password-mgr` for information on the interface that must be supported. HTTPBasicAuthHandler will raise a :exc:`ValueError` when presented with a wrong Authentication scheme.",
+    "previous": "Hantera autentisering med fjärrvärden. *password_mgr*, om det anges, bör vara något som är kompatibelt med :class:`HTTPPasswordMgr`; se avsnitt :ref:`http-password-mgr` för information om gränssnittet som måste stödjas. HTTPBasicAuthHandler kommer att ge upphov till ett :exc:`ValueError` när den presenteras med ett felaktigt autentiseringsschema.",
+    "proposal": "Hantera autentisering med fjärrvärden. *password_mgr*, om det anges, bör vara något som är kompatibelt med :class:`HTTPPasswordMgr`; se avsnitt :ref:`http-password-mgr` för information om gränssnittet som måste stödjas. HTTPBasicAuthHandler kommer att ge upphov till ett :exc:`ValueError` när den presenteras med ett felaktigt autentiseringsschema.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:3452c3fd0710023bf2e4c5242d12e3f2:l:sv",
+    "source": "Handle authentication with the proxy. *password_mgr*, if given, should be something that is compatible with :class:`HTTPPasswordMgr`; refer to section :ref:`http-password-mgr` for information on the interface that must be supported.",
+    "previous": "Hantera autentisering med proxyn. *password_mgr*, om det anges, bör vara något som är kompatibelt med :class:`HTTPPasswordMgr`; se avsnitt :ref:`http-password-mgr` för information om det gränssnitt som måste stödjas.",
+    "proposal": "Hantera autentisering med proxyn. *password_mgr*, om det anges, bör vara något som är kompatibelt med :class:`HTTPPasswordMgr`; se avsnitt :ref:`http-password-mgr` för information om det gränssnitt som måste stödjas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:03fb4ce04dd599a3da368145c12a6c5e:l:sv",
+    "source": "This is a mixin class that helps with HTTP authentication, both to the remote host and to a proxy. *passwd*, if given, should be something that is compatible with :class:`HTTPPasswordMgr`; refer to section :ref:`http-password-mgr` for information on the interface that must be supported.",
+    "previous": "Det här är en mixinklass som hjälper till med HTTP-autentisering, både mot fjärrvärden och mot en proxy. *passwd* ska, om det anges, vara kompatibelt med :class:`HTTPPasswordMgr`. Se avsnittet :ref:`http-password-mgr` för information om gränssnittet som måste stödjas.",
+    "proposal": "Det här är en mixinklass som hjälper till med HTTP-autentisering, både mot fjärrvärden och mot en proxy. *passwd* ska, om det anges, vara kompatibelt med :class:`HTTPPasswordMgr`. Se avsnittet :ref:`http-password-mgr` för information om gränssnittet som måste stödjas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:c8fa087989d59b236aa521d877d1ded4:l:sv",
+    "source": "Added support for HTTP digest authentication algorithm ``SHA-256``.",
+    "previous": "Lagt till stöd för HTTP digest-autentiseringsalgoritmen ``SHA-256``.",
+    "proposal": "Lagt till stöd för HTTP digest-autentiseringsalgoritmen ``SHA-256``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:f68de3b9a44b0e4d683fd95313a13da9:l:sv",
+    "source": "Handle authentication with the remote host. *passwd*, if given, should be something that is compatible with :class:`HTTPPasswordMgr`; refer to section :ref:`http-password-mgr` for information on the interface that must be supported. When both Digest Authentication Handler and Basic Authentication Handler are both added, Digest Authentication is always tried first. If the Digest Authentication returns a 40x response again, it is sent to Basic Authentication handler to Handle.  This Handler method will raise a :exc:`ValueError` when presented with an authentication scheme other than Digest or Basic.",
+    "previous": "Hantera autentisering med fjärrvärden. *passwd* ska, om det anges, vara kompatibelt med :class:`HTTPPasswordMgr`. Se :ref:`http-password-mgr` för gränssnittet som måste stödjas. Om både hanteraren för digestautentisering och hanteraren för grundläggande autentisering har lagts till prövas digestautentisering alltid först. Om den återigen ger ett svar i 40x-serien skickas det till hanteraren för grundläggande autentisering. Metoden tar upp :exc:`ValueError` om autentiseringsschemat är något annat än Digest eller Basic.",
+    "proposal": "Hantera autentisering med fjärrvärden. *passwd* ska, om det anges, vara kompatibelt med :class:`HTTPPasswordMgr`. Se :ref:`http-password-mgr` för gränssnittet som måste stödjas. Om både hanteraren för digestautentisering och hanteraren för grundläggande autentisering har lagts till prövas digestautentisering alltid först. Om den återigen ger ett svar i 40x-serien skickas det till hanteraren för grundläggande autentisering. Metoden tar upp :exc:`ValueError` om autentiseringsschemat är något annat än Digest eller Basic.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:6e574287417da81b3f9ad938a05bb26c:l:sv",
+    "source": "Raise :exc:`ValueError` on unsupported Authentication Scheme.",
+    "previous": "Utlös :exc:`ValueError` om autentiseringsschema som inte stöds.",
+    "proposal": "Utlös :exc:`ValueError` vid autentiseringsscheman som inte stöds.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:4128a879cfb59110c0dea4c8cc718467:l:sv",
+    "source": "Handle authentication with the proxy. *passwd*, if given, should be something that is compatible with :class:`HTTPPasswordMgr`; refer to section :ref:`http-password-mgr` for information on the interface that must be supported.",
+    "previous": "Hantera autentisering med proxyn. *passwd* ska, om det anges, vara kompatibelt med :class:`HTTPPasswordMgr`. Se avsnittet :ref:`http-password-mgr` för information om gränssnittet som måste stödjas.",
+    "proposal": "Hantera autentisering med proxyn. *passwd* ska, om det anges, vara kompatibelt med :class:`HTTPPasswordMgr`. Se avsnittet :ref:`http-password-mgr` för information om gränssnittet som måste stödjas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:fd57f57573c6e24c6dc23fec43a4fc94:l:sv",
+    "source": "A class to handle opening of HTTP URLs.",
+    "previous": "En klass för att hantera öppning av HTTP-URL:er.",
+    "proposal": "En klass för att hantera öppning av HTTP-URL:er.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:002d66741fb997861d8f6cc2e39b2772:l:sv",
+    "source": "A class to handle opening of HTTPS URLs.  *context* and *check_hostname* have the same meaning as in :class:`http.client.HTTPSConnection`.",
+    "previous": "En klass för att hantera öppning av HTTPS-URL:er.  *context* och *check_hostname* har samma betydelse som i :class:`http.client.HTTPSConnection`.",
+    "proposal": "En klass för att hantera öppning av HTTPS-URL:er.  *context* och *check_hostname* har samma betydelse som i :class:`http.client.HTTPSConnection`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:9114b4726023dc8465415fb58a20bdfe:l:sv",
+    "source": "*context* and *check_hostname* were added.",
+    "previous": "*context* och *check_hostname* har lagts till.",
+    "proposal": "*context* och *check_hostname* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
