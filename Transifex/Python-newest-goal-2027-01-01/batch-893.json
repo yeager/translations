@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:5db00213e4ef4ae825cc23116a26faec:l:sv",
+    "source": "Returns a started :class:`~multiprocessing.managers.SyncManager` object which can be used for sharing objects between processes.  The returned manager object corresponds to a spawned child process and has methods which will create shared objects and return corresponding proxies.",
+    "previous": "Returnerar ett startat :class:`~multiprocessing.managers.SyncManager`-objekt som kan användas för att dela objekt mellan processer.  Det returnerade manager-objektet motsvarar en skapad underordnad process och har metoder som skapar delade objekt och returnerar motsvarande proxyer.",
+    "proposal": "Returnerar ett startat :class:`~multiprocessing.managers.SyncManager`-objekt som kan användas för att dela objekt mellan processer. Det returnerade hanterarobjektet motsvarar en nyskapad barnprocess och har metoder som skapar delade objekt och returnerar motsvarande proxyobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:0e19b6604ab352a7a9c78701a567f807:l:sv",
+    "source": "Manager processes will be shutdown as soon as they are garbage collected or their parent process exits.  The manager classes are defined in the :mod:`multiprocessing.managers` module:",
+    "previous": "Managerprocesser kommer att stängas av så snart som de är garbage collected eller deras överordnade process avslutas.  Managerklasserna är definierade i modulen :mod:`multiprocessing.managers`:",
+    "proposal": "Hanterarprocesser stängs av så snart de tas om hand av skräpsamlaren eller deras överordnade process avslutas. Hanterarklasserna definieras i modulen :mod:`multiprocessing.managers`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:32dabf3073024f8046ed75fa44902ce1:l:sv",
+    "source": "Create a BaseManager object.",
+    "previous": "Skapa ett BaseManager-objekt.",
+    "proposal": "Skapa ett BaseManager-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:a0c5bd0c39d9deb657195015459e1052:l:sv",
+    "source": "Once created one should call :meth:`start` or ``get_server().serve_forever()`` to ensure that the manager object refers to a started manager process.",
+    "previous": "När den har skapats bör man anropa :meth:`start` eller ``get_server().serve_forever()`` för att säkerställa att managerobjektet refererar till en startad managerprocess.",
+    "proposal": "När hanterarobjektet har skapats bör man anropa :meth:`start` eller ``get_server().serve_forever()`` för att säkerställa att det hänvisar till en startad hanterarprocess.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:c5a320d60fa251eff2c4f0b7f3840cea:l:sv",
+    "source": "*address* is the address on which the manager process listens for new connections.  If *address* is ``None`` then an arbitrary one is chosen.",
+    "previous": "*address* är den adress på vilken manager-processen lyssnar efter nya anslutningar.  Om *address* är ``None`` så väljs en godtycklig adress.",
+    "proposal": "*address* är den adress på vilken manager-processen lyssnar efter nya anslutningar.  Om *address* är ``None`` så väljs en godtycklig adress.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:6166ce84de0fcf6407c92cdeea9c569c:l:sv",
+    "source": "*authkey* is the authentication key which will be used to check the validity of incoming connections to the server process.  If *authkey* is ``None`` then ``current_process().authkey`` is used. Otherwise *authkey* is used and it must be a byte string.",
+    "previous": "*authkey* är autentiseringsnyckeln som kommer att användas för att kontrollera giltigheten av inkommande anslutningar till serverprocessen.  Om *authkey* är ``None`` används ``current_process().authkey``. Annars används *authkey* och den måste vara en byte-sträng.",
+    "proposal": "*authkey* är autentiseringsnyckeln som kommer att användas för att kontrollera giltigheten av inkommande anslutningar till serverprocessen.  Om *authkey* är ``None`` används ``current_process().authkey``. Annars används *authkey* och den måste vara en byte-sträng.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:c739e299926285e9522ca5ab0305b004:l:sv",
+    "source": "*serializer* must be ``'pickle'`` (use :mod:`pickle` serialization) or ``'xmlrpclib'`` (use :mod:`xmlrpc.client` serialization).",
+    "previous": "*serializer* måste vara ``'pickle'`` (använd :mod:`pickle` serialisering) eller ``'xmlrpclib'`` (använd :mod:`xmlrpc.client` serialisering).",
+    "proposal": "*serializer* måste vara ``'pickle'`` (använd serialisering med :mod:`pickle`) eller ``'xmlrpclib'`` (använd serialisering med :mod:`xmlrpc.client`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:33fac845ffb050d9d4aeee3cebfa0c49:l:sv",
+    "source": "*shutdown_timeout* is a timeout in seconds used to wait until the process used by the manager completes in the :meth:`shutdown` method. If the shutdown times out, the process is terminated. If terminating the process also times out, the process is killed.",
+    "previous": "*shutdown_timeout* är en timeout i sekunder som används för att vänta tills den process som används av förvaltaren avslutas i metoden :meth:`shutdown`. Om tiden för nedstängning går ut avslutas processen. Om det också tar tid att avsluta processen dödas processen.",
+    "proposal": "*shutdown_timeout* anger hur många sekunder metoden :meth:`shutdown` väntar på att hanterarens process ska avslutas. Om väntetiden löper ut avslutas processen. Om även det tar för lång tid tvångsavslutas processen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:503e896c42be26d7596fbb4b67bf7684:l:sv",
+    "source": "Added the *shutdown_timeout* parameter.",
+    "previous": "Parametern *shutdown_timeout* har lagts till.",
+    "proposal": "Parametern *shutdown_timeout* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:ea868eeafb7c2c7a2fb1983a9076f186:l:sv",
+    "source": "Start a subprocess to start the manager.  If *initializer* is not ``None`` then the subprocess will call ``initializer(*initargs)`` when it starts.",
+    "previous": "Starta en underprocess för att starta hanteraren.  Om *initializer* inte är ``None`` kommer underprocessen att anropa ``initializer(*initargs)`` när den startar.",
+    "proposal": "Starta en underprocess för att starta hanteraren.  Om *initializer* inte är ``None`` kommer underprocessen att anropa ``initializer(*initargs)`` när den startar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:d46f8c1d7acc3e35bad8282178092f43:l:sv",
+    "source": ">>> from multiprocessing.managers import BaseManager\n>>> manager = BaseManager(address=('', 50000), authkey=b'abc')\n>>> server = manager.get_server()\n>>> server.serve_forever()",
+    "previous": ">>> from multiprocessing.managers import BaseManager\n>>> manager = BaseManager(adress=('', 50000), authkey=b'abc')\n>>> server = manager.get_server()\n>>> server.serve_forever()",
+    "proposal": ">>> from multiprocessing.managers import BaseManager\n>>> manager = BaseManager(address=('', 50000), authkey=b'abc')\n>>> server = manager.get_server()\n>>> server.serve_forever()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:de68ec402285527c719bb145f42a8907:l:sv",
+    "source": "Connect a local manager object to a remote manager process::",
+    "previous": "Anslut ett lokalt managerobjekt till en fjärrmanagerprocess::",
+    "proposal": "Anslut ett lokalt hanterarobjekt till en fjärrhanterarprocess::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:0d4a2a455715d7debd84ac658bb4d059:l:sv",
+    "source": ">>> from multiprocessing.managers import BaseManager\n>>> m = BaseManager(address=('127.0.0.1', 50000), authkey=b'abc')\n>>> m.connect()",
+    "previous": ">>> from multiprocessing.managers import BaseManager\n>>> m = BaseManager(adress=('127.0.0.1', 50000), authkey=b'abc')\n>>> m.connect()",
+    "proposal": ">>> from multiprocessing.managers import BaseManager\n>>> m = BaseManager(address=('127.0.0.1', 50000), authkey=b'abc')\n>>> m.connect()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:e6a46b5ae65383b27816bfabe4f2e235:l:sv",
+    "source": "Stop the process used by the manager.  This is only available if :meth:`start` has been used to start the server process.",
+    "previous": "Stoppar den process som används av hanteraren.  Detta är endast tillgängligt om :meth:`start` har använts för att starta serverprocessen.",
+    "proposal": "Stoppar den process som används av hanteraren.  Detta är endast tillgängligt om :meth:`start` har använts för att starta serverprocessen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:d69f40b4c7786e557b655a825bc67abc:l:sv",
+    "source": "This can be called multiple times.",
+    "previous": "Detta kan anropas flera gånger.",
+    "proposal": "Detta kan anropas flera gånger.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:a5f4c491b14493379bbe140137d9068d:l:sv",
+    "source": "A classmethod which can be used for registering a type or callable with the manager class.",
+    "previous": "En klassmetod som kan användas för att registrera en typ eller en anropsbar kod hos managerklassen.",
+    "proposal": "En klassmetod som kan användas för att registrera en typ eller ett anropsbart objekt hos hanterarklassen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:5b2d92dafc4a7ef03d24530e39d8bd51:l:sv",
+    "source": "*typeid* is a \"type identifier\" which is used to identify a particular type of shared object.  This must be a string.",
+    "previous": "*typeid* är en \"typidentifierare\" som används för att identifiera en viss typ av delat objekt.  Detta måste vara en sträng.",
+    "proposal": "*typeid* är en \"typidentifierare\" som används för att identifiera en viss typ av delat objekt.  Detta måste vara en sträng.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:4b894a1c12664b6e1571deca81a2701c:l:sv",
+    "source": "*callable* is a callable used for creating objects for this type identifier.  If a manager instance will be connected to the server using the :meth:`connect` method, or if the *create_method* argument is ``False`` then this can be left as ``None``.",
+    "previous": "*callable* är en callable som används för att skapa objekt för denna typidentifierare.  Om en manager-instans kommer att anslutas till servern med :meth:`connect`-metoden, eller om *create_method*-argumentet är ``False``, kan detta lämnas som ``None``.",
+    "proposal": "*callable* är ett anropsbart objekt som används för att skapa objekt för den här typidentifieraren. Om en hanterarinstans ska anslutas till servern med metoden :meth:`connect`, eller om argumentet *create_method* är ``False``, kan detta lämnas som ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:2f771cd4689c2c24269dd2d3651a0735:l:sv",
+    "source": "*proxytype* is a subclass of :class:`BaseProxy` which is used to create proxies for shared objects with this *typeid*.  If ``None`` then a proxy class is created automatically.",
+    "previous": "*proxytype* är en underklass till :class:`BaseProxy` som används för att skapa proxy för delade objekt med detta *typeid*.  Om ``None`` så skapas en proxyklass automatiskt.",
+    "proposal": "*proxytype* är en underklass till :class:`BaseProxy` som används för att skapa proxy för delade objekt med detta *typeid*.  Om ``None`` så skapas en proxyklass automatiskt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:284cb16d4a941889e18b52a7cd9ac5ed:l:sv",
+    "source": "*create_method* determines whether a method should be created with name *typeid* which can be used to tell the server process to create a new shared object and return a proxy for it.  By default it is ``True``.",
+    "previous": "*create_method* avgör om en metod ska skapas med namnet *typeid* som kan användas för att tala om för serverprocessen att den ska skapa ett nytt delat objekt och returnera en proxy för det.  Som standard är det ``True``.",
+    "proposal": "*create_method* avgör om en metod ska skapas med namnet *typeid* som kan användas för att tala om för serverprocessen att den ska skapa ett nytt delat objekt och returnera en proxy för det.  Som standard är det ``True``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:2ff35eff3a14a841d53a23e9f7f2dafc:l:sv",
+    "source": ":class:`BaseManager` instances also have one read-only property:",
+    "previous": ":class:`BaseManager`-instanser har också en skrivskyddad egenskap:",
+    "proposal": ":class:`BaseManager`-instanser har också en skrivskyddad egenskap:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:c8c3e6ca0c38cbb97ae9777692fc881c:l:sv",
+    "source": "The address used by the manager.",
+    "previous": "Den adress som används av chefen.",
+    "proposal": "Adressen som hanteraren använder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:21e848cad87903b1cbc41d030762be0d:l:sv",
+    "source": "Manager objects support the context management protocol -- see :ref:`typecontextmanager`.  :meth:`~contextmanager.__enter__` starts the server process (if it has not already started) and then returns the manager object.  :meth:`~contextmanager.__exit__` calls :meth:`shutdown`.",
+    "previous": "Manager-objekt stöder kontexthanteringsprotokollet -- se :ref:`typecontextmanager`. :meth:`~contextmanager.__enter__` startar serverprocessen (om den inte redan har startat) och returnerar sedan manager-objektet. :meth:`~contextmanager.__exit__` anropar :meth:`shutdown`.",
+    "proposal": "Hanterarobjekt stöder kontexthanteringsprotokollet. Se :ref:`typecontextmanager`. :meth:`~contextmanager.__enter__` startar serverprocessen om den inte redan har startats och returnerar sedan hanterarobjektet. :meth:`~contextmanager.__exit__` anropar :meth:`shutdown`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:45552ccb74992514eaa024366dd1cf41:l:sv",
+    "source": "In previous versions :meth:`~contextmanager.__enter__` did not start the manager's server process if it was not already started.",
+    "previous": "I tidigare versioner :meth:`~contextmanager.__enter__` startade inte managerns serverprocess om den inte redan var startad.",
+    "proposal": "I tidigare versioner :meth:`~contextmanager.__enter__` startade inte managerns serverprocess om den inte redan var startad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:3e9cf1458b54ec68fd2d055133bc7a3e:l:sv",
+    "source": "A subclass of :class:`BaseManager` which can be used for the synchronization of processes.  Objects of this type are returned by :func:`multiprocessing.Manager`.",
+    "previous": "En underklass till :class:`BaseManager` som kan användas för synkronisering av processer.  Objekt av denna typ returneras av :func:`multiprocessing.Manager`.",
+    "proposal": "En underklass till :class:`BaseManager` som kan användas för synkronisering av processer.  Objekt av denna typ returneras av :func:`multiprocessing.Manager`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:49553e599910ef6f69dd51ecdfaddeec:l:sv",
+    "source": "Its methods create and return :ref:`multiprocessing-proxy_objects` for a number of commonly used data types to be synchronized across processes. This notably includes shared lists and dictionaries.",
+    "previous": "Dess metoder skapar och returnerar :ref:`multiprocessing-proxy_objects` för ett antal vanligt förekommande datatyper som ska synkroniseras mellan processer. Detta inkluderar särskilt delade listor och lexikon.",
+    "proposal": "Dess metoder skapar och returnerar :ref:`multiprocessing-proxy_objects` för ett antal vanligt förekommande datatyper som ska synkroniseras mellan processer. Detta inkluderar särskilt delade listor och ordböcker.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:3c9aff1cb8758a29ded2886de6552cf1:l:sv",
+    "source": "Create a shared :class:`threading.Barrier` object and return a proxy for it.",
+    "previous": "Skapa ett delat :class:`threading.Barrier'-objekt och returnera en proxy för det.",
+    "proposal": "Skapa ett delat :class:`threading.Barrier`-objekt och returnera en proxy för det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:ef6aa1112110bcf254eaeeb4fd7085d5:l:sv",
+    "source": "Create a shared :class:`threading.BoundedSemaphore` object and return a proxy for it.",
+    "previous": "Skapa ett delat :class:`threading.BoundedSemaphore'-objekt och returnera en proxy för det.",
+    "proposal": "Skapa ett delat :class:`threading.BoundedSemaphore`-objekt och returnera en proxy för det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:5173db148fa8867b8ee7a693b24ca733:l:sv",
+    "source": "Create a shared :class:`threading.Condition` object and return a proxy for it.",
+    "previous": "Skapa ett delat :class:`threading.Condition`-objekt och returnera en proxy för det.",
+    "proposal": "Skapa ett delat :class:`threading.Condition`-objekt och returnera en proxy för det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:46669c64cac0d955518e7cf1c34637c5:l:sv",
+    "source": "If *lock* is supplied then it should be a proxy for a :class:`threading.Lock` or :class:`threading.RLock` object.",
+    "previous": "Om *lock* anges bör det vara en proxy för ett :class:`threading.Lock`- eller :class:`threading.RLock`-objekt.",
+    "proposal": "Om *lock* anges bör det vara en proxy för ett :class:`threading.Lock`- eller :class:`threading.RLock`-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:364ed7fbb0fe3521baa22edea2fc3da5:l:sv",
+    "source": "Create a shared :class:`threading.Event` object and return a proxy for it.",
+    "previous": "Skapa ett delat :class:`threading.Event'-objekt och returnera en proxy för det.",
+    "proposal": "Skapa ett delat :class:`threading.Event`-objekt och returnera en proxy för det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:3a3fe6d702ecbcf08d17cb4553eeea7f:l:sv",
+    "source": "Create a shared :class:`threading.Lock` object and return a proxy for it.",
+    "previous": "Skapa ett delat :class:`threading.Lock`-objekt och returnera en proxy för det.",
+    "proposal": "Skapa ett delat :class:`threading.Lock`-objekt och returnera en proxy för det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:c23fb9235828ac706dd86a73f0066f6d:l:sv",
+    "source": "Create a shared :class:`Namespace` object and return a proxy for it.",
+    "previous": "Skapa ett delat :class:`Namespace`-objekt och returnera en proxy för det.",
+    "proposal": "Skapa ett delat :class:`Namespace`-objekt och returnera en proxy för det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:7176fbbad9b68f4b3020367b4dbb4929:l:sv",
+    "source": "Create a shared :class:`queue.Queue` object and return a proxy for it.",
+    "previous": "Skapa ett delat :class:`queue.Queue'-objekt och returnera en proxy för det.",
+    "proposal": "Skapa ett delat :class:`queue.Queue`-objekt och returnera en proxy för det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:45a3966737aa60a6241f9a8989fa9922:l:sv",
+    "source": "Create a shared :class:`threading.RLock` object and return a proxy for it.",
+    "previous": "Skapa ett delat :class:`threading.RLock`-objekt och returnera en proxy för det.",
+    "proposal": "Skapa ett delat :class:`threading.RLock`-objekt och returnera en proxy för det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:99e51b75e3608485a301e650771241c6:l:sv",
+    "source": "Create a shared :class:`threading.Semaphore` object and return a proxy for it.",
+    "previous": "Skapa ett delat :class:`threading.Semaphore'-objekt och returnera en proxy för det.",
+    "proposal": "Skapa ett delat :class:`threading.Semaphore`-objekt och returnera en proxy för det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:29ac533376ce4f0a48b0f9ecbf1a713d:l:sv",
+    "source": "Create an array and return a proxy for it.",
+    "previous": "Skapa en array och returnera en proxy för den.",
+    "proposal": "Skapa en array och returnera en proxy för den.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:b47354804dadd53f2adf9b663d902a35:l:sv",
+    "source": "Create an object with a writable ``value`` attribute and return a proxy for it.",
+    "previous": "Skapa ett objekt med ett skrivbart ``value``-attribut och returnera en proxy för det.",
+    "proposal": "Skapa ett objekt med ett skrivbart ``value``-attribut och returnera en proxy för det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:5a24d45776053371f874ac5871d7071e:l:sv",
+    "source": "Create a shared :class:`dict` object and return a proxy for it.",
+    "previous": "Skapa ett delat :class:`dict`-objekt och returnera en proxy för det.",
+    "proposal": "Skapa ett delat :class:`dict`-objekt och returnera en proxy för det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:0a8f2f1d82a0afcc296bc6fb163c2151:l:sv",
+    "source": "Create a shared :class:`list` object and return a proxy for it.",
+    "previous": "Skapa ett delat :class:`list`-objekt och returnera en proxy för det.",
+    "proposal": "Skapa ett delat :class:`list`-objekt och returnera en proxy för det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
