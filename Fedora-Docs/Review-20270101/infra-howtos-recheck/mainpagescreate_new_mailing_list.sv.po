@@ -1,0 +1,106 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Fedora Infrastructure Howtos\n"
+"PO-Revision-Date: 2027-01-02 00:00+0000\n"
+"Last-Translator: Fedora Swedish translation team\n"
+"Language-Team: Swedish\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Creating a new mailing list"
+msgstr "Skapa en ny e-postlista"
+
+msgid "Log into mailman01.rdu3.fedoraproject.org"
+msgstr "Logga in på mailman01.rdu3.fedoraproject.org"
+
+msgid "Run the following command:"
+msgstr "Kör följande kommando:"
+
+msgid ""
+"sudo -u mailman mailman3 create <listname>@lists.fedora(project|hosted).org "
+"--owner <username>@fedoraproject.org --notify\n"
+msgstr ""
+"sudo -u mailman mailman3 create <listname>@lists.fedora(project|hosted).org "
+"--owner <username>@fedoraproject.org --notify\n"
+
+msgid ""
+"List names should make sense, and not contain the words `fedora` or `list` -"
+" the fact that it has to do with Fedora and that it's a list are both "
+"obvious from the domain of the email address."
+msgstr ""
+"Listnamn bör vara begripliga och inte innehålla orden `fedora` eller `list`."
+" Det framgår redan av e-postadressens domän att listan hör till Fedora."
+
+msgid ""
+"Enable DMARC mitigation for the new mailing list by running mailman playbook"
+msgstr ""
+"Aktivera DMARC-hantering för den nya e-postlistan genom att köra Mailman-"
+"spelboken."
+
+msgid ""
+"ansible-playbook /srv/web/infra/ansible/playbooks/groups/mailman.yml -t "
+"dmarc\n"
+msgstr ""
+"ansible-playbook /srv/web/infra/ansible/playbooks/groups/mailman.yml -t "
+"dmarc\n"
+
+msgid "Making the list private"
+msgstr "Göra listan privat"
+
+msgid ""
+"Internal SIG mailing lists are usually set as private. The reason for this "
+"is because these lists receive bugzilla bugs including private bugs, which "
+"shouldn't be visible to everyone.  You need to do the following after the "
+"list is created (admin permissions needed):"
+msgstr ""
+"Interna e-postlistor för SIG:ar är vanligen privata. De tar emot Bugzilla-"
+"ärenden, även privata sådana, som inte bör vara synliga för alla. Gör "
+"följande när listan har skapats. Administratörsbehörighet krävs."
+
+msgid ""
+"Log in to link:https://lists.fedoraproject.org/[mailing lists interface]"
+msgstr ""
+"Logga in i link:https://lists.fedoraproject.org/[gränssnittet för "
+"e-postlistor]"
+
+msgid "Find the new mailing list and open it"
+msgstr "Leta upp och öppna den nya e-postlistan"
+
+msgid "Click on `Manage this list` in top bar"
+msgstr "Klicka på `Manage this list` i den övre menyraden"
+
+msgid "Click on `Settings`"
+msgstr "Klicka på `Settings`"
+
+msgid "Set `Show list on index page` to `No`"
+msgstr "Ställ in `Show list on index page` på `No`"
+
+msgid "In `Archiving` menu set `Archive policy` to `Private archives`"
+msgstr "Välj `Private archives` för `Archive policy` i menyn `Archiving`"
+
+msgid ""
+"In `Member Policy` menu set `Subscription Policy` to `Confirm, then "
+"moderate`"
+msgstr ""
+"Välj `Confirm, then moderate` för `Subscription Policy` i menyn `Member "
+"Policy`"
+
+msgid ""
+"In link:https://id.fedoraproject.org/ipa/ui[IPA interface] add this mailing "
+"list to `mailing list address` field of the group"
+msgstr ""
+"Lägg till e-postlistan i fältet `mailing list address` för gruppen i "
+"link:https://id.fedoraproject.org/ipa/ui[IPA-gränssnittet]"
+
+msgid "Using the mailing list for bugzilla"
+msgstr "Använda e-postlistan för Bugzilla"
+
+msgid ""
+"This is on the group to setup. Once they have their own mailing list they "
+"need to create an account on bugzilla with the mailing list address."
+msgstr ""
+"Därefter ansvarar gruppen för inställningarna. När gruppen har en egen "
+"e-postlista behöver den skapa ett Bugzilla-konto med listans adress."
