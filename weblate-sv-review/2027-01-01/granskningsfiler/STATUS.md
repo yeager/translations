@@ -19,6 +19,7 @@ Status bygger på lokala ögonblicksbilder och dokumenterade återläsningar. We
 | privacyidea | 4650 / 4650 | 4 650 lokala rader granskade. De tre komponenterna är låsta för publicering med befintlig behörighet. |
 | pulp | 351 / 351 | 351 lokala rader granskade. 345 ändringar verifierade. |
 | stellarium-mobile | 605 / 605 | 605 lokala rader granskade. 62 föreslagna ändringar har blandad status, inklusive sex HTTP-fel, ett lås och 55 utan bekräftad publicering. |
+| rust-coreutils | pågående, 2 205 aktuella rader | Alla fem verktyg körda. 12 rättelser verifierade via API efter försök med helfiler i webbläsaren. 7 rättelser i join, env och stat blockerade av Weblates underhållslås. Ytterligare semantisk kontroll av långa hjälpsidor återstår. En äldre källrad har försvunnit. Se rust-coreutils-review.tar.gz. |
 | speakthat | 2 108 / 2 108 | Alla komponentrader språkgranskade. 2 077 matchar Weblate, 31 skrivskyddade med lokala översättningar. Hela strings-filen importerad, 95 uppdateringar enligt Weblate. Se speakthat-reviewed.tar.gz. |
 | stashix | 1 237 / 1 237 | Alla komponentrader språkgranskade. 1 237 matchar Weblate efter import av hela default- och error-filerna via webbläsaren. Se stashix-reviewed.tar.gz. |
 | tandem | 6706 / 6706 | 6 706 lokala rader granskade. 6 531 ändringar verifierade. |
