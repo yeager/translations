@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:224f9abb1cbb2bcf6b31723c14044b53:l:sv",
+    "source": "Enqueues the result of preparing the LogRecord. Should an exception occur (e.g. because a bounded queue has filled up), the :meth:`~logging.Handler.handleError` method is called to handle the error. This can result in the record silently being dropped (if :data:`logging.raiseExceptions` is ``False``) or a message printed to ``sys.stderr`` (if :data:`logging.raiseExceptions` is ``True``).",
+    "previous": "Ställer resultatet av förberedelsen av LogRecord i kö. Om ett undantag inträffar (t.ex. för att en begränsad kö har fyllts upp), anropas metoden :meth:`~logging.Handler.handleError` för att hantera felet. Detta kan resultera i att posten tyst släpps (om :data:`logging.raiseExceptions` är ``False``) eller ett meddelande skrivs ut till ``sys.stderr`` (om :data:`logging.raiseExceptions` är ``True``).",
+    "proposal": "Lägger resultatet av förberedelsen av LogRecord i kön. Om ett undantag inträffar, till exempel för att en begränsad kö har fyllts, anropas :meth:`~logging.Handler.handleError` för att hantera felet. Då kan posten släppas utan meddelande om :data:`logging.raiseExceptions` är ``False``, eller ett meddelande skrivas till ``sys.stderr`` om värdet är ``True``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:edeb80512f232d25ad17d20795021256:l:sv",
+    "source": "Prepares a record for queuing. The object returned by this method is enqueued.",
+    "previous": "Förbereder en post för köbildning. Det objekt som returneras av denna metod köas.",
+    "proposal": "Förbereder en post för att läggas i kön. Objektet som metoden returnerar läggs i kön.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:1a0eabbfc78c337dd4a2ae7b68b6339f:l:sv",
+    "source": "The base implementation formats the record to merge the message, arguments, exception and stack information, if present.  It also removes unpickleable items from the record in-place. Specifically, it overwrites the record's :attr:`msg` and :attr:`message` attributes with the merged message (obtained by calling the handler's :meth:`format` method), and sets the :attr:`args`, :attr:`exc_info` and :attr:`exc_text` attributes to ``None``.",
+    "previous": "Basimplementeringen formaterar posten för att sammanfoga meddelandet, argumenten, undantaget och stackinformationen, om sådan finns.  Den tar också bort icke-picklebara objekt från posten på plats. Specifikt skriver den över postens attribut :attr:`msg` och :attr:`message` med det sammanslagna meddelandet (som erhålls genom att anropa hanterarens metod :meth:`format`), och sätter attributen :attr:`args`, :attr:`exc_info` och :attr:`exc_text` till ``None``.",
+    "proposal": "Basimplementeringen formaterar posten för att sammanfoga meddelandet, argumenten och eventuell undantags- och stackinformation. Den tar också bort objekt som inte kan picklas direkt ur posten. Den skriver över attributen :attr:`msg` och :attr:`message` med det sammanfogade meddelandet från hanterarens :meth:`format`-metod och sätter :attr:`args`, :attr:`exc_info` och :attr:`exc_text` till ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:245ec3434bbf524989187e522fe70371:l:sv",
+    "source": "You might want to override this method if you want to convert the record to a dict or JSON string, or send a modified copy of the record while leaving the original intact.",
+    "previous": "Du kanske vill åsidosätta den här metoden om du vill konvertera posten till en dict- eller JSON-sträng, eller skicka en modifierad kopia av posten medan originalet förblir intakt.",
+    "proposal": "Du kan åsidosätta metoden om du vill konvertera posten till en ordbok eller JSON-sträng, eller skicka en ändrad kopia utan att ändra originalet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:a2874a1e780da2ca6b0a286b32f666a3:l:sv",
+    "source": "The base implementation formats the message with arguments, sets the ``message`` and ``msg`` attributes to the formatted message and sets the ``args`` and ``exc_text`` attributes to ``None`` to allow pickling and to prevent further attempts at formatting. This means that a handler on the :class:`QueueListener` side won't have the information to do custom formatting, e.g. of exceptions. You may wish to subclass ``QueueHandler`` and override this method to e.g. avoid setting ``exc_text`` to ``None``. Note that the ``message`` / ``msg`` / ``args`` changes are related to ensuring the record is pickleable, and you might or might not be able to avoid doing that depending on whether your ``args`` are pickleable. (Note that you may have to consider not only your own code but also code in any libraries that you use.)",
+    "previous": "Basimplementationen formaterar meddelandet med argument, sätter attributen ``message`` och ``msg`` till det formaterade meddelandet och sätter attributen ``args`` och ``exc_text`` till ``None`` för att tillåta pickling och för att förhindra ytterligare försök till formatering. Detta innebär att en hanterare på :class:`QueueListener`\\-sidan inte kommer att ha informationen för att göra anpassad formatering, t.ex. av undantag. Du kanske vill underklassa ``QueueHandler`` och åsidosätta denna metod för att t.ex. undvika att sätta ``exc_text`` till ``None``. Observera att ``message`` / ``msg`` / ``args`` ändringarna är relaterade till att säkerställa att posten är pickleable, och du kanske eller kanske inte kan undvika att göra det beroende på om din ``args`` är pickleable. (Observera att du kan behöva överväga inte bara din egen kod utan också kod i alla bibliotek som du använder)",
+    "proposal": "Basimplementeringen formaterar meddelandet med argumenten, sätter ``message`` och ``msg`` till det formaterade meddelandet och ``args`` och ``exc_text`` till ``None``. Det gör att posten kan picklas och förhindrar ytterligare formatering. En hanterare på :class:`QueueListener`-sidan saknar då information för anpassad formatering, till exempel av undantag. Du kan skapa en underklass till ``QueueHandler`` och åsidosätta metoden för att exempelvis undvika att sätta ``exc_text`` till ``None``. Ändringarna av ``message``, ``msg`` och ``args`` behövs för att säkerställa att posten kan picklas. Om de går att undvika beror på om dina ``args`` kan picklas. Det kan bero på både din egen kod och koden i biblioteken du använder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:dcadb5e9762de75e088763f78873bfde:l:sv",
+    "source": "Enqueues the record on the queue using ``put_nowait()``; you may want to override this if you want to use blocking behaviour, or a timeout, or a customized queue implementation.",
+    "previous": "Lägger in posten i kön med hjälp av ``put_nowait()``; du kanske vill åsidosätta detta om du vill använda blockeringsbeteende, en timeout eller en anpassad köimplementering.",
+    "proposal": "Lägger posten i kön med ``put_nowait()``. Du kan åsidosätta metoden om du vill använda blockerande beteende, en tidsgräns eller en anpassad köimplementation.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:0d7c752f25c2e86e881f3c619dfb6211:l:sv",
+    "source": "When created via configuration using :func:`~logging.config.dictConfig`, this attribute will contain a :class:`QueueListener` instance for use with this handler. Otherwise, it will be ``None``.",
+    "previous": "När detta attribut skapas via konfiguration med :func:`~logging.config.dictConfig`, kommer det att innehålla en :class:`QueueListener`\\-instans för användning med denna hanterare. Annars kommer det att vara ``None``.",
+    "proposal": "När attributet skapas via konfiguration med :func:`~logging.config.dictConfig` innehåller det en :class:`QueueListener`-instans för denna hanterare. Annars är värdet ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:aec24c02c93d35948f1b589a90ae966f:l:sv",
+    "source": "QueueListener",
+    "previous": "QueueListener",
+    "proposal": "QueueListener",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:ea00e9da68211163e1091fa75d74917a:l:sv",
+    "source": "Along with the :class:`QueueHandler` class, :class:`QueueListener` can be used to let handlers do their work on a separate thread from the one which does the logging. This is important in web applications and also other service applications where threads servicing clients need to respond as quickly as possible, while any potentially slow operations (such as sending an email via :class:`SMTPHandler`) are done on a separate thread.",
+    "previous": "Tillsammans med klassen :class:`QueueHandler` kan :class:`QueueListener` användas för att låta hanterare utföra sitt arbete på en separat tråd från den som utför loggningen. Detta är viktigt i webbapplikationer och även andra tjänsteapplikationer där trådar som betjänar klienter måste svara så snabbt som möjligt, medan alla potentiellt långsamma operationer (som att skicka ett e-postmeddelande via :class:`SMTPHandler`) görs på en separat tråd.",
+    "proposal": "Tillsammans kan :class:`QueueHandler` och :class:`QueueListener` låta hanterare arbeta i en annan tråd än den som loggar. Det är viktigt i webbapplikationer och andra tjänsteprogram där trådar som betjänar klienter behöver svara snabbt, medan potentiellt långsamma operationer, som att skicka e-post via :class:`SMTPHandler`, utförs i en separat tråd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:5803f40cd00a96620da337ff24853a6b:l:sv",
+    "source": "Returns a new instance of the :class:`QueueListener` class. The instance is initialized with the queue to send messages to and a list of handlers which will handle entries placed on the queue. The queue can be any queue-like object; it's passed as-is to the :meth:`dequeue` method, which needs to know how to get messages from it. The queue is not *required* to have the task tracking API (though it's used if available), which means that you can use :class:`~queue.SimpleQueue` instances for *queue*.",
+    "previous": "Returnerar en ny instans av :class:`QueueListener`\\-klassen. Instansen initialiseras med den kö som meddelanden ska skickas till och en lista över hanterare som ska hantera poster som placeras i kön. Kön kan vara vilket köliknande objekt som helst; den skickas som den är till :meth:`dequeue`\\-metoden, som måste veta hur man hämtar meddelanden från den. Det är inte *krävt* att kön har API för uppgiftsspårning (även om det används om det finns tillgängligt), vilket innebär att du kan använda :class:`~queue.SimpleQueue`\\-instanser för *queue*.",
+    "proposal": "Returnerar en ny instans av klassen :class:`QueueListener`, initierad med kön som meddelandena ska skickas till och en lista med hanterare för posterna i kön. Kön kan vara vilket köliknande objekt som helst. Det skickas oförändrat till :meth:`dequeue`, som behöver veta hur meddelanden hämtas från det. Kön behöver inte ha API:et för uppgiftsspårning, men det används om det finns. Därför kan instanser av :class:`~queue.SimpleQueue` användas som *queue*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:d264d0897f3d9c2ea96e2d17f14ed3a1:l:sv",
+    "source": "If ``respect_handler_level`` is ``True``, a handler's level is respected (compared with the level for the message) when deciding whether to pass messages to that handler; otherwise, the behaviour is as in previous Python versions - to always pass each message to each handler.",
+    "previous": "Om ``respect_handler_level`` är ``True``, respekteras en hanterares nivå (jämfört med nivån för meddelandet) när man bestämmer om meddelanden ska skickas till den hanteraren; annars är beteendet som i tidigare Python-versioner - att alltid skicka varje meddelande till varje hanterare.",
+    "proposal": "Om ``respect_handler_level`` är ``True`` beaktas hanterarens nivå i förhållande till meddelandets nivå när systemet avgör om meddelandet ska skickas till hanteraren. Annars skickas varje meddelande alltid till varje hanterare, som i tidigare Python-versioner.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:922f444850b42ce84954157901edbe17:l:sv",
+    "source": "The ``respect_handler_level`` argument was added.",
+    "previous": "Argumentet ``respect_handler_level`` har lagts till.",
+    "proposal": "Argumentet ``respect_handler_level`` har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:a7cbd5758c81f24deea12ae4ece8d399:l:sv",
+    "source": ":class:`QueueListener` can now be used as a context manager via :keyword:`with`. When entering the context, the listener is started. When exiting the context, the listener is stopped. :meth:`~contextmanager.__enter__` returns the :class:`QueueListener` object.",
+    "previous": ":class:`QueueListener` kan nu användas som en kontexthanterare via :keyword:`with`. När du går in i kontexten startas lyssnaren. När kontexten lämnas stoppas lyssnaren. :meth:`~contextmanager.__enter__` returnerar objektet :class:`QueueListener`.",
+    "proposal": ":class:`QueueListener` kan nu användas som kontexthanterare med :keyword:`with`. När kontexten öppnas startas lyssnaren och när den lämnas stoppas lyssnaren. :meth:`~contextmanager.__enter__` returnerar :class:`QueueListener`-objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:fcbf863b6c4fb524bed1e4224eaf3b46:l:sv",
+    "source": "Dequeues a record and return it, optionally blocking.",
+    "previous": "Avköper en post och returnerar den, eventuellt med blockering.",
+    "proposal": "Hämtar och returnerar en post från kön, vid behov med blockering.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:c99cb6c7a6313671b394fef1ed530699:l:sv",
+    "source": "The base implementation uses ``get()``. You may want to override this method if you want to use timeouts or work with custom queue implementations.",
+    "previous": "Basimplementeringen använder ``get()``. Du kanske vill åsidosätta den här metoden om du vill använda timeouts eller arbeta med anpassade köimplementeringar.",
+    "proposal": "Basimplementeringen använder ``get()``. Du kanske vill åsidosätta den här metoden om du vill använda timeouts eller arbeta med anpassade köimplementeringar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:d498224fdf89da13b3cde9e52a7229e1:l:sv",
+    "source": "Prepare a record for handling.",
+    "previous": "Förbered en post för hantering.",
+    "proposal": "Förbered en post för hantering.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:fda37aa6b957f17e4ff90c1f2e1e5724:l:sv",
+    "source": "This implementation just returns the passed-in record. You may want to override this method if you need to do any custom marshalling or manipulation of the record before passing it to the handlers.",
+    "previous": "Denna implementation returnerar bara den överlämnade posten. Du kanske vill åsidosätta den här metoden om du behöver göra någon anpassad marshalling eller manipulation av posten innan du skickar den till hanterarna.",
+    "proposal": "Den här implementationen returnerar bara den inkommande posten. Du kan åsidosätta metoden om du behöver konvertera eller bearbeta posten på något särskilt sätt innan den skickas till hanterarna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:28776af77a2bf500d76250704185a43d:l:sv",
+    "source": "Handle a record.",
+    "previous": "Hantera en post.",
+    "proposal": "Hantera en post.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:4edc2786bdb696776aea807930868cff:l:sv",
+    "source": "This just loops through the handlers offering them the record to handle. The actual object passed to the handlers is that which is returned from :meth:`prepare`.",
+    "previous": "Detta är bara en loop genom hanterarna som erbjuder dem en post att hantera. Det faktiska objektet som skickas till hanterarna är det som returneras från :meth:`prepare`.",
+    "proposal": "Metoden går igenom hanterarna och låter dem hantera posten. Objektet som skickas till hanterarna är det som :meth:`prepare` returnerar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:5b2183e9a22020c25df16adb57b09a75:l:sv",
+    "source": "Starts the listener.",
+    "previous": "Startar lyssnaren.",
+    "proposal": "Startar lyssnaren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:b585f3e5a4936b4762adb2b38939a554:l:sv",
+    "source": "This starts up a background thread to monitor the queue for LogRecords to process.",
+    "previous": "Detta startar en bakgrundstråd som övervakar kön för LogRecords som ska behandlas.",
+    "proposal": "Startar en bakgrundstråd som övervakar kön efter LogRecord-objekt som ska behandlas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:c7d53259ca307e4f905c01caba5ca238:l:sv",
+    "source": "Raises :exc:`RuntimeError` if called and the listener is already running.",
+    "previous": "Utlöser :exc:`RuntimeError` om den anropas och lyssnaren redan är igång.",
+    "proposal": "Höjer :exc:`RuntimeError` om lyssnaren redan körs när metoden anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:573dbd6431a9394b1442fbac00b88dac:l:sv",
+    "source": "Stops the listener.",
+    "previous": "Stoppar lyssnaren.",
+    "proposal": "Stoppar lyssnaren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:823d341501a30f6341b28e8577ea3838:l:sv",
+    "source": "This asks the thread to terminate, and then waits for it to do so. Note that if you don't call this before your application exits, there may be some records still left on the queue, which won't be processed.",
+    "previous": "Detta ber tråden att avslutas och väntar sedan på att den ska göra det. Observera att om du inte anropar detta innan programmet avslutas, kan det finnas några poster kvar i kön som inte kommer att behandlas.",
+    "proposal": "Metoden ber tråden att avslutas och väntar sedan på att den gör det. Om du inte anropar metoden innan programmet avslutas kan poster bli kvar i kön utan att behandlas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:39819b165e94d4e4432962c9a7d9216a:l:sv",
+    "source": "Writes a sentinel to the queue to tell the listener to quit. This implementation uses ``put_nowait()``.  You may want to override this method if you want to use timeouts or work with custom queue implementations.",
+    "previous": "Skriver en sentinel till kön för att tala om för lyssnaren att den ska sluta. Den här implementationen använder ``put_nowait()``.  Du kanske vill åsidosätta den här metoden om du vill använda timeouts eller arbeta med anpassade köimplementeringar.",
+    "proposal": "Skriver ett stoppvärde till kön för att tala om för lyssnaren att den ska avslutas. Implementeringen använder ``put_nowait()``. Du kan åsidosätta metoden om du vill använda tidsgränser eller anpassade köimplementationer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:df5a17834798b4027c89ac882ad9efe2:l:sv",
+    "source": "Module :mod:`logging`",
+    "previous": "Modul :mod:`logging`",
+    "proposal": "Modul :mod:`logging`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:620c53123df4c56fd688d8f777a60be9:l:sv",
+    "source": "API reference for the logging module.",
+    "previous": "API-referens för loggningsmodulen.",
+    "proposal": "API-referens för loggningsmodulen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:b6b9303a5c8efc4322c1fc473d8ac069:l:sv",
+    "source": "Module :mod:`logging.config`",
+    "previous": "Modul :mod:`logging.config`",
+    "proposal": "Modul :mod:`logging.config`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:4eeafc571298cd0e6d1105828a9df7c4:l:sv",
+    "source": "Configuration API for the logging module.",
+    "previous": "Konfigurations-API för loggningsmodulen.",
+    "proposal": "Konfigurations-API för loggningsmodulen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--lzma:s:8e43ec8daa981ed680ac6ce879a2d384:l:sv",
+    "source": ":mod:`!lzma` --- Compression using the LZMA algorithm",
+    "previous": ":mod:`!lzma` --- Komprimering med hjälp av LZMA-algoritmen",
+    "proposal": ":mod:`!lzma` --- Komprimering med LZMA-algoritmen",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--lzma:s:73eb1fa9b42b1b41db8147297e81571b:l:sv",
+    "source": "**Source code:** :source:`Lib/lzma.py`",
+    "previous": "**Källkod:** :source:`Lib/lzma.py`",
+    "proposal": "**Källkod:** :source:`Lib/lzma.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--lzma:s:fde44c3a11e86654d208ab36919914ec:l:sv",
+    "source": "This module provides classes and convenience functions for compressing and decompressing data using the LZMA compression algorithm. Also included is a file interface supporting the ``.xz`` and legacy ``.lzma`` file formats used by the :program:`xz` utility, as well as raw compressed streams.",
+    "previous": "Denna modul innehåller klasser och bekvämlighetsfunktioner för komprimering och dekomprimering av data med hjälp av LZMA-komprimeringsalgoritmen. Dessutom ingår ett filgränssnitt som stöder filformaten ``.xz`` och ``.lzma`` som används av verktyget :program:`xz`, samt råkomprimerade strömmar.",
+    "proposal": "Modulen tillhandahåller klasser och hjälpfunktioner för att komprimera och dekomprimera data med LZMA-algoritmen. Den har också ett filgränssnitt som stöder filformaten ``.xz`` och det äldre ``.lzma``, som används av verktyget :program:`xz`, samt råa komprimerade strömmar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--lzma:s:91a8ff013e363a0e13c9c20724781ba9:l:sv",
+    "source": "The interface provided by this module is very similar to that of the :mod:`bz2` module. Note that :class:`LZMAFile` and :class:`bz2.BZ2File` are *not* thread-safe, so if you need to use a single :class:`LZMAFile` instance from multiple threads, it is necessary to protect it with a lock.",
+    "previous": "Gränssnittet som tillhandahålls av denna modul är mycket likt det i modulen :mod:`bz2`. Observera att :class:`LZMAFile` och :class:`bz2.BZ2File` är *inte* trådsäkra, så om du behöver använda en enda :class:`LZMAFile`\\-instans från flera trådar, är det nödvändigt att skydda den med ett lås.",
+    "proposal": "Gränssnittet liknar det i modulen :mod:`bz2`. Observera att :class:`LZMAFile` och :class:`bz2.BZ2File` *inte* är trådsäkra. Om flera trådar behöver använda samma :class:`LZMAFile`-instans måste du därför skydda den med ett lås.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--lzma:s:34933d3dcf11da82a8691b838827c774:l:sv",
+    "source": "This exception is raised when an error occurs during compression or decompression, or while initializing the compressor/decompressor state.",
+    "previous": "Detta undantag uppstår när ett fel inträffar under komprimering eller dekomprimering, eller under initiering av kompressor/dekompressortillståndet.",
+    "proposal": "Undantaget höjs när ett fel inträffar vid komprimering eller dekomprimering, eller när kompressorns eller dekompressorns tillstånd initieras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--lzma:s:917a1f6c0e3d6d4b572f22d7cc35cca1:l:sv",
+    "source": "Reading and writing compressed files",
+    "previous": "Läsa och skriva komprimerade filer",
+    "proposal": "Läsa och skriva komprimerade filer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--lzma:s:a0ed854b9d59d200c5fd56d5e16a6a1a:l:sv",
+    "source": "Open an LZMA-compressed file in binary or text mode, returning a :term:`file object`.",
+    "previous": "Öppna en LZMA-komprimerad fil i binär- eller textläge och returnera ett :term:`file object`.",
+    "proposal": "Öppnar en LZMA-komprimerad fil i binärt läge eller textläge och returnerar ett :term:`file object`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--lzma:s:40f86f053c439b7dda3887b86c5ca4d1:l:sv",
+    "source": "The *filename* argument can be either an actual file name (given as a :class:`str`, :class:`bytes` or :term:`path-like <path-like object>` object), in which case the named file is opened, or it can be an existing file object to read from or write to.",
+    "previous": "Argumentet *filnamn* kan antingen vara ett faktiskt filnamn (givet som ett :class:`str`, :class:`bytes` eller :term:`path-like <path-like object>`\\-objekt), i vilket fall den namngivna filen öppnas, eller ett befintligt filobjekt att läsa från eller skriva till.",
+    "proposal": "Argumentet *filename* kan vara ett filnamn som anges som :class:`str`, :class:`bytes` eller ett :term:`sökvägsliknande objekt <path-like object>`. Då öppnas den angivna filen. Det kan också vara ett befintligt filobjekt att läsa från eller skriva till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--lzma:s:49d4c2d081454bf5136cc077e3d07bbf:l:sv",
+    "source": "The *mode* argument can be any of ``\"r\"``, ``\"rb\"``, ``\"w\"``, ``\"wb\"``, ``\"x\"``, ``\"xb\"``, ``\"a\"`` or ``\"ab\"`` for binary mode, or ``\"rt\"``, ``\"wt\"``, ``\"xt\"``, or ``\"at\"`` for text mode. The default is ``\"rb\"``.",
+    "previous": "Argumentet *mode* kan vara något av ``\"r\"``, ``\"rb\"``, ``\"w\"``, ``\"wb\"``, ``\"x\"``, ``\"xb\"``, ``\"a\"`` eller ``\"ab\"`` för binärt läge, eller ``\"rt\"``, ``\"wt\"``, ``\"xt\"`` eller ``\"at\"`` för textläge. Standardvärdet är ``\"rb\"``.",
+    "proposal": "Argumentet *mode* kan vara något av ``\"r\"``, ``\"rb\"``, ``\"w\"``, ``\"wb\"``, ``\"x\"``, ``\"xb\"``, ``\"a\"`` eller ``\"ab\"`` för binärt läge, eller ``\"rt\"``, ``\"wt\"``, ``\"xt\"`` eller ``\"at\"`` för textläge. Standardvärdet är ``\"rb\"``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--lzma:s:18685b58609bd556ede6937ab255e7f9:l:sv",
+    "source": "When opening a file for reading, the *format* and *filters* arguments have the same meanings as for :class:`LZMADecompressor`. In this case, the *check* and *preset* arguments should not be used.",
+    "previous": "När en fil öppnas för läsning har argumenten *format* och *filters* samma innebörd som för :class:`LZMADecompressor`. I det här fallet ska argumenten *check* och *preset* inte användas.",
+    "proposal": "När en fil öppnas för läsning har argumenten *format* och *filters* samma innebörd som för :class:`LZMADecompressor`. I det här fallet ska argumenten *check* och *preset* inte användas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--lzma:s:f435a39d9a611b3f36693ad2c8c514b2:l:sv",
+    "source": "When opening a file for writing, the *format*, *check*, *preset* and *filters* arguments have the same meanings as for :class:`LZMACompressor`.",
+    "previous": "När en fil öppnas för skrivning har argumenten *format*, *check*, *preset* och *filters* samma innebörd som för :class:`LZMACompressor`.",
+    "proposal": "När en fil öppnas för skrivning har argumenten *format*, *check*, *preset* och *filters* samma innebörd som för :class:`LZMACompressor`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
