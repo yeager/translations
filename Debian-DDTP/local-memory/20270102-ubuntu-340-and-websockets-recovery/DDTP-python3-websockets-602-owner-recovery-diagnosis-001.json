@@ -1,0 +1,16 @@
+{
+  "scope": "Read-only diagnosis of failed 602 owner-edit dry run; no DDTSS write",
+  "checked_at": 1798908776.5589063,
+  "package": "python3-websockets",
+  "prior_live_evidence": "DDTP-python3-websockets-602-pending-elsewhere-readonly-001.json",
+  "prior_live_evidence_sha256": "ee669980e2d350df66cff05bcb4f30f2b471e438bbd0fe85b6d04dba2116c3c4",
+  "observed_owner": "yeager",
+  "queue_note": "owner, had 0",
+  "live_candidate_sha256": "894fc2800c739f3d0225c3c42c1c72c95d203cd3201186ca8cae11e68d379dce",
+  "source_sha256": "6adb50cf8f80016acc7726dbb45d7b3d7b087293bf6e9b655cab784484ae72e5",
+  "cause": "DDTSSClient.get_review_page strips outer whitespace from ddtss-english-long <pre>; saved signed English begins with exactly one leading space, making raw sha of form source differ although text and all remaining bytes match. No intervening worker edit observed: live candidate remained hash 894fc280 and queue had 0 reviews.",
+  "fix": "Targeted ExactSourceDisplayClient restores only that exact one leading space after verifying every other source byte and exact short; existing correct_one global paced lock and prewrite live recheck remain active.",
+  "local_tests": "8 passed",
+  "live_dry_run": "ready_owner_edit; account_action false",
+  "live_writes": false
+}

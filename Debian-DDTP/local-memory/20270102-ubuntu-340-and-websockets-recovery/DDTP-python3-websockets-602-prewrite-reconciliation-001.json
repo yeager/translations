@@ -1,0 +1,20 @@
+{
+  "package": "python3-websockets",
+  "scope": "Local prewrite refusal reconciliation and strict paragraph-format fix; no DDTSS write",
+  "checked_at": 1798908971.2352436,
+  "candidate_sha256": "e05854f0625e09369adf4e51347a743178d79c58bcd275ef691ab9186c836b0d",
+  "source_sha256": "6adb50cf8f80016acc7726dbb45d7b3d7b087293bf6e9b655cab784484ae72e5",
+  "journal": "DDTP-websockets-602-owner-recovery.jsonl",
+  "journal_sha256": "d7c2ad01d8300dd009a0eecdaa5c6d02825ed06bb89205e4ec44860759ff5fbb",
+  "journal_statuses": [
+    "attempt_started",
+    "needs_check",
+    "prewrite_refused"
+  ],
+  "failure": "correct_one counted only newline plus one-space dot separator, but reviewed candidate uses two spaces before the dot. Both source and candidate have two paragraphs separators under strict dot-only matching.",
+  "prewrite_proof": "The exact raised ValueError occurs before paced_submit_review in correct_one. No POST path was reached by this attempt. Mocked boundary test verifies the repaired candidate reaches the POST call and a missing separator still fails before it.",
+  "fix": "Count dot-only separator lines with newline + optional horizontal whitespace + dot + optional horizontal whitespace + newline; require same source/candidate paragraph count. Candidate text and hashes unchanged.",
+  "tests": "10 focused tests passed",
+  "read_only_dry_run": "ready_owner_edit; account_action false",
+  "live_writes": false
+}
