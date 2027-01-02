@@ -1,0 +1,26 @@
+[
+  {
+    "source": "There are a few main challenges with building React Native applications on F-Droid:",
+    "context": null,
+    "before": "Det finns några huvudsakliga utmaningar med att bygga React Native-appar på F-Droid",
+    "after": "Det finns några huvudsakliga utmaningar med att bygga React Native-appar på F-Droid:"
+  },
+  {
+    "source": "The next thing we need, which may not be required in your case, is to get a recent enough version of `node` and `yarn`. F-Droid uses Debian Stretch for the build system, which didn't even have a recent enough `node` version in backports. So the easiest way to get node was using a pre-built binary, and verify its checksum, and then installing `yarn` using `npm`. This is how it looks like:",
+    "context": null,
+    "before": "Nästa sak vi behöver, och som kanske inte krävs i ditt fall, är en tillräckligt ny version av `node` och `yarn`. F-Droid använder Debian Stretch för byggsystemet, som inte ens i backports hade en tillräckligt ny version av `node`. Det enklaste sättet att få Node var därför att använda en förbyggd binärfil, verifiera dess kontrollsumma och sedan installera `yarn` med `npm`. Så här ser det ut",
+    "after": "Nästa sak vi behöver, och som kanske inte krävs i ditt fall, är en tillräckligt ny version av `node` och `yarn`. F-Droid använder Debian Stretch för byggsystemet. Inte ens i distributionens backports fanns en tillräckligt ny version av `node`. Det enklaste sättet att få tag på Node var därför att använda en förbyggd binärfil, kontrollera dess kontrollsumma och sedan installera `yarn` med `npm`. Så här ser det ut:"
+  },
+  {
+    "source": "Now we should have everything we need to get our React Native app to build, though the builds will still fail. The reason for that is that F-Droid automatically detects potentially non-free dependencies in the build, and won't let the build continue if found. Therefore, the next thing we should do is to tell it to automatically get rid of all of the non-free dependencies pulled by our JavaScript deps, like so:",
+    "context": null,
+    "before": "Nu bör vi ha allt som behövs för att bygga vår React Native-app, men byggena kommer fortfarande att misslyckas. Orsaken är att F-Droid automatiskt upptäcker potentiellt ofria beroenden i bygget och stoppar det om sådana hittas. Nästa steg är därför att låta F-Droid automatiskt ta bort alla ofria beroenden som våra JavaScript-beroenden har hämtat, så här",
+    "after": "Nu bör vi ha allt som behövs för att bygga vår React Native-app, men byggena kommer fortfarande att misslyckas. Orsaken är att F-Droid automatiskt upptäcker potentiellt ofria beroenden i bygget och stoppar det om sådana hittas. Nästa steg är därför att låta F-Droid automatiskt ta bort de potentiellt ofria beroenden som våra JavaScript-beroenden har hämtat, så här:"
+  },
+  {
+    "source": "The first three lines are required by all React Native applications. They are just the main React Native deps, which are indeed FLOSS. The rest should be added depending on your own dependencies as outlined above. Please note that some [Expo](https://expo.io/) modules depend on non-free components, so they may be incompatible with F-Droid.",
+    "context": null,
+    "before": "De tre första raderna krävs av alla React Native-appar. Det är bara React Natives centrala beroenden, som verkligen är fri programvara med öppen källkod. Resten ska läggas till beroende på dina egna beroenden enligt beskrivningen ovan. Observera att vissa [Expo](https://expo.io/)-moduler är beroende av ofria komponenter och därför kan vara oförenliga med F-Droid.",
+    "after": "De tre första raderna krävs av alla React Native-appar. De anger bara React Natives centrala beroenden, som är fri programvara med öppen källkod. Resten ska läggas till beroende på dina egna beroenden enligt beskrivningen ovan. Observera att vissa [Expo](https://expo.io/)-moduler är beroende av ofria komponenter och därför kan vara oförenliga med F-Droid."
+  }
+]
