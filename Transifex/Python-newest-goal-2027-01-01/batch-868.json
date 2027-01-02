@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:edbdc1ba44e9f9d75a7cb5cd06420d1c:l:sv",
+    "source": "Return a string containing the info for the message corresponding to *key*. This is the same as ``get_message(key).get_info()`` but much faster, because it does not open the message file. Use this method when iterating over the keys to determine which messages are interesting to get.",
+    "previous": "Returnerar en sträng som innehåller information om meddelandet som motsvarar *nyckel*. Detta är samma sak som ``get_message(key).get_info()`` men mycket snabbare, eftersom meddelandefilen inte öppnas. Använd den här metoden när du itererar över nycklarna för att avgöra vilka meddelanden som är intressanta att hämta.",
+    "proposal": "Returnerar en sträng som innehåller informationen om meddelandet som motsvarar *key*. Detta är samma sak som ``get_message(key).get_info()`` men mycket snabbare, eftersom meddelandefilen inte öppnas. Använd metoden när du itererar över nycklarna för att avgöra vilka meddelanden som är intressanta att hämta.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:3644c7cb824f333d045d2e966408572f:l:sv",
+    "source": "If you do have a :class:`MaildirMessage` object, use its :meth:`~MaildirMessage.get_info` method instead, because changes made by the message's :meth:`~MaildirMessage.set_info` method are not reflected here until the mailbox's :meth:`__setitem__` method is called.",
+    "previous": "Om du har ett :class:`MaildirMessage`\\-objekt ska du använda dess :meth:`~MaildirMessage.get_info`\\-metod i stället, eftersom ändringar som görs med meddelandets :meth:`~MaildirMessage.set_info`\\-metod inte återspeglas här förrän brevlådans :meth:`__setitem__`\\-metod anropas.",
+    "proposal": "Om du har ett :class:`MaildirMessage`\\-objekt ska du använda dess :meth:`~MaildirMessage.get_info`\\-metod i stället, eftersom ändringar som görs med meddelandets :meth:`~MaildirMessage.set_info`\\-metod inte återspeglas här förrän brevlådans :meth:`__setitem__`\\-metod anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:9c16ee25801a13e8de523e3366ac207a:l:sv",
+    "source": "one_message = some_mailbox.get_message(key)\none_message.set_info(info)\nsome_mailbox[key] = one_message",
+    "previous": "one_message = some_mailbox.get_message(key)\none_message.set_info(info)\nsome_mailbox[key] = one_message",
+    "proposal": "one_message = some_mailbox.get_message(key)\none_message.set_info(info)\nsome_mailbox[key] = one_message",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:28f1f1b33924b1817df9ba3a73f00e5a:l:sv",
+    "source": "If you do have a :class:`MaildirMessage` object, use its :meth:`~MaildirMessage.set_info` method instead, because changes made with this mailbox method will not be visible to the message object's method, :meth:`~MaildirMessage.get_info`.",
+    "previous": "Om du har ett :class:`MaildirMessage`\\-objekt, använd dess :meth:`~MaildirMessage.set_info`\\-metod istället, eftersom ändringar som görs med den här brevlådemetoden inte kommer att vara synliga för meddelandeobjektets metod, :meth:`~MaildirMessage.get_info`.",
+    "proposal": "Om du har ett :class:`MaildirMessage`\\-objekt, använd dess :meth:`~MaildirMessage.set_info`\\-metod istället, eftersom ändringar som görs med den här brevlådemetoden inte kommer att vara synliga för meddelandeobjektets metod, :meth:`~MaildirMessage.get_info`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:0a6816a4df6a4c6cdabc9a8054b31d37:l:sv",
+    "source": "Some :class:`Mailbox` methods implemented by :class:`!Maildir` deserve special remarks:",
+    "previous": "Vissa :class:`Mailbox`\\-metoder som implementeras av :class:`!Maildir` förtjänar särskilda kommentarer:",
+    "proposal": "Vissa :class:`Mailbox`\\-metoder som implementeras av :class:`!Maildir` förtjänar särskilda kommentarer:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:ab0dbf6db0fb6df60d5d51a4b5deba32:l:sv",
+    "source": "These methods generate unique file names based upon the current process ID. When using multiple threads, undetected name clashes may occur and cause corruption of the mailbox unless threads are coordinated to avoid using these methods to manipulate the same mailbox simultaneously.",
+    "previous": "Dessa metoder genererar unika filnamn baserade på det aktuella process-ID:t. När flera trådar används kan oupptäckta namnkrockar uppstå och orsaka korruption i brevlådan om inte trådarna samordnas så att dessa metoder inte används för att manipulera samma brevlåda samtidigt.",
+    "proposal": "Dessa metoder genererar unika filnamn baserade på det aktuella process-ID:t. När flera trådar används kan oupptäckta namnkrockar uppstå och orsaka korruption i brevlådan om inte trådarna samordnas så att dessa metoder inte används för att manipulera samma brevlåda samtidigt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:70da37c6164162e25bfdd4e3931f0d03:l:sv",
+    "source": "All changes to Maildir mailboxes are immediately applied, so this method does nothing.",
+    "previous": "Alla ändringar i Maildir-brevlådor tillämpas omedelbart, så den här metoden gör ingenting.",
+    "proposal": "Alla ändringar i Maildir-brevlådor tillämpas omedelbart, så den här metoden gör ingenting.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:13cb355a604c6d3b5ae5c29aecf6ca9b:l:sv",
+    "source": "Maildir mailboxes do not support (or require) locking, so these methods do nothing.",
+    "previous": "Maildir-brevlådor har inte stöd för (eller kräver) låsning, så dessa metoder gör ingenting.",
+    "proposal": "Maildir-brevlådor har inte stöd för (eller kräver) låsning, så dessa metoder gör ingenting.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:12162470c5a6a7f2efcf93292ce4bae1:l:sv",
+    "source": ":class:`!Maildir` instances do not keep any open files and the underlying mailboxes do not support locking, so this method does nothing.",
+    "previous": ":class:`!Maildir`\\-instanser har inga öppna filer och de underliggande brevlådorna har inte stöd för låsning, så den här metoden gör ingenting.",
+    "proposal": ":class:`!Maildir`\\-instanser har inga öppna filer och de underliggande brevlådorna har inte stöd för låsning, så den här metoden gör ingenting.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:331d5ff7cdfff79e2f88decc61352ac0:l:sv",
+    "source": "Depending upon the host platform, it may not be possible to modify or remove the underlying message while the returned file remains open.",
+    "previous": "Beroende på värdplattformen kanske det inte är möjligt att ändra eller ta bort det underliggande meddelandet medan den returnerade filen förblir öppen.",
+    "proposal": "Beroende på värdplattformen kanske det inte är möjligt att ändra eller ta bort det underliggande meddelandet medan den returnerade filen förblir öppen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:a65e1c9aec954552971b6dcc627b956b:l:sv",
+    "source": "`maildir man page from Courier <https://www.courier-mta.org/maildir.html>`_",
+    "previous": "`maildir man page från Courier <https://www.courier-mta.org/maildir.html>`_",
+    "proposal": "`maildir-manualsidan från Courier <https://www.courier-mta.org/maildir.html>`_",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:ee31420fd37b9c615c48ffeb93b29f58:l:sv",
+    "source": "A specification of the format. Describes a common extension for supporting folders.",
+    "previous": "En specifikation av formatet. Beskriver ett vanligt tillägg för att stödja mappar.",
+    "proposal": "En specifikation av formatet. Beskriver ett vanligt tillägg för att stödja mappar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:2a37d3a1283b3d294d855d1bc2a00288:l:sv",
+    "source": "`Using maildir format <https://cr.yp.to/proto/maildir.html>`_",
+    "previous": "`Använder maildir-format <https://cr.yp.to/proto/maildir.html>`_",
+    "proposal": "`Använda maildir-formatet <https://cr.yp.to/proto/maildir.html>`_",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:c5037c8e0f325c27ed48910089aeb7ed:l:sv",
+    "source": "Notes on Maildir by its inventor. Includes an updated name-creation scheme and details on \"info\" semantics.",
+    "previous": "Anteckningar om Maildir av dess uppfinnare. Innehåller ett uppdaterat schema för namnskapande och detaljer om \"info\"-semantik.",
+    "proposal": "Anteckningar om Maildir av dess uppfinnare. Innehåller ett uppdaterat schema för namngivning och detaljer om innebörden av ”info”.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:7875aff17cc9e912146a6c18d70d698a:l:sv",
+    "source": ":class:`!mbox` objects",
+    "previous": ":class:`!mbox`\\-objekt",
+    "proposal": ":class:`!mbox`\\-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:43c65cc82f2f74499844de5e70512215:l:sv",
+    "source": "A subclass of :class:`Mailbox` for mailboxes in mbox format. Parameter *factory* is a callable object that accepts a file-like message representation (which behaves as if opened in binary mode) and returns a custom representation. If *factory* is ``None``, :class:`mboxMessage` is used as the default message representation. If *create* is ``True``, the mailbox is created if it does not exist.",
+    "previous": "En underklass till :class:`Mailbox` för brevlådor i mbox-format. Parametern *factory* är ett anropsbart objekt som accepterar en filliknande meddelanderepresentation (som beter sig som om den öppnats i binärt läge) och returnerar en anpassad representation. Om *factory* är ``None`` används :class:`mboxMessage` som standardrepresentation för meddelanden. Om *create* är ``True`` skapas brevlådan om den inte redan finns.",
+    "proposal": "En underklass till :class:`Mailbox` för brevlådor i mbox-format. Parametern *factory* är ett anropsbart objekt som accepterar en filliknande meddelanderepresentation (som beter sig som om den öppnats i binärt läge) och returnerar en anpassad representation. Om *factory* är ``None`` används :class:`mboxMessage` som standardrepresentation för meddelanden. Om *create* är ``True`` skapas brevlådan om den inte redan finns.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:79efe80598f26871ce8e01e85ba95474:l:sv",
+    "source": "The mbox format is the classic format for storing mail on Unix systems. All messages in an mbox mailbox are stored in a single file with the beginning of each message indicated by a line whose first five characters are \"From \".",
+    "previous": "Formatet mbox är det klassiska formatet för lagring av e-post på Unix-system. Alla meddelanden i en mbox-brevlåda lagras i en enda fil där början på varje meddelande anges med en rad vars fem första tecken är \"From\".",
+    "proposal": "Formatet mbox är det klassiska formatet för lagring av e-post på Unix-system. Alla meddelanden i en mbox-brevlåda lagras i en enda fil där början på varje meddelande anges med en rad vars fem första tecken är \"From \".",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:9669b278428329088d5cfcc0e5d6f248:l:sv",
+    "source": "Several variations of the mbox format exist to address perceived shortcomings in the original. In the interest of compatibility, :class:`!mbox` implements the original format, which is sometimes referred to as :dfn:`mboxo`. This means that the :mailheader:`Content-Length` header, if present, is ignored and that any occurrences of \"From \" at the beginning of a line in a message body are transformed to \">From \" when storing the message, although occurrences of \">From \" are not transformed to \"From \" when reading the message.",
+    "previous": "Flera varianter av mbox-formatet finns för att åtgärda upplevda brister i originalet. För kompatibilitetens skull implementerar :class:`!mbox` det ursprungliga formatet, som ibland kallas :dfn:`mboxo`. Detta innebär att rubriken :mailheader:`Content-Length`, om den finns, ignoreras och att alla förekomster av \"From \" i början av en rad i ett meddelande omvandlas till \">From \" när meddelandet lagras, även om förekomster av \">From \" inte omvandlas till \"From \" när meddelandet läses.",
+    "proposal": "Flera varianter av mbox-formatet finns för att åtgärda upplevda brister i originalet. För kompatibilitetens skull implementerar :class:`!mbox` det ursprungliga formatet, som ibland kallas :dfn:`mboxo`. Detta innebär att rubriken :mailheader:`Content-Length`, om den finns, ignoreras och att alla förekomster av \"From \" i början av en rad i ett meddelande omvandlas till \">From \" när meddelandet lagras, även om förekomster av \">From \" inte omvandlas till \"From \" när meddelandet läses.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:14cfacfd346b63476df50c082e9f9787:l:sv",
+    "source": "Some :class:`Mailbox` methods implemented by :class:`!mbox` deserve special remarks:",
+    "previous": "Vissa :class:`Mailbox`\\-metoder som implementeras av :class:`!mbox` förtjänar särskilda kommentarer:",
+    "proposal": "Vissa :class:`Mailbox`\\-metoder som implementeras av :class:`!mbox` förtjänar särskilda kommentarer:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:6f146a6f05bf801c8b0cc5d3ff51eed6:l:sv",
+    "source": "Note: This method has an extra parameter (*from_*) compared with other classes. The first line of an mbox file entry is the Unix \"From \" line. If *from_* is False, the first line of the file is dropped.",
+    "previous": "Anm: Denna metod har en extra parameter (*from_*) jämfört med andra klasser. Den första raden i en mbox-filpost är Unix \"From\"-raden. Om *from_* är False utelämnas den första raden i filen.",
+    "proposal": "Obs! Den här metoden har en extra parameter (*from_*) jämfört med andra klasser. Den första raden i en mbox-filpost är Unix-raden \"From \". Om *from_* är False utelämnas den första raden i filen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:febecc605b53aed0ac06f60931d153a4:l:sv",
+    "source": "Using the file after calling :meth:`~Mailbox.flush` or :meth:`~Mailbox.close` on the :class:`!mbox` instance may yield unpredictable results or raise an exception.",
+    "previous": "Om du använder filen efter att ha anropat :meth:`~Mailbox.flush` eller :meth:`~Mailbox.close` på :class:`!mbox`\\-instansen kan det ge oförutsägbara resultat eller leda till ett undantag.",
+    "proposal": "Om du använder filen efter att ha anropat :meth:`~Mailbox.flush` eller :meth:`~Mailbox.close` på :class:`!mbox`\\-instansen kan det ge oförutsägbara resultat eller leda till ett undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:c9f943d2c5c491574a0608c379bb16e2:l:sv",
+    "source": "Three locking mechanisms are used---dot locking and, if available, the :c:func:`!flock` and :c:func:`!lockf` system calls.",
+    "previous": "Tre låsmekanismer används - punktlåsning och, om tillgängligt, systemanropen :c:func:`!flock` och :c:func:`!lockf`.",
+    "proposal": "Tre låsmekanismer används: punktlåsning och, om de finns tillgängliga, systemanropen :c:func:`!flock` och :c:func:`!lockf`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:bae56e9a7cb49809ce2ea7c39c5ded56:l:sv",
+    "source": "`mbox man page from tin <http://www.tin.org/bin/man.cgi?section=5&topic=mbox>`_",
+    "previous": "`mbox man-sida från tin <http://www.tin.org/bin/man.cgi?section=5&topic=mbox>`_",
+    "proposal": "`mbox-manualsidan från tin <http://www.tin.org/bin/man.cgi?section=5&topic=mbox>`_",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:2c2577193c8219d535e9be4f64e72b8e:l:sv",
+    "source": "A specification of the format, with details on locking.",
+    "previous": "En specifikation av formatet, med detaljer om låsning.",
+    "proposal": "En specifikation av formatet, med detaljer om låsning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:f6d2776ec496d4dd5d8436e79afb7738:l:sv",
+    "source": "`Configuring Netscape Mail on Unix: Why The Content-Length Format is Bad <https://www.jwz.org/doc/content-length.html>`_",
+    "previous": "`Konfigurera Netscape Mail på Unix: Varför Content-Length-formatet är dåligt <https://www.jwz.org/doc/content-length.html>`_",
+    "proposal": "`Konfigurera Netscape Mail på Unix: Varför Content-Length-formatet är dåligt <https://www.jwz.org/doc/content-length.html>`_",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:0c9ea6572190afe6e9ab54461da2d3e6:l:sv",
+    "source": "An argument for using the original mbox format rather than a variation.",
+    "previous": "Ett argument för att använda det ursprungliga mbox-formatet snarare än en variant.",
+    "proposal": "Ett argument för att använda det ursprungliga mbox-formatet snarare än en variant.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:549fe1c1da8dc40997f8943c1ce5c9fe:l:sv",
+    "source": "`\"mbox\" is a family of several mutually incompatible mailbox formats <https://www.loc.gov/preservation/digital/formats/fdd/fdd000383.shtml>`_",
+    "previous": "`\"mbox\" är en familj av flera ömsesidigt inkompatibla brevlådeformat <https://www.loc.gov/preservation/digital/formats/fdd/fdd000383.shtml>`_",
+    "proposal": "`\"mbox\" är en familj av flera ömsesidigt inkompatibla brevlådeformat <https://www.loc.gov/preservation/digital/formats/fdd/fdd000383.shtml>`_",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:33d2a1e69b7b44dd954d93181d0f7dd3:l:sv",
+    "source": "A history of mbox variations.",
+    "previous": "En historia av mbox-variationer.",
+    "proposal": "En historik över varianter av mbox.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:1ee80719107008c08d4ace39c8f5c473:l:sv",
+    "source": ":class:`!MH` objects",
+    "previous": ":class:`!MH`\\-objekt",
+    "proposal": ":class:`!MH`\\-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:793f4a3a896208944065b212dd440d39:l:sv",
+    "source": "A subclass of :class:`Mailbox` for mailboxes in MH format. Parameter *factory* is a callable object that accepts a file-like message representation (which behaves as if opened in binary mode) and returns a custom representation. If *factory* is ``None``, :class:`MHMessage` is used as the default message representation. If *create* is ``True``, the mailbox is created if it does not exist.",
+    "previous": "En underklass till :class:`Mailbox` för brevlådor i MH-format. Parametern *factory* är ett anropsbart objekt som accepterar en filliknande meddelanderepresentation (som beter sig som om den öppnats i binärt läge) och returnerar en anpassad representation. Om *factory* är ``None`` används :class:`MHMessage` som standardrepresentation för meddelanden. Om *create* är ``True`` skapas brevlådan om den inte redan finns.",
+    "proposal": "En underklass till :class:`Mailbox` för brevlådor i MH-format. Parametern *factory* är ett anropsbart objekt som accepterar en filliknande meddelanderepresentation (som beter sig som om den öppnats i binärt läge) och returnerar en anpassad representation. Om *factory* är ``None`` används :class:`MHMessage` som standardrepresentation för meddelanden. Om *create* är ``True`` skapas brevlådan om den inte redan finns.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:fb2d9f4d846fad7669a40641738867ba:l:sv",
+    "source": "MH is a directory-based mailbox format invented for the MH Message Handling System, a mail user agent. Each message in an MH mailbox resides in its own file. An MH mailbox may contain other MH mailboxes (called :dfn:`folders`) in addition to messages. Folders may be nested indefinitely. MH mailboxes also support :dfn:`sequences`, which are named lists used to logically group messages without moving them to sub-folders. Sequences are defined in a file called :file:`.mh_sequences` in each folder.",
+    "previous": "MH är ett katalogbaserat brevlådeformat som uppfanns för MH Message Handling System, en användaragent för e-post. Varje meddelande i en MH-brevlåda ligger i sin egen fil. En MH-brevlåda kan innehålla andra MH-brevlådor (kallas :dfn:`mappar`) utöver meddelanden. Mappar kan vara nästlade på obestämd tid. MH-brevlådor stöder också :dfn:`sequences`, som är namngivna listor som används för att logiskt gruppera meddelanden utan att flytta dem till undermappar. Sekvenser definieras i en fil som heter :file:`.mh_sequences` i varje mapp.",
+    "proposal": "MH är ett katalogbaserat brevlådeformat som uppfanns för MH Message Handling System, en användaragent för e-post. Varje meddelande i en MH-brevlåda ligger i en egen fil. En MH-brevlåda kan utöver meddelanden innehålla andra MH-brevlådor (kallade :dfn:`mappar`). Mappar kan nästlas utan begränsning. MH-brevlådor stöder också :dfn:`sekvenser`, som är namngivna listor för att logiskt gruppera meddelanden utan att flytta dem till undermappar. Sekvenser definieras i en fil som heter :file:`.mh_sequences` i varje mapp.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:021e7282c6f8357bc351a5e1fce89293:l:sv",
+    "source": "The :class:`!MH` class manipulates MH mailboxes, but it does not attempt to emulate all of :program:`mh`'s behaviors. In particular, it does not modify and is not affected by the :file:`context` or :file:`.mh_profile` files that are used by :program:`mh` to store its state and configuration.",
+    "previous": "Klassen :class:`!MH` hanterar MH-brevlådor, men den försöker inte efterlikna alla beteenden hos :program:`mh`. I synnerhet modifierar den inte och påverkas inte av filerna :file:`context` eller :file:`.mh_profile` som används av :program:`mh` för att lagra dess tillstånd och konfiguration.",
+    "proposal": "Klassen :class:`!MH` hanterar MH-brevlådor, men den försöker inte efterlikna alla beteenden hos :program:`mh`. I synnerhet modifierar den inte och påverkas inte av filerna :file:`context` eller :file:`.mh_profile` som används av :program:`mh` för att lagra dess tillstånd och konfiguration.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:6a8320d9a8cf54121c098111e2be9080:l:sv",
+    "source": ":class:`!MH` instances have all of the methods of :class:`Mailbox` in addition to the following:",
+    "previous": ":class:`!MH`\\-instanser har alla metoder i :class:`Mailbox` förutom följande:",
+    "proposal": ":class:`!MH`-instanser har alla metoder i :class:`Mailbox` samt följande:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:ad3b741d5406c5ef05b363f3ce3ad4df:l:sv",
+    "source": "Supported folders that don't contain a :file:`.mh_sequences` file.",
+    "previous": "Mappar som inte innehåller en :file:`.mh_sequences`\\-fil stöds.",
+    "proposal": "Mappar som inte innehåller en :file:`.mh_sequences`\\-fil stöds.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:15f0706f196e5b6fe178a1a3a3c1db62:l:sv",
+    "source": "Return an :class:`!MH` instance representing the folder whose name is *folder*. A :exc:`NoSuchMailboxError` exception is raised if the folder does not exist.",
+    "previous": "Returnerar en :class:`!MH`\\-instans som representerar mappen vars namn är *folder*. Ett :exc:`NoSuchMailboxError`\\-undantag uppstår om mappen inte finns.",
+    "proposal": "Returnerar en :class:`!MH`\\-instans som representerar mappen vars namn är *folder*. Ett :exc:`NoSuchMailboxError`\\-undantag uppstår om mappen inte finns.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:84cd44d03dec1c7f3149e68876abc6ee:l:sv",
+    "source": "Create a folder whose name is *folder* and return an :class:`!MH` instance representing it.",
+    "previous": "Skapa en mapp vars namn är *folder* och returnera en :class:`!MH`\\-instans som representerar den.",
+    "proposal": "Skapa en mapp vars namn är *folder* och returnera en :class:`!MH`\\-instans som representerar den.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:f54b2b026aadae0846e4b803d4150f64:l:sv",
+    "source": "Return a dictionary of sequence names mapped to key lists. If there are no sequences, the empty dictionary is returned.",
+    "previous": "Returnerar en ordbok med sekvensnamn som mappats till nyckellistor. Om det inte finns några sekvenser returneras den tomma ordlistan.",
+    "proposal": "Returnerar en ordbok som mappar sekvensnamn till nyckellistor. Om det inte finns några sekvenser returneras en tom ordbok.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:699eeeb3aadc8e35ae0131ea3bff81d1:l:sv",
+    "source": "Re-define the sequences that exist in the mailbox based upon *sequences*, a dictionary of names mapped to key lists, like returned by :meth:`get_sequences`.",
+    "previous": "Omdefiniera de sekvenser som finns i brevlådan baserat på *sequences*, en ordbok med namn som mappats till nyckellistor, som returneras av :meth:`get_sequences`.",
+    "proposal": "Omdefiniera de sekvenser som finns i brevlådan baserat på *sequences*, en ordbok med namn som mappats till nyckellistor, som returneras av :meth:`get_sequences`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:a9441a0c51b7a98fb6eb5c705851103a:l:sv",
+    "source": "Rename messages in the mailbox as necessary to eliminate gaps in numbering.  Entries in the sequences list are updated correspondingly.",
+    "previous": "Byt namn på meddelanden i brevlådan vid behov för att eliminera luckor i numreringen.  Posterna i sekvenslistan uppdateras på motsvarande sätt.",
+    "proposal": "Byt namn på meddelanden i brevlådan vid behov för att eliminera luckor i numreringen.  Posterna i sekvenslistan uppdateras på motsvarande sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:1233fdb1cf52131572ee616b6028452f:l:sv",
+    "source": "Already-issued keys are invalidated by this operation and should not be subsequently used.",
+    "previous": "Redan utfärdade nycklar ogiltigförklaras av denna operation och bör inte användas senare.",
+    "proposal": "Redan utfärdade nycklar ogiltigförklaras av denna operation och bör inte användas senare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
