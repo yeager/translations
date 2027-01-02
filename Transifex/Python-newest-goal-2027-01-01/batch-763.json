@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:1b16d9632e5a954eaca765ffad75bf6f:l:sv",
+    "source": "Where there is no registered implementation for a specific type, its method resolution order is used to find a more generic implementation. The original function decorated with ``@singledispatch`` is registered for the base :class:`object` type, which means it is used if no better implementation is found.",
+    "previous": "Om det inte finns någon registrerad implementation för en viss typ används dess metodupplösningsordning för att hitta en mer generisk implementation. Den ursprungliga funktionen dekorerad med ``@singledispatch`` är registrerad för bastypen :class:`object`, vilket innebär att den används om ingen bättre implementation hittas.",
+    "proposal": "Om det inte finns någon registrerad implementation för en viss typ används dess metodupplösningsordning för att hitta en mer generisk implementation. Den ursprungliga funktionen dekorerad med ``@singledispatch`` är registrerad för bastypen :class:`object`, vilket innebär att den används om ingen bättre implementation hittas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:6022a5c96bd0294b1516d1a0ed413635:l:sv",
+    "source": "If an implementation is registered to an :term:`abstract base class`, virtual subclasses of the base class will be dispatched to that implementation::",
+    "previous": "Om en implementation är registrerad för en :term:`abstrakt basklass`, kommer virtuella subklasser av basklassen att skickas till denna implementation::",
+    "proposal": "Om en implementation registreras för en :term:`abstract base class` väljs den även för basklassens virtuella underklasser::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:39d2f368378f2243c07ea61c2798d4df:l:sv",
+    "source": ">>> from collections.abc import Mapping\n>>> @fun.register\n... def _(arg: Mapping, verbose=False):\n...     if verbose:\n...         print(\"Keys & Values\")\n...     for key, value in arg.items():\n...         print(key, \"=>\", value)\n...\n>>> fun({\"a\": \"b\"})\na => b",
+    "previous": ">>> från collections.abc import Mapping\n>>> @fun.register\n... def _(arg: Mapping, verbose=False):\n... om verbose:\n... print(\"Nycklar och värden\")\n... för nyckel, värde i arg.items():\n... print(nyckel, \"=>\", värde)\n...\n>>> fun({\"a\": \"b\"})\na => b",
+    "proposal": ">>> from collections.abc import Mapping\n>>> @fun.register\n... def _(arg: Mapping, verbose=False):\n...     if verbose:\n...         print(\"Keys & Values\")\n...     for key, value in arg.items():\n...         print(key, \"=>\", value)\n...\n>>> fun({\"a\": \"b\"})\na => b",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:121979802c440ea9361cd0285fbc55e8:l:sv",
+    "source": "To check which implementation the generic function will choose for a given type, use the ``dispatch()`` attribute::",
+    "previous": "För att kontrollera vilken implementering den generiska funktionen kommer att välja för en viss typ, använd attributet ``dispatch()``::",
+    "proposal": "För att kontrollera vilken implementering den generiska funktionen kommer att välja för en viss typ, använd attributet ``dispatch()``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:5230350249c56c60e6de93128ea49a3d:l:sv",
+    "source": ">>> fun.dispatch(float)\n<function fun_num at 0x1035a2840>\n>>> fun.dispatch(dict)    # note: default implementation\n<function fun at 0x103fe0000>",
+    "previous": "&gt;&gt;&gt; fun.dispatch(float)\n<function fun_num at 0x1035a2840>\n&gt;&gt;&gt; fun.dispatch(dict) # notera: standardimplementering\n<function fun at 0x103fe0000>",
+    "proposal": ">>> fun.dispatch(float)\n<function fun_num at 0x1035a2840>\n>>> fun.dispatch(dict)    # note: default implementation\n<function fun at 0x103fe0000>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:ba4e9ec636089c6d9648b5277b5cdd49:l:sv",
+    "source": "To access all registered implementations, use the read-only ``registry`` attribute::",
+    "previous": "För att få tillgång till alla registrerade implementationer, använd det skrivskyddade attributet ``registry``::",
+    "proposal": "För att få tillgång till alla registrerade implementationer, använd det skrivskyddade attributet ``registry``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:c8f9a256fec705da691dc3cf5c09e531:l:sv",
+    "source": ">>> fun.registry.keys()\ndict_keys([<class 'NoneType'>, <class 'int'>, <class 'object'>,\n          <class 'decimal.Decimal'>, <class 'list'>,\n          <class 'float'>])\n>>> fun.registry[float]\n<function fun_num at 0x1035a2840>\n>>> fun.registry[object]\n<function fun at 0x103fe0000>",
+    "previous": "&gt;&gt;&gt; fun.registry.keys()\ndict_keys([<class 'NoneType'>, <class 'int'>, <class 'object'>,\n         <class 'decimal.Decimal'>, <class 'list'>,\n         <class 'float'>])\n&gt;&gt;&gt; fun.registry[float]\n<function fun_num at 0x1035a2840>\n&gt;&gt;&gt; fun.registry[objekt]\n<function fun at 0x103fe0000>",
+    "proposal": ">>> fun.registry.keys()\ndict_keys([<class 'NoneType'>, <class 'int'>, <class 'object'>,\n          <class 'decimal.Decimal'>, <class 'list'>,\n          <class 'float'>])\n>>> fun.registry[float]\n<function fun_num at 0x1035a2840>\n>>> fun.registry[object]\n<function fun at 0x103fe0000>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:305a9a2d2385b99dd0f68fee4d10811f:l:sv",
+    "source": "The :func:`~singledispatch.register` attribute now supports using type annotations.",
+    "previous": "Attributet :func:`~singledispatch.register` stöder nu användning av typannoteringar.",
+    "proposal": "Attributet :func:`~singledispatch.register` stöder nu användning av typannoteringar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:1de3714030d33473620132ef29a9197f:l:sv",
+    "source": "The :func:`~singledispatch.register` attribute now supports :class:`typing.Union` as a type annotation.",
+    "previous": "Attributet :func:`~singledispatch.register` stöder nu :class:`typing.Union` som typannotering.",
+    "proposal": "Attributet :func:`~singledispatch.register` stöder nu :class:`typing.Union` som typannotering.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:865c5e28007dbf41c656899a9b3f94ad:l:sv",
+    "source": "Transform a method into a :term:`single-dispatch <single dispatch>` :term:`generic function`.",
+    "previous": "Omvandla en metod till en :term:`single-dispatch <single dispatch>` :term:`generic function`.",
+    "proposal": "Omvandla en metod till en :term:`single-dispatch <single dispatch>` :term:`generic function`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:6b19921d61812e90f1c4d70502482847:l:sv",
+    "source": "Update a *wrapper* function to look like the *wrapped* function. The optional arguments are tuples to specify which attributes of the original function are assigned directly to the matching attributes on the wrapper function and which attributes of the wrapper function are updated with the corresponding attributes from the original function. The default values for these arguments are the module level constants ``WRAPPER_ASSIGNMENTS`` (which assigns to the wrapper function's :attr:`~function.__module__`, :attr:`~function.__name__`, :attr:`~function.__qualname__`, :attr:`~function.__annotations__`, :attr:`~function.__type_params__`, and :attr:`~function.__doc__`, the documentation string) and ``WRAPPER_UPDATES`` (which updates the wrapper function's :attr:`~function.__dict__`, i.e. the instance dictionary).",
+    "previous": "Uppdaterar en *omslagsfunktion* så att den ser ut som den *omhöljda* funktionen. De valfria argumenten är tupler som anger vilka attribut i originalfunktionen som tilldelas direkt till de matchande attributen i omslagsfunktionen och vilka attribut i omslagsfunktionen som uppdateras med motsvarande attribut från originalfunktionen. Standardvärdena för dessa argument är modulnivåkonstanterna ``WRAPPER_ASSIGNMENTS`` (som tilldelar omslagsfunktionens :attr:`~function.__module__`, :attr:`~function.__name__`, :attr:`~function.__qualname__`, :attr:`~function.__annotations__`, :attr:`~function.__type_params__`, och :attr:`~function.__doc__`, dokumentationssträngen) och ``WRAPPER_UPDATES`` (som uppdaterar omslagsfunktionens :attr:`~function.__dict__`, dvs. instansordboken).",
+    "proposal": "Uppdaterar en *omslagsfunktion* så att den ser ut som den *omhöljda* funktionen. De valfria argumenten är tupler som anger vilka attribut i originalfunktionen som tilldelas direkt till de matchande attributen i omslagsfunktionen och vilka attribut i omslagsfunktionen som uppdateras med motsvarande attribut från originalfunktionen. Standardvärdena för dessa argument är modulnivåkonstanterna ``WRAPPER_ASSIGNMENTS`` (som tilldelar omslagsfunktionens :attr:`~function.__module__`, :attr:`~function.__name__`, :attr:`~function.__qualname__`, :attr:`~function.__annotations__`, :attr:`~function.__type_params__`, och :attr:`~function.__doc__`, dokumentationssträngen) och ``WRAPPER_UPDATES`` (som uppdaterar omslagsfunktionens :attr:`~function.__dict__`, dvs. instansordboken).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:dc0a2ce3157c82229005bb99bb03b1ee:l:sv",
+    "source": "The main intended use for this function is in :term:`decorator` functions which wrap the decorated function and return the wrapper. If the wrapper function is not updated, the metadata of the returned function will reflect the wrapper definition rather than the original function definition, which is typically less than helpful.",
+    "previous": "Den här funktionen är främst avsedd att användas i :term:`decorator`-funktioner som omsluter den dekorerade funktionen och returnerar omslaget. Om omslutningsfunktionen inte uppdateras kommer metadata för den returnerade funktionen att återspegla omslutningsdefinitionen snarare än den ursprungliga funktionsdefinitionen, vilket vanligtvis inte är till någon större hjälp.",
+    "proposal": "Den här funktionen är främst avsedd att användas i :term:`decorator`-funktioner som omsluter den dekorerade funktionen och returnerar omslaget. Om omslutningsfunktionen inte uppdateras kommer metadata för den returnerade funktionen att återspegla omslutningsdefinitionen snarare än den ursprungliga funktionsdefinitionen, vilket vanligtvis inte är till någon större hjälp.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:866a0301cd27bcb6300128e4c51fbe5b:l:sv",
+    "source": ":func:`update_wrapper` may be used with callables other than functions. Any attributes named in *assigned* or *updated* that are missing from the object being wrapped are ignored (i.e. this function will not attempt to set them on the wrapper function). :exc:`AttributeError` is still raised if the wrapper function itself is missing any attributes named in *updated*.",
+    "previous": ":func:`update_wrapper` kan användas med andra anropbara objekt än funktioner. Alla attribut som namnges i *assigned* eller *updated* som saknas från objektet som omsluts ignoreras (dvs. denna funktion kommer inte att försöka ställa in dem på omslutningsfunktionen). :exc:`AttributeError` utlöses fortfarande om omslutningsfunktionen själv saknar några attribut som namnges i *updated*.",
+    "proposal": ":func:`update_wrapper` kan användas med andra anropbara objekt än funktioner. Alla attribut som namnges i *assigned* eller *updated* som saknas från objektet som omsluts ignoreras (dvs. denna funktion kommer inte att försöka ställa in dem på omslutningsfunktionen). :exc:`AttributeError` utlöses fortfarande om omslutningsfunktionen själv saknar några attribut som namnges i *updated*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:fb85b286f0c4dce648f270b8e8f176c7:l:sv",
+    "source": "The ``__wrapped__`` attribute is now automatically added. The :attr:`~function.__annotations__` attribute is now copied by default. Missing attributes no longer trigger an :exc:`AttributeError`.",
+    "previous": "Attributet ``__wrapped__`` läggs nu till automatiskt. Attributet :attr:`~function.__annotations__` kopieras nu som standard. Saknade attribut utlöser inte längre ett :exc:`AttributeError`.",
+    "proposal": "Attributet ``__wrapped__`` läggs nu till automatiskt. Attributet :attr:`~function.__annotations__` kopieras nu som standard. Saknade attribut utlöser inte längre ett :exc:`AttributeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:9c759e2a4c025e07645e0e8bfd8557c4:l:sv",
+    "source": "The ``__wrapped__`` attribute now always refers to the wrapped function, even if that function defined a ``__wrapped__`` attribute. (see :issue:`17482`)",
+    "previous": "Attributet ``__wrapped__`` hänvisar nu alltid till den inkapslade funktionen, även om den funktionen definierade attributet ``__wrapped__``. (se :issue:`17482`)",
+    "proposal": "Attributet ``__wrapped__`` hänvisar nu alltid till den inkapslade funktionen, även om den funktionen definierade attributet ``__wrapped__``. (se :issue:`17482`)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:e7452de3db49c9b19f35d22f71aac215:l:sv",
+    "source": "The :attr:`~function.__type_params__` attribute is now copied by default.",
+    "previous": "Attributet :attr:`~function.__type_params__` kopieras nu som standard.",
+    "proposal": "Attributet :attr:`~function.__type_params__` kopieras nu som standard.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:32adc90a53afa0a7d757939b01ccf87c:l:sv",
+    "source": "This is a convenience function for invoking :func:`update_wrapper` as a function decorator when defining a wrapper function.  It is equivalent to ``partial(update_wrapper, wrapped=wrapped, assigned=assigned, updated=updated)``. For example::",
+    "previous": "Detta är en bekvämlighetsfunktion för att anropa :func:`update_wrapper` som en funktionsdekorator när man definierar en omslagsfunktion.  Den är likvärdig med ``partial(update_wrapper, wrapped=wrapped, assigned=assigned, updated=updated)``. Till exempel::",
+    "proposal": "Detta är en bekvämlighetsfunktion för att anropa :func:`update_wrapper` som en funktionsdekorator när man definierar en omslagsfunktion.  Den är likvärdig med ``partial(update_wrapper, wrapped=wrapped, assigned=assigned, updated=updated)``. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:6ce8a7063bc0286c805f14922b1dff5c:l:sv",
+    "source": ">>> from functools import wraps\n>>> def my_decorator(f):\n...     @wraps(f)\n...     def wrapper(*args, **kwds):\n...         print('Calling decorated function')\n...         return f(*args, **kwds)\n...     return wrapper\n...\n>>> @my_decorator\n... def example():\n...     \"\"\"Docstring\"\"\"\n...     print('Called example function')\n...\n>>> example()\nCalling decorated function\nCalled example function\n>>> example.__name__\n'example'\n>>> example.__doc__\n'Docstring'",
+    "previous": ">>> från functools importera wraps\n>>> def min_dekorator(f):\n...     @omslag(f)\n... def wrapper(*args, **kwds):\n... print('Anropar dekorerad funktion')\n... return f(*args, **kwds)\n... return wrapper\n...\n>>> @min_dekoratör\n... def exempel():\n...     \"\"\"Docstring\"\"\"\"\n... print('Anropade exempelfunktion')\n...\n>>> exempel()\nAnrop av dekorerad funktion\nAnropad exempelfunktion\n>>> exempel.__name__\n'exempel'\n>>> exempel.__doc__\n'Docstring'",
+    "proposal": ">>> from functools import wraps\n>>> def my_decorator(f):\n...     @wraps(f)\n...     def wrapper(*args, **kwds):\n...         print('Calling decorated function')\n...         return f(*args, **kwds)\n...     return wrapper\n...\n>>> @my_decorator\n... def example():\n...     \"\"\"Docstring\"\"\"\n...     print('Called example function')\n...\n>>> example()\nCalling decorated function\nCalled example function\n>>> example.__name__\n'example'\n>>> example.__doc__\n'Docstring'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:34e66d8be8c434e8db3cfb963531f405:l:sv",
+    "source": "Without the use of this decorator factory, the name of the example function would have been ``'wrapper'``, and the docstring of the original :func:`!example` would have been lost.",
+    "previous": "Utan denna dekoratorfabrik skulle namnet på exempelfunktionen ha varit ``'wrapper'``, och dokumentsträngen för den ursprungliga :func:`!example` skulle ha gått förlorad.",
+    "proposal": "Utan denna dekoratorfabrik skulle namnet på exempelfunktionen ha varit ``'wrapper'``, och dokumentsträngen för den ursprungliga :func:`!example` skulle ha gått förlorad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:eabfa05a2a05cdc7304bcfa6176ebd2a:l:sv",
+    "source": ":class:`partial` Objects",
+    "previous": ":class:`partial` Objekt",
+    "proposal": "Objekt av typen :class:`partial`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:8c2bd9196b494446f604c0752a827f83:l:sv",
+    "source": ":class:`partial` objects are callable objects created by :func:`partial`. They have three read-only attributes:",
+    "previous": ":class:`partial`-objekt är anropsbara objekt som skapas av :func:`partial`. De har tre skrivskyddade attribut:",
+    "proposal": ":class:`partial`-objekt är anropsbara objekt som skapas av :func:`partial`. De har tre skrivskyddade attribut:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:c1bfc2a343f46cce233205a69bcd2379:l:sv",
+    "source": "A callable object or function.  Calls to the :class:`partial` object will be forwarded to :attr:`func` with new arguments and keywords.",
+    "previous": "Ett anropsbart objekt eller en funktion.  Anrop till objektet :class:`partial` kommer att vidarebefordras till :attr:`func` med nya argument och nyckelord.",
+    "proposal": "Ett anropsbart objekt eller en funktion.  Anrop till objektet :class:`partial` kommer att vidarebefordras till :attr:`func` med nya argument och nyckelord.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:85225932bf3d72b7d3636227fa856269:l:sv",
+    "source": "The leftmost positional arguments that will be prepended to the positional arguments provided to a :class:`partial` object call.",
+    "previous": "De positionella argument längst till vänster som kommer att läggas till de positionella argument som anges i ett :class:`partial`-objektanrop.",
+    "proposal": "De positionella argument längst till vänster som kommer att läggas till de positionella argument som anges i ett :class:`partial`-objektanrop.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:256be2c11f01e774fcab04113f37c3a8:l:sv",
+    "source": "The keyword arguments that will be supplied when the :class:`partial` object is called.",
+    "previous": "De nyckelordsargument som kommer att anges när objektet :class:`partial` anropas.",
+    "proposal": "De nyckelordsargument som anges när objektet :class:`partial` anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:7084b00ad676689bd796e170fa3951ab:l:sv",
+    "source": ":class:`partial` objects are like :ref:`function objects <user-defined-funcs>` in that they are callable, weak referenceable, and can have attributes.  There are some important differences.  For instance, the :attr:`~definition.__name__` and :attr:`~definition.__doc__` attributes are not created automatically.",
+    "previous": ":class:`partial`-objekt är som :ref:`funktionsobjekt <user-defined-funcs>` i det att de är anropsbara, svagt refererbara och kan ha attribut.  Det finns några viktiga skillnader.  Exempelvis skapas inte attributen :attr:`~definition.__name__` och :attr:`~definition.__doc__` automatiskt.",
+    "proposal": ":class:`partial`-objekt liknar :ref:`function objects <user-defined-funcs>` genom att de är anropsbara, kan vara mål för svaga referenser och kan ha attribut. Det finns några viktiga skillnader. Attributen :attr:`~definition.__name__` och :attr:`~definition.__doc__` skapas till exempel inte automatiskt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--gc:s:ced0b6517a4ffa535746f936469df1f3:l:sv",
+    "source": ":mod:`!gc` --- Garbage Collector interface",
+    "previous": ":mod:`!gc` --- Gränssnitt för skräpsamlare",
+    "proposal": ":mod:`!gc` --- Gränssnitt för skräpsamlare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--gc:s:1fb3e8ad8a0b6d84a4c0863e2ccdc4f9:l:sv",
+    "source": "This module provides an interface to the optional garbage collector.  It provides the ability to disable the collector, tune the collection frequency, and set debugging options.  It also provides access to unreachable objects that the collector found but cannot free.  Since the collector supplements the reference counting already used in Python, you can disable the collector if you are sure your program does not create reference cycles.  Automatic collection can be disabled by calling ``gc.disable()``.  To debug a leaking program call ``gc.set_debug(gc.DEBUG_LEAK)``. Notice that this includes ``gc.DEBUG_SAVEALL``, causing garbage-collected objects to be saved in gc.garbage for inspection.",
+    "previous": "Den här modulen ger ett gränssnitt till den valfria skräpsamlaren.  Den gör det möjligt att inaktivera uppsamlaren, ställa in uppsamlingsfrekvensen och ange felsökningsalternativ.  Den ger också tillgång till onåbara objekt som uppsamlaren har hittat men inte kan frigöra.  Eftersom uppsamlaren kompletterar den referensräkning som redan används i Python, kan du inaktivera uppsamlaren om du är säker på att ditt program inte skapar referenscykler.  Automatisk insamling kan avaktiveras genom att anropa ``gc.disable()``.  För att debugga ett läckande program anropa ``gc.set_debug(gc.DEBUG_LEAK)``. Observera att detta inkluderar ``gc.DEBUG_SAVEALL``, vilket gör att skräpinsamlade objekt sparas i gc.garbage för inspektion.",
+    "proposal": "Den här modulen ger ett gränssnitt till den valfria skrävsamlaren. Den gör det möjligt att inaktivera insamlaren, ställa in insamlingsfrekvensen och ange felsökningsalternativ. Den ger också tillgång till onåbara objekt som insamlaren har hittat men inte kan frigöra. Eftersom insamlaren kompletterar referensräkningen som redan används i Python kan du inaktivera den om du är säker på att programmet inte skapar referenscykler. Automatisk insamling kan inaktiveras genom att anropa ``gc.disable()``. För att felsöka ett program som läcker minne, anropa ``gc.set_debug(gc.DEBUG_LEAK)``. Observera att detta inkluderar ``gc.DEBUG_SAVEALL``, vilket gör att insamlade objekt sparas i gc.garbage för inspektion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--gc:s:bb229460b4ff5e65c7e82f0696bca6e8:l:sv",
+    "source": "Enable automatic garbage collection.",
+    "previous": "Aktivera automatisk skräpplockning.",
+    "proposal": "Aktivera automatisk skräpplockning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--gc:s:e5ac3e1f3f1885c0d5d5dc8c054bcf39:l:sv",
+    "source": "Disable automatic garbage collection.",
+    "previous": "Avaktivera automatisk skräpplockning.",
+    "proposal": "Avaktivera automatisk skräpplockning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--gc:s:d054402d5369588daadd331a536c0047:l:sv",
+    "source": "Return ``True`` if automatic collection is enabled.",
+    "previous": "Returnerar ``True`` om automatisk insamling är aktiverad.",
+    "proposal": "Returnerar ``True`` om automatisk insamling är aktiverad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--gc:s:2a0f3964f6331b24f53189958493adff:l:sv",
+    "source": "The free lists maintained for a number of built-in types are cleared whenever a full collection or collection of the highest generation (2) is run.  Not all items in some free lists may be freed due to the particular implementation, in particular :class:`float`.",
+    "previous": "De fria listor som upprätthålls för ett antal inbyggda typer rensas när en fullständig samling eller samling av den högsta generationen (2) körs.  Det är inte säkert att alla objekt i vissa fria listor blir fria på grund av den speciella implementeringen, i synnerhet :class:`float`.",
+    "proposal": "Frilistor som underhålls för ett antal inbyggda typer töms när en fullständig insamling eller en insamling av den högsta generationen (2) körs. Alla objekt i vissa frilistor kanske inte frigörs på grund av implementationen, särskilt för :class:`float`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--gc:s:e8860cb71b74c411e0f0effaf27af517:l:sv",
+    "source": "The effect of calling ``gc.collect()`` while the interpreter is already performing a collection is undefined.",
+    "previous": "Effekten av att anropa ``gc.collect()`` medan tolken redan utför en insamling är odefinierad.",
+    "proposal": "Effekten av att anropa ``gc.collect()`` medan tolken redan utför en insamling är odefinierad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--gc:s:4b867a426f80468761f96032283196c1:l:sv",
+    "source": "``generation=1`` performs an increment of collection.",
+    "previous": "``generation=1`` utför en inkrementering av insamlingen.",
+    "proposal": "``generation=1`` utför ett steg av insamlingen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--gc:s:7e8fd0fed05a3532fb2af7b3b7aae7e9:l:sv",
+    "source": "Set the garbage collection debugging flags. Debugging information will be written to ``sys.stderr``.  See below for a list of debugging flags which can be combined using bit operations to control debugging.",
+    "previous": "Ställ in felsökningsflaggorna för skräpplockning. Felsökningsinformation kommer att skrivas till ``sys.stderr``.  Se nedan för en lista över felsökningsflaggor som kan kombineras med bitoperationer för att styra felsökningen.",
+    "proposal": "Ställ in felsökningsflaggorna för skräpplockning. Felsökningsinformation kommer att skrivas till ``sys.stderr``.  Se nedan för en lista över felsökningsflaggor som kan kombineras med bitoperationer för att styra felsökningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--gc:s:208955f71e2b0a2e49b478420bc1aaf6:l:sv",
+    "source": "Return the debugging flags currently set.",
+    "previous": "Returnerar de felsökningsflaggor som för närvarande är inställda.",
+    "proposal": "Returnerar de felsökningsflaggor som för närvarande är inställda.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--gc:s:fdc645f6ae1ef4c080ea91f1d46925e0:l:sv",
+    "source": "New *generation* parameter.",
+    "previous": "Ny *generation* parameter.",
+    "proposal": "Ny *generation* parameter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--gc:s:ef9de943e02d846f637a1924ad6d1329:l:sv",
+    "source": "Generation 1 is removed",
+    "previous": "Generation 1 är borttagen",
+    "proposal": "Generation 1 är borttagen",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--gc:s:735b0775bb2639635a392f835136920f:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``gc.get_objects`` with argument ``generation``.",
+    "previous": "Utlöser en :ref:`auditing event <auditing>` ``gc.get_objects`` med argumentet ``generation``.",
+    "proposal": "Utlöser en :ref:`auditing event <auditing>` ``gc.get_objects`` med argumentet ``generation``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--gc:s:7713f3ebf866973aceafdb46baaecd52:l:sv",
+    "source": "Return a list of three per-generation dictionaries containing collection statistics since interpreter start.  The number of keys may change in the future, but currently each dictionary will contain the following items:",
+    "previous": "Returnerar en lista med tre ordböcker per generation som innehåller samlingsstatistik sedan tolken startade.  Antalet nycklar kan komma att ändras i framtiden, men för närvarande innehåller varje ordbok följande poster:",
+    "proposal": "Returnera en lista med tre ordböcker, en per generation, med insamlingsstatistik sedan tolken startade. Antalet nycklar kan ändras i framtiden, men för närvarande innehåller varje ordbok följande poster:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--gc:s:64f8a550ef375ac2391b4c5d7b3ce971:l:sv",
+    "source": "``collections`` is the number of times this generation was collected;",
+    "previous": "``collections`` är antalet gånger som denna generation har samlats in;",
+    "proposal": "``collections`` är antalet gånger som denna generation har samlats in;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
