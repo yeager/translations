@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:f3c17fdbcc0fed32b8b8323ef2e0cc3b:l:sv",
+    "source": "Note that tabs and spaces are both treated as whitespace, but they are not equal: the lines ``\"  hello\"`` and ``\"\\thello\"`` are considered to have no common leading whitespace.",
+    "previous": "Observera att tabbar och mellanslag båda behandlas som blanksteg, men de är inte lika: raderna ``\" hello\"`` och ``\"\\thello\"`` anses inte ha något gemensamt ledande blanksteg.",
+    "proposal": "Observera att tabbar och mellanslag båda behandlas som blanktecken, men de är olika. Raderna ``\"  hello\"`` och ``\"\\\\thello\"`` anses inte ha några gemensamma inledande blanktecken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:4e387d62cccde67a9fd294d839ddef9d:l:sv",
+    "source": "Lines containing only whitespace are ignored in the input and normalized to a single newline character in the output.",
+    "previous": "Rader som bara innehåller blanksteg ignoreras i inmatningen och normaliseras till ett enda nytt radtecken i utmatningen.",
+    "proposal": "Rader som bara innehåller blanksteg ignoreras i inmatningen och normaliseras till ett enda nytt radtecken i utmatningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:8c292bd00957271ecc1d292ce9b01647:l:sv",
+    "source": "For example::",
+    "previous": "Till exempel::",
+    "proposal": "Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:47151296c7894e7480f77efa9c145d03:l:sv",
+    "source": "def test():\n    # end first line with \\ to avoid the empty line!\n    s = '''\\\n    hello\n      world\n    '''\n    print(repr(s))          # prints '    hello\\n      world\\n    '\n    print(repr(dedent(s)))  # prints 'hello\\n  world\\n'",
+    "previous": "def test():\n    # end first line with \\ to avoid the empty line!\n    s = '''\\\n    hello\n      world\n    '''\n    print(repr(s))          # prints '    hello\\n      world\\n    '\n    print(repr(dedent(s)))  # prints 'hello\\n  world\\n'",
+    "proposal": "def test():\n    # end first line with \\ to avoid the empty line!\n    s = '''\\\n    hello\n      world\n    '''\n    print(repr(s))          # prints '    hello\\n      world\\n    '\n    print(repr(dedent(s)))  # prints 'hello\\n  world\\n'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:0e000aa4c1dbd99da1bef65b75570ce8:l:sv",
+    "source": "Add *prefix* to the beginning of selected lines in *text*.",
+    "previous": "Lägg till *prefix* i början av markerade rader i *text*.",
+    "proposal": "Lägg till *prefix* i början av markerade rader i *text*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:de59ec34d8e31a280460e77f7de38943:l:sv",
+    "source": "Lines are separated by calling ``text.splitlines(True)``.",
+    "previous": "Rader separeras genom att anropa ``text.splitlines(True)``.",
+    "proposal": "Rader separeras genom att anropa ``text.splitlines(True)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:98a09c37709cbf0557c6ef6f2d34ccac:l:sv",
+    "source": "By default, *prefix* is added to all lines that do not consist solely of whitespace (including any line endings).",
+    "previous": "Som standard läggs *prefix* till på alla rader som inte enbart består av blanksteg (inklusive eventuella radavslut).",
+    "proposal": "Som standard läggs *prefix* till på alla rader som inte enbart består av blanksteg (inklusive eventuella radavslut).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:7617dd2474a1e49b8ce7fec6d1444b52:l:sv",
+    "source": "The optional *predicate* argument can be used to control which lines are indented. For example, it is easy to add *prefix* to even empty and whitespace-only lines::",
+    "previous": "Det valfria argumentet *predicate* kan användas för att styra vilka rader som ska vara indragna. Det är t.ex. enkelt att lägga till *prefix* även till tomma rader och rader med enbart blanksteg::",
+    "proposal": "Det valfria argumentet *predicate* kan användas för att styra vilka rader som ska vara indragna. Det är t.ex. enkelt att lägga till *prefix* även till tomma rader och rader med enbart blanksteg::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:70ac561acb7f6e3ec2bd6e2b9d0056fd:l:sv",
+    "source": ">>> print(indent(s, '+ ', lambda line: True))\n+ hello\n+\n+\n+ world",
+    "previous": ">>> print(indent(s, '+ ', lambda line: True))\n+ hello\n+\n+\n+ world",
+    "proposal": ">>> print(indent(s, '+ ', lambda line: True))\n+ hello\n+\n+\n+ world",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:f7b7d0936fa33658a79e63839b02a94e:l:sv",
+    "source": ":func:`wrap`, :func:`fill` and :func:`shorten` work by creating a :class:`TextWrapper` instance and calling a single method on it.  That instance is not reused, so for applications that process many text strings using :func:`wrap` and/or :func:`fill`, it may be more efficient to create your own :class:`TextWrapper` object.",
+    "previous": ":func:`wrap`, :func:`fill` och :func:`shorten` fungerar genom att skapa en :class:`TextWrapper`\\-instans och anropa en enda metod på den.  Den instansen återanvänds inte, så för program som bearbetar många textsträngar med hjälp av :func:`wrap` och/eller :func:`fill` kan det vara effektivare att skapa ett eget :class:`TextWrapper`\\-objekt.",
+    "proposal": ":func:`wrap`, :func:`fill` och :func:`shorten` fungerar genom att skapa en :class:`TextWrapper`\\-instans och anropa en enda metod på den.  Den instansen återanvänds inte, så för program som bearbetar många textsträngar med hjälp av :func:`wrap` och/eller :func:`fill` kan det vara effektivare att skapa ett eget :class:`TextWrapper`\\-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:7add14466a2d8de71e21e4d346910b52:l:sv",
+    "source": "Text is preferably wrapped on whitespaces and right after the hyphens in hyphenated words; only then will long words be broken if necessary, unless :attr:`TextWrapper.break_long_words` is set to false.",
+    "previous": "Texten bryts helst på blanksteg och direkt efter bindestrecken i ord med bindestreck; först därefter bryts långa ord vid behov, såvida inte :attr:`TextWrapper.break_long_words` är satt till false.",
+    "proposal": "Texten bryts helst på blanksteg och direkt efter bindestrecken i ord med bindestreck; först därefter bryts långa ord vid behov, såvida inte :attr:`TextWrapper.break_long_words` är satt till ``False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:539d24e0f0efe18ac95f2683fa468edf:l:sv",
+    "source": "The :class:`TextWrapper` constructor accepts a number of optional keyword arguments.  Each keyword argument corresponds to an instance attribute, so for example ::",
+    "previous": "Konstruktorn för :class:`TextWrapper` accepterar ett antal valfria nyckelordsargument.  Varje nyckelordsargument motsvarar ett instansattribut, så till exempel ::",
+    "proposal": "Konstruktorn för :class:`TextWrapper` accepterar ett antal valfria nyckelordsargument.  Varje nyckelordsargument motsvarar ett instansattribut, så till exempel ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:f9e3b71e10b873d794e86e3fedf575ed:l:sv",
+    "source": "wrapper = TextWrapper(initial_indent=\"* \")",
+    "previous": "wrapper = TextWrapper(initial_indent=\"* \")",
+    "proposal": "wrapper = TextWrapper(initial_indent=\"* \")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:00c5d03fb13738356212c903bbcbdee1:l:sv",
+    "source": "is the same as  ::",
+    "previous": "är detsamma som ::",
+    "proposal": "är detsamma som ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:01bf006917a688e9187a87a8237de2f3:l:sv",
+    "source": "wrapper = TextWrapper()\nwrapper.initial_indent = \"* \"",
+    "previous": "wrapper = TextWrapper()\nwrapper.initial_indent = \"* \"",
+    "proposal": "wrapper = TextWrapper()\nwrapper.initial_indent = \"* \"",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:9698bc1e847c0d68911570f1cc13eb76:l:sv",
+    "source": "You can reuse the same :class:`TextWrapper` object many times, and you can change any of its options through direct assignment to instance attributes between uses.",
+    "previous": "Du kan återanvända samma :class:`TextWrapper`\\-objekt många gånger, och du kan ändra alla dess alternativ genom direkt tilldelning till instansattribut mellan användningarna.",
+    "proposal": "Du kan återanvända samma :class:`TextWrapper`\\-objekt många gånger, och du kan ändra alla dess alternativ genom direkt tilldelning till instansattribut mellan användningarna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:e8216a32eafd7d2fdef6e8b2f804cc97:l:sv",
+    "source": "The :class:`TextWrapper` instance attributes (and keyword arguments to the constructor) are as follows:",
+    "previous": "Instansattributen för :class:`TextWrapper` (och nyckelordsargument till konstruktören) är följande:",
+    "proposal": "Instansattributen för :class:`TextWrapper` (och nyckelordsargument till konstruktören) är följande:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:7c41120045095a437ca641f35b0b7e33:l:sv",
+    "source": "(default: ``70``) The maximum length of wrapped lines.  As long as there are no individual words in the input text longer than :attr:`width`, :class:`TextWrapper` guarantees that no output line will be longer than :attr:`width` characters.",
+    "previous": "(standard: ``70``) Den maximala längden på omslutna rader.  Så länge det inte finns några enskilda ord i inmatningstexten som är längre än :attr:`width`, garanterar :class:`TextWrapper` att ingen utmatningsrad kommer att vara längre än :attr:`width` tecken.",
+    "proposal": "(standard: ``70``) Den maximala längden på omslutna rader.  Så länge det inte finns några enskilda ord i inmatningstexten som är längre än :attr:`width`, garanterar :class:`TextWrapper` att ingen utmatningsrad kommer att vara längre än :attr:`width` tecken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:2ebf2ca69836fbcd1a3c1443151d1717:l:sv",
+    "source": "(default: ``True``) If true, then all tab characters in *text* will be expanded to spaces using the :meth:`~str.expandtabs` method of *text*.",
+    "previous": "(default: ``True``) Om true, kommer alla tabbtecken i *text* att expanderas till mellanslag med hjälp av :meth:`~str.expandtabs`\\-metoden i *text*.",
+    "proposal": "(default: ``True``) Om ``True``, kommer alla tabbtecken i *text* att expanderas till mellanslag med hjälp av :meth:`~str.expandtabs`-metoden i *text*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:56b3fa3659a9c3ca932fea53faeefdad:l:sv",
+    "source": "(default: ``8``) If :attr:`expand_tabs` is true, then all tab characters in *text* will be expanded to zero or more spaces, depending on the current column and the given tab size.",
+    "previous": "(default: ``8``) Om :attr:`expand_tabs` är true kommer alla tabbtecken i *text* att expanderas till noll eller fler mellanslag, beroende på aktuell kolumn och angiven tabbstorlek.",
+    "proposal": "(default: ``8``) Om :attr:`expand_tabs` är true kommer alla tabbtecken i *text* att expanderas till noll eller fler mellanslag, beroende på aktuell kolumn och angiven tabbstorlek.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:1e141e2f90c1d82f6b6acf83db3a9805:l:sv",
+    "source": "(default: ``True``) If true, after tab expansion but before wrapping, the :meth:`wrap` method will replace each whitespace character with a single space.  The whitespace characters replaced are as follows: tab, newline, vertical tab, formfeed, and carriage return (``'\\t\\n\\v\\f\\r'``).",
+    "previous": "(default: ``True``) Om true används kommer metoden :meth:`wrap` att ersätta varje blankstegstecken med ett enda mellanslag efter tabbexpansion men före ombrytning.  De blankstegstecken som ersätts är följande: tabb, ny rad, vertikal tabb, formfeed och vagnsretur (``'\\t\\n\\v\\f\\r\\``).",
+    "proposal": "(standard: ``True``) Om värdet är sant ersätter metoden :meth:`wrap` varje blanktecken med ett enda mellanslag efter tabbutvidgningen men före ombrytningen. De blanktecken som ersätts är tabb, nyrad, vertikal tabb, sidbrytning och vagnretur (``'\\t\\n\\v\\f\\r'``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:be30e865d8eb0d44439062ebc287256c:l:sv",
+    "source": "If :attr:`expand_tabs` is false and :attr:`replace_whitespace` is true, each tab character will be replaced by a single space, which is *not* the same as tab expansion.",
+    "previous": "Om :attr:`expand_tabs` är false och :attr:`replace_whitespace` är true kommer varje tabbtecken att ersättas med ett mellanslag, vilket *inte* är samma sak som tabbexpansion.",
+    "proposal": "Om :attr:`expand_tabs` är ``False`` och :attr:`replace_whitespace` är ``True`` kommer varje tabbtecken att ersättas med ett mellanslag, vilket *inte* är samma sak som tabbexpansion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:c2949a4ae2d2c23efa8dcdb01c14ac75:l:sv",
+    "source": "If :attr:`replace_whitespace` is false, newlines may appear in the middle of a line and cause strange output. For this reason, text should be split into paragraphs (using :meth:`str.splitlines` or similar) which are wrapped separately.",
+    "previous": "Om :attr:`replace_whitespace` är false kan nya linjer visas mitt på en rad och orsaka konstiga utdata. Av denna anledning bör text delas upp i stycken (med :meth:`str.splitlines` eller liknande) som paketeras separat.",
+    "proposal": "Om :attr:`replace_whitespace` är ``False`` kan nyradstecken visas mitt på en rad och orsaka konstiga utdata. Av denna anledning bör text delas upp i stycken (med :meth:`str.splitlines` eller liknande) som bryts om separat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:266865c8bcf3c24d0fed0f726b02a0a0:l:sv",
+    "source": "(default: ``True``) If true, whitespace at the beginning and ending of every line (after wrapping but before indenting) is dropped. Whitespace at the beginning of the paragraph, however, is not dropped if non-whitespace follows it.  If whitespace being dropped takes up an entire line, the whole line is dropped.",
+    "previous": "(standard: ``True``) Om true används, tas blanksteg i början och slutet av varje rad (efter ombrytning men före indragning) bort. Whitespace i början av stycket tas dock inte bort om det följs av icke-whitespace.  Om det blanksteg som ska tas bort upptar en hel rad, tas hela raden bort.",
+    "proposal": "(standard: ``True``) Om true används, tas blanksteg i början och slutet av varje rad (efter ombrytning men före indragning) bort. Whitespace i början av stycket tas dock inte bort om det följs av icke-whitespace.  Om det blanksteg som ska tas bort upptar en hel rad, tas hela raden bort.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:e243bfcd088b0161b487d684bd2cdabc:l:sv",
+    "source": "(default: ``''``) String that will be prepended to the first line of wrapped output.  Counts towards the length of the first line.  The empty string is not indented.",
+    "previous": "(standard: ``''``) Sträng som läggs till på den första raden i den inplastade utdata.  Räknas mot längden på den första raden.  Den tomma strängen är inte indragen.",
+    "proposal": "(standard: ``''``) Sträng som läggs till på den första raden i den ombrytna utdata.  Räknas mot längden på den första raden.  Den tomma strängen är inte indragen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:ca8b2617569f42f710afa805226871ff:l:sv",
+    "source": "(default: ``''``) String that will be prepended to all lines of wrapped output except the first.  Counts towards the length of each line except the first.",
+    "previous": "(standard: ``''``) Sträng som kommer att läggas till alla rader i den inplastade utdata utom den första.  Räknar mot längden på varje rad utom den första.",
+    "proposal": "(standard: ``''``) Sträng som kommer att läggas till alla rader i den ombrytna utdata utom den första.  Räknas in i längden på varje rad utom den första.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:a24ca27d16fae043d8824fb3d4d47efd:l:sv",
+    "source": "(default: ``False``) If true, :class:`TextWrapper` attempts to detect sentence endings and ensure that sentences are always separated by exactly two spaces.  This is generally desired for text in a monospaced font. However, the sentence detection algorithm is imperfect: it assumes that a sentence ending consists of a lowercase letter followed by one of ``'.'``, ``'!'``, or ``'?'``, possibly followed by one of ``'\"'`` or ``\"'\"``, followed by a space.  One problem with this algorithm is that it is unable to detect the difference between \"Dr.\" in ::",
+    "previous": "(default: ``False``) Om true, försöker :class:`TextWrapper` upptäcka meningsavslutningar och se till att meningarna alltid är åtskilda av exakt två mellanslag.  Detta är i allmänhet önskvärt för text i ett monospaced-teckensnitt. Meningsdetekteringsalgoritmen är dock ofullständig: den antar att en meningsslut består av en gemen bokstav följd av en av ``'.'``, ``'!'`` eller ``'?'``, eventuellt följd av en av ``'\"'`` eller ``\"'\"``, följt av ett mellanslag.  Ett problem med den här algoritmen är att den inte kan upptäcka skillnaden mellan \"Dr.\" i ::",
+    "proposal": "(default: ``False``) Om true, försöker :class:`TextWrapper` upptäcka meningsavslutningar och se till att meningarna alltid är åtskilda av exakt två mellanslag.  Detta är i allmänhet önskvärt för text i ett monospatierat teckensnitt. Meningsdetekteringsalgoritmen är dock ofullständig: den antar att ett meningsslut består av en gemen bokstav följd av en av ``'.'``, ``'!'`` eller ``'?'``, eventuellt följd av en av ``'\"'`` eller ``\"'\"``, följt av ett mellanslag.  Ett problem med den här algoritmen är att den inte kan upptäcka skillnaden mellan \"Dr.\" i ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:b7f2d77a1653004ad22cea0f6bb3a072:l:sv",
+    "source": "[...] Dr. Frankenstein's monster [...]",
+    "previous": "[...] Dr Frankensteins monster [...]",
+    "proposal": "[...] Dr. Frankenstein's monster [...]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:6914a6011f2f28ae561e891a901b47ed:l:sv",
+    "source": "and \"Spot.\" in ::",
+    "previous": "och \"Spot.\" i ::",
+    "proposal": "och \"Spot.\" i ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:bd21381da796859355d86d63e0e38fc9:l:sv",
+    "source": "[...] See Spot. See Spot run [...]",
+    "previous": "[...] Se Spot. Se Spot springa [...]",
+    "proposal": "[...] See Spot. See Spot run [...]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:bfa9fc97f1228ea22aa87969f9995833:l:sv",
+    "source": ":attr:`fix_sentence_endings` is false by default.",
+    "previous": ":attr:`fix_sentence_endings` är false som standard.",
+    "proposal": ":attr:`fix_sentence_endings` är false som standard.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:913cedf3b190b87146eb20fe8bc46811:l:sv",
+    "source": "(default: ``True``) If true, then words longer than :attr:`width` will be broken in order to ensure that no lines are longer than :attr:`width`.  If it is false, long words will not be broken, and some lines may be longer than :attr:`width`.  (Long words will be put on a line by themselves, in order to minimize the amount by which :attr:`width` is exceeded.)",
+    "previous": "(default: ``True``) Om true, kommer ord som är längre än :attr:`width` att brytas för att säkerställa att inga rader är längre än :attr:`width`.  Om den är false kommer långa ord inte att brytas, och vissa rader kan vara längre än :attr:`width`.  (Långa ord kommer att placeras på en rad för sig för att minimera den mängd som :attr:`width` överskrids med)",
+    "proposal": "(default: ``True``) Om true, kommer ord som är längre än :attr:`width` att brytas för att säkerställa att inga rader är längre än :attr:`width`.  Om den är false kommer långa ord inte att brytas, och vissa rader kan vara längre än :attr:`width`.  (Långa ord kommer att placeras på en rad för sig för att minimera den mängd som :attr:`width` överskrids med)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:5279fc78591167feb50311038c8e21c5:l:sv",
+    "source": "(default: ``True``) If true, wrapping will occur preferably on whitespaces and right after hyphens in compound words, as it is customary in English. If false, only whitespaces will be considered as potentially good places for line breaks, but you need to set :attr:`break_long_words` to false if you want truly insecable words.  Default behaviour in previous versions was to always allow breaking hyphenated words.",
+    "previous": "(default: ``True``) Om true, kommer ombrytning att ske företrädesvis på blanksteg och direkt efter bindestreck i sammansatta ord, som det är brukligt på engelska. Om false, kommer endast blanksteg att betraktas som potentiellt bra platser för radbrytningar, men du måste ställa in :attr:`break_long_words` till false om du vill ha riktigt osäkra ord.  Standardbeteendet i tidigare versioner var att alltid tillåta brytning av ord med bindestreck.",
+    "proposal": "(default: ``True``) Om ``True``, kommer ombrytning att ske företrädesvis på blanksteg och direkt efter bindestreck i sammansatta ord, som det är brukligt på engelska. Om ``False``, kommer endast blanksteg att betraktas som potentiellt bra platser för radbrytningar, men du måste ställa in :attr:`break_long_words` till ``False`` om du vill ha ord som inte kan brytas.  Standardbeteendet i tidigare versioner var att alltid tillåta brytning av ord med bindestreck.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:fce9ae9f649239cd026ccad76a0db58d:l:sv",
+    "source": "(default: ``None``) If not ``None``, then the output will contain at most *max_lines* lines, with *placeholder* appearing at the end of the output.",
+    "previous": "(standard: ``None``) Om inte ``None``, kommer utdata att innehålla högst *max_lines* rader, med *placeholder* i slutet av utdata.",
+    "proposal": "(standard: ``None``) Om inte ``None``, kommer utdata att innehålla högst *max_lines* rader, med *placeholder* i slutet av utdata.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:200888753ca393e20aef2ff46b33fb05:l:sv",
+    "source": "(default: ``' [...]'``) String that will appear at the end of the output text if it has been truncated.",
+    "previous": "(standard: ``' [...]'``) Sträng som visas i slutet av utdatatexten om den har avkortats.",
+    "proposal": "(standard: ``' [...]'``) Sträng som visas i slutet av utdatatexten om den har avkortats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:80595a70655448ff2805e8543d26463b:l:sv",
+    "source": ":class:`TextWrapper` also provides some public methods, analogous to the module-level convenience functions:",
+    "previous": ":class:`TextWrapper` innehåller också några publika metoder, som motsvarar de praktiska funktionerna på modulnivå:",
+    "proposal": ":class:`TextWrapper` innehåller också några publika metoder, som motsvarar de praktiska funktionerna på modulnivå:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:4441d68d0fa2c3eea2a424b0e2419448:l:sv",
+    "source": "Wraps the single paragraph in *text* (a string) so every line is at most :attr:`width` characters long.  All wrapping options are taken from instance attributes of the :class:`TextWrapper` instance.  Returns a list of output lines, without final newlines.  If the wrapped output has no content, the returned list is empty.",
+    "previous": "Omsluter det enskilda stycket i *text* (en sträng) så att varje rad är högst :attr:`width` tecken lång.  Alla ombrytningsalternativ hämtas från instansattributen i instansen :class:`TextWrapper`.  Returnerar en lista med utdatarader, utan avslutande nya linjer.  Om det omslutna utdatat inte har något innehåll är den returnerade listan tom.",
+    "proposal": "Bryter om det enskilda stycket i *text* (en sträng) så att varje rad är högst :attr:`width` tecken lång.  Alla ombrytningsalternativ hämtas från instansattributen i instansen :class:`TextWrapper`.  Returnerar en lista med utdatarader, utan avslutande nyradstecken.  Om det ombrutna utdatat inte har något innehåll är den returnerade listan tom.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:c035c73c744905814aac70afde05af02:l:sv",
+    "source": "Wraps the single paragraph in *text*, and returns a single string containing the wrapped paragraph.",
+    "previous": "Omsluter ett stycke med *text* och returnerar en sträng som innehåller det omslutna stycket.",
+    "proposal": "Bryter om ett stycke med *text* och returnerar en sträng som innehåller det ombrutna stycket.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--textwrap:s:fadd9aa641e4d404b3a14ef66a6517ce:l:sv",
+    "source": "placeholder",
+    "previous": "platshållare",
+    "proposal": "platshållare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:ecc8788b9057fd339c20b8f0231a488d:l:sv",
+    "source": ":mod:`!threading` --- Thread-based parallelism",
+    "previous": ":mod:`!threading` --- Trådbaserad parallellism",
+    "proposal": ":mod:`!threading` --- Trådbaserad parallellism",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
