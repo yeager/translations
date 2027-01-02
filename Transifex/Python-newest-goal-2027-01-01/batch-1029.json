@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:a9e697f9a290e2b49c4b9484f4d4a3f2:l:sv",
+    "source": "# Create and fill the table.\ncon = sqlite3.connect(\":memory:\")\ncon.execute(\"CREATE TABLE lang(name, first_appeared)\")\ndata = [\n    (\"C++\", 1985),\n    (\"Objective-C\", 1984),\n]\ncon.executemany(\"INSERT INTO lang(name, first_appeared) VALUES(?, ?)\", data)\n\n# Print the table contents\nfor row in con.execute(\"SELECT name, first_appeared FROM lang\"):\n    print(row)\n\nprint(\"I just deleted\", con.execute(\"DELETE FROM lang\").rowcount, \"rows\")\n\n# close() is not a shortcut method and it's not called automatically;\n# the connection object should be closed manually\ncon.close()",
+    "previous": "# Skapa och fyll i tabellen.\ncon = sqlite3.connect(\":minne:\")\ncon.execute(\"CREATE TABLE lang(name, first_appeared)\")\ndata = [\n    (\"C++\", 1985),\n    (\"Objective-C\", 1984),\n]\ncon.executemany(\"INSERT INTO lang(name, first_appeared) VALUES(?, ?)\", data)\n\n# Skriv ut tabellinnehållet\nfor row in con.execute(\"SELECT name, first_appeared FROM lang\"):\n    print(rad)\n\nprint(\"Jag raderade just\", con.execute(\"DELETE FROM lang\").rowcount, \"rows\")\n\n# close() är inte en genvägsmetod och den anropas inte automatiskt;\n# anslutningsobjektet bör stängas manuellt\ncon.close()",
+    "proposal": "# Skapa och fyll i tabellen.\ncon = sqlite3.connect(\":memory:\")\ncon.execute(\"CREATE TABLE lang(name, first_appeared)\")\ndata = [\n    (\"C++\", 1985),\n    (\"Objective-C\", 1984),\n]\ncon.executemany(\"INSERT INTO lang(name, first_appeared) VALUES(?, ?)\", data)\n\n# Skriv ut tabellens innehåll\nfor row in con.execute(\"SELECT name, first_appeared FROM lang\"):\n    print(row)\n\nprint(\"I just deleted\", con.execute(\"DELETE FROM lang\").rowcount, \"rows\")\n\n# close() är ingen genvägsmetod och anropas inte automatiskt.\n# Anslutningsobjektet bör stängas manuellt\ncon.close()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:cbfebac2a3db3d881899f52ef022c450:l:sv",
+    "source": "How to use the connection context manager",
+    "previous": "Så här använder du kontexthanteraren för anslutningar",
+    "proposal": "Så här använder du kontexthanteraren för anslutningar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:5c6db44fd94aea827840eed59ffe3312:l:sv",
+    "source": "A :class:`Connection` object can be used as a context manager that automatically commits or rolls back open transactions when leaving the body of the context manager. If the body of the :keyword:`with` statement finishes without exceptions, the transaction is committed. If this commit fails, or if the body of the ``with`` statement raises an uncaught exception, the transaction is rolled back. If :attr:`~Connection.autocommit` is ``False``, a new transaction is implicitly opened after committing or rolling back.",
+    "previous": "Ett :class:`Connection`\\-objekt kan användas som en kontexthanterare som automatiskt commitar eller rullar tillbaka öppna transaktioner när kontexthanterarens kropp lämnas. Om :keyword:`with`\\-satsens kropp avslutas utan undantag görs en commit av transaktionen. Om denna commit misslyckas, eller om ``with``\\-satsen ger upphov till ett undantag som inte fångats upp, rullas transaktionen tillbaka. Om :attr:`~Connection.autocommit` är ``False``, öppnas en ny transaktion implicit efter commit eller rollback.",
+    "proposal": "Ett :class:`Connection`-objekt kan användas som kontexthanterare som automatiskt bekräftar eller återställer öppna transaktioner när man lämnar kontexthanteraren. Om kroppen i :keyword:`with`-satsen avslutas utan undantag bekräftas transaktionen. Om bekräftelsen misslyckas eller om ett ohanterat undantag uppstår i kroppen av ``with``-satsen återställs transaktionen. Om :attr:`~Connection.autocommit` är ``False`` öppnas en ny transaktion implicit efter bekräftelse eller återställning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:6713e57c5605fcfb5b9d73c07b1a9454:l:sv",
+    "source": "If there is no open transaction upon leaving the body of the ``with`` statement, or if :attr:`~Connection.autocommit` is ``True``, the context manager does nothing.",
+    "previous": "Om det inte finns någon öppen transaktion när man lämnar ``with``\\-satsen, eller om :attr:`~Connection.autocommit` är ``True``, gör kontexthanteraren ingenting.",
+    "proposal": "Om det inte finns någon öppen transaktion när man lämnar ``with``\\-satsen, eller om :attr:`~Connection.autocommit` är ``True``, gör kontexthanteraren ingenting.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:7505e1e7251d1d61a1adf8842061407c:l:sv",
+    "source": "con = sqlite3.connect(\":memory:\")\ncon.execute(\"CREATE TABLE lang(id INTEGER PRIMARY KEY, name VARCHAR UNIQUE)\")\n\n# Successful, con.commit() is called automatically afterwards\nwith con:\n    con.execute(\"INSERT INTO lang(name) VALUES(?)\", (\"Python\",))\n\n# con.rollback() is called after the with block finishes with an exception,\n# the exception is still raised and must be caught\ntry:\n    with con:\n        con.execute(\"INSERT INTO lang(name) VALUES(?)\", (\"Python\",))\nexcept sqlite3.IntegrityError:\n    print(\"couldn't add Python twice\")\n\n# Connection object used as context manager only commits or rollbacks transactions,\n# so the connection object should be closed manually\ncon.close()",
+    "previous": "con = sqlite3.connect(\":minne:\")\ncon.execute(\"CREATE TABLE lang(id INTEGER PRIMARY KEY, name VARCHAR UNIQUE)\")\n\n# Lyckas, con.commit() anropas automatiskt efteråt\nmed con:\n    con.execute(\"INSERT INTO lang(name) VALUES(?)\", (\"Python\",))\n\n# con.rollback() anropas efter att with-blocket avslutats med ett undantag,\n# undantaget tas fortfarande upp och måste fångas upp\nförsök:\n    med con:\n        con.execute(\"INSERT INTO lang(namn) VALUES(?)\", (\"Python\",))\nexcept sqlite3.IntegrityError:\n    print(\"kunde inte lägga till Python två gånger\")\n\n# Anslutningsobjektet som används som kontexthanterare överför eller återställer endast transaktioner,\n# så anslutningsobjektet bör stängas manuellt\ncon.close()",
+    "proposal": "con = sqlite3.connect(\":memory:\")\ncon.execute(\"CREATE TABLE lang(id INTEGER PRIMARY KEY, name VARCHAR UNIQUE)\")\n\n# Vid lyckad körning anropas con.commit() automatiskt efteråt\nwith con:\n    con.execute(\"INSERT INTO lang(name) VALUES(?)\", (\"Python\",))\n\n# con.rollback() anropas när with-blocket avslutas med ett undantag,\n# men undantaget utlöses fortfarande och måste fångas upp\ntry:\n    with con:\n        con.execute(\"INSERT INTO lang(name) VALUES(?)\", (\"Python\",))\nexcept sqlite3.IntegrityError:\n    print(\"couldn't add Python twice\")\n\n# Ett anslutningsobjekt som används som kontexthanterare bekräftar eller återställer bara transaktioner,\n# så anslutningsobjektet bör stängas manuellt\ncon.close()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:b7cf178add0d4cc8848be91e0d7e176b:l:sv",
+    "source": "How to work with SQLite URIs",
+    "previous": "Så här arbetar du med SQLite URI:er",
+    "proposal": "Så här arbetar du med SQLite URI:er",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:647ec20e9fcc59ccab78c0f7e4860b60:l:sv",
+    "source": "Some useful URI tricks include:",
+    "previous": "Några användbara URI-trick inkluderar:",
+    "proposal": "Några användbara URI-trick är följande",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:86127ce47be402f5f8de6f60e00af5f2:l:sv",
+    "source": "Open a database in read-only mode:",
+    "previous": "Öppna en databas i skrivskyddat läge:",
+    "proposal": "Öppna en databas i skrivskyddat läge:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:7006f31ab4e01aaa6200cbfe1f6df474:l:sv",
+    "source": ">>> con = sqlite3.connect(\"file:tutorial.db?mode=ro\", uri=True)\n>>> con.execute(\"CREATE TABLE readonly(data)\")\nTraceback (most recent call last):\nOperationalError: attempt to write a readonly database\n>>> con.close()",
+    "previous": ">>> con = sqlite3.connect(\"file:tutorial.db?mode=ro\", uri=True)\n>>> con.execute(\"CREATE TABLE readonly(data)\")\nTraceback (most recent call last):\nOperationalError: attempt to write a readonly database\n>>> con.close()",
+    "proposal": ">>> con = sqlite3.connect(\"file:tutorial.db?mode=ro\", uri=True)\n>>> con.execute(\"CREATE TABLE readonly(data)\")\nTraceback (most recent call last):\nOperationalError: attempt to write a readonly database\n>>> con.close()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:65202b0b91dffab4706b0c4266fb16b9:l:sv",
+    "source": ">>> con = sqlite3.connect(\"file:nosuchdb.db?mode=rw\", uri=True)\nTraceback (most recent call last):\nOperationalError: unable to open database file",
+    "previous": ">>> con = sqlite3.connect(\"file:nosuchdb.db?mode=rw\", uri=True)\nTraceback (most recent call last):\nOperationalError: unable to open database file",
+    "proposal": ">>> con = sqlite3.connect(\"file:nosuchdb.db?mode=rw\", uri=True)\nTraceback (most recent call last):\nOperationalError: unable to open database file",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:ff6076e50b920bea13bb0622f4064c1d:l:sv",
+    "source": "Create a shared named in-memory database:",
+    "previous": "Skapa en delad namngiven databas i minnet:",
+    "proposal": "Skapa en delad namngiven databas i minnet:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:2eb153b741b086b48bcc1efd0245a401:l:sv",
+    "source": "More information about this feature, including a list of parameters, can be found in the `SQLite URI documentation`_.",
+    "previous": "Mer information om den här funktionen, inklusive en lista med parametrar, finns i `SQLite URI-dokumentation`_.",
+    "proposal": "Mer information om den här funktionen, inklusive en lista med parametrar, finns i `SQLite:s URI-dokumentation <SQLite URI documentation_>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:da2404a4cd4177f833fe8bfaf4a8c61f:l:sv",
+    "source": "How to create and use row factories",
+    "previous": "Så här skapar och använder du radfabriker",
+    "proposal": "Så här skapar och använder du radfunktioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:429a0705c5019b59388cca993d03fb23:l:sv",
+    "source": "By default, :mod:`!sqlite3` represents each row as a :class:`tuple`. If a :class:`!tuple` does not suit your needs, you can use the :class:`sqlite3.Row` class or a custom :attr:`~Cursor.row_factory`.",
+    "previous": "Som standard representerar :mod:`!sqlite3` varje rad som en :class:`tuple`. Om en :class:`!tuple` inte passar dina behov kan du använda :class:`sqlite3.Row`\\-klassen eller en anpassad :attr:`~Cursor.row_factory`.",
+    "proposal": "Som standard representerar :mod:`!sqlite3` varje rad som en :class:`tuple`. Om en :class:`!tuple` inte passar dina behov kan du använda klassen :class:`sqlite3.Row` eller en egen :attr:`~Cursor.row_factory`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:db2439e2d5b2ff0dd8c277cc4ad1ee1e:l:sv",
+    "source": "While :attr:`!row_factory` exists as an attribute both on the :class:`Cursor` and the :class:`Connection`, it is recommended to set :class:`Connection.row_factory`, so all cursors created from the connection will use the same row factory.",
+    "previous": "Även om :attr:`!row_factory` finns som attribut både för :class:`Cursor` och :class:`Connection`, rekommenderas att man anger :class:`Connection.row_factory`, så att alla markörer som skapas från anslutningen använder samma radfabrik.",
+    "proposal": "Även om :attr:`!row_factory` finns som attribut på både :class:`Cursor` och :class:`Connection` rekommenderas att du anger :attr:`Connection.row_factory`, så att alla markörer som skapas från anslutningen använder samma radfunktion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:ef76f63716e6b823df429fb4901ac460:l:sv",
+    "source": ":class:`!Row` provides indexed and case-insensitive named access to columns, with minimal memory overhead and performance impact over a :class:`!tuple`. To use :class:`!Row` as a row factory, assign it to the :attr:`!row_factory` attribute:",
+    "previous": ":class:`!Row` ger indexerad och skiftlägesokänslig namngiven åtkomst till kolumner, med minimal minnesbelastning och prestandapåverkan jämfört med en :class:`!tuple`. För att använda :class:`!Row` som en radfabrik, tilldela den till attributet :attr:`!row_factory`:",
+    "proposal": ":class:`!Row` ger indexerad och skiftlägesokänslig namngiven åtkomst till kolumner med minimal extra minnesåtgång och prestandapåverkan jämfört med en :class:`!tuple`. För att använda :class:`!Row` som radfunktion tilldelar du den till attributet :attr:`!row_factory`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:d4041d288504539cfe05dda679641003:l:sv",
+    "source": "Queries now return :class:`!Row` objects:",
+    "previous": "Frågor returnerar nu :class:`!Row`\\-objekt:",
+    "proposal": "Frågor returnerar nu :class:`!Row`\\-objekt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:73efb35ebf19a7f9e29bbb775fc94147:l:sv",
+    "source": "The ``FROM`` clause can be omitted in the ``SELECT`` statement, as in the above example. In such cases, SQLite returns a single row with columns defined by expressions, e.g. literals, with the given aliases ``expr AS alias``.",
+    "previous": "Klausulen ``FROM`` kan utelämnas i ``SELECT``\\-satsen, som i exemplet ovan. I sådana fall returnerar SQLite en enda rad med kolumner som definieras av uttryck, t.ex. literaler, med de angivna alias ``expr AS alias``.",
+    "proposal": "Klausulen ``FROM`` kan utelämnas i ``SELECT``-satsen, som i exemplet ovan. I sådana fall returnerar SQLite en enda rad med kolumner som definieras av uttryck, till exempel literaler, med de angivna aliasen ``expr AS alias``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:4e18718a4fcd884ba42e15c326fdcf0d:l:sv",
+    "source": "You can create a custom :attr:`~Cursor.row_factory` that returns each row as a :class:`dict`, with column names mapped to values:",
+    "previous": "Du kan skapa en egen :attr:`~Cursor.row_factory` som returnerar varje rad som en :class:`dict`, med kolumnnamn mappade till värden:",
+    "proposal": "Du kan skapa en egen :attr:`~Cursor.row_factory` som returnerar varje rad som en :class:`dict` där kolumnnamnen motsvarar värden:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:e84719a153544edac5158b242fcc68a9:l:sv",
+    "source": "Using it, queries now return a :class:`!dict` instead of a :class:`!tuple`:",
+    "previous": "Med hjälp av den returnerar frågor nu en :class:`!dict` i stället för en :class:`!tuple`:",
+    "proposal": "Med hjälp av den returnerar frågor nu en :class:`!dict` i stället för en :class:`!tuple`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:af7d0f8b710fba8f693e3b6e8876a077:l:sv",
+    "source": "The following row factory returns a :term:`named tuple`:",
+    "previous": "Följande radfabrik returnerar en :term:`named tuple`:",
+    "proposal": "Följande radfunktion returnerar en :term:`namngiven tupel <named tuple>`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:0c61cce82a1fad6b0e0f5bb0a7278cd8:l:sv",
+    "source": ":func:`!namedtuple_factory` can be used as follows:",
+    "previous": ":func:`!namedtuple_factory` kan användas på följande sätt:",
+    "proposal": ":func:`!namedtuple_factory` kan användas på följande sätt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:dfb6b4ef0380f4787fc7e42ae8028afa:l:sv",
+    "source": ">>> con = sqlite3.connect(\":memory:\")\n>>> con.row_factory = namedtuple_factory\n>>> cur = con.execute(\"SELECT 1 AS a, 2 AS b\")\n>>> row = cur.fetchone()\n>>> row\nRow(a=1, b=2)\n>>> row[0]  # Indexed access.\n1\n>>> row.b   # Attribute access.\n2\n>>> con.close()",
+    "previous": ">>> con = sqlite3.connect(\":memory:\")\n>>> con.row_factory = namedtuple_factory\n>>> cur = con.execute(\"SELECT 1 AS a, 2 AS b\")\n>>> row = cur.fetchone()\n>>> row\nRow(a=1, b=2)\n>>> row[0]  # Indexed access.\n1\n>>> row.b   # Attribute access.\n2\n>>> con.close()",
+    "proposal": ">>> con = sqlite3.connect(\":memory:\")\n>>> con.row_factory = namedtuple_factory\n>>> cur = con.execute(\"SELECT 1 AS a, 2 AS b\")\n>>> row = cur.fetchone()\n>>> row\nRow(a=1, b=2)\n>>> row[0]  # Åtkomst via index.\n1\n>>> row.b   # Åtkomst via attribut.\n2\n>>> con.close()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:e569de8512441e35dc15b6502e1c7b39:l:sv",
+    "source": "With some adjustments, the above recipe can be adapted to use a :class:`~dataclasses.dataclass`, or any other custom class, instead of a :class:`~collections.namedtuple`.",
+    "previous": "Med några justeringar kan ovanstående recept anpassas så att man använder en :class:`~dataclasses.dataclass`, eller någon annan anpassad klass, i stället för en :class:`~collections.namedtuple`.",
+    "proposal": "Med några justeringar kan ovanstående recept anpassas så att man använder en :class:`~dataclasses.dataclass`, eller någon annan anpassad klass, i stället för en :class:`~collections.namedtuple`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:6ed7645c884303516bd6859a9a9f55c0:l:sv",
+    "source": "How to handle non-UTF-8 text encodings",
+    "previous": "Hur man hanterar textkodningar som inte är UTF-8",
+    "proposal": "Så här hanterar du textkodningar som inte är UTF-8",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:e8c92001fbc390e090fb057ef7f8fdfc:l:sv",
+    "source": "By default, :mod:`!sqlite3` uses :class:`str` to adapt SQLite values with the ``TEXT`` data type. This works well for UTF-8 encoded text, but it might fail for other encodings and invalid UTF-8. You can use a custom :attr:`~Connection.text_factory` to handle such cases.",
+    "previous": "Som standard använder :mod:`!sqlite3` :class:`str` för att anpassa SQLite-värden med datatypen ``TEXT``. Detta fungerar bra för UTF-8-kodad text, men det kan misslyckas för andra kodningar och ogiltig UTF-8. Du kan använda en anpassad :attr:`~Connection.text_factory` för att hantera sådana fall.",
+    "proposal": "Som standard använder :mod:`!sqlite3` :class:`str` för att anpassa SQLite-värden med datatypen ``TEXT``. Det fungerar bra för UTF-8-kodad text men kan misslyckas för andra kodningar och ogiltig UTF-8. Du kan använda en egen :attr:`~Connection.text_factory` för att hantera sådana fall.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:bfd8f7460450b2cf59e9362b3f7c1276:l:sv",
+    "source": "Because of SQLite's `flexible typing`_, it is not uncommon to encounter table columns with the ``TEXT`` data type containing non-UTF-8 encodings, or even arbitrary data. To demonstrate, let's assume we have a database with ISO-8859-2 (Latin-2) encoded text, for example a table of Czech-English dictionary entries. Assuming we now have a :class:`Connection` instance :py:data:`!con` connected to this database, we can decode the Latin-2 encoded text using this :attr:`~Connection.text_factory`:",
+    "previous": "På grund av SQLites `flexibla typning`_ är det inte ovanligt att tabellkolumner med datatypen ``TEXT`` innehåller icke-UTF-8-kodningar eller till och med godtyckliga data. För att demonstrera, låt oss anta att vi har en databas med ISO-8859-2 (Latin-2) kodad text, till exempel en tabell med tjeckisk-engelska ordboksinlägg. Om vi antar att vi nu har en :class:`Connection`\\-instans :py:data:`!con` ansluten till denna databas, kan vi avkoda den Latin-2-kodade texten med hjälp av denna :attr:`~Connection.text_factory`:",
+    "proposal": "På grund av SQLites `flexibla typning <flexible typing_>`_ är det inte ovanligt att tabellkolumner med datatypen ``TEXT`` innehåller text som inte är UTF-8-kodad eller till och med godtyckliga data. Anta att vi har en databas med ISO-8859-2-kodad text (Latin-2), till exempel en tabell med tjeckisk-engelska ordboksartiklar. Om vi har en instans :py:data:`!con` av :class:`Connection` som är ansluten till databasen kan vi avkoda texten med följande :attr:`~Connection.text_factory`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:df57e47d755bb66912d0599a5c2c9578:l:sv",
+    "source": "con.text_factory = lambda data: str(data, encoding=\"latin2\")",
+    "previous": "con.text_factory = lambda data: str(data, kodning=\"latin2\")",
+    "proposal": "con.text_factory = lambda data: str(data, encoding=\"latin2\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:ce9bde42d3326e2bdaee7efca49d98a3:l:sv",
+    "source": "For invalid UTF-8 or arbitrary data in stored in ``TEXT`` table columns, you can use the following technique, borrowed from the :ref:`unicode-howto`:",
+    "previous": "För ogiltiga UTF-8 eller godtyckliga data som lagras i tabellkolumnerna ``TEXT`` kan du använda följande teknik, lånad från :ref:`unicode-howto`:",
+    "proposal": "För ogiltiga UTF-8 eller godtyckliga data som lagras i tabellkolumnerna ``TEXT`` kan du använda följande teknik, lånad från :ref:`unicode-howto`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:6c59d2ab47bbb5be9a7dac8cfff404eb:l:sv",
+    "source": "con.text_factory = lambda data: str(data, errors=\"surrogateescape\")",
+    "previous": "con.text_factory = lambda data: str(data, fel=\"surrogateescape\")",
+    "proposal": "con.text_factory = lambda data: str(data, errors=\"surrogateescape\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:531fbd50560c6afe449084da2506335f:l:sv",
+    "source": "The :mod:`!sqlite3` module API does not support strings containing surrogates.",
+    "previous": "Modulen :mod:`!sqlite3` har inte stöd för strängar som innehåller surrogat.",
+    "proposal": ":mod:`!sqlite3`-modulens API stöder inte strängar som innehåller surrogattecken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:56ba88d3b717dffbe281e3573a9846fd:l:sv",
+    "source": ":ref:`unicode-howto`",
+    "previous": ":ref:`unicode-howto`",
+    "proposal": ":ref:`unicode-howto`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:0bf1d67d3abfe5f3510a282d2f428ed9:l:sv",
+    "source": "Explanation",
+    "previous": "Förklaring",
+    "proposal": "Förklaring",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:d893fe3d59bb68e08b271a8ed5d4c742:l:sv",
+    "source": "Transaction control",
+    "previous": "Kontroll av transaktioner",
+    "proposal": "Transaktionshantering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:ff45d785f6232ff98aaab06558caf394:l:sv",
+    "source": ":mod:`!sqlite3` offers multiple methods of controlling whether, when and how database transactions are opened and closed. :ref:`sqlite3-transaction-control-autocommit` is recommended, while :ref:`sqlite3-transaction-control-isolation-level` retains the pre-Python 3.12 behaviour.",
+    "previous": ":mod:`!sqlite3` erbjuder flera metoder för att kontrollera om, när och hur databastransaktioner öppnas och stängs. :ref:`sqlite3-transaction-control-autocommit` rekommenderas, medan :ref:`sqlite3-transaction-control-isolation-level` behåller beteendet från före Python 3.12.",
+    "proposal": ":mod:`!sqlite3` erbjuder flera metoder för att kontrollera om, när och hur databastransaktioner öppnas och stängs. :ref:`sqlite3-transaction-control-autocommit` rekommenderas, medan :ref:`sqlite3-transaction-control-isolation-level` behåller beteendet från före Python 3.12.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:cf60f661f849258412142417c543dc9a:l:sv",
+    "source": "Transaction control via the ``autocommit`` attribute",
+    "previous": "Transaktionsstyrning via attributet ``autocommit``",
+    "proposal": "Transaktionsstyrning via attributet ``autocommit``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:53bf5f510b175f0a4d48534b2b405c4c:l:sv",
+    "source": "The recommended way of controlling transaction behaviour is through the :attr:`Connection.autocommit` attribute, which should preferably be set using the *autocommit* parameter of :func:`connect`.",
+    "previous": "Det rekommenderade sättet att styra transaktionsbeteendet är genom attributet :attr:`Connection.autocommit`, som helst bör ställas in med hjälp av parametern *autocommit* i :func:`connect`.",
+    "proposal": "Det rekommenderade sättet att styra transaktionsbeteendet är genom attributet :attr:`Connection.autocommit`, som helst bör ställas in med hjälp av parametern *autocommit* i :func:`connect`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:6f10210ad94e426ece12557a5a91694e:l:sv",
+    "source": "It is suggested to set *autocommit* to ``False``, which implies :pep:`249`-compliant transaction control. This means:",
+    "previous": "Det är rekommenderat att sätta *autocommit* till ``False``, vilket innebär :pep:`249`\\-kompatibel transaktionskontroll. Detta innebär att:",
+    "proposal": "Det rekommenderas att sätta *autocommit* till ``False``, vilket innebär transaktionskontroll som följer :pep:`249`. Det innebär följande:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:5d24ae4806fcfd05e653105ccfba5b21:l:sv",
+    "source": ":mod:`!sqlite3` ensures that a transaction is always open, so :func:`connect`, :meth:`Connection.commit`, and :meth:`Connection.rollback` will implicitly open a new transaction (immediately after closing the pending one, for the latter two). :mod:`!sqlite3` uses ``BEGIN DEFERRED`` statements when opening transactions.",
+    "previous": ":mod:`!sqlite3` säkerställer att en transaktion alltid är öppen, så :func:`connect`, :meth:`Connection.commit` och :meth:`Connection.rollback` kommer implicit att öppna en ny transaktion (omedelbart efter att den väntande har stängts, för de två senare). :mod:`!sqlite3` använder ``BEGIN DEFERRED``\\-satser när transaktioner öppnas.",
+    "proposal": ":mod:`!sqlite3` säkerställer att en transaktion alltid är öppen, så :func:`connect`, :meth:`Connection.commit` och :meth:`Connection.rollback` kommer implicit att öppna en ny transaktion (omedelbart efter att den väntande har stängts, för de två senare). :mod:`!sqlite3` använder ``BEGIN DEFERRED``\\-satser när transaktioner öppnas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:4bfcbb1b384a601fadad26442a13eb69:l:sv",
+    "source": "Transactions should be committed explicitly using :meth:`!commit`.",
+    "previous": "Transaktioner bör bekräftas uttryckligen med :meth:`!commit`.",
+    "proposal": "Transaktioner bör bekräftas uttryckligen med :meth:`!commit`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
