@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:9b8e5f8c131787046023afe88f463790:l:sv",
+    "source": "Setting the return values on a mock object is trivially easy:",
+    "previous": "Att ställa in returvärdena på ett mock-objekt är trivialt enkelt:",
+    "proposal": "Det är mycket enkelt att ange returvärdena för ett mockobjekt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:c68bc95695ea0a3d99329fa2e2acac93:l:sv",
+    "source": "Of course you can do the same for methods on the mock:",
+    "previous": "Naturligtvis kan du göra samma sak för metoder på mock:",
+    "proposal": "Naturligtvis kan du göra samma sak för metoder på mock:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:3bfb1d7e316b3ce110e431728b9547a7:l:sv",
+    "source": "The return value can also be set in the constructor:",
+    "previous": "Returvärdet kan också ställas in i konstruktören:",
+    "proposal": "Returvärdet kan också ställas in i konstruktören:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:5731f28bd9870827d92346455eb928c6:l:sv",
+    "source": "If you need an attribute setting on your mock, just do it:",
+    "previous": "Om du behöver en attributinställning på din mock är det bara att göra det:",
+    "proposal": "Om du behöver en attributinställning på din mock är det bara att göra det:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:06c2c0ccbb08ee9f1e5f22fa68f7f502:l:sv",
+    "source": "Sometimes you want to mock up a more complex situation, like for example ``mock.connection.cursor().execute(\"SELECT 1\")``. If we wanted this call to return a list, then we have to configure the result of the nested call.",
+    "previous": "Ibland vill man simulera en mer komplex situation, som till exempel ``mock.connection.cursor().execute(\"SELECT 1\")``. Om vi vill att det här anropet ska returnera en lista måste vi konfigurera resultatet av det nästlade anropet.",
+    "proposal": "Ibland vill man simulera en mer komplex situation, som till exempel ``mock.connection.cursor().execute(\"SELECT 1\")``. Om vi vill att det här anropet ska returnera en lista måste vi konfigurera resultatet av det nästlade anropet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:47a8ef9a1f272d6eac10c20f83ba3f66:l:sv",
+    "source": "We can use :data:`call` to construct the set of calls in a \"chained call\" like this for easy assertion afterwards:",
+    "previous": "Vi kan använda :data:`call` för att konstruera uppsättningen anrop i ett \"kedjeanrop\" som detta för att enkelt kunna hävda det i efterhand:",
+    "proposal": "Vi kan använda :data:`call` för att konstruera uppsättningen anrop i ett \"kedjeanrop\" som detta för att enkelt kunna hävda det i efterhand:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:dca2008ce07803b94db909ee117adac9:l:sv",
+    "source": "It is the call to ``.call_list()`` that turns our call object into a list of calls representing the chained calls.",
+    "previous": "Det är anropet till ``.call_list()`` som förvandlar vårt anropsobjekt till en lista med anrop som representerar de kedjade anropen.",
+    "proposal": "Det är anropet till ``.call_list()`` som förvandlar vårt anropsobjekt till en lista med anrop som representerar de kedjade anropen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:75e55f5356467749c6ad041c0d2fe8e9:l:sv",
+    "source": "Raising exceptions with mocks",
+    "previous": "Utlösande av undantag med mocks",
+    "proposal": "Utlösande av undantag med mocks",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:a9832e1f9b036de0567482038de43ff3:l:sv",
+    "source": "A useful attribute is :attr:`~Mock.side_effect`. If you set this to an exception class or instance then the exception will be raised when the mock is called.",
+    "previous": "Ett användbart attribut är :attr:`~Mock.side_effect`. Om du anger detta till en undantagsklass eller -instans kommer undantaget att uppstå när mocken anropas.",
+    "proposal": "Ett användbart attribut är :attr:`~Mock.side_effect`. Om du anger detta till en undantagsklass eller -instans kommer undantaget att utlösas när mocken anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:210c0437714d9a55e9ee9ffd98efb7f5:l:sv",
+    "source": "Side effect functions and iterables",
+    "previous": "Bieffektsfunktioner och iterabler",
+    "proposal": "Funktioner och itererbara objekt som sidoeffekter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:5a645cdf665eb4bde1b248898b2fafeb:l:sv",
+    "source": "``side_effect`` can also be set to a function or an iterable. The use case for ``side_effect`` as an iterable is where your mock is going to be called several times, and you want each call to return a different value. When you set ``side_effect`` to an iterable every call to the mock returns the next value from the iterable:",
+    "previous": "``side_effect`` kan också ställas in på en funktion eller en iterabel. Användningsfallet för ``side_effect`` som en iterabel är när din mock kommer att anropas flera gånger och du vill att varje anrop ska returnera ett annat värde. När du ställer in ``side_effect`` till en iterabel returnerar varje anrop till mocken nästa värde från iterabeln:",
+    "proposal": "``side_effect`` kan också ställas in på en funktion eller en iterabel. Användningsfallet för ``side_effect`` som en iterabel är när din mock kommer att anropas flera gånger och du vill att varje anrop ska returnera ett annat värde. När du ställer in ``side_effect`` till en iterabel returnerar varje anrop till mocken nästa värde från iterabeln:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:c74df25e19597e853e3563c394d37c30:l:sv",
+    "source": "For more advanced use cases, like dynamically varying the return values depending on what the mock is called with, ``side_effect`` can be a function. The function will be called with the same arguments as the mock. Whatever the function returns is what the call returns:",
+    "previous": "För mer avancerade användningsfall, som att dynamiskt variera returvärdena beroende på vad mocken anropas med, kan ``side_effect`` vara en funktion. Funktionen kommer att anropas med samma argument som mock. Det som funktionen returnerar är det som anropet returnerar:",
+    "proposal": "För mer avancerade användningsfall, som att dynamiskt variera returvärdena beroende på vad mocken anropas med, kan ``side_effect`` vara en funktion. Funktionen kommer att anropas med samma argument som mock. Det som funktionen returnerar är det som anropet returnerar:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:67d8bb0652341c1f0e9e0e3ca96cab97:l:sv",
+    "source": "Mocking asynchronous iterators",
+    "previous": "Mocka asynkrona iteratorer",
+    "proposal": "Mocka asynkrona iteratorer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:0d3e47abe117167889f36df38f46abbd:l:sv",
+    "source": "Since Python 3.8, ``AsyncMock`` and ``MagicMock`` have support to mock :ref:`async-iterators` through ``__aiter__``. The :attr:`~Mock.return_value` attribute of ``__aiter__`` can be used to set the return values to be used for iteration.",
+    "previous": "Sedan Python 3.8 har ``AsyncMock`` och ``MagicMock`` stöd för att mocka :ref:`async-iterators` genom ``__aiter__``. Attributet :attr:`~Mock.return_value` för ``__aiter__`` kan användas för att ställa in de returvärden som ska användas för iteration.",
+    "proposal": "Sedan Python 3.8 har ``AsyncMock`` och ``MagicMock`` stöd för att mocka :ref:`async-iterators` genom ``__aiter__``. Attributet :attr:`~Mock.return_value` för ``__aiter__`` kan användas för att ställa in de returvärden som ska användas för iteration.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:e16779fb1acaee3bc3e4d384f111b007:l:sv",
+    "source": "Mocking asynchronous context manager",
+    "previous": "Mocka asynkron kontexthanterare",
+    "proposal": "Mocka asynkron kontexthanterare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:5ca32aee86ef04acaa6fb8f8240a61a3:l:sv",
+    "source": "Since Python 3.8, ``AsyncMock`` and ``MagicMock`` have support to mock :ref:`async-context-managers` through ``__aenter__`` and ``__aexit__``. By default, ``__aenter__`` and ``__aexit__`` are ``AsyncMock`` instances that return an async function.",
+    "previous": "Sedan Python 3.8 har ``AsyncMock`` och ``MagicMock`` stöd för att mocka :ref:`async-context-managers` genom ``__aenter__`` och ``__aexit__``. Som standard är ``__aenter__`` och ``__aexit__`` ``AsyncMock`` instanser som returnerar en asynkron funktion.",
+    "proposal": "Sedan Python 3.8 har ``AsyncMock`` och ``MagicMock`` stöd för att mocka :ref:`async-context-managers` genom ``__aenter__`` och ``__aexit__``. Som standard är ``__aenter__`` och ``__aexit__`` ``AsyncMock``-instanser som returnerar en asynkron funktion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:fc5a782a2f8aa5386a95e70f29e6a5ab:l:sv",
+    "source": "One problem with over use of mocking is that it couples your tests to the implementation of your mocks rather than your real code. Suppose you have a class that implements ``some_method``. In a test for another class, you provide a mock of this object that *also* provides ``some_method``. If later you refactor the first class, so that it no longer has ``some_method`` - then your tests will continue to pass even though your code is now broken!",
+    "previous": "Ett problem med överdriven användning av mocking är att det kopplar dina tester till implementeringen av dina mocks snarare än din riktiga kod. Anta att du har en klass som implementerar ``en viss metod``. I ett test för en annan klass tillhandahåller du en mock av detta objekt som *också* tillhandahåller ``en_metod``. Om du senare refaktoriserar den första klassen, så att den inte längre har ``some_method`` - då kommer dina tester att fortsätta att godkännas trots att din kod nu är trasig!",
+    "proposal": "Ett problem med överdriven användning av mocking är att det kopplar dina tester till implementeringen av dina mocks snarare än din riktiga kod. Anta att du har en klass som implementerar ``some_method``. I ett test för en annan klass tillhandahåller du en mock av detta objekt som *också* tillhandahåller ``en_metod``. Om du senare refaktoriserar den första klassen, så att den inte längre har ``some_method`` - då kommer dina tester att fortsätta att godkännas trots att din kod nu är trasig!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:4e4d09a8d83c3f0de547241f81850f42:l:sv",
+    "source": ":class:`Mock` allows you to provide an object as a specification for the mock, using the *spec* keyword argument. Accessing methods / attributes on the mock that don't exist on your specification object will immediately raise an attribute error. If you change the implementation of your specification, then tests that use that class will start failing immediately without you having to instantiate the class in those tests.",
+    "previous": ":class:`Mock` låter dig tillhandahålla ett objekt som en specifikation för mocken, med hjälp av nyckelordsargumentet *spec*. Åtkomst till metoder/attribut på mock som inte finns på ditt specifikationsobjekt kommer omedelbart att ge upphov till ett attributfel. Om du ändrar implementeringen av din specifikation kommer tester som använder den klassen att börja misslyckas omedelbart utan att du behöver instansiera klassen i dessa tester.",
+    "proposal": ":class:`Mock` låter dig tillhandahålla ett objekt som en specifikation för mocken, med hjälp av nyckelordsargumentet *spec*. Åtkomst till metoder/attribut på mock som inte finns på ditt specifikationsobjekt kommer omedelbart att ge upphov till ett attributfel. Om du ändrar implementeringen av din specifikation kommer tester som använder den klassen att börja misslyckas omedelbart utan att du behöver instansiera klassen i dessa tester.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:2d4c06959892820781c8a6f7e9c66625:l:sv",
+    "source": "Using a specification also enables a smarter matching of calls made to the mock, regardless of whether some parameters were passed as positional or named arguments::",
+    "previous": "Att använda en specifikation möjliggör också en smartare matchning av anrop som görs till mock, oavsett om vissa parametrar skickades som positionella eller namngivna argument:",
+    "proposal": "Att använda en specifikation möjliggör också en smartare matchning av anrop som görs till mockobjektet, oavsett om vissa parametrar skickades som positionella eller namngivna argument::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:27100bca68540cb16c5717acd49d0739:l:sv",
+    "source": ">>> def f(a, b, c): pass\n...\n>>> mock = Mock(spec=f)\n>>> mock(1, 2, 3)\n<Mock name='mock()' id='140161580456576'>\n>>> mock.assert_called_with(a=1, b=2, c=3)",
+    "previous": ">>> def f(a, b, c): pass\n...\n>>> mock = Mock(spec=f)\n>>> mock(1, 2, 3)\n<Mock name='mock()' id='140161580456576'>\n>>> mock.assert_called_with(a=1, b=2, c=3)",
+    "proposal": ">>> def f(a, b, c): pass\n...\n>>> mock = Mock(spec=f)\n>>> mock(1, 2, 3)\n<Mock name='mock()' id='140161580456576'>\n>>> mock.assert_called_with(a=1, b=2, c=3)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:c59cd8ddddf29644183ce896eddd9244:l:sv",
+    "source": "If you want this smarter matching to also work with method calls on the mock, you can use :ref:`auto-speccing <auto-speccing>`.",
+    "previous": "Om du vill att denna smartare matchning även ska fungera med metodanrop på mocken kan du använda :ref:`auto-speccing <auto-speccing>`.",
+    "proposal": "Om du vill att denna smartare matchning även ska fungera med metodanrop på mocken kan du använda :ref:`auto-speccing <auto-speccing>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:5c75e214407043b16c3f8894e5f8ac7d:l:sv",
+    "source": "If you want a stronger form of specification that prevents the setting of arbitrary attributes as well as the getting of them then you can use *spec_set* instead of *spec*.",
+    "previous": "Om du vill ha en starkare form av specifikation som förhindrar att godtyckliga attribut ställs in och att de hämtas, kan du använda *spec_set* i stället för *spec*.",
+    "proposal": "Om du vill ha en starkare form av specifikation som förhindrar att godtyckliga attribut ställs in och att de hämtas, kan du använda *spec_set* i stället för *spec*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:80bbcd168c9f88846539397cf8ab23df:l:sv",
+    "source": "Using side_effect to return per file content",
+    "previous": "Använda side_effect för att returnera innehåll per fil",
+    "proposal": "Använda side_effect för att returnera innehåll per fil",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:8f096988d8598e869544d866124ed31b:l:sv",
+    "source": ":func:`mock_open` is used to patch :func:`open` method. :attr:`~Mock.side_effect` can be used to return a new Mock object per call. This can be used to return different contents per file stored in a dictionary::",
+    "previous": ":func:`mock_open` används för att patcha :func:`open` metoden. :attr:`~Mock.side_effect` kan användas för att returnera ett nytt Mock-objekt per anrop. Detta kan användas för att returnera olika innehåll per fil som lagras i en ordbok::",
+    "proposal": ":func:`mock_open` används för att patcha :func:`open` metoden. :attr:`~Mock.side_effect` kan användas för att returnera ett nytt Mock-objekt per anrop. Detta kan användas för att returnera olika innehåll per fil som lagras i en ordbok::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:21d54519898a6a3c694430d72e50733d:l:sv",
+    "source": "With :func:`patch` it matters that you patch objects in the namespace where they are looked up. This is normally straightforward, but for a quick guide read :ref:`where to patch <where-to-patch>`.",
+    "previous": "Med :func:`patch` är det viktigt att du patchar objekt i den namnrymd där de slås upp. Detta är normalt enkelt, men för en snabb guide läs :ref:`where to patch <where-to-patch>`.",
+    "proposal": "Med :func:`patch` är det viktigt att du patchar objekt i den namnrymd där de slås upp. Detta är normalt enkelt, men för en snabb guide läs :ref:`where to patch <where-to-patch>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:3fae6b192eebf5f998f7520daaf6ce55:l:sv",
+    "source": "A common need in tests is to patch a class attribute or a module attribute, for example patching a builtin or patching a class in a module to test that it is instantiated. Modules and classes are effectively global, so patching on them has to be undone after the test or the patch will persist into other tests and cause hard to diagnose problems.",
+    "previous": "Ett vanligt behov i tester är att patcha ett klassattribut eller ett modulattribut, t.ex. att patcha en builtin eller att patcha en klass i en modul för att testa att den instansieras. Moduler och klasser är i praktiken globala, så patchning av dem måste göras ogjord efter testet, annars kommer patchen att finnas kvar i andra tester och orsaka problem som är svåra att diagnostisera.",
+    "proposal": "Ett vanligt behov i tester är att patcha ett klassattribut eller ett modulattribut, t.ex. att patcha en builtin eller att patcha en klass i en modul för att testa att den instansieras. Moduler och klasser är i praktiken globala, så patchning av dem måste göras ogjord efter testet, annars kommer patchen att finnas kvar i andra tester och orsaka problem som är svåra att diagnostisera.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:c3a6c0e0d63df4fb8c92b07a8c6a1470:l:sv",
+    "source": "mock provides three convenient decorators for this: :func:`patch`, :func:`patch.object` and :func:`patch.dict`. ``patch`` takes a single string, of the form ``package.module.Class.attribute`` to specify the attribute you are patching. It also optionally takes a value that you want the attribute (or class or whatever) to be replaced with. 'patch.object' takes an object and the name of the attribute you would like patched, plus optionally the value to patch it with.",
+    "previous": "mock tillhandahåller tre praktiska dekoratorer för detta: :func:`patch`, :func:`patch.object` och :func:`patch.dict`. ``patch`` tar en enda sträng, av formen ``package.module.Class.attribute`` för att ange det attribut du patchar. Det tar också valfritt ett värde som du vill att attributet (eller klassen eller vad som helst) ska ersättas med. 'patch.object' tar ett objekt och namnet på det attribut som du vill patcha, plus eventuellt det värde som du vill patcha det med.",
+    "proposal": "mock tillhandahåller tre praktiska dekoratorer för detta: :func:`patch`, :func:`patch.object` och :func:`patch.dict`. ``patch`` tar en enda sträng, av formen ``package.module.Class.attribute`` för att ange det attribut du patchar. Det tar också valfritt ett värde som du vill att attributet (eller klassen eller vad som helst) ska ersättas med. 'patch.object' tar ett objekt och namnet på det attribut som du vill patcha, plus eventuellt det värde som du vill patcha det med.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:e503709e1ed30871c89d37a7a9822145:l:sv",
+    "source": "``patch.object``::",
+    "previous": "``patch.objekt``::",
+    "proposal": "``patch.object``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:dcc5edf6ca181f8300797ad86bf4dd49:l:sv",
+    "source": "If you are patching a module (including :mod:`builtins`) then use :func:`patch` instead of :func:`patch.object`:",
+    "previous": "Om du patchar en modul (inklusive :mod:`builtins`), använd då :func:`patch` istället för :func:`patch.object`:",
+    "proposal": "Om du patchar en modul (inklusive :mod:`builtins`), använd då :func:`patch` istället för :func:`patch.object`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:10ad557987bbbf2b8a20bf18b79b2ed3:l:sv",
+    "source": "The module name can be 'dotted', in the form ``package.module`` if needed::",
+    "previous": "Modulnamnet kan vara \"prickat\", i formen ``package.module`` om det behövs::",
+    "proposal": "Modulnamnet kan vid behov anges i punktseparerad form, som ``package.module``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:f5ad9c80b026b7f24d038f969adb1168:l:sv",
+    "source": "A nice pattern is to actually decorate test methods themselves:",
+    "previous": "Ett trevligt mönster är att faktiskt dekorera testmetoderna själva:",
+    "proposal": "Ett trevligt mönster är att faktiskt dekorera testmetoderna själva:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:2852e8604375806049a91c0beac91a4d:l:sv",
+    "source": "If you want to patch with a Mock, you can use :func:`patch` with only one argument (or :func:`patch.object` with two arguments). The mock will be created for you and passed into the test function / method:",
+    "previous": "Om du vill patcha med en Mock kan du använda :func:`patch` med bara ett argument (eller :func:`patch.object` med två argument). Mocken kommer att skapas åt dig och skickas in i testfunktionen/metoden:",
+    "proposal": "Om du vill patcha med en Mock kan du använda :func:`patch` med bara ett argument (eller :func:`patch.object` med två argument). Mocken kommer att skapas åt dig och skickas in i testfunktionen/metoden:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:5640b389fec777013518f3ea50695750:l:sv",
+    "source": "You can stack up multiple patch decorators using this pattern::",
+    "previous": "Du kan stapla upp flera patchdekorationer med detta mönster::",
+    "proposal": "Du kan stapla upp flera patchdekorationer med detta mönster::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:c1e22eff64c2bbc6c631ebe3110b555c:l:sv",
+    "source": "There is also :func:`patch.dict` for setting values in a dictionary just during a scope and restoring the dictionary to its original state when the test ends:",
+    "previous": "Det finns också :func:`patch.dict` för att ställa in värden i en ordbok bara under ett scope och återställa ordboken till dess ursprungliga tillstånd när testet avslutas:",
+    "proposal": "Det finns också :func:`patch.dict` för att ställa in värden i en ordbok bara inom ett visst kodomfång och återställa ordboken till dess ursprungliga tillstånd när testet avslutas:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:355e1a449822f3ad2ffb5755ca58ad8d:l:sv",
+    "source": "``patch``, ``patch.object`` and ``patch.dict`` can all be used as context managers.",
+    "previous": "``patch``, ``patch.object`` och ``patch.dict`` kan alla användas som kontexthanterare.",
+    "proposal": "``patch``, ``patch.object`` och ``patch.dict`` kan alla användas som kontexthanterare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:8803291028ea3e46431cc9baf1ea6afc:l:sv",
+    "source": "Where you use :func:`patch` to create a mock for you, you can get a reference to the mock using the \"as\" form of the with statement:",
+    "previous": "När du använder :func:`patch` för att skapa en mock åt dig kan du få en referens till mocken med hjälp av \"as\"-formen i with-satsen:",
+    "proposal": "När du använder :func:`patch` för att skapa en mock åt dig kan du få en referens till mocken med hjälp av \"as\"-formen i with-satsen:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:6369fc4b2c01061406b6aac9a516c8cc:l:sv",
+    "source": "As an alternative ``patch``, ``patch.object`` and ``patch.dict`` can be used as class decorators. When used in this way it is the same as applying the decorator individually to every method whose name starts with \"test\".",
+    "previous": "Som ett alternativ kan ``patch``, ``patch.object`` och ``patch.dict`` användas som klassdekoratorer. När de används på det här sättet är det samma sak som att tillämpa dekoratorn individuellt på varje metod vars namn börjar med \"test\".",
+    "proposal": "Som ett alternativ kan ``patch``, ``patch.object`` och ``patch.dict`` användas som klassdekoratorer. När de används på det här sättet är det samma sak som att tillämpa dekoratorn individuellt på varje metod vars namn börjar med \"test\".",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:4996bf1e077eae25e3d7d759dfde661f:l:sv",
+    "source": "Here are some more examples for some slightly more advanced scenarios.",
+    "previous": "Här är några fler exempel på lite mer avancerade scenarier.",
+    "proposal": "Här är några fler exempel på lite mer avancerade scenarier.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:a8e6fb157fbbc0f717c6611ca6efee15:l:sv",
+    "source": "Mocking chained calls",
+    "previous": "Mocking av kedjade anrop",
+    "proposal": "Mocking av kedjade anrop",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:18cb05b42eba8bf19ac5f49898bb820f:l:sv",
+    "source": "Mocking chained calls is actually straightforward with mock once you understand the :attr:`~Mock.return_value` attribute. When a mock is called for the first time, or you fetch its ``return_value`` before it has been called, a new :class:`Mock` is created.",
+    "previous": "Att mocka kedjeanrop är faktiskt enkelt med mock när man väl förstår attributet :attr:`~Mock.return_value`. När en mock anropas för första gången, eller om du hämtar dess ``return_value`` innan den har anropats, skapas en ny :class:`Mock`.",
+    "proposal": "Att mocka kedjeanrop är faktiskt enkelt med mock när man väl förstår attributet :attr:`~Mock.return_value`. När en mock anropas för första gången, eller om du hämtar dess ``return_value`` innan den har anropats, skapas en ny :class:`Mock`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
