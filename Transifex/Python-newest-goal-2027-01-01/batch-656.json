@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:5bee4b94bd42052d1ce856c2c648d4e4:l:sv",
+    "source": "So, :func:`cast` can be used to assign to the ``values`` field of ``Bar`` the structure::",
+    "previous": "Så :func:`cast` kan användas för att tilldela fältet ``values`` i ``Bar`` strukturen::",
+    "proposal": "Så :func:`cast` kan användas för att tilldela fältet ``values`` i ``Bar`` strukturen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:485d234db53fb037874fee7a45678443:l:sv",
+    "source": ">>> bar = Bar()\n>>> bar.values = cast((c_byte * 4)(), POINTER(c_int))\n>>> print(bar.values[0])\n0\n>>>",
+    "previous": ">>> bar = Bar()\n>>> bar.values = cast((c_byte * 4)(), POINTER(c_int))\n>>> print(bar.värden[0])\n0\n>>>",
+    "proposal": ">>> bar = Bar()\n>>> bar.values = cast((c_byte * 4)(), POINTER(c_int))\n>>> print(bar.values[0])\n0\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:b6b500ddbf2c2bfb3810cc9ddd250dee:l:sv",
+    "source": "Incomplete Types",
+    "previous": "Ofullständiga typer",
+    "proposal": "Ofullständiga typer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:e9330ab0ec22bcc56207238e9f3d9d65:l:sv",
+    "source": "*Incomplete Types* are structures, unions or arrays whose members are not yet specified. In C, they are specified by forward declarations, which are defined later::",
+    "previous": "*Ofullständiga typer* är strukturer, unioner eller matriser vars medlemmar ännu inte har specificerats. I C specificeras de genom forward-deklarationer, som definieras senare::",
+    "proposal": "*Ofullständiga typer* är strukturer, unioner eller matriser vars medlemmar ännu inte har specificerats. I C specificeras de genom forward-deklarationer, som definieras senare::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:a9f8a2af9decbdd827ad46d016b7e668:l:sv",
+    "source": "struct cell; /* forward declaration */\n\nstruct cell {\n    char *name;\n    struct cell *next;\n};",
+    "previous": "struct cell; /* framåtdeklaration */\n\nstruct cell {\n    char *namn;\n    strukturcell *nästa;\n};",
+    "proposal": "struct cell; /* forward declaration */\n\nstruct cell {\n    char *name;\n    struct cell *next;\n};",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:fdbef9fbec8779b1a524d90b73e1b13e:l:sv",
+    "source": "The straightforward translation into ctypes code would be this, but it does not work::",
+    "previous": "Den raka översättningen till ctypes-kod skulle vara denna, men det fungerar inte::",
+    "proposal": "Den raka översättningen till ctypes-kod skulle vara denna, men det fungerar inte::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:96ac4916edcf2e17c78037bcf6640b79:l:sv",
+    "source": ">>> class cell(Structure):\n...     _fields_ = [(\"name\", c_char_p),\n...                 (\"next\", POINTER(cell))]\n...\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\n  File \"<stdin>\", line 2, in cell\nNameError: name 'cell' is not defined\n>>>",
+    "previous": "&gt;&gt;&gt; klass cell(Struktur):\n...     _fields_ = [(\"name\", c_char_p),\n... (\"next\", POINTER(cell))]\n...\nTraceback (senaste anropet senast):\n  Fil \"<stdin>\", rad 1, i <module>\n  Fil \"<stdin>\", rad 2, i cell\nNameError: namnet 'cell' är inte definierat\n&gt;&gt;&gt",
+    "proposal": ">>> class cell(Structure):\n...     _fields_ = [(\"name\", c_char_p),\n...                 (\"next\", POINTER(cell))]\n...\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\n  File \"<stdin>\", line 2, in cell\nNameError: name 'cell' is not defined\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:a3088038034ee41dfa3dceecfe8463e4:l:sv",
+    "source": ">>> from ctypes import *\n>>> class cell(Structure):\n...     pass\n...\n>>> cell._fields_ = [(\"name\", c_char_p),\n...                  (\"next\", POINTER(cell))]\n>>>",
+    "previous": ">>> från ctypes importera *\n>>> klass cell(Struktur):\n... pass\n...\n>>> cell._fields_ = [(\"name\", c_char_p),\n... (\"next\", POINTER(cell))]\n>>>",
+    "proposal": ">>> from ctypes import *\n>>> class cell(Structure):\n...     pass\n...\n>>> cell._fields_ = [(\"name\", c_char_p),\n...                  (\"next\", POINTER(cell))]\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:9962d65d8b99c2d6f36d8dd060dbb6b3:l:sv",
+    "source": "Let's try it. We create two instances of ``cell``, and let them point to each other, and finally follow the pointer chain a few times::",
+    "previous": "Låt oss prova det. Vi skapar två instanser av ``cell``, och låter dem peka på varandra, och följer slutligen pekarkedjan några gånger::",
+    "proposal": "Låt oss prova det. Vi skapar två instanser av ``cell``, och låter dem peka på varandra, och följer slutligen pekarkedjan några gånger::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:1689d27578c02a8e8b35d0a0f26f9648:l:sv",
+    "source": "Callback functions",
+    "previous": "Återkallelsefunktioner",
+    "proposal": "Återkallelsefunktioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:06775dfbabc9c2a5474b16127c948030:l:sv",
+    "source": "First, you must create a class for the callback function. The class knows the calling convention, the return type, and the number and types of arguments this function will receive.",
+    "previous": "Först måste du skapa en klass för återuppringningsfunktionen. Klassen känner till anropskonventionen, returtypen och antalet och typerna av argument som denna funktion kommer att ta emot.",
+    "proposal": "Först måste du skapa en klass för återuppringningsfunktionen. Klassen känner till anropskonventionen, returtypen och antalet och typerna av argument som denna funktion kommer att ta emot.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:541645b373718bda77cc24177fef5586:l:sv",
+    "source": "The :func:`CFUNCTYPE` factory function creates types for callback functions using the ``cdecl`` calling convention. On Windows, the :func:`WINFUNCTYPE` factory function creates types for callback functions using the ``stdcall`` calling convention.",
+    "previous": "Fabriksfunktionen :func:`CFUNCTYPE` skapar typer för återuppringningsfunktioner med hjälp av anropskonventionen ``cdecl``. I Windows skapar fabriksfunktionen :func:`WINFUNCTYPE` typer för återkallningsfunktioner med hjälp av anropskonventionen ``stdcall``.",
+    "proposal": "Fabriksfunktionen :func:`CFUNCTYPE` skapar typer för återuppringningsfunktioner med hjälp av anropskonventionen ``cdecl``. I Windows skapar fabriksfunktionen :func:`WINFUNCTYPE` typer för återkallningsfunktioner med hjälp av anropskonventionen ``stdcall``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:ddcd923e67a60e2e88466d163d77c3d0:l:sv",
+    "source": "Both of these factory functions are called with the result type as first argument, and the callback functions expected argument types as the remaining arguments.",
+    "previous": "Båda dessa fabriksfunktioner anropas med resultattypen som första argument, och callback-funktionernas förväntade argumenttyper som resterande argument.",
+    "proposal": "Båda dessa fabriksfunktioner anropas med resultattypen som första argument, och callback-funktionernas förväntade argumenttyper som resterande argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:7c734ff6a3d1d78294f03efd3bb2d421:l:sv",
+    "source": "I will present an example here which uses the standard C library's :c:func:`!qsort` function, that is used to sort items with the help of a callback function.  :c:func:`!qsort` will be used to sort an array of integers::",
+    "previous": "Jag kommer här att presentera ett exempel som använder standard C-bibliotekets :c:func:`!qsort`-funktion, som används för att sortera objekt med hjälp av en callback-funktion. :c:func:`!qsort` kommer att användas för att sortera en array av heltal::",
+    "proposal": "Jag kommer här att presentera ett exempel som använder standard C-bibliotekets :c:func:`!qsort`-funktion, som används för att sortera objekt med hjälp av en callback-funktion. :c:func:`!qsort` kommer att användas för att sortera en array av heltal::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:e03721e43e0133acf2695261df253249:l:sv",
+    "source": ">>> IntArray5 = c_int * 5\n>>> ia = IntArray5(5, 1, 7, 33, 99)\n>>> qsort = libc.qsort\n>>> qsort.restype = None\n>>>",
+    "previous": ">>> IntArray5 = c_int * 5\n>>> ia = IntArray5(5, 1, 7, 33, 99)\n>>> qsort = libc.qsort\n>>> qsort.restype = Ingen\n>>>",
+    "proposal": ">>> IntArray5 = c_int * 5\n>>> ia = IntArray5(5, 1, 7, 33, 99)\n>>> qsort = libc.qsort\n>>> qsort.restype = None\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:4a79fa0636b40960ed4892cf17daf4bf:l:sv",
+    "source": ":func:`!qsort` must be called with a pointer to the data to sort, the number of items in the data array, the size of one item, and a pointer to the comparison function, the callback. The callback will then be called with two pointers to items, and it must return a negative integer if the first item is smaller than the second, a zero if they are equal, and a positive integer otherwise.",
+    "previous": ":func:`!qsort` måste anropas med en pekare till de data som skall sorteras, antalet objekt i dataarrayen, storleken på ett objekt och en pekare till jämförelsefunktionen, callback. Callbacken anropas sedan med två pekare till objekt och måste returnera ett negativt heltal om det första objektet är mindre än det andra, en nolla om de är lika stora och ett positivt heltal annars.",
+    "proposal": ":func:`!qsort` måste anropas med en pekare till de data som skall sorteras, antalet objekt i dataarrayen, storleken på ett objekt och en pekare till jämförelsefunktionen, callback. Callbacken anropas sedan med två pekare till objekt och måste returnera ett negativt heltal om det första objektet är mindre än det andra, en nolla om de är lika stora och ett positivt heltal annars.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:e60e41774f50d868283b509c55258b0b:l:sv",
+    "source": "So our callback function receives pointers to integers, and must return an integer. First we create the ``type`` for the callback function::",
+    "previous": "Så vår callback-funktion tar emot pekare till heltal och måste returnera ett heltal. Först skapar vi ``typ`` för callback-funktionen::",
+    "proposal": "Så vår callback-funktion tar emot pekare till heltal och måste returnera ett heltal. Först skapar vi ``typ`` för callback-funktionen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:3d44a1a57fa348ce8989f95ddf07208f:l:sv",
+    "source": "To get started, here is a simple callback that shows the values it gets passed::",
+    "previous": "För att komma igång, här är en enkel callback som visar de värden den får skickade till sig::",
+    "proposal": "För att komma igång, här är en enkel callback som visar de värden den får skickade till sig::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:a953881a68dad43afe1bc9edcd6a8377:l:sv",
+    "source": ">>> def py_cmp_func(a, b):\n...     print(\"py_cmp_func\", a[0], b[0])\n...     return 0\n...\n>>> cmp_func = CMPFUNC(py_cmp_func)\n>>>",
+    "previous": ">>> def py_cmp_func(a, b):\n... print(\"py_cmp_func\", a[0], b[0])\n... return 0\n...\n>>> cmp_func = CMPFUNC(py_cmp_func)\n>>>",
+    "proposal": ">>> def py_cmp_func(a, b):\n...     print(\"py_cmp_func\", a[0], b[0])\n...     return 0\n...\n>>> cmp_func = CMPFUNC(py_cmp_func)\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:5e3354e2869bb87d262a3e4aa952bcbe:l:sv",
+    "source": "The result::",
+    "previous": "Resultatet::",
+    "proposal": "Resultatet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:9388b2ca9e93eb6f30c8c8a89dca99f4:l:sv",
+    "source": ">>> qsort(ia, len(ia), sizeof(c_int), cmp_func)\npy_cmp_func 5 1\npy_cmp_func 33 99\npy_cmp_func 7 33\npy_cmp_func 5 7\npy_cmp_func 1 7\n>>>",
+    "previous": ">>> qsort(ia, len(ia), sizeof(c_int), cmp_func)\npy_cmp_func 5 1\npy_cmp_func 33 99\npy_cmp_func 7 33\npy_cmp_func 5 7\npy_cmp_func 1 7\n>>>",
+    "proposal": ">>> qsort(ia, len(ia), sizeof(c_int), cmp_func)\npy_cmp_func 5 1\npy_cmp_func 33 99\npy_cmp_func 7 33\npy_cmp_func 5 7\npy_cmp_func 1 7\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:d02a15f132de6ec0420787b125fbaeee:l:sv",
+    "source": "Now we can actually compare the two items and return a useful result::",
+    "previous": "Nu kan vi faktiskt jämföra de två objekten och returnera ett användbart resultat::",
+    "proposal": "Nu kan vi faktiskt jämföra de två objekten och returnera ett användbart resultat::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:9cb0e431a9fae4954a9025dad95c10ea:l:sv",
+    "source": ">>> def py_cmp_func(a, b):\n...     print(\"py_cmp_func\", a[0], b[0])\n...     return a[0] - b[0]\n...\n>>>\n>>> qsort(ia, len(ia), sizeof(c_int), CMPFUNC(py_cmp_func))\npy_cmp_func 5 1\npy_cmp_func 33 99\npy_cmp_func 7 33\npy_cmp_func 1 7\npy_cmp_func 5 7\n>>>",
+    "previous": ">>> def py_cmp_func(a, b):\n... print(\"py_cmp_func\", a[0], b[0])\n... return a[0] - b[0]\n...\n>>>\n>>> qsort(ia, len(ia), sizeof(c_int), CMPFUNC(py_cmp_func))\npy_cmp_func 5 1\npy_cmp_func 33 99\npy_cmp_func 7 33\npy_cmp_func 1 7\npy_cmp_func 5 7\n>>>",
+    "proposal": ">>> def py_cmp_func(a, b):\n...     print(\"py_cmp_func\", a[0], b[0])\n...     return a[0] - b[0]\n...\n>>>\n>>> qsort(ia, len(ia), sizeof(c_int), CMPFUNC(py_cmp_func))\npy_cmp_func 5 1\npy_cmp_func 33 99\npy_cmp_func 7 33\npy_cmp_func 1 7\npy_cmp_func 5 7\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:4d58b4c6c332e6f4dcc7f74e5a891809:l:sv",
+    "source": "As we can easily check, our array is sorted now::",
+    "previous": "Som vi lätt kan kontrollera är vår matris nu sorterad::",
+    "proposal": "Som vi lätt kan kontrollera är vår matris nu sorterad::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:6eb949620650a45fc0bf9fcf75842cf5:l:sv",
+    "source": "The function factories can be used as decorator factories, so we may as well write::",
+    "previous": "Funktionsfabrikerna kan användas som dekoratorfabriker, så vi kan lika gärna skriva::",
+    "proposal": "Funktionsfabrikerna kan användas som dekoratorfabriker, så vi kan lika gärna skriva::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:6d017ece3d1593f1b0210b3f0c855427:l:sv",
+    "source": ">>> @CFUNCTYPE(c_int, POINTER(c_int), POINTER(c_int))\n... def py_cmp_func(a, b):\n...     print(\"py_cmp_func\", a[0], b[0])\n...     return a[0] - b[0]\n...\n>>> qsort(ia, len(ia), sizeof(c_int), py_cmp_func)\npy_cmp_func 5 1\npy_cmp_func 33 99\npy_cmp_func 7 33\npy_cmp_func 1 7\npy_cmp_func 5 7\n>>>",
+    "previous": ">>> @CFUNCTYPE(c_int, POINTER(c_int), POINTER(c_int))\n... def py_cmp_func(a, b):\n... print(\"py_cmp_func\", a[0], b[0])\n... return a[0] - b[0]\n...\n>>> qsort(ia, len(ia), sizeof(c_int), py_cmp_func)\npy_cmp_func 5 1\npy_cmp_func 33 99\npy_cmp_func 7 33\npy_cmp_func 1 7\npy_cmp_func 5 7\n>>>",
+    "proposal": ">>> @CFUNCTYPE(c_int, POINTER(c_int), POINTER(c_int))\n... def py_cmp_func(a, b):\n...     print(\"py_cmp_func\", a[0], b[0])\n...     return a[0] - b[0]\n...\n>>> qsort(ia, len(ia), sizeof(c_int), py_cmp_func)\npy_cmp_func 5 1\npy_cmp_func 33 99\npy_cmp_func 7 33\npy_cmp_func 1 7\npy_cmp_func 5 7\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:a425a7e90f16d72303080c0ea6d23a9f:l:sv",
+    "source": "Also, note that if the callback function is called in a thread created outside of Python's control (e.g. by the foreign code that calls the callback), ctypes creates a new dummy Python thread on every invocation. This behavior is correct for most purposes, but it means that values stored with :class:`threading.local` will *not* survive across different callbacks, even when those calls are made from the same C thread.",
+    "previous": "Observera också att om återuppringningsfunktionen anropas i en tråd som skapats utanför Pythons kontroll (t.ex. av den utländska kod som anropar återuppringningen), skapar ctypes en ny dummy Python-tråd vid varje anrop. Detta beteende är korrekt för de flesta ändamål, men det innebär att värden som lagras med :class:`threading.local` *inte* kommer att överleva mellan olika anrop, även när dessa anrop görs från samma C-tråd.",
+    "proposal": "Observera också att om återuppringningsfunktionen anropas i en tråd som skapats utanför Pythons kontroll (t.ex. av den utländska kod som anropar återuppringningen), skapar ctypes en ny dummy Python-tråd vid varje anrop. Detta beteende är korrekt för de flesta ändamål, men det innebär att värden som lagras med :class:`threading.local` *inte* kommer att överleva mellan olika anrop, även när dessa anrop görs från samma C-tråd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:07338a071299510cc729d2df694ad92a:l:sv",
+    "source": "Accessing values exported from dlls",
+    "previous": "Tillgång till värden exporterade från dll-filer",
+    "proposal": "Tillgång till värden exporterade från dll-filer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:b32c8783323b98a5a6ed23beb01ed973:l:sv",
+    "source": "Some shared libraries not only export functions, they also export variables. An example in the Python library itself is the :c:data:`Py_Version`, Python runtime version number encoded in a single constant integer.",
+    "previous": "Vissa delade bibliotek exporterar inte bara funktioner, utan även variabler. Ett exempel i själva Python-biblioteket är :c:data:`Py_Version`, Pythons versionsnummer för runtime kodat i ett enda konstant heltal.",
+    "proposal": "Vissa delade bibliotek exporterar inte bara funktioner, utan även variabler. Ett exempel i själva Python-biblioteket är :c:data:`Py_Version`, Pythons versionsnummer för runtime kodat i ett enda konstant heltal.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:134b6c5de368ac1261406223b212544a:l:sv",
+    "source": ">>> version = ctypes.c_int.in_dll(ctypes.pythonapi, \"Py_Version\")\n>>> print(hex(version.value))\n0x30c00a0",
+    "previous": ">>> version = ctypes.c_int.in_dll(ctypes.pythonapi, \"Py_Version\")\n>>> print(hex(version.värde))\n0x30c00a0",
+    "proposal": ">>> version = ctypes.c_int.in_dll(ctypes.pythonapi, \"Py_Version\")\n>>> print(hex(version.value))\n0x30c00a0",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:06d5a6b2e9dbbbd9fb335fabc1f45ba4:l:sv",
+    "source": "We have defined the :c:struct:`_frozen` data type, so we can get the pointer to the table::",
+    "previous": "Vi har definierat datatypen :c:struct:`_frozen`, så vi kan hämta pekaren till tabellen::",
+    "proposal": "Vi har definierat datatypen :c:struct:`_frozen`, så vi kan hämta pekaren till tabellen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:9f1e76357d578c5d6ac0b2878fe6c7e4:l:sv",
+    "source": ">>> FrozenTable = POINTER(struct_frozen)\n>>> table = FrozenTable.in_dll(pythonapi, \"_PyImport_FrozenBootstrap\")\n>>>",
+    "previous": ">>> FrozenTable = POINTER(struct_frozen)\n>>> tabell = FrozenTable.in_dll(pythonapi, \"_PyImport_FrozenBootstrap\")\n>>>",
+    "proposal": ">>> FrozenTable = POINTER(struct_frozen)\n>>> table = FrozenTable.in_dll(pythonapi, \"_PyImport_FrozenBootstrap\")\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:b68d013532da410b561d48bf3a1b3e59:l:sv",
+    "source": "Since ``table`` is a ``pointer`` to the array of ``struct_frozen`` records, we can iterate over it, but we just have to make sure that our loop terminates, because pointers have no size. Sooner or later it would probably crash with an access violation or whatever, so it's better to break out of the loop when we hit the ``NULL`` entry::",
+    "previous": "Eftersom ``table`` är en ``pekare`` till arrayen av ``struct_frozen``-poster kan vi iterera över den, men vi måste bara se till att vår slinga avslutas, eftersom pekare inte har någon storlek. Förr eller senare skulle det förmodligen krascha med en access violation eller vad som helst, så det är bättre att bryta sig ur slingan när vi träffar ``NULL``-ingången::",
+    "proposal": "Eftersom ``table`` är en ``pekare`` till arrayen av ``struct_frozen``-poster kan vi iterera över den, men vi måste bara se till att vår slinga avslutas, eftersom pekare inte har någon storlek. Förr eller senare skulle det förmodligen krascha med en access violation eller vad som helst, så det är bättre att bryta sig ur slingan när vi träffar ``NULL``-ingången::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:5330e141d7af11c407c7d4b57ea9a47c:l:sv",
+    "source": ">>> for item in table:\n...     if item.name is None:\n...         break\n...     print(item.name.decode(\"ascii\"), item.size)\n...\n_frozen_importlib 31764\n_frozen_importlib_external 41499\nzipimport 12345\n>>>",
+    "previous": ">>> för objekt i tabellen:\n... om item.name är None:\n... break\n... print(objekt.namn.decode(\"ascii\")), objekt.storlek)\n...\n_frozen_importlib 31764\n_frozen_importlib_external 41499\nzipimport 12345\n>>>",
+    "proposal": ">>> for item in table:\n...     if item.name is None:\n...         break\n...     print(item.name.decode(\"ascii\"), item.size)\n...\n_frozen_importlib 31764\n_frozen_importlib_external 41499\nzipimport 12345\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:8ff62683e3294b715f65800b173b82ae:l:sv",
+    "source": "Surprises",
+    "previous": "Överraskningar",
+    "proposal": "Överraskningar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:3f577aad0480184b16ebb75ec8cf7657:l:sv",
+    "source": "Consider the following example::",
+    "previous": "Tänk på följande exempel::",
+    "proposal": "Tänk på följande exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:861ee6e30f6f1ef0448f7c9cf87df930:l:sv",
+    "source": ">>> from ctypes import *\n>>> class POINT(Structure):\n...     _fields_ = (\"x\", c_int), (\"y\", c_int)\n...\n>>> class RECT(Structure):\n...     _fields_ = (\"a\", POINT), (\"b\", POINT)\n...\n>>> p1 = POINT(1, 2)\n>>> p2 = POINT(3, 4)\n>>> rc = RECT(p1, p2)\n>>> print(rc.a.x, rc.a.y, rc.b.x, rc.b.y)\n1 2 3 4\n>>> # now swap the two points\n>>> rc.a, rc.b = rc.b, rc.a\n>>> print(rc.a.x, rc.a.y, rc.b.x, rc.b.y)\n3 4 3 4\n>>>",
+    "previous": ">>> från ctypes importera *\n>>> klass POINT(Struktur):\n...     _fields_ = (\"x\", c_int), (\"y\", c_int)\n...\n>>> klass RECT(Struktur):\n...     _fields_ = (\"a\", POINT), (\"b\", POINT)\n...\n>>> p1 = POINT(1, 2)\n>>> p2 = POINT(3, 4)\n>>> rc = RECT(p1, p2)\n>>> print(rc.a.x, rc.a.y, rc.b.x, rc.b.y)\n1 2 3 4\n>>> # byt nu ut de två punkterna\n>>> rc.a, rc.b = rc.b, rc.a\n>>> print(rc.a.x, rc.a.y, rc.b.x, rc.b.y)\n3 4 3 4\n>>>",
+    "proposal": ">>> from ctypes import *\n>>> class POINT(Structure):\n...     _fields_ = (\"x\", c_int), (\"y\", c_int)\n...\n>>> class RECT(Structure):\n...     _fields_ = (\"a\", POINT), (\"b\", POINT)\n...\n>>> p1 = POINT(1, 2)\n>>> p2 = POINT(3, 4)\n>>> rc = RECT(p1, p2)\n>>> print(rc.a.x, rc.a.y, rc.b.x, rc.b.y)\n1 2 3 4\n>>> # now swap the two points\n>>> rc.a, rc.b = rc.b, rc.a\n>>> print(rc.a.x, rc.a.y, rc.b.x, rc.b.y)\n3 4 3 4\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:c433f82dbd6753d118c1ee6c69426525:l:sv",
+    "source": "Hm. We certainly expected the last statement to print ``3 4 1 2``. What happened? Here are the steps of the ``rc.a, rc.b = rc.b, rc.a`` line above::",
+    "previous": "Hm. Vi förväntade oss verkligen att det sista uttalandet skulle skriva ut ``3 4 1 2``. Vad var det som hände? Här är stegen i raden ``rc.a, rc.b = rc.b, rc.a`` ovan::",
+    "proposal": "Hm. Vi förväntade oss verkligen att det sista uttalandet skulle skriva ut ``3 4 1 2``. Vad var det som hände? Här är stegen i raden ``rc.a, rc.b = rc.b, rc.a`` ovan::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:a1a347c4dba9a76078a34fa5fe378290:l:sv",
+    "source": "Note that ``temp0`` and ``temp1`` are objects still using the internal buffer of the ``rc`` object above. So executing ``rc.a = temp0`` copies the buffer contents of ``temp0`` into ``rc`` 's buffer.  This, in turn, changes the contents of ``temp1``. So, the last assignment ``rc.b = temp1``, doesn't have the expected effect.",
+    "previous": "Observera att ``temp0`` och ``temp1`` är objekt som fortfarande använder den interna bufferten i ``rc``-objektet ovan. Så när du kör ``rc.a = temp0`` kopieras buffertinnehållet i ``temp0`` till ``rc`` buffert.  Detta ändrar i sin tur innehållet i ``temp1``. Så den sista uppgiften ``rc.b = temp1`` har inte den förväntade effekten.",
+    "proposal": "Observera att ``temp0`` och ``temp1`` är objekt som fortfarande använder den interna bufferten i ``rc``-objektet ovan. Så när du kör ``rc.a = temp0`` kopieras buffertinnehållet i ``temp0`` till ``rc`` buffert.  Detta ändrar i sin tur innehållet i ``temp1``. Så den sista uppgiften ``rc.b = temp1`` har inte den förväntade effekten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:313ef29aa32d0d96ac7bfc729fdf95c3:l:sv",
+    "source": "Keep in mind that retrieving sub-objects from Structure, Unions, and Arrays doesn't *copy* the sub-object, instead it retrieves a wrapper object accessing the root-object's underlying buffer.",
+    "previous": "Tänk på att när du hämtar underobjekt från Structure, Unions och Arrays *kopieras* inte underobjektet, utan istället hämtas ett omslagsobjekt som har åtkomst till rotobjektets underliggande buffert.",
+    "proposal": "Tänk på att när du hämtar underobjekt från Structure, Unions och Arrays *kopieras* inte underobjektet, utan istället hämtas ett omslagsobjekt som har åtkomst till rotobjektets underliggande buffert.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

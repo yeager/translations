@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:20b1e23f22ff22c4eea2909d9d9da4a0:l:sv",
+    "source": "Another example that may behave differently from what one would expect is this::",
+    "previous": "Ett annat exempel som kan bete sig annorlunda än vad man förväntar sig är detta::",
+    "proposal": "Ett annat exempel som kan bete sig annorlunda än vad man förväntar sig är detta::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:57dd90e705486fb0ef19a97d2ca8b32a:l:sv",
+    "source": ">>> s = c_char_p()\n>>> s.value = b\"abc def ghi\"\n>>> s.value\nb'abc def ghi'\n>>> s.value is s.value\nFalse\n>>>",
+    "previous": ">>> s = c_char_p()\n>>> s.värde = b\"abc def ghi\"\n>>> s.värde\nb'abc def ghi'\n>>> s.value är s.value\nFalskt\n>>>",
+    "proposal": ">>> s = c_char_p()\n>>> s.value = b\"abc def ghi\"\n>>> s.value\nb'abc def ghi'\n>>> s.value is s.value\nFalse\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:d00853512c4c0e2da529591afd3b564a:l:sv",
+    "source": "Objects instantiated from :class:`c_char_p` can only have their value set to bytes or integers.",
+    "previous": "Objekt som instansieras från :class:`c_char_p` kan bara ha sitt värde inställt på bytes eller heltal.",
+    "proposal": "Objekt som instansieras från :class:`c_char_p` kan bara ha sitt värde inställt på bytes eller heltal.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:357bf34346d51b7a038d97f2b501bf21:l:sv",
+    "source": "Why is it printing ``False``?  ctypes instances are objects containing a memory block plus some :term:`descriptor`\\s accessing the contents of the memory. Storing a Python object in the memory block does not store the object itself, instead the ``contents`` of the object is stored.  Accessing the contents again constructs a new Python object each time!",
+    "previous": "Varför skriver den ut ``False``? ctypes-instanser är objekt som innehåller ett minnesblock plus några :term:`descriptor`` som har åtkomst till innehållet i minnet. När ett Python-objekt lagras i minnesblocket lagras inte själva objektet, utan istället lagras objektets ``innehåll``.  Om du öppnar innehållet igen konstrueras ett nytt Python-objekt varje gång!",
+    "proposal": "Varför skrivs ``False`` ut? ctypes-instanser innehåller ett minnesblock och några :term:`deskriptorer <descriptor>` som ger åtkomst till minnet. När ett Python-objekt lagras i minnesblocket lagras inte själva objektet, utan dess ``contents``. Varje gång innehållet hämtas konstrueras ett nytt Python-objekt!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:362030cffd4c89404b36495beda85bc6:l:sv",
+    "source": "Variable-sized data types",
+    "previous": "Datatyper med variabel storlek",
+    "proposal": "Datatyper med variabel storlek",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:880b002fe1d7ed6c756d038aaff704dc:l:sv",
+    "source": "The :func:`resize` function can be used to resize the memory buffer of an existing ctypes object.  The function takes the object as first argument, and the requested size in bytes as the second argument.  The memory block cannot be made smaller than the natural memory block specified by the objects type, a :exc:`ValueError` is raised if this is tried::",
+    "previous": "Funktionen :func:`resize` kan användas för att ändra storlek på minnesbufferten för ett befintligt ctypes-objekt.  Funktionen tar objektet som första argument och den begärda storleken i byte som andra argument.  Minnesblocket kan inte göras mindre än det naturliga minnesblock som anges av objektets typ, ett :exc:`ValueError` uppstår om detta försöker:",
+    "proposal": "Funktionen :func:`resize` kan ändra storleken på minnesbufferten för ett befintligt ctypes-objekt. Den tar objektet som första argument och den begärda storleken i byte som andra argument. Minnesblocket kan inte göras mindre än det naturliga minnesblock som objektets typ anger. Vid försök att göra det uppstår ett :exc:`ValueError`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:9e6a1427642434fddf9feac2f376c5d7:l:sv",
+    "source": ">>> short_array = (c_short * 4)()\n>>> print(sizeof(short_array))\n8\n>>> resize(short_array, 4)\nTraceback (most recent call last):\n    ...\nValueError: minimum size is 8\n>>> resize(short_array, 32)\n>>> sizeof(short_array)\n32\n>>> sizeof(type(short_array))\n8\n>>>",
+    "previous": ">>> short_array = (c_short * 4)()\n>>> print(sizeof(short_array))\n8\n>>> ändra storlek(short_array, 4)\nTraceback (senaste anropet senast):\n    ...\nValueError: minsta storlek är 8\n>>> storleksändring(kort_matris, 32)\n>>> sizeof(short_array)\n32\n>>> sizeof(type(short_array))\n8\n>>>",
+    "proposal": ">>> short_array = (c_short * 4)()\n>>> print(sizeof(short_array))\n8\n>>> resize(short_array, 4)\nTraceback (most recent call last):\n    ...\nValueError: minimum size is 8\n>>> resize(short_array, 32)\n>>> sizeof(short_array)\n32\n>>> sizeof(type(short_array))\n8\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:22d9f6f07eddca0ebe98afcbca860e54:l:sv",
+    "source": "This is nice and fine, but how would one access the additional elements contained in this array?  Since the type still only knows about 4 elements, we get errors accessing other elements::",
+    "previous": "Detta är bra, men hur skulle man komma åt de ytterligare element som finns i denna array?  Eftersom typen fortfarande bara känner till 4 element, får vi fel vid åtkomst till andra element::",
+    "proposal": "Detta är bra, men hur skulle man komma åt de ytterligare element som finns i denna array?  Eftersom typen fortfarande bara känner till 4 element, får vi fel vid åtkomst till andra element::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:2fb66529a86dcbd52dd17c0a1df9bcab:l:sv",
+    "source": ">>> short_array[:]\n[0, 0, 0, 0]\n>>> short_array[7]\nTraceback (most recent call last):\n    ...\nIndexError: invalid index\n>>>",
+    "previous": ">>> kort_array[:]\n[0, 0, 0, 0]\n>>> short_array[7]\nTraceback (senaste anropet senast):\n    ...\nIndexError: ogiltigt index\n>>>",
+    "proposal": ">>> short_array[:]\n[0, 0, 0, 0]\n>>> short_array[7]\nTraceback (most recent call last):\n    ...\nIndexError: invalid index\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:7b76fe9c2b43edbaa683440897c66508:l:sv",
+    "source": "ctypes reference",
+    "previous": "ctypes referens",
+    "proposal": "ctypes referens",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:eebe2a29c59f48d1051075b2c9f600ea:l:sv",
+    "source": "Loading shared libraries",
+    "previous": "Ladda delade bibliotek",
+    "proposal": "Ladda delade bibliotek",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:8bd5a3d1de60e07499a96a6850af0d0f:l:sv",
+    "source": "The *mode* parameter can be used to specify how the library is loaded.  For details, consult the :manpage:`dlopen(3)` manpage.  On Windows, *mode* is ignored.  On posix systems, RTLD_NOW is always added, and is not configurable.",
+    "previous": "Parametern *mode* kan användas för att ange hur biblioteket laddas.  För mer information, se :manpage:`dlopen(3)` manpage.  I Windows ignoreras *mode*.  På posix-system läggs RTLD_NOW alltid till och är inte konfigurerbart.",
+    "proposal": "Parametern *mode* kan användas för att ange hur biblioteket laddas.  För mer information, se :manpage:`dlopen(3)` manpage.  I Windows ignoreras *mode*.  På posix-system läggs RTLD_NOW alltid till och är inte konfigurerbart.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:04a7372c490b569e09004919687227eb:l:sv",
+    "source": "The function :func:`ctypes.get_errno` returns the value of the ctypes private copy, and the function :func:`ctypes.set_errno` changes the ctypes private copy to a new value and returns the former value.",
+    "previous": "Funktionen :func:`ctypes.get_errno` returnerar värdet på den privata kopian av ctypes, och funktionen :func:`ctypes.set_errno` ändrar den privata kopian av ctypes till ett nytt värde och returnerar det tidigare värdet.",
+    "proposal": "Funktionen :func:`ctypes.get_errno` returnerar värdet på den privata kopian av ctypes, och funktionen :func:`ctypes.set_errno` ändrar den privata kopian av ctypes till ett nytt värde och returnerar det tidigare värdet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:09e8631a2c79b25e66beb0e830e7dd78:l:sv",
+    "source": "The *use_last_error* parameter, when set to true, enables the same mechanism for the Windows error code which is managed by the :func:`GetLastError` and :func:`!SetLastError` Windows API functions; :func:`ctypes.get_last_error` and :func:`ctypes.set_last_error` are used to request and change the ctypes private copy of the windows error code.",
+    "previous": "Parametern *use_last_error*, när den är satt till true, aktiverar samma mekanism för Windows-felkoden som hanteras av Windows API-funktionerna :func:`GetLastError` och :func:`!SetLastError`; :func:`ctypes.get_last_error` och :func:`ctypes.set_last_error` används för att begära och ändra ctypes privata kopia av Windows-felkoden.",
+    "proposal": "Parametern *use_last_error*, när den är satt till true, aktiverar samma mekanism för Windows-felkoden som hanteras av Windows API-funktionerna :func:`GetLastError` och :func:`!SetLastError`; :func:`ctypes.get_last_error` och :func:`ctypes.set_last_error` används för att begära och ändra ctypes privata kopia av Windows-felkoden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:96d4c35399c1205ae5af332c017e1f0f:l:sv",
+    "source": "On Windows creating a :class:`CDLL` instance may fail even if the DLL name exists. When a dependent DLL of the loaded DLL is not found, a :exc:`OSError` error is raised with the message *\"[WinError 126] The specified module could not be found\".* This error message does not contain the name of the missing DLL because the Windows API does not return this information making this error hard to diagnose. To resolve this error and determine which DLL is not found, you need to find the list of dependent DLLs and determine which one is not found using Windows debugging and tracing tools.",
+    "previous": "I Windows kan det misslyckas att skapa en :class:`CDLL`-instans även om DLL-namnet finns. När en DLL som är beroende av den inlästa DLL:en inte hittas, uppstår ett :exc:`OSError`-fel med meddelandet *\"[WinError 126] Den angivna modulen kunde inte hittas\".* Detta felmeddelande innehåller inte namnet på den DLL som saknas eftersom Windows API inte returnerar denna information, vilket gör det svårt att diagnostisera detta fel. För att lösa det här felet och avgöra vilken DLL som inte hittas måste du hitta listan över beroende DLL:er och avgöra vilken som inte hittas med hjälp av Windows felsöknings- och spårningsverktyg.",
+    "proposal": "I Windows kan det misslyckas att skapa en :class:`CDLL`-instans även om DLL-namnet finns. När en DLL som den inlästa DLL-filen är beroende av inte hittas görs ett :exc:`OSError` med meddelandet *\"[WinError 126] The specified module could not be found\".* Meddelandet anger inte namnet på den DLL som saknas eftersom Windows API inte returnerar den informationen. Därför är felet svårt att diagnostisera. För att lösa det behöver du använda Windows felsöknings- och spårningsverktyg för att hitta listan över beroende DLL-filer och avgöra vilken som saknas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:9bf456a760773f4b28345f36576f545f:l:sv",
+    "source": "Added *winmode* parameter.",
+    "previous": "Lagt till parametern *winmode*.",
+    "proposal": "Lagt till parametern *winmode*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:6c0d357da321c59f2a116b37f87e5937:l:sv",
+    "source": "The *name* parameter can now be a :term:`path-like object`.",
+    "previous": "Parametern *namn* kan nu vara en :term:`path-liknande objekt`.",
+    "proposal": "Parametern *name* kan nu vara ett :term:`sökvägsliknande objekt <path-like object>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:b5dcadc1e57b0137a1ee57b5c0f3437a:l:sv",
+    "source": ">>> from ctypes import CDLL\n>>> libc = CDLL(\"libc.so.6\")  # On Linux\n>>> libc.time == libc.time\nTrue\n>>> libc['time'] == libc['time']\nFalse",
+    "previous": ">>> från ctypes import CDLL\n>>> libc = CDLL(\"libc.so.6\") # På Linux\n>>> libc.time == libc.time\nSann\n>>> libc['time'] == libc['time']\nFalse",
+    "proposal": ">>> from ctypes import CDLL\n>>> libc = CDLL(\"libc.so.6\")  # On Linux\n>>> libc.time == libc.time\nTrue\n>>> libc['time'] == libc['time']\nFalse",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:971109fa8d11fa1ec97000e8abfdc777:l:sv",
+    "source": "The system handle used to access the library.",
+    "previous": "Det systemhandtag som används för att komma åt biblioteket.",
+    "proposal": "Det systemhandtag som används för att komma åt biblioteket.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:f28ae4e78719fd868b4bf5bcf63dc78a:l:sv",
+    "source": "The name of the library passed in the constructor.",
+    "previous": "Namnet på det bibliotek som skickas i konstruktören.",
+    "proposal": "Namnet på det bibliotek som skickas i konstruktören.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:8c751c4aab0db0b811cdfbddf0b4ea56:l:sv",
+    "source": "Availability",
+    "previous": "Tillgänglighet",
+    "proposal": "Tillgänglighet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:43774791ff3a2d1400960f31694b6757:l:sv",
+    "source": ":exc:`WindowsError` used to be raised, which is now an alias of :exc:`OSError`.",
+    "previous": "tidigare användes :exc:`WindowsError`, som nu är ett alias för :exc:`OSError`.",
+    "proposal": "tidigare användes :exc:`WindowsError`, som nu är ett alias för :exc:`OSError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:d03fbfe025d2818dda98bf5b4983d02a:l:sv",
+    "source": "Flag to use as *mode* parameter.  On platforms where this flag is not available, it is defined as the integer zero.",
+    "previous": "Flagga som ska användas som *mode*-parameter.  På plattformar där denna flagga inte är tillgänglig definieras den som heltalet noll.",
+    "proposal": "Flagga som ska användas som *mode*-parameter.  På plattformar där denna flagga inte är tillgänglig definieras den som heltalet noll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:c8a64cad4be7470dc438aad2c8b4998b:l:sv",
+    "source": "Flag to use as *mode* parameter.  On platforms where this is not available, it is the same as *RTLD_GLOBAL*.",
+    "previous": "Flagga att använda som *mode*-parameter.  På plattformar där detta inte är tillgängligt är det samma sak som *RTLD_GLOBAL*.",
+    "proposal": "Flagga att använda som *mode*-parameter.  På plattformar där detta inte är tillgängligt är det samma sak som *RTLD_GLOBAL*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:42694eb903a63beec95edd12d8c66557:l:sv",
+    "source": "The default mode which is used to load shared libraries.  On OSX 10.3, this is *RTLD_GLOBAL*, otherwise it is the same as *RTLD_LOCAL*.",
+    "previous": "Det standardläge som används för att ladda delade bibliotek.  I OSX 10.3 är detta *RTLD_GLOBAL*, annars är det samma som *RTLD_LOCAL*.",
+    "proposal": "Det standardläge som används för att ladda delade bibliotek.  I OSX 10.3 är detta *RTLD_GLOBAL*, annars är det samma som *RTLD_LOCAL*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:957e9e2736c11ce5d8cc7946fbeced9f:l:sv",
+    "source": "Shared libraries can also be loaded by using one of the prefabricated objects, which are instances of the :class:`LibraryLoader` class, either by calling the :meth:`~LibraryLoader.LoadLibrary` method, or by retrieving the library as attribute of the loader instance.",
+    "previous": "Delade bibliotek kan också laddas med hjälp av ett av de prefabricerade objekten, som är instanser av klassen :class:`LibraryLoader`, antingen genom att anropa metoden :meth:`~LibraryLoader.LoadLibrary` eller genom att hämta biblioteket som attribut för laddningsinstansen.",
+    "proposal": "Delade bibliotek kan också laddas med hjälp av ett av de prefabricerade objekten, som är instanser av klassen :class:`LibraryLoader`, antingen genom att anropa metoden :meth:`~LibraryLoader.LoadLibrary` eller genom att hämta biblioteket som attribut för laddningsinstansen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:e3e895fa15378ed39601edb3cd90f876:l:sv",
+    "source": "Class which loads shared libraries.  *dlltype* should be one of the :class:`CDLL`, :class:`PyDLL`, :class:`WinDLL`, or :class:`OleDLL` types.",
+    "previous": "Klass som laddar delade bibliotek.  *dlltype* bör vara en av typerna :class:`CDLL`, :class:`PyDLL`, :class:`WinDLL` eller :class:`OleDLL`.",
+    "proposal": "Klass som laddar delade bibliotek.  *dlltype* bör vara en av typerna :class:`CDLL`, :class:`PyDLL`, :class:`WinDLL` eller :class:`OleDLL`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:dfb200b59fea294245d95949ad94ce38:l:sv",
+    "source": ":meth:`!__getattr__` has special behavior: It allows loading a shared library by accessing it as attribute of a library loader instance.  The result is cached, so repeated attribute accesses return the same library each time.",
+    "previous": ":meth:`!__getattr__` har ett speciellt beteende: Det gör det möjligt att ladda ett delat bibliotek genom att komma åt det som attribut för en biblioteksladdningsinstans.  Resultatet cachas, så upprepade attributåtkomster returnerar samma bibliotek varje gång.",
+    "proposal": ":meth:`!__getattr__` har ett speciellt beteende: Det gör det möjligt att ladda ett delat bibliotek genom att komma åt det som attribut för en biblioteksladdningsinstans.  Resultatet cachas, så upprepade attributåtkomster returnerar samma bibliotek varje gång.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:da02a5cfe8815620a5f0bf49b5b82b9c:l:sv",
+    "source": "Load a shared library into the process and return it.  This method always returns a new instance of the library.",
+    "previous": "Ladda in ett delat bibliotek i processen och returnera det.  Denna metod returnerar alltid en ny instans av biblioteket.",
+    "proposal": "Ladda in ett delat bibliotek i processen och returnera det.  Denna metod returnerar alltid en ny instans av biblioteket.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:e48463aaa937de3c983c7fd52b6f8f97:l:sv",
+    "source": "These prefabricated library loaders are available:",
+    "previous": "Dessa prefabricerade bibliotekslastare finns tillgängliga:",
+    "proposal": "Dessa prefabricerade bibliotekslastare finns tillgängliga:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:3480fb13c5f8a508a1fb8923b743890b:l:sv",
+    "source": "Creates :class:`CDLL` instances.",
+    "previous": "Skapar :class:`CDLL`-instanser.",
+    "proposal": "Skapar :class:`CDLL`-instanser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:e04b290b46be95c8b391e86b589fa1bb:l:sv",
+    "source": "Creates :class:`WinDLL` instances.",
+    "previous": "Skapar :class:`WinDLL`-instanser.",
+    "proposal": "Skapar :class:`WinDLL`-instanser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:f0af18e731e4d506f13914569eb773a4:l:sv",
+    "source": "Creates :class:`OleDLL` instances.",
+    "previous": "Skapar :class:`OleDLL`-instanser.",
+    "proposal": "Eftersom ``table`` är en pekare till arrayen av poster av typen ``struct_frozen`` kan vi iterera över den. Vi måste dock se till att slingan avslutas, eftersom pekare inte har någon storlek. Annars skulle det förr eller senare sannolikt bli en åtkomstöverträdelse eller liknande. Det är därför bäst att bryta slingan när vi når posten med ``NULL``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:3a19d4a88fe0eae13c18b7235adafbf9:l:sv",
+    "source": "Creates :class:`PyDLL` instances.",
+    "previous": "Skapar :class:`PyDLL`-instanser.",
+    "proposal": "Skapar :class:`PyDLL`-instanser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:6550c997f2dd2ef449bd11f354bc0830:l:sv",
+    "source": "An instance of :class:`PyDLL` that exposes Python C API functions as attributes.  Note that all these functions are assumed to return C :c:expr:`int`, which is of course not always the truth, so you have to assign the correct :attr:`!restype` attribute to use these functions.",
+    "previous": "En instans av :class:`PyDLL` som exponerar Python C API-funktioner som attribut.  Observera att alla dessa funktioner antas returnera C :c:expr:`int`, vilket naturligtvis inte alltid är sant, så du måste tilldela rätt :attr:`!restype`-attribut för att använda dessa funktioner.",
+    "proposal": "En instans av :class:`PyDLL` som exponerar Python C API-funktioner som attribut.  Observera att alla dessa funktioner antas returnera C :c:expr:`int`, vilket naturligtvis inte alltid är sant, så du måste tilldela rätt :attr:`!restype`-attribut för att använda dessa funktioner.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:7ddecfd55b3f938cbc0bf979027746f4:l:sv",
+    "source": "Loading a library through any of these objects raises an :ref:`auditing event <auditing>` ``ctypes.dlopen`` with string argument ``name``, the name used to load the library.",
+    "previous": "Att ladda ett bibliotek via något av dessa objekt ger upphov till en :ref:`auditing event <auditing>` ``ctypes.dlopen`` med strängargumentet ``name``, namnet som används för att ladda biblioteket.",
+    "proposal": "Att ladda ett bibliotek via något av dessa objekt ger upphov till en :ref:`auditing event <auditing>` ``ctypes.dlopen`` med strängargumentet ``name``, namnet som används för att ladda biblioteket.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:c912a7fb663e4a0dec1603960b0fcbba:l:sv",
+    "source": "Accessing a function on a loaded library raises an auditing event ``ctypes.dlsym`` with arguments ``library`` (the library object) and ``name`` (the symbol's name as a string or integer).",
+    "previous": "Åtkomst till en funktion i ett laddat bibliotek ger upphov till en granskningshändelse ``ctypes.dlsym`` med argumenten ``library`` (biblioteksobjektet) och ``name`` (symbolens namn som en sträng eller ett heltal).",
+    "proposal": "Åtkomst till en funktion i ett laddat bibliotek ger upphov till en granskningshändelse ``ctypes.dlsym`` med argumenten ``library`` (biblioteksobjektet) och ``name`` (symbolens namn som en sträng eller ett heltal).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:8e2489ad057ddb7dedac6dcf8a6eeef5:l:sv",
+    "source": "In cases when only the library handle is available rather than the object, accessing a function raises an auditing event ``ctypes.dlsym/handle`` with arguments ``handle`` (the raw library handle) and ``name``.",
+    "previous": "I de fall då endast bibliotekshandtaget är tillgängligt i stället för objektet, ger åtkomst till en funktion upphov till en granskningshändelse ``ctypes.dlsym/handle`` med argumenten ``handle`` (det råa bibliotekshandtaget) och ``name``.",
+    "proposal": "I de fall då endast bibliotekshandtaget är tillgängligt i stället för objektet, ger åtkomst till en funktion upphov till en granskningshändelse ``ctypes.dlsym/handle`` med argumenten ``handle`` (det råa bibliotekshandtaget) och ``name``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:81e48c2e3c3344c8886fcb460a8db0f1:l:sv",
+    "source": "Finding shared libraries",
+    "previous": "Hitta delade bibliotek",
+    "proposal": "Observera att ``temp0`` och ``temp1`` fortfarande använder den interna bufferten i ``rc``-objektet ovan. När ``rc.a = temp0`` körs kopieras innehållet i bufferten för ``temp0`` till bufferten för ``rc``. Det ändrar i sin tur innehållet i ``temp1``. Den sista tilldelningen, ``rc.b = temp1``, får därför inte avsedd effekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:afd54151dfdf3482bbbb55db33c04a8e:l:sv",
+    "source": "On Linux, the value of the environment variable ``LD_LIBRARY_PATH`` is used when searching for libraries, if a library cannot be found by any other means.",
+    "previous": "Under Linux används värdet för miljövariabeln ``LD_LIBRARY_PATH`` vid sökning efter bibliotek, om ett bibliotek inte kan hittas på något annat sätt.",
+    "proposal": "Under Linux används värdet för miljövariabeln ``LD_LIBRARY_PATH`` vid sökning efter bibliotek, om ett bibliotek inte kan hittas på något annat sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
