@@ -15,3 +15,7 @@ Focused catalogs were checked with msgfmt, l10n-lint, svlang, Hunspell Swedish, 
 ## Summary Statistics
 
 A further 152 missing QML translations were prepared and checked with the same tools. Weblate rejected the upload with HTTP 403 because the translation is locked. The candidate and checks are archived for later review and submission. No live changes were confirmed for this component. The live inventory lists 79 JASP components, including endpoints that returned errors for Swedish.
+
+## Additional verified QML submissions
+
+Survival 81, Robust 57, Process 53, Factor 52 and Reliability 62 Swedish entries were submitted and verified by re-downloading each live catalog. Existing live translations were preserved. All 305 focused entries passed l10n-lint with zero errors and warnings. Msgfmt, svlang, Hunspell Swedish, Swedish TM and Swedish FOSS Terminology were also run. The scripts and results are included. Automated checks do not replace runtime or expert review.
