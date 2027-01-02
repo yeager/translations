@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:800055c7ec979e29d7fc1ebc1af1c8e7:l:sv",
+    "source": ":meth:`close` releases the resource associated with a connection but does not necessarily close the connection immediately.  If you want to close the connection in a timely fashion, call :meth:`shutdown` before :meth:`close`.",
+    "previous": ":meth:`close` frigör den resurs som är kopplad till en anslutning men stänger inte nödvändigtvis anslutningen omedelbart.  Om du vill stänga anslutningen i rätt tid, anropa :meth:`shutdown` före :meth:`close`.",
+    "proposal": ":meth:`close` frigör den resurs som är kopplad till en anslutning men stänger inte nödvändigtvis anslutningen omedelbart.  Om du vill stänga anslutningen i rätt tid, anropa :meth:`shutdown` före :meth:`close`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:0ae567b4e0666314c6a59dab9eab037f:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``socket.connect`` with arguments ``self``, ``address``.",
+    "previous": "Utlöser en :ref:`auditing event <auditing>` ``socket.connect`` med argumenten ``self``, ``address``.",
+    "proposal": "Utlöser en :ref:`granskningshändelse <auditing>` ``socket.connect`` med argumenten ``self``, ``address``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:149a28dc5cf07f0345438fcc80892f80:l:sv",
+    "source": "The method now waits until the connection completes instead of raising an :exc:`InterruptedError` exception if the connection is interrupted by a signal, the signal handler doesn't raise an exception and the socket is blocking or has a timeout (see the :pep:`475` for the rationale).",
+    "previous": "Metoden väntar nu tills anslutningen är klar istället för att skapa ett :exc:`InterruptedError`\\-undantag om anslutningen avbryts av en signal, signalhanteraren inte skapar ett undantag och uttaget blockeras eller har en timeout (se :pep:`475` för motivering).",
+    "proposal": "Metoden väntar nu tills anslutningen är klar istället för att skapa ett :exc:`InterruptedError`\\-undantag om anslutningen avbryts av en signal, signalhanteraren inte skapar ett undantag och uttaget blockeras eller har en timeout (se :pep:`475` för motivering).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:3e6fc478c76851daace9341147325244:l:sv",
+    "source": "Put the socket object into closed state without actually closing the underlying file descriptor.  The file descriptor is returned, and can be reused for other purposes.",
+    "previous": "Sätter socket-objektet i stängt tillstånd utan att faktiskt stänga den underliggande filbeskrivaren.  Fildeskriptorn returneras och kan återanvändas för andra ändamål.",
+    "proposal": "Sätter socket-objektet i stängt tillstånd utan att faktiskt stänga den underliggande filbeskrivaren.  Fildeskriptorn returneras och kan återanvändas för andra ändamål.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:7ba7073fc3dd260ca2a47d9dc556fcfe:l:sv",
+    "source": "Duplicate the socket.",
+    "previous": "Duplicera uttaget.",
+    "proposal": "Duplicera socketen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:339b6d192c4306285486d3e2c16acf57:l:sv",
+    "source": "Return the socket's file descriptor (a small integer), or -1 on failure. This is useful with :func:`select.select`.",
+    "previous": "Returnerar socketens filbeskrivare (ett litet heltal), eller -1 om den misslyckas. Detta är användbart med :func:`select.select`.",
+    "proposal": "Returnerar socketens filbeskrivare (ett litet heltal), eller -1 om den misslyckas. Detta är användbart med :func:`select.select`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:42e83467e5b0c0078c72933ce8d02856:l:sv",
+    "source": "Under Windows the small integer returned by this method cannot be used where a file descriptor can be used (such as :func:`os.fdopen`).  Unix does not have this limitation.",
+    "previous": "Under Windows kan det lilla heltal som returneras av denna metod inte användas där en filbeskrivare kan användas (t.ex. :func:`os.fdopen`).  Unix har inte denna begränsning.",
+    "proposal": "Under Windows kan det lilla heltal som returneras av denna metod inte användas där en filbeskrivare kan användas (t.ex. :func:`os.fdopen`).  Unix har inte denna begränsning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:f9eed984a72a208912310edfcadd0409:l:sv",
+    "source": "Get the :ref:`inheritable flag <fd_inheritance>` of the socket's file descriptor or socket's handle: ``True`` if the socket can be inherited in child processes, ``False`` if it cannot.",
+    "previous": "Hämta :ref:`inheritable flag <fd_inheritance>` för socketens filbeskrivare eller socketens handtag: ``True`` om sockeln kan ärvas i underordnade processer, ``False`` om den inte kan det.",
+    "proposal": "Hämta :ref:`ärvbarhetsflaggan <fd_inheritance>` för socketens filbeskrivare eller handtag. Värdet är ``True`` om socketen kan ärvas, annars ``False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:f1e905261bbf12d1edba9f4d68375741:l:sv",
+    "source": "Return the value of the given socket option (see the Unix man page :manpage:`getsockopt(2)`).  The needed symbolic constants (:ref:`SO_\\* etc. <socket-unix-constants>`) are defined in this module.  If *buflen* is absent, an integer option is assumed and its integer value is returned by the function.  If *buflen* is present, it specifies the maximum length of the buffer used to receive the option in, and this buffer is returned as a bytes object.  It is up to the caller to decode the contents of the buffer (see the optional built-in module :mod:`struct` for a way to decode C structures encoded as byte strings).",
+    "previous": "Returnerar värdet för det angivna socket-alternativet (se Unix man-sida :manpage:`getsockopt(2)`).  De symboliska konstanter som behövs (:ref:`SO_\\* etc. <socket-unix-constants>`) definieras i den här modulen.  Om *buflen* saknas antas ett heltalsalternativ och dess heltalsvärde returneras av funktionen.  Om *buflen* finns anger den den maximala längden på den buffert som används för att ta emot alternativet, och denna buffert returneras som ett bytesobjekt.  Det är upp till den som anropar att avkoda innehållet i bufferten (se den valfria inbyggda modulen :mod:`struct` för ett sätt att avkoda C-strukturer som kodats som bytesträngar).",
+    "proposal": "Returnerar värdet för det angivna socket-alternativet (se Unix man-sida :manpage:`getsockopt(2)`).  De symboliska konstanter som behövs (:ref:`SO_\\* etc. <socket-unix-constants>`) definieras i den här modulen.  Om *buflen* saknas antas ett heltalsalternativ och dess heltalsvärde returneras av funktionen.  Om *buflen* finns anger den den maximala längden på den buffert som används för att ta emot alternativet, och denna buffert returneras som ett bytesobjekt.  Det är upp till den som anropar att avkoda innehållet i bufferten (se den valfria inbyggda modulen :mod:`struct` för ett sätt att avkoda C-strukturer som kodats som bytesträngar).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:f58113afdac5bfc200e0df73bd853026:l:sv",
+    "source": "Return ``True`` if socket is in blocking mode, ``False`` if in non-blocking.",
+    "previous": "Returnerar ``True`` om uttaget är i blockeringsläge, ``False`` om det är i icke-blockeringsläge.",
+    "proposal": "Returnerar ``True`` om socketen är i blockerande läge, annars ``False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:17f2ac68ddde5f79ed5727489ddcf5ea:l:sv",
+    "source": "This is equivalent to checking ``socket.gettimeout() != 0``.",
+    "previous": "Detta är likvärdigt med att kontrollera ``socket.gettimeout() != 0``.",
+    "proposal": "Detta är likvärdigt med att kontrollera ``socket.gettimeout() != 0``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:5b6aba8672046c718f386cf0efe857b7:l:sv",
+    "source": "Return the timeout in seconds (float) associated with socket operations, or ``None`` if no timeout is set.  This reflects the last call to :meth:`setblocking` or :meth:`settimeout`.",
+    "previous": "Returnerar timeout i sekunder (float) associerad med socket-operationer, eller ``None`` om ingen timeout är inställd.  Detta återspeglar det senaste anropet till :meth:`setblocking` eller :meth:`settimeout`.",
+    "proposal": "Returnerar timeout i sekunder (float) associerad med socket-operationer, eller ``None`` om ingen timeout är inställd.  Detta återspeglar det senaste anropet till :meth:`setblocking` eller :meth:`settimeout`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:52ec4b9154b0570e7de09c7669a6581f:l:sv",
+    "source": "The :meth:`ioctl` method is a limited interface to the WSAIoctl system interface.  Please refer to the `Win32 documentation <https://msdn.microsoft.com/en-us/library/ms741621%28VS.85%29.aspx>`_ for more information.",
+    "previous": "Metoden :meth:`ioctl` är ett begränsat gränssnitt till systemgränssnittet WSAIoctl.  Mer information finns i `Win32-dokumentationen <https://msdn.microsoft.com/en-us/library/ms741621%28VS.85%29.aspx>`_.",
+    "proposal": "Metoden :meth:`ioctl` är ett begränsat gränssnitt till systemgränssnittet WSAIoctl.  Mer information finns i `Win32-dokumentationen <https://msdn.microsoft.com/en-us/library/ms741621%28VS.85%29.aspx>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:d6802192deec25de4a2d1895e2e5c61f:l:sv",
+    "source": "On other platforms, the generic :func:`fcntl.fcntl` and :func:`fcntl.ioctl` functions may be used; they accept a socket object as their first argument.",
+    "previous": "På andra plattformar kan de generiska funktionerna :func:`fcntl.fcntl` och :func:`fcntl.ioctl` användas; de accepterar ett socket-objekt som sitt första argument.",
+    "proposal": "På andra plattformar kan de generiska funktionerna :func:`fcntl.fcntl` och :func:`fcntl.ioctl` användas; de accepterar ett socket-objekt som sitt första argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:10c718dba02e7123cfaa6715be0792db:l:sv",
+    "source": "Currently only the following control codes are supported: ``SIO_RCVALL``, ``SIO_KEEPALIVE_VALS``, and ``SIO_LOOPBACK_FAST_PATH``.",
+    "previous": "För närvarande stöds endast följande kontrollkoder: ``SIO_RCVALL``, ``SIO_KEEPALIVE_VALS`` och ``SIO_LOOPBACK_FAST_PATH``.",
+    "proposal": "För närvarande stöds endast följande kontrollkoder: ``SIO_RCVALL``, ``SIO_KEEPALIVE_VALS`` och ``SIO_LOOPBACK_FAST_PATH``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:1c4189a0177b8cd3dc24c9e2309b7a06:l:sv",
+    "source": "Enable a server to accept connections.  If *backlog* is specified, it must be at least 0 (if it is lower, it is set to 0); it specifies the number of unaccepted connections that the system will allow before refusing new connections. If not specified, a default reasonable value is chosen.",
+    "previous": "Gör det möjligt för en server att acceptera anslutningar.  Om *backlog* anges måste det vara minst 0 (om det är lägre sätts det till 0); det anger antalet oaccepterade anslutningar som systemet tillåter innan nya anslutningar nekas. Om det inte specificeras väljs ett rimligt standardvärde.",
+    "proposal": "Gör det möjligt för en server att acceptera anslutningar.  Om *backlog* anges måste det vara minst 0 (om det är lägre sätts det till 0); det anger antalet oaccepterade anslutningar som systemet tillåter innan nya anslutningar nekas. Om det inte specificeras väljs ett rimligt standardvärde.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:0057da7524df3bad1628dae4cf9c8f82:l:sv",
+    "source": "The *backlog* parameter is now optional.",
+    "previous": "Parametern *backlog* är nu valfri.",
+    "proposal": "Parametern *backlog* är nu valfri.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:d4c8425add7f91e1cf3c5b1e7aa52c5b:l:sv",
+    "source": "Return a :term:`file object` associated with the socket.  The exact returned type depends on the arguments given to :meth:`makefile`.  These arguments are interpreted the same way as by the built-in :func:`open` function, except the only supported *mode* values are ``'r'`` (default), ``'w'``, ``'b'``, or a combination of those.",
+    "previous": "Returnerar ett :term:`filobjekt` associerat med uttaget.  Den exakta typen som returneras beror på de argument som ges till :meth:`makefile`.  Dessa argument tolkas på samma sätt som av den inbyggda funktionen :func:`open`, förutom att de enda *mode*-värden som stöds är ``'r'`` (standard), ``'w'``, ``'b'`` eller en kombination av dessa.",
+    "proposal": "Returnerar ett :term:`filobjekt` associerat med uttaget.  Den exakta typen som returneras beror på de argument som ges till :meth:`makefile`.  Dessa argument tolkas på samma sätt som av den inbyggda funktionen :func:`open`, förutom att de enda *mode*-värden som stöds är ``'r'`` (standard), ``'w'``, ``'b'`` eller en kombination av dessa.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:e8cf9acf3a84ab57ed03eaa4e8fbf891:l:sv",
+    "source": "The socket must be in blocking mode; it can have a timeout, but the file object's internal buffer may end up in an inconsistent state if a timeout occurs.",
+    "previous": "Sockeln måste vara i blockeringsläge; den kan ha en timeout, men filobjektets interna buffert kan hamna i ett inkonsekvent tillstånd om en timeout inträffar.",
+    "proposal": "Sockeln måste vara i blockeringsläge; den kan ha en timeout, men filobjektets interna buffert kan hamna i ett inkonsekvent tillstånd om en timeout inträffar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:d6f8c1a7fade8ce46cc8418e517ef3b7:l:sv",
+    "source": "On Windows, the file-like object created by :meth:`makefile` cannot be used where a file object with a file descriptor is expected, such as the stream arguments of :meth:`subprocess.Popen`.",
+    "previous": "I Windows kan det filliknande objekt som skapas av :meth:`makefile` inte användas där ett filobjekt med en filbeskrivare förväntas, t.ex. strömargumenten i :meth:`subprocess.Popen`.",
+    "proposal": "I Windows kan det filliknande objekt som skapas av :meth:`makefile` inte användas där ett filobjekt med en filbeskrivare förväntas, t.ex. strömargumenten i :meth:`subprocess.Popen`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:201ba5faa606fb00215913e2eb0d744c:l:sv",
+    "source": "Receive data from the socket.  The return value is a bytes object representing the data received.  The maximum amount of data to be received at once is specified by *bufsize*. A returned empty bytes object indicates that the client has disconnected. See the Unix manual page :manpage:`recv(2)` for the meaning of the optional argument *flags*; it defaults to zero.",
+    "previous": "Ta emot data från uttaget.  Returvärdet är ett bytes-objekt som representerar den mottagna datan.  Den maximala mängden data som kan tas emot på en gång anges av *bufsize*. Ett returnerat tomt bytes-objekt indikerar att klienten har kopplat från. Se Unix-manualsidan :manpage:`recv(2)` för betydelsen av det valfria argumentet *flags*; det är noll som standard.",
+    "proposal": "Ta emot data från uttaget.  Returvärdet är ett bytes-objekt som representerar den mottagna datan.  Den maximala mängden data som kan tas emot på en gång anges av *bufsize*. Ett returnerat tomt bytes-objekt indikerar att klienten har kopplat från. Se Unix-manualsidan :manpage:`recv(2)` för betydelsen av det valfria argumentet *flags*; det är noll som standard.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:8de436edbc33997e0125aff1ce83334d:l:sv",
+    "source": "For multicast IPv6 address, first item of *address* does not contain ``%scope_id`` part anymore. In order to get full IPv6 address use :func:`getnameinfo`.",
+    "previous": "För IPv6-adresser för multicast innehåller den första posten i *address* inte längre delen ``%scope_id``. För att få en fullständig IPv6-adress, använd :func:`getnameinfo`.",
+    "proposal": "För IPv6-adresser för multicast innehåller den första posten i *address* inte längre delen ``%scope_id``. För att få en fullständig IPv6-adress, använd :func:`getnameinfo`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:00c576c1c78a9cb0aca2ce7118ae059e:l:sv",
+    "source": "Receive normal data (up to *bufsize* bytes) and ancillary data from the socket.  The *ancbufsize* argument sets the size in bytes of the internal buffer used to receive the ancillary data; it defaults to 0, meaning that no ancillary data will be received.  Appropriate buffer sizes for ancillary data can be calculated using :func:`CMSG_SPACE` or :func:`CMSG_LEN`, and items which do not fit into the buffer might be truncated or discarded.  The *flags* argument defaults to 0 and has the same meaning as for :meth:`recv`.",
+    "previous": "Tar emot normal data (upp till *bufsize* bytes) och tilläggsdata från sockeln.  Argumentet *ancbufsize* anger storleken i byte på den interna buffert som används för att ta emot tilläggsdata; standardvärdet är 0, vilket innebär att inga tilläggsdata tas emot.  Lämpliga buffertstorlekar för tilläggsdata kan beräknas med hjälp av :func:`CMSG_SPACE` eller :func:`CMSG_LEN`, och objekt som inte ryms i bufferten kan avkortas eller kasseras.  Argumentet *flags* är 0 som standard och har samma betydelse som för :meth:`recv`.",
+    "proposal": "Tar emot normal data (upp till *bufsize* bytes) och tilläggsdata från sockeln.  Argumentet *ancbufsize* anger storleken i byte på den interna buffert som används för att ta emot tilläggsdata; standardvärdet är 0, vilket innebär att inga tilläggsdata tas emot.  Lämpliga buffertstorlekar för tilläggsdata kan beräknas med hjälp av :func:`CMSG_SPACE` eller :func:`CMSG_LEN`, och objekt som inte ryms i bufferten kan avkortas eller kasseras.  Argumentet *flags* är 0 som standard och har samma betydelse som för :meth:`recv`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:f2f593b72e9546347e3eafb7c603542a:l:sv",
+    "source": "The return value is a 4-tuple: ``(data, ancdata, msg_flags, address)``.  The *data* item is a :class:`bytes` object holding the non-ancillary data received.  The *ancdata* item is a list of zero or more tuples ``(cmsg_level, cmsg_type, cmsg_data)`` representing the ancillary data (control messages) received: *cmsg_level* and *cmsg_type* are integers specifying the protocol level and protocol-specific type respectively, and *cmsg_data* is a :class:`bytes` object holding the associated data.  The *msg_flags* item is the bitwise OR of various flags indicating conditions on the received message; see your system documentation for details. If the receiving socket is unconnected, *address* is the address of the sending socket, if available; otherwise, its value is unspecified.",
+    "previous": "Returvärdet är en 4-tupel: ``(data, ancdata, msg_flags, address)``.  Objektet *data* är ett :class:`bytes`\\-objekt som innehåller de icke-ancillära data som mottagits.  Objektet *ancdata* är en lista med noll eller flera tupler ``(cmsg_level, cmsg_type, cmsg_data)`` som representerar de mottagna tilläggsdata (kontrollmeddelanden): *cmsg_level* och *cmsg_type* är heltal som anger protokollnivån respektive den protokollspecifika typen, och *cmsg_data* är ett :class:`bytes`\\-objekt som innehåller tillhörande data.  Objektet *msg_flags* är det bitvisa ELLER av olika flaggor som anger villkor för det mottagna meddelandet; se systemdokumentationen för mer information. Om det mottagande uttaget inte är anslutet är *address* adressen till det sändande uttaget, om sådan finns; annars är dess värde ospecificerat.",
+    "proposal": "Returvärdet är en 4-tupel: ``(data, ancdata, msg_flags, address)``.  Objektet *data* är ett :class:`bytes`\\-objekt som innehåller de icke-ancillära data som mottagits.  Objektet *ancdata* är en lista med noll eller flera tupler ``(cmsg_level, cmsg_type, cmsg_data)`` som representerar de mottagna tilläggsdata (kontrollmeddelanden): *cmsg_level* och *cmsg_type* är heltal som anger protokollnivån respektive den protokollspecifika typen, och *cmsg_data* är ett :class:`bytes`\\-objekt som innehåller tillhörande data.  Objektet *msg_flags* är det bitvisa ELLER av olika flaggor som anger villkor för det mottagna meddelandet; se systemdokumentationen för mer information. Om det mottagande uttaget inte är anslutet är *address* adressen till det sändande uttaget, om sådan finns; annars är dess värde ospecificerat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:22131cfe298de2e91b349e099103f83e:l:sv",
+    "source": "On some systems, :meth:`sendmsg` and :meth:`recvmsg` can be used to pass file descriptors between processes over an :const:`AF_UNIX` socket.  When this facility is used (it is often restricted to :const:`SOCK_STREAM` sockets), :meth:`recvmsg` will return, in its ancillary data, items of the form ``(socket.SOL_SOCKET, socket.SCM_RIGHTS, fds)``, where *fds* is a :class:`bytes` object representing the new file descriptors as a binary array of the native C :c:expr:`int` type.  If :meth:`recvmsg` raises an exception after the system call returns, it will first attempt to close any file descriptors received via this mechanism.",
+    "previous": "På vissa system kan :meth:`sendmsg` och :meth:`recvmsg` användas för att skicka filbeskrivare mellan processer över en :const:`AF_UNIX`\\-socket.  När denna funktion används (den är ofta begränsad till :const:`SOCK_STREAM`\\-socklar), kommer :meth:`recvmsg` att returnera, i sina tilläggsdata, objekt av formen ``(socket.SOL_SOCKET, socket.SCM_RIGHTS, fds)``, där *fds* är ett :class:`bytes`\\-objekt som representerar de nya filbeskrivarna som en binär array av den ursprungliga C-typen :c:expr:`int`.  Om :meth:`recvmsg` ger upphov till ett undantag efter att systemanropet har returnerats, kommer det först att försöka stänga alla filbeskrivare som har tagits emot via denna mekanism.",
+    "proposal": "På vissa system kan :meth:`sendmsg` och :meth:`recvmsg` användas för att skicka filbeskrivare mellan processer över en :const:`AF_UNIX`\\-socket.  När denna funktion används (den är ofta begränsad till :const:`SOCK_STREAM`\\-socklar), kommer :meth:`recvmsg` att returnera, i sina tilläggsdata, objekt av formen ``(socket.SOL_SOCKET, socket.SCM_RIGHTS, fds)``, där *fds* är ett :class:`bytes`\\-objekt som representerar de nya filbeskrivarna som en binär array av den ursprungliga C-typen :c:expr:`int`.  Om :meth:`recvmsg` ger upphov till ett undantag efter att systemanropet har returnerats, kommer det först att försöka stänga alla filbeskrivare som har tagits emot via denna mekanism.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:f2adc28659df02adac82d0af72047820:l:sv",
+    "source": "Some systems do not indicate the truncated length of ancillary data items which have been only partially received.  If an item appears to extend beyond the end of the buffer, :meth:`recvmsg` will issue a :exc:`RuntimeWarning`, and will return the part of it which is inside the buffer provided it has not been truncated before the start of its associated data.",
+    "previous": "Vissa system anger inte den avkortade längden på tilläggsdata som bara delvis har tagits emot.  Om ett objekt verkar sträcka sig längre än slutet av bufferten, kommer :meth:`recvmsg` att utfärda en :exc:`RuntimeWarning`, och kommer att returnera den del av det som finns i bufferten förutsatt att det inte har avkortats före början av dess tillhörande data.",
+    "proposal": "Vissa system anger inte den avkortade längden på tilläggsdata som bara delvis har tagits emot.  Om ett objekt verkar sträcka sig längre än slutet av bufferten, kommer :meth:`recvmsg` att utfärda en :exc:`RuntimeWarning`, och kommer att returnera den del av det som finns i bufferten förutsatt att det inte har avkortats före början av dess tillhörande data.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:b856ef10ae4b742c55b138f73e07430e:l:sv",
+    "source": "import socket, array\n\ndef recv_fds(sock, msglen, maxfds):\n    fds = array.array(\"i\")   # Array of ints\n    msg, ancdata, flags, addr = sock.recvmsg(msglen, socket.CMSG_LEN(maxfds * fds.itemsize))\n    for cmsg_level, cmsg_type, cmsg_data in ancdata:\n        if cmsg_level == socket.SOL_SOCKET and cmsg_type == socket.SCM_RIGHTS:\n            # Append data, ignoring any truncated integers at the end.\n            fds.frombytes(cmsg_data[:len(cmsg_data) - (len(cmsg_data) % fds.itemsize)])\n    return msg, list(fds)",
+    "previous": "import socket, array\n\ndef recv_fds(sock, msglen, maxfds):\n    fds = array.array(\"i\")   # Array of ints\n    msg, ancdata, flags, addr = sock.recvmsg(msglen, socket.CMSG_LEN(maxfds * fds.itemsize))\n    for cmsg_level, cmsg_type, cmsg_data in ancdata:\n        if cmsg_level == socket.SOL_SOCKET and cmsg_type == socket.SCM_RIGHTS:\n            # Append data, ignoring any truncated integers at the end.\n            fds.frombytes(cmsg_data[:len(cmsg_data) - (len(cmsg_data) % fds.itemsize)])\n    return msg, list(fds)",
+    "proposal": "import socket, array\n\ndef recv_fds(sock, msglen, maxfds):\n    fds = array.array(\"i\")   # Array of ints\n    msg, ancdata, flags, addr = sock.recvmsg(msglen, socket.CMSG_LEN(maxfds * fds.itemsize))\n    for cmsg_level, cmsg_type, cmsg_data in ancdata:\n        if cmsg_level == socket.SOL_SOCKET and cmsg_type == socket.SCM_RIGHTS:\n            # Append data, ignoring any truncated integers at the end.\n            fds.frombytes(cmsg_data[:len(cmsg_data) - (len(cmsg_data) % fds.itemsize)])\n    return msg, list(fds)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:a85f858e480dd2ceb109845736d88d4a:l:sv",
+    "source": "Receive normal data and ancillary data from the socket, behaving as :meth:`recvmsg` would, but scatter the non-ancillary data into a series of buffers instead of returning a new bytes object.  The *buffers* argument must be an iterable of objects that export writable buffers (e.g. :class:`bytearray` objects); these will be filled with successive chunks of the non-ancillary data until it has all been written or there are no more buffers.  The operating system may set a limit (:func:`~os.sysconf` value ``SC_IOV_MAX``) on the number of buffers that can be used.  The *ancbufsize* and *flags* arguments have the same meaning as for :meth:`recvmsg`.",
+    "previous": "Tar emot normala data och tilläggsdata från sockeln och beter sig som :meth:`recvmsg` skulle göra, men sprider ut de data som inte tillhörancillary i en serie buffertar istället för att returnera ett nytt bytes-objekt.  Argumentet *buffers* måste vara en iterabel av objekt som exporterar skrivbara buffertar (t.ex. :class:`bytearray`\\-objekt); dessa kommer att fyllas med successiva bitar av de icke-ancillära data tills allt har skrivits eller det inte finns några fler buffertar.  Operativsystemet kan sätta en gräns (:func:`~os.sysconf` värde ``SC_IOV_MAX``) på antalet buffertar som kan användas.  Argumenten *ancbufsize* och *flags* har samma betydelse som för :meth:`recvmsg`.",
+    "proposal": "Tar emot normala data och tilläggsdata från sockeln och beter sig som :meth:`recvmsg` skulle göra, men sprider ut de data som inte tillhörancillary i en serie buffertar istället för att returnera ett nytt bytes-objekt.  Argumentet *buffers* måste vara en iterabel av objekt som exporterar skrivbara buffertar (t.ex. :class:`bytearray`\\-objekt); dessa kommer att fyllas med successiva bitar av de icke-ancillära data tills allt har skrivits eller det inte finns några fler buffertar.  Operativsystemet kan sätta en gräns (:func:`~os.sysconf` värde ``SC_IOV_MAX``) på antalet buffertar som kan användas.  Argumenten *ancbufsize* och *flags* har samma betydelse som för :meth:`recvmsg`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:5d4c1e5cec94f7c1cfa8c127cfb62f7f:l:sv",
+    "source": "The return value is a 4-tuple: ``(nbytes, ancdata, msg_flags, address)``, where *nbytes* is the total number of bytes of non-ancillary data written into the buffers, and *ancdata*, *msg_flags* and *address* are the same as for :meth:`recvmsg`.",
+    "previous": "Returvärdet är en 4-tupel: ``(nbytes, ancdata, msg_flags, address)``, där *nbytes* är det totala antalet byte av icke-ancillär data som skrivs in i buffertarna, och *ancdata*, *msg_flags* och *address* är desamma som för :meth:`recvmsg`.",
+    "proposal": "Returvärdet är en 4-tupel: ``(nbytes, ancdata, msg_flags, address)``, där *nbytes* är det totala antalet byte av icke-ancillär data som skrivs in i buffertarna, och *ancdata*, *msg_flags* och *address* är desamma som för :meth:`recvmsg`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:8cd6818de3de706493f56e954533e993:l:sv",
+    "source": "Example::",
+    "previous": "Exempel::",
+    "proposal": "Exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:e94c0f52bf5e3052df1356c8bb5853be:l:sv",
+    "source": "Receive up to *nbytes* bytes from the socket, storing the data into a buffer rather than creating a new bytestring.  If *nbytes* is not specified (or 0), receive up to the size available in the given buffer.  Returns the number of bytes received.  See the Unix manual page :manpage:`recv(2)` for the meaning of the optional argument *flags*; it defaults to zero.",
+    "previous": "Tar emot upp till *nbytes* byte från sockeln och lagrar data i en buffert i stället för att skapa en ny bytestring.  Om *nbytes* inte anges (eller 0), tas upp till den storlek som finns tillgänglig i den angivna bufferten.  Returnerar antalet mottagna byte.  Se Unix-manualsidan :manpage:`recv(2)` för betydelsen av det valfria argumentet *flags*; det är noll som standard.",
+    "proposal": "Tar emot upp till *nbytes* byte från sockeln och lagrar data i en buffert i stället för att skapa en ny bytestring.  Om *nbytes* inte anges (eller 0), tas upp till den storlek som finns tillgänglig i den angivna bufferten.  Returnerar antalet mottagna byte.  Se Unix-manualsidan :manpage:`recv(2)` för betydelsen av det valfria argumentet *flags*; det är noll som standard.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:f9be2ed3bde7a379f5e964000e9171f2:l:sv",
+    "source": "The socket timeout is no longer reset each time data is sent successfully. The socket timeout is now the maximum total duration to send all data.",
+    "previous": "Socket timeout återställs inte längre varje gång data har skickats framgångsrikt. Socket timeout är nu den maximala totala tiden det tar att skicka all data.",
+    "proposal": "Socket timeout återställs inte längre varje gång data har skickats framgångsrikt. Socket timeout är nu den maximala totala tiden det tar att skicka all data.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:fdd7f43d39989c68d031e731a747812f:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``socket.sendto`` with arguments ``self``, ``address``.",
+    "previous": "Utlöser en :ref:`auditing event <auditing>` ``socket.sendto`` med argumenten ``self``, ``address``.",
+    "proposal": "Utlöser en :ref:`granskningshändelse <auditing>` ``socket.sendto`` med argumenten ``self``, ``address``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:07c87d144a25d08ccddc9024ac955ae5:l:sv",
+    "source": "Send normal and ancillary data to the socket, gathering the non-ancillary data from a series of buffers and concatenating it into a single message.  The *buffers* argument specifies the non-ancillary data as an iterable of :term:`bytes-like objects <bytes-like object>` (e.g. :class:`bytes` objects); the operating system may set a limit (:func:`~os.sysconf` value ``SC_IOV_MAX``) on the number of buffers that can be used.  The *ancdata* argument specifies the ancillary data (control messages) as an iterable of zero or more tuples ``(cmsg_level, cmsg_type, cmsg_data)``, where *cmsg_level* and *cmsg_type* are integers specifying the protocol level and protocol-specific type respectively, and *cmsg_data* is a bytes-like object holding the associated data.  Note that some systems (in particular, systems without :func:`CMSG_SPACE`) might support sending only one control message per call.  The *flags* argument defaults to 0 and has the same meaning as for :meth:`send`.  If *address* is supplied and not ``None``, it sets a destination address for the message.  The return value is the number of bytes of non-ancillary data sent.",
+    "previous": "Skicka normala data och tilläggsdata till sockeln genom att samla in icke-anknutna data från en serie buffertar och sammanfoga dem till ett enda meddelande.  Argumentet *buffers* anger de icke-anknutna data som en iterabel av :term:`bytesliknande objekt <bytes-like object>` (t.ex. :class:`bytes`\\-objekt); operativsystemet kan sätta en gräns (:func:`~os.sysconf`\\-värdet ``SC_IOV_MAX``) för antalet buffertar som kan användas.  Argumentet *ancdata* anger tilläggsdata (kontrollmeddelanden) som en iterabel med noll eller flera tupler ``(cmsg_level, cmsg_type, cmsg_data)``, där *cmsg_level* och *cmsg_type* är heltal som anger protokollnivån respektive den protokollspecifika typen, och *cmsg_data* är ett bytesliknande objekt som innehåller tillhörande data.  Observera att vissa system (i synnerhet system utan :func:`CMSG_SPACE`) kan stödja sändning av endast ett kontrollmeddelande per anrop.  Argumentet *flags* är 0 som standard och har samma betydelse som för :meth:`send`.  Om *address* anges och inte ``None``, anges en destinationsadress för meddelandet.  Returvärdet är antalet bytes av icke-ancillär data som skickats.",
+    "proposal": "Skicka normala data och tilläggsdata till sockeln genom att samla in icke-anknutna data från en serie buffertar och sammanfoga dem till ett enda meddelande.  Argumentet *buffers* anger de icke-anknutna data som en iterabel av :term:`bytesliknande objekt <bytes-like object>` (t.ex. :class:`bytes`\\-objekt); operativsystemet kan sätta en gräns (:func:`~os.sysconf`\\-värdet ``SC_IOV_MAX``) för antalet buffertar som kan användas.  Argumentet *ancdata* anger tilläggsdata (kontrollmeddelanden) som en iterabel med noll eller flera tupler ``(cmsg_level, cmsg_type, cmsg_data)``, där *cmsg_level* och *cmsg_type* är heltal som anger protokollnivån respektive den protokollspecifika typen, och *cmsg_data* är ett bytesliknande objekt som innehåller tillhörande data.  Observera att vissa system (i synnerhet system utan :func:`CMSG_SPACE`) kan stödja sändning av endast ett kontrollmeddelande per anrop.  Argumentet *flags* är 0 som standard och har samma betydelse som för :meth:`send`.  Om *address* anges och inte ``None``, anges en destinationsadress för meddelandet.  Returvärdet är antalet bytes av icke-ancillär data som skickats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:1f374c5fa101dd48e1b92191c6e20c79:l:sv",
+    "source": "import socket, array\n\ndef send_fds(sock, msg, fds):\n    return sock.sendmsg([msg], [(socket.SOL_SOCKET, socket.SCM_RIGHTS, array.array(\"i\", fds))])",
+    "previous": "import socket, array\n\ndef send_fds(sock, msg, fds):\n    return sock.sendmsg([msg], [(socket.SOL_SOCKET, socket.SCM_RIGHTS, array.array(\"i\", fds))])",
+    "proposal": "import socket, array\n\ndef send_fds(sock, msg, fds):\n    return sock.sendmsg([msg], [(socket.SOL_SOCKET, socket.SCM_RIGHTS, array.array(\"i\", fds))])",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:a54e9bc93b87f5566be7f3295310670a:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``socket.sendmsg`` with arguments ``self``, ``address``.",
+    "previous": "Utlöser en :ref:`auditing event <auditing>` ``socket.sendmsg`` med argumenten ``self``, ``address``.",
+    "proposal": "Utlöser en :ref:`granskningshändelse <auditing>` ``socket.sendmsg`` med argumenten ``self``, ``address``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:cb824d48f839736d2e95bacd8627facb:l:sv",
+    "source": "Specialized version of :meth:`~socket.sendmsg` for :const:`AF_ALG` socket. Set mode, IV, AEAD associated data length and flags for :const:`AF_ALG` socket.",
+    "previous": "Specialiserad version av :meth:`~socket.sendmsg` för :const:`AF_ALG` socket. Ställ in läge, IV, AEAD-associerad datalängd och flaggor för :const:`AF_ALG`\\-uttag.",
+    "proposal": "Specialiserad version av :meth:`~socket.sendmsg` för :const:`AF_ALG` socket. Ställ in läge, IV, AEAD-associerad datalängd och flaggor för :const:`AF_ALG`\\-uttag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:64b229368d3bd8e415b42865db78d711:l:sv",
+    "source": "Send a file until EOF is reached by using high-performance :mod:`os.sendfile` and return the total number of bytes which were sent. *file* must be a regular file object opened in binary mode. If :mod:`os.sendfile` is not available (e.g. Windows) or *file* is not a regular file :meth:`send` will be used instead. *offset* tells from where to start reading the file. If specified, *count* is the total number of bytes to transmit as opposed to sending the file until EOF is reached. File position is updated on return or also in case of error in which case :meth:`file.tell() <io.IOBase.tell>` can be used to figure out the number of bytes which were sent. The socket must be of :const:`SOCK_STREAM` type. Non-blocking sockets are not supported.",
+    "previous": "Skicka en fil tills EOF nås med hjälp av högpresterande :mod:`os.sendfile` och returnera det totala antalet bytes som skickades. *file* måste vara ett vanligt filobjekt som öppnas i binärt läge. Om :mod:`os.sendfile` inte är tillgänglig (t.ex. Windows) eller om *fil* inte är en vanlig fil används istället :meth:`send`. *offset* anger varifrån filen ska börja läsas. Om det anges är *count* det totala antalet byte som ska överföras i stället för att skicka filen tills EOF nås. Filens position uppdateras vid retur eller också vid fel, i vilket fall :meth:`file.tell() <io.IOBase.tell>` kan användas för att räkna ut antalet bytes som skickades. Uttaget måste vara av typen :const:`SOCK_STREAM`. Icke-blockerande socklar stöds inte.",
+    "proposal": "Skicka en fil tills EOF nås med hjälp av högpresterande :mod:`os.sendfile` och returnera det totala antalet bytes som skickades. *file* måste vara ett vanligt filobjekt som öppnas i binärt läge. Om :mod:`os.sendfile` inte är tillgänglig (t.ex. Windows) eller om *fil* inte är en vanlig fil används istället :meth:`send`. *offset* anger varifrån filen ska börja läsas. Om det anges är *count* det totala antalet byte som ska överföras i stället för att skicka filen tills EOF nås. Filens position uppdateras vid retur eller också vid fel, i vilket fall :meth:`file.tell() <io.IOBase.tell>` kan användas för att räkna ut antalet bytes som skickades. Uttaget måste vara av typen :const:`SOCK_STREAM`. Icke-blockerande socklar stöds inte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:9dccd0afd0a444287408c6a16fcad412:l:sv",
+    "source": "Set the :ref:`inheritable flag <fd_inheritance>` of the socket's file descriptor or socket's handle.",
+    "previous": "Ställ in :ref:`ärvbarhetsflaggan <fd_inheritance>` för socketens filbeskrivare eller socketens handtag.",
+    "proposal": "Ställ in :ref:`ärvbarhetsflaggan <fd_inheritance>` för socketens filbeskrivare eller socketens handtag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--socket:s:56c678be7fa258973d05ef04979ec8ae:l:sv",
+    "source": "Set blocking or non-blocking mode of the socket: if *flag* is false, the socket is set to non-blocking, else to blocking mode.",
+    "previous": "Ställ in blockerande eller icke-blockerande läge för uttaget: om *flag* är false ställs uttaget in på icke-blockerande, annars på blockerande läge.",
+    "proposal": "Ställ in blockerande eller icke-blockerande läge för socketen. Om *flag* är falskt ställs socketen i icke-blockerande läge, annars i blockerande läge.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
