@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_client:s:73d20a4dd8da9048104850a95fffd9b6:l:sv",
+    "source": "Example of Client Usage",
+    "previous": "Exempel på klientanvändning",
+    "proposal": "Exempel på klientanvändning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_client:s:41f2a865a0147b06b404afde9e5788a5:l:sv",
+    "source": "# simple test program (from the XML-RPC specification)\nfrom xmlrpc.client import ServerProxy, Error\n\n# server = ServerProxy(\"http://localhost:8000\") # local server\nwith ServerProxy(\"http://betty.userland.com\") as proxy:\n\n    print(proxy)\n\n    try:\n        print(proxy.examples.getStateName(41))\n    except Error as v:\n        print(\"ERROR\", v)",
+    "previous": "# enkelt testprogram (från XML-RPC-specifikationen)\nfrom xmlrpc.client import ServerProxy, Fel\n\n# server = ServerProxy(\"http://localhost:8000\") # lokal server\nmed ServerProxy(\"http://betty.userland.com\") som proxy:\n\n    print(proxy)\n\n    försök:\n        print(proxy.examples.getStateName(41))\n    except Error as v:\n        print(\"ERROR\", v)",
+    "proposal": "# enkelt testprogram (från XML-RPC-specifikationen)\nfrom xmlrpc.client import ServerProxy, Error\n\n# server = ServerProxy(\"http://localhost:8000\") # lokal server\nwith ServerProxy(\"http://betty.userland.com\") as proxy:\n\n    print(proxy)\n\n    try:\n        print(proxy.examples.getStateName(41))\n    except Error as v:\n        print(\"ERROR\", v)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_client:s:bfd50ccd412c7171cc372d2ee35eae78:l:sv",
+    "source": "To access an XML-RPC server through a HTTP proxy, you need to define a custom transport.  The following example shows how::",
+    "previous": "Om du vill komma åt en XML-RPC-server via en HTTP-proxy måste du definiera en anpassad transport.  Följande exempel visar hur::",
+    "proposal": "Om du vill komma åt en XML-RPC-server via en HTTP-proxy måste du definiera en anpassad transport.  Följande exempel visar hur::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_client:s:37407be3403f6e8a5e06281d1b5df912:l:sv",
+    "source": "import http.client\nimport xmlrpc.client\n\nclass ProxiedTransport(xmlrpc.client.Transport):\n\n    def set_proxy(self, host, port=None, headers=None):\n        self.proxy = host, port\n        self.proxy_headers = headers\n\n    def make_connection(self, host):\n        connection = http.client.HTTPConnection(*self.proxy)\n        connection.set_tunnel(host, headers=self.proxy_headers)\n        self._connection = host, connection\n        return connection\n\ntransport = ProxiedTransport()\ntransport.set_proxy('proxy-server', 8080)\nserver = xmlrpc.client.ServerProxy('http://betty.userland.com', transport=transport)\nprint(server.examples.getStateName(41))",
+    "previous": "import http.client\nimport xmlrpc.client\n\nclass ProxiedTransport(xmlrpc.client.Transport):\n\n    def set_proxy(self, host, port=None, headers=None):\n        self.proxy = host, port\n        self.proxy_headers = headers\n\n    def make_connection(self, host):\n        connection = http.client.HTTPConnection(*self.proxy)\n        connection.set_tunnel(host, headers=self.proxy_headers)\n        self._connection = host, connection\n        return connection\n\ntransport = ProxiedTransport()\ntransport.set_proxy('proxy-server', 8080)\nserver = xmlrpc.client.ServerProxy('http://betty.userland.com', transport=transport)\nprint(server.examples.getStateName(41))",
+    "proposal": "import http.client\nimport xmlrpc.client\n\nclass ProxiedTransport(xmlrpc.client.Transport):\n\n    def set_proxy(self, host, port=None, headers=None):\n        self.proxy = host, port\n        self.proxy_headers = headers\n\n    def make_connection(self, host):\n        connection = http.client.HTTPConnection(*self.proxy)\n        connection.set_tunnel(host, headers=self.proxy_headers)\n        self._connection = host, connection\n        return connection\n\ntransport = ProxiedTransport()\ntransport.set_proxy('proxy-server', 8080)\nserver = xmlrpc.client.ServerProxy('http://betty.userland.com', transport=transport)\nprint(server.examples.getStateName(41))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_client:s:02d5bbee8228f1576e67cecfa727ec5d:l:sv",
+    "source": "Example of Client and Server Usage",
+    "previous": "Exempel på användning av klient och server",
+    "proposal": "Exempel på användning av klient och server",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_client:s:cc9788074a40686f0ddaeb19f943d698:l:sv",
+    "source": "See :ref:`simplexmlrpcserver-example`.",
+    "previous": "Se :ref:`simplexmlrpcserver-example`.",
+    "proposal": "Se :ref:`simplexmlrpcserver-example`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_client:s:3af7e1ce56b52e3a2d2c7f9034b33769:l:sv",
+    "source": "Footnotes",
+    "previous": "Fotnoter",
+    "proposal": "Fotnoter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_client:s:28c56011759015275409e8bb18a2290f:l:sv",
+    "source": "This approach has been first presented in `a discussion on xmlrpc.com <https://web.archive.org/web/20060624230303/http://www.xmlrpc.com/discuss/msgReader$1208?mode=topic>`_.",
+    "previous": "Detta tillvägagångssätt presenterades för första gången i en `diskussion på xmlrpc.com <https://web.archive.org/web/20060624230303/http://www.xmlrpc.com/discuss/msgReader$1208?mode=topic>`_.",
+    "proposal": "Detta tillvägagångssätt presenterades för första gången i en `diskussion på xmlrpc.com <https://web.archive.org/web/20060624230303/http://www.xmlrpc.com/discuss/msgReader$1208?mode=topic>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:cd8b608693531012bacbe516c53e4640:l:sv",
+    "source": ":mod:`!xmlrpc.server` --- Basic XML-RPC servers",
+    "previous": ":mod:`!xmlrpc.server` --- Grundläggande XML-RPC-servrar",
+    "proposal": ":mod:`!xmlrpc.server` --- Grundläggande XML-RPC-servrar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:a908f97e17e4ab839ce37f6d0afcfd09:l:sv",
+    "source": "**Source code:** :source:`Lib/xmlrpc/server.py`",
+    "previous": "**Källkod:** :source:`Lib/xmlrpc/server.py`",
+    "proposal": "**Källkod:** :source:`Lib/xmlrpc/server.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:3f6daa62d1f031af81635b38661fa76e:l:sv",
+    "source": "This module does not work or is not available on WebAssembly. See :ref:`wasm-availability` for more information.",
+    "previous": "Den här modulen fungerar inte eller är inte tillgänglig på WebAssembly. Se :ref:`wasm-availability` för mer information.",
+    "proposal": "Den här modulen fungerar inte eller är inte tillgänglig på WebAssembly. Se :ref:`wasm-availability` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:f3c624a67cb36758206dea41546cfb20:l:sv",
+    "source": "Create a new server instance.  This class provides methods for registration of functions that can be called by the XML-RPC protocol.  The *requestHandler* parameter should be a factory for request handler instances; it defaults to :class:`SimpleXMLRPCRequestHandler`.  The *addr* and *requestHandler* parameters are passed to the :class:`socketserver.TCPServer` constructor.  If *logRequests* is true (the default), requests will be logged; setting this parameter to false will turn off logging.   The *allow_none* and *encoding* parameters are passed on to :mod:`xmlrpc.client` and control the XML-RPC responses that will be returned from the server. The *bind_and_activate* parameter controls whether :meth:`server_bind` and :meth:`server_activate` are called immediately by the constructor; it defaults to true. Setting it to false allows code to manipulate the *allow_reuse_address* class variable before the address is bound. The *use_builtin_types* parameter is passed to the :func:`~xmlrpc.client.loads` function and controls which types are processed when date/times values or binary data are received; it defaults to false.",
+    "previous": "Skapa en ny serverinstans.  Denna klass tillhandahåller metoder för registrering av funktioner som kan anropas av XML-RPC-protokollet.  Parametern *requestHandler* bör vara en fabrik för requesthandler-instanser; standardvärdet är :class:`SimpleXMLRPCRequestHandler`.  Parametrarna *addr* och *requestHandler* skickas till konstruktören för :class:`socketserver.TCPServer`.  Om *logRequests* är true (standard) kommer förfrågningar att loggas; om parametern är false stängs loggning av.   Parametrarna *allow_none* och *encoding* skickas vidare till :mod:`xmlrpc.client` och styr de XML-RPC-svar som kommer att returneras från servern. Parametern *bind_and_activate* styr om :meth:`server_bind` och :meth:`server_activate` anropas omedelbart av konstruktören; standardvärdet är true. Om den sätts till false kan koden manipulera klassvariabeln *allow_reuse_address* innan adressen är bunden. Parametern *use_builtin_types* skickas till funktionen :func:`~xmlrpc.client.loads` och styr vilka typer som bearbetas när datum-/tidsvärden eller binära data tas emot; standardvärdet är false.",
+    "proposal": "Skapa en ny serverinstans.  Denna klass tillhandahåller metoder för registrering av funktioner som kan anropas av XML-RPC-protokollet.  Parametern *requestHandler* bör vara en fabrik för instanser av en begäranshanterare; standardvärdet är :class:`SimpleXMLRPCRequestHandler`.  Parametrarna *addr* och *requestHandler* skickas till konstruktören för :class:`socketserver.TCPServer`.  Om *logRequests* är true (standard) kommer förfrågningar att loggas; om parametern är false stängs loggning av.   Parametrarna *allow_none* och *encoding* skickas vidare till :mod:`xmlrpc.client` och styr de XML-RPC-svar som kommer att returneras från servern. Parametern *bind_and_activate* styr om :meth:`server_bind` och :meth:`server_activate` anropas omedelbart av konstruktören; standardvärdet är true. Om den sätts till false kan koden manipulera klassvariabeln *allow_reuse_address* innan adressen binds. Parametern *use_builtin_types* skickas till funktionen :func:`~xmlrpc.client.loads` och styr vilka typer som bearbetas när datum-/tidsvärden eller binära data tas emot; standardvärdet är false.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:1c8b81e625303d82da8b30097839cda3:l:sv",
+    "source": "The *use_builtin_types* flag was added.",
+    "previous": "Flaggan *use_builtin_types* har lagts till.",
+    "proposal": "Flaggan *use_builtin_types* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:657bb06340676c8840e22cddcce664fb:l:sv",
+    "source": "Create a new instance to handle XML-RPC requests in a CGI environment.  The *allow_none* and *encoding* parameters are passed on to :mod:`xmlrpc.client` and control the XML-RPC responses that will be returned from the server. The *use_builtin_types* parameter is passed to the :func:`~xmlrpc.client.loads` function and controls which types are processed when date/times values or binary data are received; it defaults to false.",
+    "previous": "Skapa en ny instans för att hantera XML-RPC-förfrågningar i en CGI-miljö.  Parametrarna *allow_none* och *encoding* skickas vidare till :mod:`xmlrpc.client` och styr de XML-RPC-svar som returneras från servern. Parametern *use_builtin_types* skickas till funktionen :func:`~xmlrpc.client.loads` och styr vilka typer som behandlas när datum-/tidsvärden eller binära data tas emot; standardvärdet är false.",
+    "proposal": "Skapa en ny instans för att hantera XML-RPC-förfrågningar i en CGI-miljö.  Parametrarna *allow_none* och *encoding* skickas vidare till :mod:`xmlrpc.client` och styr de XML-RPC-svar som returneras från servern. Parametern *use_builtin_types* skickas till funktionen :func:`~xmlrpc.client.loads` och styr vilka typer som behandlas när datum-/tidsvärden eller binära data tas emot; standardvärdet är false.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:f808434e18494ec4fac5fa7cd7dd42be:l:sv",
+    "source": "Create a new request handler instance.  This request handler supports ``POST`` requests and modifies logging so that the *logRequests* parameter to the :class:`SimpleXMLRPCServer` constructor parameter is honored.",
+    "previous": "Skapa en ny instans av request handler.  Denna request handler stöder ``POST`` requests och modifierar loggningen så att parametern *logRequests* till :class:`SimpleXMLRPCServer` constructor parameter respekteras.",
+    "proposal": "Skapa en ny instans av en begäranshanterare. Denna hanterare stöder ``POST``-förfrågningar och anpassar loggningen så att parametern *logRequests* i konstruktören för :class:`SimpleXMLRPCServer` respekteras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:8ba06c88a3e428259a94992504e217e4:l:sv",
+    "source": "The :class:`SimpleXMLRPCServer` class is based on :class:`socketserver.TCPServer` and provides a means of creating simple, stand alone XML-RPC servers.",
+    "previous": "Klassen :class:`SimpleXMLRPCServer` är baserad på :class:`socketserver.TCPServer` och gör det möjligt att skapa enkla, fristående XML-RPC-servrar.",
+    "proposal": "Klassen :class:`SimpleXMLRPCServer` är baserad på :class:`socketserver.TCPServer` och gör det möjligt att skapa enkla, fristående XML-RPC-servrar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:a4101f61da4f4595d603c9144c7d10b2:l:sv",
+    "source": "Register a function that can respond to XML-RPC requests.  If *name* is given, it will be the method name associated with *function*, otherwise :attr:`function.__name__` will be used.  *name* is a string, and may contain characters not legal in Python identifiers, including the period character.",
+    "previous": "Registrerar en funktion som kan svara på XML-RPC-förfrågningar.  Om *name* anges kommer det att vara det metodnamn som associeras med *function*, annars kommer :attr:`function.__name__` att användas.  *name* är en sträng och kan innehålla tecken som inte är tillåtna i Python-identifierare, inklusive periodtecknet.",
+    "proposal": "Registrerar en funktion som kan svara på XML-RPC-förfrågningar.  Om *name* anges kommer det att vara det metodnamn som associeras med *function*, annars kommer :attr:`function.__name__` att användas.  *name* är en sträng och kan innehålla tecken som inte är tillåtna i Python-identifierare, inklusive periodtecknet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:07d19ad37ad8e1e384c46cb21d7d4b18:l:sv",
+    "source": "This method can also be used as a decorator.  When used as a decorator, *name* can only be given as a keyword argument to register *function* under *name*.  If no *name* is given, :attr:`function.__name__` will be used.",
+    "previous": "Denna metod kan också användas som en dekorator.  När den används som en dekorator kan *name* endast anges som ett nyckelordsargument för att registrera *function* under *name*.  Om inget *namn* anges kommer :attr:`function.__name__` att användas.",
+    "proposal": "Denna metod kan också användas som en dekorator.  När den används som en dekorator kan *name* endast anges som ett nyckelordsargument för att registrera *function* under *name*.  Om inget *name* anges kommer :attr:`function.__name__` att användas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:e6cefd90bb19e917c4904f74d2c815a4:l:sv",
+    "source": ":meth:`register_function` can be used as a decorator.",
+    "previous": ":meth:`register_function` kan användas som dekorator.",
+    "proposal": ":meth:`register_function` kan användas som dekorator.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:5d53bb7c171e6ae27d8d4add99bb184c:l:sv",
+    "source": "Register an object which is used to expose method names which have not been registered using :meth:`register_function`.  If *instance* contains a :meth:`_dispatch` method, it is called with the requested method name and the parameters from the request.  Its API is ``def _dispatch(self, method, params)`` (note that *params* does not represent a variable argument list).  If it calls an underlying function to perform its task, that function is called as ``func(*params)``, expanding the parameter list. The return value from :meth:`_dispatch` is returned to the client as the result.  If *instance* does not have a :meth:`_dispatch` method, it is searched for an attribute matching the name of the requested method.",
+    "previous": "Registrera ett objekt som används för att exponera metodnamn som inte har registrerats med hjälp av :meth:`register_function`.  Om *instance* innehåller en :meth:`_dispatch`\\-metod, anropas den med det begärda metodnamnet och parametrarna från begäran.  Dess API är ``def _dispatch(self, method, params)`` (observera att *params* inte representerar en variabel argumentlista).  Om den anropar en underliggande funktion för att utföra sin uppgift, kallas den funktionen som ``func(*params)`` och utökar parameterlistan. Returvärdet från :meth:`_dispatch` returneras till klienten som resultat.  Om *instance* inte har någon :meth:`_dispatch`\\-metod, söks den efter ett attribut som matchar namnet på den begärda metoden.",
+    "proposal": "Registrera ett objekt som används för att exponera metodnamn som inte har registrerats med hjälp av :meth:`register_function`.  Om *instance* innehåller en :meth:`_dispatch`-metod, anropas den med det begärda metodnamnet och parametrarna från begäran.  Dess API är ``def _dispatch(self, method, params)`` (observera att *params* inte representerar en variabel argumentlista).  Om den anropar en underliggande funktion för att utföra sin uppgift, anropas den funktionen som ``func(*params)`` och utökar parameterlistan. Returvärdet från :meth:`_dispatch` returneras till klienten som resultat.  Om *instance* inte har någon :meth:`_dispatch`-metod, genomsöks objektet efter ett attribut som matchar namnet på den begärda metoden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:bc1fc0112d9ff9fffdca1f40c0f1ef5e:l:sv",
+    "source": "If the optional *allow_dotted_names* argument is true and the instance does not have a :meth:`_dispatch` method, then if the requested method name contains periods, each component of the method name is searched for individually, with the effect that a simple hierarchical search is performed.  The value found from this search is then called with the parameters from the request, and the return value is passed back to the client.",
+    "previous": "Om det valfria argumentet *allow_dotted_names* är true och instansen inte har någon :meth:`_dispatch`\\-metod, och det begärda metodnamnet innehåller punkter, söks varje komponent i metodnamnet individuellt, vilket innebär att en enkel hierarkisk sökning utförs.  Det värde som hittas vid denna sökning anropas sedan med parametrarna från begäran och returvärdet skickas tillbaka till klienten.",
+    "proposal": "Om det valfria argumentet *allow_dotted_names* är true och instansen inte har någon :meth:`_dispatch`-metod, och det begärda metodnamnet innehåller punkter, söks varje komponent i metodnamnet individuellt, vilket innebär att en enkel hierarkisk sökning utförs.  Det värde som hittas vid denna sökning anropas sedan med parametrarna från begäran och returvärdet skickas tillbaka till klienten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:1d10733635876b9b8f5e8b13815b3419:l:sv",
+    "source": "Enabling the *allow_dotted_names* option allows intruders to access your module's global variables and may allow intruders to execute arbitrary code on your machine.  Only use this option on a secure, closed network.",
+    "previous": "Om du aktiverar alternativet *allow_dotted_names* får inkräktare tillgång till modulens globala variabler och kan köra godtycklig kod på din dator.  Använd endast det här alternativet i ett säkert, slutet nätverk.",
+    "proposal": "Om du aktiverar alternativet *allow_dotted_names* får inkräktare tillgång till modulens globala variabler och kan köra godtycklig kod på din dator.  Använd endast det här alternativet i ett säkert, slutet nätverk.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:dc0fd9ee5848f1b48dfa0dcc4fdf25a9:l:sv",
+    "source": "Registers the XML-RPC introspection functions ``system.listMethods``, ``system.methodHelp`` and ``system.methodSignature``.",
+    "previous": "Registrerar XML-RPC introspektionsfunktionerna ``system.listMethods``, ``system.methodHelp`` och ``system.methodSignature``.",
+    "proposal": "Registrerar XML-RPC-introspektionsfunktionerna ``system.listMethods``, ``system.methodHelp`` och ``system.methodSignature``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:c15e881c3041ca957ab8cf3b47be481b:l:sv",
+    "source": "Registers the XML-RPC multicall function system.multicall.",
+    "previous": "Registrerar XML-RPC multicall-funktionen system.multicall.",
+    "proposal": "Registrerar XML-RPC-funktionen för flera anrop, ``system.multicall``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:18f05ef3fc4b28cab19a2a0d1dd1aa36:l:sv",
+    "source": "An attribute value that must be a tuple listing valid path portions of the URL for receiving XML-RPC requests.  Requests posted to other paths will result in a 404 \"no such page\" HTTP error.  If this tuple is empty, all paths will be considered valid. The default value is ``('/', '/RPC2')``.",
+    "previous": "Ett attributvärde som måste vara en tupel som listar giltiga sökvägsdelar av URL:en för mottagning av XML-RPC-förfrågningar.  Förfrågningar som skickas till andra sökvägar kommer att resultera i ett HTTP-fel 404 \"no such page\".  Om denna tupel är tom kommer alla sökvägar att betraktas som giltiga. Standardvärdet är ``('/', '/RPC2')``.",
+    "proposal": "Ett attributvärde som måste vara en tupel som listar giltiga sökvägsdelar av URL:en för mottagning av XML-RPC-förfrågningar.  Förfrågningar som skickas till andra sökvägar kommer att resultera i ett HTTP-fel 404 \"no such page\".  Om denna tupel är tom kommer alla sökvägar att betraktas som giltiga. Standardvärdet är ``('/', '/RPC2')``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:1bea821f138fbd2f7029ef169a1787e4:l:sv",
+    "source": "Server code::",
+    "previous": "Serverkod::",
+    "proposal": "Serverkod::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:5f5ca4ce16cfa7100cc11435f9c76a95:l:sv",
+    "source": "from xmlrpc.server import SimpleXMLRPCServer\nfrom xmlrpc.server import SimpleXMLRPCRequestHandler\n\n# Restrict to a particular path.\nclass RequestHandler(SimpleXMLRPCRequestHandler):\n    rpc_paths = ('/RPC2',)\n\n# Create server\nwith SimpleXMLRPCServer(('localhost', 8000),\n                        requestHandler=RequestHandler) as server:\n    server.register_introspection_functions()\n\n    # Register pow() function; this will use the value of\n    # pow.__name__ as the name, which is just 'pow'.\n    server.register_function(pow)\n\n    # Register a function under a different name\n    def adder_function(x, y):\n        return x + y\n    server.register_function(adder_function, 'add')\n\n    # Register an instance; all the methods of the instance are\n    # published as XML-RPC methods (in this case, just 'mul').\n    class MyFuncs:\n        def mul(self, x, y):\n            return x * y\n\n    server.register_instance(MyFuncs())\n\n    # Run the server's main loop\n    server.serve_forever()",
+    "previous": "from xmlrpc.server import SimpleXMLRPCServer\nfrom xmlrpc.server import SimpleXMLRPCRequestHandler\n\n# Restrict to a particular path.\nclass RequestHandler(SimpleXMLRPCRequestHandler):\n    rpc_paths = ('/RPC2',)\n\n# Create server\nwith SimpleXMLRPCServer(('localhost', 8000),\n                        requestHandler=RequestHandler) as server:\n    server.register_introspection_functions()\n\n    # Register pow() function; this will use the value of\n    # pow.__name__ as the name, which is just 'pow'.\n    server.register_function(pow)\n\n    # Register a function under a different name\n    def adder_function(x, y):\n        return x + y\n    server.register_function(adder_function, 'add')\n\n    # Register an instance; all the methods of the instance are\n    # published as XML-RPC methods (in this case, just 'mul').\n    class MyFuncs:\n        def mul(self, x, y):\n            return x * y\n\n    server.register_instance(MyFuncs())\n\n    # Run the server's main loop\n    server.serve_forever()",
+    "proposal": "from xmlrpc.server import SimpleXMLRPCServer\nfrom xmlrpc.server import SimpleXMLRPCRequestHandler\n\n# Restrict to a particular path.\nclass RequestHandler(SimpleXMLRPCRequestHandler):\n    rpc_paths = ('/RPC2',)\n\n# Create server\nwith SimpleXMLRPCServer(('localhost', 8000),\n                        requestHandler=RequestHandler) as server:\n    server.register_introspection_functions()\n\n    # Register pow() function; this will use the value of\n    # pow.__name__ as the name, which is just 'pow'.\n    server.register_function(pow)\n\n    # Register a function under a different name\n    def adder_function(x, y):\n        return x + y\n    server.register_function(adder_function, 'add')\n\n    # Register an instance; all the methods of the instance are\n    # published as XML-RPC methods (in this case, just 'mul').\n    class MyFuncs:\n        def mul(self, x, y):\n            return x * y\n\n    server.register_instance(MyFuncs())\n\n    # Run the server's main loop\n    server.serve_forever()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:855188b4d920cd1e7f0382ee32fc191d:l:sv",
+    "source": "The following client code will call the methods made available by the preceding server::",
+    "previous": "Följande klientkod anropar de metoder som görs tillgängliga av den föregående servern::",
+    "proposal": "Följande klientkod anropar de metoder som görs tillgängliga av den föregående servern::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:bc48947c72fda52f1bc94ddb475c62f5:l:sv",
+    "source": "import xmlrpc.client\n\ns = xmlrpc.client.ServerProxy('http://localhost:8000')\nprint(s.pow(2,3))  # Returns 2**3 = 8\nprint(s.add(2,3))  # Returns 5\nprint(s.mul(5,2))  # Returns 5*2 = 10\n\n# Print list of available methods\nprint(s.system.listMethods())",
+    "previous": "import xmlrpc.client\n\ns = xmlrpc.client.ServerProxy('http://localhost:8000')\nprint(s.pow(2,3))  # Returns 2**3 = 8\nprint(s.add(2,3))  # Returns 5\nprint(s.mul(5,2))  # Returns 5*2 = 10\n\n# Print list of available methods\nprint(s.system.listMethods())",
+    "proposal": "import xmlrpc.client\n\ns = xmlrpc.client.ServerProxy('http://localhost:8000')\nprint(s.pow(2,3))  # Returns 2**3 = 8\nprint(s.add(2,3))  # Returns 5\nprint(s.mul(5,2))  # Returns 5*2 = 10\n\n# Print list of available methods\nprint(s.system.listMethods())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:46f5d8df9cc8f7b574dc5eecbeab80e6:l:sv",
+    "source": ":meth:`register_function` can also be used as a decorator. The previous server example can register functions in a decorator way::",
+    "previous": ":meth:`register_function` kan också användas som en dekorator. Det föregående serverexemplet kan registrera funktioner på ett dekorativt sätt::",
+    "proposal": ":meth:`register_function` kan också användas som dekorator. I det föregående serverexemplet kan funktioner registreras med en dekorator::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:0fe9432ae374f923f2e6a96f0232a086:l:sv",
+    "source": "from xmlrpc.server import SimpleXMLRPCServer\nfrom xmlrpc.server import SimpleXMLRPCRequestHandler\n\nclass RequestHandler(SimpleXMLRPCRequestHandler):\n    rpc_paths = ('/RPC2',)\n\nwith SimpleXMLRPCServer(('localhost', 8000),\n                        requestHandler=RequestHandler) as server:\n    server.register_introspection_functions()\n\n    # Register pow() function; this will use the value of\n    # pow.__name__ as the name, which is just 'pow'.\n    server.register_function(pow)\n\n    # Register a function under a different name, using\n    # register_function as a decorator. *name* can only be given\n    # as a keyword argument.\n    @server.register_function(name='add')\n    def adder_function(x, y):\n        return x + y\n\n    # Register a function under function.__name__.\n    @server.register_function\n    def mul(x, y):\n        return x * y\n\n    server.serve_forever()",
+    "previous": "from xmlrpc.server import SimpleXMLRPCServer\nfrom xmlrpc.server import SimpleXMLRPCRequestHandler\n\nclass RequestHandler(SimpleXMLRPCRequestHandler):\n    rpc_paths = ('/RPC2',)\n\nwith SimpleXMLRPCServer(('localhost', 8000),\n                        requestHandler=RequestHandler) as server:\n    server.register_introspection_functions()\n\n    # Register pow() function; this will use the value of\n    # pow.__name__ as the name, which is just 'pow'.\n    server.register_function(pow)\n\n    # Register a function under a different name, using\n    # register_function as a decorator. *name* can only be given\n    # as a keyword argument.\n    @server.register_function(name='add')\n    def adder_function(x, y):\n        return x + y\n\n    # Register a function under function.__name__.\n    @server.register_function\n    def mul(x, y):\n        return x * y\n\n    server.serve_forever()",
+    "proposal": "from xmlrpc.server import SimpleXMLRPCServer\nfrom xmlrpc.server import SimpleXMLRPCRequestHandler\n\nclass RequestHandler(SimpleXMLRPCRequestHandler):\n    rpc_paths = ('/RPC2',)\n\nwith SimpleXMLRPCServer(('localhost', 8000),\n                        requestHandler=RequestHandler) as server:\n    server.register_introspection_functions()\n\n    # Register pow() function; this will use the value of\n    # pow.__name__ as the name, which is just 'pow'.\n    server.register_function(pow)\n\n    # Register a function under a different name, using\n    # register_function as a decorator. *name* can only be given\n    # as a keyword argument.\n    @server.register_function(name='add')\n    def adder_function(x, y):\n        return x + y\n\n    # Register a function under function.__name__.\n    @server.register_function\n    def mul(x, y):\n        return x * y\n\n    server.serve_forever()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:52149be6b4f5a72f40d12e244e5833fa:l:sv",
+    "source": "The following example included in the :file:`Lib/xmlrpc/server.py` module shows a server allowing dotted names and registering a multicall function.",
+    "previous": "Följande exempel som ingår i modulen :file:`Lib/xmlrpc/server.py` visar en server som tillåter prickade namn och registrerar en multicall-funktion.",
+    "proposal": "Följande exempel som ingår i modulen :file:`Lib/xmlrpc/server.py` visar en server som tillåter namn med punkter och registrerar en funktion för flera anrop.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:b74dd3c719a072c833c76f19b591eec2:l:sv",
+    "source": "This ExampleService demo can be invoked from the command line::",
+    "previous": "Denna ExampleService-demo kan startas från kommandoraden::",
+    "proposal": "Denna ExampleService-demo kan startas från kommandoraden::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:03ace94cccc77c073c620825bc1d678f:l:sv",
+    "source": "python -m xmlrpc.server",
+    "previous": "python -m xmlrpc.server",
+    "proposal": "python -m xmlrpc.server",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:af091592c81af445b4755e5a252d21c7:l:sv",
+    "source": "The client that interacts with the above server is included in ``Lib/xmlrpc/client.py``::",
+    "previous": "Klienten som interagerar med ovanstående server ingår i ``Lib/xmlrpc/client.py``::",
+    "proposal": "Klienten som interagerar med ovanstående server ingår i ``Lib/xmlrpc/client.py``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:a4d6f43a2250a6300cff5cc738c9cc24:l:sv",
+    "source": "This client which interacts with the demo XMLRPC server can be invoked as::",
+    "previous": "Denna klient som interagerar med demo XMLRPC-servern kan anropas som::",
+    "proposal": "Denna klient, som kommunicerar med XML-RPC-demonstrationsservern, kan anropas så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:ec6ea6f4266d49be3982e36c9d70b2d5:l:sv",
+    "source": "python -m xmlrpc.client",
+    "previous": "python -m xmlrpc.client",
+    "proposal": "python -m xmlrpc.client",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:085043c42e100b02070f8e85f8f202f5:l:sv",
+    "source": "CGIXMLRPCRequestHandler",
+    "previous": "CGIXMLRPCFörfrågningshanterare",
+    "proposal": "CGIXMLRPCRequestHandler",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:8289fcbbf9d8c0104467fdc8dcc909c5:l:sv",
+    "source": "The :class:`CGIXMLRPCRequestHandler` class can be used to handle XML-RPC requests sent to Python CGI scripts.",
+    "previous": "Klassen :class:`CGIXMLRPCRequestHandler` kan användas för att hantera XML-RPC-förfrågningar som skickas till Python CGI-skript.",
+    "proposal": "Klassen :class:`CGIXMLRPCRequestHandler` kan användas för att hantera XML-RPC-förfrågningar som skickas till Python CGI-skript.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xmlrpc_server:s:9b6625a4932d23e14ffb64d380d103c9:l:sv",
+    "source": "Register an object which is used to expose method names  which have not been registered using :meth:`register_function`. If  instance contains a :meth:`_dispatch` method, it is called with the  requested method name and the parameters from the  request; the return value is returned to the client as the result. If instance does not have a :meth:`_dispatch` method, it is searched for an attribute matching the name of the requested method; if  the requested method name contains periods, each  component of the method name is searched for individually,  with the effect that a simple hierarchical search is performed. The value found from this search is then called with the  parameters from the request, and the return value is passed  back to the client.",
+    "previous": "Registrera ett objekt som används för att exponera metodnamn som inte har registrerats med hjälp av :meth:`register_function`. Om instance innehåller en :meth:`_dispatch`\\-metod anropas den med det begärda metodnamnet och parametrarna från begäran; returvärdet returneras till klienten som resultat. Om instance inte har någon :meth:`_dispatch`\\-metod söks den efter ett attribut som matchar namnet på den begärda metoden; om det begärda metodnamnet innehåller perioder söks varje komponent i metodnamnet individuellt, vilket innebär att en enkel hierarkisk sökning utförs. Det värde som hittas vid denna sökning anropas sedan med parametrarna från begäran, och returvärdet skickas tillbaka till klienten.",
+    "proposal": "Registrera ett objekt som används för att exponera metodnamn som inte har registrerats med hjälp av :meth:`register_function`. Om *instance* innehåller en :meth:`_dispatch`-metod anropas den med det begärda metodnamnet och parametrarna från begäran; returvärdet returneras till klienten som resultat. Om *instance* inte har någon :meth:`_dispatch`-metod genomsöks objektet efter ett attribut som matchar namnet på den begärda metoden; om det begärda metodnamnet innehåller perioder söks varje komponent i metodnamnet individuellt, vilket innebär att en enkel hierarkisk sökning utförs. Det värde som hittas vid denna sökning anropas sedan med parametrarna från begäran, och returvärdet skickas tillbaka till klienten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
