@@ -1,0 +1,1804 @@
+[
+  {
+    "index": 26,
+    "reasons": [
+      "negation"
+    ],
+    "source": "If your language is not listed on `packaging.python.org`_, click the button :guilabel:`Start new translation` at the bottom of the language list and add the language you want to translate.",
+    "target": "Om ditt språk saknas på `packaging.python.org`_ klickar du på :guilabel:`Start new translation` längst ned i språklistan och lägger till språket du vill översätta till."
+  },
+  {
+    "index": 119,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Most of the time, a distribution package provides one single import package (or non-package module), with a matching name. For example, ``pip install numpy`` lets you ``import numpy``.",
+    "target": "Oftast tillhandahåller ett distributionspaket ett enda importpaket (eller en modul som inte är ett paket) med samma namn. Med ``pip install numpy`` kan du till exempel köra ``import numpy``."
+  },
+  {
+    "index": 122,
+    "reasons": [
+      "negation"
+    ],
+    "source": "On a given package index (like PyPI), distribution package names must be unique. On the other hand, import packages have no such requirement. Import packages with the same name can be provided by several distribution packages. Again, forks are a common reason for this.",
+    "target": "På ett visst paketindex, som PyPI, måste distributionspaketens namn vara unika. För importpaket finns inget sådant krav. Flera distributionspaket kan tillhandahålla importpaket med samma namn. Även här är avknoppningar en vanlig orsak."
+  },
+  {
+    "index": 134,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Please note that downstream builds include not only binary redistribution, but also source builds done on user systems (in source-first distributions such as Gentoo Linux, for example).",
+    "target": "Observera att nedströmsbyggen omfattar både distribution av binärfiler och byggen från källkod på användarnas system, till exempel i distributioner som främst bygger från källkod, som Gentoo Linux."
+  },
+  {
+    "index": 147,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Archive files can be mirrored, reducing both upstream and downstream bandwidth use. The actual builds can afterwards be performed in firewalled or offline environments, that can only access source files provided by the local mirror or redistributed earlier.",
+    "target": "Arkivfiler kan speglas, vilket minskar bandbreddsanvändningen både uppströms och nedströms. Själva byggena kan sedan köras i miljöer bakom en brandvägg eller utan nätanslutning, där endast källfiler från den lokala spegeln eller tidigare distribuerade filer är tillgängliga."
+  },
+  {
+    "index": 154,
+    "reasons": [
+      "negation"
+    ],
+    "source": "A good idea is to use your source distribution in the release workflow. For example, the :ref:`build` tool does exactly that — it first builds a source distribution, and then uses it to build a wheel. This ensures that the source distribution actually works, and that it won't accidentally install fewer files than the official wheels.",
+    "target": "En bra idé är att använda källdistributionen i utgivningsflödet. Verktyget :ref:`build` gör precis det genom att först bygga en källdistribution och sedan använda den för att bygga en wheel-fil. Det säkerställer att källdistributionen fungerar och inte råkar installera färre filer än de officiella wheel-filerna."
+  },
+  {
+    "index": 155,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Ideally, also use the source distribution to run tests, build documentation, and so on, or add specific tests to make sure that all necessary files were actually included. Understandably, this requires more effort, so it's fine not do that — downstream packagers will report any missing files promptly.",
+    "target": "Helst bör du också använda källdistributionen för att köra tester, bygga dokumentation och så vidare, eller lägga till särskilda tester som säkerställer att alla nödvändiga filer kom med. Det kräver förstås mer arbete, så det går bra att avstå. Nedströmspaketerarna rapporterar snabbt eventuella saknade filer."
+  },
+  {
+    "index": 168,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Please also remember that if you are fetching remote resources, you absolutely must *verify their authenticity* (usually against a hash), to protect against the file being substituted by a malicious party.",
+    "target": "Kom också ihåg att om du hämtar fjärrresurser måste du *verifiera deras äkthet*, vanligtvis med en kontrollsumma, så att ingen angripare kan byta ut filen."
+  },
+  {
+    "index": 170,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Some Python projects have non-Python dependencies, such as libraries written in C or C++. Trying to use the system versions of these dependencies in upstream packaging may cause a number of problems for end users:",
+    "target": "Vissa Python-projekt har beroenden som inte är skrivna i Python, till exempel bibliotek i C eller C++. Att försöka använda systemversionerna av dessa beroenden vid uppströmspaketering kan orsaka flera problem för slutanvändarna:"
+  },
+  {
+    "index": 171,
+    "reasons": [
+      "negation"
+    ],
+    "source": "The published wheels require a binary-compatible version of the used library to be present on the user's system. If the library is missing or an incompatible version is installed, the Python package may fail with errors that are not clear to inexperienced users, or even misbehave at runtime.",
+    "target": "De publicerade wheel-filerna kräver att en binärkompatibel version av biblioteket finns på användarens system. Om biblioteket saknas eller om en inkompatibel version är installerad kan Python-paketet ge felmeddelanden som är svåra för ovana användare att förstå, eller till och med fungera felaktigt under körning."
+  },
+  {
+    "index": 173,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Even for an experienced user, installing a compatible dependency version may be very hard. For example, the used Linux distribution may not provide the required version, or some other package may require an incompatible version.",
+    "target": "Även för en erfaren användare kan det vara svårt att installera en kompatibel version av ett beroende. Linux-distributionen som används kanske till exempel saknar den version som krävs, eller så kan något annat paket kräva en inkompatibel version."
+  },
+  {
+    "index": 176,
+    "reasons": [
+      "negation"
+    ],
+    "source": "However, none of these issues apply to downstream packaging, and downstreams have good reasons to prefer dynamically linking to system dependencies. In particular:",
+    "target": "Dessa problem gäller dock inte nedströmspaketering, och nedströmsprojekten har goda skäl att föredra dynamisk länkning till systemets beroenden. I synnerhet gäller följande:"
+  },
+  {
+    "index": 182,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Last but not least, static linking and vendoring results in duplication, and may increase the use of both disk space and memory.",
+    "target": "Slutligen leder statisk länkning och medföljande kopior till duplicering och kan öka användningen av både diskutrymme och minne."
+  },
+  {
+    "index": 195,
+    "reasons": [
+      "negation"
+    ],
+    "source": "There are a number of things that upstream projects can do to help downstream repackagers test their packages efficiently and effectively, including some of the suggestions already mentioned above. These are typically improvements that make the test suite more reliable and easier to use for everyone, not just downstream packagers. Some specific suggestions are:",
+    "target": "Det finns flera saker som uppströmsprojekt kan göra för att hjälpa nedströmspaketerare att testa paketen effektivt. Några av förslagen har redan nämnts. Ofta är det förbättringar som gör testsviten tillförlitligare och enklare att använda för alla, även andra än nedströmspaketerarna. Här är några konkreta förslag:"
+  },
+  {
+    "index": 200,
+    "reasons": [
+      "negation"
+    ],
+    "source": "If your package has optional dependencies, make their tests optional as well. Either skip them if the needed packages are not installed, or add markers to make deselecting easy.",
+    "target": "Om paketet har valfria beroenden bör även testerna för dem vara valfria. Hoppa antingen över dem när de nödvändiga paketen saknas eller lägg till markörer som gör dem enkla att välja bort."
+  },
+  {
+    "index": 203,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Aim to make your test suite reliable and reproducible. Avoid flaky tests. Avoid depending on specific platform details, don't rely on exact results of floating-point computation, or timing of operations, and so on. Fuzzing has its advantages, but you want to have static test cases for completeness as well.",
+    "target": "Sträva efter en tillförlitlig och reproducerbar testsvit. Undvik instabila tester och beroenden av specifika plattformsdetaljer, exakta resultat av flyttalsberäkningar eller operationers tidsåtgång. Fuzztestning har sina fördelar, men för fullständighetens skull behövs även fasta testfall."
+  },
+  {
+    "index": 209,
+    "reasons": [
+      "negation"
+    ],
+    "source": "While the exact policies differ, an important criterion for including a new package version in a stable release channel is for it to be available in testing for some time already, and have no known major regressions. For example, in Gentoo Linux a package is usually marked stable after being available in testing for a month, and being tested against the versions of its dependencies that are marked stable at the time.",
+    "target": "De exakta reglerna varierar, men ett viktigt kriterium för att ta med en ny paketversion i en stabil utgivningskanal är att den redan har funnits i testkanalen en tid utan kända större regressioner. I Gentoo Linux markeras ett paket till exempel vanligtvis som stabilt efter en månad i testkanalen och efter att det testats mot de versioner av dess beroenden som då är markerade som stabila."
+  },
+  {
+    "index": 237,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Whereas ``install_requires`` metadata is automatically analyzed by pip during an install, requirements files are not, and only are used when a user specifically installs them using ``python -m pip install -r``.",
+    "target": "Metadata i ``install_requires`` analyseras automatiskt av pip vid installation. Kravfiler används däremot bara när användaren uttryckligen installerar de angivna beroendena med ``python -m pip install -r``."
+  },
+  {
+    "index": 251,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Furthermore, while there is only one sdist per version of a project, there may be many wheels. Again, this is most relevant in the context of extension modules. The compiled code of an extension module is tied to an operating system and processor architecture, and often also to the version of the Python interpreter (unless the :ref:`Python stable ABI <cpython-stable-abi>` is used).",
+    "target": "För varje projektversion finns bara en sdist, men det kan finnas många wheel-filer. Även detta är särskilt relevant för tilläggsmoduler. Den kompilerade koden i en sådan modul är knuten till ett operativsystem och en processorarkitektur och ofta även till en viss version av Python-tolken, såvida inte :ref:`Python stable ABI <cpython-stable-abi>` används."
+  },
+  {
+    "index": 257,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Inside a wheel, you will find the package's files, plus an additional directory called :samp:`{package_name}-{version}.dist-info`. This directory contains various files, including a ``METADATA`` file which is the equivalent of ``PKG-INFO`` in sdists, as well as ``RECORD``. This can be useful to ensure no files are missing from your wheels.",
+    "target": "Inuti en wheel-fil finns paketets filer och en extra katalog som heter :samp:`{package_name}-{version}.dist-info`. Katalogen innehåller olika filer, bland annat ``METADATA`` som motsvarar ``PKG-INFO`` i sdists, samt ``RECORD``. Det kan vara användbart för att säkerställa att inga filer saknas i dina wheel-filer."
+  },
+  {
+    "index": 304,
+    "reasons": [
+      "negation"
+    ],
+    "source": "``python -m twine register dist/*.whl`` [#not-pypi]_",
+    "target": "``python -m twine register dist/*.whl`` [#not-pypi]_"
+  },
+  {
+    "index": 341,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Although the usage of :file:`setup.py` as an executable script is deprecated, its usage as a configuration file for setuptools is absolutely fine. There is likely no modification needed in :file:`setup.py`.",
+    "target": "Även om det är föråldrat att använda :file:`setup.py` som ett körbart skript går det bra att använda det som konfigurationsfil för setuptools. :file:`setup.py` behöver troligen inte ändras."
+  },
+  {
+    "index": 349,
+    "reasons": [
+      "negation"
+    ],
+    "source": "`Why you shouldn't invoke setup.py directly <https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html>`__ by Paul Ganssle",
+    "target": "`Varför du inte bör anropa setup.py direkt <https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html>`__ av Paul Ganssle"
+  },
+  {
+    "index": 399,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Projects can use a cycle of pre-releases to support testing by their users before a final release. In order, the steps are: alpha releases, beta releases, release candidates, final release. Pip and other modern Python package installers ignore pre-releases by default when deciding which versions of dependencies to install, unless explicitly requested (e.g., with ``pip install pkg==1.1a3`` or ``pip install --pre pkg``).",
+    "target": "Projekt kan använda en cykel med förhandsutgåvor för att låta användarna testa före den slutliga utgåvan. Stegen är i ordning alfautgåvor, betautgåvor, utgåvekandidater och slutlig utgåva. Pip och andra moderna installationsverktyg för Python-paket ignorerar normalt förhandsutgåvor när de väljer vilka versioner av beroenden som ska installeras, såvida de inte uttryckligen efterfrågas, till exempel med ``pip install pkg==1.1a3`` eller ``pip install --pre pkg``."
+  },
+  {
+    "index": 408,
+    "reasons": [
+      "numbers"
+    ],
+    "source": "The idea of *semantic versioning* (or SemVer) is to use 3-part version numbers, *major.minor.patch*, where the project author increments:",
+    "target": "Idén med *semantisk versionering* (eller SemVer) är att använda versionsnummer i tre delar, *major.minor.patch*, där projektets upphovsperson ökar:"
+  },
+  {
+    "index": 422,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Serial versioning refers to the simplest possible versioning scheme, which consists of a single number incremented every release. While serial versioning is very easy to manage as a developer, it is the hardest to track as an end user, as serial version numbers convey little or no information regarding API backwards compatibility.",
+    "target": "Löpande numrering är det enklaste möjliga versionsschemat. Det består av ett enda tal som ökas vid varje utgåva. För utvecklaren är det mycket enkelt att hantera, men för slutanvändaren är det svårast att följa, eftersom numren säger lite eller inget om API:ts bakåtkompatibilitet."
+  },
+  {
+    "index": 448,
+    "reasons": [
+      "numbers"
+    ],
+    "source": "These last 2 steps are typically performed by :ref:`pip` when an end user runs ``pip install``.",
+    "target": "De två sista stegen utförs vanligtvis av :ref:`pip` när en slutanvändare kör ``pip install``."
+  },
+  {
+    "index": 454,
+    "reasons": [
+      "negation"
+    ],
+    "source": "At a minimum, the :file:`pyproject.toml` file needs a ``[build-system]`` table specifying your build tool. There are many build tools available, including but not limited to :ref:`flit`, :ref:`hatch`, :ref:`pdm`, :ref:`poetry`, :ref:`setuptools`, `trampolim`_, and `whey`_. Each tool's documentation will show what to put in the ``[build-system]`` table.",
+    "target": "Filen :file:`pyproject.toml` behöver åtminstone en tabell ``[build-system]`` som anger byggverktyget. Det finns många byggverktyg, bland annat :ref:`flit`, :ref:`hatch`, :ref:`pdm`, :ref:`poetry`, :ref:`setuptools`, `trampolim`_ och `whey`_. I varje verktygs dokumentation framgår vad som ska stå i tabellen ``[build-system]``."
+  },
+  {
+    "index": 467,
+    "reasons": [
+      "negation"
+    ],
+    "source": "A built distribution contains only the files needed for an end user's Python environment. No compilation steps are required during the install, and the wheel file can simply be unpacked into the ``site-packages`` directory. This makes the install faster and more convenient for end users.",
+    "target": "En byggd distribution innehåller bara de filer som behövs i slutanvändarens Python-miljö. Inga kompileringssteg krävs vid installationen, och wheel-filen kan helt enkelt packas upp i katalogen ``site-packages``. Det gör installationen snabbare och enklare för slutanvändarna."
+  },
+  {
+    "index": 573,
+    "reasons": [
+      "numbers"
+    ],
+    "source": "The version component of a :term:`Requirement Specifier`. For example, the \">=1.3\" portion of \"foo>=1.3\".  Read the :ref:`Version specifier specification <version-specifiers>` for a full description of the specifiers that Python packaging currently supports.  Support for this specification was implemented in :ref:`setuptools` v8.0 and :ref:`pip` v6.0.",
+    "target": "Versionsdelen av en :term:`kravspecifikation <Requirement Specifier>` är till exempel ”>=1.3” i ”foo>=1.3”. Läs :ref:`specifikationen för versionsangivelser <version-specifiers>` för en fullständig beskrivning av de angivelser som Python-paketering stöder i dag. Stöd för specifikationen infördes i :ref:`setuptools` 8.0 och :ref:`pip` 6.0."
+  },
+  {
+    "index": 599,
+    "reasons": [
+      "numbers"
+    ],
+    "source": "In order to use `Google BigQuery`_ to query the `public PyPI download statistics dataset`_, you'll need a Google account and to enable the BigQuery API on a Google Cloud Platform project. You can run up to 1TB of queries per month `using the BigQuery free tier without a credit card <https://cloud.google.com/blog/products/data-analytics/query-without-a-credit-card-introducing-bigquery-sandbox>`__",
+    "target": "För att ställa frågor mot den `offentliga datamängden med nedladdningsstatistik från PyPI <public PyPI download statistics dataset_>`_ via `Google BigQuery`_ behöver du ett Google-konto och måste aktivera BigQuery-API:t i ett projekt i Google Cloud Platform. Du kan köra frågor på upp till 1 TB per månad `med BigQuerys gratisnivå utan kreditkort <https://cloud.google.com/blog/products/data-analytics/query-without-a-credit-card-introducing-bigquery-sandbox>`__."
+  },
+  {
+    "index": 734,
+    "reasons": [
+      "negation"
+    ],
+    "source": "This syntax is a bit impractical, however; as the name of the entry point we defined above does not match the package name, we need to state explicitly which executable script to run (even though there is only one in existence).",
+    "target": "Syntaxen är dock lite opraktisk. Eftersom namnet på ingångspunkten vi definierade ovan skiljer sig från paketnamnet måste vi uttryckligen ange vilket körbart skript som ska köras, trots att det bara finns ett."
+  },
+  {
+    "index": 742,
+    "reasons": [
+      "negation"
+    ],
+    "source": "This section covers some additional details on configuring, packaging and distributing Python projects with ``setuptools`` that aren't covered by the introductory tutorial in :doc:`/tutorials/packaging-projects`.  It still assumes that you are already familiar with the contents of the :doc:`/tutorials/installing-packages` page.",
+    "target": "Det här avsnittet tar upp några ytterligare detaljer om hur man konfigurerar, paketerar och distribuerar Python-projekt med ``setuptools`` som inte behandlas i introduktionshandledningen i :doc:`/tutorials/packaging-projects`. Det förutsätter fortfarande att du redan känner till innehållet på sidan :doc:`/tutorials/installing-packages`."
+  },
+  {
+    "index": 778,
+    "reasons": [
+      "negation"
+    ],
+    "source": "If your project contains any single-file Python modules that aren't part of a package, set ``py_modules`` to a list of the names of the modules (minus the ``.py`` extension) in order to make :ref:`setuptools` aware of them.",
+    "target": "Om projektet innehåller fristående Python-moduler i en enda fil som inte ingår i något paket, sätt ``py_modules`` till en lista med modulernas namn (utan filändelsen ``.py``) så att :ref:`setuptools` känner till dem."
+  },
+  {
+    "index": 787,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Although configuring :ref:`Package Data` is sufficient for most needs, in some cases you may need to place data files *outside* of your :term:`packages <Import Package>`.  The ``data_files`` directive allows you to do that. It is mostly useful if you need to install files which are used by other programs, which may be unaware of Python packages.",
+    "target": "Att konfigurera :ref:`Package Data` räcker för de flesta behov, men ibland kan du behöva placera datafiler *utanför* dina :term:`paket <Import Package>`. Direktivet ``data_files`` gör det möjligt. Det är främst användbart när du behöver installera filer som används av andra program, som kanske inte känner till Python-paket."
+  },
+  {
+    "index": 800,
+    "reasons": [
+      "negation"
+    ],
+    "source": "The first line says to install your project and any dependencies. The second line overrides the \"bar\" dependency, such that it's fulfilled from VCS, not PyPI.",
+    "target": "Den första raden anger att ditt projekt och dess beroenden ska installeras. Den andra raden åsidosätter beroendet ”bar”, så att det hämtas från versionshanteringssystemet i stället för från PyPI."
+  },
+  {
+    "index": 816,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Only use this setting if your project does not have any C extensions *and* supports Python 2 and 3.",
+    "target": "Använd bara den här inställningen om projektet saknar C-tillägg *och* stöder både Python 2 och 3."
+  },
+  {
+    "index": 818,
+    "reasons": [
+      "negation"
+    ],
+    "source": "*Pure Python Wheels* contain no compiled extensions, and therefore only require a single Python wheel.",
+    "target": "*Wheel-paket för ren Python* innehåller inga kompilerade tilläggsmoduler och kräver därför bara ett enda Python-wheel-paket."
+  },
+  {
+    "index": 853,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Traditionally, :ref:`setuptools` projects providing Python code that is semantically compatible with both Python 2 and Python 3, produce :term:`wheels <Wheel>` that have a ``py2.py3`` tag in their names. When dropping support for Python 2, it is important not to forget to change this tag to just ``py3``. It is often configured within :file:`setup.cfg` under the ``[bdist_wheel]`` section by setting ``universal = 1``.",
+    "target": "Traditionellt har projekt med :ref:`setuptools` som tillhandahåller Python-kod som är semantiskt förenlig med både Python 2 och Python 3 skapat :term:`wheel-paket <Wheel>` med taggen ``py2.py3`` i namnet. När stödet för Python 2 avslutas är det viktigt att komma ihåg att ändra taggen till enbart ``py3``. Den konfigureras ofta i :file:`setup.cfg` under avsnittet ``[bdist_wheel]`` genom att ange ``universal = 1``."
+  },
+  {
+    "index": 896,
+    "reasons": [
+      "negation"
+    ],
+    "source": "unmaintained; also cached proxying; authentication, authorisation",
+    "target": "underhålls inte, stöder även cachande proxy, autentisering och auktorisering"
+  },
+  {
+    "index": 898,
+    "reasons": [
+      "negation"
+    ],
+    "source": "unmaintained; serve files in GitHub",
+    "target": "underhålls inte, tillhandahåller filer på GitHub"
+  },
+  {
+    "index": 914,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Mirroring or caching of PyPI (and other :term:`package indexes <Package Index>`) can be used to speed up local package installation, allow offline work, handle corporate firewalls or just plain Internet flakiness.",
+    "target": "Spegling eller cachning av PyPI (och andra :term:`paketindex <Package Index>`) kan snabba upp lokala paketinstallationer, möjliggöra arbete utan nätanslutning, hantera företagsbrandväggar eller helt enkelt kompensera för en instabil internetanslutning."
+  },
+  {
+    "index": 929,
+    "reasons": [
+      "negation"
+    ],
+    "source": "unmaintained; authentication, authorisation",
+    "target": "underhålls inte, stöder autentisering och auktorisering"
+  },
+  {
+    "index": 935,
+    "reasons": [
+      "negation"
+    ],
+    "source": "unmaintained",
+    "target": "underhålls inte"
+  },
+  {
+    "index": 940,
+    "reasons": [
+      "negation"
+    ],
+    "source": "There are a number of alternative options for obtaining scientific Python libraries (or any other Python libraries that require a compilation environment to install from source and don't provide pre-built wheel files on PyPI).",
+    "target": "Det finns flera alternativa sätt att skaffa vetenskapliga Python-bibliotek (eller andra Python-bibliotek som kräver en kompileringsmiljö för installation från källkod och saknar förbyggda wheel-filer på PyPI)."
+  },
+  {
+    "index": 961,
+    "reasons": [
+      "negation"
+    ],
+    "source": "``conda`` is an open source (BSD licensed) package management system and environment management system that allows users to install multiple versions of binary software packages and their dependencies, and easily switch between them. It is a cross-platform tool working on Windows, MacOS, and Linux. Conda can be used to package up and distribute all kinds of packages, it is not limited to just Python packages. It has full support for native virtual environments. Conda makes environments first-class citizens, making it easy to create independent environments even for C libraries. It is written in Python, but is Python-agnostic. Conda manages Python itself as a package, so that :command:`conda update python` is possible, in contrast to pip, which only manages Python packages.",
+    "target": "``conda`` är ett pakethanterings- och miljöhanteringssystem med öppen källkod (BSD-licens) som låter användare installera flera versioner av binära programpaket och deras beroenden och enkelt växla mellan dem. Det fungerar på Windows, macOS och Linux. Conda kan paketera och distribuera alla slags paket, även utanför Python. Det har fullt stöd för inbyggda virtuella miljöer. Miljöer är centrala i conda, vilket gör det enkelt att skapa oberoende miljöer även för C-bibliotek. Det är skrivet i Python men är oberoende av Python. Conda hanterar Python självt som ett paket, så att :command:`conda update python` är möjligt, till skillnad från pip, som bara hanterar Python-paket."
+  },
+  {
+    "index": 985,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Also note that it's somewhat common for Distributions to apply patches for the sake of security and normalization to their own standards.  In some cases, this can lead to bugs or unexpected behaviors that vary from the original unpatched versions.  When this is known, we will make note of it below.",
+    "target": "Observera också att distributioner ganska ofta tillämpar korrigeringar av säkerhetsskäl och för att anpassa programmen till sina egna standarder. I vissa fall kan detta leda till fel eller oväntade beteenden som skiljer sig från originalversionerna utan korrigeringar. När vi känner till sådana fall anger vi det nedan."
+  },
+  {
+    "index": 989,
+    "reasons": [
+      "negation"
+    ],
+    "source": "CentOS and RHEL don't offer :ref:`pip` or :ref:`wheel` in their core repositories, although :ref:`setuptools` is installed by default.",
+    "target": "CentOS och RHEL erbjuder varken :ref:`pip` eller :ref:`wheel` i sina kärnförråd, även om :ref:`setuptools` installeras som standard."
+  },
+  {
+    "index": 1007,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Currently, there is no \"copr\" yum plugin available for CentOS/RHEL, so the only option is to manually place the repo files as described.",
+    "target": "För närvarande finns inget ”copr”-insticksprogram för yum på CentOS/RHEL, så det enda alternativet är att manuellt lägga dit förrådsfilerna enligt beskrivningen."
+  },
+  {
+    "index": 1034,
+    "reasons": [
+      "negation"
+    ],
+    "source": "If you want to reactivate an existing virtual environment, follow the same instructions about activating a virtual environment. There's no need to create a new virtual environment.",
+    "target": "Om du vill återaktivera en befintlig virtuell miljö följer du samma anvisningar som för att aktivera en virtuell miljö. Du behöver inte skapa en ny."
+  },
+  {
+    "index": 1091,
+    "reasons": [
+      "numbers"
+    ],
+    "source": "In addition, per the requirements of the licenses, the relevant license files must be included in the package. Suppose the :file:`LICENSE` file contains the text of the MIT license and the copyrights used by Setuptools, ``pyparsing``, ``more_itertools`` and ``ordered-set``; and the :file:`LICENSE*` files in the :file:`setuptools/_vendor/packaging/` directory contain the Apache 2.0 and 2-clause BSD license text, and the Packaging copyright statement and `license choice notice <packaginglicense_>`__.",
+    "target": "Dessutom måste relevanta licensfiler ingå i paketet enligt licensernas krav. Anta att filen :file:`LICENSE` innehåller MIT-licensens text och upphovsrättsangivelserna för Setuptools, ``pyparsing``, ``more_itertools`` och ``ordered-set``. Anta också att :file:`LICENSE*`-filerna i katalogen :file:`setuptools/_vendor/packaging/` innehåller texterna för Apache 2.0 och tvåklausuls BSD-licensen samt Packagings upphovsrättsangivelse och `informationen om licensval <packaginglicense_>`__."
+  },
+  {
+    "index": 1104,
+    "reasons": [
+      "negation"
+    ],
+    "source": "I have a private package that won't be distributed",
+    "target": "Jag har ett privat paket som inte ska distribueras"
+  },
+  {
+    "index": 1105,
+    "reasons": [
+      "negation"
+    ],
+    "source": "If your package isn't shared publicly, i.e. outside your company, organization or household, it *usually* isn't strictly necessary to include a formal license, so you wouldn't necessarily have to do anything extra here.",
+    "target": "Om ditt paket inte delas offentligt, alltså utanför ditt företag, din organisation eller ditt hushåll, är det *vanligtvis* inte absolut nödvändigt att inkludera en formell licens. Du behöver därför inte nödvändigtvis göra något extra här."
+  },
+  {
+    "index": 1123,
+    "reasons": [
+      "numbers"
+    ],
+    "source": "As an example, if your project was licensed MIT but incorporated a vendored dependency (say, ``packaging``) that was licensed under either Apache 2.0 or the 2-clause BSD, your license expression would be ``MIT AND (Apache-2.0 OR BSD-2-Clause)``. You might have a :file:`LICENSE.txt` in your repo root, and a :file:`LICENSE-APACHE.txt` and :file:`LICENSE-BSD.txt` in the :file:`_vendor/` subdirectory, so to include all of them, you'd specify ``[\"LICENSE.txt\", \"_vendor/packaging/LICENSE*\"]`` as glob patterns, or ``[\"LICENSE.txt\", \"_vendor/LICENSE-APACHE.txt\", \"_vendor/LICENSE-BSD.txt\"]`` as literal file paths.",
+    "target": "Om ditt projekt exempelvis hade MIT-licens men innehöll ett medföljande beroende (säg ``packaging``) som hade antingen Apache 2.0 eller BSD-licensen med två klausuler, skulle licensuttrycket vara ``MIT AND (Apache-2.0 OR BSD-2-Clause)``. Du kanske har en :file:`LICENSE.txt` i förrådets rot och en :file:`LICENSE-APACHE.txt` och en :file:`LICENSE-BSD.txt` i underkatalogen :file:`_vendor/`. För att inkludera dem alla skulle du då ange ``[\"LICENSE.txt\", \"_vendor/packaging/LICENSE*\"]`` som globmönster, eller ``[\"LICENSE.txt\", \"_vendor/LICENSE-APACHE.txt\", \"_vendor/LICENSE-BSD.txt\"]`` som exakta filsökvägar."
+  },
+  {
+    "index": 1194,
+    "reasons": [
+      "negation"
+    ],
+    "source": "One of the features of the CPython reference interpreter is that, in addition to allowing the execution of Python code, it also exposes a rich C API for use by other software. One of the most common uses of this C API is to create importable C extensions that allow things which aren't always easy to achieve in pure Python code.",
+    "target": "En av egenskaperna hos CPythons referenstolk är att den, utöver att låta dig köra Python-kod, också erbjuder ett omfattande C-API som annan programvara kan använda. Ett av de vanligaste användningsområdena för detta API är att skapa importerbara C-tillägg som gör det möjligt att åstadkomma sådant som inte alltid är enkelt i ren Python-kod."
+  },
+  {
+    "index": 1200,
+    "reasons": [
+      "negation"
+    ],
+    "source": "**low-level system access**: these modules are created to access lower level features of the CPython runtime, the operating system, or the underlying hardware. Through platform specific code, extension modules may achieve things that aren't possible in pure Python code. A number of CPython standard library modules are written in C in order to access interpreter internals that aren't exposed at the language level. *Example*: ``sys``, which comes from `sysmodule.c <https://github.com/python/cpython/blob/main/Python/sysmodule.c>`_.",
+    "target": "**lågnivååtkomst till systemet**: dessa moduler skapas för att komma åt funktioner på lägre nivå i CPythons körmiljö, operativsystemet eller den underliggande maskinvaran. Med plattformsspecifik kod kan tilläggsmoduler åstadkomma sådant som inte är möjligt i ren Python-kod. Ett antal moduler i CPythons standardbibliotek är skrivna i C för att komma åt interna delar av tolken som inte exponeras på språknivå. *Exempel*: ``sys``, som kommer från `sysmodule.c <https://github.com/python/cpython/blob/main/Python/sysmodule.c>`_."
+  },
+  {
+    "index": 1207,
+    "reasons": [
+      "negation"
+    ],
+    "source": "may not be compatible with different builds of the CPython reference interpreter",
+    "target": "kan vara inkompatibla med olika byggen av CPythons referenstolk"
+  },
+  {
+    "index": 1209,
+    "reasons": [
+      "negation"
+    ],
+    "source": "if handcoded, make maintenance more difficult by requiring that maintainers be familiar not only with Python, but also with the language used to create the binary extension, as well as with the details of the CPython C API.",
+    "target": "gör underhållet svårare om de handkodas, eftersom de som underhåller dem måste behärska både Python och språket som det binära tillägget skrivits i samt detaljerna i CPythons C-API."
+  },
+  {
+    "index": 1211,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Another disadvantage of relying on binary extensions is that alternative import mechanisms (such as the ability to import modules directly from zipfiles) often won't work for extension modules (as the dynamic loading mechanisms on most platforms can only load libraries from disk).",
+    "target": "En annan nackdel med att förlita sig på binära tilläggsmoduler är att alternativa importmekanismer, som möjligheten att importera moduler direkt från zip-filer, ofta inte fungerar för tilläggsmoduler. Mekanismerna för dynamisk inläsning på de flesta plattformar kan nämligen bara läsa in bibliotek från disk."
+  },
+  {
+    "index": 1218,
+    "reasons": [
+      "negation"
+    ],
+    "source": "for long running applications, the JIT compiled `PyPy interpreter <https://pypy.org/>`__ may offer a suitable alternative to the standard CPython runtime. The main barrier to adopting PyPy is typically reliance on other binary extension modules - while PyPy does emulate the CPython C API, modules that rely on that cause problems for the PyPy JIT, and the emulation layer can often expose latent defects in extension modules that CPython currently tolerates (frequently around reference counting errors - an object having one live reference instead of two often won't break anything, but no references instead of one is a major problem).",
+    "target": "För långvarigt körande program kan den JIT-kompilerade `PyPy-tolken <https://pypy.org/>`__ vara ett lämpligt alternativ till standardmiljön CPython. Det främsta hindret för att gå över till PyPy är ofta beroendet av andra binära tilläggsmoduler. PyPy emulerar visserligen CPythons C-API, men moduler som använder det orsakar problem för Pypys JIT-kompilator. Emuleringslagret kan också avslöja dolda fel i tilläggsmoduler som CPython för närvarande tolererar. Det gäller ofta fel i referensräkningen. En enda levande referens i stället för två orsakar ofta inga problem, medan ingen referens alls i stället för en är ett allvarligt problem."
+  },
+  {
+    "index": 1250,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Using CPython's :ref:`Stable ABI <cpython-stable-abi>` can help significantly reduce the number of wheels you need to provide, since a single wheel on a platform can be used with all Python minor versions; eliminating one dimension of the matrix. It also removes the need to generate new wheels for each new minor version of Python.",
+    "target": "Med CPythons :ref:`stabila ABI <cpython-stable-abi>` kan antalet wheel-paket som behövs minska avsevärt. Ett enda wheel-paket för en plattform kan användas med alla delversioner av Python, vilket tar bort en dimension ur matrisen. Då behöver du inte heller skapa nya wheel-paket för varje ny delversion av Python."
+  },
+  {
+    "index": 1253,
+    "reasons": [
+      "negation"
+    ],
+    "source": "One caveat: if you use Visual Studio 2019 or later, your extension will depend on an \"extra\" file, ``VCRUNTIME140_1.dll``, in addition to the ``VCRUNTIME140.dll`` that all previous versions back to 2015 depend on. This will add an extra requirement to using your extension on versions of CPython that do not include this extra file. To avoid this, you can add the compile-time argument ``/d2FH4-``. Recent versions of Python may include this file.",
+    "target": "En sak att tänka på är att om du använder Visual Studio 2019 eller senare blir tilläggsmodulen beroende av en ”extra” fil, ``VCRUNTIME140_1.dll``, utöver ``VCRUNTIME140.dll`` som alla tidigare versioner tillbaka till 2015 är beroende av. Det ställer ett extra krav för att använda tilläggsmodulen med CPython-versioner som saknar den extra filen. För att undvika detta kan du lägga till kompileringsargumentet ``/d2FH4-``. Nyare Python-versioner kan innehålla filen."
+  },
+  {
+    "index": 1315,
+    "reasons": [
+      "negation"
+    ],
+    "source": "This guide *assumes* that you already have a project that you know how to build distributions for and *it lives on GitHub*.  This guide also avoids details of building platform specific projects. If you have binary components, check out :ref:`cibuildwheel`'s GitHub Action examples.",
+    "target": "Guiden *förutsätter* att du redan har ett projekt som du vet hur du bygger distributioner för och att *det finns på GitHub*. Guiden går inte heller in på hur man bygger plattformsspecifika projekt. Om du har binära komponenter kan du titta på exemplen för GitHub Actions i :ref:`cibuildwheel`."
+  },
+  {
+    "index": 1333,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Keep the build job separate from the publishing jobs. Building distributions in a publishing job is unsupported; publishing jobs should only download the already-built artifacts and upload them.",
+    "target": "Håll byggjobbet åtskilt från publiceringsjobben. Att bygga distributioner i ett publiceringsjobb stöds inte. Publiceringsjobben ska bara ladda ned de redan byggda artefakterna och ladda upp dem."
+  },
+  {
+    "index": 1339,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Now, let's add initial setup for our job that will publish to PyPI. It's a process that will execute commands that we'll define later. In this guide, we'll use the latest stable Ubuntu LTS version provided by GitHub Actions. This also defines a GitHub Environment for the job to run in its context and a URL to be displayed in GitHub's UI nicely. Additionally, it allows acquiring an OpenID Connect token that the ``pypi-publish`` actions needs to implement secretless Trusted Publishing to PyPI.",
+    "target": "Lägg nu till grundkonfigurationen för jobbet som ska publicera till PyPI. Det är en process som kör kommandon som vi definierar senare. I guiden använder vi den senaste stabila Ubuntu LTS-versionen som GitHub Actions tillhandahåller. Detta definierar också en GitHub-miljö som jobbet ska köras i och en webbadress som visas i GitHubs gränssnitt. Dessutom gör det möjligt att hämta en OpenID Connect-token som åtgärden ``pypi-publish`` behöver för att genomföra Trusted Publishing till PyPI utan lagrade hemligheter."
+  },
+  {
+    "index": 1344,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Starting with version `v1.11.0 <https://github.com/pypa/gh-action-pypi-publish/releases/tag/v1.11.0>`_, `pypa/gh-action-pypi-publish`_ generates and uploads :pep:`740`-compatible attestations for each distribution by default. No additional manual signing steps are required.",
+    "target": "Från och med version `v1.11.0 <https://github.com/pypa/gh-action-pypi-publish/releases/tag/v1.11.0>`_ genererar och laddar `pypa/gh-action-pypi-publish`_ som standard upp intyg som är kompatibla med :pep:`740` för varje distribution. Inga ytterligare manuella signeringssteg krävs."
+  },
+  {
+    "index": 1359,
+    "reasons": [
+      "negation"
+    ],
+    "source": "The Python packaging landscape consists of many different tools. For many tasks, the :term:`Python Packaging Authority <Python Packaging Authority (PyPA)>` (PyPA, the working group which encompasses many packaging tools and maintains this guide) purposefully does not make a blanket recommendation; for example, the reason there are many build backends is that the landscape was opened up in order to enable the development of new backends serving certain users' needs better than the previously unique backend, setuptools. This guide does point to some tools that are widely recognized, and also makes some recommendations of tools that you should *not* use because they are deprecated or insecure.",
+    "target": "Python-paketering omfattar många olika verktyg. För många uppgifter avstår :term:`Python Packaging Authority <Python Packaging Authority (PyPA)>` (PyPA, arbetsgruppen som omfattar många paketeringsverktyg och underhåller den här guiden) medvetet från att ge en generell rekommendation. Det finns exempelvis många byggmotorer eftersom området öppnades för utveckling av nya motorer som bättre tillgodoser vissa användares behov än setuptools, som tidigare var den enda. Guiden pekar ut verktyg som är allmänt erkända och avråder också från vissa verktyg eftersom de är föråldrade eller osäkra."
+  },
+  {
+    "index": 1431,
+    "reasons": [
+      "negation"
+    ],
+    "source": "A notable exception is Poetry_, which before version 2.0 (released January 5, 2025) did not use the ``[project]`` table, it used the ``[tool.poetry]`` table instead. With version 2.0, it supports both. Also, the setuptools_ build backend supports both the ``[project]`` table, and the older format in ``setup.cfg`` or ``setup.py``.",
+    "target": "Ett tydligt undantag är Poetry_, som före version 2.0 (utgiven den 5 januari 2025) använde tabellen ``[tool.poetry]`` i stället för ``[project]``. Från och med version 2.0 stöds båda. Byggmotorn setuptools_ stöder också både tabellen ``[project]`` och det äldre formatet i ``setup.cfg`` eller ``setup.py``."
+  },
+  {
+    "index": 1445,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Comparison of project names is case insensitive and treats arbitrarily long runs of underscores, hyphens, and/or periods as equal.  For example, if you register a project named ``cool-stuff``, users will be able to download it or declare a dependency on it using any of the following spellings: ``Cool-Stuff``, ``cool.stuff``, ``COOL_STUFF``, ``CoOl__-.-__sTuFF``.",
+    "target": "Jämförelsen av projektnamn skiljer inte på stora och små bokstäver och betraktar godtyckligt långa följder av understreck, bindestreck och/eller punkter som likvärdiga. Om du till exempel registrerar ett projekt som heter ``cool-stuff`` kan användarna ladda ned det eller ange det som beroende med någon av följande stavningar: ``Cool-Stuff``, ``cool.stuff``, ``COOL_STUFF``, ``CoOl__-.-__sTuFF``."
+  },
+  {
+    "index": 1500,
+    "reasons": [
+      "negation"
+    ],
+    "source": "As a general rule, it is a good idea to use a standard, well-known license, both to avoid confusion and because some organizations avoid software whose license is unapproved.",
+    "target": "Som allmän regel är det bra att använda en väletablerad standardlicens, både för att undvika förvirring och för att vissa organisationer undviker programvara vars licens inte är godkänd."
+  },
+  {
+    "index": 1501,
+    "reasons": [
+      "negation"
+    ],
+    "source": "If your :term:`Distribution Archive` is licensed with a license that doesn't have an existing SPDX identifier, you can create a custom one in format ``LicenseRef-[idstring]``. The custom identifiers must follow the SPDX specification, `clause 10.1 <spdxcustomids_>`_ of the version 2.2 or any later compatible one.",
+    "target": "Om ditt :term:`distributionsarkiv <Distribution Archive>` har en licens som saknar en befintlig SPDX-identifierare kan du skapa en egen i formatet ``LicenseRef-[idstring]``. De egna identifierarna måste följa SPDX-specifikationen, `avsnitt 10.1 <spdxcustomids_>`_ i version 2.2 eller någon senare kompatibel version."
+  },
+  {
+    "index": 1571,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Due to the challenges of maintaining a packaging system where feature updates are tightly coupled to language runtime updates, direct usage of :ref:`distutils` has been actively discouraged, with :ref:`Setuptools` being the preferred replacement. :ref:`Setuptools` not only provides features that plain :ref:`distutils` doesn't offer (such as dependency declarations and entry point declarations), it also provides a consistent build interface and feature set across all supported Python versions.",
+    "target": "Det är svårt att underhålla ett paketeringssystem vars funktionsuppdateringar är så nära knutna till uppdateringar av språkets körmiljö. Därför har man aktivt avrått från att använda :ref:`distutils` direkt, och :ref:`Setuptools` är den rekommenderade ersättaren. :ref:`Setuptools` erbjuder både funktioner som ren :ref:`distutils` saknar, såsom deklaration av beroenden och ingångspunkter, och ett enhetligt bygggränssnitt och en enhetlig uppsättning funktioner för alla Python-versioner som stöds."
+  },
+  {
+    "index": 1628,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Buildout is a Python-based build system for creating, assembling and deploying applications from multiple parts, some of which may be non-Python-based.  It lets you create a buildout configuration and reproduce the same software later.",
+    "target": "Buildout är ett Python-baserat byggsystem för att skapa, sätta samman och distribuera applikationer av flera delar, som inte alla behöver vara Python-baserade. Du kan skapa en buildout-konfiguration och återskapa samma programvara senare."
+  },
+  {
+    "index": 1631,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Conda is a package, dependency, and environment management system for any language — Python, R, Ruby, C/C++, Fortran, and more. It is written in Python and widely used in the Python scientific computing community, due to its support for non-Python compiled libraries and extensions. It is used as the basis of the `Anaconda <https://www.anaconda.com/docs/getting-started/concepts/anaconda-or-miniconda>`__ Python distribution from Anaconda, Inc. It was originally aimed at the scientific community, but can also be used on its own, or with the :doc:`miniconda <conda:miniconda>`, `miniforge <https://github.com/conda-forge/miniforge>`_ or `pixi <https://pixi.prefix.dev/>`_ systems. It is available for Windows, Mac and Linux systems.",
+    "target": "Conda är ett system för hantering av paket, beroenden och miljöer för alla språk, bland annat Python, R, Ruby, C/C++ och Fortran. Det är skrivet i Python och används ofta inom vetenskapliga beräkningar med Python eftersom det stöder kompilerade bibliotek och tillägg som inte är skrivna i Python. Det ligger till grund för Python-distributionen `Anaconda <https://www.anaconda.com/docs/getting-started/concepts/anaconda-or-miniconda>`__ från Anaconda, Inc. Det riktade sig ursprungligen till forskarsamhället men kan också användas fristående eller med :doc:`miniconda <conda:miniconda>`, `miniforge <https://github.com/conda-forge/miniforge>`_ eller `pixi <https://pixi.prefix.dev/>`_. Det finns för Windows, Mac och Linux."
+  },
+  {
+    "index": 1670,
+    "reasons": [
+      "negation"
+    ],
+    "source": "pip-tools is a suite of tools meant for Python system administrators and release managers who particularly want to keep their builds deterministic yet stay up to date with new versions of their dependencies. Users can specify particular release of their dependencies via hash, conveniently make a properly formatted list of requirements from information in other parts of their program, update all dependencies (a feature :ref:`pip` currently does not provide), and create layers of constraints for the program to obey.",
+    "target": "pip-tools är en samling verktyg för Python-systemadministratörer och utgivningsansvariga som vill hålla sina byggen deterministiska och samtidigt följa med i nya versioner av beroendena. Användarna kan ange en viss utgåva av ett beroende via dess hashvärde, enkelt skapa en korrekt formaterad lista över krav från information i andra delar av programmet, uppdatera alla beroenden (en funktion som :ref:`pip` för närvarande saknar) och skapa lager av begränsningar som programmet ska följa."
+  },
+  {
+    "index": 1725,
+    "reasons": [
+      "negation"
+    ],
+    "source": "A package in the Python Standard Library that provides support for bootstrapping :ref:`pip` into an existing Python installation or virtual environment.  In most cases, end users won't use this module, but rather it will be used during the build of the Python distribution.",
+    "target": "Ett paket i Pythons standardbibliotek som ger stöd för att installera :ref:`pip` i en befintlig Python-installation eller virtuell miljö. I de flesta fall använder slutanvändarna inte den här modulen själva, utan den används när Python-distributionen byggs."
+  },
+  {
+    "index": 1748,
+    "reasons": [
+      "negation"
+    ],
+    "source": "However, this pattern won't scale for projects that consist of multiple files, need additional libraries, or need a specific version of Python, hence the options below.",
+    "target": "Metoden fungerar dock inte lika bra för projekt som består av flera filer, behöver ytterligare bibliotek eller kräver en viss Python-version. Därför finns alternativen nedan."
+  },
+  {
+    "index": 1755,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Python and PyPI support multiple distributions providing different implementations of the same package. For instance the unmaintained-but-seminal `PIL distribution <https://pypi.org/project/PIL/>`_ provides the PIL package, and so does `Pillow <https://pypi.org/project/Pillow/>`_, an actively-maintained fork of PIL!",
+    "target": "Python och PyPI stöder flera distributioner som tillhandahåller olika implementationer av samma paket. Exempelvis tillhandahåller den inflytelserika men numera inte underhållna `PIL-distributionen <https://pypi.org/project/PIL/>`_ paketet PIL, och det gör även `Pillow <https://pypi.org/project/Pillow/>`_, en aktivt underhållen förgrening av PIL!"
+  },
+  {
+    "index": 1871,
+    "reasons": [
+      "negation"
+    ],
+    "source": "In wheel, scripts packaged on Unix systems will certainly not have accompanying .exe wrappers.  Windows installers may want to add them during install.",
+    "target": "I wheel saknar skript som paketerats på Unix-system med säkerhet tillhörande .exe-startprogram. Installationsprogram för Windows kan vilja lägga till dem vid installationen."
+  },
+  {
+    "index": 1893,
+    "reasons": [
+      "negation"
+    ],
+    "source": "For example, ``distribution-1.0-1-py27-none-any.whl`` is the first build of a package called 'distribution', and is compatible with Python 2.7 (any Python 2.7 implementation), with no ABI (pure Python), on any CPU architecture.",
+    "target": "Till exempel är ``distribution-1.0-1-py27-none-any.whl`` det första bygget av ett paket som heter 'distribution' och som är kompatibelt med Python 2.7 (valfri Python 2.7-implementation), utan ABI (ren Python), på valfri CPU-arkitektur."
+  },
+  {
+    "index": 1919,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Wheel does not contain setup.py or setup.cfg.",
+    "target": "Wheel innehåller varken setup.py eller setup.cfg."
+  },
+  {
+    "index": 1928,
+    "reasons": [
+      "negation"
+    ],
+    "source": "During extraction, wheel installers verify all the hashes in RECORD against the file contents.  Apart from RECORD, RECORD.jws and RECORD.p7s, installation will fail if any file in the archive is not both mentioned and correctly hashed in RECORD.",
+    "target": "Vid uppackningen kontrollerar installationsprogram för wheel alla kontrollsummor i RECORD mot filernas innehåll. Förutom för RECORD, RECORD.jws och RECORD.p7s misslyckas installationen om någon fil i arkivet saknas i RECORD eller har fel kontrollsumma där."
+  },
+  {
+    "index": 1987,
+    "reasons": [
+      "negation"
+    ],
+    "source": "This is a string following the format ``<MAJOR>.<MINOR>``, where ``<MAJOR>`` and ``<MINOR>`` are unpaded numbers and represent the **major** and **minor** components of the version. Versions may be arithmetically compared by intrepreting the version string as a decimal number.",
+    "target": "Detta är en sträng i formatet ``<MAJOR>.<MINOR>``, där ``<MAJOR>`` och ``<MINOR>`` är tal utan inledande nollor som anger versionens **huvudnummer** och **undernummer**. Versioner kan jämföras aritmetiskt genom att versionens sträng tolkas som ett decimaltal."
+  },
+  {
+    "index": 2142,
+    "reasons": [
+      "negation"
+    ],
+    "source": "If a single-use field is marked as ``Dynamic``, it may contain any valid value in a wheel built from the sdist (including not being present at all).",
+    "target": "Om ett fält som används en enda gång är markerat som ``Dynamic`` får det innehålla valfritt giltigt värde i en wheel-fil som byggs från källkodsdistributionen. Det får även saknas helt."
+  },
+  {
+    "index": 2144,
+    "reasons": [
+      "negation"
+    ],
+    "source": "If the sdist metadata version is older than version 2.2, then all fields should be treated as if they were specified with ``Dynamic`` (i.e. there are no special restrictions on the metadata of wheels built from the sdist).",
+    "target": "Om källkodsdistributionens metadataversion är äldre än 2.2 bör alla fält behandlas som om de angavs med ``Dynamic``. Det finns då inga särskilda begränsningar för metadata i wheel-filer som byggs från källkodsdistributionen."
+  },
+  {
+    "index": 2145,
+    "reasons": [
+      "negation"
+    ],
+    "source": "In any context other than a source distribution, ``Dynamic`` is for information only, and indicates that the field value was calculated at wheel build time, and may not be the same as the value in the sdist or in other wheels for the project.",
+    "target": "I alla andra sammanhang än källkodsdistributioner är ``Dynamic`` enbart information. Det anger att fältets värde beräknades när wheel-filen byggdes och kan skilja sig från värdet i källkodsdistributionen eller i projektets andra wheel-filer."
+  },
+  {
+    "index": 2158,
+    "reasons": [
+      "numbers"
+    ],
+    "source": "To support empty lines and lines with indentation with respect to the RFC 822 format, any CRLF character has to be suffixed by 7 spaces followed by a pipe (\"|\") char. As a result, the Description field is encoded into a folded field that can be interpreted by RFC822 parser [2]_.",
+    "target": "För att stödja tomma rader och indragna rader i RFC 822-formatet måste varje CRLF-tecken följas av sju blanksteg och ett lodstreck (\"|\"). Beskrivningsfältet kodas därmed till ett vikt fält som kan tolkas av en RFC822-tolk [2]_."
+  },
+  {
+    "index": 2159,
+    "reasons": [
+      "numbers"
+    ],
+    "source": "This encoding implies that any occurrences of a CRLF followed by 7 spaces and a pipe char have to be replaced by a single CRLF when the field is unfolded using a RFC822 reader.",
+    "target": "Kodningen innebär att varje förekomst av CRLF följt av sju blanksteg och ett lodstreck måste ersättas med ett enda CRLF när fältet viks ut av en RFC822-läsare."
+  },
+  {
+    "index": 2160,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Alternatively, the distribution's description may instead be provided in the message body (i.e., after a completely blank line following the headers, with no indentation or other special formatting necessary).",
+    "target": "Alternativt kan distributionens beskrivning anges i meddelandetexten, alltså efter en helt tom rad som följer på meddelandehuvudena, utan indrag eller annan särskild formatering."
+  },
+  {
+    "index": 2176,
+    "reasons": [
+      "negation"
+    ],
+    "source": "If the ``Description-Content-Type`` is ``text/markdown`` and ``variant`` is not specified or is set to an unrecognized value, then the assumed ``variant`` is ``GFM``.",
+    "target": "Om ``Description-Content-Type`` är ``text/markdown`` och ``variant`` saknas eller har ett okänt värde antas ``variant`` vara ``GFM``."
+  },
+  {
+    "index": 2222,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Each entry contains a string describing some dependency in the system that the distribution is to be used.  This field is intended to serve as a hint to downstream project maintainers, and has no semantics which are meaningful to the ``distutils`` distribution.",
+    "target": "Varje post innehåller en sträng som beskriver ett beroende i det system där distributionen ska användas. Fältet är avsett som en upplysning till underhållare av nedströmsprojekt och har ingen innebörd för distributionen ``distutils``."
+  },
+  {
+    "index": 2225,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Notice that there is no particular rule on the strings to be used.",
+    "target": "Observera att det inte finns någon särskild regel för vilka strängar som ska användas."
+  },
+  {
+    "index": 2231,
+    "reasons": [
+      "negation"
+    ],
+    "source": ":pep:`685` restricted valid values to be unambiguous (i.e. no normalization required). For older metadata versions, value restrictions were brought into line with ``Name:`` and normalization rules were introduced.",
+    "target": ":pep:`685` begränsade de giltiga värdena så att de blev entydiga och ingen normalisering behövdes. För äldre metadataversioner anpassades värdebegränsningarna till ``Name:`` och normaliseringsregler infördes."
+  },
+  {
+    "index": 2245,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Projects MAY have an empty ``Import-Name`` field in their metadata to represent a project with no import names (i.e. there are no Python modules of any kind in the distribution file).",
+    "target": "Projekt FÅR ha ett tomt ``Import-Name``-fält i sina metadata för att beteckna ett projekt utan importnamn, alltså utan några Python-moduler av något slag i distributionsfilen."
+  },
+  {
+    "index": 2246,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Since projects MAY have no ``Import-Name`` metadata (either because the project uses an older metadata version, or because it didn't specify any), then tools have no information about what names the project provides. However, in practice the majority of projects have their project name match what their import name would be. As such, it is a reasonable assumption to make that a project name that is normalized in some way to an import name (e.g. ``packaging.utils.canonicalize_name(name, validate=True).replace(\"-\", \"_\")``) can be used if some answer is needed.",
+    "target": "Eftersom projekt FÅR sakna ``Import-Name``-metadata, antingen för att de använder en äldre metadataversion eller för att de inte angav något värde, saknar verktyg information om vilka namn projekten tillhandahåller. I praktiken motsvarar dock de flesta projekts namn deras tänkta importnamn. Det är därför rimligt att vid behov anta att ett projektnamn som normaliserats på något sätt kan användas som importnamn, till exempel ``packaging.utils.canonicalize_name(name, validate=True).replace(\"-\", \"_\")``."
+  },
+  {
+    "index": 2252,
+    "reasons": [
+      "negation"
+    ],
+    "source": "The fields in this section are currently rarely used, as their design was inspired by comparable mechanisms in Linux package management systems, and it isn't at all clear how tools should interpret them in the context of an open index server such as `PyPI <https://pypi.org>`__.",
+    "target": "Fälten i det här avsnittet används för närvarande sällan. Deras utformning inspirerades av liknande mekanismer i Linux pakethanteringssystem, och det är inte alls klart hur verktyg bör tolka dem i samband med en öppen indexserver som `PyPI <https://pypi.org>`__."
+  },
+  {
+    "index": 2258,
+    "reasons": [
+      "negation"
+    ],
+    "source": "A version declaration may be supplied and must follow the rules described in :doc:`version-specifiers`. The distribution's version number will be implied if none is specified.",
+    "target": "En versionsangivelse får anges och måste följa reglerna i :doc:`version-specifiers`. Om ingen anges antas distributionens versionsnummer gälla."
+  },
+  {
+    "index": 2269,
+    "reasons": [
+      "negation"
+    ],
+    "source": "A string containing the URL from which this version of the distribution can be downloaded.  (This means that the URL can't be something like \"``.../BeagleVote-latest.tgz``\", but instead must be \"``.../BeagleVote-0.45.tgz``\".)",
+    "target": "En sträng som innehåller webbadressen från vilken den här versionen av distributionen kan hämtas. (Adressen får alltså inte vara något i stil med ”``.../BeagleVote-latest.tgz``”, utan måste i stället vara ”``.../BeagleVote-0.45.tgz``”.)"
+  },
+  {
+    "index": 2277,
+    "reasons": [
+      "negation"
+    ],
+    "source": "There’s no canonical list of what strings should be used; the Python community is left to choose its own standards.",
+    "target": "Det finns ingen fastställd lista över vilka strängar som bör användas. Python-gemenskapen får själv välja sina standarder."
+  },
+  {
+    "index": 2331,
+    "reasons": [
+      "negation"
+    ],
+    "source": "There is no syntax or specification-defined interface for installing or referring to dependency groups. Tools are expected to provide dedicated interfaces for this purpose.",
+    "target": "Det finns ingen syntax eller något gränssnitt som definieras av specifikationen för att installera eller hänvisa till beroendegrupper. Verktygen förväntas tillhandahålla särskilda gränssnitt för detta."
+  },
+  {
+    "index": 2363,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Non line-breaking whitespace is mostly optional with no semantic meaning. The sole exceptions are detecting the end of a URL requirement and inside user supplied constants in environment markers.",
+    "target": "Blanktecken som inte bryter raden är för det mesta valfria och saknar semantisk betydelse. Undantagen är när slutet på ett URL-krav ska identifieras och inuti användarangivna konstanter i miljömarkörer."
+  },
+  {
+    "index": 2381,
+    "reasons": [
+      "negation"
+    ],
+    "source": "``String``: the contents of the field are always treated as an opaque string.",
+    "target": "``String``: fältets innehåll behandlas alltid som en sträng som inte tolkas."
+  },
+  {
+    "index": 2386,
+    "reasons": [
+      "negation"
+    ],
+    "source": "All marker comparison expressions are expected to compare a named marker field against a given user supplied constant. The type of the comparison is determined by the comparison operator used and the type of the named field as given in :ref:`the table below <environment-marker-fields>`. Tools MAY emit an error if no marker field is referenced in a comparison (that is, both operands are given as constants).",
+    "target": "Alla jämförelseuttryck för markörer förväntas jämföra ett namngivet markörfält med en given användarangiven konstant. Jämförelsens typ avgörs av jämförelseoperatorn och typen för det namngivna fältet enligt :ref:`tabellen nedan <environment-marker-fields>`. Verktyg FÅR rapportera ett fel om inget markörfält anges i en jämförelse, alltså om båda operanderna är konstanter."
+  },
+  {
+    "index": 2398,
+    "reasons": [
+      "negation"
+    ],
+    "source": "For ``String`` fields, ``==``, ``!=``, ``in``, and ``not in`` are defined as they are for Python strings (case sensitive, with no value normalization of any kind). The use of ``~=`` or ``===`` with string fields is explicitly discouraged and publishing tools SHOULD emit an error, index servers MAY disallow uploads containing such environment markers, while locking and installation tools MAY instead interpret them as equivalent to ``==``. The use of ordered comparisons (``<``, ``<=``, ``>``, ``>=``) with string fields is explicitly discouraged (as it makes no semantic sense in the packaging context) and publishing tools SHOULD emit an error, index servers MAY disallow uploads containing such environment markers, while locking and installation tools SHOULD implement the following behavior:",
+    "target": "För fält av typen ``String`` definieras ``==``, ``!=``, ``in`` och ``not in`` som för Python-strängar, skiftlägeskänsligt och utan någon normalisering av värden. Användning av ``~=`` eller ``===`` med strängfält avråds uttryckligen och publiceringsverktyg BÖR rapportera ett fel. Indexservrar FÅR avvisa uppladdningar med sådana miljömarkörer, medan låsnings- och installationsverktyg i stället FÅR tolka dem som likvärdiga med ``==``. Användning av ordningsjämförelser (``<``, ``<=``, ``>``, ``>=``) med strängfält avråds uttryckligen eftersom den saknar semantisk mening i paketeringssammanhang. Publiceringsverktyg BÖR rapportera ett fel och indexservrar FÅR avvisa uppladdningar med sådana miljömarkörer, medan låsnings- och installationsverktyg BÖR tillämpa följande beteende:"
+  },
+  {
+    "index": 2416,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Unless otherwise noted below, marker evaluation environments MUST support all of the following marker fields:",
+    "target": "Om inget annat anges nedan MÅSTE miljöer som utvärderar markörer stödja alla följande markörfält:"
+  },
+  {
+    "index": 2476,
+    "reasons": [
+      "numbers"
+    ],
+    "source": "July 2019: The definition of ``python_version`` was `changed <python-version-change_>`_ from ``platform.python_version()[:3]`` to ``'.'.join(platform.python_version_tuple()[:2])``, to accommodate potential future versions of Python with 2-digit major and minor versions (e.g. 3.10). [#future_versions]_",
+    "target": "Juli 2019: Definitionen av ``python_version`` `ändrades <python-version-change_>`_ från ``platform.python_version()[:3]`` till ``'.'.join(platform.python_version_tuple()[:2])`` för att hantera eventuella framtida Python-versioner med tvåsiffriga huvud- och underversioner, t.ex. 3.10. [#future_versions]_"
+  },
+  {
+    "index": 2484,
+    "reasons": [
+      "negation"
+    ],
+    "source": "July 2026: Explain that ``extra != \"name\"`` is not (properly) supported (https://discuss.python.org/t/ban-negative-extras-for-extras-marker/108022/24)",
+    "target": "Juli 2026: Förtydliga att ``extra != \"name\"`` saknar fullständigt stöd (https://discuss.python.org/t/ban-negative-extras-for-extras-marker/108022/24)"
+  },
+  {
+    "index": 2503,
+    "reasons": [
+      "negation"
+    ],
+    "source": "``pip install --editable \"app @ git+https://example.com/repo/app.git#subdirectory=setup\"`` (in which case, ``url`` will be the local directory where the git repository has been cloned to, and ``dir_info`` will be present with ``\"editable\": true`` and no ``vcs_info`` will be set)",
+    "target": "``pip install --editable \"app @ git+https://example.com/repo/app.git#subdirectory=setup\"`` (i det fallet är ``url`` den lokala katalog dit git-förrådet har klonats, ``dir_info`` finns med ``\"editable\": true`` och ``vcs_info`` anges inte)"
+  },
+  {
+    "index": 2518,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Additionally, the user:password section of the URL MAY be a well-known, non security sensitive string. A typical example is ``git`` in the case of a URL such as ``ssh://git@gitlab.com/user/repo``.",
+    "target": "Dessutom FÅR URL:ens user:password-del vara en välkänd sträng som inte är säkerhetskänslig. Ett typiskt exempel är ``git`` i en URL som ``ssh://git@gitlab.com/user/repo``."
+  },
+  {
+    "index": 2521,
+    "reasons": [
+      "negation"
+    ],
+    "source": "A ``vcs`` key (type ``string``) MUST be present, containing the name of the VCS (i.e. one of ``git``, ``hg``, ``bzr``, ``svn``). Other VCS's SHOULD be registered by writing a PEP to amend this specification. The ``url`` value MUST be compatible with the corresponding VCS, so an installer can hand it off without transformation to a checkout/download command of the VCS.",
+    "target": "Nyckeln ``vcs`` (typen ``string``) MÅSTE finnas och innehålla namnet på versionshanteringssystemet, alltså ett av ``git``, ``hg``, ``bzr``, ``svn``. Andra system BÖR registreras genom en PEP som ändrar den här specifikationen. Värdet i ``url`` MÅSTE vara kompatibelt med motsvarande system, så att ett installationsprogram kan skicka det oförändrat till systemets kommando för utcheckning eller hämtning."
+  },
+  {
+    "index": 2527,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Multiple hashes can be included, and it is up to the consumer to decide what to do with multiple hashes (it may validate all of them or a subset of them, or nothing at all).",
+    "target": "Flera hashvärden kan ingå, och mottagaren avgör hur de ska hanteras. Den kan validera alla, en delmängd eller inget av dem."
+  },
+  {
+    "index": 2583,
+    "reasons": [
+      "negation"
+    ],
+    "source": "The **name** identifies this entry point within its group. The precise meaning of this is up to the consumer. For console scripts, the name of the entry point is the command that will be used to launch it. Within a distribution, entry point names should be unique. If different distributions provide the same name, the consumer decides how to handle such conflicts. The name may contain any characters except ``=``, but it cannot start or end with any whitespace character, or start with ``[``. For new entry points, it is recommended to use only letters, numbers, underscores, dots and dashes (regex ``[\\w.-]+``).",
+    "target": "**Namnet** identifierar ingångspunkten inom dess grupp. Mottagaren avgör den exakta innebörden. För konsolskript är ingångspunktens namn kommandot som används för att starta det. Inom en distribution bör ingångspunkternas namn vara unika. Om olika distributioner tillhandahåller samma namn avgör mottagaren hur sådana konflikter ska hanteras. Namnet får innehålla alla tecken utom ``=``, men får varken börja eller sluta med blanktecken eller börja med ``[``. För nya ingångspunkter rekommenderas enbart bokstäver, siffror, understreck, punkter och bindestreck (reguljärt uttryck ``[\\w.-]+``)."
+  },
+  {
+    "index": 2590,
+    "reasons": [
+      "negation"
+    ],
+    "source": "The file contents are in INI format, as read by Python's :mod:`configparser` module. However, configparser treats names as case-insensitive by default, whereas entry point names are case sensitive. A case-sensitive config parser can be made like this::",
+    "target": "Filens innehåll har INI-format och kan läsas av Pythons modul :mod:`configparser`. Configparser behandlar dock som standard namn utan hänsyn till skiftläge, medan ingångspunkternas namn är skiftlägeskänsliga. En skiftlägeskänslig konfigurationstolk kan skapas så här::"
+  },
+  {
+    "index": 2595,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Two groups of entry points have special significance in packaging: ``console_scripts`` and ``gui_scripts``. In both groups, the name of the entry point should be usable as a command in a system shell after the package is installed. The object reference points to a function which will be called with no arguments when this command is run. The function may return an integer to be used as a process exit code, and returning ``None`` is equivalent to returning ``0``.",
+    "target": "Två grupper av ingångspunkter har särskild betydelse vid paketering: ``console_scripts`` och ``gui_scripts``. I båda grupperna bör ingångspunktens namn kunna användas som ett kommando i ett systemskal när paketet har installerats. Objektreferensen pekar på en funktion som anropas utan argument när kommandot körs. Funktionen får returnera ett heltal som används som processens avslutningskod, och att returnera ``None`` motsvarar att returnera ``0``."
+  },
+  {
+    "index": 2606,
+    "reasons": [
+      "negation"
+    ],
+    "source": "It also standardizes an interpretation of the ``sysconfig`` schemes so that, if a Python-specific package manager is about to install a package in an interpreter-wide context, it can do so in a manner that will avoid conflicting with the external package manager and reduces the risk of breaking software shipped by the external package manager.",
+    "target": "Den standardiserar också en tolkning av ``sysconfig``-schemana så att en Python-specifik pakethanterare som ska installera ett paket för hela tolken kan göra det utan att hamna i konflikt med den externa pakethanteraren och med mindre risk för att skada programvara som den externa pakethanteraren tillhandahåller."
+  },
+  {
+    "index": 2631,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Before a Python-specific package installer (that is, a tool such as pip - not an external tool such as apt) installs a package into a certain Python context, it should make the following checks by default:",
+    "target": "Innan ett Python-specifikt installationsprogram för paket, alltså ett verktyg som pip, installerar ett paket i en viss Python-miljö bör det som standard göra följande kontroller:"
+  },
+  {
+    "index": 2635,
+    "reasons": [
+      "negation"
+    ],
+    "source": "The installer should have a way for the user to override these rules, such as a command-line flag ``--break-system-packages``. This option should not be enabled by default and should carry some connotation that its use is risky.",
+    "target": "Installationsprogrammet bör låta användaren åsidosätta reglerna, till exempel med kommandoradsflaggan ``--break-system-packages``. Alternativet bör vara avstängt som standard och signalera att det är riskabelt att använda."
+  },
+  {
+    "index": 2647,
+    "reasons": [
+      "negation"
+    ],
+    "source": "This section is non-normative. It provides best practices we believe distros should follow unless they have a specific reason otherwise.",
+    "target": "Det här avsnittet är informativt. Det beskriver bästa praxis som vi anser att distributioner bör följa om de inte har särskilda skäl att göra på annat sätt."
+  },
+  {
+    "index": 2654,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Distros that produce official images for single-application containers (e.g., Docker container images) should keep the ``EXTERNALLY-MANAGED`` file, preferably in a way that makes it not go away if a user of that image installs package updates inside their image (think ``RUN apt-get dist-upgrade``).",
+    "target": "Distributioner som producerar officiella avbilder för behållare med ett enda program, till exempel Docker-avbilder, bör behålla filen ``EXTERNALLY-MANAGED``. Helst bör den finnas kvar även om en användare installerar paketuppdateringar i avbilden, till exempel med ``RUN apt-get dist-upgrade``."
+  },
+  {
+    "index": 2677,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Fedora currently carries a `patch to change the default install location when not running inside rpmbuild`__, which they use to implement the two-system-wide-directories approach. This is conceptually the sort of hook envisioned by bpo-43976_, except implemented as a code patch to ``distutils`` instead of as a changed ``sysconfig`` scheme.",
+    "target": "Fedora har för närvarande en `korrigering som ändrar standardplatsen för installation utanför rpmbuild`__, som används för att genomföra lösningen med två systemomfattande kataloger. Begreppsmässigt är det samma sorts anpassningsmekanism som avsågs i bpo-43976_, men den har implementerats som en kodändring i ``distutils`` i stället för ett ändrat ``sysconfig``-schema."
+  },
+  {
+    "index": 2697,
+    "reasons": [
+      "negation"
+    ],
+    "source": "They may choose to omit them from their simple repository API completely, providing a view over the repository that shows only \"active\", unyanked files.",
+    "target": "De kan välja att helt utelämna dem från sitt enkla arkivs API och därmed bara visa ”aktiva” filer som inte återkallats."
+  },
+  {
+    "index": 2737,
+    "reasons": [
+      "numbers"
+    ],
+    "source": "The attestation statement is encoded as a `v1 in-toto Statement object <https://github.com/in-toto/attestation/blob/v1.0/spec/v1.0/statement.md>`__, in JSON form. When serialized the statement is treated as an opaque binary blob, avoiding the need for canonicalization.",
+    "target": "Attesteringspåståendet kodas som ett `in-toto Statement-objekt i version 1 <https://github.com/in-toto/attestation/blob/v1.0/spec/v1.0/statement.md>`__, i JSON-form. När påståendet serialiseras behandlas det som en ogenomskinlig binär datamängd, vilket gör kanonisering onödig."
+  },
+  {
+    "index": 2738,
+    "reasons": [
+      "numbers"
+    ],
+    "source": "In addition to being a v1 in-toto Statement, the attestation statement is constrained in the following ways:",
+    "target": "Utöver att vara ett in-toto-påstående i version 1 omfattas attesteringspåståendet av följande begränsningar:"
+  },
+  {
+    "index": 2745,
+    "reasons": [
+      "numbers",
+      "negation"
+    ],
+    "source": "The signature over this statement is constructed using the `v1 DSSE signature protocol <https://github.com/secure-systems-lab/dsse/blob/v1.0.0/protocol.md>`__, with a ``PAYLOAD_TYPE`` of ``application/vnd.in-toto+json`` and a ``PAYLOAD_BODY`` of the JSON-encoded statement above. No other ``PAYLOAD_TYPE`` is permitted.",
+    "target": "Signaturen för detta påstående skapas med `DSSE-signaturprotokollet i version 1 <https://github.com/secure-systems-lab/dsse/blob/v1.0.0/protocol.md>`__, med ``PAYLOAD_TYPE`` satt till ``application/vnd.in-toto+json`` och ``PAYLOAD_BODY`` satt till påståendet ovan kodat i JSON. Inget annat värde för ``PAYLOAD_TYPE`` är tillåtet."
+  },
+  {
+    "index": 2767,
+    "reasons": [
+      "numbers"
+    ],
+    "source": "``envelope.signature`` is a valid signature for ``envelope.statement`` corresponding to ``verification_material.certificate``, as reconstituted via the `v1 DSSE signature protocol <https://github.com/secure-systems-lab/dsse/blob/v1.0.0/protocol.md>`__.",
+    "target": "``envelope.signature`` är en giltig signatur för ``envelope.statement`` som motsvarar ``verification_material.certificate``, rekonstruerad enligt `DSSE-signaturprotokollet i version 1 <https://github.com/secure-systems-lab/dsse/blob/v1.0.0/protocol.md>`__."
+  },
+  {
+    "index": 2784,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Tools MAY choose to do a simple textual scan, rather than a full Python parse.",
+    "target": "Verktyg FÅR välja att göra en enkel textgenomsökning utan att tolka hela Python-koden."
+  },
+  {
+    "index": 2834,
+    "reasons": [
+      "numbers",
+      "negation"
+    ],
+    "source": "For example, the tag ``py27-none-any`` indicates compatibility with Python 2.7 (any Python 2.7 implementation) with no abi requirement, on any platform.",
+    "target": "Taggen ``py27-none-any`` anger till exempel kompatibilitet med Python 2.7, valfri implementation, utan krav på ABI och på valfri plattform."
+  },
+  {
+    "index": 2845,
+    "reasons": [
+      "negation"
+    ],
+    "source": "The version is ``py_version_nodot``.  CPython gets away with no dot, but if one is needed the underscore ``_`` is used instead.  PyPy should probably use its own versions here ``pp18``, ``pp19``.",
+    "target": "Versionen anges som ``py_version_nodot``. För CPython behövs ingen punkt, men om en sådan behövs används understrecket ``_`` i stället. PyPy bör troligen använda sina egna versioner här, ``pp18``, ``pp19``."
+  },
+  {
+    "index": 2848,
+    "reasons": [
+      "numbers"
+    ],
+    "source": "A single-source Python 2/3 compatible distribution can use the compound tag ``py2.py3``.  See `Compressed Tag Sets`_, below.",
+    "target": "En distribution med samma källkod för Python 2 och 3 kan använda den sammansatta taggen ``py2.py3``. Se `Compressed Tag Sets`_ nedan."
+  },
+  {
+    "index": 2861,
+    "reasons": [
+      "negation"
+    ],
+    "source": "The simple scheme above is insufficient for public distribution of wheel files to Linux platforms, due to the large ecosystem of Linux platforms and subtle differences between them.",
+    "target": "Det enkla schemat ovan räcker inte för offentlig distribution av wheel-filer till Linux-plattformar, eftersom det finns ett stort ekosystem av Linux-plattformar med små skillnader sinsemellan."
+  },
+  {
+    "index": 2909,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Android uses the schema :file:`android_{apilevel}_{abi}`, indicating compatibility with the given Android API level or later, on the given ABI. For example, ``android_27_arm64_v8a`` indicates support for API level 27 or later, on ``arm64_v8a`` devices. Android makes no distinction between physical devices and emulated devices.",
+    "target": "Android använder schemat :file:`android_{apilevel}_{abi}`, som anger kompatibilitet med den angivna Android-API-nivån eller senare för det angivna ABI:t. Exempelvis anger ``android_27_arm64_v8a`` stöd för API-nivå 27 eller senare på enheter med ``arm64_v8a``. Android gör ingen skillnad mellan fysiska och emulerade enheter."
+  },
+  {
+    "index": 2911,
+    "reasons": [
+      "numbers"
+    ],
+    "source": "There are 4 `supported ABIs <https://developer.android.com/ndk/guides/abis>`__. Normalized according to the rules above, they are:",
+    "target": "Det finns fyra `ABI:er som stöds <https://developer.android.com/ndk/guides/abis>`__. Normaliserade enligt reglerna ovan är de följande:"
+  },
+  {
+    "index": 2946,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Sometimes there will be more than one supported built distribution for a particular version of a package.  For example, a packager could release a package tagged ``cp33-abi3-linux_x86_64`` that contains an optional C extension and the same distribution tagged ``py3-none-any`` that does not. The index of the tag in the supported tags list breaks the tie, and the package with the C extension is installed in preference to the package without because that tag appears first in the list.",
+    "target": "Ibland finns flera byggda distributioner som stöds för en viss paketversion. En paketerare kan till exempel släppa ett paket med taggen ``cp33-abi3-linux_x86_64`` som innehåller ett valfritt C-tillägg och samma distribution med taggen ``py3-none-any`` som saknar tillägget. Ordningen i listan över taggar som stöds avgör vilket paket som väljs. Paketet med C-tillägget installeras i första hand eftersom dess tagg står först i listan."
+  },
+  {
+    "index": 2949,
+    "reasons": [
+      "negation"
+    ],
+    "source": "A bdist format that implements this scheme should include the expanded tags in bdist-specific metadata.  This compression scheme can generate large numbers of unsupported tags and \"impossible\" tags that are supported by no Python implementation e.g. \"cp33-cp31u-win64\", so use it sparingly.",
+    "target": "Ett format för byggda distributioner som implementerar detta schema bör inkludera de expanderade taggarna i sina formatspecifika metadata. Komprimeringen kan skapa många taggar som saknar stöd och ”omöjliga” taggar som ingen Python-implementation stöder, till exempel ”cp33-cp31u-win64”. Använd den därför sparsamt."
+  },
+  {
+    "index": 2954,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Why isn't there a ``.`` in the Python version number?",
+    "target": "Varför finns ingen ``.`` i Python-versionsnumret?"
+  },
+  {
+    "index": 2955,
+    "reasons": [
+      "numbers"
+    ],
+    "source": "CPython has lasted 20+ years without a 3-digit major release. This should continue for some time.  Other implementations may use _ as a delimiter, since both - and . delimit the surrounding filename.",
+    "target": "CPython har funnits i över 20 år utan en tresiffrig huvudversion. Det lär fortsätta ett tag till. Andra implementationer kan använda ``_`` som avgränsare, eftersom både ``-`` och ``.`` avgränsar de omgivande delarna av filnamnet."
+  },
+  {
+    "index": 2959,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Either because that character is inconvenient or potentially confusing in some contexts (for example, ``+`` must be quoted in URLs, ``~`` is used to denote the user's home directory in POSIX), or because the advantages weren't sufficiently compelling to justify changing the existing reference implementation for the wheel format defined in :pep:`427` (for example, using ``,`` rather than ``.`` to separate components in a compressed tag).",
+    "target": "Antingen är tecknet opraktiskt eller kan skapa förvirring i vissa sammanhang, till exempel måste ``+`` citeras i URL:er och ``~`` betecknar användarens hemkatalog i POSIX. Eller så var fördelarna inte tillräckligt stora för att motivera en ändring av den befintliga referensimplementationen för wheel-formatet i :pep:`427`, till exempel att använda ``,`` i stället för ``.`` för att skilja åt delar i en komprimerad tagg."
+  },
+  {
+    "index": 2961,
+    "reasons": [
+      "numbers"
+    ],
+    "source": "New two-letter abbreviations can be requested on the python-dev mailing list.  As a rule of thumb, abbreviations are reserved for the current 4 most prominent implementations.",
+    "target": "Nya tvåbokstavsförkortningar kan begäras på e-postlistan python-dev. Som tumregel reserveras förkortningarna för de fyra mest framträdande nuvarande implementationerna."
+  },
+  {
+    "index": 2964,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Why didn't you mention my favorite Python implementation?",
+    "target": "Varför nämnde ni inte min favoritimplementation av Python?"
+  },
+  {
+    "index": 2979,
+    "reasons": [
+      "negation"
+    ],
+    "source": "A project always has exactly one status. If no status is explicitly noted, then the project is considered to be in the ``active`` state.",
+    "target": "Ett projekt har alltid exakt en status. Om ingen status anges uttryckligen anses projektet vara i tillståndet ``active``."
+  },
+  {
+    "index": 2987,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Installer semantics: none.",
+    "target": "Innebörd för installationsprogram: ingen."
+  },
+  {
+    "index": 3027,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Tools SHOULD write exclusive/non-overlapping environment markers to ease in understanding.",
+    "target": "Verktyg BÖR skriva ömsesidigt uteslutande miljömarkörer utan överlappning så att de blir lättare att förstå."
+  },
+  {
+    "index": 3076,
+    "reasons": [
+      "negation"
+    ],
+    "source": "**Required?**: no; mutually-exclusive with :ref:`pylock-packages-directory`, :ref:`pylock-packages-archive`, :ref:`pylock-packages-sdist`, and :ref:`pylock-packages-wheels`",
+    "target": "**Obligatoriskt?**: nej, får inte förekomma tillsammans med :ref:`pylock-packages-directory`, :ref:`pylock-packages-archive`, :ref:`pylock-packages-sdist` eller :ref:`pylock-packages-wheels`"
+  },
+  {
+    "index": 3106,
+    "reasons": [
+      "negation"
+    ],
+    "source": "**Required?**: no; mutually-exclusive with :ref:`pylock-packages-vcs`, :ref:`pylock-packages-archive`, :ref:`pylock-packages-sdist`, and :ref:`pylock-packages-wheels`",
+    "target": "**Obligatoriskt?**: nej, får inte förekomma tillsammans med :ref:`pylock-packages-vcs`, :ref:`pylock-packages-archive`, :ref:`pylock-packages-sdist` eller :ref:`pylock-packages-wheels`"
+  },
+  {
+    "index": 3159,
+    "reasons": [
+      "negation"
+    ],
+    "source": "**Required?**: no; mutually-exclusive with :ref:`pylock-packages-vcs`, :ref:`pylock-packages-directory`, and :ref:`pylock-packages-archive`",
+    "target": "**Obligatoriskt?**: nej, får inte förekomma tillsammans med :ref:`pylock-packages-vcs`, :ref:`pylock-packages-directory` eller :ref:`pylock-packages-archive`"
+  },
+  {
+    "index": 3207,
+    "reasons": [
+      "negation"
+    ],
+    "source": "If :ref:`pylock-environments` is specified, check that at least one of the environment marker expressions is satisfied; an error MUST be raised if no expression is satisfied.",
+    "target": "Om :ref:`pylock-environments` anges, kontrollera att minst ett av miljömarkörsuttrycken är sant. Ett fel MÅSTE rapporteras om inget uttryck är sant."
+  },
+  {
+    "index": 3209,
+    "reasons": [
+      "negation"
+    ],
+    "source": "If :ref:`pylock-packages-marker` is specified, check if it is satisfied; if it isn't, skip to the next package.",
+    "target": "Om :ref:`pylock-packages-marker` anges, kontrollera om markören är uppfylld. Om den inte är det, gå vidare till nästa paket."
+  },
+  {
+    "index": 3210,
+    "reasons": [
+      "negation"
+    ],
+    "source": "If :ref:`pylock-packages-requires-python` is specified, check if it is satisfied; an error MUST be raised if it isn't.",
+    "target": "Om :ref:`pylock-packages-requires-python` anges, kontrollera att kravet är uppfyllt. Ett fel MÅSTE rapporteras om det inte är det."
+  },
+  {
+    "index": 3211,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Check that no other conflicting instance of the package has been slated to be installed; an error about the ambiguity MUST be raised otherwise.",
+    "target": "Kontrollera att ingen annan, motstridig instans av paketet är planerad för installation. Annars MÅSTE ett fel om tvetydigheten rapporteras."
+  },
+  {
+    "index": 3212,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Check that the source of the package is specified appropriately (i.e. there are no conflicting sources in the package entry); an error MUST be raised if any issues are found.",
+    "target": "Kontrollera att paketets källa anges på lämpligt sätt, alltså att paketposten inte innehåller motstridiga källor. Om problem upptäcks MÅSTE ett fel rapporteras."
+  },
+  {
+    "index": 3231,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Else if no :ref:`pylock-packages-wheels` file is found or :ref:`pylock-packages-sdist` is solely set:",
+    "target": "Annars, om ingen :ref:`pylock-packages-wheels`-fil hittas eller om endast :ref:`pylock-packages-sdist` anges:"
+  },
+  {
+    "index": 3239,
+    "reasons": [
+      "negation"
+    ],
+    "source": "A :file:`.pypirc` file allows you to define the configuration for :term:`package indexes <Package Index>` (referred to here as \"repositories\"), so that you don't have to enter the URL, username, or password whenever you upload a package with :ref:`twine` or :ref:`flit`.",
+    "target": "Med en :file:`.pypirc`-fil kan du ange konfigurationen för :term:`paketindex <Package Index>`, här kallade ”förråd”, så att du slipper ange URL, användarnamn eller lösenord varje gång du laddar upp ett paket med :ref:`twine` eller :ref:`flit`."
+  },
+  {
+    "index": 3268,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Build tools are expected to use the example configuration file above as their default semantics when a ``pyproject.toml`` file is not present.",
+    "target": "När en fil med namnet ``pyproject.toml`` saknas förväntas byggverktyg som standard följa inställningarna i exemplet ovan."
+  },
+  {
+    "index": 3270,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Tools may choose to present an error to the user if the file exists, ``[build-system]`` table is missing, and there is no clear indication that the project should be built (e.g., no setup.py/setup.cfg or other build configuration files, and no ``[project]`` table).",
+    "target": "Verktyg kan välja att visa ett fel för användaren om filen finns, tabellen ``[build-system]`` saknas och inget tydligt visar att projektet ska byggas, till exempel om setup.py, setup.cfg och andra byggkonfigurationsfiler saknas och ingen ``[project]``-tabell finns."
+  },
+  {
+    "index": 3309,
+    "reasons": [
+      "negation"
+    ],
+    "source": "This key should **only** be specified if the license expression for any and all distribution files created by a build backend using the :file:`pyproject.toml` is the same as the one specified. If the license expression will differ then it should either be specified as dynamic or not set at all.",
+    "target": "Den här nyckeln bör **bara** anges om licensuttrycket för samtliga distributionsfiler som en byggmotor skapar med hjälp av :file:`pyproject.toml` är detsamma som det angivna uttrycket. Om licensuttrycket kommer att skilja sig bör det antingen anges som dynamiskt eller utelämnas helt."
+  },
+  {
+    "index": 3329,
+    "reasons": [
+      "numbers"
+    ],
+    "source": "These keys accept an array of tables with 2 keys: ``name`` and ``email``. Both values must be strings. The ``name`` value MUST be a valid email name (i.e. whatever can be put as a name, before an email, in :rfc:`822`) and not contain commas. The ``email`` value MUST be a valid email address. Both keys are optional, but at least one of the keys must be specified in the table.",
+    "target": "Dessa nycklar accepterar en lista med tabeller med två nycklar, ``name`` och ``email``. Båda värdena måste vara strängar. Värdet på ``name`` MÅSTE vara ett giltigt namn i en e-postadress, alltså något som kan anges som namn före adressen enligt :rfc:`822`, och får inte innehålla kommatecken. Värdet på ``email`` MÅSTE vara en giltig e-postadress. Båda nycklarna är valfria, men minst en av dem måste anges i tabellen."
+  },
+  {
+    "index": 3366,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Projects MAY set ``import-names`` to an empty array to represent a project with no import names (i.e. there are no Python modules of any kind in the distribution file).",
+    "target": "Projekt FÅR sätta ``import-names`` till en tom matris för att representera ett projekt utan importnamn, alltså ett projekt vars distributionsfil saknar Python-moduler av alla slag."
+  },
+  {
+    "index": 3379,
+    "reasons": [
+      "negation"
+    ],
+    "source": "If the :ref:`core metadata <core-metadata>` specification lists a field as \"Required\", then the metadata MUST specify the key statically or list it in ``dynamic`` (build back-ends MUST raise an error otherwise, i.e. it should not be possible for a required key to not be listed somehow in the ``[project]`` table).",
+    "target": "Om specifikationen för :ref:`kärnmetadata <core-metadata>` anger att ett fält är ”Required” MÅSTE metadata ange nyckeln statiskt eller lista den i ``dynamic``. Byggmotorer MÅSTE annars rapportera ett fel. En obligatorisk nyckel måste alltså anges på något sätt i tabellen ``[project]``."
+  },
+  {
+    "index": 3381,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Build back-ends MUST raise an error if the metadata specifies a key statically as well as being listed in ``dynamic``, *unless* the key represents a list or arbitrary table that can be extended, listed below.",
+    "target": "Byggmotorer MÅSTE rapportera ett fel om metadata både anger en nyckel statiskt och listar den i ``dynamic``, *såvida inte* nyckeln motsvarar en lista eller godtycklig tabell som kan utökas enligt listan nedan."
+  },
+  {
+    "index": 3383,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Build back-ends MUST raise an error if the metadata specifies a key in ``dynamic`` but the build back-end was unable to determine the data for it (omitting the data, if determined to be the accurate value, is acceptable).",
+    "target": "Byggmotorer MÅSTE rapportera ett fel om metadata anger en nyckel i ``dynamic`` men byggmotorn inte kunde fastställa dess data. Det är tillåtet att utelämna data om det är det korrekta värdet."
+  },
+  {
+    "index": 3389,
+    "reasons": [
+      "negation"
+    ],
+    "source": "The ``[tool]`` table is where any tool related to your Python project, not just build tools, can have users specify configuration data as long as they use a sub-table within ``[tool]``, e.g. the `flit <https://pypi.org/project/flit/>`_ tool would store its configuration in ``[tool.flit]``.",
+    "target": "I tabellen ``[tool]`` kan användare ange konfigurationsdata för alla verktyg som hör till Python-projektet, även andra än byggverktyg, så länge de använder en undertabell i ``[tool]``. Verktyget `flit <https://pypi.org/project/flit/>`_ skulle till exempel lagra sin konfiguration i ``[tool.flit]``."
+  },
+  {
+    "index": 3435,
+    "reasons": [
+      "negation"
+    ],
+    "source": "It is *strongly discouraged* for an installed package to modify itself (e.g., store cache files under its namespace in ``site-packages``). Changes inside ``site-packages`` should be left to specialized installer tools such as pip. If a package is nevertheless modified in this way, then the ``RECORD`` must be updated, otherwise uninstalling the package will leave unlisted files in place (possibly resulting in a zombie namespace package).",
+    "target": "Det avråds *bestämt* från att ett installerat paket ändrar sig självt, till exempel genom att lagra cachefiler i sin namnrymd i ``site-packages``. Ändringar i ``site-packages`` bör överlåtas åt specialiserade installationsverktyg som pip. Om ett paket ändå ändras på detta sätt måste ``RECORD`` uppdateras. Annars lämnar avinstallationen filer som inte finns med i listan kvar, vilket kan leda till ett överblivet namnrymdspaket."
+  },
+  {
+    "index": 3440,
+    "reasons": [
+      "negation"
+    ],
+    "source": "This value should be used for informational purposes only. For example, if a tool is asked to uninstall a project but finds no ``RECORD`` file, it may suggest that the tool named in ``INSTALLER`` may be able to do the uninstallation.",
+    "target": "Värdet bör endast användas som information. Om ett verktyg till exempel ombeds avinstallera ett projekt men inte hittar någon ``RECORD``-fil kan det föreslå att verktyget som anges i ``INSTALLER`` kanske kan utföra avinstallationen."
+  },
+  {
+    "index": 3452,
+    "reasons": [
+      "negation"
+    ],
+    "source": "In some cases (such as when needing to manage external dependencies in addition to Python ecosystem dependencies), it is desirable for a tool that installs packages into a Python environment to ensure that other tools are not used to uninstall or otherwise modify that installed package, as doing so may cause compatibility problems with the wider environment.",
+    "target": "I vissa fall, till exempel när även externa beroenden behöver hanteras utöver beroenden inom Pythons ekosystem, är det önskvärt att ett verktyg som installerar paket i en Python-miljö kan förhindra att andra verktyg avinstallerar eller på annat sätt ändrar det installerade paketet. Sådana ändringar kan orsaka kompatibilitetsproblem i den större miljön."
+  },
+  {
+    "index": 3473,
+    "reasons": [
+      "negation"
+    ],
+    "source": "The keywords \"**MUST**\", \"**MUST NOT**\", \"**REQUIRED**\", \"**SHALL**\", \"**SHALL NOT**\", \"**SHOULD**\", \"**SHOULD NOT**\", \"**RECOMMENDED**\", \"**MAY**\", and \"**OPTIONAL**\"\" in this document are to be interpreted as described in :rfc:`2119`.",
+    "target": "Nyckelorden \"**MUST**\", \"**MUST NOT**\", \"**REQUIRED**\", \"**SHALL**\", \"**SHALL NOT**\", \"**SHOULD**\", \"**SHOULD NOT**\", \"**RECOMMENDED**\", \"**MAY**\" och \"**OPTIONAL**\" i detta dokument ska tolkas enligt :rfc:`2119`."
+  },
+  {
+    "index": 3481,
+    "reasons": [
+      "negation"
+    ],
+    "source": "This spec proposes the inclusion of a meta tag on the responses of every successful request to a simple API page, which contains a name attribute of ``pypi:repository-version``, and a content that is a :ref:`version specifiers specification <version-specifiers>` compatible version number, which is further constrained to ONLY be Major.Minor, and none of the additional features supported by :ref:`the version specifiers specification <version-specifiers>`.",
+    "target": "Denna specifikation föreslår att ett metataggelement tas med i svaren på varje lyckad begäran till en sida i det enkla API:et. Elementet innehåller namnattributet ``pypi:repository-version`` och ett innehåll som är ett versionsnummer förenligt med :ref:`specifikationen för versionsangivelser <version-specifiers>`. Numret begränsas ytterligare till enbart Major.Minor och får inte använda några av de ytterligare funktioner som stöds av :ref:`specifikationen för versionsangivelser <version-specifiers>`."
+  },
+  {
+    "index": 3496,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Clients interacting with the simple API **SHOULD** introspect each response for the repository version, and if that data does not exist **MUST** assume that it is version 1.0.",
+    "target": "Klienter som använder det enkla API:et BÖR undersöka varje svar för att fastställa förrådets version och MÅSTE anta version 1.0 om uppgiften saknas."
+  },
+  {
+    "index": 3517,
+    "reasons": [
+      "negation"
+    ],
+    "source": "There are no constraints on where the files must be hosted relative to the repository.",
+    "target": "Det finns inga begränsningar för var filerna måste lagras i förhållande till förrådet."
+  },
+  {
+    "index": 3527,
+    "reasons": [
+      "negation"
+    ],
+    "source": "A repository **MAY** include a ``data-gpg-sig`` attribute on a file link with a value of either ``true`` or ``false`` to indicate whether or not there is a GPG signature. Repositories that do this **SHOULD** include it on every link.",
+    "target": "Ett förråd FÅR inkludera attributet ``data-gpg-sig`` på en fillänk med värdet ``true`` eller ``false`` för att ange om en GPG-signatur finns. Förråd som gör detta BÖR inkludera attributet på varje länk."
+  },
+  {
+    "index": 3547,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Older tools not supporting the new ``data-dist-info-metadata`` attribute are expected to ignore the attribute and maintain their current behaviour of downloading the distribution to inspect the metadata. This is similar to how prior ``data-`` attribute additions expect existing tools to operate.",
+    "target": "Äldre verktyg som saknar stöd för det nya attributet ``data-dist-info-metadata`` förväntas ignorera attributet och fortsätta ladda ned distributionen för att granska metadata. Detta liknar hur tidigare tillägg av ``data-``-attribut förväntas fungera med befintliga verktyg."
+  },
+  {
+    "index": 3550,
+    "reasons": [
+      "negation"
+    ],
+    "source": "To enable zero configuration discovery and to minimize the amount of additional HTTP requests, this spec extends :ref:`the base HTML API specification <simple-repository-api-base>` such that all of the API endpoints (other than the files themselves) will utilize HTTP content negotiation to allow client and server to select the correct serialization format to serve, i.e. either HTML or JSON.",
+    "target": "För att möjliggöra identifiering utan konfiguration och minimera antalet ytterligare HTTP-begäranden utökar denna specifikation :ref:`den grundläggande HTML API-specifikationen <simple-repository-api-base>` så att alla API-ändpunkter, utom själva filerna, använder HTTP-innehållsförhandling för att låta klient och server välja rätt serialiseringsformat, det vill säga HTML eller JSON."
+  },
+  {
+    "index": 3555,
+    "reasons": [
+      "negation"
+    ],
+    "source": "This is intentionally vague, as this spec believes it is best left up to future specs that make any changes to the API to investigate and decide whether or not that change should increment the major or minor version.",
+    "target": "Detta är avsiktligt vagt formulerat eftersom specifikationen anser att framtida specifikationer som ändrar API:et bäst kan utreda och avgöra om ändringen bör höja huvudversionen eller underversionen."
+  },
+  {
+    "index": 3556,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Future versions of the API may add things that can only be represented in a subset of the available serializations of that version. All serializations version numbers, within a major version, **SHOULD** be kept in sync, but the specifics of how a feature serializes into each format may differ, including whether or not that feature is present at all.",
+    "target": "Framtida API-versioner kan lägga till sådant som bara kan representeras i vissa av versionens tillgängliga serialiseringsformat. Versionsnumren för alla serialiseringsformat inom en huvudversion BÖR hållas synkroniserade, men hur en funktion serialiseras i varje format kan variera, inklusive huruvida funktionen alls finns med."
+  },
+  {
+    "index": 3567,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Keys (at any level) with a leading underscore are reserved as private for index server use. No future standard will assign a meaning to any such key.",
+    "target": "Nycklar på alla nivåer som börjar med understreck är reserverade för indexserverns privata bruk. Ingen framtida standard kommer att tilldela någon sådan nyckel en betydelse."
+  },
+  {
+    "index": 3585,
+    "reasons": [
+      "negation"
+    ],
+    "source": "All of the files listed in the ``files`` key MUST be associated with one of the versions in the ``versions`` key. The ``versions`` key MAY contain versions with no associated files (to represent versions with no files uploaded, if the server has such a concept).",
+    "target": "Alla filer som listas under nyckeln ``files`` MÅSTE vara kopplade till en av versionerna under ``versions``. Nyckeln ``versions`` FÅR innehålla versioner utan tillhörande filer, för att representera versioner som saknar uppladdade filer om servern stöder ett sådant begrepp."
+  },
+  {
+    "index": 3591,
+    "reasons": [
+      "negation"
+    ],
+    "source": "``hashes``: A dictionary mapping a hash name to a hex encoded digest of the file. Multiple hashes can be included, and it is up to the client to decide what to do with multiple hashes (it may validate all of them or a subset of them, or nothing at all). These hash names **SHOULD** always be normalized to be lowercase.",
+    "target": "``hashes``: En ordlista som mappar ett hashnamn till filens hexadecimalt kodade hashvärde. Flera hashvärden får anges och klienten avgör hur de ska hanteras. Den kan validera alla, några av dem eller inget alls. Hashnamnen BÖR alltid vara normaliserade till gemener."
+  },
+  {
+    "index": 3592,
+    "reasons": [
+      "negation"
+    ],
+    "source": "The ``hashes`` dictionary **MUST** be present, even if no hashes are available for the file, however it is **HIGHLY** recommended that at least one secure, guaranteed-to-be-available hash is always included.",
+    "target": "Ordlistan ``hashes`` MÅSTE finnas även om inga hashvärden är tillgängliga för filen. Det rekommenderas dock *starkt* att alltid inkludera minst ett säkert hashvärde som garanterat stöds."
+  },
+  {
+    "index": 3598,
+    "reasons": [
+      "negation"
+    ],
+    "source": "If this key is missing then the metadata file may or may not exist. If the key value is truthy, then the metadata file is present, and if it is falsey then it is not.",
+    "target": "Om nyckeln saknas kan metadatafilen finnas eller saknas. Om värdet räknas som sant finns metadatafilen, och om det räknas som falskt saknas den."
+  },
+  {
+    "index": 3603,
+    "reasons": [
+      "negation"
+    ],
+    "source": "``gpg-sig``: An **optional** key that acts a boolean to indicate if the file has an associated GPG signature or not. The URL for the signature file follows what is specified in :ref:`the base HTML API specification <simple-repository-api-base>` (``{file_url}.asc``). If this key does not exist, then the signature may or may not exist.",
+    "target": "``gpg-sig``: En **valfri** nyckel med ett booleskt värde som anger om filen har en tillhörande GPG-signatur. URL:en för signaturfilen följer :ref:`den grundläggande HTML API-specifikationen <simple-repository-api-base>` (``{file_url}.asc``). Om nyckeln saknas kan signaturen finnas eller saknas."
+  },
+  {
+    "index": 3625,
+    "reasons": [
+      "negation"
+    ],
+    "source": "While this spec won't fully describe the entirety of server-driven content negotiation, the flow is roughly:",
+    "target": "Denna specifikation beskriver inte hela den serverstyrda innehållsförhandlingen, men förloppet ser ungefär ut så här:"
+  },
+  {
+    "index": 3628,
+    "reasons": [
+      "numbers"
+    ],
+    "source": "If the server does not support any of the content types in the ``Accept`` header then they are able to choose between 3 different options for how to respond:",
+    "target": "Om servern inte stöder någon av innehållstyperna i ``Accept``-huvudet kan den välja mellan tre sätt att svara:"
+  },
+  {
+    "index": 3630,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Return a HTTP ``406 Not Acceptable`` response to indicate that none of the requested content types were available, and the server was unable or unwilling to select a default content type to respond with.",
+    "target": "Returnera ett HTTP-svar med ``406 Not Acceptable`` för att ange att ingen av de begärda innehållstyperna var tillgänglig och att servern inte kunde eller ville välja en standardtyp."
+  },
+  {
+    "index": 3634,
+    "reasons": [
+      "negation"
+    ],
+    "source": "However, as there is no standard format for how a ``300 Multiple Choices`` response can be interpreted, this spec highly discourages servers from utilizing that option, as clients will have no way to understand and select a different content-type to request. In addition, it's unlikely that the client *could* understand a different content type anyways, so at best this response would likely just be treated the same as a ``406 Not Acceptable`` error.",
+    "target": "Eftersom det saknas ett standardformat för hur ett svar med ``300 Multiple Choices`` ska tolkas avråder denna specifikation starkt servrar från att använda det alternativet. Klienter har då inget sätt att förstå svaret och välja en annan innehållstyp att begära. Det är dessutom osannolikt att klienten *skulle kunna* förstå en annan innehållstyp, så i bästa fall skulle svaret troligen behandlas som felet ``406 Not Acceptable``."
+  },
+  {
+    "index": 3657,
+    "reasons": [
+      "negation"
+    ],
+    "source": "If a server is unwilling or unable to implement the server-driven content negotiation, and would instead rather require users to explicitly configure their client to select the version they want, then that is a supported configuration.",
+    "target": "Om en server inte vill eller kan implementera serverstyrd innehållsförhandling utan hellre kräver att användarna uttryckligen konfigurerar klienten för önskad version, stöds den konfigurationen."
+  },
+  {
+    "index": 3671,
+    "reasons": [
+      "negation"
+    ],
+    "source": "The one exception to this recommendation is that it is recommended that you *should* include a ``;q=0.01`` value on the legacy ``text/html`` content type, unless it is the only content type that you are requesting.",
+    "target": "Det enda undantaget från rekommendationen är att du *bör* ange värdet ``;q=0.01`` för den äldre innehållstypen ``text/html``, såvida det inte är den enda innehållstyp du begär."
+  },
+  {
+    "index": 3700,
+    "reasons": [
+      "negation"
+    ],
+    "source": "No other content of a sdist is required or defined. Build systems can store whatever information they need in the sdist to build the project.",
+    "target": "Inget annat innehåll i en sdist krävs eller definieras. Byggsystem får lagra den information de behöver i sdist-arkivet för att bygga projektet."
+  },
+  {
+    "index": 3706,
+    "reasons": [
+      "negation"
+    ],
+    "source": "As an exception, on Python interpreters without :py:func:`hasattr(tarfile, 'data_filter') <tarfile.data_filter>` (:pep:`706`), tools that normally use that filter (directly on indirectly) MAY warn the user and ignore this specification. The trade-off between usability (e.g. fully trusting the archive) and security (e.g. refusing to unpack) is left up to the tool in this case.",
+    "target": "Som undantag FÅR verktyg som normalt använder filtret, direkt eller indirekt, varna användaren och bortse från specifikationen på Python-tolkar som saknar :py:func:`hasattr(tarfile, 'data_filter') <tarfile.data_filter>` (:pep:`706`). Verktyget får i detta fall avgöra avvägningen mellan användbarhet, exempelvis att lita helt på arkivet, och säkerhet, exempelvis att vägra packa upp det."
+  },
+  {
+    "index": 3735,
+    "reasons": [
+      "negation"
+    ],
+    "source": "The key words \"MUST\", \"MUST NOT\", \"REQUIRED\", \"SHALL\", \"SHALL NOT\", \"SHOULD\", \"SHOULD NOT\", \"RECOMMENDED\",  \"MAY\", and \"OPTIONAL\" in this document are to be interpreted as described in :rfc:`2119`.",
+    "target": "Nyckelorden \"MUST\", \"MUST NOT\", \"REQUIRED\", \"SHALL\", \"SHALL NOT\", \"SHOULD\", \"SHOULD NOT\", \"RECOMMENDED\", \"MAY\" och \"OPTIONAL\" i detta dokument ska tolkas enligt :rfc:`2119`."
+  },
+  {
+    "index": 3759,
+    "reasons": [
+      "negation"
+    ],
+    "source": "All numeric components MAY be zero. Except as described below for the release segment, a numeric component of zero has no special significance aside from always being the lowest possible value in the version ordering.",
+    "target": "Alla numeriska komponenter FÅR vara noll. Förutom vad som anges nedan för utgåvesegmentet har en numerisk komponent med värdet noll ingen särskild betydelse utöver att alltid vara det lägsta möjliga värdet i versionsordningen."
+  },
+  {
+    "index": 3763,
+    "reasons": [
+      "negation"
+    ],
+    "source": "They consist of a normal public version identifier (as defined in the previous section), along with an arbitrary \"local version label\", separated from the public version identifier by a plus. Local version labels have no specific semantics assigned, but some syntactic restrictions are imposed.",
+    "target": "De består av en vanlig offentlig versionsidentifierare enligt föregående avsnitt och en godtycklig \"lokal versionsetikett\" som skiljs från den offentliga identifieraren med ett plustecken. Lokala versionsetiketter har ingen tilldelad särskild betydelse, men vissa syntaktiska begränsningar gäller."
+  },
+  {
+    "index": 3771,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Comparison and ordering of local versions considers each segment of the local version (divided by a ``.``) separately. If a segment consists entirely of ASCII digits then that section should be considered an integer for comparison purposes and if a segment contains any ASCII letters then that segment is compared lexicographically with case insensitivity. When comparing a numeric and lexicographic segment, the numeric section always compares as greater than the lexicographic segment. Additionally a local version with a great number of segments will always compare as greater than a local version with fewer segments, as long as the shorter local version's segments match the beginning of the longer local version's segments exactly.",
+    "target": "Vid jämförelse och sortering av lokala versioner betraktas varje segment separat. Segmenten skiljs åt med ``.``. Om ett segment enbart består av ASCII-siffror bör det betraktas som ett heltal vid jämförelsen. Om det innehåller ASCII-bokstäver jämförs det lexikografiskt utan hänsyn till skiftläge. Ett numeriskt segment räknas alltid som större än ett lexikografiskt segment. En lokal version med fler segment räknas också alltid som större än en med färre segment, förutsatt att den kortare versionens segment exakt motsvarar början av den längre versionens segment."
+  },
+  {
+    "index": 3794,
+    "reasons": [
+      "negation"
+    ],
+    "source": "A version identifier that includes a post-release segment without a developmental release segment is termed a \"post-release\".",
+    "target": "En versionsidentifierare som innehåller ett efterutgåvesegment men saknar ett utvecklingsutgåvesegment kallas en \"efterutgåva\"."
+  },
+  {
+    "index": 3810,
+    "reasons": [
+      "negation"
+    ],
+    "source": "If no explicit epoch is given, the implicit epoch is ``0``.",
+    "target": "Om ingen epok anges uttryckligen är den implicita epoken ``0``."
+  },
+  {
+    "index": 3813,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Use of nonzero epochs is discouraged. They are often not supported or discouraged by downstream packaging where Python packages may need to be consumed, and due to their scarce use they may also not be well supported by Python packaging tools.",
+    "target": "Användning av andra epoker än noll avråds. Nedströms paketeringssystem där Python-paket kan behöva användas saknar ofta stöd för dem eller avråder från dem. Eftersom de används så sällan kan även stödet i Pythons paketeringsverktyg vara bristfälligt."
+  },
+  {
+    "index": 3819,
+    "reasons": [
+      "negation"
+    ],
+    "source": "All ascii letters should be interpreted case insensitively within a version and the normal form is lowercase. This allows versions such as ``1.1RC1`` which would be normalized to ``1.1rc1``.",
+    "target": "Alla ASCII-bokstäver bör tolkas utan hänsyn till skiftläge i en version och normalformen använder gemener. Därmed normaliseras exempelvis ``1.1RC1`` till ``1.1rc1``."
+  },
+  {
+    "index": 3823,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Pre-releases should allow a ``.``, ``-``, or ``_`` separator between the release segment and the pre-release segment. The normal form for this is without a separator. This allows versions such as ``1.1.a1`` or ``1.1-a1`` which would be normalized to ``1.1a1``. It should also allow a separator to be used between the pre-release signifier and the numeral. This allows versions such as ``1.0a.1`` which would be normalized to ``1.0a1``.",
+    "target": "Förutgåvor bör tillåta ``.``, ``-`` eller ``_`` som avgränsare mellan utgåvesegmentet och förutgåvesegmentet. Normalformen saknar avgränsare. Exempelvis normaliseras ``1.1.a1`` och ``1.1-a1`` till ``1.1a1``. En avgränsare bör också tillåtas mellan förutgåvebeteckningen och siffran. Då normaliseras exempelvis ``1.0a.1`` till ``1.0a1``."
+  },
+  {
+    "index": 3845,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Leading and trailing whitespace must be silently ignored and removed from all normalized forms of a version. This includes ``\" \"``, ``\\t``, ``\\n``, ``\\r``, ``\\f``, and ``\\v``. This allows accidental whitespace to be handled sensibly, such as a version like ``1.0\\n`` which normalizes to ``1.0``.",
+    "target": "Inledande och avslutande blanktecken måste ignoreras utan varning och tas bort från alla normaliserade former av en version. Detta omfattar ``\" \"``, ``\\t``, ``\\n``, ``\\r``, ``\\f`` och ``\\v``. Därmed hanteras oavsiktliga blanktecken på ett rimligt sätt, till exempel när en version som ``1.0\\n`` normaliseras till ``1.0``."
+  },
+  {
+    "index": 3870,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Distribution users may wish to explicitly remove non-compliant versions from any private package indexes they control.",
+    "target": "Distributionsanvändare kan vilja uttryckligen ta bort versioner som inte följer specifikationen från privata paketindex som de styr över."
+  },
+  {
+    "index": 3897,
+    "reasons": [
+      "negation"
+    ],
+    "source": "When multiple candidate versions match a version specifier, the preferred version SHOULD be the latest version as determined by the consistent ordering defined by the standard `Version scheme`_. Whether or not pre-releases are considered as candidate versions SHOULD be handled as described in `Handling of pre-releases`_.",
+    "target": "När flera kandidatversioner matchar en versionsangivelse BÖR den senaste versionen enligt ordningen i det standardiserade `versionssystemet <Version scheme_>`__ föredras. Hur förutgåvor hanteras som kandidatversioner BÖR följa avsnittet `Hantering av förutgåvor <Handling of pre-releases_>`__."
+  },
+  {
+    "index": 3911,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Whether or not strict version matching is appropriate depends on the specific use case for the version specifier. Automated tools SHOULD at least issue warnings and MAY reject them entirely when strict version matches are used inappropriately.",
+    "target": "Om strikt versionsmatchning är lämplig beror på versionsangivelsens användningsfall. Automatiserade verktyg BÖR åtminstone varna och FÅR helt avvisa olämplig strikt versionsmatchning."
+  },
+  {
+    "index": 3912,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Prefix matching may be requested instead of strict comparison, by appending a trailing ``.*`` to the version identifier in the version matching clause. This means that additional trailing segments will be ignored when determining whether or not a version identifier matches the clause. If the specified version includes only a release segment, then trailing components (or the lack thereof) in the release segment are also ignored.",
+    "target": "Prefixmatchning kan begäras i stället för strikt jämförelse genom att lägga till ``.*`` sist i versionsidentifieraren i matchningsvillkoret. Då ignoreras ytterligare avslutande segment när verktyget avgör om en versionsidentifierare matchar villkoret. Om den angivna versionen bara innehåller ett utgåvesegment ignoreras även avslutande komponenter i detta segment, eller att de saknas."
+  },
+  {
+    "index": 3916,
+    "reasons": [
+      "negation"
+    ],
+    "source": "It is invalid to have a prefix match containing a development or local release such as ``1.0.dev1.*`` or ``1.0+foo1.*``. If present, the development release segment is always the final segment in the public version, and the local version is ignored for comparison purposes, so using either in a prefix match wouldn't make any sense.",
+    "target": "En prefixmatchning får inte innehålla en utvecklingsutgåva eller lokal utgåva, såsom ``1.0.dev1.*`` eller ``1.0+foo1.*``. Ett eventuellt utvecklingsutgåvesegment är alltid det sista segmentet i den offentliga versionen, och den lokala versionen ignoreras vid jämförelse. Därför vore det meningslöst att använda något av dem i en prefixmatchning."
+  },
+  {
+    "index": 3918,
+    "reasons": [
+      "negation"
+    ],
+    "source": "If the specified version identifier is a public version identifier (no local version label), then the local version label of any candidate versions MUST be ignored when matching versions.",
+    "target": "Om den angivna versionsidentifieraren är offentlig, utan lokal versionsetikett, MÅSTE kandidatversionernas lokala versionsetiketter ignoreras vid matchningen."
+  },
+  {
+    "index": 3940,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Pre-releases of any kind, including developmental releases, are implicitly excluded from all version specifiers, *unless* they are already present on the system, explicitly requested by the user, or if the only available version that satisfies the version specifier is a pre-release.",
+    "target": "Förutgåvor av alla slag, inklusive utvecklingsutgåvor, utesluts implicit från alla versionsangivelser, *såvida* de inte redan finns på systemet, uttryckligen begärs av användaren eller är den enda tillgängliga versionen som uppfyller versionsangivelsen."
+  },
+  {
+    "index": 3943,
+    "reasons": [
+      "negation"
+    ],
+    "source": "accept remotely available pre-releases for version specifiers where there is no final or post release that satisfies the version specifier",
+    "target": "acceptera förutgåvor som är tillgängliga från en fjärrserver när ingen slutlig utgåva eller efterutgåva uppfyller versionsangivelsen"
+  },
+  {
+    "index": 3950,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Post-releases and final releases receive no special treatment in version specifiers - they are always included unless explicitly excluded.",
+    "target": "Efterutgåvor och slutliga utgåvor behandlas inte särskilt i versionsangivelser. De ingår alltid om de inte uttryckligen utesluts."
+  },
+  {
+    "index": 3959,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Whether or not direct references are appropriate depends on the specific use case for the version specifier. Automated tools SHOULD at least issue warnings and MAY reject them entirely when direct references are used inappropriately.",
+    "target": "Om direkta referenser är lämpliga beror på versionsangivelsens användningsfall. Automatiserade verktyg BÖR åtminstone varna och FÅR helt avvisa olämpligt använda direkta referenser."
+  },
+  {
+    "index": 3969,
+    "reasons": [
+      "negation"
+    ],
+    "source": "This isn't *quite* the same as the existing VCS reference notation supported by pip. Firstly, the distribution name is moved in front rather than embedded as part of the URL. Secondly, the commit hash is included even when retrieving based on a tag, in order to meet the requirement above that *every* link should include a hash to make things harder to forge (creating a malicious repo with a particular tag is easy, creating one with a specific *hash*, less so).",
+    "target": "Detta är *inte riktigt* samma sak som den befintliga VCS-notation som pip stöder. För det första flyttas distributionsnamnet till början i stället för att ingå i URL:en. För det andra inkluderas incheckningens hashvärde även när hämtningen utgår från en tagg. Därmed uppfylls kravet ovan att *varje* länk ska innehålla ett hashvärde för att försvåra förfalskning. Att skapa ett skadligt förråd med en viss tagg är enkelt, medan ett med ett visst *hashvärde* är svårare."
+  },
+  {
+    "index": 3986,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Nov 2025: Make arbitrary equality case insensitivity explicit.",
+    "target": "November 2025: Förtydligande att godtycklig likhet inte skiljer mellan stora och små bokstäver."
+  },
+  {
+    "index": 3996,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Even in the absence of a ``pyvenv.cfg`` file, any approach (e.g. ``sitecustomize.py``, patching the installed Python runtime) that results in :py:data:`sys.prefix` and :py:data:`sys.base_prefix` having different values, while still providing a matching default package installation scheme in :py:mod:`sysconfig`, will be detected and behave as a Python virtual environment.",
+    "target": "Även utan en fil ``pyvenv.cfg`` kommer varje metod, till exempel ``sitecustomize.py`` eller en ändring av den installerade Python-körtidsmiljön, att identifieras som och fungera som en virtuell Python-miljö om :py:data:`sys.prefix` och :py:data:`sys.base_prefix` får olika värden och ett motsvarande standardschema för paketinstallation samtidigt tillhandahålls i :py:mod:`sysconfig`."
+  },
+  {
+    "index": 4029,
+    "reasons": [
+      "negation"
+    ],
+    "source": "*(none)*",
+    "target": "*(inga)*"
+  },
+  {
+    "index": 4065,
+    "reasons": [
+      "negation"
+    ],
+    "source": "For something more general, or when you're just not sure, please `open an issue <https://github.com/pypa/packaging-problems/issues/new?template=general_issue.yml>`_ on the `packaging-problems <https://github.com/pypa/packaging-problems>`_ repository on GitHub.",
+    "target": "För mer allmänna frågor, eller om du är osäker, kan du `öppna ett ärende <https://github.com/pypa/packaging-problems/issues/new?template=general_issue.yml>`_ i förrådet `packaging-problems <https://github.com/pypa/packaging-problems>`_ på GitHub."
+  },
+  {
+    "index": 4074,
+    "reasons": [
+      "negation"
+    ],
+    "source": "You should get some output like ``Python 3.6.3``. If you do not have Python, please install the latest 3.x version from `python.org`_ or refer to the :ref:`Installing Python <python-guide:installation>` section of the Hitchhiker's Guide to Python.",
+    "target": "Du bör få utdata som ``Python 3.6.3``. Om du saknar Python, installera den senaste versionen av 3.x från `python.org`_ eller se avsnittet :ref:`Installera Python <python-guide:installation>` i Hitchhiker’s Guide to Python."
+  },
+  {
+    "index": 4078,
+    "reasons": [
+      "negation"
+    ],
+    "source": "It's recommended to write ``{sys.executable}`` rather than plain ``python`` in order to ensure that commands are run in the Python installation matching the currently running notebook (which may not be the same Python installation that the ``python`` command refers to).",
+    "target": "Det rekommenderas att skriva ``{sys.executable}`` i stället för enbart ``python`` för att säkerställa att kommandona körs i den Python-installation som motsvarar den aktuella notebook-miljön. Den kan skilja sig från installationen som kommandot ``python`` avser."
+  },
+  {
+    "index": 4083,
+    "reasons": [
+      "negation"
+    ],
+    "source": "If ``pip`` isn't already installed, then first try to bootstrap it from the standard library:",
+    "target": "Om ``pip`` inte redan är installerat, försök först installera det med hjälp av standardbiblioteket:"
+  },
+  {
+    "index": 4086,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Run ``python get-pip.py``. [2]_  This will install or upgrade pip. Additionally, it may install :ref:`setuptools` and :ref:`wheel` if they're not installed already.",
+    "target": "Kör ``python get-pip.py``. [2]_ Detta installerar eller uppgraderar pip. Det kan också installera :ref:`setuptools` och :ref:`wheel` om de saknas."
+  },
+  {
+    "index": 4095,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Imagine you have an application that needs version 1 of LibFoo, but another application requires version 2. How can you use both these applications? If you install everything into /usr/lib/python3.6/site-packages (or whatever your platform’s standard location is), it’s easy to end up in a situation where you unintentionally upgrade an application that shouldn’t be upgraded.",
+    "target": "Tänk dig att ett program behöver version 1 av LibFoo men ett annat kräver version 2. Hur kan du använda båda programmen? Om du installerar allt i /usr/lib/python3.6/site-packages, eller motsvarande standardplats på din plattform, är det lätt att oavsiktligt uppgradera ett program som inte borde uppgraderas."
+  },
+  {
+    "index": 4097,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Also, what if you can’t install :term:`packages <Distribution Package>` into the global site-packages directory? For instance, on a shared host.",
+    "target": "Och tänk om du inte kan installera :term:`paket <Distribution Package>` i den globala katalogen site-packages, till exempel på en delad värd?"
+  },
+  {
+    "index": 4126,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Note that the ``--user`` flag has no effect when inside a virtual environment - all installation commands will affect the virtual environment.",
+    "target": "Observera att flaggan ``--user`` inte har någon effekt i en virtuell miljö. Alla installationskommandon påverkar den virtuella miljön."
+  },
+  {
+    "index": 4150,
+    "reasons": [
+      "numbers"
+    ],
+    "source": "The compatible release specifier was accepted in :pep:`440` and support was released in :ref:`setuptools` v8.0 and :ref:`pip` v6.0",
+    "target": "Angivelsen för kompatibel utgåva godkändes i :pep:`440` och stöd släpptes i :ref:`setuptools` 8.0 och :ref:`pip` 6.0"
+  },
+  {
+    "index": 4160,
+    "reasons": [
+      "negation"
+    ],
+    "source": "This does a `user installation`_ to prevent breaking any system-wide packages. If ``pipenv`` isn't available in your shell after installation, you'll need to add the :py:data:`user base <python:site.USER_BASE>`'s binary directory to your ``PATH``. See :ref:`Installing to the User Site` for more information.",
+    "target": "Detta gör en `användarinstallation <user installation_>`__ för att undvika att skada systemomfattande paket. Om ``pipenv`` inte är tillgängligt i skalet efter installationen behöver du lägga till binärkatalogen för :py:data:`användarbasen <python:site.USER_BASE>` i ``PATH``. Se :ref:`Installation i användarens katalog <Installing to the User Site>` för mer information."
+  },
+  {
+    "index": 4174,
+    "reasons": [
+      "negation"
+    ],
+    "source": "If you find this particular approach to managing application dependencies isn't working well for you or your use case, you may want to explore these other tools and techniques, listed in alphabetical order, to see if one of them is a better fit:",
+    "target": "Om detta sätt att hantera programberoenden inte fungerar bra för dig eller ditt användningsfall kan du undersöka dessa andra verktyg och tekniker i alfabetisk ordning för att se om något passar bättre:"
+  },
+  {
+    "index": 4191,
+    "reasons": [
+      "negation"
+    ],
+    "source": "If you are unfamiliar with Python's :term:`modules <Module>` and :term:`import packages <Import Package>`, take a few minutes to read over the `Python documentation for packages and modules`_.",
+    "target": "Om du inte känner till Pythons :term:`moduler <Module>` och :term:`importpaket <Import Package>`, läs igenom `Python documentation for packages and modules`_."
+  },
+  {
+    "index": 4204,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Both of these values will be provided by the documentation for your build backend, or generated by its command line interface. There should be no need for you to customize these settings.",
+    "target": "Båda dessa värden anges i dokumentationen för din byggmotor eller genereras av dess kommandoradsgränssnitt. Du bör inte behöva anpassa inställningarna."
+  },
+  {
+    "index": 4250,
+    "reasons": [
+      "negation"
+    ],
+    "source": "Keep in mind that this tutorial showed you how to upload your package to Test PyPI, which isn't a permanent storage. The Test system occasionally deletes packages and accounts. It is best to use TestPyPI for testing and experiments like this tutorial.",
+    "target": "Tänk på att självstudien visade hur du laddar upp paketet till TestPyPI, som inte är ett permanent lager. Testsystemet tar ibland bort paket och konton. Använd helst TestPyPI för tester och experiment som denna självstudie."
+  }
+]
