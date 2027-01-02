@@ -20,7 +20,7 @@ Antal avser inventerade rader och dokumenterade radloggar. Radloggens täckning 
 | weblate | 0 / 23792 | 0 |
 | meshmonitor | 2087 / 11983 | 1 |
 | lazylibrarian | 2746 / 2746 | 0 |
-| trilium | 2078 / 6983 | 0 |
+| trilium | 4285 / 6983 | 0 |
 | homecanvas | 3329 / 6659 | 3330 |
 | madewithcc | 354 / 1307 | 1 |
 | scripty-bot | 328 / 328 | 0 |
