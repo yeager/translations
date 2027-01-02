@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:8b8524905ccb3469679d43a795ed67ba:l:sv",
+    "source": "Using the same basic concept as :data:`ANY` we can implement matchers to do more complex assertions on objects used as arguments to mocks.",
+    "previous": "Genom att använda samma grundläggande koncept som :data:`ANY` kan vi implementera matchare för att göra mer komplexa påståenden om objekt som används som argument till mocks.",
+    "proposal": "Genom att använda samma grundläggande koncept som :data:`ANY` kan vi implementera matchare för att göra mer komplexa kontroller av objekt som används som argument till mocks.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:e6b2adc09c26d68415cd7f402b3cfda9:l:sv",
+    "source": "Suppose we expect some object to be passed to a mock that by default compares equal based on object identity (which is the Python default for user defined classes). To use :meth:`~Mock.assert_called_with` we would need to pass in the exact same object. If we are only interested in some of the attributes of this object then we can create a matcher that will check these attributes for us.",
+    "previous": "Anta att vi förväntar oss att ett objekt ska skickas till en mock som som standard jämför lika baserat på objektidentitet (vilket är Python-standarden för användardefinierade klasser). För att använda :meth:`~Mock.assert_called_with` skulle vi behöva skicka in exakt samma objekt. Om vi bara är intresserade av några av attributen för detta objekt kan vi skapa en matchare som kontrollerar dessa attribut åt oss.",
+    "proposal": "Anta att vi förväntar oss att ett objekt ska skickas till en mock som som standard jämför lika baserat på objektidentitet (vilket är Python-standarden för användardefinierade klasser). För att använda :meth:`~Mock.assert_called_with` skulle vi behöva skicka in exakt samma objekt. Om vi bara är intresserade av några av attributen för detta objekt kan vi skapa en matchare som kontrollerar dessa attribut åt oss.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:13e3ed3bf0905d6aa4e5656dc06f3c51:l:sv",
+    "source": "You can see in this example how a 'standard' call to ``assert_called_with`` isn't sufficient:",
+    "previous": "I det här exemplet kan du se hur ett \"vanligt\" anrop till ``assert_called_with`` inte är tillräckligt:",
+    "proposal": "I det här exemplet kan du se hur ett \"vanligt\" anrop till ``assert_called_with`` inte är tillräckligt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:522a8b006391f8e35669946fc1c8d24d:l:sv",
+    "source": "A comparison function for our ``Foo`` class might look something like this:",
+    "previous": "En jämförelsefunktion för vår klass ``Foo`` kan se ut ungefär så här:",
+    "proposal": "En jämförelsefunktion för vår klass ``Foo`` kan se ut ungefär så här:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:5c9ba6604e4b0227b3db4812a244e54f:l:sv",
+    "source": "And a matcher object that can use comparison functions like this for its equality operation would look something like this:",
+    "previous": "Och ett matchningsobjekt som kan använda jämförelsefunktioner som denna för sin jämlikhetsoperation skulle se ut ungefär så här:",
+    "proposal": "Ett matchningsobjekt som kan använda sådana jämförelsefunktioner för likhetsjämförelser kan se ut ungefär så här:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:f9c74fe0817a74f7f3845aa57e0d1512:l:sv",
+    "source": "Putting all this together:",
+    "previous": "Om vi lägger ihop allt detta:",
+    "proposal": "Om vi lägger ihop allt detta:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:23cef3328a6c2031d3ab9f07d940db88:l:sv",
+    "source": "The ``Matcher`` is instantiated with our compare function and the ``Foo`` object we want to compare against. In ``assert_called_with`` the ``Matcher`` equality method will be called, which compares the object the mock was called with against the one we created our matcher with. If they match then ``assert_called_with`` passes, and if they don't an :exc:`AssertionError` is raised:",
+    "previous": "``Matcher`` instansieras med vår jämförelsefunktion och ``Foo``\\ -objektet som vi vill jämföra mot. I ``assert_called_with`` kommer ``Matcher`` equality-metoden att anropas, vilket jämför objektet som mocken anropades med mot det som vi skapade vår matcher med. Om de matchar så går ``assert_called_with`` igenom, och om de inte gör det så uppstår ett :exc:`AssertionError`:",
+    "proposal": "``Matcher`` instansieras med vår jämförelsefunktion och ``Foo``\\ -objektet som vi vill jämföra mot. I ``assert_called_with`` kommer ``Matcher`` equality-metoden att anropas, vilket jämför objektet som mocken anropades med mot det som vi skapade vår matcher med. Om de matchar så går ``assert_called_with`` igenom, och om de inte gör det så uppstår ett :exc:`AssertionError`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:1c6886f6334416b591f44c0a494d0fbc:l:sv",
+    "source": "With a bit of tweaking you could have the comparison function raise the :exc:`AssertionError` directly and provide a more useful failure message.",
+    "previous": "Med lite finjusteringar kan du få jämförelsefunktionen att lyfta :exc:`AssertionError` direkt och ge ett mer användbart felmeddelande.",
+    "proposal": "Med lite finjusteringar kan du få jämförelsefunktionen att utlösa :exc:`AssertionError` direkt och ge ett mer användbart felmeddelande.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:6713ffc850ccd77a85e7d349d9a53f80:l:sv",
+    "source": "As of version 1.5, the Python testing library `PyHamcrest <https://pyhamcrest.readthedocs.io/>`_ provides similar functionality, that may be useful here, in the form of its equality matcher (`hamcrest.library.integration.match_equality <https://pyhamcrest.readthedocs.io/en/release-1.8/integration/#module-hamcrest.library.integration.match_equality>`_).",
+    "previous": "Från och med version 1.5 tillhandahåller Python-testbiblioteket `PyHamcrest <https://pyhamcrest.readthedocs.io/>`_ liknande funktionalitet, som kan vara användbar här, i form av dess jämlikhetsmatchning (`hamcrest.library.integration.match_equality <https://pyhamcrest.readthedocs.io/en/release-1.8/integration/#module-hamcrest.library.integration.match_equality>`_).",
+    "proposal": "Från och med version 1.5 tillhandahåller Python-testbiblioteket `PyHamcrest <https://pyhamcrest.readthedocs.io/>`_ liknande funktionalitet, som kan vara användbar här, i form av dess jämlikhetsmatchning (`hamcrest.library.integration.match_equality <https://pyhamcrest.readthedocs.io/en/release-1.8/integration/#module-hamcrest.library.integration.match_equality>`_).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:6609e8e066c300af4009bd0e17889447:l:sv",
+    "source": ":mod:`!unittest.mock` --- mock object library",
+    "previous": ":mod:`!unittest.mock` --- mock-objektbibliotek",
+    "proposal": ":mod:`!unittest.mock` --- mock-objektbibliotek",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:2f783a88523875b7d5e5fe2130a556a7:l:sv",
+    "source": "**Source code:** :source:`Lib/unittest/mock.py`",
+    "previous": "**Källkod:** :source:`Lib/unittest/mock.py`",
+    "proposal": "**Källkod:** :source:`Lib/unittest/mock.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:7e787da43f81c0bd7faf1f0973bd07fd:l:sv",
+    "source": "Additionally, mock provides a :func:`patch` decorator that handles patching module and class level attributes within the scope of a test, along with :const:`sentinel` for creating unique objects. See the `quick guide`_ for some examples of how to use :class:`Mock`, :class:`MagicMock` and :func:`patch`.",
+    "previous": "Dessutom tillhandahåller mock en :func:`patch`\\-dekorator som hanterar patchning av attribut på modul- och klassnivå inom ramen för ett test, tillsammans med :const:`sentinel` för att skapa unika objekt. Se `quick guide`_ för några exempel på hur man använder :class:`Mock`, :class:`MagicMock` och :func:`patch`.",
+    "proposal": "Dessutom tillhandahåller mock en :func:`patch`\\-dekorator som hanterar patchning av attribut på modul- och klassnivå inom ramen för ett test, tillsammans med :const:`sentinel` för att skapa unika objekt. Se `quick guide`_ för några exempel på hur man använder :class:`Mock`, :class:`MagicMock` och :func:`patch`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:66fea6d26be3af9219f6c658c89bce80:l:sv",
+    "source": "Mock is designed for use with :mod:`unittest` and is based on the 'action -> assertion' pattern instead of 'record -> replay' used by many mocking frameworks.",
+    "previous": "Mock är utformat för att användas med :mod:`unittest` och baseras på mönstret \"action -> assertion\" istället för \"record -> replay\" som används av många mocking-ramverk.",
+    "proposal": "Mock är utformat för att användas med :mod:`unittest` och baseras på mönstret \"action -> assertion\" istället för \"record -> replay\" som används av många mocking-ramverk.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:fafe48eda79261e713f65396881b8bad:l:sv",
+    "source": "Quick Guide",
+    "previous": "Snabbguide",
+    "proposal": "Snabbguide",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:87bd786cd7ec57ae94e9f57926f38d06:l:sv",
+    "source": ":class:`Mock` and :class:`MagicMock` objects create all attributes and methods as you access them and store details of how they have been used. You can configure them, to specify return values or limit what attributes are available, and then make assertions about how they have been used:",
+    "previous": "objekten :class:`Mock` och :class:`MagicMock` skapar alla attribut och metoder när du använder dem och lagrar information om hur de har använts. Du kan konfigurera dem för att ange returvärden eller begränsa vilka attribut som är tillgängliga, och sedan göra påståenden om hur de har använts:",
+    "proposal": "Objekten :class:`Mock` och :class:`MagicMock` skapar alla attribut och metoder när du använder dem och lagrar information om hur de har använts. Du kan konfigurera dem för att ange returvärden eller begränsa vilka attribut som är tillgängliga, och sedan göra påståenden om hur de har använts:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:baa7feb1156bf1d99bc0dc4453a83688:l:sv",
+    "source": ":attr:`~Mock.side_effect` allows you to perform side effects, including raising an exception when a mock is called:",
+    "previous": ":attr:`~Mock.side_effect` gör att du kan utföra sidoeffekter, inklusive att skapa ett undantag när en mock anropas:",
+    "proposal": ":attr:`~Mock.side_effect` gör att du kan utföra sidoeffekter, inklusive att utlösa ett undantag när en mock anropas:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:d2a6ce6b4f802c1a7d98c8e0e7c40f23:l:sv",
+    "source": "Mock has many other ways you can configure it and control its behaviour. For example the *spec* argument configures the mock to take its specification from another object. Attempting to access attributes or methods on the mock that don't exist on the spec will fail with an :exc:`AttributeError`.",
+    "previous": "Mock har många andra sätt som du kan konfigurera och styra dess beteende på. Till exempel konfigurerar argumentet *spec* mock så att den hämtar sin specifikation från ett annat objekt. Försök att komma åt attribut eller metoder på mocken som inte finns i specifikationen kommer att misslyckas med ett :exc:`AttributeError`.",
+    "proposal": "Mock har många andra sätt som du kan konfigurera och styra dess beteende på. Till exempel konfigurerar argumentet *spec* mockobjektet så att det hämtar sin specifikation från ett annat objekt. Försök att komma åt attribut eller metoder på mocken som inte finns i specifikationen kommer att misslyckas med ett :exc:`AttributeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:2aad20f93eb0587e3f01ba346b1e3d9a:l:sv",
+    "source": "The :func:`patch` decorator / context manager makes it easy to mock classes or objects in a module under test. The object you specify will be replaced with a mock (or other object) during the test and restored when the test ends::",
+    "previous": "Dekoratorn/kontexthanteraren :func:`patch` gör det enkelt att mocka klasser eller objekt i en modul som testas. Det objekt du anger kommer att ersättas med en mock (eller annat objekt) under testet och återställas när testet avslutas:",
+    "proposal": "Dekoratorn/kontexthanteraren :func:`patch` gör det enkelt att mocka klasser eller objekt i en modul som testas. Det objekt du anger kommer att ersättas med en mock (eller annat objekt) under testet och återställas när testet avslutas:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:e0fa79d2e9e1220ada35f53135d6f8f6:l:sv",
+    "source": "When you nest patch decorators the mocks are passed in to the decorated function in the same order they applied (the normal *Python* order that decorators are applied). This means from the bottom up, so in the example above the mock for ``module.ClassName1`` is passed in first.",
+    "previous": "När du nestar patch-dekoratorer skickas mockarna in till den dekorerade funktionen i samma ordning som de tillämpas (den normala *Python*-ordningen som dekoratorer tillämpas). Detta betyder nerifrån och upp, så i exemplet ovan skickas mocken för ``module.ClassName1`` in först.",
+    "proposal": "När du nestar patch-dekoratorer skickas mockarna in till den dekorerade funktionen i samma ordning som de tillämpas (den normala *Python*-ordningen som dekoratorer tillämpas). Detta betyder nerifrån och upp, så i exemplet ovan skickas mocken för ``module.ClassName1`` in först.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:21d54519898a6a3c694430d72e50733d:l:sv",
+    "source": "With :func:`patch` it matters that you patch objects in the namespace where they are looked up. This is normally straightforward, but for a quick guide read :ref:`where to patch <where-to-patch>`.",
+    "previous": "Med :func:`patch` är det viktigt att du patchar objekt i den namnrymd där de slås upp. Detta är normalt enkelt, men för en snabb guide läs :ref:`where to patch <where-to-patch>`.",
+    "proposal": "Med :func:`patch` är det viktigt att du patchar objekt i den namnrymd där de slås upp. Detta är normalt enkelt, men för en snabb guide läs :ref:`where to patch <where-to-patch>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:3da2be4a7bb9999e4fa789ab141a617a:l:sv",
+    "source": "As well as a decorator :func:`patch` can be used as a context manager in a with statement:",
+    "previous": "Liksom en dekorator kan :func:`patch` användas som en kontexthanterare i en with-sats:",
+    "proposal": "Liksom en dekorator kan :func:`patch` användas som en kontexthanterare i en with-sats:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:c1e22eff64c2bbc6c631ebe3110b555c:l:sv",
+    "source": "There is also :func:`patch.dict` for setting values in a dictionary just during a scope and restoring the dictionary to its original state when the test ends:",
+    "previous": "Det finns också :func:`patch.dict` för att ställa in värden i en ordbok bara under ett scope och återställa ordboken till dess ursprungliga tillstånd när testet avslutas:",
+    "proposal": "Det finns också :func:`patch.dict` för att ställa in värden i en ordbok bara under ett scope och återställa ordboken till dess ursprungliga tillstånd när testet avslutas:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:1a13c5b0a5c18262243ec7408dea6c09:l:sv",
+    "source": "Mock supports the mocking of Python :ref:`magic methods <magic-methods>`. The easiest way of using magic methods is with the :class:`MagicMock` class. It allows you to do things like:",
+    "previous": "Mock stöder mockning av Python :ref:`magiska metoder <magic-methods>`. Det enklaste sättet att använda magiska metoder är med :class:`MagicMock`\\-klassen. Det gör att du kan göra saker som:",
+    "proposal": "Mock stöder mockning av Python :ref:`magiska metoder <magic-methods>`. Det enklaste sättet att använda magiska metoder är med :class:`MagicMock`\\-klassen. Det gör att du kan göra saker som:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:6c6cb0e8480d3812ca642a201de52439:l:sv",
+    "source": "Mock allows you to assign functions (or other Mock instances) to magic methods and they will be called appropriately. The :class:`MagicMock` class is just a Mock variant that has all of the magic methods pre-created for you (well, all the useful ones anyway).",
+    "previous": "Med Mock kan du tilldela funktioner (eller andra Mock-instanser) till magiska metoder och de kommer att anropas på lämpligt sätt. Klassen :class:`MagicMock` är bara en Mock-variant som har alla de magiska metoderna förskapade åt dig (i alla fall alla användbara).",
+    "proposal": "Med Mock kan du tilldela funktioner (eller andra Mock-instanser) till magiska metoder och de kommer att anropas på lämpligt sätt. Klassen :class:`MagicMock` är bara en Mock-variant som har alla de magiska metoderna förskapade åt dig (i alla fall alla användbara).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:9528819905abdf18d840f85d2b651170:l:sv",
+    "source": "The following is an example of using magic methods with the ordinary Mock class:",
+    "previous": "Nedan följer ett exempel på hur man använder magiska metoder med den vanliga Mock-klassen:",
+    "proposal": "Nedan följer ett exempel på hur man använder magiska metoder med den vanliga Mock-klassen:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:d40aa141b32fe91cdfd91a7c04837a80:l:sv",
+    "source": "For ensuring that the mock objects in your tests have the same api as the objects they are replacing, you can use :ref:`auto-speccing <auto-speccing>`. Auto-speccing can be done through the *autospec* argument to patch, or the :func:`create_autospec` function. Auto-speccing creates mock objects that have the same attributes and methods as the objects they are replacing, and any functions and methods (including constructors) have the same call signature as the real object.",
+    "previous": "För att säkerställa att mock-objekten i dina tester har samma api som de objekt de ersätter kan du använda :ref:`auto-speccing <auto-speccing>`. Auto-speccing kan göras genom *autospec*-argumentet till patch, eller funktionen :func:`create_autospec`. Auto-speccing skapar låtsasobjekt som har samma attribut och metoder som de objekt de ersätter, och alla funktioner och metoder (inklusive konstruktörer) har samma anropssignatur som det riktiga objektet.",
+    "proposal": "För att säkerställa att mock-objekten i dina tester har samma api som de objekt de ersätter kan du använda :ref:`auto-speccing <auto-speccing>`. Auto-speccing kan göras genom *autospec*-argumentet till patch, eller funktionen :func:`create_autospec`. Auto-speccing skapar låtsasobjekt som har samma attribut och metoder som de objekt de ersätter, och alla funktioner och metoder (inklusive konstruktörer) har samma anropssignatur som det riktiga objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:7e29005e4a69c4a23a4418f0a02755dd:l:sv",
+    "source": "This ensures that your mocks will fail in the same way as your production code if they are used incorrectly:",
+    "previous": "Detta säkerställer att dina mocks kommer att misslyckas på samma sätt som din produktionskod om de används felaktigt:",
+    "proposal": "Detta säkerställer att dina mocks kommer att misslyckas på samma sätt som din produktionskod om de används felaktigt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:4d11c7c82c7037fec6bde7bd4a47536f:l:sv",
+    "source": ":func:`create_autospec` can also be used on classes, where it copies the signature of the ``__init__`` method, and on callable objects where it copies the signature of the ``__call__`` method.",
+    "previous": ":func:`create_autospec` kan också användas på klasser, där den kopierar signaturen för metoden ``__init__``, och på anropsbara objekt där den kopierar signaturen för metoden ``__call__``.",
+    "proposal": ":func:`create_autospec` kan också användas på klasser, där den kopierar signaturen för metoden ``__init__``, och på anropsbara objekt där den kopierar signaturen för metoden ``__call__``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:e6fcd971a1b24d7d0d0115e86a31de75:l:sv",
+    "source": "The Mock Class",
+    "previous": "Mock-klassen",
+    "proposal": "Mock-klassen",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:a7b8e32d580019475c170a2df1267286:l:sv",
+    "source": ":class:`Mock` is a flexible mock object intended to replace the use of stubs and test doubles throughout your code. Mocks are callable and create attributes as new mocks when you access them [#]_. Accessing the same attribute will always return the same mock. Mocks record how you use them, allowing you to make assertions about what your code has done to them.",
+    "previous": ":class:`Mock` är ett flexibelt mock-objekt som är avsett att ersätta användningen av stubbar och testdubblar i hela din kod. Mockar är anropsbara och skapar attribut som nya mockar när du använder dem [#]_. Att komma åt samma attribut kommer alltid att returnera samma mock. Mocks registrerar hur du använder dem, så att du kan göra påståenden om vad din kod har gjort med dem.",
+    "proposal": ":class:`Mock` är ett flexibelt mock-objekt som är avsett att ersätta användningen av stubbar och testdubblar i hela din kod. Mockar är anropsbara och skapar attribut som nya mockar när du använder dem [#]_. Att komma åt samma attribut kommer alltid att returnera samma mock. Mocks registrerar hur du använder dem, så att du kan göra påståenden om vad din kod har gjort med dem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:997c2c070f5327b6add5d472440d2e8f:l:sv",
+    "source": ":class:`MagicMock` is a subclass of :class:`Mock` with all the magic methods pre-created and ready to use. There are also non-callable variants, useful when you are mocking out objects that aren't callable: :class:`NonCallableMock` and :class:`NonCallableMagicMock`",
+    "previous": ":class:`MagicMock` är en subklass av :class:`Mock` med alla magiska metoder förskapade och redo att användas. Det finns också icke anropsbara varianter, användbara när du mockar ut objekt som inte är anropsbara: :class:`NonCallableMock` och :class:`NonCallableMagicMock`",
+    "proposal": ":class:`MagicMock` är en subklass av :class:`Mock` med alla magiska metoder förskapade och redo att användas. Det finns också icke anropsbara varianter, användbara när du mockar ut objekt som inte är anropsbara: :class:`NonCallableMock` och :class:`NonCallableMagicMock`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:20a923107cf37f10598f6f538eb871c3:l:sv",
+    "source": "The :func:`patch` decorators makes it easy to temporarily replace classes in a particular module with a :class:`Mock` object. By default :func:`patch` will create a :class:`MagicMock` for you. You can specify an alternative class of :class:`Mock` using the *new_callable* argument to :func:`patch`.",
+    "previous": "Dekoratorn :func:`patch` gör det enkelt att tillfälligt ersätta klasser i en viss modul med ett :class:`Mock`\\-objekt. Som standard kommer :func:`patch` att skapa en :class:`MagicMock` åt dig. Du kan ange en alternativ klass till :class:`Mock` med hjälp av argumentet *new_callable* till :func:`patch`.",
+    "proposal": "Dekoratorn :func:`patch` gör det enkelt att tillfälligt ersätta klasser i en viss modul med ett :class:`Mock`\\-objekt. Som standard kommer :func:`patch` att skapa en :class:`MagicMock` åt dig. Du kan ange en alternativ klass till :class:`Mock` med hjälp av argumentet *new_callable* till :func:`patch`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:263a7d7b91eb512dfcef7f5e28d4a0df:l:sv",
+    "source": "Create a new :class:`Mock` object. :class:`Mock` takes several optional arguments that specify the behaviour of the Mock object:",
+    "previous": "Skapa ett nytt :class:`Mock`\\-objekt. :class:`Mock` tar flera valfria argument som anger beteendet hos Mock-objektet:",
+    "proposal": "Skapa ett nytt :class:`Mock`\\-objekt. :class:`Mock` tar flera valfria argument som anger beteendet hos Mock-objektet:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:c8e91af25c99bec4e13b7ae826072cc8:l:sv",
+    "source": "*spec*: This can be either a list of strings or an existing object (a class or instance) that acts as the specification for the mock object. If you pass in an object then a list of strings is formed by calling dir on the object (excluding unsupported magic attributes and methods). Accessing any attribute not in this list will raise an :exc:`AttributeError`.",
+    "previous": "*spec*: Detta kan vara antingen en lista med strängar eller ett befintligt objekt (en klass eller instans) som fungerar som specifikation för mock-objektet. Om du skickar in ett objekt bildas en lista med strängar genom att anropa dir på objektet (exklusive magiska attribut och metoder som inte stöds). Åtkomst till ett attribut som inte finns i listan kommer att ge upphov till ett :exc:`AttributeError`.",
+    "proposal": "*spec*: Detta kan vara antingen en lista med strängar eller ett befintligt objekt (en klass eller instans) som fungerar som specifikation för mock-objektet. Om du skickar in ett objekt bildas en lista med strängar genom att anropa dir på objektet (exklusive magiska attribut och metoder som inte stöds). Åtkomst till ett attribut som inte finns i listan kommer att ge upphov till ett :exc:`AttributeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:1c708fd4393c156ee0a40961aab72436:l:sv",
+    "source": "If *spec* is an object (rather than a list of strings) then :attr:`~object.__class__` returns the class of the spec object. This allows mocks to pass :func:`isinstance` tests.",
+    "previous": "Om *spec* är ett objekt (snarare än en lista med strängar) returnerar :attr:`~object.__class__` klassen för spec-objektet. Detta gör att låtsasobjekt kan klara :func:`isinstance`\\-tester.",
+    "proposal": "Om *spec* är ett objekt (snarare än en lista med strängar) returnerar :attr:`~object.__class__` klassen för spec-objektet. Detta gör att mockobjekt kan klara :func:`isinstance`\\-tester.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:6707dfc55761e5d46250d8345020b3a6:l:sv",
+    "source": "*spec_set*: A stricter variant of *spec*. If used, attempting to *set* or get an attribute on the mock that isn't on the object passed as *spec_set* will raise an :exc:`AttributeError`.",
+    "previous": "*spec_set*: En striktare variant av *spec*. Om den används kommer försök att *set* eller hämta ett attribut på mock som inte finns på objektet som skickas som *spec_set* att ge upphov till ett :exc:`AttributeError`.",
+    "proposal": "*spec_set*: En striktare variant av *spec*. Om den används kommer försök att *set* eller hämta ett attribut på mockobjektet som inte finns på objektet som skickas som *spec_set* att ge upphov till ett :exc:`AttributeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:a5a62d81e33ec092b7992be2fe605c54:l:sv",
+    "source": "*side_effect*: A function to be called whenever the Mock is called. See the :attr:`~Mock.side_effect` attribute. Useful for raising exceptions or dynamically changing return values. The function is called with the same arguments as the mock, and unless it returns :data:`DEFAULT`, the return value of this function is used as the return value.",
+    "previous": "*side_effect*: En funktion som ska anropas när Mock anropas. Se attributet :attr:`~Mock.side_effect`. Användbar för att skapa undantag eller dynamiskt ändra returvärden. Funktionen anropas med samma argument som mock, och om den inte returnerar :data:`DEFAULT`, används returvärdet för denna funktion som returvärde.",
+    "proposal": "*side_effect*: En funktion som ska anropas när Mock anropas. Se attributet :attr:`~Mock.side_effect`. Användbar för att skapa undantag eller dynamiskt ändra returvärden. Funktionen anropas med samma argument som mock, och om den inte returnerar :data:`DEFAULT`, används returvärdet för denna funktion som returvärde.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:198a6123d7b5d91fd55161d1fec06f5d:l:sv",
+    "source": "Alternatively *side_effect* can be an exception class or instance. In this case the exception will be raised when the mock is called.",
+    "previous": "Alternativt kan *side_effect* vara en undantagsklass eller -instans. I detta fall kommer undantaget att uppstå när mocken anropas.",
+    "proposal": "Alternativt kan *side_effect* vara en undantagsklass eller -instans. I detta fall kommer undantaget att utlösas när mocken anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:87d31e84cff7233f694f00ec0cb0102e:l:sv",
+    "source": "If *side_effect* is an iterable then each call to the mock will return the next value from the iterable.",
+    "previous": "Om *side_effect* är en iterabel kommer varje anrop till mock att returnera nästa värde från iterabeln.",
+    "proposal": "Om *side_effect* är en iterabel kommer varje anrop till mock att returnera nästa värde från iterabeln.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:833cac0d3fcd8f78b4b9c71fd7a343b8:l:sv",
+    "source": "A *side_effect* can be cleared by setting it to ``None``.",
+    "previous": "En *side_effect* kan raderas genom att den sätts till ``None``.",
+    "proposal": "En *side_effect* kan raderas genom att den sätts till ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
