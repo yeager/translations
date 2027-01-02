@@ -13,3 +13,7 @@ Ran l10n-lint on all 2,241 entries. It reported zero errors and 42 warnings, mos
 ## Manual privacy and permissions pass
 
 Compared 61 longer privacy, permission and account-related strings with the English. Corrected a missing relative pronoun in the two-factor authentication explanation and improved word order in two login-link messages. Also reviewed 43 other long strings. The current complete PO includes these changes. Automated checks were rerun after the edits, with zero lint errors and 42 warnings. The remaining shorter interface strings have not all been manually reviewed.
+
+## Interface pass
+
+Compared all 225 entries with English source lengths from 65 to 125 characters. Made six wording or formatting corrections, including the other-session logout message, YubiKey code instructions and the acting-on-behalf indicator. The changes are recorded in interface-corrections.json. Full-file validation was rerun and still reports zero lint errors and 42 warnings. Shorter entries remain to be reviewed.
