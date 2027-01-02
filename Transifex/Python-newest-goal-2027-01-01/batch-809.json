@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:0ace9b984d9c34b5c24b0741a186dd7d:l:sv",
+    "source": "These are *not* necessarily equivalent to or correspond 1:1 with the top-level *import package* names that can be imported inside Python code. One *distribution package* can contain multiple *import packages* (and single modules), and one top-level *import package* may map to multiple *distribution packages* if it is a namespace package. You can use :ref:`packages_distributions() <package-distributions>` to get a mapping between them.",
+    "previous": "Dessa är *inte* nödvändigtvis likvärdiga med eller motsvarar 1:1 de *importpaket*-namn på toppnivå som kan importeras i Python-kod. Ett *distributionspaket* kan innehålla flera *importpaket* (och enstaka moduler), och ett *importpaket* på toppnivå kan mappa till flera *distributionspaket* om det är ett namnrymdspaket. Du kan använda :ref:`packages_distributions() <package-distributions>` för att få en mappning mellan dem.",
+    "proposal": "Dessa motsvarar *inte* nödvändigtvis namnen på de översta *importpaket* som kan importeras i Python-kod, och det finns inte alltid ett 1:1-förhållande. Ett *distributionspaket* kan innehålla flera *importpaket* (och enstaka moduler), och ett *importpaket* på toppnivå kan motsvara flera *distributionspaket* om det är ett namnrymdspaket. Med :ref:`packages_distributions() <package-distributions>` kan du få en mappning mellan dem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:e2bf9e3f4cf62a34d0b7b14d29728ba8:l:sv",
+    "source": "By default, distribution metadata can live on the file system or in zip archives on :data:`sys.path`. Through an extension mechanism, the metadata can live almost anywhere.",
+    "previous": "Som standard kan distributionsmetadata finnas i filsystemet eller i zip-arkiv på :data:`sys.path`. Genom en tilläggsmekanism kan metadata lagras nästan var som helst.",
+    "proposal": "Som standard kan distributionsmetadata finnas i filsystemet eller i zip-arkiv på :data:`sys.path`. Genom en tilläggsmekanism kan metadata lagras nästan var som helst.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:0be2284ecc5e35de541f46402a273118:l:sv",
+    "source": "https://importlib-metadata.readthedocs.io/",
+    "previous": "https://importlib-metadata.readthedocs.io/",
+    "proposal": "https://importlib-metadata.readthedocs.io/",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:50c735ae82976d7a8f8f109266150a87:l:sv",
+    "source": "The documentation for ``importlib_metadata``, which supplies a backport of ``importlib.metadata``. This includes an `API reference <https://importlib-metadata.readthedocs.io/en/latest/api.html>`__ for this module's classes and functions, as well as a `migration guide <https://importlib-metadata.readthedocs.io/en/latest/migration.html>`__ for existing users of ``pkg_resources``.",
+    "previous": "Dokumentationen för ``importlib_metadata``, som tillhandahåller en backport av ``importlib.metadata``. Detta inkluderar en `API-referens <https://importlib-metadata.readthedocs.io/en/latest/api.html>`__ för den här modulens klasser och funktioner, samt en `migreringsguide <https://importlib-metadata.readthedocs.io/en/latest/migration.html>`__ för befintliga användare av ``pkg_resources``.",
+    "proposal": "Dokumentationen för ``importlib_metadata``, som tillhandahåller en backport av ``importlib.metadata``. Detta inkluderar en `API-referens <https://importlib-metadata.readthedocs.io/en/latest/api.html>`__ för den här modulens klasser och funktioner, samt en `migreringsguide <https://importlib-metadata.readthedocs.io/en/latest/migration.html>`__ för befintliga användare av ``pkg_resources``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:349c80369e23ae493cb4112ef996a75b:l:sv",
+    "source": "Overview",
+    "previous": "Översikt",
+    "proposal": "Översikt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:ff640da9640bf251c7fc6c579895c9c5:l:sv",
+    "source": "Let's say you wanted to get the version string for a `Distribution Package <https://packaging.python.org/en/latest/glossary/#term-Distribution-Package>`_ you've installed using ``pip``. We start by creating a virtual environment and installing something into it:",
+    "previous": "Låt oss säga att du vill få fram versionssträngen för ett `Distribution Package <https://packaging.python.org/en/latest/glossary/#term-Distribution-Package>`_ som du har installerat med hjälp av ``pip``. Vi börjar med att skapa en virtuell miljö och installerar något i den:",
+    "proposal": "Låt oss säga att du vill få fram versionssträngen för ett `Distribution Package <https://packaging.python.org/en/latest/glossary/#term-Distribution-Package>`_ som du har installerat med hjälp av ``pip``. Vi börjar med att skapa en virtuell miljö och installerar något i den:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:a72736ae95578fee40ba0b1c63f3cba4:l:sv",
+    "source": "$ python -m venv example\n$ source example/bin/activate\n(example) $ python -m pip install wheel",
+    "previous": "$ python -m venv example\n$ source example/bin/activate\n(exempel) $ python -m pip install wheel",
+    "proposal": "$ python -m venv example\n$ source example/bin/activate\n(exempel) $ python -m pip install wheel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:ca96d010ca964fa95a375042501caabd:l:sv",
+    "source": "You can get the version string for ``wheel`` by running the following:",
+    "previous": "Du kan få fram versionssträngen för ``wheel`` genom att köra följande:",
+    "proposal": "Du kan få fram versionssträngen för ``wheel`` genom att köra följande:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:445b18f564ed5339ffbaec80fa10d239:l:sv",
+    "source": "(example) $ python\n>>> from importlib.metadata import version\n>>> version('wheel')\n'0.32.3'",
+    "previous": "(example) $ python\n>>> from importlib.metadata import version\n>>> version('wheel')\n'0.32.3'",
+    "proposal": "(example) $ python\n>>> from importlib.metadata import version\n>>> version('wheel')\n'0.32.3'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:a99655f538bad4ba63941a4e07a78b5c:l:sv",
+    "source": "You can also get a collection of entry points selectable by properties of the EntryPoint (typically 'group' or 'name'), such as ``console_scripts``, ``distutils.commands`` and others. Each group contains a collection of :ref:`EntryPoint <entry-points>` objects.",
+    "previous": "Du kan också få en samling ingångspunkter som kan väljas genom egenskaper hos EntryPoint (vanligtvis 'group' eller 'name'), t.ex. ``console_scripts``, ``distutils.commands`` och andra. Varje grupp innehåller en samling av :ref:`EntryPoint <entry-points>`\\-objekt.",
+    "proposal": "Du kan också få en samling ingångspunkter som kan väljas utifrån egenskaper hos EntryPoint (vanligtvis 'group' eller 'name'), till exempel `console_scripts`, `distutils.commands` och andra. Varje grupp innehåller en samling :ref:`EntryPoint <entry-points>`-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:43af6babbef781d365cb519b8b5e1367:l:sv",
+    "source": "You can get the :ref:`metadata for a distribution <metadata>`::",
+    "previous": "Du kan få :ref:`metadata för en distribution <metadata>`::",
+    "proposal": "Du kan få :ref:`metadata för en distribution <metadata>`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:1d4d1b2f3139802009c188c2be74774a:l:sv",
+    "source": "You can also get a :ref:`distribution's version number <version>`, list its :ref:`constituent files <files>`, and get a list of the distribution's :ref:`requirements`.",
+    "previous": "Du kan också få en :ref:`distributions versionsnummer <version>`, lista dess :ref:`beståndsdelar <files>` och få en lista över distributionens :ref:`requirements`.",
+    "proposal": "Du kan också få en :ref:`distributions versionsnummer <version>`, lista dess :ref:`ingående filer <files>` och få en lista över distributionens :ref:`beroenden <requirements>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:a1b35d9d55010964be79fafffa2a8786:l:sv",
+    "source": "Subclass of :class:`ModuleNotFoundError` raised by several functions in this module when queried for a distribution package which is not installed in the current Python environment.",
+    "previous": "Underklass till :class:`ModuleNotFoundError` som orsakas av flera funktioner i denna modul när de frågar efter ett distributionspaket som inte är installerat i den aktuella Python-miljön.",
+    "proposal": "Underklass till :class:`ModuleNotFoundError` som reses av flera funktioner i denna modul när de tillfrågas om ett distributionspaket som inte är installerat i den aktuella Python-miljön.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:5de4c732992e4caee868098366995848:l:sv",
+    "source": "Functional API",
+    "previous": "Funktionellt API",
+    "proposal": "Funktionellt API",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:b2bf105285405b7e0811bcff86a49f00:l:sv",
+    "source": "This package provides the following functionality via its public API.",
+    "previous": "Detta paket tillhandahåller följande funktionalitet via sitt publika API.",
+    "proposal": "Detta paket tillhandahåller följande funktionalitet via sitt publika API.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:6721140b535172fe116a2efb423e14ee:l:sv",
+    "source": "Entry points",
+    "previous": "Ingångspunkter",
+    "proposal": "Ingångspunkter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:8879a1ef081dd8ee61a475d3a36e2fba:l:sv",
+    "source": "Returns a :class:`EntryPoints` instance describing entry points for the current environment. Any given keyword parameters are passed to the :meth:`!select` method for comparison to the attributes of the individual entry point definitions.",
+    "previous": "Returnerar en :class:`EntryPoints`\\-instans som beskriver entry points för den aktuella miljön. Eventuella nyckelordsparametrar skickas till :meth:`!select`\\-metoden för jämförelse med attributen i de enskilda entry point-definitionerna.",
+    "proposal": "Returnerar en :class:`EntryPoints`-instans som beskriver ingångspunkterna för den aktuella miljön. Eventuella nyckelordsargument skickas till metoden :meth:`!select` för jämförelse med attributen i de enskilda definitionerna av ingångspunkter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:c3fd4a092afbcc55a0761c68b6fac4dd:l:sv",
+    "source": "Details of a collection of installed entry points.",
+    "previous": "Detaljer om en samling installerade inmatningspunkter.",
+    "proposal": "Uppgifter om en samling installerade ingångspunkter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:4089014cb4659da9c2476749479d23e4:l:sv",
+    "source": "Also provides a ``.groups`` attribute that reports all identified entry point groups, and a ``.names`` attribute that reports all identified entry point names.",
+    "previous": "Innehåller även attributet ``.groups`` som rapporterar alla identifierade grupper av entrépunkter och attributet ``.names`` som rapporterar alla identifierade namn på entrépunkter.",
+    "proposal": "Innehåller även attributet ``.groups`` som rapporterar alla identifierade grupper av entrépunkter och attributet ``.names`` som rapporterar alla identifierade namn på entrépunkter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:d7a3965d2b532fc05c05a4978df140ac:l:sv",
+    "source": "Details of an installed entry point.",
+    "previous": "Detaljer om en installerad ingångspunkt.",
+    "proposal": "Detaljer om en installerad ingångspunkt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:f11ad38772fad9a3d4f00096b7d341e1:l:sv",
+    "source": "Each :class:`!EntryPoint` instance has ``.name``, ``.group``, and ``.value`` attributes and a ``.load()`` method to resolve the value. There are also ``.module``, ``.attr``, and ``.extras`` attributes for getting the components of the ``.value`` attribute, and ``.dist`` for obtaining information regarding the distribution package that provides the entry point.",
+    "previous": "Varje :class:`!EntryPoint`\\-instans har attributen ``.name``, ``.group`` och ``.value`` och en ``.load()``\\-metod för att lösa upp värdet. Det finns också attributen ``.module``, ``.attr`` och ``.extras`` för att hämta komponenterna i attributet ``.value`` och ``.dist`` för att hämta information om det distributionspaket som tillhandahåller entrypointen.",
+    "proposal": "Varje :class:`!EntryPoint`-instans har attributen `.name`, `.group` och `.value` samt metoden `.load()` för att lösa upp värdet. Attributen `.module`, `.attr` och `.extras` ger också tillgång till komponenterna i `.value`, medan `.dist` ger information om distributionspaketet som tillhandahåller ingångspunkten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:05102e05e500c7d0f7be7b6ca1d10fa9:l:sv",
+    "source": "Query all entry points::",
+    "previous": "Fråga alla inmatningspunkter::",
+    "proposal": "Fråga efter alla ingångspunkter::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:18e9ab9d38b4bee747de1138e4cd6547:l:sv",
+    "source": "The :func:`!entry_points` function returns a :class:`!EntryPoints` object, a collection of all :class:`!EntryPoint` objects with ``names`` and ``groups`` attributes for convenience::",
+    "previous": "Funktionen :func:`!entry_points` returnerar ett :class:`!EntryPoints`\\-objekt, en samling av alla :class:`!EntryPoint`\\-objekt med attributen ``names`` och ``groups`` för enkelhetens skull::",
+    "proposal": "Funktionen :func:`!entry_points` returnerar ett :class:`!EntryPoints`\\-objekt, en samling av alla :class:`!EntryPoint`\\-objekt med attributen ``names`` och ``groups`` för enkelhetens skull::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:5e00c43fb9b62a313eef6b275c454f9e:l:sv",
+    "source": ":class:`!EntryPoints` has a :meth:`!select` method to select entry points matching specific properties. Select entry points in the ``console_scripts`` group::",
+    "previous": ":class:`!EntryPoints` har en :meth:`!select`\\-metod för att välja entrypunkter som matchar specifika egenskaper. Välj ingångspunkter i gruppen ``console_scripts``::",
+    "proposal": ":class:`!EntryPoints` har en :meth:`!select`\\-metod för att välja entrypunkter som matchar specifika egenskaper. Välj ingångspunkter i gruppen ``console_scripts``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:2cad24917ffb8113516f62718b85f0ba:l:sv",
+    "source": "Equivalently, since :func:`!entry_points` passes keyword arguments through to select::",
+    "previous": "På motsvarande sätt, eftersom :func:`!entry_points` skickar nyckelordsargument vidare till select::",
+    "proposal": "På motsvarande sätt, eftersom :func:`!entry_points` skickar nyckelordsargument vidare till select::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:73d24b266152136aad69c6887bab0071:l:sv",
+    "source": "Pick out a specific script named \"wheel\" (found in the wheel project)::",
+    "previous": "Välj ut ett specifikt skript som heter \"wheel\" (finns i wheel-projektet)::",
+    "proposal": "Välj ut ett specifikt skript som heter \"wheel\" (finns i wheel-projektet)::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:0a812d44c559e247decd8fa722dbb68f:l:sv",
+    "source": "Equivalently, query for that entry point during selection::",
+    "previous": "På motsvarande sätt, fråga efter den ingångspunkten under urvalet::",
+    "proposal": "På motsvarande sätt, fråga efter den ingångspunkten under urvalet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:79e2f160bf2b28f51e993e0f986b3c17:l:sv",
+    "source": "Inspect the resolved entry point::",
+    "previous": "Inspektera den lösta ingångspunkten::",
+    "proposal": "Inspektera den lösta ingångspunkten::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:f687d0fc8e0cf4e48e51ca9c38833b9b:l:sv",
+    "source": ">>> wheel\nEntryPoint(name='wheel', value='wheel.cli:main', group='console_scripts')\n>>> wheel.module\n'wheel.cli'\n>>> wheel.attr\n'main'\n>>> wheel.extras\n[]\n>>> main = wheel.load()\n>>> main\n<function main at 0x103528488>",
+    "previous": ">>> wheel\nEntryPoint(name='wheel', value='wheel.cli:main', group='console_scripts')\n>>> wheel.module\n'wheel.cli'\n>>> wheel.attr\n'main'\n>>> wheel.extras\n[]\n>>> main = wheel.load()\n>>> main\n<function main at 0x103528488>",
+    "proposal": ">>> wheel\nEntryPoint(name='wheel', value='wheel.cli:main', group='console_scripts')\n>>> wheel.module\n'wheel.cli'\n>>> wheel.attr\n'main'\n>>> wheel.extras\n[]\n>>> main = wheel.load()\n>>> main\n<function main at 0x103528488>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:b73d5006a0267e29b0c1cfcfcf381f37:l:sv",
+    "source": "The ``group`` and ``name`` are arbitrary values defined by the package author and usually a client will wish to resolve all entry points for a particular group. Read `the setuptools docs <https://setuptools.pypa.io/en/latest/userguide/entry_point.html>`_ for more information on entry points, their definition, and usage.",
+    "previous": "``group`` och ``name`` är godtyckliga värden som definieras av paketets författare och vanligtvis kommer en klient att vilja lösa alla ingångspunkter för en viss grupp. Läs `the setuptools docs <https://setuptools.pypa.io/en/latest/userguide/entry_point.html>`_ för mer information om ingångspunkter, deras definition och användning.",
+    "proposal": "`group` och `name` är godtyckliga värden som definieras av paketets författare. Vanligen vill en klient lösa upp alla ingångspunkter för en viss grupp. Läs `dokumentationen för setuptools <https://setuptools.pypa.io/en/latest/userguide/entry_point.html>`_ för mer information om ingångspunkter, deras definition och användning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:8782328cb6cc3ac6003dd8265802c432:l:sv",
+    "source": "The \"selectable\" entry points were introduced in ``importlib_metadata`` 3.6 and Python 3.10. Prior to those changes, ``entry_points`` accepted no parameters and always returned a dictionary of entry points, keyed by group. With ``importlib_metadata`` 5.0 and Python 3.12, ``entry_points`` always returns an ``EntryPoints`` object. See :pypi:`backports.entry_points_selectable` for compatibility options.",
+    "previous": "De \"valbara\" ingångspunkterna introducerades i ``importlib_metadata`` 3.6 och Python 3.10. Före dessa ändringar accepterade ``entry_points`` inga parametrar och returnerade alltid en ordbok med ingångspunkter, med grupp som nyckel. Med ``importlib_metadata`` 5.0 och Python 3.12 returnerar ``entry_points`` alltid ett ``EntryPoints``\\ -objekt. Se :pypi:`backports.entry_points_selectable` för kompatibilitetsalternativ.",
+    "proposal": "De ”valbara” ingångspunkterna infördes i `importlib_metadata` 3.6 och Python 3.10. Före ändringarna tog `entry_points` inga parametrar och returnerade alltid en ordbok med ingångspunkter, med grupp som nyckel. Med `importlib_metadata` 5.0 och Python 3.12 returnerar `entry_points` alltid ett `EntryPoints`-objekt. Se :pypi:`backports.entry_points_selectable` för kompatibilitetsalternativ.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:32bf484e59cd6e678e65b4f869eb9979:l:sv",
+    "source": "``EntryPoint`` objects no longer present a tuple-like interface (:meth:`~object.__getitem__`).",
+    "previous": "``EntryPoint``\\ -objekt har inte längre ett tuple-liknande gränssnitt (:meth:`~object.__getitem__`).",
+    "proposal": "``EntryPoint``\\ -objekt har inte längre ett tuple-liknande gränssnitt (:meth:`~object.__getitem__`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:788c24aabd0602c98454402784dec69b:l:sv",
+    "source": "Distribution metadata",
+    "previous": "Metadata för distribution",
+    "proposal": "Metadata för distribution",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:86233192f86e1b9311b3dd028509e567:l:sv",
+    "source": "Return the distribution metadata corresponding to the named distribution package as a :class:`PackageMetadata` instance.",
+    "previous": "Returnerar distributionsmetadata som motsvarar det angivna distributionspaketet som en instans av :class:`PackageMetadata`.",
+    "proposal": "Returnerar distributionsmetadata som motsvarar det angivna distributionspaketet som en instans av :class:`PackageMetadata`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:1bfedd112bde8b372e6d1469867dd905:l:sv",
+    "source": "Raises :exc:`PackageNotFoundError` if the named distribution package is not installed in the current Python environment.",
+    "previous": "Utlöser :exc:`PackageNotFoundError` om det angivna distributionspaketet inte är installerat i den aktuella Python-miljön.",
+    "proposal": "Utlöser :exc:`PackageNotFoundError` om det angivna distributionspaketet inte är installerat i den aktuella Python-miljön.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:66f1ed4ea6e378ccad23125747993f0e:l:sv",
+    "source": "A concrete implementation of the `PackageMetadata protocol <https://importlib-metadata.readthedocs.io/en/latest/api.html#importlib_metadata.PackageMetadata>`_.",
+    "previous": "En konkret implementering av `PackageMetadata-protokollet <https://importlib-metadata.readthedocs.io/en/latest/api.html#importlib_metadata.PackageMetadata>`_.",
+    "proposal": "En konkret implementering av `PackageMetadata-protokollet <https://importlib-metadata.readthedocs.io/en/latest/api.html#importlib_metadata.PackageMetadata>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:043b03d72d5861dc983361c70f24f7fe:l:sv",
+    "source": "In addition to providing the defined protocol methods and attributes, subscripting the instance is equivalent to calling the :meth:`!get` method.",
+    "previous": "Förutom att tillhandahålla de definierade protokollmetoderna och -attributen, motsvarar subskription av instansen anrop av metoden :meth:`!get`.",
+    "proposal": "Utöver de definierade protokollmetoderna och attributen motsvarar indexering av instansen ett anrop av metoden :meth:`!get`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:65154a48aa07cee6fa06b6f2addb0a23:l:sv",
+    "source": "Every `Distribution Package <https://packaging.python.org/en/latest/glossary/#term-Distribution-Package>`_ includes some metadata, which you can extract using the :func:`!metadata` function::",
+    "previous": "Varje `Distributionspaket <https://packaging.python.org/en/latest/glossary/#term-Distribution-Package>`_ innehåller en del metadata, som du kan extrahera med hjälp av funktionen :func:`!metadata`::",
+    "proposal": "Varje `Distributionspaket <https://packaging.python.org/en/latest/glossary/#term-Distribution-Package>`_ innehåller en del metadata, som du kan extrahera med hjälp av funktionen :func:`!metadata`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:771f188e101f05095862a08314018674:l:sv",
+    "source": "The keys of the returned data structure name the metadata keywords, and the values are returned unparsed from the distribution metadata::",
+    "previous": "Nycklarna i den returnerade datastrukturen namnger nyckelorden i metadata och värdena returneras oanalyserade från distributionsmetadata::",
+    "proposal": "Nycklarna i den returnerade datastrukturen namnger nyckelorden i metadata och värdena returneras oanalyserade från distributionsmetadata::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:65240285c7ed12f5cbdeb1cb89dd22c8:l:sv",
+    "source": ":class:`PackageMetadata` also presents a :attr:`!json` attribute that returns all the metadata in a JSON-compatible form per :PEP:`566`::",
+    "previous": ":class:`PackageMetadata` har också ett :attr:`!json`\\-attribut som returnerar alla metadata i JSON-kompatibel form enligt :PEP:`566`::",
+    "proposal": ":class:`PackageMetadata` har också ett :attr:`!json`\\-attribut som returnerar alla metadata i JSON-kompatibel form enligt :PEP:`566`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
