@@ -3935,6 +3935,484 @@ msgstr ""
 "C<$ftp_proxy> pekar på den."
 
 #. type: textblock
+#: docs/guestfs-faq.pod:586
+#, fuzzy
+msgid ""
+"With Squid running and correctly configured, appliance builds should be "
+"reduced to a few minutes."
+msgstr ""
+"När Squid körs och är korrekt konfigurerat bör byggen av hjälpsystemet ta "
+"bara några minuter."
+
+#. type: =head3
+#: docs/guestfs-faq.pod:589
+#, fuzzy
+msgid "How can I speed up libguestfs builds (Debian)?"
+msgstr "Hur kan jag snabba upp byggen av libguestfs (Debian)?"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:591
+#, fuzzy
+msgid ""
+"Hilko Bengen suggests using \"approx\" which is a Debian archive proxy "
+"(L<http://packages.debian.org/approx>).  This tool is documented on Debian "
+"in the approx(8) manual page."
+msgstr ""
+"Hilko Bengen föreslår ”approx”, en proxy för Debians paketarkiv "
+"(L<http://packages.debian.org/approx>). Verktyget beskrivs i Debians "
+"manualsida för approx(8)."
+
+#. type: =head1
+#: docs/guestfs-faq.pod:595
+#, fuzzy
+msgid "SPEED, DISK SPACE USED BY LIBGUESTFS"
+msgstr "HASTIGHET OCH DISKUTRYMME SOM ANVÄNDS AV LIBGUESTFS"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:597
+#, fuzzy
+msgid ""
+"B<Note:> Most of the information in this section has moved: L<guestfs-"
+"performance(1)>."
+msgstr ""
+"B<Observera:> Det mesta av informationen i det här avsnittet har flyttats "
+"till L<guestfs-performance(1)>."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:600
+#, fuzzy
+msgid "Upload or write seem very slow."
+msgstr "Uppladdning eller skrivning verkar gå mycket långsamt."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:602
+#, fuzzy
+msgid ""
+"If the underlying disk is not fully allocated (eg. sparse raw or qcow2) then"
+" writes can be slow because the host operating system has to do costly disk "
+"allocations while you are writing. The solution is to use a fully allocated "
+"format instead, ie. non-sparse raw, or qcow2 with the "
+"C<preallocation=metadata> option."
+msgstr ""
+"Om den underliggande disken inte är fullt allokerad (till exempel gles raw "
+"eller qcow2) kan skrivningar gå långsamt eftersom värdens operativsystem "
+"måste göra kostsamma diskallokeringar medan du skriver. Lösningen är att "
+"använda ett fullt allokerat format, det vill säga raw utan gles allokering "
+"eller qcow2 med alternativet C<preallocation=metadata>."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:608
+#, fuzzy
+msgid "Libguestfs uses too much disk space!"
+msgstr "Libguestfs använder för mycket diskutrymme!"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:610
+#, fuzzy
+msgid "libguestfs caches a large-ish appliance in:"
+msgstr ""
+"libguestfs lagrar ett ganska stort hjälpsystem i cachen i följande katalog:"
+
+#. type: verbatim
+#: docs/guestfs-faq.pod:612
+#, no-wrap, fuzzy
+msgid ""
+" /var/tmp/.guestfs-<UID>\n"
+"\n"
+msgstr ""
+" /var/tmp/.guestfs-<UID>\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:614
+#, fuzzy
+msgid ""
+"If the environment variable C<TMPDIR> is defined, then "
+"F<$TMPDIR/.guestfs-E<lt>UIDE<gt>> is used instead."
+msgstr ""
+"Om miljövariabeln C<TMPDIR> är definierad används i stället "
+"F<$TMPDIR/.guestfs-E<lt>UIDE<gt>>."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:617
+#, fuzzy
+msgid "It is safe to delete this directory when you are not using libguestfs."
+msgstr "Det går bra att ta bort katalogen när du inte använder libguestfs."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:619
+#, fuzzy
+msgid ""
+"virt-sparsify seems to make the image grow to the full size of the virtual "
+"disk"
+msgstr ""
+"virt-sparsify verkar få avbilden att växa till den virtuella diskens fulla "
+"storlek"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:622
+#, fuzzy
+msgid ""
+"If the input to L<virt-sparsify(1)> is raw, then the output will be raw "
+"sparse.  Make sure you are measuring the output with a tool which "
+"understands sparseness such as C<du -sh>.  It can make a huge difference:"
+msgstr ""
+"Om indatan till L<virt-sparsify(1)> är raw blir utdatan gles raw. Se till "
+"att mäta utdatan med ett verktyg som förstår glesa filer, till exempel C<du "
+"-sh>. Det kan göra stor skillnad:"
+
+#. type: verbatim
+#: docs/guestfs-faq.pod:626
+#, no-wrap, fuzzy
+msgid ""
+" $ ls -lh test1.img\n"
+" -rw-rw-r--. 1 rjones rjones 100M Aug  8 08:08 test1.img\n"
+" $ du -sh test1.img\n"
+" 3.6M\ttest1.img\n"
+"\n"
+msgstr ""
+" $ ls -lh test1.img\n"
+" -rw-rw-r--. 1 rjones rjones 100M Aug  8 08:08 test1.img\n"
+" $ du -sh test1.img\n"
+" 3.6M\ttest1.img\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:631
+#, fuzzy
+msgid "(Compare the apparent size B<100M> vs the actual size B<3.6M>)"
+msgstr ""
+"(Jämför den skenbara storleken på B<100M> med den faktiska storleken på "
+"B<3.6M>)"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:633
+#, fuzzy
+msgid ""
+"If all this confuses you, use a non-sparse output format by specifying the "
+"I<--convert> option, eg:"
+msgstr ""
+"Om detta är förvirrande kan du använda ett format utan gles allokering genom"
+" att ange alternativet I<--convert>, till exempel:"
+
+#. type: verbatim
+#: docs/guestfs-faq.pod:636
+#, no-wrap, fuzzy
+msgid ""
+" virt-sparsify --convert qcow2 disk.raw disk.qcow2\n"
+"\n"
+msgstr ""
+" virt-sparsify --convert qcow2 disk.raw disk.qcow2\n"
+"\n"
+
+#. type: =head2
+#: docs/guestfs-faq.pod:638
+#, fuzzy
+msgid "Why doesn't virt-resize work on the disk image in-place?"
+msgstr "Varför arbetar inte virt-resize direkt i diskavbilden?"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:640
+#, fuzzy
+msgid ""
+"Resizing a disk image is very tricky -- especially making sure that you "
+"don't lose data or break the bootloader.  The current method effectively "
+"creates a new disk image and copies the data plus bootloader from the old "
+"one.  If something goes wrong, you can always go back to the original."
+msgstr ""
+"Att ändra storlek på en diskavbild är mycket svårt, särskilt att säkerställa"
+" att inga data går förlorade och att starthanteraren inte skadas. Den "
+"nuvarande metoden skapar i praktiken en ny diskavbild och kopierar data och "
+"starthanteraren från den gamla. Om något går fel kan du alltid återgå till "
+"originalet."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:646
+#, fuzzy
+msgid ""
+"If we were to make virt-resize work in-place then there would have to be "
+"limitations: for example, you wouldn't be allowed to move existing "
+"partitions (because moving data across the same disk is most likely to "
+"corrupt data in the event of a power failure or crash), and LVM would be "
+"very difficult to support (because of the almost arbitrary mapping between "
+"LV content and underlying disk blocks)."
+msgstr ""
+"Om vi skulle låta virt-resize arbeta direkt i avbilden skulle det behövas "
+"begränsningar. Ett exempel är följande: du skulle inte få flytta befintliga "
+"partitioner (eftersom flytt av data inom samma disk med största sannolikhet "
+"skulle skada data vid ett strömavbrott eller en krasch). Det skulle också "
+"vara mycket svårt att stödja LVM (på grund av den nästan godtyckliga "
+"kopplingen mellan innehållet i logiska volymer och underliggande diskblock)."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:653
+#, fuzzy
+msgid ""
+"Another method we have considered is to place a snapshot over the original "
+"disk image, so that the original data is untouched and only differences are "
+"recorded in the snapshot.  You can do this today using C<qemu-img create> + "
+"C<virt-resize>, but qemu currently isn't smart enough to recognize when the "
+"same block is written back to the snapshot as already exists in the backing "
+"disk, so you will find that this doesn't save you any space or time."
+msgstr ""
+"En annan metod vi har övervägt är att lägga en ögonblicksbild ovanpå den "
+"ursprungliga diskavbilden, så att originaldata lämnas orörda och bara "
+"skillnaderna registreras. Det går att göra redan i dag med C<qemu-img "
+"create> + C<virt-resize>, men qemu är för närvarande inte tillräckligt smart"
+" för att känna igen när samma block som redan finns på den underliggande "
+"disken skrivs tillbaka till ögonblicksbilden. Det sparar därför varken "
+"utrymme eller tid."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:661
+#, fuzzy
+msgid ""
+"In summary, this is a hard problem, and what we have now mostly works so we "
+"are reluctant to change it."
+msgstr ""
+"Sammanfattningsvis är detta ett svårt problem, och det vi har nu fungerar "
+"för det mesta, så vi är ovilliga att ändra det."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:664
+#, fuzzy
+msgid "Why doesn't virt-sparsify work on the disk image in-place?"
+msgstr "Varför arbetar inte virt-sparsify direkt i diskavbilden?"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:666
+#, fuzzy
+msgid ""
+"In libguestfs E<ge> 1.26, virt-sparsify can now work on disk images in "
+"place.  Use:"
+msgstr ""
+"Från libguestfs E<ge> 1.26 kan virt-sparsify arbeta direkt i diskavbilder. "
+"Använd följande:"
+
+#. type: verbatim
+#: docs/guestfs-faq.pod:669
+#, no-wrap, fuzzy
+msgid ""
+" virt-sparsify --in-place disk.img\n"
+"\n"
+msgstr ""
+" virt-sparsify --in-place disk.img\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:671
+#, fuzzy
+msgid "But first you should read L<virt-sparsify(1)/IN-PLACE SPARSIFICATION>."
+msgstr "Men läs först L<virt-sparsify(1)/IN-PLACE SPARSIFICATION>."
+
+#. type: =head1
+#: docs/guestfs-faq.pod:673
+#, fuzzy
+msgid "PROBLEMS OPENING DISK IMAGES"
+msgstr "PROBLEM MED ATT ÖPPNA DISKAVBILDER"
+
+#. type: =head2
+#: docs/guestfs-faq.pod:675
+#, fuzzy
+msgid "Remote libvirt guests cannot be opened."
+msgstr "Fjärranslutna libvirt-gäster kan inte öppnas."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:677
+#, fuzzy
+msgid ""
+"Opening remote libvirt guests is not supported at this time.  For example "
+"this won't work:"
+msgstr ""
+"Det går för närvarande inte att öppna fjärranslutna libvirt-gäster. Följande"
+" fungerar till exempel inte:"
+
+#. type: verbatim
+#: docs/guestfs-faq.pod:680
+#, no-wrap, fuzzy
+msgid ""
+" guestfish -c qemu://remote/system -d Guest\n"
+"\n"
+msgstr ""
+" guestfish -c qemu://remote/system -d Guest\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:682
+#, fuzzy
+msgid ""
+"To open remote disks you have to export them somehow, then connect to the "
+"export.  For example if you decided to use NBD:"
+msgstr ""
+"För att öppna fjärrdiskar måste du exportera dem på något sätt och sedan "
+"ansluta till exporten. Om du till exempel väljer NBD:"
+
+#. type: verbatim
+#: docs/guestfs-faq.pod:685
+#, no-wrap, fuzzy
+msgid ""
+" remote$ qemu-nbd -t -p 10809 guest.img\n"
+"  local$ guestfish -a nbd://remote:10809 -i\n"
+"\n"
+msgstr ""
+" remote$ qemu-nbd -t -p 10809 guest.img\n"
+"  local$ guestfish -a nbd://remote:10809 -i\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:688
+#, fuzzy
+msgid ""
+"Other possibilities include ssh (if qemu is recent enough), NFS or iSCSI.  "
+"See L<guestfs(3)/REMOTE STORAGE>."
+msgstr ""
+"Andra möjligheter är ssh (om qemu är tillräckligt nytt), NFS eller iSCSI. Se"
+" L<guestfs(3)/REMOTE STORAGE>."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:691
+#, fuzzy
+msgid "How can I open this strange disk source?"
+msgstr "Hur öppnar jag den här ovanliga diskkällan?"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:693
+#, fuzzy
+msgid ""
+"You have a disk image located inside another system that requires access via"
+" a library / HTTP / REST / proprietary API, or is compressed or archived in "
+"some way.  (One example would be remote access to OpenStack glance images "
+"without actually downloading them.)"
+msgstr ""
+"Du har en diskavbild i ett annat system som kräver åtkomst via ett "
+"bibliotek, HTTP, REST eller ett proprietärt API, eller också är den "
+"komprimerad eller arkiverad på något sätt (ett exempel är fjärråtkomst till "
+"OpenStack glance-avbilder utan att faktiskt hämta dem)"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:698
+#, fuzzy
+msgid ""
+"We have a sister project called nbdkit "
+"(L<https://github.com/libguestfs/nbdkit>).  This project lets you turn any "
+"disk source into an NBD server.  Libguestfs can access NBD servers directly,"
+" eg:"
+msgstr ""
+"Vi har ett systerprojekt som heter nbdkit "
+"(L<https://github.com/libguestfs/nbdkit>). Projektet låter dig göra valfri "
+"diskkälla till en NBD-server. Libguestfs kan komma åt NBD-servrar direkt, "
+"till exempel:"
+
+#. type: verbatim
+#: docs/guestfs-faq.pod:703
+#, no-wrap, fuzzy
+msgid ""
+" guestfish -a nbd://remote\n"
+"\n"
+msgstr ""
+" guestfish -a nbd://remote\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:705
+#, fuzzy
+msgid ""
+"nbdkit is liberally licensed, so you can link it to or include it in "
+"proprietary libraries and code.  It also has a simple, stable plugin API so "
+"you can easily write plugins against the API which will continue to work in "
+"future."
+msgstr ""
+"nbdkit har en tillåtande licens, så du kan länka det till eller inkludera "
+"det i proprietära bibliotek och program. Det har också ett enkelt och "
+"stabilt API för insticksmoduler, så du kan enkelt skriva moduler mot API:et "
+"som fortsätter fungera i framtiden."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:710
+#, fuzzy
+msgid ""
+"Error opening VMDK disks: \"uses a vmdk feature which is not supported by "
+"this qemu version: VMDK version 3\""
+msgstr ""
+"Fel vid öppning av VMDK-diskar: ”uses a vmdk feature which is not supported "
+"by this qemu version: VMDK version 3”"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:712
+#, fuzzy
+msgid ""
+"Qemu (and hence libguestfs) only supports certain VMDK disk images.  Others "
+"won't work, giving this or similar errors."
+msgstr ""
+"Qemu (och därmed libguestfs) stöder bara vissa VMDK-diskavbilder. Andra "
+"fungerar inte och ger det här eller liknande fel."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:715
+#, fuzzy
+msgid ""
+"Ideally someone would fix qemu to support the latest VMDK features, but in "
+"the meantime you have three options:"
+msgstr ""
+"Helst skulle någon ändra qemu så att det stöder de senaste VMDK-"
+"funktionerna, men tills dess har du tre alternativ:"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:732
+#, fuzzy
+msgid ""
+"Use VMware’s proprietary vdiskmanager tool to convert the image to raw "
+"format."
+msgstr ""
+"Använd VMwares proprietära verktyg vdiskmanager för att konvertera avbilden "
+"till raw-format."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:737
+#, fuzzy
+msgid ""
+"Use nbdkit with the proprietary VDDK plugin to live export the disk image as"
+" an NBD source.  This should allow you to read and write the VMDK file."
+msgstr ""
+"Använd nbdkit med den proprietära VDDK-modulen för att exportera "
+"diskavbilden direkt som en NBD-källa. Det bör göra det möjligt att läsa och "
+"skriva VMDK-filen."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:743
+#, fuzzy
+msgid "UFS disks (as used by BSD) cannot be opened."
+msgstr "UFS-diskar (som används av BSD) kan inte öppnas."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:745
+#, fuzzy
+msgid ""
+"The UFS filesystem format has many variants, and these are not self-"
+"identifying.  The Linux kernel has to be told which variant of UFS it has to"
+" use, which libguestfs cannot know."
+msgstr ""
+"UFS-filsystemet har många varianter som inte identifierar sig själva. "
+"Linuxkärnan måste få veta vilken variant den ska använda, något som "
+"libguestfs inte kan avgöra."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:749
+#, fuzzy
+msgid ""
+"You have to pass the right C<ufstype> mount option when mounting these "
+"filesystems."
+msgstr ""
+"Du måste ange rätt monteringsalternativ C<ufstype> när du monterar dessa "
+"filsystem."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:752
+#, fuzzy
+msgid "See L<https://www.kernel.org/doc/Documentation/filesystems/ufs.txt>"
+msgstr "Se L<https://www.kernel.org/doc/Documentation/filesystems/ufs.txt>"
+
+#. type: textblock
 #: docs/guestfs-release-notes-1.34.pod:353
 #, fuzzy
 msgid ""
