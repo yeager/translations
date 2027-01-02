@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:41087968b569246fa135ca6d6991ae52:l:sv",
+    "source": "import socket, ssl\n\ncontext = ssl.SSLContext(ssl.PROTOCOL_TLSv1_2)\ncontext.verify_mode = ssl.CERT_REQUIRED\ncontext.check_hostname = True\ncontext.load_default_certs()\n\ns = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\nssl_sock = context.wrap_socket(s, server_hostname='www.verisign.com')\nssl_sock.connect(('www.verisign.com', 443))",
+    "previous": "import socket, ssl\n\ncontext = ssl.SSLContext(ssl.PROTOCOL_TLSv1_2)\ncontext.verify_mode = ssl.CERT_REQUIRED\ncontext.check_hostname = True\ncontext.load_default_certs()\n\ns = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\nssl_sock = context.wrap_socket(s, server_hostname='www.verisign.com')\nssl_sock.connect(('www.verisign.com', 443))",
+    "proposal": "import socket, ssl\n\ncontext = ssl.SSLContext(ssl.PROTOCOL_TLSv1_2)\ncontext.verify_mode = ssl.CERT_REQUIRED\ncontext.check_hostname = True\ncontext.load_default_certs()\n\ns = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\nssl_sock = context.wrap_socket(s, server_hostname='www.verisign.com')\nssl_sock.connect(('www.verisign.com', 443))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:de0754992ee4fa8611a3df948ab26f17:l:sv",
+    "source": ":attr:`~SSLContext.verify_mode` is now automatically changed to :data:`CERT_REQUIRED`  when hostname checking is enabled and :attr:`~SSLContext.verify_mode` is :data:`CERT_NONE`. Previously the same operation would have failed with a :exc:`ValueError`.",
+    "previous": ":attr:`~SSLContext.verify_mode` ändras nu automatiskt till :data:`CERT_REQUIRED` när kontroll av värdnamn är aktiverat och :attr:`~SSLContext.verify_mode` är :data:`CERT_NONE`. Tidigare skulle samma operation ha misslyckats med ett :exc:`ValueError`.",
+    "proposal": ":attr:`~SSLContext.verify_mode` ändras nu automatiskt till :data:`CERT_REQUIRED` när kontroll av värdnamn är aktiverat och :attr:`~SSLContext.verify_mode` är :data:`CERT_NONE`. Tidigare skulle samma operation ha misslyckats med ett :exc:`ValueError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:868dade24e2faf6dc8c44844cd55ac20:l:sv",
+    "source": "Write TLS keys to a keylog file, whenever key material is generated or received. The keylog file is designed for debugging purposes only. The file format is specified by NSS and used by many traffic analyzers such as Wireshark. The log file is opened in append-only mode. Writes are synchronized between threads, but not between processes.",
+    "previous": "Skriv TLS-nycklar till en keylog-fil när nyckelmaterial genereras eller tas emot. Keylog-filen är endast avsedd för felsökningsändamål. Filformatet specificeras av NSS och används av många trafikanalysatorer, t.ex. Wireshark. Loggfilen öppnas i append-only-läge. Skrivningar synkroniseras mellan trådar, men inte mellan processer.",
+    "proposal": "Skriv TLS-nycklar till en keylog-fil när nyckelmaterial genereras eller tas emot. Keylog-filen är endast avsedd för felsökningsändamål. Filformatet specificeras av NSS och används av många trafikanalysatorer, t.ex. Wireshark. Loggfilen öppnas i append-only-läge. Skrivningar synkroniseras mellan trådar, men inte mellan processer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:bbbd87ddc1c9a9a648d60d1bd2f20e81:l:sv",
+    "source": "A :class:`TLSVersion` enum member representing the highest supported TLS version. The value defaults to :attr:`TLSVersion.MAXIMUM_SUPPORTED`. The attribute is read-only for protocols other than :const:`PROTOCOL_TLS`, :const:`PROTOCOL_TLS_CLIENT`, and :const:`PROTOCOL_TLS_SERVER`.",
+    "previous": "En :class:`TLSVersion` enum-medlem som representerar den högsta TLS-versionen som stöds. Standardvärdet är :attr:`TLSVersion.MAXIMUM_SUPPORTED`. Attributet är skrivskyddat för andra protokoll än :const:`PROTOCOL_TLS`, :const:`PROTOCOL_TLS_CLIENT` och :const:`PROTOCOL_TLS_SERVER`.",
+    "proposal": "En :class:`TLSVersion` uppräkningsvärde som representerar den högsta TLS-versionen som stöds. Standardvärdet är :attr:`TLSVersion.MAXIMUM_SUPPORTED`. Attributet är skrivskyddat för andra protokoll än :const:`PROTOCOL_TLS`, :const:`PROTOCOL_TLS_CLIENT` och :const:`PROTOCOL_TLS_SERVER`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:e95a3bd9b6c1350bead7b36e80599e39:l:sv",
+    "source": "Like :attr:`SSLContext.maximum_version` except it is the lowest supported version or :attr:`TLSVersion.MINIMUM_SUPPORTED`.",
+    "previous": "Som :attr:`SSLContext.maximum_version` förutom att det är den lägsta versionen som stöds eller :attr:`TLSVersion.MINIMUM_SUPPORTED`.",
+    "proposal": "Som :attr:`SSLContext.maximum_version` förutom att det är den lägsta versionen som stöds eller :attr:`TLSVersion.MINIMUM_SUPPORTED`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:c42ffb478a981997e88aefb253503a36:l:sv",
+    "source": "Control the number of TLS 1.3 session tickets of a :const:`PROTOCOL_TLS_SERVER` context. The setting has no impact on TLS 1.0 to 1.2 connections.",
+    "previous": "Styr antalet TLS 1.3-sessionsbiljetter för en :const:`PROTOCOL_TLS_SERVER`\\-kontext. Inställningen har ingen inverkan på TLS 1.0 till 1.2-anslutningar.",
+    "proposal": "Styr antalet TLS 1.3-sessionsbiljetter för en :const:`PROTOCOL_TLS_SERVER`\\-kontext. Inställningen har ingen inverkan på TLS 1.0 till 1.2-anslutningar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:5ac3e452b00d6d8a66a34d52d01cb663:l:sv",
+    "source": "An integer representing the set of SSL options enabled on this context. The default value is :data:`OP_ALL`, but you can specify other options such as :data:`OP_NO_SSLv2` by ORing them together.",
+    "previous": "Ett heltal som representerar den uppsättning SSL-alternativ som är aktiverade i detta sammanhang. Standardvärdet är :data:`OP_ALL`, men du kan ange andra alternativ som t.ex. :data:`OP_NO_SSLv2` genom att sätta ihop dem med OR.",
+    "proposal": "Ett heltal som representerar den uppsättning SSL-alternativ som är aktiverade i detta sammanhang. Standardvärdet är :data:`OP_ALL`, men du kan ange andra alternativ som t.ex. :data:`OP_NO_SSLv2` genom att sätta ihop dem med OR.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:7fcb7cc18fd4cad1d0e70ed6bbf355fc:l:sv",
+    "source": ":attr:`SSLContext.options` returns :class:`Options` flags:",
+    "previous": ":attr:`SSLContext.options` returnerar :class:`Options` flaggor:",
+    "proposal": ":attr:`SSLContext.options` returnerar :class:`Options` flaggor:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:60492350178091e12b0bb8f74d73faa8:l:sv",
+    "source": "All ``OP_NO_SSL*`` and ``OP_NO_TLS*`` options have been deprecated since Python 3.7. Use :attr:`SSLContext.minimum_version` and :attr:`SSLContext.maximum_version` instead.",
+    "previous": "Alla ``OP_NO_SSL*`` och ``OP_NO_TLS*`` alternativ har blivit föråldrade sedan Python 3.7. Använd :attr:`SSLContext.minimum_version` och :attr:`SSLContext.maximum_version` istället.",
+    "proposal": "Alla ``OP_NO_SSL*`` och ``OP_NO_TLS*`` alternativ har blivit föråldrade sedan Python 3.7. Använd :attr:`SSLContext.minimum_version` och :attr:`SSLContext.maximum_version` istället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:2a76f804fd380ac64e97bca78a5a169c:l:sv",
+    "source": "Enable TLS 1.3 post-handshake client authentication. Post-handshake auth is disabled by default and a server can only request a TLS client certificate during the initial handshake. When enabled, a server may request a TLS client certificate at any time after the handshake.",
+    "previous": "Aktivera TLS 1.3-klientautentisering efter handskakning. Autentisering efter handskakning är inaktiverad som standard och en server kan bara begära ett TLS-klientcertifikat under den inledande handskakningen. När den är aktiverad kan en server begära ett TLS-klientcertifikat när som helst efter handskakningen.",
+    "proposal": "Aktivera TLS 1.3-klientautentisering efter handskakning. Autentisering efter handskakning är inaktiverad som standard och en server kan bara begära ett TLS-klientcertifikat under den inledande handskakningen. När den är aktiverad kan en server begära ett TLS-klientcertifikat när som helst efter handskakningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:330c1fdf739df0cbc2e81cb4aaefc803:l:sv",
+    "source": "When enabled on client-side sockets, the client signals the server that it supports post-handshake authentication.",
+    "previous": "När den är aktiverad på sockets på klientsidan signalerar klienten till servern att den stöder autentisering efter handskakning.",
+    "proposal": "När den är aktiverad på sockets på klientsidan signalerar klienten till servern att den stöder autentisering efter handskakning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:11dd6275cf5d8cb64f05d8b3d0f1877e:l:sv",
+    "source": "When enabled on server-side sockets, :attr:`SSLContext.verify_mode` must be set to :data:`CERT_OPTIONAL` or :data:`CERT_REQUIRED`, too. The actual client cert exchange is delayed until :meth:`SSLSocket.verify_client_post_handshake` is called and some I/O is performed.",
+    "previous": "När det är aktiverat på server-sidans socklar måste :attr:`SSLContext.verify_mode` också vara inställt på :data:`CERT_OPTIONAL` eller :data:`CERT_REQUIRED`. Det faktiska utbytet av klientcertifikat fördröjs tills :meth:`SSLSocket.verify_client_post_handshake` anropas och vissa I/O utförs.",
+    "proposal": "När det är aktiverat på server-sidans socklar måste :attr:`SSLContext.verify_mode` också vara inställt på :data:`CERT_OPTIONAL` eller :data:`CERT_REQUIRED`. Det faktiska utbytet av klientcertifikat fördröjs tills :meth:`SSLSocket.verify_client_post_handshake` anropas och vissa I/O utförs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:f3376aeb32d93dfd94676114293ead9f:l:sv",
+    "source": "The protocol version chosen when constructing the context.  This attribute is read-only.",
+    "previous": "Den protokollversion som valdes när kontexten konstruerades.  Detta attribut är skrivskyddat.",
+    "proposal": "Den protokollversion som valdes när kontexten konstruerades.  Detta attribut är skrivskyddat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:10191e39a7ce6ed742afbc91b6040284:l:sv",
+    "source": "Whether :attr:`~SSLContext.check_hostname` falls back to verify the cert's subject common name in the absence of a subject alternative name extension (default: true).",
+    "previous": "Om :attr:`~SSLContext.check_hostname` faller tillbaka för att verifiera certets gemensamma ämnesnamn i avsaknad av ett alternativt ämnesnamnstillägg (standard: true).",
+    "proposal": "Om :attr:`~SSLContext.check_hostname` faller tillbaka för att verifiera certets gemensamma ämnesnamn i avsaknad av ett alternativt ämnesnamnstillägg (standard: true).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:fbf39f1df652fe31fda319174fae52b7:l:sv",
+    "source": "The flag had no effect with OpenSSL before version 1.1.1l. Python 3.8.9, 3.9.3, and 3.10 include workarounds for previous versions.",
+    "previous": "Flaggan hade ingen effekt med OpenSSL före version 1.1.1l. Python 3.8.9, 3.9.3 och 3.10 innehåller lösningar för tidigare versioner.",
+    "proposal": "Flaggan hade ingen effekt med OpenSSL före version 1.1.1l. Python 3.8.9, 3.9.3 och 3.10 innehåller tillfälliga lösningar för tidigare versioner.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:1d5f2b1dc45ad632da3afae0238b258c:l:sv",
+    "source": "An integer representing the `security level <https://docs.openssl.org/master/man3/SSL_CTX_get_security_level/>`_ for the context. This attribute is read-only.",
+    "previous": "Ett heltal som representerar `säkerhetsnivån <https://docs.openssl.org/master/man3/SSL_CTX_get_security_level/>`_ för kontexten. Detta attribut är skrivskyddat.",
+    "proposal": "Ett heltal som representerar `säkerhetsnivån <https://docs.openssl.org/master/man3/SSL_CTX_get_security_level/>`_ för kontexten. Detta attribut är skrivskyddat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:67f2617339f5e41a4da65dc881801666:l:sv",
+    "source": "The flags for certificate verification operations. You can set flags like :data:`VERIFY_CRL_CHECK_LEAF` by ORing them together. By default OpenSSL does neither require nor verify certificate revocation lists (CRLs).",
+    "previous": "Flaggorna för verifiering av certifikat. Du kan ange flaggor som :data:`VERIFY_CRL_CHECK_LEAF` genom att sätta ihop dem med OR. Som standard varken kräver eller verifierar OpenSSL återkallningslistor för certifikat (CRL).",
+    "proposal": "Flaggorna för verifiering av certifikat. Du kan ange flaggor som :data:`VERIFY_CRL_CHECK_LEAF` genom att sätta ihop dem med OR. Som standard varken kräver eller verifierar OpenSSL återkallningslistor för certifikat (CRL).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:c63c335220f9fa7b364e4321fe2d3ac2:l:sv",
+    "source": ":attr:`SSLContext.verify_flags` returns :class:`VerifyFlags` flags:",
+    "previous": ":attr:`SSLContext.verify_flags` returnerar :class:`VerifyFlags` flaggor:",
+    "proposal": ":attr:`SSLContext.verify_flags` returnerar :class:`VerifyFlags` flaggor:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:dd9e0eac15ad3c4263b7a09dbb208cf6:l:sv",
+    "source": "Whether to try to verify other peers' certificates and how to behave if verification fails.  This attribute must be one of :data:`CERT_NONE`, :data:`CERT_OPTIONAL` or :data:`CERT_REQUIRED`.",
+    "previous": "Om man ska försöka verifiera andra peers certifikat och hur man ska agera om verifieringen misslyckas.  Detta attribut måste vara ett av :data:`CERT_NONE`, :data:`CERT_OPTIONAL` eller :data:`CERT_REQUIRED`.",
+    "proposal": "Om man ska försöka verifiera andra peers certifikat och hur man ska agera om verifieringen misslyckas.  Detta attribut måste vara ett av :data:`CERT_NONE`, :data:`CERT_OPTIONAL` eller :data:`CERT_REQUIRED`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:6205eac624fe383f5174dd4a3ec497dd:l:sv",
+    "source": ":attr:`SSLContext.verify_mode` returns :class:`VerifyMode` enum:",
+    "previous": ":attr:`SSLContext.verify_mode` returnerar :class:`VerifyMode` enum:",
+    "proposal": ":attr:`SSLContext.verify_mode` returnerar :class:`VerifyMode` enum:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:839af107f0ef90888adaeffcd1f9ad01:l:sv",
+    "source": "Enables TLS-PSK (pre-shared key) authentication on a client-side connection.",
+    "previous": "Aktiverar TLS-PSK-autentisering (pre-shared key) på en anslutning på klientsidan.",
+    "proposal": "Aktiverar TLS-PSK-autentisering (pre-shared key) på en anslutning på klientsidan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:41507fcbbee173b57edf6a65f9389bdc:l:sv",
+    "source": "In general, certificate based authentication should be preferred over this method.",
+    "previous": "I allmänhet bör certifikatbaserad autentisering föredras framför denna metod.",
+    "proposal": "I allmänhet bör certifikatbaserad autentisering föredras framför denna metod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:8030513e9456bf6d7c132553a567832d:l:sv",
+    "source": "Setting ``callback`` to :const:`None` removes any existing callback.",
+    "previous": "Om ``callback`` sätts till :const:`None` tas alla befintliga callbacks bort.",
+    "proposal": "Om ``callback`` sätts till :const:`None` tas alla befintliga återanropsfunktioner bort.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:a3f97f5d59fd1fa9ff922fa354a13bf8:l:sv",
+    "source": "When using TLS 1.3:",
+    "previous": "När du använder TLS 1.3:",
+    "proposal": "När du använder TLS 1.3:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:32084722547a5cdfec9e0d5d0659b95e:l:sv",
+    "source": "the ``hint`` parameter is always :const:`None`.",
+    "previous": "parametern ``hint`` är alltid :const:`None`.",
+    "proposal": "parametern ``hint`` är alltid :const:`None`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:5156998a8ab18ff2899fff36b4f25a24:l:sv",
+    "source": "client-identity must be a non-empty string.",
+    "previous": "client-identity måste vara en icke-tom sträng.",
+    "proposal": "client-identity måste vara en icke-tom sträng.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:6f05abfddd76e60c7e9eda325554fde8:l:sv",
+    "source": "Example usage::",
+    "previous": "Exempel på användning::",
+    "proposal": "Exempel på användning::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:fa4500ea2a2ccaf7070bf89ba6e8ff8f:l:sv",
+    "source": "This method will raise :exc:`NotImplementedError` if :data:`HAS_PSK` is ``False``.",
+    "previous": "Denna metod ger upphov till :exc:`NotImplementedError` om :data:`HAS_PSK` är ``False``.",
+    "proposal": "Denna metod ger upphov till :exc:`NotImplementedError` om :data:`HAS_PSK` är ``False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:f3ade65f4f82e2b3ce0e66cdddf1e836:l:sv",
+    "source": "Enables TLS-PSK (pre-shared key) authentication on a server-side connection.",
+    "previous": "Aktiverar TLS-PSK-autentisering (pre-shared key) för en anslutning på serversidan.",
+    "proposal": "Aktiverar TLS-PSK-autentisering (pre-shared key) för en anslutning på serversidan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:d14fa4bc452b517b0cddc56109ce46f6:l:sv",
+    "source": "The parameter ``identity_hint`` is an optional identity hint string sent to the client. The string must be less than or equal to ``256`` octets when UTF-8 encoded.",
+    "previous": "Parametern ``identity_hint`` är en valfri identitetshintsträng som skickas till klienten. Strängen måste vara mindre än eller lika med ``256`` oktetter när den är UTF-8-kodad.",
+    "proposal": "Parametern ``identity_hint`` är en valfri identitetshintsträng som skickas till klienten. Strängen måste vara mindre än eller lika med ``256`` oktetter när den är UTF-8-kodad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:a16ee60ae335765dc4f9d9bdccbe7ec5:l:sv",
+    "source": "context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)\ncontext.maximum_version = ssl.TLSVersion.TLSv1_2\ncontext.set_ciphers('PSK')\n\n# A simple lambda:\npsk = bytes.fromhex('c0ffee')\ncontext.set_psk_server_callback(lambda identity: psk)\n\n# A table using the identity of the client:\npsk_table = { 'ClientId_1': bytes.fromhex('c0ffee'),\n              'ClientId_2': bytes.fromhex('facade')\n}\ndef callback(identity):\n    return psk_table.get(identity, b'')\ncontext.set_psk_server_callback(callback, 'ServerId_1')",
+    "previous": "context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)\ncontext.maximum_version = ssl.TLSVersion.TLSv1_2\ncontext.set_ciphers('PSK')\n\n# En enkel lambda:\npsk = bytes.fromhex('c0ffee')\ncontext.set_psk_server_callback(lambda identitet: psk)\n\n# En tabell som använder klientens identitet:\npsk_table = { 'ClientId_1': bytes.fromhex('c0ffee'),\n              'ClientId_2': bytes.fromhex('facade')\n}\ndef callback(identitet):\n    return psk_table.get(identitet, b'')\ncontext.set_psk_server_callback(callback, 'ServerId_1')",
+    "proposal": "context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)\ncontext.maximum_version = ssl.TLSVersion.TLSv1_2\ncontext.set_ciphers('PSK')\n\n# En enkel lambda:\npsk = bytes.fromhex('c0ffee')\ncontext.set_psk_server_callback(lambda identity: psk)\n\n# A table using the identity of the client:\npsk_table = { 'ClientId_1': bytes.fromhex('c0ffee'),\n              'ClientId_2': bytes.fromhex('facade')\n}\ndef callback(identity):\n    return psk_table.get(identity, b'')\ncontext.set_psk_server_callback(callback, 'ServerId_1')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:93fd76229151e5db00b2058f0d991774:l:sv",
+    "source": "Certificates",
+    "previous": "Diplom",
+    "proposal": "Certifikat",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:1f4c84b0a7730e60d3f574bd0926ec65:l:sv",
+    "source": "Certificates in general are part of a public-key / private-key system.  In this system, each *principal*, (which may be a machine, or a person, or an organization) is assigned a unique two-part encryption key.  One part of the key is public, and is called the *public key*; the other part is kept secret, and is called the *private key*.  The two parts are related, in that if you encrypt a message with one of the parts, you can decrypt it with the other part, and **only** with the other part.",
+    "previous": "Certifikat är i allmänhet en del av ett system med offentliga nycklar och privata nycklar.  I detta system tilldelas varje *principal* (som kan vara en maskin, en person eller en organisation) en unik krypteringsnyckel i två delar.  Den ena delen av nyckeln är offentlig och kallas *public key*; den andra delen hålls hemlig och kallas *private key*.  De två delarna är relaterade på så sätt att om man krypterar ett meddelande med den ena delen kan man dekryptera det med den andra delen, och **endast** med den andra delen.",
+    "proposal": "Certifikat är i allmänhet en del av ett system med offentliga nycklar och privata nycklar.  I detta system tilldelas varje *principal* (som kan vara en maskin, en person eller en organisation) en unik krypteringsnyckel i två delar.  Den ena delen av nyckeln är offentlig och kallas *public key*; den andra delen hålls hemlig och kallas *private key*.  De två delarna är relaterade på så sätt att om man krypterar ett meddelande med den ena delen kan man dekryptera det med den andra delen, och **endast** med den andra delen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:011273f36f1796100b697c194ed983f8:l:sv",
+    "source": "A certificate contains information about two principals.  It contains the name of a *subject*, and the subject's public key.  It also contains a statement by a second principal, the *issuer*, that the subject is who they claim to be, and that this is indeed the subject's public key.  The issuer's statement is signed with the issuer's private key, which only the issuer knows.  However, anyone can verify the issuer's statement by finding the issuer's public key, decrypting the statement with it, and comparing it to the other information in the certificate. The certificate also contains information about the time period over which it is valid.  This is expressed as two fields, called \"notBefore\" and \"notAfter\".",
+    "previous": "Ett certifikat innehåller information om två huvudmän.  Det innehåller namnet på en *subjekt* och subjektets publika nyckel.  Det innehåller också ett uttalande från en andra huvudman, *utfärdaren*, om att subjektet är den hen utger sig för att vara och att detta verkligen är subjektets publika nyckel.  Utfärdarens uttalande är signerat med utfärdarens privata nyckel, som endast utfärdaren känner till.  Vem som helst kan dock verifiera utfärdarens uttalande genom att hitta utfärdarens publika nyckel, dekryptera uttalandet med den och jämföra det med den övriga informationen i certifikatet. Certifikatet innehåller också information om den tidsperiod under vilken det är giltigt.  Detta uttrycks som två fält, kallade \"notBefore\" och \"notAfter\".",
+    "proposal": "Ett certifikat innehåller information om två huvudmän.  Det innehåller namnet på en *subjekt* och subjektets publika nyckel.  Det innehåller också ett uttalande från en andra huvudman, *utfärdaren*, om att subjektet är den hen utger sig för att vara och att detta verkligen är subjektets publika nyckel.  Utfärdarens uttalande är signerat med utfärdarens privata nyckel, som endast utfärdaren känner till.  Vem som helst kan dock verifiera utfärdarens uttalande genom att hitta utfärdarens publika nyckel, dekryptera uttalandet med den och jämföra det med den övriga informationen i certifikatet. Certifikatet innehåller också information om den tidsperiod under vilken det är giltigt.  Detta uttrycks som två fält, kallade \"notBefore\" och \"notAfter\".",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:d55b997da283ac168dcbfb224ccae25a:l:sv",
+    "source": "In the Python use of certificates, a client or server can use a certificate to prove who they are.  The other side of a network connection can also be required to produce a certificate, and that certificate can be validated to the satisfaction of the client or server that requires such validation.  The connection attempt can be set to raise an exception if the validation fails. Validation is done automatically, by the underlying OpenSSL framework; the application need not concern itself with its mechanics.  But the application does usually need to provide sets of certificates to allow this process to take place.",
+    "previous": "I Python-användningen av certifikat kan en klient eller server använda ett certifikat för att bevisa vem de är.  Den andra sidan av en nätverksanslutning kan också krävas på ett certifikat, och det certifikatet kan valideras på ett sätt som tillfredsställer den klient eller server som kräver sådan validering.  Anslutningsförsöket kan ställas in så att ett undantag utlöses om valideringen misslyckas. Valideringen görs automatiskt av det underliggande OpenSSL-ramverket och applikationen behöver inte bekymra sig om hur det fungerar.  Men applikationen behöver vanligtvis tillhandahålla uppsättningar av certifikat för att denna process ska kunna äga rum.",
+    "proposal": "I Python-användningen av certifikat kan en klient eller server använda ett certifikat för att bevisa vem de är.  Den andra sidan av en nätverksanslutning kan också krävas på ett certifikat, och det certifikatet kan valideras på ett sätt som tillfredsställer den klient eller server som kräver sådan validering.  Anslutningsförsöket kan ställas in så att ett undantag utlöses om valideringen misslyckas. Valideringen görs automatiskt av det underliggande OpenSSL-ramverket och applikationen behöver inte bekymra sig om hur det fungerar.  Men applikationen behöver vanligtvis tillhandahålla uppsättningar av certifikat för att denna process ska kunna äga rum.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:d00a59067e4b6a6a2574284595b188bc:l:sv",
+    "source": "Python uses files to contain certificates.  They should be formatted as \"PEM\" (see :rfc:`1422`), which is a base-64 encoded form wrapped with a header line and a footer line::",
+    "previous": "Python använder filer för att innehålla certifikat.  De bör formateras som \"PEM\" (se :rfc:`1422`), vilket är en bas-64-kodad form omsluten av en rubrikrad och en sidfot:",
+    "proposal": "Python använder filer för att innehålla certifikat.  De bör formateras som \"PEM\" (se :rfc:`1422`), vilket är en bas-64-kodad form omsluten av en rubrikrad och en sidfot:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:ab986e634743adc471110594ba9ce89f:l:sv",
+    "source": "-----BEGIN CERTIFICATE-----\n... (certificate in base64 PEM encoding) ...\n-----END CERTIFICATE-----",
+    "previous": "-----BEGIN CERTIFIKAT-----\n... (certifikat i base64 PEM-kodning) ...\n-----SLUTA CERTIFIKAT-----",
+    "proposal": "-----BEGIN CERTIFICATE-----\n... (certificate in base64 PEM encoding) ...\n-----END CERTIFICATE-----",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:16f72b36627184ba48c17358888ffbf0:l:sv",
+    "source": "Certificate chains",
+    "previous": "Certifikatkedjor",
+    "proposal": "Certifikatkedjor",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:f90fb4280d6b9b2bb34df617b83d5919:l:sv",
+    "source": "The Python files which contain certificates can contain a sequence of certificates, sometimes called a *certificate chain*.  This chain should start with the specific certificate for the principal who \"is\" the client or server, and then the certificate for the issuer of that certificate, and then the certificate for the issuer of *that* certificate, and so on up the chain till you get to a certificate which is *self-signed*, that is, a certificate which has the same subject and issuer, sometimes called a *root certificate*.  The certificates should just be concatenated together in the certificate file.  For example, suppose we had a three certificate chain, from our server certificate to the certificate of the certification authority that signed our server certificate, to the root certificate of the agency which issued the certification authority's certificate::",
+    "previous": "De Python-filer som innehåller certifikat kan innehålla en sekvens av certifikat, ibland kallad en *certifikatkedja*.  Denna kedja bör börja med det specifika certifikatet för den principal som \"är\" klienten eller servern, och sedan certifikatet för utfärdaren av det certifikatet, och sedan certifikatet för utfärdaren av *det* certifikatet, och så vidare upp i kedjan tills man kommer till ett certifikat som är *självsignerat*, det vill säga ett certifikat som har samma subject och utfärdare, ibland kallat ett *rotcertifikat*.  Certifikaten ska bara sammankopplas i certifikatfilen.  Anta till exempel att vi har en kedja med tre certifikat, från vårt servercertifikat till certifikatet för den certifikatutfärdare som signerade vårt servercertifikat, till rotcertifikatet för den myndighet som utfärdade certifikatutfärdarens certifikat::",
+    "proposal": "De Python-filer som innehåller certifikat kan innehålla en sekvens av certifikat, ibland kallad en *certifikatkedja*.  Denna kedja bör börja med det specifika certifikatet för den principal som \"är\" klienten eller servern, och sedan certifikatet för utfärdaren av det certifikatet, och sedan certifikatet för utfärdaren av *det* certifikatet, och så vidare upp i kedjan tills man kommer till ett certifikat som är *självsignerat*, det vill säga ett certifikat som har samma subject och utfärdare, ibland kallat ett *rotcertifikat*.  Certifikaten ska bara sammankopplas i certifikatfilen.  Anta till exempel att vi har en kedja med tre certifikat, från vårt servercertifikat till certifikatet för den certifikatutfärdare som signerade vårt servercertifikat, till rotcertifikatet för den myndighet som utfärdade certifikatutfärdarens certifikat::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:beaf15b02ebe8343ea5133b0b11efaa3:l:sv",
+    "source": "-----BEGIN CERTIFICATE-----\n... (certificate for your server)...\n-----END CERTIFICATE-----\n-----BEGIN CERTIFICATE-----\n... (the certificate for the CA)...\n-----END CERTIFICATE-----\n-----BEGIN CERTIFICATE-----\n... (the root certificate for the CA's issuer)...\n-----END CERTIFICATE-----",
+    "previous": "-----BÖRJA CERTIFIKAT-----\n... (certifikat för din server) ...\n-----AVSLUTA CERTIFIKAT-----\n-----BÖRJAR CERTIFIKAT-----\n... (certifikatet för CA) ...\n-----AVSLUTA CERTIFIKAT-----\n-----BÖRJAR CERTIFIKAT-----\n... (rotcertifikatet för CA:s utfärdare)...\n-----AVSLUTA CERTIFIKAT-----",
+    "proposal": "-----BEGIN CERTIFICATE-----\n... (certificate for your server)...\n-----END CERTIFICATE-----\n-----BEGIN CERTIFICATE-----\n... (the certificate for the CA)...\n-----END CERTIFICATE-----\n-----BEGIN CERTIFICATE-----\n... (the root certificate for the CA's issuer)...\n-----END CERTIFICATE-----",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
