@@ -1,0 +1,1 @@
+Reviewed entries 2400–2449 (zero-based). All 50 version notices preserve names, URLs and version numbers. No changes needed. Automated warnings concern version punctuation and names. Manual comparison performed. Weblate submission remains pending.
