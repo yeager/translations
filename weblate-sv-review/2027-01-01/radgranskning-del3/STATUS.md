@@ -4,19 +4,19 @@ Antal avser lokala ögonblicksbilder. Språkligt lästa rader räknas separat fr
 
 | Projekt | Rader | Språkligt lästa | Återlästa ändringar | Redan på plats | Övriga publiceringsstatusar |
 |---|---:|---:|---:|---:|---|
-| cooktrace | 3636 | 3635 | 3365 | 2 | — |
+| cooktrace | 3636 | 3635 | 3361 | 2 | readback-unavailable 7 |
 | lxd | 1519 | 1519 | 0 | 0 | blocked 1382 |
 | muos | 4510 | 4510 | 3854 | 0 | source-changed 1 |
 | open-web-calendar | 575 | 575 | 411 | 27 | changed 4, read-only 23 |
 | openatv | 9101 | 9101 | 2419 | 0 | — |
 | pokemon-studio | 2108 | 2108 | 18 | 9 | — |
-| rebel-toolbox | 30525 | 9015 | 4813 | 4 | changed 69, proposed 2164, readback-mismatch 1 |
+| rebel-toolbox | 30525 | 12805 | 4813 | 4 | changed 69, proposed 2164, readback-mismatch 1 |
 | scribus | 7678 | 7616 | 0 | 0 | blocked 2977 |
 | trail-sense | 2205 | 2142 | 206 | 0 | blocked 191, read-only 2 |
 
 ## Komponenter
 
-- cooktrace/app — 3635/3636 språkligt lästa, publicering {'verified': 3365, 'already-present': 2}
+- cooktrace/app — 3635/3636 språkligt lästa, publicering {'verified': 3361, 'readback-unavailable': 7, 'already-present': 2}
 - cooktrace/glossary — 0/0 språkligt lästa, publicering {}
 - lxd/lxd — 1519/1519 språkligt lästa, publicering {'blocked': 1382}
 - muos/mux — 4510/4510 språkligt lästa, publicering {'verified': 3854, 'source-changed': 1}
@@ -36,7 +36,7 @@ Antal avser lokala ögonblicksbilder. Språkligt lästa rader räknas separat fr
 - openatv/enigma2-7-0-po — 8576/8576 språkligt lästa, publicering {'verified': 2255}
 - openatv/metrixhd — 525/525 språkligt lästa, publicering {'verified': 164}
 - pokemon-studio/pokemon-studio — 2108/2108 språkligt lästa, publicering {'already-present': 9, 'verified': 18}
-- rebel-toolbox/rebel-documentation — 5911/16154 språkligt lästa, publicering {'verified': 1466, 'readback-mismatch': 1, 'proposed': 2164, 'changed': 1}
+- rebel-toolbox/rebel-documentation — 9701/16154 språkligt lästa, publicering {'verified': 1466, 'readback-mismatch': 1, 'proposed': 2164, 'changed': 1}
 - rebel-toolbox/rebel-editor — 3104/3104 språkligt lästa, publicering {'verified': 2657, 'changed': 68, 'already-present': 4}
 - rebel-toolbox/rebel-engine-api — 0/11267 språkligt lästa, publicering {'verified': 690}
 - scribus/scribus-development — 7616/7678 språkligt lästa, publicering {'blocked': 2977}
