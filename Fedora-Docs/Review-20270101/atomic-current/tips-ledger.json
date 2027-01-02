@@ -1,0 +1,518 @@
+[
+  {
+    "id": 44295815,
+    "previous_target": "Tips och tricks",
+    "target": "Tips och knep",
+    "readonly": false
+  },
+  {
+    "id": 44295816,
+    "previous_target": "Dölja standardwebbläsaren (Firefox)",
+    "target": "Dölja standardwebbläsaren (Firefox)",
+    "readonly": false
+  },
+  {
+    "id": 44295817,
+    "previous_target": "Om du använder en annan webbläsare än den som installerats som standard (Firefox) kan du dölja den förvalda från gränssnittet via följande kommandon:",
+    "target": "Om du använder en annan webbläsare än den som installerats som standard (Firefox) kan du dölja den förvalda från gränssnittet via följande kommandon:",
+    "readonly": false
+  },
+  {
+    "id": 44295818,
+    "previous_target": "$ sudo mkdir -p /usr/local/share/applications\n$ sudo cp /usr/share/applications/org.mozilla.firefox.desktop /usr/local/share/applications/\n$ sudo sed -i \"2a\\\\NotShowIn=GNOME;KDE\" /usr/local/share/applications/org.mozilla.firefox.desktop\n$ sudo update-desktop-database /usr/local/share/applications/\n",
+    "target": "$ sudo mkdir -p /usr/local/share/applications\n$ sudo cp /usr/share/applications/org.mozilla.firefox.desktop /usr/local/share/applications/\n$ sudo sed -i \"2a\\\\NotShowIn=GNOME;KDE\" /usr/local/share/applications/org.mozilla.firefox.desktop\n$ sudo update-desktop-database /usr/local/share/applications/\n",
+    "readonly": false
+  },
+  {
+    "id": 44295819,
+    "previous_target": "Återaktivera standardwebbläsaren (Firefox)",
+    "target": "Visa standardwebbläsaren (Firefox) igen",
+    "readonly": false
+  },
+  {
+    "id": 44295820,
+    "previous_target": "Om du vill göra standardwebbläsaren (Firefox) synlig igen efter att ha gömt den, kan du följa dessa steg:",
+    "target": "Om du vill göra standardwebbläsaren (Firefox) synlig igen efter att ha gömt den, kan du följa dessa steg:",
+    "readonly": false
+  },
+  {
+    "id": 44295821,
+    "previous_target": "$ sudo rm -f /usr/local/share/applications/org.mozilla.firefox.desktop\n$ sudo update-desktop-database /usr/local/share/applications\n",
+    "target": "$ sudo rm -f /usr/local/share/applications/org.mozilla.firefox.desktop\n$ sudo update-desktop-database /usr/local/share/applications\n",
+    "readonly": false
+  },
+  {
+    "id": 44295822,
+    "previous_target": "Alternativ metod",
+    "target": "Alternativ metod",
+    "readonly": false
+  },
+  {
+    "id": 44295823,
+    "previous_target": "Om du använder Sway eller vill dölja standardwebbläsaren enbart för din egen användare kan du använda dessa kommandon:",
+    "target": "Om du använder Sway eller vill dölja standardwebbläsaren enbart för din egen användare kan du använda dessa kommandon:",
+    "readonly": false
+  },
+  {
+    "id": 44295824,
+    "previous_target": "$ mkdir -p ~/.local/share/applications\n$ cp /usr/share/applications/org.mozilla.firefox.desktop ~/.local/share/applications/\n$ sed -i \"2a\\\\NotShowIn=GNOME;KDE;sway\" ~/.local/share/applications/org.mozilla.firefox.desktop\n$ update-desktop-database ~/.local/share/applications\n",
+    "target": "$ mkdir -p ~/.local/share/applications\n$ cp /usr/share/applications/org.mozilla.firefox.desktop ~/.local/share/applications/\n$ sed -i \"2a\\\\NotShowIn=GNOME;KDE;sway\" ~/.local/share/applications/org.mozilla.firefox.desktop\n$ update-desktop-database ~/.local/share/applications\n",
+    "readonly": false
+  },
+  {
+    "id": 44295825,
+    "previous_target": "och att aktivera igen:",
+    "target": "och för att visa den igen:",
+    "readonly": false
+  },
+  {
+    "id": 44295826,
+    "previous_target": "$ rm -f ~/.local/share/applications/org.mozilla.firefox.desktop\n$ update-desktop-database ~/.local/share/applications\n",
+    "target": "$ rm -f ~/.local/share/applications/org.mozilla.firefox.desktop\n$ update-desktop-database ~/.local/share/applications\n",
+    "readonly": false
+  },
+  {
+    "id": 44295827,
+    "previous_target": "Aktivera RPM Fusion-arkiv",
+    "target": "Aktivera RPM Fusion-arkiven",
+    "readonly": false
+  },
+  {
+    "id": 44295828,
+    "previous_target": "Det här avsnittet handlar om programvarukällor från tredje part som Fedora-projektet inte är officiellt knutet till eller stöder. Använd dem efter eget gottfinnande. Fedora rekommenderar fri programvara med öppen källkod och avråder från programvara som omfattas av patent.",
+    "target": "Det här avsnittet handlar om programvarukällor från tredje part som Fedora-projektet inte är officiellt knutet till eller stöder. Använd dem efter eget gottfinnande. Fedora rekommenderar fri programvara med öppen källkod och avråder från programvara som omfattas av patent.",
+    "readonly": false
+  },
+  {
+    "id": 44295829,
+    "previous_target": "Användare kan vilja använda den ofria programvara som finns i https://rpmfusion.org/[RPM Fusion]-arkiven för att få tillgång till proprietära NVIDIA-drivrutiner, multimediakodekar eller annan programvara som inte distribueras med Fedora.",
+    "target": "Användare kan vilja använda den ofria programvara som finns i https://rpmfusion.org/[RPM Fusion]-arkiven för att få tillgång till proprietära NVIDIA-drivrutiner, multimediakodekar eller annan programvara som inte distribueras med Fedora.",
+    "readonly": false
+  },
+  {
+    "id": 44295830,
+    "previous_target": "Första installationen",
+    "target": "Första installationen",
+    "readonly": false
+  },
+  {
+    "id": 44295831,
+    "previous_target": "Första gången du installerar RPM Fusion-arkiven behöver du installera de versionsbundna RPM-paketen:",
+    "target": "Första gången du installerar RPM Fusion-arkiven behöver du installera de versionsbundna RPM-paketen:",
+    "readonly": false
+  },
+  {
+    "id": 44295832,
+    "previous_target": "$ sudo rpm-ostree install \\\n    https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \\\n    https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm\n$ reboot\n",
+    "target": "$ sudo rpm-ostree install \\\n    https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \\\n    https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm\n$ reboot\n",
+    "readonly": false
+  },
+  {
+    "id": 44295833,
+    "previous_target": "Fortsätt sedan med nästa avsnitt för att förbereda systemet för större Fedora-uppdateringar.",
+    "target": "Fortsätt sedan med nästa avsnitt för att förbereda systemet för större Fedora-uppdateringar.",
+    "readonly": false
+  },
+  {
+    "id": 44295834,
+    "previous_target": "Större uppdateringar av Fedora",
+    "target": "Större uppdateringar av Fedora",
+    "readonly": false
+  },
+  {
+    "id": 44295835,
+    "previous_target": "När du har startat om till den nya installationen kan du köra följande kommando för att ta bort ”låset” på de tidigare installerade versionsbundna paketen. Då kan RPM Fusion-arkiven uppdateras automatiskt och få rätt version vid byte till en ny huvudversion av Fedora.:",
+    "target": "När du har startat om till den nya installationen kan du köra följande kommando för att ta bort ”låset” på de tidigare installerade versionsbundna paketen. Då kan RPM Fusion-arkiven uppdateras automatiskt och få rätt version vid byte till en ny huvudversion av Fedora:",
+    "readonly": false
+  },
+  {
+    "id": 44295836,
+    "previous_target": "$ sudo rpm-ostree update \\\n    --uninstall rpmfusion-free-release \\\n    --uninstall rpmfusion-nonfree-release \\\n    --install rpmfusion-free-release \\\n    --install rpmfusion-nonfree-release\n$ reboot\n",
+    "target": "$ sudo rpm-ostree update \\\n    --uninstall rpmfusion-free-release \\\n    --uninstall rpmfusion-nonfree-release \\\n    --install rpmfusion-free-release \\\n    --install rpmfusion-nonfree-release\n$ reboot\n",
+    "readonly": false
+  },
+  {
+    "id": 44295837,
+    "previous_target": "Mer information finns i https://discussion.fedoraproject.org/t/simplifying-updates-for-rpm-fusion-packages-and-other-packages-shipping-their-own-rpm-repos/30364[den här tråden] på Fedora Discussion.",
+    "target": "Mer information finns i https://discussion.fedoraproject.org/t/simplifying-updates-for-rpm-fusion-packages-and-other-packages-shipping-their-own-rpm-repos/30364[den här tråden] på Fedora Discussion.",
+    "readonly": false
+  },
+  {
+    "id": 44295838,
+    "previous_target": "Arbeta med Toolbx",
+    "target": "Arbeta med Toolbx",
+    "readonly": false
+  },
+  {
+    "id": 44295839,
+    "previous_target": "Ta reda på om du för närvarande befinner dig i en Toolbx-behållare",
+    "target": "Ta reda på om du för närvarande befinner dig i en Toolbx-behållare",
+    "readonly": false
+  },
+  {
+    "id": 44295840,
+    "previous_target": "Om du ofta använder Toolbx för olika uppgifter och har flera Toolbx-behållare kan det vara svårt att hålla reda på om du kör kommandon på värdsystemet eller i en behållare. Det finns heller inget kommando som visar vilken Toolbx-behållare du arbetar i.",
+    "target": "Om du ofta använder Toolbx för olika uppgifter och har flera Toolbx-behållare kan det vara svårt att hålla reda på om du kör kommandon på värdsystemet eller i en behållare. Det finns heller inget kommando som visar vilken Toolbx-behållare du arbetar i.",
+    "readonly": false
+  },
+  {
+    "id": 44295841,
+    "previous_target": "Du kan lägga till följande skalalias sist i `~/.bashrc` för att lättare se skillnaden:",
+    "target": "Du kan lägga till följande skalalias sist i `~/.bashrc` för att lättare se skillnaden:",
+    "readonly": false
+  },
+  {
+    "id": 44295842,
+    "previous_target": "alias istoolbx='[ -f \"/run/.toolboxenv\" ] && grep -oP \"(?<=name=\\\")[^\\\";]+\" /run/.containerenv'\n",
+    "target": "alias istoolbx='[ –f \"/run/.toolboxenv\" ] && grep -oP \"(?<=name=\\\")[^\\\";]+\" /run/.containerenv'\n",
+    "readonly": false
+  },
+  {
+    "id": 44295843,
+    "previous_target": "När du öppnar ett nytt skal har du tillgång till kommandot `istoolbx`. Det fungerar så här:",
+    "target": "När du öppnar ett nytt skal har du tillgång till kommandot `istoolbx`. Det fungerar så här:",
+    "readonly": false
+  },
+  {
+    "id": 44295844,
+    "previous_target": "När det körs på värdsystemet returnerar det slutkoden 1.",
+    "target": "När det körs på värdsystemet returnerar det slutkoden 1.",
+    "readonly": false
+  },
+  {
+    "id": 44295845,
+    "previous_target": "När det körs i en Toolbx-behållare returnerar det slutkoden 0 och skriver ut behållarens namn på konsolen.",
+    "target": "När det körs i en Toolbx-behållare returnerar det slutkoden 0 och skriver ut namnet på den aktuella Toolbx-behållaren på konsolen.",
+    "readonly": false
+  },
+  {
+    "id": 44295846,
+    "previous_target": "Om du föredrar en mer automatiserad lösning kan du lägga till följande i `~/.bashrc`. Det ändrar Bash-prompten så att den innehåller ”[toolbox <name>]”:",
+    "target": "Om du föredrar en mer automatiserad lösning kan du lägga till följande i `~/.bashrc`. Det ändrar Bash–prompten så att den innehåller ”[toolbox <name>]”:",
+    "readonly": false
+  },
+  {
+    "id": 44295847,
+    "previous_target": "function is_toolbox() {\n    if [ -f \"/run/.toolboxenv\" ]\n    then\n        TOOLBOX_NAME=$(cat /run/.containerenv | grep -oP \"(?<=name=\\\")[^\\\";]+\")\n        echo \"[${HOSTNAME} ${TOOLBOX_NAME}]\"\n    fi\n}\n",
+    "target": "function is_toolbox() {\n    if [ -f \"/run/.toolboxenv\" ]\n    then\n        TOOLBOX_NAME=$(cat /run/.containerenv | grep -oP \"(?<=name=\\\")[^\\\";]+\")\n        echo \"[${HOSTNAME} ${TOOLBOX_NAME}]\"\n    fi\n}\n",
+    "readonly": false
+  },
+  {
+    "id": 44295848,
+    "previous_target": "Du kan nu inkludera `is_toolbox` i variabeln `PS1` och se om du befinner dig i ett behållarskal eller värdskalet utan att köra några extra kommandon.",
+    "target": "Du kan nu inkludera `is_toolbox` i variabeln `PS1` och se om du befinner dig i ett behållarskal eller värdskalet utan att köra några extra kommandon.",
+    "readonly": false
+  },
+  {
+    "id": 44295849,
+    "previous_target": "Exempel:",
+    "target": "Exempel:",
+    "readonly": false
+  },
+  {
+    "id": 44295850,
+    "previous_target": "export PS1=\"\\[\\e[31m\\]\\`is_toolbox\\`\\]\\e[m\\]\\[\\e[32m\\]\\\\$ \\[\\e[m\\]\\[\\e[37m\\]❱\\[\\e[m\\] \"\n",
+    "target": "export PS1=\"\\[\\e[31m\\]\\`is_toolbox\\`\\]\\e[m\\]\\[\\e[32m\\]\\\\$ \\[\\e[m\\]\\[\\e[37m\\]❱\\[\\e[m\\] \"\n",
+    "readonly": false
+  },
+  {
+    "id": 44295851,
+    "previous_target": "Det ger en prompt som ser ut så här utanför en behållare: `$ ❱`",
+    "target": "Det ger en prompt som ser ut så här utanför en behållare: `$ ❱`",
+    "readonly": false
+  },
+  {
+    "id": 44295852,
+    "previous_target": "I en behållare som heter ”default” ser den däremot ut så här: `[toolbox default]$ ❱`",
+    "target": "I en behållare som heter ”default” ser den däremot ut så här: `[toolbox default]$ ❱`",
+    "readonly": false
+  },
+  {
+    "id": 44295853,
+    "previous_target": "Köra program på värdsystemet inifrån Toolbx",
+    "target": "Köra program på värdsystemet inifrån Toolbx",
+    "readonly": false
+  },
+  {
+    "id": 44295854,
+    "previous_target": "Det kan vara nödvändigt om du vill använda verktyg på värdsystemet, till exempel `podman`, `nmcli` eller `rpm-ostree`, utan att lämna Toolbx-behållaren. För detta kan du använda `flatpak-spawn` som ingår i grundinstallationen:",
+    "target": "Det kan vara nödvändigt om du vill använda verktyg på värdsystemet, till exempel `podman`, `nmcli` eller `rpm-ostree`, utan att lämna Toolbx-behållaren. För detta kan du använda `flatpak-spawn` som ingår i grundinstallationen:",
+    "readonly": false
+  },
+  {
+    "id": 44295855,
+    "previous_target": "$ flatpak-spawn --host podman --help\n",
+    "target": "$ flatpak-spawn --host podman --help\n",
+    "readonly": false
+  },
+  {
+    "id": 44295856,
+    "previous_target": "Om programmet du vill anropa kräver åtkomst med `sudo` måste du ange alternativet `-S` till `sudo` enligt exemplet nedan:",
+    "target": "Om programmet du vill anropa kräver åtkomst med `sudo` måste du ange alternativet `-S` till `sudo` enligt exemplet nedan:",
+    "readonly": false
+  },
+  {
+    "id": 44295857,
+    "previous_target": "$ flatpak-spawn --host sudo -S rpm-ostree status\n",
+    "target": "$ flatpak-spawn --host sudo -S rpm-ostree status\n",
+    "readonly": false
+  },
+  {
+    "id": 44295858,
+    "previous_target": "Om du ofta använder sådana kommandon för att komma åt exempelvis flatpak inifrån Toolbx-behållaren kan du skapa ett kort omslagsskript (*inuti Toolbx-behållaren*). Gör så här:",
+    "target": "Om du ofta använder sådana kommandon för att komma åt exempelvis flatpak inifrån Toolbx-behållaren kan du skapa ett kort omslagsskript (*inuti Toolbx-behållaren*). Gör så här:",
+    "readonly": false
+  },
+  {
+    "id": 44295859,
+    "previous_target": "Definiera aliaset `istoolbx` genom att köra kommandot ovan i terminalen.",
+    "target": "Definiera aliaset `istoolbx` genom att köra kommandot ovan i terminalen.",
+    "readonly": false
+  },
+  {
+    "id": 44295860,
+    "previous_target": "Kontrollera att du befinner dig i en Toolbx-behållare. Om följande kommando inte ger någon utmatning arbetar du troligen fortfarande på värdsystemet!",
+    "target": "Kontrollera att du befinner dig i en Toolbx-behållare. Om följande kommando inte ger någon utmatning arbetar du troligen fortfarande på värdsystemet!",
+    "readonly": false
+  },
+  {
+    "id": 44295861,
+    "previous_target": "[toolbx]$ istoolbx\n<Toolbx container name here>\n",
+    "target": "[toolbx]$ istoolbx\n<Toolbx-behållarens namn>\n",
+    "readonly": false
+  },
+  {
+    "id": 44295862,
+    "previous_target": "När du har kontrollerat att du befinner dig i en Toolbx-behållare kör du följande kommando:",
+    "target": "När du har kontrollerat att du befinner dig i en Toolbx-behållare kör du följande kommando:",
+    "readonly": false
+  },
+  {
+    "id": 44295863,
+    "previous_target": "[toolbx]$ echo -e '#!/bin/sh\\nexec /usr/bin/flatpak-spawn --host flatpak \"$@\"' | \\\n  sudo tee /usr/local/bin/flatpak 1>/dev/null && sudo chmod +x /usr/local/bin/flatpak\n",
+    "target": "[toolbx]$ echo -e '#!/bin/sh\\nexec /usr/bin/flatpak-spawn --host flatpak \"$@\"' | \\\n  sudo tee /usr/local/bin/flatpak 1>/dev/null && sudo chmod +x /usr/local/bin/flatpak\n",
+    "readonly": false
+  },
+  {
+    "id": 44295864,
+    "previous_target": "Nu har du ett `flatpak`-kommando som låter dig använda `flatpak` som om du körde kommandot på värdsystemet.",
+    "target": "Nu har du ett `flatpak`-kommando som låter dig använda `flatpak` som om du körde kommandot på värdsystemet.",
+    "readonly": false
+  },
+  {
+    "id": 44295865,
+    "previous_target": "Arbeta med `ostree`/`rpm-ostree`",
+    "target": "Arbeta med `ostree`/`rpm-ostree`",
+    "readonly": false
+  },
+  {
+    "id": 44295866,
+    "previous_target": "Spåra ändringar i basoperativsystemet",
+    "target": "Spåra ändringar i basoperativsystemet",
+    "readonly": false
+  },
+  {
+    "id": 44295867,
+    "previous_target": "Vissa kataloger i `ostree`-baserade operativsystem, till exempel `/etc`, är skrivbara för användaren. Med följande kommando får du en snabb överblick över ändrade filer under `/etc`:",
+    "target": "Vissa kataloger i `ostree`-baserade operativsystem, till exempel `/etc`, är skrivbara för användaren. Med följande kommando får du en snabb överblick över ändrade filer under `/etc`:",
+    "readonly": false
+  },
+  {
+    "id": 44295868,
+    "previous_target": "$ sudo ostree admin config-diff\n",
+    "target": "$ sudo ostree admin config-diff\n",
+    "readonly": false
+  },
+  {
+    "id": 44295869,
+    "previous_target": "För en mer detaljerad jämförelse kan du använda något i stil med detta:",
+    "target": "För en mer detaljerad jämförelse kan du använda något i stil med detta:",
+    "readonly": false
+  },
+  {
+    "id": 44295870,
+    "previous_target": "$ sudo diff -yrW200 --suppress-common-lines --color=always /usr/etc /etc 2>/dev/null\n",
+    "target": "$ sudo diff -yrW200 --suppress-common-lines --color=always /usr/etc /etc 2>/dev/null\n",
+    "readonly": false
+  },
+  {
+    "id": 44295871,
+    "previous_target": "Det fungerar eftersom ostree behåller en oförändrad kopia av katalogen `/etc` under `/usr/etc`. Alla dina ändringar görs direkt i `/etc`.",
+    "target": "Det fungerar eftersom ostree behåller en oförändrad kopia av katalogen `/etc` under `/usr/etc`. Alla dina ändringar görs direkt i `/etc`.",
+    "readonly": false
+  },
+  {
+    "id": 44295872,
+    "previous_target": "Arbeta med Flatpak-program",
+    "target": "Arbeta med Flatpak-program",
+    "readonly": false
+  },
+  {
+    "id": 44295873,
+    "previous_target": "Använda Flatpak-program direkt från kommandoraden",
+    "target": "Använda Flatpak-program direkt från kommandoraden",
+    "readonly": false
+  },
+  {
+    "id": 44295874,
+    "previous_target": "Den tydligaste förändringen när du använder Flatpak-program i stället för vanliga installationer är att programmen inte längre kan anropas direkt från kommandoraden på det här sättet:",
+    "target": "Den tydligaste förändringen när du använder Flatpak-program i stället för vanliga installationer är att programmen inte längre kan anropas direkt från kommandoraden på det här sättet:",
+    "readonly": false
+  },
+  {
+    "id": 44295875,
+    "previous_target": "$ evince\nbash: command not found: evince\n",
+    "target": "$ evince\nbash: command not found: evince\n",
+    "readonly": false
+  },
+  {
+    "id": 44295876,
+    "previous_target": "Du kan i stället anropa dem så här:",
+    "target": "Du kan i stället anropa dem så här:",
+    "readonly": false
+  },
+  {
+    "id": 44295877,
+    "previous_target": "$ flatpak run org.gnome.Evince\n",
+    "target": "$ flatpak run org.gnome.Evince\n",
+    "readonly": false
+  },
+  {
+    "id": 44295878,
+    "previous_target": "De flesta Flatpak-program exporterar dessutom sina interna binärfiler till en plats som beror på installationen:",
+    "target": "De flesta Flatpak-program exporterar dessutom sina interna binärfiler till en plats som beror på installationen:",
+    "readonly": false
+  },
+  {
+    "id": 44295879,
+    "previous_target": "För Flatpak-program som installerats från systemomfattande fjärrarkiv (`system`) finns de under `/var/lib/flatpak/exports/bin/`.",
+    "target": "För Flatpak-program som installerats från systemomfattande fjärrarkiv (`system`) finns de under `/var/lib/flatpak/exports/bin/`.",
+    "readonly": false
+  },
+  {
+    "id": 44295880,
+    "previous_target": "För Flatpak-program som installerats från användarens fjärrarkiv (`user`) finns de under `$HOME/.local/share/flatpak/exports/bin/`.",
+    "target": "För Flatpak-program som installerats från användarens fjärrarkiv (`user`) finns de under `$HOME/.local/share/flatpak/exports/bin/`.",
+    "readonly": false
+  },
+  {
+    "id": 44295881,
+    "previous_target": "Om du är osäker på vilken installation ett Flatpak-program tillhör kan du visa det med detta kommando:",
+    "target": "Om du är osäker på vilken installation ett Flatpak-program tillhör kan du visa det med detta kommando:",
+    "readonly": false
+  },
+  {
+    "id": 44295882,
+    "previous_target": "$ flatpak list --app --columns=name,installation\n",
+    "target": "$ flatpak list --app --columns=name,installation\n",
+    "readonly": false
+  },
+  {
+    "id": 44295883,
+    "previous_target": "Du kan sedan antingen lägga till dessa kataloger i din `$PATH`:",
+    "target": "Du kan sedan antingen lägga till dessa kataloger i din `$PATH`:",
+    "readonly": false
+  },
+  {
+    "id": 44295884,
+    "previous_target": "$ org.gnome.Evince\n",
+    "target": "$ org.gnome.Evince\n",
+    "readonly": false
+  },
+  {
+    "id": 44295885,
+    "previous_target": "eller skapa skalalias (`alias`) efter behov för att göra dem tillgängliga från kommandoraden så här:",
+    "target": "eller skapa skalalias (`alias`) efter behov för att göra dem tillgängliga från kommandoraden så här:",
+    "readonly": false
+  },
+  {
+    "id": 44295886,
+    "previous_target": "$ alias evince=\"flatpak run org.gnome.Evince\"\n### or:\nalias evince=\"org.gnome.Evince\"\n$ evince\n",
+    "target": "$ alias evince=\"flatpak run org.gnome.Evince\"\n### eller:\nalias evince=\"org.gnome.Evince\"\n$ evince\n",
+    "readonly": false
+  },
+  {
+    "id": 44295887,
+    "previous_target": "Ändra GRUB-konfigurationen",
+    "target": "Ändra GRUB-konfigurationen",
+    "readonly": false
+  },
+  {
+    "id": 44295888,
+    "previous_target": "Använd inte grubby eller grub2-mkconfig för att redigera GRUB-konfigurationen eller kärnargumenten på Fedora Atomic Desktops:",
+    "target": "Använd inte grubby eller grub2-mkconfig för att redigera GRUB-konfigurationen eller kärnargumenten på Fedora Atomic Desktops:",
+    "readonly": false
+  },
+  {
+    "id": 44295889,
+    "previous_target": "Använd det här avsnittet för att lägga till konfigurationsalternativ för GRUB.",
+    "target": "Använd det här avsnittet för att lägga till konfigurationsalternativ för GRUB.",
+    "readonly": false
+  },
+  {
+    "id": 44295890,
+    "previous_target": "Använd `rpm-ostree kargs` för att redigera kärnargument.",
+    "target": "Använd `rpm-ostree kargs` för att redigera kärnargument.",
+    "readonly": false
+  },
+  {
+    "id": 44295891,
+    "previous_target": "Fedora Atomic Desktops använder en statisk GRUB-konfiguration. Redigera inte konfigurationen direkt eftersom den hanteras av `bootupd` och kan skrivas över eller uppdateras i framtiden.",
+    "target": "Fedora Atomic Desktops använder en statisk GRUB-konfiguration. Redigera inte konfigurationen direkt eftersom den hanteras av `bootupd` och kan skrivas över eller uppdateras i framtiden.",
+    "readonly": false
+  },
+  {
+    "id": 44295892,
+    "previous_target": "Ytterligare inställningsalternativ kan fortfarande läggas till i GRUB genom att skriva dem till en specifik konfigurationsfil:",
+    "target": "Ytterligare konfigurationsalternativ kan läggas till i GRUB genom att skriva dem till en särskild konfigurationsfil:",
+    "readonly": false
+  },
+  {
+    "id": 44295893,
+    "previous_target": "System som installerades före Fedora 42 bör använda `/boot/grub2/custom.cfg`.",
+    "target": "System som installerades före Fedora 42 bör använda `/boot/grub2/custom.cfg`.",
+    "readonly": false
+  },
+  {
+    "id": 44295894,
+    "previous_target": "System som installerades med Fedora 42 eller senare bör använda `/boot/grub2/user.cfg`.",
+    "target": "System som installerades med Fedora 42 eller senare bör använda `/boot/grub2/user.cfg`.",
+    "readonly": false
+  },
+  {
+    "id": 44295895,
+    "previous_target": "På system som installerats med Fedora 45 eller senare är även partitionen `/boot` monterad skrivskyddad. Du behöver därför montera om den med skrivrättigheter innan du redigerar konfigurationsfilen:",
+    "target": "På system som installerats med Fedora 45 eller senare är även partitionen `/boot` monterad skrivskyddad. Du behöver därför montera om den med skrivrättigheter innan du redigerar konfigurationsfilen:",
+    "readonly": false
+  },
+  {
+    "id": 44295896,
+    "previous_target": "# Enter a temporary mount namespace to keep /boot mounted as read only for the rest of the system\n$ sudo unshare -m\n",
+    "target": "# Gå in i en tillfällig monteringsnamnrymd så att /boot förblir skrivskyddad för resten av systemet\n$ sudo unshare -m\n",
+    "readonly": false
+  },
+  {
+    "id": 44295897,
+    "previous_target": "# Remount as read-write\n$ mount -o remount,rw /boot\n",
+    "target": "# Montera om med skrivåtkomst\n$ mount -o remount,rw /boot\n",
+    "readonly": false
+  },
+  {
+    "id": 44295898,
+    "previous_target": "# Edit configuration file\n$ nano /boot/grub2/user.cfg\n### or:\n$ nano /boot/grub2/custom.cfg\n",
+    "target": "# Redigera konfigurationsfilen\n$ nano /boot/grub2/user.cfg\n### eller:\n$ nano /boot/grub2/custom.cfg\n",
+    "readonly": false
+  },
+  {
+    "id": 44295899,
+    "previous_target": "För att till exempel öka väntetiden i GRUB:s startmeny:",
+    "target": "Om du till exempel vill öka väntetiden i GRUB:s startmeny gör du så här:",
+    "readonly": false
+  },
+  {
+    "id": 44295900,
+    "previous_target": "$ sudo cat /boot/grub2/user.cfg\nset timeout=10\n",
+    "target": "$ sudo cat /boot/grub2/user.cfg\nset timeout=10\n",
+    "readonly": false
+  }
+]
