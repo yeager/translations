@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:c704eca13458c17301efd601364ef5a8:l:sv",
+    "source": "The hashlib module provides a helper function for efficient hashing of a file or file-like object.",
+    "previous": "Modulen hashlib tillhandahåller en hjälpfunktion för effektiv hashing av en fil eller ett filliknande objekt.",
+    "proposal": "Modulen hashlib tillhandahåller en hjälpfunktion för effektiv hashing av en fil eller ett filliknande objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:6464e632fed887b06b4af9df7062e46f:l:sv",
+    "source": "Return a digest object that has been updated with contents of file object.",
+    "previous": "Returnerar ett digest-objekt som har uppdaterats med innehållet i filobjektet.",
+    "proposal": "Returnerar ett hashobjekt som har uppdaterats med filobjektets innehåll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:ba26702cf02d0e67a7fc0c27353c78e2:l:sv",
+    "source": "*fileobj* must be a file-like object opened for reading in binary mode. It accepts file objects from  builtin :func:`open`, :class:`~io.BytesIO` instances, SocketIO objects from :meth:`socket.socket.makefile`, and similar. *fileobj* must be opened in blocking mode, otherwise a :exc:`BlockingIOError` may be raised.",
+    "previous": "*fileobj* måste vara ett filliknande objekt som öppnas för läsning i binärt läge. Den accepterar filobjekt från inbyggda :func:`open`, :class:`~io.BytesIO`\\-instanser, SocketIO-objekt från :meth:`socket.socket.makefile` och liknande. *fileobj* måste öppnas i blockeringsläge, annars kan ett :exc:`BlockingIOError` uppstå.",
+    "proposal": "*fileobj* måste vara ett filliknande objekt som öppnats för läsning i binärt läge. Funktionen accepterar filobjekt från inbyggda :func:`open`, instanser av :class:`~io.BytesIO`, SocketIO-objekt från :meth:`socket.socket.makefile` och liknande. *fileobj* måste öppnas i blockerande läge, annars kan ett :exc:`BlockingIOError` utlösas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:95a5c950dacc8a16828f3de691e79ae9:l:sv",
+    "source": "The function may bypass Python's I/O and use the file descriptor from :meth:`~io.IOBase.fileno` directly. *fileobj* must be assumed to be in an unknown state after this function returns or raises. It is up to the caller to close *fileobj*.",
+    "previous": "Funktionen kan förbigå Pythons I/O och använda filbeskrivaren från :meth:`~io.IOBase.fileno` direkt. *fileobj* måste antas vara i ett okänt tillstånd efter att denna funktion returneras eller höjs. Det är upp till den som anropar att stänga *fileobj*.",
+    "proposal": "Funktionen kan kringgå Pythons I/O och använda filbeskrivaren från :meth:`~io.IOBase.fileno` direkt. Efter att funktionen har returnerat eller utlösts ett undantag måste *fileobj* antas vara i ett okänt tillstånd. Anroparen ansvarar för att stänga *fileobj*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:3629fd3ec6608447f0cfb22cc9c60aa0:l:sv",
+    "source": "*digest* must either be a hash algorithm name as a *str*, a hash constructor, or a callable that returns a hash object.",
+    "previous": "*digest* måste antingen vara ett namn på en hashalgoritm som en *str*, en hashkonstruktör eller en callable som returnerar ett hashobjekt.",
+    "proposal": "*digest* måste vara namnet på en hashalgoritm som en *str*, en hashkonstruktör eller ett anropsbart objekt som returnerar ett hashobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:03f9e4c691cd0f8d7c84f0704a9f8a03:l:sv",
+    "source": "Example:",
+    "previous": "Exempel:",
+    "proposal": "Exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:a9c0fe8e2bb3c4ae89ac6d3fcad42f64:l:sv",
+    "source": "Key derivation",
+    "previous": "Härledning av nycklar",
+    "proposal": "Härledning av nycklar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:0b4d968aea21dda1639a90aaabaeff13:l:sv",
+    "source": "Key derivation and key stretching algorithms are designed for secure password hashing. Naive algorithms such as ``sha1(password)`` are not resistant against brute-force attacks. A good password hashing function must be tunable, slow, and include a `salt <https://en.wikipedia.org/wiki/Salt_%28cryptography%29>`_.",
+    "previous": "Algoritmer för nyckelderivation och nyckelsträckning är utformade för säker hashing av lösenord. Naiva algoritmer som ``sha1(lösenord)`` är inte motståndskraftiga mot brute-force-attacker. En bra hashfunktion för lösenord måste vara inställbar, långsam och innehålla en `salt <https://en.wikipedia.org/wiki/Salt_%28cryptography%29>`_.",
+    "proposal": "Algoritmer för nyckelhärledning och nyckelsträckning är utformade för säker lösenordshashning. Naiva algoritmer som ``sha1(password)`` är inte motståndskraftiga mot råstyrkeattacker. En bra funktion för lösenordshashning måste vara inställbar, långsam och använda ett `salt <https://en.wikipedia.org/wiki/Salt_%28cryptography%29>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:b27a14349eea1cf344b6c9d33b0aa0fd:l:sv",
+    "source": "The function provides PKCS#5 password-based key derivation function 2. It uses HMAC as pseudorandom function.",
+    "previous": "Funktionen tillhandahåller PKCS#5 lösenordsbaserad nyckelavledningsfunktion 2. Den använder HMAC som pseudorandomfunktion.",
+    "proposal": "Funktionen tillhandahåller PKCS#5 lösenordsbaserad nyckelavledningsfunktion 2. Den använder HMAC som pseudorandomfunktion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:63fd714e7f33213e5efa893537b6755d:l:sv",
+    "source": "The string *hash_name* is the desired name of the hash digest algorithm for HMAC, e.g. 'sha1' or 'sha256'. *password* and *salt* are interpreted as buffers of bytes. Applications and libraries should limit *password* to a sensible length (e.g. 1024). *salt* should be about 16 or more bytes from a proper source, e.g. :func:`os.urandom`.",
+    "previous": "Strängen *hash_name* är det önskade namnet på hashdigestalgoritmen för HMAC, t.ex. \"sha1\" eller \"sha256\". *password* och *salt* tolkas som buffertar av bytes. Program och bibliotek bör begränsa *password* till en vettig längd (t.ex. 1024). *salt* bör vara cirka 16 eller fler byte från en lämplig källa, t.ex. :func:`os.urandom`.",
+    "proposal": "Strängen *hash_name* är namnet på den önskade hashfunktionen för HMAC, t.ex. 'sha1' eller 'sha256'. *password* och *salt* tolkas som bytebuffertar. Program och bibliotek bör begränsa *password* till en rimlig längd (t.ex. 1024). *salt* bör vara omkring 16 byte eller mer från en lämplig källa, t.ex. :func:`os.urandom`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:22e6cf3e658d819b5110162b435c045f:l:sv",
+    "source": "The number of *iterations* should be chosen based on the hash algorithm and computing power. As of 2022, hundreds of thousands of iterations of SHA-256 are suggested. For rationale as to why and how to choose what is best for your application, read *Appendix A.2.2* of NIST-SP-800-132_. The answers on the `stackexchange pbkdf2 iterations question`_ explain in detail.",
+    "previous": "Antalet *iterationer* bör väljas baserat på hashalgoritmen och datorkraften. Från och med 2022 föreslås hundratusentals iterationer av SHA-256. För motivering till varför och hur man väljer vad som är bäst för din applikation, läs *Appendix A.2.2* i NIST-SP-800-132_. Svaren på `stackexchange pbkdf2 iterations question`_ förklarar i detalj.",
+    "proposal": "Antalet *iterationer* bör väljas baserat på hashalgoritmen och datorkraften. Från och med 2022 föreslås hundratusentals iterationer av SHA-256. För motivering till varför och hur man väljer vad som är bäst för din applikation, läs *Appendix A.2.2* i NIST-SP-800-132_. Svaren på `stackexchange pbkdf2 iterations question`_ förklarar i detalj.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:3cf964e3784e4ba6485190ef30e79935:l:sv",
+    "source": "*dklen* is the length of the derived key in bytes. If *dklen* is ``None`` then the digest size of the hash algorithm *hash_name* is used, e.g. 64 for SHA-512.",
+    "previous": "*dklen* är längden på den härledda nyckeln i byte. Om *dklen* är ``None`` används digeststorleken för hashalgoritmen *hash_name*, t.ex. 64 för SHA-512.",
+    "proposal": "*dklen* är längden på den härledda nyckeln i byte. Om *dklen* är ``None`` används digeststorleken för hashalgoritmen *hash_name*, t.ex. 64 för SHA-512.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:2c131138817ad2844ec4ae101104d210:l:sv",
+    "source": "Function only available when Python is compiled with OpenSSL.",
+    "previous": "Funktionen är endast tillgänglig när Python är kompilerad med OpenSSL.",
+    "proposal": "Funktionen är endast tillgänglig när Python är kompilerad med OpenSSL.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:ed113c5879f16a68386ad33056fdfa9c:l:sv",
+    "source": "Function now only available when Python is built with OpenSSL. The slow pure Python implementation has been removed.",
+    "previous": "Funktionen är nu endast tillgänglig när Python är byggt med OpenSSL. Den långsamma rena Python-implementationen har tagits bort.",
+    "proposal": "Funktionen är nu bara tillgänglig när Python byggts med OpenSSL. Den långsamma implementationen i ren Python har tagits bort.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:6973d6b91ea258df934c3d25150f5c78:l:sv",
+    "source": "The function provides scrypt password-based key derivation function as defined in :rfc:`7914`.",
+    "previous": "Funktionen tillhandahåller en lösenordsbaserad nyckelavledningsfunktion för scrypt enligt definitionen i :rfc:`7914`.",
+    "proposal": "Funktionen tillhandahåller en lösenordsbaserad nyckelavledningsfunktion för scrypt enligt definitionen i :rfc:`7914`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:a3b8303ad151d0fcdc2d1120200dd7a6:l:sv",
+    "source": "*password* and *salt* must be :term:`bytes-like objects <bytes-like object>`.  Applications and libraries should limit *password* to a sensible length (e.g. 1024).  *salt* should be about 16 or more bytes from a proper source, e.g. :func:`os.urandom`.",
+    "previous": "*password* och *salt* måste vara :term:`bytesliknande objekt <bytes-like object>`.  Program och bibliotek bör begränsa *password* till en rimlig längd (t.ex. 1024).  *salt* bör vara cirka 16 eller fler byte från en lämplig källa, t.ex. :func:`os.urandom`.",
+    "proposal": "*password* och *salt* måste vara :term:`bytesliknande objekt <bytes-like object>`.  Program och bibliotek bör begränsa *password* till en rimlig längd (t.ex. 1024).  *salt* bör vara cirka 16 eller fler byte från en lämplig källa, t.ex. :func:`os.urandom`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:8428b600895fee88d21e2cb8986fd059:l:sv",
+    "source": "*n* is the CPU/Memory cost factor, *r* the block size, *p* parallelization factor and *maxmem* limits memory (OpenSSL 1.1.0 defaults to 32 MiB). *dklen* is the length of the derived key in bytes.",
+    "previous": "*n* är kostnadsfaktorn för CPU/minne, *r* blockstorleken, *p* parallelliseringsfaktorn och *maxmem* begränsar minnet (OpenSSL 1.1.0 är 32 MiB som standard). *dklen* är längden på den härledda nyckeln i byte.",
+    "proposal": "*n* är kostnadsfaktorn för CPU/minne, *r* blockstorleken, *p* parallelliseringsfaktorn och *maxmem* begränsar minnet (OpenSSL 1.1.0 är 32 MiB som standard). *dklen* är längden på den härledda nyckeln i byte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:dcc215d8564a5259cfacc144a7c19cd2:l:sv",
+    "source": "BLAKE2",
+    "previous": "BLAKE2",
+    "proposal": "BLAKE2",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:5e34eb38881d74d0e2e81068184c55fb:l:sv",
+    "source": "BLAKE2_ is a cryptographic hash function defined in :rfc:`7693` that comes in two flavors:",
+    "previous": "BLAKE2_ är en kryptografisk hashfunktion som definieras i :rfc:`7693` och finns i två varianter:",
+    "proposal": "BLAKE2_ är en kryptografisk hashfunktion som definieras i :rfc:`7693` och finns i två varianter:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:515cdf7308c9406b11876cc2b81779ff:l:sv",
+    "source": "**BLAKE2b**, optimized for 64-bit platforms and produces digests of any size between 1 and 64 bytes,",
+    "previous": "**BLAKE2b**, optimerad för 64-bitars plattformar och producerar digests i alla storlekar mellan 1 och 64 byte,",
+    "proposal": "**BLAKE2b**, optimerad för 64-bitarsplattformar och med hashvärden på 1 till 64 byte,",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:d1131cef1882d1ab4b2752453af8bbee:l:sv",
+    "source": "**BLAKE2s**, optimized for 8- to 32-bit platforms and produces digests of any size between 1 and 32 bytes.",
+    "previous": "**BLAKE2s**, optimerad för 8- till 32-bitars plattformar och producerar digests i alla storlekar mellan 1 och 32 byte.",
+    "proposal": "**BLAKE2s**, optimerad för 8- till 32-bitarsplattformar och med hashvärden på 1 till 32 byte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:1d34a0317a1c7dbdea4a4788399b6ae7:l:sv",
+    "source": "BLAKE2 supports **keyed mode** (a faster and simpler replacement for HMAC_), **salted hashing**, **personalization**, and **tree hashing**.",
+    "previous": "BLAKE2 stöder **keyed mode** (en snabbare och enklare ersättning för HMAC_), **salted hashing**, **personalization** och **tree hashing**.",
+    "proposal": "BLAKE2 stöder **nycklat läge** (en snabbare och enklare ersättning för HMAC_), **hashning med salt**, **personalisering** och **trädbaserad hashning**.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:7365729656d88d543b6bb705ce5fdc63:l:sv",
+    "source": "Creating hash objects",
+    "previous": "Skapa hash-objekt",
+    "proposal": "Skapa hash-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:50579e7b0eb18ee938765e54ebcc930a:l:sv",
+    "source": "New hash objects are created by calling constructor functions:",
+    "previous": "Nya hash-objekt skapas genom att anropa konstruktörsfunktioner:",
+    "proposal": "Nya hash-objekt skapas genom att anropa konstruktörsfunktioner:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:f7727594eb341d0975e88ed5fc833158:l:sv",
+    "source": "These functions return the corresponding hash objects for calculating BLAKE2b or BLAKE2s. They optionally take these general parameters:",
+    "previous": "Dessa funktioner returnerar motsvarande hash-objekt för beräkning av BLAKE2b eller BLAKE2s. De tar valfritt dessa allmänna parametrar:",
+    "proposal": "Dessa funktioner returnerar motsvarande hashobjekt för beräkning av BLAKE2b eller BLAKE2s. De tar följande valfria allmänna parametrar:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:3023657d9d2c5d8a5a93a9ecbfc84ea4:l:sv",
+    "source": "*data*: initial chunk of data to hash, which must be :term:`bytes-like object`.  It can be passed only as positional argument.",
+    "previous": "*data*: den första delen av data som ska hashas, som måste vara :term:`bytesliknande objekt`.  Det kan endast skickas som ett positionellt argument.",
+    "proposal": "*data*: den första delen av data som ska hashas, som måste vara :term:`bytesliknande objekt`.  Det kan endast skickas som ett positionellt argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:6ad9f16977c8924597e0d169b8b143ce:l:sv",
+    "source": "*digest_size*: size of output digest in bytes.",
+    "previous": "*digest_size*: storlek på utmatad digest i byte.",
+    "proposal": "*digest_size*: storleken på det resulterande hashvärdet i byte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:bac78575e544e3163d0bc5b87998b83d:l:sv",
+    "source": "*key*: key for keyed hashing (up to 64 bytes for BLAKE2b, up to 32 bytes for BLAKE2s).",
+    "previous": "*key*: nyckel för hashing med nyckel (upp till 64 byte för BLAKE2b, upp till 32 byte för BLAKE2s).",
+    "proposal": "*key*: nyckel för hashing med nyckel (upp till 64 byte för BLAKE2b, upp till 32 byte för BLAKE2s).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:1cc054d0d2810dac46c7f3a9ff9b88ef:l:sv",
+    "source": "*salt*: salt for randomized hashing (up to 16 bytes for BLAKE2b, up to 8 bytes for BLAKE2s).",
+    "previous": "*salt*: salt för randomiserad hashing (upp till 16 byte för BLAKE2b, upp till 8 byte för BLAKE2s).",
+    "proposal": "*salt*: salt för randomiserad hashing (upp till 16 byte för BLAKE2b, upp till 8 byte för BLAKE2s).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:e788a3c6d3b36646c5a14cc0303f6a89:l:sv",
+    "source": "*person*: personalization string (up to 16 bytes for BLAKE2b, up to 8 bytes for BLAKE2s).",
+    "previous": "*person*: personaliseringssträng (upp till 16 byte för BLAKE2b, upp till 8 byte för BLAKE2s).",
+    "proposal": "*person*: personaliseringssträng (upp till 16 byte för BLAKE2b, upp till 8 byte för BLAKE2s).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:f741134ee87f7423f4e2fa8f4d541611:l:sv",
+    "source": "The following table shows limits for general parameters (in bytes):",
+    "previous": "I följande tabell visas gränser för allmänna parametrar (i byte):",
+    "proposal": "I följande tabell visas gränser för allmänna parametrar (i byte):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:c1beb0a7a35a87f98d129d9c4b133c97:l:sv",
+    "source": "Hash",
+    "previous": "Hash",
+    "proposal": "Hash",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:27db192ee096574ce21ac3828f7e6a1d:l:sv",
+    "source": "digest_size",
+    "previous": "digest_size",
+    "proposal": "digest_size",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:43f3bad0dcdf71d99cc50de7f34009cc:l:sv",
+    "source": "len(key)",
+    "previous": "len(key)",
+    "proposal": "len(key)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:d415ec1f68b68d0e37cbb7166424da54:l:sv",
+    "source": "len(salt)",
+    "previous": "len(salt)",
+    "proposal": "len(salt)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:5d8e2f256ce0e078dec65dd54c8f3c72:l:sv",
+    "source": "len(person)",
+    "previous": "len(person)",
+    "proposal": "len(person)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:1efbcd0105b8ee58d211b5e33dd3581b:l:sv",
+    "source": "BLAKE2b",
+    "previous": "BLAKE2b",
+    "proposal": "BLAKE2b",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:6216e9675a4971d4489340286530e6f7:l:sv",
+    "source": "BLAKE2s",
+    "previous": "BLAKE2s",
+    "proposal": "BLAKE2s",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:edc2c1a9d7cabc57038e34a7523ff4c0:l:sv",
+    "source": "BLAKE2 specification defines constant lengths for salt and personalization parameters, however, for convenience, this implementation accepts byte strings of any size up to the specified length. If the length of the parameter is less than specified, it is padded with zeros, thus, for example, ``b'salt'`` and ``b'salt\\x00'`` is the same value. (This is not the case for *key*.)",
+    "previous": "BLAKE2-specifikationen definierar konstanta längder för salt- och personaliseringsparametrar, men för enkelhetens skull accepterar den här implementationen bytesträngar av valfri storlek upp till den angivna längden. Om parameterns längd är mindre än den angivna fylls den på med nollor, vilket innebär att till exempel ``b'salt'`` och ``b'salt\\x00'`` är samma värde. (Detta är inte fallet för *key*.)",
+    "proposal": "BLAKE2-specifikationen definierar konstanta längder för salt- och personaliseringsparametrar, men för enkelhetens skull accepterar den här implementationen bytesträngar av valfri storlek upp till den angivna längden. Om parameterns längd är mindre än den angivna fylls den på med nollor, vilket innebär att till exempel ``b'salt'`` och ``b'salt\\x00'`` är samma värde. (Detta är inte fallet för *key*.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hashlib:s:561ebb0f18c0f73d39fb682bf63323e0:l:sv",
+    "source": "These sizes are available as module `constants`_ described below.",
+    "previous": "Dessa storlekar finns tillgängliga som modul `konstanter`_ som beskrivs nedan.",
+    "proposal": "Dessa storlekar finns som modulens `constants`_ som beskrivs nedan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
