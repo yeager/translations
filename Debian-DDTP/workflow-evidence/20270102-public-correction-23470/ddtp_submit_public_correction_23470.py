@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Submit one source-checked public correction as Yeager. Never approve it."""
+import fcntl
+import hashlib
+import json
+import re
+import time
+from pathlib import Path
+from ddtp_queue_correct_worker import dc, candidate_sha, sha, append
+from ddtp_queue_review_corrected import canon, public_exact
+from ddtp_published_038_corrections import compatible_fetched
+from ddtp_send_parallel import validate, form_text_matches
+from ddtp_structure_gate import structure_issues
+from ddtp_content_scope import requires_scope_review
+from ddtp_semantic_hold import semantic_hold
+from ddtp_write_gate import paced_write
+
+ROOT = Path(__file__).resolve().parent
+BATCH = ROOT / 'DDTP-public-correction-23470.json'
+LOG = ROOT / 'DDTP-public-correction-23470-submission.jsonl'
+BASE = 'https://ddtp.debian.org/ddtss/index.cgi/sv'
+
+def verify_current_signed_source(row):
+    from ddtp_build_debian_fallback import INDEX, descriptions, verify_indexes
+    verify_indexes()
+    for path in (INDEX / 'Translation-en.xz', INDEX / 'Translation-contrib-en.xz'):
+        for md5, package, lines in descriptions(path):
+            if package != row['package'] or md5 != row['description_md5'] or not lines:
+                continue
+            short = lines[0].removeprefix('Description-en: ').removeprefix('Description: ')
+            long = '\n'.join(lines[1:])
+            if (hashlib.md5((short + '\n' + long + '\n').encode()).hexdigest() == md5
+                and canon(short) == canon(row['original_short'])
+                and canon(long) == canon(row['original_long'])):
+                return
+    raise ValueError('Source no longer in current signed Debian index')
+
+
+def main():
+    if LOG.exists():
+        raise ValueError('Previous write attempt exists; reconcile it before retrying')
+    raw = BATCH.read_bytes()
+    row, = json.loads(raw)
+    name = row['package']
+    if name != 'libcairomm-1.0-1v5' or row['description_id'] != 23470:
+        raise ValueError('Unexpected package')
+    qa = json.loads(BATCH.with_name(BATCH.stem + '-alla-granskningar.json').read_text())
+    evidence = json.loads((ROOT / 'DDTP-public-correction-23470-comparison.json').read_text())
+    comparison, = evidence['rows']
+    if (qa['batch_sha256'] != hashlib.sha256(raw).hexdigest()
+        or qa['all_five_reports_current'] != 1 or qa['lint_errors']
+        or evidence['input_sha256'] != hashlib.sha256(raw).hexdigest()
+        or comparison['source_sha256'] != row['source_sha256']
+        or comparison['candidate_sha256'] != candidate_sha(row)
+        or comparison['finding'] != 'semantically_equivalent'
+        or sha(row['original_short'], row['original_long']) != row['source_sha256']
+        or requires_scope_review(row['original_short'], row['original_long'])
+        or structure_issues(row['original_long'], row['candidate_long'])
+        or semantic_hold(row)):
+        raise ValueError('Local review or structure evidence differs')
+    validate(row)
+    verify_current_signed_source(row)
+    observations = (ROOT / 'DDTP-advisory-next-public-observations-003.jsonl').read_bytes()
+    if hashlib.sha256(observations).hexdigest() != row['public_observation_sha256']:
+        raise ValueError('Observation changed')
+    obs, = [r for r in map(json.loads, observations.splitlines()) if r['package'] == name]
+    attempt, = [a for a in obs['attempts'] if a.get('description_id') == 23470]
+    prior_short, prior_long = attempt['swedish']
+    if sha(prior_short, prior_long) != row['previous_public_sha256']:
+        raise ValueError('Prior public text changed')
+    dc._XDG = Path.home() / '.config/ddtp-translate/accounts/yeager'
+    client = dc.DDTSSClient('sv')
+    if not client.is_logged_in('yeager'):
+        raise RuntimeError('Verified Yeager session unavailable')
+    time.sleep(15)
+    if public_exact(name, row['original_short'], row['original_long'], prior_short,
+                    prior_long, read_interval=15, description_ids=[23470]) != 23470:
+        raise ValueError('Public text changed')
+    with (ROOT / '.ddtp-archive-yeager-submit.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if LOG.exists():
+            raise ValueError('Previous write attempt exists; reconcile before retrying')
+        time.sleep(15)
+        status, queue_body = client._request(BASE + '/')
+        client._check_error(queue_body)
+        if status != 200 or 'Pending review' not in queue_body or 'Pending translation' not in queue_body:
+            raise RuntimeError('Cannot verify current review queue; no write')
+        if ('forreview/' + name) in queue_body:
+            print('Pending revision exists; no write', flush=True)
+            return
+        time.sleep(15)
+        base = dict(package=name, description_id=23470, account='yeager',
+                    source_sha256=row['source_sha256'], candidate_sha256=candidate_sha(row))
+        append(LOG, dict(base, status='force_fetch_started', timestamp=time.time()))
+        status, body = paced_write(client._request, BASE + '/fetch',
+                                  data={'package': '23470', 'force': 'yes'})
+        client._check_error(body)
+        if status != 200 or f'Fetched {name} successfully' not in body:
+            raise RuntimeError('Fetch uncertain; reconcile before retrying')
+        time.sleep(10)
+        status, body = client._request(f'{BASE}/translate/{name}')
+        client._check_error(body)
+        fid = re.search(r'<li><tt># Description-id:\s*(\d+)</tt></li>', body)
+        es = re.search(r'<h5>Short description</h5>.*?Untranslated:.*?<tt>(.*?)</tt>', body, re.S)
+        el = re.search(r'<pre\s+id="ddtss-english-long"[^>]*>(.*?)</pre>', body, re.S)
+        parsed = client._parse_translate_page(body, name)
+        prior = dict(candidate_short=prior_short, candidate_long=prior_long)
+        if (status != 200 or not fid or int(fid[1]) != 23470 or not es or not el
+            or not form_text_matches(es[1], row['original_short'])
+            or not form_text_matches(el[1], row['original_long'])
+            or not compatible_fetched(parsed, prior, row)):
+            raise ValueError('Fetched form differs; reconcile before retrying')
+        append(LOG, dict(base, status='submit_started', timestamp=time.time()))
+        status, body = paced_write(client._request, f'{BASE}/translate/{name}',
+            data={'short': row['candidate_short'], 'long': row['candidate_long'],
+                  'comment': '', 'submit': 'Submit', '_charset_': 'UTF-8'}, multipart=True)
+        client._check_error(body)
+        if status != 200:
+            raise RuntimeError('Submission uncertain; reconcile before retrying')
+        time.sleep(10)
+        page = client.get_review_page(name)
+        from ddtp_server_format import format_equivalent
+        if (page['owner'] != 'yeager'
+            or canon(page['short_orig']) != canon(row['original_short'])
+            or canon(page['long_orig']) != canon(row['original_long'])
+            or not format_equivalent(page['short_trans'], page['long_trans'],
+                                     row['candidate_short'], row['candidate_long'])):
+            raise RuntimeError('Saved text differs; reconcile before retrying')
+        append(LOG, dict(base, status='saved_verified', timestamp=time.time()))
+        print(name, 'saved_verified; no approval performed', flush=True)
+
+if __name__ == '__main__':
+    main()
