@@ -1,0 +1,1 @@
+Projektstatus för automatiska kontroller 2027-01-02. Underlag är lokala API-snapshots. Antal fynd inkluderar falska positiva. Automatisk kontroll bevisar inte fullständig semantisk radgranskning. Projekt utan kontroll omfattar bland annat tidigare pausade projekt och projekt utan svensk komponent. Plattformens godkännandestatus kan skilja sig från inskickade översättningar.
