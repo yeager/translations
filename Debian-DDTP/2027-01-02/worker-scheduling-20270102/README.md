@@ -1,0 +1,1 @@
+Reduce idle time between ordered-apply and local comparison runs to 60 seconds. Existing per-account locks and the shared five-second DDTSS write gate remain unchanged. Actual throughput depends on available reviewed revisions and server response.
