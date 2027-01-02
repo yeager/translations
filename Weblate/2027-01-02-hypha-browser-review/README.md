@@ -9,3 +9,7 @@ Browser upload is pending. GitHub sign-in led to Weblate's legally binding terms
 ## Full catalog checks
 
 Ran l10n-lint on all 2,241 entries. It reported zero errors and 42 warnings, mostly punctuation and placeholder boundaries. Svlang reported 11 anglicism candidates, including variable names and the accepted Swedish verb “mejla”. Its writing-rules pass reported no issues. Hunspell and full terminology and translation-memory matching also ran. The resulting matches are review candidates, not verified errors. A targeted manual comparison covered the flagged entries and 43 longer strings containing restriction or sequencing terms. Browser upload remains unverified. The consent tab is no longer present in the browser session.
+
+## Manual privacy and permissions pass
+
+Compared 61 longer privacy, permission and account-related strings with the English. Corrected a missing relative pronoun in the two-factor authentication explanation and improved word order in two login-link messages. Also reviewed 43 other long strings. The current complete PO includes these changes. Automated checks were rerun after the edits, with zero lint errors and 42 warnings. The remaining shorter interface strings have not all been manually reviewed.
