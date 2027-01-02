@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:20b28a2415e6c344716fbe9cba9b9ee5:l:sv",
+    "source": "In this way, ``query_distributions`` would return records for each distribution served by the database matching the query. For example, if ``requests-1.0`` is in the database, ``find_distributions`` would yield a ``DatabaseDistribution`` for ``Context(name='requests')`` or ``Context(name=None)``.",
+    "previous": "På detta sätt skulle ``query_distributions`` returnera poster för varje distribution som betjänas av den databas som matchar frågan. Om till exempel ``requests-1.0`` finns i databasen, skulle ``find_distributions`` ge en ``DatabaseDistribution`` för ``Context(name='requests')`` eller ``Context(name=None)``.",
+    "proposal": "På detta sätt skulle ``query_distributions`` returnera poster för varje distribution som betjänas av den databas som matchar frågan. Om till exempel ``requests-1.0`` finns i databasen, skulle ``find_distributions`` ge en ``DatabaseDistribution`` för ``Context(name='requests')`` eller ``Context(name=None)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:a7c3e6e6584f03188629193f4ec5a62b:l:sv",
+    "source": "For the sake of simplicity, this example ignores ``context.path``\\. The ``path`` attribute defaults to ``sys.path`` and is the set of import paths to be considered in the search. A ``DatabaseImporter`` could potentially function without any concern for a search path. Assuming the importer does no partitioning, the \"path\" would be irrelevant. In order to illustrate the purpose of ``path``, the example would need to illustrate a more complex ``DatabaseImporter`` whose behavior varied depending on ``sys.path``/``PYTHONPATH``. In that case, the ``find_distributions`` should honor the ``context.path`` and only yield ``Distribution``\\ s pertinent to that path.",
+    "previous": "För enkelhetens skull ignorerar detta exempel ``context.path``\\. Attributet ``path`` är som standard ``sys.path`` och är den uppsättning importvägar som ska beaktas i sökningen. En ``DatabaseImporter`` skulle potentiellt kunna fungera utan att behöva ta hänsyn till någon sökväg. Om importören inte gör någon partitionering skulle ”path” vara irrelevant. För att illustrera syftet med ``path`` skulle exemplet behöva illustrera en mer komplex ``DatabaseImporter`` vars beteende varierar beroende på ``sys.path``/``PYTHONPATH``. I det fallet bör ``find_distributions`` respektera ``context.path`` och endast ge ``Distribution``\\s som är relevanta för den sökvägen.",
+    "proposal": "För enkelhetens skull ignorerar detta exempel ``context.path``\\. Attributet ``path`` är som standard ``sys.path`` och är den uppsättning importvägar som ska beaktas i sökningen. En ``DatabaseImporter`` skulle potentiellt kunna fungera utan att behöva ta hänsyn till någon sökväg. Om importören inte gör någon partitionering skulle ”path” vara irrelevant. För att illustrera syftet med ``path`` skulle exemplet behöva illustrera en mer komplex ``DatabaseImporter`` vars beteende varierar beroende på ``sys.path``/``PYTHONPATH``. I det fallet bör ``find_distributions`` respektera ``context.path`` och endast ge ``Distribution``\\s som är relevanta för den sökvägen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:f9cd4fcec47176064e76fe32c04f919a:l:sv",
+    "source": "``DatabaseDistribution``, then, would look something like::",
+    "previous": "``DatabaseDistribution`` skulle då se ut ungefär som::",
+    "proposal": "``DatabaseDistribution`` skulle då se ut ungefär som::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:ff3240e86b8cca8111db8fe58a8fdc03:l:sv",
+    "source": "class DatabaseDistribution(importlib.metadata.Distribution):\n    def __init__(self, record):\n        self.record = record\n\n    def read_text(self, filename):\n        \"\"\"\n        Read a file like \"METADATA\" for the current distribution.\n        \"\"\"\n        if filename == \"METADATA\":\n            return f\"\"\"Name: {self.record.name}\nVersion: {self.record.version}\n\"\"\"\n        if filename == \"entry_points.txt\":\n            return \"\\n\".join(\n              f\"\"\"[{ep.group}]\\n{ep.name}={ep.value}\"\"\"\n              for ep in self.record.entry_points)\n\n    def locate_file(self, path):\n        raise RuntimeError(\"This distribution has no file system\")",
+    "previous": "class DatabaseDistribution(importlib.metadata.Distribution):\n    def __init__(self, record):\n        self.record = record\n\n    def read_text(self, filename):\n        \"\"\"\n        Read a file like \"METADATA\" for the current distribution.\n        \"\"\"\n        if filename == \"METADATA\":\n            return f\"\"\"Name: {self.record.name}\nVersion: {self.record.version}\n\"\"\"\n        if filename == \"entry_points.txt\":\n            return \"\\n\".join(\n              f\"\"\"[{ep.group}]\\n{ep.name}={ep.value}\"\"\"\n              for ep in self.record.entry_points)\n\n    def locate_file(self, path):\n        raise RuntimeError(\"This distribution has no file system\")",
+    "proposal": "class DatabaseDistribution(importlib.metadata.Distribution):\n    def __init__(self, record):\n        self.record = record\n\n    def read_text(self, filename):\n        \"\"\"\n        Read a file like \"METADATA\" for the current distribution.\n        \"\"\"\n        if filename == \"METADATA\":\n            return f\"\"\"Name: {self.record.name}\nVersion: {self.record.version}\n\"\"\"\n        if filename == \"entry_points.txt\":\n            return \"\\n\".join(\n              f\"\"\"[{ep.group}]\\n{ep.name}={ep.value}\"\"\"\n              for ep in self.record.entry_points)\n\n    def locate_file(self, path):\n        raise RuntimeError(\"This distribution has no file system\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_metadata:s:eb9cc2d3de018fcd4705d3f78b64c29f:l:sv",
+    "source": "This basic implementation should provide metadata and entry points for packages served by the ``DatabaseImporter``, assuming that the ``record`` supplies suitable ``.name``, ``.version``, and ``.entry_points`` attributes.",
+    "previous": "Denna grundläggande implementering bör tillhandahålla metadata och ingångspunkter för paket som betjänas av ``DatabaseImporter``, förutsatt att ``record`` tillhandahåller lämpliga attribut för ``.name``, ``.version`` och ``.entry_points``.",
+    "proposal": "Denna grundläggande implementering bör tillhandahålla metadata och ingångspunkter för paket som betjänas av ``DatabaseImporter``, förutsatt att ``record`` tillhandahåller lämpliga attribut för ``.name``, ``.version`` och ``.entry_points``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:86e31ae2a62c7bd3666e35f81acb6247:l:sv",
+    "source": ":mod:`!importlib.resources` -- Package resource reading, opening and access",
+    "previous": ":mod:`!importlib.resources` -- Läsning, öppning och åtkomst av paketresurser",
+    "proposal": ":mod:`!importlib.resources` -- Läsning, öppning och åtkomst av paketresurser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:e3098ff5a4e392b04c257b110c6c07cc:l:sv",
+    "source": "**Source code:** :source:`Lib/importlib/resources/__init__.py`",
+    "previous": "**Källkod:** :source:`Lib/importlib/resources/__init__.py`",
+    "proposal": "**Källkod:** :source:`Lib/importlib/resources/__init__.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:586bb9529ddc0456b994935c0e74f7b0:l:sv",
+    "source": "This module leverages Python's import system to provide access to *resources* within *packages*.",
+    "previous": "Denna modul utnyttjar Pythons importsystem för att ge tillgång till *resurser* inom *paket*.",
+    "proposal": "Denna modul utnyttjar Pythons importsystem för att ge tillgång till *resurser* inom *paket*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:eeee85c5626134158dcfee5edecd0dc6:l:sv",
+    "source": "Resources can be opened or read in either binary or text mode.",
+    "previous": "Resurser kan öppnas eller läsas i antingen binärt eller textläge.",
+    "proposal": "Resurser kan öppnas eller läsas i antingen binärt eller textläge.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:5b5ec3c32ce5b8e0cb888ebdc269d09c:l:sv",
+    "source": "Resources are roughly akin to files inside directories, though it's important to keep in mind that this is just a metaphor.  Resources and packages **do not** have to exist as physical files and directories on the file system: for example, a package and its resources can be imported from a zip file using :py:mod:`zipimport`.",
+    "previous": "Resurser är ungefär som filer i kataloger, men det är viktigt att komma ihåg att detta bara är en metafor.  Resurser och paket **behöver** inte existera som fysiska filer och kataloger i filsystemet: ett paket och dess resurser kan till exempel importeras från en zip-fil med :py:mod:`zipimport`.",
+    "proposal": "Resurser liknar ungefär filer i kataloger, men det är viktigt att komma ihåg att detta bara är en metafor. Resurser och paket **behöver inte** finnas som fysiska filer och kataloger i filsystemet. Ett paket och dess resurser kan till exempel importeras från en zip-fil med :py:mod:`zipimport`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:b4a46dbb2af1c9316c644710e02aeb48:l:sv",
+    "source": "The standalone backport of this module provides more information on `using importlib.resources <https://importlib-resources.readthedocs.io/en/latest/using.html>`_ and `migrating from pkg_resources to importlib.resources <https://importlib-resources.readthedocs.io/en/latest/migration.html>`_.",
+    "previous": "I den fristående bakrapporten för den här modulen finns mer information om `använda importlib.resources <https://importlib-resources.readthedocs.io/en/latest/using.html>`_ och `flytta från pkg_resources till importlib.resources <https://importlib-resources.readthedocs.io/en/latest/migration.html>`_.",
+    "proposal": "Den fristående bakåtporteringen av modulen ger mer information om `att använda importlib.resources <https://importlib-resources.readthedocs.io/en/latest/using.html>`_ och `att migrera från pkg_resources till importlib.resources <https://importlib-resources.readthedocs.io/en/latest/migration.html>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:1f447064038fb4e1909cdaf6a6357d59:l:sv",
+    "source": ":class:`Loaders <importlib.abc.Loader>` that wish to support resource reading should implement a ``get_resource_reader(fullname)`` method as specified by :class:`importlib.resources.abc.ResourceReader`.",
+    "previous": ":class:`Loaders <importlib.abc.Loader>` som vill stödja resursläsning bör implementera en ``get_resource_reader(fullname)``\\-metod som specificeras av :class:`importlib.resources.abc.ResourceReader`.",
+    "proposal": ":class:`Loaders <importlib.abc.Loader>` som vill stödja resursläsning bör implementera en ``get_resource_reader(fullname)``\\-metod som specificeras av :class:`importlib.resources.abc.ResourceReader`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:96004ddd0efd0ddc32407d880c04f632:l:sv",
+    "source": "Represents an anchor for resources, either a :class:`module object <types.ModuleType>` or a module name as a string. Defined as ``Union[str, ModuleType]``.",
+    "previous": "Representerar ett ankare för resurser, antingen en :class:`modulobjekt <types.ModuleType>` eller ett modulnamn som en sträng. Definierad som ``Union[str, ModuleType]``.",
+    "proposal": "Representerar ett ankare för resurser, antingen ett :class:`module object <types.ModuleType>` eller ett modulnamn som sträng. Definierat som `Union[str, ModuleType]`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:12053c3a290a933598cbcdb3c6d096d3:l:sv",
+    "source": "Returns a :class:`~importlib.resources.abc.Traversable` object representing the resource container (think directory) and its resources (think files). A Traversable may contain other containers (think subdirectories).",
+    "previous": "Returnerar ett :class:`~importlib.resources.abc.Traversable`\\-objekt som representerar resursbehållaren (tänk katalog) och dess resurser (tänk filer). En Traversable kan innehålla andra behållare (tänk underkataloger).",
+    "proposal": "Returnerar ett :class:`~importlib.resources.abc.Traversable`\\-objekt som representerar resursbehållaren (tänk katalog) och dess resurser (tänk filer). En Traversable kan innehålla andra behållare (tänk underkataloger).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:bb872b13cae27e225c9f7a256f44b496:l:sv",
+    "source": "*anchor* is an optional :class:`Anchor`. If the anchor is a package, resources are resolved from that package. If a module, resources are resolved adjacent to that module (in the same package or the package root). If the anchor is omitted, the caller's module is used.",
+    "previous": "*anchor* är en valfri :class:`Anchor`. Om ankaret är ett paket, löses resurser från det paketet. Om det är en modul löses resurserna i anslutning till den modulen (i samma paket eller i paketroten). Om ankaret utelämnas används den anropande modulen.",
+    "proposal": "*anchor* är en valfri :class:`Anchor`. Om ankaret är ett paket hämtas resurser från det paketet. Om det är en modul hämtas resurser i anslutning till modulen (i samma paket eller paketrot). Om ankaret utelämnas används den anropande modulen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:e8a03044437761b0633b5e970447976e:l:sv",
+    "source": "Given a :class:`~importlib.resources.abc.Traversable` object representing a file or directory, typically from :func:`importlib.resources.files`, return a context manager for use in a :keyword:`with` statement. The context manager provides a :class:`pathlib.Path` object.",
+    "previous": "Givet ett :class:`~importlib.resources.abc.Traversable`\\-objekt som representerar en fil eller katalog, typiskt från :func:`importlib.resources.files`, returnera en kontexthanterare för användning i en :keyword:`with`\\-sats. Kontexthanteraren tillhandahåller ett :class:`pathlib.Path`\\-objekt.",
+    "proposal": "Givet ett :class:`~importlib.resources.abc.Traversable`-objekt som representerar en fil eller katalog, vanligen från :func:`importlib.resources.files`, returnera en kontexthanterare för användning i en :keyword:`with`-sats. Kontexthanteraren tillhandahåller ett :class:`pathlib.Path`-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:86182e71737dfe3c39c3064b73964983:l:sv",
+    "source": "Exiting the context manager cleans up any temporary file or directory created when the resource was extracted from e.g. a zip file.",
+    "previous": "När du avslutar kontexthanteraren rensas alla temporära filer eller kataloger som skapades när resursen extraherades från t.ex. en zip-fil.",
+    "proposal": "När du avslutar kontexthanteraren rensas alla temporära filer eller kataloger som skapades när resursen extraherades från t.ex. en zip-fil.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:82757648a898a0a9db66c9a925090bcf:l:sv",
+    "source": "Use ``as_file`` when the Traversable methods (``read_text``, etc) are insufficient and an actual file or directory on the file system is required.",
+    "previous": "Använd ``as_file`` när Traversable-metoderna (``read_text``, etc) inte räcker till och en faktisk fil eller katalog i filsystemet krävs.",
+    "proposal": "Använd ``as_file`` när Traversable-metoderna (``read_text``, etc) inte räcker till och en faktisk fil eller katalog i filsystemet krävs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:a22a6735384f06ec142025afe189f7de:l:sv",
+    "source": "Added support for *traversable* representing a directory.",
+    "previous": "Lagt till stöd för *traversable* som representerar en katalog.",
+    "proposal": "Lagt till stöd för *traversable* som representerar en katalog.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:5de4c732992e4caee868098366995848:l:sv",
+    "source": "Functional API",
+    "previous": "Funktionellt API",
+    "proposal": "Funktionellt API",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:e7269733a7dfe02153fe41d42bbecaf8:l:sv",
+    "source": "A set of simplified, backwards-compatible helpers is available. These allow common operations in a single function call.",
+    "previous": "En uppsättning förenklade, bakåtkompatibla hjälpfunktioner finns tillgängliga. Dessa tillåter vanliga operationer i ett enda funktionsanrop.",
+    "proposal": "En uppsättning förenklade, bakåtkompatibla hjälpfunktioner finns tillgängliga. Dessa tillåter vanliga operationer i ett enda funktionsanrop.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:ec392535cc8f816fce72be8917a5921c:l:sv",
+    "source": "For all the following functions:",
+    "previous": "För alla följande funktioner:",
+    "proposal": "För alla följande funktioner:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:26a01e858b5059cccf1d01dd6c27c896:l:sv",
+    "source": "*anchor* is an :class:`~importlib.resources.Anchor`, as in :func:`~importlib.resources.files`. Unlike in ``files``, it may not be omitted.",
+    "previous": "*anchor* är en :class:`~importlib.resources.Anchor`, som i :func:`~importlib.resources.files`. Till skillnad från i ``files`` kan det inte utelämnas.",
+    "proposal": "*anchor* är en :class:`~importlib.resources.Anchor`, som i :func:`~importlib.resources.files`. Till skillnad från i ``files`` kan det inte utelämnas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:7dae978052092ca40dfe54de1b816b95:l:sv",
+    "source": "*path_names* are components of a resource's path name, relative to the anchor. For example, to get the text of resource named ``info.txt``, use::",
+    "previous": "*path_names* är komponenter i en resurs sökvägsnamn, i förhållande till ankaret. Om du t.ex. vill få fram texten i en resurs med namnet ``info.txt`` använder du::",
+    "proposal": "*path_names* är delar av en resurs sökväg i förhållande till ankaret. Använd till exempel följande för att få texten i resursen med namnet `info.txt`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:0833a58d7c8f928c88b80d4cd055626a:l:sv",
+    "source": "importlib.resources.read_text(my_module, \"info.txt\")",
+    "previous": "importlib.resources.read_text(min_modul, \"info.txt\")",
+    "proposal": "importlib.resources.read_text(my_module, \"info.txt\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:47cf684ff3d4b94027b9089535617e14:l:sv",
+    "source": "Like :meth:`Traversable.joinpath <importlib.resources.abc.Traversable>`, The individual components should use forward slashes (``/``) as path separators. For example, the following are equivalent::",
+    "previous": "Som :meth:`Traversable.joinpath <importlib.resources.abc.Traversable>`, De enskilda komponenterna bör använda snedstreck (``/``) som sökvägsavgränsare. Till exempel är följande likvärdigt::",
+    "proposal": "Precis som för :meth:`Traversable.joinpath <importlib.resources.abc.Traversable>` bör de enskilda komponenterna använda snedstreck (`/`) som sökvägsavgränsare. Följande är till exempel likvärdiga::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:e96315b87f95f1d8d02ed946491857f8:l:sv",
+    "source": "importlib.resources.read_binary(my_module, \"pics/painting.png\")\nimportlib.resources.read_binary(my_module, \"pics\", \"painting.png\")",
+    "previous": "importlib.resources.read_binary(my_module, \"pics/painting.png\")\nimportlib.resources.read_binary(my_module, \"pics\", \"painting.png\")",
+    "proposal": "importlib.resources.read_binary(my_module, \"pics/painting.png\")\nimportlib.resources.read_binary(my_module, \"pics\", \"painting.png\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:30e88769bcce57bf8925605a79edab39:l:sv",
+    "source": "For backward compatibility reasons, functions that read text require an explicit *encoding* argument if multiple *path_names* are given. For example, to get the text of ``info/chapter1.txt``, use::",
+    "previous": "Av bakåtkompatibilitetsskäl kräver funktioner som läser text ett explicit *encoding*-argument om flera *path_names* anges. Om du till exempel vill hämta texten i ``info/chapter1.txt`` använder du::",
+    "proposal": "Av bakåtkompatibilitetsskäl kräver funktioner som läser text ett explicit *encoding*-argument om flera *path_names* anges. Om du till exempel vill hämta texten i ``info/chapter1.txt`` använder du::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:ba450bc7e5703a061127cc44358daf31:l:sv",
+    "source": "importlib.resources.read_text(my_module, \"info\", \"chapter1.txt\",\n                              encoding='utf-8')",
+    "previous": "importlib.resources.read_text(min_modul, \"info\", \"chapter1.txt\",\n                              kodning='utf-8')",
+    "proposal": "importlib.resources.read_text(my_module, \"info\", \"chapter1.txt\",\n                              encoding='utf-8')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:c57adc7c891ef314b2f733ce98ff095a:l:sv",
+    "source": "Open the named resource for binary reading.",
+    "previous": "Öppna den namngivna resursen för binär läsning.",
+    "proposal": "Öppna den namngivna resursen för binär läsning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:1a4ee51b887a0e09bc0ce3db68191079:l:sv",
+    "source": "See :ref:`the introduction <importlib_resources_functional>` for details on *anchor* and *path_names*.",
+    "previous": "Se :ref:`inledningen <importlib_resources_functional>` för detaljer om *anchor* och *path_names*.",
+    "proposal": "Se :ref:`inledningen <importlib_resources_functional>` för detaljer om *anchor* och *path_names*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:524072e69dac0d214a52e7f1b172a7fd:l:sv",
+    "source": "This function returns a :class:`~typing.BinaryIO` object, that is, a binary stream open for reading.",
+    "previous": "Denna funktion returnerar ett :class:`~typing.BinaryIO`\\-objekt, det vill säga en binär ström som är öppen för läsning.",
+    "proposal": "Denna funktion returnerar ett :class:`~typing.BinaryIO`\\-objekt, det vill säga en binär ström som är öppen för läsning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:927096e33561a06441bf605a533dc6c3:l:sv",
+    "source": "This function is roughly equivalent to::",
+    "previous": "Denna funktion är ungefär likvärdig med::",
+    "proposal": "Denna funktion är ungefär likvärdig med::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:82b859d18a1b83ba2a588e5f8aec35f2:l:sv",
+    "source": "files(anchor).joinpath(*path_names).open('rb')",
+    "previous": "files(anchor).joinpath(*path_names).open('rb')",
+    "proposal": "files(anchor).joinpath(*path_names).open('rb')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:93784e3610d1e074855b8f2f73dc17a8:l:sv",
+    "source": "Multiple *path_names* are accepted.",
+    "previous": "Flera *väg_namn* accepteras.",
+    "proposal": "Flera *path_names* accepteras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:e46e43a6fd98985ca935bdb55df900e1:l:sv",
+    "source": "Open the named resource for text reading. By default, the contents are read as strict UTF-8.",
+    "previous": "Öppna den angivna resursen för textläsning. Som standard läses innehållet som strikt UTF-8.",
+    "proposal": "Öppna den angivna resursen för textläsning. Som standard läses innehållet som strikt UTF-8.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:a574648d48525c9928f661b6e22659ba:l:sv",
+    "source": "See :ref:`the introduction <importlib_resources_functional>` for details on *anchor* and *path_names*. *encoding* and *errors* have the same meaning as in built-in :func:`open`.",
+    "previous": "Se :ref:`introduktionen <importlib_resources_functional>` för detaljer om *anchor* och *path_names*. *encoding* och *errors* har samma betydelse som i inbyggda :func:`open`.",
+    "proposal": "Se :ref:`introduktionen <importlib_resources_functional>` för detaljer om *anchor* och *path_names*. *encoding* och *errors* har samma betydelse som i inbyggda :func:`open`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:32db824db67b9c4e0f6c9eddcbee866c:l:sv",
+    "source": "For backward compatibility reasons, the *encoding* argument must be given explicitly if there are multiple *path_names*. This limitation is scheduled to be removed in Python 3.15.",
+    "previous": "Av bakåtkompatibilitetsskäl måste argumentet *encoding* anges explicit om det finns flera *path_names*. Denna begränsning kommer enligt planerna att tas bort i Python 3.15.",
+    "proposal": "Av bakåtkompatibilitetsskäl måste argumentet *encoding* anges explicit om det finns flera *path_names*. Denna begränsning kommer enligt planerna att tas bort i Python 3.15.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:c1e99ee2b3ac3f63a2b84389f1553460:l:sv",
+    "source": "This function returns a :class:`~typing.TextIO` object, that is, a text stream open for reading.",
+    "previous": "Denna funktion returnerar ett :class:`~typing.TextIO`\\-objekt, det vill säga en textström som är öppen för läsning.",
+    "proposal": "Denna funktion returnerar ett :class:`~typing.TextIO`\\-objekt, det vill säga en textström som är öppen för läsning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--importlib_resources:s:c957961d2d94bdf20bc898de9193ae29:l:sv",
+    "source": "files(anchor).joinpath(*path_names).open('r', encoding=encoding)",
+    "previous": "files(anchor).joinpath(*path_names).open('r', encoding=kodning)",
+    "proposal": "files(anchor).joinpath(*path_names).open('r', encoding=encoding)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
