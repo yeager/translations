@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+
+<html lang="sv" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Textkontroll &#8212; Translation verification  dokumentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=29da98fa" />
+    <script src="_static/documentation_options.js?v=32340df0"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=9581117f"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Sök" href="search.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigering</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="Allmänt index"
+             accesskey="I">index</a></li>
+        <li class="nav-item nav-item-0"><a href="#">Translation verification  dokumentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Textkontroll</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="textkontroll">
+<h1>Textkontroll<a class="headerlink" href="#textkontroll" title="Länk till denna rubrik">¶</a></h1>
+<section id="referens-0">
+<span id="config-cfg"></span><h2>Referens 0<a class="headerlink" href="#referens-0" title="Länk till denna rubrik">¶</a></h2>
+</section>
+<section id="referens-1">
+<span id="file-type-3d"></span><h2>Referens 1<a class="headerlink" href="#referens-1" title="Länk till denna rubrik">¶</a></h2>
+</section>
+<section id="referens-2">
+<span id="file-type-image"></span><h2>Referens 2<a class="headerlink" href="#referens-2" title="Länk till denna rubrik">¶</a></h2>
+</section>
+<section id="referens-3">
+<span id="object-type-card"></span><h2>Referens 3<a class="headerlink" href="#referens-3" title="Länk till denna rubrik">¶</a></h2>
+<p>Himmelsbakgrund</p>
+<p>Himmelsbakgrunder är särskilda texturer som bestämmer hur miljön runt bordet ser ut.</p>
+<p>Himmelsbakgrunder i Tabletop Club använder ekvirektangulär avbildning i stället för kubavbildning med sex bilder. Godot rekommenderar <a class="reference external" href="https://danilw.github.io/GLSL-howto/cubemap_to_panorama_js/cubemap_to_panorama.html">det här verktyget</a> för att omvandla kubavbildade himmelsbakgrunder till ekvirektangulära.</p>
+<p>För bästa ljuskvalitet rekommenderas ett HDR-panorama. Tabletop Club stöder formaten Radiance HDR (<code class="docutils literal notranslate"><span class="pre">.hdr</span></code>) och OpenEXR (<code class="docutils literal notranslate"><span class="pre">.exr</span></code>).</p>
+<p>Om himmelsbakgrunden är för ljus eller för mörk kan du ändra styrkan på omgivningsljuset från den. Ange värdet <code class="docutils literal notranslate"><span class="pre">strength</span></code> i filen <a class="reference internal" href="#config-cfg"><span class="std std-ref">Referens 0</span></a>.</p>
+<p>Bord</p>
+<p>Ett bord är en <a class="reference internal" href="#file-type-3d"><span class="std std-ref">Referens 1</span></a> som placeras i spelvärldens mitt och som spelarna kan lägga objekt på.</p>
+<p>Till skillnad från egna objekt spelar den exporterade modellens position och skala roll. Tänk på följande när du exporterar modeller som ska användas som bord:</p>
+<p>En enhet i den exporterade modellen = en centimeter (cm) i spelet.</p>
+<p>Den lägsta vertikala position som kameran kan zooma till är <code class="docutils literal notranslate"><span class="pre">0</span></code> (på y- eller z-axeln beroende på vilket program du använder).</p>
+<p>Bord har också ett antal handpositioner som servern tilldelar spelarna när de ansluter till spelet. Dessa handpositioner kan anges i filen <code class="docutils literal notranslate"><span class="pre">config.cfg</span></code>:</p>
+<p>Spelarna kan också måla på borden! Du kan ange storleken på målningsytan med egenskapen <code class="docutils literal notranslate"><span class="pre">paint_plane</span></code> i filen <a class="reference internal" href="#config-cfg"><span class="std std-ref">Referens 0</span></a>.</p>
+<p>Mall</p>
+<p>Ett exempel på en mall i anteckningsboken som håller reda på
+spelarnas poäng under flera omgångar.</p>
+<p>En mall är en färdig sida för anteckningsboken i spelet. Den kan vara antingen en <a class="reference internal" href="#file-type-image"><span class="std std-ref">Referens 2</span></a> eller en textfil (<code class="docutils literal notranslate"><span class="pre">.txt</span></code>).</p>
+<p>Om mallen är en textfil liknar även själva sidan en textfil. Om den är en bild kan du skapa textrutor i filen <code class="docutils literal notranslate"><span class="pre">config.cfg</span></code> så att spelaren kan spara text ovanpå bilden.</p>
+<p>Du kan välja mallen när du skapar en ny sida i anteckningsboken.</p>
+<p>Textrutor i bildmallar kan konfigureras på följande sätt:</p>
+<p>Filtyper</p>
+<p>Bild</p>
+<p>Format som stöds</p>
+<p>Som standard stöder Tabletop Club alla bildformat som Godot stöder. En lista finns <a class="reference external" href="https://docs.godotengine.org/en/stable/getting_started/workflow/assets/importing_images.html">här</a>.</p>
+<p>UV-avbildningar</p>
+<p>Varje objekt som använder en bild har något som kallas UV-avbildning. Den beskriver hur bilden ”viks” runt 3D-objektet. Minns du hur du fick vika ut olika former till plana mönster på matematiken? Det här är i princip motsatsen! Du behöver känna till UV-avbildningarna för att objektet ska se rätt ut i spelet!</p>
+<p>Bildernas bredd och höjd spelar ingen roll så länge proportionerna är rätt!</p>
+<p>Till skillnad från andra objekt använder kort två bilder, en för varje sida. Mer information finns i <a class="reference internal" href="#object-type-card"><span class="std std-ref">Referens 3</span></a>.</p>
+<p>Kub</p>
+<p>Cylinder</p>
+<p>3D-modell</p>
+<p>3D-modeller kan exporteras från nästan alla program för 3D-modellering, bland annat Blender och Maya.</p>
+<p>Tabletop Club stöder för närvarande följande 3D-filformat:</p>
+<p>Collada (<code class="docutils literal notranslate"><span class="pre">.dae</span></code>)</p>
+<p>glTF 2.0 (<code class="docutils literal notranslate"><span class="pre">.glb</span></code>, <code class="docutils literal notranslate"><span class="pre">.gltf</span></code>)</p>
+<p>Wavefront (<code class="docutils literal notranslate"><span class="pre">.obj</span></code>)</p>
+<p>För enkelhetens skull anger spelet automatiskt objektets masscentrum (COM) när det importeras. Du kan dock bestämma hur masscentrum ska justeras i filen <a class="reference internal" href="#config-cfg"><span class="std std-ref">Referens 0</span></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">com_adjust</span> <span class="pre">=</span> <span class="pre">&quot;off&quot;</span></code>: Spelet justerar inte masscentrum. Det ligger vid (0, 0, 0).</p>
+<p><code class="docutils literal notranslate"><span class="pre">com_adjust</span> <span class="pre">=</span> <span class="pre">&quot;volume&quot;</span></code> <em>(standard)</em>: Spelet använder mittpunkten i modellens omslutande låda som masscentrum. Den omslutande lådan, eller volymen, är det minsta rätblock som innehåller alla modellens hörnpunkter.</p>
+<p><code class="docutils literal notranslate"><span class="pre">com_adjust</span> <span class="pre">=</span> <span class="pre">&quot;geometry&quot;</span></code>: Spelet använder medelvärdet av alla modellens hörnpunkter som masscentrum.</p>
+<p>Du kan också ange hur exakt modellens kollisionsform ska vara med egenskapen <code class="docutils literal notranslate"><span class="pre">collision_mode</span></code> i filen <a class="reference internal" href="#config-cfg"><span class="std std-ref">Referens 0</span></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">collision_mode</span> <span class="pre">=</span> <span class="pre">0</span></code> <em>(standard)</em>: Kollisionen använder en <em>konvex</em> form, vilket är enklast men också minst exakt. Om modellen är ihålig kan andra objekt inte komma in i den i det här läget.</p>
+<p><code class="docutils literal notranslate"><span class="pre">collision_mode</span> <span class="pre">=</span> <span class="pre">1</span></code>: Kollisionen består av <em>flera konvexa</em> former. Det är något mer exakt men påverkar prestandan, beroende på modellens komplexitet.</p>
+<p>Om modellens kollisioner inte fungerar som du förväntar dig rekommenderas att du byter till det här läget.</p>
+<p><code class="docutils literal notranslate"><span class="pre">collision_mode</span> <span class="pre">=</span> <span class="pre">2</span></code>: Kollisionen använder en <em>konkav</em> form, vilket är helt exakt men också mest krävande för prestandan. På grund av begränsningar i spelmotorn kan konkava modeller inte kollidera med varandra.</p>
+<p>Det här läget rekommenderas för modeller som ska låsas på en plats, till exempel miljöobjekt eller byggnader.</p>
+<p>När du exporterar 3D-modeller med texturer ska texturerna finnas i samma mapp som den exporterade modellen. Du kan också behöva redigera filen manuellt för att kontrollera att texturerna inte läses in via en absolut sökväg. Annars fungerar inte texturerna när modellen importeras!</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="#">Innehåll</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Textkontroll</a><ul>
+<li><a class="reference internal" href="#referens-0">Referens 0</a></li>
+<li><a class="reference internal" href="#referens-1">Referens 1</a></li>
+<li><a class="reference internal" href="#referens-2">Referens 2</a></li>
+<li><a class="reference internal" href="#referens-3">Referens 3</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>Den här sidan</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/index.rst.txt"
+            rel="nofollow">Visa källa</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Snabbsök</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Start" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigering</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="Allmänt index"
+             >index</a></li>
+        <li class="nav-item nav-item-0"><a href="#">Translation verification  dokumentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Textkontroll</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    © Upphovsrätt .
+      Skapad med hjälp av <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
+  </body>
+</html>

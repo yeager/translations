@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+
+<html lang="sv" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Textkontroll &#8212; Translation verification  dokumentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=29da98fa" />
+    <script src="_static/documentation_options.js?v=32340df0"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=9581117f"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Sök" href="search.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigering</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="Allmänt index"
+             accesskey="I">index</a></li>
+        <li class="nav-item nav-item-0"><a href="#">Translation verification  dokumentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Textkontroll</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="textkontroll">
+<h1>Textkontroll<a class="headerlink" href="#textkontroll" title="Länk till denna rubrik">¶</a></h1>
+<section id="referens-0">
+<span id="asset-packs"></span><h2>Referens 0<a class="headerlink" href="#referens-0" title="Länk till denna rubrik">¶</a></h2>
+</section>
+<section id="referens-1">
+<span id="asset-type-skybox"></span><h2>Referens 1<a class="headerlink" href="#referens-1" title="Länk till denna rubrik">¶</a></h2>
+</section>
+<section id="referens-2">
+<span id="asset-type-template"></span><h2>Referens 2<a class="headerlink" href="#referens-2" title="Länk till denna rubrik">¶</a></h2>
+</section>
+<section id="referens-3">
+<span id="config-cfg"></span><h2>Referens 3<a class="headerlink" href="#referens-3" title="Länk till denna rubrik">¶</a></h2>
+</section>
+<section id="referens-4">
+<span id="file-type-save"></span><h2>Referens 4<a class="headerlink" href="#referens-4" title="Länk till denna rubrik">¶</a></h2>
+<p>Du lägger till en bildmall i två steg. Först väljer du bilden som ska vara bakgrund och placerar den i resurspaketets mapp <code class="docutils literal notranslate"><span class="pre">templates</span></code>, så här:</p>
+<p>Sedan behöver vi skapa en <a class="reference internal" href="#config-cfg"><span class="std std-ref">Referens 3</span></a>-fil för att definiera textrutorna. Öppna en textredigerare och spara en fil med namnet <code class="docutils literal notranslate"><span class="pre">config.cfg</span></code> bredvid bilden i resurspaketet. I filen anger vi bildens egenskap <code class="docutils literal notranslate"><span class="pre">textboxes</span></code>, så här:</p>
+<p>För varje textruta kan vi ange flera detaljer för att få mallen att se ut precis som vi vill. Nu fokuserar vi på de viktigaste:</p>
+<p><code class="docutils literal notranslate"><span class="pre">id</span></code>: Textrutans unika identifierare.</p>
+<p><code class="docutils literal notranslate"><span class="pre">x</span></code>: Den horisontella positionen för textrutans övre vänstra hörn.</p>
+<p><code class="docutils literal notranslate"><span class="pre">y</span></code>: Den vertikala positionen för textrutans övre vänstra hörn.</p>
+<p><code class="docutils literal notranslate"><span class="pre">w</span></code>: Textrutans bredd.</p>
+<p><code class="docutils literal notranslate"><span class="pre">h</span></code>: Textrutans höjd.</p>
+<p>Alla mått anges i pixlar och origo (0, 0) ligger i bildens övre vänstra hörn. Ett högre ”x” flyttar därför textrutan åt höger och ett högre ”y” flyttar den nedåt.</p>
+<p>En textruta kan till exempel definieras så här:</p>
+<p>Det skapar en textruta med namnet <code class="docutils literal notranslate"><span class="pre">my_textbox</span></code> som ligger 100 pixlar åt höger och 100 pixlar nedåt från bildens övre vänstra hörn. Den är 500 pixlar bred och 200 pixlar hög.</p>
+<p>I filen <code class="docutils literal notranslate"><span class="pre">config.cfg</span></code> kan du ha flera sådana textrutor, åtskilda av kommatecken:</p>
+<p>Spara detta i <code class="docutils literal notranslate"><span class="pre">config.cfg</span></code> och starta sedan spelet. Öppna anteckningsboken och skapa en ny sida med mallen. Nu bör både bilden och de två textrutorna i bildens övre vänstra hörn visas!</p>
+<p>Nu vet du hur du skapar mallar för anteckningsboken! Om du vill veta mer om mallar och hur du anpassar textrutor ytterligare kan du läsa <a class="reference internal" href="#asset-type-template"><span class="std std-ref">Referens 2</span></a>.</p>
+<p>Lägga till sparade spel</p>
+<p>Om du skapar ett resurspaket för ett visst spel kan det vara bra att lägga till en färdig sparfil. Då kan spelarna komma igång direkt utan att behöva skapa och placera varje objekt för sig.</p>
+<p>Ställ först i ordning bordet i spelet som du vill att spelarna ska se det. Gå sedan till <span class="guilabel">Meny</span> &gt; <span class="guilabel">Spara spelet</span>, ange ett lämpligt namn och klicka på <span class="guilabel">Spara</span>. Då skapas två filer i mappen <code class="docutils literal notranslate"><span class="pre">saves</span></code>, så här:</p>
+<p>Filen <code class="docutils literal notranslate"><span class="pre">.png</span></code> är en miniatyrbild som spelet skapar när du sparar och som visas bredvid sparfilen. Filen <code class="docutils literal notranslate"><span class="pre">.tc</span></code> innehåller själva spardatan.</p>
+<p>Du kan få en bättre miniatyrbild genom att placera kameran före sparningen och dölja gränssnittet (som standard med <span class="guilabel">F9</span>).</p>
+<p>För att lägga till filerna i resurspaketet skapar du en mapp med namnet <code class="docutils literal notranslate"><span class="pre">games</span></code> och kopierar miniatyrbilden och sparfilen till den, så här:</p>
+<p>När sparfilen har importerats kan du läsa in den i spelet genom att klicka på <span class="guilabel">Spel</span>, markera den i menyn och klicka på <span class="guilabel">Läs in</span>.</p>
+<p>Du behöver inte använda den miniatyrbild som spelet skapar! I teorin kan du lägga vilken bild som helst bredvid sparfilen, så visas den bredvid filen i spelet. Det enda kravet är att bilden <em>måste</em> ha samma namn som sparfilen.</p>
+<p>Mer information finns i <a class="reference internal" href="#file-type-save"><span class="std std-ref">Referens 4</span></a>.</p>
+<p>Lägga till himmelsbakgrunder</p>
+<p>För att lägga till en egen himmelsbakgrund i spelet skapar du en mapp med namnet <code class="docutils literal notranslate"><span class="pre">skyboxes</span></code> i resurspaketet och lägger bilden i den, så här:</p>
+<p>När himmelsbakgrunden har importerats kan du gå till <span class="guilabel">Rum</span> &gt; <span class="guilabel">Himmelsbakgrund</span> &gt; <span class="guilabel">Byt himmelsbakgrund</span> i spelet. Välj himmelsbakgrunden från resurspaketet och klicka sedan på <span class="guilabel">Verkställ</span>.</p>
+<p>Spelet accepterar endast ekvirektangulära bilder som den här:</p>
+<p>En 360-gradersbild av en stadspark, projicerad på en rektangulär
+bild.</p>
+<p>Om himmelsbakgrunden du vill lägga till är kubavbildad kan du läsa mer om hur du omvandlar den i <a class="reference internal" href="#asset-type-skybox"><span class="std std-ref">Referens 1</span></a>.</p>
+<p>Skapa ett eget resurspaket</p>
+<p>Innan du kan lägga till något i spelet behöver du skapa ett eget resurspaket som spelet kan hitta när det startar. Det är lyckligtvis mycket enkelt!</p>
+<p>Starta spelet om du inte redan har gjort det. Spelet skapar automatiskt en mapp i din dokumentmapp där vi kan lägga resurspaketet, så här:</p>
+<p>När du har hittat mappen <code class="docutils literal notranslate"><span class="pre">assets</span></code> skapar du helt enkelt en mapp i den och ger den valfritt namn. I det här exemplet blir resurspaketets namn <code class="docutils literal notranslate"><span class="pre">MyAssetPack</span></code>:</p>
+<p>Det är allt! Allt du lägger till ska placeras i den nya mappen. Alla följande handledningar utgår från att du har skapat den.</p>
+<p>När du har lagt till det du vill i resurspaketet kan du starta om spelet eller gå till <span class="guilabel">Inställningar</span> &gt; <span class="guilabel">Allmänt</span> och klicka på <span class="guilabel">Importera resurser igen</span>. Då importerar spelet allt du har lagt till så att du kan använda det i spelet!</p>
+<p>Handledningar</p>
+<p>Det här kapitlet innehåller lättbegripliga handledningar om hur du lägger till eget innehåll i Tabletop Club!</p>
+<p>De här handledningarna visar grunderna för att lägga till olika saker i spelet. Om du vill se hela specifikationen för vad du kan göra med systemet finns mer information i <a class="reference internal" href="#asset-packs"><span class="std std-ref">Referens 0</span></a>.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="#">Innehåll</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Textkontroll</a><ul>
+<li><a class="reference internal" href="#referens-0">Referens 0</a></li>
+<li><a class="reference internal" href="#referens-1">Referens 1</a></li>
+<li><a class="reference internal" href="#referens-2">Referens 2</a></li>
+<li><a class="reference internal" href="#referens-3">Referens 3</a></li>
+<li><a class="reference internal" href="#referens-4">Referens 4</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>Den här sidan</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/index.rst.txt"
+            rel="nofollow">Visa källa</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Snabbsök</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Start" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigering</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="Allmänt index"
+             >index</a></li>
+        <li class="nav-item nav-item-0"><a href="#">Translation verification  dokumentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Textkontroll</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    © Upphovsrätt .
+      Skapad med hjälp av <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
+  </body>
+</html>

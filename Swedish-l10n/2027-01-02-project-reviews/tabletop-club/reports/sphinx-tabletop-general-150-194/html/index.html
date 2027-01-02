@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+
+<html lang="sv" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Textkontroll &#8212; Translation verification  dokumentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=29da98fa" />
+    <script src="_static/documentation_options.js?v=32340df0"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=9581117f"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Sök" href="search.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigering</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="Allmänt index"
+             accesskey="I">index</a></li>
+        <li class="nav-item nav-item-0"><a href="#">Translation verification  dokumentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Textkontroll</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="textkontroll">
+<h1>Textkontroll<a class="headerlink" href="#textkontroll" title="Länk till denna rubrik">¶</a></h1>
+<p>Dessa byggen har inte officiellt stöd. De är byggartefakter från förgreningens GitHub Actions och kommer inte från det officiella byggflödet. Därför rekommenderas att du om möjligt kompilerar Godot från källkoden i stället.</p>
+<p>Kompilera Godot</p>
+<p>Du kompilerar Godots källkod på samma sätt som vanligt. Dokumentationen finns <a class="reference external" href="https://docs.godotengine.org/en/stable/development/compiling/index.html">här</a>. För enkelhetens skull har anvisningarna från Godots dokumentation kopierats, anpassats något och samlats här för varje plattform <a class="footnote-reference brackets" href="#godot-doc-license" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>.</p>
+<p>På alla plattformar behöver du <em>minst</em> följande:</p>
+<p><a class="reference external" href="https://www.python.org/downloads/">Python 3.5+</a>. Kontrollera att Python har lagts till i miljövariabeln <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.</p>
+<p><a class="reference external" href="https://www.scons.org/">SCons 3.0+</a>.</p>
+<p>Du kan kontrollera att Python och SCons är korrekt installerade genom att köra:</p>
+<p>Kompilera Godot för Windows</p>
+<p>Krav</p>
+<p>För att kompilera Godot för Windows behöver du också följande:</p>
+<p><a class="reference external" href="https://visualstudio.microsoft.com/vs/community/">Visual Studio Community</a> version 2017 eller senare. Installera det med stöd för C++. Om du redan har installerat Visual Studio utan C++-stöd kan du köra installationsprogrammet igen och klicka på <span class="guilabel">Modify</span> för att installera C++-verktygen.</p>
+<p><a class="reference external" href="http://mingw-w64.org/doku.php">MinGW-w64</a> med GCC kan användas som alternativ till Visual Studio. Du behöver konfigurera det för trådmodellen <code class="docutils literal notranslate"><span class="pre">posix</span></code>.</p>
+<p>Kompilering</p>
+<p>För att kompilera motorn öppnar du en kommandotolk, byter till rotkatalogen för motorns kod (med <code class="docutils literal notranslate"><span class="pre">cd</span></code>) och kör:</p>
+<p><code class="docutils literal notranslate"><span class="pre">-j8</span></code> innebär att SCons använder åtta trådar för att kompilera Godot. För snabbast kompilering bör antalet motsvara antalet logiska kärnor i din processor.</p>
+<p>Om kompileringen lyckas placeras binärfilen i <code class="docutils literal notranslate"><span class="pre">godot/bin/</span></code> med namnet <code class="docutils literal notranslate"><span class="pre">godot.windows.opt.tools.32.exe</span></code> eller <code class="docutils literal notranslate"><span class="pre">godot.windows.opt.tools.64.exe</span></code>. Som standard bygger SCons en binärfil för din processorarkitektur. Du kan ändra detta genom att lägga till <code class="docutils literal notranslate"><span class="pre">bits=64</span></code> eller <code class="docutils literal notranslate"><span class="pre">bits=32</span></code> i kommandot ovan.</p>
+<p>Skapa ett Visual Studio-projekt</p>
+<p>Om du i stället vill skapa en Visual Studio-lösning för att kompilera Godot kan du köra SCons med parametern <code class="docutils literal notranslate"><span class="pre">vsproj=yes</span></code>. Det kan vara praktiskt om du tänker ändra Godots källkod:</p>
+<p>Bygga en exportmall</p>
+<p>Om du vill kompilera en exportmall för att exportera en utgåveversion av spelet från redigeraren kan du använda följande kommando:</p>
+<p>Kompilera Godot för macOS</p>
+<p>För att kompilera Godot för macOS behöver du också <a class="reference external" href="https://apps.apple.com/us/app/xcode/id497799835">Xcode</a>.</p>
+<p>Öppna en terminal och gå till rotkatalogen för motorns kod.</p>
+<p>För att kompilera för Intel-processorer (x86_64) använder du:</p>
+<p>För att kompilera för Apple Silicon-processorer (ARM64) använder du:</p>
+<p>För att stödja båda arkitekturerna i en enda ”Universal 2”-binärfil kör du de två kommandona ovan och använder sedan <code class="docutils literal notranslate"><span class="pre">lipo</span></code> för att slå ihop filerna:</p>
+<p>Om kompileringen lyckas placeras binärfilen i <code class="docutils literal notranslate"><span class="pre">godot/bin/</span></code>.</p>
+<p>För att skapa ett <code class="docutils literal notranslate"><span class="pre">.app</span></code>-paket som i de officiella byggena behöver du använda mallen i <code class="docutils literal notranslate"><span class="pre">misc/dist/osx_tools.app</span></code>:</p>
+<p>Om du vill kompilera en exportmall för att exportera en utgåveversion av spelet från redigeraren kan du använda följande kommandon:</p>
+<p>Kompilera Godot för Linux / *BSD</p>
+<p>För att kompilera Godot för Linux och andra Unix-system behöver du också följande:</p>
+<p>GCC 7+ eller Clang 6+.</p>
+<p>pkg-config.</p>
+<p>Utvecklingsbibliotek för X11, Xcursor, Ximerama, Xi och XRandR.</p>
+<p>Utvecklingsbibliotek för MesaGL.</p>
+<p>Utvecklingsbibliotek för ALSA.</p>
+<p>Utvecklingsbibliotek för PulseAudio.</p>
+<p>Distributionsspecifika enradskommandon</p>
+<p><strong>Alpine Linux</strong></p>
+<p><strong>Arch Linux</strong></p>
+<p><strong>Debian</strong> / <strong>Ubuntu</strong></p>
+<p><strong>Fedora</strong></p>
+<p><strong>FreeBSD</strong></p>
+<p><strong>Gentoo</strong></p>
+<p><strong>Mageia</strong></p>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="godot-doc-license" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>Referens.</p>
+</aside>
+</aside>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div role="note" aria-label="source link">
+    <h3>Den här sidan</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/index.rst.txt"
+            rel="nofollow">Visa källa</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Snabbsök</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Start" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigering</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="Allmänt index"
+             >index</a></li>
+        <li class="nav-item nav-item-0"><a href="#">Translation verification  dokumentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Textkontroll</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    © Upphovsrätt .
+      Skapad med hjälp av <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
+  </body>
+</html>

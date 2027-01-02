@@ -1,0 +1,43 @@
+{
+  "body": "## Summary\n\nSwedish translations already exist in `sv-SE.json`, but the file is not imported or registered. Swedish browser preferences therefore fall back to English, and Swedish is absent from the profile language selector.\n\nComplete the 61 missing Swedish messages, correct seven existing count/wording errors, and register `sv-SE` for messages, browser-language detection, date formats and number formats. Add the language-name entry so the selector can display Swedish. The resulting Swedish catalogue has 694 messages, including the new language label.\n\nAlso clarify the reactivation warning in English and Swedish: reactivation would exceed the licensed seat limit, rather than asserting that it is already exceeded. This follows the maintainer’s clarification in #515.\n\nFixes #515\n\n## Validation\n\n- Reviewed the entire Swedish catalogue using hunspell-sv, l10n-lint, swedish-tm, svlang and swedish-foss-terminology. No remaining real errors; the three svlang “Community” findings refer to the product-tier name “Community Edition”.\n- Compiled all 694 English and Swedish messages and checked their interpolation using Vue i18n 11.4.24. Placeholder identities and counts are preserved.\n- Transpiled and ran the actual i18n module with TypeScript 6.0.3. Verified Swedish detection for `sv`, `sv-SE`, `sv_SE` and `sv-FI`, message loading, Swedish date/percent formatting and preservation of the 13 previously registered locales.\n- Confirmed that the existing profile selector enumerates `Locale`, so registration exposes the new option.\n- JSON roundtrip and `git diff --check` pass. The English catalogue adds the Swedish language label and clarifies the reactivation warning.\n\nFull frontend typechecking/builds and authenticated application UI smoke tests were not run. The module checks above were run in isolation.\n\n## Checklist\n\n- [ ] I have run the tests locally and they pass\n- [x] I have used generative AI tools to create this contribution and fully understand, reviewed, and tested the result (see [Use of Generative AI](https://github.com/cryptomator/.github/blob/main/CONTRIBUTING.md#-use-of-generative-ai))\n- [x] I agree to follow the [Code of Conduct](https://github.com/cryptomator/.github/blob/main/CODE_OF_CONDUCT.md)\n\nAI assistance: prepared and reviewed with Codex. The local catalogue and module checks described above passed; the full-app test checkbox is intentionally left unchecked.\n",
+  "files": [
+    {
+      "path": "frontend/src/i18n/en-US.json",
+      "additions": 2,
+      "deletions": 1
+    },
+    {
+      "path": "frontend/src/i18n/index.ts",
+      "additions": 6,
+      "deletions": 0
+    },
+    {
+      "path": "frontend/src/i18n/sv-SE.json",
+      "additions": 69,
+      "deletions": 7
+    }
+  ],
+  "headRefOid": "33d0c7622f87e916ac150e7b798ac55990b3eba6",
+  "number": 530,
+  "state": "OPEN",
+  "statusCheckRollup": [
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-31T14:34:52Z",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://app.coderabbit.ai/change-stack/cryptomator/hub/pull/530",
+      "name": "CodeRabbit",
+      "startedAt": "2026-12-31T14:34:53Z",
+      "status": "COMPLETED",
+      "workflowName": ""
+    },
+    {
+      "__typename": "StatusContext",
+      "context": "license/cla",
+      "startedAt": "2026-12-31T14:34:51Z",
+      "state": "SUCCESS",
+      "targetUrl": "https://cla-assistant.io/cryptomator/hub?pullRequest=530"
+    }
+  ],
+  "url": "https://github.com/cryptomator/hub/pull/530"
+}

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+
+<html lang="sv" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Textkontroll &#8212; Translation verification  dokumentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=29da98fa" />
+    <script src="_static/documentation_options.js?v=32340df0"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=9581117f"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Sök" href="search.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigering</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="Allmänt index"
+             accesskey="I">index</a></li>
+        <li class="nav-item nav-item-0"><a href="#">Translation verification  dokumentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Textkontroll</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="textkontroll">
+<h1>Textkontroll<a class="headerlink" href="#textkontroll" title="Länk till denna rubrik">¶</a></h1>
+<p><strong>OpenBSD</strong></p>
+<p><strong>openSUSE</strong></p>
+<p><strong>NetBSD</strong></p>
+<p>För ljudstöd kan du välja att installera <code class="docutils literal notranslate"><span class="pre">pulseaudio</span></code>.</p>
+<p><strong>Solus</strong></p>
+<p>För att kompilera motorn öppnar du en terminal, byter till rotkatalogen för motorns kod och kör:</p>
+<p>Om kompileringen lyckas placeras binärfilen i <code class="docutils literal notranslate"><span class="pre">godot/bin/</span></code> med namnet <code class="docutils literal notranslate"><span class="pre">godot.x11.opt.tools.32</span></code> eller <code class="docutils literal notranslate"><span class="pre">godot.x11.opt.tools.64</span></code>. Som standard bygger SCons en binärfil för din processorarkitektur. Du kan ändra detta genom att lägga till <code class="docutils literal notranslate"><span class="pre">bits=64</span></code> eller <code class="docutils literal notranslate"><span class="pre">bits=32</span></code> i kommandot ovan.</p>
+<p>Om du vill kompilera med Clang i stället för GCC använder du följande kommando:</p>
+<p>Hämta Tabletop Club</p>
+<p>Du kan hämta Godot-projektet Tabletop Club på två sätt. Antingen hämtar du en komprimerad kopia av källkoden för en viss version från sidan med <a class="reference external" href="https://github.com/drwhut/tabletop-club/releases">utgåvor</a> på GitHub och packar upp den. Eller, om du känner dig äventyrlig, hämtar du den senaste källkoden från grenen <code class="docutils literal notranslate"><span class="pre">master</span></code> med följande kommando:</p>
+<p>Hämta GDNative-insticksmodulen för WebRTC</p>
+<p>Eftersom Tabletop Clubs flerspelarläge använder WebRTC behöver du hämta insticksmodulen för WebRTC till Godot. Följ dessa anvisningar för att installera den:</p>
+<p>Hämta den senaste utgåvan (inte en förhandsutgåva!) av insticksmodulen från <a class="reference external" href="https://github.com/godotengine/webrtc-native/releases">förrådet</a>. Hämta filen <code class="docutils literal notranslate"><span class="pre">gdnative-webrtc_native</span></code>, inte <code class="docutils literal notranslate"><span class="pre">extension-webrtc_native</span></code>.</p>
+<p>Öppna den komprimerade filen och placera mappen <code class="docutils literal notranslate"><span class="pre">addons/</span></code> i <code class="docutils literal notranslate"><span class="pre">tabletop-club/game/</span></code>. Därefter ska filen <code class="docutils literal notranslate"><span class="pre">tabletop-club/game/addons/webrtc_native/webrtc_native.tres</span></code> finnas.</p>
+<p>Köra Tabletop Club i Godots redigerare</p>
+<p>Starta den körbara fil du kompilerade i <code class="docutils literal notranslate"><span class="pre">godot/bin/</span></code> för att öppna Godots projekthanterare. Importera projektet genom att klicka på knappen <span class="guilabel">Import</span> och välja filen <code class="docutils literal notranslate"><span class="pre">tabletop-club/game/project.godot</span></code>. Nu kan du öppna projektet och spela genom att klicka på uppspelningsknappen uppe till höger (eller trycka på F5)!</p>
+<p>Nu kan du ändra spelet så mycket du vill! Titta på scenerna och skripten, prova att justera saker här och där – eller varför inte lägga till något eget?</p>
+<p>Exportera spelet</p>
+<p>Du kan exportera spelet från redigeraren så att du kan spela utan att köra det via redigeraren. Så här exporterar du projektet:</p>
+<p>Klicka på <span class="guilabel">Project</span> &gt; <span class="guilabel">Export…</span></p>
+<p>Klicka på <span class="guilabel">Add…</span> i dialogrutan och välj din plattform.</p>
+<p>I menyn till höger anger du redigerarens körbara fil som felsökningsmall. Om du har skapat en utgåvemall anger du även den.</p>
+<p>På macOS behöver du inaktivera biblioteksvalideringen enligt bilden nedan. Det hindrar systemet från att kontrollera WebRTC-biblioteket, vilket annars gör att det inte kan läsas in.</p>
+<p>Klicka på <span class="guilabel">Export project</span>, välj var du vill exportera projektet och om du vill exportera en felsökningsversion eller en utgåveversion. Klicka sedan på <span class="guilabel">Save</span>.</p>
+<p>Kopiera mappen <code class="docutils literal notranslate"><span class="pre">tabletop-club/assets/</span></code> till samma plats som den exporterade binärfilen så att spelet har resurser att importera.</p>
+<p>På macOS behöver du lägga mappen i <code class="docutils literal notranslate"><span class="pre">.app</span></code>-paketet, närmare bestämt i <code class="docutils literal notranslate"><span class="pre">Tabletop</span> <span class="pre">Club.app/Contents/Resources</span></code>.</p>
+<p>Nu bör du kunna starta den exporterade körbara filen och spela direkt!</p>
+<p>Varför förgrenade ni Godot?</p>
+<p>Det finns egentligen bara ett skäl: jag visste att en viss funktion fanns i Godot, men den var inte tillgänglig från det inbyggda skriptspråket GDScript. Funktionen ingick inte heller i utgåvemallarna.</p>
+<p>När spelet startar söker det först efter resurspaket i vissa mappar. Om det hittar några importerar det resurser från paketen. Importen fungerar nästan precis som när Godot importerar resurser i redigeraren. Det är möjligt tack vare <a class="reference external" href="https://github.com/drwhut/tabletop_club_godot_module">en egen modul</a> som jag har skapat. Den använder redigerarens befintliga importkod och låter mig importera resurser som texturer och 3D-modeller från var som helst i filsystemet med en enda funktion i GDScript.</p>
+<p>Ett problem uppstod dock när Godot kompilerades med modulen som en utgåvemall. Den kompilerade redigerarkoden ingick inte i utgåvemallarna, så den egna modulen kunde inte importera något. Därför behövde jag ändra delar av redigerarkoden och byggskriptet för SCons så att importkoden togs med i utgåvebyggena. Jag behövde också förhindra kompilerings- och körningsfel när koden plötsligt var frikopplad från resten av redigeraren.</p>
+<p>Fotnoter</p>
+<p><a class="reference external" href="https://docs.godotengine.org">Godots dokumentation</a> är skapad av Juan Linietsky, Ariel Manzur och Godots gemenskap och är licensierad under <a class="reference external" href="https://creativecommons.org/licenses/by/3.0/">CC-BY 3.0-licensen</a>.</p>
+<p>Hämta de officiella binärfilerna</p>
+<p>Det finns flera sätt att hämta och spela spelet:</p>
+<p>Via itch-appen</p>
+<p>Det här är det rekommenderade sättet att hämta och spela spelet. Du får uppdateringar automatiskt när de släpps och tillgång till ett stort utbud av fantastiska indiespel från utvecklare som är betydligt mer begåvade än jag!</p>
+<p>Du kan hämta itch-appen <a class="reference external" href="https://itch.io/app">här</a>. När du har loggat in söker du efter ”Tabletop Club” för att hämta och installera spelet.</p>
+<p>Via Flathub</p>
+<p>Om din Linux-distribution har stöd för Flatpak kan du hämta den senaste stabila versionen av spelet direkt från programhanteraren! Sök efter ”Tabletop Club” för att hämta och installera spelet. Du kan också besöka projektsidan på <a class="reference external" href="https://flathub.org/apps/net.tabletopclub.TabletopClub">Flathub</a>.</p>
+<p>Om Flathub inte finns i din lista över Flatpak-förråd visas inte spelet. Du kan lägga till Flathub som fjärrförråd genom att följa anvisningarna <a class="reference external" href="https://flatpak.org/setup/">på deras webbplats</a>.</p>
+<p>När Flathub har lagts till som fjärrförråd kan du också hämta spelet via kommandoraden:</p>
+<p>Som fristående körbar fil</p>
+<p>Du kan också hämta spelet som ett fristående program som kan köras var som helst i ditt system från följande webbplatser:</p>
+<p><a class="reference external" href="https://tabletopclub.net/downloads">tabletopclub.net</a></p>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div role="note" aria-label="source link">
+    <h3>Den här sidan</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/index.rst.txt"
+            rel="nofollow">Visa källa</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Snabbsök</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Start" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigering</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="Allmänt index"
+             >index</a></li>
+        <li class="nav-item nav-item-0"><a href="#">Translation verification  dokumentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Textkontroll</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    © Upphovsrätt .
+      Skapad med hjälp av <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
+  </body>
+</html>

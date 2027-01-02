@@ -1,0 +1,33 @@
+{
+  "body": "## Summary\n\nThe vault-creation screen still says that forgotten passwords make recovery impossible, although `VaultListPresenter.onVaultCreated` displays a recovery key after creation. Update the warning to explain that a saved recovery key is required.\n\nAlso correct six English dialog values found during Swedish localization review: “basic” instead of “biometric” in the enrollment title, two `wan\\'t` typos, two stray closing quotes in Hub messages, and “Trust this hosts?”.\n\n## Related Issues\n\nFound during localization review. No matching issue was found for the creation-warning resource key.\n\n## Validation\n\n- Compiled the updated English `values/strings.xml` with Android SDK 36.1.0 `aapt2 compile` (passed).\n- Parsed both versions: all 700 resource keys are preserved and exactly seven English values changed.\n- Checked XML attributes, links and format signatures; `git diff --check` passes.\n- Reviewed the creation-screen layout and the presenter's recovery-key dialog flow.\n\nFull Gradle builds and Android application UI tests were not run.\n\n## Checklist\n\n- [ ] I have run the tests locally and they pass\n- [x] I have used generative AI tools to create this contribution and fully understand, reviewed, and tested the result (see [Use of Generative AI](https://github.com/cryptomator/.github/blob/main/CONTRIBUTING.md#-use-of-generative-ai))\n- [x] I agree to follow the [Code of Conduct](https://github.com/cryptomator/.github/blob/main/CODE_OF_CONDUCT.md)\n\nAI assistance: prepared with Codex. The diff was reviewed and the resource checks above passed; the full-app test checkbox is intentionally left unchecked.\n",
+  "files": [
+    {
+      "path": "presentation/src/main/res/values/strings.xml",
+      "additions": 7,
+      "deletions": 7
+    }
+  ],
+  "headRefOid": "c25f6f481a6543d55d8109652094972f8c0e3db3",
+  "number": 730,
+  "state": "OPEN",
+  "statusCheckRollup": [
+    {
+      "__typename": "StatusContext",
+      "context": "license/cla",
+      "startedAt": "2026-12-31T14:12:41Z",
+      "state": "PENDING",
+      "targetUrl": "https://cla-assistant.io/cryptomator/android?pullRequest=730"
+    },
+    {
+      "__typename": "CheckRun",
+      "completedAt": "2026-12-31T14:12:42Z",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://app.coderabbit.ai/change-stack/cryptomator/android/pull/730",
+      "name": "CodeRabbit",
+      "startedAt": "2026-12-31T14:12:43Z",
+      "status": "COMPLETED",
+      "workflowName": ""
+    }
+  ],
+  "url": "https://github.com/cryptomator/android/pull/730"
+}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html lang="sv" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Textkontroll &#8212; Translation verification  dokumentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=29da98fa" />
+    <script src="_static/documentation_options.js?v=32340df0"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=9581117f"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Sök" href="search.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigering</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="Allmänt index"
+             accesskey="I">index</a></li>
+        <li class="nav-item nav-item-0"><a href="#">Translation verification  dokumentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Textkontroll</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="textkontroll">
+<h1>Textkontroll<a class="headerlink" href="#textkontroll" title="Länk till denna rubrik">¶</a></h1>
+<section id="referens-0">
+<span id="config-cfg"></span><h2>Referens 0<a class="headerlink" href="#referens-0" title="Länk till denna rubrik">¶</a></h2>
+</section>
+<section id="referens-1">
+<span id="file-type-save"></span><h2>Referens 1<a class="headerlink" href="#referens-1" title="Länk till denna rubrik">¶</a></h2>
+</section>
+<section id="referens-2">
+<span id="object-type-piece"></span><h2>Referens 2<a class="headerlink" href="#referens-2" title="Länk till denna rubrik">¶</a></h2>
+</section>
+<section id="referens-3">
+<span id="object-type-speaker"></span><h2>Referens 3<a class="headerlink" href="#referens-3" title="Länk till denna rubrik">¶</a></h2>
+</section>
+<section id="referens-4">
+<span id="object-type-timer"></span><h2>Referens 4<a class="headerlink" href="#referens-4" title="Länk till denna rubrik">¶</a></h2>
+</section>
+<section id="referens-5">
+<span id="translating-the-project"></span><h2>Referens 5<a class="headerlink" href="#referens-5" title="Länk till denna rubrik">¶</a></h2>
+<p>Listan över språk som spelet stöder finns i projektets <a class="reference external" href="https://github.com/drwhut/tabletop-club#languages">README-fil</a>.</p>
+<p>Om språket du översätter till inte finns i listan kan du tyvärr inte se resultatet i spelet. Du kan däremot hjälpa till att översätta hela projektet så att ditt språk får stöd! Mer information finns i <a class="reference internal" href="#translating-the-project"><span class="std std-ref">Referens 5</span></a>.</p>
+<p>De här översättningsfilerna hanteras annorlunda än andra konfigurationsfiler. Du kan bara ändra resursernas egenskaper <code class="docutils literal notranslate"><span class="pre">name</span></code> och <code class="docutils literal notranslate"><span class="pre">desc</span></code> i dem. Du kan inte heller använda jokertecken för att översätta flera resurser samtidigt.</p>
+<p>Här är ett exempel på en norsk översättningsfil med namnet <code class="docutils literal notranslate"><span class="pre">config.nb.cfg</span></code>:</p>
+<p>Resurstyper</p>
+<p>Objekt</p>
+<p>Ett objekt i Tabletop Club är något i spelet som är dynamiskt, det vill säga styrs av fysikmotorn. Det finns flera olika objekttyper med egna specialfunktioner:</p>
+<p>Spelbräde</p>
+<p>Ett tomt schackbräde på ett bord.</p>
+<p>Spelbräden är vanliga objekt utan specialfunktioner. De motsvarar därför <a class="reference internal" href="#object-type-piece"><span class="std std-ref">Referens 2</span></a>, men har en egen kategori i objektmenyn.</p>
+<p>Kort</p>
+<p>Fem kort ligger i rad i en vit rektangel som föreställer spelarens
+hand. Från vänster visas klöveress, ruteress, hjärteress, spaderess
+och ett kort med baksidan uppåt. Texten ”player” visas framför
+handen.</p>
+<p>Kort är platta, rektangulära objekt som kan staplas. Deras särskilda funktion är att de kan läggas på en spelares hand, där bara den spelaren kan se kortets framsida.</p>
+<p>Till skillnad från andra objekt kräver kort två separata texturer: en för framsidan och en för baksidan. Spelet registrerar varje textur i mappen <code class="docutils literal notranslate"><span class="pre">cards/</span></code> som ett korts framsida, men du måste ange var baksidan finns i filen <code class="docutils literal notranslate"><span class="pre">config.cfg</span></code>.</p>
+<p>Kort har också en fast tjocklek, så du behöver bara ange bredd och höjd.</p>
+<p>Här är ett enkelt exempel som ger alla kort i mappen en textur för baksidan (i det här fallet <code class="docutils literal notranslate"><span class="pre">BackFace.png</span></code>):</p>
+<p>När kort ligger på andra spelares händer täcks framsidan med färgen från pixeln längst upp till vänster. Om dina kort har olika bakgrundsfärger kan du lägga till en ram längs framsidans kant så att andra spelare inte kan skilja korten åt.</p>
+<p>Behållare</p>
+<p>En röd plastmugg står nära hörnet på ett bord.</p>
+<p>Behållare är särskilda objekt som kan rymma obegränsat många andra objekt, även andra behållare! De är ogenomskinliga, så du kan inte se objekten inuti dem. Du kan däremot titta i en behållare genom att högerklicka på den och välja <span class="guilabel">Titta inuti</span>. Då öppnas en dialogruta som visar innehållet.</p>
+<p>Du lägger ett objekt i en behållare genom att röra vid behållaren med objektet. För att ta ut ett slumpmässigt objekt drar du snabbt från behållaren.</p>
+<p>Behållare kan också ställas in så att de släpper ut föremål när de skakas med öppningen nedåt. Ange då <code class="docutils literal notranslate"><span class="pre">shakable</span> <span class="pre">=</span> <span class="pre">true</span></code> i filen <a class="reference internal" href="#config-cfg"><span class="std std-ref">Referens 0</span></a>.</p>
+<p>På bordet ligger tärningar i olika färger och med olika antal sidor.</p>
+<p>Tärningar är objekt som får en slumpmässig orientering när de skakas.</p>
+<p>De kan också ställas in så att de rapporterar olika värden beroende på orienteringen. Använd egenskapen <code class="docutils literal notranslate"><span class="pre">face_values</span></code> i filen <a class="reference internal" href="#config-cfg"><span class="std std-ref">Referens 0</span></a>:</p>
+<p>Om sidornas värden är korrekt konfigurerade kan spelaren enkelt kontrollera summan för flera kastade tärningar genom att markera och sedan högerklicka på dem. Summan visas överst i snabbmenyn.</p>
+<p>Om <code class="docutils literal notranslate"><span class="pre">face_values</span></code> inte är konfigurerat rapporterar tärningen alltid värdet <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p>
+<p>Spelpjäs</p>
+<p>På bordet står två schackpjäser: en vit bonde och en svart drottning.</p>
+<p>Spelpjäser är vanliga objekt utan specialfunktioner.</p>
+<p>Högtalare</p>
+<p>Vid bordets hörn står en stor grammofon i metall.</p>
+<p>Högtalare är objekt som kan spela upp ljudspår. De kan ställas in för positionsbaserat ljud, så att ljudet varierar beroende på högtalarens placering i förhållande till kameran.</p>
+<p>Tidtagare</p>
+<p>Tidtagare är objekt som kan användas för nedräkning, som stoppur eller för att visa systemtiden. Om ett ljudspår har lästs in spelas det automatiskt upp när nedräkningen når 0.</p>
+<p>Spelmark</p>
+<p>På bordet ligger olika höga staplar av pokermarker
+med värdena 1, 5, 10, 25 och 100.</p>
+<p>Spelmarker är objekt som kan staplas vertikalt. De fogas samman när deras över- och undersidor rör vid varandra, på samma sätt som kort.</p>
+<p>Ljud</p>
+<p>Ljud kan spelas upp via antingen <a class="reference internal" href="#object-type-speaker"><span class="std std-ref">Referens 3</span></a> eller <a class="reference internal" href="#object-type-timer"><span class="std std-ref">Referens 4</span></a>.</p>
+<p>Musik</p>
+<p>Musikspår fungerar som ljud, men kan också ställas in för uppspelning i huvudmenyn. Se egenskapen <code class="docutils literal notranslate"><span class="pre">main_menu</span></code> i <a class="reference internal" href="#config-cfg"><span class="std std-ref">Referens 0</span></a>.</p>
+<p>Spel</p>
+<p>Ett spel är en <a class="reference internal" href="#file-type-save"><span class="std std-ref">Referens 1</span></a> som har förberetts så att spelarna direkt kan ställa i ordning bordet för ett visst spel.</p>
+<p>Om en bild med samma namn finns bredvid sparfilen visas den bredvid sparfilen i spelet.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="#">Innehåll</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Textkontroll</a><ul>
+<li><a class="reference internal" href="#referens-0">Referens 0</a></li>
+<li><a class="reference internal" href="#referens-1">Referens 1</a></li>
+<li><a class="reference internal" href="#referens-2">Referens 2</a></li>
+<li><a class="reference internal" href="#referens-3">Referens 3</a></li>
+<li><a class="reference internal" href="#referens-4">Referens 4</a></li>
+<li><a class="reference internal" href="#referens-5">Referens 5</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>Den här sidan</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/index.rst.txt"
+            rel="nofollow">Visa källa</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Snabbsök</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Start" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigering</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="Allmänt index"
+             >index</a></li>
+        <li class="nav-item nav-item-0"><a href="#">Translation verification  dokumentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Textkontroll</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    © Upphovsrätt .
+      Skapad med hjälp av <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
+  </body>
+</html>

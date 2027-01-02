@@ -1,0 +1,71 @@
+LUDUSAVI – SVENSK KOMPLETTERING OCH RADGRANSKNING
+Datum: 2027-01-01 (uppföljning av granskningen 2026-12-30)
+
+Crowdin: https://crowdin.com/project/ludusavi/sv-SE
+219 översättningsbara texter (223 API-poster inklusive fyra tomma attributföräldrar).
+203 tomma texter kompletterade, 3 befintliga texter rättade, 13 befintliga texter bevarade efter granskning.
+Alla 219 texter radgranskade mot källtext, nyckel, kommentar och relevant programkontext.
+
+VIKTIG PUBLICERINGSSTATUS
+Crowdin visar 219/219 översatta och 16/219 godkända. 206 nya eller rättade förslag har skickats till projektet.
+Kontot yeagersthlm har rollen translator. Försök att godkänna nekades (403).
+Projektets offentliga ZIP exporterar godkända texter och återfaller därför till engelska för ännu ej godkända texter.
+Tre befintliga godkända texter har rättade förslag men den gamla versionen ligger kvar i den offentliga exporten tills granskaren godkänner rättningarna.
+Detta är INTE ett färdigt publicerat språkpaket i uppströmsprojektet. Den lokala sv-SE.ftl är däremot komplett, rättad och granskad.
+
+GRANSKNINGSVERKTYG
+hunspell-sv: båda ordlistorna sv_SE och sv_SE_expanded. Samtliga återstående träffar granskade: produktnamn, format, kommandon och korrekta sammansättningar.
+l10n-lint: 219 käll-/målpar via PO-granskningsfil, 0 fel och 0 varningar. Native Fluent-kontrollen ger en falsk missing-translation för processed-games eftersom parsern ignorerar all text i selektorgrenar; texten är komplett och verifierad med Fluent-parser och runtime. Verktyget har inte ändrats och regeln har inte stängts av globalt.
+svlang: skrivregler och svengelska, 0 träffar; naturalness körd per text, 0 träffar.
+swedish-tm: samtliga 16 ekosystemminnen genomsökta; 90 källtexter med exakta träffar granskade.
+swedish-foss-terminology: 85 exakta källträffar granskade i sammanhang. Missvisande förslag som Steam/Ånga, Zip/Postnummer, Port/Hamn, Deflate/Töm på luft och Format/Inställningar avvisade.
+Crowdin: samtliga 25 kontrollträffar bedömda och motiverade i crowdin-qa-reviewed.json. Inga verkliga fel återstår i den granskade filen. Träffarna är inte tyst borttagna från Crowdin.
+
+STRUKTUR OCH RUNTIME
+219 texter i Crowdin-versionen, inga saknade eller extra nycklar, inga syntaxfel.
+Samtliga variabler, meddelandereferenser och selektorer bevarade.
+226 renderingsfall verifierade inklusive antal 0/1/2/5 och båda merge/create-grenarna; 0 runtime-fel.
+
+FEM NYARE UPPSTRÖMSTEXTER
+GitHubs aktuella master innehåller ytterligare fem texter som ännu inte finns i Crowdin-källan.
+De är också översatta och granskade med alla fem verktyg och ingår i sv-SE-upstream.ftl: unable-to-save-backup-mapping, backup-edit-failed, command-unstopped, label-system, button-use-placeholder.
+Den utökade filen har 224 texter och 231 verifierade renderingsfall, utan syntax-/runtime-/platshållarfel.
+Dessa fem har inte skickats till obefintliga Crowdin-nycklar.
+
+FILER
+sv-SE.ftl: komplett version för den aktuella Crowdin-källan.
+sv-SE-upstream.ftl: komplett version för den aktuella GitHub-källan med fyra ytterligare texter.
+reports/line-review.json: journal per Crowdin-text med källtext, ursprunglig svenska och granskad måltext.
+reports/crowdin-qa-reviewed.json: bedömning av alla 25 Crowdin-träffar.
+reports/fluent-validation.json: verifierade text- och renderingsantal.
+
+
+UPPFÖLJNING 2027-01-01
+Alla 219 granskade Crowdin-texter har återlästs som lagrade förslag med exakt samma Fluent-mönster som leveransfilen. 16 godkännanden finns kvar. Tre äldre godkända mål väljs fortfarande före de lagrade rättningarna; se current-platform-readback/verification.json. Publiceringen är därför fortfarande inte slutförd.
+Fem senare plattformsändringar har granskats mot programkoden med alla fem verktyg. De korrekta varianterna Genomsökning, Kontrollera giltighet och Ladda upp har behållits och förts in i de lokala filerna. Rubriken för säkerhetskopieringsinställningar har rättats från verbet Säkerhetskopiera till substantivet Säkerhetskopiering. Installationsmappens namn har återställts för fältet som redigerar install_dir. Endast våra egna två felaktiga, ej godkända förslag har tagits bort; befintliga godkännanden har inte ändrats.
+GitHubs aktuella engelska fil innehåller ytterligare button-use-placeholder = Use placeholder. Använd platshållare är kompletterad och granskad i den utökade filen. Alla 224 källnycklar, variabler, referenser och selektorer matchar den aktuella engelska källan. Native Fluent-runtime verifierar 226 respektive 231 fall utan fel. Äldre rapporter beskriver ursprungsgranskningen; de kompletterande aktuella rapporterna finns i reports/current-platform-readback/.
+
+UPPFÖLJNING 2027-01-02
+Alla 219 granskade Fluent-mönster finns lagrade exakt som förslag på Crowdin.
+16 godkännanden finns. 7 valda mål skiljer sig från leveransfilen.
+Tre är äldre godkända mål som kräver granskarbehörighet. Fyra är alternativa formuleringar.
+Ett eget felaktigt förslag för button-comment togs bort och rätt förslag återlästes.
+Publicering är inte slutförd. Se reports/current-platform-readback/verification.json.
+
+UPPFÖLJNING 2027-01-02 – GRAMMATIK OCH KONTEXT
+Trådgränsen har ändrats till ”Åsidosätt högsta antalet trådar”.
+Fördröjningen har förtydligats till ”Fördröjning efter att spelet avslutats (sekunder)”.
+Båda motsvarar redan valda Crowdin-mål. Källkoden i src/watch.rs bekräftar
+att säkerhetskopiering schemaläggs när spelets process avslutas.
+Alla fem språkverktyg kördes på rättningarna. Fluent kördes på nytt för
+samtliga 226 respektive 231 renderingsfall. Äldre renderingsfixturer har
+uppdaterats för fyra tidigare dokumenterade ändringar.
+Fem valda Crowdin-mål skiljer sig fortfarande från leveransfilen.
+Tre är äldre godkända mål och två är alternativa formuleringar.
+Se reports/current-platform-readback/current-rendered-verification.json,
+selected-grammar-review.json och verification.json.
+
+Uppföljning 2027-01-02: märket DUPLICERAD följer nu valt Crowdin-mål.
+Filträdets kontext kontrollerades. Alla fem verktyg kördes på rättningen.
+Ny Fluent-rendering och Crowdin-återläsning verifierade båda katalogerna.
+Fyra valda mål skiljer sig fortfarande, varav tre är godkända äldre mål.
