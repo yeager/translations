@@ -6603,5 +6603,1730 @@
     "source_sha256": "cbeb2e1de5f072e6e0f65abd64f99489787ab5c9be6fbedd73f4c283201842f0",
     "draft": "Kontrollera resultaten av följande.",
     "status": "locally_compared"
+  },
+  "44286109": {
+    "source_sha256": "1489838aa19b15dbbb32ffd256cf32910831ddb65a3a83869bd2dc2b6e971779",
+    "draft": "I det här fallet räcker det att installera rätt paket för att lägga till stöd. För filsystemet C<xfs> är det till exempel C<libguestfs-xfs> på Red Hat Enterprise Linux, CentOS, Debian, Ubuntu och distributioner som härletts från dem.",
+    "status": "locally_compared"
+  },
+  "44286110": {
+    "source_sha256": "e1528324902d260dc8c5c841daef2dbab620497afd9ee05d7cdae16249c22280",
+    "draft": "Virt-resize saknar stöd för att utöka den här typen av filsystem.",
+    "status": "locally_compared"
+  },
+  "44286111": {
+    "source_sha256": "f01bf5dc5de9e5d5c6273773ea79f421fd9d5e8bc05dff88134081414b461c2c",
+    "draft": "I det här fallet går det inte att få virt-resize att utöka den här typen av filsystem.",
+    "status": "locally_compared"
+  },
+  "44286112": {
+    "source_sha256": "bd72be2ac811e3f0bfc0c5945be0a4c84a68977950409effbf75c50098e67c7e",
+    "draft": "I båda fallen utökar virt-resize inte det angivna filsystemet. Resultatet blir, om inte I<--unknown-filesystems error> anges, att partitionerna med sådana filsystem blir så stora som begärts, men filsystemen kan fortfarande användas med sina tidigare storlekar.",
+    "status": "locally_compared"
+  },
+  "44286113": {
+    "source_sha256": "016da99cc85c8718d76d1691a227777b49154f92a83386ee0660d817f7d49e97",
+    "draft": "ALTERNATIVA VERKTYG",
+    "status": "locally_compared"
+  },
+  "44286114": {
+    "source_sha256": "3596cbad3a52ee85e665095346c39aef4b33fa45cacb1aff5af621e96d7db22b",
+    "draft": "Det finns flera proprietära verktyg för att ändra storlek på partitioner. Vi nämner inga här.",
+    "status": "locally_compared"
+  },
+  "44286115": {
+    "source_sha256": "1d15045ad429f2b44a54c69c8e4d49bf0274578519dcf383f8b7d8ad0d95cd77",
+    "draft": "L<parted(8)> och dess grafiska skal gparted kan utföra vissa storleksändringar på diskavbildningar. De kan ändra storleken på och flytta partitioner, men jag tror inte att de kan göra något med innehållet och de förstår definitivt inte LVM.",
+    "status": "locally_compared"
+  },
+  "44286116": {
+    "source_sha256": "656bb6942df8691a372e43a92b9b71f59640d601bb83b92e68da60d3f6888fe2",
+    "draft": "L<guestfish(1)> kan göra allt som virt-resize kan och mycket mer, men på en betydligt lägre nivå. Du kommer förmodligen att behöva beräkna sektoroffsetar för hand, vilket virt-resize skapades för att undvika. Använd flaggan I<--debug> om du vill se motsvarande guestfish-kommandon som virt-resize kör.",
+    "status": "locally_compared"
+  },
+  "44286117": {
+    "source_sha256": "8f466aee4e367dd023d3952a71bbaa344762fb1e1fe7be944fb942f3583bffaa",
+    "draft": "L<dracut(8)> innehåller en modul med namnet C<dracut-modules-growroot> som kan utöka rotpartitionen när gästen startas första gången. Modulen beskrivs i en tillhörande README-fil.",
+    "status": "locally_compared"
+  },
+  "44286119": {
+    "source_sha256": "9c6f4d77c35ced2a781e4c0978895f6b9f5827bda2ef2f854d4f896a8b64fd98",
+    "draft": "virt-sparsify – gör en virtuell maskins disk gles",
+    "status": "locally_compared"
+  },
+  "44286122": {
+    "source_sha256": "44187b8d3d73641f27181b240b3444cd9d611fbf32700a0f4fe3e20ba8b57815",
+    "draft": "Virt-sparsify kan göra en virtuell maskins disk, eller vilken diskavbildning som helst, gles, även kallat tunn allokering. Det innebär att ledigt utrymme i diskavbildningen kan återföras till värdens lediga utrymme.",
+    "status": "locally_compared"
+  },
+  "44286123": {
+    "source_sha256": "1338f790b83ac871e74c07a225704bfb49eed83851f9578e4aa8830fa34d2147",
+    "draft": "Virt-sparsify kan hitta och göra ledigt utrymme glest i de flesta filsystem, till exempel ext2/3/4, btrfs och NTFS, samt i fysiska LVM-volymer.",
+    "status": "locally_compared"
+  },
+  "44286124": {
+    "source_sha256": "3805358d2b64d404c339419828ed0e377e8b3273fc851072f257f06298c2ae65",
+    "draft": "Virt-sparsify kan också konvertera mellan vissa diskformat, till exempel från en rå diskavbildning till en tunt allokerad qcow2-avbildning.",
+    "status": "locally_compared"
+  },
+  "44286125": {
+    "source_sha256": "b24bed9a1260aec62d984720c628bbbf4a728f30190eab4ed583e9d043513127",
+    "draft": "Virt-sparsify fungerar på alla diskavbildningar, inte bara sådana från virtuella maskiner. Om en virtuell maskin har flera diskar och använder volymhantering fungerar verktyget dock inte särskilt effektivt (L<http://bugzilla.redhat.com/887826>).",
+    "status": "locally_compared"
+  },
+  "44286126": {
+    "source_sha256": "a80984446154dbe978b4370ba3e0f7695611f4e2a7f35aa6ada0468489d18867",
+    "draft": "VIKTIGT OM GLESA UTDATAAVBILDER",
+    "status": "locally_compared"
+  },
+  "44286127": {
+    "source_sha256": "6235b911e5fc97642bcd08cb2b5afcd196012106cd72d69f506626292ea38151",
+    "draft": "Om indata är i råformat blir standardutdata en gles råavbildning. B<Du måste kontrollera utdatas storlek med ett verktyg som förstår glesa filer>, till exempel C<du -sh>. Skillnaden kan vara mycket stor:",
+    "status": "locally_compared"
+  },
+  "44286129": {
+    "source_sha256": "7eac9a115aedbdfb4d8e8795330c355525dbcd113840c2f396e3a61d1ec27786",
+    "draft": "(Jämför den skenbara storleken B<100 M> med den faktiska storleken B<3,6 M>)",
+    "status": "locally_compared"
+  },
+  "44286130": {
+    "source_sha256": "93601c95691a7f7e2b1cc2eafe559ef979f41dc62d3c3485231f63b75bbf1b75",
+    "draft": "VIKTIGA BEGRÄNSNINGAR",
+    "status": "locally_compared"
+  },
+  "44286131": {
+    "source_sha256": "0aa5c6651fe556d79103e717ccad856f8bc82e11a02ddbe7c2ee3b95581a270d",
+    "draft": "Den virtuella maskinen I<måste vara avstängd> innan du använder verktyget.",
+    "status": "locally_compared"
+  },
+  "44286132": {
+    "source_sha256": "810c8d088edab84e25309ac30f98bb4d604b28a20cfa280bcdeae03f68b55ffb",
+    "draft": "Virt-sparsify kan kräva upp till dubbla den virtuella storleken på källavbildningen, en tillfällig kopia och en målavbildning. Det är värsta fallet och vanligtvis behövs mycket mindre utrymme.",
+    "status": "locally_compared"
+  },
+  "44286133": {
+    "source_sha256": "4b929fb45b201b59b970b07711334554307f52df4f35ed27f1a2dc85ed50a3c3",
+    "draft": "Med alternativet I<--in-place> krävs B<inte> stora mängder tillfälligt utrymme.",
+    "status": "locally_compared"
+  },
+  "44286134": {
+    "source_sha256": "5dc67e7dba90818122c0f84b133ec7d7663c2b089683ea2f3adbe541ca5eee6e",
+    "draft": "Virt-sparsify kan inte ändra storleken på diskavbildningar. Använd L<virt-resize(1)> för det.",
+    "status": "locally_compared"
+  },
+  "44286135": {
+    "source_sha256": "c5a9655c63988defdc444723e0decf71456680b0c5267b7db7aa8da3e7e3ac66",
+    "draft": "Virt-sparsify kan inte hantera krypterade diskar. Libguestfs stöder krypterade diskar, men själva de krypterade diskarna kan inte göras glesa.",
+    "status": "locally_compared"
+  },
+  "44286136": {
+    "source_sha256": "9b36ee9c33e6fde1eb46be31d01ef6bab124909f9d1455bd89d59614c09214b2",
+    "draft": "Virt-sparsify kan ännu inte göra utrymmet mellan partitioner glest. Observera att detta utrymme ofta används för viktiga saker som starthanterare och därför egentligen inte är oanvänt.",
+    "status": "locally_compared"
+  },
+  "44286137": {
+    "source_sha256": "1ce841ce8a6085a5a10bbe798a3625a5ac57ab89480a32e4cddee0e631da777b",
+    "draft": "I kopieringsläget kopieras inte interna qcow2-ögonblicksbilder till målavbildningen.",
+    "status": "locally_compared"
+  },
+  "44286138": {
+    "source_sha256": "4a7106276ca1d0b25d4cea5ee08d2db3a52049acf239639d0c8f469d8cc23524",
+    "draft": "Du kanske också vill läsa manualsidorna för de närbesläktade verktygen L<virt-filesystems(1)> och L<virt-df(1)> innan du börjar.",
+    "status": "locally_compared"
+  },
+  "44286139": {
+    "source_sha256": "15632e0c41c3934c6786caa53aa7193d33a9eddc1d7374772e6be22f03dca430",
+    "draft": "Vanlig användning ser ut så här:",
+    "status": "locally_compared"
+  },
+  "44286141": {
+    "source_sha256": "5fc0da3b5faa920eee8cf6afc7cc440d9eef7861c28524fbe23a111955ced304",
+    "draft": "vilket kopierar C<indisk> till C<outdisk> och gör utdata glesa. C<outdisk> skapas eller skrivs över om den redan finns. Indatadiskens format identifieras, till exempel qcow2, och samma format används för utdatadisken.",
+    "status": "locally_compared"
+  },
+  "44286142": {
+    "source_sha256": "90ba204b3aafeef83b47e41fdac5e71e2e1b24cd5a68bd11cd69ee6deaaea227",
+    "draft": "Använd alternativet I<--convert> för att konvertera mellan format:",
+    "status": "locally_compared"
+  },
+  "44286144": {
+    "source_sha256": "93e4066809694579b3407cfb272922cb580843c70a922096f9c834509b568fc0",
+    "draft": "Virt-sparsify försöker nollställa och göra ledigt utrymme glest i alla filsystem som det hittar i källavbildningen. Du kan låta det ignorera vissa filsystem, det vill säga inte nollställa deras lediga utrymme, så här:",
+    "status": "locally_compared"
+  },
+  "44286146": {
+    "source_sha256": "0be8843b029d5da607461c8e248400271e1ea9183f5f4f80dcfb30c758887b21",
+    "draft": "Se L<virt-filesystems(1)> för en lista över filsystem i en diskavbildning.",
+    "status": "locally_compared"
+  },
+  "44286147": {
+    "source_sha256": "699b4c6a3a2ca2fe0bd21cf27c758c2add2da3ce4ebf35b769cc8b8c7bddb1a7",
+    "draft": "Sedan virt-sparsify E<ge> 1.26 kan du göra en diskavbildning gles på plats så här:",
+    "status": "locally_compared"
+  },
+  "44286153": {
+    "source_sha256": "44fd0ea2ec78783c4b929f838698601af92e6288968df6e67a5a14eb23d28ff3",
+    "draft": "Kontrollera om katalogen L</TMPDIR> eller I<--tmp> har tillräckligt med utrymme för att slutföra åtgärden. Detta är bara en uppskattning.",
+    "status": "locally_compared"
+  },
+  "44286154": {
+    "source_sha256": "c69524084217dffe2da8cca9c037c11074f308d56805d8c65fd24a7b68ee46d8",
+    "draft": "Om kontrollen visar ett problem kan du göra något av följande.",
+    "status": "locally_compared"
+  },
+  "44286156": {
+    "source_sha256": "4e54b09677853e73dafdd1e03cba7103da9dd0ede9317a7c75731fec0aed0fcb",
+    "draft": "skriva ut en varning och B<fortsätta>,",
+    "status": "locally_compared"
+  },
+  "44286157": {
+    "source_sha256": "4eee69588181dd2910dc9ced416a0f64cadf9c5cfedca550558517ccc8dba069",
+    "draft": "B<varna> och vänta på att användaren trycker på Retur (standard), eller",
+    "status": "locally_compared"
+  },
+  "44286158": {
+    "source_sha256": "4052a65ea5a9cdb4b68f0cf0f78adf555c8aaa3e3ce79c5d15db995314bbd35a",
+    "draft": "B<avbryta> och avsluta.",
+    "status": "locally_compared"
+  },
+  "44286159": {
+    "source_sha256": "7c90d89ceb177b0a41cae54da34323898ab128131f686e46a68375ac0e380993",
+    "draft": "Du kan inte använda det här alternativet tillsammans med I<--in-place>.",
+    "status": "locally_compared"
+  },
+  "44286161": {
+    "source_sha256": "2c952008bfdb96593d9e0f394ab2532fcc4824c242f23846eec973d9f0501705",
+    "draft": "Komprimera utdatafilen. Detta fungerar I<bara> om utdataformatet är C<qcow2>.",
+    "status": "locally_compared"
+  },
+  "44286165": {
+    "source_sha256": "f459140ab766c095297fd2840bcb8f2d8d84655abc27e156c4419d8866a1d089",
+    "draft": "Använd C<output-format> som format för målavbildningen. Om det inte anges används indataformatet.",
+    "status": "locally_compared"
+  },
+  "44286166": {
+    "source_sha256": "c21c2882479cdee5d6411e75030d27972bd7737900ef0ded1b02622b91a2fe60",
+    "draft": "Utdataformat som stöds och är kända för att fungera är C<raw>, C<qcow2> och C<vdi>.",
+    "status": "locally_compared"
+  },
+  "44286167": {
+    "source_sha256": "d2c54ba807e702c74054074d4fd53955792334580e4e01ada3c8810b054fef0b",
+    "draft": "Du kan också använda alla format som programmet L<qemu-img(1)> stöder, till exempel C<vmdk>, men stödet för andra format är beroende av qemu.",
+    "status": "locally_compared"
+  },
+  "44286168": {
+    "source_sha256": "e9022086eb2bd0549b12bb0e13d28e321aba738003d1576ff75f32777553e11f",
+    "draft": "Det är vanligtvis en bra idé att ange I<--convert>, eftersom virt-sparsify då slipper försöka gissa indataformatet.",
+    "status": "locally_compared"
+  },
+  "44286169": {
+    "source_sha256": "be91c1bc61d1cd3998fd734adae3e7995c10f6002274d24eb19be1e7f0a40551",
+    "draft": "För finjustering av utdataformatet, se I<--compress> och I<-o>.",
+    "status": "locally_compared"
+  },
+  "44286170": {
+    "source_sha256": "cdc92d07f97be0c4af7d0862767797d81f4c54ed4f153477be8903bee52149a8",
+    "draft": "När virt-sparsify frågar efter nycklar och lösenfraser stängs ekot normalt av så att du inte ser vad du skriver. Om du inte är orolig för Tempest-attacker och ingen annan är i rummet kan du ange flaggan för att se vad du skriver.",
+    "status": "locally_compared"
+  },
+  "44286173": {
+    "source_sha256": "238766501f556db971a4680fe6692b8bc9ef7fe984177622d75e686eb88d5414",
+    "draft": "Ignorera det angivna filsystemet.",
+    "status": "locally_compared"
+  },
+  "44286174": {
+    "source_sha256": "2e0dfb6fef7ada5635ef49056b2720539c0493c110d60bfe82985f7ee9953683",
+    "draft": "Utan I<--in-place> nollställs inte ledigt utrymme i filsystemet, men befintliga block med nollor görs fortfarande glesa.",
+    "status": "locally_compared"
+  },
+  "44286175": {
+    "source_sha256": "4e539aca0f00b75ed6c7502570862feb38ee67ed8f9d5199020babd987caa670",
+    "draft": "Med I<--in-place> ignoreras filsystemet helt.",
+    "status": "locally_compared"
+  },
+  "44286176": {
+    "source_sha256": "d4c7ad07e83490298be769f2414eaa86bc39323340fb1a016f470d5ebb88e866",
+    "draft": "I den andra formen ignoreras den angivna volymgruppen. Använd volymgruppens namn utan prefixet F</dev/>, till exempel I<--ignore vg_foo>.",
+    "status": "locally_compared"
+  },
+  "44286178": {
+    "source_sha256": "fdfc2d5c7c07a14e4a427760cb8105b1770abfe5122a640e8115d89ade820014",
+    "draft": "Gör avbildningen gles på plats i stället för att kopiera den. Se L</IN-PLACE SPARSIFICATION> nedan.",
+    "status": "locally_compared"
+  },
+  "44286180": {
+    "source_sha256": "f0c8844901fb6f0e40764e774a94affa09790e009ca412d6014e3f951e4b9e56",
+    "draft": "Skicka I<-o>-alternativ till kommandot L<qemu-img(1)> för att finjustera utdataformatet. Tillgängliga alternativ beror på utdataformatet (se I<--convert>) och den installerade versionen av qemu-img.",
+    "status": "locally_compared"
+  },
+  "44286181": {
+    "source_sha256": "565c1b3535d2fe1e0e2c3adeb8e9f2424e55c68861edf21daec8dbc029e573c2",
+    "draft": "Använd I<-o> högst en gång. För att ange flera alternativ skiljer du dem åt med kommatecken, till exempel:",
+    "status": "locally_compared"
+  },
+  "44286183": {
+    "source_sha256": "98597988c6e8377d8dd7cfcda851c305bd851687e5e38f38285e68b4e8c3fd02",
+    "draft": "Detta stänger av förloppsindikatorer och andra onödiga utdata.",
+    "status": "locally_compared"
+  },
+  "44286186": {
+    "source_sha256": "03af458fd985d0ea061411a02d1489d7695a29ba61db2f08001355b7408a32ea",
+    "draft": "Endast i kopieringsläget används den angivna enheten eller katalogen som plats för det tillfälliga överlagret (se även L</TMPDIR> nedan).",
+    "status": "locally_compared"
+  },
+  "44286187": {
+    "source_sha256": "784ba71d83c4ab4ff0826320080426c02e6d072dfceb292243b5a3f437a75b05",
+    "draft": "Om parametern är en blockenhet skrivs den direkt. B<Observera att detta raderar blockenhetens befintliga innehåll>.",
+    "status": "locally_compared"
+  },
+  "44286188": {
+    "source_sha256": "75bef715dd11635768ce617926fa0f6b9a0c50da8923ca36a5936a06e64b4743",
+    "draft": "Om parametern är en katalog motsvarar detta att ställa in miljövariabeln L</TMPDIR>.",
+    "status": "locally_compared"
+  },
+  "44286190": {
+    "source_sha256": "a49e5d61c2cf3e5bcb4afac80f8c5b18ea53746cbfd0d152f204cdd7610a0d67",
+    "draft": "Endast i kopieringsläget får specialalternativet I<--tmp prebuilt:file>, där C<prebuilt:> är en bokstavlig sträng, virt-sparsify att använda qcow2-filen C<file> som tillfälligt utrymme.",
+    "status": "locally_compared"
+  },
+  "44286191": {
+    "source_sha256": "5e8f83ad17df2c9ebd38ba52c41d4c7c7d4333d657762213e2d58c235b9e1a19",
+    "draft": "Filen B<måste> vara nyformaterad som qcow2 med indatadisken som underliggande fil.",
+    "status": "locally_compared"
+  },
+  "44286192": {
+    "source_sha256": "f7ffe8b57a0ee5c481468bc0117f710313e67dd37ee204d777969da9434a812c",
+    "draft": "Om du kör virt-sparsify igen B<måste> du återskapa filen före varje körning.",
+    "status": "locally_compared"
+  },
+  "44286193": {
+    "source_sha256": "6dc491af60c7d963da42d959ba5d012b65247a474855aaa722af77ca64b41b08",
+    "draft": "Virt-sparsify tar inte bort filen.",
+    "status": "locally_compared"
+  },
+  "44286194": {
+    "source_sha256": "55f5419ad4775dcb0951081ef3d944ae78dd121c3b86cd3baeaea11639905b7c",
+    "draft": "Alternativet används av oVirt, som kräver en särskilt formaterad tillfällig fil.",
+    "status": "locally_compared"
+  },
+  "44286197": {
+    "source_sha256": "5712665ba91a375f789f67f6f09f5aef198fdbfcfcfaa759cf14c8378aa68e67",
+    "draft": "Nollställ innehållet i den angivna partitionen eller logiska volymen i gästen. Alla data på enheten går förlorade, men avbildningen blir mycket gles. Du kan ange alternativet flera gånger.",
+    "status": "locally_compared"
+  },
+  "44286198": {
+    "source_sha256": "63de1e9ed0708dd9474641b39f35d7ceda91353025f4dfddea840ee6438e5ce2",
+    "draft": "GÖRA AVBILDNINGEN GLES PÅ PLATS",
+    "status": "locally_compared"
+  },
+  "44286199": {
+    "source_sha256": "8f865ad42024ed9ad823bd333f2e59aee69bfc0e5a72a54563a06df789e54007",
+    "draft": "Sedan virt-sparsify E<ge> 1.26 kan verktyget göra avbildningar glesa på plats i stället för att kopiera från en indata- till en utdatadisk. Det är effektivare, men kan inte frigöra riktigt lika mycket utrymme som vid kopiering.",
+    "status": "locally_compared"
+  },
+  "44286200": {
+    "source_sha256": "e798697430632bdba69d7bdd97bc03a5c39d0e8e1dd2c058dbf625a325091079",
+    "draft": "För att använda det här läget anger du en diskavbildning som ska ändras på plats:",
+    "status": "locally_compared"
+  },
+  "44286201": {
+    "source_sha256": "c70f595ef25ed917591ffe1e62cf483beac39af34609da3ab5804861e1a9186e",
+    "draft": "Vissa alternativ är inte kompatibla med läget. I<--convert>, I<--compress> och I<-o> kräver omfattande formatändringar. I<--check-tmpdir> behövs inte eftersom det inte krävs stora mängder tillfälligt utrymme.",
+    "status": "locally_compared"
+  },
+  "44286202": {
+    "source_sha256": "1c7fedea5d62e519a45a40f053ceec4682737e6f2e910366dab5e97096868d14",
+    "draft": "Att göra avbildningen gles på plats använder stöd för discard, även kallat trim eller unmap.",
+    "status": "locally_compared"
+  },
+  "44286203": {
+    "source_sha256": "169713e629a285d290812311736fbae9478d0ca31c7c2ecb6c398599a7309f23",
+    "draft": "Alternativet I<--machine-readable> kan göra utdata mer maskinläsbara, vilket är användbart när virt-sparsify anropas från andra program, grafiska gränssnitt osv.",
+    "status": "locally_compared"
+  },
+  "44286204": {
+    "source_sha256": "25b7ba6c998a2e6b684758e9d266d3aeed66e07556f32dc07bef284eb726cb9e",
+    "draft": "Använd först alternativet ensamt för att fråga efter funktionerna i virt-sparsify-binärfilen. Vanliga utdata ser ut så här:",
+    "status": "locally_compared"
+  },
+  "44286206": {
+    "source_sha256": "875430f2c6f01d571e721208190a8c6d4849848382a13c4f164d3330fd187845",
+    "draft": "Det anropande programmet bör behandla meddelanden till standardfel som felmeddelanden. Dessutom avslutas virt-sparsify med en statuskod som inte är noll om ett allvarligt fel inträffar.",
+    "status": "locally_compared"
+  },
+  "44286207": {
+    "source_sha256": "fc0de8c496e36abcaec606a5d571ffa9d42d793f79c29c62739a0b34b192bedb",
+    "draft": "Alla versioner av virt-sparsify har stött alternativet I<--machine-readable>.",
+    "status": "locally_compared"
+  },
+  "44286208": {
+    "source_sha256": "4a5db37ef004bbe7287241ba0290f9a9c27e00f392b4df8be067cd4912ec8a48",
+    "draft": "Windows 8:s ”snabb start” kan hindra virt-sparsify från att fungera. Se L<guestfs(3)/WINDOWS HIBERNATION AND WINDOWS 8 FAST STARTUP>.",
+    "status": "locally_compared"
+  },
+  "44286210": {
+    "source_sha256": "ceb8cfe6b9bb8474a7f315b19eb9525a4d0c06779fdd77a21919150122801e60",
+    "draft": "Platsen för den tillfälliga katalogen för den potentiellt stora tillfälliga överlagringsfilen.",
+    "status": "locally_compared"
+  },
+  "44286211": {
+    "source_sha256": "85ab7ad4728af4c773e55754f2d0f839984a6a82f9f7c99e3ffabc27a4224993",
+    "draft": "I virt-sparsify E<ge> 1.28 kan du åsidosätta miljövariabeln med alternativet I<--tmp>.",
+    "status": "locally_compared"
+  },
+  "44286212": {
+    "source_sha256": "a4bc6d5120d6dc97bd649ead00c34ee1b12890a89970aaefb49a508fb4c458e5",
+    "draft": "Se till att det i värsta fall finns plats för en fullständig kopia av källdisken (dess I<virtuella> storlek), eller låt C<$TMPDIR> peka på en annan katalog med tillräckligt utrymme.",
+    "status": "locally_compared"
+  },
+  "44286213": {
+    "source_sha256": "80f66807459f674ca99cb7131bfb21bf4e4fd55d32c806a432359c63c00aa3ad",
+    "draft": "Standardvärdet är F</tmp>.",
+    "status": "locally_compared"
+  },
+  "44286214": {
+    "source_sha256": "ff21b48ac9ee97fcf7913485a14427d932a0d5de1203a3e26fda1343f972c6d6",
+    "draft": "Observera att om C<$TMPDIR> är ett tmpfs, till exempel om F</tmp> finns på tmpfs eller om du använder C<TMPDIR=/dev/shm>, är standardgränsen för tmpfs I<hälften> av det fysiska minnet. Om virt-sparsify överskrider detta fastnar det. Använd en riktig disk eller öka maxstorleken för tmpfs-monteringspunkten, till exempel:",
+    "status": "locally_compared"
+  },
+  "44286216": {
+    "source_sha256": "36dff3dde452999b0741e5fd137cdd195c8250a853c66d6e955ea029228c0daf",
+    "draft": "Programmet returnerar 0 om åtgärden slutfördes utan fel. Det betyder inte nödvändigtvis att utrymme kunde frigöras.",
+    "status": "locally_compared"
+  },
+  "44286217": {
+    "source_sha256": "350124ca3e6c23bdea5da47580f231975778cfe81fefaefbf8826b9869165889",
+    "draft": "En avslutningskod som inte är noll anger ett fel.",
+    "status": "locally_compared"
+  },
+  "44286218": {
+    "source_sha256": "ea3083e0759bc2434ac24971ed830902c8040da6b8945372775315a0ff22c858",
+    "draft": "Om avslutningskoden är C<3> och alternativet I<--in-place> användes betyder det att libguestfs saknar stöd för discard. Då måste kopieringsläget användas i stället.",
+    "status": "locally_compared"
+  },
+  "44286220": {
+    "source_sha256": "46ecef5bd76822a7de6216683e241a18717ecc26b882aa4c27a17eecaa71b354",
+    "draft": "B<--append-line> FILE:LINE (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286221": {
+    "source_sha256": "521ad796f4f1e515a151b76c9331d753154426a30db981c23b03e9c79c079d78",
+    "draft": "B<--chmod> PERMISSIONS:FILE (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286222": {
+    "source_sha256": "a3057d4e9cac0f6045c76e75fa0a427b0f7f1b94d56e125778143fe3b852ecc6",
+    "draft": "B<--chown> UID:GID:PATH (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286223": {
+    "source_sha256": "aeb5e0a5490cfe4c61d7ee09942255c2186961bc18ec8811656098e094447a74",
+    "draft": "B<--commands-from-file> FILENAME (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286224": {
+    "source_sha256": "7f0acf78904839b08bb62ddffbd648d50905051563a180f94a325ab3145f941c",
+    "draft": "B<--copy> SOURCE:DEST (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286225": {
+    "source_sha256": "c7a6e58351adbcfa8e16d5f704fd359d00f71ffbe1520edf3cb6640628e4c8b7",
+    "draft": "B<--copy-in> LOCALPATH:REMOTEDIR (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286226": {
+    "source_sha256": "b5bc38988d200f791e778884c8696ee8e2cef9f98d5dd5d2f2f1b71c8daef9ce",
+    "draft": "B<--delete> PATH (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286227": {
+    "source_sha256": "191fdcbd66790e84b05502b258cfdb44fffc58ae670f26a1c2188b1a2e9a326c",
+    "draft": "B<--edit> FILE:EXPR (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286228": {
+    "source_sha256": "c955f8a705802c1f6a6d3fe9139807dff0cc1e37cc571f7236584dc6cc7ba72c",
+    "draft": "B<--firstboot> SCRIPT (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286229": {
+    "source_sha256": "1663b5179c86ef6000277d95bdc46647732c40f97429cd9db97cc9aa8a13c7a2",
+    "draft": "B<--firstboot-command> 'CMD+ARGS' (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286230": {
+    "source_sha256": "58de2a12d9a203838a20e9a6e04747981c95a8313cf67dfa1f3d70a76bd011f8",
+    "draft": "B<--firstboot-install> PKG,PKG..  (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286231": {
+    "source_sha256": "60dd00414f02cf6e419071f96138e1e5412c95814d29bdc10ac62d9e1c26829c",
+    "draft": "B<--hostname> HOSTNAME (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286232": {
+    "source_sha256": "9e2eb6e2a123bfcb52c785e17fc5247c930d4688da65a36a613f910fa6926f6d",
+    "draft": "B<--inject-blnsvr> METHOD (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286233": {
+    "source_sha256": "575d720077cba71bde0dbb605fd5530db2d2726a718558389c4873c6d86ae4dd",
+    "draft": "B<--inject-qemu-ga> METHOD (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286234": {
+    "source_sha256": "094e74f20cb3c1d77c2b6f35bd2ed6476ebd2a169ffb5c8af9a55cc45aeb2201",
+    "draft": "B<--inject-virtio-win> METHOD (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286235": {
+    "source_sha256": "077886612e56cb8ee80bfbee1416c9d538844d9b4e8815927f8a262c5aaab6df",
+    "draft": "B<--install> PKG,PKG..  (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286236": {
+    "source_sha256": "088d2326e11894de34ce4a836e8eae96b2114a9cb556196fdb704f86b87e18cd",
+    "draft": "B<--keep-user-accounts> USERS (se C<user-account> nedan)",
+    "status": "locally_compared"
+  },
+  "44286241": {
+    "source_sha256": "b3e54f0d205e124b80d1ab2c673db7ce63f67b4c029e1b099766dba9b2f41869",
+    "draft": "B<--link> TARGET:LINK[:LINK..] (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286242": {
+    "source_sha256": "aa8af78e648865bfcba93d9fd61fa421a04f8cf6e6e88305aa6f325c39c87409",
+    "draft": "B<--mkdir> DIR (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286243": {
+    "source_sha256": "b68d4134629257f18a2a19a5a09f9949efc00a552d760ce1af0dfbf582038bba",
+    "draft": "B<--move> SOURCE:DEST (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286244": {
+    "source_sha256": "8070af5e22b74e9b25710b9bb83b5fb0c9ea2fbfeeb4599d72493b539da2e044",
+    "draft": "B<--no-logfile> (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286245": {
+    "source_sha256": "aa141f39e80fa7fe010e26c9662b404f90f6435ec8a9466bc4b576c256787131",
+    "draft": "B<--no-selinux-relabel> (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286246": {
+    "source_sha256": "a52c3053688fbef833f40a1d9cd5a1ff7a3a92fe7fa2ed7a7978821d6630aead",
+    "draft": "B<--password> USER:SELECTOR (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286247": {
+    "source_sha256": "9d3391cd07fd19ae4c6260921ae70c26bdf842b7530d83d3a5719eca5d691464",
+    "draft": "B<--password-crypto> md5|sha256|sha512 (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286248": {
+    "source_sha256": "f480ced673ba99e6a1555219c7689b830261b95c0e9c17dad1bc8d8a832fa9be",
+    "draft": "B<--remove-user-accounts> USERS (se C<user-account> nedan)",
+    "status": "locally_compared"
+  },
+  "44286252": {
+    "source_sha256": "b95a5b481f89f2f51b8358cded7b645e58f1b71f6df730bb2d972cc5a1cea43c",
+    "draft": "B<--root-password> SELECTOR (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286253": {
+    "source_sha256": "4f5b99779c0e5590d724718d56ba62d515da3cc457a81e885183d0bb792b4013",
+    "draft": "B<--run> SCRIPT (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286254": {
+    "source_sha256": "68f151f777a0d0c9251d47224ed0f36b4499d0ddf491e7319a9b08ce816863e0",
+    "draft": "B<--run-command> 'CMD+ARGS' (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286255": {
+    "source_sha256": "93a10a7cbcb0cabe7baa8819c5127689b50b7aa49c0acf25f9b9372344ba70c0",
+    "draft": "B<--script> SCRIPT (se C<script> nedan)",
+    "status": "locally_compared"
+  },
+  "44286258": {
+    "source_sha256": "a8f54a998c3790efe394edfe45d2ac9c1b78eca5322a5c7c33e1352c40b2459d",
+    "draft": "B<--scriptdir> SCRIPTDIR (se C<script> nedan)",
+    "status": "locally_compared"
+  },
+  "44286262": {
+    "source_sha256": "ea0caaa1d31776cce714830c2ee9789dc773f11eed173e852d2a56fc6f13ebd6",
+    "draft": "B<--scrub> FILE (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286263": {
+    "source_sha256": "af7febe143042c88ff89502d535fd602dacec288a60b2386061b183382ff2b4d",
+    "draft": "B<--selinux-relabel> (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286264": {
+    "source_sha256": "65579a87b935afb2bca8c31f316615edc1273c4f310329e4f68271e41184f1d3",
+    "draft": "B<--selinux-relabel-at-boot> (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286265": {
+    "source_sha256": "abe5779c86b8b1d3a320613ce8b3e1c7b017ce3f3e95d0dfb1546c0b56644ba3",
+    "draft": "B<--selinux-relabel-exclude> DIR (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286266": {
+    "source_sha256": "f9b32b1a89738c67320a5eea966a52ee27c6d84301e75d2472c79d0187a2ffc9",
+    "draft": "B<--selinux-relabel-fhs> (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286267": {
+    "source_sha256": "fc3a7a18b197a542a6d016dd9e3c554b06f23ff2ecffa30ecde17e9d905f8c60",
+    "draft": "B<--ssh-inject> USER[:SELECTOR] (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286268": {
+    "source_sha256": "9fab053bb8d1f6a32db84bfa8a1e9d8ee448a7665e1dc03215a909bbe13ef054",
+    "draft": "B<--tar-in> TARFILE:REMOTEDIR (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286269": {
+    "source_sha256": "ff9e624dd41075c6ab946776f7b8e91326b9f475c0056780ba0cd1be3b2e1c66",
+    "draft": "B<--timezone> TIMEZONE (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286270": {
+    "source_sha256": "ff1fe9de4499b7cc754a1418c0f3f6f59163568b755a39b302ad1c80067d6310",
+    "draft": "B<--touch> FILE (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286271": {
+    "source_sha256": "179c2035f7f5f345d1f20acd91486bd1ee53d1526a60dac1890b5401566ab0b1",
+    "draft": "B<--truncate> FILE (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286272": {
+    "source_sha256": "06cce83fc4222322cdc77774c6d1a99b9ae4bfb04edbb9f97bf303f852b51693",
+    "draft": "B<--truncate-recursive> PATH (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286273": {
+    "source_sha256": "932636ffff33faa0b76d5043e660042209500bdffc910be27b3e2c3ba58cf87d",
+    "draft": "B<--uninstall> PKG,PKG..  (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286274": {
+    "source_sha256": "6f32544d4119b54b986b0e1c090233bd63c95b6ddd0f06cddb314ea6148e7ec4",
+    "draft": "B<--update> (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286275": {
+    "source_sha256": "ac47a05fcd8b5dbc76a68ff05682f3398bfaaa4e0d2d4479ad0bc023641f35d0",
+    "draft": "B<--upload> FILE:DEST (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286276": {
+    "source_sha256": "ca0deb2001210292918d41783e770841949891b58ba34723cd27246e10db52de",
+    "draft": "B<--write> FILE:CONTENT (se C<customize> nedan)",
+    "status": "locally_compared"
+  },
+  "44286237": {
+    "source_sha256": "6766b2fcc4a66794d86a87a14b50294ef69160e0c765a96194bdc11a70dc3420",
+    "draft": "Användarkontona som ska behållas i gästen. Alternativets värde är en kommaseparerad lista med användarnamn. Ett angivet namn innebär att kontot behålls. Till exempel:",
+    "status": "locally_compared"
+  },
+  "44286239": {
+    "source_sha256": "bf036d17943988ffc2b29ce478ea50a459cf9ab9118c474e1c8d953ab086ea2e",
+    "draft": "behåller användarkontot C<mary>.",
+    "status": "locally_compared"
+  },
+  "44286240": {
+    "source_sha256": "b15f2876cbf2fff812e9c0ca3ec30e73bd38bdc83a81007a328d3fa7b89ad0b2",
+    "draft": "Alternativet kan anges flera gånger.",
+    "status": "locally_compared"
+  },
+  "44286249": {
+    "source_sha256": "b10748d0b2b678acd3d071615a8b50a5059eb3b675164406cf4ce486f3193ec7",
+    "draft": "Användarkontona som ska tas bort från gästen. Alternativets värde är en kommaseparerad lista med användarnamn. Ett angivet namn innebär att kontot tas bort. Till exempel:",
+    "status": "locally_compared"
+  },
+  "44286251": {
+    "source_sha256": "3827103400581c6ac08840ef9f7f5a69e5ba7d29ac9c24be2afed34cd04e80fc",
+    "draft": "tar bara bort användarkontona C<bob> och C<eve>.",
+    "status": "locally_compared"
+  },
+  "44286256": {
+    "source_sha256": "b652861a4b9336e71ba8f608054ac0233613e416a1d880a2065ab26d1df18d78",
+    "draft": "Kör det angivna C<SCRIPT>, ett skalskript eller program, mot gästen. Skriptet kan vara valfritt program på värden. Skriptets arbetskatalog blir gästens rotkatalog.",
+    "status": "locally_compared"
+  },
+  "44286257": {
+    "source_sha256": "579e0d1be20b7f917a8867985b76c513767682b10809c8bc1cb38c4f62c3369c",
+    "draft": "B<Obs!> Om skriptet inte finns i $PATH måste du ange dess fullständiga absoluta sökväg.",
+    "status": "locally_compared"
+  },
+  "44286259": {
+    "source_sha256": "40c41269daae7f6d2bb659f81b83eba92254d88038999f174cc1ae1d4026141e",
+    "draft": "Monteringspunkten, en tom katalog på värden, som används när åtgärden C<script> är aktiverad och ett eller flera skript anges med I<--script>.",
+    "status": "locally_compared"
+  },
+  "44286260": {
+    "source_sha256": "5f2d546cd9861808866fb3aabc178d77bc56d1dab4973c4966d403a276f6355e",
+    "draft": "B<Obs!> C<SCRIPTDIR> B<måste> vara en absolut sökväg.",
+    "status": "locally_compared"
+  },
+  "44286261": {
+    "source_sha256": "07416862eb3619430b00694e90de648b19d50887435f5f2b1ff2f416119245b0",
+    "draft": "Om I<--scriptdir> inte anges skapas en tillfällig monteringspunkt.",
+    "status": "locally_compared"
+  },
+  "44286278": {
+    "source_sha256": "a8bb26eafa31b71a500426bc8766cc17a2c5fba3d428863a9b055c7864ad4da7",
+    "draft": "Ta bort kraschdata som skapats av ABRT.",
+    "status": "locally_compared"
+  },
+  "44286279": {
+    "source_sha256": "9c138d94dbc058de7c4422ab7e9656ee8d11a70dd2849a5403734cff1e186e5e",
+    "draft": "Ta bort de automatiskt genererade kraschdata från ABRT i C</var/spool/abrt/>.",
+    "status": "locally_compared"
+  },
+  "44286281": {
+    "source_sha256": "c0a0d8ffd342bf0ba59d00945f0283fc774643800fde33fa018c4c180127144e",
+    "draft": "Ta bort redigerarnas säkerhetskopior från gästen.",
+    "status": "locally_compared"
+  },
+  "44286282": {
+    "source_sha256": "780e63504ae612e02f3c92c3ecedd8d2b5f93921f93bb5c6bdfb12c76d11d45a",
+    "draft": "Följande filer tas bort från alla delar av gästens filsystem:",
+    "status": "locally_compared"
+  },
+  "44286286": {
+    "source_sha256": "e895eeee2e17e3c1ef919ace3705d18a0df745315341616d95dbe7871726249a",
+    "draft": "På Linux och Unix undersöks bara följande filsystem:",
+    "status": "locally_compared"
+  },
+  "44286277": {
+    "source_sha256": "a976f0509bc33da5e25876be554ac5769aa9928143cad3d7b68dd8ac723cd3c3",
+    "draft": "B<abrt-data> *",
+    "status": "locally_compared"
+  },
+  "44286283": {
+    "source_sha256": "a137f17a19a09cbe511ba654931ed30fd9c52205140ec096fa6180f1a0577546",
+    "draft": "·",
+    "status": "locally_compared"
+  },
+  "44286284": {
+    "source_sha256": "464f970f377145beda9d16435f22108ee7c6b3ce3eac99b751d277f5a2dead6e",
+    "draft": "*.bak",
+    "status": "locally_compared"
+  },
+  "44286285": {
+    "source_sha256": "0931d70fad9101f461bba9e549b860096cfe942bf454e09c706ae6d79158546e",
+    "draft": "*~",
+    "status": "locally_compared"
+  },
+  "44286287": {
+    "source_sha256": "2824684de3d1a19390ca88cf826e77c6f750657e552edb83d466666c37521a08",
+    "draft": "/etc",
+    "status": "locally_compared"
+  },
+  "44286288": {
+    "source_sha256": "94a6b447580330f9f2b609422537b04239ff3a39df9137e32efd559f1a2935cb",
+    "draft": "/root",
+    "status": "locally_compared"
+  },
+  "44286289": {
+    "source_sha256": "a3d9ac4fdee9c2424e2fe95742f45f7d5134426aee734e778201f5db161741cc",
+    "draft": "/srv",
+    "status": "locally_compared"
+  },
+  "44286290": {
+    "source_sha256": "e9671acd244849c57167c658fa2f969752048f7ab184a3dcf5c46cb4d56ae124",
+    "draft": "/tmp",
+    "status": "locally_compared"
+  },
+  "44286291": {
+    "source_sha256": "c309689ef6f2432e55b81fdb6e139e2857ba1aba16ea4270daa3f5ab68181cd3",
+    "draft": "/var",
+    "status": "locally_compared"
+  },
+  "44286295": {
+    "source_sha256": "574cf7bb2099d52ffe184762228fd5a0d49435312923830d3e0712ddf200df83",
+    "draft": "Anmärkningar om bash-history",
+    "status": "locally_compared"
+  },
+  "44286298": {
+    "source_sha256": "da522780c3db4cf7de97b6990be1c44d21d4e7080f3c909890322bb2e4d8c42f",
+    "draft": "Ta bort blkid-tabellen i gästen.",
+    "status": "locally_compared"
+  },
+  "44286303": {
+    "source_sha256": "95286bdf975c96263ce8373297ea995c97110f0a87eb6bfc7fff7ca7ea5e77fb",
+    "draft": "Ta bort kraschdata som skapats av kexec-tools.",
+    "status": "locally_compared"
+  },
+  "44286304": {
+    "source_sha256": "0c374160ebf60f813756f8a30dfbe2172a9f8880540ffee19afdad3670362eb2",
+    "draft": "Ta bort automatiskt genererade kdump-kärnkraschdata.",
+    "status": "locally_compared"
+  },
+  "44286306": {
+    "source_sha256": "be6ac4fd4be106847d5c5646949d10a1471464ba6a091c5cbef365e519d9a769",
+    "draft": "Ta bort användarnas at- och cron-jobb.",
+    "status": "locally_compared"
+  },
+  "44286308": {
+    "source_sha256": "1b0fc3b9b7038586be4c19c8033321f737113689d9260f6f4bf3a720f2e3f65d",
+    "draft": "Anpassa gästen.",
+    "status": "locally_compared"
+  },
+  "44286309": {
+    "source_sha256": "0f73cafa457f7df2b4b9181d22217d24d6e3cd0577b123843a08de6d61037c8b",
+    "draft": "Anpassa gästen med alternativ från L<virt-customize(1)> för att installera paket, redigera filer och så vidare.",
+    "status": "locally_compared"
+  },
+  "44286311": {
+    "source_sha256": "f42d0cf0f04a981e065de1569f4b5b7699c9afdfb6b5758dd9e443a4cb5ae21d",
+    "draft": "Ta bort DHCP-klientens adresslån.",
+    "status": "locally_compared"
+  },
+  "44286313": {
+    "source_sha256": "3fe7ff38c1a600920bd1001b2955614c4553a663a4f3fb27750a01f262d146fc",
+    "draft": "Ta bort DHCP-serverns adresslån.",
+    "status": "locally_compared"
+  },
+  "44286315": {
+    "source_sha256": "e62cfc0ec5f682b0d3c3194562bc8e7553990c7390a141e3d1c290e33ba5e2b5",
+    "draft": "Ta bort data från Dovecot (e-postservern).",
+    "status": "locally_compared"
+  },
+  "44286319": {
+    "source_sha256": "8f82659196b9f16f86bed13554fa619a273a7f149319b13f5029ec6f59024f12",
+    "draft": "Observera att detta I<inte> är aktiverat som standard eftersom det kan utsätta gäster för angrepp. Använd det försiktigt.",
+    "status": "locally_compared"
+  },
+  "44286321": {
+    "source_sha256": "9865d3198e0db39fdfcf09ba34f80c608fceab99502219475e1b69bde04a9fed",
+    "draft": "Markera systemet för omkonfigurering.",
+    "status": "locally_compared"
+  },
+  "44286324": {
+    "source_sha256": "be95b1d58ccf3bf52449edc6189a2f55fce435674ba496f6225b582d25acb02d",
+    "draft": "Ändra filsystemens UUID:n.",
+    "status": "locally_compared"
+  },
+  "44286325": {
+    "source_sha256": "3be9043f7ce585430a71477ca4fc9c87089c140f5700b86258e903433adbae2b",
+    "draft": "För gäster och filsystemstyper där detta stöds skapas nya slumpmässiga UUID:n och tilldelas filsystemen.",
+    "status": "locally_compared"
+  },
+  "44286326": {
+    "source_sha256": "449e821f50bab8df646e4194c222c4281cb97335b1da14b2e0253c799976a049",
+    "draft": "Anmärkningar om fs-uuids",
+    "status": "locally_compared"
+  },
+  "44286327": {
+    "source_sha256": "0a20e57d612dd4c0e971cd85fe23d329687b92e81695aa6e899be26643fc52bb",
+    "draft": "Åtgärden fs-uuids är inaktiverad som standard eftersom den ännu inte hittar och uppdaterar alla platser i gästen som använder UUID:n, till exempel C</etc/fstab> eller starthanteraren. Om du aktiverar åtgärden är det mer sannolikt att gästen slutar starta än att den fortsätter fungera.",
+    "status": "locally_compared"
+  },
+  "44286328": {
+    "source_sha256": "db1ee4c476458bf5231b431067de652bcdf822909d50b49c76a4bd5d0f463107",
+    "draft": "Se L<https://bugzilla.redhat.com/show_bug.cgi?id=991641>.",
+    "status": "locally_compared"
+  },
+  "44286332": {
+    "source_sha256": "9f0f623daef0307f5786531f616802acb73fde640764982acd9f5639933c62c8",
+    "draft": "Åtgärden kör inte C<ipa-client>.",
+    "status": "locally_compared"
+  },
+  "44286411": {
+    "source_sha256": "6bd4ede21497f064350035f2dcbd95a3ab09c626a532b9f2c046f43d45987e6d",
+    "draft": "Ta bort LVM2:s system.devices-fil.",
+    "status": "locally_compared"
+  },
+  "44286415": {
+    "source_sha256": "84e6308eb3bda60c53384626f038ab1008b91652d3b2647dc1305bf152721c34",
+    "draft": "På Linux-gäster med fysiska LVM2-volymer eller volymgrupper skapas nya slumpmässiga UUID:n som tilldelas dessa volymer och grupper.",
+    "status": "locally_compared"
+  },
+  "44286417": {
+    "source_sha256": "8501e2726d7f34f1054b46f8508332415b928b3c9503c3b936578a83a18e4668",
+    "draft": "Ta bort det lokala maskin-ID:t.",
+    "status": "locally_compared"
+  },
+  "44286418": {
+    "source_sha256": "e4f2cb65c839a0be42c1a14c66100fd87e2499fae316d538802040940e1e7dcb",
+    "draft": "Maskin-ID:t skapas vanligtvis från en slumpkälla vid systeminstallationen och förblir sedan konstant vid alla efterföljande starter. För tillståndslösa system kan det i stället skapas när systemet startar om det visar sig vara tomt.",
+    "status": "locally_compared"
+  },
+  "44286420": {
+    "source_sha256": "ef8a36748a337e833e1fd3a1d861668ae748f57d7a67bbdfd316f9b260c69760",
+    "draft": "Ta bort e-post från den lokala e-postköns katalog.",
+    "status": "locally_compared"
+  },
+  "44286422": {
+    "source_sha256": "e647bc9aea38bed4e590af9fa3dbb7866cb604f0a18ec2fb4095940aa972b7c3",
+    "draft": "Ta bort HOSTNAME och DHCP_HOSTNAME från nätverksgränssnittets konfiguration.",
+    "status": "locally_compared"
+  },
+  "44286423": {
+    "source_sha256": "ddf035abd8d56d493ed75f788e0453e1fff0183ed3db7113ffbff16d189c0e43",
+    "draft": "För Fedora och Red Hat Enterprise Linux tas detta bort från C<ifcfg-*>-filer.",
+    "status": "locally_compared"
+  },
+  "44286425": {
+    "source_sha256": "bb7747520ceddc47a772808911f8b551628d9de57eef3227cafa32178f419957",
+    "draft": "Ta bort konfigurationen av HWADDR (hårdkodad MAC-adress).",
+    "status": "locally_compared"
+  },
+  "44286427": {
+    "source_sha256": "2bd8f33a2a4422478b13d5c47547d77cd024def71713f75759c1038b9b63bd79",
+    "draft": "Ta bort systemlokala NetworkManager-anslutningsprofiler (nyckelfiler).",
+    "status": "locally_compared"
+  },
+  "44286428": {
+    "source_sha256": "1231dee6d0af7995b3991a47be282bfec3828d00634c095a5e52bda4c51a0930",
+    "draft": "På Fedora och Red Hat Enterprise Linux tas filerna C</etc/NetworkManager/system-connections/*.nmconnection> bort.",
+    "status": "locally_compared"
+  },
+  "44286433": {
+    "source_sha256": "078c5aae07b61f568658dbe9a7364bb895d1daaf366e6c8e294f494494481ea3",
+    "draft": "Ta bort pakethanterarens cacheminne.",
+    "status": "locally_compared"
+  },
+  "44286447": {
+    "source_sha256": "9b3f01fe4f1766a32c191e9acff0162fce29447f0fce0aea36bac37b22a2ca55",
+    "draft": "Ta bort RH subscription-manager-filerna.",
+    "status": "locally_compared"
+  },
+  "44286451": {
+    "source_sha256": "84a5a9ac311e7c9bd8701166d02cdccc83744729b9f174e1bea3a7cb48c8e9d2",
+    "draft": "Ta bort värdspecifika RPM-databasfiler.",
+    "status": "locally_compared"
+  },
+  "44286452": {
+    "source_sha256": "455eda1df4414b800266f60aea9f8d79d209dedf7863ebc57064228ed2914391",
+    "draft": "Ta bort värdspecifika RPM-databasfiler och lås. RPM återskapar automatiskt filerna vid behov.",
+    "status": "locally_compared"
+  },
+  "44286456": {
+    "source_sha256": "2b67fb19991fd60c449c7291519116677e4bddf9db24f03aef60a54e42b8e3a5",
+    "draft": "Kör valfria skript mot gästen.",
+    "status": "locally_compared"
+  },
+  "44286457": {
+    "source_sha256": "63f4bd9311dfebcd1f58cb27c2a841e766c08ff007a4e62219722fb6e67e2545",
+    "draft": "Modulen C<script> låter dig köra valfria skalskript eller program mot gästen.",
+    "status": "locally_compared"
+  },
+  "44286458": {
+    "source_sha256": "2cc19a3c77f600e76b125c88dc73ef72b5302c2cae322ea0a2ce708c3aeb71b9",
+    "draft": "Funktionen kräver stöd för FUSE. Du kan behöva aktivera det på värden, till exempel genom att lägga till den aktuella användaren i gruppen C<fuse> eller läsa in en kärnmodul.",
+    "status": "locally_compared"
+  },
+  "44286459": {
+    "source_sha256": "6025e8a56507c46c88e64c44719b063e226cc1e22c8aac4b8395c0cfa924bf05",
+    "draft": "Använd ett eller flera I<--script>-argument för att ange skript eller program som ska köras mot gästen.",
+    "status": "locally_compared"
+  },
+  "44286461": {
+    "source_sha256": "aabcb7e602d943c10bff2361bf0f084763ff99ddf1342b31f2ddcedd9612c278",
+    "draft": "Normalt används en tillfällig monteringspunkt för gästen, men du kan välja en särskild med parametern I<--scriptdir>.",
+    "status": "locally_compared"
+  },
+  "44286462": {
+    "source_sha256": "56515b5ecc320332f8d6e6f10be765a343475045fc1f864eb6a70aab2d99d560",
+    "draft": "B<Obs!> Detta skiljer sig från I<--firstboot>-skript, som körs i gästens sammanhang vid första starten. I<--script>-skript körs på värden, inte i gästen.",
+    "status": "locally_compared"
+  },
+  "44286464": {
+    "source_sha256": "c204b3b236de660d6509af3ce013311adb04be5cf83c6ff0aa6c807c4166dcce",
+    "draft": "Ta bort maskinvarans Smolt-UUID.",
+    "status": "locally_compared"
+  },
+  "44286467": {
+    "source_sha256": "10f26048af07c6313d9ddc6c13cf15cd9c2421406cee80c6327150bc36c67892",
+    "draft": "SSH-värdnycklarna skapas på nytt vid nästa start av gästen och får då nya värden.",
+    "status": "locally_compared"
+  },
+  "44286468": {
+    "source_sha256": "dd67713cc96ae41c97c3847c58729f6310e80313cb2b896807bb34e4e6d48503",
+    "draft": "Om gästen efter kloning får samma IP-adress visar ssh en tydlig varning om att värdnyckeln ändrats:",
+    "status": "locally_compared"
+  },
+  "44286482": {
+    "source_sha256": "fd907a53b5ba78dc6bbc50358e5691212168cd2cd21839cab158fe4fef43fe98",
+    "draft": "Ta bort udev:s beständiga nätverksregler som kopplar gästens befintliga MAC-adress till en fast ethernet-enhet, till exempel eth0.",
+    "status": "locally_compared"
+  },
+  "44286483": {
+    "source_sha256": "e52cb060e088a7cd13cb30d2323f8c1ee11fdc4e0274cc556017399ad02777cb",
+    "draft": "När en gäst klonas ändras MAC-adressen vanligtvis. Den gamla adressen upptar det gamla namnet, till exempel eth0, så den nya adressen tilldelas ett nytt namn, till exempel eth1. Det är oftast oönskat och kan undvikas genom att ta bort udev:s beständiga nätverksregler.",
+    "status": "locally_compared"
+  },
+  "44286485": {
+    "source_sha256": "38b71d25037df41ce6babee45996bc75f29180c060ca18da123a1e4dccbc44d4",
+    "draft": "Ta bort användarkontona i gästen.",
+    "status": "locally_compared"
+  },
+  "44286486": {
+    "source_sha256": "5e27cf926e9764babaee9c9fd975340f51e96354258f8200877a40d59f0ddec8",
+    "draft": "Som standard tas alla användarkonton och deras hemkataloger bort. Kontot ”root” tas inte bort.",
+    "status": "locally_compared"
+  },
+  "44286487": {
+    "source_sha256": "0397b3bbb5e06932d8b853e7135766bc2eb3f6a22ef23dbd0eaea972f03d06ac",
+    "draft": "Se parametern I<--remove-user-accounts> för hur du tar bort bara vissa användare eller låter andra vara kvar.",
+    "status": "locally_compared"
+  },
+  "44286489": {
+    "source_sha256": "01d3ea8f4eebfc7dae8fa0422a16b6c03457677341c026c7508c2f4e9da1940f",
+    "draft": "Ta bort utmp-filen.",
+    "status": "locally_compared"
+  },
+  "44286490": {
+    "source_sha256": "88959b4f9251272ae83c06a839873e57adeed4b23e82d93c58ee5073a85c21e4",
+    "draft": "Filen registrerar vilka som för närvarande är inloggade på en maskin. I moderna Linux-distributioner lagras den i en minnesdisk och ingår därför inte i den virtuella maskinens disk, men i äldre distributioner lagrades den på disken.",
+    "status": "locally_compared"
+  },
+  "44286492": {
+    "source_sha256": "15fc9f611e895b1e5da7d5b4ff06bc4516934de1792d0cc0d6c0c1ecd5b9ec6a",
+    "draft": "Ta bort yum:s UUID.",
+    "status": "locally_compared"
+  },
+  "44286493": {
+    "source_sha256": "421e0fa5e1ea437265cdcfd2faab49e0d589ec0a67b7265793bb667eac9c2462",
+    "draft": "Yum skapar ett nytt UUID nästa gång det körs när det märker att det ursprungliga UUID:t har tagits bort.",
+    "status": "locally_compared"
+  },
+  "44286499": {
+    "source_sha256": "3b10c3d6ac3dd05956985cd7f6c2b754a3bd8fffb6058993a4ebb9e03aca3baf",
+    "draft": "virt-sysprep – återställ, avkonfigurera eller anpassa en virtuell maskin för kloning",
+    "status": "locally_compared"
+  },
+  "44286505": {
+    "source_sha256": "e1c9c21257cbcc21cb1b56b71962d0ccc87c223afed30952cd92193a655c2cfd",
+    "draft": "Virt-sysprep ändrar gästen eller diskavbildningen I<på plats>. Gästen måste vara avstängd. Om du vill bevara gästens befintliga innehåll måste du I<först ta en ögonblicksbild av, kopiera eller klona disken>.",
+    "status": "locally_compared"
+  },
+  "44286506": {
+    "source_sha256": "f7a57a96e0f2cb8a8241abff3e334831ce56b7862b6b7a45c50c6145058c62a5",
+    "draft": "Du behöver I<inte> köra virt-sysprep som root. Det kan behövas om du annars inte kommer åt diskavbildningen, men även då är det bättre att ge den vanliga användaren som kör virt-sysprep skrivrättighet till avbildningen.",
+    "status": "locally_compared"
+  },
+  "44286507": {
+    "source_sha256": "d053c030917d9ff41daac26434e46cdd73ff02550da65837efbf22ef1a76ada0",
+    "draft": "”Sysprep” står för ”system preparation”. Namnet kommer från Microsofts program F<sysprep.exe>, som avkonfigurerar Windows-maskiner inför kloning. Virt-sysprep fungerar inte på Microsoft Windows-gäster.",
+    "status": "locally_compared"
+  },
+  "44286509": {
+    "source_sha256": "4f182b9fcaa6facdd6652c93af3a0b38510d1e71e9094136ab2f68afaaf226db",
+    "draft": "Välj vilka sysprep-åtgärder som ska utföras. Ange en kommaseparerad lista med åtgärder, till exempel:",
+    "status": "locally_compared"
+  },
+  "44286512": {
+    "source_sha256": "40d9c92c5c990fe203b438831448691f557c76d4686d2aa7fcd085d6548276f4",
+    "draft": "Om alternativet I<--enable> inte anges försöker verktyget som standard utföra de flesta sysprep-åtgärderna. Se I<--list-operations> för vilka som är aktiverade.",
+    "status": "locally_compared"
+  },
+  "44286513": {
+    "source_sha256": "9bf05194d607a5dfbe73f6b72707a58c2a9ab105368027b2b48189d27bfc8209",
+    "draft": "Oavsett alternativet I<--enable> hoppas sysprep-åtgärder över för vissa gästtyper.",
+    "status": "locally_compared"
+  },
+  "44286514": {
+    "source_sha256": "bdde8d4595c96c5e377bb3f7c960cebfd3d092baac1600c50db461423ad302f9",
+    "draft": "Använd I<--list-operations> för att lista åtgärder som stöds av en viss version av virt-sysprep.",
+    "status": "locally_compared"
+  },
+  "44286515": {
+    "source_sha256": "e7fdebaca1fd439b8248c2f1915698079f60f2ed047214ed56f5407796afe207",
+    "draft": "Se L</OPERATIONS> nedan för en lista och en förklaring av varje åtgärd.",
+    "status": "locally_compared"
+  },
+  "44286522": {
+    "source_sha256": "fa82f5205ed55345255bcb6ac2ec28cb69652a3e8bf709bedcf1cbe2d5fd6c0b",
+    "draft": "I<--operations> kan anges flera gånger. Första gången är mängden aktiverade åtgärder tom, och varje ytterligare I<--operations> påverkar de åtgärder som hittills aktiverats.",
+    "status": "locally_compared"
+  },
+  "44286523": {
+    "source_sha256": "ab5c69297c854f85dea0cee7504aeadc261e055a93a94246291b4d680aa4ac3b",
+    "draft": "Om I<--operations> inte anges försöker verktyget som standard utföra de flesta sysprep-åtgärderna. Se I<--list-operations> för vilka som är aktiverade.",
+    "status": "locally_compared"
+  },
+  "44286524": {
+    "source_sha256": "49dddc3b5bcb65093fbdcf2e0b56683c226e214c39c31e2a18bf37d0ffbc7473",
+    "draft": "Oavsett alternativet I<--operations> hoppas sysprep-åtgärder över för vissa gästtyper.",
+    "status": "locally_compared"
+  },
+  "44286529": {
+    "source_sha256": "f6d64d3e2a43ee0e6309b2c2afe718ea788f0c03877eb69983ebf028d444ffcc",
+    "draft": "Lista åtgärder som stöds av virt-sysprep.",
+    "status": "locally_compared"
+  },
+  "44286530": {
+    "source_sha256": "8ac111e52435eb1e9355f7f4f4bbeb7d9765449a5a87c2042e34680466f45fd1",
+    "draft": "De listas en per rad med ett eller flera fält åtskilda av ett blanksteg, till exempel:",
+    "status": "locally_compared"
+  },
+  "44286532": {
+    "source_sha256": "11b422ba55d5be0b97860065c6e0762b6d19519f95df094fa5e97fe1fa16c7ba",
+    "draft": "Det första fältet är åtgärdens namn, som kan anges till I<--enable>. Det andra innehåller tecknet C<*> om åtgärden är aktiverad som standard, annars är det tomt. Följande fält på samma rad beskriver åtgärden.",
+    "status": "locally_compared"
+  },
+  "44286533": {
+    "source_sha256": "f24859a4c0bc57a86133f943ca6fe1cbcee277519000af2b2e812c3725eed6c4",
+    "draft": "Före libguestfs 1.17.33 visades bara det första fältet, åtgärdens namn, och alla åtgärder var aktiverade som standard.",
+    "status": "locally_compared"
+  },
+  "44286535": {
+    "source_sha256": "3723caabc10a34f39047aff2454688d0f9e5ee9ed06ee351af5adaed2d0b09fa",
+    "draft": "Ange monteringsalternativen som används när libguestfs öppnar diskavbildningen. Detta påverkar inte gästen. Det används när vissa gäster öppnas, till exempel sådana med UFS-filsystem (BSD).",
+    "status": "locally_compared"
+  },
+  "44286536": {
+    "source_sha256": "08fd33ea8f9aa04e4f733a71e60b44f396f6bfc323a7db847106cd40376762a5",
+    "draft": "Använd en semikolonavgränsad lista med C<mountpoint:options>-par. Du kan behöva citera listan för att skydda den från skalet.",
+    "status": "locally_compared"
+  },
+  "44286545": {
+    "source_sha256": "dfe8c396b14d5d37585ede5c9f3020d4272867e5d77ad3e1da64bf8473bf20df",
+    "draft": "I virt-sysprep är nätverket I<inaktiverat> som standard. Du måste använda I<--network> för att aktivera det så att alternativ som I<--install> och I<--update> fungerar.",
+    "status": "locally_compared"
+  },
+  "44286547": {
+    "source_sha256": "5f54b8de1eea4b7485c1aa81cfae6f1b5aa91ad03e0894019fc4ae0880c5f76f",
+    "draft": "L<virt-builder(1)> innehåller mer information om säkerhetsfördelarna med att inaktivera nätverket.",
+    "status": "locally_compared"
+  },
+  "44286551": {
+    "source_sha256": "8de6e8d6c611c87d126f0026dc98f544ee2d06ada518e038200c1617a9982420",
+    "draft": "ÅTGÄRDER",
+    "status": "locally_compared"
+  },
+  "44286553": {
+    "source_sha256": "1d3826d26811c9db319f971efdaf97277c915834ccb793b3eeb62b9424251e80",
+    "draft": "Om alternativet I<--enable>/I<--operations> I<inte> anges är de flesta sysprep-åtgärder aktiverade.",
+    "status": "locally_compared"
+  },
+  "44286555": {
+    "source_sha256": "93c350aa12f3b95ea78a9ef6935785b84492002d4f6454341f902f072d0a2a22",
+    "draft": "Använd C<virt-sysprep --list-operations> för att lista alla åtgärder för din virt-sysprep-binärfil. De som är aktiverade som standard markeras med tecknet C<*>. Oavsett alternativen I<--enable>/I<--operations> hoppas sysprep-åtgärder över för vissa gästtyper.",
+    "status": "locally_compared"
+  },
+  "44286557": {
+    "source_sha256": "86bcdc659070d140ffc5e2d3eddc95728c63603e8dbd16139b74a759d080d926",
+    "draft": "Åtgärder kan aktiveras individuellt med alternativen I<--enable>/I<--operations>. Använd en kommaseparerad lista, till exempel:",
+    "status": "locally_compared"
+  },
+  "44286561": {
+    "source_sha256": "e0a13e18af541159ad4a6320ee7a4894eea83f150100ab7a28728f7979501f79",
+    "draft": "Framtida versioner av virt-sysprep kan lägga till fler åtgärder. Om du vill ha förutsägbart beteende anger du bara de åtgärder du vill aktivera.",
+    "status": "locally_compared"
+  },
+  "44286564": {
+    "source_sha256": "713aa635af8e0c0d6811a97539cb15562b3c9a61f6d80c804e81c7b711565f97",
+    "draft": "C<*> = aktiverad som standard när inget I<--enable>/I<--operations> anges.",
+    "status": "locally_compared"
+  },
+  "44286574": {
+    "source_sha256": "8a91c3ae834fb99072865cb3886439286d331f3f1e5746c0184b8a32b7319108",
+    "draft": "Slumpfrö",
+    "status": "locally_compared"
+  },
+  "44286580": {
+    "source_sha256": "7c99d0ddd14fa0107770f444672ac3c8b2600e3d35a9c89df6cb984d535f8b06",
+    "draft": "För gäster som stöds skriver virt-sysprep några slumpmässiga byte från värden till gästens slumpfröfil.",
+    "status": "locally_compared"
+  },
+  "44286582": {
+    "source_sha256": "6bdf3df50e37bc784f89bf683e782e0841ddd735d16a8aae809802d53b7518e3",
+    "draft": "Om detta bara görs en gång och gästen klonas från samma mall får varje gäst samma initiala entropi. Då kan exempelvis SSH-värdnycklar och TCP-sekvensnummer bli förutsägbara.",
+    "status": "locally_compared"
+  },
+  "44286591": {
+    "source_sha256": "bff131a062fa168b80bea5303b6174dc7916e7a314e111bedcf4b035d5b61dcb",
+    "draft": "Windows E<ge> 8",
+    "status": "locally_compared"
+  },
+  "44286593": {
+    "source_sha256": "37f669e6ce9bd654da92dd8c46796888a9ef9b2fc7ef0457dd736efb80f3eac3",
+    "draft": "Windows 8:s ”snabb start” kan hindra virt-sysprep från att fungera. Se L<guestfs(3)/WINDOWS HIBERNATION AND WINDOWS 8 FAST STARTUP>.",
+    "status": "locally_compared"
+  },
+  "44286602": {
+    "source_sha256": "2aac8e74c1c6b4536d0969f82ab38adce37bc02301670aae63b64925d7e9d979",
+    "draft": "virt-tail – följ filer i en virtuell maskin",
+    "status": "locally_compared"
+  },
+  "44286608": {
+    "source_sha256": "bd2bd51633f7b2e64091b383889d0f0901ee1a0b6d3f0c8caad9c1c37b43b07c",
+    "draft": "C<virt-tail> är ett kommandoradsverktyg som följer innehållet i C<file> där C<file> finns i den angivna virtuella maskinen (eller diskavbildningen). Det liknar det vanliga kommandot S<C<tail -f>>.",
+    "status": "locally_compared"
+  },
+  "44286610": {
+    "source_sha256": "cb5888ffa8acfd465095b7ce5f56a4ade820bd836302d06ddcc15bdb9225334c",
+    "draft": "Du kan ange flera filnamn, och då följs var och en separat. Varje filnamn måste vara en fullständig sökväg från rotkatalogen (som börjar med ”/”).",
+    "status": "locally_compared"
+  },
+  "44286612": {
+    "source_sha256": "37f859fc7010d9c24e3ae2e253933d78f5b3f3ae78244dfce6e04ea73da93acc",
+    "draft": "Kommandot fortsätter att köras tills något av följande inträffar.",
+    "status": "locally_compared"
+  },
+  "44286614": {
+    "source_sha256": "e74b01953ac1b632b7855b08599770af428b177693976ad8b6b24f3980fd01fa",
+    "draft": "Användaren trycker på ^C eller en avbrottssignal tas emot.",
+    "status": "locally_compared"
+  },
+  "44286616": {
+    "source_sha256": "9c54bf96ef348cc73c8bfb409643ce46c18e0f24676d408431fc547525fd3882",
+    "draft": "Ingen av de angivna filerna hittades i gästen, eller så tas de alla bort.",
+    "status": "locally_compared"
+  },
+  "44286618": {
+    "source_sha256": "39453c0790f9bf592f778e1c97361e683b3f60ce75ed78b7c2a1ac2873818409",
+    "draft": "Ett oåterkalleligt fel inträffar.",
+    "status": "locally_compared"
+  },
+  "44286620": {
+    "source_sha256": "f946d43902cb2f087ab9c8ae3938af8b681403fde818bb5e37c5fa242b6624bd",
+    "draft": "Följ F</var/log/messages> inuti en virtuell maskin med namnet C<mydomain>:",
+    "status": "locally_compared"
+  },
+  "44286630": {
+    "source_sha256": "4580f62e0e611e9b576aef80f7bbd3bba2e39a67219549dae9242c30a779067b",
+    "draft": "Alternativet ignoreras. Virt-tail beter sig alltid som S<L<tail(1)> I<-f>>. Du behöver inte ange alternativet I<-f>.",
+    "status": "locally_compared"
+  },
+  "44286636": {
+    "source_sha256": "d9ee1022dad044917b1061f72c69d3904f8bdaf45ba524011c176114615f154b",
+    "draft": "C<virt-tail> har begränsat stöd för Windows-enhetsbokstäver och sökvägar (t.ex. F<E:\\foo\\bar.txt>).",
+    "status": "locally_compared"
+  },
+  "44286642": {
+    "source_sha256": "96a42e42724318892da4f2cead7cbe9a9f8205c7c7a3b82a353fa237ec32ea62",
+    "draft": "virt-win-reg – exportera och slå samman Windows-registerposter från en Windows-gäst",
+    "status": "locally_compared"
+  },
+  "44286654": {
+    "source_sha256": "86f56fe8221f029db2c9755cc998669a7d873c32bfa83bc9431bafe0bb814400",
+    "draft": "VARNING",
+    "status": "locally_compared"
+  },
+  "44286657": {
+    "source_sha256": "e56490519626e7a789d7100da8ec61dbf02255c69d6f9d965ab558c0b5f1a3c8",
+    "draft": "Du får I<inte> använda C<virt-win-reg> med alternativet I<--merge> på virtuella maskiner som körs. Det leder till oåterkalleliga diskskador i den virtuella maskinen. C<virt-win-reg> försöker hindra detta men upptäcker inte alla fall.",
+    "status": "locally_compared"
+  },
+  "44286660": {
+    "source_sha256": "8deb91c43afd5b0f9d422a583bbda78ac8417e8d47be2d8c77b1023d28c6d741",
+    "draft": "Att ändra Windows-registret är i sig riskabelt. Formatet är avsiktligt svårtolkat och odokumenterat, och registerändringar kan göra systemet omöjligt att starta. Se därför till att ha en tillförlitlig säkerhetskopia innan du använder I<--merge>.",
+    "status": "locally_compared"
+  },
+  "44286662": {
+    "source_sha256": "719087b1dd9c313e10e2d323960d09188e85881ab2a211311dd512a8366cacec",
+    "draft": "Programmet kan exportera och slå samman Windows-registerposter från en Windows-gäst.",
+    "status": "locally_compared"
+  },
+  "44286664": {
+    "source_sha256": "d36f15bb3b422752b2ff20b1c1f0bcfa4d6e3b0d2233811843939b0f79f6dc06",
+    "draft": "Den första parametern är libvirt-gästens namn eller råavbildningen av en Windows-gästs disk.",
+    "status": "locally_compared"
+  },
+  "44286671": {
+    "source_sha256": "6b9593a6bf4011bff391023cfaf701c34e6ecae3a2bbc388cedec7e8e5bfd3d4",
+    "draft": "Du kan också visa enskilda värden i registernycklar, till exempel:",
+    "status": "locally_compared"
+  },
+  "44286677": {
+    "source_sha256": "435d18a618721f83f039b59f88a92fc7662a0b5541a34e48add27468a5cbf236",
+    "draft": "Med I<--merge> kan du slå samman en regedit-textfil med Windows-registret:",
+    "status": "locally_compared"
+  },
+  "44286683": {
+    "source_sha256": "7a552636e3317c1d116f1c562c91b3ecff5ffcbb4dc5d1b6b77af7a2b9bef711",
+    "draft": "ANMÄRKNING",
+    "status": "locally_compared"
+  },
+  "44286685": {
+    "source_sha256": "3df0e8a256d10b5074498bf7502f89d87fab7582c4060819ac3ba8169c22d12a",
+    "draft": "Programmet är bara avsett för enkel registeråtkomst. För mer komplicerade registeråtgärder rekommenderar vi att du hämtar registerfilerna från gästen med L<libguestfs(3)> eller L<guestfish(1)> och använder dem lokalt, till exempel med L<hivex(3)>, L<hivexsh(1)> eller L<hivexregedit(1)>.",
+    "status": "locally_compared"
+  },
+  "44286693": {
+    "source_sha256": "1bf9ffa5ddd3bac62aa8d046beddf8817a276a05f281869e1d8899ea07406e69",
+    "draft": "I sammanslagningsläget slås en regedit-textfil samman med den virtuella maskinens Windows-register. Om flaggan I<inte> anges visar eller exporterar virt-win-reg i stället registerposter.",
+    "status": "locally_compared"
+  },
+  "44286695": {
+    "source_sha256": "93718811ae754d70701cfbe734415499163fc995cea2352ac211b04512d9baaa",
+    "draft": "Observera att I<--merge> är I<osäkert> att använda på virtuella maskiner som körs och leder till diskskador. Export utan flaggan är alltid säker.",
+    "status": "locally_compared"
+  },
+  "44286699": {
+    "source_sha256": "a2435e8d962404208be484b3bd23ce546dbd02c4b0f4c6896ae2ff4939cde21f",
+    "draft": "Vid sammanslagning kan du behöva ange kodningen för strängarna i registerfilen. Det beskrivs närmare i L<Win::Hivex::Regedit(3)/ENCODING STRINGS>.",
+    "status": "locally_compared"
+  },
+  "44286701": {
+    "source_sha256": "68e64827304d84342c5b904fd9c9499d2d2444ffaa80ec65042d0068680407eb",
+    "draft": "Standardvärdet är UTF-16LE, vilket bör fungera med nyare Windows-versioner.",
+    "status": "locally_compared"
+  },
+  "44286706": {
+    "source_sha256": "782c17a39f96a6905a695b6244870bdc32c868f12843c1babed786d47d9ea28b",
+    "draft": "Endast vid export antas strängar vara UTF-16LE och skrivs ut som strängar i stället för hexadecimala sekvenser. Den avslutande nollkodpunkten tas bort om den finns.",
+    "status": "locally_compared"
+  },
+  "44286707": {
+    "source_sha256": "58f80e00b92a3244d9d71cfe6db7178140bc463c6e1bb65865185706b918a51c",
+    "draft": "Detta är osäkert och bevarar av flera skäl inte originalsträngarna i Windows-registret korrekt.",
+    "status": "locally_compared"
+  },
+  "44286709": {
+    "source_sha256": "47859448f81c88853181f516a54ff8b5e3918bf11a4146dd33f9a4eeaaa6e9f6",
+    "draft": "Det förutsätter att originalkodningen är UTF-16LE. ASCII-strängar och strängar med andra kodningar skadas av omvandlingen.",
+    "status": "locally_compared"
+  },
+  "44286711": {
+    "source_sha256": "4612342c9c7fe6cae8d1d2af9edeabe679bbe50d58a061ca7dfcdcad03aa6684",
+    "draft": "Det förutsätter att allt med typ 1 eller 2 verkligen är en sträng och att allt annat inte är det, men typfältet i verkliga register är inte tillförlitligt.",
+    "status": "locally_compared"
+  },
+  "44286713": {
+    "source_sha256": "6980392f25cc860b3d44bb64dab4a55ce473d9ae25a22e14738ef6a258c23a74",
+    "draft": "Information om huruvida en nollkodpunkt följde strängen i registret går förlorad.",
+    "status": "locally_compared"
+  },
+  "44286715": {
+    "source_sha256": "96cc7bc276373a653aaedc55b596d62222a8e5122889e61f5c37444fbf3d33e0",
+    "draft": "Detta beror på att registret självt saknar information om hur strängar kodas (se L<Win::Hivex::Regedit(3)/ENCODING STRINGS>).",
+    "status": "locally_compared"
+  },
+  "44286717": {
+    "source_sha256": "4a8fb004aea75a1fbcb52df915bb4323c76828b238896a5308d174c0546495d9",
+    "draft": "Använd bara alternativet för snabb experimentering och felsökning av registerinnehåll och I<aldrig> om utdata ska skickas till ett annat program eller lagras i ett annat register.",
+    "status": "locally_compared"
+  },
+  "44286718": {
+    "source_sha256": "a846621bb3145c2c49b88e79264008382020f50483f010f7e4dbc37260ca9e20",
+    "draft": "SYSTEM SOM STÖDS",
+    "status": "locally_compared"
+  },
+  "44286721": {
+    "source_sha256": "d3a3b1df4ebe1fe0581e942a76bb2a474189378ab30e40d440a1e71021c0f85e",
+    "draft": "Programmet stöder för närvarande gäster härledda från Windows NT, från Windows XP till åtminstone Windows 8.",
+    "status": "locally_compared"
+  },
+  "44286723": {
+    "source_sha256": "e7bf14c322c7a7c165e886e9d2c48682c7313bf63fdb3d950dce0c760bca2553",
+    "draft": "Följande registernycklar stöds:",
+    "status": "locally_compared"
+  },
+  "44286740": {
+    "source_sha256": "54c36b14a6185fe5504df4266f987d2c5cbcc340d17c889954bbc3f7d458fc6c",
+    "draft": "där I<SID> är ett Windows-användar-SID (t.ex. C<S-1-5-18>).",
+    "status": "locally_compared"
+  },
+  "44286744": {
+    "source_sha256": "b02893ed3d3897ba0b658510ac37203eefae644b3d69b002119e80930b6e64ee",
+    "draft": "där I<username> är ett lokalt användarnamn (detta är ett libguestfs-tillägg).",
+    "status": "locally_compared"
+  },
+  "44286746": {
+    "source_sha256": "93224dc12cd82bdf47bacad3fb4019155e284a1df3012057e8b22d47a6c517bd",
+    "draft": "Du kan använda C<HKLM> som förkortning för C<HKEY_LOCAL_MACHINE> och C<HKU> för C<HKEY_USERS>.",
+    "status": "locally_compared"
+  },
+  "44286748": {
+    "source_sha256": "bc5ae8098ff13d3d424c17aa019a829abf4bfefdba2cd203330557be77aa3499",
+    "draft": "De bokstavliga nycklarna C<HKEY_USERS\\$SID> och C<HKEY_CURRENT_USER> stöds inte (det finns ingen ”aktuell användare”).",
+    "status": "locally_compared"
+  },
+  "44286750": {
+    "source_sha256": "c043b79ab7049974780c0cfc2e22da8c50d9b6d56fa63cecc5f07ac80337f069",
+    "draft": "Windows 8:s ”snabb start” kan hindra virt-win-reg från att redigera registret. Se L<guestfs(3)/WINDOWS HIBERNATION AND WINDOWS 8 FAST STARTUP>.",
+    "status": "locally_compared"
+  },
+  "44286753": {
+    "source_sha256": "c431d7efbadc2b6a5a76a16f5aeb6f4137c1f03d23fe8c089324e5d3ac004f82",
+    "draft": "KODNING",
+    "status": "locally_compared"
+  },
+  "44286755": {
+    "source_sha256": "c1ac9d47f7c6a45ee7eb36ffdd59c14168746da74c339dd4f53fc440b9049f63",
+    "draft": "C<virt-win-reg> förväntar sig att regedit-filer redan har kodats om till den lokala kodningen. På Linux-värdar betyder det vanligtvis UTF-8 med Unix-radslut. Windows regedit-filer är ofta i UTF-16LE med Windows-radslut, så du kan behöva koda om hela filen före eller efter bearbetningen.",
+    "status": "locally_compared"
+  },
+  "44286757": {
+    "source_sha256": "fa4b6270500e062bd0fc0284fc13b9fca83bdfdeceed2d7cf5df1467d06af30d",
+    "draft": "För att koda om en fil från Windows-format till Linux innan du bearbetar den med I<--merge> kan du göra ungefär så här:",
+    "status": "locally_compared"
+  },
+  "44286761": {
+    "source_sha256": "0000db18cc55dd6c78a569679328777ffc90d336090686e928aa850647b826b9",
+    "draft": "För att gå åt andra hållet efter exporten och innan du skickar filen till en Windows-användare kan du göra så här:",
+    "status": "locally_compared"
+  },
+  "44286765": {
+    "source_sha256": "bbd3d8260fbbbcad66a08089e7393356f65b6cce40c3fc37809ee5f64804c122",
+    "draft": "Mer information om kodning finns i L<Win::Hivex::Regedit(3)>.",
+    "status": "locally_compared"
+  },
+  "44286767": {
+    "source_sha256": "f4558189131cb1d90f9a0f25ec1a79d27ee44ccd7c50ced607102f1c55dd1bd1",
+    "draft": "Om du är osäker på den aktuella kodningen, använd kommandot L<file(1)>. Nyare versioner av Windows regedit.exe skapar en UTF-16LE-fil med Windows-radslut (CRLF), till exempel:",
+    "status": "locally_compared"
+  },
+  "44286771": {
+    "source_sha256": "9795b06d02687e99b59f1e034601a634706a9efb0d5cf778c990c9b874649536",
+    "draft": "Filen måste konverteras innan du kan använda I<--merge> på den.",
+    "status": "locally_compared"
+  },
+  "44286773": {
+    "source_sha256": "58dc5eec4c61d99e996ebbebefb581273508a1565a21b0c178521202d5ea6bea",
+    "draft": "CurrentControlSet med mera",
+    "status": "locally_compared"
+  },
+  "44286775": {
+    "source_sha256": "11162d546648e53e8939d69e2d8e3ba7152b5e105c5626eb978c88b6e2b0e90e",
+    "draft": "Registernycklar som C<CurrentControlSet> finns egentligen inte på hiv-filens nivå i Windows-registret och kan därför inte ändras direkt.",
+    "status": "locally_compared"
+  },
+  "44286777": {
+    "source_sha256": "6e3347207a6e5e44930362835e145302eda76437019112037c9e0b90187817a1",
+    "draft": "C<CurrentControlSet> är vanligtvis ett alias för C<ControlSet001>. I vissa fall kan det hänvisa till en annan kontrolluppsättning. Det kan du ta reda på genom att titta på nyckeln C<HKLM\\SYSTEM\\Select>:",
+    "status": "locally_compared"
+  },
+  "44286781": {
+    "source_sha256": "8d5b718c77f25549d10f814cd1f0ebc4b3a77bc1cbb4c460865d0e895b3fb6ea",
+    "draft": "”Current” är den som Windows väljer vid start.",
+    "status": "locally_compared"
+  },
+  "44286783": {
+    "source_sha256": "853073ad8b83ba0aba987c90e0b59910888e088e16ccae585422568c0ce92e57",
+    "draft": "På samma sätt kan andra C<Current...>-nycklar i sökvägen behöva ersättas.",
+    "status": "locally_compared"
+  },
+  "44286785": {
+    "source_sha256": "dc33d911ad45258179e32c9c3b94ae5f958f9377dd818e04f34742d72eb88d53",
+    "draft": "TA BORT REGISTERNYCKLAR OCH VÄRDEN",
+    "status": "locally_compared"
+  },
+  "44286796": {
+    "source_sha256": "cbc7956a48293f48869520e1d132e5bac4490e21e5be7fbbcb21a5b0a1190b6d",
+    "draft": "WINDOWS-TIPS",
+    "status": "locally_compared"
+  },
+  "44286798": {
+    "source_sha256": "310ebe99bd52cfbf47f9961dea6ed7a4ff01c3b040f1157b3c45828b4d0fb783",
+    "draft": "Observera att vissa av dessa tips ändrar gästens diskavbildning. Gästen I<måste> vara avstängd, annars skadas disken.",
+    "status": "locally_compared"
+  },
+  "44286800": {
+    "source_sha256": "bb53eb888332a7f3c433ad89bd2703f093ba723aaa6eb16fa4c5283e3a42c2f0",
+    "draft": "AKTIVERA KRASCHDUMPAR",
+    "status": "locally_compared"
+  },
+  "44286803": {
+    "source_sha256": "7d06dbd7d1a8c14ad5110d0f31d6ac4254a9fd16bc5109651a5f4e71e709100e",
+    "draft": "Förbered en regedit-fil med registerändringen:",
+    "status": "locally_compared"
+  },
+  "44286807": {
+    "source_sha256": "71145fdeeae964a0ce74280b27b1c60f1f780fa8538b6fb2d9297edb3c2193e9",
+    "draft": "(Observera att detta förutsätter att C<CurrentControlSet> är C<ControlSet001>. Se L</CurrentControlSet etc.> ovan.)",
+    "status": "locally_compared"
+  },
+  "44286808": {
+    "source_sha256": "018d111932164ad258b641318c1969605014b318672ed176984bebc822861055",
+    "draft": "Uppdatera registret:",
+    "status": "locally_compared"
+  },
+  "44286812": {
+    "source_sha256": "a1a16fe328b4de2b5edb1bd2e6bd24c57bd70db7e537d81d98719d32167b4740",
+    "draft": "C<dword:00000002> aktiverar kärnminnesdumpar. C<dword:00000001> aktiverar fullständiga minnesdumpar. Se L<https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/memory-dump-file-options#registry-values-for-startup-and-recovery>.",
+    "status": "locally_compared"
+  },
+  "44286815": {
+    "source_sha256": "dfdcbf3af1a814abee5a32e07a03b01f2fb53b7ce6d6dbc6cd9a7ae302fd7da4",
+    "draft": "KÖRA ETT BATCHSKRIPT VID INLOGGNING",
+    "status": "locally_compared"
+  },
+  "44286829": {
+    "source_sha256": "9bfd229dd5aa58f5fdd9ce80ef7b1d2dac56bd7af89d34c467e1933ae122c20f",
+    "draft": "Uppdatera nu registret:",
+    "status": "locally_compared"
+  },
+  "44286832": {
+    "source_sha256": "1edf76887185c5f5e8599fe74018ca1d25433497c0bbe0dee74ab8d6ae512875",
+    "draft": "INSTALLERA EN TJÄNST",
+    "status": "locally_compared"
+  },
+  "44286847": {
+    "source_sha256": "4f583caa5667db2f931fb517f9c9660ba64f2e36f0560e6343a77ec667ccc3bf",
+    "draft": "För användning av C<ControlSet001>, se avsnittet ovan i manualsidan. Du kan behöva anpassa detta efter den kontrolluppsättning som gästen använder.",
+    "status": "locally_compared"
+  },
+  "44286850": {
+    "source_sha256": "62faa7385d576e548980ef804779f2d879be8d96b3d581073f551c586ec18e6b",
+    "draft": "C<\"ObjectName\"> styr tjänstens behörigheter. Ett alternativ är C<\"ObjectName\"=\"LocalSystem\">, som skulle ge det mest privilegierade kontot.",
+    "status": "locally_compared"
+  },
+  "44286852": {
+    "source_sha256": "3ce588af50ed12146bc8999737e56578a10bc7ddfc0c5c4e65fa8bd676e63bfd",
+    "draft": "De särskilda talens betydelse beskrivs i Microsofts kunskapsbasartikel L<http://support.microsoft.com/kb/103000>.",
+    "status": "locally_compared"
+  },
+  "44286859": {
+    "source_sha256": "fd72126624b4839a21c7321beab8c0f91808e159e44b9d17f8bc7c36e4050dd5",
+    "draft": "CITERING I SKALET",
+    "status": "locally_compared"
+  },
+  "44286861": {
+    "source_sha256": "dcc3e8a5985428fb980a13b65cb714f40c412ad4d73ea44c4b3853e43d5f47b5",
+    "draft": "Var försiktig när du skickar parametrar som innehåller C<\\> (omvänt snedstreck) i skalet. Vanligtvis måste du använda enkla citattecken eller dubbla omvända snedstreck, men inte båda, för att skydda dem från skalet.",
+    "status": "locally_compared"
+  },
+  "44286863": {
+    "source_sha256": "f7c97cab5ed3626098c9479de38bf29119604ac2833f8f5b9f9c1e67a823df5e",
+    "draft": "Sökvägar och värdenamn är inte skiftlägeskänsliga.",
+    "status": "locally_compared"
+  },
+  "44334493": {
+    "source_sha256": "65314feb0053ac658f4e03c5ab60ad246466ceedc53d4bae814f31474e761075",
+    "draft": "Ange ett utökat attribut på en enskild fil eller katalog.",
+    "status": "locally_compared"
+  },
+  "44334494": {
+    "source_sha256": "482ddd9e20c5f48af52aaba775e560dacd1b034de64a854cf57524b777e03d41",
+    "draft": "Det vanligaste användningsområdet är att ange en fils SELinux-etikett:",
+    "status": "locally_compared"
+  },
+  "44334496": {
+    "source_sha256": "c115eeec6a2a97dcce7b210b9240f2c5693923694295c2242e627b21efdac34f",
+    "draft": "Men även andra attribut kan anges, till exempel:",
+    "status": "locally_compared"
+  },
+  "44334498": {
+    "source_sha256": "ae9357ce64aa82b859e971656da90dacc48dc98a72db2f29370765517ed336bf",
+    "draft": "Parametern har tre kolonseparerade fält, filnamnet, det utökade attributets namn och dess värde. Filnamnet och attributnamnet får inte innehålla C<:>, men värdet får det.",
+    "status": "locally_compared"
+  },
+  "44282952": {
+    "source_sha256": "736633c8177fb465ccb3adc9a82bf0529676036b72a5e701c62804a2029c0b93",
+    "draft": " virt-alignment-scan [--options] -d domname\n\n",
+    "status": "locally_compared"
+  },
+  "44282954": {
+    "source_sha256": "8eaafe130320ebdaf8e753afc5766b31dc88e7eb6bc65943cf9332d0f77782fc",
+    "draft": " virt-alignment-scan [--options] -a disk.img [-a disk.img ...]\n\n",
+    "status": "locally_compared"
+  },
+  "44282956": {
+    "source_sha256": "4c9c07a74644371000ea86ad3175f68efa542461b1ccdfeb2eddaf22fcc5ab52",
+    "draft": " virt-alignment-scan [--options]\n\n",
+    "status": "locally_compared"
+  },
+  "44282972": {
+    "source_sha256": "b29a5c4f4c292fa2fdfc7b23c4088059c22077f180e74b60ac190f1895a43732",
+    "draft": " $ virt-alignment-scan -a winxp.img\n /dev/sda1        32256          512    bad (alignment < 4K)\n\n",
+    "status": "locally_compared"
+  },
+  "44282974": {
+    "source_sha256": "f33805e02bc1cb137dde3e4d3ec8f4ab016e5ddf6e7f4bb82dd9395dae8eb00c",
+    "draft": " $ virt-alignment-scan -a fedora16.img\n /dev/sda1      1048576         1024K   ok\n /dev/sda2      2097152         2048K   ok\n /dev/sda3    526385152         2048K   ok\n\n",
+    "status": "locally_compared"
+  },
+  "44282978": {
+    "source_sha256": "3e625ba26ee43c783705f1c948cce25fb1b0543d9d9cd12a286280b765dab40c",
+    "draft": " # virt-alignment-scan -d RHEL5\n /dev/sda1        32256          512    bad (alignment < 4K)\n /dev/sda2    106928640          512    bad (alignment < 4K)\n\n",
+    "status": "locally_compared"
+  },
+  "44282980": {
+    "source_sha256": "1301fbb6206baac9ba211c20da2f84fc120d3b3a5f8601ee78fda61fb48e64cd",
+    "draft": " $ virt-alignment-scan -c qemu:///system -d Win7TwoDisks\n /dev/sda1      1048576         1024K   ok\n /dev/sda2    105906176         1024K   ok\n /dev/sdb1        65536           64K   ok\n\n",
+    "status": "locally_compared"
+  },
+  "44282984": {
+    "source_sha256": "87b626f4467f5c41a4016504b79e0498979f510f60d285637382040952575703",
+    "draft": " # virt-alignment-scan\n F16x64:/dev/sda1      1048576         1024K   ok\n F16x64:/dev/sda2      2097152         2048K   ok\n F16x64:/dev/sda3    526385152         2048K   ok\n\n",
+    "status": "locally_compared"
+  },
+  "44283015": {
+    "source_sha256": "15a74f84259606a8da666f10f4c898e1c268d1dd79ae3e2c0f1a6b6241be447d",
+    "draft": "B<--help>",
+    "status": "locally_compared"
+  },
+  "44283019": {
+    "source_sha256": "b294a21f2f264c415dafc2b30cfb9b623fb6fefbcabd061156910a511b3dd1f2",
+    "draft": "B<-a> file",
+    "status": "locally_compared"
+  },
+  "44283021": {
+    "source_sha256": "a8d1c0e4e37fa489e52c884ae6bf9bb67e7b7d27bd23d57ece0015f1fea1457b",
+    "draft": "B<--add> file",
+    "status": "locally_compared"
+  },
+  "44283027": {
+    "source_sha256": "175bb9aa8e1d7746221e410a3f7749b0ca30bd28f14142e1fc879410f6541ba3",
+    "draft": "B<-a URI>",
+    "status": "locally_compared"
+  },
+  "44283028": {
+    "source_sha256": "d46e61c7f44ad62daca9551cca65ae5d717581f8496e331dbbd0ec82ac6ad73c",
+    "draft": "B<--add URI>",
+    "status": "locally_compared"
+  },
+  "44283031": {
+    "source_sha256": "f93144cf658114344ce4bfd786681361d23d738bc3bb7c7e40c57529a15c2243",
+    "draft": "__INCLUDE:blocksize-option.pod__",
+    "status": "locally_compared"
+  },
+  "44283033": {
+    "source_sha256": "fa122e34ec941a542b1baf665b89e2d8707dfe29ec7b47f0d67ce7691809f7d8",
+    "draft": "B<-c> URI",
+    "status": "locally_compared"
+  },
+  "44283034": {
+    "source_sha256": "e4a8fc9595c6cb7ab3da0e6a1e9c8d5629d5f89a11c0032b82e8f0f88becda04",
+    "draft": "B<--connect> URI",
+    "status": "locally_compared"
+  },
+  "44283039": {
+    "source_sha256": "25c21317b8f03e9c519355f352fb5a60d85f8dd2816e22b4681bfadc4b0beb75",
+    "draft": "B<-d> guest",
+    "status": "locally_compared"
+  },
+  "44283041": {
+    "source_sha256": "dad7a074dd2e15f7ad2ee9f0e15237c3babeb7e39f60f59a44fd8687a42eb302",
+    "draft": "B<--domain> guest",
+    "status": "locally_compared"
+  },
+  "44283044": {
+    "source_sha256": "febcd66c95bbb83a8afef880f6b7bccc9531775dfd83fb07b10a52ce76d90551",
+    "draft": "B<--format=raw|qcow2|..>",
+    "status": "locally_compared"
+  },
+  "44283046": {
+    "source_sha256": "f181d451e60c5b4d41b82a3f9b3aadad22159d56d9c5cba0f4012db7ab842fc4",
+    "draft": "B<--format>",
+    "status": "locally_compared"
+  },
+  "44283052": {
+    "source_sha256": "36ca4b4a9d559fa0e6199f64b8b18103936ec7bce152b1c47ffad0edb1ecef81",
+    "draft": " virt-alignment-scan --format=raw -a disk.img\n\n",
+    "status": "locally_compared"
+  },
+  "44283055": {
+    "source_sha256": "9362c63c6c6dde7dd058b8efcc0b0f54ed34151e54b1e6a844c529301620a809",
+    "draft": " virt-alignment-scan --format=raw -a disk.img --format -a another.img\n\n",
+    "status": "locally_compared"
+  },
+  "44283061": {
+    "source_sha256": "12c79ca5e1bc4853b966df9addc6f3fe82aebc75288ab50a24e3b5808f4d943c",
+    "draft": "B<-P> nr_threads",
+    "status": "locally_compared"
+  },
+  "44283067": {
+    "source_sha256": "340fd4c171d0a0ec8d5a3bdf827f28c1aa79298bed1aa5ef249d1f46f1a891d2",
+    "draft": "B<-q>",
+    "status": "locally_compared"
+  },
+  "44283069": {
+    "source_sha256": "df09172b5ee073b756d3947fb8b47ec3883db2e1f026712d66f2ff15b3da4cc6",
+    "draft": "B<--quiet>",
+    "status": "locally_compared"
+  },
+  "44283073": {
+    "source_sha256": "53f3d5e91e02d82c1b3a64743230abd48d84e40d474116778292990a59db0bb8",
+    "draft": "B<--uuid>",
+    "status": "locally_compared"
+  },
+  "44283079": {
+    "source_sha256": "47453e6e2e556141370332699e6587f30d87d1baf54ca661c0aa3ba688944b9b",
+    "draft": "B<-v>",
+    "status": "locally_compared"
+  },
+  "44283080": {
+    "source_sha256": "4380cdde8afc2493e6469ed05394132f8f22690610cedf9c228e12ed2ce22b15",
+    "draft": "B<--verbose>",
+    "status": "locally_compared"
+  },
+  "44283084": {
+    "source_sha256": "65bb4b437091cec8a0237ca08d522a8701259ee19c5b3ccef133259baf11eb55",
+    "draft": "B<-V>",
+    "status": "locally_compared"
+  },
+  "44283086": {
+    "source_sha256": "dc2dd7c80ab38f510057c30c41d9a7dd37adb8c703437a382412a15be9376f95",
+    "draft": "B<--version>",
+    "status": "locally_compared"
+  },
+  "44283090": {
+    "source_sha256": "b35f9f89371fec55820d294247f62475f857d9243dda25e666b4c1db1a08223f",
+    "draft": "B<-x>",
+    "status": "locally_compared"
+  },
+  "44283128": {
+    "source_sha256": "d59e382f79a9b3665329f364bbc51b6947b6772e3e4fe837c01d9571a225867b",
+    "draft": " $ cat /sys/block/sda/queue/hw_sector_size\n 512\n $ cat /sys/block/sda/queue/physical_block_size\n 512\n $ cat /sys/block/sda/queue/logical_block_size\n 512\n $ cat /sys/block/sda/queue/minimum_io_size\n 512\n $ cat /sys/block/sda/queue/optimal_io_size\n 0\n\n",
+    "status": "locally_compared"
+  },
+  "44283132": {
+    "source_sha256": "12ec9dc99e3da3947fd2fb208c33591519d33898060e5b966cafd35daf1f3a03",
+    "draft": " $ cat /sys/block/sda/queue/hw_sector_size\n 4096\n $ cat /sys/block/sda/queue/physical_block_size\n 4096\n $ cat /sys/block/sda/queue/logical_block_size\n 4096\n $ cat /sys/block/sda/queue/minimum_io_size\n 4096\n $ cat /sys/block/sda/queue/optimal_io_size\n 0\n\n",
+    "status": "locally_compared"
+  },
+  "44283137": {
+    "source_sha256": "630d14554a0ae1b8f66d1c636645ecc1327254e6107822db2e0d54eef918a291",
+    "draft": " $ cat /sys/block/sdc/queue/logical_block_size\n 512\n $ cat /sys/block/sdc/queue/physical_block_size\n 512\n $ cat /sys/block/sdc/queue/minimum_io_size\n 4096\n $ cat /sys/block/sdc/queue/optimal_io_size\n 65536\n\n",
+    "status": "locally_compared"
+  },
+  "44283169": {
+    "source_sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+    "draft": "*",
+    "status": "locally_compared"
+  },
+  "44283171": {
+    "source_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+    "draft": "0",
+    "status": "locally_compared"
+  },
+  "44283175": {
+    "source_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "draft": "1",
+    "status": "locally_compared"
+  },
+  "44283179": {
+    "source_sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+    "draft": "2",
+    "status": "locally_compared"
+  },
+  "44283184": {
+    "source_sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+    "draft": "3",
+    "status": "locally_compared"
+  },
+  "44283190": {
+    "source_sha256": "d6c7c5a9b1f6ce78f9585560cbcaf89595994dc150b45f618bfe9873ed49e8e3",
+    "draft": "L<guestfs(3)>, L<guestfish(1)>, L<virt-filesystems(1)>, L<virt-rescue(1)>, L<virt-resize(1)>, L<http://libguestfs.org/>.",
+    "status": "locally_compared"
+  },
+  "44283194": {
+    "source_sha256": "69e99c05189d42453bee925c20cafa67c28d2803f8a4b42b7b2a7d412ad35917",
+    "draft": "Richard W.M. Jones L<http://people.redhat.com/~rjones/>",
+    "status": "locally_compared"
+  },
+  "44283199": {
+    "source_sha256": "73cc6baf5d65240e062e81b88e723af680b6ac786229f8da0a3faf8f07a7a6b0",
+    "draft": "Copyright (C) 2011 Red Hat Inc.",
+    "status": "locally_compared"
+  },
+  "44283201": {
+    "source_sha256": "e5e239560bc125a20ff2ac1fea50915bc198dd4f5b5256ec447a8a71e00132b3",
+    "draft": "html",
+    "status": "locally_compared"
   }
 }
