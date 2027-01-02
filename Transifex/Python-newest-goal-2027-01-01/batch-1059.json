@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:eb22dceeade2d8f8db767aa315d9647f:l:sv",
+    "source": "*bufsize* now defaults to -1 to enable buffering by default to match the behavior that most code expects.  In versions prior to Python 3.2.4 and 3.3.1 it incorrectly defaulted to ``0`` which was unbuffered and allowed short reads.  This was unintentional and did not match the behavior of Python 2 as most code expected.",
+    "previous": "*bufsize* har nu standardvärdet -1 för att aktivera buffring som standard för att matcha det beteende som den mesta koden förväntar sig.  I versioner före Python 3.2.4 och 3.3.1 var standardvärdet felaktigt ``0``, vilket var obuffrat och tillät korta läsningar.  Detta var oavsiktligt och matchade inte beteendet i Python 2 som de flesta koder förväntade sig.",
+    "proposal": "*bufsize* har nu standardvärdet -1 för att aktivera buffring som standard för att motsvara det beteende som den mesta koden förväntar sig.  I versioner före Python 3.2.4 och 3.3.1 var standardvärdet felaktigt ``0``, vilket var obuffrat och tillät korta läsningar.  Detta var oavsiktligt och matchade inte beteendet i Python 2 som de flesta koder förväntade sig.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:db7e2b3b0ad55f60e85f664e64d752aa:l:sv",
+    "source": "If *preexec_fn* is set to a callable object, this object will be called in the child process just before the child is executed. (POSIX only)",
+    "previous": "Om *preexec_fn* är inställt på ett anropbart objekt kommer detta objekt att anropas i barnprocessen strax innan barnprocessen körs. (Endast POSIX)",
+    "proposal": "Om *preexec_fn* är inställt på ett anropbart objekt kommer detta objekt att anropas i barnprocessen strax innan det nya programmet körs. (Endast POSIX)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:4750631b526c850bf64bc552956d7420:l:sv",
+    "source": "The *preexec_fn* parameter is NOT SAFE to use in the presence of threads in your application.  The child process could deadlock before exec is called.",
+    "previous": "Parametern *preexec_fn* är INTE SÄKER att använda om det finns trådar i programmet.  Barnprocessen kan fastna i ett dödläge innan exec anropas.",
+    "proposal": "Parametern *preexec_fn* är INTE SÄKER att använda om det finns trådar i programmet.  Barnprocessen kan fastna i ett dödläge innan exec anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:36c1bd5ce37210223f177315eba36e33:l:sv",
+    "source": "If you need to modify the environment for the child use the *env* parameter rather than doing it in a *preexec_fn*. The *start_new_session* and *process_group* parameters should take the place of code using *preexec_fn* to call :func:`os.setsid` or :func:`os.setpgid` in the child.",
+    "previous": "Om du behöver ändra miljön för barnet använder du parametern *env* i stället för att göra det i en *preexec_fn*. Parametrarna *start_new_session* och *process_group* bör ersätta kod som använder *preexec_fn* för att anropa :func:`os.setsid` eller :func:`os.setpgid` i det underordnade programmet.",
+    "proposal": "Om du behöver ändra miljön för barnet använder du parametern *env* i stället för att göra det i en *preexec_fn*. Parametrarna *start_new_session* och *process_group* bör ersätta kod som använder *preexec_fn* för att anropa :func:`os.setsid` eller :func:`os.setpgid` i det underordnade programmet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:c72447314ad19a4bc50669f2b7302ee2:l:sv",
+    "source": "The *preexec_fn* parameter is no longer supported in subinterpreters. The use of the parameter in a subinterpreter raises :exc:`RuntimeError`. The new restriction may affect applications that are deployed in mod_wsgi, uWSGI, and other embedded environments.",
+    "previous": "Parametern *preexec_fn* stöds inte längre i undertolkar. Användningen av parametern i en undertolk ger upphov till :exc:`RuntimeError`. Den nya begränsningen kan påverka program som distribueras i mod_wsgi, uWSGI och andra inbäddade miljöer.",
+    "proposal": "Parametern *preexec_fn* stöds inte längre i undertolkar. Användningen av parametern i en undertolk ger upphov till :exc:`RuntimeError`. Den nya begränsningen kan påverka program som distribueras i mod_wsgi, uWSGI och andra inbäddade miljöer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:882388d28e52d2fe63de30918e14f3b0:l:sv",
+    "source": "If *close_fds* is true, all file descriptors except ``0``, ``1`` and ``2`` will be closed before the child process is executed.  Otherwise when *close_fds* is false, file descriptors obey their inheritable flag as described in :ref:`fd_inheritance`.",
+    "previous": "Om *close_fds* är true kommer alla filbeskrivare utom ``0``, ``1`` och ``2`` att stängas innan barnprocessen körs.  Annars, när *close_fds* är false, följer filbeskrivare sin ärftliga flagga enligt beskrivningen i :ref:`fd_inheritance`.",
+    "proposal": "Om *close_fds* är sant kommer alla filbeskrivare utom ``0``, ``1`` och ``2`` att stängas innan barnprocessen körs.  Annars, när *close_fds* är falskt, följer filbeskrivare sin ärftliga flagga enligt beskrivningen i :ref:`fd_inheritance`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:3cb7a52dc8d4650d8a34f0acf11cfb92:l:sv",
+    "source": "On Windows, if *close_fds* is true then no handles will be inherited by the child process unless explicitly passed in the ``handle_list`` element of :attr:`STARTUPINFO.lpAttributeList`, or by standard handle redirection.",
+    "previous": "Om *close_fds* är true i Windows kommer inga handtag att ärvas av barnprocessen om de inte uttryckligen skickas i elementet ``handle_list`` i :attr:`STARTUPINFO.lpAttributeList`, eller genom standardomdirigering av handtag.",
+    "proposal": "Om *close_fds* är sant i Windows kommer inga handtag att ärvas av barnprocessen om de inte uttryckligen skickas i elementet ``handle_list`` i :attr:`STARTUPINFO.lpAttributeList`, eller genom standardomdirigering av handtag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:070ea66c734fa03df564f29f2f5a152a:l:sv",
+    "source": "The default for *close_fds* was changed from :const:`False` to what is described above.",
+    "previous": "Standardvärdet för *close_fds* ändrades från :const:`False` till det som beskrivs ovan.",
+    "proposal": "Standardvärdet för *close_fds* ändrades från :const:`False` till det som beskrivs ovan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:166d5672939ebe6e29b76d619bf2b9de:l:sv",
+    "source": "On Windows the default for *close_fds* was changed from :const:`False` to :const:`True` when redirecting the standard handles. It's now possible to set *close_fds* to :const:`True` when redirecting the standard handles.",
+    "previous": "I Windows ändrades standardvärdet för *close_fds* från :const:`False` till :const:`True` när standardhandtagen omdirigerades. Det är nu möjligt att ställa in *close_fds* till :const:`True` när standardhandtagen omdirigeras.",
+    "proposal": "I Windows ändrades standardvärdet för *close_fds* från :const:`False` till :const:`True` när standardhandtagen omdirigerades. Det är nu möjligt att ställa in *close_fds* till :const:`True` när standardhandtagen omdirigeras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:367958a4861b9dd568521d1a68c1c41a:l:sv",
+    "source": "*pass_fds* is an optional sequence of file descriptors to keep open between the parent and child.  Providing any *pass_fds* forces *close_fds* to be :const:`True`.  (POSIX only)",
+    "previous": "*pass_fds* är en valfri sekvens av filbeskrivare som ska hållas öppna mellan förälder och barn.  Om du tillhandahåller någon *pass_fds* tvingas *close_fds* att vara :const:`True`.  (Endast POSIX)",
+    "proposal": "*pass_fds* är en valfri sekvens av filbeskrivare som ska hållas öppna mellan förälder och barn.  Om du tillhandahåller någon *pass_fds* tvingas *close_fds* att vara :const:`True`.  (Endast POSIX)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:72a6b7d137dfc10e2a3616dc48275075:l:sv",
+    "source": "The *pass_fds* parameter was added.",
+    "previous": "Parametern *pass_fds* har lagts till.",
+    "proposal": "Parametern *pass_fds* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:28589e7c18dd007f404c11825ea95f89:l:sv",
+    "source": "*cwd* parameter accepts a :term:`path-like object` on POSIX.",
+    "previous": "*cwd* parametern accepterar en :term:`path-like object` på POSIX.",
+    "proposal": "*cwd* parametern accepterar en :term:`path-like object` på POSIX.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:f91757c7709fdc3499195d216549769f:l:sv",
+    "source": "*cwd* parameter accepts a bytes object on Windows.",
+    "previous": "*cwd*-parametern accepterar ett bytes-objekt i Windows.",
+    "proposal": "*cwd*-parametern accepterar ett bytes-objekt i Windows.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:4ea7017e0facb2505bfa164dba23b7c4:l:sv",
+    "source": "*restore_signals* was added.",
+    "previous": "*restore_signals* lades till.",
+    "proposal": "*restore_signals* lades till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:3767cc68273e349628ffda9c32e47c85:l:sv",
+    "source": "If *start_new_session* is true the ``setsid()`` system call will be made in the child process prior to the execution of the subprocess.",
+    "previous": "Om *start_new_session* är true kommer systemanropet ``setsid()`` att göras i barnprocessen innan subprocessen körs.",
+    "proposal": "Om *start_new_session* är true kommer systemanropet ``setsid()`` att göras i barnprocessen innan subprocessen körs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:34a9a3efcad7dba82935a75d6386cb0d:l:sv",
+    "source": "*start_new_session* was added.",
+    "previous": "*start_new_session* lades till.",
+    "proposal": "*start_new_session* lades till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:39e4b2fe035d86613cc5f1b942024725:l:sv",
+    "source": "If *process_group* is a non-negative integer, the ``setpgid(0, value)`` system call will be made in the child process prior to the execution of the subprocess.",
+    "previous": "Om *process_group* är ett icke-negativt heltal kommer systemanropet ``setpgid(0, value)`` att göras i barnprocessen innan subprocessen körs.",
+    "proposal": "Om *process_group* är ett icke-negativt heltal kommer systemanropet ``setpgid(0, value)`` att göras i barnprocessen innan subprocessen körs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:d09895b4ee446fd2344d813d6c818bd3:l:sv",
+    "source": "*process_group* was added.",
+    "previous": "*process_group* har lagts till.",
+    "proposal": "*process_group* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:979ace14e4e410708b52520868f0ec83:l:sv",
+    "source": "If *group* is not ``None``, the setregid() system call will be made in the child process prior to the execution of the subprocess. If the provided value is a string, it will be looked up via :func:`grp.getgrnam` and the value in ``gr_gid`` will be used. If the value is an integer, it will be passed verbatim. (POSIX only)",
+    "previous": "Om *group* inte är ``None`` kommer systemanropet setregid() att göras i barnprocessen innan subprocessen körs. Om det angivna värdet är en sträng, kommer det att sökas upp via :func:`grp.getgrnam` och värdet i ``gr_gid`` kommer att användas. Om värdet är ett heltal kommer det att skickas ordagrant. (endast POSIX)",
+    "proposal": "Om *group* inte är ``None`` kommer systemanropet ``setregid()`` att göras i barnprocessen innan subprocessen körs. Om det angivna värdet är en sträng, kommer det att sökas upp via :func:`grp.getgrnam` och värdet i ``gr_gid`` kommer att användas. Om värdet är ett heltal kommer det att skickas ordagrant. (endast POSIX)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:43e0000cde43a87a6ff3827333c1a957:l:sv",
+    "source": "If *extra_groups* is not ``None``, the setgroups() system call will be made in the child process prior to the execution of the subprocess. Strings provided in *extra_groups* will be looked up via :func:`grp.getgrnam` and the values in ``gr_gid`` will be used. Integer values will be passed verbatim. (POSIX only)",
+    "previous": "Om *extra_groups* inte är ``None``, kommer systemanropet setgroups() att göras i barnprocessen innan subprocessen körs. Strängar som anges i *extra_groups* kommer att sökas upp via :func:`grp.getgrnam` och värdena i ``gr_gid`` kommer att användas. Heltalsvärden kommer att skickas ordagrant. (Endast POSIX)",
+    "proposal": "Om *extra_groups* inte är ``None``, kommer systemanropet ``setgroups()`` att göras i barnprocessen innan subprocessen körs. Strängar som anges i *extra_groups* kommer att sökas upp via :func:`grp.getgrnam` och värdena i ``gr_gid`` kommer att användas. Heltalsvärden kommer att skickas ordagrant. (Endast POSIX)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:87fb2cea8b91ca23c1bf8a2a033ecf59:l:sv",
+    "source": "If *user* is not ``None``, the setreuid() system call will be made in the child process prior to the execution of the subprocess. If the provided value is a string, it will be looked up via :func:`pwd.getpwnam` and the value in ``pw_uid`` will be used. If the value is an integer, it will be passed verbatim. (POSIX only)",
+    "previous": "Om *user* inte är ``None``, kommer systemanropet setreuid() att göras i barnprocessen innan subprocessen körs. Om det angivna värdet är en sträng, kommer det att sökas upp via :func:`pwd.getpwnam` och värdet i ``pw_uid`` kommer att användas. Om värdet är ett heltal kommer det att skickas ordagrant. (Endast POSIX)",
+    "proposal": "Om *user* inte är ``None``, kommer systemanropet ``setreuid()`` att göras i barnprocessen innan subprocessen körs. Om det angivna värdet är en sträng, kommer det att sökas upp via :func:`pwd.getpwnam` och värdet i ``pw_uid`` kommer att användas. Om värdet är ett heltal kommer det att skickas ordagrant. (Endast POSIX)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:ebb11409fb4805af1e269ebe620ac97d:l:sv",
+    "source": "If *umask* is not negative, the umask() system call will be made in the child process prior to the execution of the subprocess.",
+    "previous": "Om *umask* inte är negativ, kommer systemanropet umask() att göras i barnprocessen innan subprocessen körs.",
+    "proposal": "Om *umask* inte är negativ, kommer systemanropet umask() att göras i barnprocessen innan subprocessen körs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:512392a0b24629c302e79c44cdad2f64:l:sv",
+    "source": "If *encoding* or *errors* are specified, or *text* is true, the file objects *stdin*, *stdout* and *stderr* are opened in text mode with the specified *encoding* and *errors*, as described above in :ref:`frequently-used-arguments`. The *universal_newlines* argument is equivalent  to *text* and is provided for backwards compatibility. By default, file objects are opened in binary mode.",
+    "previous": "Om *encoding* eller *errors* anges, eller *text* är true, öppnas filobjekten *stdin*, *stdout* och *stderr* i textläge med angiven *encoding* och *errors*, enligt beskrivningen ovan i :ref:`frequently-used-arguments`. Argumentet *universal_newlines* är likvärdigt med *text* och tillhandahålls för bakåtkompatibilitet. Som standard öppnas filobjekt i binärt läge.",
+    "proposal": "Om *encoding* eller *errors* anges, eller *text* är sant, öppnas filobjekten *stdin*, *stdout* och *stderr* i textläge med angiven *encoding* och *errors*, enligt beskrivningen ovan i :ref:`frequently-used-arguments`. Argumentet *universal_newlines* är likvärdigt med *text* och tillhandahålls för bakåtkompatibilitet. Som standard öppnas filobjekt i binärt läge.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:0054e835741b9b8a6fa85c345016525d:l:sv",
+    "source": "*encoding* and *errors* were added.",
+    "previous": "*kodning* och *fel* har lagts till.",
+    "proposal": "*encoding* och *errors* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:940bd0b936988fbd640bb7f47f460d35:l:sv",
+    "source": "*text* was added as a more readable alias for *universal_newlines*.",
+    "previous": "*text* lades till som ett mer läsbart alias för *universal_newlines*.",
+    "proposal": "*text* lades till som ett mer läsbart alias för *universal_newlines*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:bd37d1f0c5bc0d5bc6c3028760045ce1:l:sv",
+    "source": "If given, *startupinfo* will be a :class:`STARTUPINFO` object, which is passed to the underlying ``CreateProcess`` function.",
+    "previous": "Om *startupinfo* anges kommer det att vara ett :class:`STARTUPINFO`\\-objekt som skickas till den underliggande funktionen ``CreateProcess``.",
+    "proposal": "Om *startupinfo* anges kommer det att vara ett :class:`STARTUPINFO`\\-objekt som skickas till den underliggande funktionen ``CreateProcess``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:022092fb6515189410eb44da6e86190a:l:sv",
+    "source": "If given, *creationflags*, can be one or more of the following flags:",
+    "previous": "Om *creationflags* anges kan det vara en eller flera av följande flaggor:",
+    "proposal": "Om *creationflags* anges kan det vara en eller flera av följande flaggor:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:bd7f6fcc8268de59d6b7e0c72863f667:l:sv",
+    "source": "*pipesize* can be used to change the size of the pipe when :data:`PIPE` is used for *stdin*, *stdout* or *stderr*. The size of the pipe is only changed on platforms that support this (only Linux at this time of writing). Other platforms will ignore this parameter.",
+    "previous": "*pipesize* kan användas för att ändra storleken på pipen när :data:`PIPE` används för *stdin*, *stdout* eller *stderr*. Storleken på röret ändras endast på plattformar som stöder detta (endast Linux i skrivande stund). Andra plattformar ignorerar denna parameter.",
+    "proposal": "*pipesize* kan användas för att ändra storleken på pipen när :data:`PIPE` används för *stdin*, *stdout* eller *stderr*. Storleken på röret ändras endast på plattformar som stöder detta (endast Linux i skrivande stund). Andra plattformar ignorerar denna parameter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:d8f7dc86013322b19c57921ff1a7c470:l:sv",
+    "source": "Added the *pipesize* parameter.",
+    "previous": "Parametern *pipesize* har lagts till.",
+    "proposal": "Parametern *pipesize* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:70a442b30cb136c14b2ba402b6b696bf:l:sv",
+    "source": "Popen objects are supported as context managers via the :keyword:`with` statement: on exit, standard file descriptors are closed, and the process is waited for. ::",
+    "previous": "Popen-objekt stöds som kontexthanterare via :keyword:`with`\\-satsen: vid avslutning stängs standardfilbeskrivare och processen inväntas. ::",
+    "proposal": "Popen-objekt stöds som kontexthanterare via :keyword:`with`\\-satsen: vid avslutning stängs standardfilbeskrivare och man väntar på att processen avslutas. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:050e539323b3949119857351c397c135:l:sv",
+    "source": "with Popen([\"ifconfig\"], stdout=PIPE) as proc:\n    log.write(proc.stdout.read())",
+    "previous": "med Popen([\"ifconfig\"], stdout=PIPE) som proc:\n    log.write(proc.stdout.read())",
+    "proposal": "with Popen([\"ifconfig\"], stdout=PIPE) as proc:\n    log.write(proc.stdout.read())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:d0067ecbd4ab2602a261b7145d06ec9e:l:sv",
+    "source": "Popen and the other functions in this module that use it raise an :ref:`auditing event <auditing>` ``subprocess.Popen`` with arguments ``executable``, ``args``, ``cwd``, and ``env``. The value for ``args`` may be a single string or a list of strings, depending on platform.",
+    "previous": "Popen och de andra funktionerna i denna modul som använder den skapar en :ref:`auditing event <auditing>` ``subprocess.Popen`` med argumenten ``executable``, ``args``, ``cwd`` och ``env``. Värdet för ``args`` kan vara en enda sträng eller en lista med strängar, beroende på plattform.",
+    "proposal": "Popen och de andra funktionerna i denna modul som använder den skapar en :ref:`auditing event <auditing>` ``subprocess.Popen`` med argumenten ``executable``, ``args``, ``cwd`` och ``env``. Värdet för ``args`` kan vara en enda sträng eller en lista med strängar, beroende på plattform.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:748fb43d2e02361479375d782fecb337:l:sv",
+    "source": "Added context manager support.",
+    "previous": "Stöd för kontexthanterare har lagts till.",
+    "proposal": "Stöd för kontexthanterare har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:46cd792b75ec9024a59906f1a9d1b0c9:l:sv",
+    "source": "Popen destructor now emits a :exc:`ResourceWarning` warning if the child process is still running.",
+    "previous": "Popen-destruktorn avger nu en :exc:`ResourceWarning`\\-varning om barnprocessen fortfarande körs.",
+    "proposal": "Popen-destruktorn avger nu en :exc:`ResourceWarning`\\-varning om barnprocessen fortfarande körs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:2fc3b7df75cd8195e198f1f131b476fe:l:sv",
+    "source": "Popen can use :func:`os.posix_spawn` in some cases for better performance. On Windows Subsystem for Linux and QEMU User Emulation, Popen constructor using :func:`os.posix_spawn` no longer raise an exception on errors like missing program, but the child process fails with a non-zero :attr:`~Popen.returncode`.",
+    "previous": "Popen kan använda :func:`os.posix_spawn` i vissa fall för bättre prestanda. I Windows Subsystem for Linux och QEMU User Emulation ger Popen-konstruktören som använder :func:`os.posix_spawn` inte längre upphov till ett undantag vid fel som att programmet saknas, men barnprocessen misslyckas med en :attr:`~Popen.returncode` som inte är noll.",
+    "proposal": "Popen kan använda :func:`os.posix_spawn` i vissa fall för bättre prestanda. I Windows Subsystem for Linux och QEMU User Emulation ger Popen-konstruktören som använder :func:`os.posix_spawn` inte längre upphov till ett undantag vid fel som att programmet saknas, men barnprocessen misslyckas med en :attr:`~Popen.returncode` som inte är noll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:38f9b7a0259983b2ee4ba0bced82774b:l:sv",
+    "source": "Exceptions",
+    "previous": "Undantag",
+    "proposal": "Undantag",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:fe94b25d464795799891bd4bc7c50acc:l:sv",
+    "source": "Exceptions raised in the child process, before the new program has started to execute, will be re-raised in the parent.",
+    "previous": "Undantag som uppstår i den underordnade processen innan det nya programmet har börjat exekveras kommer att uppstå på nytt i den överordnade processen.",
+    "proposal": "Undantag som uppstår i den underordnade processen innan det nya programmet har börjat exekveras kommer att uppstå på nytt i den överordnade processen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:2a8213d872649308c06497d81d0ee844:l:sv",
+    "source": "The most common exception raised is :exc:`OSError`.  This occurs, for example, when trying to execute a non-existent file.  Applications should prepare for :exc:`OSError` exceptions. Note that, when ``shell=True``, :exc:`OSError` will be raised by the child only if the selected shell itself was not found. To determine if the shell failed to find the requested application, it is necessary to check the return code or output from the subprocess.",
+    "previous": "Det vanligaste undantaget är :exc:`OSError`.  Detta inträffar t.ex. när man försöker exekvera en icke-existerande fil.  Program bör förbereda sig för :exc:`OSError`\\-undantag. Observera att när ``shell=True``, kommer :exc:`OSError` att utlösas av det underordnade programmet endast om det valda skalet inte hittades. För att avgöra om skalet misslyckades med att hitta den begärda applikationen är det nödvändigt att kontrollera returkoden eller utdata från subprocessen.",
+    "proposal": "Det vanligaste undantaget är :exc:`OSError`.  Detta inträffar t.ex. när man försöker exekvera en icke-existerande fil.  Program bör förbereda sig för :exc:`OSError`\\-undantag. Observera att när ``shell=True``, kommer :exc:`OSError` att utlösas av det underordnade programmet endast om det valda skalet inte hittades. För att avgöra om skalet misslyckades med att hitta den begärda applikationen är det nödvändigt att kontrollera returkoden eller utdata från subprocessen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:b723e1d161694655c108dc2fbd7bebe1:l:sv",
+    "source": "A :exc:`ValueError` will be raised if :class:`Popen` is called with invalid arguments.",
+    "previous": "Ett :exc:`ValueError` kommer att uppstå om :class:`Popen` anropas med ogiltiga argument.",
+    "proposal": "Ett :exc:`ValueError` kommer att uppstå om :class:`Popen` anropas med ogiltiga argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:9587f7fb8e802ad22c2b0fb07c8dd987:l:sv",
+    "source": ":func:`check_call` and :func:`check_output` will raise :exc:`CalledProcessError` if the called process returns a non-zero return code.",
+    "previous": ":func:`check_call` och :func:`check_output` ger upphov till :exc:`CalledProcessError` om den anropade processen returnerar en returkod som inte är noll.",
+    "proposal": ":func:`check_call` och :func:`check_output` ger upphov till :exc:`CalledProcessError` om den anropade processen returnerar en returkod som inte är noll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
