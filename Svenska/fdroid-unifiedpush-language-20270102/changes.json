@@ -1,0 +1,72 @@
+[
+  {
+    "source": "A modern Android smartphone relies on a lot of services, from app stores and calendars to messaging and push notifications. Most of them have open alternatives, but until now, the only option for push notifications was Google's proprietary service, *Firebase Cloud Messaging* (FCM). **UnifiedPush is a new alternative that allows you to get push notifications without being tied to a single company**.",
+    "before": "En modern Android-telefon är beroende av en rad tjänster, från appbutiker och kalendrar till meddelanden och pushnotiser. De flesta har öppna alternativ, men hittills har den enda möjligheten för pushnotiser varit Googles egenutvecklade tjänst *Firebase Cloud Messaging* (FCM). **UnifiedPush är ett nytt alternativ som gör att du kan få pushnotiser utan att vara bunden till ett enda företag**.",
+    "after": "En modern Android-telefon är beroende av en rad tjänster, från appbutiker och kalendrar till meddelanden och pushnotiser. De flesta har öppna alternativ, men hittills har det enda alternativet för pushnotiser varit Googles egenutvecklade tjänst *Firebase Cloud Messaging* (FCM). **UnifiedPush är ett nytt alternativ som gör att du kan få pushnotiser utan att vara bunden till ett enda företag**."
+  },
+  {
+    "source": "Push notifications are essential to the modern mobile experience because they allow apps to communicate with users in real-time, even when not actively in use.  Relying on Google-provided push notifications is a concern for both privacy and independence. The proprietary FCM library cannot be included in F-Droid apps and relies on having Google services. As a result, it is common to see FOSS applications adopt a persistent direct connection between the application and the server as an alternative.",
+    "before": "Pushnotiser är viktiga för användningen av moderna mobiler eftersom de låter appar kommunicera med användarna i realtid även när apparna inte används aktivt. Beroendet av Googles pushnotiser väcker frågor om personlig integritet och oberoende. Det proprietära FCM-biblioteket kan inte ingå i F-Droids appar och kräver Googles tjänster. Därför använder appar med fri och öppen källkod ofta en beständig direktanslutning mellan appen och servern som alternativ.",
+    "after": "Pushnotiser är viktiga för moderna mobiler eftersom de låter appar kommunicera med användarna i realtid även när apparna inte används aktivt. Beroendet av Googles pushnotiser väcker frågor om personlig integritet och oberoende. Det proprietära FCM-biblioteket kan inte ingå i F-Droids appar och kräver Googles tjänster. Därför använder appar med fri och öppen källkod ofta en ständig direktanslutning mellan appen och servern som alternativ."
+  },
+  {
+    "source": "Giving one special app the ability to make priority connections minimizes these problems and allows for the OS to efficiently suspend other applications and go to sleep, saving resources and reducing battery consumption.",
+    "before": "Genom att ge en särskild app möjlighet att upprätta prioriterade anslutningar minskar man dessa problem. Operativsystemet kan då effektivt pausa andra appar och gå i vila, vilket sparar resurser och batteri.",
+    "after": "Genom att ge en särskild app möjlighet att upprätta anslutningar med hög prioritet minskar man dessa problem. Operativsystemet kan då effektivt pausa andra appar och gå i vila, vilket sparar resurser och batteri."
+  },
+  {
+    "source": "The easiest way to set UnifiedPush up with an [application that supports it](https://unifiedpush.org/users/apps/) is to:",
+    "before": "Det enklaste sättet att konfigurera UnifiedPush med en [app som stöder det](https://unifiedpush.org/users/apps/) är att göra så här",
+    "after": "Det enklaste sättet att konfigurera UnifiedPush med en [app som stöder det](https://unifiedpush.org/users/apps/) är följande:"
+  },
+  {
+    "source": "On the mobile app side, once the user enables UnifiedPush, you have to check for installed distributors on the user's device. The app should then prompt the user to select the distributor they want to use. Afterward, you can register with it.",
+    "before": "På mobilsidan måste appen kontrollera vilka distributörer som finns installerade på användarens enhet när användaren aktiverar UnifiedPush. Appen bör sedan be användaren välja vilken distributör som ska användas. Därefter kan du registrera appen hos den.",
+    "after": "På mobilsidan måste appen kontrollera vilka distributörer som finns installerade på användarens enhet när användaren aktiverar UnifiedPush. Appen bör sedan be användaren välja vilken distributör som ska användas. Därefter kan appen registrera sig hos distributören."
+  },
+  {
+    "source": "It is important to register the application with the selected distributor every time the application starts, in case they get out of sync. If the application receives the same endpoint again, it does not need to re-register it.",
+    "before": "Det är viktigt att registrera appen hos den valda distributören varje gång appen startar, ifall de har kommit ur synk. Om appen får samma slutpunkt igen behöver den inte registrera den på nytt.",
+    "after": "Det är viktigt att registrera appen hos den valda distributören varje gång appen startar, ifall appen och distributören har kommit ur synk. Om appen får samma slutpunkt igen behöver den inte registrera den på nytt."
+  },
+  {
+    "source": "At its core, UnifiedPush is a specification. That specification is split into two halves:",
+    "before": "I grunden är UnifiedPush en specifikation som består av två delar.",
+    "after": "I grunden är UnifiedPush en specifikation som består av två delar:"
+  },
+  {
+    "source": "On the server side, the API describes how the **application server** (Matrix homeserver, Mastodon instance, etc.) sends messages to the **push server** (ntfy server, Nextcloud server, etc.).",
+    "before": "På serversidan beskriver gränssnittet hur **appservern** (en Matrix-hemserver, en Mastodon-instans med mera) skickar meddelanden till **pushservern** (en ntfy-server, Nextcloud-server med mera).",
+    "after": "På serversidan beskriver gränssnittet hur **appservern** (en Matrix-hemserver, en Mastodon-instans eller liknande) skickar meddelanden till **pushservern** (en ntfy-server, Nextcloud-server med mera)."
+  },
+  {
+    "source": "To obtain a UnifiedPush endpoint (capability URL to send notifications to), the end-user application registers with the UnifiedPush distributor, which maintains a constant connection with the push server. Upon registration, the distributor provides the application with a unique URL pointing to the push server. This endpoint URL is then transmitted by the application client to the application server.",
+    "before": "För att få en UnifiedPush-slutpunkt (en kapacitetsbaserad webbadress att skicka notiser till) registrerar sig slutanvändarappen hos UnifiedPush-distributören, som har en ständig anslutning till pushservern. Vid registreringen ger distributören appen en unik webbadress som pekar på pushservern. Appklienten skickar sedan slutpunktens adress till appservern.",
+    "after": "För att få en UnifiedPush-slutpunkt (en webbadress som ger rätt att skicka notiser till slutpunkten) registrerar sig slutanvändarappen hos UnifiedPush-distributören, som har en ständig anslutning till pushservern. Vid registreringen ger distributören appen en unik webbadress som pekar på pushservern. Appklienten skickar sedan slutpunktens adress till appservern."
+  },
+  {
+    "source": "The distributor uses platform-specific IPC mechanisms, such as Broadcast Intents on Android or D-Bus on Linux, to wake the app and allow it to handle the push message. The app can then process the data and decide whether to show a notification based on the content. It is important to note that UnifiedPush does not handle the display of user-visible notifications; it only delivers data to the app. Consequently, apps can support notification features in various platforms without involvement from UnifiedPush or the server.",
+    "before": "Distributören använder plattformsspecifika mekanismer för interprocesskommunikation, till exempel Broadcast Intents på Android eller D-Bus på Linux, för att väcka appen och låta den hantera pushmeddelandet. Appen kan sedan behandla data och avgöra om en notis ska visas utifrån innehållet. Det är viktigt att komma ihåg att UnifiedPush inte visar användarsynliga notiser, utan bara levererar data till appen. Appar kan därför erbjuda notisfunktioner på olika plattformar utan att UnifiedPush eller servern behöver vara inblandade.",
+    "after": "Distributören använder plattformsspecifika mekanismer för interprocesskommunikation, till exempel Broadcast Intents på Android eller D-Bus på Linux, för att väcka appen och låta den hantera pushmeddelandet. Appen kan sedan behandla data och avgöra om en notis ska visas utifrån innehållet. Det är viktigt att komma ihåg att UnifiedPush inte visar notiser som visas för användaren, utan bara levererar data till appen. Appar kan därför erbjuda notisfunktioner på olika plattformar utan att UnifiedPush eller servern behöver vara inblandade."
+  },
+  {
+    "source": "Now, you might be looking at the elephant in the room: WebPush (RFC8030). WebPush is the open standard that browsers use for their push notifications. And the good news is that UnifiedPush is WebPush compatible ... mostly.",
+    "before": "Nu kanske du undrar över den uppenbara frågan om WebPush (RFC 8030). WebPush är den öppna standard som webbläsare använder för sina pushnotiser. De goda nyheterna är att UnifiedPush är kompatibelt med WebPush … för det mesta.",
+    "after": "Nu kanske du undrar över en sak: WebPush (RFC 8030). WebPush är den öppna standard som webbläsare använder för sina pushnotiser. De goda nyheterna är att UnifiedPush är kompatibelt med WebPush … för det mesta."
+  },
+  {
+    "source": "Basically, application servers that support WebPush but *do not need its advanced features* and *do not restrict push to only popular WebPush servers* (those from browser vendors) should work without problems with UnifiedPush providers. We are working on solutions to ensure better and more stable WebPush support.",
+    "before": "I princip bör appservrar som stöder WebPush men *inte behöver dess avancerade funktioner* och *inte begränsar pushmeddelanden till enbart vanliga WebPush-servrar* (de från webbläsartillverkarna) fungera problemfritt med UnifiedPush-leverantörer. Vi arbetar med lösningar för bättre och stabilare stöd för WebPush.",
+    "after": "I princip bör appservrar som stöder WebPush men *inte behöver dess avancerade funktioner* och *inte begränsar pushmeddelanden till enbart välkända WebPush-servrar* (de från webbläsartillverkarna) fungera problemfritt med UnifiedPush-leverantörer. Vi arbetar med lösningar för bättre och stabilare stöd för WebPush."
+  },
+  {
+    "source": "Linux platforms can also benefit from UnifiedPush. Improving the Linux specification and increasing its adoption will help improve battery life and reactivity.",
+    "before": "Linux-plattformar kan också dra nytta av UnifiedPush. En förbättrad Linux-specifikation och bredare användning kan ge längre batteritid och snabbare reaktioner.",
+    "after": "Linux-plattformar kan också dra nytta av UnifiedPush. En förbättrad Linux-specifikation och bredare användning kan ge längre batteritid och snabbare svarstider."
+  },
+  {
+    "source": "What about built-in distributors in custom Android ROMs like Lineage OS or /e/OS (murena)? Their support could hugely accelerate UnifiedPush-support in the De-Googled community.",
+    "before": "Hur vore det med inbyggda distributörer i anpassade Android-ROM:ar som Lineage OS eller /e/OS (murena)? Deras stöd skulle kunna påskynda införandet av UnifiedPush betydligt i gemenskapen som använder Android utan Google.",
+    "after": "Hur vore det med inbyggda distributörer i anpassade Android-ROM:ar som Lineage OS eller /e/OS (murena)? Deras stöd skulle kunna påskynda införandet av UnifiedPush betydligt i gemenskapen som använder Android utan Googles tjänster."
+  }
+]
