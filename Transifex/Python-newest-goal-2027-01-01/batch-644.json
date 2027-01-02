@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:9383c0876cd43f89089f61a30c11ab67:l:sv",
+    "source": "Existing context managers that already have a base class can be extended by using ``ContextDecorator`` as a mixin class::",
+    "previous": "Befintliga kontexthanterare som redan har en basklass kan utökas genom att använda ``ContextDecorator`` som en mixin-klass::",
+    "proposal": "Befintliga kontexthanterare som redan har en basklass kan utökas genom att använda ``ContextDecorator`` som en mixin-klass::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:9e56eb8202dfecd91d730a6b60bc8aa8:l:sv",
+    "source": "from contextlib import ContextDecorator\n\nclass mycontext(ContextBaseClass, ContextDecorator):\n    def __enter__(self):\n        return self\n\n    def __exit__(self, *exc):\n        return False",
+    "previous": "from contextlib import ContextDecorator\n\nclass mycontext(ContextBaseClass, ContextDecorator):\n    def __enter__(self):\n        return self\n\n    def __exit__(self, *exc):\n        return False",
+    "proposal": "from contextlib import ContextDecorator\n\nclass mycontext(ContextBaseClass, ContextDecorator):\n    def __enter__(self):\n        return self\n\n    def __exit__(self, *exc):\n        return False",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:ce07b0e7bf957424af150ea1d1db0c50:l:sv",
+    "source": "As the decorated function must be able to be called multiple times, the underlying context manager must support use in multiple :keyword:`with` statements. If this is not the case, then the original construct with the explicit :keyword:`!with` statement inside the function should be used.",
+    "previous": "Eftersom den dekorerade funktionen måste kunna anropas flera gånger måste den underliggande kontexthanteraren stödja användning i flera :keyword:`with`\\-satser. Om så inte är fallet ska den ursprungliga konstruktionen med den explicita :keyword:`!with`\\-satsen inuti funktionen användas.",
+    "proposal": "Eftersom den dekorerade funktionen måste kunna anropas flera gånger måste den underliggande kontexthanteraren stödja användning i flera :keyword:`with`\\-satser. Om så inte är fallet ska den ursprungliga konstruktionen med den explicita :keyword:`!with`\\-satsen inuti funktionen användas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:fcaf9ebfb3166f40e4aa540908fa2d59:l:sv",
+    "source": "Example of ``AsyncContextDecorator``::",
+    "previous": "Exempel på ``AsyncContextDecorator``::",
+    "proposal": "Exempel på ``AsyncContextDecorator``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:f14c8ab326985e2f791e702d35305865:l:sv",
+    "source": "from asyncio import run\nfrom contextlib import AsyncContextDecorator\n\nclass mycontext(AsyncContextDecorator):\n    async def __aenter__(self):\n        print('Starting')\n        return self\n\n    async def __aexit__(self, *exc):\n        print('Finishing')\n        return False",
+    "previous": "from asyncio import run\nfrom contextlib import AsyncContextDecorator\n\nclass mycontext(AsyncContextDecorator):\n    async def __aenter__(self):\n        print('Starting')\n        return self\n\n    async def __aexit__(self, *exc):\n        print('Finishing')\n        return False",
+    "proposal": "from asyncio import run\nfrom contextlib import AsyncContextDecorator\n\nclass mycontext(AsyncContextDecorator):\n    async def __aenter__(self):\n        print('Starting')\n        return self\n\n    async def __aexit__(self, *exc):\n        print('Finishing')\n        return False",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:f135c447b412987522825dc4dcee6f2d:l:sv",
+    "source": ">>> @mycontext()\n... async def function():\n...     print('The bit in the middle')\n...\n>>> run(function())\nStarting\nThe bit in the middle\nFinishing\n\n>>> async def function():\n...    async with mycontext():\n...         print('The bit in the middle')\n...\n>>> run(function())\nStarting\nThe bit in the middle\nFinishing",
+    "previous": ">>> @mycontext()\n... async def function():\n...     print('The bit in the middle')\n...\n>>> run(function())\nStarting\nThe bit in the middle\nFinishing\n\n>>> async def function():\n...    async with mycontext():\n...         print('The bit in the middle')\n...\n>>> run(function())\nStarting\nThe bit in the middle\nFinishing",
+    "proposal": ">>> @mycontext()\n... async def function():\n...     print('The bit in the middle')\n...\n>>> run(function())\nStarting\nThe bit in the middle\nFinishing\n\n>>> async def function():\n...    async with mycontext():\n...         print('The bit in the middle')\n...\n>>> run(function())\nStarting\nThe bit in the middle\nFinishing",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:99bbacff672376014c3b48bca501df2a:l:sv",
+    "source": "A context manager that is designed to make it easy to programmatically combine other context managers and cleanup functions, especially those that are optional or otherwise driven by input data.",
+    "previous": "En kontexthanterare som är utformad för att göra det enkelt att programmatiskt kombinera andra kontexthanterare och rensningsfunktioner, särskilt sådana som är valfria eller på annat sätt styrs av indata.",
+    "proposal": "En kontexthanterare som är utformad för att göra det enkelt att programmatiskt kombinera andra kontexthanterare och rensningsfunktioner, särskilt sådana som är valfria eller på annat sätt styrs av indata.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:7a0735e1e5742b03c273dac21787a795:l:sv",
+    "source": "For example, a set of files may easily be handled in a single with statement as follows::",
+    "previous": "En uppsättning filer kan t.ex. enkelt hanteras i en enda with-sats enligt följande::",
+    "proposal": "En uppsättning filer kan t.ex. enkelt hanteras i en enda with-sats enligt följande::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:8d1191353b5c8b7d3de535fc86a12cd9:l:sv",
+    "source": "with ExitStack() as stack:\n    files = [stack.enter_context(open(fname)) for fname in filenames]\n    # All opened files will automatically be closed at the end of\n    # the with statement, even if attempts to open files later\n    # in the list raise an exception",
+    "previous": "med ExitStack() som stack:\n    files = [stack.enter_context(open(fname)) for fname in filnamn]\n    # Alla öppnade filer kommer automatiskt att stängas i slutet av\n    # with-satsen, även om försök att öppna filer senare i listan\n    # i listan ger upphov till ett undantag",
+    "proposal": "with ExitStack() as stack:\n    files = [stack.enter_context(open(fname)) for fname in filenames]\n    # All opened files will automatically be closed at the end of\n    # the with statement, even if attempts to open files later\n    # in the list raise an exception",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:8c00cc961b0f2185017e5577bb1abed4:l:sv",
+    "source": "The :meth:`~object.__enter__` method returns the :class:`ExitStack` instance, and performs no additional operations.",
+    "previous": "Metoden :meth:`~object.__enter__` returnerar :class:`ExitStack`\\-instansen och utför inga ytterligare åtgärder.",
+    "proposal": "Metoden :meth:`~object.__enter__` returnerar :class:`ExitStack`\\-instansen och utför inga ytterligare åtgärder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:c1d4713128fe3d937fd4ee230d723e2d:l:sv",
+    "source": "Each instance maintains a stack of registered callbacks that are called in reverse order when the instance is closed (either explicitly or implicitly at the end of a :keyword:`with` statement). Note that callbacks are *not* invoked implicitly when the context stack instance is garbage collected.",
+    "previous": "Varje instans upprätthåller en stack med registrerade callbacks som anropas i omvänd ordning när instansen stängs (antingen explicit eller implicit i slutet av en :keyword:`with`\\-sats). Observera att återanrop *inte* anropas implicit när context stack-instansen garbage collected.",
+    "proposal": "Varje instans har en stack med registrerade återanropsfunktioner som anropas i omvänd ordning när instansen stängs, antingen uttryckligen eller implicit i slutet av en :keyword:`with`-sats. Observera att återanropsfunktionerna *inte* anropas implicit när skräpsamlaren återvinner kontextstackens instans.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:188fff702ff139ee866b411485140900:l:sv",
+    "source": "This stack model is used so that context managers that acquire their resources in their ``__init__`` method (such as file objects) can be handled correctly.",
+    "previous": "Denna stackmodell används för att kontexthanterare som förvärvar sina resurser i metoden ``__init__`` (t.ex. filobjekt) ska kunna hanteras korrekt.",
+    "proposal": "Denna stackmodell används för att kontexthanterare som förvärvar sina resurser i metoden ``__init__`` (t.ex. filobjekt) ska kunna hanteras korrekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:39b51beffe510c656ac5c10459339f3b:l:sv",
+    "source": "Since registered callbacks are invoked in the reverse order of registration, this ends up behaving as if multiple nested :keyword:`with` statements had been used with the registered set of callbacks. This even extends to exception handling - if an inner callback suppresses or replaces an exception, then outer callbacks will be passed arguments based on that updated state.",
+    "previous": "Eftersom registrerade återuppringningar anropas i omvänd ordning efter registreringen, fungerar det som om flera nästlade :keyword:`with`\\-satser hade använts med den registrerade uppsättningen återuppringningar. Detta gäller även undantagshantering - om en inre anropssignal undertrycker eller ersätter ett undantag, kommer yttre anropssignaler att få argument baserade på det uppdaterade tillståndet.",
+    "proposal": "Eftersom registrerade återanropsfunktioner anropas i omvänd registreringsordning fungerar det som om flera nästlade :keyword:`with`-satser hade använts med de registrerade funktionerna. Detta gäller även undantagshantering. Om en inre funktion undertrycker eller ersätter ett undantag får de yttre funktionerna argument baserade på det uppdaterade tillståndet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:8a9868632168494d14212fc69f9f13fd:l:sv",
+    "source": "This is a relatively low level API that takes care of the details of correctly unwinding the stack of exit callbacks. It provides a suitable foundation for higher level context managers that manipulate the exit stack in application specific ways.",
+    "previous": "Detta är ett API på relativt låg nivå som tar hand om detaljerna kring korrekt avrullning av stacken med exit callbacks. Det utgör en lämplig grund för kontexthanterare på högre nivå som manipulerar exitstacken på applikationsspecifika sätt.",
+    "proposal": "Detta är ett API på relativt låg nivå som hanterar korrekt avveckling av stacken med avslutsfunktioner. Det ger en lämplig grund för kontexthanterare på högre nivå som hanterar avslutsstacken på programspecifika sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:ab694ba1533ae6f528fffb37d556cf88:l:sv",
+    "source": "Enters a new context manager and adds its :meth:`~object.__exit__` method to the callback stack. The return value is the result of the context manager's own :meth:`~object.__enter__` method.",
+    "previous": "Ansluter en ny kontexthanterare och lägger till dess :meth:`~object.__exit__`\\-metod i callback-stacken. Returvärdet är resultatet av kontexthanterarens egen metod :meth:`~object.__enter__`.",
+    "proposal": "Ansluter en ny kontexthanterare och lägger till dess :meth:`~object.__exit__`\\-metod i callback-stacken. Returvärdet är resultatet av kontexthanterarens egen metod :meth:`~object.__enter__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:fe2655120775035ff7c1e8ca95a41f23:l:sv",
+    "source": "These context managers may suppress exceptions just as they normally would if used directly as part of a :keyword:`with` statement.",
+    "previous": "Dessa kontexthanterare kan undertrycka undantag precis som de normalt skulle göra om de användes direkt som en del av en :keyword:`with`\\-sats.",
+    "proposal": "Dessa kontexthanterare kan undertrycka undantag precis som de normalt skulle göra om de användes direkt som en del av en :keyword:`with`\\-sats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:d4d1d2578171b6f64eecbfa776543cf5:l:sv",
+    "source": "Raises :exc:`TypeError` instead of :exc:`AttributeError` if *cm* is not a context manager.",
+    "previous": "Utlöser :exc:`TypeError` istället för :exc:`AttributeError` om *cm* inte är en kontexthanterare.",
+    "proposal": "Utlöser :exc:`TypeError` istället för :exc:`AttributeError` om *cm* inte är en kontexthanterare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:3e0160b7011d811e7759e6203b7cd422:l:sv",
+    "source": "Adds a context manager's :meth:`~object.__exit__` method to the callback stack.",
+    "previous": "Lägger till en kontexthanterares :meth:`~object.__exit__`\\-metod till återkallelsestacken.",
+    "proposal": "Lägger till en kontexthanterares :meth:`~object.__exit__`\\-metod till återkallelsestacken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:312b75f3a6e2111711a317fe45bd19d9:l:sv",
+    "source": "As ``__enter__`` is *not* invoked, this method can be used to cover part of an :meth:`~object.__enter__` implementation with a context manager's own :meth:`~object.__exit__` method.",
+    "previous": "Eftersom ``__enter__`` *inte* åberopas kan denna metod användas för att täcka en del av en :meth:`~object.__enter__`\\-implementering med en kontexthanterares egen :meth:`~object.__exit__`\\-metod.",
+    "proposal": "Eftersom ``__enter__`` *inte* åberopas kan denna metod användas för att täcka en del av en :meth:`~object.__enter__`\\-implementering med en kontexthanterares egen :meth:`~object.__exit__`\\-metod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:b238b14469f5ec4551991183fae2b44a:l:sv",
+    "source": "If passed an object that is not a context manager, this method assumes it is a callback with the same signature as a context manager's :meth:`~object.__exit__` method and adds it directly to the callback stack.",
+    "previous": "Om ett objekt som inte är en kontexthanterare skickas, antar metoden att det är en återuppringning med samma signatur som en kontexthanterares :meth:`~object.__exit__`\\-metod och lägger till den direkt i återuppringningsstacken.",
+    "proposal": "Om ett objekt som inte är en kontexthanterare skickas antar metoden att det är en återanropsfunktion med samma signatur som en kontexthanterares :meth:`~object.__exit__`-metod och lägger till den direkt i stacken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:4d2d3fa5b40884b8671005438e3d06d7:l:sv",
+    "source": "By returning true values, these callbacks can suppress exceptions the same way context manager :meth:`~object.__exit__` methods can.",
+    "previous": "Genom att returnera sanna värden kan dessa callbacks undertrycka undantag på samma sätt som context manager :meth:`~object.__exit__`\\-metoder kan.",
+    "proposal": "Genom att returnera sanna värden kan dessa funktioner undertrycka undantag på samma sätt som kontexthanterares :meth:`~object.__exit__`-metoder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:b3cae5ca078dc7eadd39e059ae9b5c29:l:sv",
+    "source": "The passed in object is returned from the function, allowing this method to be used as a function decorator.",
+    "previous": "Det objekt som skickas in returneras från funktionen, vilket gör att denna metod kan användas som en funktionsdekorator.",
+    "proposal": "Det objekt som skickas in returneras från funktionen, vilket gör att denna metod kan användas som en funktionsdekorator.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:be188d294d449d4a4dbe52f2a8f542bf:l:sv",
+    "source": "Accepts an arbitrary callback function and arguments and adds it to the callback stack.",
+    "previous": "Accepterar en godtycklig återuppringningsfunktion och argument och lägger till den i återuppringningsstacken.",
+    "proposal": "Accepterar en godtycklig återanropsfunktion och argument och lägger till funktionen i stacken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:8282569223bcdae03b078f93d3b4f854:l:sv",
+    "source": "Unlike the other methods, callbacks added this way cannot suppress exceptions (as they are never passed the exception details).",
+    "previous": "Till skillnad från de andra metoderna kan callbacks som läggs till på det här sättet inte undertrycka undantag (eftersom de aldrig får information om undantaget).",
+    "proposal": "Till skillnad från de andra metoderna kan återanropsfunktioner som läggs till på detta sätt inte undertrycka undantag, eftersom de aldrig får information om undantaget.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:7550e99a917d7237e9477f0590eb1657:l:sv",
+    "source": "The passed in callback is returned from the function, allowing this method to be used as a function decorator.",
+    "previous": "Den överlämnade återkallelsen returneras från funktionen, vilket gör att den här metoden kan användas som en funktionsdekorator.",
+    "proposal": "Den inskickade återanropsfunktionen returneras, vilket gör att metoden kan användas som funktionsdekorator.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:05653be2f8b7ccc5487309268b076596:l:sv",
+    "source": "Transfers the callback stack to a fresh :class:`ExitStack` instance and returns it. No callbacks are invoked by this operation - instead, they will now be invoked when the new stack is closed (either explicitly or implicitly at the end of a :keyword:`with` statement).",
+    "previous": "Överför återkallelsestacken till en ny :class:`ExitStack`\\-instans och returnerar den. Inga återuppringningar anropas av denna operation - istället kommer de nu att anropas när den nya stacken stängs (antingen explicit eller implicit i slutet av en :keyword:`with`\\-sats).",
+    "proposal": "Överför stacken med återanropsfunktioner till en ny :class:`ExitStack`-instans och returnerar den. Inga funktioner anropas av denna operation. De anropas i stället när den nya stacken stängs, antingen uttryckligen eller implicit i slutet av en :keyword:`with`-sats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:34e2b40ffdd38244e77248d8aa62a795:l:sv",
+    "source": "For example, a group of files can be opened as an \"all or nothing\" operation as follows::",
+    "previous": "En grupp filer kan t.ex. öppnas som en \"allt eller inget\"-operation på följande sätt::",
+    "proposal": "En grupp filer kan t.ex. öppnas som en \"allt eller inget\"-operation på följande sätt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:bbda057de1752c224ebaa8e0976de50a:l:sv",
+    "source": "with ExitStack() as stack:\n    files = [stack.enter_context(open(fname)) for fname in filenames]\n    # Hold onto the close method, but don't call it yet.\n    close_files = stack.pop_all().close\n    # If opening any file fails, all previously opened files will be\n    # closed automatically. If all files are opened successfully,\n    # they will remain open even after the with statement ends.\n    # close_files() can then be invoked explicitly to close them all.",
+    "previous": "med ExitStack() som stack:\n    files = [stack.enter_context(open(fname)) for fname in filnamn]\n    # Håll fast vid close-metoden, men anropa den inte än.\n    close_files = stack.pop_all().close\n    # Om det inte går att öppna någon fil kommer alla tidigare öppnade filer att\n    # stängas automatiskt. Om alla filer öppnas framgångsrikt,\n    # kommer de att förbli öppna även efter att with-satsen har avslutats.\n    # close_files() kan då åberopas explicit för att stänga dem alla.",
+    "proposal": "with ExitStack() as stack:\n    files = [stack.enter_context(open(fname)) for fname in filenames]\n    # Hold onto the close method, but don't call it yet.\n    close_files = stack.pop_all().close\n    # If opening any file fails, all previously opened files will be\n    # closed automatically. If all files are opened successfully,\n    # they will remain open even after the with statement ends.\n    # close_files() can then be invoked explicitly to close them all.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:4a805d08589cecb1a5f43e812456d145:l:sv",
+    "source": "Immediately unwinds the callback stack, invoking callbacks in the reverse order of registration. For any context managers and exit callbacks registered, the arguments passed in will indicate that no exception occurred.",
+    "previous": "Avvecklar omedelbart återkallelsestacken och anropar återkallelser i omvänd registreringsordning. För alla kontexthanterare och exit callbacks som registrerats, kommer de argument som skickas in att ange att inget undantag inträffade.",
+    "proposal": "Avvecklar omedelbart stacken genom att anropa funktionerna i omvänd registreringsordning. För registrerade kontexthanterare och avslutsfunktioner anger de inskickade argumenten att inget undantag inträffade.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:a43edfa335c2133a952b08c99dd0c811:l:sv",
+    "source": "An :ref:`asynchronous context manager <async-context-managers>`, similar to :class:`ExitStack`, that supports combining both synchronous and asynchronous context managers, as well as having coroutines for cleanup logic.",
+    "previous": "En :ref:`asynkron kontexthanterare <async-context-managers>`, liknande :class:`ExitStack`, som stöder kombination av både synkrona och asynkrona kontexthanterare, samt har coroutines för rensningslogik.",
+    "proposal": "En :ref:`asynkron kontexthanterare <async-context-managers>`, liknande :class:`ExitStack`, som kan kombinera både synkrona och asynkrona kontexthanterare och använda korutiner för städning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:517c97cf0d6a616f56193b6971a0c6bd:l:sv",
+    "source": "The :meth:`~ExitStack.close` method is not implemented; :meth:`aclose` must be used instead.",
+    "previous": "Metoden :meth:`~ExitStack.close` är inte implementerad; :meth:`aclose` måste användas istället.",
+    "proposal": "Metoden :meth:`~ExitStack.close` är inte implementerad; :meth:`aclose` måste användas istället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:1e1de5dafdf7395fcff7a620d13ce1db:l:sv",
+    "source": "Similar to :meth:`ExitStack.enter_context` but expects an asynchronous context manager.",
+    "previous": "Liknar :meth:`ExitStack.enter_context` men förväntar sig en asynkron kontexthanterare.",
+    "proposal": "Liknar :meth:`ExitStack.enter_context` men förväntar sig en asynkron kontexthanterare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:90d8ee3c4fbd02832015981884a157f0:l:sv",
+    "source": "Raises :exc:`TypeError` instead of :exc:`AttributeError` if *cm* is not an asynchronous context manager.",
+    "previous": "Utlöser :exc:`TypeError` istället för :exc:`AttributeError` om *cm* inte är en asynkron kontexthanterare.",
+    "proposal": "Utlöser :exc:`TypeError` istället för :exc:`AttributeError` om *cm* inte är en asynkron kontexthanterare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:c7172d24b898b36766944174757807b2:l:sv",
+    "source": "Similar to :meth:`ExitStack.push` but expects either an asynchronous context manager or a coroutine function.",
+    "previous": "Liknar :meth:`ExitStack.push` men förväntar sig antingen en asynkron kontexthanterare eller en coroutine-funktion.",
+    "proposal": "Liknar :meth:`ExitStack.push` men förväntar sig antingen en asynkron kontexthanterare eller en coroutine-funktion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:1895ec5f318ab01bee2e9e082b034f68:l:sv",
+    "source": "Similar to :meth:`ExitStack.callback` but expects a coroutine function.",
+    "previous": "Liknar :meth:`ExitStack.callback` men förväntar sig en coroutine-funktion.",
+    "proposal": "Liknar :meth:`ExitStack.callback` men förväntar sig en coroutine-funktion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:9fbb93113dfad70c345bfb029fde5583:l:sv",
+    "source": "Similar to :meth:`ExitStack.close` but properly handles awaitables.",
+    "previous": "Liknar :meth:`ExitStack.close` men hanterar awaitables korrekt.",
+    "proposal": "Liknar :meth:`ExitStack.close` men hanterar awaitables korrekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:5b59691e0dd2918964f8b64129dd32c5:l:sv",
+    "source": "async with AsyncExitStack() as stack:\n    connections = [await stack.enter_async_context(get_connection())\n        for i in range(5)]\n    # All opened connections will automatically be released at the end of\n    # the async with statement, even if attempts to open a connection\n    # later in the list raise an exception.",
+    "previous": "async med AsyncExitStack() som stack:\n    anslutningar = [await stack.enter_async_context(get_connection())\n        för i i intervall(5)]\n    # Alla öppnade anslutningar kommer automatiskt att släppas i slutet av\n    # async with-satsen, även om försök att öppna en anslutning senare i listan\n    # senare i listan ger upphov till ett undantag.",
+    "proposal": "async with AsyncExitStack() as stack:\n    connections = [await stack.enter_async_context(get_connection())\n        for i in range(5)]\n    # All opened connections will automatically be released at the end of\n    # the async with statement, even if attempts to open a connection\n    # later in the list raise an exception.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:005df5998fd7d83f71c53a6d65907649:l:sv",
+    "source": "Examples and Recipes",
+    "previous": "Exempel och recept",
+    "proposal": "Exempel och recept",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:6872fa811caeea8d09fd1bf170384d28:l:sv",
+    "source": "Supporting a variable number of context managers",
+    "previous": "Stöd för ett varierande antal kontextansvariga",
+    "proposal": "Stöd för ett varierande antal kontextansvariga",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:8b2ef05e40e54775cfc55a0f375b2749:l:sv",
+    "source": "The primary use case for :class:`ExitStack` is the one given in the class documentation: supporting a variable number of context managers and other cleanup operations in a single :keyword:`with` statement. The variability may come from the number of context managers needed being driven by user input (such as opening a user specified collection of files), or from some of the context managers being optional::",
+    "previous": "Det primära användningsområdet för :class:`ExitStack` är det som anges i klassdokumentationen: att stödja ett varierande antal kontexthanterare och andra rensningsoperationer i en enda :keyword:`with`\\-sats. Variationen kan bero på att antalet kontexthanterare som behövs styrs av användarens indata (t.ex. att öppna en användardefinierad samling filer) eller att vissa av kontexthanterarna är valfria:",
+    "proposal": "Det primära användningsområdet för :class:`ExitStack` är det som anges i klassdokumentationen: att stödja ett varierande antal kontexthanterare och andra rensningsoperationer i en enda :keyword:`with`\\-sats. Variationen kan bero på att antalet kontexthanterare som behövs styrs av användarens indata (t.ex. att öppna en användardefinierad samling filer) eller att vissa av kontexthanterarna är valfria:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:70e72ac587345116d7c237ec8c9c3b13:l:sv",
+    "source": "with ExitStack() as stack:\n    for resource in resources:\n        stack.enter_context(resource)\n    if need_special_resource():\n        special = acquire_special_resource()\n        stack.callback(release_special_resource, special)\n    # Perform operations that use the acquired resources",
+    "previous": "med ExitStack() som stack:\n    för resurs i resurser:\n        stack.enter_context(resurs)\n    if need_special_resource():\n        special = förvärva_special_resurs()\n        stack.callback(release_special_resource, special)\n    # Utför operationer som använder de förvärvade resurserna",
+    "proposal": "with ExitStack() as stack:\n    for resource in resources:\n        stack.enter_context(resource)\n    if need_special_resource():\n        special = acquire_special_resource()\n        stack.callback(release_special_resource, special)\n    # Perform operations that use the acquired resources",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:2595813478496fa4c96086da618a02ae:l:sv",
+    "source": "As shown, :class:`ExitStack` also makes it quite easy to use :keyword:`with` statements to manage arbitrary resources that don't natively support the context management protocol.",
+    "previous": "Som framgår gör :class:`ExitStack` det också ganska enkelt att använda :keyword:`with`\\-satser för att hantera godtyckliga resurser som inte har inbyggt stöd för kontexthanteringsprotokollet.",
+    "proposal": "Som framgår gör :class:`ExitStack` det också ganska enkelt att använda :keyword:`with`\\-satser för att hantera godtyckliga resurser som inte har inbyggt stöd för kontexthanteringsprotokollet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:f86c0cfe040a83ea943568f30a5f4b04:l:sv",
+    "source": "Catching exceptions from ``__enter__`` methods",
+    "previous": "Fånga upp undantag från ``__enter__``\\-metoder",
+    "proposal": "Fånga upp undantag från ``__enter__``\\-metoder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:646d714e0e5c516652e8674d5beaae21:l:sv",
+    "source": "stack = ExitStack()\ntry:\n    x = stack.enter_context(cm)\nexcept Exception:\n    # handle __enter__ exception\nelse:\n    with stack:\n        # Handle normal case",
+    "previous": "stack = ExitStack()\nförsök:\n    x = stack.enter_context(cm)\nexcept Exception:\n    # hantera __enter__ undantag\nelse:\n    med stack:\n        # Hantera normalfallet",
+    "proposal": "stack = ExitStack()\ntry:\n    x = stack.enter_context(cm)\nexcept Exception:\n    # handle __enter__ exception\nelse:\n    with stack:\n        # Handle normal case",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:1d8e84aaca82f3ee767a8f8d3ebafcbc:l:sv",
+    "source": "Actually needing to do this is likely to indicate that the underlying API should be providing a direct resource management interface for use with :keyword:`try`/:keyword:`except`/:keyword:`finally` statements, but not all APIs are well designed in that regard. When a context manager is the only resource management API provided, then :class:`ExitStack` can make it easier to handle various situations that can't be handled directly in a :keyword:`with` statement.",
+    "previous": "Att faktiskt behöva göra det här tyder sannolikt på att det underliggande API:et borde tillhandahålla ett direkt resurshanteringsgränssnitt för användning med :keyword:`try`/:keyword:`except`/:keyword:`finally`\\-satser, men inte alla API:er är väl utformade i det avseendet. När en kontexthanterare är det enda API för resurshantering som tillhandahålls kan :class:`ExitStack` göra det lättare att hantera olika situationer som inte kan hanteras direkt i en :keyword:`with`\\-sats.",
+    "proposal": "Att faktiskt behöva göra det här tyder sannolikt på att det underliggande API:et borde tillhandahålla ett direkt resurshanteringsgränssnitt för användning med :keyword:`try`/:keyword:`except`/:keyword:`finally`\\-satser, men inte alla API:er är väl utformade i det avseendet. När en kontexthanterare är det enda API för resurshantering som tillhandahålls kan :class:`ExitStack` göra det lättare att hantera olika situationer som inte kan hanteras direkt i en :keyword:`with`\\-sats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:23bc54c1ef78749c1c10ee47efd736e8:l:sv",
+    "source": "Cleaning up in an ``__enter__`` implementation",
+    "previous": "Städa upp i en ``__enter__``\\-implementering",
+    "proposal": "Städa upp i en ``__enter__``\\-implementering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:8f64094b3681b94f40880227bc5f56eb:l:sv",
+    "source": "As noted in the documentation of :meth:`ExitStack.push`, this method can be useful in cleaning up an already allocated resource if later steps in the :meth:`~object.__enter__` implementation fail.",
+    "previous": "Som framgår av dokumentationen av :meth:`ExitStack.push` kan den här metoden vara användbar för att rensa upp en redan tilldelad resurs om senare steg i :meth:`~object.__enter__`\\-implementeringen misslyckas.",
+    "proposal": "Som framgår av dokumentationen av :meth:`ExitStack.push` kan den här metoden vara användbar för att rensa upp en redan tilldelad resurs om senare steg i :meth:`~object.__enter__`\\-implementeringen misslyckas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:c7b47b64a29fef632eabdd5b7f36d98e:l:sv",
+    "source": "Here's an example of doing this for a context manager that accepts resource acquisition and release functions, along with an optional validation function, and maps them to the context management protocol::",
+    "previous": "Här är ett exempel på hur man gör detta för en kontexthanterare som accepterar funktioner för resursförvärv och frigöring, tillsammans med en valfri valideringsfunktion, och mappar dem till kontexthanteringsprotokollet::",
+    "proposal": "Här är ett exempel på hur man gör detta för en kontexthanterare som accepterar funktioner för resursförvärv och frigöring, tillsammans med en valfri valideringsfunktion, och mappar dem till kontexthanteringsprotokollet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:7e3cc69ed9c067c5e4f6ea9c8a38fd50:l:sv",
+    "source": "from contextlib import contextmanager, AbstractContextManager, ExitStack\n\nclass ResourceManager(AbstractContextManager):\n\n    def __init__(self, acquire_resource, release_resource, check_resource_ok=None):\n        self.acquire_resource = acquire_resource\n        self.release_resource = release_resource\n        if check_resource_ok is None:\n            def check_resource_ok(resource):\n                return True\n        self.check_resource_ok = check_resource_ok\n\n    @contextmanager\n    def _cleanup_on_error(self):\n        with ExitStack() as stack:\n            stack.push(self)\n            yield\n            # The validation check passed and didn't raise an exception\n            # Accordingly, we want to keep the resource, and pass it\n            # back to our caller\n            stack.pop_all()\n\n    def __enter__(self):\n        resource = self.acquire_resource()\n        with self._cleanup_on_error():\n            if not self.check_resource_ok(resource):\n                msg = \"Failed validation for {!r}\"\n                raise RuntimeError(msg.format(resource))\n        return resource\n\n    def __exit__(self, *exc_details):\n        # We don't need to duplicate any of our resource release logic\n        self.release_resource()",
+    "previous": "from contextlib import contextmanager, AbstractContextManager, ExitStack\n\nclass ResourceManager(AbstractContextManager):\n\n    def __init__(self, acquire_resource, release_resource, check_resource_ok=None):\n        self.acquire_resource = acquire_resource\n        self.release_resource = release_resource\n        if check_resource_ok is None:\n            def check_resource_ok(resource):\n                return True\n        self.check_resource_ok = check_resource_ok\n\n    @contextmanager\n    def _cleanup_on_error(self):\n        with ExitStack() as stack:\n            stack.push(self)\n            yield\n            # The validation check passed and didn't raise an exception\n            # Accordingly, we want to keep the resource, and pass it\n            # back to our caller\n            stack.pop_all()\n\n    def __enter__(self):\n        resource = self.acquire_resource()\n        with self._cleanup_on_error():\n            if not self.check_resource_ok(resource):\n                msg = \"Failed validation for {!r}\"\n                raise RuntimeError(msg.format(resource))\n        return resource\n\n    def __exit__(self, *exc_details):\n        # We don't need to duplicate any of our resource release logic\n        self.release_resource()",
+    "proposal": "from contextlib import contextmanager, AbstractContextManager, ExitStack\n\nclass ResourceManager(AbstractContextManager):\n\n    def __init__(self, acquire_resource, release_resource, check_resource_ok=None):\n        self.acquire_resource = acquire_resource\n        self.release_resource = release_resource\n        if check_resource_ok is None:\n            def check_resource_ok(resource):\n                return True\n        self.check_resource_ok = check_resource_ok\n\n    @contextmanager\n    def _cleanup_on_error(self):\n        with ExitStack() as stack:\n            stack.push(self)\n            yield\n            # The validation check passed and didn't raise an exception\n            # Accordingly, we want to keep the resource, and pass it\n            # back to our caller\n            stack.pop_all()\n\n    def __enter__(self):\n        resource = self.acquire_resource()\n        with self._cleanup_on_error():\n            if not self.check_resource_ok(resource):\n                msg = \"Failed validation for {!r}\"\n                raise RuntimeError(msg.format(resource))\n        return resource\n\n    def __exit__(self, *exc_details):\n        # We don't need to duplicate any of our resource release logic\n        self.release_resource()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:1d2617f5d0903c99e85e40f2e1cf03d9:l:sv",
+    "source": "Replacing any use of ``try-finally`` and flag variables",
+    "previous": "Ersätter all användning av ``try-finally`` och flaggvariabler",
+    "proposal": "Ersätter all användning av ``try-finally`` och flaggvariabler",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:c8a627a150ee931556275301441c22f4:l:sv",
+    "source": "A pattern you will sometimes see is a ``try-finally`` statement with a flag variable to indicate whether or not the body of the ``finally`` clause should be executed. In its simplest form (that can't already be handled just by using an ``except`` clause instead), it looks something like this::",
+    "previous": "Ett mönster som du ibland kommer att se är ett ``try-finally``\\ -uttryck med en flaggvariabel som anger om kroppen i ``finally``\\ -satsen ska exekveras eller inte. I sin enklaste form (som inte kan hanteras genom att istället använda en ``except``\\ -sats) ser det ungefär så här ut::",
+    "proposal": "Ett mönster man ibland ser är en ``try-finally``-sats med en flaggvariabel som anger om kroppen i ``finally``-satsen ska köras. I sin enklaste form, när en ``except``-sats inte räcker, ser det ungefär ut så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:36593d3c33642f3c41c893ce0cefdb3a:l:sv",
+    "source": "As with any ``try`` statement based code, this can cause problems for development and review, because the setup code and the cleanup code can end up being separated by arbitrarily long sections of code.",
+    "previous": "Som med all kod som bygger på ``try``\\ -satser kan detta orsaka problem vid utveckling och granskning, eftersom installationskoden och upprensningskoden kan komma att separeras av godtyckligt långa kodavsnitt.",
+    "proposal": "Som med all kod som bygger på en ``try``-sats kan detta orsaka problem vid utveckling och granskning, eftersom inställningskoden och städkoden kan skiljas åt av godtyckligt långa kodavsnitt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:112d90b30f3a3b83a80739f6626adab4:l:sv",
+    "source": ":class:`ExitStack` makes it possible to instead register a callback for execution at the end of a ``with`` statement, and then later decide to skip executing that callback::",
+    "previous": ":class:`ExitStack` gör det möjligt att istället registrera en callback för exekvering i slutet av en ``with``\\-sats, och sedan senare bestämma sig för att hoppa över att exekvera den callbacken::",
+    "proposal": ":class:`ExitStack` gör det möjligt att i stället registrera en återanropsfunktion för körning i slutet av en ``with``-sats och senare bestämma sig för att hoppa över den::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:837fd92dbb92979cfbb7ba6e26e2ef01:l:sv",
+    "source": "This allows the intended cleanup behaviour to be made explicit up front, rather than requiring a separate flag variable.",
+    "previous": "Detta gör att det avsedda uppstädningsbeteendet kan göras tydligt redan från början, i stället för att kräva en separat flaggvariabel.",
+    "proposal": "Detta gör att det avsedda uppstädningsbeteendet kan göras tydligt redan från början, i stället för att kräva en separat flaggvariabel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:7f717e8c097189100d5720639d7dfb6e:l:sv",
+    "source": "If a particular application uses this pattern a lot, it can be simplified even further by means of a small helper class::",
+    "previous": "Om en viss applikation använder detta mönster ofta kan det förenklas ytterligare med hjälp av en liten hjälpklass::",
+    "proposal": "Om en viss applikation använder detta mönster ofta kan det förenklas ytterligare med hjälp av en liten hjälpklass::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:3513b898349bd09bd8e7d6e961ecbf8e:l:sv",
+    "source": "from contextlib import ExitStack\n\nclass Callback(ExitStack):\n    def __init__(self, callback, /, *args, **kwds):\n        super().__init__()\n        self.callback(callback, *args, **kwds)\n\n    def cancel(self):\n        self.pop_all()\n\nwith Callback(cleanup_resources) as cb:\n    result = perform_operation()\n    if result:\n        cb.cancel()",
+    "previous": "from contextlib import ExitStack\n\nclass Callback(ExitStack):\n    def __init__(self, callback, /, *args, **kwds):\n        super().__init__()\n        self.callback(callback, *args, **kwds)\n\n    def cancel(self):\n        self.pop_all()\n\nwith Callback(cleanup_resources) as cb:\n    result = perform_operation()\n    if result:\n        cb.cancel()",
+    "proposal": "from contextlib import ExitStack\n\nclass Callback(ExitStack):\n    def __init__(self, callback, /, *args, **kwds):\n        super().__init__()\n        self.callback(callback, *args, **kwds)\n\n    def cancel(self):\n        self.pop_all()\n\nwith Callback(cleanup_resources) as cb:\n    result = perform_operation()\n    if result:\n        cb.cancel()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:3eb99016aee940f29dbfae9b6ab5d6e5:l:sv",
+    "source": "If the resource cleanup isn't already neatly bundled into a standalone function, then it is still possible to use the decorator form of :meth:`ExitStack.callback` to declare the resource cleanup in advance::",
+    "previous": "Om resursrensningen inte redan har paketerats i en fristående funktion är det fortfarande möjligt att använda dekoratorformen av :meth:`ExitStack.callback` för att deklarera resursrensningen i förväg::",
+    "proposal": "Om resursrensningen inte redan har paketerats i en fristående funktion är det fortfarande möjligt att använda dekoratorformen av :meth:`ExitStack.callback` för att deklarera resursrensningen i förväg::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:99f23e14c46d1b0b2879ac1a9fa69f68:l:sv",
+    "source": "Due to the way the decorator protocol works, a callback function declared this way cannot take any parameters. Instead, any resources to be released must be accessed as closure variables.",
+    "previous": "På grund av hur dekoratorprotokollet fungerar kan en callback-funktion som deklareras på detta sätt inte ta emot några parametrar. Istället måste alla resurser som ska frigöras nås som stängningsvariabler.",
+    "proposal": "På grund av hur dekoratorprotokollet fungerar kan en återanropsfunktion som deklareras på detta sätt inte ta emot några parametrar. Resurser som ska frigöras måste i stället nås som variabler i en closure.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:0099fc26ab3f4a3fbc0c0ba60fd1f62c:l:sv",
+    "source": "Using a context manager as a function decorator",
+    "previous": "Använda en kontexthanterare som funktionsdekorator",
+    "proposal": "Använda en kontexthanterare som funktionsdekorator",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:5a6ea1c342f87a63ed35c9598bac383a:l:sv",
+    "source": ":class:`ContextDecorator` makes it possible to use a context manager in both an ordinary ``with`` statement and also as a function decorator.",
+    "previous": ":class:`ContextDecorator` gör det möjligt att använda en kontexthanterare både i en vanlig ``with``\\-sats och som en funktionsdekorator.",
+    "proposal": ":class:`ContextDecorator` gör det möjligt att använda en kontexthanterare både i en vanlig ``with``\\-sats och som en funktionsdekorator.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:c7bf707b82e017862a957826ee67be53:l:sv",
+    "source": "For example, it is sometimes useful to wrap functions or groups of statements with a logger that can track the time of entry and time of exit.  Rather than writing both a function decorator and a context manager for the task, inheriting from :class:`ContextDecorator` provides both capabilities in a single definition::",
+    "previous": "Till exempel är det ibland användbart att paketera funktioner eller grupper av satser med en logger som kan spåra tidpunkten för inmatning och tidpunkten för avslutning.  I stället för att skriva både en funktionsdekorator och en kontexthanterare för uppgiften, ger ett arv från :class:`ContextDecorator` båda funktionerna i en enda definition::",
+    "proposal": "Ibland är det till exempel användbart att omsluta funktioner eller grupper av satser med en loggare som kan registrera tidpunkterna för inträde och utträde. Genom att ärva från :class:`ContextDecorator` får man båda möjligheterna i en enda definition, i stället för att skriva både en funktionsdekorator och en kontexthanterare::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:d489a3f6b5c63328c7856163b29235e6:l:sv",
+    "source": "from contextlib import ContextDecorator\nimport logging\n\nlogging.basicConfig(level=logging.INFO)\n\nclass track_entry_and_exit(ContextDecorator):\n    def __init__(self, name):\n        self.name = name\n\n    def __enter__(self):\n        logging.info('Entering: %s', self.name)\n\n    def __exit__(self, exc_type, exc, exc_tb):\n        logging.info('Exiting: %s', self.name)",
+    "previous": "from contextlib import ContextDecorator\nimport logging\n\nlogging.basicConfig(level=logging.INFO)\n\nclass track_entry_and_exit(ContextDecorator):\n    def __init__(self, name):\n        self.name = name\n\n    def __enter__(self):\n        logging.info('Entering: %s', self.name)\n\n    def __exit__(self, exc_type, exc, exc_tb):\n        logging.info('Exiting: %s', self.name)",
+    "proposal": "from contextlib import ContextDecorator\nimport logging\n\nlogging.basicConfig(level=logging.INFO)\n\nclass track_entry_and_exit(ContextDecorator):\n    def __init__(self, name):\n        self.name = name\n\n    def __enter__(self):\n        logging.info('Entering: %s', self.name)\n\n    def __exit__(self, exc_type, exc, exc_tb):\n        logging.info('Exiting: %s', self.name)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:0caf8b95ed73c5e5f49dac829fcaad92:l:sv",
+    "source": "Instances of this class can be used as both a context manager::",
+    "previous": "Instanser av denna klass kan användas som både en kontexthanterare::",
+    "proposal": "Instanser av denna klass kan användas både som kontexthanterare::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:369f0cfb3e1dad7475f671f84a3ac857:l:sv",
+    "source": "with track_entry_and_exit('widget loader'):\n    print('Some time consuming activity goes here')\n    load_widget()",
+    "previous": "med track_entry_and_exit('widget loader'):\n    print('En tidskrävande aktivitet sker här')\n    ladda_widget()",
+    "proposal": "with track_entry_and_exit('widget loader'):\n    print('Some time consuming activity goes here')\n    load_widget()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:705bf96ca1dd9013214fd02ec037b6d3:l:sv",
+    "source": "And also as a function decorator::",
+    "previous": "Och även som funktionsinredare::",
+    "proposal": "Och även som funktionsdekorator::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:7850846486f4f16c5012f23f6b95d5c7:l:sv",
+    "source": "@track_entry_and_exit('widget loader')\ndef activity():\n    print('Some time consuming activity goes here')\n    load_widget()",
+    "previous": "@track_entry_and_exit('widgetladdare')\ndef aktivitet():\n    print('Någon tidskrävande aktivitet sker här')\n    ladda_widget()",
+    "proposal": "@track_entry_and_exit('widget loader')\ndef activity():\n    print('Some time consuming activity goes here')\n    load_widget()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:2ab4d1e77d256909948a630d1b6eda5a:l:sv",
+    "source": "Note that there is one additional limitation when using context managers as function decorators: there's no way to access the return value of :meth:`~object.__enter__`. If that value is needed, then it is still necessary to use an explicit ``with`` statement.",
+    "previous": "Observera att det finns ytterligare en begränsning när man använder kontexthanterare som funktionsdekoratorer: det finns inget sätt att komma åt returvärdet för :meth:`~object.__enter__`. Om det värdet behövs är det fortfarande nödvändigt att använda en explicit ``with``\\-sats.",
+    "proposal": "Observera att det finns ytterligare en begränsning när man använder kontexthanterare som funktionsdekoratorer: det finns inget sätt att komma åt returvärdet för :meth:`~object.__enter__`. Om det värdet behövs är det fortfarande nödvändigt att använda en explicit ``with``\\-sats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:6b161c4f3191a69e7d492ffa436d41e1:l:sv",
+    "source": ":pep:`343` - The \"with\" statement",
+    "previous": ":pep:`343` - Statement “with”",
+    "proposal": ":pep:`343` - Satsen ”with”",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:45f0501e2925506ede28ffc69ec4a55c:l:sv",
+    "source": "The specification, background, and examples for the Python :keyword:`with` statement.",
+    "previous": "Specifikation, bakgrund och exempel för Pythons :keyword:`with`\\-sats.",
+    "proposal": "Specifikation, bakgrund och exempel för Pythons :keyword:`with`\\-sats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:cd45d5dddab94aa7e538c728d4c2af33:l:sv",
+    "source": "Single use, reusable and reentrant context managers",
+    "previous": "Kontexthanterare för engångsbruk, återanvändbara och återcentrerade",
+    "proposal": "Kontexthanterare för engångsbruk, återanvändbara och reentranta kontexthanterare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:12a2f5fd1c20eb00a91ce58280aa38f5:l:sv",
+    "source": "Most context managers are written in a way that means they can only be used effectively in a :keyword:`with` statement once. These single use context managers must be created afresh each time they're used - attempting to use them a second time will trigger an exception or otherwise not work correctly.",
+    "previous": "De flesta kontexthanterare är skrivna på ett sätt som innebär att de bara kan användas effektivt i en :keyword:`with`\\-sats en gång. Dessa kontexthanterare för engångsbruk måste skapas på nytt varje gång de används - om du försöker använda dem en andra gång kommer de att utlösa ett undantag eller på annat sätt inte fungera korrekt.",
+    "proposal": "De flesta kontexthanterare är skrivna på ett sätt som innebär att de bara kan användas effektivt i en :keyword:`with`\\-sats en gång. Dessa kontexthanterare för engångsbruk måste skapas på nytt varje gång de används - om du försöker använda dem en andra gång kommer de att utlösa ett undantag eller på annat sätt inte fungera korrekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:c23a8ca7614bbbd512231ba32a0590c7:l:sv",
+    "source": "This common limitation means that it is generally advisable to create context managers directly in the header of the :keyword:`with` statement where they are used (as shown in all of the usage examples above).",
+    "previous": "Denna vanliga begränsning innebär att det i allmänhet är tillrådligt att skapa kontexthanterare direkt i rubriken till :keyword:`with`\\-satsen där de används (som visas i alla användningsexempel ovan).",
+    "proposal": "Denna vanliga begränsning innebär att det i allmänhet är tillrådligt att skapa kontexthanterare direkt i rubriken till :keyword:`with`\\-satsen där de används (som visas i alla användningsexempel ovan).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:a3c5db5a9b295f664e5d76e9656822cf:l:sv",
+    "source": "Files are an example of effectively single use context managers, since the first :keyword:`with` statement will close the file, preventing any further IO operations using that file object.",
+    "previous": "Filer är ett exempel på kontexthanterare med effektiv engångsanvändning, eftersom den första :keyword:`with`\\-satsen stänger filen och förhindrar ytterligare IO-operationer med det filobjektet.",
+    "proposal": "Filer är ett exempel på kontexthanterare med effektiv engångsanvändning, eftersom den första :keyword:`with`\\-satsen stänger filen och förhindrar ytterligare IO-operationer med det filobjektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:f9bf7847080de7801fa8c9da07b36536:l:sv",
+    "source": ">>> from contextlib import contextmanager\n>>> @contextmanager\n... def singleuse():\n...     print(\"Before\")\n...     yield\n...     print(\"After\")\n...\n>>> cm = singleuse()\n>>> with cm:\n...     pass\n...\nBefore\nAfter\n>>> with cm:\n...     pass\n...\nTraceback (most recent call last):\n    ...\nRuntimeError: generator didn't yield",
+    "previous": ">>> from contextlib import contextmanager\n>>> @contextmanager\n... def singleuse():\n...     print(\"Before\")\n...     yield\n...     print(\"After\")\n...\n>>> cm = singleuse()\n>>> with cm:\n...     pass\n...\nBefore\nAfter\n>>> with cm:\n...     pass\n...\nTraceback (most recent call last):\n    ...\nRuntimeError: generator didn't yield",
+    "proposal": ">>> from contextlib import contextmanager\n>>> @contextmanager\n... def singleuse():\n...     print(\"Before\")\n...     yield\n...     print(\"After\")\n...\n>>> cm = singleuse()\n>>> with cm:\n...     pass\n...\nBefore\nAfter\n>>> with cm:\n...     pass\n...\nTraceback (most recent call last):\n    ...\nRuntimeError: generator didn't yield",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:85ebf71bd915570c8f2bb38a2ff1cd06:l:sv",
+    "source": "Reentrant context managers",
+    "previous": "Reentranta kontexthanterare",
+    "proposal": "Reentranta kontexthanterare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:c8264714c21440b458d6d9c81c096bfa:l:sv",
+    "source": "More sophisticated context managers may be \"reentrant\". These context managers can not only be used in multiple :keyword:`with` statements, but may also be used *inside* a :keyword:`!with` statement that is already using the same context manager.",
+    "previous": "Mer sofistikerade kontexthanterare kan vara \"reentranta\". Dessa kontexthanterare kan inte bara användas i flera :keyword:`with`\\-satser, utan kan också användas *inom* en :keyword:`!with`\\-sats som redan använder samma kontexthanterare.",
+    "proposal": "Mer sofistikerade kontexthanterare kan vara \"reentranta\". Dessa kontexthanterare kan inte bara användas i flera :keyword:`with`\\-satser, utan kan också användas *inom* en :keyword:`!with`\\-sats som redan använder samma kontexthanterare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:e1b6b4659724c1345e39ddd1eb17efbf:l:sv",
+    "source": ":class:`threading.RLock` is an example of a reentrant context manager, as are :func:`suppress`, :func:`redirect_stdout`, and :func:`chdir`. Here's a very simple example of reentrant use::",
+    "previous": ":class:`threading.RLock` är ett exempel på en reentrant kontexthanterare, liksom :func:`suppress`, :func:`redirect_stdout` och :func:`chdir`. Här är ett mycket enkelt exempel på reentrant användning::",
+    "proposal": ":class:`threading.RLock` är ett exempel på en reentrant kontexthanterare, liksom :func:`suppress`, :func:`redirect_stdout` och :func:`chdir`. Här är ett mycket enkelt exempel på reentrant användning::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:2c964bf357ab3d0b74c316935e74c011:l:sv",
+    "source": ">>> from contextlib import redirect_stdout\n>>> from io import StringIO\n>>> stream = StringIO()\n>>> write_to_stream = redirect_stdout(stream)\n>>> with write_to_stream:\n...     print(\"This is written to the stream rather than stdout\")\n...     with write_to_stream:\n...         print(\"This is also written to the stream\")\n...\n>>> print(\"This is written directly to stdout\")\nThis is written directly to stdout\n>>> print(stream.getvalue())\nThis is written to the stream rather than stdout\nThis is also written to the stream",
+    "previous": ">>> from contextlib import redirect_stdout\n>>> from io import StringIO\n>>> stream = StringIO()\n>>> write_to_stream = redirect_stdout(stream)\n>>> with write_to_stream:\n...     print(\"This is written to the stream rather than stdout\")\n...     with write_to_stream:\n...         print(\"This is also written to the stream\")\n...\n>>> print(\"This is written directly to stdout\")\nThis is written directly to stdout\n>>> print(stream.getvalue())\nThis is written to the stream rather than stdout\nThis is also written to the stream",
+    "proposal": ">>> from contextlib import redirect_stdout\n>>> from io import StringIO\n>>> stream = StringIO()\n>>> write_to_stream = redirect_stdout(stream)\n>>> with write_to_stream:\n...     print(\"This is written to the stream rather than stdout\")\n...     with write_to_stream:\n...         print(\"This is also written to the stream\")\n...\n>>> print(\"This is written directly to stdout\")\nThis is written directly to stdout\n>>> print(stream.getvalue())\nThis is written to the stream rather than stdout\nThis is also written to the stream",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:fcee572be88de4a78c5619ba2151804d:l:sv",
+    "source": "Real world examples of reentrancy are more likely to involve multiple functions calling each other and hence be far more complicated than this example.",
+    "previous": "Verkliga exempel på reentrancy är mer benägna att involvera flera funktioner som anropar varandra och är därför mycket mer komplicerade än det här exemplet.",
+    "proposal": "Verkliga exempel på reentrancy är mer benägna att involvera flera funktioner som anropar varandra och är därför mycket mer komplicerade än det här exemplet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:18732fc92b5a6425f808a0777d21b178:l:sv",
+    "source": "Note also that being reentrant is *not* the same thing as being thread safe. :func:`redirect_stdout`, for example, is definitely not thread safe, as it makes a global modification to the system state by binding :data:`sys.stdout` to a different stream.",
+    "previous": "Observera också att reentrant *inte* är samma sak som trådsäkert. :func:`redirect_stdout` är till exempel definitivt inte trådsäkert, eftersom det gör en global ändring av systemtillståndet genom att binda :data:`sys.stdout` till en annan ström.",
+    "proposal": "Observera också att reentrant *inte* är samma sak som trådsäkert. :func:`redirect_stdout` är till exempel definitivt inte trådsäkert, eftersom det gör en global ändring av systemtillståndet genom att binda :data:`sys.stdout` till en annan ström.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
