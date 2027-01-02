@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:76e7607f2027a1f62707877d340be313:l:sv",
+    "source": "This method should only be called by :class:`Executor` implementations before executing the work associated with the :class:`Future` and by unit tests.",
+    "previous": "Denna metod bör endast anropas av :class:`Executor`\\-implementationer innan de utför det arbete som är associerat med :class:`Future` och av enhetstester.",
+    "proposal": "Denna metod bör endast anropas av :class:`Executor`\\-implementationer innan de utför det arbete som är associerat med :class:`Future` och av enhetstester.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:d5d2c88c6ae6a66e81ef8ede75336c97:l:sv",
+    "source": "If the method returns ``False`` then the :class:`Future` was cancelled, i.e. :meth:`Future.cancel` was called and returned ``True``.  Any threads waiting on the :class:`Future` completing (i.e. through :func:`as_completed` or :func:`wait`) will be woken up.",
+    "previous": "Om metoden returnerar ``False`` så avbröts :class:`Future`, dvs :meth:`Future.cancel` anropades och returnerade ``True``.  Alla trådar som väntar på att :class:`Future` ska slutföras (t.ex. genom :func:`as_completed` eller :func:`wait`) kommer att väckas.",
+    "proposal": "Om metoden returnerar ``False`` avbröts :class:`Future`, det vill säga :meth:`Future.cancel` anropades och returnerade ``True``. Alla trådar som väntar på att :class:`Future` ska slutföras, till exempel genom :func:`as_completed` eller :func:`wait`, väcks då.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:4aab4a57bbe8eec0fd711586acbdcb12:l:sv",
+    "source": "If the method returns ``True`` then the :class:`Future` was not cancelled and has been put in the running state, i.e. calls to :meth:`Future.running` will return ``True``.",
+    "previous": "Om metoden returnerar ``True`` så har :class:`Future` inte avbrutits och har satts i drift, d.v.s. anrop till :meth:`Future.running` kommer att returnera ``True``.",
+    "proposal": "Om metoden returnerar ``True`` avbröts inte :class:`Future` och har nu satts i tillståndet körs. Anrop till :meth:`Future.running` returnerar då ``True``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:fd9e6806c531e593c7ea74e2d3215d90:l:sv",
+    "source": "This method can only be called once and cannot be called after :meth:`Future.set_result` or :meth:`Future.set_exception` have been called.",
+    "previous": "Denna metod kan bara anropas en gång och kan inte anropas efter att :meth:`Future.set_result` eller :meth:`Future.set_exception` har anropats.",
+    "proposal": "Denna metod kan bara anropas en gång och kan inte anropas efter att :meth:`Future.set_result` eller :meth:`Future.set_exception` har anropats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:19bbcb5e260824991223208d746d9943:l:sv",
+    "source": "Sets the result of the work associated with the :class:`Future` to *result*.",
+    "previous": "Ställer in resultatet av det arbete som är associerat med :class:`Future` till *result*.",
+    "proposal": "Ställer in resultatet av det arbete som är associerat med :class:`Future` till *result*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:6dfe512c5cec095703f1985f833bfc6b:l:sv",
+    "source": "This method should only be used by :class:`Executor` implementations and unit tests.",
+    "previous": "Denna metod bör endast användas av :class:`Executor`\\-implementationer och enhetstester.",
+    "proposal": "Denna metod bör endast användas av :class:`Executor`\\-implementationer och enhetstester.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:c19ddd590e5772effa441259e4c3a31a:l:sv",
+    "source": "This method raises :exc:`concurrent.futures.InvalidStateError` if the :class:`Future` is already done.",
+    "previous": "Denna metod ger upphov till :exc:`concurrent.futures.InvalidStateError` om :class:`Future` redan är klar.",
+    "proposal": "Denna metod ger upphov till :exc:`concurrent.futures.InvalidStateError` om :class:`Future` redan är klar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:55c0579db0b6ed95b97f5463ed13c692:l:sv",
+    "source": "Sets the result of the work associated with the :class:`Future` to the :class:`Exception` *exception*.",
+    "previous": "Ställer in resultatet av det arbete som associeras med :class:`Future` till :class:`Exception` *exception*.",
+    "proposal": "Sätter resultatet av arbetet som är associerat med :class:`Future` till undantaget :class:`Exception` *exception*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:181208e07919720e389d7edbc7d32d7a:l:sv",
+    "source": "Module Functions",
+    "previous": "Modulens funktioner",
+    "proposal": "Modulens funktioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:2463402c77f5124a87041003e2036045:l:sv",
+    "source": "Wait for the :class:`Future` instances (possibly created by different :class:`Executor` instances) given by *fs* to complete. Duplicate futures given to *fs* are removed and will be returned only once. Returns a named 2-tuple of sets.  The first set, named ``done``, contains the futures that completed (finished or cancelled futures) before the wait completed.  The second set, named ``not_done``, contains the futures that did not complete (pending or running futures).",
+    "previous": "Vänta på att :class:`Future`\\-instanser (eventuellt skapade av olika :class:`Executor`\\-instanser) som ges av *fs* ska slutföras. Duplicerade futures som ges till *fs* tas bort och returneras endast en gång. Returnerar en namngiven 2-tupel av uppsättningar.  Den första uppsättningen, med namnet ``done``, innehåller de futures som slutfördes (finished eller cancelled futures) innan väntan slutfördes.  Den andra uppsättningen, med namnet ``not_done``, innehåller de terminer som inte slutfördes (väntande eller pågående terminer).",
+    "proposal": "Vänta på att de :class:`Future`-instanser som anges av *fs*, eventuellt skapade av olika :class:`Executor`-instanser, ska slutföras. Dubbletter i *fs* tas bort och returneras bara en gång. Returnerar en namngiven 2-tupel av mängder. Den första mängden, ``done``, innehåller de futures som slutfördes eller avbröts innan väntan avslutades. Den andra, ``not_done``, innehåller de futures som inte slutfördes och fortfarande väntar eller körs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:156f6a4727c635e14efa6890df1d2c87:l:sv",
+    "source": "*timeout* can be used to control the maximum number of seconds to wait before returning.  *timeout* can be an int or float.  If *timeout* is not specified or ``None``, there is no limit to the wait time.",
+    "previous": "*timeout* kan användas för att styra det maximala antalet sekunder som ska väntas innan returnering.  *timeout* kan vara en int eller float.  Om *timeout* inte anges eller om ``None``, finns det ingen gräns för väntetiden.",
+    "proposal": "*timeout* kan användas för att styra det maximala antalet sekunder som ska väntas innan returnering.  *timeout* kan vara en int eller float.  Om *timeout* inte anges eller om ``None``, finns det ingen gräns för väntetiden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:f7be02b42e1d29bebab256bc4395644e:l:sv",
+    "source": "*return_when* indicates when this function should return.  It must be one of the following constants:",
+    "previous": "*return_when* anger när denna funktion ska returnera.  Den måste vara en av följande konstanter:",
+    "proposal": "*return_when* anger när denna funktion ska returnera.  Den måste vara en av följande konstanter:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:79deecfc12a2e34785e1f7a436eeb888:l:sv",
+    "source": "Constant",
+    "previous": "Konstant",
+    "proposal": "Konstant",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:d0042a700e9bdf79689d63ee6846dc0e:l:sv",
+    "source": "Description",
+    "previous": "Beskrivning",
+    "proposal": "Beskrivning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:66850c18e3b550efe1462a89c4e52369:l:sv",
+    "source": "The function will return when any future finishes or is cancelled.",
+    "previous": "Funktionen kommer att återkomma när någon framtid avslutas eller avbryts.",
+    "proposal": "Funktionen returnerar när något future-objekt slutförs eller avbryts.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:a6a7a2526a6efa2db88d4f292ae2ae91:l:sv",
+    "source": "The function will return when any future finishes by raising an exception. If no future raises an exception then it is equivalent to :const:`ALL_COMPLETED`.",
+    "previous": "Funktionen återkommer när en framtid avslutas genom att ett undantag utlöses. Om ingen framtid ger upphov till ett undantag så är det likvärdigt med :const:`ALL_COMPLETED`.",
+    "proposal": "Funktionen returnerar när något future-objekt slutförs med ett undantag. Om inget gör ett undantag motsvarar det :const:`ALL_COMPLETED`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:801d4e1c6aef39b12f8c4a95c8a0bb55:l:sv",
+    "source": "The function will return when all futures finish or are cancelled.",
+    "previous": "Funktionen återkommer när alla terminer är avslutade eller avbrutna.",
+    "proposal": "Funktionen returnerar när alla future-objekt har slutförts eller avbrutits.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:c73ecf8e39eb469dae5c013cb94a39f1:l:sv",
+    "source": "Returns an iterator over the :class:`Future` instances (possibly created by different :class:`Executor` instances) given by *fs* that yields futures as they complete (finished or cancelled futures). Any futures given by *fs* that are duplicated will be returned once. Any futures that completed before :func:`as_completed` is called will be yielded first.  The returned iterator raises a :exc:`TimeoutError` if :meth:`~iterator.__next__` is called and the result isn't available after *timeout* seconds from the original call to :func:`as_completed`.  *timeout* can be an int or float. If *timeout* is not specified or ``None``, there is no limit to the wait time.",
+    "previous": "Returnerar en iterator över :class:`Future`\\-instanser (eventuellt skapade av olika :class:`Executor`\\-instanser) som ges av *fs* som ger futures när de slutförs (färdiga eller avbrutna futures). Alla futures som ges av *fs* och som är duplicerade kommer att returneras en gång. Alla futures som slutförts innan :func:`as_completed` anropas kommer att returneras först.  Den returnerade iteratorn ger upphov till ett :exc:`TimeoutError` om :meth:`~iterator.__next__` anropas och resultatet inte är tillgängligt efter *timeout* sekunder från det ursprungliga anropet till :func:`as_completed`.  *timeout* kan vara en int eller float. Om *timeout* inte anges eller ``None``, finns det ingen gräns för väntetiden.",
+    "proposal": "Returnerar en iterator över :class:`Future`\\-instanser (eventuellt skapade av olika :class:`Executor`\\-instanser) som ges av *fs* som ger futures när de slutförs (färdiga eller avbrutna futures). Alla futures som ges av *fs* och som är duplicerade kommer att returneras en gång. Alla futures som slutförts innan :func:`as_completed` anropas kommer att returneras först.  Den returnerade iteratorn ger upphov till ett :exc:`TimeoutError` om :meth:`~iterator.__next__` anropas och resultatet inte är tillgängligt efter *timeout* sekunder från det ursprungliga anropet till :func:`as_completed`.  *timeout* kan vara en int eller float. Om *timeout* inte anges eller ``None``, finns det ingen gräns för väntetiden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:aa7841d3a369cd252f2f69cc14feb5dd:l:sv",
+    "source": ":pep:`3148` -- futures - execute computations asynchronously",
+    "previous": ":pep:`3148` -- futures - utföra beräkningar asynkront",
+    "proposal": ":pep:`3148` -- futures - utföra beräkningar asynkront",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:7e9c7ea021a26be3a0f1dbc71fbbf003:l:sv",
+    "source": "The proposal which described this feature for inclusion in the Python standard library.",
+    "previous": "Förslaget som beskrev denna funktion för inkludering i Pythons standardbibliotek.",
+    "proposal": "Förslaget som beskrev denna funktion för inkludering i Pythons standardbibliotek.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:db690c1e0c14b3bb4304fa61e58230a6:l:sv",
+    "source": "Exception classes",
+    "previous": "Undantagsklasser",
+    "proposal": "Undantagsklasser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:7f8ab0faead9051daf73a65413e8248f:l:sv",
+    "source": "Raised when a future is cancelled.",
+    "previous": "Utlöses när en framtid avbryts.",
+    "proposal": "Görs när ett future-objekt avbryts.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:76335e255a7de2bc1df9946e46e49024:l:sv",
+    "source": "A deprecated alias of :exc:`TimeoutError`, raised when a future operation exceeds the given timeout.",
+    "previous": "Ett föråldrat alias för :exc:`TimeoutError`, som uppstår när en framtida operation överskrider den angivna tidsgränsen.",
+    "proposal": "Ett föråldrat alias för :exc:`TimeoutError`, som görs när en operation på ett future-objekt överskrider den angivna tidsgränsen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:e858bc086dd892f60817a29d33b4ff55:l:sv",
+    "source": "This class was made an alias of :exc:`TimeoutError`.",
+    "previous": "Denna klass gjordes till ett alias för :exc:`TimeoutError`.",
+    "proposal": "Denna klass gjordes till ett alias för :exc:`TimeoutError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:e00b9ebaa2c7e3923ff2b2852ac11f42:l:sv",
+    "source": "Derived from :exc:`RuntimeError`, this exception class is raised when an executor is broken for some reason, and cannot be used to submit or execute new tasks.",
+    "previous": "Denna undantagsklass härstammar från :exc:`RuntimeError` och uppstår när en exekverare av någon anledning inte fungerar och inte kan användas för att skicka in eller utföra nya uppgifter.",
+    "proposal": "Denna undantagsklass härstammar från :exc:`RuntimeError` och uppstår när en exekverare av någon anledning inte fungerar och inte kan användas för att skicka in eller utföra nya uppgifter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:ccbfba6de4f3c57f65080a0532dc250b:l:sv",
+    "source": "Raised when an operation is performed on a future that is not allowed in the current state.",
+    "previous": "Utlöses när en operation utförs på en future som inte är tillåten i det aktuella tillståndet.",
+    "proposal": "Görs när en operation utförs på ett future-objekt och operationen inte är tillåten i dess aktuella tillstånd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:b192338727bea8ab15dd48886df3818b:l:sv",
+    "source": "Derived from :exc:`~concurrent.futures.BrokenExecutor`, this exception class is raised when one of the workers of a :class:`~concurrent.futures.ThreadPoolExecutor` has failed initializing.",
+    "previous": "Denna undantagsklass härstammar från :exc:`~concurrent.futures.BrokenExecutor` och uppstår när en av arbetarna i en :class:`~concurrent.futures.ThreadPoolExecutor` inte har initierats.",
+    "proposal": "Denna undantagsklass härstammar från :exc:`~concurrent.futures.BrokenExecutor` och uppstår när en av arbetarna i en :class:`~concurrent.futures.ThreadPoolExecutor` inte har initierats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:8d0349a463c4ce98c211087b1b141591:l:sv",
+    "source": "Derived from :exc:`~concurrent.futures.thread.BrokenThreadPool`, this exception class is raised when one of the workers of a :class:`~concurrent.futures.InterpreterPoolExecutor` has failed initializing.",
+    "previous": "Denna undantagsklass härstammar från :exc:`~concurrent.futures.thread.BrokenThreadPool` och uppstår när en av arbetarna i en :class:`~concurrent.futures.InterpreterPoolExecutor` inte har initierats.",
+    "proposal": "Denna undantagsklass härstammar från :exc:`~concurrent.futures.thread.BrokenThreadPool` och uppstår när en av arbetarna i en :class:`~concurrent.futures.InterpreterPoolExecutor` inte har initierats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:dbc403cab9a1a009805dbb66c2e4dd06:l:sv",
+    "source": "Derived from :exc:`~concurrent.futures.BrokenExecutor` (formerly :exc:`RuntimeError`), this exception class is raised when one of the workers of a :class:`~concurrent.futures.ProcessPoolExecutor` has terminated in a non-clean fashion (for example, if it was killed from the outside).",
+    "previous": "Denna undantagsklass härstammar från :exc:`~concurrent.futures.BrokenExecutor` (tidigare :exc:`RuntimeError`) och uppstår när en av arbetarna i en :class:`~concurrent.futures.ProcessPoolExecutor` har avslutats på ett felaktigt sätt (t.ex. om den dödades från utsidan).",
+    "proposal": "Denna undantagsklass härstammar från :exc:`~concurrent.futures.BrokenExecutor` (tidigare :exc:`RuntimeError`) och uppstår när en av arbetarna i en :class:`~concurrent.futures.ProcessPoolExecutor` har avslutats på ett felaktigt sätt (t.ex. om den dödades från utsidan).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:08fcd38b9b474ea0d187384907d1ff35:l:sv",
+    "source": ":mod:`!concurrent.interpreters` --- Multiple interpreters in the same process",
+    "previous": ":mod:`!concurrent.interpreters` --- Flera tolkar i samma process",
+    "proposal": ":mod:`!concurrent.interpreters` --- Flera tolkar i samma process",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:2d9ebea0cb2fb07a7be5249c3601f6be:l:sv",
+    "source": "**Source code:** :source:`Lib/concurrent/interpreters`",
+    "previous": "**Källkod:** :källa:`Lib/concurrent/interpreters`",
+    "proposal": "**Källkod:** :source:`Lib/concurrent/interpreters`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:41578ac4db28381cdf2b1985b6159e5f:l:sv",
+    "source": "The :mod:`!concurrent.interpreters` module constructs higher-level interfaces on top of the lower level :mod:`!_interpreters` module.",
+    "previous": "Modulen :mod:`!concurrent.interpreters` konstruerar gränssnitt på högre nivå ovanpå modulen :mod:`!_interpreters` på lägre nivå.",
+    "proposal": "Modulen :mod:`!concurrent.interpreters` konstruerar gränssnitt på högre nivå ovanpå modulen :mod:`!_interpreters` på lägre nivå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:7b4635158a2b2d4aa9f5105e0bb87beb:l:sv",
+    "source": "The module is primarily meant to provide a basic API for managing interpreters (AKA \"subinterpreters\") and running things in them. Running mostly involves switching to an interpreter (in the current thread) and calling a function in that execution context.",
+    "previous": "Modulen är främst avsedd att tillhandahålla ett grundläggande API för att hantera tolkar (även kallade \"undertolkar\") och köra saker i dem. Att köra saker innebär oftast att man växlar till en tolk (i den aktuella tråden) och anropar en funktion i det exekveringssammanhanget.",
+    "proposal": "Modulen är främst avsedd att tillhandahålla ett grundläggande API för att hantera tolkar (även kallade \"undertolkar\") och köra saker i dem. Att köra saker innebär oftast att man växlar till en tolk (i den aktuella tråden) och anropar en funktion i det exekveringssammanhanget.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:c9eb7c0c6487ecd902d47dd1dbdf3d82:l:sv",
+    "source": ":ref:`isolating-extensions-howto`",
+    "previous": ":ref:`isolating-extensions-howto`",
+    "proposal": ":ref:`isolating-extensions-howto`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:93029c767409f45a9054ef6f3ed87422:l:sv",
+    "source": ":pep:`554`",
+    "previous": ":pep:`554``",
+    "proposal": ":pep:`554`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:c46e4f2db4e8101e18aaaac5ac993a3d:l:sv",
+    "source": ":pep:`734`",
+    "previous": ":pep:`734``",
+    "proposal": ":pep:`734`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:090905538ee5aad796145fe772260bd0:l:sv",
+    "source": ":pep:`684`",
+    "previous": ":pep:`684``",
+    "proposal": ":pep:`684`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:3f6daa62d1f031af81635b38661fa76e:l:sv",
+    "source": "This module does not work or is not available on WebAssembly. See :ref:`wasm-availability` for more information.",
+    "previous": "Den här modulen fungerar inte eller är inte tillgänglig på WebAssembly. Se :ref:`wasm-availability` för mer information.",
+    "proposal": "Den här modulen fungerar inte eller är inte tillgänglig på WebAssembly. Se :ref:`wasm-availability` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:16d133dc0b1afdb48ea85c546bef5f2d:l:sv",
+    "source": "Key details",
+    "previous": "Information om nyckel",
+    "proposal": "Viktiga detaljer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:c4770a4ee6a521f2d4b1da51541f25ef:l:sv",
+    "source": "Before we dive in further, there are a small number of details to keep in mind about using multiple interpreters:",
+    "previous": "Innan vi går vidare finns det ett antal detaljer att tänka på när det gäller att använda flera tolkar:",
+    "proposal": "Innan vi går vidare finns det ett antal detaljer att tänka på när det gäller att använda flera tolkar:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
