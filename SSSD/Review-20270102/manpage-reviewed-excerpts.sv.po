@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: sssd-docs 2.3.0\n"
 "Report-Msgid-Bugs-To: sssd-devel@redhat.com\n"
 "POT-Creation-Date: 2026-12-21 17:22+0000\n"
-"PO-Revision-Date: 2027-01-02 11:30+0000\n"
+"PO-Revision-Date: 2027-01-02 11:35+0000\n"
 "Last-Translator: Daniel Nylander <po@danielnylander.se>\n"
 "Language-Team: Swedish <https://translate.fedoraproject.org/projects/sssd/sssd-manpage-master/sv/>\n"
 "Language: sv\n"
@@ -662,9 +662,38 @@ msgstr "Det går inte att ställa in användarens autentiseringsuppgifter."
 
 #. type: Content of:
 #. <reference><refentry><refsect1><variablelist><varlistentry><listitem><para>
+#: pam_sss.8.xml:444
+msgid "Conversation failure."
+msgstr "Dialogfel."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><variablelist><varlistentry><listitem><para>
 #: pam_sss.8.xml:468
 msgid "Unsupported PAM task or command."
 msgstr "PAM-uppgift eller -kommando som inte stöds."
+
+#. type: Content of: <reference><refentry><refsect1><para>
+#: sssd_krb5_locator_plugin.8.xml:65
+msgid ""
+"SSSD's krb5 auth-provider which is used by the IPA and AD providers as well "
+"adds the address of the current KDC or domain controller SSSD is using to "
+"this file."
+msgstr ""
+"SSSD:s autentiseringsleverantör för krb5, som även används av leverantörerna"
+" IPA och AD, skriver adressen till den KDC eller domänkontrollant som SSSD "
+"för närvarande använder till den här filen."
+
+#. type: Content of: <reference><refentry><refsect1><para>
+#: sssd_krb5_locator_plugin.8.xml:85
+msgid ""
+"Not all Kerberos implementations support the use of plugins. If "
+"<command>sssd_krb5_locator_plugin</command> is not available on your system "
+"you have to edit /etc/krb5.conf to reflect your Kerberos setup."
+msgstr ""
+"Det är inte alla Kerberos-implementationer som har stöd för insticksmoduler."
+" Om <command>sssd_krb5_locator_plugin</command> inte är tillgänglig på "
+"systemet måste du redigera /etc/krb5.conf så att filen motsvarar Kerberos-"
+"konfigurationen."
 
 #. type: Content of:
 #. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
@@ -823,6 +852,40 @@ msgstr ""
 "Felsökningsmeddelandena från libldap skrivs oberoende av den allmänna "
 "inställningen debug_level."
 
+#. type: Content of: <reference><refentry><refsect1><para>
+#: pam_sss_gss.8.xml:36
+msgid ""
+"This module will try to authenticate the user using the GSSAPI hostbased "
+"service name host@hostname which translates to host/hostname@REALM Kerberos "
+"principal. The <emphasis>REALM</emphasis> part of the Kerberos principal "
+"name is derived by Kerberos internal mechanisms and it can be set explicitly"
+" in configuration of [domain_realm] section in /etc/krb5.conf."
+msgstr ""
+"Modulen försöker autentisera användaren med det värdbaserade GSSAPI-"
+"tjänstenamnet host@hostname, vilket motsvarar Kerberos-principalen "
+"host/hostname@REALM. Delen <emphasis>REALM</emphasis> av Kerberos-"
+"principalens namn härleds av Kerberos interna mekanismer och kan anges "
+"uttryckligen i konfigurationen i avsnittet [domain_realm] i /etc/krb5.conf."
+
+#. type: Content of: <reference><refentry><refsect1><para>
+#: pam_sss_gss.8.xml:44
+msgid ""
+"SSSD is used to provide desired service name and to validate the user's "
+"credentials using GSSAPI calls. If the service ticket is already present in "
+"the Kerberos credentials cache or if user's ticket granting ticket can be "
+"used to get the correct service ticket then the user will be authenticated."
+msgstr ""
+"SSSD används för att tillhandahålla önskat tjänstenamn och för att verifiera"
+" användarens autentiseringsuppgifter med GSSAPI-anrop. Om tjänstebiljetten "
+"redan finns i Kerberos-cache för autentiseringsuppgifter eller om "
+"användarens biljettutfärdande biljett kan användas för att hämta rätt "
+"tjänstebiljett autentiseras användaren."
+
+#. type: Content of: <reference><refentry><refsect1><para>
+#: pam_sss_gss.8.xml:104
+msgid "Only the <option>auth</option> module type is provided."
+msgstr "Endast modultypen <option>auth</option> tillhandahålls."
+
 #. type: Content of:
 #. <reference><refentry><refsect1><variablelist><varlistentry><listitem><para>
 #: pam_sss_gss.8.xml:122
@@ -832,6 +895,23 @@ msgid ""
 msgstr ""
 "Användaren är inte känd av autentiseringstjänsten eller så stöds inte "
 "autentisering med GSSAPI."
+
+#. type: Content of: <reference><refentry><refsect1><refsect2><para>
+#: sss-certmap.5.xml:70
+msgid ""
+"If multiple rules have the same priority and only one of the related "
+"matching rules applies, this rule will be chosen. If there are multiple "
+"rules with the same priority which matches, one is chosen but which one is "
+"undefined. To avoid this undefined behavior either use different priorities "
+"or make the matching rules more specific e.g. by using distinct "
+"&lt;ISSUER&gt; patterns."
+msgstr ""
+"Om flera regler har samma prioritet och endast en av de tillhörande "
+"matchningsreglerna gäller väljs den regeln. Om flera regler med samma "
+"prioritet matchar väljs en av dem, men det är inte definierat vilken. Undvik"
+" det odefinierade beteendet genom att använda olika prioriteter eller göra "
+"matchningsreglerna mer specifika, till exempel med olika "
+"&lt;ISSUER&gt;-mönster."
 
 #. type: Content of:
 #. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
@@ -1054,6 +1134,71 @@ msgid ""
 msgstr ""
 "Det här alternativet inaktiverar detta beteende och gör det möjligt att "
 "ändra autentiseringstoken när processen körs som root."
+
+#. type: Content of: <reference><refentry><refsect1><para>
+#: sssd-simple.5.xml:38
+msgid ""
+"The simple access provider grants or denies access based on an access or "
+"deny list of user or group names."
+msgstr ""
+"Den enkla åtkomstleverantören beviljar eller nekar åtkomst utifrån tillåt- "
+"och neka-listor med användar- eller gruppnamn."
+
+#. type: Content of: <reference><refentry><refsect1><para>
+#: sssd-simple.5.xml:42
+msgid ""
+"Groups from other domains configured in sssd.conf, even if the simple access"
+" provider is used there as well, and groups managed outside of SSSD are not "
+"evaluated."
+msgstr ""
+"Grupper från andra domäner som konfigurerats i sssd.conf utvärderas inte, "
+"även om den enkla åtkomstleverantören används där också. Detsamma gäller "
+"grupper som hanteras utanför SSSD."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-simple.5.xml:112
+msgid ""
+"OR Logic Applies: A user will be denied access if they are listed in "
+"`simple_deny_users` or if they are a member of a group in "
+"`simple_deny_groups`."
+msgstr ""
+"ELLER-logik gäller: En användare nekas åtkomst om användaren finns med i "
+"`simple_deny_users` eller är medlem i en grupp i `simple_deny_groups`."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-simple.5.xml:129
+msgid ""
+"OR Logic Applies: A user can log in if they are listed in "
+"`simple_allow_users` or if they belong to a group in `simple_allow_groups`."
+msgstr ""
+"ELLER-logik gäller: En användare kan logga in om användaren finns med i "
+"`simple_allow_users` eller tillhör en grupp i `simple_allow_groups`."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-simple.5.xml:149
+msgid ""
+"OR Logic Applies: A user will be denied access if they are listed in "
+"`simple_deny_users` or if they are a member of any group in "
+"`simple_deny_groups`."
+msgstr ""
+"ELLER-logik gäller: En användare nekas åtkomst om användaren finns med i "
+"`simple_deny_users` eller är medlem i någon grupp i `simple_deny_groups`."
+
+#. type: Content of: <reference><refentry><refsect1><para>
+#: sssd-simple.5.xml:171
+msgid ""
+"The following example assumes that SSSD is correctly configured and "
+"example.com is one of the domains in the <replaceable>[sssd]</replaceable> "
+"section. This example shows only the simple access provider-specific "
+"options."
+msgstr ""
+"Följande exempel förutsätter att SSSD är korrekt konfigurerat och att "
+"example.com är en av domänerna i avsnittet "
+"<replaceable>[sssd]</replaceable>. Exemplet visar endast alternativ som är "
+"specifika för åtkomstleverantören simple."
 
 #. type: Content of: <reference><refentry><refsect1><title>
 #: sssd.conf.5.xml:108
