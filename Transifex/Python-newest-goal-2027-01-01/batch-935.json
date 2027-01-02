@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:77b7df159f76e0c7c6dddd4959edf6e7:l:sv",
+    "source": "The details of this function differ on Unix and Windows.",
+    "previous": "Detaljerna för denna funktion skiljer sig åt mellan Unix och Windows.",
+    "proposal": "Detaljerna för denna funktion skiljer sig åt mellan Unix och Windows.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:ad50d825105ed582ffd6eeaaf50770d6:l:sv",
+    "source": "On Unix: Wait for completion of a child process given by process id *pid*, and return a tuple containing its process id and exit status indication (encoded as for :func:`wait`).  The semantics of the call are affected by the value of the integer *options*, which should be ``0`` for normal operation.",
+    "previous": "På Unix: Vänta på att en underordnad process som anges med process-ID *pid* ska avslutas och returnera en tupel som innehåller dess process-ID och uppgift om avslutningsstatus (kodad som för :func:`wait`).  Semantiken i anropet påverkas av värdet på heltalet *options*, som bör vara ``0`` för normal drift.",
+    "proposal": "På Unix: Vänta på att en underordnad process som anges med process-ID *pid* ska avslutas och returnera en tupel som innehåller dess process-ID och uppgift om avslutningsstatus (kodad som för :func:`wait`).  Semantiken i anropet påverkas av värdet på heltalet *options*, som bör vara ``0`` för normal drift.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:632b8d8083d7c2870b743b26ddfb2659:l:sv",
+    "source": "If *pid* is greater than ``0``, :func:`waitpid` requests status information for that specific process.  If *pid* is ``0``, the request is for the status of any child in the process group of the current process.  If *pid* is ``-1``, the request pertains to any child of the current process.  If *pid* is less than ``-1``, status is requested for any process in the process group ``-pid`` (the absolute value of *pid*).",
+    "previous": "Om *pid* är större än ``0``, begär :func:`waitpid` statusinformation för den specifika processen.  Om *pid* är ``0``, begärs status för alla underordnade i processgruppen för den aktuella processen.  Om *pid* är ``\\-1`` gäller begäran alla barn till den aktuella processen.  Om *pid* är mindre än ``\\-1`` begärs status för alla processer i processgruppen ``\\-pid`` (det absoluta värdet av *pid*).",
+    "proposal": "Om *pid* är större än ``0`` begär :func:`waitpid` statusinformation för den specifika processen. Om *pid* är ``0`` begärs status för valfri barnprocess i den aktuella processens processgrupp. Om *pid* är ``-1`` gäller begäran valfri barnprocess till den aktuella processen. Om *pid* är mindre än ``-1`` begärs status för valfri process i processgruppen ``-pid`` (absolutvärdet av *pid*).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:b7639e43ea1522d1e51207ad063425d5:l:sv",
+    "source": "*options* is an OR combination of flags.  If it contains :data:`WNOHANG` and there are no matching children in the requested state, ``(0, 0)`` is returned.  Otherwise, if there are no matching children that could be waited for, :exc:`ChildProcessError` is raised.  Other options that can be used are :data:`WUNTRACED` and :data:`WCONTINUED`.",
+    "previous": "*options* är en ELLER-kombination av flaggor.  Om den innehåller :data:`WNOHANG` och det inte finns några matchande barn i det begärda tillståndet returneras ``(0, 0)``.  Annars, om det inte finns några matchande barn som kan väntas på, :exc:`ChildProcessError`.  Andra alternativ som kan användas är :data:`WUNTRACED` och :data:`WCONTINUED`.",
+    "proposal": "*options* är en bitvis OR-kombination av flaggor. Om den innehåller :data:`WNOHANG` och det inte finns några matchande barnprocesser i det begärda tillståndet returneras ``(0, 0)``. Om det annars inte finns några matchande barnprocesser att vänta på kastas :exc:`ChildProcessError`. Andra alternativ som kan användas är :data:`WUNTRACED` och :data:`WCONTINUED`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:ab3849320a974315150f719543409f3b:l:sv",
+    "source": "On Windows: Wait for completion of a process given by process handle *pid*, and return a tuple containing *pid*, and its exit status shifted left by 8 bits (shifting makes cross-platform use of the function easier). A *pid* less than or equal to ``0`` has no special meaning on Windows, and raises an exception. The value of integer *options* has no effect. *pid* can refer to any process whose id is known, not necessarily a child process. The :func:`spawn\\* <spawnl>` functions called with :const:`P_NOWAIT` return suitable process handles.",
+    "previous": "I Windows: Väntar på att en process som anges med processhandtaget *pid* ska avslutas och returnerar en tupel som innehåller *pid* och dess utgångsstatus, förskjuten 8 bitar åt vänster (förskjutningen gör det lättare att använda funktionen på flera plattformar). En *pid* som är mindre än eller lika med ``0`` har ingen speciell betydelse i Windows, och ger upphov till ett undantag. Värdet på heltalet *options* har ingen effekt. *pid* kan referera till vilken process som helst vars id är känt, inte nödvändigtvis en barnprocess. Funktionerna :func:`spawn\\* <spawnl>` som anropas med :const:`P_NOWAIT` returnerar lämpliga processhandtag.",
+    "proposal": "I Windows: Väntar på att en process som anges med processhandtaget *pid* ska avslutas och returnerar en tupel som innehåller *pid* och dess utgångsstatus, förskjuten 8 bitar åt vänster (förskjutningen gör det lättare att använda funktionen på flera plattformar). En *pid* som är mindre än eller lika med ``0`` har ingen speciell betydelse i Windows, och ger upphov till ett undantag. Värdet på heltalet *options* har ingen effekt. *pid* kan referera till vilken process som helst vars id är känt, inte nödvändigtvis en barnprocess. Funktionerna :func:`spawn\\* <spawnl>` som anropas med :const:`P_NOWAIT` returnerar lämpliga processhandtag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:42a878667e83df7f0380e46a3e15d820:l:sv",
+    "source": "Similar to :func:`waitpid`, except no process id argument is given and a 3-element tuple containing the child's process id, exit status indication, and resource usage information is returned.  Refer to :func:`resource.getrusage` for details on resource usage information.  The *options* argument is the same as that provided to :func:`waitpid` and :func:`wait4`.",
+    "previous": "Liknar :func:`waitpid`, förutom att inget process-ID-argument anges och en tupel med tre element som innehåller barnets process-ID, avslutningsstatus och information om resursanvändning returneras.  Se :func:`resource.getrusage` för detaljer om information om resursanvändning.  Argumentet *options* är detsamma som det som anges i :func:`waitpid` och :func:`wait4`.",
+    "proposal": "Liknar :func:`waitpid`, förutom att inget process-ID-argument anges och en tupel med tre element som innehåller barnets process-ID, avslutningsstatus och information om resursanvändning returneras.  Se :func:`resource.getrusage` för detaljer om information om resursanvändning.  Argumentet *options* är detsamma som det som anges i :func:`waitpid` och :func:`wait4`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:97b8ca92af7abb9a16feca13d7ff27dc:l:sv",
+    "source": ":func:`waitstatus_to_exitcode` can be used to convert the exit status into an exitcode.",
+    "previous": ":func:`waitstatus_to_exitcode` kan användas för att konvertera utgångsstatus till en utgångskod.",
+    "proposal": ":func:`waitstatus_to_exitcode` kan användas för att konvertera utgångsstatus till en utgångskod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:a90e4ccdd846be912559489594b9ca1c:l:sv",
+    "source": "Similar to :func:`waitpid`, except a 3-element tuple, containing the child's process id, exit status indication, and resource usage information is returned.  Refer to :func:`resource.getrusage` for details on resource usage information.  The arguments to :func:`wait4` are the same as those provided to :func:`waitpid`.",
+    "previous": "Liknar :func:`waitpid`, förutom att en tupel med tre element returneras, som innehåller barnets process-ID, avslutningsstatusindikation och information om resursanvändning.  Se :func:`resource.getrusage` för detaljer om information om resursanvändning.  Argumenten till :func:`wait4` är desamma som de som anges till :func:`waitpid`.",
+    "proposal": "Liknar :func:`waitpid`, förutom att en tupel med tre element returneras, som innehåller barnets process-ID, avslutningsstatusindikation och information om resursanvändning.  Se :func:`resource.getrusage` för detaljer om information om resursanvändning.  Argumenten till :func:`wait4` är desamma som de som anges till :func:`waitpid`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:2383de62b22e41950baebe99a182d4a2:l:sv",
+    "source": "These are the possible values for *idtype* in :func:`waitid`. They affect how *id* is interpreted:",
+    "previous": "Detta är de möjliga värdena för *idtype* i :func:`waitid`. De påverkar hur *id* tolkas:",
+    "proposal": "Detta är de möjliga värdena för *idtype* i :func:`waitid`. De påverkar hur *id* tolkas:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:885fdd6bf70f13850a1b84dbb295370e:l:sv",
+    "source": ":data:`!P_PID` - wait for the child whose PID is *id*.",
+    "previous": ":data:`!P_PID` - vänta på det barn vars PID är *id*.",
+    "proposal": ":data:`!P_PID` - vänta på det barn vars PID är *id*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:328c9cbad893f7647bbb443e6e532ee3:l:sv",
+    "source": ":data:`!P_PGID` - wait for any child whose progress group ID is *id*.",
+    "previous": ":data:`!P_PGID` - vänta på alla barn vars progressgrupp-ID är *id*.",
+    "proposal": ":data:`!P_PGID` - vänta på valfri barnprocess vars processgrupps-ID är *id*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:f3dc2dae109478e672285e455cf11813:l:sv",
+    "source": ":data:`!P_ALL` - wait for any child; *id* is ignored.",
+    "previous": ":data:`!P_ALL` - vänta på valfritt barn; *id* ignoreras.",
+    "proposal": ":data:`!P_ALL` - vänta på valfritt barn; *id* ignoreras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:13da57f38a9821b8e0b1f6a9c72e0d93:l:sv",
+    "source": ":data:`!P_PIDFD` - wait for the child identified by the file descriptor *id* (a process file descriptor created with :func:`pidfd_open`).",
+    "previous": ":data:`!P_PIDFD` - vänta på det barn som identifieras av filbeskrivaren *id* (en processfilbeskrivare som skapats med :func:`pidfd_open`).",
+    "proposal": ":data:`!P_PIDFD` - vänta på det barn som identifieras av filbeskrivaren *id* (en processfilbeskrivare som skapats med :func:`pidfd_open`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:d8d2e1e89c32b5e3efe9833a2ad2ad38:l:sv",
+    "source": ":data:`!P_PIDFD` is only available on Linux >= 5.4.",
+    "previous": ":data:`!P_PIDFD` är endast tillgängligt på Linux >= 5.4.",
+    "proposal": ":data:`!P_PIDFD` är endast tillgängligt på Linux >= 5.4.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:0aa0f2537adb625e80be842b663de714:l:sv",
+    "source": "The :data:`!P_PIDFD` constant.",
+    "previous": "Konstanten :data:`!P_PIDFD`.",
+    "proposal": "Konstanten :data:`!P_PIDFD`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:362b311918a6f2770e974db223347db6:l:sv",
+    "source": "This *options* flag for :func:`waitpid`, :func:`wait3`, :func:`wait4`, and :func:`waitid` causes child processes to be reported if they have been continued from a job control stop since they were last reported.",
+    "previous": "Denna *options*-flagga för :func:`waitpid`, :func:`wait3`, :func:`wait4` och :func:`waitd` gör att underordnade processer rapporteras om de har fortsatt från ett jobbkontrollstopp sedan de senast rapporterades.",
+    "proposal": "Den här *options*-flaggan för :func:`waitpid`, :func:`wait3`, :func:`wait4` och :func:`waitid` gör att barnprocesser rapporteras om de har återupptagits efter ett stopp orsakat av jobbkontrollen sedan de senast rapporterades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:5f6f701f4070a661af44007b1f45306a:l:sv",
+    "source": "This *options* flag for :func:`waitid` causes child processes that have terminated to be reported.",
+    "previous": "Denna *options*-flagga för :func:`waitid` gör att barnprocesser som har avslutats rapporteras.",
+    "proposal": "Denna *options*-flagga för :func:`waitid` gör att barnprocesser som har avslutats rapporteras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:320b987889d543039e9d4e2ac5c83eb5:l:sv",
+    "source": "The other ``wait*`` functions always report children that have terminated, so this option is not available for them.",
+    "previous": "De andra ``wait*``\\-funktionerna rapporterar alltid barn som har avslutats, så det här alternativet är inte tillgängligt för dem.",
+    "proposal": "De andra ``wait*``\\-funktionerna rapporterar alltid barn som har avslutats, så det här alternativet är inte tillgängligt för dem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:087945930f44fe653b2f984278db87c9:l:sv",
+    "source": "This *options* flag for :func:`waitid` causes child processes that have been stopped by the delivery of a signal to be reported.",
+    "previous": "Denna *options*-flagga för :func:`waitid` gör att barnprocesser som har stoppats genom att en signal har levererats rapporteras.",
+    "proposal": "Denna *options*-flagga för :func:`waitid` gör att barnprocesser som har stoppats genom att en signal har levererats rapporteras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:c72feff479a560b4b5668bde3da36263:l:sv",
+    "source": "This option is not available for the other ``wait*`` functions.",
+    "previous": "Detta alternativ är inte tillgängligt för de andra funktionerna i ``wait*``.",
+    "proposal": "Detta alternativ är inte tillgängligt för de andra funktionerna i ``wait*``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:af7324b5ef95aec5a920e8c0e1a72655:l:sv",
+    "source": "This *options* flag for :func:`waitpid`, :func:`wait3`, and :func:`wait4` causes child processes to also be reported if they have been stopped but their current state has not been reported since they were stopped.",
+    "previous": "Denna *options*-flagga för :func:`waitpid`, :func:`wait3` och :func:`wait4` gör att barnprocesser också rapporteras om de har stoppats men deras aktuella tillstånd inte har rapporterats sedan de stoppades.",
+    "proposal": "Denna *options*-flagga för :func:`waitpid`, :func:`wait3` och :func:`wait4` gör att barnprocesser också rapporteras om de har stoppats men deras aktuella tillstånd inte har rapporterats sedan de stoppades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:5568b6da7f07728d916c16e100e7270c:l:sv",
+    "source": "This option is not available for :func:`waitid`.",
+    "previous": "Detta alternativ är inte tillgängligt för :func:`waitid`.",
+    "proposal": "Detta alternativ är inte tillgängligt för :func:`waitid`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:d730bd7c0ac33436e8b62d9c9a54c845:l:sv",
+    "source": "This *options* flag causes :func:`waitpid`, :func:`wait3`, :func:`wait4`, and :func:`waitid` to return right away if no child process status is available immediately.",
+    "previous": "Denna *options*-flagga gör att :func:`waitpid`, :func:`wait3`, :func:`wait4` och :func:`waitd` returneras direkt om ingen status för barnprocesser är tillgänglig omedelbart.",
+    "proposal": "Den här *options*-flaggan gör att :func:`waitpid`, :func:`wait3`, :func:`wait4` och :func:`waitid` återvänder direkt om ingen status för en barnprocess är tillgänglig omedelbart.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:69259a2bcf3ff84e45da585e172ea6e3:l:sv",
+    "source": "This *options* flag causes :func:`waitid` to leave the child in a waitable state, so that a later :func:`!wait*` call can be used to retrieve the child status information again.",
+    "previous": "Denna *options*-flagga gör att :func:`waitid` lämnar barnet i ett vänteläge, så att ett senare :func:`!wait*`\\-anrop kan användas för att hämta barnets statusinformation igen.",
+    "proposal": "Denna *options*-flagga gör att :func:`waitid` lämnar barnet i ett vänteläge, så att ett senare :func:`!wait*`\\-anrop kan användas för att hämta barnets statusinformation igen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:1dd7dbe5587f98aa9a34745579b8b472:l:sv",
+    "source": "These are the possible values for :attr:`!si_code` in the result returned by :func:`waitid`.",
+    "previous": "Det här är de möjliga värdena för :attr:`!si_code` i resultatet som returneras av :func:`waitid`.",
+    "proposal": "Det här är de möjliga värdena för :attr:`!si_code` i resultatet som returneras av :func:`waitid`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:bc9db6a0faa0886d33c15f7091c427bd:l:sv",
+    "source": "Added :data:`CLD_KILLED` and :data:`CLD_STOPPED` values.",
+    "previous": "Lagt till värdena :data:`CLD_KILLED` och :data:`CLD_STOPPED`.",
+    "proposal": "Lagt till värdena :data:`CLD_KILLED` och :data:`CLD_STOPPED`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:25524dedb306dc214cf391a146309814:l:sv",
+    "source": "Convert a wait status to an exit code.",
+    "previous": "Konvertera en väntestatus till en exitkod.",
+    "proposal": "Konvertera en väntestatus till en exitkod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:1a8c71a88d5b6195cf04a6c338a10da2:l:sv",
+    "source": "On Unix:",
+    "previous": "På Unix:",
+    "proposal": "På Unix:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:6985c29f93348676ea2e427ed166c83a:l:sv",
+    "source": "If the process exited normally (if ``WIFEXITED(status)`` is true), return the process exit status (return ``WEXITSTATUS(status)``): result greater than or equal to 0.",
+    "previous": "Om processen avslutades på normalt sätt (om ``WIFEXITED(status)`` är sant), returneras processens avslutningsstatus (return ``WEXITSTATUS(status)``): resultat större än eller lika med 0.",
+    "proposal": "Om processen avslutades på normalt sätt (om ``WIFEXITED(status)`` är sant), returneras processens avslutningsstatus (return ``WEXITSTATUS(status)``): resultat större än eller lika med 0.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:25fc0913de65c122830531a9ee6f6832:l:sv",
+    "source": "If the process was terminated by a signal (if ``WIFSIGNALED(status)`` is true), return ``-signum`` where *signum* is the number of the signal that caused the process to terminate (return ``-WTERMSIG(status)``): result less than 0.",
+    "previous": "Om processen avslutades av en signal (om ``WIFSIGNALED(status)`` är true), returnera ``\\-signum`` där *signum* är numret på den signal som orsakade att processen avslutades (returnera ``\\-WTERMSIG(status)``): resultat mindre än 0.",
+    "proposal": "Om processen avslutades av en signal (om ``WIFSIGNALED(status)`` är true), returnera ``\\-signum`` där *signum* är numret på den signal som orsakade att processen avslutades (returnera ``\\-WTERMSIG(status)``): resultat mindre än 0.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:028b8bf70619364cae393dad261049db:l:sv",
+    "source": "Otherwise, raise a :exc:`ValueError`.",
+    "previous": "I annat fall, skapa ett :exc:`ValueError`.",
+    "proposal": "I annat fall kastas :exc:`ValueError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:1b3a9f53ed77625d85952dd27b1e2430:l:sv",
+    "source": "On Windows, return *status* shifted right by 8 bits.",
+    "previous": "I Windows returneras *status* högerförskjutet med 8 bitar.",
+    "proposal": "I Windows returneras *status* högerförskjutet med 8 bitar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:12c7feeb3a76182b319c19eefe44556a:l:sv",
+    "source": "On Unix, if the process is being traced or if :func:`waitpid` was called with :data:`WUNTRACED` option, the caller must first check if ``WIFSTOPPED(status)`` is true. This function must not be called if ``WIFSTOPPED(status)`` is true.",
+    "previous": "Under Unix, om processen spåras eller om :func:`waitpid` anropades med :data:`WUNTRACED` som alternativ, måste anroparen först kontrollera om ``WIFSTOPPED(status)`` är sant. Denna funktion får inte anropas om ``WIFSTOPPED(status)`` är sant.",
+    "proposal": "Under Unix, om processen spåras eller om :func:`waitpid` anropades med :data:`WUNTRACED` som alternativ, måste anroparen först kontrollera om ``WIFSTOPPED(status)`` är sant. Denna funktion får inte anropas om ``WIFSTOPPED(status)`` är sant.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:58f01611cf3b61b9237efad998133545:l:sv",
+    "source": ":func:`WIFEXITED`, :func:`WEXITSTATUS`, :func:`WIFSIGNALED`, :func:`WTERMSIG`, :func:`WIFSTOPPED`, :func:`WSTOPSIG` functions.",
+    "previous": ":func:`WIFEXITED`, :func:`WEXITSTATUS`, :func:`WIFSIGNALED`, :func:`WTERMSIG`, :func:`WIFSTOPPED`, :func:`WSTOPSIG` funktioner.",
+    "proposal": "Funktionerna :func:`WIFEXITED`, :func:`WEXITSTATUS`, :func:`WIFSIGNALED`, :func:`WTERMSIG`, :func:`WIFSTOPPED` och :func:`WSTOPSIG`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:e329f788086cecea28fba3814f6118fb:l:sv",
+    "source": "The following functions take a process status code as returned by :func:`system`, :func:`wait`, or :func:`waitpid` as a parameter.  They may be used to determine the disposition of a process.",
+    "previous": "Följande funktioner tar en processstatuskod som returneras av :func:`system`, :func:`wait` eller :func:`waitpid` som parameter.  De kan användas för att avgöra vad som händer med en process.",
+    "proposal": "Följande funktioner tar en processstatuskod som returneras av :func:`system`, :func:`wait` eller :func:`waitpid` som parameter.  De kan användas för att avgöra vad som händer med en process.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:7716be811a16a9bb7d4dd3fcdbc3e192:l:sv",
+    "source": "Return ``True`` if a core dump was generated for the process, otherwise return ``False``.",
+    "previous": "Returnerar ``True`` om en kärndump genererades för processen, annars returneras ``False``.",
+    "proposal": "Returnerar ``True`` om en kärndump genererades för processen, annars returneras ``False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:35ab8997d67c600687f4e7682f9d6633:l:sv",
+    "source": "This function should be employed only if :func:`WIFSIGNALED` is true.",
+    "previous": "Denna funktion bör endast användas om :func:`WIFSIGNALED` är true.",
+    "proposal": "Den här funktionen bör bara användas om :func:`WIFSIGNALED` är sant.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:9acd605e21d1ae8c29a0436abb4b9fcd:l:sv",
+    "source": "Return ``True`` if a stopped child has been resumed by delivery of :const:`~signal.SIGCONT` (if the process has been continued from a job control stop), otherwise return ``False``.",
+    "previous": "Returnerar ``True`` om ett stoppat barn har återupptagits genom leverans av :const:`~signal.SIGCONT` (om processen har fortsatt från ett jobbkontrollstopp), annars returneras ``False``.",
+    "proposal": "Returnerar ``True`` om ett stoppat barn har återupptagits genom leverans av :const:`~signal.SIGCONT` (om processen har fortsatt från ett jobbkontrollstopp), annars returneras ``False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:f77f80264379a156b4fa3aa2c6902846:l:sv",
+    "source": "See :data:`WCONTINUED` option.",
+    "previous": "Se alternativet :data:`WCONTINUED`.",
+    "proposal": "Se alternativet :data:`WCONTINUED`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:664c0fa1b10be2d9cfc30164c8e6ab55:l:sv",
+    "source": "Return ``True`` if the process was stopped by delivery of a signal, otherwise return ``False``.",
+    "previous": "Returnerar ``True`` om processen stoppades genom att en signal levererades, annars returneras ``False``.",
+    "proposal": "Returnerar ``True`` om processen stoppades genom att en signal levererades, annars returneras ``False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
