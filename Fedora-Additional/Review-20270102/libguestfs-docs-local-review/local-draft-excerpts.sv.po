@@ -7666,6 +7666,395 @@ msgstr ""
 msgid "Useful targets are:"
 msgstr "Användbara mål är:"
 
+#. type: =item
+#: docs/guestfs-hacking.pod:607
+#, fuzzy
+msgid "C<make check>"
+msgstr "C<make check>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:609
+#, fuzzy
+msgid "Runs the regular test suite."
+msgstr "Kör den vanliga testsviten."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:611
+#, fuzzy
+msgid ""
+"This is implemented using the regular automake C<TESTS> target.  See the "
+"automake documentation for details."
+msgstr ""
+"Detta implementeras med automakes vanliga mål C<TESTS>. Se automakes "
+"dokumentation för mer information."
+
+#. type: =item
+#: docs/guestfs-hacking.pod:614
+#, fuzzy
+msgid "C<make check-valgrind>"
+msgstr "C<make check-valgrind>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:616
+#, fuzzy
+msgid "Runs a subset of the test suite under valgrind."
+msgstr "Kör en delmängd av testsviten under valgrind."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:618
+#, fuzzy
+msgid "See L</VALGRIND> below."
+msgstr "Se L</VALGRIND> nedan."
+
+#. type: =item
+#: docs/guestfs-hacking.pod:620
+#, fuzzy
+msgid "C<make check-valgrind-local-guests>"
+msgstr "C<make check-valgrind-local-guests>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:622
+#, fuzzy
+msgid ""
+"Runs a subset of the test suite under valgrind using locally installed "
+"libvirt guests (read-only)."
+msgstr ""
+"Kör en delmängd av testsviten under valgrind med lokalt installerade "
+"libvirt-gäster (skrivskyddat)."
+
+#. type: =item
+#: docs/guestfs-hacking.pod:625
+#, fuzzy
+msgid "C<make check-direct>"
+msgstr "C<make check-direct>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:627
+#, fuzzy
+msgid ""
+"Runs all tests using default appliance back-end.  This only has any effect "
+"if a non-default backend was selected using C<./configure --with-default-"
+"backend=...>"
+msgstr ""
+"Kör alla tester med hjälpsystemets standardbakände. Detta har bara någon "
+"effekt om en annan bakände valdes med C<./configure --with-default-"
+"backend=...>"
+
+#. type: =item
+#: docs/guestfs-hacking.pod:631
+#, fuzzy
+msgid "C<make check-valgrind-direct>"
+msgstr "C<make check-valgrind-direct>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:633
+#, fuzzy
+msgid ""
+"Run a subset of the test suite under valgrind using the default appliance "
+"back-end."
+msgstr ""
+"Kör en delmängd av testsviten under valgrind med hjälpsystemets "
+"standardbakände."
+
+#. type: =item
+#: docs/guestfs-hacking.pod:636
+#, fuzzy
+msgid "C<make check-with-upstream-qemu>"
+msgstr "C<make check-with-upstream-qemu>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:638
+#, fuzzy
+msgid ""
+"Runs all tests using a local qemu binary.  It looks for the qemu binary in "
+"QEMUDIR (defaults to F<$HOME/d/qemu>), but you can set this to another "
+"directory on the command line, eg:"
+msgstr ""
+"Kör alla tester med en lokal qemu-binär. QEMUDIR anger var qemu-binären söks"
+" (standardvärdet är F<$HOME/d/qemu>), men du kan ange en annan katalog på "
+"kommandoraden, till exempel:"
+
+#. type: verbatim
+#: docs/guestfs-hacking.pod:642
+#, no-wrap, fuzzy
+msgid ""
+" make check-with-upstream-qemu QEMUDIR=/usr/src/qemu\n"
+"\n"
+msgstr ""
+" make check-with-upstream-qemu QEMUDIR=/usr/src/qemu\n"
+"\n"
+
+#. type: =item
+#: docs/guestfs-hacking.pod:644
+#, fuzzy
+msgid "C<make check-with-upstream-libvirt>"
+msgstr "C<make check-with-upstream-libvirt>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:646
+#, fuzzy
+msgid ""
+"Runs all tests using a local libvirt.  This only has any effect if the "
+"libvirt backend was selected using C<./configure --with-default-"
+"backend=libvirt>"
+msgstr ""
+"Kör alla tester med en lokal libvirt. Detta har bara någon effekt om "
+"libvirt-bakänden valdes med C<./configure --with-default-backend=libvirt>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:650
+#, fuzzy
+msgid ""
+"It looks for libvirt in LIBVIRTDIR (defaults to F<$HOME/d/libvirt>), but you"
+" can set this to another directory on the command line, eg:"
+msgstr ""
+"LIBVIRTDIR anger var libvirt söks (standardvärdet är F<$HOME/d/libvirt>), "
+"men du kan ange en annan katalog på kommandoraden, till exempel:"
+
+#. type: verbatim
+#: docs/guestfs-hacking.pod:653
+#, no-wrap, fuzzy
+msgid ""
+" make check-with-upstream-libvirt LIBVIRTDIR=/usr/src/libvirt\n"
+"\n"
+msgstr ""
+" make check-with-upstream-libvirt LIBVIRTDIR=/usr/src/libvirt\n"
+"\n"
+
+#. type: =item
+#: docs/guestfs-hacking.pod:655
+#, fuzzy
+msgid "C<make check-slow>"
+msgstr "C<make check-slow>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:657
+#, fuzzy
+msgid "Runs some slow/long-running tests which are not run by default."
+msgstr "Kör några långsamma tester som inte körs som standard."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:659
+#, fuzzy
+msgid "To mark a test as slow/long-running:"
+msgstr "Så här markerar du ett test som långsamt:"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:665 docs/guestfs-hacking.pod:701
+#, fuzzy
+msgid ""
+"Add it to the list of C<TESTS> in the F<Makefile.am>, just like a normal "
+"test."
+msgstr ""
+"Lägg till det i listan C<TESTS> i F<Makefile.am>, precis som ett vanligt "
+"test."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:670
+#, fuzzy
+msgid ""
+"Modify the test so it checks if the C<SLOW=1> environment variable is set, "
+"and if I<not> set it skips (ie. returns with exit code 77).  If using "
+"F<tests/functions.sh>, you can call the function C<slow_test> for this."
+msgstr ""
+"Ändra testet så att det kontrollerar om miljövariabeln C<SLOW=1> är satt "
+"och, om den I<inte> är det, hoppar över testet (det vill säga returnerar "
+"avslutningskod 77). Om du använder F<tests/functions.sh> kan du anropa "
+"funktionen C<slow_test> för detta."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:677
+#, fuzzy
+msgid ""
+"Add a variable C<SLOW_TESTS> to the F<Makefile.am> listing the slow tests."
+msgstr ""
+"Lägg till variabeln C<SLOW_TESTS> i F<Makefile.am> med en lista över de "
+"långsamma testerna."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:682 docs/guestfs-hacking.pod:717
+#, fuzzy
+msgid "Add a rule to the F<Makefile.am>:"
+msgstr "Lägg till en regel i F<Makefile.am>:"
+
+#. type: verbatim
+#: docs/guestfs-hacking.pod:684
+#, no-wrap, fuzzy
+msgid ""
+" check-slow:\n"
+"   $(MAKE) check TESTS=\"$(SLOW_TESTS)\" SLOW=1\n"
+"\n"
+msgstr ""
+" check-slow:\n"
+"   $(MAKE) check TESTS=\"$(SLOW_TESTS)\" SLOW=1\n"
+"\n"
+
+#. type: =item
+#: docs/guestfs-hacking.pod:689
+#, fuzzy
+msgid "C<sudo make check-root>"
+msgstr "C<sudo make check-root>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:691
+#, fuzzy
+msgid ""
+"Runs some tests which require root privileges.  These are supposed to be "
+"safe, but take care.  You have to run this as root (eg. using L<sudo(8)> "
+"explicitly)."
+msgstr ""
+"Kör några tester som kräver root-behörighet. De ska vara säkra, men var "
+"försiktig. Du måste uttryckligen köra detta som root, till exempel med "
+"L<sudo(8)>."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:695
+#, fuzzy
+msgid "To mark a test as requiring root:"
+msgstr "Så här markerar du ett test som kräver root:"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:706
+#, fuzzy
+msgid ""
+"Modify the test so it checks if euid == 0, and if I<not> set it skips (ie. "
+"returns with exit code 77).  If using F<tests/functions.sh>, you can call "
+"the function C<root_test> for this."
+msgstr ""
+"Ändra testet så att det kontrollerar om euid == 0 och, om det I<inte> är "
+"det, hoppar över testet (det vill säga returnerar avslutningskod 77). Om du "
+"använder F<tests/functions.sh> kan du anropa funktionen C<root_test> för "
+"detta."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:712
+#, fuzzy
+msgid ""
+"Add a variable C<ROOT_TESTS> to the F<Makefile.am> listing the root tests."
+msgstr ""
+"Lägg till variabeln C<ROOT_TESTS> i F<Makefile.am> med en lista över "
+"roottesterna."
+
+#. type: verbatim
+#: docs/guestfs-hacking.pod:719
+#, no-wrap, fuzzy
+msgid ""
+" check-root:\n"
+"   $(MAKE) check TESTS=\"$(ROOT_TESTS)\"\n"
+"\n"
+msgstr ""
+" check-root:\n"
+"   $(MAKE) check TESTS=\"$(ROOT_TESTS)\"\n"
+"\n"
+
+#. type: =item
+#: docs/guestfs-hacking.pod:724
+#, fuzzy
+msgid "C<make check-all>"
+msgstr "C<make check-all>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:726
+#, fuzzy
+msgid "Equivalent to running all C<make check*> rules except C<check-root>."
+msgstr "Motsvarar att köra alla regler för C<make check*> utom C<check-root>."
+
+#. type: =item
+#: docs/guestfs-hacking.pod:728
+#, fuzzy
+msgid "C<make check-release>"
+msgstr "C<make check-release>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:730
+#, fuzzy
+msgid ""
+"Runs a subset of C<make check*> rules that are required to pass before a "
+"tarball can be released.  Currently this is:"
+msgstr ""
+"Kör en delmängd av reglerna för C<make check*> som måste godkännas innan ett"
+" källkodsarkiv kan släppas. För närvarande är dessa:"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:737
+#, fuzzy
+msgid "check"
+msgstr "check"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:741
+#, fuzzy
+msgid "check-valgrind"
+msgstr "check-valgrind"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:745
+#, fuzzy
+msgid "check-direct"
+msgstr "check-direct"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:749
+#, fuzzy
+msgid "check-valgrind-direct"
+msgstr "check-valgrind-direct"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:753
+#, fuzzy
+msgid "check-slow"
+msgstr "check-slow"
+
+#. type: =item
+#: docs/guestfs-hacking.pod:757
+#, fuzzy
+msgid "C<make installcheck>"
+msgstr "C<make installcheck>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:759
+#, fuzzy
+msgid "Run C<make check> on the installed copy of libguestfs."
+msgstr "Kör C<make check> på den installerade kopian av libguestfs."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:761
+#, fuzzy
+msgid ""
+"The version of installed libguestfs being tested, and the version of the "
+"libguestfs source tree must be the same."
+msgstr ""
+"Versionen av installerad libguestfs som testas och versionen av libguestfs "
+"källkodsträd måste vara desamma."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:764
+#, fuzzy
+msgid "Do:"
+msgstr "Gör så här:"
+
+#. type: verbatim
+#: docs/guestfs-hacking.pod:766
+#, no-wrap, fuzzy
+msgid ""
+" ./configure\n"
+" make clean ||:\n"
+" make\n"
+" make installcheck\n"
+"\n"
+msgstr ""
+" ./configure\n"
+" make clean ||:\n"
+" make\n"
+" make installcheck\n"
+"\n"
+
+#. type: =head2
+#: docs/guestfs-hacking.pod:773
+#, fuzzy
+msgid "VALGRIND"
+msgstr "VALGRIND"
+
 #. type: textblock
 #: docs/guestfs-release-notes-1.34.pod:353
 #, fuzzy
