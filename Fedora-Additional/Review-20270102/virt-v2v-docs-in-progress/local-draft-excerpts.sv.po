@@ -4425,6 +4425,825 @@ msgstr ""
 "Export Storage Domain förklarades föråldrad i oVirt 4, så vi räknar med att "
 "metoden kommer att sluta fungera någon gång i framtiden."
 
+#. type: =item
+#: docs/virt-v2v-output-ovirt.pod:53
+msgid "B<-o vdsm>"
+msgstr "B<-o vdsm>"
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:55
+msgid ""
+"This is the old method used internally by the oVirt user interface.  It is "
+"never intended to be used directly by end users."
+msgstr ""
+"Det här är den äldre metoden som används internt av oVirt-gränssnittet. Den "
+"är inte avsedd att användas direkt av slutanvändare."
+
+#. type: =head1
+#: docs/virt-v2v-output-ovirt.pod:60
+msgid "OUTPUT TO OVIRT"
+msgstr "UTDATA TILL OVIRT"
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:62
+msgid ""
+"This new method to upload guests to oVirt directly via the REST API requires"
+" oVirt E<ge> 4.2."
+msgstr ""
+"Den här nya metoden för att ladda upp gäster direkt till oVirt via REST-"
+"API:t kräver oVirt E<ge> 4.2."
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:65
+msgid ""
+"You need to specify I<-o ovirt-upload> as well as the following extra "
+"parameters:"
+msgstr "Du måste ange I<-o ovirt-upload> och följande extra parametrar:"
+
+#. type: =item
+#: docs/virt-v2v-output-ovirt.pod:70
+msgid "I<-oc> C<https://ovirt-engine.example.com/ovirt-engine/api>"
+msgstr "I<-oc> C<https://ovirt-engine.example.com/ovirt-engine/api>"
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:72
+msgid ""
+"The URL of the REST API which is usually the server name with C</ovirt-"
+"engine/api> appended, but might be different if you installed oVirt Engine "
+"on a different path."
+msgstr ""
+"URL:en till REST-API:t är vanligtvis servernamnet följt av C</ovirt-"
+"engine/api>, men den kan vara annorlunda om du installerade oVirt Engine på "
+"en annan sökväg."
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:76
+msgid ""
+"You can optionally add a username and port number to the URL.  If the "
+"username is not specified then virt-v2v defaults to using C<admin@internal> "
+"which is the typical superuser account for oVirt instances."
+msgstr ""
+"Du kan också lägga till ett användarnamn och ett portnummer till URL:en. Om "
+"du inte anger något användarnamn använder virt-v2v som standard "
+"C<admin@internal>, det vanliga superanvändarkontot för oVirt-instanser."
+
+#. type: =item
+#: docs/virt-v2v-output-ovirt.pod:81
+msgid "I<-of raw>"
+msgstr "I<-of raw>"
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:83
+msgid ""
+"Currently you must use I<-of raw> and you cannot use I<-oa preallocated>."
+msgstr ""
+"För närvarande måste du använda I<-of raw> och får inte använda I<-oa "
+"preallocated>."
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:85
+msgid "These restrictions will be loosened in a future version."
+msgstr "Dessa begränsningar kommer att lättas i en framtida version."
+
+#. type: =item
+#: docs/virt-v2v-output-ovirt.pod:87
+msgid "I<-op> F<password-file>"
+msgstr "I<-op> F<password-file>"
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:89
+msgid ""
+"A file containing a password to be used when connecting to the oVirt engine."
+"  Note the file should contain the whole password, B<without any trailing "
+"newline>, and for security the file should have mode C<0600> so that others "
+"cannot read it."
+msgstr ""
+"En fil med lösenordet som ska användas vid anslutning till oVirt Engine. "
+"Observera att filen ska innehålla hela lösenordet B<utan avslutande "
+"radbrytning>. Av säkerhetsskäl bör filen ha läget C<0600> så att andra inte "
+"kan läsa den."
+
+#. type: =item
+#: docs/virt-v2v-output-ovirt.pod:94
+msgid "I<-os> C<ovirt-data>"
+msgstr "I<-os> C<ovirt-data>"
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:96
+msgid "The storage domain."
+msgstr "Lagringsdomänen."
+
+#. type: =item
+#: docs/virt-v2v-output-ovirt.pod:98
+msgid "I<-oo ovirt-cafile=>F<ca.pem>"
+msgstr "I<-oo ovirt-cafile=>F<ca.pem>"
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:100
+msgid ""
+"The F<ca.pem> file (Certificate Authority), copied from F</etc/pki/ovirt-"
+"engine/ca.pem> on the oVirt engine."
+msgstr ""
+"Filen F<ca.pem> (certifikatutfärdare), kopierad från F</etc/pki/ovirt-"
+"engine/ca.pem> på oVirt Engine."
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:103
+msgid ""
+"If I<-oo ovirt-verifypeer> is enabled then this option can be used to "
+"control which CA is used to verify the client’s identity.  If this option is"
+" not used then the system’s global trust store is used."
+msgstr ""
+"Om I<-oo ovirt-verifypeer> är aktiverat kan du använda det här alternativet "
+"för att styra vilken certifikatutfärdare som används för att verifiera "
+"klientens identitet. Om alternativet inte används används systemets globala "
+"betrodda certifikatlager."
+
+#. type: =item
+#: docs/virt-v2v-output-ovirt.pod:108
+msgid "I<-oo ovirt-cluster=>C<CLUSTERNAME>"
+msgstr "I<-oo ovirt-cluster=>C<CLUSTERNAME>"
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:110
+msgid "Set the oVirt Cluster Name.  If not given it uses C<Default>."
+msgstr ""
+"Ange namnet på oVirt-klustret. Om inget namn anges används C<Default>."
+
+#. type: =item
+#: docs/virt-v2v-output-ovirt.pod:112
+msgid "I<-oo ovirt-disk-uuid=>C<UUID>"
+msgstr "I<-oo ovirt-disk-uuid=>C<UUID>"
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:114
+msgid ""
+"This option can used to manually specify UUIDs for the disks when creating "
+"the virtual machine.  If not specified, the oVirt engine will generate "
+"random UUIDs for the disks.  Please note that:"
+msgstr ""
+"Med det här alternativet kan du ange UUID:er för diskarna manuellt när den "
+"virtuella maskinen skapas. Om du inte anger dem skapar oVirt Engine "
+"slumpmässiga UUID:er för diskarna. Observera att"
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:122
+msgid ""
+"you B<must> pass as many I<-oo ovirt-disk-uuid=UUID> options as the amount "
+"of disks in the guest"
+msgstr ""
+"du B<måste> ange lika många I<-oo ovirt-disk-uuid=UUID>-alternativ som det "
+"finns diskar i gästen"
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:127
+msgid "the specified UUIDs must not conflict with the UUIDs of existing disks"
+msgstr ""
+"de angivna UUID:erna inte får komma i konflikt med UUID:erna för befintliga "
+"diskar"
+
+#. type: =item
+#: docs/virt-v2v-output-ovirt.pod:131
+msgid "I<-oo ovirt-proxy>"
+msgstr "I<-oo ovirt-proxy>"
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:133
+msgid ""
+"Proxy the upload through oVirt Engine.  This is slower than uploading "
+"directly to the oVirt node but may be necessary if you do not have direct "
+"network access to the nodes."
+msgstr ""
+"Skicka uppladdningen via oVirt Engine. Det är långsammare än att ladda upp "
+"direkt till oVirt-noden men kan vara nödvändigt om du saknar direkt "
+"nätverksåtkomst till noderna."
+
+#. type: =item
+#: docs/virt-v2v-output-ovirt.pod:137
+msgid "I<-oo ovirt-verifypeer>"
+msgstr "I<-oo ovirt-verifypeer>"
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:139
+msgid ""
+"Verify the oVirt server’s identity by checking the server‘s certificate "
+"against the Certificate Authority."
+msgstr ""
+"Verifiera oVirt-serverns identitet genom att kontrollera serverns certifikat"
+" mot certifikatutfärdaren."
+
+#. type: =head1
+#: docs/virt-v2v-output-ovirt.pod:144
+msgid "OUTPUT TO EXPORT STORAGE DOMAIN"
+msgstr "UTDATA TILL EXPORTLAGRINGSDOMÄNEN"
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:146
+msgid ""
+"This section only applies to the I<-o ovirt> output mode.  If you use "
+"virt-v2v from the oVirt user interface, then behind the scenes the import is"
+" managed by VDSM using the I<-o vdsm> output mode (which end users should "
+"not try to use directly)."
+msgstr ""
+"Det här avsnittet gäller bara utdataläget I<-o ovirt>. Om du använder "
+"virt-v2v från oVirt-gränssnittet hanterar VDSM importen i bakgrunden med "
+"utdataläget I<-o vdsm>, som slutanvändare inte bör försöka använda direkt."
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:151
+msgid ""
+"You have to specify I<-o ovirt> and an I<-os> option that points to the "
+"oVirt Export Storage Domain.  You can either specify the NFS server and "
+"mountpoint, eg. S<C<-os ovirt-storage:/ovirt/export>>, or you can mount that"
+" first and point to the directory where it is mounted, eg. S<C<-os "
+"/tmp/mnt>>.  Be careful not to point to the Data Storage Domain by accident "
+"as that will not work."
+msgstr ""
+"Du måste ange I<-o ovirt> och ett I<-os>-alternativ som pekar på oVirt "
+"Export Storage Domain. Du kan antingen ange NFS-servern och "
+"monteringspunkten, till exempel S<C<-os ovirt-storage:/ovirt/export>>, eller"
+" först montera den och ange katalogen där den är monterad, till exempel "
+"S<C<-os /tmp/mnt>>. Se till att du inte av misstag pekar på Data Storage "
+"Domain, eftersom det inte fungerar."
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:158
+msgid ""
+"On successful completion virt-v2v will have written the new guest to the "
+"Export Storage Domain, but it will not yet be ready to run.  It must be "
+"imported into oVirt using the UI before it can be used."
+msgstr ""
+"När virt-v2v har slutförts har det skrivit den nya gästen till Export "
+"Storage Domain, men gästen är ännu inte klar att köras. Den måste importeras"
+" till oVirt via användargränssnittet innan den kan användas."
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:162
+msgid ""
+"In oVirt E<ge> 2.2 this is done from the Storage tab.  Select the export "
+"domain the guest was written to.  A pane will appear underneath the storage "
+"domain list displaying several tabs, one of which is \"VM Import\".  The "
+"converted guest will be listed here.  Select the appropriate guest an click "
+"\"Import\".  See the oVirt documentation for additional details."
+msgstr ""
+"I oVirt E<ge> 2.2 görs detta från fliken Storage. Välj exportdomänen som "
+"gästen skrevs till. Under listan med lagringsdomäner visas en ruta med flera"
+" flikar, däribland ”VM Import”. Den konverterade gästen visas här. Välj rätt"
+" gäst och klicka på ”Import”. Se oVirt-dokumentationen för fler detaljer."
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:169
+msgid ""
+"If you export several guests, then you can import them all at the same time "
+"through the UI."
+msgstr ""
+"Om du exporterar flera gäster kan du importera dem alla samtidigt via "
+"gränssnittet."
+
+#. type: =head2
+#: docs/virt-v2v-output-ovirt.pod:172
+msgid "Testing oVirt conversions"
+msgstr "Testa oVirt-konverteringar"
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:174
+msgid ""
+"If you do not have an oVirt instance to test against, then you can test "
+"conversions by creating a directory structure which looks enough like a "
+"oVirt Export Storage Domain to trick virt-v2v:"
+msgstr ""
+"Om du saknar en oVirt-instans att testa mot kan du testa konverteringar "
+"genom att skapa en katalogstruktur som liknar en oVirt Export Storage Domain"
+" tillräckligt mycket för att virt-v2v ska acceptera den:"
+
+#. type: verbatim
+#: docs/virt-v2v-output-ovirt.pod:178
+#, no-wrap
+msgid ""
+" uuid=`uuidgen`\n"
+" mkdir /tmp/ovirt\n"
+" mkdir /tmp/ovirt/$uuid\n"
+" mkdir /tmp/ovirt/$uuid/images\n"
+" mkdir /tmp/ovirt/$uuid/master\n"
+" mkdir /tmp/ovirt/$uuid/master/vms\n"
+" touch /tmp/ovirt/$uuid/dom_md\n"
+" virt-v2v [...] -o ovirt -os /tmp/ovirt\n"
+"\n"
+msgstr ""
+" uuid=`uuidgen`\n"
+" mkdir /tmp/ovirt\n"
+" mkdir /tmp/ovirt/$uuid\n"
+" mkdir /tmp/ovirt/$uuid/images\n"
+" mkdir /tmp/ovirt/$uuid/master\n"
+" mkdir /tmp/ovirt/$uuid/master/vms\n"
+" touch /tmp/ovirt/$uuid/dom_md\n"
+" virt-v2v [...] -o ovirt -os /tmp/ovirt\n"
+"\n"
+
+#. type: =head2
+#: docs/virt-v2v-output-ovirt.pod:187
+msgid "Debugging oVirt import failures"
+msgstr "Felsöka misslyckade oVirt-importer"
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:189
+msgid ""
+"When you export to the oVirt Export Storage Domain, and then import that "
+"guest through the oVirt UI, you may encounter an import failure.  Diagnosing"
+" these failures is infuriatingly difficult as the UI generally hides the "
+"true reason for the failure."
+msgstr ""
+"När du exporterar till oVirt Export Storage Domain och sedan importerar "
+"gästen via oVirt-gränssnittet kan importen misslyckas. Det är frustrerande "
+"svårt att felsöka sådana fel eftersom gränssnittet vanligtvis döljer den "
+"verkliga orsaken."
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:194
+msgid "There are several log files of interest:"
+msgstr "Det finns flera intressanta loggfiler:"
+
+#. type: =item
+#: docs/virt-v2v-output-ovirt.pod:198
+msgid "F</var/log/vdsm/import/>"
+msgstr "F</var/log/vdsm/import/>"
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:200
+msgid ""
+"In oVirt E<ge> 4.1.0, VDSM preserves the virt-v2v log file for 30 days in "
+"this directory."
+msgstr ""
+"I oVirt E<ge> 4.1.0 bevarar VDSM virt-v2v-loggfilen i den här katalogen i 30"
+" dagar."
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:203
+msgid ""
+"This directory is found on the host which performed the conversion.  The "
+"host can be selected in the import dialog, or can be found under the "
+"C<Events> tab in oVirt administration."
+msgstr ""
+"Katalogen finns på värden som utförde konverteringen. Värden kan väljas i "
+"importdialogen eller hittas under fliken C<Events> i oVirt-administrationen."
+
+#. type: =item
+#: docs/virt-v2v-output-ovirt.pod:207
+msgid "F</var/log/vdsm/vdsm.log>"
+msgstr "F</var/log/vdsm/vdsm.log>"
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:209
+msgid ""
+"As above, this file is present on the host which performed the conversion.  "
+"It contains detailed error messages from low-level operations executed by "
+"VDSM, and is useful if the error was not caused by virt-v2v, but by VDSM."
+msgstr ""
+"Även den här filen finns på värden som utförde konverteringen. Den "
+"innehåller detaljerade felmeddelanden från lågnivååtgärder som VDSM utförde "
+"och är användbar om felet orsakades av VDSM i stället för virt-v2v."
+
+#. type: =item
+#: docs/virt-v2v-output-ovirt.pod:214
+msgid "F</var/log/ovirt-engine/engine.log>"
+msgstr "F</var/log/ovirt-engine/engine.log>"
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:216
+msgid ""
+"This log file is stored on the oVirt server.  It contains more detail for "
+"any errors caused by the oVirt GUI."
+msgstr ""
+"Den här loggfilen lagras på oVirt-servern. Den innehåller fler detaljer om "
+"fel som orsakas av oVirt-gränssnittet."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:3
+msgid "virt-v2v-release-notes - virt-v2v release notes for 1.42"
+msgstr "virt-v2v-release-notes – Versionsanteckningar för virt-v2v 1.42"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:7
+msgid ""
+"These are the release notes for S<B<virt-v2v 1.42>>, released on S<B<16th "
+"April 2020>>."
+msgstr ""
+"Det här är versionsanteckningarna för S<B<virt-v2v 1.42>>, som släpptes den "
+"S<B<16 april 2020>>."
+
+#. type: =head2
+#: docs/virt-v2v-release-notes-1.42.pod:10
+#: docs/virt-v2v-release-notes-2.0.pod:19
+#: docs/virt-v2v-release-notes-2.10.pod:18
+#: docs/virt-v2v-release-notes-2.12.pod:18
+#: docs/virt-v2v-release-notes-2.2.pod:20
+#: docs/virt-v2v-release-notes-2.4.pod:18
+#: docs/virt-v2v-release-notes-2.6.pod:18
+#: docs/virt-v2v-release-notes-2.8.pod:18
+msgid "New features"
+msgstr "Nya funktioner"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:12
+msgid ""
+"This is the first release where virt-v2v lives in a separate repository from"
+" libguestfs.  The two projects are now broadly decoupled from one another."
+msgstr ""
+"Det här är den första utgåvan där virt-v2v finns i ett separat arkiv från "
+"libguestfs. De två projekten är nu till stor del frikopplade från varandra."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:16
+msgid ""
+"Add a new I<-o json> output mode.  Primarily this is used to do conversions "
+"to KubeVirt (Pino Toscano)."
+msgstr ""
+"Lägg till ett nytt utdataläge I<-o json>. Det används främst för "
+"konvertering till KubeVirt (Pino Toscano)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:19
+msgid ""
+"Use new libvirt C<E<lt>firmwareE<gt>> feature to get the source guest "
+"firmware (Pino Toscano)."
+msgstr ""
+"Använd libvirts nya funktion C<E<lt>firmwareE<gt>> för att hämta källgästens"
+" fasta programvara (Pino Toscano)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:22
+msgid ""
+"virt-v2v I<-o rhv-upload> new option I<-oo rhv-disk-uuid> allows disk UUIDs "
+"to be specified.  Also I<-oo rhv-cafile> is now optional (Pino Toscano)."
+msgstr ""
+"Det nya alternativet I<-oo rhv-disk-uuid> för virt-v2v I<-o rhv-upload> gör "
+"det möjligt att ange diskarnas UUID:er. Även I<-oo rhv-cafile> är nu "
+"valfritt (Pino Toscano)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:26
+msgid ""
+"Conversions over ssh now use L<nbdkit-ssh-plugin(1)> instead of the QEMU ssh"
+" driver.  Similarly L<nbdkit-curl-plugin(1)> is used instead of the QEMU "
+"curl driver.  This allowed us to add more flexible features such as password"
+" authentication, bandwidth throttling (new I<--bandwidth> option), "
+"readahead, and automatic retry on network failures."
+msgstr ""
+"Konverteringar via SSH använder nu L<nbdkit-ssh-plugin(1)> i stället för "
+"QEMUs SSH-drivrutin. På samma sätt används L<nbdkit-curl-plugin(1)> i "
+"stället för QEMUs curl-drivrutin. Det gjorde det möjligt att lägga till mer "
+"flexibla funktioner som lösenordsautentisering, bandbreddsbegränsning (det "
+"nya alternativet I<--bandwidth>), förinläsning och automatiska nya försök "
+"vid nätverksfel."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:33
+msgid ""
+"For Windows guests, QEMU Guest Agent MSI may now be installed (Tomáš "
+"Golembiovský)."
+msgstr ""
+"För Windows-gäster kan MSI-paketet för QEMU Guest Agent nu installeras "
+"(Tomáš Golembiovský)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:38
+msgid "In I<-o libvirt> mode, support Windows Server 2019 (Pino Toscano)."
+msgstr "Ge stöd för Windows Server 2019 i läget I<-o libvirt> (Pino Toscano)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:40
+msgid "Fix Ubuntu Server conversions (Pino Toscano)."
+msgstr "Rätta konverteringar av Ubuntu Server (Pino Toscano)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:42
+msgid ""
+"Fix installation of qemu-ga by only installing arch-specific files in the "
+"guest (Pino Toscano)."
+msgstr ""
+"Rätta installationen av qemu-ga genom att bara installera "
+"arkitekturspecifika filer i gästen (Pino Toscano)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:45
+msgid ""
+"Delay installation of qemu-ga until after virtio-win drivers have been "
+"installed and rebooted (Tomáš Golembiovský)."
+msgstr ""
+"Skjut upp installationen av qemu-ga tills virtio-win-drivrutinerna har "
+"installerats och systemet har startats om (Tomáš Golembiovský)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:48
+msgid ""
+"Save the log from running RHEV-APT installer to allow debugging (Tomáš "
+"Golembiovský)."
+msgstr ""
+"Spara loggen från körningen av RHEV-APT-installationsprogrammet så att "
+"problem kan felsökas (Tomáš Golembiovský)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:51
+msgid ""
+"Check RHV cluster exists before trying to convert when using I<-o rhv-"
+"upload> mode.  Also allows us to detect and reject various other conditions "
+"early.  (Pino Toscano)."
+msgstr ""
+"Kontrollera att RHV-klustret finns innan konverteringen påbörjas i läget "
+"I<-o rhv-upload>. Det gör det också möjligt att tidigt upptäcka och avvisa "
+"flera andra villkor. (Pino Toscano)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:55
+msgid "Label nbdkit sockets correctly for SELinux/sVirt (Martin Kletzander)."
+msgstr "Märk nbdkit-socklar korrekt för SELinux/sVirt (Martin Kletzander)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:58
+msgid "You can use a block device as the Windows virtio driver ISO."
+msgstr ""
+"Du kan använda en blockenhet som ISO-avbildning för Windows virtio-"
+"drivrutiner."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:60
+msgid ""
+"Multiple fixes to RHV uploads: Set C<DISKTYPE> field correctly when "
+"converting to RHV and VDSM.  Properly clean up on failure.  Display disk ID "
+"in error messages, and log script parameters, to help with debugging.  "
+"Multiple code cleanups.  (Nir Soffer)."
+msgstr ""
+"Flera rättningar för RHV-uppladdningar. Ställ in fältet C<DISKTYPE> korrekt "
+"vid konvertering till RHV och VDSM. Städa upp ordentligt vid fel. Visa disk-"
+"ID i felmeddelanden och logga skriptparametrar för att underlätta "
+"felsökning. Flera kodstädningar. (Nir Soffer)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:65
+msgid "Support conversions to RHV in qcow2 format (Nir Soffer)."
+msgstr "Ge stöd för konvertering till RHV i qcow2-format (Nir Soffer)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:67
+msgid ""
+"Fix detection of disk status and failures after conversion to RHV (Daniel "
+"Erez)."
+msgstr ""
+"Rätta identifieringen av diskstatus och fel efter konvertering till RHV "
+"(Daniel Erez)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:70
+msgid ""
+"Cancel disk transfer and remove uploaded disks on failure of conversion to "
+"RHV (Pino Toscano)."
+msgstr ""
+"Avbryt disköverföringen och ta bort uppladdade diskar om konverteringen till"
+" RHV misslyckas (Pino Toscano)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:73
+msgid ""
+"Images containing small holes (sparse regions) should now convert faster "
+"(Nir Soffer)."
+msgstr ""
+"Avbildningar med små hål, glesa områden, bör nu konverteras snabbare (Nir "
+"Soffer)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:76
+msgid ""
+"The L<nbdkit-cacheextents-filter(1)> is used to accelerate sources which "
+"have slow sparseness detection, primarily this means VMware sources using "
+"VDDK (Martin Kletzander)."
+msgstr ""
+"L<nbdkit-cacheextents-filter(1)> används för att påskynda källor där "
+"identifieringen av glesa områden går långsamt, främst VMware-källor som "
+"använder VDDK (Martin Kletzander)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:80
+msgid ""
+"Require at least 100 free inodes on each guest filesystem before doing "
+"conversion, since lack of inodes could cause conversion failures (Pino "
+"Toscano)."
+msgstr ""
+"Kräv minst 100 lediga inoder på varje av gästens filsystem före "
+"konverteringen, eftersom brist på inoder kan leda till konverteringsfel "
+"(Pino Toscano)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:84
+msgid "Fix osinfo output for CentOS 8 conversions (Pino Toscano)."
+msgstr "Rätta osinfo-utdata för konverteringar av CentOS 8 (Pino Toscano)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:86
+msgid ""
+"VMware tools are now removed from Windows guests automatically in most cases"
+" (Pino Toscano)."
+msgstr ""
+"VMware Tools tas nu automatiskt bort från Windows-gäster i de flesta fall "
+"(Pino Toscano)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:89
+msgid ""
+"I<-i ova> mode no longer reads the whole input OVF into memory, but parses "
+"it off disk (Pino Toscano)."
+msgstr ""
+"Läget I<-i ova> läser inte längre in hela OVF-filen i minnet utan tolkar den"
+" direkt från disken (Pino Toscano)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:92
+msgid ""
+"When converting to OpenStack, we now wait up to 5 minutes (instead of 60 "
+"seconds) for the Cinder volume to get attached to the conversion appliance, "
+"since in some cases it was taking a long time."
+msgstr ""
+"Vid konvertering till OpenStack väntar vi nu upp till 5 minuter i stället "
+"för 60 sekunder på att Cinder-volymen ska anslutas till "
+"konverteringsapparaten, eftersom det i vissa fall tog lång tid."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:96
+msgid ""
+"If using a new enough version of nbdkit, virt-v2v logs should be much less "
+"verbose."
+msgstr ""
+"Med en tillräckligt ny version av nbdkit bör virt-v2v-loggarna vara "
+"betydligt mindre utförliga."
+
+#. type: =head2
+#: docs/virt-v2v-release-notes-1.42.pod:99
+#: docs/virt-v2v-release-notes-2.0.pod:15
+#: docs/virt-v2v-release-notes-2.10.pod:14
+#: docs/virt-v2v-release-notes-2.12.pod:14
+#: docs/virt-v2v-release-notes-2.2.pod:12
+#: docs/virt-v2v-release-notes-2.4.pod:14
+#: docs/virt-v2v-release-notes-2.6.pod:14
+#: docs/virt-v2v-release-notes-2.8.pod:14
+msgid "Security"
+msgstr "Säkerhet"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:101
+#: docs/virt-v2v-release-notes-2.0.pod:17
+msgid "There were no security-related bugs found in this release."
+msgstr "Inga säkerhetsrelaterade fel hittades i den här utgåvan."
+
+#. type: =head2
+#: docs/virt-v2v-release-notes-1.42.pod:103
+#: docs/virt-v2v-release-notes-2.0.pod:113
+#: docs/virt-v2v-release-notes-2.10.pod:152
+#: docs/virt-v2v-release-notes-2.12.pod:97
+#: docs/virt-v2v-release-notes-2.2.pod:106
+#: docs/virt-v2v-release-notes-2.4.pod:75
+#: docs/virt-v2v-release-notes-2.6.pod:71
+#: docs/virt-v2v-release-notes-2.8.pod:143
+msgid "Build changes"
+msgstr "Byggändringar"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:105
+msgid ""
+"Libguestfs E<ge> 1.40 is required, it is now packaged and distributed "
+"separately from virt-v2v.  For developers you can use a locally built (and "
+"not installed) copy of libguestfs."
+msgstr ""
+"Libguestfs E<ge> 1.40 krävs och paketeras och distribueras nu separat från "
+"virt-v2v. Som utvecklare kan du använda en lokalt byggd, oinstallerad kopia "
+"av libguestfs."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:109
+msgid ""
+"Libvirt is now required to build virt-v2v.  Additionally you will require "
+"the OCaml bindings to libvirt (L<https://libvirt.org/ocaml/>), although a "
+"copy is bundled for now (it will be removed later).  (Pino Toscano)."
+msgstr ""
+"Libvirt krävs nu för att bygga virt-v2v. Dessutom behöver du OCaml-"
+"bindningarna till libvirt (L<https://libvirt.org/ocaml/>). Tills vidare "
+"medföljer en kopia som senare kommer att tas bort. (Pino Toscano)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:114
+msgid ""
+"Libosinfo is required to build virt-v2v.  It is used to query information "
+"about guest drivers.  (Pino Toscano)."
+msgstr ""
+"Libosinfo krävs för att bygga virt-v2v. Det används för att hämta "
+"information om gästens drivrutiner. (Pino Toscano)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:117
+msgid ""
+"Fixes for OCaml E<ge> 4.10.  The minimum version of OCaml required is still "
+"4.01, but may be increased to 4.05 in future."
+msgstr ""
+"Rättningar för OCaml E<ge> 4.10. Den lägsta versionen av OCaml som krävs är "
+"fortfarande 4.01, men den kan höjas till 4.05 i framtiden."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:120
+msgid "Test conversions of Debian 9 and Fedora 29 (Pino Toscano)."
+msgstr "Testa konverteringar av Debian 9 och Fedora 29 (Pino Toscano)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:122
+msgid "Various fixes to srcdir != builddir (Pino Toscano)."
+msgstr "Olika rättningar för srcdir != builddir (Pino Toscano)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:124
+msgid "Remove gnulib modules not used by virt-v2v (Pino Toscano)."
+msgstr "Ta bort gnulib-moduler som virt-v2v inte använder (Pino Toscano)."
+
+#. type: =head2
+#: docs/virt-v2v-release-notes-1.42.pod:126
+#: docs/virt-v2v-release-notes-2.0.pod:132
+#: docs/virt-v2v-release-notes-2.10.pod:173
+#: docs/virt-v2v-release-notes-2.12.pod:111
+#: docs/virt-v2v-release-notes-2.2.pod:126
+#: docs/virt-v2v-release-notes-2.4.pod:87
+#: docs/virt-v2v-release-notes-2.6.pod:86
+#: docs/virt-v2v-release-notes-2.8.pod:171
+msgid "Internals"
+msgstr "Interna ändringar"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:128
+msgid ""
+"When converting SUSE guests, always try to install QXL driver (Mike "
+"Latimer)."
+msgstr ""
+"Försök alltid installera QXL-drivrutinen vid konvertering av SUSE-gäster "
+"(Mike Latimer)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:131
+msgid ""
+"Two new modules (Nbdkit and Nbdkit_sources) factor out generic nbdkit "
+"operations and nbdkit source operations respectively."
+msgstr ""
+"Två nya moduler, Nbdkit och Nbdkit_sources, bryter ut generella nbdkit-"
+"åtgärder respektive åtgärder för nbdkit-källor."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:134
+msgid "Format Python code to comply with PEP 8 / pycodestyle (Pino Toscano)."
+msgstr "Formatera Python-koden enligt PEP 8 och pycodestyle (Pino Toscano)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:136
+msgid ""
+"Tests have been moved to the F<tests/> subdirectory, and manuals to the "
+"F<docs/> subdirectory."
+msgstr ""
+"Tester har flyttats till underkatalogen F<tests/> och handböcker till "
+"underkatalogen F<docs/>."
+
+#. type: =head2
+#: docs/virt-v2v-release-notes-1.42.pod:139
+#: docs/virt-v2v-release-notes-2.0.pod:136
+#: docs/virt-v2v-release-notes-2.10.pod:182
+#: docs/virt-v2v-release-notes-2.12.pod:117
+#: docs/virt-v2v-release-notes-2.2.pod:133
+#: docs/virt-v2v-release-notes-2.4.pod:91
+#: docs/virt-v2v-release-notes-2.6.pod:90
+#: docs/virt-v2v-release-notes-2.8.pod:206
+msgid "Bugs fixed"
+msgstr "Rättade fel"
+
+#. type: =item
+#: docs/virt-v2v-release-notes-1.42.pod:149
+msgid "L<https://bugzilla.redhat.com/1791802>"
+msgstr "L<https://bugzilla.redhat.com/1791802>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:151
+msgid "virt-v2v does not install qemu-ga on EL8 guest"
+msgstr "Virt-v2v installerar inte qemu-ga på EL8-gäster"
+
+#. type: =item
+#: docs/virt-v2v-release-notes-1.42.pod:153
+msgid "L<https://bugzilla.redhat.com/1791257>"
+msgstr "L<https://bugzilla.redhat.com/1791257>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-1.42.pod:155
+msgid ""
+"update-crypto-policies command example is incorrect in virt-v2v-input-xen"
+msgstr ""
+"Kommandot i exemplet för update-crypto-policies är felaktigt i "
+"virt-v2v-input-xen"
+
+#. type: =item
+#: docs/virt-v2v-release-notes-1.42.pod:157
+msgid "L<https://bugzilla.redhat.com/1791240>"
+msgstr "L<https://bugzilla.redhat.com/1791240>"
+
 #. type: textblock
 #: docs/virt-v2v-release-notes-2.12.pod:103
 msgid ""
