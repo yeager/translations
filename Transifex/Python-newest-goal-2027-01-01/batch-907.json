@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:0c322d4180131c273e6c83497487b88e:l:sv",
+    "source": "Options are used to provide extra information to tune or customize the execution of a program.  In case it wasn't clear, options are usually *optional*.  A program should be able to run just fine with no options whatsoever.  (Pick a random program from the Unix or GNU toolsets.  Can it run without any options at all and still make sense?  The main exceptions are ``find``, ``tar``, and ``dd``\\ ---all of which are mutant oddballs that have been rightly criticized for their non-standard syntax and confusing interfaces.)",
+    "previous": "Alternativ används för att ge extra information för att ställa in eller anpassa körningen av ett program.  Om det inte framgick tydligt är optioner vanligtvis *optionella*.  Ett program ska kunna köras alldeles utmärkt utan några som helst alternativ.  (Välj ett slumpmässigt program från Unix- eller GNU-verktygsuppsättningarna.  Kan det köras utan några alternativ alls och fortfarande vara vettigt?  De viktigaste undantagen är ``find``, ``tar`` och ``dd``, som alla är muterade udda program som med rätta har kritiserats för sin icke-standardiserade syntax och förvirrande gränssnitt)",
+    "proposal": "Alternativ ger extra information för att ställa in eller anpassa hur ett program körs. Som namnet antyder är alternativen vanligtvis *frivilliga*. Ett program ska kunna köras alldeles utmärkt utan några alternativ alls. (Välj ett slumpmässigt program ur Unix- eller GNU-verktygen. Kan det köras utan alternativ och ändå göra något meningsfullt? De främsta undantagen är ``find``, ``tar`` och ``dd``, alla udda missfoster som med rätta har kritiserats för sin ostandardiserade syntax och sina förvirrande gränssnitt.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:2702eade1eabd4ab50bfb725ac0c7d30:l:sv",
+    "source": "Lots of people want their programs to have \"required options\".  Think about it. If it's required, then it's *not optional*!  If there is a piece of information that your program absolutely requires in order to run successfully, that's what positional arguments are for.",
+    "previous": "Många människor vill att deras program ska ha \"obligatoriska alternativ\".  Tänk på det. Om det är obligatoriskt, då är det *inte valfritt*!  Om det finns någon information som ditt program absolut behöver för att kunna köras framgångsrikt, så är det vad positionsargument är till för.",
+    "proposal": "Många människor vill att deras program ska ha \"obligatoriska alternativ\".  Tänk på det. Om det är obligatoriskt, då är det *inte valfritt*!  Om det finns någon information som ditt program absolut behöver för att kunna köras framgångsrikt, så är det vad positionsargument är till för.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:6a824a246d5972ff9218069f760d3e17:l:sv",
+    "source": "As an example of good command-line interface design, consider the humble ``cp`` utility, for copying files.  It doesn't make much sense to try to copy files without supplying a destination and at least one source. Hence, ``cp`` fails if you run it with no arguments.  However, it has a flexible, useful syntax that does not require any options at all::",
+    "previous": "Som ett exempel på god design av kommandoradsgränssnitt kan man ta det enkla verktyget ``cp`` för kopiering av filer.  Det är inte särskilt meningsfullt att försöka kopiera filer utan att ange en destination och minst en källa. Därför misslyckas ``cp`` om du kör det utan argument.  Det har dock en flexibel och användbar syntax som inte kräver några alternativ alls::",
+    "proposal": "Som ett exempel på god design av kommandoradsgränssnitt kan man ta det enkla verktyget ``cp`` för kopiering av filer.  Det är inte särskilt meningsfullt att försöka kopiera filer utan att ange en destination och minst en källa. Därför misslyckas ``cp`` om du kör det utan argument.  Det har dock en flexibel och användbar syntax som inte kräver några alternativ alls::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:6a37d13ff3fa2b7e0c711b6ea527d16b:l:sv",
+    "source": "cp SOURCE DEST\ncp SOURCE ... DEST-DIR",
+    "previous": "cp SOURCE DEST\ncp SOURCE ... DEST-DIR",
+    "proposal": "cp SOURCE DEST\ncp SOURCE ... DEST-DIR",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:ef5b222d75d23eeb7826218995028c6f:l:sv",
+    "source": "You can get pretty far with just that.  Most ``cp`` implementations provide a bunch of options to tweak exactly how the files are copied: you can preserve mode and modification time, avoid following symlinks, ask before clobbering existing files, etc.  But none of this distracts from the core mission of ``cp``, which is to copy either one file to another, or several files to another directory.",
+    "previous": "Du kan komma ganska långt med bara det.  De flesta ``cp``-implementationer ger en massa alternativ för att justera exakt hur filerna kopieras: du kan bevara läge och modifieringstid, undvika att följa symlinks, fråga innan du kopierar befintliga filer, etc.  Men inget av detta distraherar från kärnuppdraget för ``cp``, vilket är att kopiera antingen en fil till en annan eller flera filer till en annan katalog.",
+    "proposal": "Du kommer ganska långt med bara det. De flesta implementationer av ``cp`` har en rad alternativ för att styra exakt hur filerna kopieras. Du kan bevara filernas läge och ändringstid, undvika att följa symboliska länkar och fråga innan befintliga filer skrivs över. Inget av detta ändrar dock huvuduppgiften för ``cp``, som är att kopiera en fil till en annan eller flera filer till en annan katalog.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:300def24be7295e6c45b0178306feff3:l:sv",
+    "source": "What are positional arguments for?",
+    "previous": "Vad är positionsargument för?",
+    "proposal": "Vad är positionsargument för?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:700da9cebd35bb7db7c202b8a694fe6e:l:sv",
+    "source": "Positional arguments are for those pieces of information that your program absolutely, positively requires to run.",
+    "previous": "Positionsargument är till för de delar av informationen som ditt program absolut, absolut måste ha för att kunna köras.",
+    "proposal": "Positionsargument är till för de delar av informationen som ditt program absolut, absolut måste ha för att kunna köras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:270b1b8ff8a3353567fb125a8d39c2e7:l:sv",
+    "source": "A good user interface should have as few absolute requirements as possible.  If your program requires 17 distinct pieces of information in order to run successfully, it doesn't much matter *how* you get that information from the user---most people will give up and walk away before they successfully run the program.  This applies whether the user interface is a command-line, a configuration file, or a GUI: if you make that many demands on your users, most of them will simply give up.",
+    "previous": "Ett bra användargränssnitt bör ha så få absoluta krav som möjligt.  Om ditt program kräver 17 olika informationsbitar för att kunna köras framgångsrikt spelar det ingen större roll *hur* du får den informationen från användaren - de flesta kommer att ge upp och gå därifrån innan de lyckas köra programmet.  Detta gäller oavsett om användargränssnittet är en kommandorad, en konfigurationsfil eller ett GUI: om du ställer så många krav på dina användare kommer de flesta av dem helt enkelt att ge upp.",
+    "proposal": "Ett bra användargränssnitt bör ha så få absoluta krav som möjligt. Om ditt program kräver 17 separata uppgifter för att kunna köras spelar det ingen större roll *hur* du får informationen från användaren. De flesta ger upp och går innan de lyckas köra programmet. Detta gäller oavsett om gränssnittet är en kommandorad, en konfigurationsfil eller ett grafiskt gränssnitt. Om du ställer så många krav på användarna ger de flesta helt enkelt upp.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:91b89121c6c24bccde6ba67a490bf5b9:l:sv",
+    "source": "In short, try to minimize the amount of information that users are absolutely required to supply---use sensible defaults whenever possible.  Of course, you also want to make your programs reasonably flexible.  That's what options are for.  Again, it doesn't matter if they are entries in a config file, widgets in the \"Preferences\" dialog of a GUI, or command-line options---the more options you implement, the more flexible your program is, and the more complicated its implementation becomes.  Too much flexibility has drawbacks as well, of course; too many options can overwhelm users and make your code much harder to maintain.",
+    "previous": "Kort sagt, försök att minimera den mängd information som användarna absolut måste tillhandahålla - använd förnuftiga standardvärden när det är möjligt.  Naturligtvis vill du också göra dina program rimligt flexibla.  Det är vad alternativ är till för.  Återigen, det spelar ingen roll om de är poster i en konfigurationsfil, widgets i dialogrutan \"Preferences\" i ett GUI eller kommandoradsalternativ - ju fler alternativ du implementerar, desto mer flexibelt är ditt program och desto mer komplicerat blir dess implementering.  För mycket flexibilitet har naturligtvis också nackdelar; för många alternativ kan göra användarna överväldigade och göra din kod mycket svårare att underhålla.",
+    "proposal": "Kort sagt, försök minimera mängden information som användarna måste ange. Använd rimliga standardvärden när det går. Samtidigt vill du förstås göra programmen någorlunda flexibla. Det är vad alternativen är till för. Återigen spelar det ingen roll om de är poster i en konfigurationsfil, gränssnittselement i dialogrutan ”Inställningar” i ett grafiskt gränssnitt eller kommandoradsalternativ. Ju fler alternativ du implementerar, desto flexiblare blir programmet och desto mer komplicerad blir implementationen. Alltför stor flexibilitet har också nackdelar. För många alternativ kan överväldiga användarna och göra koden mycket svårare att underhålla.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:965311c5d9ac78c4478bbf0095af4fc2:l:sv",
+    "source": "Tutorial",
+    "previous": "Handledning",
+    "proposal": "Handledning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:0ed557832d4c09808283c34d0c8d0451:l:sv",
+    "source": "First, you need to import the OptionParser class; then, early in the main program, create an OptionParser instance::",
+    "previous": "Först måste du importera OptionParser-klassen; sedan, tidigt i huvudprogrammet, skapar du en OptionParser-instans::",
+    "proposal": "Först måste du importera OptionParser-klassen; sedan, tidigt i huvudprogrammet, skapar du en OptionParser-instans::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:064a78ac209307c2cb4903dfb3a19fe5:l:sv",
+    "source": "from optparse import OptionParser\n...\nparser = OptionParser()",
+    "previous": "from optparse import OptionParser\n...\nparser = OptionParser()",
+    "proposal": "from optparse import OptionParser\n...\nparser = OptionParser()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:0f48ec2d2fd3531a422c820f2acabf10:l:sv",
+    "source": "Then you can start defining options.  The basic syntax is::",
+    "previous": "Sedan kan du börja definiera alternativ.  Den grundläggande syntaxen är::",
+    "proposal": "Sedan kan du börja definiera alternativ.  Den grundläggande syntaxen är::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:21b3a76e916540e6ca3ba537fd4dfa2a:l:sv",
+    "source": "parser.add_option(opt_str, ...,\n                  attr=value, ...)",
+    "previous": "parser.add_option(opt_str, ...,\n                  attr=värde, ...)",
+    "proposal": "parser.add_option(opt_str, ...,\n                  attr=value, ...)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:0178b85294c1e07179823b2a2a13b933:l:sv",
+    "source": "Typically, each option will have one short option string and one long option string, e.g.::",
+    "previous": "Vanligtvis har varje alternativ en kort alternativsträng och en lång alternativsträng, t.ex.::",
+    "proposal": "Vanligtvis har varje alternativ en kort alternativsträng och en lång alternativsträng, t.ex.::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:357a0b69fd8a058d6d23f397189360e4:l:sv",
+    "source": "parser.add_option(\"-f\", \"--file\", ...)",
+    "previous": "parser.add_option(\"-f\", \"--file\", ...)",
+    "proposal": "parser.add_option(\"-f\", \"--file\", ...)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:111c96be818dd50b9755e0092c99bf78:l:sv",
+    "source": "You're free to define as many short option strings and as many long option strings as you like (including zero), as long as there is at least one option string overall.",
+    "previous": "Det står dig fritt att definiera så många korta alternativsträngar och så många långa alternativsträngar som du vill (inklusive noll), så länge det finns minst en alternativsträng totalt sett.",
+    "proposal": "Det står dig fritt att definiera så många korta alternativsträngar och så många långa alternativsträngar som du vill (inklusive noll), så länge det finns minst en alternativsträng totalt sett.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:7b541f655327a4f88d94d93b07fc04eb:l:sv",
+    "source": "(options, args) = parser.parse_args()",
+    "previous": "(alternativ, args) = parser.parse_args()",
+    "proposal": "(options, args) = parser.parse_args()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:4219882fb2ae9ea26f2d49733d37d423:l:sv",
+    "source": "(If you like, you can pass a custom argument list to :meth:`~OptionParser.parse_args`, but that's rarely necessary: by default it uses ``sys.argv[1:]``.)",
+    "previous": "(Om du vill kan du skicka en anpassad argumentlista till :meth:`~OptionParser.parse_args`, men det är sällan nödvändigt: som standard använder den ``sys.argv[1:]``)",
+    "proposal": "(Om du vill kan du skicka en anpassad argumentlista till :meth:`~OptionParser.parse_args`, men det är sällan nödvändigt: som standard använder den ``sys.argv[1:]``)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:095522b177d2336b833f9f4971298d46:l:sv",
+    "source": ":meth:`~OptionParser.parse_args` returns two values:",
+    "previous": ":meth:`~OptionParser.parse_args` returnerar två värden:",
+    "proposal": ":meth:`~OptionParser.parse_args` returnerar två värden:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:d8fe4836e5e7e80b4f305084426a878f:l:sv",
+    "source": "``options``, an object containing values for all of your options---e.g. if ``--file`` takes a single string argument, then ``options.file`` will be the filename supplied by the user, or ``None`` if the user did not supply that option",
+    "previous": "``options``, ett objekt som innehåller värden för alla dina alternativ - t.ex. om ``--file`` tar ett enda strängargument, kommer ``options.file`` att vara det filnamn som användaren angav, eller ``None`` om användaren inte angav det alternativet",
+    "proposal": "``options``, ett objekt som innehåller värden för alla dina alternativ - t.ex. om ``--file`` tar ett enda strängargument, kommer ``options.file`` att vara det filnamn som användaren angav, eller ``None`` om användaren inte angav det alternativet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:bbc325956ca2e1341c3f277e3cb3043f:l:sv",
+    "source": "``args``, the list of positional arguments leftover after parsing options",
+    "previous": "``args``, listan över positionella argument som återstår efter parsning av alternativ",
+    "proposal": "``args``, listan över positionella argument som återstår efter parsning av alternativ",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:93bdafb29c99277442cecae211d6a0d0:l:sv",
+    "source": "This tutorial section only covers the four most important option attributes: :attr:`~Option.action`, :attr:`~Option.type`, :attr:`~Option.dest` (destination), and :attr:`~Option.help`. Of these, :attr:`~Option.action` is the most fundamental.",
+    "previous": "I detta avsnitt behandlas endast de fyra viktigaste attributen för alternativ: :attr:`~Option.action`, :attr:`~Option.type`, :attr:`~Option.dest` (destination) och :attr:`~Option.help`. Av dessa är :attr:`~Option.action` den mest grundläggande.",
+    "proposal": "I detta avsnitt behandlas endast de fyra viktigaste attributen för alternativ: :attr:`~Option.action`, :attr:`~Option.type`, :attr:`~Option.dest` (destination) och :attr:`~Option.help`. Av dessa är :attr:`~Option.action` den mest grundläggande.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:85e71fb9584cb078c6ed30529b29ba23:l:sv",
+    "source": "Understanding option actions",
+    "previous": "Förståelse av alternativåtgärder",
+    "proposal": "Alternativens åtgärder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:d4c97684ebdc0f3604904eb230170fe7:l:sv",
+    "source": "The store action",
+    "previous": "Åtgärder i butiken",
+    "proposal": "Åtgärden store",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:8c292bd00957271ecc1d292ce9b01647:l:sv",
+    "source": "For example::",
+    "previous": "Till exempel::",
+    "proposal": "Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:9e1a29c3437b7b959e47f2f653b79646:l:sv",
+    "source": "parser.add_option(\"-f\", \"--file\",\n                  action=\"store\", type=\"string\", dest=\"filename\")",
+    "previous": "parser.add_option(\"-f\", \"--file\",\n                  action=\"lagra\", type=\"sträng\", dest=\"filnamn\")",
+    "proposal": "parser.add_option(\"-f\", \"--file\",\n                  action=\"store\", type=\"string\", dest=\"filename\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:59f1081ba9efef897cd6c7ba7b89714f:l:sv",
+    "source": "args = [\"-f\", \"foo.txt\"]\n(options, args) = parser.parse_args(args)",
+    "previous": "args = [\"-f\", \"foo.txt\"]\n(alternativ, args) = parser.parse_args(args)",
+    "proposal": "args = [\"-f\", \"foo.txt\"]\n(options, args) = parser.parse_args(args)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:57f2a310091c6b4b8d43a5d7562d5b34:l:sv",
+    "source": "parser.add_option(\"-n\", type=\"int\", dest=\"num\")",
+    "previous": "parser.add_option(\"-n\", type=\"int\", dest=\"num\")",
+    "proposal": "parser.add_option(\"-n\", type=\"int\", dest=\"num\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:2151c0a78e7cb5190c145104f972db3f:l:sv",
+    "source": "Note that this option has no long option string, which is perfectly acceptable. Also, there's no explicit action, since the default is ``store``.",
+    "previous": "Observera att det här alternativet inte har någon lång alternativsträng, vilket är helt acceptabelt. Det finns inte heller någon explicit åtgärd, eftersom standardvärdet är ``store``.",
+    "proposal": "Observera att det här alternativet saknar en lång alternativsträng, vilket går alldeles utmärkt. Ingen åtgärd anges uttryckligen, eftersom standardvärdet är ``store``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:f33f5d80e63b21fabc12fab2f5d92ac8:l:sv",
+    "source": "Let's parse another fake command-line.  This time, we'll jam the option argument right up against the option: since ``-n42`` (one argument) is equivalent to ``-n 42`` (two arguments), the code ::",
+    "previous": "Låt oss analysera en annan falsk kommandorad.  Den här gången ställer vi alternativargumentet rakt upp mot alternativet: eftersom ``-n42`` (ett argument) är likvärdigt med ``-n 42`` (två argument), blir koden ::",
+    "proposal": "Nu tolkar vi en annan påhittad kommandorad. Den här gången placerar vi alternativargumentet direkt efter alternativet. Eftersom ``-n42`` (ett argument) är likvärdigt med ``-n 42`` (två argument) blir koden ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:46b2462653ef943194b72cbff94fafe1:l:sv",
+    "source": "(options, args) = parser.parse_args([\"-n42\"])\nprint(options.num)",
+    "previous": "(alternativ, args) = parser.parse_args([\"-n42\"])\nprint(alternativ.nummer)",
+    "proposal": "(options, args) = parser.parse_args([\"-n42\"])\nprint(options.num)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:fdb08b30c90a49ac74428453bda77d7a:l:sv",
+    "source": "will print ``42``.",
+    "previous": "kommer att skriva ut ``42``.",
+    "proposal": "kommer att skriva ut ``42``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:7c9ea04900a7daae5cb0cbdd825f6acd:l:sv",
+    "source": "parser.add_option(\"-f\", \"--file\", dest=\"filename\")",
+    "previous": "parser.add_option(\"-f\", \"--file\", dest=\"filnamn\")",
+    "proposal": "parser.add_option(\"-f\", \"--file\", dest=\"filename\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:ad69d73b47e24f5a7c97a9a2efe425be:l:sv",
+    "source": "Handling boolean (flag) options",
+    "previous": "Hantering av booleska (flagga) alternativ",
+    "proposal": "Hantering av booleska alternativ (flaggor)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:8013b5f281bc2e2a3716feb57aed1394:l:sv",
+    "source": "parser.add_option(\"-v\", action=\"store_true\", dest=\"verbose\")\nparser.add_option(\"-q\", action=\"store_false\", dest=\"verbose\")",
+    "previous": "parser.add_option(\"-v\", action=\"store_true\", dest=\"verbose\")\nparser.add_option(\"-q\", action=\"store_false\", dest=\"verbose\")",
+    "proposal": "parser.add_option(\"-v\", action=\"store_true\", dest=\"verbose\")\nparser.add_option(\"-q\", action=\"store_false\", dest=\"verbose\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:2704a1824297776259efd3f8ee58a50c:l:sv",
+    "source": "Here we have two different options with the same destination, which is perfectly OK.  (It just means you have to be a bit careful when setting default values---see below.)",
+    "previous": "Här har vi två olika alternativ med samma destination, vilket är helt OK.  (Det betyder bara att du måste vara lite försiktig när du ställer in standardvärden - se nedan)",
+    "proposal": "Här har vi två olika alternativ med samma destination, vilket är helt OK.  (Det betyder bara att du måste vara lite försiktig när du ställer in standardvärden - se nedan)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:110913bd6e26a59fdb3c1c35eeae40fc:l:sv",
+    "source": "Other actions",
+    "previous": "Övriga handlingar",
+    "proposal": "Övriga åtgärder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:18bd9076a7cccc4888c38b33d7520841:l:sv",
+    "source": "``\"store_const\"``",
+    "previous": "``\"store_const\"```",
+    "proposal": "``\"store_const\"``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:7805126f68b7b3d00a98142dde9e2a80:l:sv",
+    "source": "store a constant value, pre-set via :attr:`Option.const`",
+    "previous": "lagra ett konstant värde, förinställt via :attr:`Option.const`",
+    "proposal": "lagra ett konstant värde, förinställt via :attr:`Option.const`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
