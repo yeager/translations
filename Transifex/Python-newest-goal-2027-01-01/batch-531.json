@@ -1,0 +1,275 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--annotationlib:s:140f0e6a0b07925cacd8bab18a84c33f:l:sv",
+    "source": "import annotationlib\nimport typing\n\nclass ClassVarSeparator(type):\n   def __new__(mcls, name, bases, ns):\n      if \"__annotations__\" in ns:  # from __future__ import annotations\n         annotations = ns[\"__annotations__\"]\n         classvar_keys = {\n            key for key, value in annotations.items()\n            # Use string comparison for simplicity; a more robust solution\n            # could use annotationlib.ForwardRef.evaluate\n            if value.startswith(\"ClassVar\")\n         }\n         classvars = {key: annotations[key] for key in classvar_keys}\n         ns[\"__annotations__\"] = {\n            key: value for key, value in annotations.items()\n            if key not in classvar_keys\n         }\n         wrapped_annotate = None\n      elif annotate := annotationlib.get_annotate_from_class_namespace(ns):\n         annotations = annotationlib.call_annotate_function(\n            annotate, format=annotationlib.Format.FORWARDREF\n         )\n         classvar_keys = {\n            key for key, value in annotations.items()\n            if typing.get_origin(value) is typing.ClassVar\n         }\n         classvars = {key: annotations[key] for key in classvar_keys}\n\n         def wrapped_annotate(format):\n            annos = annotationlib.call_annotate_function(annotate, format, owner=typ)\n            return {key: value for key, value in annos.items() if key not in classvar_keys}\n\n      else:  # no annotations\n         classvars = {}\n         wrapped_annotate = None\n      typ = super().__new__(mcls, name, bases, ns)\n\n      if wrapped_annotate is not None:\n         # Wrap the original __annotate__ with a wrapper that removes ClassVars\n         typ.__annotate__ = wrapped_annotate\n      typ.classvars = classvars  # Store the ClassVars in a separate attribute\n      return typ",
+    "previous": "import annotationlib\nimport typing\n\nclass ClassVarSeparator(type):\n   def __new__(mcls, name, bases, ns):\n      if \"__annotations__\" in ns:  # from __future__ import annotations\n         annotations = ns[\"__annotations__\"]\n         classvar_keys = {\n            key for key, value in annotations.items()\n            # Use string comparison for simplicity; a more robust solution\n            # could use annotationlib.ForwardRef.evaluate\n            if value.startswith(\"ClassVar\")\n         }\n         classvars = {key: annotations[key] for key in classvar_keys}\n         ns[\"__annotations__\"] = {\n            key: value for key, value in annotations.items()\n            if key not in classvar_keys\n         }\n         wrapped_annotate = None\n      elif annotate := annotationlib.get_annotate_from_class_namespace(ns):\n         annotations = annotationlib.call_annotate_function(\n            annotate, format=annotationlib.Format.FORWARDREF\n         )\n         classvar_keys = {\n            key for key, value in annotations.items()\n            if typing.get_origin(value) is typing.ClassVar\n         }\n         classvars = {key: annotations[key] for key in classvar_keys}\n\n         def wrapped_annotate(format):\n            annos = annotationlib.call_annotate_function(annotate, format, owner=typ)\n            return {key: value for key, value in annos.items() if key not in classvar_keys}\n\n      else:  # no annotations\n         classvars = {}\n         wrapped_annotate = None\n      typ = super().__new__(mcls, name, bases, ns)\n\n      if wrapped_annotate is not None:\n         # Wrap the original __annotate__ with a wrapper that removes ClassVars\n         typ.__annotate__ = wrapped_annotate\n      typ.classvars = classvars  # Store the ClassVars in a separate attribute\n      return typ",
+    "proposal": "import annotationlib\nimport typing\n\nclass ClassVarSeparator(type):\n   def __new__(mcls, name, bases, ns):\n      if \"__annotations__\" in ns:  # from __future__ import annotations\n         annotations = ns[\"__annotations__\"]\n         classvar_keys = {\n            key for key, value in annotations.items()\n            # Use string comparison for simplicity; a more robust solution\n            # could use annotationlib.ForwardRef.evaluate\n            if value.startswith(\"ClassVar\")\n         }\n         classvars = {key: annotations[key] for key in classvar_keys}\n         ns[\"__annotations__\"] = {\n            key: value for key, value in annotations.items()\n            if key not in classvar_keys\n         }\n         wrapped_annotate = None\n      elif annotate := annotationlib.get_annotate_from_class_namespace(ns):\n         annotations = annotationlib.call_annotate_function(\n            annotate, format=annotationlib.Format.FORWARDREF\n         )\n         classvar_keys = {\n            key for key, value in annotations.items()\n            if typing.get_origin(value) is typing.ClassVar\n         }\n         classvars = {key: annotations[key] for key in classvar_keys}\n\n         def wrapped_annotate(format):\n            annos = annotationlib.call_annotate_function(annotate, format, owner=typ)\n            return {key: value for key, value in annos.items() if key not in classvar_keys}\n\n      else:  # no annotations\n         classvars = {}\n         wrapped_annotate = None\n      typ = super().__new__(mcls, name, bases, ns)\n\n      if wrapped_annotate is not None:\n         # Wrap the original __annotate__ with a wrapper that removes ClassVars\n         typ.__annotate__ = wrapped_annotate\n      typ.classvars = classvars  # Store the ClassVars in a separate attribute\n      return typ",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--annotationlib:s:8f917375f2ce2b966cf44efb9ced0bd8:l:sv",
+    "source": "Limitations of the ``STRING`` format",
+    "previous": "Begränsningar av formatet ``STRING``",
+    "proposal": "Begränsningar av formatet ``STRING``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--annotationlib:s:bf4010c2c9f0c493f960f127becb47c2:l:sv",
+    "source": "The :attr:`~Format.STRING` format is meant to approximate the source code of the annotation, but the implementation strategy used means that it is not always possible to recover the exact source code.",
+    "previous": "Formatet :attr:`~Format.STRING` är avsett att approximera källkoden för anteckningen, men den implementeringsstrategi som används innebär att det inte alltid är möjligt att återskapa den exakta källkoden.",
+    "proposal": "Formatet :attr:`~Format.STRING` är avsett att approximera källkoden för anteckningen, men den implementeringsstrategi som används innebär att det inte alltid är möjligt att återskapa den exakta källkoden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--annotationlib:s:547cbc8e754e591108495361c898b991:l:sv",
+    "source": "First, the stringifier of course cannot recover any information that is not present in the compiled code, including comments, whitespace, parenthesization, and operations that get simplified by the compiler.",
+    "previous": "För det första kan strängifieraren naturligtvis inte återskapa någon information som inte finns i den kompilerade koden, inklusive kommentarer, blanksteg, parenteser och operationer som förenklas av kompilatorn.",
+    "proposal": "För det första kan strängifieraren naturligtvis inte återskapa någon information som inte finns i den kompilerade koden, inklusive kommentarer, blanksteg, parenteser och operationer som förenklas av kompilatorn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--annotationlib:s:5779e0ae964eb4d7de35d37b7b9a7664:l:sv",
+    "source": "Second, the stringifier can intercept almost all operations that involve names looked up in some scope, but it cannot intercept operations that operate fully on constants. As a corollary, this also means it is not safe to request the ``STRING`` format on untrusted code: Python is powerful enough that it is possible to achieve arbitrary code execution even with no access to any globals or builtins. For example:",
+    "previous": "För det andra kan stringifieraren fånga upp nästan alla operationer som involverar namn som letas upp i något scope, men den kan inte fånga upp operationer som helt och hållet arbetar med konstanter. Som en följd av detta betyder det också att det inte är säkert att begära ``STRING``\\-formatet på opålitlig kod: Python är tillräckligt kraftfullt för att det är möjligt att utföra godtycklig kod även utan tillgång till några globaler eller inbyggda program. Till exempel:",
+    "proposal": "För det andra kan stringifieraren fånga upp nästan alla operationer som involverar namn som letas upp i något scope, men den kan inte fånga upp operationer som helt och hållet arbetar med konstanter. Som en följd av detta betyder det också att det inte är säkert att begära ``STRING``\\-formatet på opålitlig kod: Python är tillräckligt kraftfullt för att det är möjligt att utföra godtycklig kod även utan tillgång till några globaler eller inbyggda program. Till exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--annotationlib:s:7bf5824620b41fa05909f517ddcacf3b:l:sv",
+    "source": "This particular example works as of the time of writing, but it relies on implementation details and is not guaranteed to work in the future.",
+    "previous": "Det här exemplet fungerar i skrivande stund, men det är beroende av implementeringsdetaljer och det finns ingen garanti för att det fungerar i framtiden.",
+    "proposal": "Det här exemplet fungerar i skrivande stund, men det är beroende av implementeringsdetaljer och det finns ingen garanti för att det fungerar i framtiden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--annotationlib:s:de2ad76e6aa84260f2e57d38ee9b7ea7:l:sv",
+    "source": "Among the different kinds of expressions that exist in Python, as represented by the :mod:`ast` module, some expressions are supported, meaning that the ``STRING`` format can generally recover the original source code; others are unsupported, meaning that they may result in incorrect output or an error.",
+    "previous": "Bland de olika typer av uttryck som finns i Python, som representeras av modulen :mod:`ast`, stöds vissa uttryck, vilket innebär att ``STRING``\\-formatet i allmänhet kan återskapa den ursprungliga källkoden; andra stöds inte, vilket innebär att de kan resultera i felaktig utdata eller ett fel.",
+    "proposal": "Bland de olika typer av uttryck som finns i Python, som representeras av modulen :mod:`ast`, stöds vissa uttryck, vilket innebär att ``STRING``-formatet i allmänhet kan återskapa den ursprungliga källkoden; andra stöds inte, vilket innebär att de kan resultera i felaktig utdata eller ett fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--annotationlib:s:e72b0859d44cda84a2bc468d427b36fe:l:sv",
+    "source": "The following are supported (sometimes with caveats):",
+    "previous": "Följande stöds (ibland med förbehåll):",
+    "proposal": "Följande stöds (ibland med förbehåll):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--annotationlib:s:9fad4d395312a4a6901f0ebb3395e757:l:sv",
+    "source": ":class:`ast.Invert` (``~``), :class:`ast.UAdd` (``+``), and :class:`ast.USub` (``-``) are supported",
+    "previous": ":class:`ast.Invert` (``~``), :class:`ast.UAdd` (``+``), och :class:`ast.USub` (``\\-``) stöds",
+    "proposal": ":class:`ast.Invert` (``~``), :class:`ast.UAdd` (``+``), och :class:`ast.USub` (``-``) stöds",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--annotationlib:s:107fa8031ee36c8b7a84f34097871c4e:l:sv",
+    "source": ":class:`ast.Not` (``not``) is not supported",
+    "previous": ":class:`ast.Not` (``not``) stöds inte",
+    "proposal": ":class:`ast.Not` (``not``) stöds inte",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--annotationlib:s:8d015c84c68b50f09505c39f0f61c45c:l:sv",
+    "source": ":class:`ast.Dict` (except when using ``**`` unpacking)",
+    "previous": ":class:`ast.Dict` (utom när du använder ``**`` uppackning)",
+    "proposal": ":class:`ast.Dict` (utom när du använder ``**`` uppackning)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--annotationlib:s:bc759103dd47bb10f55a383551897287:l:sv",
+    "source": ":class:`ast.Eq` and :class:`ast.NotEq` are supported",
+    "previous": ":class:`ast.Eq` och :class:`ast.NotEq` stöds",
+    "proposal": ":class:`ast.Eq` och :class:`ast.NotEq` stöds",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--annotationlib:s:c7dfd1f10a830eb42781737bc94bd2e4:l:sv",
+    "source": ":class:`ast.Lt`, :class:`ast.LtE`, :class:`ast.Gt`, and :class:`ast.GtE` are supported, but the operand may be flipped",
+    "previous": ":class:`ast.Lt`, :class:`ast.LtE`, :class:`ast.Gt` och :class:`ast.GtE` stöds, men operanden kan vändas",
+    "proposal": ":class:`ast.Lt`, :class:`ast.LtE`, :class:`ast.Gt` och :class:`ast.GtE` stöds, men operanden kan vändas",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--annotationlib:s:fea69a581e570778e9bfc7a9bb0ffac6:l:sv",
+    "source": ":class:`ast.Is`, :class:`ast.IsNot`, :class:`ast.In`, and :class:`ast.NotIn` are not supported",
+    "previous": ":class:`ast.Is`, :class:`ast.IsNot`, :class:`ast.In` och :class:`ast.NotIn` stöds inte",
+    "proposal": ":class:`ast.Is`, :class:`ast.IsNot`, :class:`ast.In` och :class:`ast.NotIn` stöds inte",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--annotationlib:s:6cafb763d72c7d5175d777b72dec18f9:l:sv",
+    "source": ":class:`ast.Call` (except when using ``**`` unpacking)",
+    "previous": ":class:`ast.Call` (utom vid användning av ``**`` uppackning)",
+    "proposal": ":class:`ast.Call` (utom vid användning av ``**`` uppackning)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--annotationlib:s:89a6f475e5ac90a0fad37f0618bdadb0:l:sv",
+    "source": ":class:`ast.Constant` (though not the exact representation of the constant; for example, escape sequences in strings are lost; hexadecimal numbers are converted to decimal)",
+    "previous": ":class:`ast.Constant` (dock inte den exakta representationen av konstanten; t.ex. försvinner escape-sekvenser i strängar; hexadecimala tal konverteras till decimal)",
+    "proposal": ":class:`ast.Constant` (dock inte den exakta representationen av konstanten; t.ex. försvinner escape-sekvenser i strängar; hexadecimala tal konverteras till decimal)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--annotationlib:s:adcd8ec1611c8b4a3c70bee9172df8de:l:sv",
+    "source": ":class:`ast.Attribute` (assuming the value is not a constant)",
+    "previous": ":class:`ast.Attribute` (förutsatt att värdet inte är en konstant)",
+    "proposal": ":class:`ast.Attribute` (förutsatt att värdet inte är en konstant)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--annotationlib:s:af186ccd5a817ef1d0888106f85832a2:l:sv",
+    "source": ":class:`ast.Subscript` (assuming the value is not a constant)",
+    "previous": ":class:`ast.Subscript` (förutsatt att värdet inte är en konstant)",
+    "proposal": ":class:`ast.Subscript` (förutsatt att värdet inte är en konstant)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--annotationlib:s:d24b69b5ad4b305fc7cb3492c24f42d9:l:sv",
+    "source": ":class:`ast.Starred` (``*`` unpacking)",
+    "previous": ":class:`ast.Starred` (``*`` uppackning)",
+    "proposal": ":class:`ast.Starred` (``*`` uppackning)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--annotationlib:s:16f9aad528eb92f3dfa61716f85c1424:l:sv",
+    "source": "The following are unsupported, but throw an informative error when encountered by the stringifier:",
+    "previous": "Följande stöds inte, men ger ett informativt fel när strängifieraren stöter på dem:",
+    "proposal": "Följande stöds inte, men ger ett informativt fel när strängifieraren stöter på dem:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--annotationlib:s:1333b6415562fdd8e1a49c2106644b69:l:sv",
+    "source": ":class:`ast.FormattedValue` (f-strings; error is not detected if conversion specifiers like ``!r`` are used)",
+    "previous": ":class:`ast.FormattedValue` (f-strängar; felet upptäcks inte om konverteringsspecifikatorer som ``!r`` används)",
+    "proposal": ":class:`ast.FormattedValue` (f-strängar; felet upptäcks inte om konverteringsspecifikatorer som ``!r`` används)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--annotationlib:s:9d65a76aceca6bc2bba7c35503da924f:l:sv",
+    "source": ":class:`ast.JoinedStr` (f-strings)",
+    "previous": ":class:`ast.JoinedStr` (f-strängar)",
+    "proposal": ":class:`ast.JoinedStr` (f-strängar)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--annotationlib:s:5e1fc6a8e383362b1c7e4df5876f82d7:l:sv",
+    "source": "The following are unsupported and result in incorrect output:",
+    "previous": "Följande stöds inte och resulterar i felaktiga utdata:",
+    "proposal": "Följande stöds inte och resulterar i felaktiga utdata:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--annotationlib:s:6fff26fbcff912b6a65b5739f7b7b562:l:sv",
+    "source": ":class:`ast.BoolOp` (``and`` and ``or``)",
+    "previous": ":class:`ast.BoolOp` (``och`` och ``eller``)",
+    "proposal": ":class:`ast.BoolOp` (``and`` och ``or``)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--annotationlib:s:720c6cdb28393126fd92de9f6ded697c:l:sv",
+    "source": "The following are disallowed in annotation scopes and therefore not relevant:",
+    "previous": "Följande är inte tillåtna i annotationsomfång och är därför inte relevanta:",
+    "proposal": "Följande är inte tillåtna i annoteringsomfång och är därför inte relevanta:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--annotationlib:s:d41d90e06ee3c1ed14c18755a89f4f11:l:sv",
+    "source": "Limitations of the ``FORWARDREF`` format",
+    "previous": "Begränsningar av formatet ``FORWARDREF``",
+    "proposal": "Begränsningar av formatet ``FORWARDREF``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--annotationlib:s:727f230392838226d3803c79c8ef3bf3:l:sv",
+    "source": "The :attr:`~Format.FORWARDREF` format aims to produce real values as much as possible, with anything that cannot be resolved replaced with :class:`ForwardRef` objects. It is affected by broadly the same Limitations as the :attr:`~Format.STRING` format: annotations that perform operations on literals or that use unsupported expression types may raise exceptions when evaluated using the :attr:`~Format.FORWARDREF` format.",
+    "previous": "Formatet :attr:`~Format.FORWARDREF` syftar till att producera verkliga värden så mycket som möjligt, och allt som inte kan lösas upp ersätts med :class:`ForwardRef`\\-objekt. Det påverkas av i stort sett samma begränsningar som formatet :attr:`~Format.STRING`: anteckningar som utför operationer på litteraler eller som använder uttryckstyper som inte stöds kan ge upphov till undantag när de utvärderas med formatet :attr:`~Format.FORWARDREF`.",
+    "proposal": "Formatet :attr:`~Format.FORWARDREF` syftar till att producera verkliga värden så mycket som möjligt, och allt som inte kan lösas upp ersätts med :class:`ForwardRef`-objekt. Det påverkas av i stort sett samma begränsningar som formatet :attr:`~Format.STRING`: annoteringar som utför operationer på litteraler eller som använder uttryckstyper som inte stöds kan ge upphov till undantag när de utvärderas med formatet :attr:`~Format.FORWARDREF`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--annotationlib:s:362b1403b32d24f162edcbce479a55ea:l:sv",
+    "source": "Below are a few examples of the behavior with unsupported expressions:",
+    "previous": "Nedan följer några exempel på beteendet med uttryck som inte stöds:",
+    "proposal": "Nedan följer några exempel på beteendet med uttryck som inte stöds:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--annotationlib:s:fd366483488a599d30592695312f0881:l:sv",
+    "source": ">>> from annotationlib import get_annotations, Format\n>>> def zerodiv(x: 1 / 0): ...\n>>> get_annotations(zerodiv, format=Format.STRING)\nTraceback (most recent call last):\n  ...\nZeroDivisionError: division by zero\n>>> get_annotations(zerodiv, format=Format.FORWARDREF)\nTraceback (most recent call last):\n  ...\nZeroDivisionError: division by zero\n>>> def ifexp(x: 1 if y else 0): ...\n>>> get_annotations(ifexp, format=Format.STRING)\n{'x': '1'}",
+    "previous": ">>> from annotationlib import get_annotations, Format\n>>> def zerodiv(x: 1 / 0): ...\n>>> get_annotations(zerodiv, format=Format.STRING)\nTraceback (most recent call last):\n  ...\nZeroDivisionError: division by zero\n>>> get_annotations(zerodiv, format=Format.FORWARDREF)\nTraceback (most recent call last):\n  ...\nZeroDivisionError: division by zero\n>>> def ifexp(x: 1 if y else 0): ...\n>>> get_annotations(ifexp, format=Format.STRING)\n{'x': '1'}",
+    "proposal": ">>> from annotationlib import get_annotations, Format\n>>> def zerodiv(x: 1 / 0): ...\n>>> get_annotations(zerodiv, format=Format.STRING)\nTraceback (most recent call last):\n  ...\nZeroDivisionError: division by zero\n>>> get_annotations(zerodiv, format=Format.FORWARDREF)\nTraceback (most recent call last):\n  ...\nZeroDivisionError: division by zero\n>>> def ifexp(x: 1 if y else 0): ...\n>>> get_annotations(ifexp, format=Format.STRING)\n{'x': '1'}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--archiving:s:6e96005776bf9c142d6c8925b1bb41ef:l:sv",
+    "source": "Data Compression and Archiving",
+    "previous": "Komprimering och arkivering av data",
+    "proposal": "Komprimering och arkivering av data",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--archiving:s:b9c071241624790b2de70de806e341b2:l:sv",
+    "source": "The modules described in this chapter support data compression with the zlib, gzip, bzip2, lzma, and zstd algorithms, and the creation of ZIP- and tar-format archives.  See also :ref:`archiving-operations` provided by the :mod:`shutil` module.",
+    "previous": "Modulerna som beskrivs i det här kapitlet stöder datakomprimering med algoritmerna zlib, gzip, bzip2, lzma och zstd samt skapandet av arkiv i ZIP- och tar-format.  Se även :ref:`archiving-operations` som tillhandahålls av modulen :mod:`shutil`.",
+    "proposal": "Modulerna som beskrivs i det här kapitlet stöder datakomprimering med algoritmerna zlib, gzip, bzip2, lzma och zstd samt skapandet av arkiv i ZIP- och tar-format.  Se även :ref:`archiving-operations` som tillhandahålls av modulen :mod:`shutil`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:6178889a5ddba57f68966900f59ef7c2:l:sv",
+    "source": ":mod:`!argparse` --- Parser for command-line options, arguments and subcommands",
+    "previous": ":mod:`!argparse` --- Parser för kommandoradsalternativ, argument och underkommandon",
+    "proposal": ":mod:`!argparse` --- Parser för kommandoradsalternativ, argument och underkommandon",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:a177ccba5c6d2f69af7bb9a9037244a9:l:sv",
+    "source": "**Source code:** :source:`Lib/argparse.py`",
+    "previous": "**Källkod:** :source:`Lib/argparse.py`",
+    "proposal": "**Källkod:** :source:`Lib/argparse.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:304c715ebdec050440d14d3953dede03:l:sv",
+    "source": "While :mod:`!argparse` is the default recommended standard library module for implementing basic command line applications, authors with more exacting requirements for exactly how their command line applications behave may find it doesn't provide the necessary level of control. Refer to :ref:`choosing-an-argument-parser` for alternatives to consider when ``argparse`` doesn't support behaviors that the application requires (such as entirely disabling support for interspersed options and positional arguments, or accepting option parameter values that start with ``-`` even when they correspond to another defined option).",
+    "previous": "Medan :mod:`!argparse` är den rekommenderade standardbiblioteksmodulen för att implementera grundläggande kommandoradsapplikationer, kan författare med mer krävande krav på exakt hur deras kommandoradsapplikationer beter sig tycka att den inte ger den nödvändiga nivån av kontroll. Se :ref:``choosing-an-argument-parser`` för alternativ att överväga när ``argparse`` inte stöder beteenden som applikationen kräver (som att helt inaktivera stöd för insprängda alternativ och positionella argument, eller acceptera alternativparametervärden som börjar med ``-`` även om de motsvarar ett annat definierat alternativ).",
+    "proposal": "Medan :mod:`!argparse` är den rekommenderade standardbiblioteksmodulen för att implementera grundläggande kommandoradsapplikationer, kan utvecklare med högre krav på exakt hur deras kommandoradsapplikationer beter sig tycka att den inte ger den nödvändiga nivån av kontroll. Se :ref:`choosing-an-argument-parser` för alternativ att överväga när ``argparse`` inte stöder beteenden som applikationen kräver (som att helt inaktivera stöd för alternativ blandade med positionella argument och positionella argument, eller acceptera alternativparametervärden som börjar med ``-`` även om de motsvarar ett annat definierat alternativ).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:965311c5d9ac78c4478bbf0095af4fc2:l:sv",
+    "source": "Tutorial",
+    "previous": "Handledning",
+    "proposal": "Handledning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:ee92ea317eecf0c4337a65c2c7141037:l:sv",
+    "source": "This page contains the API reference information. For a more gentle introduction to Python command-line parsing, have a look at the :ref:`argparse tutorial <argparse-tutorial>`.",
+    "previous": "Den här sidan innehåller API-referensinformation. För en mer skonsam introduktion till Python kommandoradsanalys, ta en titt på :ref:`argparse tutorial <argparse-tutorial>`.",
+    "proposal": "Den här sidan innehåller API-referensinformation. För en mer lättillgänglig introduktion till analys av kommandoradsargument i Python, ta en titt på :ref:`argparse tutorial <argparse-tutorial>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:55be281b1ac3b47bf360549184f335f3:l:sv",
+    "source": "The :mod:`!argparse` module makes it easy to write user-friendly command-line interfaces. The program defines what arguments it requires, and :mod:`!argparse` will figure out how to parse those out of :data:`sys.argv`.  The :mod:`!argparse` module also automatically generates help and usage messages.  The module will also issue errors when users give the program invalid arguments.",
+    "previous": "Modulen :mod:`!argparse` gör det enkelt att skriva användarvänliga kommandoradsgränssnitt. Programmet definierar vilka argument det behöver och :mod:`!argparse` räknar ut hur dessa ska tolkas ur :data:`sys.argv`.  Modulen :mod:`!argparse` genererar också automatiskt hjälp- och användningsmeddelanden.  Modulen kommer också att ge felmeddelanden när användare ger programmet ogiltiga argument.",
+    "proposal": "Modulen :mod:`!argparse` gör det enkelt att skriva användarvänliga kommandoradsgränssnitt. Programmet definierar vilka argument det behöver och :mod:`!argparse` räknar ut hur dessa ska tolkas ur :data:`sys.argv`.  Modulen :mod:`!argparse` genererar också automatiskt hjälp- och användningsmeddelanden.  Modulen kommer också att ge felmeddelanden när användare ger programmet ogiltiga argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:b21b4c6502b79a8859905929984a4c15:l:sv",
+    "source": "The :mod:`!argparse` module's support for command-line interfaces is built around an instance of :class:`argparse.ArgumentParser`.  It is a container for argument specifications and has options that apply to the parser as whole::",
+    "previous": ":mod:`!argparse`-modulens stöd för kommandoradsgränssnitt är uppbyggt kring en instans av :class:`argparse.ArgumentParser`.  Den är en behållare för argumentspecifikationer och har alternativ som gäller för parsern som helhet::",
+    "proposal": ":mod:`!argparse`-modulens stöd för kommandoradsgränssnitt är uppbyggt kring en instans av :class:`argparse.ArgumentParser`.  Den är en behållare för argumentspecifikationer och har alternativ som gäller för parsern som helhet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:86a738c2ecd4d25ee15ab11ff71c1f65:l:sv",
+    "source": "parser = argparse.ArgumentParser(\n                    prog='ProgramName',\n                    description='What the program does',\n                    epilog='Text at the bottom of help')",
+    "previous": "parser = argparse.ArgumentParser(\n                    prog='Programnamn',\n                    description='Vad programmet gör',\n                    epilog='Text längst ner i hjälpen')",
+    "proposal": "parser = argparse.ArgumentParser(\n                    prog='ProgramName',\n                    description='What the program does',\n                    epilog='Text at the bottom of help')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
