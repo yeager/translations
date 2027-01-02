@@ -1,0 +1,229 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Fedora Infrastructure Sysadmin Guide\n"
+"PO-Revision-Date: 2027-01-02 00:00+0000\n"
+"Last-Translator: Fedora Swedish translation team\n"
+"Language-Team: Swedish\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "How to Create an Instance on AWS"
+msgstr "Skapa en instans på AWS"
+
+msgid ""
+"This guide outlines the process of creating an instance on AWS, covering "
+"everything from prerequisites to connecting to the created virtual machine. "
+"It includes instructions for accessing the EC2 console, selecting an AMI, "
+"configuring the instance type, network, storage, and advanced options like "
+"initialization scripts. After reviewing the configurations, the user "
+"launches the instance, configures an SSH key for access, and verifies its "
+"status. Finally, the guide explains how to connect to the instance via SSH, "
+"ensuring proper configuration and use of the cloud infrastructure."
+msgstr ""
+"Den här guiden beskriver hur du skapar en instans på AWS, från "
+"förutsättningarna till anslutningen till den virtuella maskinen. Den tar upp"
+" hur du öppnar EC2-konsolen, väljer en AMI och konfigurerar instanstyp, "
+"nätverk, lagring och avancerade alternativ som initieringsskript. När du har"
+" granskat inställningarna startar du instansen, konfigurerar en SSH-nyckel "
+"för åtkomst och kontrollerar dess status. Slutligen beskriver guiden hur du "
+"ansluter till instansen via SSH och använder molninfrastrukturen med rätt "
+"konfiguration."
+
+msgid "Prerequisites"
+msgstr "Förutsättningar"
+
+msgid "Before starting, ensure you have:"
+msgstr "Kontrollera att du har följande innan du börjar:"
+
+msgid "Access to the AWS Management Console."
+msgstr "Åtkomst till AWS Management Console."
+
+msgid "Permissions to create instances on Amazon EC2."
+msgstr "Behörighet att skapa instanser på Amazon EC2."
+
+msgid "Step-by-Step Guide"
+msgstr "Steg för steg"
+
+msgid "1. Access the EC2 Console"
+msgstr "1. Öppna EC2-konsolen"
+
+msgid ""
+"Log in to the `AWS Management Console` via Ipsilon "
+"https://id.fedoraproject.org/saml2/SSO/Redirect?SPIdentifier=urn:amazon:webservices&RelayState=https://console.aws.amazon.com[through"
+" this link]. You can check how to access the **AWS Console** "
+"https://docs.fedoraproject.org/en-US/infra/sysadmin_guide/aws-"
+"access/#_accessing_the_aws_console[here]."
+msgstr ""
+"Logga in i `AWS Management Console` via Ipsilon "
+"https://id.fedoraproject.org/saml2/SSO/Redirect?SPIdentifier=urn:amazon:webservices&RelayState=https://console.aws.amazon.com[via"
+" den här länken]. Läs om hur du öppnar **AWS-konsolen** "
+"https://docs.fedoraproject.org/en-US/infra/sysadmin_guide/aws-"
+"access/#_accessing_the_aws_console[här]."
+
+msgid ""
+"In the services menu, locate and click on **EC2** (Elastic Compute Cloud)."
+msgstr ""
+"Leta upp och klicka på **EC2** (Elastic Compute Cloud) i tjänstemenyn."
+
+msgid "2. Start the Creation Process"
+msgstr "2. Börja skapa instansen"
+
+msgid ""
+"On the EC2 homepage, click **Instances** and then **Launch Instances**."
+msgstr ""
+"Klicka på **Instances** och sedan på **Launch Instances** på EC2:s "
+"startsida."
+
+msgid ""
+"On the next screen, enter a name for your instance in the **Name and tags** "
+"field."
+msgstr ""
+"Ange ett namn för instansen i fältet **Name and tags** på nästa skärm."
+
+msgid ""
+"Select an Amazon Machine Image (AMI) containing the desired operating "
+"system."
+msgstr "Välj en Amazon Machine Image (AMI) med det önskade operativsystemet."
+
+msgid "3. Select the Instance Type"
+msgstr "3. Välj instanstyp"
+
+msgid ""
+"Choose the instance type based on your resource requirements (CPU, memory, "
+"etc.)."
+msgstr "Välj instanstyp utifrån resursbehovet, till exempel CPU och minne."
+
+msgid "4. Choose or Create an SSH Key"
+msgstr "4. Välj eller skapa en SSH-nyckel"
+
+msgid "Select an existing SSH key or create a new one to access the instance."
+msgstr ""
+"Välj en befintlig SSH-nyckel eller skapa en ny för åtkomst till instansen."
+
+msgid "If creating a new one, download and securely store the `.pem` file."
+msgstr ""
+"Om du skapar en ny nyckel ska du ladda ner och förvara `.pem`-filen säkert."
+
+msgid "You will need this key to access the instance via SSH."
+msgstr "Du behöver nyckeln för att ansluta till instansen via SSH."
+
+msgid ""
+"Note here that if the instance will be managed by ansible there's an ansible"
+" key"
+msgstr ""
+"Om Ansible ska hantera instansen finns det en särskild Ansible-nyckel."
+
+msgid "5. Configure Network Settings"
+msgstr "5. Konfigurera nätverksinställningarna"
+
+msgid "Ensure the instance is in a **VPC** (Virtual Private Cloud)."
+msgstr "Kontrollera att instansen finns i en **VPC** (Virtual Private Cloud)."
+
+msgid ""
+"Select an existing subnet (preferably in a specific availability zone)."
+msgstr "Välj ett befintligt undernät, helst i en viss tillgänglighetszon."
+
+msgid "Configure the **Security Group** or select an existing one:"
+msgstr "Konfigurera en **Security Group** eller välj en befintlig:"
+
+msgid "Allow the necessary ports (e.g., `22` for SSH or `80` for HTTP)."
+msgstr ""
+"Tillåt de portar som behövs, till exempel `22` för SSH eller `80` för HTTP."
+
+msgid "6. Configure Storage"
+msgstr "6. Konfigurera lagringen"
+
+msgid "Set the storage volume for the instance."
+msgstr "Ange lagringsvolymen för instansen."
+
+msgid "7. Advanced Configurations (Optional)"
+msgstr "7. Avancerade inställningar (valfritt)"
+
+msgid "Configure initialization scripts (User Data) if necessary."
+msgstr "Konfigurera vid behov initieringsskript under User Data."
+
+msgid ""
+"Example script to install a web server on Linux: ```bash #!/bin/bash sudo "
+"dnf update -y sudo dnf install -y httpd sudo systemctl start httpd sudo "
+"systemctl enable httpd ```"
+msgstr ""
+"Exempelskript för att installera en webbserver på Linux: ```bash #!/bin/bash"
+" sudo dnf update -y sudo dnf install -y httpd sudo systemctl start httpd "
+"sudo systemctl enable httpd ```"
+
+msgid ""
+"Select IAM roles or profiles, if necessary, to grant specific permissions to"
+" the instance."
+msgstr ""
+"Välj vid behov IAM-roller eller profiler för att ge instansen specifika "
+"behörigheter."
+
+msgid "8. Review and Launch"
+msgstr "8. Granska och starta"
+
+msgid "Review all the configurations of your instance."
+msgstr "Granska alla inställningar för instansen."
+
+msgid "Click **Launch**."
+msgstr "Klicka på **Launch**."
+
+msgid "9. Confirm the Launch"
+msgstr "9. Bekräfta starten"
+
+msgid "Click **Launch Instances**."
+msgstr "Klicka på **Launch Instances**."
+
+msgid "You will be redirected to a confirmation page."
+msgstr "Du kommer då till en bekräftelsesida."
+
+msgid "10. Verify the Status"
+msgstr "10. Kontrollera statusen"
+
+msgid ""
+"Return to the EC2 dashboard and click on **Instances** in the side menu."
+msgstr ""
+"Gå tillbaka till EC2-konsolen och klicka på **Instances** på sidomenyn."
+
+msgid "Wait until the instance status changes to **Running**."
+msgstr "Vänta tills instansens status ändras till **Running**."
+
+msgid "Connecting to the Instance"
+msgstr "Anslut till instansen"
+
+msgid "Via SSH"
+msgstr "Via SSH"
+
+msgid "Open the terminal."
+msgstr "Öppna terminalen."
+
+msgid ""
+"Use the following command to connect to the instance: ```bash ssh -i "
+"/path/to/your-key.pem ec2-user@Instance-IP ```"
+msgstr ""
+"Använd följande kommando för att ansluta till instansen: ```bash ssh -i "
+"/path/to/your-key.pem ec2-user@Instance-IP ```"
+
+msgid "Tags"
+msgstr "Taggar"
+
+msgid ""
+"Every new instance must be configured with tags. It is necessary to define "
+"at least the \"FedoraGroup\" tag to associate it with a group in the "
+"instance and the storage volume."
+msgstr ""
+"Varje ny instans måste konfigureras med taggar. Ange minst taggen "
+"”FedoraGroup” för att koppla den till en grupp för instansen och "
+"lagringsvolymen."
+
+msgid "Conclusion"
+msgstr "Slutsats"
+
+msgid ""
+"Congratulations! You have successfully created and accessed your instance on"
+" AWS. Use it as needed for your projects or experiments."
+msgstr ""
+"Nu har du skapat och anslutit till instansen på AWS. Använd den efter behov "
+"för dina uppgifter."
