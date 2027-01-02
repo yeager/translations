@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--readline:s:3979d9c8936ea04fe9bd365a33a72ac9:l:sv",
+    "source": "Get the beginning or ending index of the completion scope. These indexes are the *start* and *end* arguments passed to the :c:data:`!rl_attempted_completion_function` callback of the underlying library.  The values may be different in the same input editing scenario based on the underlying C readline implementation. Ex: libedit is known to behave differently than libreadline.",
+    "previous": "Hämtar start- eller slutindex för slutförandets omfattning. Dessa index är de *start* och *slut* argument som skickas till :c:data:`!rl_attempted_completion_function` callback i det underliggande biblioteket.  Värdena kan vara olika i samma inmatningsredigeringsscenario beroende på den underliggande C readline-implementeringen. Ex: libedit är känt för att bete sig annorlunda än libreadline.",
+    "proposal": "Hämtar start- eller slutindex för kompletteringens räckvidd. Dessa index är argumenten *start* och *end* som skickas till återanropsfunktionen :c:data:`!rl_attempted_completion_function` i det underliggande biblioteket. Värdena kan skilja sig åt vid samma inmatningsredigering beroende på C-bibliotekets readline-implementation. Libedit är till exempel känt för att bete sig annorlunda än libreadline.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--readline:s:aff131d1eea3b7410739e131460b1d85:l:sv",
+    "source": "Set or get the word delimiters for completion.  These determine the start of the word to be considered for completion (the completion scope). These functions access the :c:data:`!rl_completer_word_break_characters` variable in the underlying library.",
+    "previous": "Ange eller hämta ordavgränsare för komplettering.  Dessa bestämmer början på det ord som ska beaktas för komplettering (kompletteringens omfattning). Dessa funktioner använder variabeln :c:data:`!rl_completer_word_break_characters` i det underliggande biblioteket.",
+    "proposal": "Ställer in eller hämtar ordavgränsarna för komplettering. De avgör var ordet som ska kompletteras börjar. Funktionerna använder variabeln :c:data:`!rl_completer_word_break_characters` i det underliggande biblioteket.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--readline:s:25a82f1c0b99aec012a367e2474f1937:l:sv",
+    "source": "Set or remove the completion display function.  If *function* is specified, it will be used as the new completion display function; if omitted or ``None``, any completion display function already installed is removed.  This sets or clears the :c:data:`!rl_completion_display_matches_hook` callback in the underlying library.  The completion display function is called as ``function(substitution, [matches], longest_match_length)`` once each time matches need to be displayed.",
+    "previous": "Ställ in eller ta bort funktionen för visning av komplettering.  Om *function* anges kommer den att användas som ny funktion för visning av kompletteringar; om den utelämnas eller ``None`` tas alla funktioner för visning av kompletteringar som redan är installerade bort.  Detta ställer in eller rensar :c:data:`!rl_completion_display_matches_hook` callback i det underliggande biblioteket.  Funktionen för visning av komplettering anropas som ``function(substitution, [matches], longest_match_length)`` en gång varje gång matchningar behöver visas.",
+    "proposal": "Ställ in eller ta bort funktionen för visning av kompletteringar. Om *function* anges används den som ny visningsfunktion. Om den utelämnas eller är ``None`` tas den befintliga visningsfunktionen bort. Detta ställer in eller rensar återanropsfunktionen :c:data:`!rl_completion_display_matches_hook` i det underliggande biblioteket. Visningsfunktionen anropas som ``function(substitution, [matches], longest_match_length)`` varje gång matchningar behöver visas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--readline:s:81eeab9506186e2dca8faefa78d54067:l:sv",
+    "source": "Example",
+    "previous": "Exempel",
+    "proposal": "Exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--readline:s:ff8589d7da99e4f5265be513a4d524ac:l:sv",
+    "source": "import atexit\nimport os\nimport readline\n\nhistfile = os.path.join(os.path.expanduser(\"~\"), \".python_history\")\ntry:\n    readline.read_history_file(histfile)\n    # default history len is -1 (infinite), which may grow unruly\n    readline.set_history_length(1000)\nexcept FileNotFoundError:\n    pass\n\natexit.register(readline.write_history_file, histfile)",
+    "previous": "import atexit\nimport os\nimport readline\n\nhistfile = os.path.join(os.path.expanduser(\"~\"), \".python_history\")\ntry:\n    readline.read_history_file(histfile)\n    # default history len is -1 (infinite), which may grow unruly\n    readline.set_history_length(1000)\nexcept FileNotFoundError:\n    pass\n\natexit.register(readline.write_history_file, histfile)",
+    "proposal": "import atexit\nimport os\nimport readline\n\nhistfile = os.path.join(os.path.expanduser(\"~\"), \".python_history\")\ntry:\n    readline.read_history_file(histfile)\n    # default history len is -1 (infinite), which may grow unruly\n    readline.set_history_length(1000)\nexcept FileNotFoundError:\n    pass\n\natexit.register(readline.write_history_file, histfile)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--readline:s:13b6c7dc1e4d2871759eac446627b7a8:l:sv",
+    "source": "This code is actually automatically run when Python is run in :ref:`interactive mode <tut-interactive>` (see :ref:`rlcompleter-config`).",
+    "previous": "Den här koden körs faktiskt automatiskt när Python körs i :ref:`interaktivt läge <tut-interactive>` (se :ref:`rlcompleter-config`).",
+    "proposal": "Den här koden körs faktiskt automatiskt när Python körs i :ref:`interaktivt läge <tut-interactive>` (se :ref:`rlcompleter-config`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--readline:s:96ed4a31b8397bdb637903a52e30490d:l:sv",
+    "source": "The following example achieves the same goal but supports concurrent interactive sessions, by only appending the new history. ::",
+    "previous": "Följande exempel uppnår samma mål men stöder samtidiga interaktiva sessioner genom att bara lägga till den nya historiken. ::",
+    "proposal": "Följande exempel uppnår samma mål men stöder samtidiga interaktiva sessioner genom att bara lägga till den nya historiken. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--readline:s:c101943daf817cb7c63cdc6a5d4f6a3e:l:sv",
+    "source": "import atexit\nimport os\nimport readline\nhistfile = os.path.join(os.path.expanduser(\"~\"), \".python_history\")\n\ntry:\n    readline.read_history_file(histfile)\n    h_len = readline.get_current_history_length()\nexcept FileNotFoundError:\n    open(histfile, 'wb').close()\n    h_len = 0\n\ndef save(prev_h_len, histfile):\n    new_h_len = readline.get_current_history_length()\n    readline.set_history_length(1000)\n    readline.append_history_file(new_h_len - prev_h_len, histfile)\natexit.register(save, h_len, histfile)",
+    "previous": "import atexit\nimport os\nimport readline\nhistfile = os.path.join(os.path.expanduser(\"~\"), \".python_history\")\n\ntry:\n    readline.read_history_file(histfile)\n    h_len = readline.get_current_history_length()\nexcept FileNotFoundError:\n    open(histfile, 'wb').close()\n    h_len = 0\n\ndef save(prev_h_len, histfile):\n    new_h_len = readline.get_current_history_length()\n    readline.set_history_length(1000)\n    readline.append_history_file(new_h_len - prev_h_len, histfile)\natexit.register(save, h_len, histfile)",
+    "proposal": "import atexit\nimport os\nimport readline\nhistfile = os.path.join(os.path.expanduser(\"~\"), \".python_history\")\n\ntry:\n    readline.read_history_file(histfile)\n    h_len = readline.get_current_history_length()\nexcept FileNotFoundError:\n    open(histfile, 'wb').close()\n    h_len = 0\n\ndef save(prev_h_len, histfile):\n    new_h_len = readline.get_current_history_length()\n    readline.set_history_length(1000)\n    readline.append_history_file(new_h_len - prev_h_len, histfile)\natexit.register(save, h_len, histfile)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--readline:s:4ea35b51b51131262ec59873ef3a849a:l:sv",
+    "source": "The following example extends the :class:`code.InteractiveConsole` class to support history save/restore. ::",
+    "previous": "Följande exempel utökar :class:`code.InteractiveConsole`\\-klassen för att stödja historiksparande/återställning. ::",
+    "proposal": "Följande exempel utökar :class:`code.InteractiveConsole`\\-klassen för att stödja historiksparande/återställning. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--readline:s:6420dd25e5ef49e4c86d90de632cf037:l:sv",
+    "source": "import atexit\nimport code\nimport os\nimport readline\n\nclass HistoryConsole(code.InteractiveConsole):\n    def __init__(self, locals=None, filename=\"<console>\",\n                 histfile=os.path.expanduser(\"~/.console-history\")):\n        code.InteractiveConsole.__init__(self, locals, filename)\n        self.init_history(histfile)\n\n    def init_history(self, histfile):\n        readline.parse_and_bind(\"tab: complete\")\n        if hasattr(readline, \"read_history_file\"):\n            try:\n                readline.read_history_file(histfile)\n            except FileNotFoundError:\n                pass\n            atexit.register(self.save_history, histfile)\n\n    def save_history(self, histfile):\n        readline.set_history_length(1000)\n        readline.write_history_file(histfile)",
+    "previous": "import atexit\nimport code\nimport os\nimport readline\n\nclass HistoryConsole(code.InteractiveConsole):\n    def __init__(self, locals=None, filename=\"<console>\",\n                 histfile=os.path.expanduser(\"~/.console-history\")):\n        code.InteractiveConsole.__init__(self, locals, filename)\n        self.init_history(histfile)\n\n    def init_history(self, histfile):\n        readline.parse_and_bind(\"tab: complete\")\n        if hasattr(readline, \"read_history_file\"):\n            try:\n                readline.read_history_file(histfile)\n            except FileNotFoundError:\n                pass\n            atexit.register(self.save_history, histfile)\n\n    def save_history(self, histfile):\n        readline.set_history_length(1000)\n        readline.write_history_file(histfile)",
+    "proposal": "import atexit\nimport code\nimport os\nimport readline\n\nclass HistoryConsole(code.InteractiveConsole):\n    def __init__(self, locals=None, filename=\"<console>\",\n                 histfile=os.path.expanduser(\"~/.console-history\")):\n        code.InteractiveConsole.__init__(self, locals, filename)\n        self.init_history(histfile)\n\n    def init_history(self, histfile):\n        readline.parse_and_bind(\"tab: complete\")\n        if hasattr(readline, \"read_history_file\"):\n            try:\n                readline.read_history_file(histfile)\n            except FileNotFoundError:\n                pass\n            atexit.register(self.save_history, histfile)\n\n    def save_history(self, histfile):\n        readline.set_history_length(1000)\n        readline.write_history_file(histfile)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--removed:s:3a49400befa382f53ccfebdb3e0928a2:l:sv",
+    "source": "Removed Modules",
+    "previous": "Borttagna moduler",
+    "proposal": "Borttagna moduler",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--removed:s:cb191d0cc5d7af2c2e63a7647c314af7:l:sv",
+    "source": "The modules described in this chapter have been removed from the Python standard library.  They are documented here to help people find replacements.",
+    "previous": "Modulerna som beskrivs i detta kapitel har tagits bort från Pythons standardbibliotek. De dokumenteras här för att hjälpa användare att hitta ersättare.",
+    "proposal": "Modulerna som beskrivs i detta kapitel har tagits bort från Pythons standardbibliotek. De dokumenteras här för att hjälpa användare att hitta ersättare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:2cd4b54755d5db717d937a195c77f225:l:sv",
+    "source": ":mod:`!reprlib` --- Alternate :func:`repr` implementation",
+    "previous": ":mod:`!reprlib` --- Alternativ :func:`repr` implementation",
+    "proposal": ":mod:`!reprlib` --- Alternativ :func:`repr` implementation",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:197e1b9cea4837dea7520f1e75d0d0a9:l:sv",
+    "source": "**Source code:** :source:`Lib/reprlib.py`",
+    "previous": "**Källkod:** :source:`Lib/reprlib.py`",
+    "proposal": "**Källkod:** :source:`Lib/reprlib.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:aa9bbb062293a5ebfacd9a4466b36d27:l:sv",
+    "source": "The :mod:`!reprlib` module provides a means for producing object representations with limits on the size of the resulting strings. This is used in the Python debugger and may be useful in other contexts as well.",
+    "previous": "Modulen :mod:`!reprlib` ger möjlighet att producera objektrepresentationer med begränsningar av storleken på de strängar som blir resultatet. Detta används i Pythons felsökare och kan vara användbart även i andra sammanhang.",
+    "proposal": "Modulen :mod:`!reprlib` ger möjlighet att producera objektrepresentationer med begränsningar av storleken på de strängar som blir resultatet. Detta används i Pythons felsökare och kan vara användbart även i andra sammanhang.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:940da8ac478c1f6f262cf752e7dabcb7:l:sv",
+    "source": "This module provides a class, an instance, and a function:",
+    "previous": "Denna modul tillhandahåller en klass, en instans och en funktion:",
+    "proposal": "Denna modul tillhandahåller en klass, en instans och en funktion:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:d27486ee2d5881f76965a633a6bfcd16:l:sv",
+    "source": "Class which provides formatting services useful in implementing functions similar to the built-in :func:`repr`; size limits for  different object types are added to avoid the generation of representations which are excessively long.",
+    "previous": "Klass som tillhandahåller formateringstjänster som är användbara vid implementering av funktioner som liknar den inbyggda :func:`repr`; storleksgränser för olika objekttyper har lagts till för att undvika att representationer genereras som är alltför långa.",
+    "proposal": "Klass som tillhandahåller formateringstjänster som är användbara vid implementering av funktioner som liknar den inbyggda :func:`repr`; storleksgränser för olika objekttyper har lagts till för att undvika att representationer genereras som är alltför långa.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:40a547ff5c97e647dfafebc407ec6621:l:sv",
+    "source": "The keyword arguments of the constructor can be used as a shortcut to set the attributes of the :class:`Repr` instance. Which means that the following initialization::",
+    "previous": "Nyckelordsargumenten i konstruktorn kan användas som en genväg för att ställa in attributen för :class:`Repr`\\-instansen. Vilket innebär att följande initialisering::",
+    "proposal": "Nyckelordsargumenten i konstruktorn kan användas som en genväg för att ställa in attributen för :class:`Repr`\\-instansen. Vilket innebär att följande initialisering::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:8abeecdab1157749cf0eade072e1252f:l:sv",
+    "source": "aRepr = reprlib.Repr(maxlevel=3)",
+    "previous": "aRepr = reprlib.Repr(maxlevel=3)",
+    "proposal": "aRepr = reprlib.Repr(maxlevel=3)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:0ac28edce063f7050ec04c512f822ee0:l:sv",
+    "source": "Is equivalent to::",
+    "previous": "Är likvärdig med::",
+    "proposal": "Är likvärdig med::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:7f1d56e731d8d7d57a18b7c8b7722549:l:sv",
+    "source": "aRepr = reprlib.Repr()\naRepr.maxlevel = 3",
+    "previous": "aRepr = reprlib.Repr()\naRepr.maxlevel = 3",
+    "proposal": "aRepr = reprlib.Repr()\naRepr.maxlevel = 3",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:da779daa9f8d8e99be728cfad9a418fd:l:sv",
+    "source": "See section `Repr Objects`_ for more information about :class:`Repr` attributes.",
+    "previous": "Se avsnittet `Repr Objects`_ för mer information om :class:`Repr`\\-attribut.",
+    "proposal": "Se avsnittet `Repr Objects`_ för mer information om :class:`Repr`\\-attribut.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:83c6a383a693419971b7f99df72262cc:l:sv",
+    "source": "Allow attributes to be set via keyword arguments.",
+    "previous": "Tillåt att attribut ställs in via nyckelordsargument.",
+    "proposal": "Tillåt att attribut ställs in via nyckelordsargument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:299119e50a56f536b6e0ed9c22e07491:l:sv",
+    "source": "This is an instance of :class:`Repr` which is used to provide the :func:`.repr` function described below.  Changing the attributes of this object will affect the size limits used by :func:`.repr` and the Python debugger.",
+    "previous": "Detta är en instans av :class:`Repr` som används för att tillhandahålla funktionen :func:`.repr` som beskrivs nedan.  Om du ändrar attributen för detta objekt påverkas de storleksgränser som används av :func:`.repr` och Pythons debugger.",
+    "proposal": "Detta är en instans av :class:`Repr` som används för att tillhandahålla funktionen :func:`.repr` som beskrivs nedan.  Om du ändrar attributen för detta objekt påverkas de storleksgränser som används av :func:`.repr` och Pythons debugger.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:1125f4a44d6945ac96f4ed76baeb47cb:l:sv",
+    "source": "This is the :meth:`~Repr.repr` method of ``aRepr``.  It returns a string similar to that returned by the built-in function of the same name, but with limits on most sizes.",
+    "previous": "Detta är :meth:`~Repr.repr`\\-metoden för ``aRepr``.  Den returnerar en sträng som liknar den som returneras av den inbyggda funktionen med samma namn, men med begränsningar för de flesta storlekar.",
+    "proposal": "Detta är :meth:`~Repr.repr`\\-metoden för ``aRepr``.  Den returnerar en sträng som liknar den som returneras av den inbyggda funktionen med samma namn, men med begränsningar för de flesta storlekar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:805878731c21da41d3805b59671ba50d:l:sv",
+    "source": "In addition to size-limiting tools, the module also provides a decorator for detecting recursive calls to :meth:`~object.__repr__` and substituting a placeholder string instead.",
+    "previous": "Förutom verktyg för storleksbegränsning innehåller modulen också en dekorator för att upptäcka rekursiva anrop till :meth:`~object.__repr__` och ersätta dem med en platshållarsträng.",
+    "proposal": "Förutom verktyg för storleksbegränsning innehåller modulen också en dekorator för att upptäcka rekursiva anrop till :meth:`~object.__repr__` och ersätta dem med en platshållarsträng.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:37138bd83ed8dc7c710b5ee441a4d775:l:sv",
+    "source": "Decorator for :meth:`~object.__repr__` methods to detect recursive calls within the same thread.  If a recursive call is made, the *fillvalue* is returned, otherwise, the usual :meth:`!__repr__` call is made.  For example:",
+    "previous": "Dekorator för :meth:`~object.__repr__` metoder för att upptäcka rekursiva anrop inom samma tråd.  Om ett rekursivt anrop görs returneras *fillvärdet*, annars görs det vanliga :meth:`!__repr__`\\-anropet.  Ett exempel:",
+    "proposal": "Dekorator för :meth:`~object.__repr__`-metoder som upptäcker rekursiva anrop inom samma tråd. Vid ett rekursivt anrop returneras *fillvalue*. Annars görs det vanliga anropet till :meth:`!__repr__`. Ett exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:fed2f52823a0658c2837ec35caae975c:l:sv",
+    "source": ">>> from reprlib import recursive_repr\n>>> class MyList(list):\n...     @recursive_repr()\n...     def __repr__(self):\n...         return '<' + '|'.join(map(repr, self)) + '>'\n...\n>>> m = MyList('abc')\n>>> m.append(m)\n>>> m.append('x')\n>>> print(m)\n<'a'|'b'|'c'|...|'x'>",
+    "previous": ">>> from reprlib import recursive_repr\n>>> class MyList(list):\n...     @recursive_repr()\n...     def __repr__(self):\n...         return '<' + '|'.join(map(repr, self)) + '>'\n...\n>>> m = MyList('abc')\n>>> m.append(m)\n>>> m.append('x')\n>>> print(m)\n<'a'|'b'|'c'|...|'x'>",
+    "proposal": ">>> from reprlib import recursive_repr\n>>> class MyList(list):\n...     @recursive_repr()\n...     def __repr__(self):\n...         return '<' + '|'.join(map(repr, self)) + '>'\n...\n>>> m = MyList('abc')\n>>> m.append(m)\n>>> m.append('x')\n>>> print(m)\n<'a'|'b'|'c'|...|'x'>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:c21f2b250db7fcdf26b2d4f3f51e28fa:l:sv",
+    "source": "Repr Objects",
+    "previous": "Repr-objekt",
+    "proposal": "Repr-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:6c26b51cab1d01e44377f4a0fba68a76:l:sv",
+    "source": ":class:`Repr` instances provide several attributes which can be used to provide size limits for the representations of different object types,  and methods which format specific object types.",
+    "previous": ":class:`Repr`\\-instanser innehåller flera attribut som kan användas för att ange storleksgränser för representationer av olika objekttyper och metoder som formaterar specifika objekttyper.",
+    "proposal": ":class:`Repr`\\-instanser innehåller flera attribut som kan användas för att ange storleksgränser för representationer av olika objekttyper och metoder som formaterar specifika objekttyper.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:1b586950fb3d558c6b12495436f189d0:l:sv",
+    "source": "This string is displayed for recursive references. It defaults to ``...``.",
+    "previous": "Denna sträng visas för rekursiva referenser. Standardvärdet är ``...``.",
+    "proposal": "Denna sträng visas för rekursiva referenser. Standardvärdet är ``...``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:58e63ffa22622a2de2c1da8b39504696:l:sv",
+    "source": "Depth limit on the creation of recursive representations.  The default is ``6``.",
+    "previous": "Djupgräns för skapandet av rekursiva representationer.  Standardvärdet är ``6``.",
+    "proposal": "Djupgräns för skapandet av rekursiva representationer.  Standardvärdet är ``6``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:d7d730c29a4e7a9ab17c180d6aa5be3d:l:sv",
+    "source": "Limits on the number of entries represented for the named object type.  The default is ``4`` for :attr:`maxdict`, ``5`` for :attr:`maxarray`, and  ``6`` for the others.",
+    "previous": "Begränsar antalet poster som representeras för den angivna objekttypen.  Standardvärdet är ``4`` för :attr:`maxdict`, ``5`` för :attr:`maxarray` och ``6`` för de övriga.",
+    "proposal": "Begränsar antalet poster som representeras för den angivna objekttypen.  Standardvärdet är ``4`` för :attr:`maxdict`, ``5`` för :attr:`maxarray` och ``6`` för de övriga.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:1c95f5f1d975dd65a0e03533d1ada55b:l:sv",
+    "source": "Maximum number of characters in the representation for an integer.  Digits are dropped from the middle.  The default is ``40``.",
+    "previous": "Maximalt antal tecken i representationen för ett heltal.  Siffrorna tas bort från mitten.  Standardvärdet är ``40``.",
+    "proposal": "Maximalt antal tecken i representationen för ett heltal.  Siffrorna tas bort från mitten.  Standardvärdet är ``40``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:12b83e11c17bede3f1656424ea0309b6:l:sv",
+    "source": "Limit on the number of characters in the representation of the string.  Note that the \"normal\" representation of the string is used as the character source: if escape sequences are needed in the representation, these may be mangled when the representation is shortened.  The default is ``30``.",
+    "previous": "Begränsning av antalet tecken i representationen av strängen.  Observera att den \"normala\" representationen av strängen används som teckenkälla: om escape-sekvenser behövs i representationen kan dessa manglas när representationen förkortas.  Standardvärdet är ``30``.",
+    "proposal": "Begränsning av antalet tecken i representationen av strängen.  Observera att den \"normala\" representationen av strängen används som teckenkälla: om escape-sekvenser behövs i representationen kan dessa manglas när representationen förkortas.  Standardvärdet är ``30``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:ef2297bdb6bce9aa5b17345a1efc8d8b:l:sv",
+    "source": "This limit is used to control the size of object types for which no specific formatting method is available on the :class:`Repr` object. It is applied in a similar manner as :attr:`maxstring`.  The default is ``20``.",
+    "previous": "Denna gräns används för att kontrollera storleken på objekttyper för vilka ingen specifik formateringsmetod är tillgänglig på :class:`Repr`\\-objektet. Den tillämpas på liknande sätt som :attr:`maxstring`.  Standardvärdet är ``20``.",
+    "proposal": "Gränsen styr representationens storlek för objekttyper som saknar en särskild formateringsmetod i :class:`Repr`-objektet. Den tillämpas på samma sätt som :attr:`maxstring`. Standardvärdet är ``20``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:8a6a7049162d4023ecd461065334040e:l:sv",
+    "source": "If this attribute is set to ``None`` (the default), the output is formatted with no line breaks or indentation, like the standard :func:`repr`. For example:",
+    "previous": "Om detta attribut är inställt på ``None`` (standard) formateras utdata utan radbrytning eller indragning, som standard :func:`repr`. Ett exempel:",
+    "proposal": "Om detta attribut är satt till ``None`` (standard) formateras utdata utan radbrytningar eller indrag, som med den inbyggda funktionen :func:`repr`. Ett exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:7c8b34f093b16b77ea6d97ff636926c7:l:sv",
+    "source": "If :attr:`~Repr.indent` is set to a string, each recursion level is placed on its own line, indented by that string:",
+    "previous": "Om :attr:`~Repr.indent` är satt till en sträng placeras varje rekursionsnivå på en egen rad, indragen med strängen:",
+    "proposal": "Om :attr:`~Repr.indent` är satt till en sträng placeras varje rekursionsnivå på en egen rad, indragen med strängen:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:b9257e8805a940d7cc0a76a40d187f4c:l:sv",
+    "source": ">>> aRepr.indent = '-->'\n>>> print(aRepr.repr(example))\n[\n-->1,\n-->'spam',\n-->{\n-->-->'a': 2,\n-->-->'b': 'spam eggs',\n-->-->'c': {\n-->-->-->3: 4.5,\n-->-->-->6: [],\n-->-->},\n-->},\n-->'ham',\n]",
+    "previous": ">>> aRepr.indent = '-->'\n>>> print(aRepr.repr(example))\n[\n-->1,\n-->'spam',\n-->{\n-->-->'a': 2,\n-->-->'b': 'spam eggs',\n-->-->'c': {\n-->-->-->3: 4.5,\n-->-->-->6: [],\n-->-->},\n-->},\n-->'ham',\n]",
+    "proposal": ">>> aRepr.indent = '-->'\n>>> print(aRepr.repr(example))\n[\n-->1,\n-->'spam',\n-->{\n-->-->'a': 2,\n-->-->'b': 'spam eggs',\n-->-->'c': {\n-->-->-->3: 4.5,\n-->-->-->6: [],\n-->-->},\n-->},\n-->'ham',\n]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--reprlib:s:b315c507eb6753067ed13d18870aa358:l:sv",
+    "source": "Setting :attr:`~Repr.indent` to a positive integer value behaves as if it was set to a string with that number of spaces:",
+    "previous": "Om du anger ett positivt heltalsvärde för :attr:`~Repr.indent` fungerar det som om det hade angetts för en sträng med det antalet mellanslag:",
+    "proposal": "Om du anger ett positivt heltal för :attr:`~Repr.indent` blir resultatet detsamma som om attributet hade satts till en sträng med det antalet mellanslag:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
