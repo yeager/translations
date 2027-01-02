@@ -1,3 +1,3 @@
 # Non-Qt source review 274
 
-Eight descriptive drafts compared with canonical signed English and corrected locally. All five QA reports current, zero lint errors. Requeued for separate local comparison. Advisory only, no account approval or live submission claimed.
+Guarded single-draft correction to batch 273. Restored the source statement that Tux Paint is not a general-purpose drawing tool. All five QA reports current, zero lint errors or warnings. Requeued for separate local comparison. Advisory only, no account approval or live submission claimed.
