@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:07af5fed6c64866eb115c4efa47cc745:l:sv",
+    "source": "This function normally follows symlinks; to stat a symlink add the argument ``follow_symlinks=False``, or use :func:`lstat`.",
+    "previous": "Denna funktion följer normalt symlinks; för att stata en symlink lägg till argumentet ``follow_symlinks=False``, eller använd :func:`lstat`.",
+    "proposal": "Den här funktionen följer normalt symboliska länkar. För att hämta status för själva länken anger du argumentet ``follow_symlinks=False`` eller använder :func:`lstat`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:caa5012a7d75568c7b37128918045473:l:sv",
+    "source": "This function can support :ref:`specifying a file descriptor <path_fd>` and :ref:`not following symlinks <follow_symlinks>`.",
+    "previous": "Denna funktion kan stödja :ref:`specificera en filbeskrivare <path_fd>` och :ref:`inte följa symlänkar <follow_symlinks>`.",
+    "proposal": "Den här funktionen kan stödja :ref:`specifying a file descriptor <path_fd>` och :ref:`not following symlinks <follow_symlinks>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:ed145690988c4a4b2f1e8b868a01b3fe:l:sv",
+    "source": "On Windows, passing ``follow_symlinks=False`` will disable following all name-surrogate reparse points, which includes symlinks and directory junctions. Other types of reparse points that do not resemble links or that the operating system is unable to follow will be opened directly. When following a chain of multiple links, this may result in the original link being returned instead of the non-link that prevented full traversal. To obtain stat results for the final path in this case, use the :func:`os.path.realpath` function to resolve the path name as far as possible and call :func:`lstat` on the result. This does not apply to dangling symlinks or junction points, which will raise the usual exceptions.",
+    "previous": "Om du anger ``follow_symlinks=False`` i Windows kan du inte följa alla reparse-punkter som liknar namn, vilket inkluderar symlinks och directory junctions. Andra typer av reparse-punkter som inte liknar länkar eller som operativsystemet inte kan följa öppnas direkt. När du följer en kedja med flera länkar kan detta resultera i att den ursprungliga länken returneras i stället för den icke-länk som förhindrade fullständig traversering. För att få statistikresultat för den slutliga sökvägen i det här fallet, använd funktionen :func:`os.path.realpath` för att lösa upp sökvägsnamnet så långt som möjligt och anropa :func:`lstat` på resultatet. Detta gäller inte för dangling symlinks eller junction points, som kommer att ge upphov till de vanliga undantagen.",
+    "proposal": "I Windows inaktiverar ``follow_symlinks=False`` följning av alla omtolkningspunkter som fungerar som namnombud, däribland symboliska länkar och katalogskarvar. Andra typer av omtolkningspunkter som inte liknar länkar eller som operativsystemet inte kan följa öppnas direkt. När en kedja av flera länkar följs kan den ursprungliga länken returneras i stället för den punkt som inte är en länk och som förhindrade fullständig genomgång. För att hämta status för den slutliga sökvägen i detta fall använder du funktionen :func:`os.path.realpath` för att lösa upp sökvägen så långt det går och anropar :func:`lstat` på resultatet. Detta gäller inte brutna symboliska länkar eller katalogskarvar, som ger upphov till de vanliga undantagen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:8cd6818de3de706493f56e954533e993:l:sv",
+    "source": "Example::",
+    "previous": "Exempel::",
+    "proposal": "Exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:452e7bd0f69c4321010fc7915f61b6fa:l:sv",
+    "source": ">>> import os\n>>> statinfo = os.stat('somefile.txt')\n>>> statinfo\nos.stat_result(st_mode=33188, st_ino=7876932, st_dev=234881026,\nst_nlink=1, st_uid=501, st_gid=501, st_size=264, st_atime=1297230295,\nst_mtime=1297230027, st_ctime=1297230027)\n>>> statinfo.st_size\n264",
+    "previous": ">>> import os\n>>> statinfo = os.stat('somefile.txt')\n>>> statinfo\nos.stat_result(st_mode=33188, st_ino=7876932, st_dev=234881026,\nst_nlink=1, st_uid=501, st_gid=501, st_size=264, st_atime=1297230295,\nst_mtime=1297230027, st_ctime=1297230027)\n>>> statinfo.st_size\n264",
+    "proposal": ">>> import os\n>>> statinfo = os.stat('somefile.txt')\n>>> statinfo\nos.stat_result(st_mode=33188, st_ino=7876932, st_dev=234881026,\nst_nlink=1, st_uid=501, st_gid=501, st_size=264, st_atime=1297230295,\nst_mtime=1297230027, st_ctime=1297230027)\n>>> statinfo.st_size\n264",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:1222d2cbe69f47406030f95a842d4687:l:sv",
+    "source": ":func:`fstat` and :func:`lstat` functions.",
+    "previous": "funktionerna :func:`fstat` och :func:`lstat`.",
+    "proposal": "funktionerna :func:`fstat` och :func:`lstat`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:33b6df6b5b58f43bbebe401a3a35d3d2:l:sv",
+    "source": "Added the *dir_fd* and *follow_symlinks* parameters, specifying a file descriptor instead of a path.",
+    "previous": "Parametrarna *dir_fd* och *follow_symlinks* har lagts till och anger en filbeskrivare i stället för en sökväg.",
+    "proposal": "Parametrarna *dir_fd* och *follow_symlinks* har lagts till och anger en filbeskrivare i stället för en sökväg.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:e05c18c114d82533f63c3449aaeb6b9d:l:sv",
+    "source": "On Windows, all reparse points that can be resolved by the operating system are now followed, and passing ``follow_symlinks=False`` disables following all name surrogate reparse points. If the operating system reaches a reparse point that it is not able to follow, *stat* now returns the information for the original path as if ``follow_symlinks=False`` had been specified instead of raising an error.",
+    "previous": "I Windows följs nu alla reparse-punkter som kan lösas av operativsystemet, och om du anger ``follow_symlinks=False`` följer du inte alla reparse-punkter för namnsurrogat. Om operativsystemet når en reparse-punkt som det inte kan följa, returnerar *stat* nu informationen för den ursprungliga sökvägen som om ``follow_symlinks=False`` hade angetts i stället för att ge upphov till ett fel.",
+    "proposal": "I Windows följs nu alla omtolkningspunkter som operativsystemet kan lösa upp. Om ``follow_symlinks=False`` anges följs inga omtolkningspunkter som fungerar som namnombud. Om operativsystemet når en omtolkningspunkt som det inte kan följa returnerar *stat* nu informationen för den ursprungliga sökvägen som om ``follow_symlinks=False`` hade angetts, i stället för att ge upphov till ett fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:00bfe7194e038adf81af433665d879cc:l:sv",
+    "source": "Object whose attributes correspond roughly to the members of the :c:struct:`stat` structure. It is used for the result of :func:`os.stat`, :func:`os.fstat` and :func:`os.lstat`.",
+    "previous": "Objekt vars attribut ungefär motsvarar medlemmarna i :c:struct:`stat`\\-strukturen. Det används för resultatet av :func:`os.stat`, :func:`os.fstat` och :func:`os.lstat`.",
+    "proposal": "Objekt vars attribut ungefär motsvarar medlemmarna i strukturen :c:struct:`stat`. Det används för resultatet av :func:`os.stat`, :func:`os.fstat` och :func:`os.lstat`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:658de9abc99207a0940c46dcc8654854:l:sv",
+    "source": "Attributes:",
+    "previous": "Attribut:",
+    "proposal": "Attribut:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:6bb40ca9a8de0ea41454fa019dcd41fd:l:sv",
+    "source": "File mode: file type and file mode bits (permissions).",
+    "previous": "File mode: filtyp och bits för filläge (behörigheter).",
+    "proposal": "Filläge: filtyp och bitar för filläge (behörigheter).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:bf353d074bdca62a33d7058863f7f960:l:sv",
+    "source": "Platform dependent, but if non-zero, uniquely identifies the file for a given value of ``st_dev``. Typically:",
+    "previous": "Beroende på plattform, men om den inte är noll identifierar den filen unikt för ett visst värde på ``st_dev``. Typiskt för detta:",
+    "proposal": "Plattformsberoende, men om värdet inte är noll identifierar det filen unikt för ett visst värde på ``st_dev``. Vanligtvis:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:0c7f84b4804965f761e14fefaf8bc416:l:sv",
+    "source": "the inode number on Unix,",
+    "previous": "inode-numret på Unix,",
+    "proposal": "inode-numret på Unix,",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:98b2de7912a62523f91d71371478a29c:l:sv",
+    "source": "the `file index <https://msdn.microsoft.com/en-us/library/aa363788>`_ on Windows",
+    "previous": "`filindex <https://msdn.microsoft.com/en-us/library/aa363788>`_ på Windows",
+    "proposal": "`filindex <https://msdn.microsoft.com/en-us/library/aa363788>`_ på Windows",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:e6c9e9235f2538740ce9d433154b76f3:l:sv",
+    "source": "Identifier of the device on which this file resides.",
+    "previous": "Identifierare för den enhet som filen finns på.",
+    "proposal": "Identifierare för den enhet som filen finns på.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:15097501f2c79321db4e6dc1efa9b7e4:l:sv",
+    "source": "Number of hard links.",
+    "previous": "Antal hårda länkar.",
+    "proposal": "Antal hårda länkar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:1b60bca90b13c8650dbb5ca7fc40dc24:l:sv",
+    "source": "User identifier of the file owner.",
+    "previous": "Användaridentifierare för filägaren.",
+    "proposal": "Användaridentifierare för filägaren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:3463b19c678a99a0e003b8186718a76d:l:sv",
+    "source": "Group identifier of the file owner.",
+    "previous": "Gruppidentifierare för filägaren.",
+    "proposal": "Gruppidentifierare för filägaren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:33a3206943aec161285f6d4626c29dd0:l:sv",
+    "source": "Size of the file in bytes, if it is a regular file or a symbolic link. The size of a symbolic link is the length of the pathname it contains, without a terminating null byte.",
+    "previous": "Filens storlek i byte, om det är en vanlig fil eller en symbolisk länk. Storleken på en symbolisk länk är längden på det sökvägsnamn den innehåller, utan en avslutande null-byte.",
+    "proposal": "Filens storlek i byte, om det är en vanlig fil eller en symbolisk länk. Storleken på en symbolisk länk är längden på det sökvägsnamn den innehåller, utan en avslutande null-byte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:15b3885c69b7c5b0ebac45ff1a7646ab:l:sv",
+    "source": "Timestamps:",
+    "previous": "Tidsstämplar:",
+    "proposal": "Tidsstämplar:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:d3b3d1618493ce67e11cffb7ddcf0d31:l:sv",
+    "source": "Time of most recent access expressed in seconds.",
+    "previous": "Tidpunkt för senaste åtkomst uttryckt i sekunder.",
+    "proposal": "Tidpunkt för senaste åtkomst uttryckt i sekunder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:7ed22f25410ef8a666d2460011fac9d8:l:sv",
+    "source": "Time of most recent content modification expressed in seconds.",
+    "previous": "Tidpunkt för senaste ändring av innehåll uttryckt i sekunder.",
+    "proposal": "Tidpunkt för senaste ändring av innehåll uttryckt i sekunder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:e241e4057f651ff5bcdde970c4fa7a98:l:sv",
+    "source": "Time of most recent metadata change expressed in seconds.",
+    "previous": "Tidpunkt för den senaste ändringen av metadata uttryckt i sekunder.",
+    "proposal": "Tidpunkt för den senaste ändringen av metadata uttryckt i sekunder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:6d74c269f5389aa7086b07f4efd1e06c:l:sv",
+    "source": "``st_ctime`` is deprecated on Windows. Use ``st_birthtime`` for the file creation time. In the future, ``st_ctime`` will contain the time of the most recent metadata change, as for other platforms.",
+    "previous": "``st_ctime`` är föråldrad i Windows. Använd ``st_birthtime`` för tiden då filen skapades. I framtiden kommer ``st_ctime`` att innehålla tiden för den senaste metadataändringen, som för andra plattformar.",
+    "proposal": "``st_ctime`` är föråldrat i Windows. Använd ``st_birthtime`` för filens skapandetid. I framtiden kommer ``st_ctime`` att innehålla tidpunkten för den senaste metadataändringen, som på andra plattformar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:ac9e85a84d13f14d4b896b498c67878e:l:sv",
+    "source": "Time of most recent access expressed in nanoseconds as an integer.",
+    "previous": "Tidpunkt för senaste åtkomst uttryckt i nanosekunder som ett heltal.",
+    "proposal": "Tidpunkt för senaste åtkomst uttryckt i nanosekunder som ett heltal.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:7fa36a6f4719839e00b601c191797cb2:l:sv",
+    "source": "Time of most recent content modification expressed in nanoseconds as an integer.",
+    "previous": "Tidpunkt för den senaste innehållsändringen uttryckt i nanosekunder som ett heltal.",
+    "proposal": "Tidpunkt för den senaste innehållsändringen uttryckt i nanosekunder som ett heltal.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:4e955c1da889215c31359f9b241734a3:l:sv",
+    "source": "Time of most recent metadata change expressed in nanoseconds as an integer.",
+    "previous": "Tidpunkt för den senaste ändringen av metadata uttryckt i nanosekunder som ett heltal.",
+    "proposal": "Tidpunkt för den senaste ändringen av metadata uttryckt i nanosekunder som ett heltal.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:37667f0cf30757def543a6304d7ce961:l:sv",
+    "source": "Time of file creation expressed in seconds. This attribute is not always available, and may raise :exc:`AttributeError`.",
+    "previous": "Tidpunkt för filskapande uttryckt i sekunder. Detta attribut är inte alltid tillgängligt och kan ge upphov till :exc:`AttributeError`.",
+    "proposal": "Tidpunkt för filskapande uttryckt i sekunder. Detta attribut är inte alltid tillgängligt och kan ge upphov till :exc:`AttributeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:6b971ec3756a97da0b6026d0a256c438:l:sv",
+    "source": "``st_birthtime`` is now available on Windows.",
+    "previous": "``st_birthtime`` är nu tillgängligt på Windows.",
+    "proposal": "``st_birthtime`` är nu tillgängligt i Windows.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:6986cb6868ba3965a23bb439c441af3c:l:sv",
+    "source": "Time of file creation expressed in nanoseconds as an integer. This attribute is not always available, and may raise :exc:`AttributeError`.",
+    "previous": "Tidpunkt för filskapande uttryckt i nanosekunder som ett heltal. Detta attribut är inte alltid tillgängligt och kan ge upphov till :exc:`AttributeError`.",
+    "proposal": "Tidpunkt för filskapande uttryckt i nanosekunder som ett heltal. Detta attribut är inte alltid tillgängligt och kan ge upphov till :exc:`AttributeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:e2bc8799a647dc44c86d302b4ca13f38:l:sv",
+    "source": "The exact meaning and resolution of the :attr:`st_atime`, :attr:`st_mtime`, :attr:`st_ctime` and :attr:`st_birthtime` attributes depend on the operating system and the file system. For example, on Windows systems using the FAT32 file systems, :attr:`st_mtime` has 2-second resolution, and :attr:`st_atime` has only 1-day resolution. See your operating system documentation for details.",
+    "previous": "Den exakta betydelsen och upplösningen av attributen :attr:`st_atime`, :attr:`st_mtime`, :attr:`st_ctime` och :attr:`st_birthtime` beror på operativsystemet och filsystemet. På Windows-system med filsystemet FAT32 har t.ex. :attr:`st_mtime` upplösning på 2 sekunder och :attr:`st_atime` har endast upplösning på 1 dag. Se dokumentationen för ditt operativsystem för mer information.",
+    "proposal": "Den exakta betydelsen och upplösningen av attributen :attr:`st_atime`, :attr:`st_mtime`, :attr:`st_ctime` och :attr:`st_birthtime` beror på operativsystemet och filsystemet. På Windows-system med filsystemet FAT32 har t.ex. :attr:`st_mtime` upplösning på 2 sekunder och :attr:`st_atime` har endast upplösning på 1 dag. Se dokumentationen för ditt operativsystem för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:55dc142cd824288d7bd1048f94231ecd:l:sv",
+    "source": "Similarly, although :attr:`st_atime_ns`, :attr:`st_mtime_ns`, :attr:`st_ctime_ns` and :attr:`st_birthtime_ns` are always expressed in nanoseconds, many systems do not provide nanosecond precision.  On systems that do provide nanosecond precision, the floating-point object used to store :attr:`st_atime`, :attr:`st_mtime`, :attr:`st_ctime` and :attr:`st_birthtime` cannot preserve all of it, and as such will be slightly inexact. If you need the exact timestamps you should always use :attr:`st_atime_ns`, :attr:`st_mtime_ns`, :attr:`st_ctime_ns` and :attr:`st_birthtime_ns`.",
+    "previous": "Även om :attr:`st_atime_ns`, :attr:`st_mtime_ns`, :attr:`st_ctime_ns` och :attr:`st_birthtime_ns` alltid uttrycks i nanosekunder är det många system som inte har nanosekundsprecision.  På system som har nanosekundsprecision kan det flyttalsobjekt som används för att lagra :attr:`st_atime`, :attr:`st_mtime`, :attr:`st_ctime` och :attr:`st_birthtime` inte bevara allt, och därför kommer det att vara något inexakt. Om du behöver de exakta tidsstämplarna bör du alltid använda :attr:`st_atime_ns`, :attr:`st_mtime_ns`, :attr:`st_ctime_ns` och :attr:`st_birthtime_ns`.",
+    "proposal": "Även om :attr:`st_atime_ns`, :attr:`st_mtime_ns`, :attr:`st_ctime_ns` och :attr:`st_birthtime_ns` alltid uttrycks i nanosekunder är det många system som inte har nanosekundsprecision.  På system som har nanosekundsprecision kan det flyttalsobjekt som används för att lagra :attr:`st_atime`, :attr:`st_mtime`, :attr:`st_ctime` och :attr:`st_birthtime` inte bevara allt, och därför kommer det att vara något inexakt. Om du behöver de exakta tidsstämplarna bör du alltid använda :attr:`st_atime_ns`, :attr:`st_mtime_ns`, :attr:`st_ctime_ns` och :attr:`st_birthtime_ns`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:572282040026a3c917c93af648304e63:l:sv",
+    "source": "On some Unix systems (such as Linux), the following attributes may also be available:",
+    "previous": "På vissa Unix-system (t.ex. Linux) kan följande attribut också vara tillgängliga:",
+    "proposal": "På vissa Unix-system (t.ex. Linux) kan följande attribut också vara tillgängliga:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:97b44bf4d0cdd65ab37ee3c59225145c:l:sv",
+    "source": "Number of 512-byte blocks allocated for file. This may be smaller than :attr:`st_size`/512 when the file has holes.",
+    "previous": "Antal 512-byte-block som allokerats för filen. Detta kan vara mindre än :attr:`st_size`/512 om filen har hål.",
+    "proposal": "Antal 512-byte-block som allokerats för filen. Detta kan vara mindre än :attr:`st_size`/512 om filen har hål.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:6094d5af4a149be830c32fefd4a888b0:l:sv",
+    "source": "\"Preferred\" blocksize for efficient file system I/O. Writing to a file in smaller chunks may cause an inefficient read-modify-rewrite.",
+    "previous": "\"Rekommenderad\" blockstorlek för effektiv I/O i filsystemet. Om du skriver till en fil i mindre bitar kan det leda till en ineffektiv read-modify-rewrite.",
+    "proposal": "”Föredragen” blockstorlek för effektiv I/O i filsystemet. Skrivning till en fil i mindre delar kan leda till ineffektiv läsning, ändring och omskrivning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:9c84de51190cc9ddb6c9ae4d14663a8c:l:sv",
+    "source": "Type of device if an inode device.",
+    "previous": "Typ av enhet om det är en inode-enhet.",
+    "proposal": "Enhetstyp om det är en inode-enhet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:c7744e9ea630ffc68d483fe5d15c31dd:l:sv",
+    "source": "User defined flags for file.",
+    "previous": "Användardefinierade flaggor för filen.",
+    "proposal": "Användardefinierade flaggor för filen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:6c3147cb34d26784f93d719b7e1c11c8:l:sv",
+    "source": "On other Unix systems (such as FreeBSD), the following attributes may be available (but may be only filled out if root tries to use them):",
+    "previous": "På andra Unix-system (t.ex. FreeBSD) kan följande attribut vara tillgängliga (men kanske bara fylls i om root försöker använda dem):",
+    "proposal": "På andra Unix-system (t.ex. FreeBSD) kan följande attribut vara tillgängliga (men kanske bara fylls i om root försöker använda dem):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:fdd399c60006d7f8d7b4d1de58101f14:l:sv",
+    "source": "File generation number.",
+    "previous": "Filens generationsnummer.",
+    "proposal": "Filens generationsnummer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:575157e9b5d69cb4e8f817cd2fa72f94:l:sv",
+    "source": "On Solaris and derivatives, the following attributes may also be available:",
+    "previous": "På Solaris och derivat kan följande attribut också vara tillgängliga:",
+    "proposal": "På Solaris och derivat kan följande attribut också vara tillgängliga:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

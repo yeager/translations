@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:391f7dc7238db8840fd3322b7e8a0ddf:l:sv",
+    "source": "Close the iterator and free acquired resources.",
+    "previous": "Stäng iteratorn och frigör förvärvade resurser.",
+    "proposal": "Stäng iteratorn och frigör de resurser den har tagit i anspråk.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:a9096715e5353fac8d0892147b7437a9:l:sv",
+    "source": "The following example shows a simple use of :func:`scandir` to display all the files (excluding directories) in the given *path* that don't start with ``'.'``. The ``entry.is_file()`` call will generally not make an additional system call::",
+    "previous": "Följande exempel visar en enkel användning av :func:`scandir` för att visa alla filer (exklusive kataloger) i den angivna *path* som inte börjar med ``'.'``. Anropet ``entry.is_file()`` kommer i allmänhet inte att göra ett ytterligare systemanrop::",
+    "proposal": "Följande exempel visar en enkel användning av :func:`scandir` för att visa alla filer (exklusive kataloger) i den angivna *path* som inte börjar med ``'.'``. Anropet ``entry.is_file()`` kommer i allmänhet inte att göra ett ytterligare systemanrop::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:c6447206e50d43b9729a3f23c0cab62a:l:sv",
+    "source": "with os.scandir(path) as it:\n    for entry in it:\n        if not entry.name.startswith('.') and entry.is_file():\n            print(entry.name)",
+    "previous": "med os.scandir(sökväg) som den:\n    för post i den:\n        if not entry.name.startswith('.') and entry.is_file():\n            print(post.namn)",
+    "proposal": "with os.scandir(path) as it:\n    for entry in it:\n        if not entry.name.startswith('.') and entry.is_file():\n            print(entry.name)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:eafe4f9c1bbe801409b10b399228fdb2:l:sv",
+    "source": "On Unix-based systems, :func:`scandir` uses the system's `opendir() <https://pubs.opengroup.org/onlinepubs/009695399/functions/opendir.html>`_ and `readdir() <https://pubs.opengroup.org/onlinepubs/009695399/functions/readdir_r.html>`_ functions. On Windows, it uses the Win32 `FindFirstFileW <https://msdn.microsoft.com/en-us/library/windows/desktop/aa364418(v=vs.85).aspx>`_ and `FindNextFileW <https://msdn.microsoft.com/en-us/library/windows/desktop/aa364428(v=vs.85).aspx>`_ functions.",
+    "previous": "På Unix-baserade system använder :func:`scandir` systemets funktioner `opendir() <https://pubs.opengroup.org/onlinepubs/009695399/functions/opendir.html>`_ och `readdir() <https://pubs.opengroup.org/onlinepubs/009695399/functions/readdir_r.html>`_. På Windows används Win32-funktionerna `FindFirstFileW <https://msdn.microsoft.com/en-us/library/windows/desktop/aa364418(v=vs.85).aspx>`_ och `FindNextFileW <https://msdn.microsoft.com/en-us/library/windows/desktop/aa364428(v=vs.85).aspx>`_.",
+    "proposal": "På Unix-baserade system använder :func:`scandir` systemets funktioner `opendir() <https://pubs.opengroup.org/onlinepubs/009695399/functions/opendir.html>`_ och `readdir() <https://pubs.opengroup.org/onlinepubs/009695399/functions/readdir_r.html>`_. På Windows används Win32-funktionerna `FindFirstFileW <https://msdn.microsoft.com/en-us/library/windows/desktop/aa364418(v=vs.85).aspx>`_ och `FindNextFileW <https://msdn.microsoft.com/en-us/library/windows/desktop/aa364428(v=vs.85).aspx>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:1408ba80f3153536a130b8c8ba12b390:l:sv",
+    "source": "Added support for the :term:`context manager` protocol and the :func:`~scandir.close` method.  If a :func:`scandir` iterator is neither exhausted nor explicitly closed a :exc:`ResourceWarning` will be emitted in its destructor.",
+    "previous": "Lagt till stöd för protokollet :term:`context manager` och metoden :func:`~scandir.close`.  Om en :func:`scandir` iterator varken är uttömd eller explicit stängd kommer en :exc:`ResourceWarning` att skickas ut i dess destruktor.",
+    "proposal": "Lagt till stöd för protokollet :term:`context manager` och metoden :func:`~scandir.close`.  Om en :func:`scandir` iterator varken är uttömd eller explicit stängd kommer en :exc:`ResourceWarning` att skickas ut i dess destruktor.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:8c991d3c4e9a9f455210e4d96f9c74cc:l:sv",
+    "source": "The function accepts a :term:`path-like object`.",
+    "previous": "Funktionen accepterar en :term:`path-like object`.",
+    "proposal": "Funktionen accepterar ett :term:`sökvägsliknande objekt <path-like object>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:1bb1d47b0252a33b4d78ad970e384c73:l:sv",
+    "source": "Added support for :ref:`file descriptors <path_fd>` on Unix.",
+    "previous": "Lagt till stöd för :ref:`file descriptors <path_fd>` på Unix.",
+    "proposal": "Lagt till stöd för :ref:`file descriptors <path_fd>` på Unix.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:c4752cc3574a02b0150bca07b818d3f9:l:sv",
+    "source": "Object yielded by :func:`scandir` to expose the file path and other file attributes of a directory entry.",
+    "previous": "Objekt som genereras av :func:`scandir` för att visa filsökvägen och andra filattribut för en katalogpost.",
+    "proposal": "Objekt som genereras av :func:`scandir` för att visa filsökvägen och andra filattribut för en katalogpost.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:f119278e502ea4024d06cc8ef52a307f:l:sv",
+    "source": ":func:`scandir` will provide as much of this information as possible without making additional system calls. When a ``stat()`` or ``lstat()`` system call is made, the ``os.DirEntry`` object will cache the result.",
+    "previous": ":func:`scandir` kommer att tillhandahålla så mycket av denna information som möjligt utan att göra ytterligare systemanrop. När ett ``stat()`` eller ``lstat()`` systemanrop görs, kommer objektet ``os.DirEntry`` att cacha resultatet.",
+    "proposal": ":func:`scandir` kommer att tillhandahålla så mycket av denna information som möjligt utan att göra ytterligare systemanrop. När ett ``stat()`` eller ``lstat()`` systemanrop görs, kommer objektet ``os.DirEntry`` att cacha resultatet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:70f33fb3b6d70d3b47e97551063b2d55:l:sv",
+    "source": "``os.DirEntry`` instances are not intended to be stored in long-lived data structures; if you know the file metadata has changed or if a long time has elapsed since calling :func:`scandir`, call ``os.stat(entry.path)`` to fetch up-to-date information.",
+    "previous": "instanser av ``os.DirEntry`` är inte avsedda att lagras i långlivade datastrukturer; om du vet att filens metadata har ändrats eller om det har gått lång tid sedan du anropade :func:`scandir`, anropa ``os.stat(entry.path)`` för att hämta aktuell information.",
+    "proposal": "instanser av ``os.DirEntry`` är inte avsedda att lagras i långlivade datastrukturer; om du vet att filens metadata har ändrats eller om det har gått lång tid sedan du anropade :func:`scandir`, anropa ``os.stat(entry.path)`` för att hämta aktuell information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:8475f9346cf337b18a47ab60f34d7d87:l:sv",
+    "source": "Because the ``os.DirEntry`` methods can make operating system calls, they may also raise :exc:`OSError`. If you need very fine-grained control over errors, you can catch :exc:`OSError` when calling one of the ``os.DirEntry`` methods and handle as appropriate.",
+    "previous": "Eftersom metoderna i ``os.DirEntry`` kan göra anrop till operativsystemet kan de också ge upphov till :exc:`OSError`. Om du behöver mycket finkornig kontroll över fel kan du fånga :exc:`OSError` när du anropar en av metoderna i ``os.DirEntry`` och hantera dem på lämpligt sätt.",
+    "proposal": "Eftersom metoderna i ``os.DirEntry`` kan göra anrop till operativsystemet kan de också ge upphov till :exc:`OSError`. Om du behöver mycket finkornig kontroll över fel kan du fånga :exc:`OSError` när du anropar en av metoderna i ``os.DirEntry`` och hantera dem på lämpligt sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:b04a46fb02ee497b4573b73812942208:l:sv",
+    "source": "To be directly usable as a :term:`path-like object`, ``os.DirEntry`` implements the :class:`PathLike` interface.",
+    "previous": "För att vara direkt användbar som ett :term:`path-like object`, implementerar ``os.DirEntry`` :class:`PathLike` gränssnittet.",
+    "proposal": "För att vara direkt användbar som ett :term:`path-like object`, implementerar ``os.DirEntry`` :class:`PathLike` gränssnittet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:e279a9d9b252f701e68493feb381ed3a:l:sv",
+    "source": "Attributes and methods on a ``os.DirEntry`` instance are as follows:",
+    "previous": "Attribut och metoder för en ``os.DirEntry``\\-instans är följande:",
+    "proposal": "Attribut och metoder för en ``os.DirEntry``\\-instans är följande:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:a5568c85220182c6ed1afcd9036c45e7:l:sv",
+    "source": "The entry's base filename, relative to the :func:`scandir` *path* argument.",
+    "previous": "Postens basfilnamn, i förhållande till argumentet :func:`scandir` *path*.",
+    "proposal": "Postens basfilnamn, i förhållande till argumentet :func:`scandir` *path*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:ad173f3a152806c68ca1adff861d9239:l:sv",
+    "source": "The :attr:`name` attribute will be ``bytes`` if the :func:`scandir` *path* argument is of type ``bytes`` and ``str`` otherwise.  Use :func:`~os.fsdecode` to decode byte filenames.",
+    "previous": "Attributet :attr:`name` kommer att vara ``bytes`` om argumentet :func:`scandir` *path* är av typen ``bytes`` och ``str`` annars.  Använd :func:`~os.fsdecode` för att avkoda bytefilnamn.",
+    "proposal": "Attributet :attr:`name` kommer att vara ``bytes`` om argumentet :func:`scandir` *path* är av typen ``bytes`` och ``str`` annars.  Använd :func:`~os.fsdecode` för att avkoda bytefilnamn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:e1645f944bc4a6b93e2b45b44fa82053:l:sv",
+    "source": "The :attr:`path` attribute will be ``bytes`` if the :func:`scandir` *path* argument is of type ``bytes`` and ``str`` otherwise.  Use :func:`~os.fsdecode` to decode byte filenames.",
+    "previous": "Attributet :attr:`path` kommer att vara ``bytes`` om argumentet :func:`scandir` *path* är av typen ``bytes`` och ``str`` annars.  Använd :func:`~os.fsdecode` för att avkoda bytefilnamn.",
+    "proposal": "Attributet :attr:`path` kommer att vara ``bytes`` om argumentet :func:`scandir` *path* är av typen ``bytes`` och ``str`` annars.  Använd :func:`~os.fsdecode` för att avkoda bytefilnamn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:8e0be396a835f823172a0af71c387c2e:l:sv",
+    "source": "Return the inode number of the entry.",
+    "previous": "Returnerar inodnumret för posten.",
+    "proposal": "Returnerar inodnumret för posten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:19ad961b68a5ab658376a9650f326e32:l:sv",
+    "source": "The result is cached on the ``os.DirEntry`` object. Use ``os.stat(entry.path, follow_symlinks=False).st_ino`` to fetch up-to-date information.",
+    "previous": "Resultatet cachelagras på objektet ``os.DirEntry``. Använd ``os.stat(entry.path, follow_symlinks=False).st_ino`` för att hämta aktuell information.",
+    "proposal": "Resultatet cachelagras på objektet ``os.DirEntry``. Använd ``os.stat(entry.path, follow_symlinks=False).st_ino`` för att hämta aktuell information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:b5e7dc373e4ddc850227fa7021bea8ee:l:sv",
+    "source": "On the first, uncached call, a system call is required on Windows but not on Unix.",
+    "previous": "Vid det första anropet, som inte är cachat, krävs ett systemanrop i Windows men inte i Unix.",
+    "proposal": "Vid det första anropet, som inte är cachat, krävs ett systemanrop i Windows men inte i Unix.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:dbfd893efe0b605e6615cd27a11462e8:l:sv",
+    "source": "Return ``True`` if this entry is a directory or a symbolic link pointing to a directory; return ``False`` if the entry is or points to any other kind of file, or if it doesn't exist anymore.",
+    "previous": "Returnerar ``True`` om denna post är en katalog eller en symbolisk länk som pekar på en katalog; returnerar ``False`` om posten är eller pekar på någon annan typ av fil, eller om den inte längre existerar.",
+    "proposal": "Returnerar ``True`` om denna post är en katalog eller en symbolisk länk som pekar på en katalog; returnerar ``False`` om posten är eller pekar på någon annan typ av fil, eller om den inte längre existerar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:8cf3a623473cc3f15e2c525376896ccb:l:sv",
+    "source": "If *follow_symlinks* is ``False``, return ``True`` only if this entry is a directory (without following symlinks); return ``False`` if the entry is any other kind of file or if it doesn't exist anymore.",
+    "previous": "Om *follow_symlinks* är ``False``, returneras ``True`` endast om denna post är en katalog (utan att följa symlinks); returneras ``False`` om posten är någon annan typ av fil eller om den inte längre existerar.",
+    "proposal": "Om *follow_symlinks* är ``False``, returneras ``True`` endast om denna post är en katalog (utan att följa symlinks); returneras ``False`` om posten är någon annan typ av fil eller om den inte längre existerar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:69f4481ac3366991e3996fd0be56f29d:l:sv",
+    "source": "The result is cached on the ``os.DirEntry`` object, with a separate cache for *follow_symlinks* ``True`` and ``False``. Call :func:`os.stat` along with :func:`stat.S_ISDIR` to fetch up-to-date information.",
+    "previous": "Resultatet cachelagras på objektet ``os.DirEntry``, med en separat cache för *follow_symlinks* ``True`` och ``False``. Anropa :func:`os.stat` tillsammans med :func:`stat.S_ISDIR` för att hämta aktuell information.",
+    "proposal": "Resultatet cachelagras på objektet ``os.DirEntry``, med en separat cache för *follow_symlinks* ``True`` och ``False``. Anropa :func:`os.stat` tillsammans med :func:`stat.S_ISDIR` för att hämta aktuell information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:eea2ecb5429f0bd4f43a056acd15e760:l:sv",
+    "source": "On the first, uncached call, no system call is required in most cases. Specifically, for non-symlinks, neither Windows or Unix require a system call, except on certain Unix file systems, such as network file systems, that return ``dirent.d_type == DT_UNKNOWN``. If the entry is a symlink, a system call will be required to follow the symlink unless *follow_symlinks* is ``False``.",
+    "previous": "Vid det första, ocachade anropet krävs i de flesta fall inget systemanrop. För icke-symlänkar kräver varken Windows eller Unix ett systemanrop, utom för vissa Unix-filsystem, t.ex. nätverksfilsystem, som returnerar ``dirent.d_type == DT_UNKNOWN``. Om posten är en symlänk krävs ett systemanrop för att följa symlänken om inte *follow_symlinks* är ``False``.",
+    "proposal": "Vid det första, ocachade anropet krävs i de flesta fall inget systemanrop. För icke-symlänkar kräver varken Windows eller Unix ett systemanrop, utom för vissa Unix-filsystem, t.ex. nätverksfilsystem, som returnerar ``dirent.d_type == DT_UNKNOWN``. Om posten är en symlänk krävs ett systemanrop för att följa symlänken om inte *follow_symlinks* är ``False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:3315aced6362047c5ccb877001d59117:l:sv",
+    "source": "This method can raise :exc:`OSError`, such as :exc:`PermissionError`, but :exc:`FileNotFoundError` is caught and not raised.",
+    "previous": "Denna metod kan ge upphov till :exc:`OSError`, t.ex. :exc:`PermissionError`, men :exc:`FileNotFoundError` fångas upp och ges inte upphov till.",
+    "proposal": "Denna metod kan ge upphov till :exc:`OSError`, t.ex. :exc:`PermissionError`, men :exc:`FileNotFoundError` fångas upp och ges inte upphov till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:a765da1e9168a634f4b64e171ac8e57a:l:sv",
+    "source": "Return ``True`` if this entry is a file or a symbolic link pointing to a file; return ``False`` if the entry is or points to a directory or other non-file entry, or if it doesn't exist anymore.",
+    "previous": "Returnerar ``True`` om denna post är en fil eller en symbolisk länk som pekar på en fil; returnerar ``False`` om posten är eller pekar på en katalog eller annan post som inte är en fil, eller om den inte längre existerar.",
+    "proposal": "Returnerar ``True`` om denna post är en fil eller en symbolisk länk som pekar på en fil; returnerar ``False`` om posten är eller pekar på en katalog eller annan post som inte är en fil, eller om den inte längre existerar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:35a8c9c96f3dd35bb6443e82ffd32cbf:l:sv",
+    "source": "If *follow_symlinks* is ``False``, return ``True`` only if this entry is a file (without following symlinks); return ``False`` if the entry is a directory or other non-file entry, or if it doesn't exist anymore.",
+    "previous": "Om *follow_symlinks* är ``False``, returneras ``True`` endast om denna post är en fil (utan att följa symlinks); returneras ``False`` om posten är en katalog eller annan icke-filpost, eller om den inte längre existerar.",
+    "proposal": "Om *follow_symlinks* är ``False``, returneras ``True`` endast om denna post är en fil (utan att följa symlinks); returneras ``False`` om posten är en katalog eller annan icke-filpost, eller om den inte längre existerar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:1f777335116022a61f30c3d1c3b766ab:l:sv",
+    "source": "The result is cached on the ``os.DirEntry`` object. Caching, system calls made, and exceptions raised are as per :func:`~os.DirEntry.is_dir`.",
+    "previous": "Resultatet cachelagras på objektet ``os.DirEntry``. Cachelagring, systemanrop som görs och undantag som tas upp är enligt :func:`~os.DirEntry.is_dir`.",
+    "proposal": "Resultatet cachelagras på objektet ``os.DirEntry``. Cachelagring, systemanrop som görs och undantag som tas upp är enligt :func:`~os.DirEntry.is_dir`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:168fb9fbaae093a65f4ebfa15225eacf:l:sv",
+    "source": "Return ``True`` if this entry is a symbolic link (even if broken); return ``False`` if the entry points to a directory or any kind of file, or if it doesn't exist anymore.",
+    "previous": "Returnerar ``True`` om denna post är en symbolisk länk (även om den är bruten); returnerar ``False`` om posten pekar på en katalog eller någon form av fil, eller om den inte längre existerar.",
+    "proposal": "Returnerar ``True`` om denna post är en symbolisk länk (även om den är bruten); returnerar ``False`` om posten pekar på en katalog eller någon form av fil, eller om den inte längre existerar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:8f8938fb8b3ae5b4c262df4c7a008d1e:l:sv",
+    "source": "The result is cached on the ``os.DirEntry`` object. Call :func:`os.path.islink` to fetch up-to-date information.",
+    "previous": "Resultatet cachelagras på objektet ``os.DirEntry``. Anropa :func:`os.path.islink` för att hämta aktuell information.",
+    "proposal": "Resultatet cachelagras på objektet ``os.DirEntry``. Anropa :func:`os.path.islink` för att hämta aktuell information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:3c3be2e716df3e121602e105e0ac1cc5:l:sv",
+    "source": "On the first, uncached call, no system call is required in most cases. Specifically, neither Windows or Unix require a system call, except on certain Unix file systems, such as network file systems, that return ``dirent.d_type == DT_UNKNOWN``.",
+    "previous": "Vid det första, ocachade anropet krävs i de flesta fall inget systemanrop. Varken Windows eller Unix kräver ett systemanrop, förutom i vissa Unix-filsystem, t.ex. nätverksfilsystem, som returnerar ``dirent.d_type == DT_UNKNOWN``.",
+    "proposal": "Vid det första, ocachade anropet krävs i de flesta fall inget systemanrop. Varken Windows eller Unix kräver ett systemanrop, förutom i vissa Unix-filsystem, t.ex. nätverksfilsystem, som returnerar ``dirent.d_type == DT_UNKNOWN``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:8238967a183e810e439b5dc0317f7bf7:l:sv",
+    "source": "Return ``True`` if this entry is a junction (even if broken); return ``False`` if the entry points to a regular directory, any kind of file, a symlink, or if it doesn't exist anymore.",
+    "previous": "Returnerar ``True`` om denna post är en korsning (även om den är bruten); returnerar ``False`` om posten pekar på en vanlig katalog, någon form av fil, en symlänk eller om den inte längre finns.",
+    "proposal": "Returnerar ``True`` om denna post är en korsning (även om den är bruten); returnerar ``False`` om posten pekar på en vanlig katalog, någon form av fil, en symlänk eller om den inte längre finns.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:427433492caa18dd0601c179dfefe1b1:l:sv",
+    "source": "The result is cached on the ``os.DirEntry`` object. Call :func:`os.path.isjunction` to fetch up-to-date information.",
+    "previous": "Resultatet cachelagras på objektet ``os.DirEntry``. Anropa :func:`os.path.isjunction` för att hämta aktuell information.",
+    "proposal": "Resultatet cachelagras på objektet ``os.DirEntry``. Anropa :func:`os.path.isjunction` för att hämta aktuell information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:09c05f915fc2fcde12adaa4c771ec163:l:sv",
+    "source": "Return a :class:`stat_result` object for this entry. This method follows symbolic links by default; to stat a symbolic link add the ``follow_symlinks=False`` argument.",
+    "previous": "Returnerar ett :class:`stat_result`\\-objekt för den här posten. Denna metod följer symboliska länkar som standard; för att stata en symbolisk länk lägg till argumentet ``follow_symlinks=False``.",
+    "proposal": "Returnerar ett :class:`stat_result`\\-objekt för den här posten. Denna metod följer symboliska länkar som standard; för att stata en symbolisk länk lägg till argumentet ``follow_symlinks=False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:3f30ba54d3285b28f492c35655a69592:l:sv",
+    "source": "On Unix, this method always requires a system call. On Windows, it only requires a system call if *follow_symlinks* is ``True`` and the entry is a reparse point (for example, a symbolic link or directory junction).",
+    "previous": "På Unix kräver den här metoden alltid ett systemanrop. I Windows krävs det bara ett systemanrop om *follow_symlinks* är ``True`` och posten är en reparse-punkt (t.ex. en symbolisk länk eller katalogkorsning).",
+    "proposal": "På Unix kräver den här metoden alltid ett systemanrop. I Windows krävs det bara ett systemanrop om *follow_symlinks* är ``True`` och posten är en reparse-punkt (t.ex. en symbolisk länk eller katalogkorsning).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:54ac5cd3c3a839dacaee930b5537b26c:l:sv",
+    "source": "On Windows, the ``st_ino``, ``st_dev`` and ``st_nlink`` attributes of the :class:`stat_result` are always set to zero. Call :func:`os.stat` to get these attributes.",
+    "previous": "I Windows är attributen ``st_ino``, ``st_dev`` och ``st_nlink`` i :class:`stat_result` alltid nollställda. Anropa :func:`os.stat` för att få dessa attribut.",
+    "proposal": "I Windows är attributen ``st_ino``, ``st_dev`` och ``st_nlink`` i :class:`stat_result` alltid nollställda. Anropa :func:`os.stat` för att få dessa attribut.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:cfaa98313dafdfbfd003e44f1d473c43:l:sv",
+    "source": "The result is cached on the ``os.DirEntry`` object, with a separate cache for *follow_symlinks* ``True`` and ``False``. Call :func:`os.stat` to fetch up-to-date information.",
+    "previous": "Resultatet cachelagras på objektet ``os.DirEntry``, med en separat cache för *follow_symlinks* ``True`` och ``False``. Anropa :func:`os.stat` för att hämta aktuell information.",
+    "proposal": "Resultatet cachelagras på objektet ``os.DirEntry``, med en separat cache för *follow_symlinks* ``True`` och ``False``. Anropa :func:`os.stat` för att hämta aktuell information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:158e77013352357ede3c31f507e371e5:l:sv",
+    "source": "Note that there is a nice correspondence between several attributes and methods of ``os.DirEntry`` and of :class:`pathlib.Path`.  In particular, the ``name`` attribute has the same meaning, as do the ``is_dir()``, ``is_file()``, ``is_symlink()``, ``is_junction()``, and ``stat()`` methods.",
+    "previous": "Observera att det finns en fin korrespondens mellan flera attribut och metoder i ``os.DirEntry`` och i :class:`pathlib.Path`.  I synnerhet har attributet ``name`` samma betydelse, liksom metoderna ``is_dir()``, ``is_file()``, ``is_symlink()``, ``is_junction()`` och ``stat()``.",
+    "proposal": "Observera att det finns en fin korrespondens mellan flera attribut och metoder i ``os.DirEntry`` och i :class:`pathlib.Path`.  I synnerhet har attributet ``name`` samma betydelse, liksom metoderna ``is_dir()``, ``is_file()``, ``is_symlink()``, ``is_junction()`` och ``stat()``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:b0c845ee26e91004dc160e045b5cee69:l:sv",
+    "source": "Added support for the :class:`~os.PathLike` interface.  Added support for :class:`bytes` paths on Windows.",
+    "previous": "Lagt till stöd för gränssnittet :class:`~os.PathLike`.  Lagt till stöd för :class:`bytes`\\-sökvägar på Windows.",
+    "proposal": "Lagt till stöd för gränssnittet :class:`~os.PathLike`.  Lagt till stöd för :class:`bytes`\\-sökvägar på Windows.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:aeb9daa8c4da2555d659628a758384cf:l:sv",
+    "source": "The ``st_ctime`` attribute of a stat result is deprecated on Windows. The file creation time is properly available as ``st_birthtime``, and in the future ``st_ctime`` may be changed to return zero or the metadata change time, if available.",
+    "previous": "Attributet ``st_ctime`` för ett stat-resultat är föråldrat i Windows. Filens skapelsetid är korrekt tillgänglig som ``st_birthtime``, och i framtiden kan ``st_ctime`` ändras för att returnera noll eller metadatas ändringstid, om den är tillgänglig.",
+    "proposal": "Attributet ``st_ctime`` för ett stat-resultat är föråldrat i Windows. Filens skapelsetid är korrekt tillgänglig som ``st_birthtime``, och i framtiden kan ``st_ctime`` ändras för att returnera noll eller metadatas ändringstid, om den är tillgänglig.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:065bc03c0411a8ba927b72726e04cd05:l:sv",
+    "source": "Get the status of a file or a file descriptor. Perform the equivalent of a :c:func:`stat` system call on the given path. *path* may be specified as either a string or bytes -- directly or indirectly through the :class:`PathLike` interface -- or as an open file descriptor. Return a :class:`stat_result` object.",
+    "previous": "Hämta status för en fil eller en filbeskrivare. Utför motsvarande ett :c:func:`stat` systemanrop på den angivna sökvägen. *path* kan anges som antingen en sträng eller bytes -- direkt eller indirekt genom :class:`PathLike`\\-gränssnittet -- eller som en öppen filbeskrivare. Returnerar ett :class:`stat_result`\\-objekt.",
+    "proposal": "Hämta status för en fil eller en filbeskrivare. Utför motsvarande ett :c:func:`stat` systemanrop på den angivna sökvägen. *path* kan anges som antingen en sträng eller bytes -- direkt eller indirekt genom :class:`PathLike`\\-gränssnittet -- eller som en öppen filbeskrivare. Returnerar ett :class:`stat_result`\\-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
