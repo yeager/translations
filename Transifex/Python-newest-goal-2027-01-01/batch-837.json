@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:299ea50c6687cf441eb01f026e251bd2:l:sv",
+    "source": "The number of 2-tuples in the output iterator will be one fewer than the number of inputs.  It will be empty if the input iterable has fewer than two values.",
+    "previous": "Antalet 2-tupler i utgångsiteratorn kommer att vara en färre än antalet ingångar.  Den kommer att vara tom om inmatningsiterabeln har färre än två värden.",
+    "proposal": "Antalet 2-tupler i den returnerade iteratorn är en färre än antalet indataelement. Den är tom om det itererbara indataobjektet har färre än två värden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:c8086e56ba2050e2d3b74b8b5de544d4:l:sv",
+    "source": "def pairwise(iterable):\n    # pairwise('ABCDEFG') → AB BC CD DE EF FG\n\n    iterator = iter(iterable)\n    a = next(iterator, None)\n\n    for b in iterator:\n        yield a, b\n        a = b",
+    "previous": "def pairwise(iterable):\n    # pairwise('ABCDEFG') → AB BC CD DE EF FG\n\n    iterator = iter(iterable)\n    a = next(iterator, None)\n\n    for b in iterator:\n        yield a, b\n        a = b",
+    "proposal": "def pairwise(iterable):\n    # pairwise('ABCDEFG') → AB BC CD DE EF FG\n\n    iterator = iter(iterable)\n    a = next(iterator, None)\n\n    for b in iterator:\n        yield a, b\n        a = b",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:f8fbb4a56a5654b5e59c32b7cc7ca821:l:sv",
+    "source": "Return successive *r* length `permutations of elements <https://www.britannica.com/science/permutation>`_ from the *iterable*.",
+    "previous": "Returnera successiva *r* långa `permutationer av element <https://www.britannica.com/science/permutation>`_ från *iterable*.",
+    "proposal": "Returnera successiva `r` långa `permutationer av element <https://www.britannica.com/science/permutation>`_ från *iterable*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:f27d581268ce894f456ef15ed461e5c7:l:sv",
+    "source": "If *r* is not specified or is ``None``, then *r* defaults to the length of the *iterable* and all possible full-length permutations are generated.",
+    "previous": "Om *r* inte anges eller är ``None``, är *r* standardvärdet för längden på *iterable* och alla möjliga permutationer med full längd genereras.",
+    "proposal": "Om *r* inte anges eller är ``None`` sätts *r* till längden på *iterable* och alla möjliga permutationer med full längd genereras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:47da221112f3aa6aed618719905ad9a6:l:sv",
+    "source": "The output is a subsequence of :func:`product` where entries with repeated elements have been filtered out.  The length of the output is given by :func:`math.perm` which computes ``n! / (n - r)!`` when ``0 ≤ r ≤ n`` or zero when ``r > n``.",
+    "previous": "Utdata är en delsekvens av :func:`product` där poster med upprepade element har filtrerats bort.  Längden på utmatningen ges av :func:`math.perm` som beräknar ``n! / (n - r)!`` när ``0 ≤ r ≤ n`` eller noll när ``r > n``.",
+    "proposal": "Utdata är en delsekvens av :func:`product` där poster med upprepade element har filtrerats bort.  Längden på utmatningen ges av :func:`math.perm` som beräknar ``n! / (n - r)!`` när ``0 ≤ r ≤ n`` eller noll när ``r > n``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:8d4400091f3b7b3ef6709aa12c9a6888:l:sv",
+    "source": "The permutation tuples are emitted in lexicographic order according to the order of the input *iterable*.  If the input *iterable* is sorted, the output tuples will be produced in sorted order.",
+    "previous": "Permutationstuplerna skickas ut i lexikografisk ordning enligt ordningen i indata *iterable*.  Om indata *iterable* är sorterad, kommer utdatatuplarna att produceras i sorterad ordning.",
+    "proposal": "Permutationstuplerna returneras i lexikografisk ordning enligt ordningen i *iterable*. Om *iterable* är sorterad returneras tuplerna i sorterad ordning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:05ba34abad785d53d8b7bdc61fac1a82:l:sv",
+    "source": "Elements are treated as unique based on their position, not on their value.  If the input elements are unique, there will be no repeated values within a permutation.",
+    "previous": "Elementen behandlas som unika baserat på deras position, inte på deras värde.  Om inmatningselementen är unika kommer det inte att finnas några upprepade värden inom en permutation.",
+    "proposal": "Elementen behandlas som unika baserat på deras position, inte på deras värde.  Om inmatningselementen är unika kommer det inte att finnas några upprepade värden inom en permutation.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:a37d4e85d18cb580412c7e167fbfb452:l:sv",
+    "source": "def permutations(iterable, r=None):\n    # permutations('ABCD', 2) → AB AC AD BA BC BD CA CB CD DA DB DC\n    # permutations(range(3)) → 012 021 102 120 201 210\n\n    pool = tuple(iterable)\n    n = len(pool)\n    r = n if r is None else r\n    if r > n:\n        return\n\n    indices = list(range(n))\n    cycles = list(range(n, n-r, -1))\n    yield tuple(pool[i] for i in indices[:r])\n\n    while n:\n        for i in reversed(range(r)):\n            cycles[i] -= 1\n            if cycles[i] == 0:\n                indices[i:] = indices[i+1:] + indices[i:i+1]\n                cycles[i] = n - i\n            else:\n                j = cycles[i]\n                indices[i], indices[-j] = indices[-j], indices[i]\n                yield tuple(pool[i] for i in indices[:r])\n                break\n        else:\n            return",
+    "previous": "def permutations(iterable, r=None):\n    # permutations('ABCD', 2) → AB AC AD BA BC BD CA CB CD DA DB DC\n    # permutations(range(3)) → 012 021 102 120 201 210\n\n    pool = tuple(iterable)\n    n = len(pool)\n    r = n if r is None else r\n    if r > n:\n        return\n\n    indices = list(range(n))\n    cycles = list(range(n, n-r, -1))\n    yield tuple(pool[i] for i in indices[:r])\n\n    while n:\n        for i in reversed(range(r)):\n            cycles[i] -= 1\n            if cycles[i] == 0:\n                indices[i:] = indices[i+1:] + indices[i:i+1]\n                cycles[i] = n - i\n            else:\n                j = cycles[i]\n                indices[i], indices[-j] = indices[-j], indices[i]\n                yield tuple(pool[i] for i in indices[:r])\n                break\n        else:\n            return",
+    "proposal": "def permutations(iterable, r=None):\n    # permutations('ABCD', 2) → AB AC AD BA BC BD CA CB CD DA DB DC\n    # permutations(range(3)) → 012 021 102 120 201 210\n\n    pool = tuple(iterable)\n    n = len(pool)\n    r = n if r is None else r\n    if r > n:\n        return\n\n    indices = list(range(n))\n    cycles = list(range(n, n-r, -1))\n    yield tuple(pool[i] for i in indices[:r])\n\n    while n:\n        for i in reversed(range(r)):\n            cycles[i] -= 1\n            if cycles[i] == 0:\n                indices[i:] = indices[i+1:] + indices[i:i+1]\n                cycles[i] = n - i\n            else:\n                j = cycles[i]\n                indices[i], indices[-j] = indices[-j], indices[i]\n                yield tuple(pool[i] for i in indices[:r])\n                break\n        else:\n            return",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:9d9f86b05e94bf1f5469ac10ed08fc25:l:sv",
+    "source": "`Cartesian product <https://en.wikipedia.org/wiki/Cartesian_product>`_ of the input iterables.",
+    "previous": "`Cartesiansk produkt <https://en.wikipedia.org/wiki/Cartesian_product>`_ av de ingående iterablerna.",
+    "proposal": "`Kartesisk produkt <https://en.wikipedia.org/wiki/Cartesian_product>`_ av de itererbara objekten i indata.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:2554a7e3e0909108ed91d1aae9501dcb:l:sv",
+    "source": "Roughly equivalent to nested for-loops in a generator expression. For example, ``product(A, B)`` returns the same as ``((x,y) for x in A for y in B)``.",
+    "previous": "Motsvarar i stort sett kapslade for-slingor i ett generatoruttryck. Till exempel ger ``product(A, B)`` samma resultat som ``((x,y) for x in A for y in B)``.",
+    "proposal": "Motsvarar i stort sett kapslade for-slingor i ett generatoruttryck. Till exempel ger ``product(A, B)`` samma resultat som ``((x,y) for x in A for y in B)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:84eeae67f0bf00d2005dd49c0cfb88f5:l:sv",
+    "source": "The nested loops cycle like an odometer with the rightmost element advancing on every iteration.  This pattern creates a lexicographic ordering so that if the input's iterables are sorted, the product tuples are emitted in sorted order.",
+    "previous": "De nästlade looparna går som en odometer där elementet längst till höger avancerar vid varje iteration.  Detta mönster skapar en lexikografisk ordning så att om indatans iterabler är sorterade, skickas produkttuplerna ut i sorterad ordning.",
+    "proposal": "De nästlade looparna upprepas som ett räkneverk där elementet längst till höger går vidare vid varje iteration. Mönstret ger en lexikografisk ordning, så om de itererbara indataobjekten är sorterade returneras produkttuplerna i sorterad ordning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:42cc8b498c75a1da1427068baf9dd82e:l:sv",
+    "source": "To compute the product of an iterable with itself, specify the number of repetitions with the optional *repeat* keyword argument.  For example, ``product(A, repeat=4)`` means the same as ``product(A, A, A, A)``.",
+    "previous": "Om du vill beräkna produkten av en iterabel med sig själv anger du antalet repetitioner med det valfria nyckelordsargumentet *repeat*.  Till exempel betyder ``product(A, repeat=4)`` samma sak som ``product(A, A, A, A)``.",
+    "proposal": "Om du vill beräkna produkten av en iterabel med sig själv anger du antalet repetitioner med det valfria nyckelordsargumentet *repeat*.  Till exempel betyder ``product(A, repeat=4)`` samma sak som ``product(A, A, A, A)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:71f78051429d5d6cbfb4bf540d2767ba:l:sv",
+    "source": "This function is roughly equivalent to the following code, except that the actual implementation does not build up intermediate results in memory::",
+    "previous": "Denna funktion motsvarar i stort sett följande kod, förutom att den faktiska implementeringen inte bygger upp mellanresultat i minnet::",
+    "proposal": "Denna funktion motsvarar i stort sett följande kod, förutom att den faktiska implementeringen inte bygger upp mellanresultat i minnet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:71dd55e16a2a2f18bb769b3d7d15ea94:l:sv",
+    "source": "def product(*iterables, repeat=1):\n    # product('ABCD', 'xy') → Ax Ay Bx By Cx Cy Dx Dy\n    # product(range(2), repeat=3) → 000 001 010 011 100 101 110 111\n\n    if repeat < 0:\n        raise ValueError('repeat argument cannot be negative')\n    pools = [tuple(pool) for pool in iterables] * repeat\n\n    result = [[]]\n    for pool in pools:\n        result = [x+[y] for x in result for y in pool]\n\n    for prod in result:\n        yield tuple(prod)",
+    "previous": "def product(*iterables, repeat=1):\n    # product('ABCD', 'xy') → Ax Ay Bx By Cx Cy Dx Dy\n    # product(range(2), repeat=3) → 000 001 010 011 100 101 110 111\n\n    if repeat < 0:\n        raise ValueError('repeat argument cannot be negative')\n    pools = [tuple(pool) for pool in iterables] * repeat\n\n    result = [[]]\n    for pool in pools:\n        result = [x+[y] for x in result for y in pool]\n\n    for prod in result:\n        yield tuple(prod)",
+    "proposal": "def product(*iterables, repeat=1):\n    # product('ABCD', 'xy') → Ax Ay Bx By Cx Cy Dx Dy\n    # product(range(2), repeat=3) → 000 001 010 011 100 101 110 111\n\n    if repeat < 0:\n        raise ValueError('repeat argument cannot be negative')\n    pools = [tuple(pool) for pool in iterables] * repeat\n\n    result = [[]]\n    for pool in pools:\n        result = [x+[y] for x in result for y in pool]\n\n    for prod in result:\n        yield tuple(prod)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:eb5f5c0e0bfe68c8fdff2c2c1a8aabce:l:sv",
+    "source": "Before :func:`product` runs, it completely consumes the input iterables, keeping pools of values in memory to generate the products.  Accordingly, it is only useful with finite inputs.",
+    "previous": "Innan :func:`product` körs förbrukar den helt de ingående iterablerna och behåller värdepooler i minnet för att generera produkterna.  Följaktligen är den endast användbar med ändliga indata.",
+    "proposal": "Innan :func:`product` körs förbrukar den de itererbara indataobjekten helt och lagrar grupper av värden i minnet för att generera produkterna. Den är därför bara användbar med ändliga indata.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:2ac434d32bc5c424587b73a49ac38a52:l:sv",
+    "source": "Make an iterator that returns *object* over and over again. Runs indefinitely unless the *times* argument is specified.",
+    "previous": "Skapa en iterator som returnerar *objekt* om och om igen. Körs på obestämd tid om inte argumentet *times* anges.",
+    "proposal": "Skapa en iterator som returnerar *objekt* om och om igen. Körs på obestämd tid om inte argumentet *times* anges.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:91c96c9f6965434996ede0f35f00848d:l:sv",
+    "source": "def repeat(object, times=None):\n    # repeat(10, 3) → 10 10 10\n    if times is None:\n        while True:\n            yield object\n    else:\n        for i in range(times):\n            yield object",
+    "previous": "def repeat(object, times=None):\n    # repeat(10, 3) → 10 10 10\n    if times is None:\n        while True:\n            yield object\n    else:\n        for i in range(times):\n            yield object",
+    "proposal": "def repeat(object, times=None):\n    # repeat(10, 3) → 10 10 10\n    if times is None:\n        while True:\n            yield object\n    else:\n        for i in range(times):\n            yield object",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:401018f1b6569f296ad80108b413b011:l:sv",
+    "source": "A common use for *repeat* is to supply a stream of constant values to *map* or *zip*:",
+    "previous": "En vanlig användning av *repeat* är att leverera en ström av konstanta värden till *map* eller *zip*:",
+    "proposal": "En vanlig användning av *repeat* är att leverera en ström av konstanta värden till *map* eller *zip*:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:a18d16d24d8559424987cb0befb34dd5:l:sv",
+    "source": "Make an iterator that computes the *function* using arguments obtained from the *iterable*.  Used instead of :func:`map` when argument parameters have already been \"pre-zipped\" into tuples.",
+    "previous": "Skapa en iterator som beräknar *funktionen* med hjälp av argument som hämtas från *iterabeln*.  Används istället för :func:`map` när argumentparametrar redan har \"förzippats\" till tupler.",
+    "proposal": "Skapa en iterator som beräknar *function* med argument från *iterable*. Den används i stället för :func:`map` när argumenten redan har samlats i tupler.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:981e05259f597a340f388e67ed611ec1:l:sv",
+    "source": "The difference between :func:`map` and :func:`starmap` parallels the distinction between ``function(a,b)`` and ``function(*c)``. Roughly equivalent to::",
+    "previous": "Skillnaden mellan :func:`map` och :func:`starmap` motsvarar skillnaden mellan ``function(a,b)`` och ``function(*c)``. Ungefär likvärdig med::",
+    "proposal": "Skillnaden mellan :func:`map` och :func:`starmap` motsvarar skillnaden mellan ``function(a,b)`` och ``function(*c)``. Ungefär likvärdig med::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:00ee6990bf1119bd22775bce089a6011:l:sv",
+    "source": "def starmap(function, iterable):\n    # starmap(pow, [(2,5), (3,2), (10,3)]) → 32 9 1000\n    for args in iterable:\n        yield function(*args)",
+    "previous": "def starmap(function, iterable):\n    # starmap(pow, [(2,5), (3,2), (10,3)]) → 32 9 1000\n    for args in iterable:\n        yield function(*args)",
+    "proposal": "def starmap(function, iterable):\n    # starmap(pow, [(2,5), (3,2), (10,3)]) → 32 9 1000\n    for args in iterable:\n        yield function(*args)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:80006cea47c455cd72d8418ac8577a3b:l:sv",
+    "source": "Make an iterator that returns elements from the *iterable* as long as the *predicate* is true.  Roughly equivalent to::",
+    "previous": "Gör en iterator som returnerar element från *iterable* så länge som *predicate* är sant.  Ungefär likvärdig med::",
+    "proposal": "Skapa en iterator som returnerar element från *iterable* så länge *predicate* är sant. Ungefär likvärdig med::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:0e3bd3ce64ce091f87e859847840d2d6:l:sv",
+    "source": "def takewhile(predicate, iterable):\n    # takewhile(lambda x: x<5, [1,4,6,3,8]) → 1 4\n    for x in iterable:\n        if not predicate(x):\n            break\n        yield x",
+    "previous": "def takewhile(predicate, iterable):\n    # takewhile(lambda x: x<5, [1,4,6,3,8]) → 1 4\n    for x in iterable:\n        if not predicate(x):\n            break\n        yield x",
+    "proposal": "def takewhile(predicate, iterable):\n    # takewhile(lambda x: x<5, [1,4,6,3,8]) → 1 4\n    for x in iterable:\n        if not predicate(x):\n            break\n        yield x",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:a3a2e8235ead1abe8bd10ed29980b8cd:l:sv",
+    "source": "Return *n* independent iterators from a single iterable.",
+    "previous": "Returnerar *n* oberoende iteratorer från en enda iterabel.",
+    "proposal": "Returnera *n* oberoende iteratorer från ett enda itererbart objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:da0f641323914538c054dc18d3ceea95:l:sv",
+    "source": "def tee(iterable, n=2):\n    if n < 0:\n        raise ValueError\n    if n == 0:\n        return ()\n    iterator = _tee(iterable)\n    result = [iterator]\n    for _ in range(n - 1):\n        result.append(_tee(iterator))\n    return tuple(result)\n\nclass _tee:\n\n    def __init__(self, iterable):\n        it = iter(iterable)\n        if isinstance(it, _tee):\n            self.iterator = it.iterator\n            self.link = it.link\n        else:\n            self.iterator = it\n            self.link = [None, None]\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        link = self.link\n        if link[1] is None:\n            link[0] = next(self.iterator)\n            link[1] = [None, None]\n        value, self.link = link\n        return value",
+    "previous": "def tee(iterable, n=2):\n    if n < 0:\n        raise ValueError\n    if n == 0:\n        return ()\n    iterator = _tee(iterable)\n    result = [iterator]\n    for _ in range(n - 1):\n        result.append(_tee(iterator))\n    return tuple(result)\n\nclass _tee:\n\n    def __init__(self, iterable):\n        it = iter(iterable)\n        if isinstance(it, _tee):\n            self.iterator = it.iterator\n            self.link = it.link\n        else:\n            self.iterator = it\n            self.link = [None, None]\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        link = self.link\n        if link[1] is None:\n            link[0] = next(self.iterator)\n            link[1] = [None, None]\n        value, self.link = link\n        return value",
+    "proposal": "def tee(iterable, n=2):\n    if n < 0:\n        raise ValueError\n    if n == 0:\n        return ()\n    iterator = _tee(iterable)\n    result = [iterator]\n    for _ in range(n - 1):\n        result.append(_tee(iterator))\n    return tuple(result)\n\nclass _tee:\n\n    def __init__(self, iterable):\n        it = iter(iterable)\n        if isinstance(it, _tee):\n            self.iterator = it.iterator\n            self.link = it.link\n        else:\n            self.iterator = it\n            self.link = [None, None]\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        link = self.link\n        if link[1] is None:\n            link[0] = next(self.iterator)\n            link[1] = [None, None]\n        value, self.link = link\n        return value",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:f7bc2a242309771e480cf533d664ba16:l:sv",
+    "source": "When the input *iterable* is already a tee iterator object, all members of the return tuple are constructed as if they had been produced by the upstream :func:`tee` call.  This \"flattening step\" allows nested :func:`tee` calls to share the same underlying data chain and to have a single update step rather than a chain of calls.",
+    "previous": "När indata *iterable* redan är ett tee iterator-objekt, konstrueras alla medlemmar i retur-tupeln som om de hade producerats av :func:`tee`\\-anropet uppströms.  Detta \"utjämningssteg\" gör att nästlade :func:`tee`\\-anrop kan dela samma underliggande datakedja och ha ett enda uppdateringssteg i stället för en kedja av anrop.",
+    "proposal": "När *iterable* redan är ett tee-iteratorobjekt konstrueras alla medlemmar i den returnerade tupeln som om de hade skapats av det ursprungliga :func:`tee`-anropet. Detta steg gör att nästlade :func:`tee`-anrop kan dela samma underliggande datakedja och använda ett enda uppdateringssteg i stället för en kedja av anrop.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:b94d84a0f6e8d19514da95203f7f963b:l:sv",
+    "source": "The flattening property makes tee iterators efficiently peekable:",
+    "previous": "Flattening-egenskapen gör att tee-iteratorer effektivt kan tittas på:",
+    "proposal": "Detta gör det effektivt att läsa nästa värde från tee-iteratorer utan att flytta fram dem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:393f1de6a7d6a77276b62d9c9ab92205:l:sv",
+    "source": "def lookahead(tee_iterator):\n     \"Return the next value without moving the input forward\"\n     [forked_iterator] = tee(tee_iterator, 1)\n     return next(forked_iterator)",
+    "previous": "def lookahead(tee_iterator):\n     \"Return the next value without moving the input forward\"\n     [forked_iterator] = tee(tee_iterator, 1)\n     return next(forked_iterator)",
+    "proposal": "def lookahead(tee_iterator):\n     \"Return the next value without moving the input forward\"\n     [forked_iterator] = tee(tee_iterator, 1)\n     return next(forked_iterator)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:17c54691d4a86df2eea4fdc0d3dbf248:l:sv",
+    "source": "``tee`` iterators are not threadsafe. A :exc:`RuntimeError` may be raised when simultaneously using iterators returned by the same :func:`tee` call, even if the original *iterable* is threadsafe.",
+    "previous": "``tee`` iteratorer är inte trådsäkra. Ett :exc:`RuntimeError` kan uppstå vid samtidig användning av iteratorer som returneras av samma :func:`tee`\\-anrop, även om den ursprungliga *iterable* är trådlös.",
+    "proposal": "``tee``-iteratorer är inte trådsäkra. Ett :exc:`RuntimeError` kan höjas när iteratorer från samma :func:`tee`-anrop används samtidigt, även om det ursprungliga objektet *iterable* är trådsäkert.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:11ec355974db09f3698cec42003fabf3:l:sv",
+    "source": "This itertool may require significant auxiliary storage (depending on how much temporary data needs to be stored). In general, if one iterator uses most or all of the data before another iterator starts, it is faster to use :func:`list` instead of :func:`tee`.",
+    "previous": "Detta itertool kan kräva betydande extra lagring (beroende på hur mycket temporär data som behöver lagras). Om en iterator använder det mesta eller all data innan en annan iterator startar, är det i allmänhet snabbare att använda :func:`list` i stället för :func:`tee`.",
+    "proposal": "Den här iteratorfunktionen kan kräva betydande extra lagringsutrymme beroende på hur mycket tillfälliga data som behöver lagras. Om en iterator förbrukar det mesta eller allt av data innan en annan iterator börjar är det i allmänhet snabbare att använda :func:`list` i stället för :func:`tee`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:a221aa8b05a7cd14983873878ac1a993:l:sv",
+    "source": "Make an iterator that aggregates elements from each of the *iterables*.",
+    "previous": "Skapa en iterator som aggregerar element från var och en av *iteratorerna*.",
+    "proposal": "Skapa en iterator som samlar element från vart och ett av de itererbara objekten i *iterables*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:afd0cc91572cc09204f8a3007f23b2c1:l:sv",
+    "source": "If the iterables are of uneven length, missing values are filled-in with *fillvalue*.  If not specified, *fillvalue* defaults to ``None``.",
+    "previous": "Om iterablerna är av ojämn längd fylls saknade värden i med *fillvalue*.  Om det inte anges är *fillvalue* standardvärdet ``None``.",
+    "proposal": "Om iterablerna är av ojämn längd fylls saknade värden i med *fillvalue*.  Om det inte anges är *fillvalue* standardvärdet ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:a582439ec0a3b8468c69892770c3ad8e:l:sv",
+    "source": "def zip_longest(*iterables, fillvalue=None):\n    # zip_longest('ABCD', 'xy', fillvalue='-') → Ax By C- D-\n\n    iterators = list(map(iter, iterables))\n    num_active = len(iterators)\n    if not num_active:\n        return\n\n    while True:\n        values = []\n        for i, iterator in enumerate(iterators):\n            try:\n                value = next(iterator)\n            except StopIteration:\n                num_active -= 1\n                if not num_active:\n                    return\n                iterators[i] = repeat(fillvalue)\n                value = fillvalue\n            values.append(value)\n        yield tuple(values)",
+    "previous": "def zip_longest(*iterables, fillvalue=None):\n    # zip_longest('ABCD', 'xy', fillvalue='-') → Ax By C- D-\n\n    iterators = list(map(iter, iterables))\n    num_active = len(iterators)\n    if not num_active:\n        return\n\n    while True:\n        values = []\n        for i, iterator in enumerate(iterators):\n            try:\n                value = next(iterator)\n            except StopIteration:\n                num_active -= 1\n                if not num_active:\n                    return\n                iterators[i] = repeat(fillvalue)\n                value = fillvalue\n            values.append(value)\n        yield tuple(values)",
+    "proposal": "def zip_longest(*iterables, fillvalue=None):\n    # zip_longest('ABCD', 'xy', fillvalue='-') → Ax By C- D-\n\n    iterators = list(map(iter, iterables))\n    num_active = len(iterators)\n    if not num_active:\n        return\n\n    while True:\n        values = []\n        for i, iterator in enumerate(iterators):\n            try:\n                value = next(iterator)\n            except StopIteration:\n                num_active -= 1\n                if not num_active:\n                    return\n                iterators[i] = repeat(fillvalue)\n                value = fillvalue\n            values.append(value)\n        yield tuple(values)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:ae0dcbc6d32d28211e097cd1434e763e:l:sv",
+    "source": "If one of the iterables is potentially infinite, then the :func:`zip_longest` function should be wrapped with something that limits the number of calls (for example :func:`islice` or :func:`takewhile`).",
+    "previous": "Om en av iterationerna är potentiellt oändlig bör funktionen :func:`zip_longest` omslutas av något som begränsar antalet anrop (t.ex. :func:`islice` eller :func:`takewhile`).",
+    "proposal": "Om något av de itererbara objekten kan vara oändligt bör funktionen :func:`zip_longest` omslutas av något som begränsar antalet anrop, till exempel :func:`islice` eller :func:`takewhile`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:cc6e102849d6f961b8719f071dc69e32:l:sv",
+    "source": "Itertools Recipes",
+    "previous": "Itertools Recept",
+    "proposal": "Recept för itertools",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:7758a9c503d824d526cae58a4d6a98d8:l:sv",
+    "source": "This section shows recipes for creating an extended toolset using the existing itertools as building blocks.",
+    "previous": "I det här avsnittet visas recept för att skapa en utökad verktygssats med hjälp av befintliga itertools som byggstenar.",
+    "proposal": "Det här avsnittet visar recept för att utöka verktygsuppsättningen med befintliga funktioner i itertools som byggstenar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:8b46979a31490c0bcca305b1b4077d72:l:sv",
+    "source": "The primary purpose of the itertools recipes is educational.  The recipes show various ways of thinking about individual tools — for example, that ``chain.from_iterable`` is related to the concept of flattening.  The recipes also give ideas about ways that the tools can be combined — for example, how ``starmap()`` and ``repeat()`` can work together.  The recipes also show patterns for using itertools with the :mod:`operator` and :mod:`collections` modules as well as with the built-in itertools such as ``map()``, ``filter()``, ``reversed()``, and ``enumerate()``.",
+    "previous": "Det primära syftet med itertools-recepten är pedagogiskt.  Recepten visar olika sätt att tänka på enskilda verktyg - till exempel att ``chain.from_iterable`` är relaterat till begreppet utplattning.  Recepten ger också idéer om hur verktygen kan kombineras - till exempel hur ``starmap()`` och ``repeat()`` kan fungera tillsammans.  Recepten visar också mönster för hur itertools kan användas med modulerna :mod:`operator` och :mod:`collections` samt med de inbyggda itertools som ``map()``, ``filter()``, ``reversed()`` och ``enumerate()``.",
+    "proposal": "Det primära syftet med itertools-recepten är pedagogiskt.  Recepten visar olika sätt att tänka på enskilda verktyg - till exempel att ``chain.from_iterable`` är relaterat till begreppet utplattning.  Recepten ger också idéer om hur verktygen kan kombineras - till exempel hur ``starmap()`` och ``repeat()`` kan fungera tillsammans.  Recepten visar också mönster för hur itertools kan användas med modulerna :mod:`operator` och :mod:`collections` samt med de inbyggda itertools som ``map()``, ``filter()``, ``reversed()`` och ``enumerate()``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:98df5bcf0c32810f0878790070aa7c73:l:sv",
+    "source": "Substantially all of these recipes and many, many others can be installed from the :pypi:`more-itertools` project found on the Python Package Index::",
+    "previous": "I stort sett alla dessa recept och många, många andra kan installeras från :pypi:`more-itertools`\\-projektet som finns på Python Package Index::",
+    "proposal": "I stort sett alla dessa recept och många andra kan installeras från projektet :pypi:`more-itertools` på Python Package Index::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:a98172b1d228c4acb65d9908075e5587:l:sv",
+    "source": "python -m pip install more-itertools",
+    "previous": "python -m pip install more-itertools",
+    "proposal": "python -m pip install more-itertools",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--itertools:s:62f5364763e4f612d951c263a0a81543:l:sv",
+    "source": "Many of the recipes offer the same high performance as the underlying toolset. Superior memory performance is kept by processing elements one at a time rather than bringing the whole iterable into memory all at once. Code volume is kept small by linking the tools together in a `functional style <https://www.cs.kent.ac.uk/people/staff/dat/miranda/whyfp90.pdf>`_.  High speed is retained by preferring \"vectorized\" building blocks over the use of for-loops and :term:`generators <generator>` which incur interpreter overhead.",
+    "previous": "Många av recepten erbjuder samma höga prestanda som den underliggande verktygsmängden. Överlägsen minnesprestanda bibehålls genom att bearbeta element ett i taget snarare än att föra in hela iterabeln i minnet på en gång. Kodvolymen hålls liten genom att verktygen länkas samman i en `funktionell stil <https://www.cs.kent.ac.uk/people/staff/dat/miranda/whyfp90.pdf>`_.  Hög hastighet bibehålls genom att föredra \"vektoriserade\" byggblock framför användning av for-loopar och :term:`generators <generator>` som medför tolkningsoverhead.",
+    "proposal": "Många av recepten erbjuder samma höga prestanda som den underliggande verktygsmängden. Överlägsen minnesprestanda bibehålls genom att bearbeta element ett i taget snarare än att föra in hela iterabeln i minnet på en gång. Kodvolymen hålls liten genom att verktygen länkas samman i en `funktionell stil <https://www.cs.kent.ac.uk/people/staff/dat/miranda/whyfp90.pdf>`_.  Hög hastighet bibehålls genom att föredra \"vektoriserade\" byggblock framför användning av for-loopar och :term:`generators <generator>` som medför tolkningsoverhead.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
