@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--__main__:s:a82343ddb924e61064e3e59b7b5672b3:l:sv",
+    "source": "Regardless of which module a Python program was started with, other modules running within that same program can import the top-level environment's scope (:term:`namespace`) by importing the ``__main__`` module.  This doesn't import a ``__main__.py`` file but rather whichever module that received the special name ``'__main__'``.",
+    "previous": "Oavsett vilken modul ett Python-program startades med, kan andra moduler som körs inom samma program importera toppnivåmiljöns scope (:term:`namespace`) genom att importera modulen ``__main__``.  Detta innebär inte import av filen ``__main__.py`` utan snarare av den modul som fått det speciella namnet ``'__main__'``.",
+    "proposal": "Oavsett vilken modul ett Python-program startades med kan andra moduler i samma program komma åt toppnivåmiljöns namnrymd (:term:`namespace`) genom att importera modulen ``__main__``. Det innebär inte att filen ``__main__.py`` importeras, utan att den modul som fick specialnamnet ``'__main__'`` importeras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--__main__:s:4309ababe47b293b64b650271325198c:l:sv",
+    "source": "Here is an example module that consumes the ``__main__`` namespace::",
+    "previous": "Här är ett exempel på en modul som använder namnrymden ``__main__``::",
+    "proposal": "Här är ett exempel på en modul som använder namnrymden ``__main__``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--__main__:s:2803ff50e06d7a77ba4c8c83e74e3a64:l:sv",
+    "source": "# namely.py\n\nimport __main__\n\ndef did_user_define_their_name():\n    return 'my_name' in dir(__main__)\n\ndef print_user_name():\n    if not did_user_define_their_name():\n        raise ValueError('Define the variable `my_name`!')\n\n    print(__main__.my_name)",
+    "previous": "# namely.py\n\nimport __main__\n\ndef did_user_define_their_name():\n    return 'my_name' in dir(__main__)\n\ndef print_user_name():\n    if not did_user_define_their_name():\n        raise ValueError('Define the variable `my_name`!')\n\n    print(__main__.my_name)",
+    "proposal": "# namely.py\n\nimport __main__\n\ndef did_user_define_their_name():\n    return 'my_name' in dir(__main__)\n\ndef print_user_name():\n    if not did_user_define_their_name():\n        raise ValueError('Define the variable `my_name`!')\n\n    print(__main__.my_name)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--__main__:s:41f44a6b4f6bf8916d30fac2dc48fe2f:l:sv",
+    "source": "Example usage of this module could be as follows::",
+    "previous": "Exempel på användning av denna modul kan vara följande::",
+    "proposal": "Exempel på användning av denna modul kan vara följande::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--__main__:s:51045b603f4e3d6c3b5c55b0d6c48b0d:l:sv",
+    "source": "# start.py\n\nimport sys\n\nfrom namely import print_user_name\n\n# my_name = \"Dinsdale\"\n\ndef main():\n    try:\n        print_user_name()\n    except ValueError as ve:\n        return str(ve)\n\nif __name__ == \"__main__\":\n    sys.exit(main())",
+    "previous": "# start.py\n\nimport sys\n\nfrom namely import print_user_name\n\n# my_name = \"Dinsdale\"\n\ndef main():\n    try:\n        print_user_name()\n    except ValueError as ve:\n        return str(ve)\n\nif __name__ == \"__main__\":\n    sys.exit(main())",
+    "proposal": "# start.py\n\nimport sys\n\nfrom namely import print_user_name\n\n# my_name = \"Dinsdale\"\n\ndef main():\n    try:\n        print_user_name()\n    except ValueError as ve:\n        return str(ve)\n\nif __name__ == \"__main__\":\n    sys.exit(main())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--__main__:s:91b2bcfb7f233a1c767c4d6ad4c4f67e:l:sv",
+    "source": "Now, if we started our program, the result would look like this:",
+    "previous": "Om vi nu startade vårt program skulle resultatet se ut så här:",
+    "proposal": "Om vi nu startade vårt program skulle resultatet se ut så här:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--__main__:s:570328a2b7875df0debba2b21188ef35:l:sv",
+    "source": "$ python start.py\nDefine the variable `my_name`!",
+    "previous": "$ python start.py\nDefiniera variabeln `my_name`!",
+    "proposal": "$ python start.py\nDefine the variable `my_name`!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--__main__:s:26e0ea8aece630f82208234e5d2bf3ff:l:sv",
+    "source": "The exit code of the program would be 1, indicating an error. Uncommenting the line with ``my_name = \"Dinsdale\"`` fixes the program and now it exits with status code 0, indicating success:",
+    "previous": "Programmets utgångskod skulle vara 1, vilket indikerar ett fel. Om du avkommenterar raden med ``my_name = \"Dinsdale\"`` åtgärdas programmet och nu avslutas det med statuskod 0, vilket indikerar framgång:",
+    "proposal": "Programmets utgångskod skulle vara 1, vilket indikerar ett fel. Om du avkommenterar raden med ``my_name = \"Dinsdale\"`` åtgärdas programmet och nu avslutas det med statuskod 0, vilket indikerar framgång:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--__main__:s:012dc24ba4dc95e572c906107ac3ec29:l:sv",
+    "source": "$ python start.py\nDinsdale",
+    "previous": "$ python start.py\nDinsdale",
+    "proposal": "$ python start.py\nDinsdale",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--__main__:s:57f56c26b3607347634b5f8c287b4708:l:sv",
+    "source": "Note that importing ``__main__`` doesn't cause any issues with unintentionally running top-level code meant for script use which is put in the ``if __name__ == \"__main__\"`` block of the ``start`` module. Why does this work?",
+    "previous": "Observera att import av ``__main__`` inte orsakar några problem med att oavsiktligt köra toppnivåkod avsedd för skriptanvändning som finns i blocket ``if __name__ == \"__main__\"`` i modulen ``start``. Varför fungerar detta?",
+    "proposal": "Observera att import av ``__main__`` inte orsakar några problem med att oavsiktligt köra toppnivåkod avsedd för skriptanvändning som finns i blocket ``if __name__ == \"__main__\"`` i modulen ``start``. Varför fungerar detta?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--__main__:s:5ccaf053f9985639ef6071732ca1de4a:l:sv",
+    "source": "Python inserts an empty ``__main__`` module in :data:`sys.modules` at interpreter startup, and populates it by running top-level code. In our example this is the ``start`` module which runs line by line and imports ``namely``. In turn, ``namely`` imports ``__main__`` (which is really ``start``). That's an import cycle! Fortunately, since the partially populated ``__main__`` module is present in :data:`sys.modules`, Python passes that to ``namely``. See :ref:`Special considerations for __main__ <import-dunder-main>` in the import system's reference for details on how this works.",
+    "previous": "Python infogar en tom modul ``__main__`` i :data:`sys.modules` när tolken startas och fyller den genom att köra kod på högsta nivå. I vårt exempel är detta modulen ``start`` som körs rad för rad och importerar ``namely``. I sin tur importerar ``namely`` ``__main__`` (som egentligen är ``start``). Det är en importcykel! Lyckligtvis, eftersom den delvis ifyllda modulen ``__main__`` finns i :data:`sys.modules`, skickar Python den till ``namely``. Se :ref:`Särskilda överväganden för __main__ <import-dunder-main>` i referensen för importsystemet för mer information om hur detta fungerar.",
+    "proposal": "Python infogar en tom modul ``__main__`` i :data:`sys.modules` när tolken startas och fyller den genom att köra kod på högsta nivå. I vårt exempel är detta modulen ``start`` som körs rad för rad och importerar ``namely``. I sin tur importerar ``namely`` ``__main__`` (som egentligen är ``start``). Det är en importcykel! Lyckligtvis, eftersom den delvis ifyllda modulen ``__main__`` finns i :data:`sys.modules`, skickar Python den till ``namely``. Se :ref:`Särskilda överväganden för __main__ <import-dunder-main>` i referensen för importsystemet för mer information om hur detta fungerar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--__main__:s:a3103aa7e79480a99e4f30d3e0067e99:l:sv",
+    "source": "The Python REPL is another example of a \"top-level environment\", so anything defined in the REPL becomes part of the ``__main__`` scope::",
+    "previous": "Python REPL är ett annat exempel på en \"toppnivåmiljö\", så allt som definieras i REPL blir en del av ``__main__`` scope::",
+    "proposal": "Python-tolken i interaktivt läge är ett annat exempel på en toppnivåmiljö. Allt som definieras där blir därför en del av namnrymden för ``__main__``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--__main__:s:739d8c13604327871669f6183c839ef2:l:sv",
+    "source": ">>> import namely\n>>> namely.did_user_define_their_name()\nFalse\n>>> namely.print_user_name()\nTraceback (most recent call last):\n...\nValueError: Define the variable `my_name`!\n>>> my_name = 'Jabberwocky'\n>>> namely.did_user_define_their_name()\nTrue\n>>> namely.print_user_name()\nJabberwocky",
+    "previous": ">>> import namely\n>>> namely.did_user_define_their_name()\nFalse\n>>> namely.print_user_name()\nTraceback (most recent call last):\n...\nValueError: Define the variable `my_name`!\n>>> my_name = 'Jabberwocky'\n>>> namely.did_user_define_their_name()\nTrue\n>>> namely.print_user_name()\nJabberwocky",
+    "proposal": ">>> import namely\n>>> namely.did_user_define_their_name()\nFalse\n>>> namely.print_user_name()\nTraceback (most recent call last):\n...\nValueError: Define the variable `my_name`!\n>>> my_name = 'Jabberwocky'\n>>> namely.did_user_define_their_name()\nTrue\n>>> namely.print_user_name()\nJabberwocky",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--__main__:s:5f1f51bfe77aba64f3ec2751b4553a3c:l:sv",
+    "source": "The ``__main__`` scope is used in the implementation of :mod:`pdb` and :mod:`rlcompleter`.",
+    "previous": "Scope ``__main__`` används i implementeringen av :mod:`pdb` och :mod:`rlcompleter`.",
+    "proposal": "Namnrymden för ``__main__`` används i implementationen av :mod:`pdb` och :mod:`rlcompleter`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--_thread:s:d5aed16b335591136f7aa1b4eb70e82f:l:sv",
+    "source": ":mod:`!_thread` --- Low-level threading API",
+    "previous": ":mod:`!_thread` --- API för trådning på låg nivå",
+    "proposal": ":mod:`!_thread` --- API för trådning på låg nivå",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--_thread:s:f4db9654017d85771c0b79513c092ed1:l:sv",
+    "source": "This module provides low-level primitives for working with multiple threads (also called :dfn:`light-weight processes` or :dfn:`tasks`) --- multiple threads of control sharing their global data space.  For synchronization, simple locks (also called :dfn:`mutexes` or :dfn:`binary semaphores`) are provided. The :mod:`threading` module provides an easier to use and higher-level threading API built on top of this module.",
+    "previous": "Denna modul tillhandahåller primitiver på låg nivå för att arbeta med flera trådar (även kallade :dfn:`light-weight processes` eller :dfn:`tasks`) --- flera kontrolltrådar som delar sitt globala datautrymme.  För synkronisering tillhandahålls enkla lås (även kallade :dfn:`mutexes` eller :dfn:`binary semaphores`). Modulen :mod:`threading` tillhandahåller ett mer lättanvänt API för trådning på högre nivå som bygger på denna modul.",
+    "proposal": "Den här modulen tillhandahåller lågnivåprimitiver för arbete med flera trådar (även kallade :dfn:`lättviktsprocesser <light-weight processes>` eller :dfn:`uppgifter <tasks>`), det vill säga flera kontrolltrådar som delar sitt globala datautrymme. För synkronisering finns enkla lås (även kallade :dfn:`mutexar <mutexes>` eller :dfn:`binära semaforer <binary semaphores>`). Modulen :mod:`threading` tillhandahåller ett mer lättanvänt API för trådning på högre nivå som bygger på den här modulen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--_thread:s:9b8e3430b89a80a86544f8f957643367:l:sv",
+    "source": "This module used to be optional, it is now always available.",
+    "previous": "Denna modul var tidigare valfri, men är nu alltid tillgänglig.",
+    "proposal": "Denna modul var tidigare valfri, men är nu alltid tillgänglig.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--_thread:s:2598e3937c14a3a48182cef6191ead2f:l:sv",
+    "source": "This module defines the following constants and functions:",
+    "previous": "Denna modul definierar följande konstanter och funktioner:",
+    "proposal": "Denna modul definierar följande konstanter och funktioner:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--_thread:s:6843a4de9fe2108898597983b356612f:l:sv",
+    "source": "Raised on thread-specific errors.",
+    "previous": "Utlöses vid trådspecifika fel.",
+    "proposal": "Utlöses vid trådspecifika fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--_thread:s:d219f248ffa67e7b044d19a512fe213f:l:sv",
+    "source": "This is now a synonym of the built-in :exc:`RuntimeError`.",
+    "previous": "Detta är nu en synonym till den inbyggda :exc:`RuntimeError`.",
+    "proposal": "Detta är nu en synonym till den inbyggda :exc:`RuntimeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--_thread:s:9512e6de6033d07683f4d9ad43bcedf9:l:sv",
+    "source": "Start a new thread and return its identifier.  The thread executes the function *function* with the argument list *args* (which must be a tuple). The optional *kwargs* argument specifies a dictionary of keyword arguments.",
+    "previous": "Starta en ny tråd och returnera dess identifierare.  Tråden exekverar funktionen *function* med argumentlistan *args* (som måste vara en tupel). Det valfria argumentet *kwargs* anger en ordlista med nyckelordsargument.",
+    "proposal": "Starta en ny tråd och returnera dess identifierare.  Tråden exekverar funktionen *function* med argumentlistan *args* (som måste vara en tupel). Det valfria argumentet *kwargs* anger en ordlista med nyckelordsargument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--_thread:s:85a10f58131542977d072f338a2f666d:l:sv",
+    "source": "When the function returns, the thread silently exits.",
+    "previous": "När funktionen återkommer avslutas tråden tyst.",
+    "proposal": "När funktionen returnerar avslutas tråden utan meddelande.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--_thread:s:89e3fddfccdc5e7ca4ce4f6d24417a9c:l:sv",
+    "source": "When the function terminates with an unhandled exception, :func:`sys.unraisablehook` is called to handle the exception. The *object* attribute of the hook argument is *function*. By default, a stack trace is printed and then the thread exits (but other threads continue to run).",
+    "previous": "När funktionen avslutas med ett ohanterat undantag anropas :func:`sys.unraisablehook` för att hantera undantaget. Attributet *object* för hook-argumentet är *function*. Som standard skrivs ett stackspår ut och sedan avslutas tråden (men andra trådar fortsätter att köras).",
+    "proposal": "När funktionen avslutas med ett ohanterat undantag anropas :func:`sys.unraisablehook` för att hantera undantaget. Attributet *object* för hook-argumentet är *function*. Som standard skrivs ett stackspår ut och sedan avslutas tråden (men andra trådar fortsätter att köras).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--_thread:s:8584d40c6486e9dca1576e8b9389ccf0:l:sv",
+    "source": "When the function raises a :exc:`SystemExit` exception, it is silently ignored.",
+    "previous": "Om funktionen ger upphov till ett :exc:`SystemExit`\\-undantag ignoreras det i tysthet.",
+    "proposal": "Om funktionen ger upphov till ett :exc:`SystemExit`-undantag ignoreras det i tysthet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--_thread:s:6bae92860e8d0cd0bcb46f0bb8843b08:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``_thread.start_new_thread`` with arguments ``function``, ``args``, ``kwargs``.",
+    "previous": "Utlöser en :ref:`auditing event <auditing>` ``_thread.start_new_thread`` med argumenten ``function``, ``args``, ``kwargs``.",
+    "proposal": "Utlöser en :ref:`granskningshändelse <auditing>` för ``_thread.start_new_thread`` med argumenten ``function``, ``args`` och ``kwargs``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--_thread:s:6a83d77146bb197555c1c6a79244e2f5:l:sv",
+    "source": ":func:`sys.unraisablehook` is now used to handle unhandled exceptions.",
+    "previous": ":func:`sys.unraisablehook` används nu för att hantera obehandlade undantag.",
+    "proposal": ":func:`sys.unraisablehook` används nu för att hantera obehandlade undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--_thread:s:3616304873a9a47ec3a05f3b163029d3:l:sv",
+    "source": "Simulate the effect of a signal arriving in the main thread. A thread can use this function to interrupt the main thread, though there is no guarantee that the interruption will happen immediately.",
+    "previous": "Simulerar effekten av en signal som anländer till huvudtråden. En tråd kan använda denna funktion för att avbryta huvudtråden, men det finns ingen garanti för att avbrottet sker omedelbart.",
+    "proposal": "Simulerar effekten av en signal som anländer till huvudtråden. En tråd kan använda denna funktion för att avbryta huvudtråden, men det finns ingen garanti för att avbrottet sker omedelbart.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--_thread:s:16fdf3e57b3fc61c9080e4e8d3e68b3e:l:sv",
+    "source": "If given, *signum* is the number of the signal to simulate. If *signum* is not given, :const:`signal.SIGINT` is simulated.",
+    "previous": "Om *signum* anges är det numret på den signal som ska simuleras. Om *signum* inte anges, simuleras :const:`signal.SIGINT`.",
+    "proposal": "Om *signum* anges är det numret på den signal som ska simuleras. Om *signum* inte anges, simuleras :const:`signal.SIGINT`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--_thread:s:65ee0235c894034ceb8a92d1159483c2:l:sv",
+    "source": "If the given signal isn't handled by Python (it was set to :const:`signal.SIG_DFL` or :const:`signal.SIG_IGN`), this function does nothing.",
+    "previous": "Om den angivna signalen inte hanteras av Python (den sattes till :const:`signal.SIG_DFL` eller :const:`signal.SIG_IGN`), gör denna funktion ingenting.",
+    "proposal": "Om den angivna signalen inte hanteras av Python (den sattes till :const:`signal.SIG_DFL` eller :const:`signal.SIG_IGN`), gör denna funktion ingenting.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--_thread:s:cee1853a6087b9a72dac2c5a0f4d7254:l:sv",
+    "source": "The *signum* argument is added to customize the signal number.",
+    "previous": "Argumentet *signum* läggs till för att anpassa signalnumret.",
+    "proposal": "Argumentet *signum* läggs till för att anpassa signalnumret.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--_thread:s:4be71d68fafc52d195ff95676cabc624:l:sv",
+    "source": "This does not emit the corresponding signal but schedules a call to the associated handler (if it exists). If you want to truly emit the signal, use :func:`signal.raise_signal`.",
+    "previous": "Detta sänder inte ut motsvarande signal utan schemalägger ett anrop till den associerade hanteraren (om den finns). Om du verkligen vill sända ut signalen, använd :func:`signal.raise_signal`.",
+    "proposal": "Detta sänder inte ut motsvarande signal utan schemalägger ett anrop till den associerade hanteraren (om den finns). Om du verkligen vill sända ut signalen, använd :func:`signal.raise_signal`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--_thread:s:dd83a3790d6efb355e7cbbbf725a6418:l:sv",
+    "source": "Raise the :exc:`SystemExit` exception.  When not caught, this will cause the thread to exit silently.",
+    "previous": "Utlöser undantaget :exc:`SystemExit`.  Om det inte fångas upp kommer det att leda till att tråden avslutas i tysthet.",
+    "proposal": "Utlöser undantaget :exc:`SystemExit`.  Om det inte fångas upp kommer det att leda till att tråden avslutas i tysthet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--_thread:s:ca466712e82ca1d8906919ce0fdf750f:l:sv",
+    "source": "Return a new lock object.  Methods of locks are described below.  The lock is initially unlocked.",
+    "previous": "Returnerar ett nytt låsobjekt.  Metoder för lås beskrivs nedan.  Låset är initialt olåst.",
+    "proposal": "Returnerar ett nytt låsobjekt.  Metoder för lås beskrivs nedan.  Låset är initialt olåst.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--_thread:s:50de4a196cfa75ec78e577ba25c4187c:l:sv",
+    "source": "Return the 'thread identifier' of the current thread.  This is a nonzero integer.  Its value has no direct meaning; it is intended as a magic cookie to be used e.g. to index a dictionary of thread-specific data.  Thread identifiers may be recycled when a thread exits and another thread is created.",
+    "previous": "Returnerar \"trådidentifieraren\" för den aktuella tråden.  Detta är ett heltal som inte är noll.  Dess värde har ingen direkt betydelse; det är avsett som en magisk cookie som kan användas t.ex. för att indexera en ordbok med trådspecifika data.  Trådidentifierare kan återanvändas när en tråd avslutas och en ny tråd skapas.",
+    "proposal": "Returnerar \"trådidentifieraren\" för den aktuella tråden.  Detta är ett heltal som inte är noll.  Dess värde har ingen direkt betydelse; det är avsett som en ett särskilt värde som kan användas t.ex. för att indexera en ordbok med trådspecifika data.  Trådidentifierare kan återanvändas när en tråd avslutas och en ny tråd skapas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--_thread:s:4954712f70f3c664ec2d6fd0dea99ea2:l:sv",
+    "source": "Return the native integral Thread ID of the current thread assigned by the kernel. This is a non-negative integer. Its value may be used to uniquely identify this particular thread system-wide (until the thread terminates, after which the value may be recycled by the OS).",
+    "previous": "Returnerar det inbyggda integrerade tråd-ID:t för den aktuella tråden som tilldelats av kärnan. Detta är ett icke-negativt heltal. Dess värde kan användas för att unikt identifiera just denna tråd i hela systemet (tills tråden avslutas, varefter värdet kan återanvändas av operativsystemet).",
+    "proposal": "Returnerar det heltalsbaserade tråd-ID:t som operativsystemet använder för den aktuella tråden som tilldelats av kärnan. Detta är ett icke-negativt heltal. Dess värde kan användas för att unikt identifiera just denna tråd i hela systemet (tills tråden avslutas, varefter värdet kan återanvändas av operativsystemet).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--_thread:s:cd31ceb7df64d0ed9acd3d5ec8426f70:l:sv",
+    "source": "Added support for GNU/kFreeBSD.",
+    "previous": "Lagt till stöd för GNU/kFreeBSD.",
+    "proposal": "Lagt till stöd för GNU/kFreeBSD.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--_thread:s:6b1ba3c6b7506bae898bd8c6f7c26a17:l:sv",
+    "source": "Return the thread stack size used when creating new threads.  The optional *size* argument specifies the stack size to be used for subsequently created threads, and must be 0 (use platform or configured default) or a positive integer value of at least 32,768 (32 KiB). If *size* is not specified, 0 is used.  If changing the thread stack size is unsupported, a :exc:`RuntimeError` is raised.  If the specified stack size is invalid, a :exc:`ValueError` is raised and the stack size is unmodified.  32 KiB is currently the minimum supported stack size value to guarantee sufficient stack space for the interpreter itself.  Note that some platforms may have particular restrictions on values for the stack size, such as requiring a minimum stack size > 32 KiB or requiring allocation in multiples of the system memory page size - platform documentation should be referred to for more information (4 KiB pages are common; using multiples of 4096 for the stack size is the suggested approach in the absence of more specific information).",
+    "previous": "Returnerar den trådstackstorlek som används när nya trådar skapas.  Det valfria argumentet *size* anger den stackstorlek som ska användas för senare skapade trådar och måste vara 0 (använd plattformens eller konfigurerade standard) eller ett positivt heltalsvärde på minst 32 768 (32 KiB). Om *size* inte anges används 0.  Om ändring av trådstackens storlek inte stöds, uppstår ett :exc:`RuntimeError`.  Om den angivna stackstorleken är ogiltig, uppstår ett :exc:`ValueError` och stackstorleken ändras inte.  32 KiB är för närvarande det minsta stödda stackstorleksvärdet för att garantera tillräckligt med stackutrymme för själva tolken.  Observera att vissa plattformar kan ha särskilda restriktioner för värden på stackstorleken, t.ex. att den minsta stackstorleken måste vara > 32 KiB eller att allokering måste ske i multiplar av sidstorleken i systemminnet - plattformsdokumentationen bör läsas för mer information (4 KiB-sidor är vanliga; att använda multiplar av 4096 för stackstorleken är det föreslagna tillvägagångssättet i avsaknad av mer specifik information).",
+    "proposal": "Returnerar den trådstackstorlek som används när nya trådar skapas.  Det valfria argumentet *size* anger den stackstorlek som ska användas för senare skapade trådar och måste vara 0 (använd plattformens eller konfigurerade standard) eller ett positivt heltalsvärde på minst 32 768 (32 KiB). Om *size* inte anges används 0.  Om ändring av trådstackens storlek inte stöds, uppstår ett :exc:`RuntimeError`.  Om den angivna stackstorleken är ogiltig, uppstår ett :exc:`ValueError` och stackstorleken ändras inte.  32 KiB är för närvarande det minsta stödda stackstorleksvärdet för att garantera tillräckligt med stackutrymme för själva tolken.  Observera att vissa plattformar kan ha särskilda restriktioner för värden på stackstorleken, t.ex. att den minsta stackstorleken måste vara > 32 KiB eller att allokering måste ske i multiplar av sidstorleken i systemminnet - plattformsdokumentationen bör läsas för mer information (4 KiB-sidor är vanliga; att använda multiplar av 4096 för stackstorleken är det föreslagna tillvägagångssättet i avsaknad av mer specifik information).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--_thread:s:e2bb3df6137f016c9a0876a23a9cced9:l:sv",
+    "source": "Unix platforms with POSIX threads support.",
+    "previous": "Unix-plattformar med stöd för POSIX-trådar.",
+    "proposal": "Unix-plattformar med stöd för POSIX-trådar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--_thread:s:183b81374aa2d9c229d801a3eac87a39:l:sv",
+    "source": "The maximum value allowed for the *timeout* parameter of :meth:`Lock.acquire <threading.Lock.acquire>`. Specifying a timeout greater than this value will raise an :exc:`OverflowError`.",
+    "previous": "Det högsta tillåtna värdet för parametern *timeout* i :meth:`Lock.acquire <threading.Lock.acquire>`. Om du anger en timeout som är större än detta värde kommer ett :exc:`OverflowError` att uppstå.",
+    "proposal": "Det högsta tillåtna värdet för parametern *timeout* i :meth:`Lock.acquire <threading.Lock.acquire>`. Om du anger en tidsgräns som är större än detta värde kommer ett :exc:`OverflowError` att uppstå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--_thread:s:698ca3757f8521fa02dd26c5ff0684ab:l:sv",
+    "source": "This is the type of lock objects.",
+    "previous": "Detta är den typ av låsobjekt.",
+    "proposal": "Detta är den typ av låsobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
