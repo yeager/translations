@@ -1,0 +1,68 @@
+[
+  {
+    "source": "To put your icon into your repo, choose a PNG image to put in your repo.  The PNG goes in `/usr/share/nginx/www/fdroid/`, the file can be named whatever you want (by default its `fdroid-icon.png`). If you change the name from the default, be sure to update `repo_icon` and `archive_icon` in `/usr/share/nginx/www/fdroid/config.yml`.",
+    "context": null,
+    "before": "För att lägga in en ikon i förrådet väljer du en PNG-bild. PNG-filen ska ligga i `/usr/share/nginx/www/fdroid/` och kan heta vad du vill, som standard heter den `fdroid-icon.png`. Om du ändrar namnet behöver du uppdatera `repo_icon` och `archive_icon` i `/usr/share/nginx/www/fdroid/config.yml`.",
+    "after": "För att lägga in en ikon i förrådet väljer du en PNG-bild. PNG-filen ska ligga i `/usr/share/nginx/www/fdroid/` och kan heta vad du vill. Som standard heter den `fdroid-icon.png`. Om du ändrar namnet behöver du uppdatera `repo_icon` och `archive_icon` i `/usr/share/nginx/www/fdroid/config.yml`."
+  },
+  {
+    "source": "The two passwords entered go into _config.yml_, as `keystorepass` and `keypass` respectively. The path to the keystore file is set in `keystore`, and the alias you chose for the key also go into that file is called `repo_keyalias`.",
+    "context": null,
+    "before": "De två lösenorden du anger anges i _config.yml_ som `keystorepass` respektive `keypass`. Sökvägen till nyckellagerfilen anges i `keystore` och aliaset du valde för nyckeln anges i `repo_keyalias` i samma fil.",
+    "after": "De två lösenorden du har angett sparas i _config.yml_ som `keystorepass` respektive `keypass`. Sökvägen till nyckellagerfilen anges i `keystore` och aliaset du valde för nyckeln anges i `repo_keyalias` i samma fil."
+  },
+  {
+    "source": "First, the source code is cloned from the `Repo`. Then the `commit` is checkout. The work directory is set to `app`. Before build, the scanner runs on the source code and binary files in the paths defined in `scandelete` is removed. Then _fdroidserver_ runs Gradle command to build the app:",
+    "context": null,
+    "before": "Först klonas källkoden från `Repo`. Sedan checkas `commit` ut. Arbetskatalogen sätts till `app`. Före bygget körs skannern på källkoden och binärfilerna på sökvägarna i `scandelete` tas bort. Därefter kör _fdroidserver_ ett Gradle-kommando för att bygga appen:",
+    "after": "Först klonas källkoden från `Repo`. Sedan checkas revisionen som `commit` anger ut. Arbetskatalogen sätts till `app`. Före bygget körs skannern på källkoden och binärfilerna på sökvägarna i `scandelete` tas bort. Därefter kör _fdroidserver_ ett Gradle-kommando för att bygga appen:"
+  },
+  {
+    "source": "The last part is about how we should update the app, including `AutoUpdateMode`, `UpdateCheckMode`, `UpdateCheckIgnore`, `VercodeOperation`, `UpdateCheckName`, `UpdateCheckData`, `CurrentVersion`, and `CurrentVersionCode`. The checkupdates runner runs everyday, checking the repo and finding new versions. If there is a new version, the metadata is updated and a merge request will be opened.",
+    "context": null,
+    "before": "Den sista delen beskriver hur appen ska uppdateras och omfattar `AutoUpdateMode`, `UpdateCheckMode`, `UpdateCheckIgnore`, `VercodeOperation`, `UpdateCheckName`, `UpdateCheckData`, `CurrentVersion` och `CurrentVersionCode`. Köraren för checkupdates går varje dag igenom förrådet och letar efter nya versioner. Om en ny version hittas uppdateras metadata och en sammanslagningsbegäran öppnas.",
+    "after": "Den sista delen beskriver hur appen ska uppdateras och omfattar `AutoUpdateMode`, `UpdateCheckMode`, `UpdateCheckIgnore`, `VercodeOperation`, `UpdateCheckName`, `UpdateCheckData`, `CurrentVersion` och `CurrentVersionCode`. Den automatiska kontrollen med `checkupdates` går varje dag igenom förrådet och letar efter nya versioner. Om en ny version hittas uppdateras metadata och en sammanslagningsbegäran öppnas."
+  },
+  {
+    "source": "Reproducible builds are not a requirement for apps being on F-Droid. But we do consider their use best practice. And unfortunately, one can't easily switch to them later because Android doesn't allow updates with a different signing key, meaning users would have to reinstall. So we mainly encourage their use for new apps.",
+    "context": null,
+    "before": "Reproducerbara byggen är inget krav för att appar ska finnas på F-Droid. Vi betraktar dem ändå som bästa praxis. Tyvärr är det inte enkelt att gå över till dem senare, eftersom Android inte tillåter uppdateringar med en annan signeringsnyckel. Användarna skulle då behöva installera om appen. Därför uppmuntrar vi framför allt nya appar att använda reproducerbara byggen.",
+    "after": "Reproducerbara byggen är inget krav för att appar ska finnas på F-Droid. Vi betraktar dem ändå som bästa praxis. Tyvärr är det inte enkelt att gå över till dem senare, eftersom Android inte tillåter uppdateringar med en annan signeringsnyckel. Användarna skulle då behöva installera om appen. Därför uppmuntrar vi framför allt utvecklare av nya appar att använda reproducerbara byggen."
+  },
+  {
+    "source": "If any command, such as `fdroid readmeta`, returns an error, edit _~/fdroiddata/metadata/com.example.yml_ accordingly and try running the command again. After a successful build, exit the container, commit your metadata file with a `New App` label, and push it to your fork:",
+    "context": null,
+    "before": "Om något kommando, exempelvis `fdroid readmeta`, ger ett fel rättar du _~/fdroiddata/metadata/com.example.yml_ och försöker köra kommandot igen. När bygget lyckats lämnar du containern, checkar in metadatafilen med etiketten `New App` och skickar den till din förgrening:",
+    "after": "Om något kommando, exempelvis `fdroid readmeta`, ger ett fel rättar du _~/fdroiddata/metadata/com.example.yml_ och försöker köra kommandot igen. När bygget lyckats lämnar du containern, checkar in metadatafilen med etiketten `New App` och skickar den till din fork:"
+  },
+  {
+    "source": "The official f-droid.org repository is a distribution service/platform for FOSS apps and will be called downstream in the remainder of this document.  F-Droid does not hold any rights to the apps in the official f-droid.org repository other than those granted by their respective license.  The authors/copyright holders of said apps will be called upstream in the remainder of this document.",
+    "context": null,
+    "before": "Det officiella förrådet på f-droid.org är en distributionstjänst och plattform för appar med fri och öppen källkod. I resten av dokumentet kallas det distributören. F-Droid har inga rättigheter till apparna i förrådet utöver dem som respektive licens ger. Apparnas upphovspersoner eller rättighetsinnehavare kallas i resten av dokumentet originalutvecklarna.",
+    "after": "Det officiella förrådet på f-droid.org är en distributionstjänst och plattform för appar med fri och öppen källkod. I resten av dokumentet kallas detta förråd ”downstream” (nedströms). F-Droid har inga rättigheter till apparna i förrådet utöver dem som respektive licens ger. Apparnas upphovspersoner eller rättighetsinnehavare kallas i resten av dokumentet ”upstream” (uppströms)."
+  },
+  {
+    "source": "Note that some apps distributed by downstream may connect to 3rd party services or rely on 3rd party software.  Downstream does not connect to these services or rely on this software, so their Terms of Service, Terms of Use or similar agreements usually do not provide an enforceable basis for take-down requests.",
+    "context": null,
+    "before": "Vissa appar som distributören tillhandahåller kan ansluta till tredjepartstjänster eller vara beroende av tredjepartsprogramvara. Distributören ansluter inte till dessa tjänster och använder inte programvaran, så tjänsternas användarvillkor eller liknande avtal utgör vanligtvis ingen grund för en begäran om borttagning som kan göras gällande mot distributören.",
+    "after": "Vissa appar som det officiella förrådet tillhandahåller kan ansluta till tredjepartstjänster eller vara beroende av tredjepartsprogramvara. Förrådet ansluter inte till dessa tjänster och använder inte programvaran, så tjänsternas användarvillkor eller liknande avtal utgör vanligtvis ingen grund för en begäran om borttagning som kan göras gällande mot förrådet."
+  },
+  {
+    "source": "There are cases where having English as the fallback language is not helpful.  For example, much of the world would prefer to fall back to Chinese, Spanish, or Russian instead of English.  On Android 6.0 and older, F-Droid provides a \"Languages\" setting inside the app so that users can switch F-Droid to a different language.  Note that this might not handle localized format properly, just the language. Android 7.0 fixed this by allowing users to specify a list of language+country \"locales\", ordered by importance to the user.",
+    "context": null,
+    "before": "Ibland är engelska som reservspråk inte till hjälp. Många i världen skulle exempelvis föredra kinesiska, spanska eller ryska framför engelska. På Android 6.0 och äldre har F-Droid inställningen ”Languages” i appen så att användarna kan byta språk i F-Droid. Observera att den kanske bara hanterar språket och inte lokala format korrekt. Android 7.0 rättade detta genom att låta användarna ange en lista med språk- och landskombinationer, så kallade lokaler, i den ordning de föredrar.",
+    "after": "Ibland är engelska som reservspråk inte till hjälp. Många i världen skulle exempelvis föredra kinesiska, spanska eller ryska framför engelska. På Android 6.0 och äldre har F-Droid inställningen ”Languages” i appen så att användarna kan byta språk i F-Droid. Observera att den kanske bara hanterar språket och inte lokala format korrekt. Android 7.0 rättade detta genom att låta användarna ange en lista med språk- och landskombinationer, så kallade lokalinställningar, i den ordning de föredrar."
+  },
+  {
+    "source": "For processing multiple updates in the metadata at once, it can be useful to run `fdroid update --interactive`. This will check all the applications in the repository, and where updates are required you will be prompted to \\[E\\]dit the metadata, \\[I\\]gnore the update, or \\[Q\\]uit altogether.",
+    "context": null,
+    "before": "För att hantera flera uppdateringar i metadata samtidigt kan det vara praktiskt att köra `fdroid update --interactive`. Det kontrollerar alla appar i förrådet och när uppdateringar behövs får du välja att \\\\[E\\\\]ditera metadata, \\\\[I\\\\]gnorera uppdateringen eller helt enkelt \\\\[Q\\\\]uitta.",
+    "after": "För att hantera flera uppdateringar i metadata samtidigt kan det vara praktiskt att köra `fdroid update --interactive`. Det kontrollerar alla appar i förrådet och när uppdateringar behövs får du välja att redigera metadata med \\\\[E\\\\], ignorera uppdateringen med \\\\[I\\\\] eller avsluta med \\\\[Q\\\\]."
+  },
+  {
+    "source": "When using gradle build flavors, it is very easy to customize any of the XML files. So this is the recommended way to start with customizing your build of F-Droid. Any XML file in _app/src/main/res_ can be overridden by placing an XML with the same name in _app/src/mycompany/res_.",
+    "context": null,
+    "before": "Med Gradles byggvarianter är det enkelt att anpassa XML-filer. Det är därför vårt rekommenderade sätt att börja anpassa ditt F-Droid-bygge. Du kan åsidosätta en XML-fil i _app/src/main/res_ genom att placera en fil med samma namn i _app/src/mycompany/res_.",
+    "after": "Med Gradles byggvarianter är det enkelt att anpassa XML-filer. Därför rekommenderar vi att du börjar anpassa ditt F-Droid-bygge på det här sättet. Du kan åsidosätta en XML-fil i _app/src/main/res_ genom att placera en fil med samma namn i _app/src/mycompany/res_."
+  }
+]
