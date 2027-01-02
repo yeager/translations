@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:b50dee502c374595d045570cb13b125f:l:sv",
+    "source": "assert Annotated[int, ValueRange(3, 10)] != Annotated[\n    int, ValueRange(3, 10), ValueRange(3, 10)\n]",
+    "previous": "assert Annoterad[int, Värdeintervall(3, 10)] != Annoterad[\n    int, Värdeintervall(3, 10), Värdeintervall(3, 10)\n]",
+    "proposal": "assert Annotated[int, ValueRange(3, 10)] != Annotated[\n    int, ValueRange(3, 10), ValueRange(3, 10)\n]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:2cc743323604353834c87efaca61af52:l:sv",
+    "source": "``Annotated`` can be used with nested and generic aliases:",
+    "previous": "``Annotated`` kan användas med nästlade och generiska alias:",
+    "proposal": "``Annotated`` kan användas med nästlade och generiska alias:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:6a916701f820cddedbc568085e3a6ab9:l:sv",
+    "source": "@dataclass\nclass MaxLen:\n    value: int\n\ntype Vec[T] = Annotated[list[tuple[T, T]], MaxLen(10)]\n\n# When used in a type annotation, a type checker will treat \"V\" the same as\n# ``Annotated[list[tuple[int, int]], MaxLen(10)]``:\ntype V = Vec[int]",
+    "previous": "@dataclass\nclass MaxLen:\n    value: int\n\ntype Vec[T] = Annotated[list[tuple[T, T]], MaxLen(10)]\n\n# When used in a type annotation, a type checker will treat \"V\" the same as\n# ``Annotated[list[tuple[int, int]], MaxLen(10)]``:\ntype V = Vec[int]",
+    "proposal": "@dataclass\nclass MaxLen:\n    value: int\n\ntype Vec[T] = Annotated[list[tuple[T, T]], MaxLen(10)]\n\n# When used in a type annotation, a type checker will treat \"V\" the same as\n# ``Annotated[list[tuple[int, int]], MaxLen(10)]``:\ntype V = Vec[int]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:a7cd7a8aa2722f3683acb2e5e24453bd:l:sv",
+    "source": "``Annotated`` cannot be used with an unpacked :class:`TypeVarTuple`::",
+    "previous": "``Annotated`` kan inte användas med en uppackad :class:`TypeVarTuple`::",
+    "proposal": "``Annotated`` kan inte användas med en uppackad :class:`TypeVarTuple`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:f4d371c57c4b07b80c0e7ffa8ca2a6f2:l:sv",
+    "source": "type Variadic[*Ts] = Annotated[*Ts, Ann1] = Annotated[T1, T2, T3, ..., Ann1]  # NOT valid",
+    "previous": "type Variadic[*Ts] = Annoterad[*Ts, Ann1] = Annoterad[T1, T2, T3, ..., Ann1] # INTE giltig",
+    "proposal": "type Variadic[*Ts] = Annotated[*Ts, Ann1] = Annotated[T1, T2, T3, ..., Ann1]  # NOT valid",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:b23ba8af69095a219c0427a3cd796fb8:l:sv",
+    "source": "where ``T1``, ``T2``, ... are :class:`TypeVars <TypeVar>`. This is invalid as only one type should be passed to Annotated.",
+    "previous": "där ``T1``, ``T2``, ... är :class:`TypeVars <TypeVar>`. Detta är ogiltigt eftersom endast en typ ska skickas till Annotated.",
+    "proposal": "där ``T1``, ``T2``, ... är :class:`TypeVars <TypeVar>`. Detta är ogiltigt eftersom endast en typ ska skickas till Annotated.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:7b32f20baab49515a341520c600ca404:l:sv",
+    "source": "By default, :func:`get_type_hints` strips the metadata from annotations. Pass ``include_extras=True`` to have the metadata preserved:",
+    "previous": "Som standard tar :func:`get_type_hints` bort metadata från annoteringar. Passera ``include_extras=True`` för att få metadata bevarade:",
+    "proposal": "Som standard tar :func:`get_type_hints` bort metadata från annoteringar. Passera ``include_extras=True`` för att få metadata bevarade:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:99c3ae6c06199e2c2dc73e597399d656:l:sv",
+    "source": "At runtime, the metadata associated with an ``Annotated`` type can be retrieved via the :attr:`!__metadata__` attribute:",
+    "previous": "Vid körning kan de metadata som är associerade med en ``Annotated``\\-typ hämtas via attributet :attr:`!__metadata__`:",
+    "proposal": "Vid körning kan de metadata som är associerade med en ``Annotated``\\-typ hämtas via attributet :attr:`!__metadata__`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:6ad2d62c27d7e53a5c344e93653d4ede:l:sv",
+    "source": ">>> from typing import Annotated\n>>> X = Annotated[int, \"very\", \"important\", \"metadata\"]\n>>> X\ntyping.Annotated[int, 'very', 'important', 'metadata']\n>>> X.__metadata__\n('very', 'important', 'metadata')",
+    "previous": ">>> from typing import Annotated\n>>> X = Annotated[int, \"very\", \"important\", \"metadata\"]\n>>> X\ntyping.Annotated[int, 'very', 'important', 'metadata']\n>>> X.__metadata__\n('very', 'important', 'metadata')",
+    "proposal": ">>> from typing import Annotated\n>>> X = Annotated[int, \"very\", \"important\", \"metadata\"]\n>>> X\ntyping.Annotated[int, 'very', 'important', 'metadata']\n>>> X.__metadata__\n('very', 'important', 'metadata')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:8ab108c56d544cbe3991b196735b8458:l:sv",
+    "source": "If you want to retrieve the original type wrapped by ``Annotated``, use the :attr:`!__origin__` attribute:",
+    "previous": "Om du vill hämta den ursprungliga typen som omsluts av ``Annotated``, använd attributet :attr:`!__origin__``:",
+    "proposal": "Om du vill hämta den ursprungliga typen som omsluts av ``Annotated``, använd attributet :attr:`!__origin__``:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:303d906423f14af6be6e1dfa0350c577:l:sv",
+    "source": ">>> from typing import Annotated, get_origin\n>>> Password = Annotated[str, \"secret\"]\n>>> Password.__origin__\n<class 'str'>",
+    "previous": ">>> from typing import Annotated, get_origin\n>>> Password = Annotated[str, \"secret\"]\n>>> Password.__origin__\n<class 'str'>",
+    "proposal": ">>> from typing import Annotated, get_origin\n>>> Password = Annotated[str, \"secret\"]\n>>> Password.__origin__\n<class 'str'>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:6f446709c17db9024c7f3a720ba1a4ac:l:sv",
+    "source": "Note that using :func:`get_origin` will return ``Annotated`` itself:",
+    "previous": "Observera att om du använder :func:`get_origin` kommer ``Annotated`` själv att returneras:",
+    "proposal": "Observera att om du använder :func:`get_origin` kommer ``Annotated`` själv att returneras:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:62830a39dcf6034c5f1631b5a64e8a9d:l:sv",
+    "source": ">>> get_origin(Password)\ntyping.Annotated",
+    "previous": ">>> get_origin(Password)\ntyping.Annotated",
+    "proposal": ">>> get_origin(Password)\ntyping.Annotated",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:d6b68b29a33cf896f01399b886551ac5:l:sv",
+    "source": ":pep:`593` - Flexible function and variable annotations",
+    "previous": ":pep:`593` - Flexibla funktions- och variabelannoteringar",
+    "proposal": ":pep:`593` - Flexibla funktions- och variabelannoteringar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:9c5a6dbe16402f70c0561d46d532b45d:l:sv",
+    "source": "The PEP introducing ``Annotated`` to the standard library.",
+    "previous": "PEP som introducerar ``Annotated`` till standardbiblioteket.",
+    "proposal": "PEP som introducerar ``Annotated`` till standardbiblioteket.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:8cd6818de3de706493f56e954533e993:l:sv",
+    "source": "Example::",
+    "previous": "Exempel::",
+    "proposal": "Exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:fe422917c29865cba99b51ac3dd8cb17:l:sv",
+    "source": "Special typing construct for marking user-defined type predicate functions.",
+    "previous": "Särskild typkonstruktion för att markera användardefinierade typpredikatsfunktioner.",
+    "proposal": "Särskild typkonstruktion för att markera användardefinierade typpredikatsfunktioner.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:bce9d75ec33bd33a2cc46a49bf4205be:l:sv",
+    "source": "``TypeIs`` can be used to annotate the return type of a user-defined type predicate function.  ``TypeIs`` only accepts a single type argument. At runtime, functions marked this way should return a boolean and take at least one positional argument.",
+    "previous": "``TypeIs`` kan användas för att kommentera returtypen för en användardefinierad typ predikatfunktion.  ``TypeIs`` accepterar endast ett enda typargument. Vid körning ska funktioner som markeras på detta sätt returnera en boolean och ta minst ett positionellt argument.",
+    "proposal": "``TypeIs`` kan användas för att annotera returtypen för en användardefinierad typpredikatfunktion.  ``TypeIs`` accepterar endast ett enda typargument. Vid körning ska funktioner som markeras på detta sätt returnera en boolean och ta minst ett positionellt argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:6d5500ef14d24d4e91681cece15a745f:l:sv",
+    "source": "``TypeIs`` aims to benefit *type narrowing* -- a technique used by static type checkers to determine a more precise type of an expression within a program's code flow.  Usually type narrowing is done by analyzing conditional code flow and applying the narrowing to a block of code.  The conditional expression here is sometimes referred to as a \"type predicate\"::",
+    "previous": "``TypeIs`` syftar till att gynna *type narrowing* -- en teknik som används av statiska typkontroller för att bestämma en mer exakt typ av ett uttryck inom ett programs kodflöde.  Vanligtvis görs typförminskning genom att analysera villkorligt kodflöde och tillämpa förminskningen på ett kodblock.  Det villkorliga uttrycket här kallas ibland för ett \"typ predikat\"::",
+    "proposal": "``TypeIs`` syftar till att gynna *type narrowing* -- en teknik som används av statiska typkontrollerare för att bestämma en mer exakt typ av ett uttryck inom ett programs kodflöde.  Vanligtvis görs typinsnävning genom att analysera villkorligt kodflöde och tillämpa insnävningen på ett kodblock.  Det villkorliga uttrycket här kallas ibland för ett \"typpredikat\"::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:4955ff2a6a595a8b69f3c6b0cdde8e08:l:sv",
+    "source": "def is_str(val: str | float):\n    # \"isinstance\" type predicate\n    if isinstance(val, str):\n        # Type of ``val`` is narrowed to ``str``\n        ...\n    else:\n        # Else, type of ``val`` is narrowed to ``float``.\n        ...",
+    "previous": "def is_str(val: str | float):\n    # \"isinstance\" typ predikat\n    if isinstance(val, str):\n        # Typen av ``val`` är begränsad till ``str``\n        ...\n    else:\n        # Annars är typen av ``val`` begränsad till ``float``.\n        ...",
+    "proposal": "def is_str(val: str | float):\n    # \"isinstance\" typ predikat\n    if isinstance(val, str):\n        # Typen av ``val`` är begränsad till ``str``\n        ...\n    else:\n        # Annars är typen av ``val`` begränsad till ``float``.\n        ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:b455eb5e73aa954790f70c52c0c35849:l:sv",
+    "source": "Sometimes it would be convenient to use a user-defined boolean function as a type predicate.  Such a function should use ``TypeIs[...]`` or :data:`TypeGuard` as its return type to alert static type checkers to this intention.  ``TypeIs`` usually has more intuitive behavior than ``TypeGuard``, but it cannot be used when the input and output types are incompatible (e.g., ``list[object]`` to ``list[int]``) or when the function does not return ``True`` for all instances of the narrowed type.",
+    "previous": "Ibland kan det vara praktiskt att använda en användardefinierad boolesk funktion som ett typpredikat.  En sådan funktion bör använda ``TypeIs[...]`` eller :data:`TypeGuard` som sin returtyp för att varna statiska typkontrollanter för denna avsikt.  ``TypeIs`` har vanligtvis ett mer intuitivt beteende än ``TypeGuard``, men det kan inte användas när in- och utdatatyperna är inkompatibla (t.ex. ``list[object]`` till ``list[int]``) eller när funktionen inte returnerar ``True`` för alla instanser av den begränsade typen.",
+    "proposal": "Ibland kan det vara praktiskt att använda en användardefinierad boolesk funktion som ett typpredikat.  En sådan funktion bör använda ``TypeIs[...]`` eller :data:`TypeGuard` som sin returtyp för att varna statiska typkontrollanter för denna avsikt.  ``TypeIs`` har vanligtvis ett mer intuitivt beteende än ``TypeGuard``, men det kan inte användas när in- och utdatatyperna är inkompatibla (t.ex. ``list[object]`` till ``list[int]``) eller när funktionen inte returnerar ``True`` för alla instanser av den begränsade typen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:b1228cdda58bb6e33b8ca538d9bf92a6:l:sv",
+    "source": "Using  ``-> TypeIs[NarrowedType]`` tells the static type checker that for a given function:",
+    "previous": "Att använda ``\\-> TypeIs[NarrowedType]`` säger till den statiska typkontrollen att för en given funktion:",
+    "proposal": "Att använda ``\\-> TypeIs[NarrowedType]`` säger till den statiska typkontrolleraren att för en given funktion:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:f46c41f7a753ab2c1c187b4ea26a5448:l:sv",
+    "source": "The return value is a boolean.",
+    "previous": "Returvärdet är en boolean.",
+    "proposal": "Returvärdet är en boolean.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:9dc40288e30a0e4a9fb8a9e47a9a2fd2:l:sv",
+    "source": "If the return value is ``True``, the type of its argument is the intersection of the argument's original type and ``NarrowedType``.",
+    "previous": "Om returvärdet är ``True`` är typen för dess argument skärningspunkten mellan argumentets ursprungliga typ och ``NarrowedType``.",
+    "proposal": "Om returvärdet är ``True`` är typen för dess argument skärningspunkten mellan argumentets ursprungliga typ och ``NarrowedType``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:3244ac14637ab198fb21cc0894c8bb9d:l:sv",
+    "source": "If the return value is ``False``, the type of its argument is narrowed to exclude ``NarrowedType``.",
+    "previous": "Om returvärdet är ``False``, begränsas typen av dess argument för att utesluta ``NarrowedType``.",
+    "proposal": "Om returvärdet är ``False``, begränsas typen av dess argument för att utesluta ``NarrowedType``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:930614fe03a035eab206cd84bcbe94da:l:sv",
+    "source": "from typing import assert_type, final, TypeIs\n\nclass Parent: pass\nclass Child(Parent): pass\n@final\nclass Unrelated: pass\n\ndef is_parent(val: object) -> TypeIs[Parent]:\n    return isinstance(val, Parent)\n\ndef run(arg: Child | Unrelated):\n    if is_parent(arg):\n        # Type of ``arg`` is narrowed to the intersection\n        # of ``Parent`` and ``Child``, which is equivalent to\n        # ``Child``.\n        assert_type(arg, Child)\n    else:\n        # Type of ``arg`` is narrowed to exclude ``Parent``,\n        # so only ``Unrelated`` is left.\n        assert_type(arg, Unrelated)",
+    "previous": "from typing import assert_type, final, TypeIs\n\nclass Parent: pass\nclass Child(Parent): pass\n@final\nclass Unrelated: pass\n\ndef is_parent(val: object) -> TypeIs[Parent]:\n    return isinstance(val, Parent)\n\ndef run(arg: Child | Unrelated):\n    if is_parent(arg):\n        # Type of ``arg`` is narrowed to the intersection\n        # of ``Parent`` and ``Child``, which is equivalent to\n        # ``Child``.\n        assert_type(arg, Child)\n    else:\n        # Type of ``arg`` is narrowed to exclude ``Parent``,\n        # so only ``Unrelated`` is left.\n        assert_type(arg, Unrelated)",
+    "proposal": "from typing import assert_type, final, TypeIs\n\nclass Parent: pass\nclass Child(Parent): pass\n@final\nclass Unrelated: pass\n\ndef is_parent(val: object) -> TypeIs[Parent]:\n    return isinstance(val, Parent)\n\ndef run(arg: Child | Unrelated):\n    if is_parent(arg):\n        # Type of ``arg`` is narrowed to the intersection\n        # of ``Parent`` and ``Child``, which is equivalent to\n        # ``Child``.\n        assert_type(arg, Child)\n    else:\n        # Type of ``arg`` is narrowed to exclude ``Parent``,\n        # so only ``Unrelated`` is left.\n        assert_type(arg, Unrelated)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:7a7b37ac2c65b5ffec30c4502b5268f1:l:sv",
+    "source": "The type inside ``TypeIs`` must be consistent with the type of the function's argument; if it is not, static type checkers will raise an error.  An incorrectly written ``TypeIs`` function can lead to unsound behavior in the type system; it is the user's responsibility to write such functions in a type-safe manner.",
+    "previous": "Typen i ``TypeIs`` måste stämma överens med typen i funktionens argument; om den inte gör det kommer statiska typkontroller att ge ett felmeddelande.  En felaktigt skriven ``TypeIs``\\-funktion kan leda till osunt beteende i typsystemet; det är användarens ansvar att skriva sådana funktioner på ett typsäkert sätt.",
+    "proposal": "Typen i ``TypeIs`` måste stämma överens med typen i funktionens argument; om den inte gör det kommer statiska typkontrollerare att ge ett felmeddelande.  En felaktigt skriven ``TypeIs``\\-funktion kan leda till osäker typning i typsystemet; det är användarens ansvar att skriva sådana funktioner på ett typsäkert sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:465a4e8bed138a2f1f84d6748b6c29a1:l:sv",
+    "source": "If a ``TypeIs`` function is a class or instance method, then the type in ``TypeIs`` maps to the type of the second parameter (after ``cls`` or ``self``).",
+    "previous": "Om en ``TypeIs``\\-funktion är en klass- eller instansmetod, mappar typen i ``TypeIs`` till typen för den andra parametern (efter ``cls`` eller ``self``).",
+    "proposal": "Om en ``TypeIs``\\-funktion är en klass- eller instansmetod, motsvarar typen i ``TypeIs`` till typen för den andra parametern (efter ``cls`` eller ``self``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:f92562024c5966b35b3186bb931fb135:l:sv",
+    "source": "In short, the form ``def foo(arg: TypeA) -> TypeIs[TypeB]: ...``, means that if ``foo(arg)`` returns ``True``, then ``arg`` is an instance of ``TypeB``, and if it returns ``False``, it is not an instance of ``TypeB``.",
+    "previous": "Kort sagt, formen ``def foo(arg: TypeA) -> TypeIs[TypeB]: ...``, betyder att om ``foo(arg)`` returnerar ``True``, så är ``arg`` en instans av ``TypeB``, och om den returnerar ``False``, så är den inte en instans av ``TypeB``.",
+    "proposal": "Kort sagt, formen ``def foo(arg: TypeA) -> TypeIs[TypeB]: ...``, betyder att om ``foo(arg)`` returnerar ``True``, så är ``arg`` en instans av ``TypeB``, och om den returnerar ``False``, så är den inte en instans av ``TypeB``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:a48cdf1a02032abd1ea9bd38aca2ca15:l:sv",
+    "source": "``TypeIs`` also works with type variables.  For more information, see :pep:`742` (Narrowing types with ``TypeIs``).",
+    "previous": "``TypeIs`` fungerar också med typvariabler.  För mer information, se :pep:`742` (Begränsa typer med ``TypeIs``).",
+    "proposal": "``TypeIs`` fungerar också med typvariabler.  För mer information, se :pep:`742` (Begränsa typer med ``TypeIs``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:cef4b7a7c2661b8b6b99c9959818e4b7:l:sv",
+    "source": "Type predicate functions are user-defined functions that return whether their argument is an instance of a particular type. ``TypeGuard`` works similarly to :data:`TypeIs`, but has subtly different effects on type checking behavior (see below).",
+    "previous": "Type predicate functions är användardefinierade funktioner som returnerar om deras argument är en instans av en viss typ. ``TypeGuard`` fungerar på liknande sätt som :data:`TypeIs`, men har subtilt olika effekter på typkontrollbeteendet (se nedan).",
+    "proposal": "Typpredikatsfunktioner är användardefinierade funktioner som returnerar om deras argument är en instans av en viss typ. ``TypeGuard`` fungerar på liknande sätt som :data:`TypeIs`, men har subtilt olika effekter på beteendet vid typkontroll (se nedan).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:7c2496e565c9ee03dafedfd82fd304d2:l:sv",
+    "source": "Using  ``-> TypeGuard`` tells the static type checker that for a given function:",
+    "previous": "Att använda ``\\-> TypeGuard`` säger till den statiska typkontrollen att för en given funktion:",
+    "proposal": "Att använda ``\\-> TypeGuard`` säger till den statiska typkontrolleraren att för en given funktion:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:d4f7182bb72a66fbb7a5f9566683f944:l:sv",
+    "source": "If the return value is ``True``, the type of its argument is the type inside ``TypeGuard``.",
+    "previous": "Om returvärdet är ``True``, är typen av dess argument den typ som finns i ``TypeGuard``.",
+    "proposal": "Om returvärdet är ``True``, är typen av dess argument den typ som finns i ``TypeGuard``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:87310b02f91142effa77d4f5159614b8:l:sv",
+    "source": "``TypeGuard`` also works with type variables.  See :pep:`647` for more details.",
+    "previous": "``TypeGuard`` fungerar även med typvariabler.  Se :pep:`647` för mer information.",
+    "proposal": "``TypeGuard`` fungerar även med typvariabler.  Se :pep:`647` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:460a3a2fd73fa2664923412761c4626f:l:sv",
+    "source": "def is_str_list(val: list[object]) -> TypeGuard[list[str]]:\n    '''Determines whether all objects in the list are strings'''\n    return all(isinstance(x, str) for x in val)\n\ndef func1(val: list[object]):\n    if is_str_list(val):\n        # Type of ``val`` is narrowed to ``list[str]``.\n        print(\" \".join(val))\n    else:\n        # Type of ``val`` remains as ``list[object]``.\n        print(\"Not a list of strings!\")",
+    "previous": "def is_str_list(val: list[object]) -> TypeGuard[list[str]]:\n    '''Bestämmer om alla objekt i listan är strängar'''\n    return all(isinstance(x, str) för x i val)\n\ndef func1(val: lista[objekt]):\n    if is_str_list(val):\n        # Typen av ``val`` begränsas till ``list[str]``.\n        print(\" \".join(val))\n    else:\n        # Typen av ``val`` förblir ``list[object]``.\n        print(\"Inte en lista med strängar!\")",
+    "proposal": "def is_str_list(val: list[object]) -> TypeGuard[list[str]]:\n    '''Determines whether all objects in the list are strings'''\n    return all(isinstance(x, str) for x in val)\n\ndef func1(val: list[object]):\n    if is_str_list(val):\n        # Type of ``val`` is narrowed to ``list[str]``.\n        print(\" \".join(val))\n    else:\n        # Type of ``val`` remains as ``list[object]``.\n        print(\"Not a list of strings!\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:866ad6ae1f2f54bbde9e08e8c245c46e:l:sv",
+    "source": "``TypeIs`` and ``TypeGuard`` differ in the following ways:",
+    "previous": "``TypeIs`` och ``TypeGuard`` skiljer sig åt på följande sätt:",
+    "proposal": "``TypeIs`` och ``TypeGuard`` skiljer sig åt på följande sätt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:0938c03b8af730e215b0df4b8e9c6d23:l:sv",
+    "source": "``TypeIs`` requires the narrowed type to be a subtype of the input type, while ``TypeGuard`` does not.  The main reason is to allow for things like narrowing ``list[object]`` to ``list[str]`` even though the latter is not a subtype of the former, since ``list`` is invariant.",
+    "previous": "``TypeIs`` kräver att den inskränkta typen är en subtyp av inmatningstypen, medan ``TypeGuard`` inte gör det.  Huvudskälet är att tillåta saker som att begränsa ``list[object]`` till ``list[str]`` även om den senare inte är en subtyp av den förra, eftersom ``list`` är invariant.",
+    "proposal": "``TypeIs`` kräver att den inskränkta typen är en subtyp av inmatningstypen, medan ``TypeGuard`` inte gör det.  Huvudskälet är att tillåta saker som att begränsa ``list[object]`` till ``list[str]`` även om den senare inte är en subtyp av den förra, eftersom ``list`` är invariant.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:003608733b57c638ff68e601327c3aad:l:sv",
+    "source": "When a ``TypeGuard`` function returns ``True``, type checkers narrow the type of the variable to exactly the ``TypeGuard`` type. When a ``TypeIs`` function returns ``True``, type checkers can infer a more precise type combining the previously known type of the variable with the ``TypeIs`` type. (Technically, this is known as an intersection type.)",
+    "previous": "När en ``TypeGuard``\\-funktion returnerar ``True``, begränsar typkontrollerna variabelns typ till exakt ``TypeGuard``\\-typen. När en ``TypeIs``\\-funktion returnerar ``True`` kan typkontrollanter härleda en mer exakt typ genom att kombinera den tidigare kända typen av variabeln med ``TypeIs``\\-typen. (Tekniskt sett är detta känt som en intersektionstyp.)",
+    "proposal": "När en ``TypeGuard``\\-funktion returnerar ``True``, begränsar typkontrollerarna variabelns typ till exakt ``TypeGuard``\\-typen. När en ``TypeIs``\\-funktion returnerar ``True`` kan typkontrollerare härleda en mer exakt typ genom att kombinera den tidigare kända typen av variabeln med ``TypeIs``\\-typen. (Tekniskt sett är detta känt som en intersektionstyp.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:6a85de26547d5bc6eadefbffcd34be37:l:sv",
+    "source": "When a ``TypeGuard`` function returns ``False``, type checkers cannot narrow the type of the variable at all. When a ``TypeIs`` function returns ``False``, type checkers can narrow the type of the variable to exclude the ``TypeIs`` type.",
+    "previous": "När en ``TypeGuard``\\-funktion returnerar ``False`` kan typkontrollanter inte begränsa variabelns typ alls. När en ``TypeIs``\\-funktion returnerar ``False`` kan typkontrollanter begränsa variabelns typ för att utesluta ``TypeIs``\\-typen.",
+    "proposal": "När en ``TypeGuard``\\-funktion returnerar ``False`` kan typkontrollerare inte begränsa variabelns typ alls. När en ``TypeIs``\\-funktion returnerar ``False`` kan typkontrollerare begränsa variabelns typ för att utesluta ``TypeIs``\\-typen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:534b0309f6246ddae346209211d0cec0:l:sv",
+    "source": "Typing operator to conceptually mark an object as having been unpacked.",
+    "previous": "Typoperator för att konceptuellt markera att ett objekt har packats upp.",
+    "proposal": "Typoperator för att konceptuellt markera att ett objekt har packats upp.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
