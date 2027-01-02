@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:fedcb4f4d97241a5338f2b773dd505f0:l:sv",
+    "source": ":func:`call` is a helper object for making simpler assertions, for comparing with :attr:`~Mock.call_args`, :attr:`~Mock.call_args_list`, :attr:`~Mock.mock_calls` and :attr:`~Mock.method_calls`. :func:`call` can also be used with :meth:`~Mock.assert_has_calls`.",
+    "previous": ":func:`call` är ett hjälpobjekt för att göra enklare påståenden, för jämförelse med :attr:`~Mock.call_args`, :attr:`~Mock.call_args_list`, :attr:`~Mock.mock_calls` och :attr:`~Mock.method_calls`. :func:`call` kan också användas med :meth:`~Mock.assert_has_calls`.",
+    "proposal": ":func:`call` är ett hjälpobjekt för att göra enklare påståenden, för jämförelse med :attr:`~Mock.call_args`, :attr:`~Mock.call_args_list`, :attr:`~Mock.mock_calls` och :attr:`~Mock.method_calls`. :func:`call` kan också användas med :meth:`~Mock.assert_has_calls`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:e0020b2f34517599ae74ab9fb72c7da7:l:sv",
+    "source": "For a call object that represents multiple calls, :meth:`call_list` returns a list of all the intermediate calls as well as the final call.",
+    "previous": "För ett anropsobjekt som representerar flera anrop returnerar :meth:`call_list` en lista över alla mellanliggande anrop samt det slutliga anropet.",
+    "proposal": "För ett anropsobjekt som representerar flera anrop returnerar :meth:`call_list` en lista över alla mellanliggande anrop samt det slutliga anropet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:96a0ad263e2dd44741d9a2fcf4ae9e25:l:sv",
+    "source": "``call_list`` is particularly useful for making assertions on \"chained calls\". A chained call is multiple calls on a single line of code. This results in multiple entries in :attr:`~Mock.mock_calls` on a mock. Manually constructing the sequence of calls can be tedious.",
+    "previous": "``call_list`` är särskilt användbart för att göra påståenden om \"kedjeanrop\". Ett kedjeanrop är flera anrop på en enda kodrad. Detta resulterar i flera poster i :attr:`~Mock.mock_calls` på en mock. Att manuellt konstruera sekvensen av anrop kan vara tråkigt.",
+    "proposal": "``call_list`` är särskilt användbart för att göra påståenden om \"kedjeanrop\". Ett kedjeanrop är flera anrop på en enda kodrad. Detta resulterar i flera poster i :attr:`~Mock.mock_calls` på en mock. Att manuellt konstruera sekvensen av anrop kan vara tråkigt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:c5e7b139451470b25cb2af0b112eb108:l:sv",
+    "source": ":meth:`~call.call_list` can construct the sequence of calls from the same chained call:",
+    "previous": ":meth:`~call.call_list` kan konstruera en sekvens av anrop från samma kedjeanrop:",
+    "proposal": ":meth:`~call.call_list` kan konstruera en sekvens av anrop från samma kedjeanrop:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:caa2c0b4cee51fdba3b56e11a3c262b2:l:sv",
+    "source": "A ``call`` object is either a tuple of (positional args, keyword args) or (name, positional args, keyword args) depending on how it was constructed. When you construct them yourself this isn't particularly interesting, but the ``call`` objects that are in the :attr:`Mock.call_args`, :attr:`Mock.call_args_list` and :attr:`Mock.mock_calls` attributes can be introspected to get at the individual arguments they contain.",
+    "previous": "Ett ``call``\\ -objekt är antingen en tupel av (positional args, keyword args) eller (name, positional args, keyword args) beroende på hur det konstruerades. När du konstruerar dem själv är detta inte särskilt intressant, men de ``call``\\ -objekt som finns i attributen :attr:`Mock.call_args`, :attr:`Mock.call_args_list` och :attr:`Mock.mock_calls` kan introspekteras för att komma åt de enskilda argument de innehåller.",
+    "proposal": "Ett ``call``\\ -objekt är antingen en tupel av (positional args, keyword args) eller (name, positional args, keyword args) beroende på hur det konstruerades. När du konstruerar dem själv är detta inte särskilt intressant, men de ``call``\\ -objekt som finns i attributen :attr:`Mock.call_args`, :attr:`Mock.call_args_list` och :attr:`Mock.mock_calls` kan introspekteras för att komma åt de enskilda argument de innehåller.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:3433c654f402c9a0134d794e7ee9197e:l:sv",
+    "source": "The ``call`` objects in :attr:`Mock.call_args` and :attr:`Mock.call_args_list` are two-tuples of (positional args, keyword args) whereas the ``call`` objects in :attr:`Mock.mock_calls`, along with ones you construct yourself, are three-tuples of (name, positional args, keyword args).",
+    "previous": "Objekten ``call`` i :attr:`Mock.call_args`` och :attr:`Mock.call_args_list`` är tvådubbletter av (positional args, keyword args) medan objekten ``call`` i :attr:`Mock.mock_calls``, tillsammans med dem du konstruerar själv, är tredubbletter av (name, positional args, keyword args).",
+    "proposal": "Objekten ``call`` i :attr:`Mock.call_args` och :attr:`Mock.call_args_list` är tvåtupler med positionella argument och nyckelordsargument, medan objekten ``call`` i :attr:`Mock.mock_calls`, liksom de du konstruerar själv, är tretupler med namn, positionella argument och nyckelordsargument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:e27b5fcd86ece9738bdf694eac2bddd7:l:sv",
+    "source": "You can use their \"tupleness\" to pull out the individual arguments for more complex introspection and assertions. The positional arguments are a tuple (an empty tuple if there are no positional arguments) and the keyword arguments are a dictionary:",
+    "previous": "Du kan använda deras \"tupleness\" för att dra ut de enskilda argumenten för mer komplex introspektion och påståenden. De positionella argumenten är en tupel (en tom tupel om det inte finns några positionella argument) och nyckelordsargumenten är en ordbok:",
+    "proposal": "Du kan använda deras \"tupleness\" för att dra ut de enskilda argumenten för mer komplex introspektion och påståenden. De positionella argumenten är en tupel (en tom tupel om det inte finns några positionella argument) och nyckelordsargumenten är en ordbok:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:687599ab048777b017b6e7b9bfc45f12:l:sv",
+    "source": "create_autospec",
+    "previous": "skapa_autospec",
+    "proposal": "create_autospec",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:c316c5f82e42ed9ee200e771175d79eb:l:sv",
+    "source": "Create a mock object using another object as a spec. Attributes on the mock will use the corresponding attribute on the *spec* object as their spec.",
+    "previous": "Skapa ett mock-objekt som använder ett annat objekt som spec. Attribut på mock-objektet kommer att använda motsvarande attribut på *spec*-objektet som sin spec.",
+    "proposal": "Skapa ett mock-objekt som använder ett annat objekt som spec. Attribut på mock-objektet kommer att använda motsvarande attribut på *spec*-objektet som sin spec.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:80cf34956bfc4613834b342f5ee381b6:l:sv",
+    "source": "Functions or methods being mocked will have their arguments checked to ensure that they are called with the correct signature.",
+    "previous": "Funktioner eller metoder som hånas kommer att få sina argument kontrollerade för att säkerställa att de anropas med rätt signatur.",
+    "proposal": "Argumenten till funktioner eller metoder som mockas kontrolleras för att säkerställa att de anropas med rätt signatur.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:94bfbc24e8b8001c711c0ab796944d66:l:sv",
+    "source": "If *spec_set* is ``True`` then attempting to set attributes that don't exist on the spec object will raise an :exc:`AttributeError`.",
+    "previous": "Om *spec_set* är ``True`` kommer försök att ange attribut som inte finns på spec-objektet att ge upphov till ett :exc:`AttributeError`.",
+    "proposal": "Om *spec_set* är ``True`` kommer försök att ange attribut som inte finns på spec-objektet att ge upphov till ett :exc:`AttributeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:f15526c252e6e47e96d1683d0743f078:l:sv",
+    "source": "If a class is used as a spec then the return value of the mock (the instance of the class) will have the same spec. You can use a class as the spec for an instance object by passing ``instance=True``. The returned mock will only be callable if instances of the mock are callable.",
+    "previous": "Om en klass används som specifikation kommer returvärdet för mocken (instansen av klassen) att ha samma specifikation. Du kan använda en klass som specifikation för ett instansobjekt genom att ange ``instance=True``. Den returnerade mocken kommer endast att vara anropsbar om instanser av mocken är anropsbara.",
+    "proposal": "Om en klass används som specifikation kommer returvärdet för mocken (instansen av klassen) att ha samma specifikation. Du kan använda en klass som specifikation för ett instansobjekt genom att ange ``instance=True``. Den returnerade mocken kommer endast att vara anropsbar om instanser av den ursprungliga klassen är anropsbara.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:812ad8c39f17229445dac8fe242b8bc2:l:sv",
+    "source": ":func:`create_autospec` also takes arbitrary keyword arguments that are passed to the constructor of the created mock.",
+    "previous": ":func:`create_autospec` tar också godtyckliga nyckelordsargument som skickas till konstruktören för den skapade attrappen.",
+    "proposal": ":func:`create_autospec` tar också godtyckliga nyckelordsargument som skickas till konstruktören för den skapade mockobjektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:4e9f8e6b74c8ee41a6b06773ed2d1082:l:sv",
+    "source": "See :ref:`auto-speccing` for examples of how to use auto-speccing with :func:`create_autospec` and the *autospec* argument to :func:`patch`.",
+    "previous": "Se :ref:`auto-speccing` för exempel på hur man använder auto-speccing med :func:`create_autospec` och *autospec*-argumentet till :func:`patch`.",
+    "proposal": "Se :ref:`auto-speccing` för exempel på hur man använder auto-speccing med :func:`create_autospec` och *autospec*-argumentet till :func:`patch`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:57ec8baef71570ee34906f23199acabe:l:sv",
+    "source": ":func:`create_autospec` now returns an :class:`AsyncMock` if the target is an async function.",
+    "previous": ":func:`create_autospec` returnerar nu en :class:`AsyncMock` om målet är en asynkron funktion.",
+    "proposal": ":func:`create_autospec` returnerar nu en :class:`AsyncMock` om målet är en asynkron funktion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:d2320205d93071310d74fa4acee9015d:l:sv",
+    "source": "ANY",
+    "previous": "ALLA",
+    "proposal": "ANY",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:50d9ed79ec4ff8255c2fb127cdb37583:l:sv",
+    "source": "Sometimes you may need to make assertions about *some* of the arguments in a call to mock, but either not care about some of the arguments or want to pull them individually out of :attr:`~Mock.call_args` and make more complex assertions on them.",
+    "previous": "Ibland kan du behöva göra påståenden om *några* av argumenten i ett anrop till mock, men antingen inte bry dig om några av argumenten eller vilja dra ut dem individuellt ur :attr:`~Mock.call_args` och göra mer komplexa påståenden om dem.",
+    "proposal": "Ibland kan du behöva göra påståenden om *några* av argumenten i ett anrop till mock, men antingen inte bry dig om några av argumenten eller vilja dra ut dem individuellt ur :attr:`~Mock.call_args` och göra mer komplexa påståenden om dem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:abe2dbf1425260bd6c309a12c8c94912:l:sv",
+    "source": "To ignore certain arguments you can pass in objects that compare equal to *everything*. Calls to :meth:`~Mock.assert_called_with` and :meth:`~Mock.assert_called_once_with` will then succeed no matter what was passed in.",
+    "previous": "För att ignorera vissa argument kan du skicka in objekt som jämför lika med *allt*. Anrop till :meth:`~Mock.assert_called_with` och :meth:`~Mock.assert_called_once_with` kommer då att lyckas oavsett vad som skickades in.",
+    "proposal": "För att ignorera vissa argument kan du skicka in objekt som jämför lika med *allt*. Anrop till :meth:`~Mock.assert_called_with` och :meth:`~Mock.assert_called_once_with` kommer då att lyckas oavsett vad som skickades in.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:59631207951f5a927a7ad2d573732416:l:sv",
+    "source": ":data:`ANY` can also be used in comparisons with call lists like :attr:`~Mock.mock_calls`:",
+    "previous": ":data:`ANY` kan också användas i jämförelser med anropslistor som :attr:`~Mock.mock_calls`:",
+    "proposal": ":data:`ANY` kan också användas i jämförelser med anropslistor som :attr:`~Mock.mock_calls`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:4c16c951d6885a2045537b7a220e58cb:l:sv",
+    "source": ":data:`ANY` is not limited to comparisons with call objects and so can also be used in test assertions::",
+    "previous": ":data:`ANY` är inte begränsad till jämförelser med anropsobjekt och kan därför också användas i testassertions::",
+    "proposal": ":data:`ANY` är inte begränsad till jämförelser med anropsobjekt och kan därför också användas i testassertions::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:1daa1cf3afe7b0851f2a3c1f7ac14311:l:sv",
+    "source": "class TestStringMethods(unittest.TestCase):\n\n    def test_split(self):\n        s = 'hello world'\n        self.assertEqual(s.split(), ['hello', ANY])",
+    "previous": "class TestStringMethods(unittest.TestCase):\n\n    def test_split(self):\n        s = 'hello world'\n        self.assertEqual(s.split(), ['hello', ANY])",
+    "proposal": "class TestStringMethods(unittest.TestCase):\n\n    def test_split(self):\n        s = 'hello world'\n        self.assertEqual(s.split(), ['hello', ANY])",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:917ca26eae8ca403a463f7b2593559f3:l:sv",
+    "source": "FILTER_DIR",
+    "previous": "FILTER_DIR",
+    "proposal": "FILTER_DIR",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:c4accf474cd5430ff86468b5662f6dc2:l:sv",
+    "source": ":data:`FILTER_DIR` is a module level variable that controls the way mock objects respond to :func:`dir`. The default is ``True``, which uses the filtering described below, to only show useful members. If you dislike this filtering, or need to switch it off for diagnostic purposes, then set ``mock.FILTER_DIR = False``.",
+    "previous": ":data:`FILTER_DIR` är en variabel på modulnivå som styr hur låtsasobjekt svarar på :func:`dir`. Standardvärdet är ``True``, som använder filtreringen som beskrivs nedan, för att bara visa användbara medlemmar. Om du inte gillar denna filtrering, eller behöver stänga av den för diagnostiska ändamål, ställ då in ``mock.FILTER_DIR = False``.",
+    "proposal": ":data:`FILTER_DIR` är en variabel på modulnivå som styr hur låtsasobjekt svarar på :func:`dir`. Standardvärdet är ``True``, som använder filtreringen som beskrivs nedan, för att bara visa användbara medlemmar. Om du inte gillar denna filtrering, eller behöver stänga av den för diagnostiska ändamål, ställ då in ``mock.FILTER_DIR = False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:938e427d942c1e01ed6629b03a3ff618:l:sv",
+    "source": "With filtering on, ``dir(some_mock)`` shows only useful attributes and will include any dynamically created attributes that wouldn't normally be shown. If the mock was created with a *spec* (or *autospec* of course) then all the attributes from the original are shown, even if they haven't been accessed yet:",
+    "previous": "Med filtrering aktiverad visar ``dir(some_mock)`` endast användbara attribut och inkluderar alla dynamiskt skapade attribut som normalt inte skulle visas. Om låtsasobjektet skapades med en *spec* (eller *autospec* förstås) visas alla attribut från originalet, även om de inte har använts ännu:",
+    "proposal": "Med filtrering aktiverad visar ``dir(some_mock)`` endast användbara attribut och inkluderar alla dynamiskt skapade attribut som normalt inte skulle visas. Om låtsasobjektet skapades med en *spec* (eller *autospec* förstås) visas alla attribut från originalet, även om de inte har använts ännu:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:0d2025e4b4a5380b0c35c338674851f9:l:sv",
+    "source": "Many of the not-very-useful (private to :class:`Mock` rather than the thing being mocked) underscore and double underscore prefixed attributes have been filtered from the result of calling :func:`dir` on a :class:`Mock`. If you dislike this behaviour you can switch it off by setting the module level switch :data:`FILTER_DIR`:",
+    "previous": "Många av de inte särskilt användbara (privata för :class:`Mock` snarare än för det som mockas) understreckade och dubbelt understreckade prefixattributen har filtrerats bort från resultatet av anropet :func:`dir` på en :class:`Mock`. Om du inte gillar det här beteendet kan du stänga av det genom att ställa in modulnivåomkopplaren :data:`FILTER_DIR`:",
+    "proposal": "Många av de inte särskilt användbara (privata för :class:`Mock` snarare än för det som mockas) understreckade och dubbelt understreckade prefixattributen har filtrerats bort från resultatet av anropet :func:`dir` på en :class:`Mock`. Om du inte gillar det här beteendet kan du stänga av det genom att ställa in modulnivåomkopplaren :data:`FILTER_DIR`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:58bce28a9b7d16b383de1af620916a8d:l:sv",
+    "source": "Alternatively you can just use ``vars(my_mock)`` (instance members) and ``dir(type(my_mock))`` (type members) to bypass the filtering irrespective of :const:`FILTER_DIR`.",
+    "previous": "Alternativt kan du bara använda ``vars(my_mock)`` (instansmedlemmar) och ``dir(type(my_mock))`` (typmedlemmar) för att kringgå filtreringen oavsett :const:`FILTER_DIR`.",
+    "proposal": "Alternativt kan du bara använda ``vars(my_mock)`` (instansmedlemmar) och ``dir(type(my_mock))`` (typmedlemmar) för att kringgå filtreringen oavsett :const:`FILTER_DIR`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:88a023448b93a3b4caba710afe8c1f41:l:sv",
+    "source": "mock_open",
+    "previous": "mock_open",
+    "proposal": "mock_open",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:9fe59800a13d98bf29db3ec5f5c63d97:l:sv",
+    "source": "A helper function to create a mock to replace the use of :func:`open`. It works for :func:`open` called directly or used as a context manager.",
+    "previous": "En hjälpfunktion för att skapa en mock för att ersätta användningen av :func:`open`. Den fungerar för :func:`open` som anropas direkt eller används som en kontexthanterare.",
+    "proposal": "En hjälpfunktion för att skapa en mock för att ersätta användningen av :func:`open`. Den fungerar för :func:`open` som anropas direkt eller används som en kontexthanterare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:61512fc2a85c55122aaa515c483176e9:l:sv",
+    "source": "The *mock* argument is the mock object to configure. If ``None`` (the default) then a :class:`MagicMock` will be created for you, with the API limited to methods or attributes available on standard file handles.",
+    "previous": "Argumentet *mock* är det mock-objekt som ska konfigureras. Om ``None`` (standard) så kommer en :class:`MagicMock` att skapas åt dig, med API begränsat till metoder eller attribut som är tillgängliga på standard filhandtag.",
+    "proposal": "Argumentet *mock* är det mock-objekt som ska konfigureras. Om ``None`` (standard) så kommer en :class:`MagicMock` att skapas åt dig, med API begränsat till metoder eller attribut som är tillgängliga på standard filhandtag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:29658447a8dd2ad88ef4601f3360683e:l:sv",
+    "source": "*read_data* is a string for the :meth:`~io.RawIOBase.read`, :meth:`~io.IOBase.readline`, and :meth:`~io.IOBase.readlines` methods of the file handle to return.  Calls to those methods will take data from *read_data* until it is depleted.  The mock of these methods is pretty simplistic: every time the *mock* is called, the *read_data* is rewound to the start.  If you need more control over the data that you are feeding to the tested code you will need to customize this mock for yourself.  When that is insufficient, one of the in-memory filesystem packages on `PyPI <https://pypi.org>`_ can offer a realistic filesystem for testing.",
+    "previous": "*read_data* är en sträng för metoderna :meth:`~io.RawIOBase.read`, :meth:`~io.IOBase.readline` och :meth:`~io.IOBase.readlines` i filhandtaget som ska returneras.  Anrop till dessa metoder kommer att ta data från *read_data* tills den är tömd.  Mockningen av dessa metoder är ganska enkel: varje gång *mock* anropas spolas *read_data* tillbaka till början.  Om du behöver mer kontroll över de data som du matar in i den testade koden måste du anpassa den här mocken för dig själv.  När det inte räcker kan ett av paketen med filsystem i minnet på `PyPI <https://pypi.org>`_ erbjuda ett realistiskt filsystem för testning.",
+    "proposal": "*read_data* är en sträng för metoderna :meth:`~io.RawIOBase.read`, :meth:`~io.IOBase.readline` och :meth:`~io.IOBase.readlines` i filhandtaget som ska returneras.  Anrop till dessa metoder kommer att ta data från *read_data* tills den är tömd.  Mockningen av dessa metoder är ganska enkel: varje gång *mock* anropas spolas *read_data* tillbaka till början.  Om du behöver mer kontroll över de data som du matar in i den testade koden måste du anpassa den här mocken för dig själv.  När det inte räcker kan ett av paketen med filsystem i minnet på `PyPI <https://pypi.org>`_ erbjuda ett realistiskt filsystem för testning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:79edbe12ba39effa78efdd5f4f78efab:l:sv",
+    "source": "Added :meth:`~io.IOBase.readline` and :meth:`~io.IOBase.readlines` support. The mock of :meth:`~io.RawIOBase.read` changed to consume *read_data* rather than returning it on each call.",
+    "previous": "Lagt till stöd för :meth:`~io.IOBase.readline` och :meth:`~io.IOBase.readlines`. Mock av :meth:`~io.RawIOBase.read` ändrad till att konsumera *read_data* istället för att returnera den vid varje anrop.",
+    "proposal": "Lagt till stöd för :meth:`~io.IOBase.readline` och :meth:`~io.IOBase.readlines`. Mock av :meth:`~io.RawIOBase.read` ändrad till att konsumera *read_data* istället för att returnera den vid varje anrop.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:b171f1f76dc28ea8aa5d43b781cd6c0f:l:sv",
+    "source": "*read_data* is now reset on each call to the *mock*.",
+    "previous": "*read_data* nollställs nu vid varje anrop till *mock*.",
+    "proposal": "*read_data* återställs nu vid varje anrop till *mock*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:c8bd91b3163ef1105b8818d6e04471e6:l:sv",
+    "source": "Added :meth:`~container.__iter__` to implementation so that iteration (such as in for loops) correctly consumes *read_data*.",
+    "previous": "Lade till :meth:`~container.__iter__` till implementationen så att iteration (t.ex. i for-loopar) korrekt förbrukar *read_data*.",
+    "proposal": "Lade till :meth:`~container.__iter__` till implementationen så att iteration (t.ex. i for-loopar) korrekt förbrukar *read_data*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:60e0a10d5f4be2f0dc7bdd0b8eb38345:l:sv",
+    "source": "Using :func:`open` as a context manager is a great way to ensure your file handles are closed properly and is becoming common::",
+    "previous": "Att använda :func:`open` som en kontexthanterare är ett bra sätt att säkerställa att dina filhandtag stängs ordentligt och blir allt vanligare::",
+    "proposal": "Att använda :func:`open` som en kontexthanterare är ett bra sätt att säkerställa att dina filhandtag stängs ordentligt och blir allt vanligare::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:fd67fd95854221e05bac592835aedbcd:l:sv",
+    "source": "with open('/some/path', 'w') as f:\n    f.write('something')",
+    "previous": "med open('/some/sökväg', 'w') som f:\n    f.write(\"något\")",
+    "proposal": "with open('/some/path', 'w') as f:\n    f.write('something')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:ca820fc6e744bb51d81a432f8227eec5:l:sv",
+    "source": "The issue is that even if you mock out the call to :func:`open` it is the *returned object* that is used as a context manager (and has :meth:`~object.__enter__` and :meth:`~object.__exit__` called).",
+    "previous": "Problemet är att även om du mockar ut anropet till :func:`open` är det det *återlämnade objektet* som används som en kontexthanterare (och har :meth:`~object.__enter__` och :meth:`~object.__exit__` anropade).",
+    "proposal": "Problemet är att även om du mockar anropet till :func:`open` är det det *returnerade objektet* som används som kontexthanterare (och får sina metoder :meth:`~object.__enter__` och :meth:`~object.__exit__` anropade).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:d05c394ba85a8b011f3629830a937e94:l:sv",
+    "source": "Mocking context managers with a :class:`MagicMock` is common enough and fiddly enough that a helper function is useful. ::",
+    "previous": "Att mocka kontexthanterare med en :class:`MagicMock` är tillräckligt vanligt och krångligt för att en hjälpfunktion är användbar. ::",
+    "proposal": "Att mocka kontexthanterare med en :class:`MagicMock` är tillräckligt vanligt och krångligt för att en hjälpfunktion är användbar. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:493e5c691441fefefaa62bd0677ce8e7:l:sv",
+    "source": "And for reading files::",
+    "previous": "Och för att läsa filer::",
+    "proposal": "Och för att läsa filer::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:32f99c22db38ea35dfae0b4b12f34b4f:l:sv",
+    "source": "Autospeccing",
+    "previous": "Autospeccing",
+    "proposal": "Autospeccing",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:d4866989f9f31520722d6ac2cd4dd3fc:l:sv",
+    "source": "Autospeccing is based on the existing :attr:`!spec` feature of mock. It limits the api of mocks to the api of an original object (the spec), but it is recursive (implemented lazily) so that attributes of mocks only have the same api as the attributes of the spec. In addition mocked functions / methods have the same call signature as the original so they raise a :exc:`TypeError` if they are called incorrectly.",
+    "previous": "Autospeccing baseras på den befintliga funktionen :attr:`!spec` i mock. Den begränsar api för mocks till api för ett originalobjekt (spec), men den är rekursiv (implementeras lättsinnigt) så att attribut för mocks endast har samma api som attributen för spec. Dessutom har mockade funktioner / metoder samma anropssignatur som originalet så att de ger upphov till ett :exc:`TypeError` om de anropas felaktigt.",
+    "proposal": "Autospeccing baseras på den befintliga funktionen :attr:`!spec` i mock. Den begränsar API för mocks till API för ett originalobjekt (spec), men den är rekursiv (implementeras vid behov) så att attribut för mocks endast har samma API som attributen för spec. Dessutom har mockade funktioner / metoder samma anropssignatur som originalet så att de ger upphov till ett :exc:`TypeError` om de anropas felaktigt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
