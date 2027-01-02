@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:db9e0dd7a0594bdd63b51ad34348254b:l:sv",
+    "source": "Return the absolute value of *x*.",
+    "previous": "Returnerar det absoluta värdet av *x*.",
+    "proposal": "Returnerar det absoluta värdet av *x*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:68e4e68db522feee8f407c738cb940e6:l:sv",
+    "source": "Return the floor of *x*, the largest integer less than or equal to *x*.  If *x* is not a float, delegates to :meth:`x.__floor__ <object.__floor__>`, which should return an :class:`~numbers.Integral` value.",
+    "previous": "Returnerar golvet av *x*, det största heltalet mindre än eller lika med *x*.  Om *x* inte är en float, delegeras till :meth:`x.__floor__ <object.__floor__>`, som bör returnera ett :class:`~numbers.Integral`\\-värde.",
+    "proposal": "Returnera golvet av *x*, det största heltalet som är mindre än eller lika med *x*. Om *x* inte är ett flyttal delegeras beräkningen till :meth:`x.__floor__ <object.__floor__>`, som bör returnera ett :class:`~numbers.Integral`-värde.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:a8a9252b791e1142ee4f6226acd7869e:l:sv",
+    "source": "Fused multiply-add operation. Return ``(x * y) + z``, computed as though with infinite precision and range followed by a single round to the ``float`` format. This operation often provides better accuracy than the direct expression ``(x * y) + z``.",
+    "previous": "Fusionerad multiplicera-add-operation. Returnerar ``(x * y) + z``, beräknat som om det vore med oändlig precision och intervall följt av en enda avrundning till ``float``\\-formatet. Denna operation ger ofta bättre noggrannhet än det direkta uttrycket ``(x * y) + z``.",
+    "proposal": "Sammanslagen multiplikation och addition. Returnera ``(x * y) + z``, beräknat som om med oändlig precision och räckvidd och därefter avrundat en enda gång till formatet ``float``. Den här operationen ger ofta bättre noggrannhet än det direkta uttrycket ``(x * y) + z``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:c74288938b00b86eef669f1c7a178816:l:sv",
+    "source": "This function follows the specification of the fusedMultiplyAdd operation described in the IEEE 754 standard. The standard leaves one case implementation-defined, namely the result of ``fma(0, inf, nan)`` and ``fma(inf, 0, nan)``. In these cases, ``math.fma`` returns a NaN, and does not raise any exception.",
+    "previous": "Denna funktion följer specifikationen för fusedMultiplyAdd-operationen som beskrivs i IEEE 754-standarden. Standarden lämnar ett fall implementationsdefinierat, nämligen resultatet av ``fma(0, inf, nan)`` och ``fma(inf, 0, nan)``. I dessa fall returnerar ``math.fma`` ett NaN och ger inte upphov till något undantag.",
+    "proposal": "Denna funktion följer specifikationen för fusedMultiplyAdd-operationen som beskrivs i IEEE 754-standarden. Standarden lämnar ett fall implementationsdefinierat, nämligen resultatet av ``fma(0, inf, nan)`` och ``fma(inf, 0, nan)``. I dessa fall returnerar ``math.fma`` ett NaN och ger inte upphov till något undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:5a4a3be401dcba8db6a68aed4ec7080e:l:sv",
+    "source": "Return the floating-point remainder of ``x / y``, as defined by the platform C library function ``fmod(x, y)``. Note that the Python expression ``x % y`` may not return the same result.  The intent of the C standard is that ``fmod(x, y)`` be exactly (mathematically; to infinite precision) equal to ``x - n*y`` for some integer *n* such that the result has the same sign as *x* and magnitude less than ``abs(y)``.  Python's ``x % y`` returns a result with the sign of *y* instead, and may not be exactly computable for float arguments. For example, ``fmod(-1e-100, 1e100)`` is ``-1e-100``, but the result of Python's ``-1e-100 % 1e100`` is ``1e100-1e-100``, which cannot be represented exactly as a float, and rounds to the surprising ``1e100``.  For this reason, function :func:`fmod` is generally preferred when working with floats, while Python's ``x % y`` is preferred when working with integers.",
+    "previous": "Returnerar restvärdet i flyttal av ``x / y``, enligt definitionen av plattformens C-biblioteksfunktion ``fmod(x, y)``. Observera att Python-uttrycket ``x % y`` kanske inte returnerar samma resultat.  Avsikten med C-standarden är att ``fmod(x, y)`` ska vara exakt (matematiskt; till oändlig precision) lika med ``x - n*y`` för något heltal *n* så att resultatet har samma tecken som *x* och storlek mindre än ``abs(y)``.  Pythons ``x % y`` returnerar ett resultat med tecknet *y* istället, och kanske inte är exakt beräkningsbart för float-argument. Till exempel är ``fmod(-1e-100, 1e100)`` ``\\-1e-100``, men resultatet av Pythons ``\\-1e-100 % 1e100`` är ``1e100-1e-100``, som inte kan representeras exakt som en float, och avrundas till den överraskande ``1e100``.  Av denna anledning är funktionen :func:`fmod` i allmänhet att föredra när man arbetar med flyttal, medan Pythons ``x % y`` är att föredra när man arbetar med heltal.",
+    "proposal": "Returnerar restvärdet i flyttal av ``x / y``, enligt definitionen av plattformens C-biblioteksfunktion ``fmod(x, y)``. Observera att Python-uttrycket ``x % y`` kanske inte returnerar samma resultat.  Avsikten med C-standarden är att ``fmod(x, y)`` ska vara exakt (matematiskt; till oändlig precision) lika med ``x - n*y`` för något heltal *n* så att resultatet har samma tecken som *x* och storlek mindre än ``abs(y)``.  Pythons ``x % y`` returnerar ett resultat med tecknet *y* istället, och kanske inte är exakt beräkningsbart för float-argument. Till exempel är ``fmod(-1e-100, 1e100)`` ``\\-1e-100``, men resultatet av Pythons ``\\-1e-100 % 1e100`` är ``1e100-1e-100``, som inte kan representeras exakt som en float, och avrundas till den överraskande ``1e100``.  Av denna anledning är funktionen :func:`fmod` i allmänhet att föredra när man arbetar med flyttal, medan Pythons ``x % y`` är att föredra när man arbetar med heltal.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:c08e2fb4f93b9b065a68fd29eadf50c0:l:sv",
+    "source": "Return the fractional and integer parts of *x*.  Both results carry the sign of *x* and are floats.",
+    "previous": "Returnerar bråktals- och heltalsdelarna av *x*.  Båda resultaten har tecknet för *x* och är flyttal.",
+    "proposal": "Returnerar bråktals- och heltalsdelarna av *x*.  Båda resultaten har tecknet för *x* och är flyttal.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:ac4bc71dea4a653a2312eab672391b20:l:sv",
+    "source": "Note that :func:`modf` has a different call/return pattern than its C equivalents: it takes a single argument and return a pair of values, rather than returning its second return value through an 'output parameter' (there is no such thing in Python).",
+    "previous": "Observera att :func:`modf` har ett annat anrops-/returmönster än sina motsvarigheter i C: den tar ett enda argument och returnerar ett par värden, i stället för att returnera sitt andra returvärde via en \"utgångsparameter\" (det finns inget sådant i Python).",
+    "proposal": "Observera att :func:`modf` har ett annat anrops-/returmönster än sina motsvarigheter i C: den tar ett enda argument och returnerar ett par värden, i stället för att returnera sitt andra returvärde via en \"utgångsparameter\" (det finns inget sådant i Python).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:9dfe0ac251577245999b535c54dbc909:l:sv",
+    "source": "Return the IEEE 754-style remainder of *x* with respect to *y*.  For finite *x* and finite nonzero *y*, this is the difference ``x - n*y``, where ``n`` is the closest integer to the exact value of the quotient ``x / y``.  If ``x / y`` is exactly halfway between two consecutive integers, the nearest *even* integer is used for ``n``.  The remainder ``r = remainder(x, y)`` thus always satisfies ``abs(r) <= 0.5 * abs(y)``.",
+    "previous": "Returnerar restvärdet i IEEE 754-stil av *x* med avseende på *y*.  För ändliga *x* och ändliga *y* som inte är noll är detta skillnaden ``x - n*y``, där ``n`` är det närmaste heltalet till det exakta värdet av kvoten ``x / y``.  Om ``x / y`` ligger exakt mitt emellan två på varandra följande heltal, används det närmaste *jämna* heltalet för ``n``.  Resten ``r = rest(x, y)`` uppfyller således alltid ``abs(r) <= 0,5 * abs(y)``.",
+    "proposal": "Returnerar restvärdet i IEEE 754-stil av *x* med avseende på *y*.  För ändliga *x* och ändliga *y* som inte är noll är detta skillnaden ``x - n*y``, där ``n`` är det närmaste heltalet till det exakta värdet av kvoten ``x / y``.  Om ``x / y`` ligger exakt mitt emellan två på varandra följande heltal, används det närmaste *jämna* heltalet för ``n``.  Resten ``r = remainder(x, y)`` uppfyller således alltid ``abs(r) <= 0.5 * abs(y)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:30241d72ac2e2fa3d6a56769a3984e33:l:sv",
+    "source": "Special cases follow IEEE 754: in particular, ``remainder(x, math.inf)`` is *x* for any finite *x*, and ``remainder(x, 0)`` and ``remainder(math.inf, x)`` raise :exc:`ValueError` for any non-NaN *x*. If the result of the remainder operation is zero, that zero will have the same sign as *x*.",
+    "previous": "Specialfall följer IEEE 754: i synnerhet är ``remainder(x, math.inf)`` *x* för alla ändliga *x*, och ``remainder(x, 0)`` och ``remainder(math.inf, x)`` ger upphov till :exc:`ValueError` för alla icke-NaN *x*. Om resultatet av remainder-operationen är noll, kommer nollan att ha samma tecken som *x*.",
+    "proposal": "Specialfall följer IEEE 754: i synnerhet är ``remainder(x, math.inf)`` *x* för alla ändliga *x*, och ``remainder(x, 0)`` och ``remainder(math.inf, x)`` ger upphov till :exc:`ValueError` för alla icke-NaN *x*. Om resultatet av remainder-operationen är noll, kommer nollan att ha samma tecken som *x*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:bd5320c73bf0ef715e4cc4947c7e732c:l:sv",
+    "source": "On platforms using IEEE 754 binary floating point, the result of this operation is always exactly representable: no rounding error is introduced.",
+    "previous": "På plattformar som använder IEEE 754 binär flyttal är resultatet av denna operation alltid exakt representativt: inget avrundningsfel införs.",
+    "proposal": "På plattformar som använder binära flyttal enligt IEEE 754 kan resultatet av den här operationen alltid representeras exakt. Inget avrundningsfel införs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:856b8b4e3a942db5d64e03d2b0d97aae:l:sv",
+    "source": "Return *x* with the fractional part removed, leaving the integer part.  This rounds toward 0: ``trunc()`` is equivalent to :func:`floor` for positive *x*, and equivalent to :func:`ceil` for negative *x*. If *x* is not a float, delegates to :meth:`x.__trunc__ <object.__trunc__>`, which should return an :class:`~numbers.Integral` value.",
+    "previous": "Returnerar *x* med bråkdelen borttagen, så att heltalsdelen återstår.  Detta avrundas mot 0: ``trunc()`` är likvärdigt med :func:`floor` för positiva *x*, och likvärdigt med :func:`ceil` för negativa *x*. Om *x* inte är en float, delegeras till :meth:`x.__trunc__ <object.__trunc__>`, som bör returnera ett :class:`~numbers.Integral`\\-värde.",
+    "proposal": "Returnerar *x* med bråkdelen borttagen, så att heltalsdelen återstår.  Detta avrundas mot 0: ``trunc()`` är likvärdigt med :func:`floor` för positiva *x*, och likvärdigt med :func:`ceil` för negativa *x*. Om *x* inte är en float, delegeras till :meth:`x.__trunc__ <object.__trunc__>`, som bör returnera ett :class:`~numbers.Integral`\\-värde.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:5c812353809f2b77174194e42d069fa3:l:sv",
+    "source": "For the :func:`ceil`, :func:`floor`, and :func:`modf` functions, note that *all* floating-point numbers of sufficiently large magnitude are exact integers. Python floats typically carry no more than 53 bits of precision (the same as the platform C double type), in which case any float *x* with ``abs(x) >= 2**52`` necessarily has no fractional bits.",
+    "previous": "För funktionerna :func:`ceil`, :func:`floor`, och :func:`modf`, notera att *alla* flyttal av tillräckligt stor storlek är exakta heltal. Pythons flyttal har vanligtvis inte mer än 53 bitars precision (samma som plattform C:s dubbeltyp), i vilket fall alla flyttal *x* med ``abs(x) >= 2**52`` nödvändigtvis inte har några bråkdelar.",
+    "proposal": "För funktionerna :func:`ceil`, :func:`floor`, och :func:`modf`, notera att *alla* flyttal av tillräckligt stor storlek är exakta heltal. Pythons flyttal har vanligtvis inte mer än 53 bitars precision (samma som plattform C:s dubbeltyp), i vilket fall alla flyttal *x* med ``abs(x) >= 2**52`` nödvändigtvis inte har några bråkdelar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:b07c786adbb03ada2a81d71bd1499217:l:sv",
+    "source": "Floating point manipulation functions",
+    "previous": "Funktioner för manipulation av flyttal",
+    "proposal": "Funktioner för manipulation av flyttal",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:16fa23a86f21ee10c06ebe50545840da:l:sv",
+    "source": "Return a float with the magnitude (absolute value) of *x* but the sign of *y*.  On platforms that support signed zeros, ``copysign(1.0, -0.0)`` returns *-1.0*.",
+    "previous": "Returnerar en float med magnituden (absolutvärdet) *x* men tecknet *y*.  På plattformar som stöder signerade nollor returnerar ``copysign(1,0, -0,0)`` *-1,0*.",
+    "proposal": "Returnerar ett flyttal med absolutvärdet *x* och tecknet från *y*. På plattformar som stöder signerade nollor returnerar ``copysign(1.0, -0.0)`` *-1.0*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:f0f7778a5855aa0b24f1e8d73238f2d9:l:sv",
+    "source": "Note that :func:`frexp` has a different call/return pattern than its C equivalents: it takes a single argument and return a pair of values, rather than returning its second return value through an 'output parameter' (there is no such thing in Python).",
+    "previous": "Observera att :func:`frexp` har ett annat anrops-/returmönster än sina motsvarigheter i C: den tar ett enda argument och returnerar ett par värden, i stället för att returnera sitt andra returvärde via en \"utgångsparameter\" (det finns inget sådant i Python).",
+    "proposal": "Observera att :func:`frexp` har ett annat anrops-/returmönster än sina motsvarigheter i C: den tar ett enda argument och returnerar ett par värden, i stället för att returnera sitt andra returvärde via en \"utgångsparameter\" (det finns inget sådant i Python).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:5435bf9c94204a8d25e891b21592b52d:l:sv",
+    "source": "Return ``True`` if the values *a* and *b* are close to each other and ``False`` otherwise.",
+    "previous": "Returnerar ``True`` om värdena *a* och *b* ligger nära varandra och ``False`` i annat fall.",
+    "proposal": "Returnerar ``True`` om värdena *a* och *b* ligger nära varandra och ``False`` i annat fall.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:9b8436ac70bd6c56ca1bd570cbd6cc51:l:sv",
+    "source": "Whether or not two values are considered close is determined according to given absolute and relative tolerances.  If no errors occur, the result will be: ``abs(a-b) <= max(rel_tol * max(abs(a), abs(b)), abs_tol)``.",
+    "previous": "Huruvida två värden anses ligga nära varandra eller inte avgörs enligt givna absoluta och relativa toleranser.  Om inga fel inträffar blir resultatet: ``abs(a-b) <= max(rel_tol * max(abs(a), abs(b)), abs_tol)``.",
+    "proposal": "Huruvida två värden anses ligga nära varandra eller inte avgörs enligt givna absoluta och relativa toleranser.  Om inga fel inträffar blir resultatet: ``abs(a-b) <= max(rel_tol * max(abs(a), abs(b)), abs_tol)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:20573efeda4cc0584c34dfc027256943:l:sv",
+    "source": "*rel_tol* is the relative tolerance -- it is the maximum allowed difference between *a* and *b*, relative to the larger absolute value of *a* or *b*. For example, to set a tolerance of 5%, pass ``rel_tol=0.05``.  The default tolerance is ``1e-09``, which assures that the two values are the same within about 9 decimal digits.  *rel_tol* must be nonnegative and less than ``1.0``.",
+    "previous": "*rel_tol* är den relativa toleransen - det är den maximalt tillåtna skillnaden mellan *a* och *b*, i förhållande till det större absoluta värdet av *a* eller *b*. Om du t.ex. vill ange en tolerans på 5 % anger du ``rel_tol=0,05``.  Standardtoleransen är ``1e-09``, vilket garanterar att de två värdena är lika inom cirka 9 decimaler.  *rel_tol* måste vara icke-negativt och mindre än ``1,0``.",
+    "proposal": "*rel_tol* är den relativa toleransen – den största tillåtna skillnaden mellan *a* och *b* i förhållande till det större absolutvärdet av *a* och *b*. För att ange en tolerans på 5 % skickar du till exempel ``rel_tol=0.05``. Standardtoleransen är ``1e-09``, vilket garanterar att värdena är lika inom ungefär 9 decimalsiffror. *rel_tol* måste vara icke-negativt och mindre än ``1.0``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:360274de4c0c534e950d8a75871138c8:l:sv",
+    "source": "*abs_tol* is the absolute tolerance; it defaults to ``0.0`` and it must be nonnegative.  When comparing ``x`` to ``0.0``, ``isclose(x, 0)`` is computed as ``abs(x) <= rel_tol  * abs(x)``, which is ``False`` for any nonzero ``x`` and *rel_tol* less than ``1.0``.  So add an appropriate positive *abs_tol* argument to the call.",
+    "previous": "*abs_tol* är den absoluta toleransen; standardvärdet är ``0,0`` och det måste vara icke-negativt.  Vid jämförelse av ``x`` med ``0,0`` beräknas ``isclose(x, 0)`` som ``abs(x) <= rel_tol * abs(x)``, vilket är ``falskt`` för alla ``x`` som inte är noll och *rel_tol* mindre än ``1,0``.  Lägg därför till ett lämpligt positivt *abs_tol*-argument i anropet.",
+    "proposal": "*abs_tol* är den absoluta toleransen. Standardvärdet är ``0.0`` och det måste vara icke-negativt. När ``x`` jämförs med ``0.0`` beräknas ``isclose(x, 0)`` som ``abs(x) <= rel_tol * abs(x)``, vilket är ``False`` för alla ``x`` som inte är noll om *rel_tol* är mindre än ``1.0``. Lägg därför till ett lämpligt positivt *abs_tol*-argument i anropet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:72e64875ca455552c3f8a887de995d54:l:sv",
+    "source": "The IEEE 754 special values of ``NaN``, ``inf``, and ``-inf`` will be handled according to IEEE rules.  Specifically, ``NaN`` is not considered close to any other value, including ``NaN``.  ``inf`` and ``-inf`` are only considered close to themselves.",
+    "previous": "IEEE 754 specialvärdena ``NaN``, ``inf`` och ``\\-inf`` kommer att hanteras enligt IEEE:s regler.  Specifikt anses inte ``NaN`` ligga nära något annat värde, inklusive ``NaN``.  ``inf`` och ``\\-inf`` betraktas endast som nära sig själva.",
+    "proposal": "IEEE 754-specialvärdena ``NaN``, ``inf`` och ``-inf`` hanteras enligt IEEE:s regler. ``NaN`` anses inte ligga nära något annat värde, inte ens ``NaN``. ``inf`` och ``-inf`` betraktas bara som nära sig själva.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:be9debd431fec131f744686bcaec8700:l:sv",
+    "source": ":pep:`485` -- A function for testing approximate equality",
+    "previous": ":pep:`485` -- En funktion för att testa ungefärlig likhet",
+    "proposal": ":pep:`485` -- En funktion för att testa ungefärlig likhet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:a514ea06c42c429fe9c9cbc1845b78b6:l:sv",
+    "source": "Return ``True`` if *x* is neither an infinity nor a NaN, and ``False`` otherwise.  (Note that ``0.0`` *is* considered finite.)",
+    "previous": "Returnerar ``True`` om *x* varken är en oändlighet eller en NaN, och ``False`` annars.  (Observera att ``0.0`` *anses* som ändligt.)",
+    "proposal": "Returnerar ``True`` om *x* varken är en oändlighet eller ett NaN, och ``False`` annars. (Observera att ``0.0`` *anses* vara ändligt.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:e5b76842a9572fc80c29f2b3fa011801:l:sv",
+    "source": "Return ``True`` if *x* is a positive or negative infinity, and ``False`` otherwise.",
+    "previous": "Returnerar ``True`` om *x* är en positiv eller negativ oändlighet, och ``False`` annars.",
+    "proposal": "Returnerar ``True`` om *x* är en positiv eller negativ oändlighet, och ``False`` annars.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:3f6cfaefb95ae0f34d3db0c971913766:l:sv",
+    "source": "Return ``True`` if *x* is a NaN (not a number), and ``False`` otherwise.",
+    "previous": "Returnerar ``True`` om *x* är en NaN (inte ett tal), och ``False`` annars.",
+    "proposal": "Returnerar ``True`` om *x* är en NaN (inte ett tal), och ``False`` annars.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:ec47430a09cfd586460321374dbfa9f6:l:sv",
+    "source": "Return ``x * (2**i)``.  This is essentially the inverse of function :func:`frexp`.",
+    "previous": "Returnerar ``x * (2**i)``.  Detta är i princip inversen av funktionen :func:`frexp`.",
+    "proposal": "Returnerar ``x * (2**i)``.  Detta är i princip inversen av funktionen :func:`frexp`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:87729183c93eba610c5d8f360ba5bcaa:l:sv",
+    "source": "Return the floating-point value *steps* steps after *x* towards *y*.",
+    "previous": "Returnerar flyttalsvärdet *steps* steg efter *x* mot *y*.",
+    "proposal": "Returnerar flyttalsvärdet *steps* steg efter *x* mot *y*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:86cd82bfb2fffacf5d90c17202e143b8:l:sv",
+    "source": "If *x* is equal to *y*, return *y*, unless *steps* is zero.",
+    "previous": "Om *x* är lika med *y* returneras *y*, såvida inte *steps* är noll.",
+    "proposal": "Om *x* är lika med *y* returneras *y*, såvida inte *steps* är noll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:9270850e97cefc83decc6aeb70938ddc:l:sv",
+    "source": "Examples:",
+    "previous": "Exempel:",
+    "proposal": "Exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:595883cbc8ac97b16cebc4611cd915b5:l:sv",
+    "source": "``math.nextafter(x, math.inf)`` goes up: towards positive infinity.",
+    "previous": "``math.nextafter(x, math.inf)`` går upp: mot positiv oändlighet.",
+    "proposal": "``math.nextafter(x, math.inf)`` går upp: mot positiv oändlighet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:9e0029bc2b5499e773255d5bc3641ff2:l:sv",
+    "source": "``math.nextafter(x, -math.inf)`` goes down: towards minus infinity.",
+    "previous": "``math.nextafter(x, -math.inf)`` går ner: mot minus oändligheten.",
+    "proposal": "``math.nextafter(x, -math.inf)`` går ner: mot minus oändligheten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:4f4a7f687cf83306fb6e33f62b6d36af:l:sv",
+    "source": "``math.nextafter(x, 0.0)`` goes towards zero.",
+    "previous": "``math.nextafter(x, 0.0)`` går mot noll.",
+    "proposal": "``math.nextafter(x, 0.0)`` går mot noll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:f720fbcbd06a267bb993e96cd6b88d7e:l:sv",
+    "source": "``math.nextafter(x, math.copysign(math.inf, x))`` goes away from zero.",
+    "previous": "``math.nextafter(x, math.copysign(math.inf, x))`` går bort från noll.",
+    "proposal": "``math.nextafter(x, math.copysign(math.inf, x))`` går bort från noll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:7718c1aef39144d939ee3ac27895e763:l:sv",
+    "source": "See also :func:`math.ulp`.",
+    "previous": "Se även :func:`math.ulp`.",
+    "proposal": "Se även :func:`math.ulp`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:ab2799370616118175bea6387e99d037:l:sv",
+    "source": "Added the *steps* argument.",
+    "previous": "Lagt till argumentet *steps*.",
+    "proposal": "Lagt till argumentet *steps*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:dbec9c83beadbf9d1088a6af103c69db:l:sv",
+    "source": "Return the value of the least significant bit of the float *x*:",
+    "previous": "Returnera värdet på den minst signifikanta biten i floaten *x*:",
+    "proposal": "Returnera värdet på den minst signifikanta biten i floaten *x*:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:9f52a6914dfc6b1d7b1313a613336abb:l:sv",
+    "source": "If *x* is a NaN (not a number), return *x*.",
+    "previous": "Om *x* är ett NaN (inte ett tal), returneras *x*.",
+    "proposal": "Om *x* är ett NaN (inte ett tal), returneras *x*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:224bb57837a8df2ec8e993d0e2d93e61:l:sv",
+    "source": "If *x* is negative, return ``ulp(-x)``.",
+    "previous": "Om *x* är negativ, returneras ``ulp(-x)``.",
+    "proposal": "Om *x* är negativ, returneras ``ulp(-x)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:e54efe1ec2af2ae9e8d245f49aadad76:l:sv",
+    "source": "If *x* is a positive infinity, return *x*.",
+    "previous": "Om *x* är en positiv oändlighet, returneras *x*.",
+    "proposal": "Om *x* är en positiv oändlighet, returneras *x*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:60ab1e5e936a2232f972ebaeb490bd06:l:sv",
+    "source": "If *x* is equal to zero, return the smallest positive *denormalized* representable float (smaller than the minimum positive *normalized* float, :data:`sys.float_info.min <sys.float_info>`).",
+    "previous": "Om *x* är lika med noll, returneras den minsta positiva *denormaliserade* representativa floaten (mindre än den minsta positiva *normaliserade* floaten, :data:`sys.float_info.min <sys.float_info>`).",
+    "proposal": "Om *x* är lika med noll returneras det minsta positiva *denormaliserade* representerbara flyttalet (mindre än det minsta positiva *normaliserade* flyttalet, :data:`sys.float_info.min <sys.float_info>`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--math:s:3b705505273cc784a6af16d8afe7fd93:l:sv",
+    "source": "If *x* is equal to the largest positive representable float, return the value of the least significant bit of *x*, such that the first float smaller than *x* is ``x - ulp(x)``.",
+    "previous": "Om *x* är lika med den största positiva representativa floaten, returneras värdet av den minst signifikanta biten i *x*, så att den första floaten som är mindre än *x* är ``x - ulp(x)``.",
+    "proposal": "Om *x* är lika med det största positiva representerbara flyttalet returneras värdet av den minst signifikanta biten i *x*, så att det första flyttalet som är mindre än *x* är ``x - ulp(x)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
