@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:92bedfdac97129b67a636f6c0bb8ee1a:l:sv",
+    "source": "If an exception is raised in a ``setUpModule`` then none of the tests in the module will be run and the ``tearDownModule`` will not be run. If the exception is a :exc:`SkipTest` exception then the module will be reported as having been skipped instead of as an error.",
+    "previous": "Om ett undantag uppstår i en ``setUpModule`` kommer inget av testerna i modulen att köras och ``tearDownModule`` kommer inte att köras. Om undantaget är ett :exc:`SkipTest`\\-undantag kommer modulen att rapporteras som att den har hoppats över istället för som ett fel.",
+    "proposal": "Om ett undantag uppstår i en ``setUpModule`` kommer inget av testerna i modulen att köras och ``tearDownModule`` kommer inte att köras. Om undantaget är ett :exc:`SkipTest`\\-undantag kommer modulen att rapporteras som att den har hoppats över istället för som ett fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:0a0e1e72881107e0c4df133efa1f16b3:l:sv",
+    "source": "To add cleanup code that must be run even in the case of an exception, use ``addModuleCleanup``:",
+    "previous": "Om du vill lägga till uppstädningskod som måste köras även vid undantag använder du ``addModuleCleanup``:",
+    "proposal": "Om du vill lägga till uppstädningskod som måste köras även vid undantag använder du ``addModuleCleanup``:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:8c0b8a41b9cbf3d133c387038b484592:l:sv",
+    "source": "Add a function to be called after :func:`tearDownModule` to cleanup resources used during the test class. Functions will be called in reverse order to the order they are added (:abbr:`LIFO (last-in, first-out)`). They are called with any arguments and keyword arguments passed into :meth:`addModuleCleanup` when they are added.",
+    "previous": "Lägg till en funktion som ska anropas efter :func:`tearDownModule` för att städa upp resurser som använts under testklassen. Funktioner kommer att anropas i omvänd ordning mot den ordning de läggs till (:abbr:`LIFO (sist in, först ut)`). De anropas med alla argument och nyckelordsargument som skickas in i :meth:`addModuleCleanup` när de läggs till.",
+    "proposal": "Lägg till en funktion som ska anropas efter :func:`tearDownModule` för att städa upp resurser som använts under testklassen. Funktioner kommer att anropas i omvänd ordning mot den ordning de läggs till (:abbr:`LIFO (sist in, först ut)`). De anropas med alla argument och nyckelordsargument som skickas in i :meth:`addModuleCleanup` när de läggs till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:86c060b140d43ed7bdceb2bef572aeb9:l:sv",
+    "source": "If :meth:`setUpModule` fails, meaning that :func:`tearDownModule` is not called, then any cleanup functions added will still be called.",
+    "previous": "Om :meth:`setUpModule` misslyckas, vilket innebär att :func:`tearDownModule` inte anropas, så kommer eventuella cleanup-funktioner som lagts till ändå att anropas.",
+    "proposal": "Om :meth:`setUpModule` misslyckas, vilket innebär att :func:`tearDownModule` inte anropas, så kommer eventuella cleanup-funktioner som lagts till ändå att anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:8f2fce6ee5466ba14972230ba602ec31:l:sv",
+    "source": "Enter the supplied :term:`context manager`.  If successful, also add its :meth:`~object.__exit__` method as a cleanup function by :func:`addModuleCleanup` and return the result of the :meth:`~object.__enter__` method.",
+    "previous": "Ange den medföljande :term:`context manager`.  Om det lyckas, lägg även till dess :meth:`~object.__exit__`\\-metod som en uppstädningsfunktion med :func:`addModuleCleanup` och returnera resultatet av :meth:`~object.__enter__`\\-metoden.",
+    "proposal": "Gå in i den angivna :term:`kontexthanteraren <context manager>`. Om det lyckas, lägg även till dess metod :meth:`~object.__exit__` som en rensningsfunktion med :func:`addModuleCleanup` och returnera resultatet av :meth:`~object.__enter__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:5c51373a94116332eac7b223116348b5:l:sv",
+    "source": "This function is called unconditionally after :func:`tearDownModule`, or after :func:`setUpModule` if :func:`setUpModule` raises an exception.",
+    "previous": "Denna funktion anropas ovillkorligen efter :func:`tearDownModule`, eller efter :func:`setUpModule` om :func:`setUpModule` ger upphov till ett undantag.",
+    "proposal": "Denna funktion anropas ovillkorligen efter :func:`tearDownModule`, eller efter :func:`setUpModule` om :func:`setUpModule` ger upphov till ett undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:d7db0aa9ea1bdf4a6cd9b1146c557e8f:l:sv",
+    "source": "It is responsible for calling all the cleanup functions added by :func:`addModuleCleanup`. If you need cleanup functions to be called *prior* to :func:`tearDownModule` then you can call :func:`doModuleCleanups` yourself.",
+    "previous": "Den är ansvarig för att anropa alla upprensningsfunktioner som lagts till av :func:`addModuleCleanup`. Om du vill att rensningsfunktionerna ska anropas *före* :func:`tearDownModule` kan du anropa :func:`doModuleCleanups` själv.",
+    "proposal": "Den är ansvarig för att anropa alla upprensningsfunktioner som lagts till av :func:`addModuleCleanup`. Om du vill att rensningsfunktionerna ska anropas *före* :func:`tearDownModule` kan du anropa :func:`doModuleCleanups` själv.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:a34372fd8bb095f8fcf2e06a196e6c1f:l:sv",
+    "source": ":func:`doModuleCleanups` pops methods off the stack of cleanup functions one at a time, so it can be called at any time.",
+    "previous": ":func:`doModuleCleanups` plockar bort metoder från stacken med rensningsfunktioner en i taget, så att den kan anropas när som helst.",
+    "proposal": ":func:`doModuleCleanups` plockar bort metoder från stacken med rensningsfunktioner en i taget, så att den kan anropas när som helst.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:aa3f2582a7d95b89c4ff0c9b4065de82:l:sv",
+    "source": "Signal Handling",
+    "previous": "Signalhantering",
+    "proposal": "Signalhantering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:14639343498e7f090643dc4aebbc89e6:l:sv",
+    "source": "The :option:`-c/--catch <unittest -c>` command-line option to unittest, along with the ``catchbreak`` parameter to :func:`unittest.main`, provide more friendly handling of control-C during a test run. With catch break behavior enabled control-C will allow the currently running test to complete, and the test run will then end and report all the results so far. A second control-c will raise a :exc:`KeyboardInterrupt` in the usual way.",
+    "previous": "Kommandoradsalternativet :option:`\\-c/--catch <unittest -c>` till unittest, tillsammans med parametern ``catchbreak`` till :func:`unittest.main`, ger en mer vänlig hantering av control-C under en testkörning. Med catch break-beteendet aktiverat kommer control-C att låta det pågående testet slutföras, och testkörningen kommer sedan att avslutas och rapportera alla resultat så här långt. En andra kontroll-c kommer att ge upphov till en :exc:`KeyboardInterrupt` på vanligt sätt.",
+    "proposal": "Kommandoradsalternativet :option:`\\-c/--catch <unittest -c>` till unittest, tillsammans med parametern ``catchbreak`` till :func:`unittest.main`, ger en mer vänlig hantering av control-C under en testkörning. Med catch break-beteendet aktiverat kommer control-C att låta det pågående testet slutföras, och testkörningen kommer sedan att avslutas och rapportera alla resultat så här långt. En andra kontroll-c kommer att ge upphov till en :exc:`KeyboardInterrupt` på vanligt sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:efda2037332485a087f6badd20a39a43:l:sv",
+    "source": "The control-c handling signal handler attempts to remain compatible with code or tests that install their own :const:`signal.SIGINT` handler. If the ``unittest`` handler is called but *isn't* the installed :const:`signal.SIGINT` handler, i.e. it has been replaced by the system under test and delegated to, then it calls the default handler. This will normally be the expected behavior by code that replaces an installed handler and delegates to it. For individual tests that need ``unittest`` control-c handling disabled the :func:`removeHandler` decorator can be used.",
+    "previous": "Signalhanteraren för kontroll-c försöker vara kompatibel med kod eller tester som installerar sin egen :const:`signal.SIGINT`\\-hanterare. Om ``unittest``\\-hanteraren anropas men *inte* är den installerade :const:`signal.SIGINT`\\-hanteraren, d.v.s. den har ersatts av systemet som testas och delegerats till, anropas standardhanteraren. Detta är normalt det förväntade beteendet hos kod som ersätter en installerad hanterare och delegerar till den. För enskilda tester som behöver ``unittest`` kontroll-c hantering inaktiverad kan :func:`removeHandler` dekoratorn användas.",
+    "proposal": "Signalhanteraren för Control-C försöker vara kompatibel med kod eller tester som installerar sin egen :const:`signal.SIGINT`\\-hanterare. Om ``unittest``\\-hanteraren anropas men *inte* är den installerade :const:`signal.SIGINT`\\-hanteraren, d.v.s. den har ersatts av systemet som testas och delegerats till, anropas standardhanteraren. Detta är normalt det förväntade beteendet hos kod som ersätter en installerad hanterare och delegerar till den. För enskilda tester som behöver ``unittest`` Control-C hantering inaktiverad kan :func:`removeHandler` dekoratorn användas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:81306ba44a24d8ac52a65ea4f80e86cf:l:sv",
+    "source": "There are a few utility functions for framework authors to enable control-c handling functionality within test frameworks.",
+    "previous": "Det finns ett fåtal funktioner för ramverksförfattare som gör det möjligt att hantera kontroll-c-funktioner i testramverk.",
+    "proposal": "Det finns ett fåtal funktioner för ramverksförfattare som gör det möjligt att hantera kontroll-c-funktioner i testramverk.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:0e2833af2821f74b250f19334a8d2ec8:l:sv",
+    "source": "Install the control-c handler. When a :const:`signal.SIGINT` is received (usually in response to the user pressing control-c) all registered results have :meth:`~TestResult.stop` called.",
+    "previous": "Installera control-c hanteraren. När en :const:`signal.SIGINT` tas emot (vanligtvis som svar på att användaren trycker på control-c) kommer alla registrerade resultat att anropas :meth:`~TestResult.stop`.",
+    "proposal": "Installera hanteraren för Control-C. När en :const:`signal.SIGINT` tas emot (vanligtvis som svar på att användaren trycker på Control-C) anropas :meth:`~TestResult.stop` på alla registrerade resultat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:c34c247a1306b1df3b3f94620dda47e2:l:sv",
+    "source": "Register a :class:`TestResult` object for control-c handling. Registering a result stores a weak reference to it, so it doesn't prevent the result from being garbage collected.",
+    "previous": "Registrera ett :class:`TestResult`\\-objekt för kontrollhantering. Genom att registrera ett resultat lagras en svag referens till det, så det hindrar inte att resultatet samlas in i en soptunna.",
+    "proposal": "Registrera ett :class:`TestResult`-objekt för hantering av Control-C. Registreringen lagrar en svag referens till resultatet och hindrar därför inte att det samlas in av skräpsamlaren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:abba040de8cea5b05e9b8185d3e0dc03:l:sv",
+    "source": "Registering a :class:`TestResult` object has no side-effects if control-c handling is not enabled, so test frameworks can unconditionally register all results they create independently of whether or not handling is enabled.",
+    "previous": "Registrering av ett :class:`TestResult`\\-objekt har inga bieffekter om kontroll-c-hantering inte är aktiverad, så testramverk kan ovillkorligen registrera alla resultat de skapar oberoende av om hantering är aktiverad eller inte.",
+    "proposal": "Registrering av ett :class:`TestResult`\\-objekt har inga bieffekter om kontroll-c-hantering inte är aktiverad, så testramverk kan ovillkorligen registrera alla resultat de skapar oberoende av om hantering är aktiverad eller inte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:ee5e800ad902ffd19870cd99ee8dd344:l:sv",
+    "source": "Remove a registered result. Once a result has been removed then :meth:`~TestResult.stop` will no longer be called on that result object in response to a control-c.",
+    "previous": "Ta bort ett registrerat resultat. När ett resultat har tagits bort kommer :meth:`~TestResult.stop` inte längre att anropas på det resultatobjektet som svar på ett kontroll-c.",
+    "proposal": "Ta bort ett registrerat resultat. När ett resultat har tagits bort kommer :meth:`~TestResult.stop` inte längre att anropas på det resultatobjektet som svar på ett kontroll-c.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:9d5d7eb16e5d40b01d0323f0865bfa80:l:sv",
+    "source": "When called without arguments this function removes the control-c handler if it has been installed. This function can also be used as a test decorator to temporarily remove the handler while the test is being executed::",
+    "previous": "När den anropas utan argument tar denna funktion bort kontroll-c-hanteraren om den har installerats. Denna funktion kan också användas som en testdekorator för att tillfälligt ta bort hanteraren medan testet körs::",
+    "proposal": "När den anropas utan argument tar denna funktion bort kontroll-c-hanteraren om den har installerats. Denna funktion kan också användas som en testdekorator för att tillfälligt ta bort hanteraren medan testet körs::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:138d797780c6292acb6928c1ac7bd714:l:sv",
+    "source": "@unittest.removeHandler\ndef test_signal_handling(self):\n    ...",
+    "previous": "@unittest.removeHandler\ndef test_signal_handling(self):\n    ...",
+    "proposal": "@unittest.removeHandler\ndef test_signal_handling(self):\n    ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:af63ab8743c779129219ca103a18a40a:l:sv",
+    "source": ":mod:`!unittest.mock` --- getting started",
+    "previous": ":mod:`!unittest.mock` --- komma igång",
+    "proposal": ":mod:`!unittest.mock` --- komma igång",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:b2429f4627774283a7bdb5ae1bd3c322:l:sv",
+    "source": "Using Mock",
+    "previous": "Använda Mock",
+    "proposal": "Använda Mock",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:38aa4af762213dcff76b2536034a17ca:l:sv",
+    "source": "Common uses for :class:`Mock` objects include:",
+    "previous": "Vanliga användningsområden för :class:`Mock`\\-objekt inkluderar:",
+    "proposal": "Vanliga användningsområden för :class:`Mock`\\-objekt inkluderar:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:335b31e82ba23aedbdaa05fc1fab6d09:l:sv",
+    "source": "Patching methods",
+    "previous": "Patching-metoder",
+    "proposal": "Ersätta metoder tillfälligt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:9a66efae98183d9c5c0ce93886ada76d:l:sv",
+    "source": "Recording method calls on objects",
+    "previous": "Inspelning av metodanrop på objekt",
+    "proposal": "Inspelning av metodanrop på objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:84bfd08203d0cc5dcd73916a74ca9b92:l:sv",
+    "source": "You might want to replace a method on an object to check that it is called with the correct arguments by another part of the system:",
+    "previous": "Du kanske vill ersätta en metod på ett objekt för att kontrollera att den anropas med rätt argument av en annan del av systemet:",
+    "proposal": "Du kanske vill ersätta en metod på ett objekt för att kontrollera att den av en annan del av systemet anropas med rätt argument:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:a6f332b07b2bdf922ac19957092ca214:l:sv",
+    "source": "Once our mock has been used (``real.method`` in this example) it has methods and attributes that allow you to make assertions about how it has been used.",
+    "previous": "När vår mock har använts (``real.method`` i det här exemplet) har den metoder och attribut som gör att du kan göra påståenden om hur den har använts.",
+    "proposal": "När vår mock har använts (``real.method`` i det här exemplet) har den metoder och attribut som låter dig kontrollera hur den har använts.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:c4f71c257f841f46bc553448aaf28892:l:sv",
+    "source": "In most of these examples the :class:`Mock` and :class:`MagicMock` classes are interchangeable. As the ``MagicMock`` is the more capable class it makes a sensible one to use by default.",
+    "previous": "I de flesta av dessa exempel är klasserna :class:`Mock` och :class:`MagicMock` utbytbara. Eftersom ``MagicMock`` är den mer kapabla klassen är det förnuftigt att använda den som standard.",
+    "proposal": "I de flesta av dessa exempel är klasserna :class:`Mock` och :class:`MagicMock` utbytbara. Eftersom ``MagicMock`` är den mer kapabla klassen är det förnuftigt att använda den som standard.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:e81f44224457b6be118a702076f4a2bd:l:sv",
+    "source": "Once the mock has been called its :attr:`~Mock.called` attribute is set to ``True``. More importantly we can use the :meth:`~Mock.assert_called_with` or :meth:`~Mock.assert_called_once_with` method to check that it was called with the correct arguments.",
+    "previous": "När mocken har anropats sätts dess attribut :attr:`~Mock.called` till ``True``. Ännu viktigare är att vi kan använda metoden :meth:`~Mock.assert_called_with` eller :meth:`~Mock.assert_called_once_with` för att kontrollera att den anropades med rätt argument.",
+    "proposal": "När mocken har anropats sätts dess attribut :attr:`~Mock.called` till ``True``. Ännu viktigare är att vi kan använda metoden :meth:`~Mock.assert_called_with` eller :meth:`~Mock.assert_called_once_with` för att kontrollera att den anropades med rätt argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:743e71b049fcddf19a4ac6121535fc6c:l:sv",
+    "source": "This example tests that calling ``ProductionClass().method`` results in a call to the ``something`` method:",
+    "previous": "Detta exempel testar att ett anrop till ``ProductionClass().method`` resulterar i ett anrop till metoden ``something``:",
+    "proposal": "Detta exempel testar att ett anrop till ``ProductionClass().method`` resulterar i ett anrop till metoden ``something``:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:a293edcdf086257a7edd5406c425bb01:l:sv",
+    "source": "In the last example we patched a method directly on an object to check that it was called correctly. Another common use case is to pass an object into a method (or some part of the system under test) and then check that it is used in the correct way.",
+    "previous": "I det förra exemplet patchade vi en metod direkt på ett objekt för att kontrollera att den anropades korrekt. Ett annat vanligt användningsfall är att skicka ett objekt till en metod (eller någon del av systemet som testas) och sedan kontrollera att det används på rätt sätt.",
+    "proposal": "I det förra exemplet patchade vi en metod direkt på ett objekt för att kontrollera att den anropades korrekt. Ett annat vanligt användningsfall är att skicka ett objekt till en metod (eller någon del av systemet som testas) och sedan kontrollera att det används på rätt sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:5e55b76b76ab8912676acfc018346a9e:l:sv",
+    "source": "The simple ``ProductionClass`` below has a ``closer`` method. If it is called with an object then it calls ``close`` on it.",
+    "previous": "Den enkla ``ProductionClass`` nedan har en ``closer`` metod. Om den anropas med ett objekt så anropar den ``close`` på det.",
+    "proposal": "Den enkla ``ProductionClass`` nedan har en ``closer``-metod. Om den anropas med ett objekt så anropar den ``close`` på det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:7003caf883391fc40635d56ce54b7dce:l:sv",
+    "source": "So to test it we need to pass in an object with a ``close`` method and check that it was called correctly.",
+    "previous": "Så för att testa det måste vi skicka in ett objekt med en ``close``\\ -metod och kontrollera att den anropades korrekt.",
+    "proposal": "Så för att testa det måste vi skicka in ett objekt med en ``close``\\ -metod och kontrollera att den anropades korrekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:6f3be220fdf7e3c5bc5a26ed9dca208c:l:sv",
+    "source": "We don't have to do any work to provide the 'close' method on our mock. Accessing close creates it. So, if 'close' hasn't already been called then accessing it in the test will create it, but :meth:`~Mock.assert_called_with` will raise a failure exception.",
+    "previous": "Vi behöver inte göra något arbete för att tillhandahålla metoden \"close\" på vår mock. Åtkomst till close skapar den. Så om 'close' inte redan har anropats kommer åtkomst till den i testet att skapa den, men :meth:`~Mock.assert_called_with` kommer att ge upphov till ett felaktigt undantag.",
+    "proposal": "Vi behöver inte göra något för att tillhandahålla metoden ”close” på vårt mockobjekt. Den skapas när vi kommer åt den. Om ”close” inte redan har anropats skapas den alltså när vi kommer åt den i testet, men :meth:`~Mock.assert_called_with` ger då upphov till ett undantag som signalerar ett misslyckande.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:9e0d31a871f3075dfa9705671f7444a7:l:sv",
+    "source": "A common use case is to mock out classes instantiated by your code under test. When you patch a class, then that class is replaced with a mock. Instances are created by *calling the class*. This means you access the \"mock instance\" by looking at the return value of the mocked class.",
+    "previous": "Ett vanligt användningsfall är att mocka ut klasser som instansieras av din kod som testas. När du patchar en klass ersätts den klassen med en mock. Instanser skapas genom att *anropa klassen*. Detta innebär att du kommer åt \"mock-instansen\" genom att titta på returvärdet för den mockade klassen.",
+    "proposal": "Ett vanligt användningsfall är att mocka ut klasser som instansieras av din kod som testas. När du patchar en klass ersätts den klassen med en mock. Instanser skapas genom att *anropa klassen*. Detta innebär att du kommer åt \"mock-instansen\" genom att titta på returvärdet för den mockade klassen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:3325f76e58d57a39f489a5e80623687a:l:sv",
+    "source": "In the example below we have a function ``some_function`` that instantiates ``Foo`` and calls a method on it. The call to :func:`patch` replaces the class ``Foo`` with a mock. The ``Foo`` instance is the result of calling the mock, so it is configured by modifying the mock :attr:`~Mock.return_value`. ::",
+    "previous": "I exemplet nedan har vi en funktion ``some_function`` som instansierar ``Foo`` och anropar en metod på den. Anropet till :func:`patch` ersätter klassen ``Foo`` med en mock. Instansen ``Foo`` är resultatet av anropet av mocken, så den konfigureras genom att modifiera mock :attr:`~Mock.return_value`. ::",
+    "proposal": "I exemplet nedan har vi en funktion ``some_function`` som instansierar ``Foo`` och anropar en metod på den. Anropet till :func:`patch` ersätter klassen ``Foo`` med en mock. Instansen ``Foo`` är resultatet av anropet av mocken, så den konfigureras genom att modifiera mock :attr:`~Mock.return_value`. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:1fd0fa35a3ed504ea2c94652257ccb8d:l:sv",
+    "source": "Naming your mocks",
+    "previous": "Namnge dina mockar",
+    "proposal": "Namnge dina mockar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:44633269a6285c1e30915f0168370ff1:l:sv",
+    "source": "It can be useful to give your mocks a name. The name is shown in the repr of the mock and can be helpful when the mock appears in test failure messages. The name is also propagated to attributes or methods of the mock:",
+    "previous": "Det kan vara bra att ge dina mockar ett namn. Namnet visas i mockens repr och kan vara till hjälp när mocken visas i felmeddelanden i tester. Namnet sprids också till attribut eller metoder i mocken:",
+    "proposal": "Det kan vara bra att ge dina mockar ett namn. Namnet visas i mockens repr och kan vara till hjälp när mocken visas i felmeddelanden i tester. Namnet sprids också till attribut eller metoder i mocken:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:f33a4ff0d2c9383fcaa7c775138297e1:l:sv",
+    "source": "Often you want to track more than a single call to a method. The :attr:`~Mock.mock_calls` attribute records all calls to child attributes of the mock - and also to their children.",
+    "previous": "Ofta vill man spåra mer än ett enda anrop till en metod. Attributet :attr:`~Mock.mock_calls` registrerar alla anrop till barnattribut till mock - och även till deras barn.",
+    "proposal": "Ofta vill man spåra mer än ett enda anrop till en metod. Attributet :attr:`~Mock.mock_calls` registrerar alla anrop till barnattribut till mock - och även till deras barn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:8c5bcab2444e243dfcf251d05f6ed957:l:sv",
+    "source": "If you make an assertion about ``mock_calls`` and any unexpected methods have been called, then the assertion will fail. This is useful because as well as asserting that the calls you expected have been made, you are also checking that they were made in the right order and with no additional calls:",
+    "previous": "Om du gör ett påstående om ``mock_calls`` och några oväntade metoder har anropats, så kommer påståendet att misslyckas. Detta är användbart eftersom du inte bara hävdar att de anrop du förväntade dig har gjorts, du kontrollerar också att de gjordes i rätt ordning och utan ytterligare anrop:",
+    "proposal": "Om du gör ett påstående om ``mock_calls`` och några oväntade metoder har anropats, så kommer påståendet att misslyckas. Detta är användbart eftersom du inte bara hävdar att de anrop du förväntade dig har gjorts, du kontrollerar också att de gjordes i rätt ordning och utan ytterligare anrop:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:41cbc2ebe6c4d53b2bdbe36d568a48d2:l:sv",
+    "source": "You use the :data:`call` object to construct lists for comparing with ``mock_calls``:",
+    "previous": "Du använder objektet :data:`call` för att konstruera listor som kan jämföras med ``mock_calls``:",
+    "proposal": "Du använder objektet :data:`call` för att konstruera listor som kan jämföras med ``mock_calls``:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:9217fc6746c4cf95b81c8186b32af809:l:sv",
+    "source": "However, parameters to calls that return mocks are not recorded, which means it is not possible to track nested calls where the parameters used to create ancestors are important:",
+    "previous": "Parametrar till anrop som returnerar mocks registreras dock inte, vilket innebär att det inte är möjligt att spåra nästlade anrop där de parametrar som används för att skapa ancestors är viktiga:",
+    "proposal": "Parametrar till anrop som returnerar mockobjekt registreras dock inte. Därför går det inte att spåra nästlade anrop där parametrarna som användes för att skapa de överordnade objekten är viktiga:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
