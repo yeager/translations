@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:de41fc4af6d655c86bf4ef25041d189e:l:sv",
+    "source": "Written and implemented by Fred L. Drake, Jr.",
+    "previous": "Skriven och implementerad av Fred L. Drake, Jr.",
+    "proposal": "Skriven och implementerad av Fred L. Drake, Jr.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:d0bdde3ec50d32d4cfd767814c5df8c2:l:sv",
+    "source": "PEP 232: Function Attributes",
+    "previous": "PEP 232: Funktionsattribut",
+    "proposal": "PEP 232: Funktionsattribut",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:2d728b19a68d9285bb2daa86fa1010d0:l:sv",
+    "source": "In Python 2.1, functions can now have arbitrary information attached to them. People were often using docstrings to hold information about functions and methods, because the :attr:`~function.__doc__` attribute was the only way of attaching any information to a function.  For example, in the Zope web application server, functions are marked as safe for public access by having a docstring, and in John Aycock's SPARK parsing framework, docstrings hold parts of the BNF grammar to be parsed.  This overloading is unfortunate, since docstrings are really intended to hold a function's documentation; for example, it means you can't properly document functions intended for private use in Zope.",
+    "previous": "I Python 2.1 kan funktioner nu ha godtycklig information kopplad till sig. Folk använde ofta docstrings för att hålla information om funktioner och metoder, eftersom attributet :attr:`~function.__doc__` var det enda sättet att bifoga någon information till en funktion.  I webbapplikationsservern Zope markeras till exempel funktioner som säkra för allmän åtkomst genom att ha en docstring, och i John Aycocks SPARK-ramverk för parsning innehåller docstrings delar av BNF-grammatiken som ska parsas.  Denna överbelastning är olycklig, eftersom docstrings egentligen är avsedda att innehålla en funktions dokumentation; till exempel innebär det att du inte kan dokumentera funktioner avsedda för privat användning i Zope på rätt sätt.",
+    "proposal": "I Python 2.1 kan funktioner nu ha godtycklig information kopplad till sig. Tidigare använde man ofta dokumentationssträngar för att lagra information om funktioner och metoder, eftersom attributet :attr:`~function.__doc__` var det enda sättet att bifoga någon information till en funktion.  I webbapplikationsservern Zope markeras till exempel funktioner som säkra för allmän åtkomst genom att ha en docstring, och i John Aycocks SPARK-ramverk för parsning innehåller dokumentationssträngarna delar av BNF-grammatiken som ska parsas.  Denna dubbla användning är olycklig, eftersom dokumentationssträngarna egentligen är avsedda att innehålla en funktions dokumentation; till exempel innebär det att du inte kan dokumentera funktioner avsedda för privat användning i Zope på rätt sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:9f2b1dddc6d054c45bb872abe9657c1e:l:sv",
+    "source": "Arbitrary attributes can now be set and retrieved on functions using the regular Python syntax::",
+    "previous": "Godtyckliga attribut kan nu ställas in och hämtas på funktioner med hjälp av den vanliga Python-syntaxen::",
+    "proposal": "Godtyckliga attribut kan nu ställas in och hämtas på funktioner med hjälp av den vanliga Python-syntaxen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:c904744d00cc4ac37372107d61df6e1e:l:sv",
+    "source": "def f(): pass\n\nf.publish = 1\nf.secure = 1\nf.grammar = \"A ::= B (C D)*\"",
+    "previous": "def f(): pass\n\nf.publish = 1\nf.secure = 1\nf.grammatik = \"A ::= B (C D)*\"",
+    "proposal": "def f(): pass\n\nf.publish = 1\nf.secure = 1\nf.grammar = \"A ::= B (C D)*\"",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:de8104c66802a2c27d108d0d0ae070ec:l:sv",
+    "source": "The dictionary containing attributes can be accessed as the function's :attr:`~function.__dict__`. Unlike the :attr:`~type.__dict__` attribute of class instances, in functions you can actually assign a new dictionary to :attr:`~function.__dict__`, though the new value is restricted to a regular Python dictionary; you *can't* be tricky and set it to a :class:`!UserDict` instance, or any other random object that behaves like a mapping.",
+    "previous": "Dictionariet som innehåller attribut kan nås som funktionens :attr:`~function.__dict__`. Till skillnad från attributet :attr:`~type.__dict__` för klassinstanser kan du i funktioner faktiskt tilldela en ny ordbok till :attr:`~function.__dict__`, även om det nya värdet är begränsat till en vanlig Python-ordbok; du *kan* inte vara listig och ställa in den på en :class:`!UserDict`-instans, eller något annat slumpmässigt objekt som beter sig som en mappning.",
+    "proposal": "Ordboken som innehåller attribut kan nås som funktionens :attr:`~function.__dict__`. Till skillnad från attributet :attr:`~type.__dict__` för klassinstanser kan du i funktioner faktiskt tilldela en ny ordbok till :attr:`~function.__dict__`, även om det nya värdet är begränsat till en vanlig Python-ordbok; du *kan* inte vara listig och ställa in den på en :class:`!UserDict`-instans, eller något annat objekt som beter sig som en mappning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:8e8e99bbd7ccc86f03bd90516b44c52e:l:sv",
+    "source": ":pep:`232` - Function Attributes",
+    "previous": ":pep:`232` - Funktionsattribut",
+    "proposal": ":pep:`232` - Funktionsattribut",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:2c416cce92d66879c39cf033be051934:l:sv",
+    "source": "Written and implemented by Barry Warsaw.",
+    "previous": "Skriven och implementerad av Barry Warsaw.",
+    "proposal": "Skriven och implementerad av Barry Warsaw.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:f587d08597a6a2ce641ebcc8dd4c50ab:l:sv",
+    "source": "PEP 235: Importing Modules on Case-Insensitive Platforms",
+    "previous": "PEP 235: Importera moduler på plattformar som är okänsliga för versaler",
+    "proposal": "PEP 235: Importera moduler på plattformar som inte skiljer på stora och små bokstäver",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:6439d6e857835383be034ae1720a6e96:l:sv",
+    "source": "Some operating systems have filesystems that are case-insensitive, MacOS and Windows being the primary examples; on these systems, it's impossible to distinguish the filenames ``FILE.PY`` and ``file.py``, even though they do store the file's name  in its original case (they're case-preserving, too).",
+    "previous": "Vissa operativsystem har filsystem som är skiftlägesokänsliga, MacOS och Windows är de främsta exemplen; på dessa system är det omöjligt att skilja på filnamnen ``FILE.PY`` och ``file.py``, även om de lagrar filnamnet i dess ursprungliga skiftlägesform (de bevarar också skiftlägesformen).",
+    "proposal": "Vissa operativsystem, främst MacOS och Windows, har filsystem som inte skiljer på stora och små bokstäver. Där går det inte att skilja filnamnen ``FILE.PY`` och ``file.py`` åt, även om filsystemen bevarar de ursprungliga stora och små bokstäverna i filnamnet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:78d03cc906fce41d8ee0e4cd253f8826:l:sv",
+    "source": "In Python 2.1, the :keyword:`import` statement will work to simulate case-sensitivity on case-insensitive platforms.  Python will now search for the first case-sensitive match by default, raising an :exc:`ImportError` if no such file is found, so ``import file`` will not import a module named ``FILE.PY``. Case-insensitive matching can be requested by setting the :envvar:`PYTHONCASEOK` environment variable before starting the Python interpreter.",
+    "previous": "I Python 2.1 kommer :keyword:`import` att fungera för att simulera skiftlägeskänslighet på plattformar som inte är skiftlägeskänsliga.  Python kommer nu att söka efter den första skiftlägeskänsliga matchningen som standard och ge upphov till ett :exc:`ImportError` om ingen sådan fil hittas, så ``import file`` kommer inte att importera en modul med namnet ``FILE.PY``. Matchning utan skiftlägeskänslighet kan begäras genom att ställa in miljövariabeln :envvar:`PYTHONCASEOK` innan Python-tolken startas.",
+    "proposal": "I Python 2.1 simulerar :keyword:`import` skiftlägeskänslighet på plattformar som inte skiljer på stora och små bokstäver. Som standard söker Python efter den första träffen med rätt skiftläge och ger upphov till ett :exc:`ImportError` om ingen sådan fil hittas. Därför importerar inte ``import file`` en modul med namnet ``FILE.PY``. För att matcha utan hänsyn till skiftläge kan du ange miljövariabeln :envvar:`PYTHONCASEOK` innan du startar Python-tolken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:6d68114cf42679d57db0e385b60aaba6:l:sv",
+    "source": "PEP 217: Interactive Display Hook",
+    "previous": "PEP 217: Krok för interaktiv display",
+    "proposal": "PEP 217: Visningsfunktion för interaktiv användning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:c2866a4ef7d64dca10c171152438f682:l:sv",
+    "source": "When using the Python interpreter interactively, the output of commands is displayed using the built-in :func:`repr` function. In Python 2.1, the variable :func:`sys.displayhook` can be set to a callable object which will be called instead of :func:`repr`. For example, you can set it to a special pretty-printing function::",
+    "previous": "Vid interaktiv användning av Python-tolken visas kommandon med hjälp av den inbyggda funktionen :func:`repr`. I Python 2.1 kan variabeln :func:`sys.displayhook` ställas in på ett anropsbart objekt som kommer att anropas istället för :func:`repr`. Du kan till exempel ställa in den på en speciell funktion för snygga utskrifter::",
+    "proposal": "Vid interaktiv användning av Python-tolken visas kommandonas resultat med hjälp av den inbyggda funktionen :func:`repr`. I Python 2.1 kan variabeln :func:`sys.displayhook` ställas in på ett anropbart objekt som kommer att anropas i stället för :func:`repr`. Du kan till exempel ställa in den på en speciell funktion för snygga utskrifter::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:b6e8db1596dae0c461bd28d9fe171c07:l:sv",
+    "source": ">>> # Create a recursive data structure\n... L = [1,2,3]\n>>> L.append(L)\n>>> L # Show Python's default output\n[1, 2, 3, [...]]\n>>> # Use pprint.pprint() as the display function\n... import sys, pprint\n>>> sys.displayhook = pprint.pprint\n>>> L\n[1, 2, 3,  <Recursion on list with id=135143996>]\n>>>",
+    "previous": ">>> # Skapa en rekursiv datastruktur\n... L = [1,2,3]\n>>> L.append(L)\n>>> L # Visa Pythons standardutdata\n[1, 2, 3, [...]]\n>>> # Använd pprint.pprint() som visningsfunktion\n... import sys, pprint\n>>> sys.displayhook = pprint.pprint\n>>> L\n[1, 2, 3, <Recursion på lista med id=135143996>]\n>>>",
+    "proposal": ">>> # Create a recursive data structure\n... L = [1,2,3]\n>>> L.append(L)\n>>> L # Show Python's default output\n[1, 2, 3, [...]]\n>>> # Use pprint.pprint() as the display function\n... import sys, pprint\n>>> sys.displayhook = pprint.pprint\n>>> L\n[1, 2, 3,  <Recursion on list with id=135143996>]\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:57212cbf0d5800c61fdda9e91558699d:l:sv",
+    "source": ":pep:`217` - Display Hook for Interactive Use",
+    "previous": ":pep:`217` - Displaykrok för interaktiv användning",
+    "proposal": ":pep:`217` - Visningsfunktion för interaktiv användning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:982966f7dc51a33f7e848f3252cb2aa3:l:sv",
+    "source": "Written and implemented by Moshe Zadka.",
+    "previous": "Skrivet och implementerat av Moshe Zadka.",
+    "proposal": "Skriven och implementerat av Moshe Zadka.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:6c55ff2562db685c4a5538290283ed38:l:sv",
+    "source": "PEP 208: New Coercion Model",
+    "previous": "PEP 208: Ny modell för tvångsmedel",
+    "proposal": "PEP 208: Ny modell för typomvandling",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:2bc4e08106f283b7aec79610b6fd02b9:l:sv",
+    "source": "How numeric coercion is done at the C level was significantly modified.  This will only affect the authors of C extensions to Python, allowing them more flexibility in writing extension types that support numeric operations.",
+    "previous": "Hur numerisk coercion görs på C-nivå ändrades avsevärt.  Detta kommer endast att påverka författarna av C-tillägg till Python, vilket ger dem mer flexibilitet när det gäller att skriva tilläggstyper som stöder numeriska operationer.",
+    "proposal": "Hur numeriska värden typomvandlas på C-nivå har ändrats avsevärt. Detta påverkar bara dem som skriver C-tillägg till Python och ger dem större frihet att skriva tilläggstyper som stöder numeriska operationer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:5d89749f1df62ee9bd7e0facb8c0cb72:l:sv",
+    "source": "Extension types can now set the type flag ``Py_TPFLAGS_CHECKTYPES`` in their ``PyTypeObject`` structure to indicate that they support the new coercion model. In such extension types, the numeric slot functions can no longer assume that they'll be passed two arguments of the same type; instead they may be passed two arguments of differing types, and can then perform their own internal coercion. If the slot function is passed a type it can't handle, it can indicate the failure by returning a reference to the ``Py_NotImplemented`` singleton value. The numeric functions of the other type will then be tried, and perhaps they can handle the operation; if the other type also returns ``Py_NotImplemented``, then a :exc:`TypeError` will be raised.  Numeric methods written in Python can also return ``Py_NotImplemented``, causing the interpreter to act as if the method did not exist (perhaps raising a :exc:`TypeError`, perhaps trying another object's numeric methods).",
+    "previous": "Tilläggstyper kan nu ställa in typflaggan ``Py_TPFLAGS_CHECKTYPES`` i sin ``PyTypeObject``-struktur för att ange att de stöder den nya coercion-modellen. I sådana tilläggstyper kan de numeriska slotfunktionerna inte längre anta att de kommer att få två argument av samma typ; istället kan de få två argument av olika typer och kan då utföra sin egen interna kooperation. Om slot-funktionen får en typ som den inte kan hantera kan den ange att den misslyckats genom att returnera en referens till singleton-värdet ``Py_NotImplemented``. De numeriska funktionerna för den andra typen kommer då att provas, och kanske kan de hantera operationen; om den andra typen också returnerar ``Py_NotImplemented``, kommer ett :exc:`TypeError` att uppstå.  Numeriska metoder skrivna i Python kan också returnera ``Py_NotImplemented``, vilket gör att tolken agerar som om metoden inte existerade (kanske ger ett :exc:`TypeError`, kanske provar ett annat objekts numeriska metoder).",
+    "proposal": "Tilläggstyper kan nu ställa in typflaggan ``Py_TPFLAGS_CHECKTYPES`` i sin ``PyTypeObject``-struktur för att ange att de stöder den nya modellen för typomvandling. I sådana tilläggstyper kan de numeriska slotfunktionerna inte längre anta att de kommer att få två argument av samma typ; i stället kan de få två argument av olika typer och kan då utföra egen intern typomvandling. Om slotfunktionen får en typ som den inte kan hantera kan den ange att den misslyckats genom att returnera en referens till singleton-värdet ``Py_NotImplemented``. De numeriska funktionerna för den andra typen kommer då att provas, och kanske kan de hantera operationen; om den andra typen också returnerar ``Py_NotImplemented``, kommer ett :exc:`TypeError` att uppstå.  Numeriska metoder skrivna i Python kan också returnera ``Py_NotImplemented``, vilket gör att tolken agerar som om metoden inte existerade (kanske ger ett :exc:`TypeError`, kanske provar ett annat objekts numeriska metoder).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:13459877465fc5e4234762420c5ebb09:l:sv",
+    "source": ":pep:`208` - Reworking the Coercion Model",
+    "previous": ":pep:`208` - Omarbetning av tvångsmodellen",
+    "proposal": ":pep:`208` - Omarbetning av modellen för typomvandling",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:d352d5c7fb678e6884099c8f4075e233:l:sv",
+    "source": "Written and implemented by Neil Schemenauer, heavily based upon earlier work by Marc-André Lemburg.  Read this to understand the fine points of how numeric operations will now be processed at the C level.",
+    "previous": "Skriven och implementerad av Neil Schemenauer, starkt baserad på tidigare arbete av Marc-André Lemburg.  Läs detta för att förstå detaljerna i hur numeriska operationer nu kommer att behandlas på C-nivå.",
+    "proposal": "Skriven och implementerad av Neil Schemenauer, till stor del baserad på tidigare arbete av Marc-André Lemburg.  Läs detta för att förstå detaljerna i hur numeriska operationer nu kommer att behandlas på C-nivå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:709b9045dff1ff4d29fe2dec995cf14f:l:sv",
+    "source": "PEP 241: Metadata in Python Packages",
+    "previous": "PEP 241: Metadata i Python-paket",
+    "proposal": "PEP 241: Metadata i Python-paket",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:0b8a18058d1ea8354023413ff2c28b92:l:sv",
+    "source": "A common complaint from Python users is that there's no single catalog of all the Python modules in existence.  T. Middleton's Vaults of Parnassus at ``www.vex.net/parnassus/`` (retired in February 2009, `available in the Internet Archive Wayback Machine <https://web.archive.org/web/20090130140102/http://www.vex.net/parnassus/>`_) was the largest catalog of Python modules, but registering software at the Vaults is optional, and many people did not bother.",
+    "previous": "Ett vanligt klagomål från Python-användare är att det inte finns någon enda katalog över alla Python-moduler som finns.  T. Middletons Vaults of Parnassus på ``www.vex.net/parnassus/`` (pensionerad i februari 2009, `available in the Internet Archive Wayback Machine <https://web.archive.org/web/20090130140102/http://www.vex.net/parnassus/>`_) var den största katalogen över Python-moduler, men det är frivilligt att registrera programvara på Vaults och många brydde sig inte om det.",
+    "proposal": "Ett vanligt klagomål från Python-användare är att det inte finns någon enda katalog över alla Python-moduler som finns.  T. Middletons Vaults of Parnassus på ``www.vex.net/parnassus/`` (stängd i februari 2009, `available in the Internet Archive Wayback Machine <https://web.archive.org/web/20090130140102/http://www.vex.net/parnassus/>`_) var den största katalogen över Python-moduler, men det är frivilligt att registrera programvara på Vaults och många brydde sig inte om det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:522d82d160b02fd793a640304db79070:l:sv",
+    "source": "As a first small step toward fixing the problem, Python software packaged using the Distutils :command:`sdist` command will include a file named :file:`PKG-INFO` containing information about the package such as its name, version, and author (metadata, in cataloguing terminology).  :pep:`241` contains the full list of fields that can be present in the :file:`PKG-INFO` file.  As people began to package their software using Python 2.1, more and more packages will include metadata, making it possible to build automated cataloguing systems and experiment with them.  With the result experience, perhaps it'll be possible to design a really good catalog and then build support for it into Python 2.2. For example, the Distutils :command:`sdist` and :command:`bdist_\\*` commands could support an ``upload`` option that would automatically upload your package to a catalog server.",
+    "previous": "Som ett första litet steg mot att lösa problemet kommer Python-programvara som paketeras med Distutils :command:`sdist`-kommando att inkludera en fil med namnet :file:`PKG-INFO` som innehåller information om paketet, till exempel dess namn, version och författare (metadata, i katalogiseringsterminologi). :pep:`241` innehåller den fullständiga listan över fält som kan finnas i :file:`PKG-INFO`-filen.  När människor börjar paketera sin programvara med Python 2.1 kommer fler och fler paket att innehålla metadata, vilket gör det möjligt att bygga automatiserade katalogiseringssystem och experimentera med dem.  Med erfarenhet av resultatet kanske det blir möjligt att utforma en riktigt bra katalog och sedan bygga in stöd för den i Python 2.2. Till exempel skulle Distutils :command:`sdist` och :command:`bdist_\\*` kunna stödja ett ``upload``-alternativ som automatiskt laddar upp ditt paket till en katalogserver.",
+    "proposal": "Som ett första litet steg mot att lösa problemet kommer Python-programvara som paketeras med Distutils :command:`sdist`-kommando att inkludera en fil med namnet :file:`PKG-INFO` som innehåller information om paketet, till exempel dess namn, version och författare (metadata, i katalogiseringsterminologi). :pep:`241` innehåller den fullständiga listan över fält som kan finnas i :file:`PKG-INFO`-filen.  När människor börjar paketera sin programvara med Python 2.1 kommer fler och fler paket att innehålla metadata, vilket gör det möjligt att bygga automatiserade katalogiseringssystem och experimentera med dem.  Med dessa erfarenheter kanske det blir möjligt att utforma en riktigt bra katalog och sedan bygga in stöd för den i Python 2.2. Exempelvis skulle Distutils :command:`sdist` och :command:`bdist_\\*` kunna stödja ett ``upload``-alternativ som automatiskt laddar upp ditt paket till en katalogserver.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:67c0369b32d2c1aad2c42bf60326efa8:l:sv",
+    "source": "You can start creating packages containing :file:`PKG-INFO` even if you're not using Python 2.1, since a new release of the Distutils will be made for users of earlier Python versions.  Version 1.0.2 of the Distutils includes the changes described in :pep:`241`, as well as various bugfixes and enhancements.  It will be available from the Distutils SIG at https://www.python.org/community/sigs/current/distutils-sig/.",
+    "previous": "Du kan börja skapa paket som innehåller :file:`PKG-INFO` även om du inte använder Python 2.1, eftersom en ny version av Distutils kommer att göras för användare av tidigare Python-versioner.  Version 1.0.2 av Distutils innehåller de ändringar som beskrivs i :pep:`241`, samt diverse buggfixar och förbättringar.  Den kommer att finnas tillgänglig från Distutils SIG på https://www.python.org/community/sigs/current/distutils-sig/.",
+    "proposal": "Du kan börja skapa paket som innehåller :file:`PKG-INFO` även om du inte använder Python 2.1, eftersom en ny version av Distutils kommer att göras för användare av tidigare Python-versioner.  Version 1.0.2 av Distutils innehåller de ändringar som beskrivs i :pep:`241`, samt diverse felrättningar och förbättringar.  Den kommer att finnas tillgänglig från Distutils SIG på https://www.python.org/community/sigs/current/distutils-sig/.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:e449cd30c7483267df8a7809372042f5:l:sv",
+    "source": ":pep:`241` - Metadata for Python Software Packages",
+    "previous": ":pep:`241` - Metadata för Python-programvarupaket",
+    "proposal": ":pep:`241` - Metadata för Python-programvarupaket",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:d5dee2d9ff43af74d6bdfa08a8e4e17b:l:sv",
+    "source": ":pep:`243` - Module Repository Upload Mechanism",
+    "previous": ":pep:`243` - Uppladdningsmekanism för modulförvar",
+    "proposal": ":pep:`243` - Uppladdningsmekanism för modulförvar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:955d01f09cd9b8815619fd9e5d402301:l:sv",
+    "source": "Written by Sean Reifschneider, this draft PEP describes a proposed mechanism for uploading  Python packages to a central server.",
+    "previous": "Detta utkast till PEP är skrivet av Sean Reifschneider och beskriver en föreslagen mekanism för att ladda upp Python-paket till en central server.",
+    "proposal": "Detta utkast till PEP är skrivet av Sean Reifschneider och beskriver en föreslagen mekanism för att ladda upp Python-paket till en central server.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:f600d430b5550aa34dd739b3317c2f6e:l:sv",
+    "source": "New and Improved Modules",
+    "previous": "Nya och förbättrade moduler",
+    "proposal": "Nya och förbättrade moduler",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:b821e514add8477833e6b1c606f58b87:l:sv",
+    "source": "Ka-Ping Yee contributed two new modules: :mod:`!inspect.py`, a module for getting information about live Python code, and :mod:`!pydoc.py`, a module for interactively converting docstrings to HTML or text.  As a bonus, :file:`Tools/scripts/pydoc`, which is now automatically installed, uses :mod:`!pydoc.py` to display documentation given a Python module, package, or class name.  For example, ``pydoc xml.dom`` displays the following::",
+    "previous": "Ka-Ping Yee bidrog med två nya moduler: :mod:`!inspect.py`, en modul för att få information om live Python-kod, och :mod:`!pydoc.py`, en modul för att interaktivt konvertera dokumentationssträngar till HTML eller text.  Som en bonus använder :file:`Tools/scripts/pydoc`, som nu installeras automatiskt, :mod:`!pydoc.py` för att visa dokumentation med ett Python-modul-, paket- eller klassnamn.  Till exempel, ``pydoc xml.dom`` visar följande::",
+    "proposal": "Ka-Ping Yee bidrog med två nya moduler: :mod:`!inspect.py`, en modul för att få information om Python-kod som körs, och :mod:`!pydoc.py`, en modul för att interaktivt konvertera dokumentationssträngar till HTML eller text.  Dessutom använder :file:`Tools/scripts/pydoc`, som nu installeras automatiskt, :mod:`!pydoc.py` för att visa dokumentation utifrån namnet på en Python-modul, ett paket eller en klass.  Till exempel, ``pydoc xml.dom`` visar följande::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:b2ec362022bb27f9dfefeb5f9cf5a50d:l:sv",
+    "source": "Python Library Documentation: package xml.dom in xml\n\nNAME\n    xml.dom - W3C Document Object Model implementation for Python.\n\nFILE\n    /usr/local/lib/python2.1/xml/dom/__init__.pyc\n\nDESCRIPTION\n    The Python mapping of the Document Object Model is documented in the\n    Python Library Reference in the section on the xml.dom package.\n\n    This package contains the following modules:\n      ...",
+    "previous": "Python Library Documentation: paket xml.dom in xml\n\nNAMN\n    xml.dom - Implementering av W3C:s dokumentobjektmodell för Python.\n\nFIL\n    /usr/local/lib/python2.1/xml/dom/__init__.pyc\n\nBESKRIVNING\n    Python-mappningen av Document Object Model finns dokumenterad i\n    Python Library Reference i avsnittet om paketet xml.dom.\n\n    Detta paket innehåller följande moduler:\n      ...",
+    "proposal": "Python Library Documentation: paket xml.dom in xml\n\nNAMN\n    xml.dom - Implementering av W3C:s dokumentobjektmodell för Python.\n\nFIL\n    /usr/local/lib/python2.1/xml/dom/__init__.pyc\n\nBESKRIVNING\n    Python-mappningen av Document Object Model finns dokumenterad i\n    Python Library Reference i avsnittet om paketet xml.dom.\n\n    Detta paket innehåller följande moduler:\n      ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:308ed61ff4dd171fe8dd3f9d28d590e0:l:sv",
+    "source": ":file:`pydoc` also includes a Tk-based interactive help browser.   :file:`pydoc` quickly becomes addictive; try it out!",
+    "previous": ":file:`pydoc` innehåller också en Tk-baserad interaktiv hjälpbläddrare. :file:`pydoc` blir snabbt beroendeframkallande; prova det!",
+    "proposal": ":file:`pydoc` innehåller också en Tk-baserad interaktiv hjälpbläddrare. :file:`pydoc` kan snabbt bli en vana; prova det!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:59e26e54819fe4beb8a49bca30aaddad:l:sv",
+    "source": "Two different modules for unit testing were added to the standard library. The :mod:`doctest` module, contributed by Tim Peters, provides a testing framework based on running embedded examples in docstrings and comparing the results against the expected output.  PyUnit, contributed by Steve Purcell, is a unit testing framework inspired by JUnit, which was in turn an adaptation of Kent Beck's Smalltalk testing framework.  See https://pyunit.sourceforge.net/ for more information about PyUnit.",
+    "previous": "Två olika moduler för enhetstestning har lagts till i standardbiblioteket. Modulen :mod:`doctest`, som Tim Peters har bidragit med, tillhandahåller ett testramverk som bygger på att köra inbäddade exempel i dokumentsträngar och jämföra resultaten med den förväntade utdata.  PyUnit, som Steve Purcell har bidragit med, är ett ramverk för enhetstestning som inspirerats av JUnit, som i sin tur var en anpassning av Kent Becks testramverk för Smalltalk.  Se https://pyunit.sourceforge.net/ för mer information om PyUnit.",
+    "proposal": "Två olika moduler för enhetstestning har lagts till i standardbiblioteket. Modulen :mod:`doctest`, som Tim Peters har bidragit med, tillhandahåller ett testramverk som bygger på att köra inbäddade exempel i dokumentsträngar och jämföra resultaten med de förväntade utdata.  PyUnit, som Steve Purcell har bidragit med, är ett ramverk för enhetstestning som inspirerats av JUnit, som i sin tur var en anpassning av Kent Becks testramverk för Smalltalk.  Se https://pyunit.sourceforge.net/ för mer information om PyUnit.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:68d6170235ce3b8a5e6edefa3673e847:l:sv",
+    "source": "The :mod:`difflib` module contains a class, :class:`~difflib.SequenceMatcher`, which compares two sequences and computes the changes required to transform one sequence into the other.  For example, this module can be used to write a tool similar to the Unix :program:`diff` program, and in fact the sample program :file:`Tools/scripts/ndiff.py` demonstrates how to write such a script.",
+    "previous": "Modulen :mod:`difflib` innehåller en klass, :class:`~difflib.SequenceMatcher`, som jämför två sekvenser och beräknar de ändringar som krävs för att omvandla den ena sekvensen till den andra.  Den här modulen kan till exempel användas för att skriva ett verktyg som liknar Unix-programmet :program:`diff`, och i själva verket visar exempelprogrammet :file:`Tools/scripts/ndiff.py` hur man skriver ett sådant skript.",
+    "proposal": "Modulen :mod:`difflib` innehåller en klass, :class:`~difflib.SequenceMatcher`, som jämför två sekvenser och beräknar de ändringar som krävs för att omvandla den ena sekvensen till den andra.  Den här modulen kan till exempel användas för att skriva ett verktyg som liknar Unix-programmet :program:`diff`, och i själva verket visar exempelprogrammet :file:`Tools/scripts/ndiff.py` hur man skriver ett sådant skript.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:e8477bf7a4ffb15290a876d7f5b075e2:l:sv",
+    "source": ":mod:`curses.panel`, a wrapper for the panel library, part of ncurses and of SYSV curses, was contributed by Thomas Gellekum.  The panel library provides windows with the additional feature of depth. Windows can be moved higher or lower in the depth ordering, and the panel library figures out where panels overlap and which sections are visible.",
+    "previous": ":mod:`curses.panel`, en omslagslösning för panelbiblioteket, en del av ncurses och av SYSV curses, har skrivits av Thomas Gellekum.  Panelbiblioteket ger fönster den extra egenskapen att de är djupa. Fönster kan flyttas högre eller lägre i djupordningen, och panelbiblioteket räknar ut var paneler överlappar varandra och vilka sektioner som är synliga.",
+    "proposal": ":mod:`curses.panel`, ett omslag för panelbiblioteket, en del av ncurses och av SYSV curses, har skrivits av Thomas Gellekum.  Panelbiblioteket låter dig placera fönster på olika djup. Fönster kan flyttas högre eller lägre i djupordningen, och panelbiblioteket räknar ut var paneler överlappar varandra och vilka sektioner som är synliga.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:7417103d6403b391b901d479bb512f80:l:sv",
+    "source": "The PyXML package has gone through a few releases since Python 2.0, and Python 2.1 includes an updated version of the :mod:`xml` package.  Some of the noteworthy changes include support for Expat 1.2 and later versions, the ability for Expat parsers to handle files in any encoding supported by Python, and various bugfixes for SAX, DOM, and the :mod:`!minidom` module.",
+    "previous": "PyXML-paketet har gått igenom några utgåvor sedan Python 2.0, och Python 2.1 innehåller en uppdaterad version av :mod:`xml`-paketet.  Några av de anmärkningsvärda ändringarna inkluderar stöd för Expat 1.2 och senare versioner, möjligheten för Expat-parser att hantera filer i alla kodningar som stöds av Python och olika buggfixar för SAX, DOM och modulen :mod:`!minidom`.",
+    "proposal": "PyXML-paketet har gått igenom några utgåvor sedan Python 2.0, och Python 2.1 innehåller en uppdaterad version av :mod:`xml`-paketet.  Några av de anmärkningsvärda ändringarna inkluderar stöd för Expat 1.2 och senare versioner, möjligheten för Expat-parser att hantera filer i alla kodningar som stöds av Python och olika felrättningar för SAX, DOM och modulen :mod:`!minidom`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:01e5636aefbfb765076537b279ff3dc2:l:sv",
+    "source": "Ping also contributed another hook for handling uncaught exceptions. :func:`sys.excepthook` can be set to a callable object.  When an exception isn't caught by any :keyword:`try`...\\ :keyword:`except` blocks, the exception will be passed to :func:`sys.excepthook`, which can then do whatever it likes.  At the Ninth Python Conference, Ping demonstrated an application for this hook: printing an extended traceback that not only lists the stack frames, but also lists the function arguments and the local variables for each frame.",
+    "previous": "Ping bidrog också med en annan krok för att hantera undantag som inte fångats upp. :func:`sys.excepthook` kan sättas till ett anropbart objekt.  När ett undantag inte fångas upp av något :keyword:`try`...\\ :keyword:`except` block, kommer undantaget att skickas till :func:`sys.excepthook`, som sedan kan göra vad den vill.  På Ninth Python Conference demonstrerade Ping en tillämpning av denna krok: att skriva ut en utökad traceback som inte bara listar stackrutorna utan även funktionsargumenten och de lokala variablerna för varje ruta.",
+    "proposal": "Ping bidrog också med en funktion för att hantera undantag som inte fångats upp. :func:`sys.excepthook` kan sättas till ett anropbart objekt.  När ett undantag inte fångas upp av något :keyword:`try`...\\ :keyword:`except` block, kommer undantaget att skickas till :func:`sys.excepthook`, som sedan kan hantera det.  På Ninth Python Conference demonstrerade Ping en tillämpning av denna funktion: att skriva ut en utförligare stackspårning som inte bara listar stackramarna utan även funktionsargumenten och de lokala variablerna för varje ruta.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:ac1fbb333f89147d013dc970829d1b7a:l:sv",
+    "source": "Various functions in the :mod:`time` module, such as :func:`~time.asctime` and :func:`~time.localtime`, require a floating-point argument containing the time in seconds since the epoch.  The most common use of these functions is to work with the current time, so the floating-point argument has been made optional; when a value isn't provided, the current time will be used.  For example, log file entries usually need a string containing the current time; in Python 2.1, ``time.asctime()`` can be used, instead of the lengthier ``time.asctime(time.localtime(time.time()))`` that was previously required.",
+    "previous": "Olika funktioner i modulen :mod:`time`, t.ex. :func:`~time.asctime` och :func:`~time.localtime`, kräver ett argument i form av ett flyttal som innehåller tiden i sekunder sedan epoken.  Den vanligaste användningen av dessa funktioner är att arbeta med aktuell tid, så argumentet med flyttal har gjorts valfritt; när ett värde inte anges kommer aktuell tid att användas.  Till exempel behöver loggfilsposter vanligtvis en sträng som innehåller aktuell tid; i Python 2.1 kan ``time.asctime()`` användas istället för den längre ``time.asctime(time.localtime(time.time()))`` som tidigare krävdes.",
+    "proposal": "Olika funktioner i modulen :mod:`time`, t.ex. :func:`~time.asctime` och :func:`~time.localtime`, kräver ett argument i form av ett flyttal som innehåller tiden i sekunder sedan epoken.  Den vanligaste användningen av dessa funktioner är att arbeta med aktuell tid, så flyttalsargumentet har gjorts valfritt; när ett värde inte anges kommer aktuell tid att användas.  Till exempel behöver loggfilsposter vanligtvis en sträng som innehåller aktuell tid; i Python 2.1 kan ``time.asctime()`` användas i stället för den längre ``time.asctime(time.localtime(time.time()))`` som tidigare krävdes.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:bf6af7377a6d807d7cea3d1b53cbc29d:l:sv",
+    "source": "This change was proposed and implemented by Thomas Wouters.",
+    "previous": "Denna ändring föreslogs och genomfördes av Thomas Wouters.",
+    "proposal": "Denna ändring föreslogs och genomfördes av Thomas Wouters.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:50871ab73861dec0f0ac514096f27ba6:l:sv",
+    "source": "The :mod:`ftplib` module now defaults to retrieving files in passive mode, because passive mode is more likely to work from behind a firewall.  This request came from the Debian bug tracking system, since other Debian packages use :mod:`ftplib` to retrieve files and then don't work from behind a firewall. It's deemed unlikely that this will cause problems for anyone, because Netscape defaults to passive mode and few people complain, but if passive mode is unsuitable for your application or network setup, call ``set_pasv(0)`` on FTP objects to disable passive mode.",
+    "previous": "Modulen :mod:`ftplib` har nu som standard att hämta filer i passivt läge, eftersom det är mer sannolikt att passivt läge fungerar bakom en brandvägg.  Denna begäran kom från Debians buggspårningssystem, eftersom andra Debian-paket använder :mod:`ftplib` för att hämta filer och sedan inte fungerar bakom en brandvägg. Det anses osannolikt att detta kommer att orsaka problem för någon, eftersom Netscape använder passivt läge som standard och få människor klagar, men om passivt läge inte passar för din applikation eller nätverksinställning, anropa ``set_pasv(0)`` på FTP-objekt för att inaktivera passivt läge.",
+    "proposal": "Modulen :mod:`ftplib` har nu som standard att hämta filer i passivt läge, eftersom det är mer sannolikt att passivt läge fungerar bakom en brandvägg.  Denna begäran kom från Debians felspårningssystem, eftersom andra Debian-paket använder :mod:`ftplib` för att hämta filer och sedan inte fungerar bakom en brandvägg. Det anses osannolikt att detta kommer att orsaka problem för någon, eftersom Netscape använder passivt läge som standard och få användare klagar, men om passivt läge inte passar för ditt program eller nätverksinställning, anropa ``set_pasv(0)`` på FTP-objekt för att inaktivera passivt läge.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
