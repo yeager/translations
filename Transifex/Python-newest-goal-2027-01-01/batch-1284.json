@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:67e34b425182a5671c2a074dddf4f21b:l:sv",
+    "source": "The current line number of the frame -- writing to this from within a trace function jumps to the given line (only for the bottom-most frame).  A debugger can implement a Jump command (aka Set Next Statement) by writing to this attribute.",
+    "previous": "Det aktuella radnumret för ramen - om du skriver till detta från en spårningsfunktion hoppar du till den angivna raden (endast för den nedersta ramen).  En debugger kan implementera ett Jump-kommando (även kallat Set Next Statement) genom att skriva till detta attribut.",
+    "proposal": "Det aktuella radnumret för ramen - om du skriver till detta från en spårningsfunktion hoppar du till den angivna raden (endast för den nedersta ramen).  En debugger kan implementera ett Jump-kommando (även kallat Set Next Statement) genom att skriva till detta attribut.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:cc45945819dbd8ac689f6f4ff8e7396b:l:sv",
+    "source": "Frame object methods",
+    "previous": "Metoder för ramobjekt",
+    "proposal": "Metoder för ramobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:3d2dca08c3a10c5dceb427b493034989:l:sv",
+    "source": "Frame objects support one method:",
+    "previous": "Ramobjekt stöder en metod:",
+    "proposal": "Ramobjekt stöder en metod:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:ac0313f4ca488af896120e5303e773c1:l:sv",
+    "source": "This method clears all references to :ref:`local variables <naming>` held by the frame.  Also, if the frame belonged to a :term:`generator`, the generator is finalized.  This helps break reference cycles involving frame objects (for example when catching an :ref:`exception <bltin-exceptions>` and storing its :ref:`traceback <traceback-objects>` for later use).",
+    "previous": "Denna metod rensar alla referenser till :ref:`lokala variabler <naming>` som finns i ramen.  Dessutom, om ramen tillhörde en :term:`generator`, slutförs generatorn.  Detta hjälper till att bryta referenscykler som involverar ramobjekt (till exempel när man fångar ett :ref:`exception <bltin-exceptions>` och lagrar dess :ref:`traceback <traceback-objects>` för senare användning).",
+    "proposal": "Denna metod rensar alla referenser till :ref:`lokala variabler <naming>` som finns i ramen.  Dessutom, om ramen tillhörde en :term:`generator`, slutförs generatorn.  Detta hjälper till att bryta referenscykler som involverar ramobjekt (till exempel när man fångar ett :ref:`exception <bltin-exceptions>` och lagrar dess :ref:`traceback <traceback-objects>` för senare användning).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:6b6d0e3ed03a8d825d633cfec285829d:l:sv",
+    "source": ":exc:`RuntimeError` is raised if the frame is currently executing or suspended.",
+    "previous": ":exc:`RuntimeError` uppstår om ramen för närvarande körs eller avbryts.",
+    "proposal": ":exc:`RuntimeError` uppstår om ramen för närvarande körs eller avbryts.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:e4ac5ae27b3d34b38243706a65c4750e:l:sv",
+    "source": "Attempting to clear a suspended frame raises :exc:`RuntimeError` (as has always been the case for executing frames).",
+    "previous": "Försök att rensa en suspenderad ram ger upphov till :exc:`RuntimeError` (vilket alltid har varit fallet för exekverande ramar).",
+    "proposal": "Försök att rensa en suspenderad ram ger upphov till :exc:`RuntimeError` (vilket alltid har varit fallet för exekverande ramar).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:3ca31549aeea439ba2c9443150dff0af:l:sv",
+    "source": "Traceback objects",
+    "previous": "Spårningsobjekt",
+    "proposal": "Spårningsobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:af2586a44bd3f5f2165bff15cf1d850a:l:sv",
+    "source": "Traceback objects represent the stack trace of an :ref:`exception <tut-errors>`. A traceback object is implicitly created when an exception occurs, and may also be explicitly created by calling :class:`types.TracebackType`.",
+    "previous": "Traceback-objekt representerar stackspårningen av ett :ref:`exception <tut-errors>`. Ett traceback-objekt skapas implicit när ett undantag inträffar, och kan också skapas explicit genom att anropa :class:`types.TracebackType`.",
+    "proposal": "Traceback-objekt representerar stackspårningen av ett :ref:`exception <tut-errors>`. Ett traceback-objekt skapas implicit när ett undantag inträffar, och kan också skapas explicit genom att anropa :class:`types.TracebackType`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:e105195fb4d4a1852e7db5625fee95ef:l:sv",
+    "source": "Traceback objects can now be explicitly instantiated from Python code.",
+    "previous": "Traceback-objekt kan nu uttryckligen instansieras från Python-kod.",
+    "proposal": "Traceback-objekt kan nu uttryckligen instansieras från Python-kod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:a15b3f965b9df0f38659c973984f89a4:l:sv",
+    "source": "For implicitly created tracebacks, when the search for an exception handler unwinds the execution stack, at each unwound level a traceback object is inserted in front of the current traceback.  When an exception handler is entered, the stack trace is made available to the program. (See section :ref:`try`.) It is accessible as the third item of the tuple returned by :func:`sys.exc_info`, and as the :attr:`~BaseException.__traceback__` attribute of the caught exception.",
+    "previous": "För implicit skapade spårningar, när sökningen efter en undantagshanterare rullar upp exekveringsstacken, infogas ett spårningsobjekt framför den aktuella spårningen på varje upprullningsnivå.  När en undantagshanterare anges görs stackspårningen tillgänglig för programmet. (Se avsnitt :ref:`try`.) Det är tillgängligt som det tredje objektet i den tupel som returneras av :func:`sys.exc_info`, och som attributet :attr:`~BaseException.__traceback__` för det fångade undantaget.",
+    "proposal": "För implicit skapade spårningar, när sökningen efter en undantagshanterare rullar upp exekveringsstacken, infogas ett spårningsobjekt framför den aktuella spårningen på varje upprullningsnivå.  När en undantagshanterare anges görs stackspårningen tillgänglig för programmet. (Se avsnitt :ref:`try`.) Det är tillgängligt som det tredje objektet i den tupel som returneras av :func:`sys.exc_info`, och som attributet :attr:`~BaseException.__traceback__` för det fångade undantaget.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:ad94eda59669ad1f600bd892035c51db:l:sv",
+    "source": "When the program contains no suitable handler, the stack trace is written (nicely formatted) to the standard error stream; if the interpreter is interactive, it is also made available to the user as :data:`sys.last_traceback`.",
+    "previous": "När programmet inte innehåller någon lämplig hanterare skrivs stackspåret (snyggt formaterat) till standardfelsflödet; om tolken är interaktiv görs det också tillgängligt för användaren som :data:`sys.last_traceback`.",
+    "proposal": "När programmet inte innehåller någon lämplig hanterare skrivs stackspåret (snyggt formaterat) till standardfelsflödet; om tolken är interaktiv görs det också tillgängligt för användaren som :data:`sys.last_traceback`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:b7b93754139ed8bf7ee351f9d425086b:l:sv",
+    "source": "For explicitly created tracebacks, it is up to the creator of the traceback to determine how the :attr:`~traceback.tb_next` attributes should be linked to form a full stack trace.",
+    "previous": "För explicit skapade spårningar är det upp till skaparen av spårningen att avgöra hur :attr:`~traceback.tb_next`\\-attributen ska länkas för att bilda en fullständig stackspårning.",
+    "proposal": "För explicit skapade spårningar är det upp till skaparen av spårningen att avgöra hur :attr:`~traceback.tb_next`\\-attributen ska länkas för att bilda en fullständig stackspårning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:553cf9706f0d9b55c4f930d191ee3bff:l:sv",
+    "source": "Points to the execution :ref:`frame <frame-objects>` of the current level.",
+    "previous": "Pekar på exekveringen :ref:`frame <frame-objects>` av den aktuella nivån.",
+    "proposal": "Pekar på den exekverings:ref:`ram <frame-objects>` som hör till den aktuella nivån.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:9e387a71dad70cd81e77da09df8ad238:l:sv",
+    "source": "Accessing this attribute raises an :ref:`auditing event <auditing>` ``object.__getattr__`` with arguments ``obj`` and ``\"tb_frame\"``.",
+    "previous": "Åtkomst till detta attribut ger upphov till en :ref:`auditing event <auditing>` ``object.__getattr__`` med argumenten ``obj`` och ``\"tb_frame\"``.",
+    "proposal": "Åtkomst till detta attribut ger upphov till en :ref:`granskningshändelse <auditing>` ``object.__getattr__`` med argumenten ``obj`` och ``\"tb_frame\"``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:0d66067c3cd7bffa7c0e6d42a000bc5e:l:sv",
+    "source": "Gives the line number where the exception occurred",
+    "previous": "Ger radnumret där undantaget inträffade",
+    "proposal": "Ger radnumret där undantaget inträffade",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:001bbb646326fbfd4211590cee1ebf9e:l:sv",
+    "source": "Indicates the \"precise instruction\".",
+    "previous": "Anger \"exakt instruktion\".",
+    "proposal": "Anger \"exakt instruktion\".",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:c3a8397ede2526bedb29ce0e15e8a9ab:l:sv",
+    "source": "The line number and last instruction in the traceback may differ from the line number of its :ref:`frame object <frame-objects>` if the exception occurred in a :keyword:`try` statement with no matching except clause or with a :keyword:`finally` clause.",
+    "previous": "Radnumret och den sista instruktionen i spårningen kan skilja sig från radnumret i dess :ref:`frame object <frame-objects>` om undantaget inträffade i en :keyword:`try`\\-sats utan någon matchande except-sats eller med en :keyword:`finally`\\-sats.",
+    "proposal": "Radnumret och den sista instruktionen i spårningen kan skilja sig från radnumret i dess :ref:`ramobjekt <frame-objects>` om undantaget inträffade i en :keyword:`try`\\-sats utan någon matchande except-sats eller med en :keyword:`finally`\\-sats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:efc195014d8aae9f08b6e082ae4163d9:l:sv",
+    "source": "The special writable attribute :attr:`!tb_next` is the next level in the stack trace (towards the frame where the exception occurred), or ``None`` if there is no next level.",
+    "previous": "Det speciella skrivbara attributet :attr:`!tb_next` är nästa nivå i stackspårningen (mot den ram där undantaget inträffade), eller ``None`` om det inte finns någon nästa nivå.",
+    "proposal": "Det speciella skrivbara attributet :attr:`!tb_next` är nästa nivå i stackspårningen (mot den ram där undantaget inträffade), eller ``None`` om det inte finns någon nästa nivå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:b02fa57eafd3a8051b42d2e35fbad555:l:sv",
+    "source": "This attribute is now writable",
+    "previous": "Detta attribut är nu skrivbart",
+    "proposal": "Detta attribut är nu skrivbart",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:514eaa60e1d197d307f789784899bd57:l:sv",
+    "source": "Slice objects",
+    "previous": "Skiva objekt",
+    "proposal": "Skivobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:3211356e572ec0e57d643759b0da326b:l:sv",
+    "source": "Slice objects are used to represent slices for :meth:`~object.__getitem__` methods.  They are also created by the built-in :func:`slice` function.",
+    "previous": "Slice-objekt används för att representera slices för :meth:`~object.__getitem__`\\-metoder.  De skapas också av den inbyggda funktionen :func:`slice`.",
+    "proposal": "Skivobjekt används för att representera skivor för metoder som :meth:`~object.__getitem__`. De skapas också av den inbyggda funktionen :func:`slice`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:ad978bf23058ffb614b4f9ac2256ef11:l:sv",
+    "source": "Special read-only attributes: :attr:`~slice.start` is the lower bound; :attr:`~slice.stop` is the upper bound; :attr:`~slice.step` is the step value; each is ``None`` if omitted.  These attributes can have any type.",
+    "previous": "Särskilda skrivskyddade attribut: :attr:`~slice.start` är den nedre gränsen; :attr:`~slice.stop` är den övre gränsen; :attr:`~slice.step` är stegvärdet; varje attribut är ``None`` om det utelämnas.  Dessa attribut kan ha vilken typ som helst.",
+    "proposal": "Särskilda skrivskyddade attribut: :attr:`~slice.start` är den nedre gränsen; :attr:`~slice.stop` är den övre gränsen; :attr:`~slice.step` är stegvärdet; varje attribut är ``None`` om det utelämnas.  Dessa attribut kan ha vilken typ som helst.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:1e4a17e8097502f6b12cd78250360dee:l:sv",
+    "source": "Slice objects support one method:",
+    "previous": "Slice-objekt stöder en metod:",
+    "proposal": "Slice-objekt stöder en metod:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:fb4c16d3a28dbc4571d326a343e47ab6:l:sv",
+    "source": "This method takes a single integer argument *length* and computes information about the slice that the slice object would describe if applied to a sequence of *length* items.  It returns a tuple of three integers; respectively these are the *start* and *stop* indices and the *step* or stride length of the slice. Missing or out-of-bounds indices are handled in a manner consistent with regular slices.",
+    "previous": "Denna metod tar ett enda heltalsargument *length* och beräknar information om den del som slice-objektet skulle beskriva om det tillämpades på en sekvens av *length*-objekt.  Den returnerar en tupel av tre heltal; dessa är indexen *start* och *stop* respektive *step* eller stride-längden för skivan. Saknade index eller index utanför gränserna hanteras på ett sätt som överensstämmer med vanliga slices.",
+    "proposal": "Denna metod tar ett enda heltalsargument *length* och beräknar information om den skiva som skivobjektet skulle beskriva om det tillämpades på en sekvens med *length* objekt. Den returnerar en tupel med tre heltal, nämligen skivans *start*- och *stop*-index samt dess *step*, det vill säga steglängden. Saknade index och index utanför gränserna hanteras på samma sätt som för vanliga skivor.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:b836154fffa7c70d68e9e97c571bb0ba:l:sv",
+    "source": "Static method objects",
+    "previous": "Statiska metodobjekt",
+    "proposal": "Statiska metodobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:e07eb90dc15ce47b19b62ecba829004a:l:sv",
+    "source": "Static method objects provide a way of defeating the transformation of function objects to method objects described above. A static method object is a wrapper around any other object, usually a user-defined method object. When a static method object is retrieved from a class or a class instance, the object actually returned is the wrapped object, which is not subject to any further transformation. Static method objects are also callable. Static method objects are created by the built-in :func:`staticmethod` constructor.",
+    "previous": "Statiska metodobjekt är ett sätt att motverka den omvandling av funktionsobjekt till metodobjekt som beskrivs ovan. Ett statiskt metodobjekt är ett omslag runt ett annat objekt, vanligtvis ett användardefinierat metodobjekt. När ett statiskt metodobjekt hämtas från en klass eller en klassinstans är det objekt som faktiskt returneras det omslutna objektet, som inte är föremål för någon ytterligare omvandling. Statiska metodobjekt är också anropsbara. Statiska metodobjekt skapas av den inbyggda :func:`staticmethod`\\-konstruktören.",
+    "proposal": "Statiska metodobjekt är ett sätt att motverka den omvandling av funktionsobjekt till metodobjekt som beskrivs ovan. Ett statiskt metodobjekt är ett omslag runt ett annat objekt, vanligtvis ett användardefinierat metodobjekt. När ett statiskt metodobjekt hämtas från en klass eller en klassinstans är det objekt som faktiskt returneras det omslutna objektet, som inte är föremål för någon ytterligare omvandling. Statiska metodobjekt är också anropsbara. Statiska metodobjekt skapas av den inbyggda :func:`staticmethod`\\-konstruktorn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:3dcd454c83a5c4ebc5bbbd4298fc964f:l:sv",
+    "source": "Class method objects",
+    "previous": "Klassmetodobjekt",
+    "proposal": "Klassmetodobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:2485c056558f07b5274ded7183d401c4:l:sv",
+    "source": "A class method object, like a static method object, is a wrapper around another object that alters the way in which that object is retrieved from classes and class instances. The behaviour of class method objects upon such retrieval is described above, under :ref:`\"instance methods\" <instance-methods>`. Class method objects are created by the built-in :func:`classmethod` constructor.",
+    "previous": "Ett klassmetodobjekt, liksom ett statiskt metodobjekt, är ett omslag runt ett annat objekt som ändrar det sätt på vilket det objektet hämtas från klasser och klassinstanser. Klassmetodobjektens beteende vid sådan hämtning beskrivs ovan, under :ref:`\"instansmetoder\" <instance-methods>`. Klassmetodobjekt skapas av den inbyggda :func:`classmethod`\\-konstruktören.",
+    "proposal": "Ett klassmetodobjekt, liksom ett statiskt metodobjekt, är ett omslag runt ett annat objekt som ändrar det sätt på vilket det objektet hämtas från klasser och klassinstanser. Klassmetodobjektens beteende vid sådan hämtning beskrivs ovan, under :ref:`\"instansmetoder\" <instance-methods>`. Klassmetodobjekt skapas av den inbyggda :func:`classmethod`\\-konstruktorn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:5a73bb7aad3548209f12669b1f3a1943:l:sv",
+    "source": "Special method names",
+    "previous": "Särskilda metodnamn",
+    "proposal": "Särskilda metodnamn",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:1ba44462f7fe69be1ce92b1adb410139:l:sv",
+    "source": "A class can implement certain operations that are invoked by special syntax (such as arithmetic operations or subscripting and slicing) by defining methods with special names. This is Python's approach to :dfn:`operator overloading`, allowing classes to define their own behavior with respect to language operators.  For instance, if a class defines a method named :meth:`~object.__getitem__`, and ``x`` is an instance of this class, then ``x[i]`` is roughly equivalent to ``type(x).__getitem__(x, i)``.  Except where mentioned, attempts to execute an operation raise an exception when no appropriate method is defined (typically :exc:`AttributeError` or :exc:`TypeError`).",
+    "previous": "En klass kan implementera vissa operationer som anropas med speciell syntax (t.ex. aritmetiska operationer eller subscripting och slicing) genom att definiera metoder med speciella namn. Detta är Pythons sätt att använda :dfn:`operator overloading`, vilket gör det möjligt för klasser att definiera sitt eget beteende med avseende på språkoperatorer.  Om en klass till exempel definierar en metod med namnet :meth:`~object.__getitem__`, och ``x`` är en instans av denna klass, så är ``x[i]`` ungefär likvärdig med ``type(x).__getitem__(x, i)``.  Om inget annat anges leder försök att utföra en operation till ett undantag om ingen lämplig metod är definierad (typiskt :exc:`AttributeError` eller :exc:`TypeError`).",
+    "proposal": "En klass kan implementera vissa operationer som anropas med speciell syntax (t.ex. aritmetiska operationer eller indexering och skivning) genom att definiera metoder med speciella namn. Detta är Pythons sätt att använda :dfn:`operatoröverlagring <operator overloading>`, vilket gör det möjligt för klasser att definiera sitt eget beteende med avseende på språkoperatorer.  Om en klass till exempel definierar en metod med namnet :meth:`~object.__getitem__`, och ``x`` är en instans av denna klass, så är ``x[i]`` ungefär likvärdig med ``type(x).__getitem__(x, i)``.  Om inget annat anges leder försök att utföra en operation till ett undantag om ingen lämplig metod är definierad (typiskt :exc:`AttributeError` eller :exc:`TypeError`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:6ba302e1be32b4a5c2cbbfd5a48eea91:l:sv",
+    "source": "Setting a special method to ``None`` indicates that the corresponding operation is not available.  For example, if a class sets :meth:`~object.__iter__` to ``None``, the class is not iterable, so calling :func:`iter` on its instances will raise a :exc:`TypeError` (without falling back to :meth:`~object.__getitem__`). [#]_",
+    "previous": "Om en specialmetod sätts till ``None`` innebär det att motsvarande operation inte är tillgänglig.  Om en klass till exempel sätter :meth:`~object.__iter__` till ``None`` är klassen inte iterabel, så anrop av :func:`iter` på dess instanser kommer att ge upphov till ett :exc:`TypeError` (utan att falla tillbaka på :meth:`~object.__getitem__`). [#]_",
+    "proposal": "Om en specialmetod sätts till ``None`` innebär det att motsvarande operation inte är tillgänglig.  Om en klass till exempel sätter :meth:`~object.__iter__` till ``None`` är klassen inte iterabel, så anrop av :func:`iter` på dess instanser kommer att ge upphov till ett :exc:`TypeError` (utan att falla tillbaka på :meth:`~object.__getitem__`). [#]_",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:db69bf7c26155f9f9b2dc1f6dc0c3a2e:l:sv",
+    "source": "Basic customization",
+    "previous": "Grundläggande anpassning",
+    "proposal": "Grundläggande anpassning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:865c30120bdd78fa2c555c6ecbb90067:l:sv",
+    "source": "Called to create a new instance of class *cls*.  :meth:`__new__` is a static method (special-cased so you need not declare it as such) that takes the class of which an instance was requested as its first argument.  The remaining arguments are those passed to the object constructor expression (the call to the class).  The return value of :meth:`__new__` should be the new object instance (usually an instance of *cls*).",
+    "previous": "Anropas för att skapa en ny instans av klassen *cls*. :meth:`__new__` är en statisk metod (specialklassad så att du inte behöver deklarera den som sådan) som tar den klass som en instans begärdes av som sitt första argument.  De återstående argumenten är de som skickas till objektkonstruktörens uttryck (anropet till klassen).  Returvärdet för :meth:`__new__` bör vara den nya objektinstansen (vanligtvis en instans av *cls*).",
+    "proposal": "Anropas för att skapa en ny instans av klassen *cls*. :meth:`__new__` är en statisk metod (särskilt behandlad så att den inte behöver deklareras som sådan) som tar den klass som en instans begärdes av som sitt första argument.  De återstående argumenten är de som skickas till objektets konstruktorsuttryck (anropet till klassen).  Returvärdet för :meth:`__new__` bör vara den nya objektinstansen (vanligtvis en instans av *cls*).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:f5d1f4db88d9caeb45d1f4051171b5fa:l:sv",
+    "source": "Typical implementations create a new instance of the class by invoking the superclass's :meth:`__new__` method using ``super().__new__(cls[, ...])`` with appropriate arguments and then modifying the newly created instance as necessary before returning it.",
+    "previous": "Typiska implementeringar skapar en ny instans av klassen genom att anropa superklassens :meth:`__new__`\\-metod genom att använda ``super().__new__(cls[, ...])`` med lämpliga argument och sedan modifiera den nyskapade instansen efter behov innan den returneras.",
+    "proposal": "Typiska implementeringar skapar en ny instans av klassen genom att anropa superklassens :meth:`__new__`\\-metod genom att använda ``super().__new__(cls[, ...])`` med lämpliga argument och sedan modifiera den nyskapade instansen efter behov innan den returneras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:0d9a0c41d84ea3ccbe4166ebe412deb3:l:sv",
+    "source": "If :meth:`__new__` is invoked during object construction and it returns an instance of *cls*, then the new instance’s :meth:`__init__` method will be invoked like ``__init__(self[, ...])``, where *self* is the new instance and the remaining arguments are the same as were passed to the object constructor.",
+    "previous": "Om :meth:`__new__` anropas under objektkonstruktionen och den returnerar en instans av *cls*, kommer den nya instansens :meth:`__init__`\\-metod att anropas som ``__init__(self[, ...])``, där *self* är den nya instansen och de återstående argumenten är desamma som skickades till objektkonstruktören.",
+    "proposal": "Om :meth:`__new__` anropas under objektkonstruktionen och den returnerar en instans av *cls*, kommer den nya instansens :meth:`__init__`\\-metod att anropas som ``__init__(self[, ...])``, där *self* är den nya instansen och de återstående argumenten är desamma som skickades till objektkonstruktören.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:0d320a5bd35a5324b3309dfc03ee4c6e:l:sv",
+    "source": "If :meth:`__new__` does not return an instance of *cls*, then the new instance's :meth:`__init__` method will not be invoked.",
+    "previous": "Om :meth:`__new__` inte returnerar en instans av *cls*, kommer den nya instansens :meth:`__init__`\\-metod inte att anropas.",
+    "proposal": "Om :meth:`__new__` inte returnerar en instans av *cls*, kommer den nya instansens :meth:`__init__`\\-metod inte att anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:77dd14fe475e4d7b4d05a7bb0c6a6579:l:sv",
+    "source": ":meth:`__new__` is intended mainly to allow subclasses of immutable types (like int, str, or tuple) to customize instance creation.  It is also commonly overridden in custom metaclasses in order to customize class creation.",
+    "previous": ":meth:`__new__` är främst avsedd för att tillåta underklasser av oföränderliga typer (som int, str eller tuple) att anpassa skapandet av instanser.  Den åsidosätts också ofta i anpassade metaklasser för att anpassa skapandet av klasser.",
+    "proposal": ":meth:`__new__` är främst avsett för att tillåta underklasser av oföränderliga typer (som int, str eller tuple) att anpassa skapandet av instanser.  Den åsidosätts också ofta i anpassade metaklasser för att anpassa skapandet av klasser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:ddcd684ef99bf972023ad364670c8e45:l:sv",
+    "source": "Called after the instance has been created (by :meth:`__new__`), but before it is returned to the caller.  The arguments are those passed to the class constructor expression.  If a base class has an :meth:`__init__` method, the derived class's :meth:`__init__` method, if any, must explicitly call it to ensure proper initialization of the base class part of the instance; for example: ``super().__init__([args...])``.",
+    "previous": "Anropas efter att instansen har skapats (av :meth:`__new__`), men innan den returneras till den som anropar.  Argumenten är de som skickas till klassens konstruktörsuttryck.  Om en basklass har en :meth:`__init__`\\-metod, måste den härledda klassens :meth:`__init__`\\-metod, om någon, uttryckligen anropa den för att säkerställa korrekt initialisering av basklassens del av instansen; till exempel: ``super().__init__([args...])``.",
+    "proposal": "Anropas efter att instansen har skapats (av :meth:`__new__`), men innan den returneras till den som anropar.  Argumenten är de som skickas till klassens konstruktörsuttryck.  Om en basklass har en :meth:`__init__`\\-metod, måste den härledda klassens :meth:`__init__`\\-metod, om någon, uttryckligen anropa den för att säkerställa korrekt initialisering av basklassens del av instansen; till exempel: ``super().__init__([args...])``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:d3d0f0a0d69dc58d6c99525b946656d5:l:sv",
+    "source": "Because :meth:`__new__` and :meth:`__init__` work together in constructing objects (:meth:`__new__` to create it, and :meth:`__init__` to customize it), no non-``None`` value may be returned by :meth:`__init__`; doing so will cause a :exc:`TypeError` to be raised at runtime.",
+    "previous": "Eftersom :meth:`__new__` och :meth:`__init__` arbetar tillsammans för att konstruera objekt (:meth:`__new__` för att skapa det och :meth:`__init__` för att anpassa det), får inget värde som inte är ``None`` returneras av :meth:`__init__`; om så sker kommer ett :exc:`TypeError` att uppstå vid körning.",
+    "proposal": "Eftersom :meth:`__new__` och :meth:`__init__` arbetar tillsammans för att konstruera objekt (:meth:`__new__` för att skapa det och :meth:`__init__` för att anpassa det), får inget värde som inte är ``None`` returneras av :meth:`__init__`; om så sker kommer ett :exc:`TypeError` att uppstå vid körning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:8984d140e8aac566736264c0afcf47d5:l:sv",
+    "source": "Called when the instance is about to be destroyed.  This is also called a finalizer or (improperly) a destructor.  If a base class has a :meth:`__del__` method, the derived class's :meth:`__del__` method, if any, must explicitly call it to ensure proper deletion of the base class part of the instance.",
+    "previous": "Anropas när instansen är på väg att förstöras.  Detta kallas också en finalizer eller (felaktigt) en destructor.  Om en basklass har en :meth:`__del__`\\-metod, måste den härledda klassens :meth:`__del__`\\-metod, om någon, uttryckligen anropa den för att säkerställa korrekt radering av basklassens del av instansen.",
+    "proposal": "Anropas när instansen är på väg att förstöras.  Detta kallas också en finaliserare eller (felaktigt) en destruktor.  Om en basklass har en :meth:`__del__`\\-metod, måste den härledda klassens :meth:`__del__`\\-metod, om någon, uttryckligen anropa den för att säkerställa korrekt radering av basklassens del av instansen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
