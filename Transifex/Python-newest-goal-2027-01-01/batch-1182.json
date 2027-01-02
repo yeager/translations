@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:07131b82d4ffa7437390e5b35701226d:l:sv",
+    "source": "This means that you can see how the object returned from a call to a mocked object has been used by interrogating the ``return_value`` mock:",
+    "previous": "Detta innebär att du kan se hur objektet som returneras från ett anrop till ett mockat objekt har använts genom att fråga ut mocken ``return_value``:",
+    "proposal": "Det innebär att du kan se hur objektet som returneras från ett anrop till ett mockobjekt har använts genom att undersöka mockobjektet i ``return_value``:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:4f95ff9150ecc34779ae5a970f299ec3:l:sv",
+    "source": "From here it is a simple step to configure and then make assertions about chained calls. Of course another alternative is writing your code in a more testable way in the first place...",
+    "previous": "Härifrån är det ett enkelt steg att konfigurera och sedan göra påståenden om kedjeanrop. Ett annat alternativ är förstås att skriva sin kod på ett mer testbart sätt från början...",
+    "proposal": "Härifrån är det ett enkelt steg att konfigurera och sedan kontrollera kedjeanrop. Ett annat alternativ är förstås att skriva sin kod på ett mer testbart sätt från början...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:af9cdb5589311e6ca794520d0372bb62:l:sv",
+    "source": "So, suppose we have some code that looks a little bit like this:",
+    "previous": "Anta att vi har en kod som ser ut ungefär så här:",
+    "proposal": "Anta att vi har en kod som ser ut ungefär så här:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:dc8a42e5eb6abecd9fb2ac50e33b36a8:l:sv",
+    "source": "Assuming that ``BackendProvider`` is already well tested, how do we test ``method()``? Specifically, we want to test that the code section ``# more code`` uses the response object in the correct way.",
+    "previous": "Om vi antar att ``BackendProvider`` redan är väl testad, hur testar vi då ``method()``? Specifikt vill vi testa att kodavsnittet ``# more code`` använder svarsobjektet på rätt sätt.",
+    "proposal": "Om vi antar att ``BackendProvider`` redan är väl testad, hur testar vi då ``method()``? Specifikt vill vi testa att kodavsnittet ``# more code`` använder svarsobjektet på rätt sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:9aa1d0781a7a4b7bcb9617022a56c06c:l:sv",
+    "source": "As this chain of calls is made from an instance attribute we can monkey patch the ``backend`` attribute on a ``Something`` instance. In this particular case we are only interested in the return value from the final call to ``start_call`` so we don't have much configuration to do. Let's assume the object it returns is 'file-like', so we'll ensure that our response object uses the builtin :func:`open` as its ``spec``.",
+    "previous": "Eftersom denna kedja av anrop görs från ett instansattribut kan vi ap-patcha attributet ``backend`` på en ``Something``\\-instans. I detta speciella fall är vi bara intresserade av returvärdet från det sista anropet till ``start_call`` så vi har inte mycket konfiguration att göra. Låt oss anta att objektet som returneras är \"filliknande\", så vi kommer att se till att vårt svarsobjekt använder den inbyggda :func:`open` som dess ``spec``.",
+    "proposal": "Eftersom denna kedja av anrop görs från ett instansattribut kan vi tillfälligt ersätta attributet ``backend`` på en ``Something``\\-instans. I detta speciella fall är vi bara intresserade av returvärdet från det sista anropet till ``start_call`` så vi har inte mycket konfiguration att göra. Låt oss anta att objektet som returneras är \"filliknande\", så vi kommer att se till att vårt svarsobjekt använder den inbyggda :func:`open` som dess ``spec``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:960013d51f698c79b772e7326f442547:l:sv",
+    "source": "To do this we create a mock instance as our mock backend and create a mock response object for it. To set the response as the return value for that final ``start_call`` we could do this::",
+    "previous": "För att göra detta skapar vi en mock-instans som vår mock-backend och skapar ett mock-svarsobjekt för det. För att ställa in svaret som returvärde för det slutliga ``start_call`` kan vi göra så här::",
+    "proposal": "För att göra detta skapar vi en mock-instans som vår mock-backend och skapar ett mock-svarsobjekt för det. För att ställa in svaret som returvärde för det slutliga ``start_call`` kan vi göra så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:8d4eeb078ee8862257470cda1038b171:l:sv",
+    "source": "mock_backend.get_endpoint.return_value.create_call.return_value.start_call.return_value = mock_response",
+    "previous": "mock_backend.get_endpoint.return_value.create_call.return_value.start_call.return_value = mock_response",
+    "proposal": "mock_backend.get_endpoint.return_value.create_call.return_value.start_call.return_value = mock_response",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:ec853f3b6980abdfb325114dda95dc6a:l:sv",
+    "source": "We can do that in a slightly nicer way using the :meth:`~Mock.configure_mock` method to directly set the return value for us::",
+    "previous": "Vi kan göra det på ett lite trevligare sätt genom att använda metoden :meth:`~Mock.configure_mock` för att direkt ställa in returvärdet åt oss::",
+    "proposal": "Vi kan göra det på ett lite trevligare sätt genom att använda metoden :meth:`~Mock.configure_mock` för att direkt ställa in returvärdet åt oss::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:9d326517fa16ee249e79927adf6d976f:l:sv",
+    "source": "With these we monkey patch the \"mock backend\" in place and can make the real call::",
+    "previous": "Med dessa kan vi sätta upp \"mock backend\" på plats och göra det riktiga anropet::",
+    "proposal": "Med dessa kan vi sätta upp \"mock backend\" på plats och göra det riktiga anropet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:c55f7d19f34c10083a77c5bfa86f7ba8:l:sv",
+    "source": "Using :attr:`~Mock.mock_calls` we can check the chained call with a single assert. A chained call is several calls in one line of code, so there will be several entries in ``mock_calls``. We can use :meth:`call.call_list` to create this list of calls for us::",
+    "previous": "Med hjälp av :attr:`~Mock.mock_calls` kan vi kontrollera det kedjade anropet med ett enda assert. Ett kedjeanrop är flera anrop i en kodrad, så det kommer att finnas flera poster i ``mock_calls``. Vi kan använda :meth:`call.call_list` för att skapa denna lista över anrop åt oss::",
+    "proposal": "Med hjälp av :attr:`~Mock.mock_calls` kan vi kontrollera det kedjade anropet med en enda kontroll. Ett kedjeanrop är flera anrop i en kodrad, så det kommer att finnas flera poster i ``mock_calls``. Vi kan använda :meth:`call.call_list` för att skapa denna lista över anrop åt oss::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:8be281dab5f447f61a59f85016a14ca6:l:sv",
+    "source": "Partial mocking",
+    "previous": "Delvis mocking",
+    "proposal": "Partiell mockning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:1d2c111d473096ace014ca12b0259e99:l:sv",
+    "source": "The :func:`patch decorator <patch>` is used here to mock out the ``date`` class in the module under test. The :attr:`~Mock.side_effect` attribute on the mock date class is then set to a lambda function that returns a real date. When the mock date class is called a real date will be constructed and returned by ``side_effect``. ::",
+    "previous": "Här används :func:`patch decorator <patch>` för att mocka ut klassen ``date`` i den modul som testas. Attributet :attr:`~Mock.side_effect` på mock date-klassen sätts sedan till en lambda-funktion som returnerar ett riktigt datum. När mock date-klassen anropas kommer ett verkligt datum att konstrueras och returneras av ``side_effect``. ::",
+    "proposal": "Här används :func:`patch decorator <patch>` för att mocka ut klassen ``date`` i den modul som testas. Attributet :attr:`~Mock.side_effect` på mockklassen för date sätts sedan till en lambda-funktion som returnerar ett riktigt datum. När mockklassen för date anropas kommer ett verkligt datum att konstrueras och returneras av ``side_effect``. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:7f36ebf6ddfdcf014201f81ab8feec10:l:sv",
+    "source": "Note that we don't patch :class:`datetime.date` globally, we patch ``date`` in the module that *uses* it. See :ref:`where to patch <where-to-patch>`.",
+    "previous": "Observera att vi inte patchar :class:`datetime.date` globalt, vi patchar ``date`` i modulen som *använder* den. Se :ref:`var man patchar <where-to-patch>`.",
+    "proposal": "Observera att vi inte patchar :class:`datetime.date` globalt, vi patchar ``date`` i modulen som *använder* den. Se :ref:`var man patchar <where-to-patch>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:38405ba7efb0f63c2f96dcff33b7b55b:l:sv",
+    "source": "When ``date.today()`` is called a known date is returned, but calls to the ``date(...)`` constructor still return normal dates. Without this you can find yourself having to calculate an expected result using exactly the same algorithm as the code under test, which is a classic testing anti-pattern.",
+    "previous": "När ``date.today()`` anropas returneras ett känt datum, men anrop till ``date(...)``\\-konstruktorn returnerar fortfarande normala datum. Utan detta kan det hända att du måste beräkna ett förväntat resultat med exakt samma algoritm som den kod som testas, vilket är ett klassiskt anti-mönster för testning.",
+    "proposal": "När ``date.today()`` anropas returneras ett känt datum, men anrop till ``date(...)``\\-konstruktorn returnerar fortfarande normala datum. Utan detta kan det hända att du måste beräkna ett förväntat resultat med exakt samma algoritm som den kod som testas, vilket är ett klassiskt anti-mönster för testning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:2be05a1b9c8a0b99a59bda69ddff36ad:l:sv",
+    "source": "Calls to the date constructor are recorded in the ``mock_date`` attributes (``call_count`` and friends) which may also be useful for your tests.",
+    "previous": "Anrop till datumkonstruktören registreras i ``mock_date``\\-attributen (``call_count`` och vänner), vilket också kan vara användbart för dina tester.",
+    "proposal": "Anrop till datumkonstruktören registreras i attributen för ``mock_date`` (till exempel ``call_count``), vilket också kan vara användbart för dina tester.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:fb074f1cc725f9d92b78dbe5081b6d45:l:sv",
+    "source": "An alternative way of dealing with mocking dates, or other builtin classes, is discussed in `this blog entry <https://williambert.online/2011/07/how-to-unit-testing-in-django-with-mocking-and-patching/>`_.",
+    "previous": "Ett alternativt sätt att hantera mocking dates, eller andra inbyggda klasser, diskuteras i `det här blogginlägget <https://williambert.online/2011/07/how-to-unit-testing-in-django-with-mocking-and-patching/>`_.",
+    "proposal": "Ett alternativt sätt att hantera mockning av datum, eller andra inbyggda klasser, diskuteras i `det här blogginlägget <https://williambert.online/2011/07/how-to-unit-testing-in-django-with-mocking-and-patching/>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:2fdf5edae29fc3586dc52784a17106e6:l:sv",
+    "source": "A Python generator is a function or method that uses the :keyword:`yield` statement to return a series of values when iterated over [#]_.",
+    "previous": "En Python-generator är en funktion eller metod som använder :keyword:`yield`\\-satsen för att returnera en serie värden när den itereras över [#]_.",
+    "proposal": "En Python-generator är en funktion eller metod som använder :keyword:`yield`\\-satsen för att returnera en serie värden när den itereras över [#]_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:fc900e617c27686ea96374c7f7a171da:l:sv",
+    "source": "A generator method / function is called to return the generator object. It is the generator object that is then iterated over. The protocol method for iteration is :meth:`~container.__iter__`, so we can mock this using a :class:`MagicMock`.",
+    "previous": "En generatormetod/funktion anropas för att returnera generatorobjektet. Det är generatorobjektet som sedan itereras över. Protokollmetoden för iteration är :meth:`~container.__iter__`, så vi kan mocka detta med hjälp av en :class:`MagicMock`.",
+    "proposal": "En generatormetod/funktion anropas för att returnera generatorobjektet. Det är generatorobjektet som sedan itereras över. Protokollmetoden för iteration är :meth:`~container.__iter__`, så vi kan mocka detta med hjälp av en :class:`MagicMock`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:fcba2190f05d6f5454237a8080cba9b5:l:sv",
+    "source": "Here's an example class with an \"iter\" method implemented as a generator:",
+    "previous": "Här är en exempelklass med en \"iter\"-metod som implementerats som en generator:",
+    "proposal": "Här är en exempelklass med en \"iter\"-metod som implementerats som en generator:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:dfbff807beac60b9df3c2f20135cca1c:l:sv",
+    "source": "How would we mock this class, and in particular its \"iter\" method?",
+    "previous": "Hur skulle vi mocka den här klassen, och i synnerhet dess \"iter\"-metod?",
+    "proposal": "Hur skulle vi mocka den här klassen, och i synnerhet dess \"iter\"-metod?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:b271c08de9156a0a8e7be9d9172b7320:l:sv",
+    "source": "To configure the values returned from the iteration (implicit in the call to :class:`list`), we need to configure the object returned by the call to ``foo.iter()``.",
+    "previous": "För att konfigurera de värden som returneras från iterationen (implicit i anropet till :class:`list`) måste vi konfigurera det objekt som returneras av anropet till ``foo.iter()``.",
+    "proposal": "För att konfigurera de värden som returneras från iterationen (implicit i anropet till :class:`list`) måste vi konfigurera det objekt som returneras av anropet till ``foo.iter()``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:f2c3b61e52191c12fba0c4f1acc376af:l:sv",
+    "source": "There are also generator expressions and more `advanced uses <http://www.dabeaz.com/coroutines/index.html>`_ of generators, but we aren't concerned about them here. A very good introduction to generators and how powerful they are is: `Generator Tricks for Systems Programmers <http://www.dabeaz.com/generators/>`_.",
+    "previous": "Det finns också generatoruttryck och mer `avancerade användningar <http://www.dabeaz.com/coroutines/index.html>`_ av generatorer, men det är inget vi ska ägna oss åt här. En mycket bra introduktion till generatorer och hur kraftfulla de är finns i: `Generator Tricks for Systems Programmers <http://www.dabeaz.com/generators/>`_.",
+    "proposal": "Det finns också generatoruttryck och mer `avancerade användningar <http://www.dabeaz.com/coroutines/index.html>`_ av generatorer, men det är inget vi ska ägna oss åt här. En mycket bra introduktion till generatorer och hur kraftfulla de är finns i: `Generator Tricks for Systems Programmers <http://www.dabeaz.com/generators/>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:ea21d8cddd3b7c54780397be91bb0e13:l:sv",
+    "source": "Applying the same patch to every test method",
+    "previous": "Tillämpa samma patch på alla testmetoder",
+    "proposal": "Tillämpa samma patch på alla testmetoder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:f218a0cf8eb856326ab5bab06aec9bf4:l:sv",
+    "source": "If you want several patches in place for multiple test methods the obvious way is to apply the patch decorators to every method. This can feel like unnecessary repetition. Instead, you can use :func:`patch` (in all its various forms) as a class decorator. This applies the patches to all test methods on the class. A test method is identified by methods whose names start with ``test``::",
+    "previous": "Om du vill ha flera patchar på plats för flera testmetoder är det uppenbara sättet att tillämpa patchdekoratorerna på varje metod. Detta kan kännas som en onödig upprepning. Istället kan du använda :func:`patch` (i alla dess olika former) som en klassdekorator. Detta applicerar patcharna på alla testmetoder i klassen. En testmetod identifieras av metoder vars namn börjar med ``test``::",
+    "proposal": "Om du vill ha flera patchar på plats för flera testmetoder är det uppenbara sättet att tillämpa patchdekoratorerna på varje metod. Detta kan kännas som en onödig upprepning. Istället kan du använda :func:`patch` (i alla dess olika former) som en klassdekorator. Detta applicerar patcharna på alla testmetoder i klassen. En testmetod identifieras av metoder vars namn börjar med ``test``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:f341cf08d42c99937fa3005721e7a395:l:sv",
+    "source": "An alternative way of managing patches is to use the :ref:`start-and-stop`. These allow you to move the patching into your ``setUp`` and ``tearDown`` methods. ::",
+    "previous": "Ett alternativt sätt att hantera patchar är att använda :ref:`start-and-stop`. Dessa gör att du kan flytta patchningen till dina metoder ``setUp`` och ``tearDown``. ::",
+    "proposal": "Ett alternativt sätt att hantera patchar är att använda :ref:`start-and-stop`. Dessa gör att du kan flytta patchningen till dina metoder ``setUp`` och ``tearDown``. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:e1c1d6c25e2b7cea29465e8b8fbee939:l:sv",
+    "source": "If you use this technique you must ensure that the patching is \"undone\" by calling ``stop``. This can be fiddlier than you might think, because if an exception is raised in the setUp then tearDown is not called. :meth:`unittest.TestCase.addCleanup` makes this easier::",
+    "previous": "Om du använder den här tekniken måste du se till att patchningen \"ångras\" genom att anropa ``stop``. Det här kan vara krångligare än man tror, för om ett undantag uppstår i setUp så anropas inte tearDown. :meth:`unittest.TestCase.addCleanup` gör det här enklare::",
+    "proposal": "Om du använder den här tekniken måste du se till att patchningen \"ångras\" genom att anropa ``stop``. Det här kan vara krångligare än man tror, för om ett undantag uppstår i setUp så anropas inte tearDown. :meth:`unittest.TestCase.addCleanup` gör det här enklare::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:a1adb09322b5b35841392d0bd81d0882:l:sv",
+    "source": "If we don't use ``autospec=True`` then the unbound method is patched out with a Mock instance instead, and isn't called with ``self``.",
+    "previous": "Om vi inte använder ``autospec=True`` så patchas den obundna metoden ut med en Mock-instans istället, och anropas inte med ``self``.",
+    "proposal": "Om vi inte använder ``autospec=True`` så patchas den obundna metoden ut med en Mock-instans istället, och anropas inte med ``self``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:53c171a5061e575f4d8faa05c7d1084d:l:sv",
+    "source": "Checking multiple calls with mock",
+    "previous": "Kontroll av flera anrop med mock",
+    "proposal": "Kontroll av flera anrop med mock",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:19d6de14bccefffec72492750a21427d:l:sv",
+    "source": "mock has a nice API for making assertions about how your mock objects are used.",
+    "previous": "mock har ett bra API för att göra påståenden om hur dina mock-objekt används.",
+    "proposal": "mock har ett bra API för att göra påståenden om hur dina mock-objekt används.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:8e5cd6dd4f054fa9aa6143368161ec4d:l:sv",
+    "source": "If your mock is only being called once you can use the :meth:`~Mock.assert_called_once_with` method that also asserts that the :attr:`~Mock.call_count` is one.",
+    "previous": "Om din mock bara anropas en gång kan du använda metoden :meth:`~Mock.assert_called_once_with` som också försäkrar att :attr:`~Mock.call_count` är ett.",
+    "proposal": "Om din mock bara anropas en gång kan du använda metoden :meth:`~Mock.assert_called_once_with` som också försäkrar att :attr:`~Mock.call_count` är ett.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:3395b8ccb6c28b152ceff8141ac93473:l:sv",
+    "source": "Both ``assert_called_with`` and ``assert_called_once_with`` make assertions about the *most recent* call. If your mock is going to be called several times, and you want to make assertions about *all* those calls you can use :attr:`~Mock.call_args_list`:",
+    "previous": "Både ``assert_called_with`` och ``assert_called_once_with`` gör påståenden om det *senaste* anropet. Om din mock kommer att anropas flera gånger och du vill göra påståenden om *alla* dessa anrop kan du använda :attr:`~Mock.call_args_list`:",
+    "proposal": "Både ``assert_called_with`` och ``assert_called_once_with`` gör påståenden om det *senaste* anropet. Om din mock kommer att anropas flera gånger och du vill göra påståenden om *alla* dessa anrop kan du använda :attr:`~Mock.call_args_list`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:83ecbbb10b8f8dd0564345e8eb5160cf:l:sv",
+    "source": "The :data:`call` helper makes it easy to make assertions about these calls. You can build up a list of expected calls and compare it to ``call_args_list``. This looks remarkably similar to the repr of the ``call_args_list``:",
+    "previous": "Med hjälpmedlet :data:`call` är det enkelt att göra påståenden om dessa anrop. Du kan bygga upp en lista över förväntade anrop och jämföra den med ``call_args_list``. Detta ser anmärkningsvärt likt ut som repr av ``call_args_list``:",
+    "proposal": "Med hjälpmedlet :data:`call` är det enkelt att göra påståenden om dessa anrop. Du kan bygga upp en lista över förväntade anrop och jämföra den med ``call_args_list``. Detta ser anmärkningsvärt likt ut som repr av ``call_args_list``:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:a948f98d00904308c8adf9b8335176e9:l:sv",
+    "source": "Coping with mutable arguments",
+    "previous": "Att hantera föränderliga argument",
+    "proposal": "Att hantera föränderliga argument",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:0f91a978857653b8368329496633ac58:l:sv",
+    "source": "Another situation is rare, but can bite you, is when your mock is called with mutable arguments. ``call_args`` and ``call_args_list`` store *references* to the arguments. If the arguments are mutated by the code under test then you can no longer make assertions about what the values were when the mock was called.",
+    "previous": "En annan situation är sällsynt, men kan bita dig, är när din mock anropas med mutabla argument. ``call_args`` och ``call_args_list`` lagrar *referenser* till argumenten. Om argumenten muteras av koden som testas kan du inte längre göra påståenden om vad värdena var när mocken anropades.",
+    "proposal": "Ett ovanligt fall som kan ställa till problem är när ditt mockobjekt anropas med muterbara argument. ``call_args`` och ``call_args_list`` lagrar *referenser* till argumenten. Om koden som testas ändrar argumenten kan du inte längre kontrollera vilka värden de hade när mockobjektet anropades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:feffb92730939adc6170342d2227d0d1:l:sv",
+    "source": "Here's some example code that shows the problem. Imagine the following functions defined in 'mymodule'::",
+    "previous": "Här är lite exempelkod som visar problemet. Föreställ dig följande funktioner definierade i 'mymodule'::",
+    "proposal": "Här är lite exempelkod som visar problemet. Föreställ dig följande funktioner definierade i 'mymodule'::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:08027206693f48abf2ccaa7b67fc76dc:l:sv",
+    "source": "def frob(val):\n    pass\n\ndef grob(val):\n    \"First frob and then clear val\"\n    frob(val)\n    val.clear()",
+    "previous": "def frob(val):\n    pass\n\ndef grob(val):\n    \"Först frob och sedan clear val\"\n    frob(val)\n    val.clear()",
+    "proposal": "def frob(val):\n    pass\n\ndef grob(val):\n    \"First frob and then clear val\"\n    frob(val)\n    val.clear()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:c695579006b9f3a874afcd75e87ea3e7:l:sv",
+    "source": "When we try to test that ``grob`` calls ``frob`` with the correct argument look what happens::",
+    "previous": "När vi försöker testa att ``grob`` anropar ``frob`` med rätt argument, se vad som händer::",
+    "proposal": "När vi försöker testa att ``grob`` anropar ``frob`` med rätt argument, se vad som händer::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:136ed00ef707c7ddacf6222f5002d28d:l:sv",
+    "source": ">>> with patch('mymodule.frob') as mock_frob:\n...     val = {6}\n...     mymodule.grob(val)\n...\n>>> val\nset()\n>>> mock_frob.assert_called_with({6})\nTraceback (most recent call last):\n    ...\nAssertionError: Expected: (({6},), {})\nCalled with: ((set(),), {})",
+    "previous": ">>> with patch('mymodule.frob') as mock_frob:\n...     val = {6}\n...     mymodule.grob(val)\n...\n>>> val\nset()\n>>> mock_frob.assert_called_with({6})\nTraceback (most recent call last):\n    ...\nAssertionError: Expected: (({6},), {})\nCalled with: ((set(),), {})",
+    "proposal": ">>> with patch('mymodule.frob') as mock_frob:\n...     val = {6}\n...     mymodule.grob(val)\n...\n>>> val\nset()\n>>> mock_frob.assert_called_with({6})\nTraceback (most recent call last):\n    ...\nAssertionError: Expected: (({6},), {})\nCalled with: ((set(),), {})",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:f4087c239160fbe72cf0cb7099d8fc14:l:sv",
+    "source": "One possibility would be for mock to copy the arguments you pass in. This could then cause problems if you do assertions that rely on object identity for equality.",
+    "previous": "En möjlighet skulle kunna vara att mock kopierar de argument du skickar in. Detta skulle då kunna orsaka problem om du gör påståenden som förlitar sig på objektidentitet för jämlikhet.",
+    "proposal": "En möjlighet skulle kunna vara att mock kopierar de argument du skickar in. Detta skulle då kunna orsaka problem om du gör påståenden som förlitar sig på objektidentitet för jämlikhet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:36d563df0b68fc4083e73675fbdc9782:l:sv",
+    "source": ">>> from copy import deepcopy\n>>> from unittest.mock import Mock, patch, DEFAULT\n>>> def copy_call_args(mock):\n...     new_mock = Mock()\n...     def side_effect(*args, **kwargs):\n...         args = deepcopy(args)\n...         kwargs = deepcopy(kwargs)\n...         new_mock(*args, **kwargs)\n...         return DEFAULT\n...     mock.side_effect = side_effect\n...     return new_mock\n...\n>>> with patch('mymodule.frob') as mock_frob:\n...     new_mock = copy_call_args(mock_frob)\n...     val = {6}\n...     mymodule.grob(val)\n...\n>>> new_mock.assert_called_with({6})\n>>> new_mock.call_args\ncall({6})",
+    "previous": ">>> from copy import deepcopy\n>>> from unittest.mock import Mock, patch, DEFAULT\n>>> def copy_call_args(mock):\n...     new_mock = Mock()\n...     def side_effect(*args, **kwargs):\n...         args = deepcopy(args)\n...         kwargs = deepcopy(kwargs)\n...         new_mock(*args, **kwargs)\n...         return DEFAULT\n...     mock.side_effect = side_effect\n...     return new_mock\n...\n>>> with patch('mymodule.frob') as mock_frob:\n...     new_mock = copy_call_args(mock_frob)\n...     val = {6}\n...     mymodule.grob(val)\n...\n>>> new_mock.assert_called_with({6})\n>>> new_mock.call_args\ncall({6})",
+    "proposal": ">>> from copy import deepcopy\n>>> from unittest.mock import Mock, patch, DEFAULT\n>>> def copy_call_args(mock):\n...     new_mock = Mock()\n...     def side_effect(*args, **kwargs):\n...         args = deepcopy(args)\n...         kwargs = deepcopy(kwargs)\n...         new_mock(*args, **kwargs)\n...         return DEFAULT\n...     mock.side_effect = side_effect\n...     return new_mock\n...\n>>> with patch('mymodule.frob') as mock_frob:\n...     new_mock = copy_call_args(mock_frob)\n...     val = {6}\n...     mymodule.grob(val)\n...\n>>> new_mock.assert_called_with({6})\n>>> new_mock.call_args\ncall({6})",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
