@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--secrets:s:dc51ea2a2d63a2b7aa1fd3b08efbb68b:l:sv",
+    "source": "Other functions",
+    "previous": "Övriga funktioner",
+    "proposal": "Övriga funktioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--secrets:s:db370bdb384418aa220dd1402f01d117:l:sv",
+    "source": "Recipes and best practices",
+    "previous": "Recept och bästa praxis",
+    "proposal": "Recept och bästa praxis",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--secrets:s:cca5d7f4e091e180e26be94b10fe964c:l:sv",
+    "source": "Generate an eight-character alphanumeric password:",
+    "previous": "Skapa ett alfanumeriskt lösenord med åtta tecken:",
+    "proposal": "Skapa ett alfanumeriskt lösenord med åtta tecken:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--secrets:s:a0edc6b5adef1630f6617d4558c362d2:l:sv",
+    "source": "import string\nimport secrets\nalphabet = string.ascii_letters + string.digits\npassword = ''.join(secrets.choice(alphabet) for i in range(8))",
+    "previous": "import string\nimport secrets\nalphabet = string.ascii_letters + string.digits\npassword = ''.join(secrets.choice(alphabet) for i in range(8))",
+    "proposal": "import string\nimport secrets\nalphabet = string.ascii_letters + string.digits\npassword = ''.join(secrets.choice(alphabet) for i in range(8))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--secrets:s:126054a9b4e09a052868e81f8963cdef:l:sv",
+    "source": "Applications should not :cwe:`store passwords in a recoverable format <257>`, whether plain text or encrypted.  They should be salted and hashed using a cryptographically strong one-way (irreversible) hash function.",
+    "previous": "Program bör inte :cwe:`lagra lösenord i ett återställbart format <257>`, vare sig i klartext eller krypterat.  De bör saltas och hashas med hjälp av en kryptografiskt stark envägs (irreversibel) hashfunktion.",
+    "proposal": "Program bör inte :cwe:`lagra lösenord i ett återställbart format <257>`, vare sig i klartext eller krypterat. Lösenorden bör saltas och hashvärden beräknas med en kryptografiskt stark envägshashfunktion (irreversibel).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--secrets:s:0e5cbeb8719e451f30b80aec09c6e406:l:sv",
+    "source": "Generate a ten-character alphanumeric password with at least one lowercase character, at least one uppercase character, and at least three digits:",
+    "previous": "Skapa ett alfanumeriskt lösenord på tio tecken med minst en gemen bokstav, minst en versal bokstav och minst tre siffror:",
+    "proposal": "Skapa ett alfanumeriskt lösenord på tio tecken med minst en gemen bokstav, minst en versal bokstav och minst tre siffror:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--secrets:s:89a1fb08d3c9d95668ba029b7db815f5:l:sv",
+    "source": "import string\nimport secrets\nalphabet = string.ascii_letters + string.digits\nwhile True:\n    password = ''.join(secrets.choice(alphabet) for i in range(10))\n    if (any(c.islower() for c in password)\n            and any(c.isupper() for c in password)\n            and sum(c.isdigit() for c in password) >= 3):\n        break",
+    "previous": "import string\nimport secrets\nalphabet = string.ascii_letters + string.digits\nwhile True:\n    password = ''.join(secrets.choice(alphabet) for i in range(10))\n    if (any(c.islower() for c in password)\n            and any(c.isupper() for c in password)\n            and sum(c.isdigit() for c in password) >= 3):\n        break",
+    "proposal": "import string\nimport secrets\nalphabet = string.ascii_letters + string.digits\nwhile True:\n    password = ''.join(secrets.choice(alphabet) for i in range(10))\n    if (any(c.islower() for c in password)\n            and any(c.isupper() for c in password)\n            and sum(c.isdigit() for c in password) >= 3):\n        break",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--secrets:s:eb1cf60fc2648fddd09c5b7b85d013d5:l:sv",
+    "source": "Generate an `XKCD-style passphrase <https://xkcd.com/936/>`_:",
+    "previous": "Generera en `XKCD-liknande lösenfras <https://xkcd.com/936/>`_:",
+    "proposal": "Generera en `XKCD-liknande lösenfras <https://xkcd.com/936/>`_:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--secrets:s:81b9e52e88691db0a7d7ba11433f137f:l:sv",
+    "source": "import secrets\n# On standard Linux systems, use a convenient dictionary file.\n# Other platforms may need to provide their own word-list.\nwith open('/usr/share/dict/words') as f:\n    words = [word.strip() for word in f]\n    password = ' '.join(secrets.choice(words) for i in range(4))",
+    "previous": "import secrets\n# On standard Linux systems, use a convenient dictionary file.\n# Other platforms may need to provide their own word-list.\nwith open('/usr/share/dict/words') as f:\n    words = [word.strip() for word in f]\n    password = ' '.join(secrets.choice(words) for i in range(4))",
+    "proposal": "import secrets\n# On standard Linux systems, use a convenient dictionary file.\n# Other platforms may need to provide their own word-list.\nwith open('/usr/share/dict/words') as f:\n    words = [word.strip() for word in f]\n    password = ' '.join(secrets.choice(words) for i in range(4))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--secrets:s:010b9f8e7216b9c1720bde4f802ddd39:l:sv",
+    "source": "Generate a hard-to-guess temporary URL containing a security token suitable for password recovery applications:",
+    "previous": "Generera en tillfällig URL som är svår att gissa sig till och som innehåller en säkerhetstoken som är lämplig för applikationer för återställning av lösenord:",
+    "proposal": "Generera en tillfällig URL som är svår att gissa sig till och som innehåller en säkerhetstoken som är lämplig för applikationer för återställning av lösenord:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--secrets:s:b1065ece33f45a1cf3d6b2ee1ad3843d:l:sv",
+    "source": "import secrets\nurl = 'https://example.com/reset=' + secrets.token_urlsafe()",
+    "previous": "import secrets\nurl = 'https://example.com/reset=' + secrets.token_urlsafe()",
+    "proposal": "import secrets\nurl = 'https://example.com/reset=' + secrets.token_urlsafe()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--security_warnings:s:ff588b0cd2586f88f127891aa155a8e7:l:sv",
+    "source": "Security Considerations",
+    "previous": "Säkerhetsöverväganden",
+    "proposal": "Säkerhetsöverväganden",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--security_warnings:s:d958d0eac4f6e272eec73a017b22e9da:l:sv",
+    "source": "The following modules have specific security considerations:",
+    "previous": "Följande moduler har specifika säkerhetsaspekter:",
+    "proposal": "Följande moduler har specifika säkerhetsaspekter:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--security_warnings:s:d005bdc1b1a4668e46355b45e08f80c9:l:sv",
+    "source": ":mod:`base64`: :ref:`base64 security considerations <base64-security>` in :rfc:`4648`",
+    "previous": ":mod:`base64`: :ref:`base64 säkerhetsöverväganden <base64-security>` i :rfc:`4648`",
+    "proposal": ":mod:`base64`: :ref:`base64 säkerhetsöverväganden <base64-security>` i :rfc:`4648`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--security_warnings:s:47f673edd8e3192480448c5e33cda323:l:sv",
+    "source": ":mod:`hashlib`: :ref:`all constructors take a \"usedforsecurity\" keyword-only argument disabling known insecure and blocked algorithms <hashlib-usedforsecurity>`",
+    "previous": ":mod:`hashlib`: :ref:`all constructors take a \"usedforsecurity\" keyword-only argument disabling known insecure and blocked algorithms <hashlib-usedforsecurity>`",
+    "proposal": ":mod:`hashlib`: :ref:`alla konstruktorer tar ett nyckelordsargument, usedforsecurity, som inaktiverar kända osäkra och blockerade algoritmer <hashlib-usedforsecurity>`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--security_warnings:s:d36f4328218bcf6e99d8fe4061fc2c88:l:sv",
+    "source": ":mod:`http.server` is not suitable for production use, only implementing basic security checks. See the :ref:`security considerations <http.server-security>`.",
+    "previous": ":mod:`http.server` är inte lämplig för produktionsanvändning, utan implementerar endast grundläggande säkerhetskontroller. Se :ref:`säkerhetsöverväganden <http.server-security>`.",
+    "proposal": ":mod:`http.server` är inte lämplig för produktionsanvändning, utan implementerar endast grundläggande säkerhetskontroller. Se :ref:`säkerhetsöverväganden <http.server-security>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--security_warnings:s:18f5b03e384aadc558325e2f691b4d32:l:sv",
+    "source": ":mod:`logging`: :ref:`Logging configuration uses eval() <logging-eval-security>`",
+    "previous": ":mod:`logging`: :ref:`Loggningskonfiguration använder eval() <logging-eval-security>`",
+    "proposal": ":mod:`logging`: :ref:`Loggningskonfiguration använder eval() <logging-eval-security>`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--security_warnings:s:53b1021e9da581f93767fa52ab19ccc8:l:sv",
+    "source": ":mod:`multiprocessing`: :ref:`Connection.recv() uses pickle <multiprocessing-recv-pickle-security>`",
+    "previous": ":mod:`multiprocessing`: :ref:`Connection.recv() använder pickle <multiprocessing-recv-pickle-security>`",
+    "proposal": ":mod:`multiprocessing`: :ref:`Connection.recv() använder pickle <multiprocessing-recv-pickle-security>`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--security_warnings:s:a9eae838bcfe6ad3b1643816f4fc3047:l:sv",
+    "source": ":mod:`random` shouldn't be used for security purposes, use :mod:`secrets` instead",
+    "previous": ":mod:`random` bör inte användas för säkerhetsändamål, använd :mod:`secrets` istället",
+    "proposal": ":mod:`random` bör inte användas för säkerhetsändamål. Använd :mod:`secrets` i stället",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--security_warnings:s:ca862d7a685eae01d1e0fe6d8e015727:l:sv",
+    "source": ":mod:`shelve`: :ref:`shelve is based on pickle and thus unsuitable for dealing with untrusted sources <shelve-security>`",
+    "previous": ":mod:`shelve`: :ref:`shelve baseras på pickle och är därför olämplig för hantering av opålitliga källor <shelve-security>`",
+    "proposal": ":mod:`shelve`: :ref:`shelve bygger på pickle och är därför olämplig för hantering av källor som inte är betrodda <shelve-security>`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--security_warnings:s:5760a98fa8732594dbe23d7b5d3028e3:l:sv",
+    "source": ":mod:`ssl`: :ref:`SSL/TLS security considerations <ssl-security>`",
+    "previous": ":mod:`ssl`: :ref:`SSL/TLS säkerhetsaspekter <ssl-security>`",
+    "proposal": ":mod:`ssl`: :ref:`Säkerhetsöverväganden för SSL/TLS <ssl-security>`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--security_warnings:s:0c78609ef60c1161254f8aefb95ad0de:l:sv",
+    "source": ":mod:`subprocess`: :ref:`Subprocess security considerations <subprocess-security>`",
+    "previous": ":mod:`subprocess`: :ref:`Säkerhetsöverväganden för underprocess <subprocess-security>`",
+    "proposal": ":mod:`subprocess`: :ref:`Säkerhetsöverväganden för underprocess <subprocess-security>`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--security_warnings:s:4915805e931fb1b29fdee8872eff4867:l:sv",
+    "source": ":mod:`tempfile`: :ref:`mktemp is deprecated due to vulnerability to race conditions <tempfile-mktemp-deprecated>`",
+    "previous": ":mod:`tempfile`: :ref:`mktemp är föråldrad på grund av sårbarhet för tävlingsförhållanden <tempfile-mktemp-deprecated>`",
+    "proposal": ":mod:`tempfile`: :ref:`mktemp är föråldrad på grund av risken för kapplöpningsvillkor <tempfile-mktemp-deprecated>`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--security_warnings:s:abecb7231f5f7c60393143b82e990f0c:l:sv",
+    "source": ":mod:`xml`: :ref:`XML security <xml-security>`",
+    "previous": ":mod:`xml`: :ref:`XML-säkerhet <xml-security>`",
+    "proposal": ":mod:`xml`: :ref:`XML-säkerhet <xml-security>`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--security_warnings:s:aa256eb14664a14bb49ebce2bee14688:l:sv",
+    "source": ":mod:`zipfile`: :ref:`maliciously prepared .zip files can cause disk volume exhaustion <zipfile-resources-limitations>`",
+    "previous": ":mod:`zipfile`: :ref:`\"Illvilligt förberedda .zip-filer kan orsaka utarmning av diskvolymen <zipfile-resources-limitations>`",
+    "proposal": ":mod:`zipfile`: :ref:`illvilligt utformade .zip-filer kan fylla diskvolymen <zipfile-resources-limitations>`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--security_warnings:s:4d176b8a8f76e3302d1c0e9443566587:l:sv",
+    "source": "The :option:`-I` command line option can be used to run Python in isolated mode. When it cannot be used, the :option:`-P` option or the :envvar:`PYTHONSAFEPATH` environment variable can be used to not prepend a potentially unsafe path to :data:`sys.path` such as the current directory, the script's directory or an empty string.",
+    "previous": "Kommandoradsalternativet :option:`\\-I` kan användas för att köra Python i isolerat läge. När det inte kan användas, kan alternativet :option:`\\-P` eller miljövariabeln :envvar:`PYTHONSAFEPATH` användas för att inte lägga till en potentiellt osäker sökväg till :data:`sys.path`, till exempel den aktuella katalogen, skriptets katalog eller en tom sträng.",
+    "proposal": "Kommandoradsalternativet :option:`-I` kan användas för att köra Python i isolerat läge. När det inte kan användas kan alternativet :option:`-P` eller miljövariabeln :envvar:`PYTHONSAFEPATH` användas för att undvika att en potentiellt osäker sökväg läggs först i :data:`sys.path`, till exempel den aktuella katalogen, skriptets katalog eller en tom sträng.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--security_warnings:s:71cc3c3cb63105a55031618984b9fb0d:l:sv",
+    "source": "security considerations",
+    "previous": "säkerhetsöverväganden",
+    "proposal": "säkerhetsöverväganden",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:33d4a5b1dc64c70309ed78916c0931dd:l:sv",
+    "source": ":mod:`!select` --- Waiting for I/O completion",
+    "previous": ":mod:`!select` --- Väntar på att I/O ska slutföras",
+    "proposal": ":mod:`!select` --- Väntar på att I/O ska slutföras",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:f805962303e37d6286195310f04af8d3:l:sv",
+    "source": "This module provides access to the :c:func:`!select` and :c:func:`!poll` functions available in most operating systems, :c:func:`!devpoll` available on Solaris and derivatives, :c:func:`!epoll` available on Linux 2.5+ and :c:func:`!kqueue` available on most BSD. Note that on Windows, it only works for sockets; on other operating systems, it also works for other file types (in particular, on Unix, it works on pipes). It cannot be used on regular files to determine whether a file has grown since it was last read.",
+    "previous": "Den här modulen ger tillgång till funktionerna :c:func:`!select` och :c:func:`!poll` som finns i de flesta operativsystem, :c:func:`!devpoll` som finns på Solaris och derivat, :c:func:`!epoll` som finns på Linux 2.5+ och :c:func:`!kqueue` som finns på de flesta BSD. Observera att på Windows fungerar det bara för sockets; på andra operativsystem fungerar det även för andra filtyper (i synnerhet på Unix fungerar det på pipes). Det kan inte användas på vanliga filer för att avgöra om en fil har vuxit sedan den senast lästes.",
+    "proposal": "Den här modulen ger tillgång till funktionerna :c:func:`!select` och :c:func:`!poll` som finns i de flesta operativsystem, :c:func:`!devpoll` som finns på Solaris och dess derivat, :c:func:`!epoll` som finns på Linux 2.5 och senare samt :c:func:`!kqueue` som finns på de flesta BSD-system. Observera att den på Windows bara fungerar för sockets. På andra operativsystem fungerar den även för andra filtyper, särskilt rör på Unix. Den kan inte användas på vanliga filer för att avgöra om en fil har vuxit sedan den senast lästes.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:8c751c4aab0db0b811cdfbddf0b4ea56:l:sv",
+    "source": "Availability",
+    "previous": "Tillgänglighet",
+    "proposal": "Tillgänglighet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:3f6daa62d1f031af81635b38661fa76e:l:sv",
+    "source": "This module does not work or is not available on WebAssembly. See :ref:`wasm-availability` for more information.",
+    "previous": "Den här modulen fungerar inte eller är inte tillgänglig på WebAssembly. Se :ref:`wasm-availability` för mer information.",
+    "proposal": "Den här modulen fungerar inte eller är inte tillgänglig på WebAssembly. Se :ref:`wasm-availability` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:159d22fd38e0bf5c981a5e2011bdaaeb:l:sv",
+    "source": "The module defines the following:",
+    "previous": "Modulen definierar följande:",
+    "proposal": "Modulen definierar följande:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:d598ded2e63dc44171114dccef3932ee:l:sv",
+    "source": "A deprecated alias of :exc:`OSError`.",
+    "previous": "Ett föråldrat alias för :exc:`OSError`.",
+    "proposal": "Ett föråldrat alias för :exc:`OSError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:68f85cf6c4376e597408114650e58787:l:sv",
+    "source": "Following :pep:`3151`, this class was made an alias of :exc:`OSError`.",
+    "previous": "Efter :pep:`3151` gjordes denna klass till ett alias för :exc:`OSError`.",
+    "proposal": "Efter :pep:`3151` gjordes denna klass till ett alias för :exc:`OSError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:21a382acc255bd02ea4b7358fab76f82:l:sv",
+    "source": ":c:func:`!devpoll` objects are linked to the number of file descriptors allowed at the time of instantiation. If your program reduces this value, :c:func:`!devpoll` will fail. If your program increases this value, :c:func:`!devpoll` may return an incomplete list of active file descriptors.",
+    "previous": ":c:func:`!devpoll`\\-objekt är kopplade till det antal filbeskrivare som är tillåtna vid instantiering. Om ditt program minskar detta värde kommer :c:func:`!devpoll` att misslyckas. Om ditt program ökar detta värde kan :c:func:`!devpoll` returnera en ofullständig lista över aktiva filbeskrivare.",
+    "proposal": ":c:func:`!devpoll`\\-objekt är kopplade till det antal filbeskrivare som är tillåtna vid instantiering. Om ditt program minskar detta värde kommer :c:func:`!devpoll` att misslyckas. Om ditt program ökar detta värde kan :c:func:`!devpoll` returnera en ofullständig lista över aktiva filbeskrivare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:20b954bc8eb737ad89a54d97fe802a4c:l:sv",
+    "source": "The new file descriptor is :ref:`non-inheritable <fd_inheritance>`.",
+    "previous": "Den nya filbeskrivaren är :ref:`icke-ärftlig <fd_inheritance>`.",
+    "proposal": "Den nya filbeskrivaren är :ref:`icke-ärftlig <fd_inheritance>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:807fe4b350734af34d65a4bf714f817b:l:sv",
+    "source": "The new file descriptor is now non-inheritable.",
+    "previous": "Den nya filbeskrivaren är nu inte ärftlig.",
+    "proposal": "Den nya filbeskrivaren är nu inte ärftlig.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:6b540418d4e9de674693403920c0da17:l:sv",
+    "source": "*flags* is deprecated and completely ignored.  However, when supplied, its value must be ``0`` or ``select.EPOLL_CLOEXEC``, otherwise ``OSError`` is raised.",
+    "previous": "*flags* är föråldrad och ignoreras helt.  Men när den anges måste dess värde vara ``0`` eller ``select.EPOLL_CLOEXEC``, annars uppstår ``OSError``.",
+    "proposal": "*flags* är föråldrad och ignoreras helt.  Men när den anges måste dess värde vara ``0`` eller ``select.EPOLL_CLOEXEC``, annars uppstår ``OSError``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:25a56fb8db37570576cbfa5e80bc1c93:l:sv",
+    "source": "See the :ref:`epoll-objects` section below for the methods supported by epolling objects.",
+    "previous": "Se avsnittet :ref:`epoll-objects` nedan för de metoder som stöds av epolling-objekt.",
+    "proposal": "Se avsnittet :ref:`epoll-objects` nedan för de metoder som stöds av epoll-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:f3daa12efbb60d1adaf603c9266c2b58:l:sv",
+    "source": "``epoll`` objects support the context management protocol: when used in a :keyword:`with` statement, the new file descriptor is automatically closed at the end of the block.",
+    "previous": "``epoll``\\ -objekt stöder protokollet för kontexthantering: när de används i en :keyword:`with`\\-sats stängs den nya filbeskrivaren automatiskt i slutet av blocket.",
+    "proposal": "Objekt av typen ``epoll`` stöder protokollet för kontexthantering. När de används i en :keyword:`with`-sats stängs den nya filbeskrivaren automatiskt i slutet av blocket.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
