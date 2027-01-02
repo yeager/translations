@@ -96,3 +96,15 @@ Denna tabell ersätter äldre status för samma projekt ovan. Antalen gäller re
 Webbplatsfilen och legal köades i webbläsaren. Språkfilen avvisades med meddelandet att en uppladdning redan pågick. Vid kontroll före återstående import matchade hosted 75/80, languages 719/799, legal 229/251, website-crm 436/446 och website 1 028/1 029. En avvikelse utanför avsedda ändringar i website behöver undersökas. Publicering är ännu inte verifierad i sin helhet. Se weblate-review-checkpoint.tar.gz.
 
 RPGWorldApp fortsättning på saknade måltexter pågår. 115 av 3 969 unika saknade källtexter har gåtts igenom i ordning. Arbetsförslag finns i rpgworldapp-review-progress.tar.gz och är ännu inte publicerade som helfil.
+
+## Senaste kontrollen
+
+Scribus dokumenterar Transifex som översättningsplattform för svenska i [projektets översättningsarkiv](https://github.com/scribusproject/scribus-translations). [ScribusStable på Transifex](https://explore.transifex.com/scribus/scribusstable/) listar svenska. Versionerna behöver jämföras separat innan överföring.
+
+KiCads v9-fil accepterades i webbläsaren för import. Senaste återläsning gav 9 986 av 10 124 matchande v9-poster, 11 688 av 11 693 i v10, 15 701 av 15 717 i master och 148 av 154 i ordlistan. Fullständig import är ännu inte verifierad.
+
+OpenWrt har 15 ytterligare helfilsimporter i kö efter jämförelse med livefiler. Uppgifterna rapporterade ännu inte slutförd körning vid senaste kontrollen. Se openwrt-retry-checkpoint.tar.gz.
+
+Weblates mindre komponenter har 95 verifierade API-rättelser och 25 redan på plats. För application, documentation och javascript pågår kontroll och publicering per post eftersom hämtning av originalfilerna gav HTTP 423. Se weblate-publication-progress.tar.gz.
+
+RPGWorldApp har 257 genomgångna unika saknade källtexter av 3 969. Verktygskontroll för den senaste delmängden och fortsatt språkgranskning pågår. Fullständiga måltexter är ännu inte klara.
