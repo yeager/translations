@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:a4fcc0c86562fa514db8790dad75771b:l:sv",
+    "source": "A newly written class can inherit directly from one of the abstract base classes.  The class must supply the required abstract methods.  The remaining mixin methods come from inheritance and can be overridden if desired.  Other methods may be added as needed:",
+    "previous": "En nyskriven klass kan ärva direkt från en av de abstrakta basklasserna.  Klassen måste tillhandahålla de abstrakta metoder som krävs.  De återstående mixin-metoderna kommer från arv och kan åsidosättas om så önskas.  Andra metoder kan läggas till efter behov:",
+    "proposal": "En nyskriven klass kan ärva direkt från en av de abstrakta basklasserna.  Klassen måste tillhandahålla de abstrakta metoder som krävs.  De återstående mixin-metoderna kommer från arv och kan åsidosättas om så önskas.  Andra metoder kan läggas till efter behov:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:86a75b5c0d04ad6bfeeaae48342dfbb9:l:sv",
+    "source": "class C(Sequence):                      # Direct inheritance\n    def __init__(self): ...             # Extra method not required by the ABC\n    def __getitem__(self, index):  ...  # Required abstract method\n    def __len__(self):  ...             # Required abstract method\n    def count(self, value): ...         # Optionally override a mixin method",
+    "previous": "class C(Sequence):                      # Direct inheritance\n    def __init__(self): ...             # Extra method not required by the ABC\n    def __getitem__(self, index):  ...  # Required abstract method\n    def __len__(self):  ...             # Required abstract method\n    def count(self, value): ...         # Optionally override a mixin method",
+    "proposal": "class C(Sequence):                      # Direct inheritance\n    def __init__(self): ...             # Extra method not required by the ABC\n    def __getitem__(self, index):  ...  # Required abstract method\n    def __len__(self):  ...             # Required abstract method\n    def count(self, value): ...         # Optionally override a mixin method",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:021cc607c4e54a5ef34418424430c60f:l:sv",
+    "source": "Existing classes and built-in classes can be registered as \"virtual subclasses\" of the ABCs.  Those classes should define the full API including all of the abstract methods and all of the mixin methods. This lets users rely on :func:`issubclass` or :func:`isinstance` tests to determine whether the full interface is supported.  The exception to this rule is for methods that are automatically inferred from the rest of the API:",
+    "previous": "Befintliga klasser och inbyggda klasser kan registreras som \"virtuella underklasser\" av ABC.  Dessa klasser bör definiera hela API:et, inklusive alla abstrakta metoder och alla mixin-metoder. Detta gör att användare kan förlita sig på :func:`issubclass` eller :func:`isinstance`\\-tester för att avgöra om det fullständiga gränssnittet stöds.  Undantaget från denna regel är för metoder som automatiskt härleds från resten av API:et:",
+    "proposal": "Befintliga klasser och inbyggda klasser kan registreras som \"virtuella underklasser\" av ABC.  Dessa klasser bör definiera hela API:et, inklusive alla abstrakta metoder och alla mixin-metoder. Detta gör att användare kan förlita sig på :func:`issubclass` eller :func:`isinstance`\\-tester för att avgöra om det fullständiga gränssnittet stöds.  Undantaget från denna regel är för metoder som automatiskt härleds från resten av API:et:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:b3becea4eb481f2eb1647f2a57e4db14:l:sv",
+    "source": "class D:                                 # No inheritance\n    def __init__(self): ...              # Extra method not required by the ABC\n    def __getitem__(self, index):  ...   # Abstract method\n    def __len__(self):  ...              # Abstract method\n    def count(self, value): ...          # Mixin method\n    def index(self, value): ...          # Mixin method\n\nSequence.register(D)                     # Register instead of inherit",
+    "previous": "class D:                                 # No inheritance\n    def __init__(self): ...              # Extra method not required by the ABC\n    def __getitem__(self, index):  ...   # Abstract method\n    def __len__(self):  ...              # Abstract method\n    def count(self, value): ...          # Mixin method\n    def index(self, value): ...          # Mixin method\n\nSequence.register(D)                     # Register instead of inherit",
+    "proposal": "class D:                                 # No inheritance\n    def __init__(self): ...              # Extra method not required by the ABC\n    def __getitem__(self, index):  ...   # Abstract method\n    def __len__(self):  ...              # Abstract method\n    def count(self, value): ...          # Mixin method\n    def index(self, value): ...          # Mixin method\n\nSequence.register(D)                     # Register instead of inherit",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:365b1353109875baf2768f780e33585d:l:sv",
+    "source": "In this example, class :class:`!D` does not need to define ``__contains__``, ``__iter__``, and ``__reversed__`` because the :ref:`in-operator <comparisons>`, the :term:`iteration <iterable>` logic, and the :func:`reversed` function automatically fall back to using ``__getitem__`` and ``__len__``.",
+    "previous": "I det här exemplet behöver klassen :class:`!D` inte definiera ``__contains__``, ``__iter__`` och ``__reversed__`` eftersom logiken :ref:`in-operator <comparisons>`, logiken :term:`iteration <iterable>` och funktionen :func:`reversed` automatiskt faller tillbaka till att använda ``__getitem__`` och ``__len__``.",
+    "proposal": "I det här exemplet behöver klassen :class:`!D` inte definiera ``__contains__``, ``__iter__`` och ``__reversed__`` eftersom logiken för :ref:`in-operatorn <comparisons>`, :term:`iteration <iterable>` och funktionen :func:`reversed` automatiskt använder ``__getitem__`` och ``__len__`` som reservlösning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:214e866e6d7ac00070edd8d3a5565082:l:sv",
+    "source": "Some simple interfaces are directly recognizable by the presence of the required methods (unless those methods have been set to :const:`None`):",
+    "previous": "Vissa enkla gränssnitt är direkt igenkännliga genom att de nödvändiga metoderna finns (såvida inte dessa metoder har ställts in på :const:`None`):",
+    "proposal": "Vissa enkla gränssnitt är direkt igenkännliga genom att de nödvändiga metoderna finns (såvida inte dessa metoder har ställts in på :const:`None`):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:e98e3bf9908f381175db8d77fd6916c1:l:sv",
+    "source": "class E:\n    def __iter__(self): ...\n    def __next__(self): ...",
+    "previous": "class E:\n    def __iter__(self): ...\n    def __next__(self): ...",
+    "proposal": "class E:\n    def __iter__(self): ...\n    def __next__(self): ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:45f4e823e9b20b343fe87cb0b246056f:l:sv",
+    "source": "Complex interfaces do not support this last technique because an interface is more than just the presence of method names.  Interfaces specify semantics and relationships between methods that cannot be inferred solely from the presence of specific method names.  For example, knowing that a class supplies ``__getitem__``, ``__len__``, and ``__iter__`` is insufficient for distinguishing a :class:`Sequence` from a :class:`Mapping`.",
+    "previous": "Komplexa gränssnitt stöder inte denna sista teknik eftersom ett gränssnitt är mer än bara förekomsten av metodnamn.  Gränssnitt specificerar semantik och relationer mellan metoder som inte kan härledas enbart från förekomsten av specifika metodnamn.  Att veta att en klass tillhandahåller ``__getitem__``, ``__len__`` och ``__iter__`` är till exempel inte tillräckligt för att skilja en :class:`Sequence` från en :class:`Mapping`.",
+    "proposal": "Komplexa gränssnitt stöder inte denna sista teknik eftersom ett gränssnitt är mer än bara förekomsten av metodnamn.  Gränssnitt specificerar semantik och relationer mellan metoder som inte kan härledas enbart från förekomsten av specifika metodnamn.  Att veta att en klass tillhandahåller ``__getitem__``, ``__len__`` och ``__iter__`` är till exempel inte tillräckligt för att skilja en :class:`Sequence` från en :class:`Mapping`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:468d82b1d3cd16d37f3e2aa8210f3a87:l:sv",
+    "source": "These abstract classes now support ``[]``. See :ref:`types-genericalias` and :pep:`585`.",
+    "previous": "Dessa abstrakta klasser har nu stöd för ``[]``. Se :ref:`types-genericalias` och :pep:`585`.",
+    "proposal": "Dessa abstrakta klasser har nu stöd för ``[]``. Se :ref:`types-genericalias` och :pep:`585`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:1aa8297cdba233c8d314d10a0c455624:l:sv",
+    "source": "Collections Abstract Base Classes",
+    "previous": "Samlingar Abstrakta basklasser",
+    "proposal": "Abstrakta basklasser för samlingar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:2a2cf9584c16f71762469bd32f5fce2a:l:sv",
+    "source": "ABC",
+    "previous": "ABC",
+    "proposal": "ABC",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:7de8ace6d51002d79aa0040d6cbe2f42:l:sv",
+    "source": "Inherits from",
+    "previous": "Ärver från",
+    "proposal": "Ärver från",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:f126d805dbfe8098ef468b093436c30f:l:sv",
+    "source": "Abstract Methods",
+    "previous": "Abstrakta metoder",
+    "proposal": "Abstrakta metoder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:8c0976d10c9ce51e88730cf4bbc5121c:l:sv",
+    "source": "Mixin Methods",
+    "previous": "Mixin-metoder",
+    "proposal": "Mixin-metoder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:913edf39ec4d618a1a472d69a250d4ce:l:sv",
+    "source": "``send``, ``throw``",
+    "previous": "\"skicka\", \"kasta",
+    "proposal": "``send``, ``throw``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:0d39ea1804c89cd045b133654a578b22:l:sv",
+    "source": ":class:`Sized`  [1]_",
+    "previous": ":class:`Sized` [1]_",
+    "proposal": ":class:`Sized` [1]_",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:34dfc304a1b9750768640fee659e4ec7:l:sv",
+    "source": ":class:`Callable`  [1]_",
+    "previous": ":class:`Callable` [1]_",
+    "proposal": ":class:`Callable` [1]_",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:540d6dd3c22414d782f580171412d985:l:sv",
+    "source": ":class:`Collection`  [1]_",
+    "previous": ":class:`Collection` [1]_",
+    "proposal": ":class:`Collection` [1]_",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:8271b3432d1ae39543087c95af1c6ff9:l:sv",
+    "source": "``__contains__``, ``__iter__``, ``__len__``",
+    "previous": "``__innehåller__``, ``__iter__``, ``__len__``",
+    "proposal": "``__contains__``, ``__iter__``, ``__len__``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:a0249a8e406ea24727eafb63dde424a9:l:sv",
+    "source": "``__contains__``, ``__iter__``, ``__reversed__``, ``index``, and ``count``",
+    "previous": "``__contains__``, ``__iter__``, ``__reversed__``, ``index`` och ``count``",
+    "proposal": "``__contains__``, ``__iter__``, ``__reversed__``, ``index``, och ``count``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:af9710ec5a512ba16e5517eb6e0b08b1:l:sv",
+    "source": "Inherited :class:`Sequence` methods and ``append``, ``clear``, ``reverse``, ``extend``, ``pop``, ``remove``, and ``__iadd__``",
+    "previous": "Ärvda :class:`Sequence`\\-metoder och ``append``, ``clear``, ``reverse``, ``extend``, ``pop``, ``remove`` och ``__iadd__``",
+    "proposal": "Ärvda :class:`Sequence`\\-metoder och ``append``, ``clear``, ``reverse``, ``extend``, ``pop``, ``remove`` och ``__iadd__``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:60dfd8e96378d8a744064b4bd32871e0:l:sv",
+    "source": "``__le__``, ``__lt__``, ``__eq__``, ``__ne__``, ``__gt__``, ``__ge__``, ``__and__``, ``__or__``, ``__sub__``, ``__rsub__``, ``__xor__``, ``__rxor__`` and ``isdisjoint``",
+    "previous": "``__le__``, ``__lt__``, ``__eq__``, ``__ne__``, ``__gt__``, ``__ge__``, ``__and__``, ``__or__``, ``__sub__``, ``__rsub__``, ``__xor__``, ``__rxor__`` och ``isdisjoint``",
+    "proposal": "``__le__``, ``__lt__``, ``__eq__``, ``__ne__``, ``__gt__``, ``__ge__``, ``__and__``, ``__or__``, ``__sub__``, ``__rsub__``, ``__xor__``, ``__rxor__`` och ``isdisjoint``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:d11e17ca1561bfe847541cb02cebd295:l:sv",
+    "source": "Inherited :class:`Set` methods and ``clear``, ``pop``, ``remove``, ``__ior__``, ``__iand__``, ``__ixor__``, and ``__isub__``",
+    "previous": "Ärvda :class:`Set`\\-metoder och ``clear``, ``pop``, ``remove``, ``__ior__``, ``__iand__``, ``__ixor__`` och ``__isub__``",
+    "proposal": "Ärvda :class:`Set`\\-metoder och ``clear``, ``pop``, ``remove``, ``__ior__``, ``__iand__``, ``__ixor__`` och ``__isub__``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:0cf8844bc842b21b7d31f4c85b2470bc:l:sv",
+    "source": "``__contains__``, ``keys``, ``items``, ``values``, ``get``, ``__eq__``, and ``__ne__``",
+    "previous": "``__contains__``, ``keys``, ``items``, ``values``, ``get``, ``__eq__`` och ``ne__``",
+    "proposal": "``__contains__``, ``keys``, ``items``, ``values``, ``get``, ``__eq__``, och ``__ne__``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:0822886da90187a8990a86bc2f05f6d5:l:sv",
+    "source": "Inherited :class:`Mapping` methods and ``pop``, ``popitem``, ``clear``, ``update``, and ``setdefault``",
+    "previous": "Ärvda :class:`Mapping`\\-metoder och ``pop``, ``popitem``, ``clear``, ``update`` och ``setdefault``",
+    "proposal": "Ärvda :class:`Mapping`\\-metoder och ``pop``, ``popitem``, ``clear``, ``update`` och ``setdefault``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:f79b4b91fc70dc9e186546ce202a0600:l:sv",
+    "source": "``__init__``, ``__len__`` and ``__repr__``",
+    "previous": "``__init__``, ``__len__`` och ``__repr__``",
+    "proposal": "``__init__``, ``__len__`` och ``__repr__``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:2b8d8c510787ba7b4007cc2798105037:l:sv",
+    "source": "``__contains__``, ``__iter__``",
+    "previous": "``__innehåller__``, ``__iter__``",
+    "proposal": "``__contains__``, ``__iter__``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:1e0b9a85d41077fe41bb6f823dd56a50:l:sv",
+    "source": "``__await__``",
+    "previous": "``__avvakta__``",
+    "proposal": "``__await__``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:c292c9f9e3142a1e96cb4d075dcb730c:l:sv",
+    "source": "``close``",
+    "previous": "``stänga``",
+    "proposal": "``close``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:1ffb0de3ad282d764e3e971a338184b4:l:sv",
+    "source": "``aclose``, ``__aiter__``, ``__anext__``",
+    "previous": "``sluta``, ``__aiter__``, ``__anext__``",
+    "proposal": "``aclose``, ``__aiter__``, ``__anext__``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:3af7e1ce56b52e3a2d2c7f9034b33769:l:sv",
+    "source": "Footnotes",
+    "previous": "Fotnoter",
+    "proposal": "Fotnoter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:5fb3fb6ede6a3ef1bf523b1ca8024254:l:sv",
+    "source": "These ABCs override :meth:`~abc.ABCMeta.__subclasshook__` to support testing an interface by verifying the required methods are present and have not been set to :const:`None`.  This only works for simple interfaces.  More complex interfaces require registration or direct subclassing.",
+    "previous": "Dessa ABC:er åsidosätter :meth:`~abc.ABCMeta.__subclasshook__` för att stödja testning av ett gränssnitt genom att verifiera att de nödvändiga metoderna finns och inte har satts till :const:`None`.  Detta fungerar endast för enkla gränssnitt.  Mer komplexa gränssnitt kräver registrering eller direkt subklassning.",
+    "proposal": "Dessa ABC:er åsidosätter :meth:`~abc.ABCMeta.__subclasshook__` för att kunna testa ett gränssnitt genom att verifiera att de nödvändiga metoderna finns och inte har satts till :const:`None`. Detta fungerar endast för enkla gränssnitt. Mer komplexa gränssnitt kräver registrering eller direkt underklassning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:660a2a77710589b4e87105bf8e1f40cb:l:sv",
+    "source": "Checking ``isinstance(obj, Iterable)`` detects classes that are registered as :class:`Iterable` or that have an :meth:`~container.__iter__` method, but it does not detect classes that iterate with the :meth:`~object.__getitem__` method.  The only reliable way to determine whether an object is :term:`iterable` is to call ``iter(obj)``.",
+    "previous": "Kontrollen ``isinstance(obj, Iterable)`` upptäcker klasser som är registrerade som :class:`Iterable` eller som har en :meth:`~container.__iter__`\\-metod, men den upptäcker inte klasser som itererar med :meth:`~object.__getitem__`\\-metoden.  Det enda tillförlitliga sättet att avgöra om ett objekt är :term:`iterable` är att anropa ``iter(obj)``.",
+    "proposal": "Kontrollen ``isinstance(obj, Iterable)`` upptäcker klasser som är registrerade som :class:`Iterable` eller som har en :meth:`~container.__iter__`\\-metod, men den upptäcker inte klasser som itererar med :meth:`~object.__getitem__`\\-metoden.  Det enda tillförlitliga sättet att avgöra om ett objekt är :term:`iterable` är att anropa ``iter(obj)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:3879a26fde4aec5e046155a380112ee2:l:sv",
+    "source": "Collections Abstract Base Classes -- Detailed Descriptions",
+    "previous": "Collections Abstrakta basklasser -- Detaljerade beskrivningar",
+    "proposal": "Abstrakta basklasser för samlingar – detaljerade beskrivningar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:6c9c0a2507b2e038382a1b649c90bf63:l:sv",
+    "source": "ABC for classes that provide the :meth:`~object.__contains__` method.",
+    "previous": "ABC för klasser som tillhandahåller metoden :meth:`~object.__contains__`.",
+    "proposal": "ABC för klasser som tillhandahåller metoden :meth:`~object.__contains__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:775109e3ec897feef578e34666e7fa23:l:sv",
+    "source": "ABC for classes that provide the :meth:`~object.__hash__` method.",
+    "previous": "ABC för klasser som tillhandahåller metoden :meth:`~object.__hash__`.",
+    "proposal": "ABC för klasser som tillhandahåller metoden :meth:`~object.__hash__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:0f48c656d96c64f2d41eaa96ad70fb8e:l:sv",
+    "source": "ABC for classes that provide the :meth:`~object.__len__` method.",
+    "previous": "ABC för klasser som tillhandahåller metoden :meth:`~object.__len__`.",
+    "proposal": "ABC för klasser som tillhandahåller metoden :meth:`~object.__len__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:252eb29dc2fc00648638c5fc5f53ddbb:l:sv",
+    "source": "ABC for classes that provide the :meth:`~object.__call__` method.",
+    "previous": "ABC för klasser som tillhandahåller metoden :meth:`~object.__call__`.",
+    "proposal": "ABC för klasser som tillhandahåller metoden :meth:`~object.__call__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:3868c0504cdf8a22d0c4c8d62b95e817:l:sv",
+    "source": "See :ref:`annotating-callables` for details on how to use :class:`!Callable` in type annotations.",
+    "previous": "Se :ref:`annotating-callables` för detaljer om hur man använder :class:`!Callable` i typannoteringar.",
+    "proposal": "Se :ref:`annotating-callables` för detaljer om hur man använder :class:`!Callable` i typannoteringar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:fc19bbb1232e042d0913c2c107b6ea20:l:sv",
+    "source": "ABC for classes that provide the :meth:`~container.__iter__` method.",
+    "previous": "ABC för klasser som tillhandahåller metoden :meth:`~container.__iter__`.",
+    "proposal": "ABC för klasser som tillhandahåller metoden :meth:`~container.__iter__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
