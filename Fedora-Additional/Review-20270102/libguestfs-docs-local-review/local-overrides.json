@@ -4763,5 +4763,270 @@
     "source_sha256": "f7be484420e1b00ed3c1cd99ac83dc94956bd81f1597482394fb7d0992dd5d0d",
     "draft": "make maintainer-upload-website",
     "status": "locally_compared"
+  },
+  "44270986": {
+    "source_sha256": "325782f1964656b4e33491f42d13df8c488d017495e88f5c56f2fc4145869a79",
+    "draft": "Kontrollera att C<make && make check> fungerar på åtminstone följande:",
+    "status": "locally_compared"
+  },
+  "44270993": {
+    "source_sha256": "f13d3b9beccd96a493d68a2589e947eabf2570b5d43331bdc2fc620990d95976",
+    "draft": "Kontrollera att C<./configure --without-libvirt> fungerar.",
+    "status": "locally_compared"
+  },
+  "44270994": {
+    "source_sha256": "839fde85fc747563afa6b30789369444d5b874e4e1172e3b11687ccfbabdb7e7",
+    "draft": "Färdigställ F<guestfs-release-notes.pod>",
+    "status": "locally_compared"
+  },
+  "44270995": {
+    "source_sha256": "5f261332ff32d7065c51c15ee7a5342672e653ae8db7aa69a0635da87a820ddb",
+    "draft": "Skapa nya kataloger för stabila versioner och utvecklingsversioner under L<http://libguestfs.org/download>.",
+    "status": "locally_compared"
+  },
+  "44270996": {
+    "source_sha256": "cf6a2491f235cdfdca509bef6afc91ba298385f3e76cb9582ea28ccf1166e647",
+    "draft": "Redigera F<website/index.html.in>.",
+    "status": "locally_compared"
+  },
+  "44270997": {
+    "source_sha256": "b706403e1d114a9fe6023fc9a1d0fcdab03b06b0acb6e05ddcc6f7ba95299444",
+    "draft": "Sätt versionen (i F<configure.ac>) till den nya I<stabila> versionen, det vill säga 1.XX.0, och checka in den:",
+    "status": "locally_compared"
+  },
+  "44270999": {
+    "source_sha256": "05b3e8a09ccc8122f618ad208705714a1229ce15a06e6e4e09ec6978dc2dcb66",
+    "draft": "Skapa den stabila grenen i git:",
+    "status": "locally_compared"
+  },
+  "44271001": {
+    "source_sha256": "574dc7d518d358d88bb0eda2fe97bc1e728ecf562ab9311c8a21ac5caec545e4",
+    "draft": "Gör en fullständig utgåva av den stabila grenen.",
+    "status": "locally_compared"
+  },
+  "44271002": {
+    "source_sha256": "10ae07b693898afd9d028eeb23808bf088690863dc3abe4410025d614ab460ae",
+    "draft": "Sätt versionen till nästa utvecklingsversion och checka in ändringen. Gör vid behov också en fullständig utgåva av utvecklingsgrenen.",
+    "status": "locally_compared"
+  },
+  "44271003": {
+    "source_sha256": "b9f4287646a5939ce89df52b87fab504092df356ad59d8cc28dab4e65a634994",
+    "draft": "INTERN DOKUMENTATION",
+    "status": "locally_compared"
+  },
+  "44271004": {
+    "source_sha256": "7fd5a6998db5acfc5646dc0abc03ed23b809dbfa187c0d42de9a57cc22fcf0d9",
+    "draft": "Det här avsnittet dokumenterar interna funktioner i libguestfs och olika verktyg. Det är endast avsett för libguestfs-utvecklare.",
+    "status": "locally_compared"
+  },
+  "44271005": {
+    "source_sha256": "8b3e9073807833dde656151b24355a209c1767be0383f1c85cd379e9b23e983f",
+    "draft": "Det här avsnittet genereras automatiskt från C</**>-kommentarer i källfilerna, som är markerade i POD-format.",
+    "status": "locally_compared"
+  },
+  "44271006": {
+    "source_sha256": "abf03baa42380e992b203ac91e40199ad6ecde9dd8ea3a71d20807d0f32715be",
+    "draft": "B<Dessa funktioner exporteras inte offentligt och kan ändras eller tas bort när som helst.>",
+    "status": "locally_compared"
+  },
+  "44271009": {
+    "source_sha256": "65b74d0c3215db48ef18265334fead71ef9092394423d466c115e9c613c5ef1e",
+    "draft": "guestfs-internals - libguestfs arkitektur och interna funktion",
+    "status": "locally_compared"
+  },
+  "44271010": {
+    "source_sha256": "c39d9a31b6b2d45c82c9ed65d70459531926d48f905df28f6d527cf02598d862",
+    "draft": "Den här manualsidan är avsedd för utvecklare som vill förstå hur libguestfs fungerar internt. Den beskriver bara hur libguestfs fungerar nu, och det kan ändras när som helst i framtiden.",
+    "status": "locally_compared"
+  },
+  "44271011": {
+    "source_sha256": "5ce41bc339da446ef1cfb8cce63f4f8ca64964ce1c16a7e1e6eee5198413cced",
+    "draft": "ARKITEKTUR",
+    "status": "locally_compared"
+  },
+  "44271012": {
+    "source_sha256": "d2b0bdf408719cb6d0c3ce4be4886aef6caeff0135a52d31434c6327ec97fc09",
+    "draft": "Internt implementeras libguestfs genom att ett hjälpsystem (en särskild typ av liten virtuell maskin) körs med L<qemu(1)>. Qemu körs som en underprocess till huvudprogrammet.",
+    "status": "locally_compared"
+  },
+  "44271014": {
+    "source_sha256": "26c3b340711aa414db95f56461eec746c1a6702134a76d0e093e21a9001cee57",
+    "draft": "Biblioteket som länkas till huvudprogrammet skapar underprocessen och därmed hjälpsystemet i funktionen L<guestfs(3)/guestfs_launch>.",
+    "status": "locally_compared"
+  },
+  "44271015": {
+    "source_sha256": "6082ea9ea274de3268e0eb0edcdf3679a71b753cc580e2269aad0a72b86d3ab9",
+    "draft": "Inuti hjälpsystemet finns en Linuxkärna tillsammans med en fullständig uppsättning verktyg för användarrymden (som LVM och ext2-program) och en liten styrdemon som kallas L</guestfsd>. Biblioteket talar med L</guestfsd> via fjärrproceduranrop (RPC). Libguestfs API-anrop motsvarar i stort sett RPC-anropen till demonen ett till ett. Slutligen ansluts diskavbilderna till qemu-processen, som översätter hjälpsystemets Linuxkärnas enhetsåtkomst till åtkomst till avbilden.",
+    "status": "locally_compared"
+  },
+  "44271016": {
+    "source_sha256": "e55688cabd195c5aaeeb7b519d36af534243117299f4bd57366547e55d06cf1c",
+    "draft": "Ett vanligt missförstånd är att hjälpsystemet ”är” den virtuella maskinen. Diskavbilden som du ansluter till kan också användas av någon virtuell maskin, men libguestfs känner inte till det och bryr sig inte om det. (Däremot spelar det roll för dig om både libguestfs qemu-process och din virtuella maskin försöker uppdatera diskavbilden samtidigt, eftersom det vanligtvis orsakar omfattande diskkorruption).",
+    "status": "locally_compared"
+  },
+  "44271017": {
+    "source_sha256": "a1b009aad956fa9663c3ab2b1dd34d57dd03f54da175d928037d2faad8190cdd",
+    "draft": "TILLSTÅNDSMASKIN",
+    "status": "locally_compared"
+  },
+  "44271018": {
+    "source_sha256": "34423d8b327a5fdc2cf1312b178b106df3edd97c0b7dc5371a1106a89886dd4d",
+    "draft": "libguestfs använder en tillståndsmaskin för att modellera underprocessen:",
+    "status": "locally_compared"
+  },
+  "44271020": {
+    "source_sha256": "d39c6c02b1048c53aae420f734713b3e5dac45ee3be6c42d71de6e53fdfae593",
+    "draft": "De normala tillstånden är (1) CONFIG (handtaget har skapats men det finns ingen underprocess), (2) LAUNCHING (underprocessen håller på att starta) och (3) READY, vilket betyder att hjälpsystemet är igång och underprocessen kan ta emot och utföra åtgärder.",
+    "status": "locally_compared"
+  },
+  "44271021": {
+    "source_sha256": "41ab9534425cc48e3efa74c234a41c1c4082382ebb7b850c8e0b83498994669c",
+    "draft": "Gästen kan avslutas av L<guestfs(3)/guestfs_kill_subprocess> eller dö asynkront när som helst (till exempel på grund av ett internt fel), vilket gör att tillståndet återgår till CONFIG.",
+    "status": "locally_compared"
+  },
+  "44271022": {
+    "source_sha256": "b143d5b69a6848ab585188aecee52b61b73f1a71385d1c9c0757f3b085b33b7a",
+    "draft": "Konfigurationskommandon för qemu, som L<guestfs(3)/guestfs_set_path>, kan bara ges i tillståndet CONFIG.",
+    "status": "locally_compared"
+  },
+  "44271023": {
+    "source_sha256": "d56f0f600503dafbc9a8fd8ecb7050bb1fefe7d3fd3669bf07cc3f95d45067c9",
+    "draft": "API:et erbjuder ett anrop som går från CONFIG via LAUNCHING till READY. L<guestfs(3)/guestfs_launch> blockerar tills underprocessen är READY och kan ta emot kommandon (eller tills något misslyckas eller en tidsgräns nås). L<guestfs(3)/guestfs_launch> flyttar internt tillståndet från CONFIG till LAUNCHING medan det körs.",
+    "status": "locally_compared"
+  },
+  "44271024": {
+    "source_sha256": "931cd25d1d7cd346cc056b3532c1737487665f053d41ead936e84196c04b49a3",
+    "draft": "API-åtgärder som L<guestfs(3)/guestfs_mount> kan bara ges i tillståndet READY. Dessa API-anrop blockerar medan de väntar på att kommandot ska utföras. Det finns inga icke-blockerande versioner och inget sätt att ge mer än ett kommando per handtag samtidigt.",
+    "status": "locally_compared"
+  },
+  "44271025": {
+    "source_sha256": "eff564947b78e1fbccd1b8bd517af678c1335d4539a37a3f2db2bc74ab51b656",
+    "draft": "Slutligen skickar underprocessen asynkrona meddelanden tillbaka till huvudprogrammet, till exempel kärnans loggmeddelanden. Du kan registrera en återanropsfunktion för att ta emot meddelandena.",
+    "status": "locally_compared"
+  },
+  "44271026": {
+    "source_sha256": "713a0271257c2c721ce449a0e5bd6477791f74d7d76a31ffbcaa3cc209e017f7",
+    "draft": "INTERNA DETALJER",
+    "status": "locally_compared"
+  },
+  "44271027": {
+    "source_sha256": "d84fb66c72b43ee6140c70fde802952a47cbef020b19b0117ed2da8aea4b3a4e",
+    "draft": "HJÄLPSYSTEMETS STARTPROCESS",
+    "status": "locally_compared"
+  },
+  "44271028": {
+    "source_sha256": "c30ac309dcb00b07842b940e4118d93062bf7292cd6406aa716a874102bbc7f3",
+    "draft": "Den här processen har utvecklats och fortsätter att utvecklas. Beskrivningen gäller bara den aktuella versionen av libguestfs och ges enbart som information.",
+    "status": "locally_compared"
+  },
+  "44271029": {
+    "source_sha256": "f600327d0fc9ecf25ed77604a10abf8ebe6406887419e58e0318eba8bd88eb0a",
+    "draft": "För att följa stegen nedan aktiverar du felsökning av libguestfs (sätt miljövariabeln C<LIBGUESTFS_DEBUG=1>).",
+    "status": "locally_compared"
+  },
+  "44271030": {
+    "source_sha256": "fb86fff4590ce91c20571d3f9e362d3760c75804d5ae6c54f62ba503f12c71a3",
+    "draft": "Skapa hjälpsystemet",
+    "status": "locally_compared"
+  },
+  "44271031": {
+    "source_sha256": "3499db98e534f2e8261274f583e13fffc97b0acb6f9fa46a9a32fc373fef6265",
+    "draft": "C<supermin --build> anropas för att skapa kärnan, en liten initrd och hjälpsystemet.",
+    "status": "locally_compared"
+  },
+  "44271032": {
+    "source_sha256": "139e479c0132bf965e851b508932ed7719de8987698c31bdd84ca825235a3169",
+    "draft": "Hjälpsystemet lagras i cachen i F</var/tmp/.guestfs-E<lt>UIDE<gt>> (eller i en annan katalog om C<LIBGUESTFS_CACHEDIR> eller C<TMPDIR> är satta).",
+    "status": "locally_compared"
+  },
+  "44271033": {
+    "source_sha256": "f2f720801835e8484bef101e6cb0f9bbd197da3972cc0f8a793acef8874e0ec1",
+    "draft": "För en fullständig beskrivning av hur hjälpsystemet skapas och lagras i cachen, läs manualsidan L<supermin(1)>.",
+    "status": "locally_compared"
+  },
+  "44271034": {
+    "source_sha256": "2002482e2104219e98448278ca41362f336c33171127cb556ad0b3fe2f6b3a23",
+    "draft": "Starta qemu och kärnan",
+    "status": "locally_compared"
+  },
+  "44271035": {
+    "source_sha256": "0aa3006a01a70d67a84fb9e4ba1881aa90dc4cb438b6a81549b0d6d697d5c090",
+    "draft": "qemu anropas för att starta kärnan.",
+    "status": "locally_compared"
+  },
+  "44271036": {
+    "source_sha256": "e792c7cf93a2cacc1ff36ee46e00ecd2b75937a9ad2d0220f7854d178ca217b0",
+    "draft": "Kör initrd",
+    "status": "locally_compared"
+  },
+  "44271037": {
+    "source_sha256": "d165e95ac7feae68df4a9c2545d93afe8b55e43a8ae2a513a7e2a6235dd0e021",
+    "draft": "C<supermin --build> bygger en liten initrd. Initrd är inte hjälpsystemet. Syftet med initrd är att läsa in tillräckligt många kärnmoduler för att själva hjälpsystemet ska kunna monteras och startas.",
+    "status": "locally_compared"
+  },
+  "44271038": {
+    "source_sha256": "2bfd4bb6cd7a1c081de0847b48d688677a558a092e747227ebafbe994259e781",
+    "draft": "Initrd är ett cpio-arkiv som heter F</var/tmp/.guestfs-E<lt>UIDE<gt>/appliance.d/initrd>.",
+    "status": "locally_compared"
+  },
+  "44271039": {
+    "source_sha256": "513fabb26a4a75ccaf7f466f3f1e1dfc8aed8e48f0518ca904d1c1272778f8cb",
+    "draft": "När initrd har startat ser du meddelanden som visar att kärnmoduler läses in, ungefär så här:",
+    "status": "locally_compared"
+  },
+  "44270987": {
+    "source_sha256": "d747815a0fd87ad88f7feeb4eaf54088ecdff711bf52dfedfb5bff122f8c9e4d",
+    "draft": "Fedora (x86-64)",
+    "status": "locally_compared"
+  },
+  "44270988": {
+    "source_sha256": "37fb873c042c4db3cfd7ee1d5c44a346a2f5fdc2da16cf50fee833a2297110b6",
+    "draft": "Debian (x86-64)",
+    "status": "locally_compared"
+  },
+  "44270989": {
+    "source_sha256": "d80b5057af6b51aa96a5bdf91d514516ddef728e6148aca6f6e8176175446c4e",
+    "draft": "Ubuntu (x86-64)",
+    "status": "locally_compared"
+  },
+  "44270990": {
+    "source_sha256": "446dbec2ac325a40dcda05af7453b60cc230a0c7e0084966b6e81e44d8cc34db",
+    "draft": "Fedora (aarch64)",
+    "status": "locally_compared"
+  },
+  "44270991": {
+    "source_sha256": "de608341d76c2cda899719cbb3085bd8c2a737979e3f16e167052c0ecf325d7b",
+    "draft": "Fedora (ppc64)",
+    "status": "locally_compared"
+  },
+  "44270992": {
+    "source_sha256": "9d7bd125802f3c206aa05a8ef06981fcfe8f74d7d4a67b72387d999ee1fdd964",
+    "draft": "Fedora (ppc64le)",
+    "status": "locally_compared"
+  },
+  "44270998": {
+    "source_sha256": "70fbc816ff2146c15df90f22c29e5de853fb1655e8726967b58094bf4f48efe9",
+    "draft": " ./localconfigure\n make distclean -k\n ./localconfigure\n make && make dist\n make maintainer-commit\n make maintainer-tag\n\n",
+    "status": "locally_compared"
+  },
+  "44271000": {
+    "source_sha256": "670031359d50e7745ff628c0715bbee08a97ef8f393fc49198c0de6d5598eecd",
+    "draft": " git branch stable-1.XX\n git push origin stable-1.XX\n\n",
+    "status": "locally_compared"
+  },
+  "44271007": {
+    "source_sha256": "7458d379f88dd797fcea70fec0622556d78702120c869e33775446393864dae8",
+    "draft": "__INTERNAL_DOCUMENTATION__",
+    "status": "locally_compared"
+  },
+  "44271008": {
+    "source_sha256": "30eee01f0e0fa1f0953b049b73fa3ee2296d9a3bc631746f5db446f157b96b6d",
+    "draft": "L<guestfs(3)>, L<guestfs-building(1)>, L<guestfs-examples(3)>, L<guestfs-internals(1)>, L<guestfs-performance(1)>, L<guestfs-release-notes(1)>, L<guestfs-testing(1)>, L<libguestfs-test-tool(1)>, L<libguestfs-make-fixed-appliance(1)>, L<http://libguestfs.org/>.",
+    "status": "locally_compared"
+  },
+  "44271040": {
+    "source_sha256": "938841f1f2acbdfa94e8fb30dfad0ccf2189a314e52789cf40947e61ba2fb43a",
+    "draft": " supermin: ext2 mini initrd starting up\n supermin: mounting /sys\n supermin: internal insmod libcrc32c.ko\n supermin: internal insmod crc32c-intel.ko\n\n",
+    "status": "locally_compared"
   }
 }
