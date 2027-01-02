@@ -1,0 +1,9 @@
+[Unit]
+Description=Repair incomplete QA reports for pending Swedish DDTP batches
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Dokument/ChatGPT/Ubuntu
+ExecStart=/usr/bin/python3 -u %h/Dokument/ChatGPT/Ubuntu/ddtp_pending_qa_repair.py
+Nice=15
+TimeoutStartSec=90min

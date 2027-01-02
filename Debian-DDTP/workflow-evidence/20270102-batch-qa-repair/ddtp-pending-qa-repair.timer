@@ -1,0 +1,11 @@
+[Unit]
+Description=Check pending Swedish DDTP QA reports periodically
+
+[Timer]
+OnBootSec=15min
+OnUnitInactiveSec=15min
+AccuracySec=30s
+Unit=ddtp-pending-qa-repair.service
+
+[Install]
+WantedBy=timers.target
