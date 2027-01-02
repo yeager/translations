@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:ca580691b7c536e5bc6d76e7d1884589:l:sv",
+    "source": "Return POSIX timestamp corresponding to the :class:`.datetime` instance. The return value is a :class:`float` similar to that returned by :func:`time.time`.",
+    "previous": "Returnerar POSIX-tidsstämpel motsvarande :class:`.datetime`-instansen. Returvärdet är en :class:`float` liknande den som returneras av :func:`time.time`.",
+    "proposal": "Returnerar POSIX-tidsstämpel motsvarande :class:`.datetime`-instansen. Returvärdet är en :class:`float` liknande den som returneras av :func:`time.time`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:13de85c8799cf632159e82778ff0249e:l:sv",
+    "source": "For aware :class:`.datetime` instances, the return value is computed as::",
+    "previous": "För medvetna :class:`.datetime`-instanser beräknas returvärdet som::",
+    "proposal": "För :class:`.datetime`-instanser av typen aware beräknas returvärdet så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:7a9c9087b4473f7b216826ed512ae632:l:sv",
+    "source": "(dt - datetime(1970, 1, 1, tzinfo=timezone.utc)).total_seconds()",
+    "previous": "(dt - datetime(1970, 1, 1, tzinfo=timezone.utc)).total_sekunder()",
+    "proposal": "(dt - datetime(1970, 1, 1, tzinfo=timezone.utc)).total_seconds()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:bbb9685688e821df17733a817229a5e1:l:sv",
+    "source": "There is no method to obtain the POSIX timestamp directly from a naive :class:`.datetime` instance representing UTC time. If your application uses this convention and your system time zone is not set to UTC, you can obtain the POSIX timestamp by supplying ``tzinfo=timezone.utc``::",
+    "previous": "Det finns ingen metod för att erhålla POSIX-tidsstämpeln direkt från en naiv :class:`.datetime`-instans som representerar UTC-tid. Om ditt program använder den här konventionen och systemets tidszon inte är inställd på UTC, kan du få POSIX-tidsstämpeln genom att ange ``tzinfo=timezone.utc``::",
+    "proposal": "Det finns ingen metod för att erhålla POSIX-tidsstämpeln direkt från en naiv :class:`.datetime`-instans som representerar UTC-tid. Om ditt program använder den här konventionen och systemets tidszon inte är inställd på UTC, kan du få POSIX-tidsstämpeln genom att ange ``tzinfo=timezone.utc``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:dddec3a312fa7084d3c6c778c50a5a1c:l:sv",
+    "source": "timestamp = dt.replace(tzinfo=timezone.utc).timestamp()",
+    "previous": "timestamp = dt.replace(tzinfo=tidszon.utc).timestamp()",
+    "proposal": "timestamp = dt.replace(tzinfo=timezone.utc).timestamp()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:f781450c3cda13825e3296fc61ba65c7:l:sv",
+    "source": "or by calculating the timestamp directly::",
+    "previous": "eller genom att beräkna tidsstämpeln direkt::",
+    "proposal": "eller genom att beräkna tidsstämpeln direkt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:bfab889764bdfc2893fe9cde9835f6a0:l:sv",
+    "source": "timestamp = (dt - datetime(1970, 1, 1)) / timedelta(seconds=1)",
+    "previous": "timestamp = (dt - datetime(1970, 1, 1)) / timedelta(sekunder=1)",
+    "proposal": "timestamp = (dt - datetime(1970, 1, 1)) / timedelta(seconds=1)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:b6269c891b615368ab768b1dcf2e622a:l:sv",
+    "source": "The :meth:`timestamp` method uses the :attr:`.fold` attribute to disambiguate the times during a repeated interval.",
+    "previous": "Metoden :meth:`timestamp` använder attributet :attr:`.fold` för att särskilja tiderna under ett upprepat intervall.",
+    "proposal": "Metoden :meth:`timestamp` använder attributet :attr:`.fold` för att särskilja tiderna under ett upprepat intervall.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:9a8117eb85cd27f7fbcb5f296a04471f:l:sv",
+    "source": "Return the day of the week as an integer, where Monday is 0 and Sunday is 6. The same as ``self.date().weekday()``. See also :meth:`isoweekday`.",
+    "previous": "Returnerar veckodagen som ett heltal, där måndag är 0 och söndag är 6. Samma som ``self.date().weekday()``. Se även :meth:`isoweekday`.",
+    "proposal": "Returnerar veckodagen som ett heltal, där måndag är 0 och söndag är 6. Samma som ``self.date().weekday()``. Se även :meth:`isoweekday`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:a64f50a8f36015fb87baba7c22a97d9d:l:sv",
+    "source": "Return the day of the week as an integer, where Monday is 1 and Sunday is 7. The same as ``self.date().isoweekday()``. See also :meth:`weekday`, :meth:`isocalendar`.",
+    "previous": "Returnerar veckodagen som ett heltal, där måndag är 1 och söndag är 7. Samma som ``self.date().isoweekday()``. Se även :meth:`weekday`, :meth:`isocalendar`.",
+    "proposal": "Returnerar veckodagen som ett heltal, där måndag är 1 och söndag är 7. Samma som ``self.date().isoweekday()``. Se även :meth:`weekday`, :meth:`isocalendar`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:9c658ce3e59e4e4d988b964c83604729:l:sv",
+    "source": "Return a :term:`named tuple` with three components: ``year``, ``week`` and ``weekday``. The same as ``self.date().isocalendar()``.",
+    "previous": "Returnerar en :term:`named tuple` med tre komponenter: ``år``, ``vecka`` och ``veckodag``. Samma som ``self.date().isocalendar()``.",
+    "proposal": "Returnerar en :term:`named tuple` med tre komponenter: ``år``, ``vecka`` och ``veckodag``. Samma som ``self.date().isocalendar()``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:814b046ca7b138df420451264cccfa25:l:sv",
+    "source": "Return a string representing the date and time in ISO 8601 format:",
+    "previous": "Returnerar en sträng som representerar datum och tid i ISO 8601-format:",
+    "proposal": "Returnerar en sträng som representerar datum och tid i ISO 8601-format:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:42aab9ba7f8a90c598a0efa734681ade:l:sv",
+    "source": "``YYYY-MM-DDTHH:MM:SS.ffffff``, if :attr:`microsecond` is not 0",
+    "previous": "```YYYY-MM-DDTHH:MM:SS.ffffff``, om :attr:`microsecond` inte är 0",
+    "proposal": "``YYYY-MM-DDTHH:MM:SS.ffffff``, om :attr:`microsecond` is not 0",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:6cbef6d6001f558a02187deafe7f335b:l:sv",
+    "source": "``YYYY-MM-DDTHH:MM:SS``, if :attr:`microsecond` is 0",
+    "previous": "``YYYY-MM-DDTHH:MM:SS``, om :attr:`microsecond` är 0",
+    "proposal": "``YYYY-MM-DDTHH:MM:SS``, om :attr:`microsecond` is 0",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:d49f043fae2879a2279a6903861182b0:l:sv",
+    "source": "If :meth:`utcoffset` does not return ``None``, a string is appended, giving the UTC offset:",
+    "previous": "Om :meth:`utcoffset` inte returnerar ``None``, läggs en sträng till som anger UTC-offset:",
+    "proposal": "Om :meth:`utcoffset` inte returnerar ``None``, läggs en sträng till som anger UTC-offset:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:75fd8a729c622206f35af775df951393:l:sv",
+    "source": "``YYYY-MM-DDTHH:MM:SS.ffffff+HH:MM[:SS[.ffffff]]``, if :attr:`microsecond` is not 0",
+    "previous": "```YYYY-MM-DDTHH:MM:SS.ffffff+HH:MM[:SS[.ffffff]]``, om :attr:`microsecond` inte är 0",
+    "proposal": "``YYYY-MM-DDTHH:MM:SS.ffffff+HH:MM[:SS[.ffffff]]``, om :attr:`microsecond` is not 0",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:e8c1bd18e2f5e18a17bfa28e68ca9a9e:l:sv",
+    "source": "``YYYY-MM-DDTHH:MM:SS+HH:MM[:SS[.ffffff]]``,  if :attr:`microsecond` is 0",
+    "previous": "```YYYY-MM-DDTHH:MM:SS+HH:MM[:SS[.ffffff]]``, om :attr:`microsecond` är 0",
+    "proposal": "``YYYY-MM-DDTHH:MM:SS+HH:MM[:SS[.ffffff]]``,  om :attr:`microsecond` is 0",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:0f2303f37a994d9408efce706cd7fdfa:l:sv",
+    "source": "The optional argument *sep* (default ``'T'``) is a one-character separator, placed between the date and time portions of the result. For example::",
+    "previous": "Det valfria argumentet *sep* (standard ``'T'``) är en enteckensseparator som placeras mellan datum- och tidsdelarna i resultatet. Till exempel::",
+    "proposal": "Det valfria argumentet *sep* (standard ``'T'``) är en enteckensseparator som placeras mellan datum- och tidsdelarna i resultatet. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:c9a4858c16177f457d682b7403a925b6:l:sv",
+    "source": "The optional argument *timespec* specifies the number of additional components of the time to include (the default is ``'auto'``). It can be one of the following:",
+    "previous": "Det valfria argumentet *timespec* anger antalet ytterligare komponenter i tiden som ska inkluderas (standardvärdet är ``'auto'``). Det kan vara något av följande:",
+    "proposal": "Det valfria argumentet *timespec* anger antalet ytterligare komponenter i tiden som ska inkluderas (standardvärdet är ``'auto'``). Det kan vara något av följande:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:1e00d4bbef5b7cf8b8f230263397f6b9:l:sv",
+    "source": "``'auto'``: Same as ``'seconds'`` if :attr:`microsecond` is 0, same as ``'microseconds'`` otherwise.",
+    "previous": "``'auto'``: Samma som ``'seconds'`` om :attr:`microsecond` är 0, samma som ``'microseconds'`` annars.",
+    "proposal": "``'auto'``: Samma som ``'seconds'`` om :attr:`microsecond` är 0, samma som ``'microseconds'`` annars.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:de9128021663e65547d605c5ac5d4635:l:sv",
+    "source": "``'hours'``: Include the :attr:`hour` in the two-digit ``HH`` format.",
+    "previous": "``'timmar'``: Inkluderar :attr:`hour` i det tvåsiffriga formatet ``HH``.",
+    "proposal": "``'hours'``: Inkluderar :attr:`hour` i det tvåsiffriga formatet ``HH``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:76542b26ffdaed3cb6011429a9462b22:l:sv",
+    "source": "``'minutes'``: Include :attr:`hour` and :attr:`minute` in ``HH:MM`` format.",
+    "previous": "``'minuter``: Inkludera :attr:`hour` och :attr:`minute` i formatet ``HH:MM``.",
+    "proposal": "``'minuter``: Inkludera :attr:`hour` och :attr:`minute` i formatet ``HH:MM``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:215efcb1cd191234f7e03dea53713f9b:l:sv",
+    "source": "``'seconds'``: Include :attr:`hour`, :attr:`minute`, and :attr:`second` in ``HH:MM:SS`` format.",
+    "previous": "``'seconds'``: Inkludera :attr:`hour`, :attr:`minute` och :attr:`second` i formatet ``HH:MM:SS``.",
+    "proposal": "``'seconds'``: Inkludera :attr:`hour`, :attr:`minute` och :attr:`second` i formatet ``HH:MM:SS``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:f485d26820533fe2d24db0f9be7f2f54:l:sv",
+    "source": "``'milliseconds'``: Include full time, but truncate fractional second part to milliseconds. ``HH:MM:SS.sss`` format.",
+    "previous": "``'millisekunder'``: Inkludera hela tiden, men trunkera bråkdelen av sekunddelen till millisekunder. format ``HH:MM:SS.sss``.",
+    "proposal": "``'milliseconds'``: Inkludera hela tiden, men trunkera bråkdelen av sekunden till millisekunder. Formatet är ``HH:MM:SS.sss``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:4ed1e631e1d0577d304108cd040c6700:l:sv",
+    "source": "``'microseconds'``: Include full time in ``HH:MM:SS.ffffff`` format.",
+    "previous": "``'mikrosekunder'``: Inkludera full tid i formatet ``HH:MM:SS.ffffff``.",
+    "proposal": "``'microseconds'``: Inkludera full tid i formatet ``HH:MM:SS.ffffff``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:f58e043fb6a9c040750ae115ea3ef7d3:l:sv",
+    "source": "Excluded time components are truncated, not rounded.",
+    "previous": "Exkluderade tidskomponenter är trunkerade, inte avrundade.",
+    "proposal": "Exkluderade tidskomponenter är trunkerade, inte avrundade.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:0f01ea5303c26c3bbad913d891491e59:l:sv",
+    "source": ":exc:`ValueError` will be raised on an invalid *timespec* argument::",
+    "previous": ":exc:`ValueError` kommer att uppstå på ett ogiltigt *timespec* argument::",
+    "proposal": ":exc:`ValueError` utlöses om argumentet *timespec* är ogiltigt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:231f39f5e1e96adea5658f841037faff:l:sv",
+    "source": "Added the *timespec* parameter.",
+    "previous": "Parametern *timespec* har lagts till.",
+    "proposal": "Parametern *timespec* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:7ee8722533635bdb679a398927374012:l:sv",
+    "source": "For a :class:`.datetime` instance ``d``, ``str(d)`` is equivalent to ``d.isoformat(' ')``.",
+    "previous": "För en :class:`.datetime`-instans ``d`` är ``str(d)`` ekvivalent med ``d.isoformat(' ')``.",
+    "proposal": "För en :class:`.datetime`-instans ``d`` är ``str(d)`` ekvivalent med ``d.isoformat(' ')``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:7e82ea6d63474ad3337092b46ad1a9f3:l:sv",
+    "source": "Return a string representing the date and time::",
+    "previous": "Returnerar en sträng som representerar datum och tid::",
+    "proposal": "Returnerar en sträng som representerar datum och tid::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:7ae8be6afc200c93de0f83e854d4c435:l:sv",
+    "source": "The output string will *not* include time zone information, regardless of whether the input is aware or naive.",
+    "previous": "Utdatasträngen kommer *inte* att innehålla tidszoninformation, oavsett om indata är medveten eller naiv.",
+    "proposal": "Utdatasträngen innehåller *inte* tidszonsinformation, oavsett om indata är av typen aware eller naive.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:254278991c939d97ee9b8a9f89dc0a40:l:sv",
+    "source": "on platforms where the native C :c:func:`ctime` function (which :func:`time.ctime` invokes, but which :meth:`datetime.ctime` does not invoke) conforms to the C standard.",
+    "previous": "på plattformar där den inbyggda C-funktionen :c:func:`ctime` (som :func:`time.ctime` anropar, men som :meth:`datetime.ctime` inte anropar) överensstämmer med C-standarden.",
+    "proposal": "på plattformar där den inbyggda C-funktionen :c:func:`ctime` (som :func:`time.ctime` anropar, men som :meth:`datetime.ctime` inte anropar) överensstämmer med C-standarden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:feb4339b3eee219c8fdfeafb2b20c763:l:sv",
+    "source": "Return a string representing the date and time, controlled by an explicit format string. See also :ref:`strftime-strptime-behavior` and :meth:`datetime.isoformat`.",
+    "previous": "Returnerar en sträng som representerar datum och tid, styrd av en explicit formatsträng. Se även :ref:`strftime-strptime-behavior` och :meth:`datetime.isoformat`.",
+    "proposal": "Returnerar en sträng som representerar datum och tid, styrd av en explicit formatsträng. Se även :ref:`strftime-strptime-behavior` och :meth:`datetime.isoformat`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:a67774afed594fd0ac830b466fb7131a:l:sv",
+    "source": "Same as :meth:`.datetime.strftime`. This makes it possible to specify a format string for a :class:`.datetime` object in :ref:`formatted string literals <f-strings>` and when using :meth:`str.format`. See also :ref:`strftime-strptime-behavior` and :meth:`datetime.isoformat`.",
+    "previous": "Samma som :meth:`.datetime.strftime`. Detta gör det möjligt att ange en formatsträng för ett :class:`.datetime`-objekt i :ref:``formatted string literals <f-strings>`` och när man använder :meth:`str.format`. Se även :ref:`strftime-strptime-behavior` och :meth:`datetime.isoformat`.",
+    "proposal": "Samma som :meth:`.datetime.strftime`. Detta gör det möjligt att ange en formatsträng för ett :class:`.datetime`-objekt i :ref:``formatted string literals <f-strings>`` och när man använder :meth:`str.format`. Se även :ref:`strftime-strptime-behavior` och :meth:`datetime.isoformat`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:0f323e18b6686a208dca12756de58a31:l:sv",
+    "source": "Examples of working with :class:`.datetime` objects:",
+    "previous": "Exempel på hur man arbetar med :class:`.datetime`-objekt:",
+    "proposal": "Exempel på hur man arbetar med :class:`.datetime`-objekt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:73b2af672b4d567944754b32407b5801:l:sv",
+    "source": "The example below defines a :class:`tzinfo` subclass capturing time zone information for Kabul, Afghanistan, which used +4 UTC until 1945 and then +4:30 UTC thereafter::",
+    "previous": "I exemplet nedan definieras en :class:`tzinfo`-underklass som samlar in tidszoninformation för Kabul, Afghanistan, som använde +4 UTC fram till 1945 och därefter +4:30 UTC:",
+    "proposal": "I exemplet nedan definieras en :class:`tzinfo`-underklass som samlar in tidszoninformation för Kabul, Afghanistan, som använde +4 UTC fram till 1945 och därefter +4:30 UTC:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:d203909a5ee1f562efec81859a4b7328:l:sv",
+    "source": "Usage of ``KabulTz`` from above::",
+    "previous": "Användning av ``KabulTz`` från ovan::",
+    "proposal": "Användning av ``KabulTz`` från ovan::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:4cab67b9a133ef5bda703fa362fb4c55:l:sv",
+    "source": "A :class:`.time` object represents a (local) time of day, independent of any particular day, and subject to adjustment via a :class:`tzinfo` object.",
+    "previous": "Ett :class:`.time`-objekt representerar en (lokal) tid på dygnet, oberoende av en viss dag, och kan justeras via ett :class:`tzinfo`-objekt.",
+    "proposal": "Ett :class:`.time`-objekt representerar en (lokal) tid på dygnet, oberoende av en viss dag, och kan justeras via ett :class:`tzinfo`-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:c365ffe166395adb2062be6c532162e0:l:sv",
+    "source": "All arguments are optional. *tzinfo* may be ``None``, or an instance of a :class:`tzinfo` subclass. The remaining arguments must be integers in the following ranges:",
+    "previous": "Alla argument är valfria. *tzinfo* kan vara ``None``, eller en instans av en :class:`tzinfo`-underklass. De återstående argumenten måste vara heltal inom följande intervall:",
+    "proposal": "Alla argument är valfria. *tzinfo* kan vara ``None``, eller en instans av en :class:`tzinfo`-underklass. De återstående argumenten måste vara heltal inom följande intervall:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:6217bc20cb3ac14e269a45d85c19772e:l:sv",
+    "source": "If an argument outside those ranges is given, :exc:`ValueError` is raised. All default to 0 except *tzinfo*, which defaults to ``None``.",
+    "previous": "Om ett argument utanför dessa intervall anges, kommer :exc:`ValueError` att uppstå. Alla har standardvärdet 0 utom *tzinfo*, som har standardvärdet ``None``.",
+    "proposal": "Om ett argument utanför dessa intervall anges, kommer :exc:`ValueError` att uppstå. Alla har standardvärdet 0 utom *tzinfo*, som har standardvärdet ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
