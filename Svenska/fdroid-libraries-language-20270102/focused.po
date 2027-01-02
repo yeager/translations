@@ -1,0 +1,140 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2026-12-22 21:52+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. type: Yaml Front Matter Hash Value: title
+#: _posts/2023-05-02-three-client-libraries.md
+#, no-wrap
+msgid "How to use the F-Droid libraries, like CalyxOS"
+msgstr "Så kan du använda F-Droids bibliotek, med CalyxOS som exempel"
+
+#. type: Plain text
+#: _posts/2023-05-02-three-client-libraries.md
+#, markdown-text
+msgid ""
+"When we built the [next-generation F-Droid client]({% post_url "
+"2023-03-01-new-repo-format-faster-smaller-updates %}), we rewrote our code "
+"to fit into re-usable libraries, so other projects can make use of F-Droid "
+"technology with minimal hassle."
+msgstr ""
+"När vi byggde [nästa generations F-Droid-klient]({% post_url 2023-03-01-new-"
+"repo-format-faster-smaller-updates %}) skrev vi om koden för att passa i "
+"återanvändbara bibliotek. På så sätt kan andra projekt enkelt dra nytta av "
+"F-Droids teknik."
+
+#. type: Plain text
+#: _posts/2023-05-02-three-client-libraries.md
+#, markdown-text
+msgid ""
+"So far, we have published three libraries.  Two of them are written in "
+"Kotlin multi-platform, so they can be used outside Android as well.  For "
+"example, you could use them to write a command line or even an iOS client."
+msgstr ""
+"Hittills har vi publicerat tre bibliotek. Två av dem är skrivna med Kotlin "
+"Multiplatform och kan därför användas även utanför Android. Du kan till "
+"exempel använda dem för att skriva ett kommandoradsprogram eller till och "
+"med en iOS-klient."
+
+#. type: Plain text
+#: _posts/2023-05-02-three-client-libraries.md
+#, markdown-text
+msgid ""
+"The multi-platform index library gives you everything you need to handle "
+"F-Droid repository indexes.  Of course, there's a parser for reading and "
+"representing the indexes internally.  For version 1 indexes, there is also a"
+" creator which F-Droid uses to create its own nearby swap repositories.  "
+"Both versions have a signature verifier, so you can always make sure that "
+"the repository is properly signed before working with its data."
+msgstr ""
+"Det plattformsoberoende indexbiblioteket ger dig allt du behöver för att "
+"hantera F-Droid-förrådens index. Det finns förstås en tolk som läser indexen"
+" och representerar dem internt. För index i version 1 finns också en "
+"funktion för att skapa index som F-Droid använder för sina egna förråd för "
+"lokalt apputbyte. Båda versionerna har en signaturkontroll, så att du alltid"
+" kan försäkra dig om att förrådet är korrekt signerat innan du arbetar med "
+"dess data."
+
+#. type: Plain text
+#: _posts/2023-05-02-three-client-libraries.md
+#, markdown-text
+msgid ""
+"Apart from these basics, the library also has many useful classes that help "
+"you to choose the best translation based on the user's locale, to check if "
+"an app is compatible with the current device, and to check if an app has an "
+"update available in the repository index.  There are classes for processing "
+"streams of index data, so you don't need to load the entire index into "
+"memory which can be an issue on devices with little RAM.  If you prefer to "
+"work only with the version 2 format internally, the library features an "
+"index converter which can convert version 1 format into version 2."
+msgstr ""
+"Utöver grunderna har biblioteket många användbara klasser som hjälper dig "
+"att välja bästa översättning utifrån användarens språkinställningar, "
+"kontrollera om en app är kompatibel med den aktuella enheten och kontrollera"
+" om en uppdatering av en app finns i förrådsindexet. Det finns klasser för "
+"att bearbeta strömmar av indexdata, så att du slipper läsa in hela indexet i"
+" minnet, vilket kan vara ett problem på enheter med lite arbetsminne. Om du "
+"föredrar att bara arbeta med version 2-formatet internt har biblioteket en "
+"indexkonverterare som kan omvandla version 1-formatet till version 2."
+
+#. type: Plain text
+#: _posts/2023-05-02-three-client-libraries.md
+#, markdown-text
+msgid ""
+"In case you need to persist F-Droid repository information in your Android "
+"app, this library is for you.  It stores F-Droid related information such as"
+" repositories, apps and their versions.  Then allows you to query and search"
+" for them.  Under the hood, it uses a Room database which in turn uses "
+"sqlite."
+msgstr ""
+"Om du behöver spara information om F-Droid-förråd beständigt i din Android-"
+"app är det här biblioteket för dig. Det lagrar F-Droid-relaterad information"
+" som förråd, appar och deras versioner. Du kan sedan göra databasfrågor och "
+"söka efter uppgifterna. Under huven används en Room-databas som i sin tur "
+"använder SQLite."
+
+#. type: Plain text
+#: _posts/2023-05-02-three-client-libraries.md
+#, markdown-text
+msgid ""
+"The first known user of these new libraries is CalyxOS which is already "
+"using them in two of their apps.  Thanks to the libraries, they can focus "
+"their development effort on the apps themselves and don't need to re-"
+"implement the F-Droid related bits."
+msgstr ""
+"Såvitt vi vet är CalyxOS först med att använda de nya biblioteken och "
+"använder dem redan i två av sina appar. Tack vare biblioteken kan projektet "
+"koncentrera utvecklingsarbetet på själva apparna och slipper implementera "
+"F-Droid-delarna på nytt."
+
+#. type: Plain text
+#: _posts/2023-05-02-three-client-libraries.md
+#, markdown-text
+msgid ""
+"This is [their "
+"method](https://gitlab.com/CalyxOS/platform_external_calyx_lupin/-/blob/e78b4e/shared/src/main/java/org/calyxos/lupin/RepoHelper.kt#L83-88)"
+"  to get an index representation from a file, making use of the index "
+"library:"
+msgstr ""
+"Det här är [deras "
+"metod](https://gitlab.com/CalyxOS/platform_external_calyx_lupin/-/blob/e78b4e/shared/src/main/java/org/calyxos/lupin/RepoHelper.kt#L83-88)"
+" för att med indexbiblioteket hämta en intern representation av indexet från"
+" en fil:"
+
+#. type: Plain text
+#: _posts/2023-05-02-three-client-libraries.md
+#, markdown-text
+msgid ""
+"The app makes use of the `UpdateChecker` of the index library to check if "
+"updates are available:"
+msgstr ""
+"Appen använder `UpdateChecker` från indexbiblioteket för att kontrollera om "
+"det finns uppdateringar:"
