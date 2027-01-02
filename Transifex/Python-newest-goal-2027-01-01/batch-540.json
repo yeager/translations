@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:ce4dd39e6d23703d170ebce1e0b19d4c:l:sv",
+    "source": ">>> parser = argparse.ArgumentParser()\n>>> parser.add_argument('--foo')\n>>> parser.add_argument('cmd')\n>>> parser.add_argument('rest', nargs='*', type=int)\n>>> parser.parse_known_args('doit 1 --foo bar 2 3'.split())\n(Namespace(cmd='doit', foo='bar', rest=[1]), ['2', '3'])\n>>> parser.parse_intermixed_args('doit 1 --foo bar 2 3'.split())\nNamespace(cmd='doit', foo='bar', rest=[1, 2, 3])",
+    "previous": ">>> parser = argparse.ArgumentParser()\n>>> parser.lägg_till_argument('--foo')\n>>> parser.add_argument('cmd')\n>>> parser.add_argument('rest', nargs='*', type=int)\n>>> parser.parse_known_args('doit 1 --foo bar 2 3'.split())\n(Namespace(cmd='doit', foo='bar', rest=[1]), ['2', '3'])\n>>> parser.parse_intermixed_args('doit 1 --foo bar 2 3'.split())\nNamnrymd(cmd='doit', foo='bar', rest=[1, 2, 3])",
+    "proposal": ">>> parser = argparse.ArgumentParser()\n>>> parser.add_argument('--foo')\n>>> parser.add_argument('cmd')\n>>> parser.add_argument('rest', nargs='*', type=int)\n>>> parser.parse_known_args('doit 1 --foo bar 2 3'.split())\n(Namespace(cmd='doit', foo='bar', rest=[1]), ['2', '3'])\n>>> parser.parse_intermixed_args('doit 1 --foo bar 2 3'.split())\nNamespace(cmd='doit', foo='bar', rest=[1, 2, 3])",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:b5ed7737b87edad4b3f2e2b3aef85293:l:sv",
+    "source": ":meth:`~ArgumentParser.parse_known_intermixed_args` returns a two item tuple containing the populated namespace and the list of remaining argument strings. :meth:`~ArgumentParser.parse_intermixed_args` raises an error if there are any remaining unparsed argument strings.",
+    "previous": ":meth:`~ArgumentParser.parse_known_intermixed_args` returnerar en tupel med två objekt som innehåller den fyllda namnrymden och listan över återstående argumentsträngar. :meth:`~ArgumentParser.parse_intermixed_args` ger upphov till ett fel om det finns några återstående oanalyserade argumentsträngar.",
+    "proposal": ":meth:`~ArgumentParser.parse_known_intermixed_args` returnerar en tupel med två element, den ifyllda namnrymden och listan över återstående argumentsträngar. :meth:`~ArgumentParser.parse_intermixed_args` ger ett fel om det finns några återstående otolkade argumentsträngar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:326af3976c64f87614e9cfc2b348f28a:l:sv",
+    "source": "Registering custom types or actions",
+    "previous": "Registrering av anpassade typer eller åtgärder",
+    "proposal": "Registrering av anpassade typer eller åtgärder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:1e852abe26ee9960d41783ce192460ee:l:sv",
+    "source": "Sometimes it's desirable to use a custom string in error messages to provide more user-friendly output. In these cases, :meth:`!register` can be used to register custom actions or types with a parser and allow you to reference the type by their registered name instead of their callable name.",
+    "previous": "Ibland är det önskvärt att använda en anpassad sträng i felmeddelanden för att ge en mer användarvänlig utdata. I dessa fall kan :meth:`!register` användas för att registrera anpassade åtgärder eller typer med en parser och låta dig referera till typen med deras registrerade namn istället för deras anropsbara namn.",
+    "proposal": "Ibland vill man använda en anpassad sträng i felmeddelanden för att göra dem mer användarvänliga. Då kan :meth:`!register` användas för att registrera anpassade åtgärder eller typer hos en parser och referera till typen med dess registrerade namn i stället för dess anropbara namn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:48ab48cf8e39cab6f2537fd9432b650c:l:sv",
+    "source": "The :meth:`!register` method accepts three arguments - a *registry_name*, specifying the internal registry where the object will be stored (e.g., ``action``, ``type``), *value*, which is the key under which the object will be registered, and object, the callable to be registered.",
+    "previous": "Metoden :meth:`!register` tar emot tre argument - ett *registry_name*, som anger det interna register där objektet ska lagras (t.ex. ``action``, ``type``), *value*, som är den nyckel under vilken objektet ska registreras, och object, den anropbara enhet som ska registreras.",
+    "proposal": "Metoden :meth:`!register` tar tre argument. *registry_name* anger det interna register där objektet ska lagras (t.ex. ``action`` eller ``type``), *value* är nyckeln som objektet registreras under och *object* är det anropbara objekt som ska registreras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:e9b38beee34a73e699209dc89a239917:l:sv",
+    "source": "The following example shows how to register a custom type with a parser::",
+    "previous": "Följande exempel visar hur man registrerar en anpassad typ med en parser::",
+    "proposal": "Följande exempel visar hur man registrerar en anpassad typ med en parser::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:61e360bf7c7b138a75af23c6993f01ff:l:sv",
+    "source": ">>> import argparse\n>>> parser = argparse.ArgumentParser()\n>>> parser.register('type', 'hexadecimal integer', lambda s: int(s, 16))\n>>> parser.add_argument('--foo', type='hexadecimal integer')\n_StoreAction(option_strings=['--foo'], dest='foo', nargs=None, const=None, default=None, type='hexadecimal integer', choices=None, required=False, help=None, metavar=None, deprecated=False)\n>>> parser.parse_args(['--foo', '0xFA'])\nNamespace(foo=250)\n>>> parser.parse_args(['--foo', '1.2'])\nusage: PROG [-h] [--foo FOO]\nPROG: error: argument --foo: invalid 'hexadecimal integer' value: '1.2'",
+    "previous": ">>> import argparse\n>>> parser = argparse.ArgumentParser()\n>>> parser.register('type', 'hexadecimalt heltal', lambda s: int(s, 16))\n>>> parser.add_argument('--foo', typ='hexadecimalt heltal')\n_StoreAction(option_strings=['--foo'], dest='foo', nargs=None, const=None, default=None, type='hexadecimal integer', choices=None, required=False, help=None, metavar=None, deprecated=False)\n>>> parser.parse_args(['--foo', '0xFA'])\nNamnrymd(foo=250)\n>>> parser.parse_args(['--foo', '1.2'])\nanvändning: PROG [-h] [--foo FOO]\nPROG: fel: argument --foo: ogiltigt 'hexadecimalt heltal' värde: '1.2'",
+    "proposal": ">>> import argparse\n>>> parser = argparse.ArgumentParser()\n>>> parser.register('type', 'hexadecimal integer', lambda s: int(s, 16))\n>>> parser.add_argument('--foo', type='hexadecimal integer')\n_StoreAction(option_strings=['--foo'], dest='foo', nargs=None, const=None, default=None, type='hexadecimal integer', choices=None, required=False, help=None, metavar=None, deprecated=False)\n>>> parser.parse_args(['--foo', '0xFA'])\nNamespace(foo=250)\n>>> parser.parse_args(['--foo', '1.2'])\nusage: PROG [-h] [--foo FOO]\nPROG: error: argument --foo: invalid 'hexadecimal integer' value: '1.2'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:38f9b7a0259983b2ee4ba0bced82774b:l:sv",
+    "source": "Exceptions",
+    "previous": "Undantag",
+    "proposal": "Undantag",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:f8f0f3b54aae22e8e6bb5709d34e7a06:l:sv",
+    "source": "An error from creating or using an argument (optional or positional).",
+    "previous": "Ett fel vid skapande eller användning av ett argument (valfritt eller positionellt).",
+    "proposal": "Ett fel vid skapande eller användning av ett argument (valfritt eller positionellt).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:e58b1de4d010f81e6c74dfa1d8f438c8:l:sv",
+    "source": "The string value of this exception is the message, augmented with information about the argument that caused it.",
+    "previous": "Strängvärdet för detta undantag är meddelandet, kompletterat med information om det argument som orsakade det.",
+    "proposal": "Strängvärdet för detta undantag är meddelandet, kompletterat med information om det argument som orsakade det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:b02c9fb113fb17f0db4c0025badc569a:l:sv",
+    "source": "Raised when something goes wrong converting a command line string to a type.",
+    "previous": "Utlöses när något går fel när en kommandoradssträng konverteras till en typ.",
+    "proposal": "Undantaget utlöses när något går fel vid konvertering av en kommandoradssträng till en typ.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:c92e172d612dd69beaba9013c8bb52e4:l:sv",
+    "source": "Guides and Tutorials",
+    "previous": "Guider och handledning",
+    "proposal": "Guider och handledning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:c700df11df1b2dd946a93d19fdd06b6f:l:sv",
+    "source": "? (question mark)",
+    "previous": "? (frågetecken)",
+    "proposal": "? (frågetecken)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:fc52634f4e84d37f80b346a0e88931ff:l:sv",
+    "source": "in argparse module",
+    "previous": "i argparse-modulen",
+    "proposal": "i argparse-modulen",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:21629807bf8ca8afa8bb1237d5100751:l:sv",
+    "source": "* (asterisk)",
+    "previous": "* (asterisk)",
+    "proposal": "* (asterisk)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:3ffae98b2fe00104764846f31e51c9dd:l:sv",
+    "source": "+ (plus)",
+    "previous": "+ (plus)",
+    "proposal": "+ (plus)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--array:s:b7720000fa245a7219b10e2ce0e09077:l:sv",
+    "source": ":mod:`!array` --- Efficient arrays of numeric values",
+    "previous": ":mod:`!array` --- Effektiva arrayer av numeriska värden",
+    "proposal": ":mod:`!array` --- Effektiva arrayer av numeriska värden",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--array:s:4cd1675bb027af61b47b6ea1d5daa234:l:sv",
+    "source": "Type code",
+    "previous": "Typkod",
+    "proposal": "Typkod",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--array:s:2839298ee28e51c7027f130f306d9d2e:l:sv",
+    "source": "C Type",
+    "previous": "C Type",
+    "proposal": "C-typ",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--array:s:c30adb851656b3bef6489a71f16fdf17:l:sv",
+    "source": "Python Type",
+    "previous": "Python Type",
+    "proposal": "Python-typ",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--array:s:f900beb9afab44af51bebef77fb8d589:l:sv",
+    "source": "Minimum size in bytes",
+    "previous": "Minsta storlek i byte",
+    "proposal": "Minsta storlek i byte",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--array:s:2a01d572b1447155c310cabafac3fae9:l:sv",
+    "source": "Notes",
+    "previous": "Anteckningar",
+    "proposal": "Anmärkningar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--array:s:fc9da9015a0cd9e48d871e76cf5a53f7:l:sv",
+    "source": "signed char",
+    "previous": "signed char",
+    "proposal": "signed char",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--array:s:e0c41b8bba1fdabb872d369dfa61b383:l:sv",
+    "source": "int",
+    "previous": "int",
+    "proposal": "int",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--array:s:3b7c4e8ef85eb3979a3be937e3b5b712:l:sv",
+    "source": "unsigned char",
+    "previous": "unsigned char",
+    "proposal": "unsigned char",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--array:s:d1df57473919f71809a9957df6f814ad:l:sv",
+    "source": "Unicode character",
+    "previous": "Unicode-tecken",
+    "proposal": "Unicode-tecken",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--array:s:03c687a3b9c6e9250d7bd9593f26a3ee:l:sv",
+    "source": "Py_UCS4",
+    "previous": "Py_UCS4",
+    "proposal": "Py_UCS4",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--array:s:421a1a22660628f0486e7fdd533b0920:l:sv",
+    "source": "signed short",
+    "previous": "signed short",
+    "proposal": "signed short",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--array:s:85cdf55124c619dc028ac7ecc1e71e76:l:sv",
+    "source": "unsigned short",
+    "previous": "unsigned short",
+    "proposal": "unsigned short",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--array:s:b8d3fa83bb26a0ff0c83a2ac7447de44:l:sv",
+    "source": "signed int",
+    "previous": "signed int",
+    "proposal": "signed int",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--array:s:6d1b16504651c8c2d34e86d0db434d3d:l:sv",
+    "source": "unsigned int",
+    "previous": "unsigned int",
+    "proposal": "unsigned int",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--array:s:595335234f1900876727031ff248c243:l:sv",
+    "source": "signed long",
+    "previous": "signed long",
+    "proposal": "signed long",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--array:s:661dbd50b163b1a77c9a021f55604d5b:l:sv",
+    "source": "unsigned long",
+    "previous": "unsigned long",
+    "proposal": "unsigned long",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--array:s:fe2cb2c9acf9e93db671073702fb76c9:l:sv",
+    "source": "signed long long",
+    "previous": "signed long long",
+    "proposal": "signed long long",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--array:s:5017527dc51ded6a4f96240a9f607265:l:sv",
+    "source": "unsigned long long",
+    "previous": "unsigned long long",
+    "proposal": "unsigned long long",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--array:s:ba33da09a26c97505a07edd392259f37:l:sv",
+    "source": "float",
+    "previous": "float",
+    "proposal": "float",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--array:s:3e5e654850db1ebf098da05c1aaf611b:l:sv",
+    "source": "double",
+    "previous": "double",
+    "proposal": "double",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--array:s:9ba0cdb965bf2e8a5ae285cc817abad3:l:sv",
+    "source": "complex",
+    "previous": "komplex",
+    "proposal": "complex",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--array:s:1ab5db4908d84d1d4f9e17ff4798cb08:l:sv",
+    "source": "Notes:",
+    "previous": "Anteckningar:",
+    "proposal": "Anteckningar:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--array:s:e01bd63701c8f9685fde3afb39c55e28:l:sv",
+    "source": "It can be 16 bits or 32 bits depending on the platform.",
+    "previous": "Den kan vara 16 bitar eller 32 bitar beroende på plattform.",
+    "proposal": "Den kan vara 16 bitar eller 32 bitar beroende på plattform.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

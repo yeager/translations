@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:6f3a11a9ab3abe7b013313fbeeb1d673:l:sv",
+    "source": "Calling :meth:`add_argument_group` on an argument group now raises an exception. This nesting was never supported, often failed to work correctly, and was unintentionally exposed through inheritance.",
+    "previous": "Anrop av :meth:`add_argument_group` på en argumentgrupp ger nu upphov till ett undantag. Denna nestning stöddes aldrig, fungerade ofta inte korrekt och exponerades oavsiktligt genom arv.",
+    "proposal": "Ett anrop till :meth:`add_argument_group` på en argumentgrupp ger nu upphov till ett undantag. Sådan nästling har aldrig stötts, fungerade ofta felaktigt och blev oavsiktligt tillgänglig genom arv.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:5eb29c30acaa65eff13824280402ef2a:l:sv",
+    "source": "Passing prefix_chars_ to :meth:`add_argument_group` is now deprecated.",
+    "previous": "Att skicka prefix_chars_ till :meth:`add_argument_group` är nu föråldrat.",
+    "proposal": "Att skicka prefix_chars_ till :meth:`add_argument_group` är nu föråldrat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:74880aeae63da4cd6a4e1618babe6bb3:l:sv",
+    "source": "Mutual exclusion",
+    "previous": "Ömsesidigt uteslutande",
+    "proposal": "Ömsesidigt uteslutande",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:2d75ffe5addd0d143a6d927ec83ae37a:l:sv",
+    "source": "Create a mutually exclusive group. :mod:`!argparse` will make sure that only one of the arguments in the mutually exclusive group was present on the command line::",
+    "previous": "Skapa en ömsesidigt exklusiv grupp. :mod:`!argparse` kommer att se till att endast ett av argumenten i den ömsesidigt exklusiva gruppen fanns på kommandoraden::",
+    "proposal": "Skapa en ömsesidigt exklusiv grupp. :mod:`!argparse` kommer att se till att endast ett av argumenten i den ömsesidigt exklusiva gruppen fanns på kommandoraden::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:38472491c1ed8fbe15a02787d546b824:l:sv",
+    "source": ">>> parser = argparse.ArgumentParser(prog='PROG')\n>>> group = parser.add_mutually_exclusive_group()\n>>> group.add_argument('--foo', action='store_true')\n>>> group.add_argument('--bar', action='store_false')\n>>> parser.parse_args(['--foo'])\nNamespace(bar=True, foo=True)\n>>> parser.parse_args(['--bar'])\nNamespace(bar=False, foo=False)\n>>> parser.parse_args(['--foo', '--bar'])\nusage: PROG [-h] [--foo | --bar]\nPROG: error: argument --bar: not allowed with argument --foo",
+    "previous": ">>> parser = argparse.ArgumentParser(prog='PROG')\n>>> group = parser.add_mutually_exclusive_group()\n>>> group.add_argument('--foo', action='store_true')\n>>> group.add_argument('--bar', action='store_false')\n>>> parser.parse_args(['--foo'])\nNamnrymd(bar=True, foo=True)\n>>> parser.parse_args(['--bar'])\nNamnområde(bar=False, foo=False)\n>>> parser.parse_args(['--foo', '--bar'])\nanvändning: PROG [-h] [--foo | --bar]\nPROG: fel: argument --bar: inte tillåtet med argument --foo",
+    "proposal": ">>> parser = argparse.ArgumentParser(prog='PROG')\n>>> group = parser.add_mutually_exclusive_group()\n>>> group.add_argument('--foo', action='store_true')\n>>> group.add_argument('--bar', action='store_false')\n>>> parser.parse_args(['--foo'])\nNamespace(bar=True, foo=True)\n>>> parser.parse_args(['--bar'])\nNamespace(bar=False, foo=False)\n>>> parser.parse_args(['--foo', '--bar'])\nusage: PROG [-h] [--foo | --bar]\nPROG: error: argument --bar: not allowed with argument --foo",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:2a0bdb060862ff9b70463bb0f0ab308d:l:sv",
+    "source": "The :meth:`add_mutually_exclusive_group` method also accepts a *required* argument, to indicate that at least one of the mutually exclusive arguments is required::",
+    "previous": "Metoden :meth:`add_mutually_exclusive_group` accepterar också ett *required*-argument, för att ange att minst ett av de ömsesidigt uteslutande argumenten krävs::",
+    "proposal": "Metoden :meth:`add_mutually_exclusive_group` accepterar också ett *required*-argument, för att ange att minst ett av de ömsesidigt uteslutande argumenten krävs::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:1c67b6646fbb15766992e9cba401fcc4:l:sv",
+    "source": ">>> parser = argparse.ArgumentParser(prog='PROG')\n>>> group = parser.add_mutually_exclusive_group(required=True)\n>>> group.add_argument('--foo', action='store_true')\n>>> group.add_argument('--bar', action='store_false')\n>>> parser.parse_args([])\nusage: PROG [-h] (--foo | --bar)\nPROG: error: one of the arguments --foo --bar is required",
+    "previous": ">>> parser = argparse.ArgumentParser(prog='PROG')\n>>> group = parser.add_mutually_exclusive_group(required=True)\n>>> group.add_argument('--foo', action='store_true')\n>>> group.add_argument('--bar', action='store_false')\n>>> parser.parse_args([])\nanvändning: PROG [-h] (--foo | --bar)\nPROG: fel: ett av argumenten --foo --bar är obligatoriskt",
+    "proposal": ">>> parser = argparse.ArgumentParser(prog='PROG')\n>>> group = parser.add_mutually_exclusive_group(required=True)\n>>> group.add_argument('--foo', action='store_true')\n>>> group.add_argument('--bar', action='store_false')\n>>> parser.parse_args([])\nusage: PROG [-h] (--foo | --bar)\nPROG: error: one of the arguments --foo --bar is required",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:1c07bda1091ad6dfd7568b1a86bfcfa5:l:sv",
+    "source": "Note that currently mutually exclusive argument groups do not support the *title* and *description* arguments of :meth:`~ArgumentParser.add_argument_group`. However, a mutually exclusive group can be added to an argument group that has a title and description. For example::",
+    "previous": "Observera att argumentgrupper som för närvarande är ömsesidigt exklusiva inte stöder argumenten *title* och *description* i :meth:`~ArgumentParser.add_argument_group`. En ömsesidigt exklusiv grupp kan dock läggas till i en argumentgrupp som har en titel och en beskrivning. Till exempel::",
+    "proposal": "Observera att argumentgrupper som för närvarande är ömsesidigt exklusiva inte stöder argumenten *title* och *description* i :meth:`~ArgumentParser.add_argument_group`. En ömsesidigt exklusiv grupp kan dock läggas till i en argumentgrupp som har en titel och en beskrivning. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:3b9b6b8c5078a58144b732fe41d84d98:l:sv",
+    "source": ">>> parser = argparse.ArgumentParser(prog='PROG')\n>>> group = parser.add_argument_group('Group title', 'Group description')\n>>> exclusive_group = group.add_mutually_exclusive_group(required=True)\n>>> exclusive_group.add_argument('--foo', help='foo help')\n>>> exclusive_group.add_argument('--bar', help='bar help')\n>>> parser.print_help()\nusage: PROG [-h] (--foo FOO | --bar BAR)\n\noptions:\n  -h, --help  show this help message and exit\n\nGroup title:\n  Group description\n\n  --foo FOO   foo help\n  --bar BAR   bar help",
+    "previous": ">>> parser = argparse.ArgumentParser(prog='PROG')\n>>> group = parser.add_argument_group('Grupptitel', 'Gruppbeskrivning')\n>>> exclusive_group = group.add_mutually_exclusive_group(required=True)\n>>> exclusive_group.add_argument('--foo', help='foo hjälp')\n>>> exclusive_group.add_argument('--bar', help='bar hjälp')\n>>> parser.print_help()\nanvändning: PROG [-h] (--foo FOO | --bar BAR)\n\nalternativ:\n  -h, --help visa detta hjälpmeddelande och avsluta\n\nGruppens titel:\n  Gruppens beskrivning\n\n  --foo FOO foo hjälp\n  --bar BAR bar bar hjälp",
+    "proposal": ">>> parser = argparse.ArgumentParser(prog='PROG')\n>>> group = parser.add_argument_group('Group title', 'Group description')\n>>> exclusive_group = group.add_mutually_exclusive_group(required=True)\n>>> exclusive_group.add_argument('--foo', help='foo help')\n>>> exclusive_group.add_argument('--bar', help='bar help')\n>>> parser.print_help()\nusage: PROG [-h] (--foo FOO | --bar BAR)\n\noptions:\n  -h, --help  show this help message and exit\n\nGroup title:\n  Group description\n\n  --foo FOO   foo help\n  --bar BAR   bar help",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:6bd25c91942cb2016eed721614d01ba9:l:sv",
+    "source": "Calling :meth:`add_argument_group` or :meth:`add_mutually_exclusive_group` on a mutually exclusive group now raises an exception. This nesting was never supported, often failed to work correctly, and was unintentionally exposed through inheritance.",
+    "previous": "Anrop av :meth:`add_argument_group` eller :meth:`add_mutually_exclusive_group` på en ömsesidigt exklusiv grupp ger nu upphov till ett undantag. Denna nestning stöddes aldrig, fungerade ofta inte korrekt och exponerades oavsiktligt genom arv.",
+    "proposal": "Ett anrop till :meth:`add_argument_group` eller :meth:`add_mutually_exclusive_group` på en ömsesidigt uteslutande grupp ger nu upphov till ett undantag. Sådan nästling har aldrig stötts, fungerade ofta felaktigt och blev oavsiktligt tillgänglig genom arv.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:cd76b6cac7d4b7ab45867abee0a16aa6:l:sv",
+    "source": "Parser defaults",
+    "previous": "Standardvärden för parser",
+    "proposal": "Standardvärden för parser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:c5d896fad056a6fbd4f78beeaede67a1:l:sv",
+    "source": "Most of the time, the attributes of the object returned by :meth:`parse_args` will be fully determined by inspecting the command-line arguments and the argument actions.  :meth:`set_defaults` allows some additional attributes that are determined without any inspection of the command line to be added::",
+    "previous": "För det mesta kommer attributen för det objekt som returneras av :meth:`parse_args` att vara helt bestämda genom att inspektera kommandoradsargumenten och argumentåtgärderna. :meth:`set_defaults` gör att några ytterligare attribut som bestäms utan någon inspektion av kommandoraden kan läggas till::",
+    "proposal": "För det mesta kommer attributen för det objekt som returneras av :meth:`parse_args` att vara helt bestämda genom att inspektera kommandoradsargumenten och argumentåtgärderna. :meth:`set_defaults` gör att några ytterligare attribut som bestäms utan någon inspektion av kommandoraden kan läggas till::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:24f727193b40c5a1bba9d461237371bd:l:sv",
+    "source": ">>> parser = argparse.ArgumentParser()\n>>> parser.add_argument('foo', type=int)\n>>> parser.set_defaults(bar=42, baz='badger')\n>>> parser.parse_args(['736'])\nNamespace(bar=42, baz='badger', foo=736)",
+    "previous": ">>> parser = argparse.ArgumentParser()\n>>> parser.add_argument('foo', type=int)\n>>> parser.set_defaults(bar=42, baz='badger')\n>>> parser.parse_args(['736'])\nNamnrymd(bar=42, baz='badger', foo=736)",
+    "proposal": ">>> parser = argparse.ArgumentParser()\n>>> parser.add_argument('foo', type=int)\n>>> parser.set_defaults(bar=42, baz='badger')\n>>> parser.parse_args(['736'])\nNamespace(bar=42, baz='badger', foo=736)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:d36b1d81c6d677028ffe005e602fd505:l:sv",
+    "source": "Note that defaults can be set at both the parser level using :meth:`set_defaults` and at the argument level using :meth:`add_argument`. If both are called for the same argument, the last default set for an argument is used::",
+    "previous": "Observera att standardvärden kan ställas in både på parsernivå med :meth:`set_defaults` och på argumentnivå med :meth:`add_argument`. Om båda anropas för samma argument används det senaste standardvärdet som ställts in för ett argument::",
+    "proposal": "Observera att standardvärden kan ställas in både på parsernivå med :meth:`set_defaults` och på argumentnivå med :meth:`add_argument`. Om båda anropas för samma argument används det senaste standardvärdet som ställts in för ett argument::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:387a69009951862389c305f992a2beca:l:sv",
+    "source": ">>> parser = argparse.ArgumentParser()\n>>> parser.add_argument('--foo', default='bar')\n>>> parser.set_defaults(foo='spam')\n>>> parser.parse_args([])\nNamespace(foo='spam')",
+    "previous": ">>> parser = argparse.ArgumentParser()\n>>> parser.add_argument('--foo', default='bar')\n>>> parser.set_defaults(foo='spam')\n>>> parser.parse_args([])\nNamnrymd(foo='spam')",
+    "proposal": ">>> parser = argparse.ArgumentParser()\n>>> parser.add_argument('--foo', default='bar')\n>>> parser.set_defaults(foo='spam')\n>>> parser.parse_args([])\nNamespace(foo='spam')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:f889e8899602ff34586a683b979581b8:l:sv",
+    "source": "Parser-level defaults can be particularly useful when working with multiple parsers.  See the :meth:`~ArgumentParser.add_subparsers` method for an example of this type.",
+    "previous": "Standardvärden på parser-nivå kan vara särskilt användbara när man arbetar med flera parsers.  Se metoden :meth:`~ArgumentParser.add_subparsers` för ett exempel på denna typ.",
+    "proposal": "Standardvärden på parsernivå kan vara särskilt användbara när du arbetar med flera parsrar. Se metoden :meth:`~ArgumentParser.add_subparsers` för ett exempel på detta.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:7d78cc0807c8e3b950fffd5b7ff58260:l:sv",
+    "source": "Get the default value for a namespace attribute, as set by either :meth:`~ArgumentParser.add_argument` or by :meth:`~ArgumentParser.set_defaults`::",
+    "previous": "Hämta standardvärdet för ett namnrymdsattribut, som anges antingen av :meth:`~ArgumentParser.add_argument` eller av :meth:`~ArgumentParser.set_defaults`::",
+    "proposal": "Hämta standardvärdet för ett namnrymdsattribut, som anges antingen av :meth:`~ArgumentParser.add_argument` eller av :meth:`~ArgumentParser.set_defaults`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:b84d60d5244f86c9c166b188be3cc498:l:sv",
+    "source": "Printing help",
+    "previous": "Hjälp med utskrift",
+    "proposal": "Utskrift av hjälp",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:74e039fb0862d9939fbe71acd131827e:l:sv",
+    "source": "In most typical applications, :meth:`~ArgumentParser.parse_args` will take care of formatting and printing any usage or error messages.  However, several formatting methods are available:",
+    "previous": "I de flesta typiska applikationer kommer :meth:`~ArgumentParser.parse_args` att ta hand om formateringen och skriva ut eventuella användnings- eller felmeddelanden.  Det finns dock flera formateringsmetoder tillgängliga:",
+    "proposal": "I de flesta typiska applikationer kommer :meth:`~ArgumentParser.parse_args` att ta hand om formateringen och skriva ut eventuella användnings- eller felmeddelanden.  Det finns dock flera formateringsmetoder tillgängliga:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:9e787bbab718cd3352c84fbe8cdb39c5:l:sv",
+    "source": "Print a brief description of how the :class:`ArgumentParser` should be invoked on the command line.  If *file* is ``None``, :data:`sys.stdout` is assumed.",
+    "previous": "Skriv ut en kort beskrivning av hur :class:`ArgumentParser` ska anropas på kommandoraden.  Om *file* är ``None``, antas :data:`sys.stdout`.",
+    "proposal": "Skriv ut en kort beskrivning av hur :class:`ArgumentParser` ska anropas på kommandoraden.  Om *file* är ``None``, antas :data:`sys.stdout`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:3e1234c43448e95e932f7026364541f6:l:sv",
+    "source": "Print a help message, including the program usage and information about the arguments registered with the :class:`ArgumentParser`.  If *file* is ``None``, :data:`sys.stdout` is assumed.",
+    "previous": "Skriv ut ett hjälpmeddelande, inklusive programanvändning och information om de argument som registrerats med :class:`ArgumentParser`.  Om *file* är ``None``, antas :data:`sys.stdout`.",
+    "proposal": "Skriv ut ett hjälpmeddelande, inklusive programanvändning och information om de argument som registrerats med :class:`ArgumentParser`.  Om *file* är ``None``, antas :data:`sys.stdout`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:54724a9d926665f166eda47a97e97f2a:l:sv",
+    "source": "There are also variants of these methods that simply return a string instead of printing it:",
+    "previous": "Det finns också varianter av dessa metoder som helt enkelt returnerar en sträng i stället för att skriva ut den:",
+    "proposal": "Det finns också varianter av dessa metoder som helt enkelt returnerar en sträng i stället för att skriva ut den:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:cc74ec6d454330bef15b8ceed3bbf59e:l:sv",
+    "source": "Return a string containing a brief description of how the :class:`ArgumentParser` should be invoked on the command line.",
+    "previous": "Returnerar en sträng som innehåller en kort beskrivning av hur :class:`ArgumentParser` ska anropas på kommandoraden.",
+    "proposal": "Returnerar en sträng som innehåller en kort beskrivning av hur :class:`ArgumentParser` ska anropas på kommandoraden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:ed59f8e0af7e28482e3ecad31bc53990:l:sv",
+    "source": "Return a string containing a help message, including the program usage and information about the arguments registered with the :class:`ArgumentParser`.",
+    "previous": "Returnerar en sträng som innehåller ett hjälpmeddelande, inklusive programanvändning och information om de argument som registrerats med :class:`ArgumentParser`.",
+    "proposal": "Returnerar en sträng som innehåller ett hjälpmeddelande, inklusive programanvändning och information om de argument som registrerats med :class:`ArgumentParser`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:b2c252e81f4db7731cc762f9421802f2:l:sv",
+    "source": "Partial parsing",
+    "previous": "Partiell parsning",
+    "proposal": "Partiell tolkning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:d64c1136e12d183a9ae7b20736beb409:l:sv",
+    "source": "Sometimes a script only needs to handle a specific set of command-line arguments, leaving any unrecognized arguments for another script or program. In these cases, the :meth:`~ArgumentParser.parse_known_args` method can be useful.",
+    "previous": "Ibland behöver ett skript bara hantera en viss uppsättning kommandoradsargument och lämna eventuella oigenkända argument till ett annat skript eller program. I dessa fall kan metoden :meth:`~ArgumentParser.parse_known_args` vara användbar.",
+    "proposal": "Ibland behöver ett skript bara hantera en viss uppsättning kommandoradsargument och lämna eventuella oigenkända argument till ett annat skript eller program. I dessa fall kan metoden :meth:`~ArgumentParser.parse_known_args` vara användbar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:0ac2253c0b2f2277ba6f48824a4d11e4:l:sv",
+    "source": "This method works similarly to :meth:`~ArgumentParser.parse_args`, but it does not raise an error for extra, unrecognized arguments. Instead, it parses the known arguments and returns a two item tuple that contains the populated namespace and the list of any unrecognized arguments.",
+    "previous": "Den här metoden fungerar på samma sätt som :meth:`~ArgumentParser.parse_args`, men den ger inte felmeddelanden för extra, okända argument. Istället analyserar den de kända argumenten och returnerar en tupel med två objekt som innehåller den fyllda namnrymden och listan över eventuella okända argument.",
+    "proposal": "Den här metoden fungerar ungefär som :meth:`~ArgumentParser.parse_args`, men ger inget fel för extra, okända argument. I stället tolkar den de kända argumenten och returnerar en tupel med två element, den ifyllda namnrymden och en lista över eventuella okända argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:855f848e21836b4972d768094d0f292c:l:sv",
+    "source": ">>> parser = argparse.ArgumentParser()\n>>> parser.add_argument('--foo', action='store_true')\n>>> parser.add_argument('bar')\n>>> parser.parse_known_args(['--foo', '--badger', 'BAR', 'spam'])\n(Namespace(bar='BAR', foo=True), ['--badger', 'spam'])",
+    "previous": ">>> parser = argparse.ArgumentParser()\n>>> parser.add_argument('--foo', action='store_true')\n>>> parser.lägg_till_argument('bar')\n>>> parser.parse_known_args(['--foo', '--badger', 'BAR', 'spam'])\n(Namnrymd(bar='BAR', foo=True), ['--badger', 'spam'])",
+    "proposal": ">>> parser = argparse.ArgumentParser()\n>>> parser.add_argument('--foo', action='store_true')\n>>> parser.add_argument('bar')\n>>> parser.parse_known_args(['--foo', '--badger', 'BAR', 'spam'])\n(Namespace(bar='BAR', foo=True), ['--badger', 'spam'])",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:fcf161a4f7a672b5459fcc27ed6d4804:l:sv",
+    "source": ":ref:`Prefix matching <prefix-matching>` rules apply to :meth:`~ArgumentParser.parse_known_args`. The parser may consume an option even if it's just a prefix of one of its known options, instead of leaving it in the remaining arguments list.",
+    "previous": ":ref:`Prefixmatchning <prefix-matching>` regler gäller för :meth:`~ArgumentParser.parse_known_args`. Parsern kan konsumera ett alternativ även om det bara är ett prefix av ett av dess kända alternativ, istället för att lämna det i den återstående argumentlistan.",
+    "proposal": "Reglerna för :ref:`prefixmatchning <prefix-matching>` gäller även för :meth:`~ArgumentParser.parse_known_args`. Parsern kan använda ett alternativ även om det bara är ett prefix till ett av dess kända alternativ, i stället för att lämna det i listan över återstående argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:89a05fa698572b2004485335b71c7581:l:sv",
+    "source": "Customizing file parsing",
+    "previous": "Anpassa filparsning",
+    "proposal": "Anpassning av filtolkning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:88e5587fd4b74930587914c4155b6d8c:l:sv",
+    "source": "Arguments that are read from a file (see the *fromfile_prefix_chars* keyword argument to the :class:`ArgumentParser` constructor) are read one argument per line. :meth:`convert_arg_line_to_args` can be overridden for fancier reading.",
+    "previous": "Argument som läses från en fil (se nyckelordsargumentet *fromfile_prefix_chars* till konstruktören :class:`ArgumentParser`) läses ett argument per rad. :meth:`convert_arg_line_to_args` kan åsidosättas för mer avancerad läsning.",
+    "proposal": "Argument som läses från en fil (se nyckelordsargumentet *fromfile_prefix_chars* till konstruktören :class:`ArgumentParser`) läses ett argument per rad. :meth:`convert_arg_line_to_args` kan åsidosättas för mer avancerad läsning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:13b59e782ea69e8af9c3d0bf3f2eac71:l:sv",
+    "source": "This method takes a single argument *arg_line* which is a string read from the argument file.  It returns a list of arguments parsed from this string. The method is called once per line read from the argument file, in order.",
+    "previous": "Denna metod tar ett enda argument *arg_line* som är en sträng som läses från argumentfilen.  Den returnerar en lista med argument som tolkats från denna sträng. Metoden anropas en gång per rad som läses från argumentfilen, i ordning.",
+    "proposal": "Denna metod tar ett enda argument *arg_line* som är en sträng som läses från argumentfilen.  Den returnerar en lista med argument som tolkats från denna sträng. Metoden anropas en gång per rad som läses från argumentfilen, i ordning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:84c3d0848a6b79d4dc0355ac93792a6b:l:sv",
+    "source": "A useful override of this method is one that treats each space-separated word as an argument.  The following example demonstrates how to do this::",
+    "previous": "En användbar överstyrning av denna metod är en som behandlar varje mellanslagsseparerat ord som ett argument.  Följande exempel visar hur man gör detta::",
+    "proposal": "En användbar åsidosättning av denna metod är en som behandlar varje ord avgränsat med mellanslag som ett argument. Följande exempel visar hur det går till::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:dfe8c5c140f89065d486fdf7ab9d6bb6:l:sv",
+    "source": "Exiting methods",
+    "previous": "Spännande metoder",
+    "proposal": "Metoder för att avsluta",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:d681d1e2e49da430c15f7f2ab838bb33:l:sv",
+    "source": "This method terminates the program, exiting with the specified *status* and, if given, it prints a *message* to :data:`sys.stderr` before that. The user can override this method to handle these steps differently::",
+    "previous": "Den här metoden avslutar programmet med den angivna *statusen* och, om den anges, skriver den ut ett *meddelande* till :data:`sys.stderr` innan dess. Användaren kan åsidosätta den här metoden för att hantera dessa steg annorlunda::",
+    "proposal": "Den här metoden avslutar programmet med den angivna *statusen* och, om den anges, skriver den ut ett *meddelande* till :data:`sys.stderr` innan dess. Användaren kan åsidosätta den här metoden för att hantera dessa steg annorlunda::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:8f4de8b531819ca96f660fe331e164f5:l:sv",
+    "source": "class ErrorCatchingArgumentParser(argparse.ArgumentParser):\n    def exit(self, status=0, message=None):\n        if status:\n            raise Exception(f'Exiting because of an error: {message}')\n        exit(status)",
+    "previous": "class ErrorCatchingArgumentParser(argparse.ArgumentParser):\n    def exit(self, status=0, message=None):\n        if status:\n            raise Exception(f'Avslutar på grund av ett fel: {message}')\n        exit(status)",
+    "proposal": "class ErrorCatchingArgumentParser(argparse.ArgumentParser):\n    def exit(self, status=0, message=None):\n        if status:\n            raise Exception(f'Exiting because of an error: {message}')\n        exit(status)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:1280298933dadf36f3f4a6a41b577b23:l:sv",
+    "source": "This method prints a usage message, including the *message*, to :data:`sys.stderr` and terminates the program with a status code of 2.",
+    "previous": "Denna metod skriver ut ett användningsmeddelande, inklusive *message*, till :data:`sys.stderr` och avslutar programmet med statuskoden 2.",
+    "proposal": "Denna metod skriver ut ett användningsmeddelande, inklusive *message*, till :data:`sys.stderr` och avslutar programmet med statuskoden 2.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:4dbdd3c2de6b71b883dbfce234d59979:l:sv",
+    "source": "Intermixed parsing",
+    "previous": "Intermixad parsning",
+    "proposal": "Blandad tolkning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:0b10e68d646a2b121f9c3da45b707eae:l:sv",
+    "source": "A number of Unix commands allow the user to intermix optional arguments with positional arguments.  The :meth:`~ArgumentParser.parse_intermixed_args` and :meth:`~ArgumentParser.parse_known_intermixed_args` methods support this parsing style.",
+    "previous": "Ett antal Unix-kommandon tillåter användaren att blanda valfria argument med positionella argument.  Metoderna :meth:`~ArgumentParser.parse_intermixed_args` och :meth:`~ArgumentParser.parse_known_intermixed_args` stöder denna parsningsstil.",
+    "proposal": "Ett antal Unix-kommandon tillåter användaren att blanda valfria argument med positionella argument.  Metoderna :meth:`~ArgumentParser.parse_intermixed_args` och :meth:`~ArgumentParser.parse_known_intermixed_args` stöder denna parsningsstil.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--argparse:s:d1432842aaa3abe5f5a01e4f7076eaab:l:sv",
+    "source": "The following example shows the difference between :meth:`~ArgumentParser.parse_known_args` and :meth:`~ArgumentParser.parse_intermixed_args`: the former returns ``['2', '3']`` as unparsed arguments, while the latter collects all the positionals into ``rest``.  ::",
+    "previous": "Följande exempel visar skillnaden mellan :meth:`~ArgumentParser.parse_known_args` och :meth:`~ArgumentParser.parse_intermixed_args`: den förra returnerar ``['2', '3']`` som oanalyserade argument, medan den senare samlar alla positionaler i ``rest``. ::",
+    "proposal": "Följande exempel visar skillnaden mellan :meth:`~ArgumentParser.parse_known_args` och :meth:`~ArgumentParser.parse_intermixed_args`. Den förra returnerar ``['2', '3']`` som otolkade argument, medan den senare samlar alla positionella argument i ``rest``. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
