@@ -1,0 +1,10 @@
+[Unit]
+Description=Check independently reviewed signed DDTP staging
+
+[Timer]
+OnBootSec=5min
+OnUnitInactiveSec=5min
+Unit=ddtp-signed-stage-promote.service
+
+[Install]
+WantedBy=timers.target
