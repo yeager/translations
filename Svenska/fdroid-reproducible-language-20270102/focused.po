@@ -1,0 +1,172 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2026-12-22 21:52+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. type: Plain text
+#: _posts/2023-09-03-reproducible-builds-signing-keys-and-binary-repos.md
+#, markdown-text
+msgid ""
+"All the years before, F-Droid created a dedicated key for each app to sign "
+"the published APKs, but now with reproducible builds F-Droid ships APKs that"
+" are signed by the upstream developer(s). Which proves to you that the "
+"developer confirmed: „this is what I intended to publish, this was built "
+"from my code“. And that it's distributed by F-Droid tells you: „F-Droid "
+"confirms, too, that this is the APK built from the very code the developer "
+"provided“. So neither of the two could have „sneaked in“ something not "
+"contained in the app's source code repository."
+msgstr ""
+"Tidigare skapade F-Droid alltid en särskild nyckel för varje app för att "
+"signera de publicerade APK-filerna. Med reproducerbara byggen distribuerar "
+"F-Droid nu APK-filer som signerats av originalutvecklarna. Det visar att "
+"utvecklaren har bekräftat: ”det här är vad jag avsåg att publicera, det "
+"byggdes från min kod”. Att F-Droid distribuerar filen säger dig också att "
+"”F-Droid bekräftar att detta är APK-filen som byggts från just den kod "
+"utvecklaren tillhandahöll”. Ingen av parterna kan då ha ”smugit in” något "
+"som inte finns i appens källkodsförråd."
+
+#. type: Plain text
+#: _posts/2023-09-03-reproducible-builds-signing-keys-and-binary-repos.md
+#, markdown-text
+msgid ""
+"Verification at F-Droid, again in easy terms, happens this way: the app is "
+"built from the source code on F-Droid's build servers. Then the "
+"corresponding APK built by the developer is fetched, and compared against "
+"it. The only differences should be the signature files – as the APKs from "
+"the developer was signed using their private key, which F-Droid has no "
+"access to. If this is the case (i.e. the two APKs match), it was proven to "
+"be the very same „binary“ – and F-Droid can distribute the one signed by the"
+" developer."
+msgstr ""
+"Verifieringen hos F-Droid går, enkelt uttryckt, till så här: Appen byggs "
+"från källkoden på F-Droids byggservrar. Sedan hämtas motsvarande APK-fil som"
+" utvecklaren byggt och jämförs med den egna. De enda skillnaderna ska vara "
+"signaturfilerna, eftersom utvecklarens APK-fil har signerats med den privata"
+" nyckel som F-Droid inte har tillgång till. Om så är fallet, alltså om de "
+"två APK-filerna stämmer överens, har man visat att det är exakt samma "
+"”binärfil”, och F-Droid kan distribuera den som utvecklaren signerat."
+
+#. type: Plain text
+#: _posts/2023-09-03-reproducible-builds-signing-keys-and-binary-repos.md
+#, markdown-text
+msgid ""
+"So are there any „drawbacks“? Why does the header mention „caveats“? Well… "
+"F-Droid now provides APKs it did not sign itself. So what if an app's source"
+" repo was compromised by a malicious party which then modified the code and "
+"provided their own release, while the original author e.g. was on vacation, "
+"at the hospital or otherwise indisposed? They'd of course sign the APK with "
+"their own private key (as hopefully the original author kept their private "
+"key safe). But that must somehow be considered and dealt with. So meet:"
+msgstr ""
+"Finns det då några ”nackdelar”? Varför nämner rubriken ”förbehåll”? Jo, "
+"F-Droid tillhandahåller nu APK-filer som det inte själv har signerat. Vad "
+"händer om en illasinnad part tar över en apps källkodsförråd, ändrar koden "
+"och tillhandahåller en egen utgåva medan originalutvecklaren exempelvis är "
+"på semester, på sjukhus eller annars förhindrad? Angriparen skulle förstås "
+"signera APK-filen med sin egen privata nyckel. Förhoppningsvis har "
+"originalutvecklaren förvarat sin nyckel säkert. Men det måste vi ta hänsyn "
+"till och hantera. Därför finns följande:"
+
+#. type: Plain text
+#: _posts/2023-09-03-reproducible-builds-signing-keys-and-binary-repos.md
+#, markdown-text
+msgid ""
+"will give us the SHA-256 hash of the certificate used to sign the APK. "
+"Should it not match, the APK will be rejected – and the build is considered "
+"„failed“. This ensures that F-Droid really only ships the intended APKs, "
+"signed by the proper key – and the above mentioned potential „malicious "
+"party“ cannot easily „sneak in things“. A good security feature to be used "
+"in this context, though it originally was intended for something else:"
+msgstr ""
+"Då får vi SHA-256-hashvärdet för certifikatet som användes för att signera "
+"APK-filen. Om det inte stämmer avvisas APK-filen och bygget betraktas som "
+"”misslyckat”. Det säkerställer att F-Droid verkligen bara distribuerar "
+"avsedda APK-filer signerade med rätt nyckel, och att den tidigare nämnda "
+"”illasinnade parten” inte enkelt kan ”smyga in saker”. Det är en bra "
+"säkerhetsfunktion att använda i det här sammanhanget, även om den "
+"ursprungligen var avsedd för något annat:"
+
+#. type: Plain text
+#: _posts/2023-09-03-reproducible-builds-signing-keys-and-binary-repos.md
+#, markdown-text
+msgid ""
+"The less obvious: make sure someone/something can „vouch“ for you. Again, "
+"from the cases encountered:"
+msgstr ""
+"Det mindre självklara är att se till att någon eller något kan ”gå i god” "
+"för dig. Återigen, utifrån fallen vi stötte på:"
+
+#. type: Bullet: '* '
+#: _posts/2023-09-03-reproducible-builds-signing-keys-and-binary-repos.md
+#, markdown-text
+msgid ""
+"provide different (independent) ways to contact you. Your Git repo "
+"compromised **could** mean it was entered via your compromised mail account "
+"– but probably not your XMPP or Matrix account. This information should also"
+" be available from early on: all details provided only afterwards could come"
+" from the potential „malicious actor“ and would not prove your ownership."
+msgstr ""
+"Ge flera oberoende sätt att kontakta dig: Om någon kommit åt ditt Git-förråd"
+" kan det ha skett via ditt kapade e-postkonto, men sannolikt inte via ditt "
+"XMPP- eller Matrix-konto. Kontaktuppgifterna bör också ha varit tillgängliga"
+" från början. Uppgifter som lämnas först efteråt kan komma från den "
+"potentiella ”illgärningspersonen” och bevisar inte att du är den du utger "
+"dig för att vara."
+
+#. type: Bullet: '* '
+#: _posts/2023-09-03-reproducible-builds-signing-keys-and-binary-repos.md
+#, markdown-text
+msgid ""
+"again early on, introduce a person knowing you that can vouch for you – for "
+"example as they can verify your story by giving you a phone call or meeting "
+"you in person, and then testify about it. Ideally, this person is a "
+"contributor to your repo. But most importantly, the community must know they"
+" can trust them. Which is either because it's a well-known person – or at "
+"least someone introduced long before the incident."
+msgstr ""
+"Presentera också tidigt en person som känner dig och kan gå i god för dig, "
+"exempelvis genom att kontrollera din berättelse via ett telefonsamtal eller "
+"ett personligt möte och sedan intyga den. Helst bidrar personen till ditt "
+"förråd. Viktigast är dock att gemenskapen vet att den kan lita på personen, "
+"antingen för att personen är välkänd eller åtminstone för att personen "
+"presenterades långt före händelsen."
+
+#. type: Plain text
+#: _posts/2023-09-03-reproducible-builds-signing-keys-and-binary-repos.md
+#, markdown-text
+msgid ""
+"Most important: do **not** try to simply „cover up“ or „hush up“. This is a "
+"security incident; sweeping it under the carpet just makes you lose trust "
+"entirely. Updates won't work without uninstall/reinstall, so folks will "
+"notice anyway (except on Google Play Store, which re-signs the APKs). Rather"
+" be transparent about it:"
+msgstr ""
+"Viktigast av allt är att **inte** försöka ”dölja” eller ”tysta ned” det. Det"
+" är en säkerhetsincident. Att sopa den under mattan gör bara att du förlorar"
+" allt förtroende. Uppdateringar fungerar inte utan avinstallation och "
+"ominstallation, så folk kommer ändå att märka det, utom i Google Play Butik "
+"som signerar om APK-filerna. Var hellre öppen med det:"
+
+#. type: Bullet: '* '
+#: _posts/2023-09-03-reproducible-builds-signing-keys-and-binary-repos.md
+#, markdown-text
+msgid ""
+"nobody was ever „born wise“ – we're all students for all of our lives („who "
+"ceases to be a student, never was a student at all“). So yes, this is bad, "
+"and you might feel „ashamed“. But it shows character and establishes trust "
+"to stand by your mistakes, to admit them. That way people know you won't "
+"„fool“ them and they can believe you."
+msgstr ""
+"Ingen är ”född vis” – vi lär oss alla hela livet (”den som slutar vara "
+"student har aldrig varit student”). Så visst, det här är illa och du kanske "
+"skäms. Men det visar karaktär och skapar förtroende att stå för sina misstag"
+" och erkänna dem. Då vet människor att du inte försöker lura dem och att de "
+"kan tro på dig."
