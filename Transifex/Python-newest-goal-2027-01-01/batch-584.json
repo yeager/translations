@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:c9b19d241bb4498894138798643ce585:l:sv",
+    "source": "An optional keyword-only *eager_start* argument allows specifying if the task should execute eagerly during the call to create_task, or be scheduled later. If *eager_start* is not passed the mode set by :meth:`loop.set_task_factory` will be used.",
+    "previous": "Ett valfritt argument *eager_start*, som endast innehåller nyckelord, gör det möjligt att ange om uppgiften ska utföras ivrigt under anropet till create_task eller schemaläggas senare. Om *eager_start* inte anges kommer det läge som anges av :meth:`loop.set_task_factory` att användas.",
+    "proposal": "Det valfria argumentet *eager_start*, som endast får anges som nyckelordsargument, anger om uppgiften ska börja köras direkt under anropet till create_task eller schemaläggas senare. Om *eager_start* inte anges används läget som ställts in med :meth:`loop.set_task_factory`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:8dcdbb65f9ef1b22aabdf522ac1fd105:l:sv",
+    "source": "The task is executed in the loop returned by :func:`get_running_loop`, :exc:`RuntimeError` is raised if there is no running loop in current thread.",
+    "previous": "Uppgiften utförs i den loop som returneras av :func:`get_running_loop`, :exc:`RuntimeError` uppstår om det inte finns någon loop i den aktuella tråden.",
+    "proposal": "Uppgiften körs i slingan som returneras av :func:`get_running_loop`. Om det inte finns någon körande slinga i den aktuella tråden utlöses :exc:`RuntimeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:a1707eb1693c5a9cbc51bcd0d8b6442d:l:sv",
+    "source": ":meth:`asyncio.TaskGroup.create_task` is a new alternative leveraging structural concurrency; it allows for waiting for a group of related tasks with strong safety guarantees.",
+    "previous": ":meth:`asyncio.TaskGroup.create_task` är ett nytt alternativ som utnyttjar strukturell samtidighet; det gör det möjligt att vänta på en grupp relaterade uppgifter med starka säkerhetsgarantier.",
+    "proposal": ":meth:`asyncio.TaskGroup.create_task` är ett nytt alternativ som utnyttjar strukturerad samtidighet och gör det möjligt att vänta på en grupp relaterade uppgifter med starka säkerhetsgarantier.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:0b0acb81895bef9b332d271f9f1bcab9:l:sv",
+    "source": "Save a reference to the result of this function, to avoid a task disappearing mid-execution. The event loop only keeps weak references to tasks. A task that isn't referenced elsewhere may get garbage collected at any time, even before it's done. For reliable \"fire-and-forget\" background tasks, gather them in a collection::",
+    "previous": "Spara en referens till resultatet av denna funktion för att undvika att en uppgift försvinner mitt under utförandet. Händelseslingan behåller bara svaga referenser till uppgifter. En uppgift som inte refereras någon annanstans kan när som helst bli skräpinsamlad, till och med innan den är klar. För tillförlitliga \"skjut-och-glöm\"-bakgrundsuppgifter, samla dem i en samling::",
+    "proposal": "Spara en referens till resultatet av denna funktion för att undvika att en uppgift försvinner mitt under körningen. Händelseslingan behåller bara svaga referenser till uppgifter. En uppgift som det inte finns någon annan referens till kan när som helst bli föremål för skräpinsamling, även innan den är klar. Samla dem i en samling för att tillförlitligt starta bakgrundsuppgifter utan att vänta på dem::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:24e6f210e9630763d4475fce128443af:l:sv",
+    "source": "background_tasks = set()\n\nfor i in range(10):\n    task = asyncio.create_task(some_coro(param=i))\n\n    # Add task to the set. This creates a strong reference.\n    background_tasks.add(task)\n\n    # To prevent keeping references to finished tasks forever,\n    # make each task remove its own reference from the set after\n    # completion:\n    task.add_done_callback(background_tasks.discard)",
+    "previous": "background_tasks = set()\n\nfor i in range(10):\n    task = asyncio.create_task(some_coro(param=i))\n\n    # Add task to the set. This creates a strong reference.\n    background_tasks.add(task)\n\n    # To prevent keeping references to finished tasks forever,\n    # make each task remove its own reference from the set after\n    # completion:\n    task.add_done_callback(background_tasks.discard)",
+    "proposal": "background_tasks = set()\n\nfor i in range(10):\n    task = asyncio.create_task(some_coro(param=i))\n\n    # Add task to the set. This creates a strong reference.\n    background_tasks.add(task)\n\n    # To prevent keeping references to finished tasks forever,\n    # make each task remove its own reference from the set after\n    # completion:\n    task.add_done_callback(background_tasks.discard)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:bd7f2c90c7ba9675f01c0d836da5a481:l:sv",
+    "source": "Added the *name* parameter.",
+    "previous": "Parametern *name* har lagts till.",
+    "proposal": "Parametern *name* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:6cc40c035162c05fbb0110c1407eac9d:l:sv",
+    "source": "Added the *context* parameter.",
+    "previous": "Parametern *context* har lagts till.",
+    "proposal": "Parametern *context* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:0c8eec10a2877dc65bf1ef49784304a1:l:sv",
+    "source": "Added the *eager_start* parameter by passing on all *kwargs*.",
+    "previous": "Lade till parametern *eager_start* genom att skicka vidare alla *kwargs*.",
+    "proposal": "Lade till parametern *eager_start* genom att skicka vidare alla *kwargs*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:44f7420823c7fd878bf3f01797d7f88d:l:sv",
+    "source": "Task groups combine a task creation API with a convenient and reliable way to wait for all tasks in the group to finish.",
+    "previous": "Uppgiftsgrupper kombinerar ett API för skapande av uppgifter med ett bekvämt och tillförlitligt sätt att vänta på att alla uppgifter i gruppen ska bli klara.",
+    "proposal": "Uppgiftsgrupper kombinerar ett API för att skapa uppgifter med ett smidigt och tillförlitligt sätt att vänta på att alla uppgifter i gruppen ska bli klara.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:41e4e75a9680748119c48263103af8f7:l:sv",
+    "source": "An :ref:`asynchronous context manager <async-context-managers>` holding a group of tasks. Tasks can be added to the group using :meth:`create_task`. All tasks are awaited when the context manager exits.",
+    "previous": "En :ref:`asynchronous context manager <async-context-managers>` som innehåller en grupp av uppgifter. Uppgifter kan läggas till i gruppen med :meth:`create_task`. Alla uppgifter är väntade när kontexthanteraren avslutas.",
+    "proposal": "En :ref:`asynkron kontexthanterare <async-context-managers>` som håller en grupp uppgifter. Uppgifter kan läggas till i gruppen med :meth:`create_task`. När kontexthanteraren avslutas inväntas alla uppgifter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:b673de5e5ad795e41634d52f481499d8:l:sv",
+    "source": "Close the given coroutine if the task group is not active.",
+    "previous": "Stäng den givna coroutinen om uppgiftsgruppen inte är aktiv.",
+    "proposal": "Stäng den angivna korutinen om uppgiftsgruppen inte är aktiv.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:c89e46ed479d7580ede5369911df73ad:l:sv",
+    "source": "Passes on all *kwargs* to :meth:`loop.create_task`",
+    "previous": "Vidarebefordrar alla *kwargs* till :meth:`loop.create_task`",
+    "proposal": "Vidarebefordrar alla *kwargs* till :meth:`loop.create_task`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:8cd6818de3de706493f56e954533e993:l:sv",
+    "source": "Example::",
+    "previous": "Exempel::",
+    "proposal": "Exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:0a7baf6db2598eb2d27fae4252f1197b:l:sv",
+    "source": "The first time any of the tasks belonging to the group fails with an exception other than :exc:`asyncio.CancelledError`, the remaining tasks in the group are cancelled. No further tasks can then be added to the group. At this point, if the body of the ``async with`` statement is still active (i.e., :meth:`~object.__aexit__` hasn't been called yet), the task directly containing the ``async with`` statement is also cancelled. The resulting :exc:`asyncio.CancelledError` will interrupt an ``await``, but it will not bubble out of the containing ``async with`` statement.",
+    "previous": "Första gången någon av uppgifterna i gruppen misslyckas med ett annat undantag än :exc:`asyncio.CancelledError`, avbryts de återstående uppgifterna i gruppen. Inga ytterligare uppgifter kan då läggas till i gruppen. Om kroppen av ``async with`` -satsen fortfarande är aktiv (dvs. :meth:`~object.__aexit__` har ännu inte anropats) avbryts även den uppgift som direkt innehåller ``async with`` -satsen. Det resulterande :exc:`asyncio.CancelledError` avbryter ett ``await``, men det sprider sig inte utanför det omgivande ``async with`` -uttrycket.",
+    "proposal": "Första gången någon av uppgifterna i gruppen misslyckas med ett annat undantag än :exc:`asyncio.CancelledError` avbryts de återstående uppgifterna i gruppen. Inga fler uppgifter kan då läggas till i gruppen. Om kroppen i satsen ``async with`` fortfarande är aktiv (dvs. om :meth:`~object.__aexit__` ännu inte har anropats) avbryts också den uppgift som direkt innehåller satsen. Det resulterande :exc:`asyncio.CancelledError` avbryter ett ``await`` men sprids inte utanför det omslutande uttrycket ``async with``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:2d20e25f6f5452b25bd25fbc56fb8a78:l:sv",
+    "source": "Once all tasks have finished, if any tasks have failed with an exception other than :exc:`asyncio.CancelledError`, those exceptions are combined in an :exc:`ExceptionGroup` or :exc:`BaseExceptionGroup` (as appropriate; see their documentation) which is then raised.",
+    "previous": "När alla uppgifter har slutförts, om några uppgifter har misslyckats med ett annat undantag än :exc:`asyncio.CancelledError`, kombineras dessa undantag i en :exc:`ExceptionGroup` eller :exc:`BaseExceptionGroup` (beroende på vad som är lämpligt; se deras dokumentation) som sedan tas upp.",
+    "proposal": "När alla uppgifter har avslutats kombineras eventuella undantag av annan typ än :exc:`asyncio.CancelledError` i en :exc:`ExceptionGroup` eller :exc:`BaseExceptionGroup` (beroende på vad som är lämpligt, se deras dokumentation), som sedan utlöses.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:c6e004b349e186afdf03ddd5aba082ef:l:sv",
+    "source": "Two base exceptions are treated specially: If any task fails with :exc:`KeyboardInterrupt` or :exc:`SystemExit`, the task group still cancels the remaining tasks and waits for them, but then the initial :exc:`KeyboardInterrupt` or :exc:`SystemExit` is re-raised instead of :exc:`ExceptionGroup` or :exc:`BaseExceptionGroup`.",
+    "previous": "Två basundantag behandlas speciellt: Om någon uppgift misslyckas med :exc:`KeyboardInterrupt` eller :exc:`SystemExit`, avbryter uppgiftsgruppen fortfarande de återstående uppgifterna och väntar på dem, men då återkallas den ursprungliga :exc:`KeyboardInterrupt` eller :exc:`SystemExit` istället för :exc:`ExceptionGroup` eller :exc:`BaseExceptionGroup`.",
+    "proposal": "Två basundantag behandlas särskilt. Om en uppgift misslyckas med :exc:`KeyboardInterrupt` eller :exc:`SystemExit` avbryter gruppen fortfarande de återstående uppgifterna och väntar på dem. Sedan utlöses det ursprungliga undantaget på nytt i stället för :exc:`ExceptionGroup` eller :exc:`BaseExceptionGroup`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:57f7e1fa8a9692cba444f242dab83932:l:sv",
+    "source": "Task groups are careful not to mix up the internal cancellation used to \"wake up\" their :meth:`~object.__aexit__` with cancellation requests for the task in which they are running made by other parties. In particular, when one task group is syntactically nested in another, and both experience an exception in one of their child tasks simultaneously, the inner task group will process its exceptions, and then the outer task group will receive another cancellation and process its own exceptions.",
+    "previous": "Uppgiftsgrupper är noga med att inte blanda ihop den interna annullering som används för att \"väcka\" deras :meth:`~object.__aexit__` med andra parters annulleringsbegäran för den uppgift där de körs. I synnerhet när en uppgiftsgrupp är syntaktiskt nästlad i en annan, och båda upplever ett undantag i en av sina underordnade uppgifter samtidigt, kommer den inre uppgiftsgruppen att behandla sina undantag, och sedan kommer den yttre uppgiftsgruppen att få en annan annullering och behandla sina egna undantag.",
+    "proposal": "Uppgiftsgrupper är noga med att inte blanda ihop den interna annullering som används för att \"väcka\" deras :meth:`~object.__aexit__` med andra parters annulleringsbegäran för den uppgift där de körs. I synnerhet när en uppgiftsgrupp är syntaktiskt nästlad i en annan, och båda upplever ett undantag i en av sina underordnade uppgifter samtidigt, kommer den inre uppgiftsgruppen att behandla sina undantag, och sedan kommer den yttre uppgiftsgruppen att få en annan annullering och behandla sina egna undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:e5ae6658e6fbe37b90cbccecdd233b7b:l:sv",
+    "source": "In the case where a task group is cancelled externally and also must raise an :exc:`ExceptionGroup`, it will call the parent task's :meth:`~asyncio.Task.cancel` method. This ensures that a :exc:`asyncio.CancelledError` will be raised at the next :keyword:`await`, so the cancellation is not lost.",
+    "previous": "I det fall en uppgiftsgrupp avbryts externt och även måste ge upphov till en :exc:`ExceptionGroup`, kommer den att anropa den överordnade uppgiftens :meth:`~asyncio.Task.cancel`\\-metod. Detta säkerställer att ett :exc:`asyncio.CancelledError` kommer att uppstå vid nästa :keyword:`await`, så att annulleringen inte går förlorad.",
+    "proposal": "I det fall en uppgiftsgrupp avbryts externt och även måste ge upphov till en :exc:`ExceptionGroup`, kommer den att anropa den överordnade uppgiftens :meth:`~asyncio.Task.cancel`\\-metod. Detta säkerställer att ett :exc:`asyncio.CancelledError` kommer att uppstå vid nästa :keyword:`await`, så att annulleringen inte går förlorad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:4de2f7808aed1a77e658d5b642df8bf4:l:sv",
+    "source": "Task groups preserve the cancellation count reported by :meth:`asyncio.Task.cancelling`.",
+    "previous": "Uppgiftsgrupper behåller antalet avbokningar som rapporteras av :meth:`asyncio.Task.cancelling`.",
+    "proposal": "Uppgiftsgrupper bevarar antalet avbrott som rapporteras av :meth:`asyncio.Task.cancelling`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:d7ecba48ad104a74b564a6fed7b48d12:l:sv",
+    "source": "Improved handling of simultaneous internal and external cancellations and correct preservation of cancellation counts.",
+    "previous": "Förbättrad hantering av samtidiga interna och externa avbeställningar och korrekt bevarande av antalet avbeställningar.",
+    "proposal": "Förbättrad hantering av samtidiga interna och externa avbrott och korrekt bevarande av antalet avbrott.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:dce0bef0604f02ea403216485e1cba7b:l:sv",
+    "source": "Sleeping",
+    "previous": "Sovande",
+    "proposal": "Väntetid",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:824305544644099954414055ec8447b1:l:sv",
+    "source": "Block for *delay* seconds.",
+    "previous": "Blockera i *fördröjning* sekunder.",
+    "proposal": "Blockera i *delay* sekunder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:045d8a132bb6927621b3092c3923c54f:l:sv",
+    "source": "If *result* is provided, it is returned to the caller when the coroutine completes.",
+    "previous": "Om *result* anges returneras det till den som anropar när coroutinen avslutas.",
+    "proposal": "Om *result* anges returneras det till den som anropar när korutinen avslutas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:2f837c14af05edf7a3622a4b644c4170:l:sv",
+    "source": "``sleep()`` always suspends the current task, allowing other tasks to run.",
+    "previous": "``sleep()`` avbryter alltid den aktuella uppgiften, så att andra uppgifter kan köras.",
+    "proposal": "``sleep()`` pausar alltid den aktuella uppgiften så att andra uppgifter kan köras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:d5eab7bb9c2659478d59ffcf795a47e6:l:sv",
+    "source": "Setting the delay to 0 provides an optimized path to allow other tasks to run. This can be used by long-running functions to avoid blocking the event loop for the full duration of the function call.",
+    "previous": "Om du ställer in fördröjningen till 0 får du en optimerad väg så att andra uppgifter kan köras. Detta kan användas av funktioner som körs under lång tid för att undvika att blockera händelseslingan under hela funktionsanropet.",
+    "proposal": "Om du ställer in fördröjningen till 0 får du en optimerad väg så att andra uppgifter kan köras. Detta kan användas av funktioner som körs under lång tid för att undvika att blockera händelseslingan under hela funktionsanropet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:a9b8b8b2bf4ffb54a6b44833e956494d:l:sv",
+    "source": "Example of coroutine displaying the current date every second for 5 seconds::",
+    "previous": "Exempel på coroutine som visar aktuellt datum varannan sekund i 5 sekunder::",
+    "proposal": "Exempel på en korutin som visar aktuellt datum varje sekund i 5 sekunder::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:148d54963b2c77e8304c5578330e534e:l:sv",
+    "source": "Removed the *loop* parameter.",
+    "previous": "Parametern *loop* har tagits bort.",
+    "proposal": "Parametern *loop* har tagits bort.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:6c24f1d117eb511759e8e424c4f4ec1e:l:sv",
+    "source": "Raises :exc:`ValueError` if *delay* is :data:`~math.nan`.",
+    "previous": "Utlöser :exc:`ValueError` om *delay* är :data:`~math.nan`.",
+    "proposal": "Utlöser :exc:`ValueError` om *delay* är :data:`~math.nan`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:935382c427eb269c7b374e4234e57a2b:l:sv",
+    "source": "Run :ref:`awaitable objects <asyncio-awaitables>` in the *aws* sequence *concurrently*.",
+    "previous": "Kör :ref:`awaitable objects <asyncio-awaitables>` i *aws*-sekvensen *samtidigt*.",
+    "proposal": "Kör :ref:`inväntningsbara objekt <asyncio-awaitables>` i *aws*-sekvensen *samtidigt*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:510e397d5250458557c3a2c0e740f0ff:l:sv",
+    "source": "If any awaitable in *aws* is a coroutine, it is automatically scheduled as a Task.",
+    "previous": "Om någon awaitable i *aws* är en coroutine schemaläggs den automatiskt som en Task.",
+    "proposal": "Om något inväntningsbart objekt i *aws* är en korutin schemaläggs det automatiskt som ett Task-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:1125e9c8b5fa5f285dd6bc074fa63468:l:sv",
+    "source": "If all awaitables are completed successfully, the result is an aggregate list of returned values.  The order of result values corresponds to the order of awaitables in *aws*.",
+    "previous": "Om alla awaitables har slutförts framgångsrikt är resultatet en aggregerad lista över returnerade värden.  Ordningen på resultatvärdena motsvarar ordningen på awaitables i *aws*.",
+    "proposal": "Om alla inväntningsbara objekt slutförs utan fel blir resultatet en lista med de returnerade värdena. Ordningen på resultatvärdena motsvarar ordningen på de inväntningsbara objekten i *aws*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:fed1986732e25a1bfcc616736cfe7f25:l:sv",
+    "source": "If *return_exceptions* is ``False`` (default), the first raised exception is immediately propagated to the task that awaits on ``gather()``.  Other awaitables in the *aws* sequence **won't be cancelled** and will continue to run.",
+    "previous": "Om *return_exceptions* är ``False`` (standard), kommer det första undantaget som uppstår omedelbart att överföras till den uppgift som väntar på ``gather()``.  Andra awaitables i *aws*-sekvensen **avbryts inte** och fortsätter att köras.",
+    "proposal": "Om *return_exceptions* är ``False`` (standard) skickas det första utlösta undantaget omedelbart vidare till uppgiften som väntar på ``gather()``. Andra inväntningsbara objekt i *aws*-sekvensen **avbryts inte** utan fortsätter att köras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:52bd8e4f88b9c6878efa3d1e202886cd:l:sv",
+    "source": "If *return_exceptions* is ``True``, exceptions are treated the same as successful results, and aggregated in the result list.",
+    "previous": "Om *return_exceptions* är ``True``, behandlas undantag på samma sätt som lyckade resultat och sammanställs i resultatlistan.",
+    "proposal": "Om *return_exceptions* är ``True``, behandlas undantag på samma sätt som lyckade resultat och sammanställs i resultatlistan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:0dcd66164b13c6e7d12c43677b28cd02:l:sv",
+    "source": "If ``gather()`` is *cancelled*, all submitted awaitables (that have not completed yet) are also *cancelled*.",
+    "previous": "Om ``gather()`` är *avbruten*, är alla inskickade awaitables (som inte har slutförts ännu) också *avbrutna*.",
+    "proposal": "Om ``gather()`` avbryts avbryts också alla inskickade inväntningsbara objekt som ännu inte har slutförts.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:1f3e49899b47c541762c3a982073bb98:l:sv",
+    "source": "If any Task or Future from the *aws* sequence is *cancelled*, it is treated as if it raised :exc:`CancelledError` -- the ``gather()`` call is **not** cancelled in this case.  This is to prevent the cancellation of one submitted Task/Future to cause other Tasks/Futures to be cancelled.",
+    "previous": "Om någon uppgift eller framtid från *aws*-sekvensen *annulleras*, behandlas den som om den gav upphov till :exc:`CancelledError` -- anropet ``gather()`` annulleras **inte** i detta fall.  Detta för att förhindra att avbrytandet av en inskickad Task/Future orsakar avbrytande av andra Tasks/Futures.",
+    "proposal": "Om ett Task- eller Future-objekt i *aws*-sekvensen avbryts behandlas det som om det utlöste :exc:`CancelledError`. Anropet till ``gather()`` avbryts **inte** i detta fall. Detta hindrar ett avbrott av ett inskickat Task- eller Future-objekt från att avbryta andra sådana objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:e1a4707234cf4857170fea9060ce47fd:l:sv",
+    "source": "import asyncio\n\nasync def factorial(name, number):\n    f = 1\n    for i in range(2, number + 1):\n        print(f\"Task {name}: Compute factorial({number}), currently i={i}...\")\n        await asyncio.sleep(1)\n        f *= i\n    print(f\"Task {name}: factorial({number}) = {f}\")\n    return f\n\nasync def main():\n    # Schedule three calls *concurrently*:\n    L = await asyncio.gather(\n        factorial(\"A\", 2),\n        factorial(\"B\", 3),\n        factorial(\"C\", 4),\n    )\n    print(L)\n\nasyncio.run(main())\n\n# Expected output:\n#\n#     Task A: Compute factorial(2), currently i=2...\n#     Task B: Compute factorial(3), currently i=2...\n#     Task C: Compute factorial(4), currently i=2...\n#     Task A: factorial(2) = 2\n#     Task B: Compute factorial(3), currently i=3...\n#     Task C: Compute factorial(4), currently i=3...\n#     Task B: factorial(3) = 6\n#     Task C: Compute factorial(4), currently i=4...\n#     Task C: factorial(4) = 24\n#     [2, 6, 24]",
+    "previous": "import asyncio\n\nasync def factorial(name, number):\n    f = 1\n    for i in range(2, number + 1):\n        print(f\"Task {name}: Compute factorial({number}), currently i={i}...\")\n        await asyncio.sleep(1)\n        f *= i\n    print(f\"Task {name}: factorial({number}) = {f}\")\n    return f\n\nasync def main():\n    # Schedule three calls *concurrently*:\n    L = await asyncio.gather(\n        factorial(\"A\", 2),\n        factorial(\"B\", 3),\n        factorial(\"C\", 4),\n    )\n    print(L)\n\nasyncio.run(main())\n\n# Expected output:\n#\n#     Task A: Compute factorial(2), currently i=2...\n#     Task B: Compute factorial(3), currently i=2...\n#     Task C: Compute factorial(4), currently i=2...\n#     Task A: factorial(2) = 2\n#     Task B: Compute factorial(3), currently i=3...\n#     Task C: Compute factorial(4), currently i=3...\n#     Task B: factorial(3) = 6\n#     Task C: Compute factorial(4), currently i=4...\n#     Task C: factorial(4) = 24\n#     [2, 6, 24]",
+    "proposal": "import asyncio\n\nasync def factorial(name, number):\n    f = 1\n    for i in range(2, number + 1):\n        print(f\"Task {name}: Compute factorial({number}), currently i={i}...\")\n        await asyncio.sleep(1)\n        f *= i\n    print(f\"Task {name}: factorial({number}) = {f}\")\n    return f\n\nasync def main():\n    # Schedule three calls *concurrently*:\n    L = await asyncio.gather(\n        factorial(\"A\", 2),\n        factorial(\"B\", 3),\n        factorial(\"C\", 4),\n    )\n    print(L)\n\nasyncio.run(main())\n\n# Expected output:\n#\n#     Task A: Compute factorial(2), currently i=2...\n#     Task B: Compute factorial(3), currently i=2...\n#     Task C: Compute factorial(4), currently i=2...\n#     Task A: factorial(2) = 2\n#     Task B: Compute factorial(3), currently i=3...\n#     Task C: Compute factorial(4), currently i=3...\n#     Task B: factorial(3) = 6\n#     Task C: Compute factorial(4), currently i=4...\n#     Task C: factorial(4) = 24\n#     [2, 6, 24]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:b823fea8ac79ae3f794d3a30d1e90ab5:l:sv",
+    "source": "If *return_exceptions* is false, cancelling gather() after it has been marked done won't cancel any submitted awaitables. For instance, gather can be marked done after propagating an exception to the caller, therefore, calling ``gather.cancel()`` after catching an exception (raised by one of the awaitables) from gather won't cancel any other awaitables.",
+    "previous": "Om *return_exceptions* är false, kommer en avbrytning av gather() efter att den har markerats som utförd inte att avbryta några inlämnade awaitables. Till exempel kan gather markeras som utförd efter att ett undantag har spridits till den som anropar, därför kommer inte anrop av ``gather.cancel()`` efter att ett undantag har fångats upp (av en av awaitables) från gather att avbryta någon annan awaitable.",
+    "proposal": "Om *return_exceptions* är false, kommer en avbrytning av gather() efter att den har markerats som utförd inte att avbryta några inlämnade awaitables. Till exempel kan gather markeras som utförd efter att ett undantag har spridits till den som anropar, därför kommer inte anrop av ``gather.cancel()`` efter att ett undantag har fångats upp (av en av awaitables) från gather att avbryta någon annan awaitable.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:293d6b6f64822126d935bd0a5e89b2a0:l:sv",
+    "source": "If the *gather* itself is cancelled, the cancellation is propagated regardless of *return_exceptions*.",
+    "previous": "Om *gather* själv avbryts, sprids avbrottet oavsett *return_exceptions*.",
+    "proposal": "Om *gather* själv avbryts, sprids avbrottet oavsett *return_exceptions*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:6372d897dd1c6b05bcaa660739f29faa:l:sv",
+    "source": "A task factory for eager task execution.",
+    "previous": "En uppgiftsfabrik för ivrig exekvering av uppgifter.",
+    "proposal": "En uppgiftsfabrik för omedelbar körning av uppgifter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:6ef807c5485f6860f27c9b923f31ce4b:l:sv",
+    "source": "When using this factory (via :meth:`loop.set_task_factory(asyncio.eager_task_factory) <loop.set_task_factory>`), coroutines begin execution synchronously during :class:`Task` construction. Tasks are only scheduled on the event loop if they block. This can be a performance improvement as the overhead of loop scheduling is avoided for coroutines that complete synchronously.",
+    "previous": "När denna fabrik används (via :meth:`loop.set_task_factory(asyncio.eager_task_factory) <loop.set_task_factory>`), börjar coroutines exekveras synkront under :class:`Task`\\-konstruktionen. Uppgifterna schemaläggs endast i händelseslingan om de blockeras. Detta kan förbättra prestandan eftersom overhead för schemaläggning av loopar undviks för coroutines som slutförs synkront.",
+    "proposal": "När denna fabrik används (via :meth:`loop.set_task_factory(asyncio.eager_task_factory) <loop.set_task_factory>`), börjar coroutines exekveras synkront under :class:`Task`\\-konstruktionen. Uppgifterna schemaläggs endast i händelseslingan om de blockeras. Detta kan förbättra prestandan eftersom overhead för schemaläggning av loopar undviks för coroutines som slutförs synkront.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

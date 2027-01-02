@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:238a7d1881bbe9db6db490154ce8e136:l:sv",
+    "source": "A common example where this is beneficial is coroutines which employ caching or memoization to avoid actual I/O when possible.",
+    "previous": "Ett vanligt exempel där detta är fördelaktigt är coroutines som använder caching eller memoization för att undvika faktisk I/O när det är möjligt.",
+    "proposal": "Ett vanligt exempel där detta är fördelaktigt är korutiner som använder cachning eller memoisation för att undvika faktisk I/O när det är möjligt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:8047567186f09829f521edf7fcb1c012:l:sv",
+    "source": "Immediate execution of the coroutine is a semantic change. If the coroutine returns or raises, the task is never scheduled to the event loop. If the coroutine execution blocks, the task is scheduled to the event loop. This change may introduce behavior changes to existing applications. For example, the application's task execution order is likely to change.",
+    "previous": "Omedelbar exekvering av coroutinen är en semantisk förändring. Om coroutinen returnerar eller höjer, schemaläggs aldrig uppgiften till händelseslingan. Om coroutine-exekveringen blockeras schemaläggs uppgiften till händelseslingan. Denna förändring kan medföra beteendeförändringar i befintliga applikationer. Till exempel kommer applikationens exekveringsordning för uppgifter sannolikt att ändras.",
+    "proposal": "Omedelbar körning av korutinen innebär en semantisk förändring. Om korutinen returnerar eller utlöser ett undantag schemaläggs uppgiften aldrig i händelseslingan. Om körningen av korutinen blockeras schemaläggs uppgiften i slingan. Ändringen kan påverka beteendet hos befintliga program. Exempelvis ändras sannolikt ordningen i vilken programmets uppgifter körs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:fc4e9885eaa1a355a2c7851de559adb9:l:sv",
+    "source": "Create an eager task factory, similar to :func:`eager_task_factory`, using the provided *custom_task_constructor* when creating a new task instead of the default :class:`Task`.",
+    "previous": "Skapa en fabrik för ivriga uppgifter, liknande :func:`eager_task_factory`, som använder den medföljande *custom_task_constructor* när en ny uppgift skapas istället för standard :class:`Task`.",
+    "proposal": "Skapa en fabrik för omedelbar körning av uppgifter, liknande :func:`eager_task_factory`, som använder den angivna *custom_task_constructor* när en ny uppgift skapas i stället för standardklassen :class:`Task`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:56c7e6f03457f8f5021afcf096b9d43a:l:sv",
+    "source": "*custom_task_constructor* must be a *callable* with the signature matching the signature of :class:`Task.__init__ <Task>`. The callable must return a :class:`asyncio.Task`-compatible object.",
+    "previous": "*custom_task_constructor* måste vara en *kallbar* med en signatur som matchar signaturen för :class:`Task.__init__ <Task>`. Anropsbarheten måste returnera ett :class:`asyncio.Task`\\-kompatibelt objekt.",
+    "proposal": "*custom_task_constructor* måste vara ett *anropsbart objekt* med en signatur som motsvarar signaturen för :class:`Task.__init__ <Task>`. Objektet måste returnera ett objekt som är kompatibelt med :class:`asyncio.Task`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:5c83880042c6990e9f8c59a06e8f7bb0:l:sv",
+    "source": "This function returns a *callable* intended to be used as a task factory of an event loop via :meth:`loop.set_task_factory(factory) <loop.set_task_factory>`).",
+    "previous": "Denna funktion returnerar en *kallbar* som är avsedd att användas som en uppgiftsfabrik för en händelseslinga via :meth:`loop.set_task_factory(factory) <loop.set_task_factory>`).",
+    "proposal": "Denna funktion returnerar ett *anropsbart objekt* som är avsett att användas som uppgiftsfabrik för en händelseslinga via :meth:`loop.set_task_factory(factory) <loop.set_task_factory>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:575bc964700ea67fab667ac07852be5b:l:sv",
+    "source": "Protect an :ref:`awaitable object <asyncio-awaitables>` from being :meth:`cancelled <Task.cancel>`.",
+    "previous": "Skydda ett :ref:`awaitable object <asyncio-awaitables>` från att bli :meth:`cancelled <Task.cancel>`.",
+    "proposal": "Skydda ett :ref:`inväntningsbart objekt <asyncio-awaitables>` från att :meth:`avbrytas <Task.cancel>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:8ec3065cdf27f56e2446ed2972e115cd:l:sv",
+    "source": "If *aw* is a coroutine it is automatically scheduled as a Task.",
+    "previous": "Om *aw* är en coroutine schemaläggs den automatiskt som en Task.",
+    "proposal": "Om *aw* är en coroutine schemaläggs den automatiskt som en Task.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:29272cb7611e6fc47e241436c6afc7d7:l:sv",
+    "source": "The statement::",
+    "previous": "Uttalandet::",
+    "proposal": "Uttalandet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:e33722d818cbfe25fcdbef7b74917f65:l:sv",
+    "source": "task = asyncio.create_task(something())\nres = await shield(task)",
+    "previous": "uppgift = asyncio.create_task(något())\nres = await shield(uppgift)",
+    "proposal": "task = asyncio.create_task(something())\nres = await shield(task)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:652fd44c2dfeaaba41003b517ff32307:l:sv",
+    "source": "is equivalent to::",
+    "previous": "är likvärdig med::",
+    "proposal": "är likvärdig med::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:a5e622ad9b83f92ed377d0d6c20fbc88:l:sv",
+    "source": "*except* that if the coroutine containing it is cancelled, the Task running in ``something()`` is not cancelled.  From the point of view of ``something()``, the cancellation did not happen. Although its caller is still cancelled, so the \"await\" expression still raises a :exc:`CancelledError`.",
+    "previous": "*utom* att om coroutinen som innehåller den avbryts, avbryts inte den Task som körs i ``något()``.  Ur ``något()`` synvinkel skedde inte avbrytandet. Även om dess anropare fortfarande avbryts, så ger \"await\"-uttrycket fortfarande upphov till ett :exc:`CancelledError`.",
+    "proposal": "*Förutom* att om korutinen som innehåller uttrycket avbryts så avbryts inte den Task som körs i ``something()``. Ur ``something()``:s perspektiv skedde inget avbrott. Anroparen avbryts dock fortfarande, så uttrycket med ”await” utlöser fortfarande :exc:`CancelledError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:28406eef0bdb170c9470d9b9d13a5443:l:sv",
+    "source": "If ``something()`` is cancelled by other means (i.e. from within itself) that would also cancel ``shield()``.",
+    "previous": "Om ``något()`` upphävs på annat sätt (dvs. inifrån sig själv) skulle det också upphäva ``sköld()``.",
+    "proposal": "Om ``something()`` avbryts på annat sätt (dvs. inifrån sig självt) avbryts även ``shield()``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:dd8775d1617c637ee8ca61cd9be0087f:l:sv",
+    "source": "Save a reference to tasks passed to this function, to avoid a task disappearing mid-execution. The event loop only keeps weak references to tasks. A task that isn't referenced elsewhere may get garbage collected at any time, even before it's done.",
+    "previous": "Spara en referens till uppgifter som skickas till denna funktion, för att undvika att en uppgift försvinner mitt under utförandet. Händelseslingan behåller bara svaga referenser till uppgifter. En uppgift som inte refereras någon annanstans kan när som helst bli skräpinsamlad, även innan den är klar.",
+    "proposal": "Spara en referens till uppgifter som skickas till denna funktion, för att undvika att en uppgift försvinner mitt under utförandet. Händelseslingan behåller bara svaga referenser till uppgifter. En uppgift som inte refereras någon annanstans kan när som helst bli skräpinsamlad, även innan den är klar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:40d0194cd51f3a827d85b41ff9e2ffb9:l:sv",
+    "source": "Timeouts",
+    "previous": "Tidsfrister",
+    "proposal": "Tidsfrister",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:bc87effdcc3988a752e80f995bba5065:l:sv",
+    "source": "Return an :ref:`asynchronous context manager <async-context-managers>` that can be used to limit the amount of time spent waiting on something.",
+    "previous": "Returnerar en :ref:`asynkron kontexthanterare <async-context-managers>` som kan användas för att begränsa den tid det tar att vänta på något.",
+    "proposal": "Returnerar en :ref:`asynkron kontexthanterare <async-context-managers>` som kan användas för att begränsa den tid det tar att vänta på något.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:24886f1d67cb2d3aa8acfb0c9e4b6e87:l:sv",
+    "source": "*delay* can either be ``None``, or a float/int number of seconds to wait. If *delay* is ``None``, no time limit will be applied; this can be useful if the delay is unknown when the context manager is created.",
+    "previous": "*delay* kan antingen vara ``None``, eller ett float/int antal sekunder att vänta. Om *delay* är ``None`` kommer ingen tidsgräns att tillämpas; detta kan vara användbart om fördröjningen är okänd när kontexthanteraren skapas.",
+    "proposal": "*delay* kan vara ``None`` eller ett antal sekunder som flyttal eller heltal. Om *delay* är ``None`` gäller ingen tidsgräns. Det kan vara användbart om fördröjningen är okänd när kontexthanteraren skapas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:f9884ee9746acca546e16ab8c5e14838:l:sv",
+    "source": "In either case, the context manager can be rescheduled after creation using :meth:`Timeout.reschedule`.",
+    "previous": "I båda fallen kan kontexthanteraren omplaneras efter skapandet med hjälp av :meth:`Timeout.reschedule`.",
+    "proposal": "I båda fallen kan kontexthanteraren omplaneras efter skapandet med hjälp av :meth:`Timeout.reschedule`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:6f91e39960ffdd1adf3d71ffd8e5a625:l:sv",
+    "source": "async def main():\n    async with asyncio.timeout(10):\n        await long_running_task()",
+    "previous": "async def main():\n    async med asyncio.timeout(10):\n        await long_running_task()",
+    "proposal": "async def main():\n    async with asyncio.timeout(10):\n        await long_running_task()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:ef3c35c65002517d1d7b129d911ed389:l:sv",
+    "source": "If ``long_running_task`` takes more than 10 seconds to complete, the context manager will cancel the current task and handle the resulting :exc:`asyncio.CancelledError` internally, transforming it into a :exc:`TimeoutError` which can be caught and handled.",
+    "previous": "Om ``long_running_task`` tar mer än 10 sekunder att slutföra kommer kontexthanteraren att avbryta den aktuella uppgiften och hantera det resulterande :exc:`asyncio.CancelledError` internt och omvandla det till ett :exc:`TimeoutError` som kan fångas upp och hanteras.",
+    "proposal": "Om ``long_running_task`` tar mer än 10 sekunder att slutföra kommer kontexthanteraren att avbryta den aktuella uppgiften och hantera det resulterande :exc:`asyncio.CancelledError` internt och omvandla det till ett :exc:`TimeoutError` som kan fångas upp och hanteras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:7c3c002c1143646f666e4534dff46fd3:l:sv",
+    "source": "The :func:`asyncio.timeout` context manager is what transforms the :exc:`asyncio.CancelledError` into a :exc:`TimeoutError`, which means the :exc:`TimeoutError` can only be caught *outside* of the context manager.",
+    "previous": "Kontexthanteraren :func:`asyncio.timeout` omvandlar :exc:`asyncio.CancelledError` till ett :exc:`TimeoutError`, vilket innebär att :exc:`TimeoutError` endast kan fångas *utanför* kontexthanteraren.",
+    "proposal": "Kontexthanteraren :func:`asyncio.timeout` omvandlar :exc:`asyncio.CancelledError` till ett :exc:`TimeoutError`, vilket innebär att :exc:`TimeoutError` endast kan fångas *utanför* kontexthanteraren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:5196b4f32640181b53852015323ec618:l:sv",
+    "source": "Example of catching :exc:`TimeoutError`::",
+    "previous": "Exempel på att fånga :exc:`TimeoutError`::",
+    "proposal": "Exempel på att fånga :exc:`TimeoutError`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:bfeb61d08d521f0e31645a1ba2b8fd55:l:sv",
+    "source": "async def main():\n    try:\n        async with asyncio.timeout(10):\n            await long_running_task()\n    except TimeoutError:\n        print(\"The long operation timed out, but we've handled it.\")\n\n    print(\"This statement will run regardless.\")",
+    "previous": "async def main():\n    try:\n        async med asyncio.timeout(10):\n            await long_running_task()\n    except TimeoutError:\n        print(\"Den långa operationen fick en timeout, men vi har hanterat det.\")\n\n    print(\"Detta uttalande kommer att köras oavsett.\")",
+    "proposal": "async def main():\n    try:\n        async with asyncio.timeout(10):\n            await long_running_task()\n    except TimeoutError:\n        print(\"The long operation timed out, but we've handled it.\")\n\n    print(\"This statement will run regardless.\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:18d910b4fc2d198aaab99461a7e39c6a:l:sv",
+    "source": "The context manager produced by :func:`asyncio.timeout` can be rescheduled to a different deadline and inspected.",
+    "previous": "Den kontexthanterare som produceras av :func:`asyncio.timeout` kan schemaläggas om till en annan deadline och inspekteras.",
+    "proposal": "Den kontexthanterare som produceras av :func:`asyncio.timeout` kan schemaläggas om till en annan deadline och inspekteras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:c7a4b58689a57b0a6a95277b28a426e2:l:sv",
+    "source": "An :ref:`asynchronous context manager <async-context-managers>` for cancelling overdue coroutines.",
+    "previous": "En :ref:`asynkron kontexthanterare <async-context-managers>` för att avbryta försenade coroutines.",
+    "proposal": "En :ref:`asynkron kontexthanterare <async-context-managers>` för att avbryta försenade coroutines.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:308ceef32a42f01174ac7a5635982d12:l:sv",
+    "source": "``when`` should be an absolute time at which the context should time out, as measured by the event loop's clock:",
+    "previous": "``when`` ska vara en absolut tidpunkt då kontexten ska ta slut, mätt med händelseslingans klocka:",
+    "proposal": "``when`` ska vara en absolut tidpunkt då kontexten ska ta slut, mätt med händelseslingans klocka:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:6bfa175b7a30c63863e336ccae5484c2:l:sv",
+    "source": "If ``when`` is ``None``, the timeout will never trigger.",
+    "previous": "Om ``when`` är ``None`` kommer timeouten aldrig att utlösas.",
+    "proposal": "Om ``when`` är ``None`` kommer timeouten aldrig att utlösas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:9597722cea2ab51ad74ad9b3e5d6ff66:l:sv",
+    "source": "If ``when < loop.time()``, the timeout will trigger on the next iteration of the event loop.",
+    "previous": "Om ``when < loop.time()``, kommer timeouten att utlösas vid nästa iteration av händelseslingan.",
+    "proposal": "Om ``when < loop.time()``, kommer timeouten att utlösas vid nästa iteration av händelseslingan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:bb268db61ba600d473808e40d0996563:l:sv",
+    "source": "Return the current deadline, or ``None`` if the current deadline is not set.",
+    "previous": "Returnerar den aktuella tidsfristen, eller ``None`` om den aktuella tidsfristen inte har angetts.",
+    "proposal": "Returnerar den aktuella tidsfristen, eller ``None`` om den aktuella tidsfristen inte har angetts.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:36e612babd9f2470c60bdab497861f79:l:sv",
+    "source": "Reschedule the timeout.",
+    "previous": "Flytta fram timeouten.",
+    "proposal": "Schemalägg tidsgränsen på nytt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:8dc507d4fa58cf647d2786f7af743323:l:sv",
+    "source": "Return whether the context manager has exceeded its deadline (expired).",
+    "previous": "Returnerar om kontexthanteraren har överskridit sin tidsfrist (expired).",
+    "proposal": "Returnerar om kontexthanteraren har överskridit sin tidsfrist (expired).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:d5855c331da24d785e8c1a1094a67a96:l:sv",
+    "source": "async def main():\n    try:\n        # We do not know the timeout when starting, so we pass ``None``.\n        async with asyncio.timeout(None) as cm:\n            # We know the timeout now, so we reschedule it.\n            new_deadline = get_running_loop().time() + 10\n            cm.reschedule(new_deadline)\n\n            await long_running_task()\n    except TimeoutError:\n        pass\n\n    if cm.expired():\n        print(\"Looks like we haven't finished on time.\")",
+    "previous": "async def main():\n    try:\n        # Vi vet inte timeouten när vi startar, så vi skickar ``None``.\n        async med asyncio.timeout(None) som cm:\n            # Vi känner till tidsgränsen nu, så vi flyttar den.\n            new_deadline = get_running_loop().time() + 10\n            cm.reschedule(ny_deadline)\n\n            await long_running_task()\n    utom TimeoutError:\n        passera\n\n    if cm.expired():\n        print(\"Det ser ut som om vi inte blev klara i tid.\")",
+    "proposal": "async def main():\n    try:\n        # We do not know the timeout when starting, so we pass ``None``.\n        async with asyncio.timeout(None) as cm:\n            # We know the timeout now, so we reschedule it.\n            new_deadline = get_running_loop().time() + 10\n            cm.reschedule(new_deadline)\n\n            await long_running_task()\n    except TimeoutError:\n        pass\n\n    if cm.expired():\n        print(\"Looks like we haven't finished on time.\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:6a829652dd4665a527fb3f8e2814a3fb:l:sv",
+    "source": "Timeout context managers can be safely nested.",
+    "previous": "Timeout-kontexthanterare kan säkert nästlas.",
+    "proposal": "Timeout-kontexthanterare kan säkert nästlas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:bc468ca3348557c6af2ac2f67eb1a164:l:sv",
+    "source": "Similar to :func:`asyncio.timeout`, except *when* is the absolute time to stop waiting, or ``None``.",
+    "previous": "Liknar :func:`asyncio.timeout`, förutom att *when* är den absoluta tiden för att sluta vänta, eller ``None``.",
+    "proposal": "Liknar :func:`asyncio.timeout`, förutom att *when* är den absoluta tiden för att sluta vänta, eller ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:f8a14a6759545f738d950168df22ef3c:l:sv",
+    "source": "Wait for the *aw* :ref:`awaitable <asyncio-awaitables>` to complete with a timeout.",
+    "previous": "Vänta på att *aw* :ref:`awaitable <asyncio-awaitables>` ska slutföras med en timeout.",
+    "proposal": "Vänta på att *aw* :ref:`awaitable <asyncio-awaitables>` ska slutföras med en timeout.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:bcc3eb4644097f39f0bf2937cb7707d9:l:sv",
+    "source": "*timeout* can either be ``None`` or a float or int number of seconds to wait for.  If *timeout* is ``None``, block until the future completes.",
+    "previous": "*timeout* kan antingen vara ``None`` eller ett float eller int antal sekunder att vänta på.  Om *timeout* är ``None``, blockeras tills framtiden är klar.",
+    "proposal": "*timeout* kan vara ``None`` eller ett antal sekunder som flyttal eller heltal. Om *timeout* är ``None`` blockeras anropet tills Future-objektet är klart.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:41a7b339a8a3c632a6514a8088a83eb4:l:sv",
+    "source": "The function will wait until the future is actually cancelled, so the total wait time may exceed the *timeout*. If an exception happens during cancellation, it is propagated.",
+    "previous": "Funktionen kommer att vänta tills framtiden faktiskt avbryts, så den totala väntetiden kan överstiga *timeout*. Om ett undantag inträffar under annulleringen sprids det.",
+    "proposal": "Funktionen kommer att vänta tills framtiden faktiskt avbryts, så den totala väntetiden kan överstiga *timeout*. Om ett undantag inträffar under annulleringen sprids det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:937ba83b19d17fd94303d2235d90bb18:l:sv",
+    "source": "If the wait is cancelled, the future *aw* is also cancelled.",
+    "previous": "Om väntan avbryts, avbryts också den framtida *aw*.",
+    "proposal": "Om väntan avbryts avbryts också Future-objektet *aw*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:7ebe52ef8c57b86f6f8ef4a741c9e573:l:sv",
+    "source": "async def eternity():\n    # Sleep for one hour\n    await asyncio.sleep(3600)\n    print('yay!')\n\nasync def main():\n    # Wait for at most 1 second\n    try:\n        await asyncio.wait_for(eternity(), timeout=1.0)\n    except TimeoutError:\n        print('timeout!')\n\nasyncio.run(main())\n\n# Expected output:\n#\n#     timeout!",
+    "previous": "async def evighet():\n    # Sova i en timme\n    await asyncio.sleep(3600)\n    print('yay!')\n\nasync def main():\n    # Vänta i högst 1 sekund\n    försök:\n        await asyncio.wait_for(evighet(), timeout=1.0)\n    except TimeoutError:\n        print('timeout!')\n\nasyncio.run(main())\n\n# Förväntad utgång:\n#\n# timeout!",
+    "proposal": "async def eternity():\n    # Sleep for one hour\n    await asyncio.sleep(3600)\n    print('yay!')\n\nasync def main():\n    # Wait for at most 1 second\n    try:\n        await asyncio.wait_for(eternity(), timeout=1.0)\n    except TimeoutError:\n        print('timeout!')\n\nasyncio.run(main())\n\n# Expected output:\n#\n#     timeout!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:c5a9da6baddff96f9a135cf3383e378c:l:sv",
+    "source": "When *aw* is cancelled due to a timeout, ``wait_for`` waits for *aw* to be cancelled.  Previously, it raised :exc:`TimeoutError` immediately.",
+    "previous": "När *aw* avbryts på grund av en timeout, väntar ``wait_for`` på att *aw* ska avbrytas.  Tidigare gav det upphov till :exc:`TimeoutError` omedelbart.",
+    "proposal": "När *aw* avbryts på grund av en timeout, väntar ``wait_for`` på att *aw* ska avbrytas.  Tidigare gav det upphov till :exc:`TimeoutError` omedelbart.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:ef216f269d86f30dc7dcdb8890293c9f:l:sv",
+    "source": "Raises :exc:`TimeoutError` instead of :exc:`asyncio.TimeoutError`.",
+    "previous": "Utlöser :exc:`TimeoutError` istället för :exc:`asyncio.TimeoutError`.",
+    "proposal": "Utlöser :exc:`TimeoutError` istället för :exc:`asyncio.TimeoutError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
