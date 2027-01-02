@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:a9a59092310209edda17b85ce2919c8e:l:sv",
+    "source": "Pops a value from the stack. Pushes the current exception to the top of the stack. Pushes the value originally popped back to the stack. Used in exception handlers.",
+    "previous": "Plockar ett värde från stacken. Flyttar det aktuella undantaget till toppen av stacken. Skjuter tillbaka det ursprungligen poppade värdet till stacken. Används i undantagshanterare.",
+    "proposal": "Tar bort ett värde från stacken. Lägger det aktuella undantaget överst på stacken. Lägger tillbaka det ursprungligen borttagna värdet på stacken. Används i undantagshanterare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:632df3452facb6fd118a4818a68de2b4:l:sv",
+    "source": "Performs exception matching for ``except``. Tests whether the ``STACK[-2]`` is an exception matching ``STACK[-1]``. Pops ``STACK[-1]`` and pushes the boolean result of the test.",
+    "previous": "Utför undantagsmatchning för ``except``. Testar om ``STACK[-2]`` är ett undantag som matchar ``STACK[-1]``. Plockar upp ``STACK[-1]`` och lägger till det booleska resultatet av testet.",
+    "proposal": "Utför undantagsmatchning för ``except``. Testar om ``STACK[-2]`` är ett undantag som matchar ``STACK[-1]``. Tar bort ``STACK[-1]`` och lägger det booleska testresultatet på stacken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:1934cf8d03c949429ee22704f1935fc1:l:sv",
+    "source": "Performs exception matching for ``except*``. Applies ``split(STACK[-1])`` on the exception group representing ``STACK[-2]``.",
+    "previous": "Utför undantagsmatchning för ``except*``. Tillämpar ``split(STACK[-1])`` på den undantagsgrupp som representerar ``STACK[-2]``.",
+    "proposal": "Utför undantagsmatchning för ``except*``. Tillämpar ``split(STACK[-1])`` på den undantagsgrupp som representerar ``STACK[-2]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:8a557c8f38af710483679e10b2214e24:l:sv",
+    "source": "In case of a match, pops two items from the stack and pushes the non-matching subgroup (``None`` in case of full match) followed by the matching subgroup. When there is no match, pops one item (the match type) and pushes ``None``.",
+    "previous": "Vid en matchning plockas två objekt från stacken och den icke-matchande undergruppen (``None`` vid fullständig matchning) skjuts upp, följt av den matchande undergruppen. När det inte finns någon matchning, plockas ett objekt (matchningstypen) ut och ``None`` skjuts in.",
+    "proposal": "Vid en matchning tas två objekt bort från stacken och den undergrupp som inte matchar (``None`` vid fullständig matchning) läggs på den, följd av den matchande undergruppen. Om ingen matchning sker tas ett objekt (matchningstypen) bort och ``None`` läggs på stacken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:d81ed92605c71e9ae731276a3fe84c8e:l:sv",
+    "source": "Calls the function in position 4 on the stack with arguments (type, val, tb) representing the exception at the top of the stack. Used to implement the call ``context_manager.__exit__(*exc_info())`` when an exception has occurred in a :keyword:`with` statement.",
+    "previous": "Anropar funktionen i position 4 på stacken med argument (type, val, tb) som representerar undantaget högst upp på stacken. Används för att implementera anropet ``context_manager.__exit__(*exc_info())`` när ett undantag har inträffat i en :keyword:`with`\\-sats.",
+    "proposal": "Anropar funktionen på position 4 i stacken med argumenten (type, val, tb), som representerar undantaget överst på stacken. Används för att implementera anropet ``context_manager.__exit__(*exc_info())`` när ett undantag har inträffat i en :keyword:`with`-sats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:16d954e9a25f6d3780d6c8820981c3cf:l:sv",
+    "source": "The ``__exit__`` function is in position 4 of the stack rather than 7. Exception representation on the stack now consist of one, not three, items.",
+    "previous": "Funktionen ``__exit__`` ligger på position 4 i stacken i stället för 7. Undantagsrepresentationen på stacken består nu av ett objekt i stället för tre.",
+    "proposal": "Funktionen ``__exit__`` ligger på position 4 i stacken i stället för 7. Undantagsrepresentationen på stacken består nu av ett objekt i stället för tre.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:01a9ea7674f410d8b5ec4af6b9fadf18:l:sv",
+    "source": "Pushes a common constant onto the stack. The interpreter contains a hardcoded list of constants supported by this instruction.  Used by the :keyword:`assert` statement to load :exc:`AssertionError`.",
+    "previous": "Skjuter upp en vanlig konstant på stacken. Tolken innehåller en hårdkodad lista över konstanter som stöds av denna instruktion.  Används av :keyword:`assert`\\-satsen för att ladda :exc:`AssertionError`.",
+    "proposal": "Lägger en vanlig konstant på stacken. Tolken innehåller en hårdkodad lista över konstanter som stöds av instruktionen. Används av :keyword:`assert`-satsen för att läsa in :exc:`AssertionError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:884f2a596eb8372d43ce22bfa218c7b0:l:sv",
+    "source": "Pushes :func:`!builtins.__build_class__` onto the stack.  It is later called to construct a class.",
+    "previous": "Lägger :func:`!builtins.__build_class__` på stacken.  Den anropas senare för att konstruera en klass.",
+    "proposal": "Lägger :func:`!builtins.__build_class__` på stacken.  Den anropas senare för att konstruera en klass.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:718459f8157a55bbfa8eb233ab36216e:l:sv",
+    "source": "Perform ``STACK.append(len(STACK[-1]))``. Used in :keyword:`match` statements where comparison with structure of pattern is needed.",
+    "previous": "Utför ``STACK.append(len(STACK[-1]))``. Används i :keyword:`match`\\-satser där jämförelse med mönstrets struktur behövs.",
+    "proposal": "Utför ``STACK.append(len(STACK[-1]))``. Används i :keyword:`match`-satser där jämförelse med mönstrets struktur behövs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:cc5ef609be25ef30af2c25c73f966f7a:l:sv",
+    "source": "If ``STACK[-1]`` is an instance of :class:`collections.abc.Mapping` (or, more technically: if it has the :c:macro:`Py_TPFLAGS_MAPPING` flag set in its :c:member:`~PyTypeObject.tp_flags`), push ``True`` onto the stack.  Otherwise, push ``False``.",
+    "previous": "Om ``STACK[-1]`` är en instans av :class:`collections.abc.Mapping` (eller, mer tekniskt: om den har :c:macro:`Py_TPFLAGS_MAPPING` flaggan inställd i sin :c:member:`~PyTypeObject.tp_flags`), lägg ``True`` på stacken.  Annars läggs ``False`` till.",
+    "proposal": "Om ``STACK[-1]`` är en instans av :class:`collections.abc.Mapping` (eller, mer tekniskt, om flaggan :c:macro:`Py_TPFLAGS_MAPPING` är satt i dess :c:member:`~PyTypeObject.tp_flags`), lägg ``True`` på stacken. Annars läggs ``False`` på stacken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:8dcad14da603102b5604f184ece04a6f:l:sv",
+    "source": "If ``STACK[-1]`` is an instance of :class:`collections.abc.Sequence` and is *not* an instance of :class:`str`/:class:`bytes`/:class:`bytearray` (or, more technically: if it has the :c:macro:`Py_TPFLAGS_SEQUENCE` flag set in its :c:member:`~PyTypeObject.tp_flags`), push ``True`` onto the stack.  Otherwise, push ``False``.",
+    "previous": "Om ``STACK[-1]`` är en instans av :class:`collections.abc.Sequence` och *inte* är en instans av :class:`str`/:class:`bytes`/:class:`bytearray` (eller, mer tekniskt: om den har :c:macro:`Py_TPFLAGS_SEQUENCE` flaggan inställd i sin :c:member:`~PyTypeObject.tp_flags`), lägg ``True`` på stacken.  Annars läggs ``False`` till.",
+    "proposal": "Om ``STACK[-1]`` är en instans av :class:`collections.abc.Sequence` och *inte* av :class:`str`/:class:`bytes`/:class:`bytearray` (eller, mer tekniskt, om flaggan :c:macro:`Py_TPFLAGS_SEQUENCE` är satt i dess :c:member:`~PyTypeObject.tp_flags`), lägg ``True`` på stacken. Annars läggs ``False`` på stacken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:ff7b3d53d027f19036e0e9f51d3951e7:l:sv",
+    "source": "``STACK[-1]`` is a tuple of mapping keys, and ``STACK[-2]`` is the match subject. If ``STACK[-2]`` contains all of the keys in ``STACK[-1]``, push a :class:`tuple` containing the corresponding values. Otherwise, push ``None``.",
+    "previous": "``STACK[-1]`` är en tupel med mappningsnycklar och ``STACK[-2]`` är matchningsobjektet. Om ``STACK[-2]`` innehåller alla nycklar i ``STACK[-1]``, pushar du en :class:`tuple` som innehåller motsvarande värden. I annat fall skickas ``None``.",
+    "proposal": "``STACK[-1]`` är en tupel med mappningsnycklar och ``STACK[-2]`` är objektet som matchas. Om ``STACK[-2]`` innehåller alla nycklar i ``STACK[-1]`` läggs en :class:`tuple` med motsvarande värden på stacken. Annars läggs ``None`` på stacken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:375a3f28414393299a82137569a8134b:l:sv",
+    "source": "Previously, this instruction also pushed a boolean value indicating success (``True``) or failure (``False``).",
+    "previous": "Tidigare skickade denna instruktion också ett booleskt värde som indikerade framgång (``True``) eller misslyckande (``False``).",
+    "proposal": "Tidigare skickade denna instruktion också ett booleskt värde som indikerade framgång (``True``) eller misslyckande (``False``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:a60d5c1bbd21d447e70fb11bafdd6949:l:sv",
+    "source": "Implements ``name = STACK.pop()``. *namei* is the index of *name* in the attribute :attr:`~codeobject.co_names` of the :ref:`code object <code-objects>`. The compiler tries to use :opcode:`STORE_FAST` or :opcode:`STORE_GLOBAL` if possible.",
+    "previous": "Implementerar ``name = STACK.pop()``. *namei* är indexet för *name* i attributet :attr:`~codeobject.co_names` i :ref:`code object <code-objects>`. Kompilatorn försöker använda :opcode:`STORE_FAST` eller :opcode:`STORE_GLOBAL` om möjligt.",
+    "proposal": "Implementerar ``name = STACK.pop()``. *namei* är indexet för *name* i attributet :attr:`~codeobject.co_names` i :ref:`code object <code-objects>`. Kompilatorn försöker använda :opcode:`STORE_FAST` eller :opcode:`STORE_GLOBAL` om möjligt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:7cd2af0c0eac2f748634c3f44ddaeebb:l:sv",
+    "source": "Implements ``del name``, where *namei* is the index into :attr:`~codeobject.co_names` attribute of the :ref:`code object <code-objects>`.",
+    "previous": "Implementerar ``del name``, där *namei* är indexet i attributet :attr:`~codeobject.co_names` i :ref:`code object <code-objects>`.",
+    "proposal": "Implementerar ``del name``, där *namei* är indexet i attributet :attr:`~codeobject.co_names` i :ref:`code object <code-objects>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:cd058fd4c2e27318ac979a2e85a40c61:l:sv",
+    "source": "Unpacks ``STACK[-1]`` into *count* individual values, which are put onto the stack right-to-left. Require there to be exactly *count* values.::",
+    "previous": "Packar upp ``STACK[-1]`` till *antal* enskilda värden, som läggs på stacken från höger till vänster. Kräver att det finns exakt *antal* värden::",
+    "proposal": "Packar upp ``STACK[-1]`` till *count* enskilda värden, som läggs på stacken från höger till vänster. Kräver att det finns exakt *count* värden.::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:00c368008ec45b1d5fc6b1da54648f5b:l:sv",
+    "source": "assert(len(STACK[-1]) == count)\nSTACK.extend(STACK.pop()[:-count-1:-1])",
+    "previous": "assert(len(STACK[-1]) == count)\nSTACK.extend(STACK.pop()[:-count-1:-1])",
+    "proposal": "assert(len(STACK[-1]) == count)\nSTACK.extend(STACK.pop()[:-count-1:-1])",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:022905039371d46744be920d4dc3667d:l:sv",
+    "source": "Implements assignment with a starred target: Unpacks an iterable in ``STACK[-1]`` into individual values, where the total number of values can be smaller than the number of items in the iterable: one of the new values will be a list of all leftover items.",
+    "previous": "Implementerar assignment med ett stjärnmärkt mål: Packar upp en iterabel i ``STACK[-1]`` i enskilda värden, där det totala antalet värden kan vara mindre än antalet objekt i iterabeln: ett av de nya värdena kommer att vara en lista över alla kvarvarande objekt.",
+    "proposal": "Implementerar tilldelning med ett stjärnmarkerat mål. Packar upp ett itererbart objekt i ``STACK[-1]`` till enskilda värden, där det totala antalet värden kan vara mindre än antalet objekt i det itererbara objektet. Ett av de nya värdena blir en lista över alla återstående objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:fac029aab36718c671f55b6cd9c4673d:l:sv",
+    "source": "The number of values before and after the list value is limited to 255.",
+    "previous": "Antalet värden före och efter listvärdet är begränsat till 255.",
+    "proposal": "Antalet värden före och efter listvärdet är begränsat till 255.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:99ced2c60592dd27dc54a2eb0a757561:l:sv",
+    "source": "The number of values before the list value is encoded in the argument of the opcode. The number of values after the list if any is encoded using an ``EXTENDED_ARG``. As a consequence, the argument can be seen as a two bytes values where the low byte of *counts* is the number of values before the list value, the high byte of *counts* the number of values after it.",
+    "previous": "Antalet värden före listvärdet kodas i opkodens argument. Antalet värden efter listan, om det finns några, kodas med hjälp av en ``EXTENDED_ARG``. Som en följd av detta kan argumentet ses som ett värde på två byte där den låga byten i *counts* är antalet värden före listvärdet, den höga byten i *counts* är antalet värden efter det.",
+    "proposal": "Antalet värden före listvärdet kodas i opkodens argument. Antalet värden efter listan kodas vid behov med en ``EXTENDED_ARG``. Argumentet kan därför ses som ett värde på två byte där den lägsta byten i *counts* anger antalet värden före listvärdet och den högsta byten antalet värden efter det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:05d505dc288bfa857dd4fef46a84fb68:l:sv",
+    "source": "The extracted values are put onto the stack right-to-left, i.e. ``a, *b, c = d`` will be stored after execution as ``STACK.extend((a, b, c))``.",
+    "previous": "De extraherade värdena läggs på stacken från höger till vänster, dvs. ``a, *b, c = d`` kommer efter exekvering att lagras som ``STACK.extend((a, b, c))``.",
+    "proposal": "De extraherade värdena läggs på stacken från höger till vänster, dvs. ``a, *b, c = d`` kommer efter exekvering att lagras som ``STACK.extend((a, b, c))``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:e7fa8ac60ff047171d6e5210f899fbf8:l:sv",
+    "source": "obj = STACK.pop()\nvalue = STACK.pop()\nobj.name = value",
+    "previous": "obj = STACK.pop()\nvalue = STACK.pop()\nobj.name = value",
+    "proposal": "obj = STACK.pop()\nvalue = STACK.pop()\nobj.name = value",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:83ff081c2773280028ae6fdc4a6ab073:l:sv",
+    "source": "where *namei* is the index of name in :attr:`~codeobject.co_names` of the :ref:`code object <code-objects>`.",
+    "previous": "där *namei* är index för namn i :attr:`~codeobject.co_names` för :ref:`code object <code-objects>`.",
+    "proposal": "där *namei* är indexet för name i :attr:`~codeobject.co_names` för :ref:`code object <code-objects>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:e4251a11a9fa341403e081b723145a6c:l:sv",
+    "source": "obj = STACK.pop()\ndel obj.name",
+    "previous": "obj = STACK.pop()\ndel obj.name",
+    "proposal": "obj = STACK.pop()\ndel obj.name",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:b7828b743744c68c3d197006c4c372d6:l:sv",
+    "source": "where *namei* is the index of name into :attr:`~codeobject.co_names` of the :ref:`code object <code-objects>`.",
+    "previous": "där *namei* är index för namn i :attr:`~codeobject.co_names` för :ref:`code object <code-objects>`.",
+    "proposal": "där *namei* är indexet för name i :attr:`~codeobject.co_names` för :ref:`code object <code-objects>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:c02849d3bb35bedeceebf1d9da2f77cc:l:sv",
+    "source": "Works as :opcode:`STORE_NAME`, but stores the name as a global.",
+    "previous": "Fungerar som :opcode:`STORE_NAME`, men lagrar namnet som en global.",
+    "proposal": "Fungerar som :opcode:`STORE_NAME`, men lagrar namnet som en global.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:698b4476138c3a5f9afa278bc5483615:l:sv",
+    "source": "Works as :opcode:`DELETE_NAME`, but deletes a global name.",
+    "previous": "Fungerar som :opcode:`DELETE_NAME`, men raderar ett globalt namn.",
+    "proposal": "Fungerar som :opcode:`DELETE_NAME`, men raderar ett globalt namn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:3b7103ae78b29fee16eaf14d4e2f7f83:l:sv",
+    "source": "Pushes ``co_consts[consti]`` onto the stack.",
+    "previous": "Lägger ``co_consts[consti]`` på stacken.",
+    "proposal": "Lägger ``co_consts[consti]`` på stacken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:9c2daf0a305360cbb229abc5901a23e7:l:sv",
+    "source": "Pushes the integer ``i`` onto the stack. ``i`` must be in ``range(256)``",
+    "previous": "Skjuter upp heltalet ``i`` på stacken. ``i`` måste ligga inom ``intervall(256)``",
+    "proposal": "Lägger heltalet ``i`` på stacken. ``i`` måste ligga inom ``range(256)``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:45fa603f647bbee17e8e2c370526b47f:l:sv",
+    "source": "Pushes the value associated with ``co_names[namei]`` onto the stack. The name is looked up within the locals, then the globals, then the builtins.",
+    "previous": "Lägger det värde som associeras med ``co_names[namei]`` på stacken. Namnet söks upp i de lokala, sedan i de globala och sedan i de inbyggda.",
+    "proposal": "Lägger värdet som hör till ``co_names[namei]`` på stacken. Namnet söks först bland de lokala, sedan de globala och slutligen de inbyggda namnen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:0b66818f0e85efb02c988dd608f78618:l:sv",
+    "source": "Pushes a reference to the locals dictionary onto the stack.  This is used to prepare namespace dictionaries for :opcode:`LOAD_FROM_DICT_OR_DEREF` and :opcode:`LOAD_FROM_DICT_OR_GLOBALS`.",
+    "previous": "Lägger en referens till locals-ordlistan på stacken.  Detta används för att förbereda namnrymdsordböcker för :opcode:`LOAD_FROM_DICT_OR_DEREF` och :opcode:`LOAD_FROM_DICT_OR_GLOBALS`.",
+    "proposal": "Lägger en referens till den lokala namnrymdens ordlista på stacken. Detta används för att förbereda namnrymdsordböcker för :opcode:`LOAD_FROM_DICT_OR_DEREF` och :opcode:`LOAD_FROM_DICT_OR_GLOBALS`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:b75910e1fc0737ed8d13731e36aeafc0:l:sv",
+    "source": "Pops a mapping off the stack and looks up the value for ``co_names[namei]``. If the name is not found there, looks it up in the globals and then the builtins, similar to :opcode:`LOAD_GLOBAL`. This is used for loading global variables in :ref:`annotation scopes <annotation-scopes>` within class bodies.",
+    "previous": "Plockar upp en mappning från stacken och letar upp värdet för ``co_names[namei]``. Om namnet inte hittas där, letar det upp det i de globala variablerna och sedan i de inbyggda variablerna, liknande :opcode:`LOAD_GLOBAL`. Detta används för att ladda globala variabler i :ref:`annotation scopes <annotation-scopes>` inom klasskroppar.",
+    "proposal": "Tar bort en mappning från stacken och söker upp värdet för ``co_names[namei]``. Om namnet inte finns där söks det bland de globala och sedan de inbyggda namnen, liksom i :opcode:`LOAD_GLOBAL`. Detta används för att läsa in globala variabler i :ref:`annotation scopes <annotation-scopes>` i klasskroppar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:b10ea8e3abd2b175373b0035cfc06cc7:l:sv",
+    "source": "Constructs a new :class:`~string.templatelib.Template` instance from a tuple of strings and a tuple of interpolations and pushes the resulting object onto the stack::",
+    "previous": "Konstruerar en ny :class:`~string.templatelib.Template` -instans från en tupel av strängar och en tupel av interpolationer och lägger det resulterande objektet i stacken::",
+    "proposal": "Skapar en ny :class:`~string.templatelib.Template`-instans från en tupel med strängar och en tupel med interpolationer och lägger det resulterande objektet på stacken::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:db516bf2de20feea972c4bf21c165342:l:sv",
+    "source": "interpolations = STACK.pop()\nstrings = STACK.pop()\nSTACK.append(_build_template(strings, interpolations))",
+    "previous": "interpolations = STACK.pop()\nstrings = STACK.pop()\nSTACK.append(_build_template(strings, interpolations))",
+    "proposal": "interpolations = STACK.pop()\nstrings = STACK.pop()\nSTACK.append(_build_template(strings, interpolations))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:d9ce798727927780462499a15bd392c3:l:sv",
+    "source": "Constructs a new :class:`~string.templatelib.Interpolation` instance from a value and its source expression and pushes the resulting object onto the stack.",
+    "previous": "Konstruerar en ny :class:`~string.templatelib.Interpolation` -instans från ett värde och dess källuttryck och lägger det resulterande objektet i stacken.",
+    "proposal": "Skapar en ny :class:`~string.templatelib.Interpolation`-instans från ett värde och dess källuttryck och lägger det resulterande objektet på stacken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:5fdb30cb1497499b50281c7b02cb894b:l:sv",
+    "source": "If no conversion or format specification is present, ``format`` is set to ``2``.",
+    "previous": "Om ingen konvertering eller formatspecifikation finns, sätts ``format`` till ``2``.",
+    "proposal": "Om ingen konvertering eller formatspecifikation finns, sätts ``format`` till ``2``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:04ecd5c33da4e3909fe80677c441237f:l:sv",
+    "source": "If the low bit of ``format`` is set, it indicates that the interpolation contains a format specification.",
+    "previous": "Om den låga biten i ``format`` är inställd, indikerar det att interpoleringen innehåller en formatspecifikation.",
+    "proposal": "Om den låga biten i ``format`` är inställd, indikerar det att interpoleringen innehåller en formatspecifikation.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:a5d5ca9b27e2e1caf922d0d63c9ae36e:l:sv",
+    "source": "If ``format >> 2`` is non-zero, it indicates that the interpolation contains a conversion. The value of ``format >> 2`` is the conversion type (``0`` for no conversion, ``1`` for ``!s``, ``2`` for ``!r``, and ``3`` for ``!a``)::",
+    "previous": "Om ``format >> 2`` är icke-noll, indikerar det att interpoleringen innehåller en konvertering. Värdet på ``format >> 2`` är konverteringstypen (``0`` för ingen konvertering, ``1`` för ``!s``, ``2`` för ``!r`` och ``3`` för ``!a``)::",
+    "proposal": "Om ``format >> 2`` är icke-noll, indikerar det att interpoleringen innehåller en konvertering. Värdet på ``format >> 2`` är konverteringstypen (``0`` för ingen konvertering, ``1`` för ``!s``, ``2`` för ``!r`` och ``3`` för ``!a``)::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:9974433d1de1a71836d1b4d502af9e94:l:sv",
+    "source": "conversion = format >> 2\nif format & 1:\n    format_spec = STACK.pop()\nelse:\n    format_spec = None\nexpression = STACK.pop()\nvalue = STACK.pop()\nSTACK.append(_build_interpolation(value, expression, conversion, format_spec))",
+    "previous": "conversion = format >> 2\nif format & 1:\n    format_spec = STACK.pop()\nelse:\n    format_spec = None\nexpression = STACK.pop()\nvalue = STACK.pop()\nSTACK.append(_build_interpolation(value, expression, conversion, format_spec))",
+    "proposal": "conversion = format >> 2\nif format & 1:\n    format_spec = STACK.pop()\nelse:\n    format_spec = None\nexpression = STACK.pop()\nvalue = STACK.pop()\nSTACK.append(_build_interpolation(value, expression, conversion, format_spec))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:437076f1dd6589d613fbbd688fee46b6:l:sv",
+    "source": "Creates a tuple consuming *count* items from the stack, and pushes the resulting tuple onto the stack::",
+    "previous": "Skapar en tupel som använder *antal* objekt från stacken, och lägger den resulterande tupeln på stacken::",
+    "proposal": "Skapar en tupel genom att ta *count* objekt från stacken och lägger den resulterande tupeln på stacken::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

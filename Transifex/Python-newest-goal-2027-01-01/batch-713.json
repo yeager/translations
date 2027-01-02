@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:7730a1c0147c3d69ffa25d5ccded752a:l:sv",
+    "source": "if count == 0:\n    value = ()\nelse:\n    value = tuple(STACK[-count:])\n    STACK = STACK[:-count]\n\nSTACK.append(value)",
+    "previous": "if count == 0:\n    value = ()\nelse:\n    value = tuple(STACK[-count:])\n    STACK = STACK[:-count]\n\nSTACK.append(value)",
+    "proposal": "if count == 0:\n    value = ()\nelse:\n    value = tuple(STACK[-count:])\n    STACK = STACK[:-count]\n\nSTACK.append(value)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:49250eaf131cb5b4469bc58e8050dd80:l:sv",
+    "source": "Works as :opcode:`BUILD_TUPLE`, but creates a list.",
+    "previous": "Fungerar som :opcode:`BUILD_TUPLE`, men skapar en lista.",
+    "proposal": "Fungerar som :opcode:`BUILD_TUPLE`, men skapar en lista.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:a7a6fbb8fb16d6e03004d12cf2e3f7cb:l:sv",
+    "source": "Works as :opcode:`BUILD_TUPLE`, but creates a set.",
+    "previous": "Fungerar som :opcode:`BUILD_TUPLE`, men skapar en uppsättning.",
+    "proposal": "Fungerar som :opcode:`BUILD_TUPLE`, men skapar en uppsättning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:72e2deebae050e4244d00659d5b17299:l:sv",
+    "source": "Pushes a new dictionary object onto the stack.  Pops ``2 * count`` items so that the dictionary holds *count* entries: ``{..., STACK[-4]: STACK[-3], STACK[-2]: STACK[-1]}``.",
+    "previous": "Lägger ett nytt ordboksobjekt på stacken.  Popar upp ``2 * count`` objekt så att ordboken innehåller *count* poster: ``{..., STACK[-4]: STACK[-3], STACK[-2]: STACK[-1]}``.",
+    "proposal": "Lägger ett nytt ordboksobjekt på stacken. Tar bort ``2 * count`` objekt så att ordboken innehåller *count* poster: ``{..., STACK[-4]: STACK[-3], STACK[-2]: STACK[-1]}``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:9704bfc07887b40700f5d21cbe81d37f:l:sv",
+    "source": "The dictionary is created from stack items instead of creating an empty dictionary pre-sized to hold *count* items.",
+    "previous": "Ordboken skapas från stapelobjekt istället för att skapa en tom ordbok som är förstorad för att rymma *antal* objekt.",
+    "proposal": "Ordboken skapas från objekten på stacken i stället för att först skapa en tom ordbok med utrymme för *count* objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:2b25843b8b26f66b0b0107b8089472c3:l:sv",
+    "source": "Concatenates *count* strings from the stack and pushes the resulting string onto the stack.",
+    "previous": "Sammanfogar *antal* strängar från stacken och lägger den resulterande strängen på stacken.",
+    "proposal": "Sammanfogar *count* strängar från stacken och lägger den resulterande strängen på stacken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:ee5047b8daa1611fbde4a32ae30234cb:l:sv",
+    "source": "seq = STACK.pop()\nlist.extend(STACK[-i], seq)",
+    "previous": "seq = STACK.pop()\nlist.extend(STACK[-i], seq)",
+    "proposal": "seq = STACK.pop()\nlist.extend(STACK[-i], seq)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:c5ada9a3673213149aba6d274adcb4c9:l:sv",
+    "source": "Used to build lists.",
+    "previous": "Används för att bygga listor.",
+    "proposal": "Används för att bygga listor.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:d839b92d965905fde29c5f60972f49f7:l:sv",
+    "source": "seq = STACK.pop()\nset.update(STACK[-i], seq)",
+    "previous": "seq = STACK.pop()\nset.update(STACK[-i], seq)",
+    "proposal": "seq = STACK.pop()\nset.update(STACK[-i], seq)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:e6d446c3de8b8dda02f39026fcabe01e:l:sv",
+    "source": "Used to build sets.",
+    "previous": "Används för att bygga set.",
+    "proposal": "Används för att skapa mängder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:0a4e69d5dfe389daf747b29cab80572e:l:sv",
+    "source": "map = STACK.pop()\ndict.update(STACK[-i], map)",
+    "previous": "map = STACK.pop()\ndict.update(STACK[-i], map)",
+    "proposal": "map = STACK.pop()\ndict.update(STACK[-i], map)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:fcca185fd2586a1ed74e4915af8555ff:l:sv",
+    "source": "Used to build dicts.",
+    "previous": "Används för att bygga dikter.",
+    "proposal": "Används för att skapa ordböcker.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:2c98ce359f0c75ea58572a7e3c509cff:l:sv",
+    "source": "Like :opcode:`DICT_UPDATE` but raises an exception for duplicate keys.",
+    "previous": "Som :opcode:`DICT_UPDATE` men ger upphov till ett undantag för dubbla nycklar.",
+    "proposal": "Som :opcode:`DICT_UPDATE` men ger upphov till ett undantag för dubbla nycklar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:e04347215419b9c20582569f83ee7838:l:sv",
+    "source": "If the low bit of ``namei`` is not set, this replaces ``STACK[-1]`` with ``getattr(STACK[-1], co_names[namei>>1])``.",
+    "previous": "Om den låga biten i ``namei`` inte är inställd, ersätts ``STACK[-1]`` med ``getattr(STACK[-1], co_names[namei>>1])``.",
+    "proposal": "Om den låga biten i ``namei`` inte är inställd, ersätts ``STACK[-1]`` med ``getattr(STACK[-1], co_names[namei>>1])``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:3c06f0f9da29569522255bff2f803179:l:sv",
+    "source": "If the low bit of ``namei`` is set, this will attempt to load a method named ``co_names[namei>>1]`` from the ``STACK[-1]`` object. ``STACK[-1]`` is popped. This bytecode distinguishes two cases: if ``STACK[-1]`` has a method with the correct name, the bytecode pushes the unbound method and ``STACK[-1]``. ``STACK[-1]`` will be used as the first argument (``self``) by :opcode:`CALL` or :opcode:`CALL_KW` when calling the unbound method. Otherwise, ``NULL`` and the object returned by the attribute lookup are pushed.",
+    "previous": "Om den låga biten i ``namei`` är satt, kommer detta att försöka ladda en metod med namnet ``co_names[namei>>1]`` från ``STACK[-1]``\\-objektet. ``STACK[-1]`` poppas. Denna bytecode skiljer på två fall: om ``STACK[-1]`` har en metod med rätt namn, pushar bytecoden den obundna metoden och ``STACK[-1]``. ``STACK[-1]`` kommer att användas som det första argumentet (``self``) av :opcode:`CALL` eller :opcode:`CALL_KW` när den obundna metoden anropas. Annars skjuts ``NULL`` och det objekt som returneras av attributuppslagningen.",
+    "proposal": "Om den lägsta biten i ``namei`` är satt försöker instruktionen läsa in en metod med namnet ``co_names[namei>>1]`` från objektet ``STACK[-1]``. ``STACK[-1]`` tas bort från stacken. Bytekoden skiljer på två fall. Om ``STACK[-1]`` har en metod med rätt namn lägger bytekoden den obundna metoden och ``STACK[-1]`` på stacken. När den obundna metoden anropas används ``STACK[-1]`` som första argument (``self``) av :opcode:`CALL` eller :opcode:`CALL_KW`. Annars läggs ``NULL`` och objektet som attributuppslagningen returnerar på stacken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:1d4d4459b15a00639a80a2414b9055c0:l:sv",
+    "source": "If the low bit of ``namei`` is set, then a ``NULL`` or ``self`` is pushed to the stack before the attribute or unbound method respectively.",
+    "previous": "Om den låga biten i ``namei`` är satt, läggs en ``NULL`` eller ``self`` till stacken före attributet respektive den obundna metoden.",
+    "proposal": "Om den låga biten i ``namei`` är satt, läggs en ``NULL`` eller ``self`` till stacken före attributet respektive den obundna metoden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:6a9c73a7e06775c19cb223b925c2ba21:l:sv",
+    "source": "This opcode implements :func:`super`, both in its zero-argument and two-argument forms (e.g. ``super().method()``, ``super().attr`` and ``super(cls, self).method()``, ``super(cls, self).attr``).",
+    "previous": "Denna opcode implementerar :func:`super`, både i dess nollargument- och tvåargumentform (t.ex. ``super().method()``, ``super().attr`` och ``super(cls, self).method()``, ``super(cls, self).attr``).",
+    "proposal": "Denna opcode implementerar :func:`super`, både i dess nollargument- och tvåargumentform (t.ex. ``super().method()``, ``super().attr`` och ``super(cls, self).method()``, ``super(cls, self).attr``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:0246601e9b2824b941632bd593a44a63:l:sv",
+    "source": "It pops three values from the stack (from top of stack down):",
+    "previous": "Den plockar ut tre värden från stacken (från toppen av stacken och nedåt):",
+    "proposal": "Den plockar ut tre värden från stacken (från toppen av stacken och nedåt):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:48e3881df2566602e762e632571587b1:l:sv",
+    "source": "``self``: the first argument to the current method",
+    "previous": "``self``: det första argumentet till den aktuella metoden",
+    "proposal": "``self``: det första argumentet till den aktuella metoden",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:d2af76a16072d8b31fac8f193a1f85f8:l:sv",
+    "source": "``cls``: the class within which the current method was defined",
+    "previous": "``cls``: den klass inom vilken den aktuella metoden definierades",
+    "proposal": "``cls``: den klass inom vilken den aktuella metoden definierades",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:48a4dbfc7a349170eb8e67fc47db9978:l:sv",
+    "source": "the global ``super``",
+    "previous": "den globala ``super``",
+    "proposal": "den globala ``super``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:4fdd0aa49f03da51197216a1c4ec8395:l:sv",
+    "source": "The low bit of ``namei`` signals to attempt a method load, as with :opcode:`LOAD_ATTR`, which results in pushing ``NULL`` and the loaded method. When it is unset a single value is pushed to the stack.",
+    "previous": "Den låga biten i ``namei`` signalerar att man ska försöka ladda en metod, som med :opcode:`LOAD_ATTR`, vilket resulterar i att ``NULL`` och den laddade metoden skjuts upp. När den inte är inställd flyttas ett enda värde till stacken.",
+    "proposal": "Den lägsta biten i ``namei`` signalerar att ett metodanrop ska förberedas, som i :opcode:`LOAD_ATTR`, vilket innebär att ``NULL`` och den inlästa metoden läggs på stacken. Om biten inte är satt läggs ett enda värde på stacken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:d34f595bc870b4ddf25ddd899e1331e2:l:sv",
+    "source": "The second-low bit of ``namei``, if set, means that this was a two-argument call to :func:`super` (unset means zero-argument).",
+    "previous": "Den näst lägsta biten i ``namei``, om den är satt, betyder att detta var ett anrop med två argument till :func:`super` (om den inte är satt betyder det noll argument).",
+    "proposal": "Den näst lägsta biten i ``namei``, om den är satt, betyder att detta var ett anrop med två argument till :func:`super` (om den inte är satt betyder det noll argument).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:285a2c38028f9a618a51580770b72ee2:l:sv",
+    "source": "Performs a Boolean operation.  The operation name can be found in ``cmp_op[opname >> 5]``. If the fifth-lowest bit of ``opname`` is set (``opname & 16``), the result should be coerced to ``bool``.",
+    "previous": "Utför en boolesk operation.  Operationsnamnet kan hittas i ``cmp_op[opname >> 5]``. Om den femte lägsta biten i ``opname`` är inställd (``opname & 16``), bör resultatet tvingas till ``bool``.",
+    "proposal": "Utför en boolesk operation. Operationsnamnet finns i ``cmp_op[opname >> 5]``. Om den femte lägsta biten i ``opname`` är satt (``opname & 16``) ska resultatet konverteras till ``bool``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:022c66a966b1f43535d0dfd2eb150d83:l:sv",
+    "source": "The fifth-lowest bit of the oparg now indicates a forced conversion to :class:`bool`.",
+    "previous": "Den femte lägsta biten i oparget indikerar nu en tvingad konvertering till :class:`bool`.",
+    "proposal": "Den femte lägsta biten i oparget indikerar nu en tvingad konvertering till :class:`bool`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:2e2df993101b43d67119b9dcb33f5ffa:l:sv",
+    "source": "Performs ``is`` comparison, or ``is not`` if ``invert`` is 1.",
+    "previous": "Utför jämförelse med ``is``, eller ``is not`` om ``invert`` är 1.",
+    "proposal": "Utför jämförelse med ``is``, eller ``is not`` om ``invert`` är 1.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:128b7671ce0567fff7df72b6e4d24acd:l:sv",
+    "source": "Performs ``in`` comparison, or ``not in`` if ``invert`` is 1.",
+    "previous": "Utför jämförelse ``in``, eller ``not in`` om ``invert`` är 1.",
+    "proposal": "Utför jämförelse ``in``, eller ``not in`` om ``invert`` är 1.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:c04d1652167e2aeadc86ff61541690d5:l:sv",
+    "source": "Loads the attribute ``co_names[namei]`` from the module found in ``STACK[-1]``. The resulting object is pushed onto the stack, to be subsequently stored by a :opcode:`STORE_FAST` instruction.",
+    "previous": "Läser in attributet ``co_names[namei]`` från den modul som finns i ``STACK[-1]``. Det resulterande objektet läggs på stacken, för att sedan lagras med en :opcode:`STORE_FAST` -instruktion.",
+    "proposal": "Läser in attributet ``co_names[namei]`` från modulen i ``STACK[-1]``. Det resulterande objektet läggs på stacken för att sedan lagras av en :opcode:`STORE_FAST`-instruktion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:90222ef1b59bad3f4cd4d9d1f6987828:l:sv",
+    "source": "Increments bytecode counter by *delta*.",
+    "previous": "Ökar bytekodsräknaren med *delta*.",
+    "proposal": "Ökar bytekodsräknaren med *delta*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:125c729e3f89f7a75a318ed17093d3ca:l:sv",
+    "source": "Decrements bytecode counter by *delta*. Checks for interrupts.",
+    "previous": "Minskar bytekodsräknaren med *delta*. Kontrollerar för avbrott.",
+    "proposal": "Minskar bytekodsräknaren med *delta*. Kontrollerar om det finns avbrott.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:0d0515d441afb2b15da30f3a638b0429:l:sv",
+    "source": "Decrements bytecode counter by *delta*. Does not check for interrupts.",
+    "previous": "Minskar bytekodsräknaren med *delta*. Kontrollerar inte för avbrott.",
+    "proposal": "Minskar bytekodsräknaren med *delta*. Kontrollerar inte om det finns avbrott.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:ad862843d26c5c80d1d02f3e23a39445:l:sv",
+    "source": "If ``STACK[-1]`` is true, increments the bytecode counter by *delta*. ``STACK[-1]`` is popped.",
+    "previous": "Om ``STACK[-1]`` är true, ökas bytecode-räknaren med *delta*. om ``STACK[-1]`` är poppad.",
+    "proposal": "Om ``STACK[-1]`` är sant ökas bytekodsräknaren med *delta*. ``STACK[-1]`` tas bort från stacken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:0b66adec5c76b231d229c6c67ac2c427:l:sv",
+    "source": "The oparg is now a relative delta rather than an absolute target. This opcode is a pseudo-instruction, replaced in final bytecode by the directed versions (forward/backward).",
+    "previous": "Oparget är nu ett relativt delta snarare än ett absolut mål. Denna opcode är en pseudo-instruktion som i den slutliga bytekoden ersätts av de riktade versionerna (framåt/bakåt).",
+    "proposal": "Oparget är nu en relativ förskjutning snarare än ett absolut mål. Denna opkod är en pseudoinstruktion som i den slutliga bytekoden ersätts av de riktade versionerna (framåt/bakåt).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:b0c6bf2e7b9ed5f55a07e0202f81ae16:l:sv",
+    "source": "This is no longer a pseudo-instruction.",
+    "previous": "Detta är inte längre en pseudo-instruktion.",
+    "proposal": "Detta är inte längre en pseudo-instruktion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:ce172b174d88a8ab31d2412e0636a257:l:sv",
+    "source": "If ``STACK[-1]`` is false, increments the bytecode counter by *delta*. ``STACK[-1]`` is popped.",
+    "previous": "Om ``STACK[-1]`` är false, ökas bytecode-räknaren med *delta*. ``STACK[-1]`` är poppad.",
+    "proposal": "Om ``STACK[-1]`` är falskt ökas bytekodsräknaren med *delta*. ``STACK[-1]`` tas bort från stacken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:974480399cab3ed88e4f9ad84a6ba81a:l:sv",
+    "source": "If ``STACK[-1]`` is not ``None``, increments the bytecode counter by *delta*. ``STACK[-1]`` is popped.",
+    "previous": "Om ``STACK[-1]`` inte är ``None``, ökas bytekodräknaren med *delta*. ``STACK[-1]`` poppas.",
+    "proposal": "Om ``STACK[-1]`` inte är ``None`` ökas bytekodsräknaren med *delta*. ``STACK[-1]`` tas bort från stacken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:17d32178428a2074b26c8cebc0dbc0da:l:sv",
+    "source": "If ``STACK[-1]`` is ``None``, increments the bytecode counter by *delta*. ``STACK[-1]`` is popped.",
+    "previous": "Om ``STACK[-1]`` är ``None``, ökas bytekodsräknaren med *delta*. ``STACK[-1]`` är poppat.",
+    "proposal": "Om ``STACK[-1]`` är ``None`` ökas bytekodsräknaren med *delta*. ``STACK[-1]`` tas bort från stacken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:ed9ea7e9b3cb6e4d85c3f1f36153e184:l:sv",
+    "source": "Up until 3.11 the iterator was popped when it was exhausted.",
+    "previous": "Fram till 3.11 poppades iteratorn när den var uttömd.",
+    "proposal": "Fram till 3.11 poppades iteratorn när den var uttömd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:f613bc1d823b65b8f057711399d74505:l:sv",
+    "source": "Pushes a reference to the local ``co_varnames[var_num]`` onto the stack.",
+    "previous": "Lägger en referens till den lokala ``co_varnames[var_num]`` på stacken.",
+    "proposal": "Lägger en referens till den lokala ``co_varnames[var_num]`` på stacken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:2fcebe2102e77c719aae5365ea57bf57:l:sv",
+    "source": "This opcode is now only used in situations where the local variable is guaranteed to be initialized. It cannot raise :exc:`UnboundLocalError`.",
+    "previous": "Denna opcode används nu endast i situationer där den lokala variabeln garanterat kommer att initialiseras. Den kan inte ge upphov till :exc:`UnboundLocalError`.",
+    "proposal": "Denna opcode används nu endast i situationer där den lokala variabeln garanterat kommer att initialiseras. Den kan inte ge upphov till :exc:`UnboundLocalError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
