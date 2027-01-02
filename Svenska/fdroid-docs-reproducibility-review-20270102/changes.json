@@ -1,0 +1,86 @@
+[
+  {
+    "source": "This guide gives some more detailed information on what to store in metadata fields. Most items are outdated and will be merge with the manual over time.",
+    "context": null,
+    "before": "Guiden ger mer detaljerad information om vad som ska anges i metadatafälten. De flesta punkterna är föråldrade och kommer efter hand att slås samman med handboken.",
+    "after": "Guiden ger mer detaljerad information om vad som ska anges i metadatafälten. De flesta uppgifterna är inaktuella och kommer efter hand att slås samman med handboken."
+  },
+  {
+    "source": "Do not include compatiblity-related notes in there (e.g.  \"for Android 2.3+\") because this is handled automatically. Only include compatibility notes when the client app doesn't automatically detect them.",
+    "context": null,
+    "before": "Ta inte med kompatibilitetsuppgifter, exempelvis ”för Android 2.3+”, eftersom de hanteras automatiskt. Ta bara med dem när klientappen inte identifierar dem automatiskt.",
+    "after": "Ta inte med kompatibilitetsuppgifter, exempelvis ”för Android 2.3+”, eftersom de hanteras automatiskt. Ta bara med dem när klientappen inte automatiskt kan identifiera kompatibiliteten."
+  },
+  {
+    "source": "We track issues in the build tools themselves that prevent reproducible builds, help the maintainers of the build tools fix these issues, and catalogue workarounds for app developers here in this web page.",
+    "context": null,
+    "before": "Vi följer problem i byggverktygen som hindrar reproducerbara byggen, hjälper verktygens underhållare att rätta dem och katalogiserar tillfälliga lösningar för apputvecklare på den här webbsidan.",
+    "after": "Vi följer problem i byggverktygen som hindrar reproducerbara byggen, hjälper verktygens underhållare att rätta dem och samlar tillfälliga lösningar för apputvecklare på den här sidan."
+  },
+  {
+    "source": "Additionally, we'll have to look out for anything that includes timestamps or build paths, is sensitive to sort order, etc.",
+    "context": null,
+    "before": "Dessutom måste vi se upp med sådant som innehåller tidsstämplar eller byggsökvägar, påverkas av sorteringsordningen och så vidare.",
+    "after": "Dessutom måste vi se upp med sådant som innehåller tidsstämplar eller byggsökvägar, är känsligt för sorteringsordningen och så vidare."
+  },
+  {
+    "source": "There are various ways builds can be unreproducible.  Some are relatively easy to avoid, others are hard to fix.  We've tried to list some common sources below.",
+    "context": null,
+    "before": "Det finns flera sätt som byggen kan bli omöjliga att reproducera på. Vissa är relativt enkla att undvika och andra svåra att rätta. Nedan listar vi några vanliga orsaker.",
+    "after": "Det finns flera sätt som byggen kan bli omöjliga att reproducera exakt på. Vissa är relativt enkla att undvika och andra svåra att rätta. Nedan listar vi några vanliga orsaker."
+  },
+  {
+    "source": "Concurrency: reproducibility can depend on the number of CPUs/cores",
+    "context": null,
+    "before": "Samtidig körning – reproducerbarheten kan bero på antalet processorer eller kärnor",
+    "after": "Parallell körning – reproducerbarheten kan bero på antalet processorer eller kärnor"
+  },
+  {
+    "source": "This can affect `.dex` files (though that seems to be rare) or native code (e.g.  Rust).",
+    "context": null,
+    "before": "Det kan påverka `.dex`-filer, även om det verkar ovanligt, eller inbyggd maskinkod, exempelvis Rust.",
+    "after": "Det kan påverka `.dex`-filer, även om det verkar ovanligt, eller plattformsspecifik maskinkod, exempelvis kod kompilerad från Rust."
+  },
+  {
+    "source": "NB: this workaround affects the entire machine, so using it in a non-persistent virtual machine or container is recommended.",
+    "context": null,
+    "before": "Obs! Den här lösningen påverkar hela datorn, så vi rekommenderar att du använder den i en icke-beständig virtuell maskin eller container.",
+    "after": "Obs! Den här lösningen påverkar hela datorn, så vi rekommenderar att du använder den i en tillfällig virtuell maskin eller container."
+  },
+  {
+    "source": "NB: using a subdirectory of the world-writeable `/tmp` can have security implications (on multi-user systems).",
+    "context": null,
+    "before": "Obs! En underkatalog i den globalt skrivbara katalogen `/tmp` kan få säkerhetskonsekvenser på fleranvändarsystem.",
+    "after": "Obs! En underkatalog i den globalt skrivbara katalogen `/tmp` kan innebära säkerhetsrisker på fleranvändarsystem."
+  },
+  {
+    "source": "Even if the contents might match, if the classes file names are switched, reproducibility will fail. This was fixed for bundles in AGP 8.8 but we've seen this issue for APKs too. Try with the newer AGP first.",
+    "context": null,
+    "before": "Även om innehållet stämmer misslyckas reproducerbarheten om klassfilernas namn har bytt plats. Detta rättades för paket i AGP 8.8, men vi har sett problemet även för APK-filer. Prova först med en nyare AGP.",
+    "after": "Även om innehållet stämmer går bygget inte att reproducera om klassfilerna har fått varandras namn. Detta rättades för paket i AGP 8.8, men vi har sett problemet även för APK-filer. Prova först med en nyare AGP."
+  },
+  {
+    "source": "It's possible to reduce the APK file size by removing unused resources from the package.  This is useful when a project depends on some bloated libraries such as AppCompat, especially when R8/ProGuard code shrinking is used.",
+    "context": null,
+    "before": "Det går att minska APK-filens storlek genom att ta bort oanvända resurser ur paketet. Det är användbart när ett projekt beror på stora bibliotek som AppCompat, särskilt när kodminskning med R8 eller ProGuard används.",
+    "after": "Det går att minska APK-filens storlek genom att ta bort oanvända resurser ur paketet. Det är användbart när ett projekt beror på stora bibliotek som AppCompat, särskilt när R8 eller ProGuard används för att minska kodmängden."
+  },
+  {
+    "source": "Since Android Gradle Plugin 8.3, VCS info is generated by default and bundled in the APK in `META-INF/version-control-info.textproto`, e.g.",
+    "context": null,
+    "before": "Sedan Gradle-insticksmodulen för Android 8.3 genereras versionshanteringsinformation som standard och inkluderas i APK-filen i `META-INF/version-control-info.textproto`, till exempel",
+    "after": "Från och med version 8.3 av Gradle-insticksmodulen för Android genereras versionshanteringsinformation som standard och inkluderas i APK-filen i `META-INF/version-control-info.textproto`, till exempel"
+  },
+  {
+    "source": "And this can also be used to change the behavior of libs from pub for Flutter apps, e.g. for `jni` pub:",
+    "context": null,
+    "before": "Det här kan också användas för att ändra beteendet hos bibliotek från pub för Flutter-appar, exempelvis för `jni`-paketet från pub:",
+    "after": "Det här kan också användas för att ändra beteendet hos bibliotek från pub för Flutter-appar, exempelvis paketet `jni`:"
+  },
+  {
+    "source": "Some libraries generate non-deterministic code due to timestamps, unsorted iterations etc. Some known fixes are documented below:",
+    "context": null,
+    "before": "Vissa bibliotek genererar icke-deterministisk kod på grund av tidsstämplar, osorterade iterationer med mera. Nedan dokumenteras några kända lösningar",
+    "after": "Vissa bibliotek genererar icke-deterministisk kod på grund av tidsstämplar, osorterade iterationer med mera. Nedan dokumenteras några kända lösningar:"
+  }
+]

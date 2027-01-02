@@ -1,0 +1,14 @@
+Guiden ger mer detaljerad information om vad som ska anges i metadatafälten. De flesta uppgifterna är inaktuella och kommer efter hand att slås samman med handboken.
+Ta inte med kompatibilitetsuppgifter, exempelvis ”för Android 2.3+”, eftersom de hanteras automatiskt. Ta bara med dem när klientappen inte automatiskt kan identifiera kompatibiliteten.
+Vi följer problem i byggverktygen som hindrar reproducerbara byggen, hjälper verktygens underhållare att rätta dem och samlar tillfälliga lösningar för apputvecklare på den här sidan.
+Dessutom måste vi se upp med sådant som innehåller tidsstämplar eller byggsökvägar, är känsligt för sorteringsordningen och så vidare.
+Det finns flera sätt som byggen kan bli omöjliga att reproducera exakt på. Vissa är relativt enkla att undvika och andra svåra att rätta. Nedan listar vi några vanliga orsaker.
+Parallell körning – reproducerbarheten kan bero på antalet processorer eller kärnor
+Det kan påverka `.dex`-filer, även om det verkar ovanligt, eller plattformsspecifik maskinkod, exempelvis kod kompilerad från Rust.
+Obs! Den här lösningen påverkar hela datorn, så vi rekommenderar att du använder den i en tillfällig virtuell maskin eller container.
+Obs! En underkatalog i den globalt skrivbara katalogen `/tmp` kan innebära säkerhetsrisker på fleranvändarsystem.
+Även om innehållet stämmer går bygget inte att reproducera om klassfilerna har fått varandras namn. Detta rättades för paket i AGP 8.8, men vi har sett problemet även för APK-filer. Prova först med en nyare AGP.
+Det går att minska APK-filens storlek genom att ta bort oanvända resurser ur paketet. Det är användbart när ett projekt beror på stora bibliotek som AppCompat, särskilt när R8 eller ProGuard används för att minska kodmängden.
+Från och med version 8.3 av Gradle-insticksmodulen för Android genereras versionshanteringsinformation som standard och inkluderas i APK-filen i `META-INF/version-control-info.textproto`, till exempel
+Det här kan också användas för att ändra beteendet hos bibliotek från pub för Flutter-appar, exempelvis paketet `jni`:
+Vissa bibliotek genererar icke-deterministisk kod på grund av tidsstämplar, osorterade iterationer med mera. Nedan dokumenteras några kända lösningar:
