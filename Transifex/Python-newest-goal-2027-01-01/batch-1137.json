@@ -87,7 +87,7 @@
     "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:f84895282cd09c919d5794e56b35c04e:l:sv",
     "source": "Traceback where an object was allocated",
     "previous": "Traceback där ett objekt allokerades",
-    "proposal": "Traceback där ett objekt allokerades",
+    "proposal": "Stackspår som visar var ett objekt allokerades",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {
@@ -115,7 +115,7 @@
     "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:d10944e391cb5f8082adee1100a446eb:l:sv",
     "source": "By default, a trace of an allocated memory block only stores the most recent frame (1 frame). To store 25 frames at startup: set the :envvar:`PYTHONTRACEMALLOC` environment variable to ``25``, or use the :option:`-X` ``tracemalloc=25`` command line option.",
     "previous": "Som standard lagrar en spårning av ett allokerat minnesblock endast den senaste bilden (1 bild). För att lagra 25 bildrutor vid start: sätt miljövariabeln :envvar:`PYTHONTRACEMALLOC` till ``25``, eller använd kommandoradsalternativet :option:`\\-X` ``tracemalloc=25``.",
-    "proposal": "Som standard lagrar en spårning av ett allokerat minnesblock endast den senaste bilden (1 bild). För att lagra 25 bildrutor vid start: sätt miljövariabeln :envvar:`PYTHONTRACEMALLOC` till ``25``, eller använd kommandoradsalternativet :option:`\\-X` ``tracemalloc=25``.",
+    "proposal": "Som standard lagrar en spårning av ett allokerat minnesblock endast den senaste stackramen (1 ram). För att lagra 25 stackramar vid start: sätt miljövariabeln :envvar:`PYTHONTRACEMALLOC` till ``25``, eller använd kommandoradsalternativet :option:`\\-X` ``tracemalloc=25``.",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {
@@ -213,14 +213,14 @@
     "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:a5d7fb44b8fe5cce9c6643e53070a01c:l:sv",
     "source": "We can see that Python has loaded ``8173 KiB`` of module data (bytecode and constants), and that this is ``4428 KiB`` more than had been loaded before the tests, when the previous snapshot was taken. Similarly, the :mod:`linecache` module has cached ``940 KiB`` of Python source code to format tracebacks, all of it since the previous snapshot.",
     "previous": "Vi kan se att Python har laddat ``8173 KiB`` moduldata (bytekod och konstanter), och att detta är ``4428 KiB`` mer än vad som hade laddats före testerna, när den föregående ögonblicksbilden togs. På samma sätt har modulen :mod:`linecache` cachat ``940 KiB`` Python-källkod för att formatera spårningar, allt sedan den föregående ögonblicksbilden.",
-    "proposal": "Vi kan se att Python har laddat ``8173 KiB`` moduldata (bytekod och konstanter), och att detta är ``4428 KiB`` mer än vad som hade laddats före testerna, när den föregående ögonblicksbilden togs. På samma sätt har modulen :mod:`linecache` cachat ``940 KiB`` Python-källkod för att formatera spårningar, allt sedan den föregående ögonblicksbilden.",
+    "proposal": "Vi kan se att Python har laddat ``8173 KiB`` moduldata (bytekod och konstanter), och att detta är ``4428 KiB`` mer än vad som hade laddats före testerna, när den föregående ögonblicksbilden togs. På samma sätt har modulen :mod:`linecache` lagrat i cache ``940 KiB`` Python-källkod för att formatera stackspår, allt sedan den föregående ögonblicksbilden.",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {
     "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:13866673273cd88225b02988e1c83783:l:sv",
     "source": "If the system has little free memory, snapshots can be written on disk using the :meth:`Snapshot.dump` method to analyze the snapshot offline. Then use the :meth:`Snapshot.load` method reload the snapshot.",
     "previous": "Om systemet har lite ledigt minne kan ögonblicksbilder skrivas på disk med hjälp av metoden :meth:`Snapshot.dump` för att analysera ögonblicksbilden offline. Använd sedan metoden :meth:`Snapshot.load` för att ladda om ögonblicksbilden.",
-    "proposal": "Om systemet har lite ledigt minne kan ögonblicksbilder skrivas på disk med hjälp av metoden :meth:`Snapshot.dump` för att analysera ögonblicksbilden offline. Använd sedan metoden :meth:`Snapshot.load` för att ladda om ögonblicksbilden.",
+    "proposal": "Om systemet har lite ledigt minne kan ögonblicksbilder skrivas på disk med hjälp av metoden :meth:`Snapshot.dump` för att analysera ögonblicksbilden offline. Använd sedan metoden :meth:`Snapshot.load` för att läsa in ögonblicksbilden igen.",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {
@@ -262,21 +262,21 @@
     "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:562e0fe3b3edab0c6c1371fb53467c5c:l:sv",
     "source": "We can see that the most memory was allocated in the :mod:`importlib` module to load data (bytecode and constants) from modules: ``870.1 KiB``. The traceback is where the :mod:`importlib` loaded data most recently: on the ``import pdb`` line of the :mod:`doctest` module. The traceback may change if a new module is loaded.",
     "previous": "Vi kan se att det mesta minnet allokerades i modulen :mod:`importlib` för att ladda data (bytecode och konstanter) från moduler: ``870,1 KiB``. Spårningen är där :mod:`importlib` laddade data senast: på ``import pdb``\\-raden i :mod:`doctest`\\-modulen. Spårningen kan ändras om en ny modul laddas.",
-    "proposal": "Vi kan se att det mesta minnet allokerades i modulen :mod:`importlib` för att ladda data (bytecode och konstanter) från moduler: ``870,1 KiB``. Spårningen är där :mod:`importlib` laddade data senast: på ``import pdb``\\-raden i :mod:`doctest`\\-modulen. Spårningen kan ändras om en ny modul laddas.",
+    "proposal": "Vi kan se att det mesta minnet allokerades i modulen :mod:`importlib` för att ladda data (bytekod och konstanter) från moduler: ``870.1 KiB``. Spårningen är där :mod:`importlib` laddade data senast: på ``import pdb``\\-raden i :mod:`doctest`\\-modulen. Spårningen kan ändras om en ny modul laddas.",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {
     "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:ce7d209d0807d0c18b65b22dcfac47ec:l:sv",
     "source": "Pretty top",
     "previous": "Snygg topp",
-    "proposal": "Snygg topp",
+    "proposal": "De främsta med formaterad utdata",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {
     "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:83cd187f91c5f7a197412519299253fc:l:sv",
     "source": "Code to display the 10 lines allocating the most memory with a pretty output, ignoring ``<frozen importlib._bootstrap>`` and ``<unknown>`` files::",
     "previous": "Kod för att visa de 10 rader som allokerar mest minne med en vacker utdata, ignorerar filerna ``<frozen importlib._bootstrap>`` och ``<unknown>``::",
-    "proposal": "Kod för att visa de 10 rader som allokerar mest minne med en vacker utdata, ignorerar filerna ``<frozen importlib._bootstrap>`` och ``<unknown>``::",
+    "proposal": "Kod för att visa de tio rader som allokerar mest minne med formaterad utdata, med undantag för filerna ``<frozen importlib._bootstrap>`` och ``<unknown>``::",
     "assessment": "Källtext och måltext jämförda radvis."
   }
 ]
