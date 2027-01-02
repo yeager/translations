@@ -1,0 +1,3 @@
+# Legacy 010 style corrections
+
+Seven exact signed-source revisions with eight old lint warnings. Five synopsis initials were capitalized; Graphviz note colon and Endnote parenthetical punctuation were restored. The source identifiers SDK and API were restored where the older identifier triage found omissions. New five-tool QA: 7/7 current, zero lint errors and warnings. Separate author and Malin semantic comparisons: 7/7 equivalent. The guarded predecessor CAS and local importer moved seven new revisions to assistant_compared. No DDTSS write, account approval or publication is asserted. The earlier v1 was held because two identifier issues remained; v2 is the accepted local revision.
