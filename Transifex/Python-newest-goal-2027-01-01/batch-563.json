@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-future:s:831932c70fc8417290e7ae75026f7d5a:l:sv",
+    "source": "If the Future isn't *done* yet, this method raises an :exc:`InvalidStateError` exception.",
+    "previous": "Om Future inte är *färdig* ännu, ger denna metod upphov till ett :exc:`InvalidStateError`\\-undantag.",
+    "proposal": "Om Future inte är *färdig* ännu, ger denna metod upphov till ett :exc:`InvalidStateError`\\-undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-future:s:ba8f887ef885aa42bcd40483583f2815:l:sv",
+    "source": "Return the event loop the Future object is bound to.",
+    "previous": "Returnerar den händelseslinga som Future-objektet är bundet till.",
+    "proposal": "Returnerar den händelseslinga som Future-objektet är bundet till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-future:s:22c59fe2d64cce039c7c81d1cc53cf47:l:sv",
+    "source": "This example creates a Future object, creates and schedules an asynchronous Task to set result for the Future, and waits until the Future has a result::",
+    "previous": "I det här exemplet skapas ett Future-objekt, en asynkron Task skapas och schemaläggs för att ange resultat för Future och väntar tills Future har ett resultat::",
+    "proposal": "I det här exemplet skapas ett Future-objekt. En asynkron Task skapas och schemaläggs för att ange resultatet för Future, och exemplet väntar tills Future har ett resultat::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-future:s:abfbe973276ddd2c8efd0f95b5fbee8a:l:sv",
+    "source": "async def set_after(fut, delay, value):\n    # Sleep for *delay* seconds.\n    await asyncio.sleep(delay)\n\n    # Set *value* as a result of *fut* Future.\n    fut.set_result(value)\n\nasync def main():\n    # Get the current event loop.\n    loop = asyncio.get_running_loop()\n\n    # Create a new Future object.\n    fut = loop.create_future()\n\n    # Run \"set_after()\" coroutine in a parallel Task.\n    # We are using the low-level \"loop.create_task()\" API here because\n    # we already have a reference to the event loop at hand.\n    # Otherwise we could have just used \"asyncio.create_task()\".\n    loop.create_task(\n        set_after(fut, 1, '... world'))\n\n    print('hello ...')\n\n    # Wait until *fut* has a result (1 second) and print it.\n    print(await fut)\n\nasyncio.run(main())",
+    "previous": "async def set_after(fut, delay, value):\n    # Sleep for *delay* seconds.\n    await asyncio.sleep(delay)\n\n    # Set *value* as a result of *fut* Future.\n    fut.set_result(value)\n\nasync def main():\n    # Get the current event loop.\n    loop = asyncio.get_running_loop()\n\n    # Create a new Future object.\n    fut = loop.create_future()\n\n    # Run \"set_after()\" coroutine in a parallel Task.\n    # We are using the low-level \"loop.create_task()\" API here because\n    # we already have a reference to the event loop at hand.\n    # Otherwise we could have just used \"asyncio.create_task()\".\n    loop.create_task(\n        set_after(fut, 1, '... world'))\n\n    print('hello ...')\n\n    # Wait until *fut* has a result (1 second) and print it.\n    print(await fut)\n\nasyncio.run(main())",
+    "proposal": "async def set_after(fut, delay, value):\n    # Sleep for *delay* seconds.\n    await asyncio.sleep(delay)\n\n    # Set *value* as a result of *fut* Future.\n    fut.set_result(value)\n\nasync def main():\n    # Get the current event loop.\n    loop = asyncio.get_running_loop()\n\n    # Create a new Future object.\n    fut = loop.create_future()\n\n    # Run \"set_after()\" coroutine in a parallel Task.\n    # We are using the low-level \"loop.create_task()\" API here because\n    # we already have a reference to the event loop at hand.\n    # Otherwise we could have just used \"asyncio.create_task()\".\n    loop.create_task(\n        set_after(fut, 1, '... world'))\n\n    print('hello ...')\n\n    # Wait until *fut* has a result (1 second) and print it.\n    print(await fut)\n\nasyncio.run(main())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-future:s:b85a116a1cf33f9b7cce5490f71cf9f5:l:sv",
+    "source": "The Future object was designed to mimic :class:`concurrent.futures.Future`.  Key differences include:",
+    "previous": "Future-objektet har utformats för att efterlikna :class:`concurrent.futures.Future`.  Viktiga skillnader inkluderar:",
+    "proposal": "Future-objektet utformades för att efterlikna :class:`concurrent.futures.Future`. Viktiga skillnader är följande:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-future:s:320b3692ab60fe566ec1d78054d2bfae:l:sv",
+    "source": "unlike asyncio Futures, :class:`concurrent.futures.Future` instances cannot be awaited.",
+    "previous": "till skillnad från asyncio Futures, kan :class:`concurrent.futures.Future`\\-instanser inte inväntas.",
+    "proposal": "Till skillnad från asyncio-objekt av typen Future kan instanser av :class:`concurrent.futures.Future` inte inväntas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-future:s:59012169bc27cbe5f03c66d374268f2c:l:sv",
+    "source": ":meth:`asyncio.Future.result` and :meth:`asyncio.Future.exception` do not accept the *timeout* argument.",
+    "previous": ":meth:`asyncio.Future.result` och :meth:`asyncio.Future.exception` accepterar inte argumentet *timeout*.",
+    "proposal": ":meth:`asyncio.Future.result` och :meth:`asyncio.Future.exception` accepterar inte argumentet *timeout*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-future:s:7915a71c5fd3bb3a72b4b399cf569f9c:l:sv",
+    "source": ":meth:`asyncio.Future.result` and :meth:`asyncio.Future.exception` raise an :exc:`InvalidStateError` exception when the Future is not *done*.",
+    "previous": ":meth:`asyncio.Future.result` och :meth:`asyncio.Future.exception` ger upphov till ett :exc:`InvalidStateError` undantag när framtiden inte är *done*.",
+    "proposal": ":meth:`asyncio.Future.result` och :meth:`asyncio.Future.exception` utlöser :exc:`InvalidStateError` när Future inte är *done*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-future:s:add5f9680524bef36396d941960da48c:l:sv",
+    "source": "Callbacks registered with :meth:`asyncio.Future.add_done_callback` are not called immediately.  They are scheduled with :meth:`loop.call_soon` instead.",
+    "previous": "Återanrop som registrerats med :meth:`asyncio.Future.add_done_callback` anropas inte omedelbart.  De schemaläggs med :meth:`loop.call_soon` istället.",
+    "proposal": "Återanrop som registrerats med :meth:`asyncio.Future.add_done_callback` anropas inte omedelbart.  De schemaläggs med :meth:`loop.call_soon` istället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-future:s:80da2686966a557519181ca7f7b08dc9:l:sv",
+    "source": "asyncio Future is not compatible with the :func:`concurrent.futures.wait` and :func:`concurrent.futures.as_completed` functions.",
+    "previous": "asyncio Future är inte kompatibel med funktionerna :func:`concurrent.futures.wait` och :func:`concurrent.futures.as_completed`.",
+    "proposal": "asyncio.Future är inte kompatibel med funktionerna :func:`concurrent.futures.wait` och :func:`concurrent.futures.as_completed`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-future:s:53fe619c318e8307fcf0c627338009ea:l:sv",
+    "source": ":meth:`asyncio.Future.cancel` accepts an optional ``msg`` argument, but :meth:`concurrent.futures.Future.cancel` does not.",
+    "previous": ":meth:`asyncio.Future.cancel` accepterar ett valfritt ``msg`` argument, men :meth:`concurrent.futures.Future.cancel` gör det inte.",
+    "proposal": ":meth:`asyncio.Future.cancel` accepterar ett valfritt ``msg`` argument, men :meth:`concurrent.futures.Future.cancel` gör det inte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-graph:s:3b6b01649882eaa8fd5721f0e8e2dccd:l:sv",
+    "source": "**Source code:** :source:`Lib/asyncio/graph.py`",
+    "previous": "**Källkod:** :source:`Lib/asyncio/graph.py`",
+    "proposal": "**Källkod:** :source:`Lib/asyncio/graph.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-graph:s:151a8ba5aaa9ad75369020fea0171656:l:sv",
+    "source": "asyncio has powerful runtime call graph introspection utilities to trace the entire call graph of a running *coroutine* or *task*, or a suspended *future*.  These utilities and the underlying machinery can be used from within a Python program or by external profilers and debuggers.",
+    "previous": "asyncio har kraftfulla verktyg för introspektion av anropsgrafen under körning för att spåra hela anropsgrafen för en körande *coroutine* eller *task*, eller en suspenderad *future*.  Dessa verktyg och det underliggande maskineriet kan användas inifrån ett Python-program eller av externa profilerare och debuggers.",
+    "proposal": "asyncio har kraftfulla verktyg för att undersöka anropsgrafer under körning. De kan spåra hela anropsgrafen för en körande *coroutine* eller *task*, eller en pausad *future*. Verktygen och den underliggande mekanismen kan användas inifrån ett Python-program eller av externa profilerare och debuggers.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-graph:s:f607580871fe2b87f31be238081e4020:l:sv",
+    "source": "Print the async call graph for the current task or the provided :class:`Task` or :class:`Future`.",
+    "previous": "Skriv ut grafen för asynkrona anrop för den aktuella uppgiften eller den angivna :class:`Task` eller :class:`Future`.",
+    "proposal": "Skriv ut grafen för asynkrona anrop för den aktuella uppgiften eller den angivna :class:`Task` eller :class:`Future`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-graph:s:73e71744944d86266002ab77874e327d:l:sv",
+    "source": "This function prints entries starting from the top frame and going down towards the invocation point.",
+    "previous": "Denna funktion skriver ut poster med början från den övre ramen och nedåt mot anropspunkten.",
+    "proposal": "Funktionen skriver ut poster från den översta stackramen och nedåt mot anropspunkten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-graph:s:f76ee1f3e448a814292c828313cdd6ed:l:sv",
+    "source": "The function receives an optional *future* argument. If not passed, the current running task will be used.",
+    "previous": "Funktionen tar emot ett valfritt *future*-argument. Om det inte skickas med kommer den aktuella körningen att användas.",
+    "proposal": "Funktionen tar emot ett valfritt *future*-argument. Om det inte anges används den uppgift som körs just nu.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-graph:s:ea0448eb3b655fd7c7169e017f5600cd:l:sv",
+    "source": "If the function is called on *the current task*, the optional keyword-only *depth* argument can be used to skip the specified number of frames from top of the stack.",
+    "previous": "Om funktionen anropas på *den aktuella uppgiften* kan det valfria argumentet *depth*, som endast innehåller nyckelord, användas för att hoppa över det angivna antalet bildrutor från toppen av stacken.",
+    "proposal": "Om funktionen anropas på *den aktuella uppgiften* kan det valfria argumentet *depth*, som endast får anges med nyckelord, användas för att hoppa över det angivna antalet ramar från toppen av stacken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-graph:s:14ad05132376764b7e0a5dd5c9a92616:l:sv",
+    "source": "If the optional keyword-only *limit* argument is provided, each call stack in the resulting graph is truncated to include at most ``abs(limit)`` entries. If *limit* is positive, the entries left are the closest to the invocation point. If *limit* is negative, the topmost entries are left. If *limit* is omitted or ``None``, all entries are present. If *limit* is ``0``, the call stack is not printed at all, only \"awaited by\" information is printed.",
+    "previous": "Om det valfria argumentet *limit*, som endast innehåller nyckelord, anges, trunkeras varje anropsstack i den resulterande grafen så att den innehåller högst ``abs(limit)`` poster. Om *limit* är positiv, är de poster som lämnas kvar de som ligger närmast anropspunkten. Om *limit* är negativ, lämnas de översta posterna. Om *limit* utelämnas eller är ``None`` finns alla poster kvar. Om *limit* är ``0`` skrivs inte anropsstacken ut alls, endast \"awaited by\"-information skrivs ut.",
+    "proposal": "Om det valfria argumentet *limit*, som endast innehåller nyckelord, anges, trunkeras varje anropsstack i den resulterande grafen så att den innehåller högst ``abs(limit)`` poster. Om *limit* är positiv, är de poster som lämnas kvar de som ligger närmast anropspunkten. Om *limit* är negativ, lämnas de översta posterna. Om *limit* utelämnas eller är ``None`` finns alla poster kvar. Om *limit* är ``0`` skrivs inte anropsstacken ut alls, endast \"awaited by\"-information skrivs ut.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-graph:s:93aa345f95fe0f285639bbcdf1226a25:l:sv",
+    "source": "If *file* is omitted or ``None``, the function will print to :data:`sys.stdout`.",
+    "previous": "Om *file* utelämnas eller ``None``, kommer funktionen att skriva ut till :data:`sys.stdout`.",
+    "proposal": "Om *file* utelämnas eller är ``None`` skriver funktionen ut till :data:`sys.stdout`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-graph:s:87eada15f3ddd82728cef5407b0b688b:l:sv",
+    "source": "**Example:**",
+    "previous": "**Exempel:**",
+    "proposal": "**Exempel:**",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-graph:s:37632ace98336277e43becb7ca085a1a:l:sv",
+    "source": "The following Python code:",
+    "previous": "Följande Python-kod:",
+    "proposal": "Följande Python-kod:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-graph:s:7e75b5271f1043a65bfe0cc7db46f860:l:sv",
+    "source": "will print::",
+    "previous": "kommer att skriva ut::",
+    "proposal": "kommer att skriva ut::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-graph:s:2309b29100a114993186e9ed4884c378:l:sv",
+    "source": "* Task(name='test', id=0x1039f0fe0)\n+ Call stack:\n|   File 't2.py', line 4, in async test()\n+ Awaited by:\n   * Task(name='Task-1', id=0x103a5e060)\n      + Call stack:\n      |   File 'taskgroups.py', line 107, in async TaskGroup.__aexit__()\n      |   File 't2.py', line 7, in async main()",
+    "previous": "* Uppgift(name='test', id=0x1039f0fe0)\n+ Anropsstack:\n| Fil 't2.py', rad 4, i async test()\n+ Väntas av:\n   * Task(name='Task-1', id=0x103a5e060)\n      + Anropsstack:\n      | Fil 'taskgroups.py', rad 107, i async TaskGroup.__aexit__()\n      | Fil 't2.py', rad 7, i async main()",
+    "proposal": "* Uppgift(name='test', id=0x1039f0fe0)\n+ Anropsstack:\n| Fil 't2.py', rad 4, i async test()\n+ Väntas av:\n   * Task(name='Task-1', id=0x103a5e060)\n      + Anropsstack:\n      | Fil 'taskgroups.py', rad 107, i async TaskGroup.__aexit__()\n      | Fil 't2.py', rad 7, i async main()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-graph:s:8f90346e0dfeae290319093785f0234b:l:sv",
+    "source": "Capture the async call graph for the current task or the provided :class:`Task` or :class:`Future`.",
+    "previous": "Fångar async-anropsgrafen för den aktuella uppgiften eller den angivna :class:`Task` eller :class:`Future`.",
+    "proposal": "Fånga den asynkrona anropsgrafen för den aktuella uppgiften eller angiven :class:`Task` eller :class:`Future`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-graph:s:2301392c3f4c699ae25635aac759ef37:l:sv",
+    "source": "Low level utility functions",
+    "previous": "Nyttofunktioner på låg nivå",
+    "proposal": "Nyttofunktioner på låg nivå",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-graph:s:93892d43bf12c7f6d4a6ed0877d21013:l:sv",
+    "source": "To introspect an async call graph asyncio requires cooperation from control flow structures, such as :func:`shield` or :class:`TaskGroup`. Any time an intermediate :class:`Future` object with low-level APIs like :meth:`Future.add_done_callback() <asyncio.Future.add_done_callback>` is involved, the following two functions should be used to inform asyncio about how exactly such intermediate future objects are connected with the tasks they wrap or control.",
+    "previous": "För att introspektera en asynkron anropsgraf kräver asyncio samarbete från kontrollflödesstrukturer, såsom :func:`shield` eller :class:`TaskGroup`. Varje gång ett mellanliggande :class:`Future`-objekt med lågnivå-API:er som :meth:`Future.add_done_callback() <asyncio.Future.add_done_callback>` är inblandat, bör följande två funktioner användas för att informera asyncio om exakt hur sådana mellanliggande future-objekt är kopplade till de uppgifter de omsluter eller kontrollerar.",
+    "proposal": "För att undersöka en asynkron anropsgraf behöver asyncio samarbete från kontrollflödesstrukturer, som :func:`shield` eller :class:`TaskGroup`. När ett mellanliggande :class:`Future`-objekt används med lågnivå-API:er som :meth:`Future.add_done_callback() <asyncio.Future.add_done_callback>` bör följande två funktioner användas för att tala om för asyncio hur dessa mellanliggande objekt är kopplade till de uppgifter de omsluter eller styr.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-graph:s:11189c61ccc5dd1bb578d816b64dc2f1:l:sv",
+    "source": "Record that *future* is awaited on by *waiter*.",
+    "previous": "Registrera att *framtiden* inväntas av *vaktmästaren*.",
+    "proposal": "Registrera att *future* inväntas av *waiter*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-graph:s:8d76233817ec9490b3841ca21d24dce9:l:sv",
+    "source": "Both *future* and *waiter* must be instances of :class:`Future` or :class:`Task` or their subclasses, otherwise the call would have no effect.",
+    "previous": "Både *future* och *waiter* måste vara instanser av :class:`Future` eller :class:`Task` eller deras subklasser, annars har anropet ingen effekt.",
+    "proposal": "Både *future* och *waiter* måste vara instanser av :class:`Future` eller :class:`Task` eller deras subklasser, annars har anropet ingen effekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-graph:s:3fe902c1134a599289ea6f1e416bb79c:l:sv",
+    "source": "A call to ``future_add_to_awaited_by()`` must be followed by an eventual call to the :func:`future_discard_from_awaited_by` function with the same arguments.",
+    "previous": "Ett anrop till ``future_add_to_awaited_by()`` måste följas av ett eventuellt anrop till funktionen :func:`future_discard_from_awaited_by` med samma argument.",
+    "proposal": "Ett anrop till ``future_add_to_awaited_by()`` måste följas av ett anrop till funktionen :func:`future_discard_from_awaited_by` med samma argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-graph:s:b3369b4bd184a9ae105782e666d80d9e:l:sv",
+    "source": "Record that *future* is no longer awaited on by *waiter*.",
+    "previous": "Registrera att *framtiden* inte längre inväntas av *vaktmästaren*.",
+    "proposal": "Registrera att *future* inte längre inväntas av *waiter*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-llapi-index:s:f2fb4444daa0b1b203529d9f4856d0fc:l:sv",
+    "source": "Low-level API Index",
+    "previous": "API-index på låg nivå",
+    "proposal": "API-index på låg nivå",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-llapi-index:s:6856206c316b42822631e5dd44451e47:l:sv",
+    "source": "This page lists all low-level asyncio APIs.",
+    "previous": "På den här sidan listas alla asyncios API:er på låg nivå.",
+    "proposal": "På den här sidan listas alla asyncios API:er på låg nivå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-llapi-index:s:8e8798465e74f162d14ad26448e760b9:l:sv",
+    "source": "Obtaining the Event Loop",
+    "previous": "Få fram händelseslingan",
+    "proposal": "Få fram händelseslingan",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-llapi-index:s:e959fe2e06155f42178eb8da7d366e31:l:sv",
+    "source": "The **preferred** function to get the running event loop.",
+    "previous": "Den **företrädes** funktionen för att få den löpande händelseslingan.",
+    "proposal": "Den **rekommenderade** funktionen för att hämta händelseslingan som körs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-llapi-index:s:3fb21bee80375edc07270876d2a14e4d:l:sv",
+    "source": "Get an event loop instance (running or current via the current policy).",
+    "previous": "Hämta en instans för händelseslinga (pågående eller aktuell via aktuell policy).",
+    "proposal": "Hämta en instans för händelseslinga (pågående eller aktuell via aktuell policy).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-llapi-index:s:77bbd8a8a5bf073c5d85d12de6f3ee25:l:sv",
+    "source": "Set the event loop as current via the current policy.",
+    "previous": "Ställ in händelseslingan som aktuell via den aktuella policyn.",
+    "proposal": "Ställ in händelseslingan som aktuell via den aktuella policyn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-llapi-index:s:f5c1410fe3baa815561f230058975eb6:l:sv",
+    "source": "Create a new event loop.",
+    "previous": "Skapa en ny händelseslinga.",
+    "proposal": "Skapa en ny händelseslinga.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-llapi-index:s:fd05d7f6bfc90e815087880e8e915b43:l:sv",
+    "source": "Examples",
+    "previous": "Exempel",
+    "proposal": "Exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-llapi-index:s:09be7f6571bea6e766aff21df8b8e5fc:l:sv",
+    "source": ":ref:`Using asyncio.get_running_loop() <asyncio_example_future>`.",
+    "previous": ":ref:`Using asyncio.get_running_loop() <asyncio_example_future>`.",
+    "proposal": ":ref:`Använda asyncio.get_running_loop() <asyncio_example_future>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-llapi-index:s:a1ee23c14b4e17c12fcd2ad3197298f1:l:sv",
+    "source": "Event Loop Methods",
+    "previous": "Metoder för händelseslingor",
+    "proposal": "Metoder för händelseslingor",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
