@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--builtins:s:b67c864d86c6e3b62c235bf4d994cec1:l:sv",
+    "source": "This module is not normally accessed explicitly by most applications, but can be useful in modules that provide objects with the same name as a built-in value, but in which the built-in of that name is also needed.  For example, in a module that wants to implement an :func:`open` function that wraps the built-in :func:`open`, this module can be used directly::",
+    "previous": "Den här modulen används normalt inte explicit i de flesta program, men kan vara användbar i moduler som tillhandahåller objekt med samma namn som ett inbyggt värde, men där den inbyggda funktionen med samma namn också behövs.  Till exempel, i en modul som vill implementera en :func:`open`\\-funktion som omsluter den inbyggda :func:`open`, kan denna modul användas direkt::",
+    "proposal": "De flesta program använder normalt inte modulen uttryckligen, men den kan vara användbar i moduler som tillhandahåller objekt med samma namn som ett inbyggt värde och samtidigt behöver det inbyggda värdet. I en modul som vill implementera en :func:`open`-funktion som omsluter den inbyggda :func:`open` kan modulen till exempel användas direkt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--builtins:s:377e1852b53c98c2e359b3c5bdad5178:l:sv",
+    "source": "import builtins\n\ndef open(path):\n    f = builtins.open(path, 'r')\n    return UpperCaser(f)\n\nclass UpperCaser:\n    '''Wrapper around a file that converts output to uppercase.'''\n\n    def __init__(self, f):\n        self._f = f\n\n    def read(self, count=-1):\n        return self._f.read(count).upper()\n\n    # ...",
+    "previous": "import builtins\n\ndef open(path):\n    f = builtins.open(path, 'r')\n    return UpperCaser(f)\n\nclass UpperCaser:\n    '''Wrapper around a file that converts output to uppercase.'''\n\n    def __init__(self, f):\n        self._f = f\n\n    def read(self, count=-1):\n        return self._f.read(count).upper()\n\n    # ...",
+    "proposal": "import builtins\n\ndef open(path):\n    f = builtins.open(path, 'r')\n    return UpperCaser(f)\n\nclass UpperCaser:\n    '''Wrapper around a file that converts output to uppercase.'''\n\n    def __init__(self, f):\n        self._f = f\n\n    def read(self, count=-1):\n        return self._f.read(count).upper()\n\n    # ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--builtins:s:bf2c2e591f5d1c4e23ebb9a9ca177ba3:l:sv",
+    "source": "As an implementation detail, most modules have the name ``__builtins__`` made available as part of their globals.  The value of ``__builtins__`` is normally either this module or the value of this module's :attr:`~object.__dict__` attribute. Since this is an implementation detail, it may not be used by alternate implementations of Python.",
+    "previous": "Som en implementationsdetalj har de flesta moduler namnet ``__builtins__`` tillgängligt som en del av sina globaler.  Värdet av ``__builtins__`` är normalt antingen denna modul eller värdet av denna moduls :attr:`~object.__dict__`\\-attribut. Eftersom detta är en implementationsdetalj, får den inte användas av alternativa implementationer av Python.",
+    "proposal": "Som en implementationsdetalj har de flesta moduler namnet ``__builtins__`` tillgängligt som en del av sina globala variabler. Värdet av ``__builtins__`` är normalt antingen denna modul eller värdet av modulens :attr:`~object.__dict__`-attribut. Eftersom detta är en implementationsdetalj kanske alternativa implementationer av Python inte använder den.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--builtins:s:b9e80c0d596fc82cd82033e177038bdd:l:sv",
+    "source": ":ref:`built-in-consts`",
+    "previous": ":ref:`built-in-consts`",
+    "proposal": ":ref:`built-in-consts`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--builtins:s:88dd3f98e65632f44461102c5e549976:l:sv",
+    "source": ":ref:`bltin-exceptions`",
+    "previous": ":ref:`bltin-exceptions`",
+    "proposal": ":ref:`bltin-exceptions`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--builtins:s:9971dbc454d4383df8831d55f709d00b:l:sv",
+    "source": ":ref:`built-in-funcs`",
+    "previous": ":ref:`built-in-funcs`",
+    "proposal": ":ref:`built-in-funcs`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--builtins:s:53de7f03c1a0e8522d4e492a6eb70e2f:l:sv",
+    "source": ":ref:`bltin-types`",
+    "previous": ":ref:`bltin-types`",
+    "proposal": ":ref:`bltin-types`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:e1ca9a4e970c7e5c0335bef6b945638f:l:sv",
+    "source": ":mod:`!bz2` --- Support for :program:`bzip2` compression",
+    "previous": ":mod:`!bz2` --- Stöd för :program:`bzip2`\\-komprimering",
+    "proposal": ":mod:`!bz2` --- Stöd för :program:`bzip2`\\-komprimering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:ac28272b45d86112b516cf455735c73b:l:sv",
+    "source": "**Source code:** :source:`Lib/bz2.py`",
+    "previous": "**Källkod:** :source:`Lib/bz2.py`",
+    "proposal": "**Källkod:** :source:`Lib/bz2.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:d0d7e0a848598126a910388e629ef1a6:l:sv",
+    "source": "This module provides a comprehensive interface for compressing and decompressing data using the bzip2 compression algorithm.",
+    "previous": "Denna modul ger ett omfattande gränssnitt för komprimering och dekomprimering av data med hjälp av komprimeringsalgoritmen bzip2.",
+    "proposal": "Denna modul ger ett omfattande gränssnitt för komprimering och dekomprimering av data med hjälp av komprimeringsalgoritmen bzip2.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:116d8dcbbd620256e7686834b5a71f4f:l:sv",
+    "source": "The :func:`.open` function and :class:`BZ2File` class for reading and writing compressed files.",
+    "previous": "Funktionen :func:`.open` och klassen :class:`BZ2File` för läsning och skrivning av komprimerade filer.",
+    "proposal": "Funktionen :func:`.open` och klassen :class:`BZ2File` för läsning och skrivning av komprimerade filer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:5a6082386765c0bf5fc39b42c9fe0077:l:sv",
+    "source": "The :class:`BZ2Compressor` and :class:`BZ2Decompressor` classes for incremental (de)compression.",
+    "previous": "Klasserna :class:`BZ2Compressor` och :class:`BZ2Decompressor` för stegvis (de)komprimering.",
+    "proposal": "Klasserna :class:`BZ2Compressor` och :class:`BZ2Decompressor` för stegvis (de)komprimering.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:80ad0ed0c5193aed2a0b6993ffc54a57:l:sv",
+    "source": "The :func:`compress` and :func:`decompress` functions for one-shot (de)compression.",
+    "previous": "Funktionerna :func:`compress` och :func:`decompress` för enstaka (de)komprimering.",
+    "proposal": "Funktionerna :func:`compress` och :func:`decompress` för komprimering respektive dekomprimering i ett enda steg.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:3787c8993e11b1cab5fc3f45aa2976c2:l:sv",
+    "source": "(De)compression of files",
+    "previous": "(De)komprimering av filer",
+    "proposal": "(De)komprimering av filer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:dded9452818b43bd16950d088422b675:l:sv",
+    "source": "Open a bzip2-compressed file in binary or text mode, returning a :term:`file object`.",
+    "previous": "Öppna en bzip2-komprimerad fil i binär- eller textläge och returnera ett :term:`file object`.",
+    "proposal": "Öppna en bzip2-komprimerad fil i binärt läge eller textläge och returnera ett :term:`filobjekt <file object>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:d64736797e6279c12f14f15638ee8430:l:sv",
+    "source": "As with the constructor for :class:`BZ2File`, the *filename* argument can be an actual filename (a :class:`str` or :class:`bytes` object), or an existing file object to read from or write to.",
+    "previous": "Precis som i konstruktören för :class:`BZ2File` kan argumentet *filnamn* vara ett faktiskt filnamn (ett :class:`str`\\- eller :class:`bytes`\\-objekt) eller ett befintligt filobjekt att läsa från eller skriva till.",
+    "proposal": "Precis som i konstruktören för :class:`BZ2File` kan argumentet *filename* vara ett faktiskt filnamn (ett :class:`str`- eller :class:`bytes`-objekt) eller ett befintligt filobjekt att läsa från eller skriva till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:595ee5f5234b568d37bbdc4a61fcb808:l:sv",
+    "source": "The *mode* argument can be any of ``'r'``, ``'rb'``, ``'w'``, ``'wb'``, ``'x'``, ``'xb'``, ``'a'`` or ``'ab'`` for binary mode, or ``'rt'``, ``'wt'``, ``'xt'``, or ``'at'`` for text mode. The default is ``'rb'``.",
+    "previous": "Argumentet *mode* kan vara något av ``'r'``, ``'rb'``, ``'w'``, ``'wb'``, ``'x'``, ``'xb'``, ``'a'`` eller ``'ab'`` för binärt läge, eller ``'rt'``, ``'wt'``, ``'xt'`` eller ``'at'`` för textläge. Standardvärdet är ``'rb'``.",
+    "proposal": "Argumentet *mode* kan vara något av ``'r'``, ``'rb'``, ``'w'``, ``'wb'``, ``'x'``, ``'xb'``, ``'a'`` eller ``'ab'`` för binärt läge, eller ``'rt'``, ``'wt'``, ``'xt'`` eller ``'at'`` för textläge. Standardvärdet är ``'rb'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:4fa392618c03c1d01b41233dc482fd7f:l:sv",
+    "source": "The *compresslevel* argument is an integer from 1 to 9, as for the :class:`BZ2File` constructor.",
+    "previous": "Argumentet *compresslevel* är ett heltal från 1 till 9, som för konstruktören :class:`BZ2File`.",
+    "proposal": "Argumentet *compresslevel* är ett heltal från 1 till 9, som för konstruktören :class:`BZ2File`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:85adc2430f83e9534ea09e2fdacfc79c:l:sv",
+    "source": "For binary mode, this function is equivalent to the :class:`BZ2File` constructor: ``BZ2File(filename, mode, compresslevel=compresslevel)``. In this case, the *encoding*, *errors* and *newline* arguments must not be provided.",
+    "previous": "För binärt läge är denna funktion likvärdig med :class:`BZ2File`\\-konstruktören: ``BZ2File(filnamn, läge, komprimeringsnivå=komprimeringsnivå)``. I detta fall får argumenten *encoding*, *errors* och *newline* inte anges.",
+    "proposal": "För binärt läge är funktionen likvärdig med konstruktören för :class:`BZ2File`: ``BZ2File(filename, mode, compresslevel=compresslevel)``. I detta fall får argumenten *encoding*, *errors* och *newline* inte anges.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:832eca733ea16175c916cf839954bced:l:sv",
+    "source": "For text mode, a :class:`BZ2File` object is created, and wrapped in an :class:`io.TextIOWrapper` instance with the specified encoding, error handling behavior, and line ending(s).",
+    "previous": "För textläge skapas ett :class:`BZ2File`\\-objekt och omsluts av en :class:`io.TextIOWrapper`\\-instans med angiven kodning, felhanteringsbeteende och radavslutning(ar).",
+    "proposal": "För textläge skapas ett :class:`BZ2File`\\-objekt och omsluts av en :class:`io.TextIOWrapper`\\-instans med angiven kodning, felhanteringsbeteende och radavslutning(ar).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:02f715a0f9037c52a99405554108b6a4:l:sv",
+    "source": "The ``'x'`` (exclusive creation) mode was added.",
+    "previous": "Läget ``'x'`` (exklusivt skapande) lades till.",
+    "proposal": "Läget ``'x'`` (exklusivt skapande) lades till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:c1a5cd5d7ed8ecf5037c39a0be373628:l:sv",
+    "source": "Accepts a :term:`path-like object`.",
+    "previous": "Accepterar en :term:`path-like object`.",
+    "proposal": "Accepterar en :term:`path-like object`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:cb67cf375c0095b1843c9389562ed062:l:sv",
+    "source": "Open a bzip2-compressed file in binary mode.",
+    "previous": "Öppna en bzip2-komprimerad fil i binärt läge.",
+    "proposal": "Öppna en bzip2-komprimerad fil i binärt läge.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:52072cb2fcf6e84e53cff8aa13445e24:l:sv",
+    "source": "If *filename* is a :class:`str` or :class:`bytes` object, open the named file directly. Otherwise, *filename* should be a :term:`file object`, which will be used to read or write the compressed data.",
+    "previous": "Om *filnamn* är ett :class:`str`\\- eller :class:`bytes`\\-objekt öppnas den namngivna filen direkt. Annars bör *filnamn* vara ett :term:`file object`, som kommer att användas för att läsa eller skriva komprimerade data.",
+    "proposal": "Om *filename* är ett :class:`str`- eller :class:`bytes`-objekt öppnas den namngivna filen direkt. Annars ska *filename* vara ett :term:`filobjekt <file object>` som används för att läsa eller skriva komprimerade data.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:7b4afe374e9f0476edc086e1534b9705:l:sv",
+    "source": "The *mode* argument can be either ``'r'`` for reading (default), ``'w'`` for overwriting, ``'x'`` for exclusive creation, or ``'a'`` for appending. These can equivalently be given as ``'rb'``, ``'wb'``, ``'xb'`` and ``'ab'`` respectively.",
+    "previous": "Argumentet *mode* kan vara antingen ``'r'`` för läsning (standard), ``'w'`` för överskrivning, ``'x'`` för exklusivt skapande eller ``'a'`` för tillägg. Dessa kan på motsvarande sätt anges som ``'rb'``, ``'wb'``, ``'xb'`` respektive ``'ab'``.",
+    "proposal": "Argumentet *mode* kan vara antingen ``'r'`` för läsning (standard), ``'w'`` för överskrivning, ``'x'`` för exklusivt skapande eller ``'a'`` för tillägg. Dessa kan på motsvarande sätt anges som ``'rb'``, ``'wb'``, ``'xb'`` respektive ``'ab'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:457b555ad77a185250be9a7d19f81516:l:sv",
+    "source": "If *filename* is a file object (rather than an actual file name), a mode of ``'w'`` does not truncate the file, and is instead equivalent to ``'a'``.",
+    "previous": "Om *filnamn* är ett filobjekt (snarare än ett faktiskt filnamn), trunkeras inte filen i ett läge med ``'w'``, utan det motsvarar istället ``'a'``.",
+    "proposal": "Om *filename* är ett filobjekt i stället för ett faktiskt filnamn trunkerar läget ``'w'`` inte filen, utan motsvarar i stället ``'a'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:f2e4bc1d72f31f8d8f7890210e49f6b5:l:sv",
+    "source": "If *mode* is ``'w'`` or ``'a'``, *compresslevel* can be an integer between ``1`` and ``9`` specifying the level of compression: ``1`` produces the least compression, and ``9`` (default) produces the most compression.",
+    "previous": "Om *mode* är ``'w'`` eller ``'a'`` kan *compresslevel* vara ett heltal mellan ``1`` och ``9`` som anger komprimeringsnivån: ``1`` ger den minsta komprimeringen och ``9`` (standard) ger den största komprimeringen.",
+    "proposal": "Om *mode* är ``'w'`` eller ``'a'`` kan *compresslevel* vara ett heltal mellan ``1`` och ``9`` som anger komprimeringsnivån: ``1`` ger den minsta komprimeringen och ``9`` (standard) ger den största komprimeringen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:e8fc1c2f6aafc1b3ede68d6b18b2af6c:l:sv",
+    "source": "If *mode* is ``'r'``, the input file may be the concatenation of multiple compressed streams.",
+    "previous": "Om *mode* är ``'r'`` kan indatafilen vara en sammankoppling av flera komprimerade strömmar.",
+    "proposal": "Om *mode* är ``'r'`` kan indatafilen vara en sammankoppling av flera komprimerade strömmar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:588fe7fb9b32c9a53919fb9ef8e26934:l:sv",
+    "source": ":class:`BZ2File` provides all of the members specified by the :class:`io.BufferedIOBase`, except for :meth:`~io.BufferedIOBase.detach` and :meth:`~io.IOBase.truncate`. Iteration and the :keyword:`with` statement are supported.",
+    "previous": ":class:`BZ2File` tillhandahåller alla medlemmar som specificeras av :class:`io.BufferedIOBase`, förutom :meth:`~io.BufferedIOBase.detach` och :meth:`~io.IOBase.truncate`. Iteration och :keyword:`with`\\-satsen stöds.",
+    "proposal": ":class:`BZ2File` tillhandahåller alla medlemmar som specificeras av :class:`io.BufferedIOBase`, förutom :meth:`~io.BufferedIOBase.detach` och :meth:`~io.IOBase.truncate`. Iteration och :keyword:`with`\\-satsen stöds.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:84384e817b4f77b8b4d3b9132bc9b616:l:sv",
+    "source": ":class:`BZ2File` also provides the following methods and attributes:",
+    "previous": ":class:`BZ2File` tillhandahåller även följande metoder och attribut:",
+    "proposal": ":class:`BZ2File` tillhandahåller även följande metoder och attribut:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:4aaf697325ae671fb04cd6f221791539:l:sv",
+    "source": "Return buffered data without advancing the file position. At least one byte of data will be returned (unless at EOF). The exact number of bytes returned is unspecified.",
+    "previous": "Returnerar buffrade data utan att flytta fram filpositionen. Minst en byte data kommer att returneras (om inte vid EOF). Det exakta antalet byte som returneras är ospecificerat.",
+    "proposal": "Returnerar buffrade data utan att flytta fram filpositionen. Minst en byte data kommer att returneras (om inte vid EOF). Det exakta antalet byte som returneras är ospecificerat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:c4a28bfd4e41ed94378f38fad4878bd8:l:sv",
+    "source": "While calling :meth:`peek` does not change the file position of the :class:`BZ2File`, it may change the position of the underlying file object (e.g. if the :class:`BZ2File` was constructed by passing a file object for *filename*).",
+    "previous": "Även om anrop av :meth:`peek` inte ändrar filpositionen för :class:`BZ2File`, kan det ändra positionen för det underliggande filobjektet (t.ex. om :class:`BZ2File` konstruerades genom att skicka ett filobjekt för *filnamn*).",
+    "proposal": "Även om anrop av :meth:`peek` inte ändrar filpositionen för :class:`BZ2File` kan det ändra positionen för det underliggande filobjektet, till exempel om :class:`BZ2File` skapades genom att skicka ett filobjekt som *filename*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:ffe74e0a4243ba555d68577d91fa9627:l:sv",
+    "source": "Return the file descriptor for the underlying file.",
+    "previous": "Returnerar fildeskriptorn för den underliggande filen.",
+    "proposal": "Returnera filbeskrivaren för den underliggande filen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:7e7a15a05477af2b917e735edc98e23a:l:sv",
+    "source": "Return whether the file was opened for reading.",
+    "previous": "Returnerar om filen har öppnats för läsning.",
+    "proposal": "Returnerar om filen har öppnats för läsning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:c5d249521d26d3d09876ffd47455be8c:l:sv",
+    "source": "Return whether the file supports seeking.",
+    "previous": "Returnerar om filen stöder sökning.",
+    "proposal": "Returnera om filen stöder positionsändring.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:8a0fbabcb2741a3e2a79f53a9d2812b0:l:sv",
+    "source": "Return whether the file was opened for writing.",
+    "previous": "Returnerar om filen har öppnats för skrivning.",
+    "proposal": "Returnerar om filen har öppnats för skrivning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:efd36e2e7466f990cf57a25dc9312391:l:sv",
+    "source": "Read up to *size* uncompressed bytes, while trying to avoid making multiple reads from the underlying stream. Reads up to a buffer's worth of data if size is negative.",
+    "previous": "Läser upp till *storlek* okomprimerade byte, samtidigt som den försöker undvika att göra flera läsningar från den underliggande strömmen. Läser upp till en bufferts värde av data om storlek är negativ.",
+    "proposal": "Läs upp till *size* okomprimerade byte och försök undvika flera läsningar från den underliggande strömmen. Om size är negativt läses upp till en buffert med data.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:eaac8a054d131796da640d0aca4f7b0f:l:sv",
+    "source": "Returns ``b''`` if the file is at EOF.",
+    "previous": "Returnerar ``b''`` om filen är vid EOF.",
+    "proposal": "Returnerar ``b''`` om filen är vid EOF.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:5fb0f2b9333079ebac6579079e295ca2:l:sv",
+    "source": "Read bytes into *b*.",
+    "previous": "Läs in bytes i *b*.",
+    "proposal": "Läs byte till *b*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--bz2:s:56bf9a5c58cb90bb2c8aedd75856d7cb:l:sv",
+    "source": "Returns the number of bytes read (0 for EOF).",
+    "previous": "Returnerar antalet lästa byte (0 för EOF).",
+    "proposal": "Returnerar antalet lästa byte (0 för EOF).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

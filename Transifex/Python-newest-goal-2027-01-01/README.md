@@ -2,10 +2,10 @@
 
 Pågående granskning i Transifex, 2027-01-01.
 
-Ögonblicksbilden omfattade 75 535 översatta strängar. En separat API-hämtning visade 15 285 strängar utan svensk text. I de arkiverade batcherna har 13 448 övriga rader jämförts med källtexten och 5 907 tekniska referenser, kodexempel och notation kontrollerats för exakt överensstämmelse. Alla 19 355 har verifierats som granskade via API. Av dessa var 593 tidigare utan svensk text. Siffrorna använder mellanrum som tusentalsavgränsare. Fullständig granskning återstår.
+Ögonblicksbilden omfattade 75 535 översatta strängar. En separat API-hämtning visade 15 285 strängar utan svensk text. I de arkiverade batcherna har 13 561 övriga rader jämförts med källtexten och 5 912 tekniska referenser, kodexempel och notation kontrollerats för exakt överensstämmelse. Alla 19 473 har verifierats som granskade via API. Av dessa var 593 tidigare utan svensk text. Siffrorna använder mellanrum som tusentalsavgränsare. Fullständig granskning återstår.
 
 Batchfilerna innehåller källtext, tidigare måltext och förslag. De komprimerade kvittenserna visar API-resultaten. Tekniska rader omfattar bland annat oförändrade kodidentifierare och kodexempel. Klassificeringen är delvis regelbaserad. De tre första tekniska referenserna verifierades separat och återfinns som redan granskade i batch 003.
 
 Kontrollerna kördes mot den ursprungliga ögonblicksbilden före omgångens ändringar. l10n-lint, svlang, Hunspell, formatkontroll med msgfmt, strukturella kontroller och uppslag i svensk översättningsminnesdatabas och FOSS-terminologi användes. Nyöversättningarna kontrollerades också separat. Resultaten i checks.json är signaler för fortsatt granskning. Hunspell räknar ordlinjer, inte felaktiga strängar. Term- och minnesträffar bekräftar inte betydelsen. Källkod och Sphinx-referenser kan ge falska larm.
 
-QA till omgång 595 omfattar omgångarna 594–595 och tidigare reparerade poster. Automatiska språk- och stavningssignaler kräver manuell bedömning.
+QA till omgång 598 omfattar omgångarna 596–598 och tidigare reparerade poster. Automatiska språk- och stavningssignaler kräver manuell bedömning.
