@@ -1,0 +1,15 @@
+{
+  "package": "libspa-0.2-modules",
+  "description_id": 298600,
+  "finding": "A long-running worker retained its startup snapshot after a newer verified owner save. The live guard blocked the old revision. Read-only owner, source and target matched the new selected revision.",
+  "worker_started_at_local": "2027-01-02T14:52:38+01:00",
+  "verified_save_timestamp": 1798898288.5649605,
+  "old_selection_source_sha256": "93715e7e3811e9cb85e66e76d02e927383ab3ad1fe1b40e9abf108e8470944d8",
+  "old_selection_candidate_sha256": "38e74d4d90d257c8b6fca6ec38b021dbb057d8f0832db09b9b1c8afef4ffa35a",
+  "new_source_sha256": "eb7253db88ac0b1f23cc592fa5b13efca8f33ad1088b0aacc1155c4a46ba018a",
+  "new_candidate_sha256": "95a9a97a0b3213ccde49a8bf972a99e2056f3c5e115113e3a18b85977eb75fce",
+  "mismatch_timestamp": 1798898358.6737988,
+  "change": "Recheck the local index under the package lock after a live mismatch; defer superseded selections without recording a misleading hold. Unchanged selections still fail the live guard.",
+  "tests": "7 focused tests passed",
+  "live_writes": false
+}
