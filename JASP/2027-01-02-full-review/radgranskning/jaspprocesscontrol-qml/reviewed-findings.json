@@ -1,0 +1,42 @@
+{
+  "all_five_tools_reviewed": true,
+  "rows": 1561,
+  "lint_errors": 3,
+  "lint_warnings": 32,
+  "lint_error_dispositions": {
+    "exact_issues": [
+      {
+        "rule": "python-format",
+        "source": "the data is transformed using the equation $y = (x+\text{shift})^lambda$ if $lambda > 0$, $y = -(x+\text{shift})^lambda$ if $lambda < 0$ (the sign keeps the order of the data and specification limits), otherwise $y = ln(x + \text{shift})$. All measurements must satisfy $x + \text{shift} > 0$; otherwise the analysis stops (increase the shift or use the Yeo-Johnson or Johnson transformation)."
+      },
+      {
+        "rule": "escaped-chars-mismatch",
+        "source": "the data is transformed using the equation $y = (x"
+      },
+      {
+        "rule": "escaped-chars-mismatch",
+        "source": "if enabled, the Box-Cox transform includes the adj"
+      }
+    ],
+    "reason": "Tre falska positiva i LaTeX/kontrollteckenkällor: python-format tolkar {shift} som Python-platshållare trots Qt-QML-matematik; två escaped-chars-mismatch kräver att trasiga källtabbar ska kopieras. Källnycklar bevarade exakt, målformler granskade mot QML/R och Qt-lookup av båda nycklar verifierad. Råa3fel står kvar i lint.json; inga fynd har raderats."
+  },
+  "all_warning_and_information_findings_reviewed": true,
+  "full_findings_identical_to_reviewed_batches": true,
+  "semantic_final_review": "Kontrollerade citerade format- och metodetiketter mot svenska mål. Standard har medvetet olika mål för referensvärde respektive försöksordning. Tre felaktigt kopierade rapporttitlar rättade kontextvis. Två olika långa etiketter för styrdiagram för enskilda värden är betydelsemässigt konsekventa. Faktornivåer, datatransformation, historiska standardavvikelser, referensvärde k och samspelstermer konsekventa.",
+  "Qt_runtime_lookups": 1561,
+  "source_extracted_keys_exact": true,
+  "full_UI_execution": false,
+  "R_execution": false,
+  "weblate_checks_reviewed": false,
+  "local_sha256": "ab9958c83a963793914074c239767588180b748080206891732ab1c7911ea3fa",
+  "upload_verified": false,
+  "upload_blocker": "Weblate har0indexerade enheter trots1561poster i PO-export. Importen gavnot_found1561/accepted0/resultfalse.",
+  "subsequent_runtime_source_audit": {
+    "actual_QML_formula_lookup_mismatches": 2,
+    "source_patch_prepared": true,
+    "candidate_formula_lookups_verified": 2,
+    "evidence": "reports/upstream/jaspprocesscontrol-qml-upstream/formula-runtime-validation.json",
+    "current_catalogue_source_keys_preserved": true,
+    "current_QML_source_issue_requires_upstream_fix": true
+  }
+}
