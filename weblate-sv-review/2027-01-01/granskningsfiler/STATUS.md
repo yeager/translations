@@ -19,6 +19,7 @@ Status bygger på lokala ögonblicksbilder och dokumenterade återläsningar. We
 | privacyidea | 4650 / 4650 | 4 650 lokala rader granskade. De tre komponenterna är låsta för publicering med befintlig behörighet. |
 | pulp | 351 / 351 | 351 lokala rader granskade. 345 ändringar verifierade. |
 | stellarium-mobile | 605 / 605 | 605 lokala rader granskade. 62 föreslagna ändringar har blandad status, inklusive sex HTTP-fel, ett lås och 55 utan bekräftad publicering. |
+| stashix | 1 237 / 1 237 | Alla komponentrader språkgranskade. 1 237 matchar Weblate efter import av hela default- och error-filerna via webbläsaren. Se stashix-reviewed.tar.gz. |
 | tandem | 6706 / 6706 | 6 706 lokala rader granskade. 6 531 ändringar verifierade. |
 | zrythm | 3175 / 3175 | 3 175 lokala rader granskade. 598 ändringar verifierade, 61 redan på plats, 1 627 låsta enligt bulkloggarna. |
 
