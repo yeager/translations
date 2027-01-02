@@ -12,7 +12,7 @@ Antal avser inventerade rader och dokumenterade radloggar. Radloggens täckning 
 | openwrt | 14118 / 14148 | 0 |
 | pikaos | 0 / 17934 | 0 |
 | rethink-dns-firewall | 2354 / 2362 | 805 |
-| rpgworldapp | 2494 / 8075 | 0 |
+| rpgworldapp | 2519 / 8075 | 0 |
 | rust-coreutils | 2206 / 2206 | 0 |
 | speakthat | 2073 / 2108 | 31 |
 | stashix | 1176 / 1237 | 0 |
@@ -22,7 +22,7 @@ Antal avser inventerade rader och dokumenterade radloggar. Radloggens täckning 
 | lazylibrarian | 2746 / 2746 | 0 |
 | trilium | 6983 / 6983 | 0 |
 | homecanvas | 3329 / 6659 | 3330 |
-| madewithcc | 354 / 1307 | 1 |
+| madewithcc | 1306 / 1307 | 1 |
 | scripty-bot | 328 / 328 | 0 |
 
 Verktygsrapporter är maskinella granskningssignaler. Filer med ofullständig radlogg är arbetskopior. Skrivskyddade poster kan sakna svensk måltext.
