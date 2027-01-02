@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:7785824bb0a8bf3d2eed80edbfdb64b3:l:sv",
+    "source": "Return data for response *code* if received, or ``None``. Returns the given code, instead of the usual type.",
+    "previous": "Returnerar data för svaret *code* om det mottagits, eller ``None``. Returnerar den angivna koden, istället för den vanliga typen.",
+    "proposal": "Returnerar data för svaret med koden *code* om det togs emot, annars `None`. Returnerar den angivna koden i stället för den vanliga typen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:ebdbe0a0702d3de8963ebc77c75fd58f:l:sv",
+    "source": "Search mailbox for matching messages.  *charset* may be ``None``, in which case no ``CHARSET`` will be specified in the request to the server.  The IMAP protocol requires that at least one criterion be specified; an exception will be raised when the server returns an error.  *charset* must be ``None`` if the ``UTF8=ACCEPT`` capability was enabled using the :meth:`enable` command.",
+    "previous": "Sök efter matchande meddelanden i brevlådan.  *charset* kan vara ``None``, i vilket fall ingen ``CHARSET`` kommer att anges i begäran till servern.  IMAP-protokollet kräver att minst ett kriterium anges; ett undantag kommer att göras om servern returnerar ett fel.  *charset* måste vara ``None`` om funktionen ``UTF8=ACCEPT`` aktiverades med kommandot :meth:`enable`.",
+    "proposal": "Sök efter matchande meddelanden i brevlådan. *charset* kan vara `None`, vilket innebär att ingen `CHARSET` anges i begäran till servern. IMAP-protokollet kräver minst ett kriterium. Ett undantag reses om servern returnerar ett fel. *charset* måste vara `None` om funktionen `UTF8=ACCEPT` aktiverades med kommandot :meth:`enable`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:8cd6818de3de706493f56e954533e993:l:sv",
+    "source": "Example::",
+    "previous": "Exempel::",
+    "proposal": "Exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:d69c376d0b21dec62bf3b903103805c1:l:sv",
+    "source": "# M is a connected IMAP4 instance...\ntyp, msgnums = M.search(None, 'FROM', '\"LDJ\"')\n\n# or:\ntyp, msgnums = M.search(None, '(FROM \"LDJ\")')",
+    "previous": "# M is a connected IMAP4 instance...\ntyp, msgnums = M.search(None, 'FROM', '\"LDJ\"')\n\n# or:\ntyp, msgnums = M.search(None, '(FROM \"LDJ\")')",
+    "proposal": "# M is a connected IMAP4 instance...\ntyp, msgnums = M.search(None, 'FROM', '\"LDJ\"')\n\n# or:\ntyp, msgnums = M.search(None, '(FROM \"LDJ\")')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:473ea48435c3ab53ba227f2cb12f3eb2:l:sv",
+    "source": "Select a mailbox. Returned data is the count of messages in *mailbox* (``EXISTS`` response).  The default *mailbox* is ``'INBOX'``.  If the *readonly* flag is set, modifications to the mailbox are not allowed.",
+    "previous": "Välj en brevlåda. Data som returneras är antalet meddelanden i *mailbox* (svar ``EXISTS``).  Standardvärdet för *brevlåda* är ``'INBOX'``.  Om flaggan *readonly* är inställd är det inte tillåtet att ändra i brevlådan.",
+    "proposal": "Välj en brevlåda. Returnerade data är antalet meddelanden i *mailbox* (`EXISTS`-svar). Standardvärdet för *mailbox* är `'INBOX'`. Om flaggan *readonly* är satt får brevlådan inte ändras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:d2138b76ef72a1e93b759012770935ea:l:sv",
+    "source": "Sends ``data`` to the remote server. You may override this method.",
+    "previous": "Skickar ``data`` till fjärrservern. Du kan åsidosätta den här metoden.",
+    "proposal": "Skickar ``data`` till fjärrservern. Du kan åsidosätta den här metoden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:730df05a35397f405abadce56f89d801:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``imaplib.send`` with arguments ``self``, ``data``.",
+    "previous": "Utlöser en :ref:`auditing event <auditing>` ``imaplib.send`` med argumenten ``self``, ``data``.",
+    "proposal": "Utlöser en :ref:`auditing event <auditing>` ``imaplib.send`` med argumenten ``self``, ``data``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:6b9a10074b5d7a29fea0ac4b3a6c4ecb:l:sv",
+    "source": "Set an ``ACL`` for *mailbox*. The method is non-standard, but is supported by the ``Cyrus`` server.",
+    "previous": "Ställ in en ``ACL`` för *mailbox*. Metoden är inte standard, men stöds av ``Cyrus``\\-servern.",
+    "proposal": "Ställ in en ``ACL`` för *mailbox*. Metoden är inte standard, men stöds av ``Cyrus``\\-servern.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:0ca1897319436a65da5d7de691ed258c:l:sv",
+    "source": "Set ``ANNOTATION``\\ s for *mailbox*. The method is non-standard, but is supported by the ``Cyrus`` server.",
+    "previous": "Ställ in ``ANNOTATION`` för *brevlåda*. Metoden är inte standard, men stöds av ``Cyrus``\\-servern.",
+    "proposal": "Ange `ANNOTATION` för *mailbox*. Metoden är inte standardiserad men stöds av `Cyrus`-servern.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:3c4dfce0680af0c6af5aa2ea2ee048aa:l:sv",
+    "source": "Set the ``quota`` *root*'s resource *limits*. This method is part of the IMAP4 QUOTA extension defined in rfc2087.",
+    "previous": "Ställ in resursbegränsningarna för *root* ``quota``. Denna metod är en del av IMAP4 QUOTA-tillägget som definieras i rfc2087.",
+    "proposal": "Ställ in resursbegränsningarna för *root* ``quota``. Denna metod är en del av IMAP4 QUOTA-tillägget som definieras i rfc2087.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:76623354f9dd24099fdd84b64b137d43:l:sv",
+    "source": "Close connection established in ``open``.  This method is implicitly called by :meth:`IMAP4.logout`.  You may override this method.",
+    "previous": "Stäng anslutningen som upprättades i ``open``.  Den här metoden anropas implicit av :meth:`IMAP4.logout`.  Du kan åsidosätta den här metoden.",
+    "proposal": "Stäng anslutningen som upprättades i ``open``.  Den här metoden anropas implicit av :meth:`IMAP4.logout`.  Du kan åsidosätta den här metoden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:c63163945ad3ac6d0f94f981924c3414:l:sv",
+    "source": "Returns socket instance used to connect to server.",
+    "previous": "Returnerar den socket-instans som används för att ansluta till servern.",
+    "proposal": "Returnerar den socket-instans som används för att ansluta till servern.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:d1861b4c1d482bb265c2a0d7c7fd9d04:l:sv",
+    "source": "The ``sort`` command is a variant of ``search`` with sorting semantics for the results.  Returned data contains a space separated list of matching message numbers.",
+    "previous": "Kommandot ``ort`` är en variant av ``search`` med sorteringssemantik för resultaten.  Returnerade data innehåller en mellanslagsseparerad lista över matchande meddelandenummer.",
+    "proposal": "Kommandot `sort` är en variant av `search` som sorterar resultaten. Returnerade data innehåller en mellanslagsseparerad lista över matchande meddelandenummer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:f98b3fe6c5a280b4d7adfced610e0723:l:sv",
+    "source": "Sort has two arguments before the *search_criterion* argument(s); a parenthesized list of *sort_criteria*, and the searching *charset*.  Note that unlike ``search``, the searching *charset* argument is mandatory.  There is also a ``uid sort`` command which corresponds to ``sort`` the way that ``uid search`` corresponds to ``search``.  The ``sort`` command first searches the mailbox for messages that match the given searching criteria using the charset argument for the interpretation of strings in the searching criteria.  It then returns the numbers of matching messages.",
+    "previous": "Sort har två argument före *search_criterion*-argumenten: en lista med *sort_criteria* inom parentes och den sökta *charset*.  Observera att till skillnad från ``search`` är argumentet *charset* obligatoriskt.  Det finns också ett ``uid sort``\\-kommando som motsvarar ``ort`` på samma sätt som ``uid search`` motsvarar ``search``.  Kommandot ``ort`` söker först igenom brevlådan efter meddelanden som matchar de angivna sökkriterierna med hjälp av argumentet charset för tolkning av strängar i sökkriterierna.  Därefter returneras antalet matchande meddelanden.",
+    "proposal": "Sort har två argument före argumenten *search_criterion*. De är en lista med *sort_criteria* inom parentes och den teckenuppsättning som används vid sökningen, *charset*. Till skillnad från för `search` är *charset* obligatoriskt. Det finns också ett `uid sort`-kommando som motsvarar `sort` på samma sätt som `uid search` motsvarar `search`. Kommandot `sort` söker först igenom brevlådan efter meddelanden som matchar sökkriterierna och använder *charset* för att tolka strängarna i kriterierna. Sedan returnerar det numren på de matchande meddelandena.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:de2f4c9db2f7fb356795368b1b59f177:l:sv",
+    "source": "This is an ``IMAP4rev1`` extension command.",
+    "previous": "Detta är ett tilläggskommando till ``IMAP4rev1``.",
+    "proposal": "Detta är ett tilläggskommando till ``IMAP4rev1``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:5893201384f7592d82b8a1aaf233314c:l:sv",
+    "source": "Send a ``STARTTLS`` command.  The *ssl_context* argument is optional and should be a :class:`ssl.SSLContext` object.  This will enable encryption on the IMAP connection.  Please read :ref:`ssl-security` for best practices.",
+    "previous": "Skicka ett ``STARTTLS``\\-kommando.  Argumentet *ssl_context* är valfritt och bör vara ett :class:`ssl.SSLContext`\\-objekt.  Detta aktiverar kryptering på IMAP-anslutningen.  Läs :ref:`ssl-security` för bästa praxis.",
+    "proposal": "Skicka ett ``STARTTLS``\\-kommando.  Argumentet *ssl_context* är valfritt och bör vara ett :class:`ssl.SSLContext`\\-objekt.  Detta aktiverar kryptering på IMAP-anslutningen.  Läs :ref:`ssl-security` för bästa praxis.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:887aba65e2581284b2a9aaa47249810b:l:sv",
+    "source": "The method now supports hostname check with :attr:`ssl.SSLContext.check_hostname` and *Server Name Indication* (see :const:`ssl.HAS_SNI`).",
+    "previous": "Metoden stöder nu kontroll av värdnamn med :attr:`ssl.SSLContext.check_hostname` och *Server Name Indication* (se :const:`ssl.HAS_SNI`).",
+    "proposal": "Metoden stöder nu kontroll av värdnamn med :attr:`ssl.SSLContext.check_hostname` och *Server Name Indication* (se :const:`ssl.HAS_SNI`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:40bc8e3dddb800bd5dcb7e3dd251ffae:l:sv",
+    "source": "Request named status conditions for *mailbox*.",
+    "previous": "Begär namngivna statusvillkor för *mailbox*.",
+    "proposal": "Begär namngivna statusvillkor för *mailbox*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:8fd97ee57e2ddfc75b6eb7f67151045f:l:sv",
+    "source": "For example, to set the delete flag on all messages::",
+    "previous": "Till exempel, för att sätta raderingsflaggan på alla meddelanden::",
+    "proposal": "Till exempel, för att sätta raderingsflaggan på alla meddelanden::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:ba1c1ab83a1e665c52f51a20883ea428:l:sv",
+    "source": "typ, data = M.search(None, 'ALL')\nfor num in data[0].split():\n   M.store(num, '+FLAGS', '\\\\Deleted')\nM.expunge()",
+    "previous": "typ, data = M.search(None, 'ALL')\nfor num in data[0].split():\n   M.store(num, '+FLAGS', '\\\\Deleted')\nM.expunge()",
+    "proposal": "typ, data = M.search(None, 'ALL')\nfor num in data[0].split():\n   M.store(num, '+FLAGS', '\\\\Deleted')\nM.expunge()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:ab588ae4106d84d3652af2e50eec8452:l:sv",
+    "source": "Subscribe to new mailbox.",
+    "previous": "Prenumerera på ny brevlåda.",
+    "proposal": "Prenumerera på ny brevlåda.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:b1f3ccd34805d4b7fd9b95e784071111:l:sv",
+    "source": "The ``thread`` command is a variant of ``search`` with threading semantics for the results.  Returned data contains a space separated list of thread members.",
+    "previous": "Kommandot ``thread`` är en variant av ``search`` med trådningssemantik för resultaten.  Data som returneras innehåller en mellanslagsseparerad lista över trådmedlemmar.",
+    "proposal": "Kommandot `thread` är en variant av `search` som ordnar resultaten i trådar. Returnerade data innehåller en mellanslagsseparerad lista över trådmedlemmar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:7f044b6cf7863f7f8e7bbfad6bee3521:l:sv",
+    "source": "Thread members consist of zero or more messages numbers, delimited by spaces, indicating successive parent and child.",
+    "previous": "Trådmedlemmar består av noll eller flera meddelandenummer, avgränsade av mellanslag, som anger successiv förälder och barn.",
+    "proposal": "Trådmedlemmar består av noll eller flera meddelandenummer, avgränsade med mellanslag, som anger på varandra följande föräldrar och barn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:77e3631f55d0322d2e02eda87bfb44dd:l:sv",
+    "source": "Thread has two arguments before the *search_criterion* argument(s); a *threading_algorithm*, and the searching *charset*.  Note that unlike ``search``, the searching *charset* argument is mandatory.  There is also a ``uid thread`` command which corresponds to ``thread`` the way that ``uid search`` corresponds to ``search``.  The ``thread`` command first searches the mailbox for messages that match the given searching criteria using the *charset* argument for the interpretation of strings in the searching criteria. It then returns the matching messages threaded according to the specified threading algorithm.",
+    "previous": "Thread har två argument före *search_criterion*-argumenten: en *threading_algoritm* och den sökta *charset*.  Observera att till skillnad från ``search`` är argumentet *charset* obligatoriskt.  Det finns också ett ``uid thread``\\-kommando som motsvarar ``thread`` på samma sätt som ``uid search`` motsvarar ``search``.  Kommandot ``thread`` söker först igenom brevlådan efter meddelanden som matchar de angivna sökkriterierna med hjälp av argumentet *charset* för tolkning av strängar i sökkriterierna. Därefter returneras de matchande meddelandena trådade enligt den angivna trådningsalgoritmen.",
+    "proposal": "Thread har två argument före argumenten *search_criterion*. De är en *threading_algorithm* och den teckenuppsättning som används vid sökningen, *charset*. Till skillnad från för `search` är *charset* obligatoriskt. Det finns också ett `uid thread`-kommando som motsvarar `thread` på samma sätt som `uid search` motsvarar `search`. Kommandot `thread` söker först igenom brevlådan efter meddelanden som matchar sökkriterierna och använder *charset* för att tolka strängarna i kriterierna. Sedan returnerar det de matchande meddelandena ordnade i trådar enligt den angivna algoritmen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:3ce346454868fccb08a4376308a28235:l:sv",
+    "source": "Execute command args with messages identified by UID, rather than message number.  Returns response appropriate to command.  At least one argument must be supplied; if none are provided, the server will return an error and an exception will be raised.",
+    "previous": "Utför kommandot med meddelanden som identifieras med UID i stället för meddelandenummer.  Returnerar svar som är lämpligt för kommandot.  Minst ett argument måste anges; om inget anges kommer servern att returnera ett fel och ett undantag kommer att tas upp.",
+    "proposal": "Kör kommandot med argumenten på meddelanden som identifieras med UID i stället för meddelandenummer. Returnerar ett svar som motsvarar kommandot. Minst ett argument måste anges. Om inget anges returnerar servern ett fel och ett undantag reses.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:be0cb1b354a2b74c03d88e0f8cf45f99:l:sv",
+    "source": "Unsubscribe from old mailbox.",
+    "previous": "Avregistrera dig från gammal brevlåda.",
+    "proposal": "Avregistrera dig från gammal brevlåda.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:0b636240256d3497b9cf83a582ebc0df:l:sv",
+    "source": ":meth:`imaplib.IMAP4.unselect` frees server's resources associated with the selected mailbox and returns the server to the authenticated state. This command performs the same actions as :meth:`imaplib.IMAP4.close`, except that no messages are permanently removed from the currently selected mailbox.",
+    "previous": ":meth:`imaplib.IMAP4.unselect` frigör serverns resurser som är associerade med den valda brevlådan och återställer servern till det autentiserade tillståndet. Det här kommandot utför samma åtgärder som :meth:`imaplib.IMAP4.close`, förutom att inga meddelanden tas bort permanent från den valda brevlådan.",
+    "proposal": ":meth:`imaplib.IMAP4.unselect` frigör serverns resurser som är associerade med den valda brevlådan och återställer servern till det autentiserade tillståndet. Det här kommandot utför samma åtgärder som :meth:`imaplib.IMAP4.close`, förutom att inga meddelanden tas bort permanent från den valda brevlådan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:9ac13d3f34e58a7a05bd631943fe4752:l:sv",
+    "source": "Allow simple extension commands notified by server in ``CAPABILITY`` response.",
+    "previous": "Tillåt enkla tilläggskommandon som meddelas av servern i ``CAPABILITY``\\-svaret.",
+    "proposal": "Tillåt enkla tilläggskommandon som meddelas av servern i ``CAPABILITY``\\-svaret.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:2164775ba36d970b75084e570f96ab33:l:sv",
+    "source": "The following attributes are defined on instances of :class:`IMAP4`:",
+    "previous": "Följande attribut är definierade för instanser av :class:`IMAP4`:",
+    "proposal": "Följande attribut är definierade för instanser av :class:`IMAP4`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:68f2b32f28032114fd03919f58726590:l:sv",
+    "source": "The most recent supported protocol in the ``CAPABILITY`` response from the server.",
+    "previous": "Det senaste protokoll som stöds i svaret ``CAPABILITY`` från servern.",
+    "proposal": "Det senaste protokoll som stöds i svaret ``CAPABILITY`` från servern.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:d8b994293ad94d4344b8aee97f5a2caf:l:sv",
+    "source": "Integer value to control debugging output.  The initialize value is taken from the module variable ``Debug``.  Values greater than three trace each command.",
+    "previous": "Heltalsvärde för att styra felsökningsutmatningen.  Initialiseringsvärdet hämtas från modulvariabeln ``Debug``.  Värden större än tre spårar varje kommando.",
+    "proposal": "Heltalsvärde för att styra felsökningsutmatningen.  Initialiseringsvärdet hämtas från modulvariabeln ``Debug``.  Värden större än tre spårar varje kommando.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:c9dd3dd8fe63d1959725497aba13f0f8:l:sv",
+    "source": "Boolean value that is normally ``False``, but is set to ``True`` if an :meth:`enable` command is successfully issued for the ``UTF8=ACCEPT`` capability.",
+    "previous": "Booleskt värde som normalt är ``False``, men som sätts till ``True`` om ett :meth:`enable`\\-kommando framgångsrikt utfärdas för egenskapen ``UTF8=ACCEPT``.",
+    "proposal": "Booleskt värde som normalt är `False`, men som sätts till `True` om ett :meth:`enable`-kommando för funktionen `UTF8=ACCEPT` utförs utan fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:802c12972e239f753de701320b2fc537:l:sv",
+    "source": "IMAP4 Example",
+    "previous": "IMAP4-exempel",
+    "proposal": "IMAP4-exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:3d911bbb68f9e811d3e2976b40bb43a8:l:sv",
+    "source": "Here is a minimal example (without error checking) that opens a mailbox and retrieves and prints all messages::",
+    "previous": "Här är ett minimalt exempel (utan felkontroll) som öppnar en brevlåda och hämtar och skriver ut alla meddelanden::",
+    "proposal": "Här är ett minimalt exempel (utan felkontroll) som öppnar en brevlåda och hämtar och skriver ut alla meddelanden::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:e79b76281af9a7ba41b27b73a91fffbd:l:sv",
+    "source": "import getpass, imaplib\n\nM = imaplib.IMAP4(host='example.org')\nM.login(getpass.getuser(), getpass.getpass())\nM.select()\ntyp, data = M.search(None, 'ALL')\nfor num in data[0].split():\n    typ, data = M.fetch(num, '(RFC822)')\n    print('Message %s\\n%s\\n' % (num, data[0][1]))\nM.close()\nM.logout()",
+    "previous": "import getpass, imaplib\n\nM = imaplib.IMAP4(host='example.org')\nM.login(getpass.getuser(), getpass.getpass())\nM.select()\ntyp, data = M.search(None, 'ALL')\nfor num in data[0].split():\n    typ, data = M.fetch(num, '(RFC822)')\n    print('Message %s\\n%s\\n' % (num, data[0][1]))\nM.close()\nM.logout()",
+    "proposal": "import getpass, imaplib\n\nM = imaplib.IMAP4(host='example.org')\nM.login(getpass.getuser(), getpass.getpass())\nM.select()\ntyp, data = M.search(None, 'ALL')\nfor num in data[0].split():\n    typ, data = M.fetch(num, '(RFC822)')\n    print('Message %s\\n%s\\n' % (num, data[0][1]))\nM.close()\nM.logout()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:8c84b9f36df7f63da97c23e60d7f8133:l:sv",
+    "source": "IMAP4",
+    "previous": "IMAP4",
+    "proposal": "IMAP4",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:82eef0a7f1f9e93ccc2f903d04682cf1:l:sv",
+    "source": "protocol",
+    "previous": "protokoll",
+    "proposal": "protokoll",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:496abb49ca939586f87afea559326fc7:l:sv",
+    "source": "IMAP4_SSL",
+    "previous": "IMAP4_SSL",
+    "proposal": "IMAP4_SSL",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imaplib:s:30d2b3e8d862e82e9ea4a2245eb6ff50:l:sv",
+    "source": "IMAP4_stream",
+    "previous": "IMAP4_stream",
+    "proposal": "IMAP4_stream",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--imghdr:s:215223bab2108fa242fe894c07db00e6:l:sv",
+    "source": ":mod:`!imghdr` --- Determine the type of an image",
+    "previous": ":mod:`!imghdr` --- Bestäm typen av en bild",
+    "proposal": ":mod:`!imghdr` --- Bestäm typen av en bild",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
