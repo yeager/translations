@@ -1,0 +1,17 @@
+Driv ett eget appförråd
+Alla kan skapa ett eget F-Droid-förråd med kommandoradsverktygen i _fdroidserver_, precis som tidigare. Det kräver kunskaper om kommandoraden, manuell redigering av ”metadatafiler” för att ändra butiksuppgifterna för dina paket, kopiering av skärmbilder till rätt katalog och så vidare. Med [Repomaker]({{ site.baseurl }}/repomaker) finns nu en enkel webbapp för att skapa förråd, så specialkunskaper behövs inte längre. Mer information om hur man installerar Repomaker kommer snart!
+Det finns praktiska användningsområden för spårning, såsom användbarhetstester, kraschrapportering och versionshantering. Även när sådana uppgifter samlas in på ett ”anonymt” eller ”slumpmässigt” sätt bildar de ofta en unik dataprofil som kan avslöja privata detaljer om användaren. Det gäller särskilt när uppgifterna kombineras med de omfattande datamängder som stora programvaruföretag har.
+Vi fick en [extern granskning](https://cure53.de/pentest-report_fdroid.pdf) från Cure53 år 2015, bekostad av [Open Tech Fund](https://opentech.fund). Det var den första fullständiga säkerhetsgranskningen av F-Droids centrala säkerhetsrutiner. Utöver kärnan låg fokus på de nya experimentella funktioner som gjorde F-Droid till ett öppnare ekosystem och innebar ett steg bort från modellen med en central server.
+Granskningen bekräftade säkerheten i kärndelarna som anges överst på sidan. Det kan vara svårt att se eftersom rapporten bara behandlade de sårbarheter som upptäcktes. Granskningen fann kritiska problem på webbplatsen, i betafunktioner som användaren själv måste aktivera och i några mindre funktioner som `fdroid import`, som bara används av ett fåtal personer och aldrig i den centrala infrastrukturen. Problemen på webbplatsen påverkade aldrig möjligheten att hämta appar via Android-klienten. Viktigast av allt är att alla säkerhetsproblem åtgärdades. Granskningen visade också att det är svårt att helt säkra ett system med användargenererade indata. Vi fokuserar på att ta bort allt som öppnar angreppsvägar till externa datakällor som apparnas källkodsförråd.
+De allvarliga problemen som påverkade ekosystemet var följande:
+Det här är en bra introduktion för nya användare som vill få en inblick i hur appar blir till, från källkodsförråd till deras Android-enheter.
+* Android-klienten visar nu Liberapay-rutan: 
+  <p align="center">
+   <img width="400" src="{% asset posts/2018-03-02-liberapay-support/liberapay-client-screenshot.png %}" />
+  </p>
+* Webbplatsen innehåller nu [alla donationsalternativ]({{ site.baseurl }}/2018/03/01/website-updates.html).
+* F-Droid har självt ett [Liberapay-team](https://liberapay.com/F-Droid-Data). 
+  Efter ungefär två månader får vi redan omkring 30 € i veckan, vilket gör oss till 
+  det [team](https://en.liberapay.com/explore/teams) som får tredje mest i donationer på 
+  Liberapay just nu.
+
