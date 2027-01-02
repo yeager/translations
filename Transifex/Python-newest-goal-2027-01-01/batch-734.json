@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_header:s:df3f4594a8108492a6701790efa75e4b:l:sv",
+    "source": "If *s* is an instance of :class:`str`, then *charset* is a hint specifying the character set of the characters in the string.",
+    "previous": "Om *s* är en instans av :class:`str`, är *charset* en ledtråd som anger teckenuppsättningen för tecknen i strängen.",
+    "proposal": "Om *s* är en instans av :class:`str`, är *charset* en ledtråd som anger teckenuppsättningen för tecknen i strängen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_header:s:b1951da0b261987628df48fdae2f12d0:l:sv",
+    "source": "In either case, when producing an :rfc:`2822`\\ -compliant header using :rfc:`2047` rules, the string will be encoded using the output codec of the charset.  If the string cannot be encoded using the output codec, a UnicodeError will be raised.",
+    "previous": "I båda fallen, när ett :rfc:`2822`\\-kompatibelt huvud produceras med hjälp av :rfc:`2047`\\-regler, kommer strängen att kodas med hjälp av utdatakodeken för teckenuppsättningen.  Om strängen inte kan kodas med hjälp av utmatningskodeken, kommer ett UnicodeError att uppstå.",
+    "proposal": "När ett huvud enligt :rfc:`2822` skapas med reglerna i :rfc:`2047` kodas strängen i båda fallen med teckenuppsättningens utdatakodek. Om strängen inte kan kodas med denna kodek kastas ett UnicodeError.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_header:s:d1be712edec85bf0d42e3644a1fd4173:l:sv",
+    "source": "Optional *errors* is passed as the errors argument to the decode call if *s* is a byte string.",
+    "previous": "Valfri *errors* skickas som errors-argument till avkodningsanropet om *s* är en bytesträng.",
+    "proposal": "Det valfria argumentet *errors* skickas som felhanteringsargument till avkodningsanropet om *s* är en bytesträng.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_header:s:19e5eefee96f02a250e8dd870de20842:l:sv",
+    "source": "Encode a message header into an RFC-compliant format, possibly wrapping long lines and encapsulating non-ASCII parts in base64 or quoted-printable encodings.",
+    "previous": "Koda ett meddelandehuvud till ett RFC-kompatibelt format, eventuellt omsluta långa rader och kapsla in icke-ASCII-delar i base64- eller quoted-printable-kodningar.",
+    "proposal": "Koda ett meddelandehuvud i ett RFC-kompatibelt format, vid behov med radbrytning av långa rader och inkapsling av icke-ASCII-delar i base64- eller quoted-printable-kodning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_header:s:f6e3c4b01100d51a2efd209ca1ff9590:l:sv",
+    "source": "Optional *splitchars* is a string containing characters which should be given extra weight by the splitting algorithm during normal header wrapping.  This is in very rough support of :RFC:`2822`\\'s 'higher level syntactic breaks':  split points preceded by a splitchar are preferred during line splitting, with the characters preferred in the order in which they appear in the string.  Space and tab may be included in the string to indicate whether preference should be given to one over the other as a split point when other split chars do not appear in the line being split.  Splitchars does not affect :RFC:`2047` encoded lines.",
+    "previous": "Valfritt *splitchars* är en sträng som innehåller tecken som bör ges extra vikt av delningsalgoritmen under normal rubrikombrytning.  Detta är ett mycket grovt stöd för :RFC:`2822`'s \"syntaktiska brytningar på högre nivå\": delningspunkter som föregås av en splitchar föredras vid raddelning, med tecknen föredragna i den ordning de förekommer i strängen.  Mellanslag och tabb kan inkluderas i strängen för att ange om det ena ska föredras framför det andra som delningspunkt när andra delningstecken inte förekommer i den rad som delas.  Splitchars påverkar inte :RFC:`2047`\\-kodade rader.",
+    "proposal": "Det valfria argumentet *splitchars* är en sträng med tecken som delningsalgoritmen ska ge extra vikt vid normal radbrytning av huvuden. Detta ger ett ungefärligt stöd för de ”syntaktiska brytningarna på högre nivå” i :rfc:`2822`. Brytpunkter som föregås av ett tecken ur *splitchars* föredras i den ordning tecknen förekommer i strängen. Mellanslag och tabulator kan ingå för att ange vilket som föredras när andra delningstecken saknas på raden. *splitchars* påverkar inte rader som kodats enligt :rfc:`2047`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_header:s:4f2654763026aee65fe14e1b898f2047:l:sv",
+    "source": "*maxlinelen*, if given, overrides the instance's value for the maximum line length.",
+    "previous": "*maxlinelen*, om den anges, åsidosätter instansens värde för den maximala radlängden.",
+    "proposal": "*maxlinelen*, om den anges, åsidosätter instansens värde för den maximala radlängden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_header:s:47a9e9fa472ea2114fcce31eac09e3de:l:sv",
+    "source": "*linesep* specifies the characters used to separate the lines of the folded header.  It defaults to the most useful value for Python application code (``\\n``), but ``\\r\\n`` can be specified in order to produce headers with RFC-compliant line separators.",
+    "previous": "*linesep* anger de tecken som används för att separera raderna i den vikta sidhuvudet.  Standardvärdet är det mest användbara värdet för Python-programkod (``\\n``), men ``\\r\\n`` kan anges för att producera rubriker med RFC-kompatibla radavgränsare.",
+    "proposal": "*linesep* anger tecknen som skiljer raderna i det vikta huvudet åt. Standardvärdet är det som är mest användbart för Python-programkod (``\\n``), men ``\\r\\n`` kan anges för att skapa huvuden med RFC-kompatibla radavgränsare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_header:s:5d0bc2dd5d1db5b33200f9269d7c8de0:l:sv",
+    "source": "Added the *linesep* argument.",
+    "previous": "Lagt till argumentet *linesep*.",
+    "proposal": "Argumentet *linesep* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_header:s:666f9fc46a10492c1a2c60764262d10b:l:sv",
+    "source": "The :class:`Header` class also provides a number of methods to support standard operators and built-in functions.",
+    "previous": "Klassen :class:`Header` innehåller också ett antal metoder för att stödja standardoperatorer och inbyggda funktioner.",
+    "proposal": "Klassen :class:`Header` innehåller också ett antal metoder för att stödja standardoperatorer och inbyggda funktioner.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_header:s:f8876dac967d23584fa3763fbfe4f6cf:l:sv",
+    "source": "Added handling for the ``'unknown-8bit'`` charset.",
+    "previous": "Lagt till hantering av charsetet ``'unknown-8bit'``.",
+    "proposal": "Lagt till hantering av charsetet ``'unknown-8bit'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_header:s:77b53417e8d57ddeb6d4559d6214df01:l:sv",
+    "source": "This method allows you to compare two :class:`Header` instances for equality.",
+    "previous": "Med den här metoden kan du jämföra två :class:`Header`\\-instanser för att se om de är lika.",
+    "proposal": "Med den här metoden kan du jämföra två :class:`Header`\\-instanser för att se om de är lika.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_header:s:f9f06f18a4336e02bd19c86e6da8db26:l:sv",
+    "source": "This method allows you to compare two :class:`Header` instances for inequality.",
+    "previous": "Med den här metoden kan du jämföra två :class:`Header`\\-instanser för ojämlikhet.",
+    "proposal": "Med den här metoden kan du jämföra två :class:`Header`-instanser för att se om de är olika.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_header:s:2d15907609c93a23d81140e85057e89d:l:sv",
+    "source": "Decode a message header value without converting the character set. The header value is in *header*.",
+    "previous": "Avkodar ett meddelandehuvudvärde utan att konvertera teckenuppsättningen. Huvudvärdet finns i *header*.",
+    "proposal": "Avkoda ett meddelandehuvuds värde utan att konvertera teckenuppsättningen. Värdet finns i *header*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_header:s:356da285bd014154a7b9038d6d8f0c6e:l:sv",
+    "source": "For historical reasons, this function may return either:",
+    "previous": "Av historiska skäl kan denna funktion returnera antingen:",
+    "proposal": "Av historiska skäl kan denna funktion returnera antingen:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_header:s:f4818a518f4a68c396d5ae0f89fe250b:l:sv",
+    "source": "A list of pairs containing each of the decoded parts of the header, ``(decoded_bytes, charset)``, where *decoded_bytes* is always an instance of :class:`bytes`, and *charset* is either:",
+    "previous": "En lista med par som innehåller var och en av de avkodade delarna av rubriken, ``(decoded_bytes, charset)``, där *decoded_bytes* alltid är en instans av :class:`bytes`, och *charset* är antingen:",
+    "proposal": "En lista med par som innehåller var och en av de avkodade delarna av rubriken, ``(decoded_bytes, charset)``, där *decoded_bytes* alltid är en instans av :class:`bytes`, och *charset* är antingen:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_header:s:b20a5da5e8260dd696a6e7a6f5811b55:l:sv",
+    "source": "A lower case string containing the name of the character set specified.",
+    "previous": "En sträng med gemener som innehåller namnet på den angivna teckenuppsättningen.",
+    "proposal": "En sträng med gemener som innehåller namnet på den angivna teckenuppsättningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_header:s:86994ff3340d75a197693ea30db17544:l:sv",
+    "source": "``None`` for non-encoded parts of the header.",
+    "previous": "``None`` för icke-kodade delar av rubriken.",
+    "proposal": "``None`` för icke-kodade delar av rubriken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_header:s:2833f18dde997c38396cbe0e61678dec:l:sv",
+    "source": "A list of length 1 containing a pair ``(string, None)``, where *string* is always an instance of :class:`str`.",
+    "previous": "En lista med längden 1 som innehåller paret ``(string, None)``, där *string* alltid är en instans av :class:`str`.",
+    "proposal": "En lista med längden 1 som innehåller paret ``(string, None)``, där *string* alltid är en instans av :class:`str`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_header:s:bc0d2f66ca698f607b563b8f8d2c875c:l:sv",
+    "source": "An :exc:`email.errors.HeaderParseError` may be raised when certain decoding errors occur (e.g. a base64 decoding exception).",
+    "previous": "En :exc:`email.errors.HeaderParseError` kan uppstå när vissa avkodningsfel inträffar (t.ex. ett base64-avkodningsundantag).",
+    "proposal": "En :exc:`email.errors.HeaderParseError` kan uppstå när vissa avkodningsfel inträffar (t.ex. ett base64-avkodningsundantag).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_header:s:9be5e61ec354c2fa6aef06951e3a9ba9:l:sv",
+    "source": "Here are examples:",
+    "previous": "Här är några exempel:",
+    "proposal": "Här är några exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_header:s:3d1723bc23589d53ca0d4667803927a4:l:sv",
+    "source": "This function exists for backwards compatibility only. For new code, we recommend using :class:`email.headerregistry.HeaderRegistry`.",
+    "previous": "Denna funktion finns endast för bakåtkompatibilitet. För ny kod rekommenderar vi att du använder :class:`email.headerregistry.HeaderRegistry`.",
+    "proposal": "Denna funktion finns endast för bakåtkompatibilitet. För ny kod rekommenderar vi :class:`email.headerregistry.HeaderRegistry`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_header:s:f3aaeb6ff5c3dc3807f79df60a05d0e4:l:sv",
+    "source": "Create a :class:`Header` instance from a sequence of pairs as returned by :func:`decode_header`.",
+    "previous": "Skapa en instans av :class:`Header` från en sekvens av par som returneras av :func:`decode_header`.",
+    "proposal": "Skapa en instans av :class:`Header` från en sekvens av par som returneras av :func:`decode_header`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_header:s:15b4ba07cdd06a52c66588578289e16c:l:sv",
+    "source": ":func:`decode_header` takes a header value string and returns a sequence of pairs of the format ``(decoded_string, charset)`` where *charset* is the name of the character set.",
+    "previous": ":func:`decode_header` tar en rubrikvärdessträng och returnerar en sekvens av par i formatet ``(decoded_string, charset)`` där *charset* är namnet på teckenuppsättningen.",
+    "proposal": ":func:`decode_header` tar en rubrikvärdessträng och returnerar en sekvens av par i formatet ``(decoded_string, charset)`` där *charset* är namnet på teckenuppsättningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_header:s:5168c71bcdd3929b5cc7258541904d37:l:sv",
+    "source": "This function takes one of those sequence of pairs and returns a :class:`Header` instance.  Optional *maxlinelen*, *header_name*, and *continuation_ws* are as in the :class:`Header` constructor.",
+    "previous": "Denna funktion tar en av dessa sekvenser av par och returnerar en :class:`Header`\\-instans.  De valfria *maxlinelen*, *header_name* och *continuation_ws* är som i konstruktören för :class:`Header`.",
+    "proposal": "Denna funktion tar en av dessa sekvenser av par och returnerar en :class:`Header`\\-instans.  De valfria *maxlinelen*, *header_name* och *continuation_ws* är som i konstruktören för :class:`Header`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_header:s:f5e7ef4dec7740828467d3b047fd5b7f:l:sv",
+    "source": "This function exists for backwards compatibility only, and is not recommended for use in new code.",
+    "previous": "Denna funktion finns endast för bakåtkompatibilitet och rekommenderas inte för användning i ny kod.",
+    "proposal": "Denna funktion finns endast för bakåtkompatibilitet och rekommenderas inte för användning i ny kod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:53635e1ab4fdb89179c6fddae78af245:l:sv",
+    "source": ":mod:`!email.headerregistry`: Custom Header Objects",
+    "previous": ":mod:`!email.headerregistry`: Anpassade rubrikobjekt",
+    "proposal": ":mod:`!email.headerregistry`: Anpassade rubrikobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:d6b86ee2ad016b6aaff440a3c5a7cda0:l:sv",
+    "source": "**Source code:** :source:`Lib/email/headerregistry.py`",
+    "previous": "**Källkod:** :source:`Lib/email/headerregistry.py`",
+    "proposal": "**Källkod:** :source:`Lib/email/headerregistry.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:b9f56e14bc229aaa35acd2c63f20460d:l:sv",
+    "source": "Headers are represented by customized subclasses of :class:`str`.  The particular class used to represent a given header is determined by the :attr:`~email.policy.EmailPolicy.header_factory` of the :mod:`~email.policy` in effect when the headers are created.  This section documents the particular ``header_factory`` implemented by the email package for handling :RFC:`5322` compliant email messages, which not only provides customized header objects for various header types, but also provides an extension mechanism for applications to add their own custom header types.",
+    "previous": "Headers representeras av anpassade subklasser av :class:`str`.  Den särskilda klass som används för att representera ett visst huvud bestäms av :attr:`~email.policy.EmailPolicy.header_factory` i :mod:`~email.policy` som gäller när huvudena skapas.  Det här avsnittet dokumenterar den särskilda ``header_factory`` som implementerats av e-postpaketet för hantering av e-postmeddelanden som uppfyller kraven i :RFC:`5322`, som inte bara tillhandahåller anpassade rubrikobjekt för olika rubriktyper, utan också tillhandahåller en tilläggsmekanism för program att lägga till sina egna anpassade rubriktyper.",
+    "proposal": "Huvuden representeras av anpassade underklasser till :class:`str`. Klassen som används för ett visst huvud bestäms av :attr:`~email.policy.EmailPolicy.header_factory` i den :mod:`~email.policy` som gäller när huvudet skapas. Detta avsnitt dokumenterar den särskilda ``header_factory`` som e-postpaketet implementerar för meddelanden enligt :rfc:`5322`. Den tillhandahåller anpassade huvudobjekt för olika huvudtyper och en mekanism som låter program lägga till egna huvudtyper.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:4bfbd96e10c4bb3a28a1de66b10434a5:l:sv",
+    "source": "When using any of the policy objects derived from :data:`~email.policy.EmailPolicy`, all headers are produced by :class:`.HeaderRegistry` and have :class:`.BaseHeader` as their last base class.  Each header class has an additional base class that is determined by the type of the header.  For example, many headers have the class :class:`.UnstructuredHeader` as their other base class.  The specialized second class for a header is determined by the name of the header, using a lookup table stored in the :class:`.HeaderRegistry`.  All of this is managed transparently for the typical application program, but interfaces are provided for modifying the default behavior for use by more complex applications.",
+    "previous": "När du använder något av de policyobjekt som härrör från :data:`~email.policy.EmailPolicy`, produceras alla rubriker av :class:`.HeaderRegistry` och har :class:`.BaseHeader` som sista basklass.  Varje header-klass har ytterligare en basklass som bestäms av typen av header.  Många headers har t.ex. klassen :class:`.UnstructuredHeader` som sin andra basklass.  Den specialiserade andra klassen för en header bestäms av namnet på headern med hjälp av en uppslagstabell som lagras i :class:`.HeaderRegistry`.  Allt detta hanteras transparent för det typiska applikationsprogrammet, men gränssnitt tillhandahålls för att ändra standardbeteendet för användning av mer komplexa applikationer.",
+    "proposal": "När något av policyobjekten som härletts från :data:`~email.policy.EmailPolicy` används skapas alla huvuden av :class:`.HeaderRegistry` och har :class:`.BaseHeader` som sista basklass. Varje huvudklass har ytterligare en basklass som bestäms av huvudets typ. Många huvuden har till exempel :class:`.UnstructuredHeader` som den andra basklassen. Den specialiserade andra klassen bestäms av huvudets namn via en uppslagstabell i :class:`.HeaderRegistry`. Detta hanteras automatiskt för vanliga program, men det finns gränssnitt för att ändra standardbeteendet i mer komplexa program.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:9932f0359892c420d3a2c216e046b6a7:l:sv",
+    "source": "The sections below first document the header base classes and their attributes, followed by the API for modifying the behavior of :class:`.HeaderRegistry`, and finally the support classes used to represent the data parsed from structured headers.",
+    "previous": "I avsnitten nedan dokumenteras först headerbasklasserna och deras attribut, därefter API:et för att ändra beteendet hos :class:`.HeaderRegistry` och slutligen de stödklasser som används för att representera data som analyseras från strukturerade headers.",
+    "proposal": "Avsnitten nedan dokumenterar först huvudens basklasser och deras attribut, därefter API:et för att ändra beteendet hos :class:`.HeaderRegistry` och slutligen stödklasserna som representerar data som tolkats från strukturerade huvuden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:73511696660ae66dc511700d16a24bf5:l:sv",
+    "source": "This base class defines the following read-only properties:",
+    "previous": "Denna basklass definierar följande skrivskyddade egenskaper:",
+    "proposal": "Denna basklass definierar följande skrivskyddade egenskaper:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:06ec6e710e458021594f4af999a2af55:l:sv",
+    "source": "The name of the header (the portion of the field before the ':').  This is exactly the value passed in the :attr:`~email.policy.EmailPolicy.header_factory` call for *name*; that is, case is preserved.",
+    "previous": "Namnet på rubriken (den del av fältet som ligger före ':').  Detta är exakt det värde som skickades i :attr:`~email.policy.EmailPolicy.header_factory`\\-anropet för *name*; dvs. skiftlägesskillnaden bevaras.",
+    "proposal": "Huvudets namn (den del av fältet som står före ``\":\"``). Det är exakt det värde som skickades som *name* vid anropet till :attr:`~email.policy.EmailPolicy.header_factory`, så skiftläget bevaras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:12bcab2099ddf1f5afc494db8e09e800:l:sv",
+    "source": "A tuple of :exc:`~email.errors.HeaderDefect` instances reporting any RFC compliance problems found during parsing.  The email package tries to be complete about detecting compliance issues.  See the :mod:`~email.errors` module for a discussion of the types of defects that may be reported.",
+    "previous": "En tupel av :exc:`~email.errors.HeaderDefect`\\-instanser som rapporterar eventuella RFC-överensstämmelseproblem som upptäckts under parsningen.  E-postpaketet försöker vara komplett när det gäller att upptäcka problem med efterlevnad.  Se modulen :mod:`~email.errors` för en diskussion om vilka typer av defekter som kan rapporteras.",
+    "proposal": "En tupel med :exc:`~email.errors.HeaderDefect`-instanser som rapporterar eventuella problem med RFC-efterlevnad som hittats vid tolkningen. E-postpaketet försöker upptäcka alla sådana problem. Se modulen :mod:`~email.errors` för en diskussion om vilka feltyper som kan rapporteras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:7f6cdb6323ed6a7e21c5db1fb0cb476a:l:sv",
+    "source": "The maximum number of headers of this type that can have the same ``name``.  A value of ``None`` means unlimited.  The ``BaseHeader`` value for this attribute is ``None``; it is expected that specialized header classes will override this value as needed.",
+    "previous": "Det maximala antalet rubriker av denna typ som kan ha samma ``namn``.  Ett värde av ``None`` betyder obegränsat.  Värdet för ``BaseHeader`` för detta attribut är ``None``; det förväntas att specialiserade header-klasser åsidosätter detta värde efter behov.",
+    "proposal": "Det högsta antalet huvuden av denna typ som får ha samma ``name``. Värdet ``None`` betyder obegränsat. För detta attribut är värdet i ``BaseHeader`` ``None``. Specialiserade huvudklasser förväntas åsidosätta värdet vid behov.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:02b1908b0ccced272221966a71ab39dd:l:sv",
+    "source": "``BaseHeader`` also provides the following method, which is called by the email library code and should not in general be called by application programs:",
+    "previous": "``BaseHeader`` tillhandahåller också följande metod, som anropas av e-postbibliotekskoden och i allmänhet inte bör anropas av applikationsprogram:",
+    "proposal": "``BaseHeader`` tillhandahåller också följande metod, som anropas av e-postbibliotekskoden och i allmänhet inte bör anropas av applikationsprogram:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:a304971e93c4d808406713e1dc2dd074:l:sv",
+    "source": "Return a string containing :attr:`~email.policy.Policy.linesep` characters as required to correctly fold the header according to *policy*.  A :attr:`~email.policy.Policy.cte_type` of ``8bit`` will be treated as if it were ``7bit``, since headers may not contain arbitrary binary data.  If :attr:`~email.policy.EmailPolicy.utf8` is ``False``, non-ASCII data will be :rfc:`2047` encoded.",
+    "previous": "Returnerar en sträng som innehåller :attr:`~email.policy.Policy.linesep` tecken som krävs för att vika headern korrekt enligt *policy*.  En :attr:`~email.policy.Policy.cte_type` på ``8bit`` kommer att behandlas som om den vore ``7bit``, eftersom rubriker inte får innehålla godtyckliga binära data.  Om :attr:`~email.policy.EmailPolicy.utf8` är ``False``, kommer icke-ASCII-data att kodas enligt :rfc:`2047`.",
+    "proposal": "Returnerar en sträng som innehåller :attr:`~email.policy.Policy.linesep` tecken som krävs för att vika headern korrekt enligt *policy*.  En :attr:`~email.policy.Policy.cte_type` på ``8bit`` kommer att behandlas som om den vore ``7bit``, eftersom rubriker inte får innehålla godtyckliga binära data.  Om :attr:`~email.policy.EmailPolicy.utf8` är ``False``, kommer icke-ASCII-data att kodas enligt :rfc:`2047`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:b85ce87b44c97eef51dc85591c9f49b7:l:sv",
+    "source": "``BaseHeader`` by itself cannot be used to create a header object.  It defines a protocol that each specialized header cooperates with in order to produce the header object.  Specifically, ``BaseHeader`` requires that the specialized class provide a :func:`classmethod` named ``parse``.  This method is called as follows::",
+    "previous": "``BaseHeader`` kan i sig inte användas för att skapa ett rubrikobjekt.  Den definierar ett protokoll som varje specialiserad header samarbetar med för att producera header-objektet.  Specifikt kräver ``BaseHeader`` att den specialiserade klassen tillhandahåller en :func:`classmethod`` med namnet ``parse``.  Denna metod anropas på följande sätt::",
+    "proposal": "Enbart ``BaseHeader`` kan inte användas för att skapa ett huvudobjekt. Klassen definierar ett protokoll som varje specialiserat huvud använder för att skapa objektet. Närmare bestämt kräver ``BaseHeader`` att den specialiserade klassen tillhandahåller en :func:`classmethod` med namnet ``parse``. Metoden anropas så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:539c4bc3d7efa84cf85ef342503b94a7:l:sv",
+    "source": "parse(string, kwds)",
+    "previous": "parse(string, kwds)",
+    "proposal": "parse(string, kwds)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:e553c3d314f650efaabb9b97fad273f3:l:sv",
+    "source": "``BaseHeader``'s ``__new__`` then creates the header instance, and calls its ``init`` method.  The specialized class only needs to provide an ``init`` method if it wishes to set additional attributes beyond those provided by ``BaseHeader`` itself.  Such an ``init`` method should look like this::",
+    "previous": "``BaseHeader``'s ``__new__`` skapar sedan header-instansen och anropar dess ``init`` metod.  Den specialiserade klassen behöver bara tillhandahålla en ``init``\\ -metod om den vill ställa in ytterligare attribut utöver de som tillhandahålls av ``BaseHeader`` själv.  En sådan ``init``\\ -metod bör se ut så här::",
+    "proposal": "``BaseHeader``s ``__new__`` skapar sedan huvudinstansen och anropar dess ``init``-metod. Den specialiserade klassen behöver bara tillhandahålla en ``init``-metod om den vill sätta ytterligare attribut utöver dem som ``BaseHeader`` tillhandahåller. En sådan ``init``-metod bör se ut så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:08938385d2763806ae53a062b6fbc067:l:sv",
+    "source": "def init(self, /, *args, **kw):\n    self._myattr = kw.pop('myattr')\n    super().init(*args, **kw)",
+    "previous": "def init(self, /, *args, **kw):\n    self._myattr = kw.pop('myattr')\n    super().init(*args, **kw)",
+    "proposal": "def init(self, /, *args, **kw):\n    self._myattr = kw.pop('myattr')\n    super().init(*args, **kw)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

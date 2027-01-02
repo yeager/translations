@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:64c0fe8b0bc3bc0ee65435f78246d78c:l:sv",
+    "source": "That is, anything extra that the specialized class puts in to the ``kwds`` dictionary should be removed and handled, and the remaining contents of ``kw`` (and ``args``) passed to the ``BaseHeader`` ``init`` method.",
+    "previous": "Det vill säga, allt extra som den specialiserade klassen lägger till i ordlistan ``kwds`` ska tas bort och hanteras, och det återstående innehållet i ``kw`` (och ``args``) ska skickas till metoden ``BaseHeader`` ``init``.",
+    "proposal": "Allt extra som den specialiserade klassen lägger i ordlistan ``kwds`` ska alltså tas bort och hanteras. Återstående innehåll i ``kw`` och även ``args`` skickas till ``BaseHeader``-metoden ``init``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:bd76e4225727c7bacb367a1de9c5cfcd:l:sv",
+    "source": "An \"unstructured\" header is the default type of header in :rfc:`5322`. Any header that does not have a specified syntax is treated as unstructured.  The classic example of an unstructured header is the :mailheader:`Subject` header.",
+    "previous": "En \"ostrukturerad\" header är standardtypen av header i :rfc:`5322`. Alla rubriker som inte har en specificerad syntax behandlas som ostrukturerade.  Det klassiska exemplet på ett ostrukturerat huvud är :mailheader:`Subject`\\-huvudet.",
+    "proposal": "Ett ”ostrukturerat” huvud är standardtypen i :rfc:`5322`. Huvuden utan angiven syntax behandlas som ostrukturerade. Det klassiska exemplet är :mailheader:`Subject`-huvudet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:6d882ac3fd6307ca03c7c1935c29ecd9:l:sv",
+    "source": "This header type provides no additional attributes.",
+    "previous": "Denna rubriktyp innehåller inga ytterligare attribut.",
+    "proposal": "Denna rubriktyp innehåller inga ytterligare attribut.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:f717ea1474ee56ade0e5a2f2a50a14b2:l:sv",
+    "source": ":rfc:`5322` specifies a very specific format for dates within email headers. The ``DateHeader`` parser recognizes that date format, as well as recognizing a number of variant forms that are sometimes found \"in the wild\".",
+    "previous": ":rfc:`5322` specificerar ett mycket specifikt format för datum i e-postrubriker. Parsern ``DateHeader`` känner igen det datumformatet, samt känner igen ett antal varianter som ibland finns \"i naturen\".",
+    "proposal": ":rfc:`5322` anger ett specifikt format för datum i e-posthuvuden. Parsern ``DateHeader`` känner igen formatet och även ett antal varianter som ibland förekommer i praktiken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:1ee1fe6888307694444ad7c02a8d7f48:l:sv",
+    "source": "This header type provides the following additional attributes:",
+    "previous": "Denna rubriktyp innehåller följande ytterligare attribut:",
+    "proposal": "Denna rubriktyp innehåller följande ytterligare attribut:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:bd3c6f4a361961da4dd025d3f8eab0a6:l:sv",
+    "source": "If the header value can be recognized as a valid date of one form or another, this attribute will contain a :class:`~datetime.datetime` instance representing that date.  If the timezone of the input date is specified as ``-0000`` (indicating it is in UTC but contains no information about the source timezone), then :attr:`.datetime` will be a naive :class:`~datetime.datetime`.  If a specific timezone offset is found (including ``+0000``), then :attr:`.datetime` will contain an aware ``datetime`` that uses :class:`datetime.timezone` to record the timezone offset.",
+    "previous": "Om rubrikvärdet kan identifieras som ett giltigt datum i en eller annan form, kommer detta attribut att innehålla en :class:`~datetime.datetime`\\-instans som representerar detta datum.  Om tidszonen för indatadatumet anges som ``\\-0000`` (vilket indikerar att det är i UTC men inte innehåller någon information om källans tidszon), kommer :attr:`.datetime` att vara en naiv :class:`~datetime.datetime`.  Om en specifik tidszonförskjutning hittas (inklusive ``+0000``), kommer :attr:`.datetime` att innehålla en medveten ``datetime`` som använder :class:`datetime.timezone` för att registrera tidszonförskjutningen.",
+    "proposal": "Om huvudvärdet kan identifieras som ett giltigt datum innehåller attributet en :class:`~datetime.datetime`-instans som representerar datumet. Om indatadatumets tidszon anges som ``-0000`` (vilket anger UTC utan information om ursprunglig tidszon) är :attr:`.datetime` en naiv :class:`~datetime.datetime`. Om en specifik tidszonsförskjutning hittas, inklusive ``+0000``, innehåller :attr:`.datetime` ett tidszonsmedvetet ``datetime`` som använder :class:`datetime.timezone` för att lagra förskjutningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:2e45e19523ae55c3c00f6c30675f31aa:l:sv",
+    "source": "The ``decoded`` value of the header is determined by formatting the ``datetime`` according to the :rfc:`5322` rules; that is, it is set to::",
+    "previous": "Det ``avkodade`` värdet på rubriken bestäms genom att formatera ``datatiden`` enligt reglerna i :rfc:`5322`, dvs. det sätts till::",
+    "proposal": "Huvudets ``decoded``-värde bestäms genom att formatera ``datetime`` enligt reglerna i :rfc:`5322`, det vill säga det sätts till::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:d0c48a0946d5c48c70488787c44545c6:l:sv",
+    "source": "email.utils.format_datetime(self.datetime)",
+    "previous": "email.utils.format_datetime(self.datetime)",
+    "proposal": "email.utils.format_datetime(self.datetime)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:56fa298bcedb43a293d001b00c19a630:l:sv",
+    "source": "When creating a ``DateHeader``, *value* may be :class:`~datetime.datetime` instance.  This means, for example, that the following code is valid and does what one would expect::",
+    "previous": "När du skapar en ``DateHeader``, kan *värde* vara :class:`~datetime.datetime` instans.  Detta innebär t.ex. att följande kod är giltig och gör vad man förväntar sig::",
+    "proposal": "När du skapar ett ``DateHeader`` kan *value* vara en instans av :class:`~datetime.datetime`. Följande kod är till exempel giltig och gör vad man kan förvänta sig::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:af15d4bbd0d28dd0f062f79c57418989:l:sv",
+    "source": "msg['Date'] = datetime(2011, 7, 15, 21)",
+    "previous": "msg['Date'] = datetime(2011,7,15,21)",
+    "proposal": "msg['Date'] = datetime(2011, 7, 15, 21)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:ed2a64be233bc4f5a1831eb2df340956:l:sv",
+    "source": "Because this is a naive ``datetime`` it will be interpreted as a UTC timestamp, and the resulting value will have a timezone of ``-0000``.  Much more useful is to use the :func:`~email.utils.localtime` function from the :mod:`~email.utils` module::",
+    "previous": "Eftersom detta är en naiv ``datetime`` kommer den att tolkas som en UTC-tidsstämpel, och det resulterande värdet kommer att ha tidszonen ``\\-0000``.  Mycket mer användbart är att använda funktionen :func:`~email.utils.localtime` från modulen :mod:`~email.utils`::",
+    "proposal": "Eftersom detta är ett naivt ``datetime`` tolkas det som en UTC-tidsstämpel och det resulterande värdet får tidszonen ``-0000``. Det är mycket mer användbart att använda funktionen :func:`~email.utils.localtime` från modulen :mod:`~email.utils`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:2ae9eeed351820e480d5bb284f1ccf8a:l:sv",
+    "source": "msg['Date'] = utils.localtime()",
+    "previous": "msg['Date'] = utils.localtime()",
+    "proposal": "msg['Date'] = utils.localtime()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:990dd5759f701c3d30f27d0c3cf4bd8d:l:sv",
+    "source": "This example sets the date header to the current time and date using the current timezone offset.",
+    "previous": "I det här exemplet ställs datumrubriken in på aktuell tid och aktuellt datum med aktuell tidszonsförskjutning.",
+    "proposal": "I det här exemplet ställs datumrubriken in på aktuell tid och aktuellt datum med aktuell tidszonsförskjutning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:93e343ace24c23ceea6cc18d06a864de:l:sv",
+    "source": "Address headers are one of the most complex structured header types. The ``AddressHeader`` class provides a generic interface to any address header.",
+    "previous": "Adressrubriker är en av de mest komplexa strukturerade rubriktyperna. Klassen ``AddressHeader`` tillhandahåller ett generiskt gränssnitt för alla adressrubriker.",
+    "proposal": "Adresshuvuden är en av de mest komplexa typerna av strukturerade huvuden. Klassen ``AddressHeader`` tillhandahåller ett generiskt gränssnitt för alla adresshuvuden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:ed01d03b00d6081e28b1c75f052264f1:l:sv",
+    "source": "A tuple of :class:`.Group` objects encoding the addresses and groups found in the header value.  Addresses that are not part of a group are represented in this list as single-address ``Groups`` whose :attr:`~.Group.display_name` is ``None``.",
+    "previous": "En tupel av :class:`.Group`\\-objekt som kodar de adresser och grupper som finns i rubrikvärdet.  Adresser som inte är en del av en grupp representeras i denna lista som enstaka adresser ``Groups`` vars :attr:`~.Group.display_name` är ``None``.",
+    "proposal": "En tupel av :class:`.Group`\\-objekt som kodar de adresser och grupper som finns i rubrikvärdet.  Adresser som inte är en del av en grupp representeras i denna lista som enstaka adresser ``Groups`` vars :attr:`~.Group.display_name` är ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:4a52658e666425e165503209b38ff869:l:sv",
+    "source": "A tuple of :class:`.Address` objects encoding all of the individual addresses from the header value.  If the header value contains any groups, the individual addresses from the group are included in the list at the point where the group occurs in the value (that is, the list of addresses is \"flattened\" into a one dimensional list).",
+    "previous": "En tupel av :class:`.Address`\\-objekt som kodar alla individuella adresser från rubrikvärdet.  Om rubrikvärdet innehåller några grupper, inkluderas de enskilda adresserna från gruppen i listan vid den punkt där gruppen förekommer i värdet (dvs. adresslistan \"plattas till\" till en endimensionell lista).",
+    "proposal": "En tupel av :class:`.Address`\\-objekt som kodar alla individuella adresser från rubrikvärdet.  Om rubrikvärdet innehåller några grupper, inkluderas de enskilda adresserna från gruppen i listan vid den punkt där gruppen förekommer i värdet (dvs. adresslistan \"plattas till\" till en endimensionell lista).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:474498e0fbf7f68610371c74b55421e7:l:sv",
+    "source": "A list of :class:`.Address` and :class:`.Group` objects in any combination may be used to set the value of an address header.  ``Group`` objects whose ``display_name`` is ``None`` will be interpreted as single addresses, which allows an address list to be copied with groups intact by using the list obtained from the ``groups`` attribute of the source header.",
+    "previous": "En lista med objekten :class:`.Address` och :class:`.Group` i valfri kombination kan användas för att ange värdet på ett adresshuvud.  ``Group``\\ -objekt vars ``display_name`` är ``None`` tolkas som enskilda adresser, vilket gör att en adresslista kan kopieras med grupperna intakta genom att använda den lista som erhålls från ``groups``\\-attributet i källhuvudet.",
+    "proposal": "En lista med objekten :class:`.Address` och :class:`.Group` i valfri kombination kan användas för att ange värdet på ett adresshuvud.  ``Group``\\ -objekt vars ``display_name`` är ``None`` tolkas som enskilda adresser, vilket gör att en adresslista kan kopieras med grupperna intakta genom att använda den lista som erhålls från ``groups``\\-attributet i källhuvudet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:bba77bbe7aced19b16da89c3722394ff:l:sv",
+    "source": "A subclass of :class:`.AddressHeader` that adds one additional attribute:",
+    "previous": "En subklass av :class:`.AddressHeader` som lägger till ytterligare ett attribut:",
+    "proposal": "En subklass av :class:`.AddressHeader` som lägger till ytterligare ett attribut:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:2b4969b879306c569262bea015e24790:l:sv",
+    "source": "The single address encoded by the header value.  If the header value actually contains more than one address (which would be a violation of the RFC under the default :mod:`~email.policy`), accessing this attribute will result in a :exc:`ValueError`.",
+    "previous": "Den enskilda adress som kodas av rubrikvärdet.  Om rubrikvärdet faktiskt innehåller mer än en adress (vilket skulle vara ett brott mot RFC enligt standard :mod:`~email.policy`), kommer åtkomst till detta attribut att resultera i ett :exc:`ValueError`.",
+    "proposal": "Den enskilda adress som kodas av rubrikvärdet.  Om rubrikvärdet faktiskt innehåller mer än en adress (vilket skulle vara ett brott mot RFC enligt standard :mod:`~email.policy`), kommer åtkomst till detta attribut att resultera i ett :exc:`ValueError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:a140fca83bf7f5a8f6bd50cf10ee4c65:l:sv",
+    "source": "Many of the above classes also have a ``Unique`` variant (for example, ``UniqueUnstructuredHeader``).  The only difference is that in the ``Unique`` variant, :attr:`~.BaseHeader.max_count` is set to 1.",
+    "previous": "Många av ovanstående klasser har också en ``Unique`` variant (t.ex. ``UniqueUnstructuredHeader``).  Den enda skillnaden är att i ``Unique``\\-varianten är :attr:`~.BaseHeader.max_count` satt till 1.",
+    "proposal": "Många av ovanstående klasser har också en ``Unique`` variant (t.ex. ``UniqueUnstructuredHeader``).  Den enda skillnaden är att i ``Unique``\\-varianten är :attr:`~.BaseHeader.max_count` satt till 1.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:973b729de739e4e1dc4c0eacfc5a947a:l:sv",
+    "source": "There is really only one valid value for the :mailheader:`MIME-Version` header, and that is ``1.0``.  For future proofing, this header class supports other valid version numbers.  If a version number has a valid value per :rfc:`2045`, then the header object will have non-``None`` values for the following attributes:",
+    "previous": "Det finns egentligen bara ett giltigt värde för rubriken :mailheader:`MIME-Version`, och det är ``1.0``.  För att vara framtidssäker stöder denna rubrikklass andra giltiga versionsnummer.  Om ett versionsnummer har ett giltigt värde enligt :rfc:`2045`, så kommer rubrikobjektet att ha värden som inte är ``None`` för följande attribut:",
+    "proposal": "Det finns egentligen bara ett giltigt värde för :mailheader:`MIME-Version`-huvudet, nämligen ``1.0``. För framtida behov stöder huvudklassen andra giltiga versionsnummer. Om ett versionsnummer har ett giltigt värde enligt :rfc:`2045` har huvudobjektet värden som inte är ``None`` för följande attribut:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:278204c31040e2edb3bd52ec80ece6dc:l:sv",
+    "source": "The version number as a string, with any whitespace and/or comments removed.",
+    "previous": "Versionsnumret som en sträng, med eventuella blanksteg och/eller kommentarer borttagna.",
+    "proposal": "Versionsnumret som en sträng, med eventuella blanksteg och/eller kommentarer borttagna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:093945f97bce566b03a6caeeb39671e1:l:sv",
+    "source": "The major version number as an integer",
+    "previous": "Huvudversionsnumret som ett heltal",
+    "proposal": "Huvudversionsnumret som ett heltal",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:855c1f8e827fc2d8849f78ef2802b718:l:sv",
+    "source": "The minor version number as an integer",
+    "previous": "Det mindre versionsnumret som ett heltal",
+    "proposal": "Delversionsnumret som ett heltal",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:c6339972a5e756bbca93414c2fa9eda0:l:sv",
+    "source": "MIME headers all start with the prefix 'Content-'.  Each specific header has a certain value, described under the class for that header.  Some can also take a list of supplemental parameters, which have a common format. This class serves as a base for all the MIME headers that take parameters.",
+    "previous": "MIME-rubriker börjar alla med prefixet \"Content-\".  Varje specifik header har ett visst värde, som beskrivs under klassen för den headern.  Vissa kan också ta en lista med kompletterande parametrar, som har ett gemensamt format. Denna klass fungerar som en bas för alla MIME-rubriker som tar parametrar.",
+    "proposal": "Alla MIME-huvuden börjar med prefixet ”Content-”. Varje huvud har ett visst värde som beskrivs under dess klass. Vissa tar också en lista med kompletterande parametrar i ett gemensamt format. Denna klass är basklass för alla MIME-huvuden som tar parametrar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:b63a99a17d2f470d440eed26446395dd:l:sv",
+    "source": "A dictionary mapping parameter names to parameter values.",
+    "previous": "En ordlista som mappar parameternamn till parametervärden.",
+    "proposal": "En ordlista som mappar parameternamn till parametervärden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:dd27c10bf73eba06aba13f169345b852:l:sv",
+    "source": "A :class:`ParameterizedMIMEHeader` class that handles the :mailheader:`Content-Type` header.",
+    "previous": "En :class:`ParameterizedMIMEHeader`\\-klass som hanterar :mailheader:`Content-Type`\\-huvudet.",
+    "proposal": "En :class:`ParameterizedMIMEHeader`-klass som hanterar :mailheader:`Content-Type`-huvudet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:4e23fd10a57b528cc870aeff017f4792:l:sv",
+    "source": "The content type string, in the form ``maintype/subtype``.",
+    "previous": "Strängen för innehållstypen, i formatet ``maintype/subtype``.",
+    "proposal": "Strängen för innehållstypen, i formatet ``maintype/subtype``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:6d5ff357c1240ac0b21ced40ad64f0da:l:sv",
+    "source": "A :class:`ParameterizedMIMEHeader` class that handles the :mailheader:`Content-Disposition` header.",
+    "previous": "En :class:`ParameterizedMIMEHeader`\\-klass som hanterar :mailheader:`Content-Disposition`\\-huvudet.",
+    "proposal": "En :class:`ParameterizedMIMEHeader`-klass som hanterar :mailheader:`Content-Disposition`-huvudet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:82b02b151d0dea99076b568cd2306c84:l:sv",
+    "source": "``inline`` and ``attachment`` are the only valid values in common use.",
+    "previous": "``inline`` och ``attachment`` är de enda giltiga värdena som används i allmänhet.",
+    "proposal": "``inline`` och ``attachment`` är de enda giltiga värdena som används i allmänhet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:4959acbfbb0e4fef4ff8affacb8452a7:l:sv",
+    "source": "Handles the :mailheader:`Content-Transfer-Encoding` header.",
+    "previous": "Hanterar rubriken :mailheader:`Content-Transfer-Encoding`.",
+    "proposal": "Hanterar rubriken :mailheader:`Content-Transfer-Encoding`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:607a471b23ed2ae647f4f09227bb10cc:l:sv",
+    "source": "Valid values are ``7bit``, ``8bit``, ``base64``, and ``quoted-printable``.  See :rfc:`2045` for more information.",
+    "previous": "Giltiga värden är ``7bit``, ``8bit``, ``base64`` och ``quoted-printable``.  Se :rfc:`2045` för mer information.",
+    "proposal": "Giltiga värden är ``7bit``, ``8bit``, ``base64`` och ``quoted-printable``.  Se :rfc:`2045` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:53dd984b0c7bc1d5ad29902f603cfa94:l:sv",
+    "source": "This is the factory used by :class:`~email.policy.EmailPolicy` by default. ``HeaderRegistry`` builds the class used to create a header instance dynamically, using *base_class* and a specialized class retrieved from a registry that it holds.  When a given header name does not appear in the registry, the class specified by *default_class* is used as the specialized class.  When *use_default_map* is ``True`` (the default), the standard mapping of header names to classes is copied in to the registry during initialization.  *base_class* is always the last class in the generated class's :class:`~type.__bases__` list.",
+    "previous": "Detta är den fabrik som används av :class:`~email.policy.EmailPolicy` som standard. ``HeaderRegistry`` bygger den klass som används för att skapa en header-instans dynamiskt, med hjälp av *base_class* och en specialiserad klass som hämtas från ett register som den innehar.  När ett visst headernamn inte finns i registret används den klass som anges av *default_class* som specialiserad klass.  När *use_default_map* är ``True`` (standard) kopieras standardmappningen av headernamn till klasser in i registret under initialiseringen.  *base_class* är alltid den sista klassen i den genererade klassens :class:`~type.__bases__`\\-lista.",
+    "proposal": "Detta är fabriken som :class:`~email.policy.EmailPolicy` använder som standard. ``HeaderRegistry`` bygger dynamiskt klassen som skapar ett huvudobjekt med *base_class* och en specialiserad klass från sitt register. Om ett huvudnamn saknas i registret används klassen som *default_class* anger som specialiserad klass. När *use_default_map* är ``True`` (standard) kopieras standardmappningen av huvudnamn till klasser till registret vid initialiseringen. *base_class* är alltid sista klassen i den genererade klassens :class:`~type.__bases__`-lista.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:2d0b98415a9fbcc9d5381fd18721ac02:l:sv",
+    "source": "The default mappings are:",
+    "previous": "Standardmappningarna är:",
+    "proposal": "Standardmappningarna är:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:76c2a42540f695b3d93163d4d26cb7de:l:sv",
+    "source": "subject",
+    "previous": "subject",
+    "proposal": "subject",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:6f306b2f9219351acbbcafa92bb70f0b:l:sv",
+    "source": "UniqueUnstructuredHeader",
+    "previous": "UniqueUnstructuredHeader",
+    "proposal": "UniqueUnstructuredHeader",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:d029dcd07577ff503e98d75467bfca48:l:sv",
+    "source": "date",
+    "previous": "date",
+    "proposal": "date",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:f7b18961e6cc443d3d25d5e8255b512f:l:sv",
+    "source": "UniqueDateHeader",
+    "previous": "UniqueDateHeader",
+    "proposal": "UniqueDateHeader",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:405e16e05635d383a1a03f1ef587eaaf:l:sv",
+    "source": "resent-date",
+    "previous": "resent-date",
+    "proposal": "resent-date",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_headerregistry:s:2d8c19c8cab70bbf394401fa5f4bb98e:l:sv",
+    "source": "DateHeader",
+    "previous": "DateHeader",
+    "proposal": "DateHeader",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
