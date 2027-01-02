@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:5d03119d751ddfcead0a79a3734fb88e:l:sv",
+    "source": "from xml.etree import ElementTree, ElementInclude\n\ntree = ElementTree.parse(\"document.xml\")\nroot = tree.getroot()\n\nElementInclude.include(root)",
+    "previous": "from xml.etree import ElementTree, ElementInclude\n\ntree = ElementTree.parse(\"document.xml\")\nroot = tree.getroot()\n\nElementInclude.include(root)",
+    "proposal": "from xml.etree import ElementTree, ElementInclude\n\ntree = ElementTree.parse(\"document.xml\")\nroot = tree.getroot()\n\nElementInclude.include(root)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:154f3cb8c71d1ebd9c0b2dd08d362385:l:sv",
+    "source": "The ElementInclude module replaces the ``{http://www.w3.org/2001/XInclude}include`` element with the root element from the **source.xml** document. The result might look something like this:",
+    "previous": "ElementInclude-modulen ersätter elementet ``{http://www.w3.org/2001/XInclude}include`` med rotelementet från dokumentet **source.xml**. Resultatet kan se ut ungefär så här:",
+    "proposal": "ElementInclude-modulen ersätter elementet ``{http://www.w3.org/2001/XInclude}include`` med rotelementet från dokumentet **source.xml**. Resultatet kan se ut ungefär så här:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:46dbc63a91fa2c8441dd0e1ec7f1005a:l:sv",
+    "source": "<document xmlns:xi=\"http://www.w3.org/2001/XInclude\">\n  <para>This is a paragraph.</para>\n</document>",
+    "previous": "<document xmlns:xi=\"http://www.w3.org/2001/XInclude\">\n  <para>Detta är ett stycke.</para>\n</document>",
+    "proposal": "<document xmlns:xi=\"http://www.w3.org/2001/XInclude\">\n  <para>This is a paragraph.</para>\n</document>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:4d34d7e69574f77c1b7d5e7d1c60a1a7:l:sv",
+    "source": "If the **parse** attribute is omitted, it defaults to \"xml\". The href attribute is required.",
+    "previous": "Om attributet **parse** utelämnas är standardvärdet \"xml\". Attributet href är obligatoriskt.",
+    "proposal": "Om attributet **parse** utelämnas är standardvärdet \"xml\". Attributet href är obligatoriskt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:315b06f8ee18ec99eeb92cb93fbb2b8d:l:sv",
+    "source": "To include a text document, use the ``{http://www.w3.org/2001/XInclude}include`` element, and set the **parse** attribute to \"text\":",
+    "previous": "Om du vill inkludera ett textdokument använder du elementet ``{http://www.w3.org/2001/XInclude}include`` och sätter attributet **parse** till \"text\":",
+    "proposal": "Om du vill inkludera ett textdokument använder du elementet ``{http://www.w3.org/2001/XInclude}include`` och sätter attributet **parse** till \"text\":",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:1f67eb1209d4ec69a630c522987f1035:l:sv",
+    "source": "<?xml version=\"1.0\"?>\n<document xmlns:xi=\"http://www.w3.org/2001/XInclude\">\n  Copyright (c) <xi:include href=\"year.txt\" parse=\"text\" />.\n</document>",
+    "previous": "<?xml version=\"1.0\"?>\n<document xmlns:xi=\"http://www.w3.org/2001/XInclude\">\n  Copyright (c) <xi:include href=\"year.txt\" parse=\"text\" />.\n</document>",
+    "proposal": "<?xml version=\"1.0\"?>\n<document xmlns:xi=\"http://www.w3.org/2001/XInclude\">\n  Copyright (c) <xi:include href=\"year.txt\" parse=\"text\" />.\n</document>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:5c774c3445bfa9861ab639a4ec90857e:l:sv",
+    "source": "The result might look something like:",
+    "previous": "Resultatet kan se ut ungefär så här:",
+    "proposal": "Resultatet kan se ut ungefär så här:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:32804cd70728ef2cc963d1133f0692aa:l:sv",
+    "source": "<document xmlns:xi=\"http://www.w3.org/2001/XInclude\">\n  Copyright (c) 2003.\n</document>",
+    "previous": "<document xmlns:xi=\"http://www.w3.org/2001/XInclude\">\n  Upphovsrätt (c) 2003.\n</document>",
+    "proposal": "<document xmlns:xi=\"http://www.w3.org/2001/XInclude\">\n  Upphovsrätt (c) 2003.\n</document>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:ae6ad6e857080a672b0e9b9cb2beb435:l:sv",
+    "source": "Default loader. This default loader reads an included resource from disk. *href* is a URL.  *parse* is for parse mode either \"xml\" or \"text\". *encoding* is an optional text encoding.  If not given, encoding is ``utf-8``. Returns the expanded resource. If the parse mode is ``\"xml\"``, this is an :class:`~xml.etree.ElementTree.Element` instance. If the parse mode is ``\"text\"``, this is a string. If the loader fails, it can return ``None`` or raise an exception.",
+    "previous": "Standardladdare. Denna standardladdare läser en inkluderad resurs från disken. *href* är en URL.  *parse* är för parse-läge antingen \"xml\" eller \"text\". *encoding* är en valfri textkodning.  Om den inte anges är kodningen ``utf-8``. Returnerar den expanderade resursen. Om analysläget är ``\"xml\"``, är detta en :class:`~xml.etree.ElementTree.Element`\\-instans. Om tolkningsläget är ``\"text\"`` är detta en sträng. Om laddaren misslyckas kan den returnera ``None`` eller skapa ett undantag.",
+    "proposal": "Standardladdare. Denna standardladdare läser en inkluderad resurs från disken. *href* är en URL.  *parse* anger tolkningsläget antingen \"xml\" eller \"text\". *encoding* är en valfri textkodning.  Om den inte anges är kodningen ``utf-8``. Returnerar den expanderade resursen. Om analysläget är ``\"xml\"``, är detta en :class:`~xml.etree.ElementTree.Element`\\-instans. Om tolkningsläget är ``\"text\"`` är detta en sträng. Om laddaren misslyckas kan den returnera ``None`` eller utlösa ett undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:1e7eb13541c1998b47b555b7209bfdf6:l:sv",
+    "source": "This function expands XInclude directives in-place in tree pointed by *elem*. *elem* is either the root :class:`~xml.etree.ElementTree.Element` or an :class:`~xml.etree.ElementTree.ElementTree` instance to find such element. *loader* is an optional resource loader.  If omitted, it defaults to :func:`default_loader`. If given, it should be a callable that implements the same interface as :func:`default_loader`.  *base_url* is base URL of the original file, to resolve relative include file references.  *max_depth* is the maximum number of recursive inclusions.  Limited to reduce the risk of malicious content explosion. Pass ``None`` to disable the limitation.",
+    "previous": "Denna funktion expanderar XInclude-direktiv på plats i trädet som pekas ut av *elem*. *elem* är antingen roten :class:`~xml.etree.ElementTree.Element` eller en :class:`~xml.etree.ElementTree.ElementTree`\\-instans för att hitta ett sådant element. *loader* är en valfri resursladdare.  Om den utelämnas är standardvärdet :func:`default_loader`. Om den anges bör den vara en anropsbar som implementerar samma gränssnitt som :func:`default_loader`.  *base_url* är originalfilens bas-URL för att lösa relativa referenser till include-filer.  *max_depth* är det maximala antalet rekursiva inkluderingar.  Begränsat för att minska risken för explosion av skadligt innehåll. Ange ``None`` för att inaktivera begränsningen.",
+    "proposal": "Denna funktion expanderar XInclude-direktiv på plats i trädet som pekas ut av *elem*. *elem* är antingen roten :class:`~xml.etree.ElementTree.Element` eller en :class:`~xml.etree.ElementTree.ElementTree`\\-instans för att hitta ett sådant element. *loader* är en valfri resursladdare.  Om den utelämnas är standardvärdet :func:`default_loader`. Om den anges bör den vara ett anropsbart objekt som implementerar samma gränssnitt som :func:`default_loader`.  *base_url* är originalfilens bas-URL för att lösa relativa referenser till inkluderade filer.  *max_depth* är det maximala antalet rekursiva inkluderingar.  Begränsat för att minska risken för explosion av skadligt innehåll. Ange ``None`` för att inaktivera begränsningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:f87d8b5cbfa400dd4a58f6d22640b92e:l:sv",
+    "source": "Added the *base_url* and *max_depth* parameters.",
+    "previous": "Parametrarna *base_url* och *max_depth* har lagts till.",
+    "proposal": "Parametrarna *base_url* och *max_depth* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:d3d337e33e6afe581ad27f8ede57c4e8:l:sv",
+    "source": "Element Objects",
+    "previous": "Element Objects",
+    "proposal": "Elementobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:380edb157ac02d3eb5c65a835130b233:l:sv",
+    "source": "Element class.  This class defines the Element interface, and provides a reference implementation of this interface.",
+    "previous": "Klassen Element.  Denna klass definierar Element-gränssnittet och tillhandahåller en referensimplementering av detta gränssnitt.",
+    "proposal": "Klassen Element.  Denna klass definierar Element-gränssnittet och tillhandahåller en referensimplementering av detta gränssnitt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:64939a532d8940cefc0a10ac2dc731f3:l:sv",
+    "source": "A string identifying what kind of data this element represents (the element type, in other words).",
+    "previous": "En sträng som identifierar vilken typ av data som elementet representerar (elementtypen, med andra ord).",
+    "proposal": "En sträng som identifierar vilken typ av data som elementet representerar (elementtypen, med andra ord).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:ff0217eea86d74b69f58cb1f603e08c9:l:sv",
+    "source": "These attributes can be used to hold additional data associated with the element.  Their values are usually strings but may be any application-specific object.  If the element is created from an XML file, the *text* attribute holds either the text between the element's start tag and its first child or end tag, or ``None``, and the *tail* attribute holds either the text between the element's end tag and the next tag, or ``None``.  For the XML data",
+    "previous": "Dessa attribut kan användas för att hålla ytterligare data associerade med elementet.  Deras värden är vanligtvis strängar men kan vara vilket applikationsspecifikt objekt som helst.  Om elementet skapas från en XML-fil innehåller attributet *text* antingen texten mellan elementets starttagg och dess första barn- eller sluttagg, eller ``None``, och attributet *tail* innehåller antingen texten mellan elementets sluttagg och nästa tagg, eller ``None``.  För XML-data",
+    "proposal": "Dessa attribut kan användas för att hålla ytterligare data associerade med elementet.  Deras värden är vanligtvis strängar men kan vara vilket applikationsspecifikt objekt som helst.  Om elementet skapas från en XML-fil innehåller attributet *text* antingen texten mellan elementets starttagg och dess första barn- eller sluttagg, eller ``None``, och attributet *tail* innehåller antingen texten mellan elementets sluttagg och nästa tagg, eller ``None``.  För XML-data",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:eee04cb618838b99cc746996505ecbe6:l:sv",
+    "source": "<a><b>1<c>2<d/>3</c></b>4</a>",
+    "previous": "<a><b><c>12<d/></c></b>34</a>",
+    "proposal": "<a><b>1<c>2<d/>3</c></b>4</a>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:039396ff5391d65620b0a0f774c2c83a:l:sv",
+    "source": "the *a* element has ``None`` for both *text* and *tail* attributes, the *b* element has *text* ``\"1\"`` and *tail* ``\"4\"``, the *c* element has *text* ``\"2\"`` and *tail* ``None``, and the *d* element has *text* ``None`` and *tail* ``\"3\"``.",
+    "previous": "elementet *a* har ``None`` för både attributen *text* och *tail*, elementet *b* har *text* ``\"1\"`` och *tail* ``\"4\"``, elementet *c* har *text* ``\"2\"`` och *tail* ``None``, och elementet *d* har *text* ``None`` och *tail* ``\"3\"``.",
+    "proposal": "elementet *a* har ``None`` för både attributen *text* och *tail*, elementet *b* har *text* ``\"1\"`` och *tail* ``\"4\"``, elementet *c* har *text* ``\"2\"`` och *tail* ``None``, och elementet *d* har *text* ``None`` och *tail* ``\"3\"``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:0aeb807f42795b4fb7fa2aa009519241:l:sv",
+    "source": "To collect the inner text of an element, see :meth:`itertext`, for example ``\"\".join(element.itertext())``.",
+    "previous": "För att samla in den inre texten i ett element, se :meth:`itertext`, till exempel ``\"\".join(element.itertext())``.",
+    "proposal": "För att samla in den inre texten i ett element, se :meth:`itertext`, till exempel ``\"\".join(element.itertext())``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:20ca3c3178daaee54c8ec8ef179319d5:l:sv",
+    "source": "Applications may store arbitrary objects in these attributes.",
+    "previous": "Applikationer kan lagra godtyckliga objekt i dessa attribut.",
+    "proposal": "Applikationer kan lagra godtyckliga objekt i dessa attribut.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:dbec42a3f4f15511e6c156212ed1bb07:l:sv",
+    "source": "A dictionary containing the element's attributes.  Note that while the *attrib* value is always a real mutable Python dictionary, an ElementTree implementation may choose to use another internal representation, and create the dictionary only if someone asks for it.  To take advantage of such implementations, use the dictionary methods below whenever possible.",
+    "previous": "En ordbok som innehåller elementets attribut.  Observera att även om *attrib*-värdet alltid är en verklig föränderlig Python-ordbok, kan en ElementTree-implementering välja att använda en annan intern representation och skapa ordboken endast om någon ber om det.  För att dra nytta av sådana implementationer, använd dictionary-metoderna nedan när det är möjligt.",
+    "proposal": "En ordbok som innehåller elementets attribut.  Observera att även om *attrib*-värdet alltid är en verklig föränderlig Python-ordbok, kan en ElementTree-implementering välja att använda en annan intern representation och skapa ordboken endast om någon ber om det.  För att dra nytta av sådana implementationer, använd ordboksmetoderna nedan när det är möjligt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:507aa7c5a690010f7fa721d7fa9a26de:l:sv",
+    "source": "The following dictionary-like methods work on the element attributes.",
+    "previous": "Följande ordboksliknande metoder fungerar på elementattributen.",
+    "proposal": "Följande ordboksliknande metoder fungerar på elementattributen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:c2ec57fd1b60386fd635ac4b9c7e4e19:l:sv",
+    "source": "Resets an element.  This function removes all subelements, clears all attributes, and sets the text and tail attributes to ``None``.",
+    "previous": "Återställer ett element.  Denna funktion tar bort alla underelement, rensar alla attribut och sätter text- och tail-attributen till ``None``.",
+    "proposal": "Återställer ett element.  Denna funktion tar bort alla underelement, rensar alla attribut och sätter text- och tail-attributen till ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:df7e3bb26753cec067d0743c5cbe0fd5:l:sv",
+    "source": "Gets the element attribute named *key*.",
+    "previous": "Hämtar elementattributet med namnet *key*.",
+    "proposal": "Hämtar elementattributet med namnet *key*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:ef4aa1f42f234171a06aa8f327eb8376:l:sv",
+    "source": "Returns the attribute value, or *default* if the attribute was not found.",
+    "previous": "Returnerar attributvärdet, eller *default* om attributet inte hittades.",
+    "proposal": "Returnerar attributvärdet, eller *default* om attributet inte hittades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:86c72f098451f354ae786472dc64e6e3:l:sv",
+    "source": "Set the attribute *key* on the element to *value*.",
+    "previous": "Ställ in attributet *key* på elementet till *value*.",
+    "proposal": "Ställ in attributet *key* på elementet till *value*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:3ada5f4b98d52feb376687952d3622d7:l:sv",
+    "source": "The following methods work on the element's children (subelements).",
+    "previous": "Följande metoder fungerar på elementets barn (underelement).",
+    "proposal": "Följande metoder fungerar på elementets barn (underelement).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:08995eae166d100d6b9edbc93bf8e5e6:l:sv",
+    "source": "Adds the element *subelement* to the end of this element's internal list of subelements.  Raises :exc:`TypeError` if *subelement* is not an :class:`Element`.",
+    "previous": "Lägger till elementet *subelement* i slutet av detta elements interna lista över subelement.  Utlöser :exc:`TypeError` om *subelement* inte är ett :class:`Element`.",
+    "proposal": "Lägger till elementet *underelement* i slutet av detta elements interna lista över underelement.  Utlöser :exc:`TypeError` om *subelement* inte är ett :class:`Element`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:3102f203baf012c1f9cab15788ab2ef4:l:sv",
+    "source": "Appends *subelements* from an iterable of elements. Raises :exc:`TypeError` if a subelement is not an :class:`Element`.",
+    "previous": "Lägger till *subelement* från en iterabel av element. Utlöser :exc:`TypeError` om ett subelement inte är ett :class:`Element`.",
+    "proposal": "Lägger till *subelement* från en iterabel av element. Utlöser :exc:`TypeError` om ett subelement inte är ett :class:`Element`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:a73897b3f06f675c8f57905cfc260506:l:sv",
+    "source": "Finds the first subelement matching *match*.  *match* may be a tag name or a :ref:`path <elementtree-xpath>`.  Returns an element instance or ``None``.  *namespaces* is an optional mapping from namespace prefix to full name.  Pass ``''`` as prefix to move all unprefixed tag names in the expression into the given namespace.",
+    "previous": "Hittar det första underelementet som matchar *match*.  *match* kan vara ett taggnamn eller en :ref:`sökväg <elementtree-xpath>`.  Returnerar en elementinstans eller ``None``.  *namespaces* är en valfri mappning från namnrymds prefix till fullständigt namn.  Passera ``''`` som prefix för att flytta alla taggnamn utan prefix i uttrycket till det angivna namnrymden.",
+    "proposal": "Hittar det första underelementet som matchar *match*.  *match* kan vara ett taggnamn eller en :ref:`sökväg <elementtree-xpath>`.  Returnerar en elementinstans eller ``None``.  *namespaces* är en valfri mappning från namnrymdsprefix till fullständigt namn.  Ange ``''`` som prefix för att flytta alla taggnamn utan prefix i uttrycket till den angivna namnrymden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:c1e59425b916557450fdbacad1b47b52:l:sv",
+    "source": "Finds all matching subelements, by tag name or :ref:`path <elementtree-xpath>`.  Returns a list containing all matching elements in document order.  *namespaces* is an optional mapping from namespace prefix to full name.  Pass ``''`` as prefix to move all unprefixed tag names in the expression into the given namespace.",
+    "previous": "Hittar alla matchande underelement, genom taggnamn eller :ref:`path <elementtree-xpath>`.  Returnerar en lista som innehåller alla matchande element i dokumentordning.  *namespaces* är en valfri mappning från namnrymdsprefix till fullständigt namn.  Passera ``''`` som prefix för att flytta alla taggnamn utan prefix i uttrycket till det angivna namnrymden.",
+    "proposal": "Hittar alla matchande underelement, genom taggnamn eller :ref:`sökväg <elementtree-xpath>`.  Returnerar en lista som innehåller alla matchande element i dokumentordning.  *namespaces* är en valfri mappning från namnrymdsprefix till fullständigt namn.  Ange ``''`` som prefix för att flytta alla taggnamn utan prefix i uttrycket till den angivna namnrymden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:a730e6777ed047ed71b68750e30ba039:l:sv",
+    "source": "Finds text for the first subelement matching *match*.  *match* may be a tag name or a :ref:`path <elementtree-xpath>`.  Returns the text content of the first matching element, or *default* if no element was found. Note that if the matching element has no text content an empty string is returned. *namespaces* is an optional mapping from namespace prefix to full name.  Pass ``''`` as prefix to move all unprefixed tag names in the expression into the given namespace.",
+    "previous": "Hittar text för det första underelementet som matchar *match*.  *match* kan vara ett taggnamn eller en :ref:`sökväg <elementtree-xpath>`.  Returnerar textinnehållet i det första matchande elementet, eller *default* om inget element hittades. Observera att om det matchande elementet inte har något textinnehåll returneras en tom sträng. *namespaces* är en valfri mappning från namnrymdsprefix till fullständigt namn.  Ange ``''`` som prefix för att flytta alla taggnamn utan prefix i uttrycket till den angivna namnrymden.",
+    "proposal": "Hittar text för det första underelementet som matchar *match*.  *match* kan vara ett taggnamn eller en :ref:`sökväg <elementtree-xpath>`.  Returnerar textinnehållet i det första matchande elementet, eller *default* om inget element hittades. Observera att om det matchande elementet inte har något textinnehåll returneras en tom sträng. *namespaces* är en valfri mappning från namnrymdsprefix till fullständigt namn.  Ange ``''`` som prefix för att flytta alla taggnamn utan prefix i uttrycket till den angivna namnrymden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:12fe6b06e9452609f52f6c06f6791a84:l:sv",
+    "source": "Inserts *subelement* at the given position in this element.  Raises :exc:`TypeError` if *subelement* is not an :class:`Element`.",
+    "previous": "Infogar *subelement* på den angivna positionen i detta element.  Ger :exc:`TypeError` om *subelement* inte är ett :class:`Element`.",
+    "proposal": "Infogar *subelement* på den angivna positionen i detta element.  Ger :exc:`TypeError` om *subelement* inte är ett :class:`Element`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:5761829015d3d30b8ee93735a60dd61a:l:sv",
+    "source": "Creates a tree :term:`iterator` with the current element as the root. The iterator iterates over this element and all elements below it, in document (depth first) order.  If *tag* is not ``None`` or ``'*'``, only elements whose tag equals *tag* are returned from the iterator.  If the tree structure is modified during iteration, the result is undefined.",
+    "previous": "Skapar ett träd :term:`iterator` med det aktuella elementet som rot. Iteratorn itererar över detta element och alla element under det, i dokumentordning (djupet först).  Om *tag* inte är ``None`` eller ``'*'`` returneras endast element vars tagg är lika med *tag* från iteratorn.  Om trädstrukturen ändras under iterationen blir resultatet odefinierat.",
+    "proposal": "Skapar ett träd :term:`iterator` med det aktuella elementet som rot. Iteratorn itererar över detta element och alla element under det, i dokumentordning (djupet först).  Om *tag* inte är ``None`` eller ``'*'`` returneras endast element vars tagg är lika med *tag* från iteratorn.  Om trädstrukturen ändras under iterationen blir resultatet odefinierat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:d9fa3f611047fb1875688a7420ebf8af:l:sv",
+    "source": "Finds all matching subelements, by tag name or :ref:`path <elementtree-xpath>`.  Returns an iterable yielding all matching elements in document order. *namespaces* is an optional mapping from namespace prefix to full name.",
+    "previous": "Hittar alla matchande underelement, med taggnamn eller :ref:`path <elementtree-xpath>`.  Returnerar en iterabel som ger alla matchande element i dokumentordning. *namespaces* är en valfri mappning från namnrymdsprefix till fullständigt namn.",
+    "proposal": "Hittar alla matchande underelement, med taggnamn eller :ref:`path <elementtree-xpath>`.  Returnerar en iterabel som ger alla matchande element i dokumentordning. *namespaces* är en valfri mappning från namnrymdsprefix till fullständigt namn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:98545cd86b38b347a1517d5f188a305e:l:sv",
+    "source": "Creates a text iterator.  The iterator loops over this element and all subelements, in document order, and returns all inner text.",
+    "previous": "Skapar en text-iterator.  Iteratorn loopar över detta element och alla underelement, i dokumentordning, och returnerar all inre text.",
+    "proposal": "Skapar en textiterator. Iteratorn går igenom detta element och alla underelement i dokumentordning och returnerar all inre text.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:2f2e3431f00843beebdbba114fbf394c:l:sv",
+    "source": "Creates a new element object of the same type as this element.  Do not call this method, use the :func:`SubElement` factory function instead.",
+    "previous": "Skapar ett nytt elementobjekt av samma typ som detta element.  Anropa inte denna metod, använd istället fabriksfunktionen :func:`SubElement`.",
+    "proposal": "Skapar ett nytt elementobjekt av samma typ som detta element.  Anropa inte denna metod, använd i stället fabriksfunktionen :func:`SubElement`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:40d42c75eaa90fe29bb6f641cc08a723:l:sv",
+    "source": "Removes *subelement* from the element.  Unlike the find\\* methods this method compares elements based on the instance identity, not on tag value or contents.",
+    "previous": "Tar bort *subelement* från elementet.  Till skillnad från find\\*-metoderna jämför den här metoden element baserat på instansidentiteten, inte på taggens värde eller innehåll.",
+    "proposal": "Tar bort *subelement* från elementet.  Till skillnad från find\\*-metoderna jämför den här metoden element baserat på instansidentiteten, inte på taggens värde eller innehåll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:92dab1a38947e7ce33a924512457d495:l:sv",
+    "source": ":class:`Element` objects also support the following sequence type methods for working with subelements: :meth:`~object.__delitem__`, :meth:`~object.__getitem__`, :meth:`~object.__setitem__`, :meth:`~object.__len__`.",
+    "previous": ":class:`Element`\\-objekt stöder också följande sekvensmetoder för att arbeta med underelement: :meth:`~object.__delitem__`, :meth:`~object.__getitem__`, :meth:`~object.__setitem__`, :meth:`~object.__len__`.",
+    "proposal": ":class:`Element`\\-objekt stöder också följande sekvensmetoder för att arbeta med underelement: :meth:`~object.__delitem__`, :meth:`~object.__getitem__`, :meth:`~object.__setitem__`, :meth:`~object.__len__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:a525015a47f62f3385a92659814054fe:l:sv",
+    "source": "Caution: Elements with no subelements will test as ``False``.  In a future release of Python, all elements will test as ``True`` regardless of whether subelements exist.  Instead, prefer explicit ``len(elem)`` or ``elem is not None`` tests.::",
+    "previous": "Varning för detta: Element utan underelement kommer att testas som ``False``.  I en framtida version av Python kommer alla element att testas som ``True`` oavsett om underelement existerar.  Föredra istället explicita ``len(elem)`` eller ``elem is not None`` tester.::",
+    "proposal": "Observera: Element utan underelement kommer att testas som ``False``.  I en framtida version av Python kommer alla element att testas som ``True`` oavsett om underelement existerar.  Föredra i stället uttryckliga ``len(elem)`` eller ``elem is not None``-tester.::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:fdc053c1c9416931da750c9894349507:l:sv",
+    "source": "element = root.find('foo')\n\nif not element:  # careful!\n    print(\"element not found, or element has no subelements\")\n\nif element is None:\n    print(\"element not found\")",
+    "previous": "element = root.find('foo')\n\nom inte element:  # var försiktig!\n    print(\"elementet hittades inte, eller elementet har inga underelement\")\n\nom elementet är None:\n    print(\"elementet hittades inte\")",
+    "proposal": "element = root.find('foo')\n\nif not element:  # var försiktig!\n    print(\"element not found, or element has no subelements\")\n\nif element is None:\n    print(\"element not found\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
