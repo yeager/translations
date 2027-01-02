@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:8fe0876767f13ec1b5a263d3b21813d4:l:sv",
+    "source": "Each of these magic methods can return anything at all: a Boolean, a matrix, a list, or any other Python object.  Alternatively they can raise an exception if the comparison is impossible, inconsistent, or otherwise meaningless.",
+    "previous": "Var och en av dessa magiska metoder kan returnera vad som helst: en boolesk, en matris, en lista eller något annat Python-objekt.  Alternativt kan de ge upphov till ett undantag om jämförelsen är omöjlig, inkonsekvent eller på annat sätt meningslös.",
+    "proposal": "Var och en av dessa magiska metoder kan returnera vad som helst: ett booleskt värde, en matris, en lista eller något annat Python-objekt.  Alternativt kan de ge upphov till ett undantag om jämförelsen är omöjlig, inkonsekvent eller på annat sätt meningslös.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:f1ca1b17db880dfe3403ff5c08ad935c:l:sv",
+    "source": "The built-in ``cmp(A,B)`` function can use the rich comparison machinery, and now accepts an optional argument specifying which comparison operation to use; this is given as one of the strings ``\"<\"``, ``\"<=\"``, ``\">\"``, ``\">=\"``, ``\"==\"``, or ``\"!=\"``.  If called without the optional third argument, :func:`!cmp` will only return -1, 0, or +1 as in previous versions of Python; otherwise it will call the appropriate method and can return any Python object.",
+    "previous": "Den inbyggda funktionen ``cmp(A,B)`` kan använda det rika jämförelsemaskineriet och accepterar nu ett valfritt argument som anger vilken jämförelseoperation som ska användas; detta ges som en av strängarna ``\"<\"``, ``\"<=\"``, ``\">\"``, ``\">=\"``, ``\"==\"`` eller ``\"!=\"``.  Om den anropas utan det valfria tredje argumentet kommer :func:`!cmp` bara att returnera -1, 0 eller +1 som i tidigare versioner av Python; annars kommer den att anropa lämplig metod och kan returnera vilket Python-objekt som helst.",
+    "proposal": "Den inbyggda funktionen ``cmp(A,B)`` kan använda stödet för utökade jämförelser och accepterar nu ett valfritt argument som anger vilken jämförelseoperation som ska användas; detta ges som en av strängarna ``\"<\"``, ``\"<=\"``, ``\">\"``, ``\">=\"``, ``\"==\"`` eller ``\"!=\"``.  Om den anropas utan det valfria tredje argumentet kommer :func:`!cmp` bara att returnera -1, 0 eller +1 som i tidigare versioner av Python; annars kommer den att anropa lämplig metod och kan returnera vilket Python-objekt som helst.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:e040308e16cfe9ab3275b57be2e27091:l:sv",
+    "source": "There are also corresponding changes of interest to C programmers; there's a new slot ``tp_richcmp`` in type objects and an API for performing a given rich comparison.  I won't cover the C API here, but will refer you to :pep:`207`, or to 2.1's C API documentation, for the full list of related functions.",
+    "previous": "Det finns också motsvarande förändringar av intresse för C-programmerare; det finns en ny plats ``tp_richcmp`` i typobjekt och ett API för att utföra en given rik jämförelse.  Jag kommer inte att täcka C API här, men hänvisar dig till :pep:`207`, eller till 2.1:s C API-dokumentation, för den fullständiga listan över relaterade funktioner.",
+    "proposal": "Det finns också motsvarande förändringar av intresse för C-programmerare; det finns en ny plats ``tp_richcmp`` i typobjekt och ett API för att utföra en given utökad jämförelse.  Jag kommer inte att beskriva C-API:t här, men hänvisar dig till :pep:`207`, eller till C-API-dokumentationen för 2.1, för den fullständiga listan över relaterade funktioner.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:f01dfc35b65c7cb332486342f6fe7a0d:l:sv",
+    "source": ":pep:`207` - Rich Comparisons",
+    "previous": ":pep:`207` - Jämförelser av rikedomar",
+    "proposal": ":pep:`207` - Utökade jämförelser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:9630d622eb49d0a50a0242ee6be5ff10:l:sv",
+    "source": "Written by Guido van Rossum, heavily based on earlier work by David Ascher, and implemented by Guido van Rossum.",
+    "previous": "Skrivet av Guido van Rossum, starkt baserat på tidigare arbete av David Ascher, och implementerat av Guido van Rossum.",
+    "proposal": "Skriven av Guido van Rossum, till stor del baserad på tidigare arbete av David Ascher, och implementerad av Guido van Rossum.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:6fd769deff327d548c7bc892f21fe91b:l:sv",
+    "source": "PEP 230: Warning Framework",
+    "previous": "PEP 230: Ramverk för varning",
+    "proposal": "PEP 230: Ramverk för varningar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:4aa1086c7fb5d74cac7d09a0c86ea7c2:l:sv",
+    "source": "Over its 10 years of existence, Python has accumulated a certain number of obsolete modules and features along the way.  It's difficult to know when a feature is safe to remove, since there's no way of knowing how much code uses it --- perhaps no programs depend on the feature, or perhaps many do.  To enable removing old features in a more structured way, a warning framework was added. When the Python developers want to get rid of a feature, it will first trigger a warning in the next version of Python.  The following Python version can then drop the feature, and users will have had a full release cycle to remove uses of the old feature.",
+    "previous": "Under sina 10 år har Python samlat på sig ett visst antal föråldrade moduler och funktioner längs vägen.  Det är svårt att veta när en funktion är säker att ta bort, eftersom det inte finns något sätt att veta hur mycket kod som använder den --- kanske inga program är beroende av funktionen, eller kanske många gör det.  För att göra det möjligt att ta bort gamla funktioner på ett mer strukturerat sätt lades ett varningsramverk till. När Python-utvecklarna vill bli av med en funktion utlöses först en varning i nästa version av Python.  Den följande Python-versionen kan sedan ta bort funktionen, och användarna har haft en hel versionscykel på sig att ta bort användningen av den gamla funktionen.",
+    "proposal": "Under sina 10 år har Python samlat på sig ett visst antal föråldrade moduler och funktioner längs vägen.  Det är svårt att veta när det är säkert att ta bort en funktion, eftersom det inte finns något sätt att veta hur mycket kod som använder den --- kanske inga program är beroende av funktionen, eller kanske många gör det.  För att göra det möjligt att ta bort gamla funktioner på ett mer strukturerat sätt lades ett varningsramverk till. När Python-utvecklarna vill bli av med en funktion utlöses först en varning i nästa version av Python.  Den följande Python-versionen kan sedan ta bort funktionen, och användarna har haft en hel versionscykel på sig att sluta använda den gamla funktionen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:6468214623d4363bd47f0ca2c4139f38:l:sv",
+    "source": "Python 2.1 adds the warning framework to be used in this scheme.  It adds a :mod:`warnings` module that provide functions to issue warnings, and to filter out warnings that you don't want to be displayed. Third-party modules can also use this framework to deprecate old features that they no longer wish to support.",
+    "previous": "Python 2.1 lägger till ett ramverk för varningar som kan användas i detta system.  Det lägger till en :mod:`warnings`-modul som tillhandahåller funktioner för att utfärda varningar och för att filtrera bort varningar som du inte vill ska visas. Tredjepartsmoduler kan också använda det här ramverket för att avskriva gamla funktioner som de inte längre vill stödja.",
+    "proposal": "Python 2.1 lägger till ett ramverk för varningar som kan användas i detta system.  Det lägger till en :mod:`warnings`-modul som tillhandahåller funktioner för att utfärda varningar och för att filtrera bort varningar som du inte vill ska visas. Tredjepartsmoduler kan också använda det här ramverket för att markera gamla funktioner som föråldrade som de inte längre vill stödja.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:1e2964d30605ad6b72bd5e00f3e455f7:l:sv",
+    "source": "For example, in Python 2.1 the :mod:`!regex` module is deprecated, so importing it causes a warning to be printed::",
+    "previous": "Till exempel, i Python 2.1 är modulen :mod:`!regex` föråldrad, så import av den orsakar en varning som skrivs ut::",
+    "proposal": "I Python 2.1 är modulen :mod:`!regex` föråldrad, så import av den gör att en varning skrivs ut::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:987d44b1e89fc32432acc510a90a8b12:l:sv",
+    "source": ">>> import regex\n__main__:1: DeprecationWarning: the regex module\n         is deprecated; please use the re module\n>>>",
+    "previous": ">>> import regex\n__main__:1: DeprecationWarning: regex-modulen\n         är föråldrad; använd re-modulen\n>>>",
+    "proposal": ">>> import regex\n__main__:1: DeprecationWarning: the regex module\n         is deprecated; please use the re module\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:4279fdb7a5ae01cdbdab38d856bd4865:l:sv",
+    "source": "Warnings can be issued by calling the :func:`warnings.warn` function::",
+    "previous": "Varningar kan utfärdas genom att anropa funktionen :func:`warnings.warn`::",
+    "proposal": "Varningar kan utfärdas genom att anropa funktionen :func:`warnings.warn`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:df5c520fa1ac60bc0bf45a11b287e2e8:l:sv",
+    "source": "warnings.warn(\"feature X no longer supported\")",
+    "previous": "warnings.warn(\"funktion X stöds inte längre\")",
+    "proposal": "warnings.warn(\"feature X no longer supported\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:df8cbad1fa90e24b2758bc9d6a79b499:l:sv",
+    "source": "The first parameter is the warning message; an additional optional parameters can be used to specify a particular warning category.",
+    "previous": "Den första parametern är varningsmeddelandet; ytterligare valfria parametrar kan användas för att ange en viss varningskategori.",
+    "proposal": "Den första parametern är varningsmeddelandet. Ytterligare en valfri parameter kan ange vilken kategori varningen tillhör.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:943380cc9eabd66c69f7dd5834023c31:l:sv",
+    "source": "Filters can be added to disable certain warnings; a regular expression pattern can be applied to the message or to the module name in order to suppress a warning.  For example, you may have a program that uses the :mod:`!regex` module and not want to spare the time to convert it to use the :mod:`re` module right now.  The warning can be suppressed by calling ::",
+    "previous": "Filter kan läggas till för att inaktivera vissa varningar; ett reguljärt uttrycksmönster kan tillämpas på meddelandet eller på modulnamnet för att undertrycka en varning.  Du kanske till exempel har ett program som använder modulen :mod:`!regex` och inte vill ta dig tid att konvertera det till att använda modulen :mod:`re` just nu.  Varningen kan undertryckas genom att anropa ::",
+    "proposal": "Filter kan läggas till för att inaktivera vissa varningar; ett reguljärt uttrycksmönster kan tillämpas på meddelandet eller på modulnamnet för att undertrycka en varning.  Du kanske till exempel har ett program som använder modulen :mod:`!regex` och inte vill ta dig tid att konvertera det till att använda modulen :mod:`re` just nu.  Varningen kan undertryckas genom att anropa ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:c022b9c77acaa5f572f1e072596debf0:l:sv",
+    "source": "import warnings\nwarnings.filterwarnings(action = 'ignore',\n                        message='.*regex module is deprecated',\n                        category=DeprecationWarning,\n                        module = '__main__')",
+    "previous": "import varningar\nwarnings.filterwarnings(åtgärd = 'ignorera',\n                        message='.*regex-modulen är föråldrad',\n                        kategori=DeprecationWarning,\n                        modul = '__main__')",
+    "proposal": "import warnings\nwarnings.filterwarnings(action = 'ignore',\n                        message='.*regex module is deprecated',\n                        category=DeprecationWarning,\n                        module = '__main__')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:ee13198f5b2876e28381617fb75769ce:l:sv",
+    "source": "This adds a filter that will apply only to warnings of the class :class:`DeprecationWarning` triggered in the :mod:`__main__` module, and applies a regular expression to only match the message about the :mod:`!regex` module being deprecated, and will cause such warnings to be ignored.  Warnings can also be printed only once, printed every time the offending code is executed, or turned into exceptions that will cause the program to stop (unless the exceptions are caught in the usual way, of course).",
+    "previous": "Detta lägger till ett filter som endast gäller för varningar av klassen :class:`DeprecationWarning` som utlöses i modulen :mod:`__main__`, och tillämpar ett reguljärt uttryck som endast matchar meddelandet om att modulen :mod:`!regex` är föråldrad, och gör att sådana varningar ignoreras.  Varningar kan också skrivas ut endast en gång, skrivas ut varje gång den felaktiga koden exekveras eller omvandlas till undantag som gör att programmet stoppas (om inte undantagen fångas på vanligt sätt, förstås).",
+    "proposal": "Detta lägger till ett filter som endast gäller för varningar av klassen :class:`DeprecationWarning` som utlöses i modulen :mod:`__main__`, och tillämpar ett reguljärt uttryck som endast matchar meddelandet om att modulen :mod:`!regex` är föråldrad, och gör att sådana varningar ignoreras.  Varningar kan också skrivas ut endast en gång, skrivas ut varje gång koden som utlöser varningen exekveras eller omvandlas till undantag som gör att programmet stoppas (om inte undantagen fångas på vanligt sätt, förstås).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:45ea333dd16dc20db9031e14d4b6aea9:l:sv",
+    "source": "Functions were also added to Python's C API for issuing warnings; refer to PEP 230 or to Python's API documentation for the details.",
+    "previous": "Funktioner har också lagts till i Pythons C API för att utfärda varningar; se PEP 230 eller Pythons API-dokumentation för mer information.",
+    "proposal": "Funktioner har också lagts till i Pythons C API för att utfärda varningar; se PEP 230 eller Pythons API-dokumentation för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:0633cd886eb706083794703e54fdf3bb:l:sv",
+    "source": ":pep:`5` - Guidelines for Language Evolution",
+    "previous": ":pep:`5` - Riktlinjer för språkutveckling",
+    "proposal": ":pep:`5` - Riktlinjer för språkutveckling",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:a4cf53e8e61682b57309d627e235a763:l:sv",
+    "source": "Written by Paul Prescod, to specify procedures to be followed when removing old features from Python.  The policy described in this PEP hasn't been officially adopted, but the eventual policy probably won't be too different from Prescod's proposal.",
+    "previous": "Skriven av Paul Prescod, för att specificera procedurer som ska följas när man tar bort gamla funktioner från Python.  Policyn som beskrivs i denna PEP har inte officiellt antagits, men den slutliga policyn kommer förmodligen inte att skilja sig alltför mycket från Prescods förslag.",
+    "proposal": "Paul Prescod skrev den för att ange procedurer som ska följas när man tar bort gamla funktioner från Python.  Policyn som beskrivs i denna PEP har inte officiellt antagits, men den slutliga policyn kommer förmodligen inte att skilja sig alltför mycket från Prescods förslag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:729b8b27da724423c2424f54a0db5cf4:l:sv",
+    "source": ":pep:`230` - Warning Framework",
+    "previous": ":pep:`230` - Varning för ramverk",
+    "proposal": ":pep:`230` - Ramverk för varningar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:1c2205eff1075da19a38164c30bbfaaf:l:sv",
+    "source": "Written and implemented by Guido van Rossum.",
+    "previous": "Skriven och implementerad av Guido van Rossum.",
+    "proposal": "Skriven och implementerad av Guido van Rossum.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:11f5a7ed57015d5110a9b667d41ffed5:l:sv",
+    "source": "PEP 229: New Build System",
+    "previous": "PEP 229: Nybyggt system",
+    "proposal": "PEP 229: Nytt byggsystem",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:e2dccfd458c50477ecebc3e6becfcd06:l:sv",
+    "source": "When compiling Python, the user had to go in and edit the :file:`Modules/Setup` file in order to enable various additional modules; the default set is relatively small and limited to modules that compile on most Unix platforms. This means that on Unix platforms with many more features, most notably Linux, Python installations often don't contain all useful modules they could.",
+    "previous": "När Python kompilerades var användaren tvungen att gå in och redigera filen :file:`Modules/Setup` för att aktivera olika tilläggsmoduler; standarduppsättningen är relativt liten och begränsad till moduler som kompileras på de flesta Unix-plattformar. Detta innebär att på Unix-plattformar med många fler funktioner, framför allt Linux, innehåller Python-installationer ofta inte alla användbara moduler som de skulle kunna innehålla.",
+    "proposal": "När Python kompilerades var användaren tvungen att gå in och redigera filen :file:`Modules/Setup` för att aktivera olika tilläggsmoduler; standarduppsättningen är relativt liten och begränsad till moduler som kompileras på de flesta Unix-plattformar. Detta innebär att på Unix-plattformar med stöd för fler moduler, framför allt Linux, innehåller Python-installationer ofta inte alla användbara moduler som de skulle kunna innehålla.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:aab88eec8337ed415d79e5d5898b52d9:l:sv",
+    "source": "Python 2.0 added the Distutils, a set of modules for distributing and installing extensions.  In Python 2.1, the Distutils are used to compile much of the standard library of extension modules, autodetecting which ones are supported on the current machine.  It's hoped that this will make Python installations easier and more featureful.",
+    "previous": "I Python 2.0 tillkom Distutils, en uppsättning moduler för distribution och installation av tillägg.  I Python 2.1 används Distutils för att kompilera en stor del av standardbiblioteket med tilläggsmoduler och automatiskt upptäcka vilka som stöds på den aktuella maskinen.  Förhoppningen är att detta ska göra Python-installationer enklare och mer funktionsrika.",
+    "proposal": "I Python 2.0 tillkom Distutils, en uppsättning moduler för distribution och installation av tillägg.  I Python 2.1 används Distutils för att kompilera en stor del av standardbiblioteket med tilläggsmoduler och automatiskt upptäcka vilka som stöds på den aktuella maskinen.  Förhoppningen är att detta ska göra Python-installationer enklare och mer kompletta.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:0852f2013a11e7a8e8ddf6c7145a51c5:l:sv",
+    "source": "Instead of having to edit the :file:`Modules/Setup` file in order to enable modules, a :file:`setup.py` script in the top directory of the Python source distribution is run at build time, and attempts to discover which modules can be enabled by examining the modules and header files on the system.  If a module is configured in :file:`Modules/Setup`, the :file:`setup.py` script won't attempt to compile that module and will defer to the :file:`Modules/Setup` file's contents.  This provides a way to specific any strange command-line flags or libraries that are required for a specific platform.",
+    "previous": "Istället för att behöva redigera filen :file:`Modules/Setup` för att aktivera moduler, körs skriptet :file:`setup.py` i den översta katalogen i Python-källdistributionen vid byggtiden och försöker upptäcka vilka moduler som kan aktiveras genom att undersöka modulerna och header-filerna på systemet.  Om en modul är konfigurerad i :file:`Modules/Setup`, kommer skriptet :file:`setup.py` inte att försöka kompilera den modulen utan kommer att hänvisa till innehållet i :file:`Modules/Setup`.  Detta ger ett sätt att specificera eventuella konstiga kommandoradsflaggor eller bibliotek som krävs för en viss plattform.",
+    "proposal": "I stället för att användaren behöver redigera filen :file:`Modules/Setup` för att aktivera moduler körs skriptet :file:`setup.py` i källdistributionens rotkatalog vid bygget. Det undersöker systemets moduler och headerfiler för att avgöra vilka moduler som kan aktiveras. Om en modul har konfigurerats i :file:`Modules/Setup` försöker skriptet inte kompilera den, utan följer filens innehåll. På så sätt går det att ange särskilda kommandoradsflaggor eller bibliotek som en viss plattform kräver.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:ac165cef3373012292c9d1c5f899b818:l:sv",
+    "source": "In another far-reaching change to the build mechanism, Neil Schemenauer restructured things so Python now uses a single makefile that isn't recursive, instead of makefiles in the top directory and in each of the :file:`Python/`, :file:`Parser/`, :file:`Objects/`, and :file:`Modules/` subdirectories.  This makes building Python faster and also makes hacking the Makefiles clearer and simpler.",
+    "previous": "I en annan långtgående förändring av byggmekanismen har Neil Schemenauer omstrukturerat saker så att Python nu använder en enda makefile som inte är rekursiv, istället för makefiles i toppkatalogen och i var och en av underkatalogerna :file:`Python/`, :file:`Parser/`, :file:`Objects/` och :file:`Modules/`.  Detta gör det snabbare att bygga Python och gör det också tydligare och enklare att hacka Makefiles.",
+    "proposal": "I en annan långtgående förändring av byggmekanismen har Neil Schemenauer strukturerat om bygget så att Python nu använder en enda makefile som inte är rekursiv, i stället för makefiles i toppkatalogen och i var och en av underkatalogerna :file:`Python/`, :file:`Parser/`, :file:`Objects/` och :file:`Modules/`.  Detta gör det snabbare att bygga Python och gör det också tydligare och enklare att ändra i Makefile-filer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:464309429b87a7be4c606330f95ae9d7:l:sv",
+    "source": ":pep:`229` - Using Distutils to Build Python",
+    "previous": ":pep:`229` - Använda Distutils för att bygga Python",
+    "proposal": ":pep:`229` - Använda Distutils för att bygga Python",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:cc0ec424a954386f48f1744ceb558bc2:l:sv",
+    "source": "Written and implemented by A.M. Kuchling.",
+    "previous": "Skriven och implementerad av A.M. Kuchling.",
+    "proposal": "Skriven och implementerad av A.M. Kuchling.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:056b847ddc10404443e2862cffb37c71:l:sv",
+    "source": "PEP 205: Weak References",
+    "previous": "PEP 205: Svaga referenser",
+    "proposal": "PEP 205: Svaga referenser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:17f5dc55e8fe12c54696feb8919f46b8:l:sv",
+    "source": "Weak references, available through the :mod:`weakref` module, are a minor but useful new data type in the Python programmer's toolbox.",
+    "previous": "Svaga referenser, som är tillgängliga via modulen :mod:`weakref`, är en mindre men användbar ny datatyp i Python-programmerarens verktygslåda.",
+    "proposal": "Svaga referenser, som är tillgängliga via modulen :mod:`weakref`, är en mindre men användbar ny datatyp för Python-programmerare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:1620f304a440ecee69d847c94d736bf9:l:sv",
+    "source": "Storing a reference to an object (say, in a dictionary or a list) has the side effect of keeping that object alive forever.  There are a few specific cases where this behaviour is undesirable, object caches being the most common one, and another being circular references in data structures such as trees.",
+    "previous": "Att lagra en referens till ett objekt (t.ex. i en ordbok eller en lista) har som bieffekt att objektet hålls vid liv för alltid.  Det finns några specifika fall där detta beteende inte är önskvärt, objektcacher är det vanligaste, och ett annat är cirkulära referenser i datastrukturer som träd.",
+    "proposal": "Att lagra en referens till ett objekt (t.ex. i en ordbok eller en lista) har som bieffekt att objektet hålls vid liv så länge referensen finns.  Det finns några specifika fall där detta beteende inte är önskvärt, objektcacheminnen är det vanligaste, och ett annat är cirkulära referenser i datastrukturer som träd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:e70b481948f9d654d348f882e1e0c7c5:l:sv",
+    "source": "For example, consider a memoizing function that caches the results of another function ``f(x)`` by storing the function's argument and its result in a dictionary::",
+    "previous": "Tänk till exempel på en memoiseringsfunktion som cachelagrar resultaten av en annan funktion ``f(x)`` genom att lagra funktionens argument och dess resultat i en ordbok::",
+    "proposal": "Tänk till exempel på en memoiseringsfunktion som cachelagrar resultaten av en annan funktion ``f(x)`` genom att lagra funktionens argument och dess resultat i en ordbok::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:224b9920058519992cd080b2af95760d:l:sv",
+    "source": "_cache = {}\ndef memoize(x):\n    if _cache.has_key(x):\n        return _cache[x]\n\n    retval = f(x)\n\n    # Cache the returned object\n    _cache[x] = retval\n\n    return retval",
+    "previous": "_cache = {}\ndef memoize(x):\n    if _cache.has_key(x):\n        return _cache[x]\n\n    retval = f(x)\n\n    # Cacha det returnerade objektet\n    _cache[x] = retval\n\n    returnera retval",
+    "proposal": "_cache = {}\ndef memoize(x):\n    if _cache.has_key(x):\n        return _cache[x]\n\n    retval = f(x)\n\n    # Lagra det returnerade objektet i cachen\n    _cache[x] = retval\n\n    return retval",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:ff4134320c6635fccbcd077c50cd0232:l:sv",
+    "source": "This version works for simple things such as integers, but it has a side effect; the ``_cache`` dictionary holds a reference to the return values, so they'll never be deallocated until the Python process exits and cleans up. This isn't very noticeable for integers, but if :func:`!f` returns an object, or a data structure that takes up a lot of memory, this can be a problem.",
+    "previous": "Den här versionen fungerar för enkla saker som heltal, men den har en bieffekt; ``_cache``-ordlistan innehåller en referens till returvärdena, så de kommer aldrig att avallokeras förrän Python-processen avslutas och rensas upp. Detta är inte särskilt märkbart för heltal, men om :func:`!f` returnerar ett objekt, eller en datastruktur som tar upp mycket minne, kan detta vara ett problem.",
+    "proposal": "Den här versionen fungerar för enkla saker som heltal, men den har en bieffekt; ``_cache``-ordboken innehåller en referens till returvärdena, så de kommer aldrig att frigöras förrän Python-processen avslutas och rensas upp. Detta är inte särskilt märkbart för heltal, men om :func:`!f` returnerar ett objekt, eller en datastruktur som tar upp mycket minne, kan detta vara ett problem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:42708bdaee67a9ebbe3cb97a11f5bb00:l:sv",
+    "source": "Weak references provide a way to implement a cache that won't keep objects alive beyond their time.  If an object is only accessible through weak references, the object will be deallocated and the weak references will now indicate that the object it referred to no longer exists.  A weak reference to an object *obj* is created by calling ``wr = weakref.ref(obj)``.  The object being referred to is returned by calling the weak reference as if it were a function: ``wr()``.  It will return the referenced object, or ``None`` if the object no longer exists.",
+    "previous": "Svaga referenser är ett sätt att implementera en cache som inte håller objekt vid liv längre än vad som är nödvändigt.  Om ett objekt endast är tillgängligt via svaga referenser kommer objektet att avallokeras och de svaga referenserna kommer nu att indikera att objektet som det hänvisade till inte längre existerar.  En svag referens till ett objekt *obj* skapas genom att anropa ``wr = weakref.ref(obj)``.  Objektet som refereras till returneras genom att anropa den svaga referensen som om den vore en funktion: ``wr()``.  Den returnerar det refererade objektet, eller ``None`` om objektet inte längre existerar.",
+    "proposal": "Svaga referenser är ett sätt att implementera en cache som inte håller objekt vid liv längre än vad som är nödvändigt.  Om ett objekt endast är tillgängligt via svaga referenser kommer objektet att avallokeras och de svaga referenserna kommer nu att indikera att objektet som det hänvisade till inte längre existerar.  En svag referens till ett objekt *obj* skapas genom att anropa ``wr = weakref.ref(obj)``.  Objektet som refereras till returneras genom att anropa den svaga referensen som om den vore en funktion: ``wr()``.  Den returnerar det refererade objektet, eller ``None`` om objektet inte längre existerar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:ddc886fad7c87e5896d33be20f618a46:l:sv",
+    "source": "This makes it possible to write a :func:`!memoize` function whose cache doesn't keep objects alive, by storing weak references in the cache. ::",
+    "previous": "Detta gör det möjligt att skriva en :func:`!memoize`-funktion vars cache inte håller objekt vid liv, genom att lagra svaga referenser i cacheminnet. ::",
+    "proposal": "Detta gör det möjligt att skriva en :func:`!memoize`-funktion vars cache inte håller objekt vid liv, genom att lagra svaga referenser i cacheminnet. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:f584ef95155b9116f6d68e0a592fdaa6:l:sv",
+    "source": "_cache = {}\ndef memoize(x):\n    if _cache.has_key(x):\n        obj = _cache[x]()\n        # If weak reference object still exists,\n        # return it\n        if obj is not None: return obj\n\n    retval = f(x)\n\n    # Cache a weak reference\n    _cache[x] = weakref.ref(retval)\n\n    return retval",
+    "previous": "_cache = {}\ndef memoize(x):\n    if _cache.has_key(x):\n        obj = _cache[x]()\n        # Om objektet med svag referens fortfarande existerar,\n        # returnera det\n        om obj inte är None: returnera obj\n\n    retval = f(x)\n\n    # Cache en svag referens\n    _cache[x] = weakref.ref(retval)\n\n    returnera retval",
+    "proposal": "_cache = {}\ndef memoize(x):\n    if _cache.has_key(x):\n        obj = _cache[x]()\n        # Om objektet som den svaga referensen pekar på finns kvar,\n        # returnera det\n        if obj is not None: return obj\n\n    retval = f(x)\n\n    # Lagra en svag referens i cachen\n    _cache[x] = weakref.ref(retval)\n\n    return retval",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:d659bbd5a1feb0a4ae5e7e9eacafb9dc:l:sv",
+    "source": "The :mod:`weakref` module also allows creating proxy objects which behave like weak references --- an object referenced only by proxy objects is deallocated -- but instead of requiring an explicit call to retrieve the object, the proxy transparently forwards all operations to the object as long as the object still exists.  If the object is deallocated, attempting to use a proxy will cause a :exc:`!weakref.ReferenceError` exception to be raised. ::",
+    "previous": "Modulen :mod:`weakref` gör det också möjligt att skapa proxyobjekt som beter sig som svaga referenser --- ett objekt som endast refereras av proxyobjekt avallokeras -- men istället för att kräva ett explicit anrop för att hämta objektet, vidarebefordrar proxyn transparent alla operationer till objektet så länge objektet fortfarande existerar.  Om objektet är deallokerat kommer försök att använda en proxy att orsaka ett :exc:`!weakref.ReferenceError` undantag. ::",
+    "proposal": "Modulen :mod:`weakref` gör det också möjligt att skapa proxyobjekt som beter sig som svaga referenser --- ett objekt som endast refereras av proxyobjekt avallokeras -- men i stället för att kräva ett explicit anrop för att hämta objektet, vidarebefordrar proxyn transparent alla operationer till objektet så länge objektet fortfarande existerar.  Om objektet är frigjort kommer försök att använda en proxy att orsaka ett :exc:`!weakref.ReferenceError`-undantag. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:1d84d40762ba6dee6fb8f062b985b4f8:l:sv",
+    "source": "proxy = weakref.proxy(obj)\nproxy.attr   # Equivalent to obj.attr\nproxy.meth() # Equivalent to obj.meth()\ndel obj\nproxy.attr   # raises weakref.ReferenceError",
+    "previous": "proxy = weakref.proxy(obj)\nproxy.attr # Likvärdig med obj.attr\nproxy.meth() # Motsvarar obj.meth()\ndel obj\nproxy.attr # ger upphov till weakref.ReferenceError",
+    "proposal": "proxy = weakref.proxy(obj)\nproxy.attr   # Motsvarar obj.attr\nproxy.meth() # Motsvarar obj.meth()\ndel obj\nproxy.attr   # ger upphov till weakref.ReferenceError",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_1:s:e0b3d6b964b262f4154715544c82ff04:l:sv",
+    "source": ":pep:`205` - Weak References",
+    "previous": ":pep:`205` - Svaga referenser",
+    "proposal": ":pep:`205` - Svaga referenser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
