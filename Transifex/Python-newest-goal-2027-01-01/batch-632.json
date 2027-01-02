@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:67b0c6697c065e79fdb6e617e1afa963:l:sv",
+    "source": "``True`` or ``1`` enable storing the dictionary ID while ``False`` or ``0`` disable it.",
+    "previous": "``True`` eller ``1`` aktiverar lagring av ordboks-ID medan ``False`` eller ``0`` inaktiverar det.",
+    "proposal": "``True`` eller ``1`` aktiverar lagring av ordboks-ID medan ``False`` eller ``0`` inaktiverar det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:b734ff28d6bd38d6a1a594f21b882783:l:sv",
+    "source": "Select how many threads will be spawned to compress in parallel. When :attr:`!nb_workers` > 0, enables multi-threaded compression, a value of ``1`` means \"one-thread multi-threaded mode\". More workers improve speed, but also increase memory usage and slightly reduce compression ratio.",
+    "previous": "Välj hur många trådar som ska skapas för att komprimera parallellt. När :attr:`!nb_workers` > 0, aktiveras komprimering med flera trådar, ett värde på ``1`` betyder \"en-tråds multitrådigt läge\". Fler arbetare förbättrar hastigheten, men ökar också minnesanvändningen och minskar komprimeringsgraden något.",
+    "proposal": "Välj hur många trådar som ska skapas för parallell komprimering. När :attr:`!nb_workers` > 0 aktiveras flertrådad komprimering. Värdet ``1`` innebär ett flertrådat läge med en tråd. Fler trådar ökar hastigheten men också minnesanvändningen och minskar komprimeringsförhållandet något.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:504d42007607365e5101b6c790021939:l:sv",
+    "source": "A value of zero disables multi-threading.",
+    "previous": "Ett värde på noll inaktiverar multi-threading.",
+    "proposal": "Ett värde på noll inaktiverar multi-threading.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:d29d5c0c11adcf3ccbc1ec9ba7698dba:l:sv",
+    "source": "Size of a compression job, in bytes. This value is enforced only when :attr:`~CompressionParameter.nb_workers` >= 1. Each compression job is completed in parallel, so this value can indirectly impact the number of active threads.",
+    "previous": "Storlek på ett komprimeringsjobb, i byte. Detta värde gäller endast när :attr:`~CompressionParameter.nb_workers` >= 1. Varje komprimeringsjobb slutförs parallellt, så det här värdet kan indirekt påverka antalet aktiva trådar.",
+    "proposal": "Storlek på ett komprimeringsjobb, i byte. Detta värde gäller endast när :attr:`~CompressionParameter.nb_workers` >= 1. Varje komprimeringsjobb slutförs parallellt, så det här värdet kan indirekt påverka antalet aktiva trådar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:8007b0caee0198b074dd8e510c969dc5:l:sv",
+    "source": "Sets how much data is reloaded from previous jobs (threads) for new jobs to be used by the look behind window during compression. This value is only used when :attr:`~CompressionParameter.nb_workers` >= 1. Acceptable values vary from 0 to 9.",
+    "previous": "Ställer in hur mycket data som laddas om från tidigare jobb (trådar) för nya jobb som ska användas av look behind-fönstret under komprimeringen. Detta värde används endast när :attr:`~CompressionParameter.nb_workers` >= 1. Godtagbara värden varierar från 0 till 9.",
+    "proposal": "Anger hur mycket data som återläses från tidigare jobb (trådar) för att sökfönstret ska kunna använda dem i nya jobb under komprimeringen. Värdet används endast när :attr:`~CompressionParameter.nb_workers` >= 1. Godtagbara värden är 0 till 9.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:49d35ebb7927e8ec4feee4945f919d81:l:sv",
+    "source": "0 means dynamically set the overlap amount",
+    "previous": "0 innebär att överlappningsmängden ställs in dynamiskt",
+    "proposal": "0 innebär att överlappningsmängden ställs in dynamiskt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:f231765db607bf8e656b7cbc4e6cc85e:l:sv",
+    "source": "1 means no overlap",
+    "previous": "1 betyder ingen överlappning",
+    "proposal": "1 betyder ingen överlappning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:bd3220084830b9bad09675b0fe3e139a:l:sv",
+    "source": "9 means use a full window size from the previous job",
+    "previous": "9 innebär att man använder en hel fönsterstorlek från föregående jobb",
+    "proposal": "9 innebär att man använder en hel fönsterstorlek från föregående jobb",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:d59396667cd0bb50a44532092a965167:l:sv",
+    "source": "Each increment halves/doubles the overlap size. \"8\" means an overlap of ``window_size/2``, \"7\" means an overlap of ``window_size/4``, etc.",
+    "previous": "Varje steg halverar/fördubblar överlappningsstorleken. \"8\" innebär en överlappning av \"window_size/2\", \"7\" innebär en överlappning av \"window_size/4\", etc.",
+    "proposal": "Varje steg halverar eller fördubblar överlappningens storlek. ”8” innebär en överlappning på ``window_size/2``, ”7” en överlappning på ``window_size/4`` och så vidare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:5fabed78d293e4a7de37bec8a46f1220:l:sv",
+    "source": "Example setting the :attr:`~.window_log_max` to the maximum size::",
+    "previous": "Exempel på inställning av :attr:`~.window_log_max` till maximal storlek::",
+    "proposal": "Exempel på inställning av :attr:`~.window_log_max` till maximal storlek::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:751fcf14416c692d5f31a1a55e454d96:l:sv",
+    "source": "Return the tuple of int bounds, ``(lower, upper)``, of a decompression parameter. This method should be called on the attribute you wish to retrieve the bounds of.",
+    "previous": "Returnerar en tupel av int-gränser, ``(lower, upper)``, för en dekomprimeringsparameter. Denna metod bör anropas på det attribut som du vill hämta gränserna för.",
+    "proposal": "Returnerar de nedre och övre heltalsgränserna för en dekomprimeringsparameter som tupeln ``(lower, upper)``. Metoden bör anropas på det attribut vars gränser du vill hämta.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:08a27c9a48b08fbeb62ba663964f9443:l:sv",
+    "source": "The base-two logarithm of the maximum size of the window used during decompression. This can be useful to limit the amount of memory used when decompressing data. A larger maximum window size leads to faster decompression.",
+    "previous": "Bas-två-logaritmen av den maximala storleken på det fönster som används vid dekomprimering. Detta kan vara användbart för att begränsa mängden minne som används vid dekomprimering av data. En större maximal fönsterstorlek leder till snabbare dekomprimering.",
+    "proposal": "Tvålogaritmen av den största storleken på fönstret som används vid dekomprimering. Detta kan användas för att begränsa mängden minne som används vid dekomprimering av data. En större maximal fönsterstorlek ger snabbare dekomprimering.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:bc8b1ef1cedfe30d6b6c1a14d6dba827:l:sv",
+    "source": "An :class:`~enum.IntEnum` containing strategies for compression. Higher-numbered strategies correspond to more complex and slower compression.",
+    "previous": "En :klass:`~enum.IntEnum` som innehåller strategier för komprimering. Högre numrerade strategier motsvarar mer komplex och långsammare komprimering.",
+    "proposal": "En :class:`~enum.IntEnum` som innehåller strategier för komprimering. Högre numrerade strategier motsvarar mer komplex och långsammare komprimering.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:233fb235aa6fa183c26964bfca5f16df:l:sv",
+    "source": "The values of attributes of :class:`!Strategy` are not necessarily stable across zstd versions. Only the ordering of the attributes may be relied upon. The attributes are listed below in order.",
+    "previous": "Värdena för attributen i :class:`!Strategy` är inte nödvändigtvis stabila i olika zstd-versioner. Endast attributens ordningsföljd kan åberopas. Attributen är listade nedan i ordning.",
+    "proposal": "Värdena för attributen i :class:`!Strategy` är inte nödvändigtvis stabila mellan zstd-versioner. Endast attributens ordningsföljd kan man förlita sig på. Attributen listas nedan i ordning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:06173584153543ec18a6b789972b3513:l:sv",
+    "source": "The following strategies are available:",
+    "previous": "Följande strategier finns tillgängliga:",
+    "proposal": "Följande strategier finns tillgängliga:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:34be95fb93511e41177dc3e09a6b3ab6:l:sv",
+    "source": "Miscellaneous",
+    "previous": "Diverse",
+    "proposal": "Diverse",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:caf2b03f6e9fdeecf4cd378c01620b13:l:sv",
+    "source": "Retrieve a :class:`FrameInfo` object containing metadata about a Zstandard frame. Frames contain metadata related to the compressed data they hold.",
+    "previous": "Hämtar ett :class:`FrameInfo`-objekt som innehåller metadata om en Zstandard-ram. Ramar innehåller metadata som är relaterade till de komprimerade data de innehåller.",
+    "proposal": "Hämtar ett :class:`FrameInfo`-objekt som innehåller metadata om en Zstandard-ram. Ramar innehåller metadata som är relaterade till de komprimerade data de innehåller.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:45681657e3eabdeca815c02334c62338:l:sv",
+    "source": "Metadata related to a Zstandard frame.",
+    "previous": "Metadata relaterade till en Zstandard-ram.",
+    "proposal": "Metadata relaterade till en Zstandard-ram.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:83391375bcf8236b4ba6b39fec431090:l:sv",
+    "source": "The size of the decompressed contents of the frame.",
+    "previous": "Storleken på det dekomprimerade innehållet i ramen.",
+    "proposal": "Storleken på det dekomprimerade innehållet i ramen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:1484b49a986aa4e9370c5b84b1b276ca:l:sv",
+    "source": "An integer representing the Zstandard dictionary ID needed for decompressing the frame. ``0`` means the dictionary ID was not recorded in the frame header. This may mean that a Zstandard dictionary is not needed, or that the ID of a required dictionary was not recorded.",
+    "previous": "Ett heltal som representerar det Zstandard Dictionary ID som behövs för att dekomprimera ramen. ``0`` betyder att ordboks-ID:t inte registrerades i ramhuvudet. Detta kan betyda att en Zstandard-ordbok inte behövs, eller att ID för en nödvändig ordbok inte registrerades.",
+    "proposal": "Ett heltal som anger ID:t för den Zstandard-ordbok som behövs för att dekomprimera ramen. ``0`` betyder att ordboks-ID:t inte registrerades i ramhuvudet. Det kan betyda att ingen Zstandard-ordbok behövs eller att ID:t för en nödvändig ordbok inte registrerades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:856ffab597e358b105d805aeaa225cb1:l:sv",
+    "source": "The default compression level for Zstandard: ``3``.",
+    "previous": "Standardkomprimeringsnivå för Zstandard: ``3``.",
+    "proposal": "Standardkomprimeringsnivå för Zstandard: ``3``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:52b7f49b76b0322d7872a8f6cdbe83c2:l:sv",
+    "source": "Version number of the runtime zstd library as a tuple of integers (major, minor, release).",
+    "previous": "Versionsnummer för runtime-biblioteket zstd som en tupel av heltal (major, minor, release).",
+    "proposal": "Versionsnumret för zstd-biblioteket vid körning som en tupel av heltal (major, minor, release).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:fd05d7f6bfc90e815087880e8e915b43:l:sv",
+    "source": "Examples",
+    "previous": "Exempel",
+    "proposal": "Exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:6310d17915709e1db68823ebb97837a2:l:sv",
+    "source": "Reading in a compressed file:",
+    "previous": "Läser in en komprimerad fil:",
+    "proposal": "Läser in en komprimerad fil:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:d2153bb266d850ffa183891a2abc9f61:l:sv",
+    "source": "Creating a compressed file:",
+    "previous": "Skapa en komprimerad fil:",
+    "proposal": "Skapa en komprimerad fil:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:1a199583d2382c493b23eb52f2a2f35c:l:sv",
+    "source": "Compressing data in memory:",
+    "previous": "Komprimering av data i minnet:",
+    "proposal": "Komprimering av data i minnet:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:34fb4b123c9a161cae4b171885f9e1f8:l:sv",
+    "source": "Incremental compression:",
+    "previous": "Inkrementell komprimering:",
+    "proposal": "Inkrementell komprimering:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:db09e3805ac4323fdf6534b9b00ad20d:l:sv",
+    "source": "from compression import zstd\n\ncomp = zstd.ZstdCompressor()\nout1 = comp.compress(b\"Some data\\n\")\nout2 = comp.compress(b\"Another piece of data\\n\")\nout3 = comp.compress(b\"Even more data\\n\")\nout4 = comp.flush()\n# Concatenate all the partial results:\nresult = b\"\".join([out1, out2, out3, out4])",
+    "previous": "från komprimering importera zstd\n\ncomp = zstd.ZstdCompressor()\nout1 = comp.compress(b\"Lite data\\n\")\nout2 = comp.compress(b\"Ännu en bit data\\n\")\nout3 = comp.compress(b\"Ännu mer data\\n\")\nout4 = comp.flush()\n# Sammankoppla alla delresultat:\nresultat = b\"\".join([out1, out2, out3, out4])",
+    "proposal": "from compression import zstd\n\ncomp = zstd.ZstdCompressor()\nout1 = comp.compress(b\"Some data\\n\")\nout2 = comp.compress(b\"Another piece of data\\n\")\nout3 = comp.compress(b\"Even more data\\n\")\nout4 = comp.flush()\n# Concatenate all the partial results:\nresult = b\"\".join([out1, out2, out3, out4])",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:5fa13c3bfc1baec82e922bcc8207924d:l:sv",
+    "source": "Writing compressed data to an already-open file:",
+    "previous": "Skriver komprimerad data till en redan öppen fil:",
+    "proposal": "Skriva komprimerade data till en redan öppen fil:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:c8e5132bed7442b8a271f8a2dc707e00:l:sv",
+    "source": "Creating a compressed file using compression parameters:",
+    "previous": "Skapa en komprimerad fil med hjälp av komprimeringsparametrar:",
+    "proposal": "Skapa en komprimerad fil med hjälp av komprimeringsparametrar:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrency:s:fb1dcf36e882e244f0b67253ff23852b:l:sv",
+    "source": "Concurrent Execution",
+    "previous": "Samtidig exekvering",
+    "proposal": "Samtidig exekvering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrency:s:4395292ef56e0e96f079517d1d45c657:l:sv",
+    "source": "Threads",
+    "previous": "Trådar",
+    "proposal": "Trådar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrency:s:b8f0d1eec969f1017642fa276613809d:l:sv",
+    "source": "The following are support modules for some of the above services:",
+    "previous": "Följande är stödmoduler för några av ovanstående tjänster:",
+    "proposal": "Följande är stödmoduler för några av ovanstående tjänster:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent:s:f335aa9de8a522b09c2f027f4519e645:l:sv",
+    "source": "The :mod:`!concurrent` package",
+    "previous": "Paketet :mod:`!concurrent`",
+    "proposal": "Paketet :mod:`!concurrent`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent:s:13c54f43437ec9b99f1132a7cffed065:l:sv",
+    "source": "This package contains the following modules:",
+    "previous": "Detta paket innehåller följande moduler:",
+    "proposal": "Detta paket innehåller följande moduler:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent:s:942e10b71d9bbd379ba18db7b081a25b:l:sv",
+    "source": ":mod:`concurrent.futures` -- Launching parallel tasks",
+    "previous": ":mod:`concurrent.futures` -- Starta parallella uppgifter",
+    "proposal": ":mod:`concurrent.futures` -- Starta parallella uppgifter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent:s:4a19dd3942bf983f919b287f9c881d5b:l:sv",
+    "source": ":mod:`concurrent.interpreters` -- Multiple interpreters in the same process",
+    "previous": ":mod:`concurrent.interpreters` -- Flera tolkar i samma process",
+    "proposal": ":mod:`concurrent.interpreters` -- Flera tolkar i samma process",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:07ee4ccfa8b7f22e194bd01cf16f4e92:l:sv",
+    "source": ":mod:`!concurrent.futures` --- Launching parallel tasks",
+    "previous": ":mod:`!concurrent.futures` --- Starta parallella uppgifter",
+    "proposal": ":mod:`!concurrent.futures` --- Starta parallella uppgifter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:07b3769409482b40b3f53fd95ca5f619:l:sv",
+    "source": "**Source code:** :source:`Lib/concurrent/futures/thread.py`, :source:`Lib/concurrent/futures/process.py`, and :source:`Lib/concurrent/futures/interpreter.py`",
+    "previous": "**Källkod:** :source:`Lib/concurrent/futures/thread.py`, :source:`Lib/concurrent/futures/process.py`, och :source:`Lib/concurrent/futures/interpreter.py`",
+    "proposal": "**Källkod:** :source:`Lib/concurrent/futures/thread.py`, :source:`Lib/concurrent/futures/process.py`, och :source:`Lib/concurrent/futures/interpreter.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_futures:s:62f8c4db2bce103c844c78cb885aed34:l:sv",
+    "source": "The asynchronous execution can be performed with threads, using :class:`ThreadPoolExecutor` or :class:`InterpreterPoolExecutor`, or separate processes, using :class:`ProcessPoolExecutor`. Each implements the same interface, which is defined by the abstract :class:`Executor` class.",
+    "previous": "Den asynkrona exekveringen kan utföras med trådar, med hjälp av :class:`ThreadPoolExecutor` eller :class:`InterpreterPoolExecutor`, eller separata processer, med hjälp av :class:`ProcessPoolExecutor`. Alla implementerar samma gränssnitt, som definieras av den abstrakta klassen :class:`Executor`.",
+    "proposal": "Den asynkrona exekveringen kan utföras med trådar, med hjälp av :class:`ThreadPoolExecutor` eller :class:`InterpreterPoolExecutor`, eller separata processer, med hjälp av :class:`ProcessPoolExecutor`. Alla implementerar samma gränssnitt, som definieras av den abstrakta klassen :class:`Executor`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
