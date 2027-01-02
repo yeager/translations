@@ -1,0 +1,93 @@
+diff --git a/DESCRIPTION b/DESCRIPTION
+index 338a0be..c2fac9e 100644
+--- a/DESCRIPTION
++++ b/DESCRIPTION
+@@ -1,7 +1,7 @@
+ Package: jaspAcceptanceSampling
+ Type: Package
+ Title: Lot sampling for acceptance/rejection of lots
+-Version: 0.96.5.3
++Version: 0.96.5.5
+ Date: 2022-09-12
+ Author: JASP Team
+ Website: jasp-stats.org
+diff --git a/NEWS.md b/NEWS.md
+index 27eb7a1..20caa05 100644
+--- a/NEWS.md
++++ b/NEWS.md
+@@ -1,3 +1,10 @@
++# jaspAcceptanceSampling (development version)
++
++## Fixed
++
++- Make sampling-plan and lot-decision messages translatable as complete sentences.
++- Use Qt placeholders in multiple-plan stage labels so row numbers are displayed.
++
+ # jaspAcceptanceSampling Changelog
+ 
+ > **HOW TO READ AND UPDATE THIS CHANGELOG:**
+diff --git a/R/commonFunctionsAcceptSampling.R b/R/commonFunctionsAcceptSampling.R
+index dd42ea0..0c5c323 100644
+--- a/R/commonFunctionsAcceptSampling.R
++++ b/R/commonFunctionsAcceptSampling.R
+@@ -339,7 +339,11 @@ assessPlan <- function(jaspContainer, pos, depend_vars, oc_plan, options, type)
+   if (!is.null(jaspContainer[["riskTable"]])) {
+     return ()
+   }
+-  table <- createJaspTable(title = gettextf("Current plan <b>CAN %s</b> meet the specified risk point(s).", ifelse(assess$OK, "", "NOT")))
++  planTitle <- if (assess$OK)
++    gettext("Current plan <b>CAN</b> meet the specified risk points.")
++  else
++    gettext("Current plan <b>CANNOT</b> meet the specified risk points.")
++  table <- createJaspTable(title = planTitle)
+   table$dependOn(dependencies)
+   table$addColumnInfo(name = "col_1", title = "", type = "string")
+   table$addColumnInfo(name = "col_2", title = gettext("Proportion Non-conforming"), type = "number")
+diff --git a/R/decideVariableLots.R b/R/decideVariableLots.R
+index c5bc4b0..2721d8c 100644
+--- a/R/decideVariableLots.R
++++ b/R/decideVariableLots.R
+@@ -219,7 +219,11 @@ DecideVariableLotsInternal <- function(jaspResults, dataset = NULL, options, ...
+   # Show the decision for the lot.
+   if (!is.null(decision)) {
+     if (is.null(lotContainer[["decision_output"]])) {
+-      decisionOutput <- createJaspHtml(text = gettextf("<u>Decision:</u> <b>%s</b> lot.", ifelse(decision == TRUE, "Accept", "Reject")), position = 2)
++      decisionText <- if (decision == TRUE)
++        gettext("<u>Decision:</u> <b>Accept</b> the lot.")
++      else
++        gettext("<u>Decision:</u> <b>Reject</b> the lot.")
++      decisionOutput <- createJaspHtml(text = decisionText, position = 2)
+       decisionOutput$position <- 2
+       lotContainer[["decision_output"]] <- decisionOutput
+     }
+diff --git a/inst/qml/common/PlanMultiple.qml b/inst/qml/common/PlanMultiple.qml
+index 1998f5c..8d36162 100644
+--- a/inst/qml/common/PlanMultiple.qml
++++ b/inst/qml/common/PlanMultiple.qml
+@@ -72,7 +72,7 @@ Group
+ 						id:						sampleSize
+ 						defaultValue:			30
+ 						min:					1
+-						placeholderText:		qsTr("n %d").arg(rowIndex + 1)
++						placeholderText:		qsTr("n %1").arg(rowIndex + 1)
+ 						fieldWidth:				50 * preferencesModel.uiScale
+ 						useExternalBorder:		false
+ 						showBorder:				true
+@@ -88,7 +88,7 @@ Group
+ 						label: 					""
+ 						defaultValue:			rowIndex * 3
+ 						min:					0
+-						placeholderText:		qsTr("c %d").arg(rowIndex + 1)
++						placeholderText:		qsTr("c %1").arg(rowIndex + 1)
+ 						fieldWidth:				50 * preferencesModel.uiScale
+ 						useExternalBorder:		false
+ 						showBorder:				true
+@@ -104,7 +104,7 @@ Group
+ 						label: 					""
+ 						defaultValue:			(rowIndex + 1) == multiplePlanStages.values ? (rowIndex * 3 + 1) : (rowIndex * 3 + 2)
+ 						min:					1
+-						placeholderText:		qsTr("r %d").arg(rowIndex + 1)
++						placeholderText:		qsTr("r %1").arg(rowIndex + 1)
+ 						fieldWidth:				50 * preferencesModel.uiScale
+ 						useExternalBorder:		false
+ 						showBorder:				true

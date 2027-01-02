@@ -1,0 +1,156 @@
+diff --git a/DESCRIPTION b/DESCRIPTION
+index 525fd6c..a84932b 100644
+--- a/DESCRIPTION
++++ b/DESCRIPTION
+@@ -1,7 +1,7 @@
+ Package: jaspCochrane
+ Type: Package
+ Title: Cochrane Module for JASP
+-Version: 0.96.4.3
++Version: 0.96.4.5
+ Date: 2022-10-05
+ Author: JASP Team
+ Website: jasp-stats.org
+diff --git a/NEWS.md b/NEWS.md
+index 142f011..293a5df 100644
+--- a/NEWS.md
++++ b/NEWS.md
+@@ -16,6 +16,11 @@
+ 
+ # jaspCochrane (development version)
+ 
++## Fixed
++- Use translated random-effect model names in model averaging and random-effects-only tables, and the module translation domain for evidence captions.
++- Keep plotmath spacing outside translation keys so profile plot labels match their catalogue entries.
++
++
+ 
+ 
+ ---
+diff --git a/R/bayesianmetaanalysiscommon.R b/R/bayesianmetaanalysiscommon.R
+index 6b6b47d..0b2c7a2 100644
+--- a/R/bayesianmetaanalysiscommon.R
++++ b/R/bayesianmetaanalysiscommon.R
+@@ -706,13 +706,13 @@
+   modelOrderedH1 <- gettextf("Ordered H%s", "\u2081")
+ 
+   if(options$model == "averaging"){
+-    model <- c(modelFixedH0, modelFixedH1, modelRandomH0, "Random H\u2081")
++    model <- c(modelFixedH0, modelFixedH1, modelRandomH0, modelRandomH1)
+   }
+   if(options$model == "fixed"){
+     model <- c(modelFixedH0, modelFixedH1)
+   }
+   if(options$model == "random"){
+-    model <- c(modelRandomH0, "Random H\u2081")
++    model <- c(modelRandomH0, modelRandomH1)
+   }
+   if(options$model == "constrainedRandom"){
+     model <- c(modelFixedH0, modelFixedH1, modelOrderedH1, modelRandomH1)
+@@ -1706,7 +1706,7 @@
+     idx               <- findInterval(BF, c(1, 3, 10, 30, 100), rightmost.closed = FALSE)
+     evidenceLevel     <- jaspGraphs:::fixTranslationForExpression(allEvidenceLabels[idx])
+ 
+-    evidenceFor <- gettextf("Evidence for %s:", modelEvidence, domain="R-jaspGraphs")
++    evidenceFor <- gettextf("Evidence for %s:", modelEvidence)
+     evidenceFor <- jaspGraphs:::fixTranslationForExpression(evidenceFor)
+     evidenceTxt <- jaspGraphs:::parseThis(c(evidenceLevel, evidenceFor))
+   }
+diff --git a/R/classicalmetaanalysiscommon.R b/R/classicalmetaanalysiscommon.R
+index fb55383..8e391f8 100644
+--- a/R/classicalmetaanalysiscommon.R
++++ b/R/classicalmetaanalysiscommon.R
+@@ -866,8 +866,8 @@
+     lls[i] <- c(logLik(res))
+   }
+ 
+-  xlab         <- bquote(paste(tau^2, .(gettext(" Value"))))
+-  title        <- bquote(paste(.(gettext("Profile Plot for ")), tau^2))
++  xlab         <- bquote(paste(tau^2, " ", .(gettext("Value"))))
++  title        <- bquote(paste(.(gettext("Profile Plot for")), " ", tau^2))
+   profile.data <- data.frame(tau2 = vcs, ll = lls)
+ 
+   ylim <- c(min(lls, logLik(x)[1]), max(lls, logLik(x)[1] + 0.001*abs(logLik(x)[1])))
+diff --git a/tests/testthat/test-regression-cochranecontinuousbayesianmetaanalysis.R b/tests/testthat/test-regression-cochranecontinuousbayesianmetaanalysis.R
+new file mode 100644
+index 0000000..ad2d489
+--- /dev/null
++++ b/tests/testthat/test-regression-cochranecontinuousbayesianmetaanalysis.R
+@@ -0,0 +1,39 @@
++test_that("all model-probability rows use translated labels before and after results are available (PR185)", {
++  ns <- asNamespace("jaspCochrane")
++  scope <- new.env(parent = ns)
++  scope$gettextf <- function(message, ...) {
++    if (message %in% c("Fixed H%s", "Random H%s", "Ordered H%s"))
++      paste0("LOC_", sprintf(message, ...))
++    else gettextf(message, ...)
++  }
++  # Plain R table collector; this test does not construct native jaspResults.
++  scope$createJaspTable <- function(...) {
++    out <- new.env(parent = emptyenv())
++    out$dependOn <- function(...) NULL
++    out$addColumnInfo <- function(...) NULL
++    out$addRows <- function(row) out$row <- row
++    out
++  }
++  posterior <- c(fixed_H0 = 0.1, fixed_H1 = 0.2, random_H0 = 0.3, random_H1 = 0.4)
++  prior <- c(0.25, 0.25, 0.25, 0.25)
++  scope$.bmaResultsState <- function(...) list(models = list(prior = prior, posterior = posterior))
++  fun <- get(".bmaPostModelTable", envir = ns)
++  environment(fun) <- scope
++  labels <- c("LOC_Fixed H\u2080", "LOC_Fixed H\u2081", "LOC_Random H\u2080", "LOC_Random H\u2081")
++  for (model in c("averaging", "fixed", "random", "constrainedRandom")) {
++    indices <- switch(model, fixed = 1:2, random = 3:4, 1:4)
++    expected <- labels[indices]
++    if (model == "constrainedRandom") expected[3] <- "LOC_Ordered H\u2081"
++    for (ready in c(FALSE, TRUE)) {
++      result <- new.env(parent = emptyenv())
++      options <- list(model = model)
++      before <- options
++      fun(result, NULL, options, ready, character())
++      row <- result$modelProbability$row
++      expect_identical(row$model, expected)
++      expect_identical(row$priorProb, if (ready) prior[indices] else rep(".", length(indices)))
++      expect_identical(row$postProb, if (ready) unname(posterior[indices]) else rep(".", length(indices)))
++      expect_identical(options, before)
++    }
++  }
++})
+diff --git a/tests/testthat/test-regression-cochranecontinuousclassicalmetaanalysis.R b/tests/testthat/test-regression-cochranecontinuousclassicalmetaanalysis.R
+new file mode 100644
+index 0000000..5afaa3c
+--- /dev/null
++++ b/tests/testthat/test-regression-cochranecontinuousclassicalmetaanalysis.R
+@@ -0,0 +1,32 @@
++test_that("profile plot translates complete lookup keys and preserves the fitted likelihood curve (PR185)", {
++  ns <- asNamespace("jaspCochrane")
++  makeFunction <- function(translate) {
++    scope <- new.env(parent = ns)
++    scope$gettext <- function(message, ...) {
++      if (translate && message %in% c("Value", "Profile Plot for")) paste0("LOC_", message)
++      else gettext(message, ...)
++    }
++    fun <- get(".metaAnalysisProfilePlotFill", envir = ns)
++    environment(fun) <- scope
++    fun
++  }
++  fit <- metafor::rma.uni(yi = c(0.2, 0.8, -0.3, 0.5, 1.1, 0.1, 0.6, -0.1),
++                          vi = c(0.1, 0.12, 0.08, 0.15, 0.11, 0.09, 0.13, 0.1), method = "REML")
++  before <- fit
++  # This unchanged presentation helper uses a deprecated jaspGraphs theme API.
++  # Keep the localization check independent of that specific dependency warning.
++  capturePlot <- function(fun) withCallingHandlers(fun(fit), warning = function(warning) {
++    if (grepl("`themeJasp()` was deprecated in jaspGraphs", conditionMessage(warning), fixed = TRUE))
++      invokeRestart("muffleWarning")
++  })
++  english <- capturePlot(makeFunction(FALSE))
++  localized <- capturePlot(makeFunction(TRUE))
++  expect_identical(localized$labels$x, bquote(paste(tau^2, " ", "LOC_Value")))
++  expect_identical(localized$labels$title, bquote(paste("LOC_Profile Plot for", " ", tau^2)))
++  expect_identical(localized$data, english$data)
++  expect_identical(lapply(localized$layers, function(layer) layer$data),
++                   lapply(english$layers, function(layer) layer$data))
++  expect_identical(localized$scales$get_scales("x")$limits, english$scales$get_scales("x")$limits)
++  expect_identical(localized$scales$get_scales("y")$limits, english$scales$get_scales("y")$limits)
++  expect_identical(fit, before)
++})

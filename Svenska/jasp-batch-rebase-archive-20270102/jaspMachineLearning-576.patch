@@ -1,0 +1,172 @@
+diff --git a/DESCRIPTION b/DESCRIPTION
+index 226bd45..16dfedb 100644
+--- a/DESCRIPTION
++++ b/DESCRIPTION
+@@ -1,7 +1,7 @@
+ Package: jaspMachineLearning
+ Type: Package
+ Title: Machine Learning Module for JASP
+-Version: 0.96.5.3
++Version: 0.96.5.7
+ Date: 2022-10-05
+ Author: JASP Team
+ Website: www.jasp-stats.org
+diff --git a/NEWS.md b/NEWS.md
+index a18cdc3..e1d858f 100644
+--- a/NEWS.md
++++ b/NEWS.md
+@@ -19,6 +19,10 @@
+ * K-medians clustering now uses Gmedian 1.2.8 or later. Its corrected distance calculation and new default step size can change cluster assignments and the number of clusters selected by BIC.
+ 
+ ## Fixed
++* Correct the Gaussian neural-network activation function to exp(-x^2), and document activation values at zero. This changes results for networks using the Gaussian activation.
++* Translate previously hardcoded method and clustering selector labels without changing their internal values.
++* Remove a stray closing HTML tag from the R-squared footnote.
++* Translate data-split and neural-network legends and label the boosting training-error curve accurately; preserve internal grouping values.
+ * Boosting regression and classification: adding the predictions or the test set indicator to the data failed with "object '...' not found" because the model was fitted on the wrong columns of the data.
+ * Prediction: assigning predictors without loading a trained model crashed the analysis ("invalid subscript type 'list'"). The tables stay empty until a model is loaded.
+ * Classification: the Threat Score in the evaluation metrics table was computed as TP / (FP + FN + FP) instead of TP / (TP + FN + FP), which gave values above 1 (or infinity) and wrong averages.
+diff --git a/R/commonMachineLearningRegression.R b/R/commonMachineLearningRegression.R
+index 764ec77..ee02154 100644
+--- a/R/commonMachineLearningRegression.R
++++ b/R/commonMachineLearningRegression.R
+@@ -563,7 +563,7 @@
+   table[["mape"]] <- mape
+   table[["r_squared"]] <- r_squared
+   if (is.na(r_squared)) {
+-    table$addFootnote(gettextf("R%s cannot be computed due to lack of variance in the predictions.</i>", "\u00B2"))
++    table$addFootnote(gettextf("R%s cannot be computed due to lack of variance in the predictions.", "\u00B2"))
+   }
+ }
+ 
+@@ -616,7 +616,7 @@
+       ggplot2::scale_y_continuous(name = NULL, limits = c(0, nTrain + nTest + ((nTrain + nTest) / 5))) + # adjust limits to include "Total" text
+       ggplot2::coord_flip() +
+       ggplot2::labs(x = NULL) +
+-      ggplot2::scale_fill_manual(name = NULL, values = c("tomato2", "steelblue2")) +
++      ggplot2::scale_fill_manual(name = NULL, values = c("tomato2", "steelblue2"), labels = c("Test" = gettext("Test Set"), "Train" = gettext("Training Set"))) +
+       ggplot2::annotate("text", y = c(0, nTrain, nTrain + nTest), x = 1, label = c(gettextf("Train: %d", nTrain), gettextf("Test: %d", nTest), gettextf("Total: %d", nTrain + nTest)), size = 4, vjust = 0.5, hjust = -0.1) +
+       jaspGraphs::geom_rangeframe(sides = "") +
+       jaspGraphs::themeJaspRaw() +
+@@ -633,7 +633,7 @@
+         ggplot2::scale_y_continuous(name = NULL, limits = c(0, nTrain + nValid + nTest + ((nTrain + nValid + nTest) / 5))) + # adjust limits to include "Total" text
+         ggplot2::coord_flip() +
+         ggplot2::labs(x = NULL) +
+-        ggplot2::scale_fill_manual(name = NULL, values = c("tomato2", "darkgoldenrod2", "steelblue2")) +
++        ggplot2::scale_fill_manual(name = NULL, values = c("tomato2", "darkgoldenrod2", "steelblue2"), labels = c("Test" = gettext("Test Set"), "Validation" = gettext("Validation Set"), "Train" = gettext("Training Set"))) +
+         ggplot2::annotate("text",
+           y = c(0, nTrain, nTrain + nValid, nTrain + nValid + nTest), x = 1,
+           label = c(gettextf("Train: %d", nTrain), gettextf("Validation: %d", nValid), gettextf("Test: %d", nTest), gettextf("Total: %d", nTrain + nValid + nTest)),
+@@ -655,7 +655,7 @@
+         ggplot2::scale_y_continuous(name = NULL, limits = c(0, nTrainAndValid + nTest + ((nTrainAndValid + nTest) / 5))) + # adjust limits to include "Total" text
+         ggplot2::coord_flip() +
+         ggplot2::xlab(NULL) +
+-        ggplot2::scale_fill_manual(name = NULL, values = c("tomato2", "seagreen2")) +
++        ggplot2::scale_fill_manual(name = NULL, values = c("tomato2", "seagreen2"), labels = c("Test" = gettext("Test Set"), "Train and validation" = gettext("Training and Validation Set"))) +
+         ggplot2::annotate("text",
+           y = c(0, nTrainAndValid, nTrainAndValid + nTest), x = 1,
+           label = c(gettextf("Train and validation: %d", nTrainAndValid), gettextf("Test: %d", nTest), gettextf("Total: %d", nTrainAndValid + nTest)),
+diff --git a/R/mlRegressionBoosting.R b/R/mlRegressionBoosting.R
+index 441e56f..f3a7fa4 100644
+--- a/R/mlRegressionBoosting.R
++++ b/R/mlRegressionBoosting.R
+@@ -323,7 +323,7 @@ mlRegressionBoostingInternal <- function(jaspResults, dataset, options, ...) {
+     geom(show.legend = result[["method"]] != "OOB") +
+     ggplot2::scale_x_continuous(name = gettext("Number of Trees"), labels = xLabels, breaks = xBreaks, limits = c(0, max(xBreaks))) +
+     ggplot2::scale_y_continuous(name = ylab, labels = yLabels, breaks = yBreaks, limits = range(yBreaks)) +
+-    ggplot2::scale_color_manual(name = NULL, values = c("Out-of-bag" = "gray20", "Cross-validated" = "#99c454")) +
++    ggplot2::scale_color_manual(name = NULL, values = c("Out-of-bag" = "gray20", "Cross-validated" = "#99c454"), labels = c("Out-of-bag" = gettext("Training set"), "Cross-validated" = gettext("Cross-validated"))) +
+     jaspGraphs::geom_rangeframe() +
+     jaspGraphs::themeJaspRaw(legend.position = "top")
+   plot$plotObject <- p
+diff --git a/R/mlRegressionNeuralNetwork.R b/R/mlRegressionNeuralNetwork.R
+index 2916aa2..5d34b26 100644
+--- a/R/mlRegressionNeuralNetwork.R
++++ b/R/mlRegressionNeuralNetwork.R
+@@ -104,7 +104,7 @@ mlRegressionNeuralNetworkInternal <- function(jaspResults, dataset, options, ...
+   } else if (options[["actfct"]] == "mish") {
+     .ac <- function(x) x * tanh(log(1 + exp(1)^x))
+   } else if (options[["actfct"]] == "gaussian") {
+-    .ac <- function(x) exp(1) * (-x^2)
++    .ac <- function(x) exp(-x^2)
+   } else if (options[["actfct"]] == "gelu") {
+     .ac <- function(x) 0.5 * x * (1 + tanh(sqrt(2 / pi) * (x + 0.044715 * x^3)))
+   }
+@@ -721,7 +721,7 @@ mlRegressionNeuralNetworkInternal <- function(jaspResults, dataset, options, ...
+     ggplot2::scale_x_continuous(name = gettext("Generation"), breaks = xBreaks, limits = c(0, max(xBreaks))) +
+     ggplot2::scale_y_continuous(name = ylabel, breaks = yBreaks, limits = range(yBreaks)) +
+     ggplot2::labs(linetype = "") +
+-    ggplot2::scale_linetype_manual(values = c(2, 1)) +
++    ggplot2::scale_linetype_manual(values = c(2, 1), labels = c("Training set" = gettext("Training set"), "Validation set" = gettext("Validation set"))) +
+     ggplot2::scale_fill_manual(values = c("lightgray", "darkgray"), guide = "none") +
+     ggplot2::guides(color = ggplot2::guide_legend(override.aes = list(fill = NA))) +
+     jaspGraphs::geom_rangeframe() +
+diff --git a/inst/qml/common/analyses/neuralnetwork/AlgorithmicSettings.qml b/inst/qml/common/analyses/neuralnetwork/AlgorithmicSettings.qml
+index 1975f01..b8cc67d 100644
+--- a/inst/qml/common/analyses/neuralnetwork/AlgorithmicSettings.qml
++++ b/inst/qml/common/analyses/neuralnetwork/AlgorithmicSettings.qml
+@@ -46,7 +46,7 @@ Group
+ 			{ label: qsTr("Gaussian"), 			value: "gaussian"},
+ 			{ label: qsTr("GeLU"), 				value: "gelu"}
+ 		]
+-		info:				qsTr("Sets the activation function for the signal in each hidden layer. Available options are:\n- linear: *f(x) = x*\n- Binary: *f(x) = 0 if x < 0, 1 if x > 0\n- Logistic sigmoid: *f(x) = 1 / (1 + e^(-x))*\n- Sine: *f(x) = sin(x)*\n- Cosine: *f(x) = cos(x)*\n- Inverse tangent: *f(x) = arctan(x)*\n- Hyperbolic tangent: *f(x) = tanh(x)*\n- ReLU: *f(x) =  0 if x < 0, x if x > 0*\n- Softplus: *f(x) = log(1 + e^x)*\n- Softsign: *f(x) = x / (abs(x) + 1)*\n- ELU: *f(x) = e^x - 1 if x <= 0, x if x > 0*\n- LReLU: *f(x) = 0.01 * x if x < 0, x if x > 0*\n- SiLU: *f(x) = x / (1 + e^(-x))*\n- Mish: *f(x) = x * tanh(log(1 + e^x))*\n- Gaussian: *f(x) = e * (-x^2)*\n- GeLU: *f(x) = 0.5 * x * (1 + tanh(sqrt(2 / pi) * (x + 0.044715 * x^3)))*")
++		info:				qsTr("Sets the activation function for the signal in each hidden layer. Available options are:\n- linear: *f(x) = x*\n- Binary: *f(x) = 0 if x < 0, 1 if x >= 0\n- Logistic sigmoid: *f(x) = 1 / (1 + e^(-x))*\n- Sine: *f(x) = sin(x)*\n- Cosine: *f(x) = cos(x)*\n- Inverse tangent: *f(x) = arctan(x)*\n- Hyperbolic tangent: *f(x) = tanh(x)*\n- ReLU: *f(x) =  0 if x < 0, x if x >= 0*\n- Softplus: *f(x) = log(1 + e^x)*\n- Softsign: *f(x) = x / (abs(x) + 1)*\n- ELU: *f(x) = e^x - 1 if x <= 0, x if x > 0*\n- LReLU: *f(x) = 0.01 * x if x < 0, x if x >= 0*\n- SiLU: *f(x) = x / (1 + e^(-x))*\n- Mish: *f(x) = x * tanh(log(1 + e^x))*\n- Gaussian: *f(x) = e^(-x^2)*\n- GeLU: *f(x) = 0.5 * x * (1 + tanh(sqrt(2 / pi) * (x + 0.044715 * x^3)))*")
+ 	}
+ 
+ 	DropDown
+diff --git a/inst/qml/common/ui/ClusterDetermination.qml b/inst/qml/common/ui/ClusterDetermination.qml
+index 37af3d7..d9eeafb 100644
+--- a/inst/qml/common/ui/ClusterDetermination.qml
++++ b/inst/qml/common/ui/ClusterDetermination.qml
+@@ -66,7 +66,7 @@ RadioButtonGroup
+ 				[
+ 				{ label: "AIC", 		value: "aic"},
+ 				{ label: "BIC", 		value: "bic"},
+-				{ label: "Silhouette",	value: "silhouette"}
++				{ label: qsTr("Silhouette"),	value: "silhouette"}
+ 			]
+ 		}
+ 	}
+diff --git a/inst/qml/mlClassificationLda.qml b/inst/qml/mlClassificationLda.qml
+index 0bc242b..ba29575 100644
+--- a/inst/qml/mlClassificationLda.qml
++++ b/inst/qml/mlClassificationLda.qml
+@@ -154,7 +154,7 @@ Form
+ 				label:				qsTr("Estimation method")
+ 				values:
+ 					[
+-					{ label: "Moment",	value: "moment"},
++					{ label: qsTr("Moment"),	value: "moment"},
+ 					{ label: "MLE",		value: "mle"},
+ 					{ label: "MVE",		value: "covMve"},
+ 					{ label: "t",		value: "t"},
+diff --git a/inst/qml/mlClusteringKMeans.qml b/inst/qml/mlClusteringKMeans.qml
+index ed68c32..3abf13c 100644
+--- a/inst/qml/mlClusteringKMeans.qml
++++ b/inst/qml/mlClusteringKMeans.qml
+@@ -73,9 +73,9 @@ Form
+ 				label:							qsTr("Center type")
+ 				values:
+ 					[
+-					{ label: "Means", 			value: "means"},
+-					{ label: "Medians", 		value: "medians"},
+-					{ label: "Medoids", 		value: "medoids"}
++					{ label: qsTr("Means"), 			value: "means"},
++					{ label: qsTr("Medians"), 		value: "medians"},
++					{ label: qsTr("Medoids"), 		value: "medoids"}
+ 				]
+ 			}
+ 
+diff --git a/inst/qml/mlRegressionBoosting.qml b/inst/qml/mlRegressionBoosting.qml
+index 9e411a5..4289b11 100644
+--- a/inst/qml/mlRegressionBoosting.qml
++++ b/inst/qml/mlRegressionBoosting.qml
+@@ -71,7 +71,7 @@ Form
+ 				label:				qsTr("Loss function")
+ 				values:
+ 					[
+-					{ label: "Gaussian",value: "gaussian"},
++					{ label: qsTr("Gaussian"),value: "gaussian"},
+ 					{ label: "Laplace", value: "laplace"},
+ 					{ label: "t", 		value: "tdist"}
+ 				]

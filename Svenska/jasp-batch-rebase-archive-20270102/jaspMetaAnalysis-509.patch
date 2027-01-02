@@ -1,0 +1,61 @@
+diff --git a/DESCRIPTION b/DESCRIPTION
+index dd491d3..e6e481f 100644
+--- a/DESCRIPTION
++++ b/DESCRIPTION
+@@ -1,7 +1,7 @@
+ Package: jaspMetaAnalysis
+ Type: Package
+ Title: Meta-Analysis Module for JASP
+-Version: 0.99.1.4
++Version: 0.99.1.7
+ Date: 2022-10-05
+ Author: JASP Team
+ Website: jasp-stats.org
+diff --git a/NEWS.md b/NEWS.md
+index 367daa9..325bfcb 100644
+--- a/NEWS.md
++++ b/NEWS.md
+@@ -16,6 +16,8 @@
+ # jaspMetaAnalysis (development version)
+ 
+ ## Fixed
++- Distinguish the power selection-function translation key, correct the CFI caption, and use both matrix-title formatting arguments.
++
+ * Preserved numeric estimates and intervals in the classical meta-analysis pooled estimates table.
+ * Reported integer degrees of freedom in network meta-analysis treatment-effect tables for multi-arm studies.
+ 
+diff --git a/R/metaanalyticsem.R b/R/metaanalyticsem.R
+index fa9ca60..67be1eb 100644
+--- a/R/metaanalyticsem.R
++++ b/R/metaanalyticsem.R
+@@ -242,7 +242,7 @@ MetaAnalyticSemInternal <- function(jaspResults, dataset, options, state = NULL)
+ 
+     ### create correlation/covariance matrix summary
+     correlationCovarianceSummaryTable <- createJaspTable(title = gettextf(
+-      "%1$s: %1$s Matrix",
++      "%1$s: %2$s Matrix",
+       switch(
+         type,
+         "estimates"     = gettext("Number of Estimates"),
+@@ -538,7 +538,7 @@ MetaAnalyticSemInternal <- function(jaspResults, dataset, options, state = NULL)
+   semFitMeasures$addColumnInfo(name = "chi2",        type = "number",  title = "\U03C7\U00B2")
+   semFitMeasures$addColumnInfo(name = "df",          type = "integer", title = gettext("df"))
+   semFitMeasures$addColumnInfo(name = "p",           type = "pvalue",  title = gettext("p"))
+-  semFitMeasures$addColumnInfo(name = "cfi",         type = "number",  title = gettext("CLI"))
++  semFitMeasures$addColumnInfo(name = "cfi",         type = "number",  title = gettext("CFI"))
+   semFitMeasures$addColumnInfo(name = "tli",         type = "number",  title = gettext("TLI"))
+   semFitMeasures$addColumnInfo(name = "rmsea",       type = "number",  title = gettext("RMSEA"))
+   semFitMeasures$addColumnInfo(name = "prmsea",      type = "number",  title = gettext("p(RMSEA < 0.05)"))
+diff --git a/R/selectionmodels-options.R b/R/selectionmodels-options.R
+index 0e3a480..7fbc3ad 100644
+--- a/R/selectionmodels-options.R
++++ b/R/selectionmodels-options.R
+@@ -179,7 +179,7 @@
+     halfnorm  = gettext("Half-normal"),
+     negexp    = gettext("Negative exponential"),
+     logistic  = gettext("Logistic"),
+-    power     = gettext("Power"),
++    power     = gettext("Power function"),
+     negexppow = gettext("Negative exponential power"),
+     trunc     = gettext("Truncation"),
+     truncest  = gettext("Estimated truncation")

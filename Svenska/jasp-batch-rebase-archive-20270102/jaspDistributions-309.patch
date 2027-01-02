@@ -1,0 +1,902 @@
+diff --git a/DESCRIPTION b/DESCRIPTION
+index 51dff9b..d52ca7b 100644
+--- a/DESCRIPTION
++++ b/DESCRIPTION
+@@ -1,7 +1,7 @@
+ Package: jaspDistributions
+ Type: Package
+ Title: Distributions Module for JASP
+-Version: 0.97.3.3
++Version: 0.97.3.8
+ Date: 2022-10-05
+ Author: JASP Team
+ Website: www.jasp-stats.org
+diff --git a/NEWS.md b/NEWS.md
+index f0b833f..7fa407c 100644
+--- a/NEWS.md
++++ b/NEWS.md
+@@ -51,4 +51,9 @@
+ * The main results table now defaults to displaying 95% Confidence Intervals for effect sizes.
+ 
+ ## Fixed
++* The first central sample moment is now zero, including when only one moment is requested.
++* Inverse gamma output now uses inverse gamma moments and formulas, distinguishes parameters of the reciprocal variable, supports logarithmic quantile probabilities, and refreshes moment output when shape crosses a finite-moment boundary.
++* Log-logistic support is now positive in both validation and displayed support.
++* Localized hardcoded distribution names and parameter-group titles; the Laplace and Wald generators no longer show copied names of other distributions.
++* Corrected the Braun reference, described the scope of Bessel's correction, and avoided formatting an already formatted introduction a second time.
+ * Remove deprecated dependencies from qml files ([Issue #14](https://github.com/jasp-stats/jaspModuleTemplate/issues/14)).
+diff --git a/R/commonDiscoverDistributions.R b/R/commonDiscoverDistributions.R
+index 2ac2104..f9b882f 100644
+--- a/R/commonDiscoverDistributions.R
++++ b/R/commonDiscoverDistributions.R
+@@ -263,13 +263,14 @@
+   x <- na.omit(x)
+ 
+   moments <- numeric(length = max.moment)
+-  moments[1] <- mean(x)
++  sampleMean <- mean(x)
++  moments[1] <- if (about.mean) 0 else sampleMean
+ 
+   if(max.moment < 2)
+     return(moments)
+ 
+   if(about.mean)
+-    x <- x-moments[1]
++    x <- x-sampleMean
+ 
+ 
+   for(i in 2:max.moment){
+@@ -647,7 +648,7 @@
+   table$setData(res)
+ 
+   if (!normality && (isTRUE(options[["cramerVonMisses"]]) || isTRUE(options[["andersonDarling"]]))) {
+-    table$addFootnote(gettext("Using Brown (1980) approximation which tends to be innacurate for small sample sizes."),
++    table$addFootnote(gettext("Using Braun (1980) approximation which tends to be inaccurate for small sample sizes."),
+                       rowNames = c("cramerVonMisses", "andersonDarling"))
+     table$addCitation(.ldAllTextsList()$references$brown)
+   }
+@@ -1619,9 +1620,9 @@
+ }
+ 
+ #### Texts ----
+-.ldParsSupportMoments <- function(pars, support, moments){
++.ldParsSupportMoments <- function(pars, support, moments, dependencies = NULL){
+   formulas <- createJaspHtml(title = gettext("Parameters, Support, and Moments"))
+-  formulas$dependOn(c("parsSupportMoments", "parametrization"))
++  formulas$dependOn(c("parsSupportMoments", "parametrization", dependencies))
+   formulas$position <- 2
+ 
+   if(all(!is.na(moments))){
+@@ -1662,8 +1663,7 @@
+   if(is.function(introText)){
+     intro[['text']] <- gettext(introText())
+   } else if(is.character(introText)){
+-    intro[['text']] <- gettextf(.ldAllTextsList(distributionName=introText)$explanations$intro,
+-                                introText, introText, introText, introText, introText)
++    intro[['text']] <- .ldAllTextsList(distributionName=introText)$explanations$intro
+   }
+ 
+   jaspResults[['introText']] <- intro
+diff --git a/R/ldGammaInverse.R b/R/ldGammaInverse.R
+index 12d5be3..fd6f2e5 100644
+--- a/R/ldGammaInverse.R
++++ b/R/ldGammaInverse.R
+@@ -89,84 +89,67 @@ LDgammaInverseInternal <- function(jaspResults, dataset, options, state=NULL){
+                         mean  = gettextf("shape: %s", "k \u2208 \u211D<sup>+</sup>"),
+                                 gettextf("shape: %s", "&alpha; \u2208 \u211D<sup>+</sup>"))
+     pars[[2]] <- switch(options[['parametrization']],
+-                        scale = gettextf("scale: %s", "&theta; \u2208 \u211D<sup>+</sup>"),
+-                        mean  = gettextf("mean: %s",  "&mu; \u2208 \u211D<sup>+</sup>"),
+-                                gettextf("rate: %s",  "&beta; \u2208 \u211D<sup>+</sup>"))
++                        scale = gettextf("scale of reciprocal variable: %s", "&theta; \u2208 \u211D<sup>+</sup>"),
++                        mean  = gettextf("mean of reciprocal variable: %s",  "&mu; \u2208 \u211D<sup>+</sup>"),
++                                gettextf("rate of reciprocal variable: %s",  "&beta; \u2208 \u211D<sup>+</sup>"))
+ 
+     support <- "x \u2208 \u211D<sup>+</sup>"
+ 
+-    moments <- list()
+-    moments$expectation <- switch(options[['parametrization']],
+-                                  scale = "k&theta;",
+-                                  mean  = "&mu;",
+-                                          "&alpha;&beta;<sup>-1</sup>")
+-    moments$variance <- switch(options[['parametrization']],
+-                               scale = "k&theta;<sup>2</sup>",
+-                               mean  = "&mu;<sup>2</sup>k<sup>-1</sup>",
+-                                       "&alpha;&beta;<sup>-2</sup>")
+-
+-    jaspResults[['parsSupportMoments']] <- .ldParsSupportMoments(pars, support, moments)
++    moments <- .ldGammaInverseMoments(options)
++
++    jaspResults[['parsSupportMoments']] <- .ldParsSupportMoments(pars, support, moments, dependencies = "shape")
+   }
+ }
+ 
+-.ldFormulaGammaInversePDF <- function(options){
+-  if(options[['parametrization']] == "scale"){
+-    text <- "<MATH>
+-    f(x; <span style='color:red'>&alpha;</span>, <span style='color:blue'>&beta;</span>) =
+-(2&pi;<span style='color:blue'>&sigma;&sup2;</span>)<sup>-&frac12;</sup>
+-exp[-(x-<span style='color:red'>&mu;</span>)&sup2; &frasl; 2<span style='color:blue'>&sigma;&sup2;</span>]
+-    </MATH>"
+-  } else if(options[['parametrization']] == "mean"){
+-    text <- "<MATH>
+-    f(x; <span style='color:red'>k</span>, <span style='color:blue'>&mu;</span>) =
+-    (2&pi;<span style='color:blue'>&sigma;</span>&sup2;)<sup>-&frac12;</sup>
+-    exp[-(x-<span style='color:red'>&mu;</span>)&sup2; &frasl; 2<span style='color:blue'>&sigma;</span>&sup2;]
+-    </MATH>"
++# Parameters in this form describe Y = 1/X ~ Gamma(shape, rate).
++.ldGammaInverseMoments <- function(options) {
++  expectation <- if (options[["shape"]] <= 1) {
++    "&infin;"
+   } else {
+-    text <- "<MATH>
+-    f(x; <span style='color:red'>k</span>, <span style='color:blue'>&theta;</span>) =
+-    (<span style='color:blue'>&tau;&sup2;</span> &frasl; 2&pi;)<sup>&frac12;</sup>
+-    exp[-(x-<span style='color:red'>&mu;</span>)&sup2; <span style='color:blue'>&tau;&sup2;</span> &frasl; 2]
+-    </MATH>"
++    switch(options[["parametrization"]],
++           scale = "1 / [(k-1) &middot; &theta;]",
++           mean  = "k / [(k-1) &middot; &mu;]",
++                   "&beta; / (&alpha;-1)")
+   }
+-
+-  return(gsub(pattern = "\n", replacement = " ", x = text))
+-}
+-
+-.ldFormulaGammaInverseCDF <- function(options){
+-  if(options$parametrization == "scale"){
+-    text <- "<MATH>
+-    F(x; <span style='color:red'>&mu;</span>, <span style='color:blue'>&sigma;&sup2;</span>)
+-    </MATH>"
+-  } else if(options$parametrization == "mean"){
+-    text <- "<MATH>
+-    F(x; <span style='color:red'>&mu;</span>, <span style='color:blue'>&sigma;</span>)
+-    </MATH>"
++  variance <- if (options[["shape"]] <= 1) {
++    gettext("undefined")
++  } else if (options[["shape"]] <= 2) {
++    "&infin;"
+   } else {
+-    text <- "<MATH>
+-    F(x; <span style='color:red'>&mu;</span>, <span style='color:blue'>&tau;</span>)
+-    </MATH>"
++    switch(options[["parametrization"]],
++           scale = "1 / [(k-1)<sup>2</sup> &middot; (k-2) &middot; &theta;<sup>2</sup>]",
++           mean  = "k<sup>2</sup> / [(k-1)<sup>2</sup> &middot; (k-2) &middot; &mu;<sup>2</sup>]",
++                   "&beta;<sup>2</sup> / [(&alpha;-1)<sup>2</sup> &middot; (&alpha;-2)]")
+   }
++  return(list(expectation = expectation, variance = variance))
++}
+ 
+-  return(gsub(pattern = "\n", replacement = " ", x = text))
++.ldGammaInverseFormulaParameters <- function(options) {
++  shape <- if (options[["parametrization"]] == "rate") "&alpha;" else "k"
++  rate <- switch(options[["parametrization"]],
++                 scale = "1/&theta;",
++                 mean  = "k/&mu;",
++                         "&beta;")
++  return(list(shape = shape, rate = rate))
+ }
+ 
+-.ldFormulaGammaInverseQF <- function(options){
+-  if(options$parametrization == "scale"){
+-    text <- "<MATH>
+-    Q(p; <span style='color:red'>&mu;</span>, <span style='color:blue'>&sigma;&sup2;</span>)
+-    </MATH>"
+-  } else if(options$parametrization == "mean"){
+-    text <- "<MATH>
+-    Q(p; <span style='color:red'>&mu;</span>, <span style='color:blue'>&sigma;</span>)
+-    </MATH>"
+-  } else {
+-    text <- "<MATH>
+-    Q(p; <span style='color:red'>&mu;</span>, <span style='color:blue'>&tau;</span>)
+-    </MATH>"
+-  }
++.ldFormulaGammaInversePDF <- function(options) {
++  parameters <- .ldGammaInverseFormulaParameters(options)
++  return(sprintf(paste0("<MATH>f(x) = (%1$s)<sup>%2$s</sup> / &Gamma;(%2$s) &times; ",
++                        "x<sup>-%2$s-1</sup> &times; exp[-(%1$s)/x], x &gt; 0</MATH>"),
++                 parameters[["rate"]], parameters[["shape"]]))
++}
++
++.ldFormulaGammaInverseCDF <- function(options) {
++  parameters <- .ldGammaInverseFormulaParameters(options)
++  return(sprintf("<MATH>F(x) = &Gamma;(%2$s, (%1$s)/x) / &Gamma;(%2$s), x &gt; 0</MATH>",
++                 parameters[["rate"]], parameters[["shape"]]))
++}
+ 
+-  return(gsub(pattern = "\n", replacement = " ", x = text))
++.ldFormulaGammaInverseQF <- function(options) {
++  parameters <- .ldGammaInverseFormulaParameters(options)
++  return(sprintf("<MATH>Q(p) = 1 / Q<sub>&Gamma;</sub>(1-p; %2$s, %1$s)</MATH>",
++                 parameters[["rate"]], parameters[["shape"]]))
+ }
+ 
+ #### Table functions ----
+@@ -215,7 +198,7 @@ pinvgamma <- function (q, shape, rate = 1, scale = 1/rate, lower.tail = TRUE, lo
+ qinvgamma <- function (p, shape, rate = 1, scale = 1/rate, lower.tail = TRUE, log.p = FALSE) {
+   if (missing(rate) && !missing(scale))
+     rate <- 1/scale
+-  1/qgamma(1 - p, shape, rate, lower.tail = lower.tail, log.p = log.p)
++  1/qgamma(p, shape, rate, lower.tail = !lower.tail, log.p = log.p)
+ }
+ 
+ rinvgamma <- function (n, shape, rate = 1, scale = 1/rate) {
+diff --git a/R/ldGaussianunivariate.R b/R/ldGaussianunivariate.R
+index fb14fd6..8263f99 100644
+--- a/R/ldGaussianunivariate.R
++++ b/R/ldGaussianunivariate.R
+@@ -189,7 +189,7 @@ exp[-(x-<span style='color:red'>&mu;</span>)&sup2; &frasl; 2<span style='color:b
+   if(is.null(table)) return()
+ 
+   if (options[["biasCorrected"]])
+-    table$addFootnote(gettext("Unbiased with Bessel's correction."), colNames="estimate", rowNames="scale")
++    table$addFootnote(gettext("Bessel's correction applied to variance."), colNames="estimate", rowNames="scale")
+ 
+   table$setData(results[["structured"]])
+ 
+diff --git a/R/ldGompertz.R b/R/ldGompertz.R
+index e3732dd..f2e71eb 100644
+--- a/R/ldGompertz.R
++++ b/R/ldGompertz.R
+@@ -75,7 +75,7 @@ LDgompertzInternal <- function(jaspResults, dataset, options, state=NULL){
+ .ldGompertzParsSupportMoments <- function(jaspResults, options){
+   if(options$parsSupportMoments && is.null(jaspResults[['parsSupportMoments']])){
+     pars <- list()
+-    pars[[1]] <- gettextf("shape: %1$s \nscale: %2$s", "\u03B7 \u2208 \u211D<sup>+</sup>", "b \u2208 \u211D<sup>+</sup>")
++    pars[[1]] <- gettextf("shape: %1$s \ninverse scale: %2$s", "\u03B7 \u2208 \u211D<sup>+</sup>", "b \u2208 \u211D<sup>+</sup>")
+ 
+     support <- "x \u2208 \u211D<sup>+</sup>"
+ 
+diff --git a/R/ldLogLogistic.R b/R/ldLogLogistic.R
+index 83080d3..46d4879 100644
+--- a/R/ldLogLogistic.R
++++ b/R/ldLogLogistic.R
+@@ -67,7 +67,7 @@ LDlogLogisticInternal <- function(jaspResults, dataset, options, state=NULL) {
+ 
+   options <- .ldOptionsDeterminePlotLimits(options)
+ 
+-  options$support <- list(min = -Inf, max = Inf)
++  options$support <- list(min = 0, max = Inf)
+   options$lowerBound <- c(0, 0)
+   options$upperBound <- c(Inf, Inf)
+ 
+@@ -89,7 +89,7 @@ LDlogLogisticInternal <- function(jaspResults, dataset, options, state=NULL) {
+       pars[[2]] <- gettextf("shape: %s", "&beta; \u2208 \u211D<sup>+</sup>")
+     }
+ 
+-    support <- "x \u2208 \u211D"
++    support <- "x \u2208 \u211D<sup>+</sup>"
+ 
+     moments <- list()
+     moments$expectation <- gettextf("see Wikipedia: %s", "https://en.wikipedia.org/wiki/Log-logistic_distribution#Moments")
+diff --git a/inst/qml/LDamoroso.qml b/inst/qml/LDamoroso.qml
+index 5586bf6..7e93d41 100644
+--- a/inst/qml/LDamoroso.qml
++++ b/inst/qml/LDamoroso.qml
+@@ -30,7 +30,7 @@ Form
+ 		title: qsTr("Show Distribution")
+ 		Group
+ 		{
+-			title: "Parameters"
++			title: qsTr("Parameters")
+ 			Layout.columnSpan: 2
+ 			columns: 4
+ 			Text { text: qsTr("Location:") }
+@@ -60,7 +60,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Amoroso"
++		distributionName		: qsTr("Amoroso distribution")
+ 		formula					: a.label + " = " + a.value + ", " + theta.label + " = " + theta.value + ", " + alpha.label + " = " + alpha.value + ", " + beta.label + " = " + beta.value
+ 		enabled					: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDbernoulli.qml b/inst/qml/LDbernoulli.qml
+index 0d45993..f6439e9 100644
+--- a/inst/qml/LDbernoulli.qml
++++ b/inst/qml/LDbernoulli.qml
+@@ -84,7 +84,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName			: "Bernoulli"
++		distributionName			: qsTr("Bernoulli distribution")
+ 		formula						: "p = " + prob.value
+ 		showStatisticsMoment		: false
+ 		showCumulativeDistribution	: false
+diff --git a/inst/qml/LDbeta.qml b/inst/qml/LDbeta.qml
+index 73592b6..bdf7321 100644
+--- a/inst/qml/LDbeta.qml
++++ b/inst/qml/LDbeta.qml
+@@ -66,7 +66,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName	: "Beta"
++		distributionName	: qsTr("Beta distribution")
+ 		formula				: "α = " + alpha.value + ", β = " + beta.value
+ 		enabled				: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDbetaBinomial.qml b/inst/qml/LDbetaBinomial.qml
+index 7d18632..e287565 100644
+--- a/inst/qml/LDbetaBinomial.qml
++++ b/inst/qml/LDbetaBinomial.qml
+@@ -104,7 +104,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Beta binomial"
++		distributionName		: qsTr("Beta-binomial distribution")
+ 		formula					: "α = " + alpha.value + ", β = " + beta.value + ", n = " + size.value
+ 		histogramIsBarPlot		: true
+ 		allowOnlyScaleColumns	: true
+diff --git a/inst/qml/LDbetaPrime.qml b/inst/qml/LDbetaPrime.qml
+index 7ffe83c..dad2883 100644
+--- a/inst/qml/LDbetaPrime.qml
++++ b/inst/qml/LDbetaPrime.qml
+@@ -63,7 +63,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName	: "Beta prime"
++		distributionName	: qsTr("Beta prime distribution")
+ 		formula				: "α = " + alpha.value + ", β = " + beta.value
+ 		enabled				: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDbetaStretched.qml b/inst/qml/LDbetaStretched.qml
+index 7dc0d91..6f08950 100644
+--- a/inst/qml/LDbetaStretched.qml
++++ b/inst/qml/LDbetaStretched.qml
+@@ -70,7 +70,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName	: "Stretched Beta"
++		distributionName	: qsTr("Stretched beta distribution")
+ 		formula				: "α = " + alpha.value + ", β = " + beta.value + ", a = " + lowerBound.value + ", b = " + upperBound.value
+ 		enabled				: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDbinomial.qml b/inst/qml/LDbinomial.qml
+index 0922b6d..37208a5 100644
+--- a/inst/qml/LDbinomial.qml
++++ b/inst/qml/LDbinomial.qml
+@@ -117,7 +117,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Binomial"
++		distributionName		: qsTr("Binomial distribution")
+ 		formula					: "p = " + prob.value + ", n = " + size.value
+ 		histogramIsBarPlot		: true
+ 		allowOnlyScaleColumns	: true
+diff --git a/inst/qml/LDcauchy.qml b/inst/qml/LDcauchy.qml
+index 57edfd9..6afdef2 100644
+--- a/inst/qml/LDcauchy.qml
++++ b/inst/qml/LDcauchy.qml
+@@ -29,7 +29,7 @@ Form
+ 		title: qsTr("Show Distribution")
+ 		Group
+ 		{
+-			title: "Parameters"
++			title: qsTr("Parameters")
+ 			Layout.columnSpan: 2
+ 			columns: 2
+ 			Text { text: qsTr("Location:") }
+@@ -55,7 +55,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Cauchy"
++		distributionName		: qsTr("Cauchy distribution")
+ 		formula					: mu.label + " = " + mu.value + ", " + sigma.label + " = " + sigma.value
+ 		enabled					: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDchisq.qml b/inst/qml/LDchisq.qml
+index c802a76..3737578 100644
+--- a/inst/qml/LDchisq.qml
++++ b/inst/qml/LDchisq.qml
+@@ -31,7 +31,7 @@ Form
+ 		Group
+ 		{
+ 			Layout.columnSpan: 2
+-			title: "Parameters"
++			title: qsTr("Parameters")
+ 			Group
+ 			{
+ 				columns: 2
+@@ -68,8 +68,8 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "χ²"
+-		distributionSimpleName	: "chisq"
++		distributionName		: qsTr("Chi-squared distribution")
++		distributionSimpleName	: qsTr("Chi-squared distribution")
+ 		formula					: "k = " + df.value + ", λ = " + ncp.value
+ 		enabled					: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDexponential.qml b/inst/qml/LDexponential.qml
+index bc54ed7..3aca046 100644
+--- a/inst/qml/LDexponential.qml
++++ b/inst/qml/LDexponential.qml
+@@ -76,7 +76,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Exponential"
++		distributionName		: qsTr("Exponential distribution")
+ 		formula					: ["λ = ", "β = "][parametrization.currentIndex] + par.value
+ 		enabled					: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDf.qml b/inst/qml/LDf.qml
+index 15b6010..1ff8d2e 100644
+--- a/inst/qml/LDf.qml
++++ b/inst/qml/LDf.qml
+@@ -31,7 +31,7 @@ Form
+ 		Group
+ 		{
+ 			Layout.columnSpan: 2
+-			title: "Parameters"
++			title: qsTr("Parameters")
+ 			Group
+ 			{
+ 				columns: 2
+@@ -69,7 +69,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "f"
++		distributionName		: qsTr("F distribution")
+ 		formula					: "df 1 = " + df1.value + ", df 2 = " + df2.value + ", ncp = " + ncp.value
+ 		enabled					: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDfrechet.qml b/inst/qml/LDfrechet.qml
+index 88b4a58..8f36c07 100644
+--- a/inst/qml/LDfrechet.qml
++++ b/inst/qml/LDfrechet.qml
+@@ -30,7 +30,7 @@ Form
+ 		title: qsTr("Show Distribution")
+ 		Group
+ 		{
+-			title: "Parameters"
++			title: qsTr("Parameters")
+ 			Layout.columnSpan: 2
+ 			columns: 2
+ 			Text { text: qsTr("Shape:") }
+@@ -68,7 +68,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Fréchet"
++		distributionName		: qsTr("Fr\u00e9chet distribution")
+ 		formula					: shape.label + " = " + shape.value + ", " + location.label + " = " + location.value + ", " + scale.label + " = " + scale.value
+ 		enabled					: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDgamma.qml b/inst/qml/LDgamma.qml
+index 5eeb2c4..150e0d3 100644
+--- a/inst/qml/LDgamma.qml
++++ b/inst/qml/LDgamma.qml
+@@ -93,7 +93,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Gamma"
++		distributionName		: qsTr("Gamma distribution")
+ 		formula					: shape.label + " = " + shape.value + ", " + par2.label + " = " + par2.value
+ 		enabled					: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDgammaInverse.qml b/inst/qml/LDgammaInverse.qml
+index 72a2340..b377925 100644
+--- a/inst/qml/LDgammaInverse.qml
++++ b/inst/qml/LDgammaInverse.qml
+@@ -57,7 +57,7 @@ Form
+ 					negativeValues: false
+ 					defaultValue: 1
+ 				}
+-				Text { text: [qsTr("Scale:"), qsTr("Rate:"), qsTr("Mean:")][parametrization.currentIndex]}
++				Text { text: [qsTr("Scale of 1/X:"), qsTr("Rate of 1/X:"), qsTr("Mean of 1/X:")][parametrization.currentIndex]}
+ 				DoubleField
+ 				{
+ 					name: "par2"
+@@ -94,7 +94,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "InvGamma"
++		distributionName		: qsTr("Inverse gamma distribution")
+ 		formula					: ["k = ", "α = ", "k = "][parametrization.currentIndex] + shape.value + [",θ = ", ",β = ", ",μ = "][parametrization.currentIndex] + par2.value
+ 		enabled					: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDgaussianunivariate.qml b/inst/qml/LDgaussianunivariate.qml
+index 164faa7..8a729b3 100644
+--- a/inst/qml/LDgaussianunivariate.qml
++++ b/inst/qml/LDgaussianunivariate.qml
+@@ -100,7 +100,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Normal"
++		distributionName		: qsTr("Normal distribution")
+ 		formula					: mu.label + " = " + mu.value + ", " + varValue.label + " = " + varValue.value
+ 		enabled					: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDgeometric.qml b/inst/qml/LDgeometric.qml
+index 21967e4..312180b 100644
+--- a/inst/qml/LDgeometric.qml
++++ b/inst/qml/LDgeometric.qml
+@@ -96,7 +96,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Geometric"
++		distributionName		: qsTr("Geometric distribution")
+ 		formula					: "p = " + prob.value
+ 		histogramIsBarPlot		: true
+ 		allowOnlyScaleColumns	: true
+diff --git a/inst/qml/LDgompertz.qml b/inst/qml/LDgompertz.qml
+index d8f7861..5c31a1f 100644
+--- a/inst/qml/LDgompertz.qml
++++ b/inst/qml/LDgompertz.qml
+@@ -43,7 +43,7 @@ Form
+ 					negativeValues: false
+ 					defaultValue: 1
+ 				}
+-				Text { text: qsTr("Scale:") }
++				Text { text: qsTr("Inverse scale:") }
+ 				DoubleField
+ 				{
+ 					name: "scale"
+@@ -79,7 +79,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Gompertz"
++		distributionName		: qsTr("Gompertz distribution")
+ 		formula					: shape.label + " = " + shape.value + ", " + scale.label + " = " + scale.value
+ 		enabled					: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDgumbel.qml b/inst/qml/LDgumbel.qml
+index 50177f3..02e4c34 100644
+--- a/inst/qml/LDgumbel.qml
++++ b/inst/qml/LDgumbel.qml
+@@ -30,7 +30,7 @@ Form
+ 		title: qsTr("Show Distribution")
+ 		Group
+ 		{
+-			title: "Parameters"
++			title: qsTr("Parameters")
+ 			Layout.columnSpan: 2
+ 			columns: 2
+ 			Text { text: qsTr("Location:") }
+@@ -56,7 +56,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Gumbel"
++		distributionName		: qsTr("Gumbel distribution")
+ 		formula					: mu.label + " = " + mu.value + ", " + beta.label + " = " + beta.value
+ 		enabled					: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDhypergeometric.qml b/inst/qml/LDhypergeometric.qml
+index 50b70b9..9612866 100644
+--- a/inst/qml/LDhypergeometric.qml
++++ b/inst/qml/LDhypergeometric.qml
+@@ -111,7 +111,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Hypergeometric"
++		distributionName		: qsTr("Hypergeometric distribution")
+ 		formula					: "N = " + size.value + ", K = " + success.value + ", n = " + draws.value
+ 		histogramIsBarPlot		: true
+ 		allowOnlyScaleColumns	: true
+diff --git a/inst/qml/LDlaplace.qml b/inst/qml/LDlaplace.qml
+index 619cc89..dd61faf 100644
+--- a/inst/qml/LDlaplace.qml
++++ b/inst/qml/LDlaplace.qml
+@@ -71,7 +71,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Generalized Normal"
++		distributionName		: qsTr("Laplace distribution")
+ 		formula					: "μ = " + mu.value + ", α = " + alpha.value + ", β = " + beta.value
+ 		enabled					: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDlogLogistic.qml b/inst/qml/LDlogLogistic.qml
+index 59497a3..945f522 100644
+--- a/inst/qml/LDlogLogistic.qml
++++ b/inst/qml/LDlogLogistic.qml
+@@ -92,7 +92,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Log-logistic"
++		distributionName		: qsTr("Log-logistic distribution")
+ 		formula					: par1.label + " = " + par1.value + ", " + par2.label + " = " + par2.value
+ 		enabled					: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDlogistic.qml b/inst/qml/LDlogistic.qml
+index c6eb91e..c2badc3 100644
+--- a/inst/qml/LDlogistic.qml
++++ b/inst/qml/LDlogistic.qml
+@@ -30,7 +30,7 @@ Form
+ 		title: qsTr("Show Distribution")
+ 		Group
+ 		{
+-			title: "Parameters"
++			title: qsTr("Parameters")
+ 			Layout.columnSpan: 2
+ 			columns: 2
+ 			Text { text: qsTr("Location:") }
+@@ -56,7 +56,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Logistic"
++		distributionName		: qsTr("Logistic distribution")
+ 		formula					: mu.label + " = " + mu.value + ", " + sigma.label + " = " + sigma.value
+ 		enabled					: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDlognormal.qml b/inst/qml/LDlognormal.qml
+index 2476a26..3837544 100644
+--- a/inst/qml/LDlognormal.qml
++++ b/inst/qml/LDlognormal.qml
+@@ -30,7 +30,7 @@ Form
+ 		title: qsTr("Show Distribution")
+ 		Group
+ 		{
+-			title: "Parameters"
++			title: qsTr("Parameters")
+ 			Layout.columnSpan: 2
+ 			columns: 2
+ 			Text { text: qsTr("Log Mean:") }
+@@ -65,7 +65,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Log-normal"
++		distributionName		: qsTr("Log-normal distribution")
+ 		formula					: mu.label + " = " + mu.value + ", " + sigma.label + " = " + sigma.value
+ 		enabled					: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDmixtureNormalNormal.qml b/inst/qml/LDmixtureNormalNormal.qml
+index 3f38b38..ed829e6 100644
+--- a/inst/qml/LDmixtureNormalNormal.qml
++++ b/inst/qml/LDmixtureNormalNormal.qml
+@@ -30,7 +30,7 @@ Form
+ 		title: qsTr("Show Distribution")
+ 		Group
+ 		{
+-			title: "Parameters"
++			title: qsTr("Parameters")
+ 			Layout.columnSpan: 2
+ 			columns: 4
+ 
+@@ -67,7 +67,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Mixture Normal and Normal"
++		distributionName		: qsTr("Mixture of two normal distributions")
+ 		formula					: pi.label + " = " + pi.value + ", " + mu1.label + " = " + mu1.value + ", " + sigma1.label + " = " + sigma1.value + ", " + mu2.label + " = " + mu2.value + ", " + sigma2.label + " = " + sigma2.value
+ 		enabled					: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDmixtureNormalUniform.qml b/inst/qml/LDmixtureNormalUniform.qml
+index 7892362..6b33451 100644
+--- a/inst/qml/LDmixtureNormalUniform.qml
++++ b/inst/qml/LDmixtureNormalUniform.qml
+@@ -70,7 +70,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Mixture Normal and Uniform"
++		distributionName		: qsTr("Mixture of a normal and a uniform distribution")
+ 		formula					: pi.label + " = " + pi.value + ", " + mu.label + " = " + mu.value + ", " + sigma.label + " = " + sigma.value + ", " + lowerBoundPar.label + " = " + lowerBoundPar.value + ", " + upperBoundPar.label + " = " + upperBoundPar.value
+ 		enabled					: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDnegbinomial.qml b/inst/qml/LDnegbinomial.qml
+index d21b2f0..5bf7ce2 100644
+--- a/inst/qml/LDnegbinomial.qml
++++ b/inst/qml/LDnegbinomial.qml
+@@ -122,7 +122,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "NBinomial"
++		distributionName		: qsTr("Negative binomial distribution")
+ 		formula					: ["k = ", "φ = "][parametrization.currentIndex] + size.value + [",p = ", ",μ = "][parametrization.currentIndex] + par.value
+ 		histogramIsBarPlot		: true
+ 		allowOnlyScaleColumns	: true
+diff --git a/inst/qml/LDnegbinomialZeroInflated.qml b/inst/qml/LDnegbinomialZeroInflated.qml
+index d24b2c5..9086a29 100644
+--- a/inst/qml/LDnegbinomialZeroInflated.qml
++++ b/inst/qml/LDnegbinomialZeroInflated.qml
+@@ -123,7 +123,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Zero-inflated NBinomial"
++		distributionName		: qsTr("Zero-inflated negative binomial distribution")
+ 		formula					: "π = " + pi.value + [", k = ", ", φ = "][parametrization.currentIndex] + size.value + [", p = ", ", μ = "][parametrization.currentIndex] + par.value
+ 		histogramIsBarPlot		: true
+ 		allowOnlyScaleColumns	: true
+diff --git a/inst/qml/LDnormalGeneralized.qml b/inst/qml/LDnormalGeneralized.qml
+index 3078094..5fd72f9 100644
+--- a/inst/qml/LDnormalGeneralized.qml
++++ b/inst/qml/LDnormalGeneralized.qml
+@@ -73,7 +73,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Generalized Normal"
++		distributionName		: qsTr("Generalized normal distribution")
+ 		formula					: "μ = " + mu.value + ", α = " + alpha.value + ", β = " + beta.value
+ 		enabled					: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDnormalSkew.qml b/inst/qml/LDnormalSkew.qml
+index 909152e..366e8c5 100644
+--- a/inst/qml/LDnormalSkew.qml
++++ b/inst/qml/LDnormalSkew.qml
+@@ -74,7 +74,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Skew Normal"
++		distributionName		: qsTr("Skew normal distribution")
+ 		formula					: "ξ = " + xi.value + ", ω = " + omega.value +  ", α = " + alpha.value
+ 		enabled					: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDpareto.qml b/inst/qml/LDpareto.qml
+index b5e5fc3..1f0d052 100644
+--- a/inst/qml/LDpareto.qml
++++ b/inst/qml/LDpareto.qml
+@@ -80,7 +80,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Pareto"
++		distributionName		: qsTr("Pareto distribution")
+ 		formula					: shape.label + " = " + shape.value + ", " + scale.label + " = " + scale.value
+ 		enabled					: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDpoisson.qml b/inst/qml/LDpoisson.qml
+index 90b5f79..09cf17d 100644
+--- a/inst/qml/LDpoisson.qml
++++ b/inst/qml/LDpoisson.qml
+@@ -95,7 +95,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Poisson"
++		distributionName		: qsTr("Poisson distribution")
+ 		formula					: "λ = " + lambda.value
+ 		histogramIsBarPlot		: true
+ 		allowOnlyScaleColumns	: true
+diff --git a/inst/qml/LDpoissonZeroInflated.qml b/inst/qml/LDpoissonZeroInflated.qml
+index b96d3bd..52ed9ef 100644
+--- a/inst/qml/LDpoissonZeroInflated.qml
++++ b/inst/qml/LDpoissonZeroInflated.qml
+@@ -97,7 +97,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Zero-inflated Poisson"
++		distributionName		: qsTr("Zero-inflated Poisson distribution")
+ 		formula					: "π = " + prob.value + ", λ = " + lambda.value
+ 		histogramIsBarPlot		: true
+ 		allowOnlyScaleColumns	: true
+diff --git a/inst/qml/LDtNoncentral.qml b/inst/qml/LDtNoncentral.qml
+index a6fb7be..3edcc0d 100644
+--- a/inst/qml/LDtNoncentral.qml
++++ b/inst/qml/LDtNoncentral.qml
+@@ -61,7 +61,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "noncentral t"
++		distributionName		: qsTr("Noncentral t distribution")
+ 		formula					: "df = " + df.value + ", ncp = " + ncp.value
+ 		enabled					: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDtSkew.qml b/inst/qml/LDtSkew.qml
+index cdf3cf7..679a0c4 100644
+--- a/inst/qml/LDtSkew.qml
++++ b/inst/qml/LDtSkew.qml
+@@ -76,7 +76,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Skew t"
++		distributionName		: qsTr("Skew t distribution")
+ 		formula					: "ξ = " + xi.value + ", ω = " + omega.value +  ", α = " + alpha.value + ", df = " + df.value
+ 		enabled					: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDtSkewedGeneralized.qml b/inst/qml/LDtSkewedGeneralized.qml
+index 9b5e695..661e7b6 100644
+--- a/inst/qml/LDtSkewedGeneralized.qml
++++ b/inst/qml/LDtSkewedGeneralized.qml
+@@ -66,7 +66,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Skewed generalized t"
++		distributionName		: qsTr("Skewed generalized t distribution")
+ 		formula					: "μ = " + mu.value + ", σ = " + sigma.value + ", λ = " + lambda.value + ", p = " + p.value + ", q = " + q.value
+ 		enabled					: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDtStudent.qml b/inst/qml/LDtStudent.qml
+index f64345e..588c5bc 100644
+--- a/inst/qml/LDtStudent.qml
++++ b/inst/qml/LDtStudent.qml
+@@ -64,7 +64,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Student's t"
++		distributionName		: qsTr("Student's t distribution")
+ 		formula					: df.label + " = " + df.value + ", " + location.label + " = " + location.value + ", " + scale.label + " = " + scale.value
+ 		enabled					: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDtriangular.qml b/inst/qml/LDtriangular.qml
+index 45fd3c7..80b113c 100644
+--- a/inst/qml/LDtriangular.qml
++++ b/inst/qml/LDtriangular.qml
+@@ -29,7 +29,7 @@ Form
+ 		title: qsTr("Show Distribution")
+ 		Group
+ 		{
+-			title: "Parameters"
++			title: qsTr("Parameters")
+ 			Layout.columnSpan: 2
+ 			columns: 2
+ 			Text { text: qsTr("Minimum:") }
+@@ -59,7 +59,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Triangular"
++		distributionName		: qsTr("Triangular distribution")
+ 		formula					: a.label + " = " + a.value + ", " + b.label + " = " + b.value + ", " + c.label + " = " + c.value
+ 		enabled					: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDuniform.qml b/inst/qml/LDuniform.qml
+index 8c87d78..5c5fe86 100644
+--- a/inst/qml/LDuniform.qml
++++ b/inst/qml/LDuniform.qml
+@@ -63,7 +63,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName	: "Uniform"
++		distributionName	: qsTr("Uniform distribution")
+ 		formula				: "a = " + lowerBound.value + ", b = " + upperBound.value
+ 		enabled				: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDwald.qml b/inst/qml/LDwald.qml
+index 3a2df60..f78db25 100644
+--- a/inst/qml/LDwald.qml
++++ b/inst/qml/LDwald.qml
+@@ -94,7 +94,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Gamma"
++		distributionName		: qsTr("Wald distribution")
+ 		formula					: par1.label + " = " + par1.value + ", " + par2.label + " = " + par2.value
+ 		enabled					: dataSetInfo.dataAvailable
+ 	}
+diff --git a/inst/qml/LDweibull.qml b/inst/qml/LDweibull.qml
+index b73e279..ef0fe56 100644
+--- a/inst/qml/LDweibull.qml
++++ b/inst/qml/LDweibull.qml
+@@ -80,7 +80,7 @@ Form
+ 
+ 	LD.LDGenerateDisplayData
+ 	{
+-		distributionName		: "Weibull"
++		distributionName		: qsTr("Weibull distribution")
+ 		formula					: shape.label + " = " + shape.value + ", " + scale.label + " = " + scale.value
+ 		enabled					: dataSetInfo.dataAvailable
+ 	}

@@ -1,0 +1,358 @@
+diff --git a/DESCRIPTION b/DESCRIPTION
+index 61b65e0..9fdbc14 100644
+--- a/DESCRIPTION
++++ b/DESCRIPTION
+@@ -1,7 +1,7 @@
+ Package: jaspRegression
+ Type: Package
+ Title: Regression Module for JASP
+-Version: 0.96.5.3
++Version: 0.96.5.5
+ Date: 2022-10-05
+ Author: JASP Team
+ Website: jasp-stats.org
+diff --git a/NEWS.md b/NEWS.md
+index e19f182..dc39c4a 100644
+--- a/NEWS.md
++++ b/NEWS.md
+@@ -27,6 +27,10 @@
+ * Generalized Linear Model: added the Brant test for the proportional odds (parallel lines) assumption in ordinal logistic regression, with an omnibus test and a test per predictor. The test is not available for models with weights or an offset.
+ 
+ ## Fixed
++* Translate complete correlation footnotes and GLM residual labels, expose influence-diagnostic captions to extraction, and preserve predictor names and numerical labels.
++- Localize regression plot and optimization presentation labels.
++- Preserve formatted correlation interval bounds with string placeholders.
++
+ * Corrected the Logistic Regression assumptions in the help and info text (frequentist and Bayesian). Removed assumptions that do not apply to logistic regression (normality of residuals, homoscedasticity, a linear dependent-variable/predictor relationship) and now state the actual assumptions: binary outcome, independent observations, linearity of the logit in the continuous predictors, and no multicollinearity.
+ * Logistic Regression: with a factor entered before a covariate, the standardized coefficients (also the bootstrapped ones) were shown in the rows of other predictors. Each is now shown in the row of its own predictor ([Issue #4751](https://github.com/jasp-stats/jasp-issues/issues/4751)).
+ * Fixed residual export for weighted Bayesian linear regressions using the median-probability model and custom null-model terms.
+diff --git a/R/bfCommon.R b/R/bfCommon.R
+index 9c65af0..8a52f81 100644
+--- a/R/bfCommon.R
++++ b/R/bfCommon.R
+@@ -102,11 +102,10 @@ hypMinSided <- c("less", "minSided",
+   # message <- NULL
+ 
+   if (analysis=="correlation") {
+-    effectSize <- "correlation"
+     if (alternative=="greater") {
+-      message <- gettextf("For all tests, the alternative hypothesis specifies that the %s is positive.", effectSize)
++      message <- gettext("For all tests, the alternative hypothesis specifies that the correlation is positive.")
+     } else if (alternative=="less") {
+-      message <- gettextf("For all tests, the alternative hypothesis specifies that the %s is negative.", effectSize)
++      message <- gettext("For all tests, the alternative hypothesis specifies that the correlation is negative.")
+     }
+   }
+ 
+diff --git a/R/commonglm.R b/R/commonglm.R
+index dc28d9e..fe4e9be 100644
+--- a/R/commonglm.R
++++ b/R/commonglm.R
+@@ -335,6 +335,42 @@
+   }
+ }
+ 
++# Translate whole labels while retaining residual type identifiers for computation.
++.glmResidualLabel <- function(residType, label, predictor = NULL) {
++  return(switch(label,
++    qq = switch(residType,
++      "deviance" = gettext("Q-Q plot: Standardized deviance residuals"),
++      "Pearson" = gettext("Q-Q plot: Standardized Pearson residuals"),
++      "quantile" = gettext("Q-Q plot: Standardized quantile residuals")
++    ),
++    fitted = switch(residType,
++      "deviance" = gettext("Standardized deviance residuals vs. fitted values"),
++      "Pearson" = gettext("Standardized Pearson residuals vs. fitted values"),
++      "quantile" = gettext("Standardized quantile residuals vs. fitted values")
++    ),
++    axis = switch(residType,
++      "deviance" = gettext("Standardized deviance residual"),
++      "Pearson" = gettext("Standardized Pearson residual"),
++      "quantile" = gettext("Standardized quantile residual")
++    ),
++    predictorContainer = switch(residType,
++      "deviance" = gettext("Deviance Residuals vs. Predictor Plots"),
++      "Pearson" = gettext("Pearson Residuals vs. Predictor Plots"),
++      "quantile" = gettext("Quantile Residuals vs. Predictor Plots")
++    ),
++    predictor = switch(residType,
++      "deviance" = gettextf("Standardized deviance residuals vs. %1$s", predictor),
++      "Pearson" = gettextf("Standardized Pearson residuals vs. %1$s", predictor),
++      "quantile" = gettextf("Standardized quantile residuals vs. %1$s", predictor)
++    ),
++    outlier = switch(residType,
++      "quantile" = gettext("Table: Top n outliers based on quantile residuals"),
++      "standardized deviance" = gettext("Table: Top n outliers based on standardized deviance residuals"),
++      "studentized deviance" = gettext("Table: Top n outliers based on studentized deviance residuals")
++    )
++  ))
++}
++
+ # Plots: Residuals Q-Q
+ .glmPlotResQQ <- function(jaspResults, dataset, options, ready, position) {
+ 
+@@ -357,7 +393,7 @@
+       if (options[[plotNames[[i]]]]) {
+         .glmCreatePlotPlaceholder(glmPlotResQQContainer,
+                                   index = plotNames[[i]],
+-                                  title = gettextf("Q-Q plot: Standardized %1s residuals", residNames[[i]]))
++                                  title = .glmResidualLabel(residNames[[i]], "qq"))
+ 
+         .glmInsertPlot(glmPlotResQQContainer[[plotNames[[i]]]],
+                        .glmFillPlotResQQ,
+@@ -428,12 +464,12 @@
+ 
+ .constInfoTransName <- function(family) {
+   switch(family,
+-         "bernoulli" = expression(sin^-1 * sqrt("Fitted values")),
+-         "binomial" = expression(sin^-1 * sqrt("Fitted values")),
+-         "poisson" = expression(sqrt("Fitted values")),
+-         "Gamma" = expression(log("Fitted values")),
+-         "inverse.gaussian" = expression(1/sqrt("Fitted Values")),
+-         "gaussian" = "Fitted values")
++         "bernoulli" = bquote(sin^-1 * sqrt(.(gettext("Fitted values")))),
++         "binomial" = bquote(sin^-1 * sqrt(.(gettext("Fitted values")))),
++         "poisson" = bquote(sqrt(.(gettext("Fitted values")))),
++         "Gamma" = bquote(log(.(gettext("Fitted values")))),
++         "inverse.gaussian" = bquote(1/sqrt(.(gettext("Fitted values")))),
++         "gaussian" = gettext("Fitted values"))
+ }
+ 
+ .capitalize <- function(x) {
+@@ -794,24 +830,24 @@
+ 
+   tableOptionToColName <- function(x) {
+     switch(x,
+-           "dfbetas"  = "DFBETAS",
+-           "dffits"   = "DFFITS",
+-           "covarianceRatio" = "Covariance Ratio",
+-           "cooksDistance"   = "Cook's Distance",
+-           "leverage" = "Leverage",
+-           "mahalanobis" = "Mahalanobis")
++           "dfbetas"  = gettext("DFBETAS"),
++           "dffits"   = gettext("DFFITS"),
++           "covarianceRatio" = gettext("Covariance Ratio"),
++           "cooksDistance"   = gettext("Cook's Distance"),
++           "leverage" = gettext("Leverage"),
++           "mahalanobis" = gettext("Mahalanobis"))
+   }
+ 
+   if (is.null(model)) {
+     for (option in tableOptionsClicked) {
+       colTitle    <- tableOptionToColName(option)
+-      influenceTable$addColumnInfo(name = option, title = gettext(colTitle), type = "number")
++      influenceTable$addColumnInfo(name = option, title = colTitle, type = "number")
+     }
+   } else {
+ 
+ 
+     depType <- if (is.numeric(dataset[[options[["dependent"]]]]))  "number" else "string"
+-    influenceTable$addColumnInfo(name = "caseN", title = "Case Number", type = "integer")
++    influenceTable$addColumnInfo(name = "caseN", title = gettext("Case Number"), type = "integer")
+     influenceTable$addColumnInfo(name = "stdResidual", title = gettext("Std. Residual"),   type = "number", format = "dp:3")
+     influenceTable$addColumnInfo(name = "dependent",   title = options$dependent,          type = depType)
+     influenceTable$addColumnInfo(name = "predicted",   title = gettext("Predicted Value"), type = "number")
+@@ -834,7 +870,7 @@
+       } else {
+         colNameList <- c(colNameList, option)
+         colTitle    <- tableOptionToColName(option)
+-        influenceTable$addColumnInfo(name = option, title = gettext(colTitle), type = "number")
++        influenceTable$addColumnInfo(name = option, title = colTitle, type = "number")
+       }
+     }
+ 
+diff --git a/R/correlation.R b/R/correlation.R
+index 951c19f..9f1f17e 100644
+--- a/R/correlation.R
++++ b/R/correlation.R
+@@ -1556,7 +1556,7 @@ CorrelationInternal <- function(jaspResults, dataset, options){
+         CIhigh <- formatC(round(ctest$conf.int[2],3), format = "f", digits = 3)
+ 
+         if(length(p)>0){
+-            p <- p + ggplot2::geom_text(data = data.frame(x = 1, y = 1.2), mapping = ggplot2::aes(x = x, y = y, label = gettextf("%1$d%% CI: [%2$d, %3$d]", 100 * confidenceInterval, CIlow, CIhigh)), size = 5)
++            p <- p + ggplot2::geom_text(data = data.frame(x = 1, y = 1.2), mapping = ggplot2::aes(x = x, y = y, label = gettextf("%1$s%% CI: [%2$s, %3$s]", 100 * confidenceInterval, CIlow, CIhigh)), size = 5)
+         }
+ 
+     }
+diff --git a/R/generalizedlinearmodel.R b/R/generalizedlinearmodel.R
+index 3871d59..3459858 100644
+--- a/R/generalizedlinearmodel.R
++++ b/R/generalizedlinearmodel.R
+@@ -401,7 +401,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
+   estimatesTable$addColumnInfo(name = "param",    title = "", type = "string")
+   estimatesTable$addColumnInfo(name = "est",      title = gettext("Estimate"), type = "number")
+   estimatesTable$addColumnInfo(name = "se",       title = gettext("Standard Error"), type = "number")
+-  estimatesTable$addColumnInfo(name = "testStat", title = gettext(testStat), type = "number")
++  estimatesTable$addColumnInfo(name = "testStat", title = testStat, type = "number")
+   estimatesTable$addColumnInfo(name = "pval",     title = gettext("p"), type = "pvalue")
+ 
+   if (options[["coefficientCi"]]) {
+@@ -535,7 +535,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
+       if (options[[plotNames[[i]]]]) {
+         .glmCreatePlotPlaceholder(glmPlotResVsFittedContainer,
+                                   index = plotNames[[i]],
+-                                  title = gettextf("Standardized %1s residuals vs. fitted values", residNames[[i]]))
++                                  title = .glmResidualLabel(residNames[[i]], "fitted"))
+ 
+         .glmInsertPlot(glmPlotResVsFittedContainer[[plotNames[[i]]]],
+                        .glmFillPlotResVsFitted,
+@@ -572,7 +572,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
+                                                x = fittedY)) +
+     jaspGraphs::geom_point() + #this is prettier: size = 4, shape = 1
+     ggplot2::xlab(xlabText) +
+-    ggplot2::ylab(gettextf("Standardized %1s residual", residType)) +
++    ggplot2::ylab(.glmResidualLabel(residType, "axis")) +
+     ggplot2::geom_smooth(formula = y ~ x, se = FALSE,
+                          size = 0.6,
+                          method = "loess",
+@@ -602,7 +602,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
+ 
+   predictors <- c(options[["covariates"]], options[["factors"]])
+ 
+-  glmPlotResVsPredictorContainer <- createJaspContainer(gettextf("%1s Residuals vs. Predictor Plots", .capitalize(residType)))
++  glmPlotResVsPredictorContainer <- createJaspContainer(.glmResidualLabel(residType, "predictorContainer"))
+   glmPlotResVsPredictorContainer$dependOn(optionsFromObject = jaspResults[["modelSummary"]],
+                                           options           = c(plotType, "seed", "setSeed"))
+   glmPlotResVsPredictorContainer$position <- position
+@@ -614,7 +614,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
+     for (predictor in predictors) {
+       .glmCreatePlotPlaceholder(glmPlotResVsPredictorContainer,
+                                 index = predictor,
+-                                title = gettextf("Standardized %1$s residuals vs. %2$s", residType, predictor))
++                                title = .glmResidualLabel(residType, "predictor", predictor))
+ 
+       .glmInsertPlot(glmPlotResVsPredictorContainer[[predictor]],
+                      .glmFillPlotResVsPredictor,
+@@ -650,8 +650,8 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
+                                data = d) +
+       ggplot2::geom_boxplot() +
+       jaspGraphs::geom_point() +
+-      ggplot2::xlab(gettext(predictor)) +
+-      ggplot2::ylab(gettextf("Standardized %1s residual", residType)) +
++      ggplot2::xlab(predictor) +
++      ggplot2::ylab(.glmResidualLabel(residType, "axis")) +
+       ggplot2::scale_y_continuous(breaks = yBreaks, limits = yLimits) +
+       jaspGraphs::geom_rangeframe() +
+       jaspGraphs::themeJaspRaw()
+@@ -665,8 +665,8 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
+                            size = 0.6,
+                            method = "loess",
+                            method.args = list(degree = 1, family = "symmetric")) +
+-      ggplot2::xlab(gettext(predictor)) +
+-      ggplot2::ylab(gettextf("Standardized %1s residual", residType)) +
++      ggplot2::xlab(predictor) +
++      ggplot2::ylab(.glmResidualLabel(residType, "axis")) +
+       ggplot2::scale_x_continuous(breaks = xBreaks, limits = xLimits) +
+       ggplot2::scale_y_continuous(breaks = yBreaks, limits = yLimits) +
+       jaspGraphs::geom_rangeframe() +
+@@ -734,7 +734,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
+                                data = d) +
+       ggplot2::geom_boxplot() +
+       jaspGraphs::geom_point() +
+-      ggplot2::xlab(gettext(predictor)) +
++      ggplot2::xlab(predictor) +
+       ggplot2::ylab(gettextf("Partial residual for %1s", predictor)) +
+       ggplot2::scale_y_continuous(breaks = yBreaks, limits = yLimits) +
+       jaspGraphs::geom_rangeframe() +
+@@ -749,7 +749,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
+                            size = 0.6,
+                            method = "loess",
+                            method.args = list(degree = 1, family = "symmetric")) +
+-      ggplot2::xlab(gettext(predictor)) +
++      ggplot2::xlab(predictor) +
+       ggplot2::ylab(gettextf("Partial residual for %1s", predictor)) +
+       ggplot2::scale_x_continuous(breaks = xBreaks, limits = xLimits) +
+       ggplot2::scale_y_continuous(breaks = yBreaks, limits = yLimits) +
+@@ -846,7 +846,7 @@ GeneralizedLinearModelInternal <- function(jaspResults, dataset = NULL, options,
+     jaspResults[["diagnosticsContainer"]][["outlierTables"]]     <- glmOutlierTablesContainer
+   }
+ 
+-  outlierTable <- createJaspTable(gettextf("Table: Top n outliers based on %1s residuals", residType))
++  outlierTable <- createJaspTable(.glmResidualLabel(residType, "outlier"))
+   outlierTable$dependOn(optionsFromObject   = jaspResults[["modelSummary"]],
+                         options             = c(optionName, optionTopN, "seed", "setSeed"))
+   outlierTable$showSpecifiedColumnsOnly <- TRUE
+diff --git a/R/regressionlinear.R b/R/regressionlinear.R
+index f160f2a..47f32d4 100755
+--- a/R/regressionlinear.R
++++ b/R/regressionlinear.R
+@@ -2627,7 +2627,10 @@ RegressionLinearInternal <- function(jaspResults, dataset = NULL, options) {
+   tb1$position <- 1
+   roContainer[["settingsTable"]] <- tb1
+ 
+-  goalDisplay <- paste0(toupper(substr(goal, 1, 1)), substr(goal, 2, nchar(goal)))
++  goalDisplay <- switch(goal,
++                        "maximize" = gettext("Maximize"),
++                        "minimize" = gettext("Minimize"),
++                        "target" = gettext("Target"))
+   displayLb <- if (goal == "minimize") NA else lb
+   displayUb <- if (goal == "maximize") NA else ub
+ 
+diff --git a/R/regressionlogistic.R b/R/regressionlogistic.R
+index 9ce08b8..d0c4e1c 100644
+--- a/R/regressionlogistic.R
++++ b/R/regressionlogistic.R
+@@ -1303,7 +1303,7 @@ RegressionLogisticInternal <- function(jaspResults, dataset = NULL, options, ...
+                                       y = gettext("Positive predictive value")))
+ 
+   if(isTRUE(addCutoffLabels)) p <- p +
+-    ggrepel::geom_text_repel(mapping = ggplot2::aes(label = gettext(as.character(z))),
++    ggrepel::geom_text_repel(mapping = ggplot2::aes(label = as.character(z)),
+                              nudge_y = 0.02,
+                              point.padding = 0.5,
+                              size = 6)
+diff --git a/tests/testthat/test-regression-correlationbayesian.R b/tests/testthat/test-regression-correlationbayesian.R
+new file mode 100644
+index 0000000..fe17278
+--- /dev/null
++++ b/tests/testthat/test-regression-correlationbayesian.R
+@@ -0,0 +1,16 @@
++test_that("one-sided correlation footnotes translate complete sentences", {
++  footnote <- jaspRegression:::.getBfTableSidedFootnote
++  translations <- c(
++    "For all tests, the alternative hypothesis specifies that the correlation is positive." = "positive correlation footnote",
++    "For all tests, the alternative hypothesis specifies that the correlation is negative." = "negative correlation footnote"
++  )
++  lookup <- new.env(parent = environment(footnote))
++  lookup$gettext <- function(message) {
++    if (message %in% names(translations)) unname(translations[[message]]) else message
++  }
++  lookup$gettextf <- function(fmt, ...) sprintf(lookup$gettext(fmt), ...)
++  environment(footnote) <- lookup
++
++  expect_identical(footnote("greater", "correlation"), "positive correlation footnote")
++  expect_identical(footnote("less", "correlation"), "negative correlation footnote")
++})
+diff --git a/tests/testthat/test-regression-generalizedlinearmodel.R b/tests/testthat/test-regression-generalizedlinearmodel.R
+index 52ccf69..047bcfb 100644
+--- a/tests/testthat/test-regression-generalizedlinearmodel.R
++++ b/tests/testthat/test-regression-generalizedlinearmodel.R
+@@ -16,3 +16,28 @@ test_that("Test that .glmCheckDataErrors requires a positive dependent variable
+     expect_no_error(jaspRegression:::.glmCheckDataErrors(data.frame(y = c(1.2, 0.5, 3.4)), options))
+   }
+ })
++
++test_that("residual labels translate complete phrases and preserve predictor names", {
++  label <- jaspRegression:::.glmResidualLabel
++  translations <- c(
++    "Standardized deviance residual" = "deviance axis",
++    "Standardized Pearson residual" = "Pearson axis",
++    "Standardized quantile residual" = "quantile axis",
++    "Standardized deviance residuals vs. %1$s" = "deviance versus %1$s",
++    "Standardized Pearson residuals vs. %1$s" = "Pearson versus %1$s",
++    "Standardized quantile residuals vs. %1$s" = "quantile versus %1$s"
++  )
++  lookup <- new.env(parent = environment(label))
++  lookup$gettext <- function(message) {
++    if (!message %in% names(translations)) stop("Unexpected fragmented translation key")
++    unname(translations[[message]])
++  }
++  lookup$gettextf <- function(fmt, ...) sprintf(lookup$gettext(fmt), ...)
++  environment(label) <- lookup
++
++  for (type in c("deviance", "Pearson", "quantile")) {
++    expect_identical(label(type, "axis"), paste(type, "axis"))
++    for (predictor in c("Pearson", "Residual", "correlation", "column %1$s", "a:b"))
++      expect_identical(label(type, "predictor", predictor), paste(type, "versus", predictor))
++  }
++})

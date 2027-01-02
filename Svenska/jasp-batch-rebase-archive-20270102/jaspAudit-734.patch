@@ -1,0 +1,166 @@
+diff --git a/DESCRIPTION b/DESCRIPTION
+index c04111c..6e6abbc 100644
+--- a/DESCRIPTION
++++ b/DESCRIPTION
+@@ -1,7 +1,7 @@
+ Package: jaspAudit
+ Type: Package
+ Title: JASP for Audit
+-Version: 0.99.0.3
++Version: 0.99.0.5
+ Date: 2023-06-29
+ Author: Koen Derks, Jacques de Swart, Eric-Jan Wagenmakers, Jan Wille, and Ruud Wetzels
+ Website: https://github.com/jasp-stats/jaspAudit
+diff --git a/NEWS.md b/NEWS.md
+index bea52e7..180c676 100644
+--- a/NEWS.md
++++ b/NEWS.md
+@@ -1,3 +1,12 @@
++# jaspAudit (development version)
++
++## Fixed
++
++- Describe boundary comparisons explicitly and distinguish an upper bound from the unknown population misstatement.
++
++- Make correlation and correction explanations, posterior-mode/median and credible-interval labels, and prior/posterior legend labels translatable.
++- Match the one-sided/two-sided label in the estimates-plot caption to the selected interval.
++
+ # jaspAudit Changelog
+ 
+ > **HOW TO READ AND UPDATE THIS CHANGELOG:**
+diff --git a/R/auditBayesianEstimation.R b/R/auditBayesianEstimation.R
+index e7862f8..0566c22 100644
+--- a/R/auditBayesianEstimation.R
++++ b/R/auditBayesianEstimation.R
+@@ -215,7 +215,11 @@ auditBayesianEstimationInternal <- function(jaspResults, dataset, options, ...)
+           ggplot2::geom_line() +
+           ggplot2::scale_x_continuous(name = gettext("True population value"), limits = range(xBreaks), breaks = xBreaks) +
+           ggplot2::scale_y_continuous(name = gettext("Density"), limits = range(yBreaks), breaks = yBreaks) +
+-          ggplot2::scale_linetype_manual(name = NULL, values = c(1, 2)) +
++          ggplot2::scale_linetype_manual(name = NULL, values = c(1, 2),
++            labels = function(breaks) {
++              translatedLabels <- c(Prior = gettext("Prior"), Posterior = gettext("Posterior"))
++              return(unname(translatedLabels[breaks]))
++            }) +
+           jaspGraphs::geom_rangeframe() +
+           jaspGraphs::themeJaspRaw(legend.position = c(0.8, 0.9)) +
+           ggplot2::theme(
+diff --git a/R/auditCommonFunctions.R b/R/auditCommonFunctions.R
+index 64430cd..710e1a1 100644
+--- a/R/auditCommonFunctions.R
++++ b/R/auditCommonFunctions.R
+@@ -1201,11 +1201,11 @@
+         ubCrit <- if (evaluationState[["method"]] %in% c("direct", "difference", "quotient", "regression")) evaluationState[["ub"]] / evaluationState[["N.units"]] else evaluationState[["ub"]]
+         if (ubCrit < tolerableMisstatement) {
+           aboveBelowMateriality <- gettext("below")
+-          lowerHigherMateriality <- gettext("lower")
++          lowerHigherMateriality <- gettext("lower than")
+           approveMateriality <- TRUE
+         } else {
+-          aboveBelowMateriality <- gettext("above")
+-          lowerHigherMateriality <- gettext("higher")
++          aboveBelowMateriality <- gettext("at or above")
++          lowerHigherMateriality <- gettext("at least as high as")
+           approveMateriality <- FALSE
+         }
+       }
+@@ -1214,10 +1214,10 @@
+       if (options[["min_precision_test"]]) {
+         precisionCrit <- if (evaluationState[["method"]] %in% c("direct", "difference", "quotient", "regression")) evaluationState[["precision"]] / evaluationState[["N.units"]] else evaluationState[["precision"]]
+         if (precisionCrit <= options[["min_precision_rel_val"]]) {
+-          lowerHigherPrecision <- gettext("lower")
++          lowerHigherPrecision <- if (precisionCrit == options[["min_precision_rel_val"]]) gettext("equal to") else gettext("lower than")
+           approvePrecision <- TRUE
+         } else {
+-          lowerHigherPrecision <- gettext("higher")
++          lowerHigherPrecision <- gettext("higher than")
+           approvePrecision <- FALSE
+         }
+       }
+@@ -1226,7 +1226,7 @@
+ 
+       if (options[["materiality_test"]] && !options[["min_precision_test"]]) {
+         message <- gettextf(
+-          "The objective of this audit sampling procedure was to determine with %1$s confidence whether the misstatement in the population is lower than the specified performance materiality, in this case %2$s. %3$sFor the current data, the %1$s upper bound for the misstatement is %4$s the %5$s. \n\nThe conclusion on the basis of these results is that the misstatement in the population is %6$s than the %5$s. %7$s",
++          "The objective of this audit sampling procedure was to determine with %1$s confidence whether the misstatement in the population is lower than the specified performance materiality, in this case %2$s. %3$sFor the current data, the %1$s upper bound for the misstatement is %4$s the %5$s. \n\nThe conclusion on the basis of these results is that the upper bound for the misstatement in the population is %6$s the %5$s. %7$s",
+           planningOptions[["conf_level_label"]],
+           planningOptions[["materiality_label"]],
+           overallMaterialityMessage,
+@@ -1237,7 +1237,7 @@
+         )
+       } else if (!options[["materiality_test"]] && options[["min_precision_test"]]) {
+         message <- gettextf(
+-          "The objective of this audit sampling procedure was to determine the misstatement in the population with %1$s confidence and a minimum precision of %2$s. For the current data, the obtained precision is %3$s than the minimum precision. \n\nThe conclusion on the basis of these results is that the misstatement in the population has been determined with at least %1$s confidence and a precision of %4$s. %5$s",
++          "The objective of this audit sampling procedure was to determine the misstatement in the population with %1$s confidence and a minimum precision of %2$s. For the current data, the obtained uncertainty margin is %3$s the required margin. \n\nThe conclusion on the basis of these results is that the misstatement in the population has been determined with at least %1$s confidence and a precision of %4$s. %5$s",
+           planningOptions[["conf_level_label"]],
+           paste0(options[["min_precision_rel_val"]] * 100, "%"),
+           lowerHigherPrecision,
+@@ -1246,7 +1246,7 @@
+         )
+       } else if (options[["materiality_test"]] && options[["min_precision_test"]]) {
+         message <- gettextf(
+-          "The objective of this audit sampling procedure was to determine with %1$s confidence, and a minimum precision of %2$s, whether the misstatement in the population is lower than the specified performance materiality, in this case %3$s. %4$sFor the current data, the %1$s upper bound for the misstatement is %5$s the %6$s and the obtained precision is %7$s than the minimum precision. \n\nThe conclusion on the basis of these results is that, with a precision of %8$s, the misstatement in the population is %9$s than the %6$s. %10$s",
++          "The objective of this audit sampling procedure was to determine with %1$s confidence, and a minimum precision of %2$s, whether the misstatement in the population is lower than the specified performance materiality, in this case %3$s. %4$sFor the current data, the %1$s upper bound for the misstatement is %5$s the %6$s and the obtained uncertainty margin is %7$s the required margin. \n\nThe conclusion on the basis of these results is that, with a precision of %8$s, the upper bound for the misstatement in the population is %9$s the %6$s. %10$s",
+           planningOptions[["conf_level_label"]],
+           paste0(options[["min_precision_rel_val"]] * 100, "%"),
+           planningOptions[["materiality_label"]],
+@@ -3303,7 +3303,7 @@
+       "<b>Figure %1$i.</b> Most likely estimates (points) and %2$s%% %3$s %4$s intervals for the misstatement in the population and in the individual strata, showing the range of plausible values for the misstatement after seeing the data.",
+       jaspResults[["figNumber"]]$object,
+       round(options[["conf_level"]] * 100, 2),
+-      if (options[["area"]] == "two.sided") gettext("one-sided") else gettext("two-sided"),
++      if (options[["area"]] == "two.sided") gettext("two-sided") else gettext("one-sided"),
+       if (options[["bayesian"]]) gettext("credible") else gettext("confidence")
+     ), "p")
+     caption$position <- positionInContainer + 1
+@@ -3422,7 +3422,7 @@
+     figureCaption <- createJaspHtml(gettextf(
+       "<b>Figure %1$i.</b> Scatter plot of the book values in the selection and their corresponding audit values. Grey dots on the diagonal (dashed line) indicate matching book and audit values. Red dots off the diagonal indicate items whose audit value did not match their original book value. If these red dots lie below the diagonal, the items are overstated. If these red dots lie above the diagonal they are understated. %2$s",
+       jaspResults[["figNumber"]]$object,
+-      if (options[["plotScatterCorrelation"]]) "The value <i>r</i> is the Pearson correlation coefficient of the book values and the audit values, an indicator of the strength of the linear relationship (solid line) between the two." else ""
++      if (options[["plotScatterCorrelation"]]) gettext("The value <i>r</i> is the Pearson correlation coefficient of the book values and the audit values, an indicator of the strength of the linear relationship (solid line) between the two.") else ""
+     ), "p")
+ 
+     figureCaption$position <- positionInContainer + 1
+@@ -3463,8 +3463,11 @@
+   table$addColumnInfo(name = "name", title = "", type = "string")
+   table$addColumnInfo(name = "correction", title = gettext("Correction"), type = "number", format = columnFormat)
+ 
+-  message <- if (!options[["materiality_test"]] && options[["min_precision_test"]]) " minus the minimum precision" else ""
+-  table$addFootnote(gettextf("The correction to achieve no misstatements is the upper bound%1$s.", message))
++  correctionMessage <- if (!options[["materiality_test"]] && options[["min_precision_test"]])
++    gettext("The correction to achieve no misstatements is the upper bound minus the minimum precision.")
++  else
++    gettext("The correction to achieve no misstatements is the upper bound.")
++  table$addFootnote(correctionMessage)
+ 
+   parentContainer[["tableCorrections"]] <- table
+ 
+diff --git a/R/auditCommonFunctionsBayesian.R b/R/auditCommonFunctionsBayesian.R
+index 7d1260a..f3a5dac 100644
+--- a/R/auditCommonFunctionsBayesian.R
++++ b/R/auditCommonFunctionsBayesian.R
+@@ -107,17 +107,17 @@
+ 
+     if (stage == "evaluation" && options[["plotPosteriorInfo"]]) {
+       if (options[["area"]] == "less") {
+-        label_mode <- paste0("Mode: ", formatC(parentState[["posterior"]]$statistics$mode, 3, format = "f"))
+-        label_ub <- paste0(round(options[["conf_level"]] * 100, 3), "% CI: [0, ", formatC(parentState[["posterior"]]$statistics$ub, 3, format = "f"), "]")
++        label_mode <- gettextf("Mode: %s", formatC(parentState[["posterior"]]$statistics$mode, 3, format = "f"))
++        label_ub <- gettextf("%1$s%% Credible interval: [%2$s, %3$s]", round(options[["conf_level"]] * 100, 3), "0", formatC(parentState[["posterior"]]$statistics$ub, 3, format = "f"))
+       } else if (options[["area"]] == "greater") {
+-        label_mode <- paste0("Mode: ", formatC(parentState[["posterior"]]$statistics$mode, 3, format = "f"))
+-        label_ub <- paste0(round(options[["conf_level"]] * 100, 3), "% CI: [", formatC(parentState[["posterior"]]$statistics$lb, 3, format = "f"), ", 1]")
++        label_mode <- gettextf("Mode: %s", formatC(parentState[["posterior"]]$statistics$mode, 3, format = "f"))
++        label_ub <- gettextf("%1$s%% Credible interval: [%2$s, %3$s]", round(options[["conf_level"]] * 100, 3), formatC(parentState[["posterior"]]$statistics$lb, 3, format = "f"), "1")
+       } else {
+-        label_mode <- paste0("Median: ", formatC(parentState[["posterior"]]$statistics$median, 3, format = "f"))
++        label_mode <- gettextf("Median: %s", formatC(parentState[["posterior"]]$statistics$median, 3, format = "f"))
+         int <- if (options[["separateMisstatement"]]) .jfaCredibleIntervalCalculation(options, parentState) else NULL
+         lb <- if (options[["separateMisstatement"]]) int[["lb_unseen"]] else parentState[["lb"]]
+         ub <- if (options[["separateMisstatement"]]) int[["ub_unseen"]] else parentState[["ub"]]
+-        label_ub <- paste0(round(options[["conf_level"]] * 100, 3), "% CI: [", formatC(lb, 3, format = "f"), ", ", formatC(ub, 3, format = "f"), "]")
++        label_ub <- gettextf("%1$s%% Credible interval: [%2$s, %3$s]", round(options[["conf_level"]] * 100, 3), formatC(lb, 3, format = "f"), formatC(ub, 3, format = "f"))
+       }
+       text_right <- jaspGraphs:::draw2Lines(c(label_ub, label_mode), x = 1, align = "right")
+ 
