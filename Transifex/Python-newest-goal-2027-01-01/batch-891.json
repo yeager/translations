@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:8f724b06b3c3d13ea71a7d7f2e28b4bc:l:sv",
+    "source": ">>> from multiprocessing import Pipe\n>>> a, b = Pipe()\n>>> a.send([1, 'hello', None])\n>>> b.recv()\n[1, 'hello', None]\n>>> b.send_bytes(b'thank you')\n>>> a.recv_bytes()\nb'thank you'\n>>> import array\n>>> arr1 = array.array('i', range(5))\n>>> arr2 = array.array('i', [0] * 10)\n>>> a.send_bytes(arr1)\n>>> count = b.recv_bytes_into(arr2)\n>>> assert count == len(arr1) * arr1.itemsize\n>>> arr2\narray('i', [0, 1, 2, 3, 4, 0, 0, 0, 0, 0])",
+    "previous": ">>> från multiprocessing import Pipe\n>>> a, b = Pipe()\n>>> a.send([1, 'hallå', None])\n>>> b.recv()\n[1, 'hej', ingen]\n>>> b.send_bytes(b'tack')\n>>> a.recv_bytes()\nb'tack'\n>>> importera array\n>>> arr1 = array.array('i', intervall(5))\n>>> arr2 = array.array('i', [0] * 10)\n>>> a.skicka_bytes(arr1)\n>>> count = b.recv_bytes_into(arr2)\n>>> assert count == len(arr1) * arr1.itemsize\n>>> arr2\narray('i', [0, 1, 2, 3, 4, 0, 0, 0, 0, 0, 0])",
+    "proposal": ">>> from multiprocessing import Pipe\n>>> a, b = Pipe()\n>>> a.send([1, 'hello', None])\n>>> b.recv()\n[1, 'hello', None]\n>>> b.send_bytes(b'thank you')\n>>> a.recv_bytes()\nb'thank you'\n>>> import array\n>>> arr1 = array.array('i', range(5))\n>>> arr2 = array.array('i', [0] * 10)\n>>> a.send_bytes(arr1)\n>>> count = b.recv_bytes_into(arr2)\n>>> assert count == len(arr1) * arr1.itemsize\n>>> arr2\narray('i', [0, 1, 2, 3, 4, 0, 0, 0, 0, 0])",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:757b266e9f76f0da24502a83c2e452c9:l:sv",
+    "source": "The :meth:`Connection.recv` method automatically unpickles the data it receives, which can be a security risk unless you can trust the process which sent the message.",
+    "previous": "Metoden :meth:`Connection.recv` avplockar automatiskt de data den tar emot, vilket kan vara en säkerhetsrisk om du inte kan lita på den process som skickade meddelandet.",
+    "proposal": "Metoden :meth:`Connection.recv` deserialiserar automatiskt mottagna data med pickle. Det kan innebära en säkerhetsrisk om du inte kan lita på processen som skickade meddelandet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:8a85cdb93e1dda1a2d846deba806d381:l:sv",
+    "source": "If a process is killed while it is trying to read or write to a pipe then the data in the pipe is likely to become corrupted, because it may become impossible to be sure where the message boundaries lie.",
+    "previous": "Om en process dödas medan den försöker läsa eller skriva till en pipe kommer data i pipen sannolikt att korrumperas, eftersom det kan bli omöjligt att vara säker på var meddelandegränserna ligger.",
+    "proposal": "Om en process dödas medan den försöker läsa från eller skriva till ett rör kan data i röret skadas, eftersom det kan bli omöjligt att avgöra var meddelandegränserna går.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:94a0e1de5206b52d03180acc2a763322:l:sv",
+    "source": "Synchronization primitives",
+    "previous": "Synkroniseringsprimitiver",
+    "proposal": "Synkroniseringsprimitiver",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:7155d176817dc85ec539341508309c7e:l:sv",
+    "source": "Generally synchronization primitives are not as necessary in a multiprocess program as they are in a multithreaded program.  See the documentation for :mod:`threading` module.",
+    "previous": "Generellt sett är synkroniseringsprimitiver inte lika nödvändiga i ett multiprocessprogram som i ett flertrådat program.  Se dokumentationen för modulen :mod:`threading`.",
+    "proposal": "Generellt sett är synkroniseringsprimitiver inte lika nödvändiga i ett multiprocessprogram som i ett flertrådat program.  Se dokumentationen för modulen :mod:`threading`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:e4a6e930f0003f1b364666c98206351b:l:sv",
+    "source": "Note that one can also create synchronization primitives by using a manager object -- see :ref:`multiprocessing-managers`.",
+    "previous": "Observera att man också kan skapa synkroniseringsprimitiver genom att använda ett manager-objekt -- se :ref:`multiprocessing-managers`.",
+    "proposal": "Observera att man också kan skapa synkroniseringsprimitiver med hjälp av ett hanterarobjekt. Se :ref:`multiprocessing-managers`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:f9e661ca43fde29ed0963e0f423496f3:l:sv",
+    "source": "A barrier object: a clone of :class:`threading.Barrier`.",
+    "previous": "Ett barriärobjekt: en klon av :class:`threading.Barrier`.",
+    "proposal": "Ett barriärobjekt: en klon av :class:`threading.Barrier`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:8228ea61cd6616dab727f7b67a956c88:l:sv",
+    "source": "A bounded semaphore object: a close analog of :class:`threading.BoundedSemaphore`.",
+    "previous": "Ett begränsat semaforobjekt: en nära analog till :class:`threading.BoundedSemaphore`.",
+    "proposal": "Ett begränsat semaforobjekt: en nära motsvarighet till :class:`threading.BoundedSemaphore`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:1065f5e6e655e782a01ae87f6bbc88e5:l:sv",
+    "source": "A solitary difference from its close analog exists: its ``acquire`` method's first argument is named *block*, as is consistent with :meth:`Lock.acquire`.",
+    "previous": "En enda skillnad från dess nära analog finns: dess ``acquire``-metods första argument heter *block*, vilket är i överensstämmelse med :meth:`Lock.acquire`.",
+    "proposal": "En enda skillnad från dess nära analog finns: dess ``acquire``-metods första argument heter *block*, vilket är i överensstämmelse med :meth:`Lock.acquire`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:9614adee1604a30de7554d4b7419914f:l:sv",
+    "source": "Return a boolean indicating whether this object is locked right now.",
+    "previous": "Returnerar en boolean som anger om detta objekt är låst just nu.",
+    "proposal": "Returnerar ett booleskt värde som anger om objektet är låst just nu.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:dd7aa03bc3c978e8cd013ee70e8cf791:l:sv",
+    "source": "On macOS, this is indistinguishable from :class:`Semaphore` because ``sem_getvalue()`` is not implemented on that platform.",
+    "previous": "På macOS kan detta inte skiljas från :class:`Semaphore` eftersom ``sem_getvalue()`` inte är implementerat på den plattformen.",
+    "proposal": "På macOS kan detta inte skiljas från :class:`Semaphore` eftersom ``sem_getvalue()`` inte är implementerat på den plattformen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:0b8ad19e295f0da5b155125a5cffdac0:l:sv",
+    "source": "A condition variable: an alias for :class:`threading.Condition`.",
+    "previous": "En villkorsvariabel: ett alias för :class:`threading.Condition`.",
+    "proposal": "En villkorsvariabel: ett alias för :class:`threading.Condition`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:2bae24e1c0f8d619b0065553bb42d3d8:l:sv",
+    "source": "The :meth:`~threading.Condition.wait_for` method was added.",
+    "previous": "Metoden :meth:`~threading.Condition.wait_for` lades till.",
+    "proposal": "Metoden :meth:`~threading.Condition.wait_for` lades till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:d812c7dcaeb107be8bb7bedb767e958d:l:sv",
+    "source": "A clone of :class:`threading.Event`.",
+    "previous": "En klon av :class:`threading.Event`.",
+    "proposal": "En klon av :class:`threading.Event`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:87c4024d5be0e6a47048d0cb7b7e0e63:l:sv",
+    "source": "A non-recursive lock object: a close analog of :class:`threading.Lock`. Once a process or thread has acquired a lock, subsequent attempts to acquire it from any process or thread will block until it is released; any process or thread may release it.  The concepts and behaviors of :class:`threading.Lock` as it applies to threads are replicated here in :class:`multiprocessing.Lock` as it applies to either processes or threads, except as noted.",
+    "previous": "Ett icke-rekursivt låsobjekt: en nära motsvarighet till :class:`threading.Lock`. När en process eller tråd har förvärvat ett lås kommer efterföljande försök att förvärva det från någon annan process eller tråd att blockeras tills det släpps; vilken process eller tråd som helst kan släppa det.  Koncepten och beteendena i :class:`threading.Lock` som gäller för trådar är replikerade här i :class:`multiprocessing.Lock` som gäller för antingen processer eller trådar, förutom vad som anges.",
+    "proposal": "Ett icke-rekursivt låsobjekt: en nära motsvarighet till :class:`threading.Lock`. När en process eller tråd har förvärvat ett lås kommer efterföljande försök att förvärva det från någon annan process eller tråd att blockeras tills det släpps; vilken process eller tråd som helst kan släppa det.  Koncepten och beteendena i :class:`threading.Lock` som gäller för trådar är replikerade här i :class:`multiprocessing.Lock` som gäller för antingen processer eller trådar, förutom vad som anges.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:e10da910072baa05e6c92a49fc3f9834:l:sv",
+    "source": "Note that :class:`Lock` is actually a factory function which returns an instance of ``multiprocessing.synchronize.Lock`` initialized with a default context.",
+    "previous": "Observera att :class:`Lock` faktiskt är en fabriksfunktion som returnerar en instans av ``multiprocessing.synchronize.Lock`` initialiserad med en standardkontext.",
+    "proposal": "Observera att :class:`Lock` faktiskt är en fabriksfunktion som returnerar en instans av ``multiprocessing.synchronize.Lock`` initialiserad med en standardkontext.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:4a22432fd04808c4ad4859e271ff8206:l:sv",
+    "source": ":class:`Lock` supports the :term:`context manager` protocol and thus may be used in :keyword:`with` statements.",
+    "previous": ":class:`Lock` stöder protokollet :term:`context manager` och kan därför användas i :keyword:`with`-satser.",
+    "proposal": ":class:`Lock` stöder protokollet :term:`context manager` och kan därför användas i :keyword:`with`-satser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:924c6b355ab4f8fed13554a4444fb854:l:sv",
+    "source": "Acquire a lock, blocking or non-blocking.",
+    "previous": "Förvärva ett lås, blockerande eller icke-blockerande.",
+    "proposal": "Ta ett lås, blockerande eller icke-blockerande.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:b1767f6598e3a6e53fa07af13fa0c012:l:sv",
+    "source": "With the *block* argument set to ``True`` (the default), the method call will block until the lock is in an unlocked state, then set it to locked and return ``True``.  Note that the name of this first argument differs from that in :meth:`threading.Lock.acquire`.",
+    "previous": "Med *block*-argumentet inställt på ``True`` (standard) kommer metodanropet att blockera tills låset är i ett olåst tillstånd, sedan ställa in det på låst och returnera ``True``.  Observera att namnet på detta första argument skiljer sig från det i :meth:`threading.Lock.acquire`.",
+    "proposal": "Med *block* satt till ``True`` (standard) blockerar metodanropet tills låset är olåst. Därefter låses det och ``True`` returneras. Observera att namnet på det första argumentet skiljer sig från det i :meth:`threading.Lock.acquire`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:cdae530d371350cde2e7814a6452d9e2:l:sv",
+    "source": "With the *block* argument set to ``False``, the method call does not block.  If the lock is currently in a locked state, return ``False``; otherwise set the lock to a locked state and return ``True``.",
+    "previous": "Om argumentet *block* är satt till ``False`` blockeras inte metodanropet.  Om låset för närvarande är i låst tillstånd returneras ``False``; annars sätts låset i låst tillstånd och returneras ``True``.",
+    "proposal": "Om argumentet *block* är satt till ``False`` blockeras inte metodanropet.  Om låset för närvarande är i låst tillstånd returneras ``False``; annars sätts låset i låst tillstånd och returneras ``True``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:059e611a5fb679492a0843969f49e610:l:sv",
+    "source": "When invoked with a positive, floating-point value for *timeout*, block for at most the number of seconds specified by *timeout* as long as the lock can not be acquired.  Invocations with a negative value for *timeout* are equivalent to a *timeout* of zero.  Invocations with a *timeout* value of ``None`` (the default) set the timeout period to infinite.  Note that the treatment of negative or ``None`` values for *timeout* differs from the implemented behavior in :meth:`threading.Lock.acquire`.  The *timeout* argument has no practical implications if the *block* argument is set to ``False`` and is thus ignored.  Returns ``True`` if the lock has been acquired or ``False`` if the timeout period has elapsed.",
+    "previous": "När *timeout* anropas med ett positivt värde i flyttal, blockeras låset i högst det antal sekunder som anges av *timeout* så länge låset inte kan förvärvas.  Anrop med ett negativt värde för *timeout* är likvärdigt med en *timeout* på noll.  Anrop med ett *timeout*-värde på ``None`` (standard) sätter timeout-perioden till oändlig.  Observera att behandlingen av negativa eller ``None``-värden för *timeout* skiljer sig från det implementerade beteendet i :meth:`threading.Lock.acquire`.  Argumentet *timeout* har inga praktiska konsekvenser om argumentet *block* är satt till ``False`` och ignoreras därför.  Returnerar ``True`` om låset har förvärvats eller ``False`` om timeout-perioden har löpt ut.",
+    "proposal": "Med ett positivt flyttalsvärde för *timeout* blockeras anropet i högst det antal sekunder som anges av *timeout* medan låset inte kan tas. Ett negativt värde för *timeout* motsvarar noll. Värdet ``None`` (standard) innebär obegränsad väntetid. Observera att negativa värden och ``None`` för *timeout* behandlas annorlunda än i :meth:`threading.Lock.acquire`. Argumentet *timeout* ignoreras om *block* är ``False``. Metoden returnerar ``True`` om låset har tagits och ``False`` om väntetiden har löpt ut.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:177067c27b20904d7207590f7bbd0cac:l:sv",
+    "source": "Release a lock.  This can be called from any process or thread, not only the process or thread which originally acquired the lock.",
+    "previous": "Frigör ett lås.  Detta kan anropas från vilken process eller tråd som helst, inte bara från den process eller tråd som ursprungligen förvärvade låset.",
+    "proposal": "Frigör ett lås.  Detta kan anropas från vilken process eller tråd som helst, inte bara från den process eller tråd som ursprungligen förvärvade låset.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:2b21f2ea2484942a66bca4f724b28e2d:l:sv",
+    "source": "Behavior is the same as in :meth:`threading.Lock.release` except that when invoked on an unlocked lock, a :exc:`ValueError` is raised.",
+    "previous": "Beteendet är detsamma som i :meth:`threading.Lock.release` förutom att ett :exc:`ValueError` uppstår när det anropas på ett olåst lås.",
+    "proposal": "Beteendet är detsamma som i :meth:`threading.Lock.release` förutom att ett :exc:`ValueError` uppstår när det anropas på ett olåst lås.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:41e5f3c077ed2fe43ae5aad3bc6c2c31:l:sv",
+    "source": "A recursive lock object: a close analog of :class:`threading.RLock`.  A recursive lock must be released by the process or thread that acquired it. Once a process or thread has acquired a recursive lock, the same process or thread may acquire it again without blocking; that process or thread must release it once for each time it has been acquired.",
+    "previous": "Ett rekursivt låsobjekt: en nära motsvarighet till :class:`threading.RLock`.  Ett rekursivt lås måste frigöras av den process eller tråd som förvärvade det. När en process eller tråd har förvärvat ett rekursivt lås kan samma process eller tråd förvärva det igen utan att blockera; den processen eller tråden måste släppa det en gång för varje gång det har förvärvats.",
+    "proposal": "Ett rekursivt låsobjekt: en nära motsvarighet till :class:`threading.RLock`.  Ett rekursivt lås måste frigöras av den process eller tråd som förvärvade det. När en process eller tråd har förvärvat ett rekursivt lås kan samma process eller tråd förvärva det igen utan att blockera; den processen eller tråden måste släppa det en gång för varje gång det har förvärvats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:7e3220fb04a4024af2481d3a54392301:l:sv",
+    "source": "Note that :class:`RLock` is actually a factory function which returns an instance of ``multiprocessing.synchronize.RLock`` initialized with a default context.",
+    "previous": "Observera att :class:`RLock` faktiskt är en fabriksfunktion som returnerar en instans av ``multiprocessing.synchronize.RLock`` initialiserad med en standardkontext.",
+    "proposal": "Observera att :class:`RLock` faktiskt är en fabriksfunktion som returnerar en instans av ``multiprocessing.synchronize.RLock`` initialiserad med en standardkontext.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:6e9caa538fbf287e3eadbac4363cd8bd:l:sv",
+    "source": ":class:`RLock` supports the :term:`context manager` protocol and thus may be used in :keyword:`with` statements.",
+    "previous": ":class:`RLock` stöder protokollet :term:`context manager` och kan därför användas i :keyword:`with`-satser.",
+    "proposal": ":class:`RLock` stöder protokollet :term:`context manager` och kan därför användas i :keyword:`with`-satser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:8c5b5670a26bc91b410f08d89cb8be55:l:sv",
+    "source": "When invoked with the *block* argument set to ``True``, block until the lock is in an unlocked state (not owned by any process or thread) unless the lock is already owned by the current process or thread.  The current process or thread then takes ownership of the lock (if it does not already have ownership) and the recursion level inside the lock increments by one, resulting in a return value of ``True``.  Note that there are several differences in this first argument's behavior compared to the implementation of :meth:`threading.RLock.acquire`, starting with the name of the argument itself.",
+    "previous": "När den anropas med argumentet *block* inställt på ``True`` blockeras den tills låset är olåst (inte ägs av någon process eller tråd) om inte låset redan ägs av den aktuella processen eller tråden.  Den aktuella processen eller tråden tar då över ägandet av låset (om den inte redan har ägandet) och rekursionsnivån inuti låset ökar med ett, vilket resulterar i ett returvärde på ``True``.  Observera att det finns flera skillnader i detta första arguments beteende jämfört med implementeringen av :meth:`threading.RLock.acquire`, som börjar med namnet på själva argumentet.",
+    "proposal": "När den anropas med argumentet *block* inställt på ``True`` blockeras den tills låset är olåst (inte ägs av någon process eller tråd) om inte låset redan ägs av den aktuella processen eller tråden.  Den aktuella processen eller tråden tar då över ägandet av låset (om den inte redan har ägandet) och rekursionsnivån inuti låset ökar med ett, vilket resulterar i ett returvärde på ``True``.  Observera att det finns flera skillnader i detta första arguments beteende jämfört med implementeringen av :meth:`threading.RLock.acquire`, som börjar med namnet på själva argumentet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:81370969a21be3836ff36f51a86cd951:l:sv",
+    "source": "When invoked with the *block* argument set to ``False``, do not block. If the lock has already been acquired (and thus is owned) by another process or thread, the current process or thread does not take ownership and the recursion level within the lock is not changed, resulting in a return value of ``False``.  If the lock is in an unlocked state, the current process or thread takes ownership and the recursion level is incremented, resulting in a return value of ``True``.",
+    "previous": "När den anropas med argumentet *block* satt till ``False``, blockeras inte. Om låset redan har förvärvats (och därmed ägs) av en annan process eller tråd, tar den aktuella processen eller tråden inte över ägandet och rekursionsnivån i låset ändras inte, vilket resulterar i ett returvärde på ``False``.  Om låset är olåst tar den aktuella processen eller tråden över ägandet och rekursionsnivån ökas, vilket resulterar i ett returvärde på ``True``.",
+    "proposal": "När den anropas med argumentet *block* satt till ``False``, blockeras inte. Om låset redan har förvärvats (och därmed ägs) av en annan process eller tråd, tar den aktuella processen eller tråden inte över ägandet och rekursionsnivån i låset ändras inte, vilket resulterar i ett returvärde på ``False``.  Om låset är olåst tar den aktuella processen eller tråden över ägandet och rekursionsnivån ökas, vilket resulterar i ett returvärde på ``True``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:d7e5b045f0b342ab3d6639b55d42f14f:l:sv",
+    "source": "Use and behaviors of the *timeout* argument are the same as in :meth:`Lock.acquire`.  Note that some of these behaviors of *timeout* differ from the implemented behaviors in :meth:`threading.RLock.acquire`.",
+    "previous": "Användning och beteenden för argumentet *timeout* är desamma som i :meth:`Lock.acquire`.  Observera att vissa av dessa beteenden hos *timeout* skiljer sig från de implementerade beteendena i :meth:`threading.RLock.acquire`.",
+    "proposal": "Användning och beteenden för argumentet *timeout* är desamma som i :meth:`Lock.acquire`.  Observera att vissa av dessa beteenden hos *timeout* skiljer sig från de implementerade beteendena i :meth:`threading.RLock.acquire`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:3272e059df7cd5fde6e8e4a34f352bd2:l:sv",
+    "source": "Release a lock, decrementing the recursion level.  If after the decrement the recursion level is zero, reset the lock to unlocked (not owned by any process or thread) and if any other processes or threads are blocked waiting for the lock to become unlocked, allow exactly one of them to proceed.  If after the decrement the recursion level is still nonzero, the lock remains locked and owned by the calling process or thread.",
+    "previous": "Frigör ett lås och dekrementera rekursionsnivån.  Om rekursionsnivån är noll efter dekrementeringen, återställ låset till olåst (ägs inte av någon process eller tråd) och om några andra processer eller trådar är blockerade i väntan på att låset ska bli olåst, låt exakt en av dem fortsätta.  Om rekursionsnivån efter dekrementeringen fortfarande inte är noll, förblir låset låst och ägs av den anropande processen eller tråden.",
+    "proposal": "Frigör ett lås och minska rekursionsnivån med ett. Om nivån då är noll återställs låset till olåst (det ägs inte av någon process eller tråd). Om andra processer eller trådar väntar på att låset ska bli olåst får exakt en av dem fortsätta. Om nivån fortfarande är större än noll förblir låset låst och ägs av den anropande processen eller tråden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:e56edd51a955e820441093a57d73e4fb:l:sv",
+    "source": "Only call this method when the calling process or thread owns the lock. An :exc:`AssertionError` is raised if this method is called by a process or thread other than the owner or if the lock is in an unlocked (unowned) state.  Note that the type of exception raised in this situation differs from the implemented behavior in :meth:`threading.RLock.release`.",
+    "previous": "Anropa endast denna metod när den anropande processen eller tråden äger låset. Ett :exc:`AssertionError` uppstår om denna metod anropas av en annan process eller tråd än ägaren eller om låset är i ett olåst (oägt) tillstånd.  Observera att den typ av undantag som uppstår i denna situation skiljer sig från det implementerade beteendet i :meth:`threading.RLock.release`.",
+    "proposal": "Anropa endast denna metod när den anropande processen eller tråden äger låset. Ett :exc:`AssertionError` uppstår om denna metod anropas av en annan process eller tråd än ägaren eller om låset är i ett olåst (oägt) tillstånd.  Observera att den typ av undantag som uppstår i denna situation skiljer sig från det implementerade beteendet i :meth:`threading.RLock.release`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:970a3871fba825222407d912eb441f3c:l:sv",
+    "source": "A semaphore object: a close analog of :class:`threading.Semaphore`.",
+    "previous": "Ett semaforobjekt: en nära motsvarighet till :class:`threading.Semaphore`.",
+    "proposal": "Ett semaforobjekt: en nära motsvarighet till :class:`threading.Semaphore`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:0105ff7368dcb886f839d40cb92280f6:l:sv",
+    "source": "On macOS, ``sem_timedwait`` is unsupported, so calling ``acquire()`` with a timeout will emulate that function's behavior using a sleeping loop.",
+    "previous": "På macOS stöds inte ```em_timedwait``, så om du anropar ``acquire()`` med en timeout kommer den funktionens beteende att emuleras med en sovande loop.",
+    "proposal": "På macOS stöds inte ``sem_timedwait``. Ett anrop till ``acquire()`` med en tidsgräns efterliknar därför funktionens beteende med en loop som väntar mellan försöken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:699e961d72b2eb9d3dbab428b20426d0:l:sv",
+    "source": "Shared :mod:`ctypes` Objects",
+    "previous": "Delade :mod:`ctypes`-objekt",
+    "proposal": "Delade :mod:`ctypes`-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:336ef33f12ec2028ada703acc18ea325:l:sv",
+    "source": "It is possible to create shared objects using shared memory which can be inherited by child processes.",
+    "previous": "Det är möjligt att skapa delade objekt med hjälp av delat minne som kan ärvas av underordnade processer.",
+    "proposal": "Det är möjligt att skapa delade objekt med hjälp av delat minne som kan ärvas av underordnade processer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:1ce76e5715b0d25b1ef50bc0d67ea442:l:sv",
+    "source": "Return a :mod:`ctypes` object allocated from shared memory.  By default the return value is actually a synchronized wrapper for the object.  The object itself can be accessed via the *value* attribute of a :class:`Value`.",
+    "previous": "Returnerar ett :mod:`ctypes`-objekt som allokerats från ett delat minne.  Som standard är returvärdet faktiskt ett synkroniserat omslag för objektet.  Själva objektet kan nås via *value*-attributet i en :class:`Value`.",
+    "proposal": "Returnerar ett :mod:`ctypes`-objekt som allokerats från ett delat minne.  Som standard är returvärdet faktiskt ett synkroniserat omslag för objektet.  Själva objektet kan nås via *value*-attributet i en :class:`Value`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:c7d9d827fd456a27258aab3881409c3b:l:sv",
+    "source": "*typecode_or_type* determines the type of the returned object: it is either a ctypes type or a one character typecode of the kind used by the :mod:`array` module.  *\\*args* is passed on to the constructor for the type.",
+    "previous": "*typecode_or_type* bestämmer typen av det returnerade objektet: det är antingen en ctypes-typ eller en typkod med ett tecken av den typ som används av modulen :mod:`array`.  *\\*args* skickas vidare till konstruktören för typen.",
+    "proposal": "*typecode_or_type* bestämmer typen av det returnerade objektet: det är antingen en ctypes-typ eller en typkod med ett tecken av den typ som används av modulen :mod:`array`.  *\\*args* skickas vidare till konstruktören för typen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:36721e658092eeae0a8c85865bf8f295:l:sv",
+    "source": "If *lock* is ``True`` (the default) then a new recursive lock object is created to synchronize access to the value.  If *lock* is a :class:`Lock` or :class:`RLock` object then that will be used to synchronize access to the value.  If *lock* is ``False`` then access to the returned object will not be automatically protected by a lock, so it will not necessarily be \"process-safe\".",
+    "previous": "Om *lock* är ``True`` (standard) skapas ett nytt rekursivt låsobjekt för att synkronisera åtkomsten till värdet.  Om *lock* är ett :class:`Lock`- eller :class:`RLock`-objekt kommer det att användas för att synkronisera åtkomst till värdet.  Om *lock* är ``False`` kommer åtkomst till det returnerade objektet inte automatiskt att skyddas av ett lås, så det kommer inte nödvändigtvis att vara \"processäkert\".",
+    "proposal": "Om *lock* är ``True`` (standard) skapas ett nytt rekursivt låsobjekt för att synkronisera åtkomsten till värdet.  Om *lock* är ett :class:`Lock`- eller :class:`RLock`-objekt kommer det att användas för att synkronisera åtkomst till värdet.  Om *lock* är ``False`` kommer åtkomst till det returnerade objektet inte automatiskt att skyddas av ett lås, så det kommer inte nödvändigtvis att vara \"processäkert\".",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:5d249e36979a5d2c5679e0cdc191a8ec:l:sv",
+    "source": "Operations like ``+=`` which involve a read and write are not atomic.  So if, for instance, you want to atomically increment a shared value it is insufficient to just do ::",
+    "previous": "Operationer som ``+=`` som involverar en läsning och skrivning är inte atomiska.  Så om du till exempel vill öka ett delat värde atomiskt räcker det inte med att bara göra ::",
+    "proposal": "Operationer som ``+=`` som involverar en läsning och skrivning är inte atomiska.  Så om du till exempel vill öka ett delat värde atomiskt räcker det inte med att bara göra ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:8ea36d2f4340e02e4a70750c2e6ad83c:l:sv",
+    "source": "counter.value += 1",
+    "previous": "räknare.värde += 1",
+    "proposal": "counter.value += 1",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
