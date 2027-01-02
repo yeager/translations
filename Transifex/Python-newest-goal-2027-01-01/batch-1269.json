@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:7a368768695211c05a2957feee0e47fe:l:sv",
+    "source": ">>> flag = False\n>>> match (100, 200):\n...    case (100, 300):  # Mismatch: 200 != 300\n...        print('Case 1')\n...    case (100, 200) if flag:  # Successful match, but guard fails\n...        print('Case 2')\n...    case (100, y):  # Matches and binds y to 200\n...        print(f'Case 3, y: {y}')\n...    case _:  # Pattern not attempted\n...        print('Case 4, I match anything!')\n...\nCase 3, y: 200",
+    "previous": ">>> flag = False\n>>> match (100, 200):\n...    case (100, 300):  # Mismatch: 200 != 300\n...        print('Case 1')\n...    case (100, 200) if flag:  # Successful match, but guard fails\n...        print('Case 2')\n...    case (100, y):  # Matches and binds y to 200\n...        print(f'Case 3, y: {y}')\n...    case _:  # Pattern not attempted\n...        print('Case 4, I match anything!')\n...\nCase 3, y: 200",
+    "proposal": ">>> flag = False\n>>> match (100, 200):\n...    case (100, 300):  # Mismatch: 200 != 300\n...        print('Case 1')\n...    case (100, 200) if flag:  # Successful match, but guard fails\n...        print('Case 2')\n...    case (100, y):  # Matches and binds y to 200\n...        print(f'Case 3, y: {y}')\n...    case _:  # Pattern not attempted\n...        print('Case 4, I match anything!')\n...\nCase 3, y: 200",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:2a530ee131c0a6e196c11df676403ced:l:sv",
+    "source": "In this case, ``if flag`` is a guard.  Read more about that in the next section.",
+    "previous": "I det här fallet är ``if flag`` en guard.  Läs mer om det i nästa avsnitt.",
+    "proposal": "I det här fallet är ``if flag`` ett vaktuttryck.  Läs mer om det i nästa avsnitt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:12ee1222c5f7aaa1cfec31836daf6c26:l:sv",
+    "source": "Guards",
+    "previous": "Vakter",
+    "proposal": "Vaktuttryck",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:590cd36c9c54c2d2037b8f1463abb19c:l:sv",
+    "source": "A ``guard`` (which is part of the ``case``) must succeed for code inside the ``case`` block to execute.  It takes the form: :keyword:`if` followed by an expression.",
+    "previous": "En ``guard`` (som är en del av ``case``) måste lyckas för att koden i ``case``\\-blocket ska kunna exekveras.  Den har formen: :keyword:`if` följt av ett uttryck.",
+    "proposal": "En ``guard`` (som är en del av ``case``) måste lyckas för att koden i ``case``-blocket ska kunna exekveras.  Den har formen: :keyword:`if` följt av ett uttryck.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:732acec6113c57fe54fe78d731d78150:l:sv",
+    "source": "The logical flow of a ``case`` block with a ``guard`` follows:",
+    "previous": "Det logiska flödet i ett ``case``\\-block med en ``guard`` är följande:",
+    "proposal": "Det logiska flödet i ett ``case``-block med en ``guard`` är följande:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:88963c86038e23d40659867cca52b78d:l:sv",
+    "source": "Check that the pattern in the ``case`` block succeeded.  If the pattern failed, the ``guard`` is not evaluated and the next ``case`` block is checked.",
+    "previous": "Kontrollera att mönstret i ``case``\\-blocket lyckades. Om mönstret misslyckades utvärderas inte ``guard`` och nästa ``case``\\-block kontrolleras.",
+    "proposal": "Kontrollera att mönstret i ``case``-blocket lyckades. Om mönstret misslyckades utvärderas inte ``guard`` och nästa ``case``-block kontrolleras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:126f135c044c452a1d4128672f1633c1:l:sv",
+    "source": "If the pattern succeeded, evaluate the ``guard``.",
+    "previous": "Om mönstret lyckades, utvärdera ``guard``.",
+    "proposal": "Om mönstret lyckades, utvärdera vaktuttrycket.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:311fd9ca52c14bc173f75b976db97170:l:sv",
+    "source": "If the ``guard`` condition evaluates as true, the case block is selected.",
+    "previous": "Om villkoret ``guard`` utvärderas som sant, väljs fallblocket.",
+    "proposal": "Om villkoret vaktuttrycket utvärderas som sant, väljs case-blocket.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:73b014c68822049cfa616b658490f5e9:l:sv",
+    "source": "If the ``guard`` condition evaluates as false, the case block is not selected.",
+    "previous": "Om villkoret ``guard`` utvärderas som falskt, väljs inte ärendeblocket.",
+    "proposal": "Om villkoret vaktuttrycket utvärderas som falskt, väljs inte case-blocket.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:5e60df0b2e1d93babe5f080324c00c81:l:sv",
+    "source": "If the ``guard`` raises an exception during evaluation, the exception bubbles up.",
+    "previous": "Om ``guard`` ger upphov till ett undantag under utvärderingen, bubblar undantaget upp.",
+    "proposal": "Om vaktuttrycket ger upphov till ett undantag under utvärderingen, fortplantas undantaget.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:0053e7fc25fcbb826332ee661974b791:l:sv",
+    "source": "Guards are allowed to have side effects as they are expressions.  Guard evaluation must proceed from the first to the last case block, one at a time, skipping case blocks whose pattern(s) don't all succeed. (I.e., guard evaluation must happen in order.) Guard evaluation must stop once a case block is selected.",
+    "previous": "Guards får ha bieffekter eftersom de är uttryck.  Guard-utvärderingen måste gå från det första till det sista fallblocket, ett i taget, och hoppa över fallblock där inte alla mönster lyckas. (D.v.s. utvärderingen av guarden måste ske i ordning.) Utvärderingen av guarden måste avbrytas när ett fallblock har valts.",
+    "proposal": "Guards får ha bieffekter eftersom de är uttryck.  Utvärderingen av vaktuttrycken måste gå från det första till det sista case-blocket, ett i taget, och hoppa över case-block där inte alla mönster lyckas. (D.v.s. utvärderingen av vaktuttrycken måste ske i ordning.) Utvärderingen av vaktuttrycken måste avbrytas när ett case-block har valts.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:f1a6eef3488fde942242504041f4fe8a:l:sv",
+    "source": "Irrefutable Case Blocks",
+    "previous": "Obestridliga fallblock",
+    "proposal": "Ovedersägliga case-block",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:19bc27afaa1ac38b2c5275ebe27b5d80:l:sv",
+    "source": "An irrefutable case block is a match-all case block.  A match statement may have at most one irrefutable case block, and it must be last.",
+    "previous": "Ett obestridligt fallblock är ett match-all fallblock.  Ett matchningsuttalande kan ha högst ett oåterkalleligt fallblock och det måste vara det sista.",
+    "proposal": "Ett ovedersägligt case-block matchar allt. En match-sats får ha högst ett ovedersägligt case-block, och det måste komma sist.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:24ff4a5e8971182539470575547754bd:l:sv",
+    "source": "A case block is considered irrefutable if it has no guard and its pattern is irrefutable.  A pattern is considered irrefutable if we can prove from its syntax alone that it will always succeed.  Only the following patterns are irrefutable:",
+    "previous": "Ett case-block anses vara oåterkalleligt om det inte har någon guard och om dess mönster är oåterkalleligt.  Ett mönster anses vara oåterkalleligt om vi enbart utifrån dess syntax kan bevisa att det alltid kommer att lyckas.  Endast följande mönster är oåterkalleliga:",
+    "proposal": "Ett case-block är ovedersägligt om det saknar vaktuttryck och dess mönster är ovedersägligt. Ett mönster är ovedersägligt om det enbart utifrån dess syntax går att bevisa att det alltid lyckas. Endast följande mönster är ovedersägliga:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:34f2f8580e75eb04178dcc283fb83276:l:sv",
+    "source": ":ref:`as-patterns` whose left-hand side is irrefutable",
+    "previous": ":ref:`as-patterns` vars vänstra sida är oåterkallelig",
+    "proposal": ":ref:`as-patterns` vars vänstra sida är ovedersäglig",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:12c3060db6e8e36d4c0470b076958500:l:sv",
+    "source": ":ref:`or-patterns` containing at least one irrefutable pattern",
+    "previous": ":ref:`or-patterns` som innehåller minst ett obestridligt mönster",
+    "proposal": ":ref:`or-patterns` som innehåller minst ett ovedersägligt mönster",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:7cf2fbd574f63b8b8057831db272f9f4:l:sv",
+    "source": ":ref:`capture-patterns`",
+    "previous": ":ref:`capture-patterns`",
+    "proposal": ":ref:`capture-patterns`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:d4ae70ade7354f559c7391416f7b7a0f:l:sv",
+    "source": ":ref:`wildcard-patterns`",
+    "previous": ":ref:`wildcard-patterns`",
+    "proposal": ":ref:`wildcard-patterns`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:601dca2918b3c614b830465cf82584ec:l:sv",
+    "source": "parenthesized irrefutable patterns",
+    "previous": "parentes ovedersägliga mönster",
+    "proposal": "parentessatta ovedersägliga mönster",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:24e59475f529ed231f95bfd001a70bb3:l:sv",
+    "source": "Patterns",
+    "previous": "Blockmönster",
+    "proposal": "Mönster",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:800d6e8036b4b4314ac837db5834ae92:l:sv",
+    "source": "This section uses grammar notations beyond standard EBNF:",
+    "previous": "I detta avsnitt används grammatiska notationer utöver standard EBNF:",
+    "proposal": "I detta avsnitt används grammatiska notationer utöver standard EBNF:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:bcc11b25b84a57c0eb6babc5144e7d84:l:sv",
+    "source": "the notation ``SEP.RULE+`` is shorthand for ``RULE (SEP RULE)*``",
+    "previous": "notationen ``SEP.RULE+`` är en förkortning för ``RULE (SEP RULE)*``",
+    "proposal": "notationen ``SEP.RULE+`` är en förkortning för ``RULE (SEP RULE)*``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:58dac68233900efb7ffd9925d88d97bb:l:sv",
+    "source": "the notation ``!RULE`` is shorthand for a negative lookahead assertion",
+    "previous": "notationen ``!RULE`` är en förkortning för ett negativt framåtblickande påstående",
+    "proposal": "notationen ``!RULE`` är en förkortning för ett negativt framåtblickande villkor",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:303d98b932ae40933626c12ba0ae5600:l:sv",
+    "source": "The top-level syntax for ``patterns`` is:",
+    "previous": "Syntaxen på högsta nivå för ``patterns`` är:",
+    "proposal": "Syntaxen på högsta nivå för ``patterns`` är:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:aee9efde666b7e9b719497a26b4c0594:l:sv",
+    "source": "The descriptions below will include a description \"in simple terms\" of what a pattern does for illustration purposes (credits to Raymond Hettinger for a document that inspired most of the descriptions). Note that these descriptions are purely for illustration purposes and **may not** reflect the underlying implementation.  Furthermore, they do not cover all valid forms.",
+    "previous": "Beskrivningarna nedan innehåller en beskrivning \"i enkla ordalag\" av vad ett mönster gör i illustrationssyfte (tack till Raymond Hettinger för ett dokument som inspirerat de flesta av beskrivningarna). Observera att dessa beskrivningar endast är avsedda som illustrationer och **måste** inte återspegla den underliggande implementeringen.  Dessutom täcker de inte alla giltiga former.",
+    "proposal": "Beskrivningarna nedan innehåller en beskrivning \"i enkla ordalag\" av vad ett mönster gör i illustrationssyfte (tack till Raymond Hettinger för ett dokument som inspirerat de flesta av beskrivningarna). Observera att dessa beskrivningar endast är avsedda som illustrationer och **behöver inte** återspegla den underliggande implementeringen.  Dessutom täcker de inte alla giltiga former.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:bf3e4dd9bf7088c76f17cf2586eeb282:l:sv",
+    "source": "OR Patterns",
+    "previous": "OR-mönster",
+    "proposal": "OR-mönster",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:23553a79891ca1b25ddfb01b7b56db72:l:sv",
+    "source": "An OR pattern is two or more patterns separated by vertical bars ``|``.  Syntax:",
+    "previous": "Ett OR-mönster är två eller flera mönster åtskilda av vertikala streck ``|``.  Syntax:",
+    "proposal": "Ett OR-mönster är två eller flera mönster åtskilda av vertikala streck ``|``.  Syntax:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:c6f958ae33055439961a4d0bb565a877:l:sv",
+    "source": "Only the final subpattern may be :ref:`irrefutable <irrefutable_case>`, and each subpattern must bind the same set of names to avoid ambiguity.",
+    "previous": "Endast det sista undermönstret kan vara :ref:`irrefutable <irrefutable_case>`, och varje undermönster måste binda samma uppsättning namn för att undvika tvetydighet.",
+    "proposal": "Endast det sista undermönstret kan vara :ref:`irrefutable <irrefutable_case>`, och varje undermönster måste binda samma uppsättning namn för att undvika tvetydighet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:00afa22056b7394e97943201254456e1:l:sv",
+    "source": "An OR pattern matches each of its subpatterns in turn to the subject value, until one succeeds.  The OR pattern is then considered successful.  Otherwise, if none of the subpatterns succeed, the OR pattern fails.",
+    "previous": "Ett OR-mönster matchar vart och ett av sina undermönster i tur och ordning med ämnesvärdet, tills ett lyckas.  OR-mönstret anses då vara framgångsrikt.  I annat fall, om inget av undermönstren lyckas, misslyckas OR-mönstret.",
+    "proposal": "Ett OR-mönster matchar vart och ett av sina undermönster i tur och ordning med subjektvärdet, tills ett lyckas.  OR-mönstret anses då vara framgångsrikt.  I annat fall, om inget av undermönstren lyckas, misslyckas OR-mönstret.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:dad494cce7b37fb46cee6cc31ced0985:l:sv",
+    "source": "In simple terms, ``P1 | P2 | ...`` will try to match ``P1``, if it fails it will try to match ``P2``, succeeding immediately if any succeeds, failing otherwise.",
+    "previous": "Enkelt uttryckt kommer ``P1 | P2 | ...`` att försöka matcha ``P1``, om det misslyckas kommer det att försöka matcha ``P2``, lyckas omedelbart om någon lyckas, misslyckas annars.",
+    "proposal": "Enkelt uttryckt kommer ``P1 | P2 | ...`` att försöka matcha ``P1``, om det misslyckas kommer det att försöka matcha ``P2``, lyckas omedelbart om någon lyckas, misslyckas annars.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:d1907295eff9ae94ace379b4647fc602:l:sv",
+    "source": "AS Patterns",
+    "previous": "AS-mönster",
+    "proposal": "AS-mönster",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:01c327161d4b113b73ccd577f3dc2d7f:l:sv",
+    "source": "An AS pattern matches an OR pattern on the left of the :keyword:`as` keyword against a subject.  Syntax:",
+    "previous": "Ett AS-mönster matchar ett OR-mönster till vänster om nyckelordet :keyword:`as` mot ett ämne.  Syntax för detta:",
+    "proposal": "Ett AS-mönster matchar ett OR-mönster till vänster om nyckelordet :keyword:`as` mot ett ämne.  Syntax för detta:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:9a47d0c6f5e23e60540928ed1bfc8abb:l:sv",
+    "source": "If the OR pattern fails, the AS pattern fails.  Otherwise, the AS pattern binds the subject to the name on the right of the as keyword and succeeds. ``capture_pattern`` cannot be a ``_``.",
+    "previous": "Om OR-mönstret misslyckas, misslyckas AS-mönstret.  I annat fall binder AS-mönstret subjektet till namnet till höger om as-nyckelordet och lyckas. ``capture_pattern`` kan inte vara en ``_``.",
+    "proposal": "Om OR-mönstret misslyckas, misslyckas AS-mönstret.  I annat fall binder AS-mönstret subjektet till namnet till höger om as-nyckelordet och lyckas. ``capture_pattern`` kan inte vara en ``_``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:a5967bd0aa3e3a0a92520bc099086825:l:sv",
+    "source": "In simple terms ``P as NAME`` will match with ``P``, and on success it will set ``NAME = <subject>``.",
+    "previous": "Enkelt uttryckt kommer ``P as NAME`` att matcha med ``P``, och vid framgång kommer den att sätta ``NAME = <subject>``.",
+    "proposal": "Enkelt uttryckt kommer ``P as NAME`` att matcha med ``P``, och vid framgång kommer den att sätta ``NAME = <subject>``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:42a4b84fd04c5e15a07148f1c4265842:l:sv",
+    "source": "Literal Patterns",
+    "previous": "Bokstavliga mönster",
+    "proposal": "Bokstavliga mönster",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:5a4f3d1ed70fb5cf1d59474839de49e3:l:sv",
+    "source": "A literal pattern corresponds to most :ref:`literals <literals>` in Python.  Syntax:",
+    "previous": "Ett bokstavsmönster motsvarar de flesta :ref:`literals <literals>` i Python.  Syntax:",
+    "proposal": "Ett bokstavsmönster motsvarar de flesta :ref:`literals <literals>` i Python.  Syntax:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:66886c70729e085b44fbb30046c40acd:l:sv",
+    "source": "The rule ``strings`` and the token ``NUMBER`` are defined in the :doc:`standard Python grammar <./grammar>`.  Triple-quoted strings are supported.  Raw strings and byte strings are supported.  :ref:`f-strings` and :ref:`t-strings` are not supported.",
+    "previous": "Regeln ``strings`` och token ``NUMBER`` är definierade i :doc:`standard Python grammar <./grammar>`.  Trippelciterade strängar stöds.  Råa strängar och byte-strängar stöds. :ref:`f-strings` och :ref:`t-strings` stöds inte.",
+    "proposal": "Regeln ``strings`` och token ``NUMBER`` är definierade i :doc:`standard Python grammar <./grammar>`.  Trippelciterade strängar stöds.  Råa strängar och byte-strängar stöds. :ref:`f-strings` och :ref:`t-strings` stöds inte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:c58c5be1ed99fdefb16bb13a84f37240:l:sv",
+    "source": "The forms ``signed_number '+' NUMBER`` and ``signed_number '-' NUMBER`` are for expressing :ref:`complex numbers <imaginary>`; they require a real number on the left and an imaginary number on the right. E.g. ``3 + 4j``.",
+    "previous": "Formerna ``signed_number '+' NUMBER`` och ``signed_number '-' NUMBER`` är till för att uttrycka :ref:`komplexa tal <imaginary>`; de kräver ett reellt tal till vänster och ett imaginärt tal till höger. T.ex. ``3 + 4j``.",
+    "proposal": "Formerna ``signed_number '+' NUMBER`` och ``signed_number '-' NUMBER`` är till för att uttrycka :ref:`komplexa tal <imaginary>`; de kräver ett reellt tal till vänster och ett imaginärt tal till höger. T.ex. ``3 + 4j``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:3c4d65920f673ec5cceeff230eec5402:l:sv",
+    "source": "In simple terms, ``LITERAL`` will succeed only if ``<subject> == LITERAL``. For the singletons ``None``, ``True`` and ``False``, the :keyword:`is` operator is used.",
+    "previous": "Enkelt uttryckt kommer ``LITERAL`` att lyckas endast om ``<subject> == LITERAL``. För singletonerna ``None``, ``True`` och ``False`` används operatorn :keyword:`is`.",
+    "proposal": "Enkelt uttryckt kommer ``LITERAL`` att lyckas endast om ``<subject> == LITERAL``. För singletonerna ``None``, ``True`` och ``False`` används operatorn :keyword:`is`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:01c0386a4e3d430f7118b90e90a10bed:l:sv",
+    "source": "Capture Patterns",
+    "previous": "Fångstmönster",
+    "proposal": "Fångstmönster",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
