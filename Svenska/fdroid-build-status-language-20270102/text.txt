@@ -1,0 +1,23 @@
+Varje app på _f-droid.org_ har en motsvarande
+[metadatafil för bygget]({{ site.baseurl }}/docs/Build_Metadata_Reference) i
+[_fdroiddata_](https://gitlab.com/fdroid/fdroiddata). För att främja mer kreativ återanvändning lagrar vi
+våra data i standardformat
+på platser som är lätta
+att hitta. Hela appsamlingen
+finns i [YAML-format]({%
+post_url 2019-09-11-yaml-metadata %}). Filen kan nås direkt med app-ID:t
+via GitLabs rådataadress
+`https://gitlab.com/fdroid/fdroiddata/-/raw/master/metadata/<ApplicationID>.yml`
+(till exempel <https://gitlab.com/fdroid/fdroiddata/-/raw/master/metadata/org.fdroid.fdroid.yml>).
+Förrådets index och [GitLabs API för förrådsfiler](https://docs.gitlab.com/ee/api/repository_files.html) kan användas för att ta reda på vilka app-ID:n som finns.
+
+Byggcykelns fyra huvudsakliga steg är följande: _checkupdates_, _build_, _update_ och _deploy_. Det finns en JSON-fil med statusinformation för vart och ett. Den publiceras när steget är klart. Information om steget som körs just nu publiceras i _running_.
+[_mirror-monitor_](https://gitlab.com/fdroid/mirror-monitor) och [_repo-monitor_](https://gitlab.com/fdroid/repo-monitor) är automatiserade jobb som kontrollerar olika uppgifter om speglar av _f-droid.org_ respektive förråd från tredje part. De tillhandahåller var sin stor JSON-logg med en post för varje gång kontrollerna kördes:
+_verification.f-droid.org_ är en tjänst som bygger om de officiella versionerna
+från _f-droid.org_ och sedan kontrollerar om de har [byggts reproducerbart
+](https://reproducible-builds.org/). För varje kontrollerad APK finns en JSON-fil vars namn följer
+mönstret
+`<ApplicationId>_<VersionCode>.apk.json`, till exempel
+<https://verification.f-droid.org/org.fdroid.fdroid_1010050.apk.json>
+
+[Binärtransparens](https://wiki.mozilla.org/Security/Binary_Transparency) innebär att alla utgivna paket bör loggas när de publiceras. Det gör det möjligt att kontrollera om en viss binärfil producerades av utgivaren eller kom från någon annanstans, till exempel som en exploit. _fdroidserver_ har inbyggda verktyg för att hantera en logg för binärtransparens för indexfilerna som en del av utgivningsprocessen. Den här funktionen har aktiverats för Guardian Projects förråd: <https://github.com/guardianproject/binary_transparency_log>
