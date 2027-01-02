@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:d7c25b7727bfd324a0c91707eec43a35:l:sv",
+    "source": "Legacy API Examples",
+    "previous": "Exempel på äldre API",
+    "proposal": "Exempel på äldre API",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:5a7f938f5818e54129cc8a918fc1d9e4:l:sv",
+    "source": "An example of writing to a configuration file::",
+    "previous": "Ett exempel på hur man skriver till en konfigurationsfil::",
+    "proposal": "Ett exempel på hur man skriver till en konfigurationsfil::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:42ec6e4257e12629cb0d6e05eb991976:l:sv",
+    "source": "import configparser\n\nconfig = configparser.RawConfigParser()\n\n# Please note that using RawConfigParser's set functions, you can assign\n# non-string values to keys internally, but will receive an error when\n# attempting to write to a file or when you get it in non-raw mode. Setting\n# values using the mapping protocol or ConfigParser's set() does not allow\n# such assignments to take place.\nconfig.add_section('Section1')\nconfig.set('Section1', 'an_int', '15')\nconfig.set('Section1', 'a_bool', 'true')\nconfig.set('Section1', 'a_float', '3.1415')\nconfig.set('Section1', 'baz', 'fun')\nconfig.set('Section1', 'bar', 'Python')\nconfig.set('Section1', 'foo', '%(bar)s is %(baz)s!')\n\n# Writing our configuration file to 'example.cfg'\nwith open('example.cfg', 'w') as configfile:\n    config.write(configfile)",
+    "previous": "import configparser\n\nconfig = configparser.RawConfigParser()\n\n# Please note that using RawConfigParser's set functions, you can assign\n# non-string values to keys internally, but will receive an error when\n# attempting to write to a file or when you get it in non-raw mode. Setting\n# values using the mapping protocol or ConfigParser's set() does not allow\n# such assignments to take place.\nconfig.add_section('Section1')\nconfig.set('Section1', 'an_int', '15')\nconfig.set('Section1', 'a_bool', 'true')\nconfig.set('Section1', 'a_float', '3.1415')\nconfig.set('Section1', 'baz', 'fun')\nconfig.set('Section1', 'bar', 'Python')\nconfig.set('Section1', 'foo', '%(bar)s is %(baz)s!')\n\n# Writing our configuration file to 'example.cfg'\nwith open('example.cfg', 'w') as configfile:\n    config.write(configfile)",
+    "proposal": "import configparser\n\nconfig = configparser.RawConfigParser()\n\n# Please note that using RawConfigParser's set functions, you can assign\n# non-string values to keys internally, but will receive an error when\n# attempting to write to a file or when you get it in non-raw mode. Setting\n# values using the mapping protocol or ConfigParser's set() does not allow\n# such assignments to take place.\nconfig.add_section('Section1')\nconfig.set('Section1', 'an_int', '15')\nconfig.set('Section1', 'a_bool', 'true')\nconfig.set('Section1', 'a_float', '3.1415')\nconfig.set('Section1', 'baz', 'fun')\nconfig.set('Section1', 'bar', 'Python')\nconfig.set('Section1', 'foo', '%(bar)s is %(baz)s!')\n\n# Writing our configuration file to 'example.cfg'\nwith open('example.cfg', 'w') as configfile:\n    config.write(configfile)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:d05f4e60aca6b0dc8ec2e4f7882d9ccf:l:sv",
+    "source": "An example of reading the configuration file again::",
+    "previous": "Ett exempel på att läsa konfigurationsfilen igen::",
+    "proposal": "Ett exempel på att läsa konfigurationsfilen igen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:320a2e8ca8d425353e280cdb1a1fdaa3:l:sv",
+    "source": "import configparser\n\nconfig = configparser.RawConfigParser()\nconfig.read('example.cfg')\n\n# getfloat() raises an exception if the value is not a float\n# getint() and getboolean() also do this for their respective types\na_float = config.getfloat('Section1', 'a_float')\nan_int = config.getint('Section1', 'an_int')\nprint(a_float + an_int)\n\n# Notice that the next output does not interpolate '%(bar)s' or '%(baz)s'.\n# This is because we are using a RawConfigParser().\nif config.getboolean('Section1', 'a_bool'):\n    print(config.get('Section1', 'foo'))",
+    "previous": "import configparser\n\nconfig = configparser.RawConfigParser()\nconfig.read('example.cfg')\n\n# getfloat() raises an exception if the value is not a float\n# getint() and getboolean() also do this for their respective types\na_float = config.getfloat('Section1', 'a_float')\nan_int = config.getint('Section1', 'an_int')\nprint(a_float + an_int)\n\n# Notice that the next output does not interpolate '%(bar)s' or '%(baz)s'.\n# This is because we are using a RawConfigParser().\nif config.getboolean('Section1', 'a_bool'):\n    print(config.get('Section1', 'foo'))",
+    "proposal": "import configparser\n\nconfig = configparser.RawConfigParser()\nconfig.read('example.cfg')\n\n# getfloat() raises an exception if the value is not a float\n# getint() and getboolean() also do this for their respective types\na_float = config.getfloat('Section1', 'a_float')\nan_int = config.getint('Section1', 'an_int')\nprint(a_float + an_int)\n\n# Notice that the next output does not interpolate '%(bar)s' or '%(baz)s'.\n# This is because we are using a RawConfigParser().\nif config.getboolean('Section1', 'a_bool'):\n    print(config.get('Section1', 'foo'))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:95e2af298dcea0363a67743ca96ee364:l:sv",
+    "source": "To get interpolation, use :class:`ConfigParser`::",
+    "previous": "För att få interpolation, använd :class:`ConfigParser`::",
+    "proposal": "För att få interpolation, använd :class:`ConfigParser`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:93118ab90aa271b1553d1af0fc0acaf5:l:sv",
+    "source": "import configparser\n\ncfg = configparser.ConfigParser()\ncfg.read('example.cfg')\n\n# Set the optional *raw* argument of get() to True if you wish to disable\n# interpolation in a single get operation.\nprint(cfg.get('Section1', 'foo', raw=False))  # -> \"Python is fun!\"\nprint(cfg.get('Section1', 'foo', raw=True))   # -> \"%(bar)s is %(baz)s!\"\n\n# The optional *vars* argument is a dict with members that will take\n# precedence in interpolation.\nprint(cfg.get('Section1', 'foo', vars={'bar': 'Documentation',\n                                       'baz': 'evil'}))\n\n# The optional *fallback* argument can be used to provide a fallback value\nprint(cfg.get('Section1', 'foo'))\n      # -> \"Python is fun!\"\n\nprint(cfg.get('Section1', 'foo', fallback='Monty is not.'))\n      # -> \"Python is fun!\"\n\nprint(cfg.get('Section1', 'monster', fallback='No such things as monsters.'))\n      # -> \"No such things as monsters.\"\n\n# A bare print(cfg.get('Section1', 'monster')) would raise NoOptionError\n# but we can also use:\n\nprint(cfg.get('Section1', 'monster', fallback=None))\n      # -> None",
+    "previous": "import configparser\n\ncfg = configparser.ConfigParser()\ncfg.read('example.cfg')\n\n# Set the optional *raw* argument of get() to True if you wish to disable\n# interpolation in a single get operation.\nprint(cfg.get('Section1', 'foo', raw=False))  # -> \"Python is fun!\"\nprint(cfg.get('Section1', 'foo', raw=True))   # -> \"%(bar)s is %(baz)s!\"\n\n# The optional *vars* argument is a dict with members that will take\n# precedence in interpolation.\nprint(cfg.get('Section1', 'foo', vars={'bar': 'Documentation',\n                                       'baz': 'evil'}))\n\n# The optional *fallback* argument can be used to provide a fallback value\nprint(cfg.get('Section1', 'foo'))\n      # -> \"Python is fun!\"\n\nprint(cfg.get('Section1', 'foo', fallback='Monty is not.'))\n      # -> \"Python is fun!\"\n\nprint(cfg.get('Section1', 'monster', fallback='No such things as monsters.'))\n      # -> \"No such things as monsters.\"\n\n# A bare print(cfg.get('Section1', 'monster')) would raise NoOptionError\n# but we can also use:\n\nprint(cfg.get('Section1', 'monster', fallback=None))\n      # -> None",
+    "proposal": "import configparser\n\ncfg = configparser.ConfigParser()\ncfg.read('example.cfg')\n\n# Set the optional *raw* argument of get() to True if you wish to disable\n# interpolation in a single get operation.\nprint(cfg.get('Section1', 'foo', raw=False))  # -> \"Python is fun!\"\nprint(cfg.get('Section1', 'foo', raw=True))   # -> \"%(bar)s is %(baz)s!\"\n\n# The optional *vars* argument is a dict with members that will take\n# precedence in interpolation.\nprint(cfg.get('Section1', 'foo', vars={'bar': 'Documentation',\n                                       'baz': 'evil'}))\n\n# The optional *fallback* argument can be used to provide a fallback value\nprint(cfg.get('Section1', 'foo'))\n      # -> \"Python is fun!\"\n\nprint(cfg.get('Section1', 'foo', fallback='Monty is not.'))\n      # -> \"Python is fun!\"\n\nprint(cfg.get('Section1', 'monster', fallback='No such things as monsters.'))\n      # -> \"No such things as monsters.\"\n\n# A bare print(cfg.get('Section1', 'monster')) would raise NoOptionError\n# but we can also use:\n\nprint(cfg.get('Section1', 'monster', fallback=None))\n      # -> None",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:c92eb7b982a87b8883a418380c9de8c1:l:sv",
+    "source": "Default values are available in both types of ConfigParsers.  They are used in interpolation if an option used is not defined elsewhere. ::",
+    "previous": "Standardvärden finns tillgängliga i båda typerna av ConfigParsers.  De används vid interpolering om ett alternativ som används inte är definierat någon annanstans. ::",
+    "proposal": "Standardvärden finns tillgängliga i båda typerna av ConfigParsers.  De används vid interpolering om ett alternativ som används inte är definierat någon annanstans. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:01aa34094d2a3466535ae2724e7de58f:l:sv",
+    "source": "import configparser\n\n# New instance with 'bar' and 'baz' defaulting to 'Life' and 'hard' each\nconfig = configparser.ConfigParser({'bar': 'Life', 'baz': 'hard'})\nconfig.read('example.cfg')\n\nprint(config.get('Section1', 'foo'))     # -> \"Python is fun!\"\nconfig.remove_option('Section1', 'bar')\nconfig.remove_option('Section1', 'baz')\nprint(config.get('Section1', 'foo'))     # -> \"Life is hard!\"",
+    "previous": "import configparser\n\n# New instance with 'bar' and 'baz' defaulting to 'Life' and 'hard' each\nconfig = configparser.ConfigParser({'bar': 'Life', 'baz': 'hard'})\nconfig.read('example.cfg')\n\nprint(config.get('Section1', 'foo'))     # -> \"Python is fun!\"\nconfig.remove_option('Section1', 'bar')\nconfig.remove_option('Section1', 'baz')\nprint(config.get('Section1', 'foo'))     # -> \"Life is hard!\"",
+    "proposal": "import configparser\n\n# New instance with 'bar' and 'baz' defaulting to 'Life' and 'hard' each\nconfig = configparser.ConfigParser({'bar': 'Life', 'baz': 'hard'})\nconfig.read('example.cfg')\n\nprint(config.get('Section1', 'foo'))     # -> \"Python is fun!\"\nconfig.remove_option('Section1', 'bar')\nconfig.remove_option('Section1', 'baz')\nprint(config.get('Section1', 'foo'))     # -> \"Life is hard!\"",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:0c9658de4c77c53346997eefa10a7a6d:l:sv",
+    "source": "ConfigParser Objects",
+    "previous": "ConfigParser-objekt",
+    "proposal": "ConfigParser-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:44a6a42a918b9a8004a477181141ebf5:l:sv",
+    "source": "The main configuration parser.  When *defaults* is given, it is initialized into the dictionary of intrinsic defaults.  When *dict_type* is given, it will be used to create the dictionary objects for the list of sections, for the options within a section, and for the default values.",
+    "previous": "Den huvudsakliga konfigurationsparsern.  När *defaults* anges initialiseras den till en ordbok med inneboende standardvärden.  När *dict_type* anges kommer den att användas för att skapa ordboksobjekt för listan över avsnitt, för alternativen inom ett avsnitt och för standardvärdena.",
+    "proposal": "Den huvudsakliga konfigurationsparsern.  När *defaults* anges initialiseras den till en ordbok med inneboende standardvärden.  När *dict_type* anges kommer den att användas för att skapa ordboksobjekt för listan över avsnitt, för alternativen inom ett avsnitt och för standardvärdena.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:20707a9f519a79b610bf4aa410c03e68:l:sv",
+    "source": "When *delimiters* is given, it is used as the set of substrings that divide keys from values.  When *comment_prefixes* is given, it will be used as the set of substrings that prefix comments in otherwise empty lines. Comments can be indented.  When *inline_comment_prefixes* is given, it will be used as the set of substrings that prefix comments in non-empty lines.",
+    "previous": "När *delimiters* anges används det som den uppsättning substrängar som skiljer nycklar från värden.  När *comment_prefixes* anges kommer det att användas som en uppsättning substrängar som prefixar kommentarer i annars tomma rader. Kommentarer kan vara indragna.  När *inline_comment_prefixes* anges kommer det att användas som den uppsättning substrängar som prefixar kommentarer på icke-tomma rader.",
+    "proposal": "När *delimiters* anges används det som en uppsättning substrängar som skiljer nycklar från värden. När *comment_prefixes* anges används det som en uppsättning substrängar som inleder kommentarer på i övrigt tomma rader. Kommentarer kan vara indragna. När *inline_comment_prefixes* anges används det som en uppsättning substrängar som inleder kommentarer på icke-tomma rader.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:9e65676b8ebd0b40defd9646df3ea030:l:sv",
+    "source": "When *strict* is ``True`` (the default), the parser won't allow for any section or option duplicates while reading from a single source (file, string or dictionary), raising :exc:`DuplicateSectionError` or :exc:`DuplicateOptionError`.  When *empty_lines_in_values* is ``False`` (default: ``True``), each empty line marks the end of an option.  Otherwise, internal empty lines of a multiline option are kept as part of the value. When *allow_no_value* is ``True`` (default: ``False``), options without values are accepted; the value held for these is ``None`` and they are serialized without the trailing delimiter.",
+    "previous": "När *strict* är ``True`` (standard) kommer parsern inte att tillåta dubbletter av avsnitt eller alternativ när den läser från en enda källa (fil, sträng eller ordbok), vilket ger :exc:`DuplicateSectionError` eller :exc:`DuplicateOptionError`.  När *empty_lines_in_values* är ``False`` (standard: ``True``) markerar varje tom rad slutet på ett alternativ.  Annars behålls interna tomma rader i ett flerradigt alternativ som en del av värdet. När *allow_no_value* är ``True`` (standard: ``False``) accepteras alternativ utan värden; värdet för dessa är ``None`` och de serialiseras utan den efterföljande avgränsaren.",
+    "proposal": "När *strict* är ``True`` (standard) kommer parsern inte att tillåta dubbletter av avsnitt eller alternativ när den läser från en enda källa (fil, sträng eller ordbok), vilket ger :exc:`DuplicateSectionError` eller :exc:`DuplicateOptionError`.  När *empty_lines_in_values* är ``False`` (standard: ``True``) markerar varje tom rad slutet på ett alternativ.  Annars behålls interna tomma rader i ett flerradigt alternativ som en del av värdet. När *allow_no_value* är ``True`` (standard: ``False``) accepteras alternativ utan värden; värdet för dessa är ``None`` och de serialiseras utan den efterföljande avgränsaren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:c6f889fac1730a4a915309f2503ac53d:l:sv",
+    "source": "When *default_section* is given, it specifies the name for the special section holding default values for other sections and interpolation purposes (normally named ``\"DEFAULT\"``).  This value can be retrieved and changed at runtime using the ``default_section`` instance attribute. This won't re-evaluate an already parsed config file, but will be used when writing parsed settings to a new config file.",
+    "previous": "När *default_section* anges, specificeras namnet på det speciella avsnitt som innehåller standardvärden för andra avsnitt och för interpoleringsändamål (normalt benämnt ``\"DEFAULT\"``).  Detta värde kan hämtas och ändras vid körning med hjälp av instansattributet ``default_section``. Detta kommer inte att omvärdera en redan analyserad konfigurationsfil, men kommer att användas när du skriver analyserade inställningar till en ny konfigurationsfil.",
+    "proposal": "När *default_section* anges, specificeras namnet på det speciella avsnitt som innehåller standardvärden för andra avsnitt och för interpoleringsändamål (normalt benämnt ``\"DEFAULT\"``).  Detta värde kan hämtas och ändras vid körning med hjälp av instansattributet ``default_section``. Detta kommer inte att omvärdera en redan analyserad konfigurationsfil, men kommer att användas när du skriver analyserade inställningar till en ny konfigurationsfil.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:3cf12b646d5e23f62a44a492b6a603a5:l:sv",
+    "source": "Interpolation behaviour may be customized by providing a custom handler through the *interpolation* argument. ``None`` can be used to turn off interpolation completely, ``ExtendedInterpolation()`` provides a more advanced variant inspired by ``zc.buildout``.  More on the subject in the `dedicated documentation section <#interpolation-of-values>`_.",
+    "previous": "Interpolationsbeteendet kan anpassas genom att tillhandahålla en anpassad hanterare via argumentet *interpolation*. ``None`` kan användas för att stänga av interpolering helt, ``ExtendedInterpolation()`` ger en mer avancerad variant inspirerad av ``zc.buildout``.  Mer om ämnet i det `dedikerade dokumentationsavsnittet <#interpolation-av-värden>`_.",
+    "proposal": "Interpolationsbeteendet kan anpassas med en egen hanterare via argumentet *interpolation*. ``None`` stänger av interpolering helt och ``ExtendedInterpolation()`` ger en mer avancerad variant inspirerad av ``zc.buildout``. Läs mer i det `särskilda avsnittet <#interpolation-of-values>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:bdb7c3728b87a37e127d6ad1a601e052:l:sv",
+    "source": "All option names used in interpolation will be passed through the :meth:`optionxform` method just like any other option name reference.  For example, using the default implementation of :meth:`optionxform` (which converts option names to lower case), the values ``foo %(bar)s`` and ``foo %(BAR)s`` are equivalent.",
+    "previous": "Alla alternativnamn som används i interpoleringen skickas genom metoden :meth:`optionxform` precis som alla andra referenser till alternativnamn.  Till exempel, med standardimplementeringen av :meth:`optionxform` (som konverterar alternativnamn till gemener), är värdena ``foo %(bar)s`` och ``foo %(BAR)s`` likvärdiga.",
+    "proposal": "Alla alternativnamn som används i interpoleringen skickas genom metoden :meth:`optionxform` precis som alla andra referenser till alternativnamn.  Till exempel, med standardimplementeringen av :meth:`optionxform` (som konverterar alternativnamn till gemener), är värdena ``foo %(bar)s`` och ``foo %(BAR)s`` likvärdiga.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:f7510edf15edb48aee9929a5dc7df1be:l:sv",
+    "source": "When *converters* is given, it should be a dictionary where each key represents the name of a type converter and each value is a callable implementing the conversion from string to the desired datatype.  Every converter gets its own corresponding :meth:`!get*` method on the parser object and section proxies.",
+    "previous": "När *converters* anges bör det vara en dictionary där varje nyckel representerar namnet på en typomvandlare och varje värde är en anropsbar som implementerar omvandlingen från sträng till önskad datatyp.  Varje omvandlare får sin egen motsvarande :meth:`!get*`\\-metod på parserobjektet och sektionsproxyerna.",
+    "proposal": "När *converters* anges bör det vara en ordbok där varje nyckel är namnet på en typomvandlare och varje värde är en anropbar funktion som konverterar från sträng till önskad datatyp. Varje omvandlare får en egen motsvarande :meth:`!get*`-metod på parserobjektet och sektionsproxyerna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:e22b8a6a7bbeb4382c51bfa9a1692ba3:l:sv",
+    "source": "When *allow_unnamed_section* is ``True`` (default: ``False``), the first section name can be omitted. See the `\"Unnamed Sections\" section <#unnamed-sections>`_.",
+    "previous": "När *allow_unnamed_section* är ``True`` (standard: ``False``) kan det första sektionsnamnet utelämnas. Se avsnittet `\"Unnamed Sections\" <#unnamed-sections>`_.",
+    "proposal": "När *allow_unnamed_section* är ``True`` (standard: ``False``) kan det första sektionsnamnet utelämnas. Se avsnittet `\"Unnamed Sections\" <#unnamed-sections>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:ca91925fc4e6a3540ee1986fd6a6884e:l:sv",
+    "source": "The default *dict_type* is :class:`collections.OrderedDict`.",
+    "previous": "Standardvärdet för *dict_type* är :class:`collections.OrderedDict`.",
+    "proposal": "Standardvärdet för *dict_type* är :class:`collections.OrderedDict`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:95f32b0b55279414e493592afcec7820:l:sv",
+    "source": "*allow_no_value*, *delimiters*, *comment_prefixes*, *strict*, *empty_lines_in_values*, *default_section* and *interpolation* were added.",
+    "previous": "*allow_no_value*, *delimiters*, *comment_prefixes*, *strict*, *empty_lines_in_values*, *default_section* och *interpolation* har lagts till.",
+    "proposal": "*allow_no_value*, *delimiters*, *comment_prefixes*, *strict*, *empty_lines_in_values*, *default_section* och *interpolation* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:17af89b5f9b963cf7f9e16edc2e94bce:l:sv",
+    "source": "The *converters* argument was added.",
+    "previous": "Argumentet *konverterare* har lagts till.",
+    "proposal": "Argumentet *converters* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:bcb73c1923bea5f21cd9b3627dccdf32:l:sv",
+    "source": "The *defaults* argument is read with :meth:`read_dict`, providing consistent behavior across the parser: non-string keys and values are implicitly converted to strings.",
+    "previous": "Argumentet *defaults* läses med :meth:`read_dict`, vilket ger ett konsekvent beteende i hela parsern: nycklar och värden som inte är strängar konverteras implicit till strängar.",
+    "proposal": "Argumentet *defaults* läses med :meth:`read_dict`, vilket ger ett konsekvent beteende i hela parsern: nycklar och värden som inte är strängar konverteras implicit till strängar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:c1762ac09fac017079710e2c5fac61f3:l:sv",
+    "source": "The default *dict_type* is :class:`dict`, since it now preserves insertion order.",
+    "previous": "Standard *dict_type* är :class:`dict`, eftersom den nu bevarar inmatningsordningen.",
+    "proposal": "Standardvärdet för *dict_type* är :class:`dict`, eftersom den nu bevarar insättningsordningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:57c431a84fde2394dee3e86737cd37ee:l:sv",
+    "source": "Raise a :exc:`MultilineContinuationError` when *allow_no_value* is ``True``, and a key without a value is continued with an indented line.",
+    "previous": "Skapar ett :exc:`MultilineContinuationError` när *allow_no_value* är ``True``, och en nyckel utan värde fortsätter med en indragen rad.",
+    "proposal": "Gör :exc:`MultilineContinuationError` när *allow_no_value* är ``True`` och en nyckel utan värde fortsätts på en indragen rad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:ae8adca17e81649488b3600f3c2654d2:l:sv",
+    "source": "The *allow_unnamed_section* argument was added.",
+    "previous": "Argumentet *allow_unnamed_section* har lagts till.",
+    "proposal": "Argumentet *allow_unnamed_section* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:18c33643f39fb8f9ff2ef484f93be437:l:sv",
+    "source": "Return a dictionary containing the instance-wide defaults.",
+    "previous": "Returnerar en ordbok som innehåller de instansövergripande standardvärdena.",
+    "proposal": "Returnerar en ordbok som innehåller de instansövergripande standardvärdena.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:7fc4d663ce9ed995fdcf7bcf7b330eb6:l:sv",
+    "source": "Return a list of the sections available; the *default section* is not included in the list.",
+    "previous": "Returnerar en lista över tillgängliga sektioner; *standardsektionen* ingår inte i listan.",
+    "proposal": "Returnerar en lista över tillgängliga sektioner; *standardsektionen* ingår inte i listan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:2abc91d84d65a1dadf42fde27e9a6e2c:l:sv",
+    "source": "Add a section named *section* to the instance.  If a section by the given name already exists, :exc:`DuplicateSectionError` is raised.  If the *default section* name is passed, :exc:`ValueError` is raised.  The name of the section must be a string; if not, :exc:`TypeError` is raised.",
+    "previous": "Lägger till en sektion med namnet *section* till instansen.  Om en sektion med det angivna namnet redan existerar, :exc:`DuplicateSectionError` tas upp.  Om *default section*-namnet anges, genereras :exc:`ValueError`.  Namnet på sektionen måste vara en sträng, annars visas :exc:`TypeError`.",
+    "proposal": "Lägger till en sektion med namnet *section* till instansen. Om en sektion med det angivna namnet redan finns görs :exc:`DuplicateSectionError`. Om namnet på standardsektionen anges görs :exc:`ValueError`. Sektionsnamnet måste vara en sträng, annars görs :exc:`TypeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:e94f117551b0fe33030079d9c232fac3:l:sv",
+    "source": "Non-string section names raise :exc:`TypeError`.",
+    "previous": "Icke-strängade sektionsnamn ger upphov till :exc:`TypeError`.",
+    "proposal": "Icke-strängade sektionsnamn ger upphov till :exc:`TypeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:9bba508f2199540241413c1d9c633663:l:sv",
+    "source": "Indicates whether the named *section* is present in the configuration. The *default section* is not acknowledged.",
+    "previous": "Indikerar om den namngivna *sektionen* finns i konfigurationen. Standardavsnittet *default section* bekräftas inte.",
+    "proposal": "Anger om den namngivna sektionen finns i konfigurationen. Standardsektionen räknas inte med.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:9cde86b1d9be33b84085f9e69c4a67b4:l:sv",
+    "source": "Return a list of options available in the specified *section*.",
+    "previous": "Returnerar en lista över alternativ som är tillgängliga i den angivna *sektionen*.",
+    "proposal": "Returnerar en lista över alternativ som är tillgängliga i den angivna *sektionen*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:12d55a41497a88b9e7aa29ba448dd13b:l:sv",
+    "source": "If the given *section* exists, and contains the given *option*, return :const:`True`; otherwise return :const:`False`.  If the specified *section* is :const:`None` or an empty string, DEFAULT is assumed.",
+    "previous": "Om den angivna *sektionen* finns och innehåller den angivna *optionen*, returneras :const:`True`; annars returneras :const:`False`.  Om den angivna *sektionen* är :const:`None` eller en tom sträng, antas DEFAULT.",
+    "proposal": "Om den angivna *section* finns och innehåller det angivna *option* returneras :const:`True`, annars :const:`False`. Om *section* är :const:`None` eller en tom sträng antas DEFAULT.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:040d70640a3d4e46d7a9e64ea6c5c797:l:sv",
+    "source": "Attempt to read and parse an iterable of filenames, returning a list of filenames which were successfully parsed.",
+    "previous": "Försöker läsa och analysera en iterabel med filnamn och returnerar en lista med filnamn som analyserats framgångsrikt.",
+    "proposal": "Försöker läsa och analysera en iterabel med filnamn och returnerar en lista med filnamn som analyserats framgångsrikt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:817eb22a738db8a4c6b75e5b49ea129e:l:sv",
+    "source": "If *filenames* is a string, a :class:`bytes` object or a :term:`path-like object`, it is treated as a single filename.  If a file named in *filenames* cannot be opened, that file will be ignored.  This is designed so that you can specify an iterable of potential configuration file locations (for example, the current directory, the user's home directory, and some system-wide directory), and all existing configuration files in the iterable will be read.",
+    "previous": "Om *filnamn* är en sträng, ett :class:`bytes`\\-objekt eller ett :term:`path-like object`, behandlas det som ett enda filnamn.  Om en fil som anges i *filnamn* inte kan öppnas ignoreras den filen.  Detta är utformat så att du kan ange en iterabel av potentiella platser för konfigurationsfiler (till exempel den aktuella katalogen, användarens hemkatalog och någon systemomfattande katalog), och alla befintliga konfigurationsfiler i den iterabla kommer att läsas.",
+    "proposal": "Om *filenames* är en sträng, ett :class:`bytes`-objekt eller ett :term:`sökvägsliknande objekt <path-like object>` behandlas det som ett enda filnamn. Om en fil som anges i *filenames* inte kan öppnas ignoreras den. Detta gör det möjligt att ange en iterabel med tänkbara platser för konfigurationsfiler, till exempel den aktuella katalogen, användarens hemkatalog och någon systemövergripande katalog. Alla befintliga konfigurationsfiler i den iterabeln läses då.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:dd772021177ad49c2d13534f50d2b505:l:sv",
+    "source": "If none of the named files exist, the :class:`ConfigParser` instance will contain an empty dataset.  An application which requires initial values to be loaded from a file should load the required file or files using :meth:`read_file` before calling :meth:`read` for any optional files::",
+    "previous": "Om ingen av de namngivna filerna finns, kommer :class:`ConfigParser`\\-instansen att innehålla en tom dataset.  En applikation som kräver att initiala värden laddas från en fil bör ladda den eller de filer som krävs med hjälp av :meth:`read_file` innan den anropar :meth:`read` för eventuella valfria filer:",
+    "proposal": "Om ingen av de namngivna filerna finns innehåller :class:`ConfigParser`-instansen en tom datamängd. Ett program som kräver initiala värden från en fil bör läsa in de nödvändiga filerna med :meth:`read_file` innan det anropar :meth:`read` för eventuella valfria filer::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:d4ecc069cbbf810d15563969fede37cc:l:sv",
+    "source": "import configparser, os\n\nconfig = configparser.ConfigParser()\nconfig.read_file(open('defaults.cfg'))\nconfig.read(['site.cfg', os.path.expanduser('~/.myapp.cfg')],\n            encoding='cp1250')",
+    "previous": "import configparser, os\n\nconfig = configparser.ConfigParser()\nconfig.read_file(open('defaults.cfg'))\nconfig.read(['site.cfg', os.path.expanduser('~/.myapp.cfg')],\n            encoding='cp1250')",
+    "proposal": "import configparser, os\n\nconfig = configparser.ConfigParser()\nconfig.read_file(open('defaults.cfg'))\nconfig.read(['site.cfg', os.path.expanduser('~/.myapp.cfg')],\n            encoding='cp1250')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:fd560a1c0fca10f2efc735634387e412:l:sv",
+    "source": "Added the *encoding* parameter. Previously, all files were read using the default encoding for :func:`open`.",
+    "previous": "Parametern *encoding* har lagts till. Tidigare lästes alla filer med hjälp av standardkodningen för :func:`open`.",
+    "proposal": "Parametern *encoding* har lagts till. Tidigare lästes alla filer med hjälp av standardkodningen för :func:`open`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:394fb98847177650b31c5673118c0ba8:l:sv",
+    "source": "The *filenames* parameter accepts a :term:`path-like object`.",
+    "previous": "Parametern *filnamn* accepterar en :term:`path-like object`.",
+    "proposal": "Parametern *filenames* accepterar en :term:`path-like object`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:4d1d36517753a763ae0e006c733ee918:l:sv",
+    "source": "The *filenames* parameter accepts a :class:`bytes` object.",
+    "previous": "Parametern *filnamn* accepterar ett :class:`bytes`\\-objekt.",
+    "proposal": "Parametern *filenames* accepterar ett :class:`bytes`\\-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:d44533d52889bf9252dd822f3ffa2a9c:l:sv",
+    "source": "Read and parse configuration data from *f* which must be an iterable yielding Unicode strings (for example files opened in text mode).",
+    "previous": "Läser och analyserar konfigurationsdata från *f* som måste vara en iterabel som ger Unicode-strängar (t.ex. filer som öppnas i textläge).",
+    "proposal": "Läser och analyserar konfigurationsdata från *f* som måste vara en iterabel som ger Unicode-strängar (t.ex. filer som öppnas i textläge).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
