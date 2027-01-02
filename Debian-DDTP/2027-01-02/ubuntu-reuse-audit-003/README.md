@@ -1,0 +1,1 @@
+Ubuntu-derived advisory drafts. 500 distinct signed-source matches, five-tool QA complete. 469 without lint warnings, 31 flagged. Semantic review and separate verification pending. No live submission or approval claimed.
