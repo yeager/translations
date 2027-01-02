@@ -5297,6 +5297,523 @@ msgstr ""
 " med kommandot."
 
 #. type: textblock
+#: docs/guestfs-faq.pod:1141
+#, fuzzy
+msgid ""
+"Usually this is I<not> a good idea.  The question is answered in more detail"
+" in this mailing list posting: "
+"L<https://www.redhat.com/archives/libguestfs/2010-August/msg00024.html>"
+msgstr ""
+"Vanligtvis är det I<inte> en bra idé. Frågan besvaras mer ingående i det här"
+" inlägget på e-postlistan. "
+"L<https://www.redhat.com/archives/libguestfs/2010-August/msg00024.html>"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1145
+#, fuzzy
+msgid "See also the next question."
+msgstr "Se även nästa fråga."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:1147
+#, fuzzy
+msgid "Why can’t I run fsck on a live filesystem using C<guestfish --ro>?"
+msgstr ""
+"Varför kan jag inte köra fsck på ett aktivt filsystem med C<guestfish --ro>?"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1149
+#, fuzzy
+msgid "This command will usually I<not> work:"
+msgstr "Det här kommandot fungerar vanligtvis I<inte>:"
+
+#. type: verbatim
+#: docs/guestfs-faq.pod:1151
+#, no-wrap, fuzzy
+msgid ""
+" guestfish --ro -a /dev/vg/my_root_fs run : fsck /dev/sda\n"
+"\n"
+msgstr ""
+" guestfish --ro -a /dev/vg/my_root_fs run : fsck /dev/sda\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1153
+#, fuzzy
+msgid ""
+"The reason for this is that qemu creates a snapshot over the original "
+"filesystem, but it doesn't create a strict point-in-time snapshot.  Blocks "
+"of data on the underlying filesystem are read by qemu at different times as "
+"the fsck operation progresses, with host writes in between.  The result is "
+"that fsck sees massive corruption (imaginary, not real!) and fails."
+msgstr ""
+"Orsaken är att qemu skapar en ögonblicksbild av originalfilsystemet, men "
+"inte en strikt ögonblicksbild vid en viss tidpunkt. Qemu läser datablock "
+"från det underliggande filsystemet vid olika tidpunkter medan fsck arbetar, "
+"och värden skriver däremellan. Resultatet blir att fsck ser omfattande, "
+"inbillade skador och misslyckas."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1160
+#, fuzzy
+msgid ""
+"What you have to do is to create a point-in-time snapshot.  If it’s a "
+"logical volume, use an LVM2 snapshot.  If the filesystem is located inside "
+"something like a btrfs/ZFS file, use a btrfs/ZFS snapshot, and then run the "
+"fsck on the snapshot.  In practice you don't need to use libguestfs for this"
+" -- just run F</sbin/fsck> directly."
+msgstr ""
+"Du behöver skapa en ögonblicksbild vid en viss tidpunkt. Om det är en logisk"
+" volym använder du en LVM2-ögonblicksbild. Om filsystemet ligger inuti något"
+" som en btrfs/ZFS-fil använder du en btrfs/ZFS-ögonblicksbild och kör sedan "
+"fsck på den. I praktiken behöver du inte använda libguestfs för detta. Kör "
+"bara F</sbin/fsck> direkt."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1166
+#, fuzzy
+msgid ""
+"Creating point-in-time snapshots of host devices and files is outside the "
+"scope of libguestfs, although libguestfs can operate on them once they are "
+"created."
+msgstr ""
+"Att skapa ögonblicksbilder av värdens enheter och filer vid en viss tidpunkt"
+" ligger utanför libguestfs ansvarsområde, men libguestfs kan arbeta med dem "
+"när de har skapats."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:1170
+#, fuzzy
+msgid "What’s the difference between guestfish and virt-rescue?"
+msgstr "Vad är skillnaden mellan guestfish och virt-rescue?"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1172
+#, fuzzy
+msgid ""
+"A lot of people are confused by the two superficially similar tools we "
+"provide:"
+msgstr ""
+"Många blir förvirrade av de två verktyg vi tillhandahåller eftersom de "
+"ytligt sett liknar varandra:"
+
+#. type: verbatim
+#: docs/guestfs-faq.pod:1175
+#, no-wrap, fuzzy
+msgid ""
+" $ guestfish --ro -a guest.img\n"
+" ><fs> run\n"
+" ><fs> fsck /dev/sda1\n"
+"\n"
+msgstr ""
+" $ guestfish --ro -a guest.img\n"
+" ><fs> run\n"
+" ><fs> fsck /dev/sda1\n"
+"\n"
+
+#. type: verbatim
+#: docs/guestfs-faq.pod:1179
+#, no-wrap, fuzzy
+msgid ""
+" $ virt-rescue --ro guest.img\n"
+" ><rescue> /sbin/fsck /dev/sda1\n"
+"\n"
+msgstr ""
+" $ virt-rescue --ro guest.img\n"
+" ><rescue> /sbin/fsck /dev/sda1\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1182
+#, fuzzy
+msgid ""
+"And the related question which then arises is why you can’t type in full "
+"shell commands with all the --options in guestfish (but you can in L<virt-"
+"rescue(1)>)."
+msgstr ""
+"En närliggande fråga är varför du inte kan skriva fullständiga skalkommandon"
+" med alla --alternativ i guestfish (men kan göra det i L<virt-rescue(1)>)."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1186
+#, fuzzy
+msgid ""
+"L<guestfish(1)> is a program providing structured access to the "
+"L<guestfs(3)> API.  It happens to be a nice interactive shell too, but its "
+"primary purpose is structured access from shell scripts.  Think of it more "
+"like a language binding, like Python and other bindings, but for shell.  The"
+" key differentiating factor of guestfish (and the libguestfs API in general)"
+" is the ability to automate changes."
+msgstr ""
+"L<guestfish(1)> är ett program som ger strukturerad åtkomst till "
+"L<guestfs(3)>-API:et. Det fungerar också som ett praktiskt interaktivt skal,"
+" men huvudsyftet är strukturerad åtkomst från skalskript. Se det som en "
+"språkbindning, likt Python och andra bindningar, fast för skalet. Det som "
+"främst utmärker guestfish (och libguestfs API i allmänhet) är möjligheten "
+"att automatisera ändringar."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1193
+#, fuzzy
+msgid ""
+"L<virt-rescue(1)> is a free-for-all freeform way to boot the libguestfs "
+"appliance and make arbitrary changes to your VM. It’s not structured, you "
+"can't automate it, but for making quick ad-hoc fixes to your guests, it can "
+"be quite useful."
+msgstr ""
+"L<virt-rescue(1)> är ett fritt sätt att starta libguestfs hjälpsystem och "
+"göra godtyckliga ändringar i din virtuella maskin. Det är inte strukturerat "
+"och du kan inte automatisera det, men det kan vara användbart för snabba "
+"tillfälliga rättningar i gästerna."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:1209
+#, fuzzy
+msgid "What’s the deal with C<guestfish -i>?"
+msgstr "Vad innebär C<guestfish -i>?"
+
+#. type: =head2
+#: docs/guestfs-faq.pod:1211
+#, fuzzy
+msgid ""
+"Why does virt-cat only work on a real VM image, but virt-df works on any "
+"disk image?"
+msgstr ""
+"Varför fungerar virt-cat bara på en riktig VM-avbild, medan virt-df fungerar"
+" på alla diskavbilder?"
+
+#. type: =head2
+#: docs/guestfs-faq.pod:1214
+#, fuzzy
+msgid "What does \"no root device found in this operating system image\" mean?"
+msgstr "Vad betyder ”no root device found in this operating system image”?"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1217
+#, fuzzy
+msgid ""
+"These questions are all related at a fundamental level which may not be "
+"immediately obvious."
+msgstr ""
+"Frågorna hänger ihop på ett grundläggande sätt som kanske inte är uppenbart "
+"direkt."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1220
+#, fuzzy
+msgid ""
+"At the L<guestfs(3)> API level, a \"disk image\" is just a pile of "
+"partitions and filesystems."
+msgstr ""
+"På nivån för L<guestfs(3)>-API:et är en ”diskavbild” bara en samling "
+"partitioner och filsystem."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1223
+#, fuzzy
+msgid ""
+"In contrast, when the virtual machine boots, it mounts those filesystems "
+"into a consistent hierarchy such as:"
+msgstr ""
+"När den virtuella maskinen startar monterar den däremot filsystemen i en "
+"sammanhängande hierarki som denna:"
+
+#. type: verbatim
+#: docs/guestfs-faq.pod:1226
+#, no-wrap, fuzzy
+msgid ""
+" /          (/dev/sda2)\n"
+" │\n"
+" ├── /boot  (/dev/sda1)\n"
+" │\n"
+" ├── /home  (/dev/vg_external/Homes)\n"
+" │\n"
+" ├── /usr   (/dev/vg_os/lv_usr)\n"
+" │\n"
+" └── /var   (/dev/vg_os/lv_var)\n"
+"\n"
+msgstr ""
+" /          (/dev/sda2)\n"
+" │\n"
+" ├── /boot  (/dev/sda1)\n"
+" │\n"
+" ├── /home  (/dev/vg_external/Homes)\n"
+" │\n"
+" ├── /usr   (/dev/vg_os/lv_usr)\n"
+" │\n"
+" └── /var   (/dev/vg_os/lv_var)\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1236
+#, fuzzy
+msgid "(or drive letters on Windows)."
+msgstr "(eller enhetsbokstäver i Windows)."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1238
+#, fuzzy
+msgid ""
+"The API first of all sees the disk image at the \"pile of filesystems\" "
+"level.  But it also has a way to inspect the disk image to see if it "
+"contains an operating system, and how the disks are mounted when the "
+"operating system boots: L<guestfs(3)/INSPECTION>."
+msgstr ""
+"API:et ser först diskavbilden som en ”samling filsystem”. Men det kan också "
+"inspektera avbilden för att se om den innehåller ett operativsystem och hur "
+"diskarna monteras när operativsystemet startar. Se L<guestfs(3)/INSPECTION>."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1243
+#, fuzzy
+msgid "Users expect some tools (like L<virt-cat(1)>) to work with VM paths:"
+msgstr ""
+"Användare förväntar sig att vissa verktyg (som L<virt-cat(1)>) ska fungera "
+"med den virtuella maskinens sökvägar:"
+
+#. type: verbatim
+#: docs/guestfs-faq.pod:1245
+#, no-wrap, fuzzy
+msgid ""
+" virt-cat fedora.img /var/log/messages\n"
+"\n"
+msgstr ""
+" virt-cat fedora.img /var/log/messages\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1247
+#, fuzzy
+msgid ""
+"How does virt-cat know that F</var> is a separate partition? The trick is "
+"that virt-cat performs inspection on the disk image, and uses that to "
+"translate the path correctly."
+msgstr ""
+"Hur vet virt-cat att F</var> är en separat partition? Knepet är att virt-cat"
+" inspekterar diskavbilden och använder informationen för att översätta "
+"sökvägen korrekt."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1251
+#, fuzzy
+msgid ""
+"Some tools (including L<virt-cat(1)>, L<virt-edit(1)>, L<virt-ls(1)>)  use "
+"inspection to map VM paths.  Other tools, such as L<virt-df(1)> and L<virt-"
+"filesystems(1)> operate entirely at the raw \"big pile of filesystems\" "
+"level of the libguestfs API, and don't use inspection."
+msgstr ""
+"Vissa verktyg (bland annat L<virt-cat(1)>, L<virt-edit(1)>, L<virt-ls(1)>) "
+"använder inspektion för att koppla sökvägar i den virtuella maskinen till "
+"filsystem. Andra verktyg, som L<virt-df(1)> och L<virt-filesystems(1)>, "
+"arbetar helt på libguestfs API-nivå med den råa ”stora samlingen filsystem” "
+"och använder inte inspektion."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1256
+#, fuzzy
+msgid ""
+"L<guestfish(1)> is in an interesting middle ground.  If you use the I<-a> "
+"and I<-m> command line options, then you have to tell guestfish exactly how "
+"to add disk images and where to mount partitions. This is the raw API level."
+msgstr ""
+"L<guestfish(1)> befinner sig mitt emellan. Om du använder "
+"kommandoradsalternativen I<-a> och I<-m> måste du tala om exakt för "
+"guestfish hur diskavbilder ska läggas till och var partitioner ska monteras."
+" Det är den råa API-nivån."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1261
+#, fuzzy
+msgid ""
+"If you use the I<-i> option, libguestfs performs inspection and mounts the "
+"filesystems for you."
+msgstr ""
+"Om du använder alternativet I<-i> utför libguestfs inspektionen och monterar"
+" filsystemen åt dig."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1264
+#, fuzzy
+msgid ""
+"The error C<no root device found in this operating system image> is related "
+"to this.  It means inspection was unable to locate an operating system "
+"within the disk image you gave it.  You might see this from programs like "
+"virt-cat if you try to run them on something which is just a disk image, not"
+" a virtual machine disk image."
+msgstr ""
+"Felet C<no root device found in this operating system image> hör ihop med "
+"detta. Det betyder att inspektionen inte kunde hitta något operativsystem i "
+"diskavbilden som du angav. Du kan få felet från program som virt-cat om du "
+"försöker köra dem på något som bara är en diskavbild och inte en diskavbild "
+"för en virtuell maskin."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:1270
+#, fuzzy
+msgid "What do these C<debug*> and C<internal-*> functions do?"
+msgstr "Vad gör funktionerna C<debug*> och C<internal-*>?"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1272
+#, fuzzy
+msgid ""
+"There are some functions which are used for debugging and internal purposes "
+"which are I<not> part of the stable API."
+msgstr ""
+"Vissa funktioner används för felsökning och interna ändamål och ingår "
+"I<inte> i det stabila API:et."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1275
+#, fuzzy
+msgid ""
+"The C<debug*> (or C<guestfs_debug*>) functions, primarily "
+"L<guestfs(3)/guestfs_debug> and a handful of others, are used for debugging "
+"libguestfs.  Although they are not part of the stable API and thus may "
+"change or be removed at any time, some programs may want to call these while"
+" waiting for features to be added to libguestfs."
+msgstr ""
+"Funktionerna C<debug*> (eller C<guestfs_debug*>), främst "
+"L<guestfs(3)/guestfs_debug> och några andra, används för att felsöka "
+"libguestfs. De ingår inte i det stabila API:et och kan därför ändras eller "
+"tas bort när som helst. Vissa program kan ändå vilja anropa dem i väntan på "
+"att funktioner läggs till i libguestfs."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1281
+#, fuzzy
+msgid ""
+"The C<internal-*> (or C<guestfs_internal_*>) functions are purely to be used"
+" by libguestfs itself.  There is no reason for programs to call them, and "
+"programs should not try to use them.  Using them will often cause bad things"
+" to happen, as well as not being part of the documented stable API."
+msgstr ""
+"Funktionerna C<internal-*> (eller C<guestfs_internal_*>) är enbart avsedda "
+"för libguestfs självt. Program har ingen anledning att anropa dem och bör "
+"inte försöka använda dem. Det kan ofta få oönskade följder, och funktionerna"
+" ingår heller inte i det dokumenterade stabila API:et."
+
+#. type: =head1
+#: docs/guestfs-faq.pod:1287
+#, fuzzy
+msgid "DEVELOPERS"
+msgstr "UTVECKLARE"
+
+#. type: =head2
+#: docs/guestfs-faq.pod:1289
+#, fuzzy
+msgid "Where do I send patches?"
+msgstr "Vart skickar jag programfixar?"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1291
+#, fuzzy
+msgid ""
+"Please send patches to the libguestfs mailing list "
+"L<https://lists.libguestfs.org>.  You don't have to be subscribed, but there"
+" will be a delay until your posting is manually approved."
+msgstr ""
+"Skicka programfixar till libguestfs e-postlista på "
+"L<https://lists.libguestfs.org>. Du behöver inte prenumerera, men det blir "
+"en fördröjning eftersom ditt inlägg måste godkännas manuellt."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1296
+#, fuzzy
+msgid ""
+"B<Please don’t use github pull requests - they will be ignored>.  The "
+"reasons are (a) we want to discuss and dissect patches on the mailing list, "
+"and (b) github pull requests turn into merge commits but we prefer to have a"
+" linear history."
+msgstr ""
+"B<Använd inte GitHub-förfrågningar om sammanslagning, de kommer att "
+"ignoreras>. Skälen är att vi vill diskutera och granska programfixarna på "
+"e-postlistan och att sådana förfrågningar på GitHub blir "
+"sammanslagningsincheckningar, medan vi föredrar en linjär historik."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:1301
+#, fuzzy
+msgid "How do I propose a feature?"
+msgstr "Hur föreslår jag en funktion?"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1303
+#, fuzzy
+msgid ""
+"Large new features that you intend to contribute should be discussed on the "
+"mailing list first (L<https://lists.libguestfs.org>).  This avoids "
+"disappointment and wasted work if we don't think the feature would fit into "
+"the libguestfs project."
+msgstr ""
+"Större nya funktioner som du tänker bidra med bör först diskuteras på "
+"e-postlistan (L<https://lists.libguestfs.org>). Det undviker besvikelse och "
+"bortkastat arbete om vi inte tror att funktionen passar i libguestfs-"
+"projektet."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1309
+#, fuzzy
+msgid ""
+"If you want to suggest a useful feature but don’t want to write the code, "
+"you can file a bug (see L</GETTING HELP AND REPORTING BUGS>)  with C<\"RFE: "
+"\"> at the beginning of the Summary line."
+msgstr ""
+"Om du vill föreslå en användbar funktion men inte skriva koden kan du "
+"rapportera ett fel (se L</GETTING HELP AND REPORTING BUGS>) med C<\"RFE: \">"
+" i början av sammanfattningsraden."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:1313
+#, fuzzy
+msgid "Who can commit to libguestfs git?"
+msgstr "Vem kan checka in ändringar i libguestfs git-arkiv?"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1315
+#, fuzzy
+msgid ""
+"About 5 people have commit access to github.  Patches should be posted on "
+"the list first and ACKed.  The policy for ACKing and pushing patches is "
+"outlined here:"
+msgstr ""
+"Ungefär fem personer har incheckningsrättigheter på GitHub. Programfixar bör"
+" först skickas till listan och godkännas. Policyn för godkännande och "
+"incheckning beskrivs här:"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1319
+#, fuzzy
+msgid ""
+"L<https://www.redhat.com/archives/libguestfs/2012-January/msg00023.html>"
+msgstr ""
+"L<https://www.redhat.com/archives/libguestfs/2012-January/msg00023.html>"
+
+#. type: =head2
+#: docs/guestfs-faq.pod:1321
+#, fuzzy
+msgid "Can I fork libguestfs?"
+msgstr "Kan jag förgrena libguestfs?"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1323
+#, fuzzy
+msgid ""
+"Of course you can.  Git makes it easy to fork libguestfs.  Github makes it "
+"even easier.  It’s nice if you tell us on the mailing list about forks and "
+"the reasons for them."
+msgstr ""
+"Självklart. Git gör det enkelt att skapa en förgrening av libguestfs. GitHub"
+" gör det ännu enklare. Berätta gärna på e-postlistan om förgreningarna och "
+"skälen till dem."
+
+#. type: =head1
+#: docs/guestfs-faq.pod:1327
+#, fuzzy
+msgid "MISCELLANEOUS QUESTIONS"
+msgstr "ÖVRIGA FRÅGOR"
+
+#. type: textblock
 #: docs/guestfs-release-notes-1.34.pod:353
 #, fuzzy
 msgid ""

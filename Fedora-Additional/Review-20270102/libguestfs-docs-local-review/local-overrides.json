@@ -2888,5 +2888,245 @@
     "source_sha256": "b4fa401847c89031435eac8a5b7636734d8c886c98a1ed7c9663b64e5bc46069",
     "draft": "<!-- old anchor for the next section --> <a name=\"backup\"/>",
     "status": "locally_compared"
+  },
+  "44270601": {
+    "source_sha256": "a566339837f0f22d65bf5ff55f6ca785faaf7d80ada32d86cab79ebcde07a29f",
+    "draft": "Vanligtvis är det I<inte> en bra idé. Frågan besvaras mer ingående i det här inlägget på e-postlistan. L<https://www.redhat.com/archives/libguestfs/2010-August/msg00024.html>",
+    "status": "locally_compared"
+  },
+  "44270602": {
+    "source_sha256": "2729237cc38aa3bec1b156d66811241171363729299b43ec1ffcf318b1729dc6",
+    "draft": "Se även nästa fråga.",
+    "status": "locally_compared"
+  },
+  "44270603": {
+    "source_sha256": "659ec34ebdc3c3dbce25f1c6b52ff973c7c57dc1197e1d5eb243f45715b12127",
+    "draft": "Varför kan jag inte köra fsck på ett aktivt filsystem med C<guestfish --ro>?",
+    "status": "locally_compared"
+  },
+  "44270604": {
+    "source_sha256": "535d13210ed4a02959100d41fa564e1bdf350ebd2a9b38472abbb015d0216af6",
+    "draft": "Det här kommandot fungerar vanligtvis I<inte>:",
+    "status": "locally_compared"
+  },
+  "44270606": {
+    "source_sha256": "5b9055d1b2deaa56e365ead00616da6bf229cbe77777a1c16476dfe3e4328609",
+    "draft": "Orsaken är att qemu skapar en ögonblicksbild av originalfilsystemet, men inte en strikt ögonblicksbild vid en viss tidpunkt. Qemu läser datablock från det underliggande filsystemet vid olika tidpunkter medan fsck arbetar, och värden skriver däremellan. Resultatet blir att fsck ser omfattande, inbillade skador och misslyckas.",
+    "status": "locally_compared"
+  },
+  "44270607": {
+    "source_sha256": "b9dac0c626348189bbace589e4180020e9a1fbba4cd001744b92274a404faee0",
+    "draft": "Du behöver skapa en ögonblicksbild vid en viss tidpunkt. Om det är en logisk volym använder du en LVM2-ögonblicksbild. Om filsystemet ligger inuti något som en btrfs/ZFS-fil använder du en btrfs/ZFS-ögonblicksbild och kör sedan fsck på den. I praktiken behöver du inte använda libguestfs för detta. Kör bara F</sbin/fsck> direkt.",
+    "status": "locally_compared"
+  },
+  "44270608": {
+    "source_sha256": "b7662846654a4278527c9d3d5925e2cc04ddc4a0a7e0ec9790347015adb88e9c",
+    "draft": "Att skapa ögonblicksbilder av värdens enheter och filer vid en viss tidpunkt ligger utanför libguestfs ansvarsområde, men libguestfs kan arbeta med dem när de har skapats.",
+    "status": "locally_compared"
+  },
+  "44270609": {
+    "source_sha256": "e514a54af1eb64b361eba18df40489b48028b23fd68d54ce5aa265de0dc75c52",
+    "draft": "Vad är skillnaden mellan guestfish och virt-rescue?",
+    "status": "locally_compared"
+  },
+  "44270610": {
+    "source_sha256": "b61ccd60f6227aa6372066dabe3b01f1e8d66b08cd32996913a9a5bd89fab4cc",
+    "draft": "Många blir förvirrade av de två verktyg vi tillhandahåller eftersom de ytligt sett liknar varandra:",
+    "status": "locally_compared"
+  },
+  "44270613": {
+    "source_sha256": "4e4053b76dfdb06297a7c0155c06466e38159c86a067d92ecf87f8abfb592826",
+    "draft": "En närliggande fråga är varför du inte kan skriva fullständiga skalkommandon med alla --alternativ i guestfish (men kan göra det i L<virt-rescue(1)>).",
+    "status": "locally_compared"
+  },
+  "44270614": {
+    "source_sha256": "9f33423a5a16937143c12f8dc1ad462c0c9c52adae04947ec22467c99a577b16",
+    "draft": "L<guestfish(1)> är ett program som ger strukturerad åtkomst till L<guestfs(3)>-API:et. Det fungerar också som ett praktiskt interaktivt skal, men huvudsyftet är strukturerad åtkomst från skalskript. Se det som en språkbindning, likt Python och andra bindningar, fast för skalet. Det som främst utmärker guestfish (och libguestfs API i allmänhet) är möjligheten att automatisera ändringar.",
+    "status": "locally_compared"
+  },
+  "44270615": {
+    "source_sha256": "738cffe34e10722706dd61d1743ba6261bc7b9e3a9d26768e7eaf40d5dfb633d",
+    "draft": "L<virt-rescue(1)> är ett fritt sätt att starta libguestfs hjälpsystem och göra godtyckliga ändringar i din virtuella maskin. Det är inte strukturerat och du kan inte automatisera det, men det kan vara användbart för snabba tillfälliga rättningar i gästerna.",
+    "status": "locally_compared"
+  },
+  "44270619": {
+    "source_sha256": "1073641b914cfddc7e0021d2b6a7096c1427b5dbb1bb6516a3658d40caa8042b",
+    "draft": "Vad innebär C<guestfish -i>?",
+    "status": "locally_compared"
+  },
+  "44270620": {
+    "source_sha256": "c6a4a4aabd6ef0c5daf31a81a8cd0089a732f157f5a6a3922fbd637ea272e8dd",
+    "draft": "Varför fungerar virt-cat bara på en riktig VM-avbild, medan virt-df fungerar på alla diskavbilder?",
+    "status": "locally_compared"
+  },
+  "44270621": {
+    "source_sha256": "1fa45c2bfc56887d44ef7af104c1f87d66e92ae03cd0b02a603f5110bd4f5fcc",
+    "draft": "Vad betyder ”no root device found in this operating system image”?",
+    "status": "locally_compared"
+  },
+  "44270622": {
+    "source_sha256": "cb580193dd7bce5b555f2053a71f8b7be0f87700453e47b4c3a207cf00088d27",
+    "draft": "Frågorna hänger ihop på ett grundläggande sätt som kanske inte är uppenbart direkt.",
+    "status": "locally_compared"
+  },
+  "44270623": {
+    "source_sha256": "fb5c1471a36774117d7e2c16411c7b4bafda5d04f70bd24224f18a99e6398bc4",
+    "draft": "På nivån för L<guestfs(3)>-API:et är en ”diskavbild” bara en samling partitioner och filsystem.",
+    "status": "locally_compared"
+  },
+  "44270624": {
+    "source_sha256": "a1749ab02a5058af238e865c0141949868b445a3671b264332e8596ef91fed50",
+    "draft": "När den virtuella maskinen startar monterar den däremot filsystemen i en sammanhängande hierarki som denna:",
+    "status": "locally_compared"
+  },
+  "44270626": {
+    "source_sha256": "f34b6448f454af88c45a3ed1424be7032f4b5f6fe4c9867a56dd330f2872ff13",
+    "draft": "(eller enhetsbokstäver i Windows).",
+    "status": "locally_compared"
+  },
+  "44270627": {
+    "source_sha256": "74d91ed0fc2c712e8830d275da415cf42b8820ecd21ae26324b9626ac2429971",
+    "draft": "API:et ser först diskavbilden som en ”samling filsystem”. Men det kan också inspektera avbilden för att se om den innehåller ett operativsystem och hur diskarna monteras när operativsystemet startar. Se L<guestfs(3)/INSPECTION>.",
+    "status": "locally_compared"
+  },
+  "44270628": {
+    "source_sha256": "ec572f9c63643f51af844713c0dc91f145a8f42eed4f71459c80c25a303129ce",
+    "draft": "Användare förväntar sig att vissa verktyg (som L<virt-cat(1)>) ska fungera med den virtuella maskinens sökvägar:",
+    "status": "locally_compared"
+  },
+  "44270630": {
+    "source_sha256": "150796390a33f0de1699629fdfa29e227aedc4517d58f6b79673397ed5acdc21",
+    "draft": "Hur vet virt-cat att F</var> är en separat partition? Knepet är att virt-cat inspekterar diskavbilden och använder informationen för att översätta sökvägen korrekt.",
+    "status": "locally_compared"
+  },
+  "44270631": {
+    "source_sha256": "cfb9bca5a70c796ec87307b08c7934a0dcbf0d60ad8d376cea03a188e3fa512c",
+    "draft": "Vissa verktyg (bland annat L<virt-cat(1)>, L<virt-edit(1)>, L<virt-ls(1)>) använder inspektion för att koppla sökvägar i den virtuella maskinen till filsystem. Andra verktyg, som L<virt-df(1)> och L<virt-filesystems(1)>, arbetar helt på libguestfs API-nivå med den råa ”stora samlingen filsystem” och använder inte inspektion.",
+    "status": "locally_compared"
+  },
+  "44270632": {
+    "source_sha256": "cf00b7f79ab1f586e540c64cdfb5e67a636324696271e214cd8043a0ce72200b",
+    "draft": "L<guestfish(1)> befinner sig mitt emellan. Om du använder kommandoradsalternativen I<-a> och I<-m> måste du tala om exakt för guestfish hur diskavbilder ska läggas till och var partitioner ska monteras. Det är den råa API-nivån.",
+    "status": "locally_compared"
+  },
+  "44270633": {
+    "source_sha256": "1a349c210dc74a893dd03d656e66ad8295e2bcf8f9b3825ff0fc2147a28b52d1",
+    "draft": "Om du använder alternativet I<-i> utför libguestfs inspektionen och monterar filsystemen åt dig.",
+    "status": "locally_compared"
+  },
+  "44270634": {
+    "source_sha256": "9a49e5230582f7b7374964f246b5a58b002586bc97b085a386f81007ce7cc029",
+    "draft": "Felet C<no root device found in this operating system image> hör ihop med detta. Det betyder att inspektionen inte kunde hitta något operativsystem i diskavbilden som du angav. Du kan få felet från program som virt-cat om du försöker köra dem på något som bara är en diskavbild och inte en diskavbild för en virtuell maskin.",
+    "status": "locally_compared"
+  },
+  "44270635": {
+    "source_sha256": "3bf939ca7fa63f603587e0aa7baa02f6cbb10fcb6a82201a710378a2e67253f7",
+    "draft": "Vad gör funktionerna C<debug*> och C<internal-*>?",
+    "status": "locally_compared"
+  },
+  "44270636": {
+    "source_sha256": "071cd1d1bcc2ec6936c90b6d1aa88cf29da0317ffac481893f2254adab16289f",
+    "draft": "Vissa funktioner används för felsökning och interna ändamål och ingår I<inte> i det stabila API:et.",
+    "status": "locally_compared"
+  },
+  "44270637": {
+    "source_sha256": "5c5cd9b0ce214354d5e3657fc8addf5b9ad8fd15026aaa1b8651950f0c54c5cd",
+    "draft": "Funktionerna C<debug*> (eller C<guestfs_debug*>), främst L<guestfs(3)/guestfs_debug> och några andra, används för att felsöka libguestfs. De ingår inte i det stabila API:et och kan därför ändras eller tas bort när som helst. Vissa program kan ändå vilja anropa dem i väntan på att funktioner läggs till i libguestfs.",
+    "status": "locally_compared"
+  },
+  "44270638": {
+    "source_sha256": "90ab22ba829fa0daee572e531e9f12d0a1c3d425f092ce6341d3836755b340f5",
+    "draft": "Funktionerna C<internal-*> (eller C<guestfs_internal_*>) är enbart avsedda för libguestfs självt. Program har ingen anledning att anropa dem och bör inte försöka använda dem. Det kan ofta få oönskade följder, och funktionerna ingår heller inte i det dokumenterade stabila API:et.",
+    "status": "locally_compared"
+  },
+  "44270639": {
+    "source_sha256": "301ad387ccdc6506f470e62fb07eb31224e0458b5275720be85664f0de35089c",
+    "draft": "UTVECKLARE",
+    "status": "locally_compared"
+  },
+  "44270640": {
+    "source_sha256": "396fea15687995efb4e01a59ace5b4a6e1c8198a3d86c7608ff06b1b77dcc0cf",
+    "draft": "Vart skickar jag programfixar?",
+    "status": "locally_compared"
+  },
+  "44270641": {
+    "source_sha256": "d0e54629989c93abc50aacbc22462d329a63a06b205aacbd199b533a8c9bfb30",
+    "draft": "Skicka programfixar till libguestfs e-postlista på L<https://lists.libguestfs.org>. Du behöver inte prenumerera, men det blir en fördröjning eftersom ditt inlägg måste godkännas manuellt.",
+    "status": "locally_compared"
+  },
+  "44270642": {
+    "source_sha256": "cc36c94effbbc0d9930a9b08c086b8803343f37e21f453bb7c3e8657e3c78bba",
+    "draft": "B<Använd inte GitHub-förfrågningar om sammanslagning, de kommer att ignoreras>. Skälen är att vi vill diskutera och granska programfixarna på e-postlistan och att sådana förfrågningar på GitHub blir sammanslagningsincheckningar, medan vi föredrar en linjär historik.",
+    "status": "locally_compared"
+  },
+  "44270643": {
+    "source_sha256": "c226b5e4671c2dee56f59e2c3265c83ad2e704489d3611923b30782d3b94bd32",
+    "draft": "Hur föreslår jag en funktion?",
+    "status": "locally_compared"
+  },
+  "44270644": {
+    "source_sha256": "51d8565b5d5ec2e95a0bbc2cfe749eb9ce310f4c5d7d347d1e74fd40cb7d6e92",
+    "draft": "Större nya funktioner som du tänker bidra med bör först diskuteras på e-postlistan (L<https://lists.libguestfs.org>). Det undviker besvikelse och bortkastat arbete om vi inte tror att funktionen passar i libguestfs-projektet.",
+    "status": "locally_compared"
+  },
+  "44270645": {
+    "source_sha256": "430cb68e313c1620b3f3a6bd9f384ebfa2904318c0b60c2071f387dd3e13514c",
+    "draft": "Om du vill föreslå en användbar funktion men inte skriva koden kan du rapportera ett fel (se L</GETTING HELP AND REPORTING BUGS>) med C<\"RFE: \"> i början av sammanfattningsraden.",
+    "status": "locally_compared"
+  },
+  "44270646": {
+    "source_sha256": "a949efcb1644ec7f4214e33b4b7bb9156c51be996e8d229c0e630a9197586714",
+    "draft": "Vem kan checka in ändringar i libguestfs git-arkiv?",
+    "status": "locally_compared"
+  },
+  "44270647": {
+    "source_sha256": "fd8afdf7959e70760b98a38a460729537d165483e841bba9f424bcb78b214f45",
+    "draft": "Ungefär fem personer har incheckningsrättigheter på GitHub. Programfixar bör först skickas till listan och godkännas. Policyn för godkännande och incheckning beskrivs här:",
+    "status": "locally_compared"
+  },
+  "44270648": {
+    "source_sha256": "88e980de37d7da7b5f9e3dc5f0bb518f187f6e0738b4caac0bc28b197060634f",
+    "draft": "L<https://www.redhat.com/archives/libguestfs/2012-January/msg00023.html>",
+    "status": "locally_compared"
+  },
+  "44270649": {
+    "source_sha256": "9591c8bcd8f2a7ada6b16f2bd5fe9eaff538852f90630b4567b15c2dddb17ef2",
+    "draft": "Kan jag förgrena libguestfs?",
+    "status": "locally_compared"
+  },
+  "44270650": {
+    "source_sha256": "e2d7d2987f719103434b9b041b71ee4058a57adc453944c54ef18ca75948594d",
+    "draft": "Självklart. Git gör det enkelt att skapa en förgrening av libguestfs. GitHub gör det ännu enklare. Berätta gärna på e-postlistan om förgreningarna och skälen till dem.",
+    "status": "locally_compared"
+  },
+  "44270651": {
+    "source_sha256": "307164e63e66ac8a2c9776079d5bfd9b298167a3272f7d9c18c3c69dbeb2481c",
+    "draft": "ÖVRIGA FRÅGOR",
+    "status": "locally_compared"
+  },
+  "44270605": {
+    "source_sha256": "c8d7bab6a25d54d639d654ea5f845ba3ec14e4f219ef6084871eb4e785b7690a",
+    "draft": " guestfish --ro -a /dev/vg/my_root_fs run : fsck /dev/sda\n\n",
+    "status": "locally_compared"
+  },
+  "44270611": {
+    "source_sha256": "40c5e2da429140927ea01889b258b3133e2855b24c9a31052f96239a5f6cd85c",
+    "draft": " $ guestfish --ro -a guest.img\n ><fs> run\n ><fs> fsck /dev/sda1\n\n",
+    "status": "locally_compared"
+  },
+  "44270612": {
+    "source_sha256": "ae665e09836981bdf2ad1908327471ae78e2f75b9dee6728538d5e00056ef946",
+    "draft": " $ virt-rescue --ro guest.img\n ><rescue> /sbin/fsck /dev/sda1\n\n",
+    "status": "locally_compared"
+  },
+  "44270625": {
+    "source_sha256": "a05282ae3d36d41068e54136812615a24ebef4049542060375ae269bfa841df0",
+    "draft": " /          (/dev/sda2)\n │\n ├── /boot  (/dev/sda1)\n │\n ├── /home  (/dev/vg_external/Homes)\n │\n ├── /usr   (/dev/vg_os/lv_usr)\n │\n └── /var   (/dev/vg_os/lv_var)\n\n",
+    "status": "locally_compared"
+  },
+  "44270629": {
+    "source_sha256": "ff0a021e46233aa0cade704e833f232a37634935b0b9c55b8ae0e9e08ab98f4f",
+    "draft": " virt-cat fedora.img /var/log/messages\n\n",
+    "status": "locally_compared"
   }
 }
