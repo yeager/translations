@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:d72e33f188590ef4fda5da54eb7ef400:l:sv",
+    "source": "Output parameter.  The foreign function fills in a value.",
+    "previous": "Parameter för utdata.  Den utländska funktionen fyller i ett värde.",
+    "proposal": "Parameter för utdata.  Den utländska funktionen fyller i ett värde.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:2b02ad30fc54558c8c528bd991fd9d12:l:sv",
+    "source": "Input parameter which defaults to the integer zero.",
+    "previous": "Inmatningsparameter som som standard är heltalet noll.",
+    "proposal": "Inmatningsparameter som som standard är heltalet noll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:a77567b358ba288e1750e1bb70b04b1b:l:sv",
+    "source": "The optional second item is the parameter name as string.  If this is specified, the foreign function can be called with named parameters.",
+    "previous": "Den andra valfria posten är parameternamnet som en sträng.  Om detta anges kan den utländska funktionen anropas med namngivna parametrar.",
+    "proposal": "Den andra valfria posten är parameternamnet som en sträng.  Om detta anges kan den utländska funktionen anropas med namngivna parametrar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:e7531e8120b255767010722a4bd4e0b8:l:sv",
+    "source": "The optional third item is the default value for this parameter.",
+    "previous": "Den valfria tredje posten är standardvärdet för denna parameter.",
+    "proposal": "Den valfria tredje posten är standardvärdet för denna parameter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:889ef870f3a7739de7ffe56a1d6e7af6:l:sv",
+    "source": "The following example demonstrates how to wrap the Windows ``MessageBoxW`` function so that it supports default parameters and named arguments. The C declaration from the windows header file is this::",
+    "previous": "Följande exempel visar hur man slår in Windows ``MessageBoxW``-funktionen så att den stöder standardparametrar och namngivna argument. C-deklarationen från Windows header-fil är denna::",
+    "proposal": "Följande exempel visar hur man slår in Windows ``MessageBoxW``-funktionen så att den stöder standardparametrar och namngivna argument. C-deklarationen från Windows header-fil är denna::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:e1d57e34f6c17fae4b80b567c50fe90e:l:sv",
+    "source": "WINUSERAPI int WINAPI\nMessageBoxW(\n    HWND hWnd,\n    LPCWSTR lpText,\n    LPCWSTR lpCaption,\n    UINT uType);",
+    "previous": "WINUSERAPI int WINAPI\nMessageBoxW(\n    HWND hWnd,\n    LPCWSTR lpText,\n    LPCWSTR lpCaption,\n    UINT uType);",
+    "proposal": "WINUSERAPI int WINAPI\nMessageBoxW(\n    HWND hWnd,\n    LPCWSTR lpText,\n    LPCWSTR lpCaption,\n    UINT uType);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:fa02d499e2d0e063d81fe592b27575df:l:sv",
+    "source": ">>> from ctypes import c_int, WINFUNCTYPE, windll\n>>> from ctypes.wintypes import HWND, LPCWSTR, UINT\n>>> prototype = WINFUNCTYPE(c_int, HWND, LPCWSTR, LPCWSTR, UINT)\n>>> paramflags = (1, \"hwnd\", 0), (1, \"text\", \"Hi\"), (1, \"caption\", \"Hello from ctypes\"), (1, \"flags\", 0)\n>>> MessageBox = prototype((\"MessageBoxW\", windll.user32), paramflags)",
+    "previous": ">>> från ctypes importera c_int, WINFUNCTYPE, windll\n>>> från ctypes.wintypes importera HWND, LPCWSTR, UINT\n>>> prototype = WINFUNCTYPE(c_int, HWND, LPCWSTR, LPCWSTR, UINT)\n>>> paramflags = (1, \"hwnd\", 0), (1, \"text\", \"Hi\"), (1, \"caption\", \"Hello from ctypes\"), (1, \"flags\", 0)\n>>> MessageBox = prototyp((\"MessageBoxW\", windll.user32), paramflags)",
+    "proposal": ">>> from ctypes import c_int, WINFUNCTYPE, windll\n>>> from ctypes.wintypes import HWND, LPCWSTR, UINT\n>>> prototype = WINFUNCTYPE(c_int, HWND, LPCWSTR, LPCWSTR, UINT)\n>>> paramflags = (1, \"hwnd\", 0), (1, \"text\", \"Hi\"), (1, \"caption\", \"Hello from ctypes\"), (1, \"flags\", 0)\n>>> MessageBox = prototype((\"MessageBoxW\", windll.user32), paramflags)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:3cc7c8ba0331895808784f43126bbb5f:l:sv",
+    "source": "The ``MessageBox`` foreign function can now be called in these ways::",
+    "previous": "Den utländska funktionen ``MessageBox`` kan nu anropas på följande sätt::",
+    "proposal": "Den utländska funktionen ``MessageBox`` kan nu anropas på följande sätt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:fca9f8f99a21bd08ff49f00f9c718dbf:l:sv",
+    "source": ">>> MessageBox()\n>>> MessageBox(text=\"Spam, spam, spam\")\n>>> MessageBox(flags=2, text=\"foo bar\")",
+    "previous": ">>> MessageBox()\n>>> MessageBox(text=\"Skräppost, skräppost, skräppost\")\n>>> MessageBox(flaggor=2, text=\"foo bar\")",
+    "proposal": ">>> MessageBox()\n>>> MessageBox(text=\"Spam, spam, spam\")\n>>> MessageBox(flags=2, text=\"foo bar\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:b4c1be898a992156239d40110cb47601:l:sv",
+    "source": "A second example demonstrates output parameters.  The win32 ``GetWindowRect`` function retrieves the dimensions of a specified window by copying them into ``RECT`` structure that the caller has to supply.  Here is the C declaration::",
+    "previous": "Ett andra exempel demonstrerar utdataparametrar.  Win32-funktionen ``GetWindowRect`` hämtar dimensionerna för ett angivet fönster genom att kopiera dem till ``RECT``-strukturen som anroparen måste tillhandahålla.  Här är C-deklarationen::",
+    "proposal": "Ett andra exempel demonstrerar utdataparametrar.  Win32-funktionen ``GetWindowRect`` hämtar dimensionerna för ett angivet fönster genom att kopiera dem till ``RECT``-strukturen som anroparen måste tillhandahålla.  Här är C-deklarationen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:8cff9296f5f3b6ae355b4810b0a9ef54:l:sv",
+    "source": "WINUSERAPI BOOL WINAPI\nGetWindowRect(\n     HWND hWnd,\n     LPRECT lpRect);",
+    "previous": "WINUSERAPI BOOL WINAPI\nGetWindowRect(\n     HWND hWnd,\n     LPRECT lpRect);",
+    "proposal": "WINUSERAPI BOOL WINAPI\nGetWindowRect(\n     HWND hWnd,\n     LPRECT lpRect);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:e0941e92eca8abe1031027d3286c2498:l:sv",
+    "source": ">>> from ctypes import POINTER, WINFUNCTYPE, windll, WinError\n>>> from ctypes.wintypes import BOOL, HWND, RECT\n>>> prototype = WINFUNCTYPE(BOOL, HWND, POINTER(RECT))\n>>> paramflags = (1, \"hwnd\"), (2, \"lprect\")\n>>> GetWindowRect = prototype((\"GetWindowRect\", windll.user32), paramflags)\n>>>",
+    "previous": ">>> från ctypes importera POINTER, WINFUNCTYPE, windll, WinError\n>>> från ctypes.wintypes importera BOOL, HWND, RECT\n>>> prototype = WINFUNCTYPE(BOOL, HWND, POINTER(RECT))\n>>> paramflags = (1, \"hwnd\"), (2, \"lprect\")\n>>> GetWindowRect = prototyp((\"GetWindowRect\", windll.user32), paramflags)\n>>>",
+    "proposal": ">>> from ctypes import POINTER, WINFUNCTYPE, windll, WinError\n>>> from ctypes.wintypes import BOOL, HWND, RECT\n>>> prototype = WINFUNCTYPE(BOOL, HWND, POINTER(RECT))\n>>> paramflags = (1, \"hwnd\"), (2, \"lprect\")\n>>> GetWindowRect = prototype((\"GetWindowRect\", windll.user32), paramflags)\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:884996eff93e476e43afb446c88a62ab:l:sv",
+    "source": "Functions with output parameters will automatically return the output parameter value if there is a single one, or a tuple containing the output parameter values when there are more than one, so the GetWindowRect function now returns a RECT instance, when called.",
+    "previous": "Funktioner med utparametrar returnerar automatiskt utparametervärdet om det finns ett enda, eller en tupel som innehåller utparametervärdena om det finns fler än ett, så funktionen GetWindowRect returnerar nu en RECT-instans när den anropas.",
+    "proposal": "Funktioner med utparametrar returnerar automatiskt utparametervärdet om det finns ett enda, eller en tupel som innehåller utparametervärdena om det finns fler än ett, så funktionen GetWindowRect returnerar nu en RECT-instans när den anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:388682aac133d197d01eb4829f552ae9:l:sv",
+    "source": "Output parameters can be combined with the :attr:`~_CFuncPtr.errcheck` protocol to do further output processing and error checking.  The win32 ``GetWindowRect`` api function returns a ``BOOL`` to signal success or failure, so this function could do the error checking, and raises an exception when the api call failed::",
+    "previous": "Utdataparametrar kan kombineras med :attr:`~_CFuncPtr.errcheck`-protokollet för att göra ytterligare utdatabehandling och felkontroll.  Win32 ``GetWindowRect`` api-funktionen returnerar en ``BOOL`` för att signalera framgång eller misslyckande, så den här funktionen kan göra felkontrollen och ger upphov till ett undantag när api-anropet misslyckades::",
+    "proposal": "Utdataparametrar kan kombineras med :attr:`~_CFuncPtr.errcheck`-protokollet för att göra ytterligare utdatabehandling och felkontroll.  Win32 ``GetWindowRect`` api-funktionen returnerar en ``BOOL`` för att signalera framgång eller misslyckande, så den här funktionen kan göra felkontrollen och ger upphov till ett undantag när api-anropet misslyckades::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:0b34effa20339b7fb5c66ce72ab4496a:l:sv",
+    "source": ">>> def errcheck(result, func, args):\n...     if not result:\n...         raise WinError()\n...     return args\n...\n>>> GetWindowRect.errcheck = errcheck\n>>>",
+    "previous": ">>> def errcheck(resultat, func, args):\n... om inte resultat:\n... raise WinError()\n... returnerar args\n...\n>>> GetWindowRect.errcheck = errcheck\n>>>",
+    "proposal": ">>> def errcheck(result, func, args):\n...     if not result:\n...         raise WinError()\n...     return args\n...\n>>> GetWindowRect.errcheck = errcheck\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:b8c003cb5e38a827c4643a7c5624db76:l:sv",
+    "source": ">>> def errcheck(result, func, args):\n...     if not result:\n...         raise WinError()\n...     rc = args[1]\n...     return rc.left, rc.top, rc.bottom, rc.right\n...\n>>> GetWindowRect.errcheck = errcheck\n>>>",
+    "previous": ">>> def errcheck(resultat, func, args):\n... om inte resultat:\n... raise WinError()\n... rc = args[1]\n... return rc.vänster, rc.topp, rc.botten, rc.höger\n...\n>>> GetWindowRect.errcheck = errcheck\n>>>",
+    "proposal": ">>> def errcheck(result, func, args):\n...     if not result:\n...         raise WinError()\n...     rc = args[1]\n...     return rc.left, rc.top, rc.bottom, rc.right\n...\n>>> GetWindowRect.errcheck = errcheck\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:1fca2dfa2798800f773445cda032d652:l:sv",
+    "source": "Utility functions",
+    "previous": "Verktygsfunktioner",
+    "proposal": "Parametern *name* kan nu vara ett :term:`sökvägsliknande objekt <path-like object>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:e1ae54a759052e7b4b4c3453fe22ac6e:l:sv",
+    "source": "Returns the address of the memory buffer as integer.  *obj* must be an instance of a ctypes type.",
+    "previous": "Returnerar minnesbuffertens adress som heltal.  *obj* måste vara en instans av en ctypes-typ.",
+    "proposal": "Returnerar minnesbuffertens adress som heltal.  *obj* måste vara en instans av en ctypes-typ.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:c52dd46e00fa0e5cd7ad4e52d56bb78a:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``ctypes.addressof`` with argument ``obj``.",
+    "previous": "Utlöser en :ref:`auditing event <auditing>` ``ctypes.addressof`` med argumentet ``obj``.",
+    "proposal": "Utlöser en :ref:`auditing event <auditing>` ``ctypes.addressof`` med argumentet ``obj``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:d1131570bc439083d91963368f571295:l:sv",
+    "source": "Returns the alignment requirements of a ctypes type. *obj_or_type* must be a ctypes type or instance.",
+    "previous": "Returnerar anpassningskraven för en ctypes-typ. *obj_or_type* måste vara en ctypes-typ eller -instans.",
+    "proposal": "Returnerar anpassningskraven för en ctypes-typ. *obj_or_type* måste vara en ctypes-typ eller -instans.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:b95716ad48118842bbf4afd3ddde56e3:l:sv",
+    "source": "Returns a light-weight pointer to *obj*, which must be an instance of a ctypes type.  *offset* defaults to zero, and must be an integer that will be added to the internal pointer value.",
+    "previous": "Returnerar en lättviktspekare till *obj*, som måste vara en instans av en ctypes-typ.  *offset* är som standard noll och måste vara ett heltal som läggs till det interna pekarvärdet.",
+    "proposal": "Returnerar en lättviktspekare till *obj*, som måste vara en instans av en ctypes-typ.  *offset* är som standard noll och måste vara ett heltal som läggs till det interna pekarvärdet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:6582010d1c6d5752b1d5c235b244edf9:l:sv",
+    "source": "``byref(obj, offset)`` corresponds to this C code::",
+    "previous": "``byref(obj, offset)`` motsvarar denna C-kod::",
+    "proposal": "``byref(obj, offset)`` motsvarar denna C-kod::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:6d077578c791e0b2a51f9ce380a42f68:l:sv",
+    "source": "(((char *)&obj) + offset)",
+    "previous": "(((char *)&obj) + offset)",
+    "proposal": "(((char *)&obj) + offset)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:425080d53975386a80540c2a97e2fca1:l:sv",
+    "source": "The returned object can only be used as a foreign function call parameter. It behaves similar to ``pointer(obj)``, but the construction is a lot faster.",
+    "previous": "Det returnerade objektet kan endast användas som en parameter i ett främmande funktionsanrop. Det fungerar på samma sätt som ``pointer(obj)``, men konstruktionen är mycket snabbare.",
+    "proposal": "Det returnerade objektet kan endast användas som en parameter i ett främmande funktionsanrop. Det fungerar på samma sätt som ``pointer(obj)``, men konstruktionen är mycket snabbare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:3a2a40f230fa34e555655442ffc005a5:l:sv",
+    "source": "Copies a COM pointer from *src* to *dst* and returns the Windows specific :c:type:`!HRESULT` value.",
+    "previous": "Kopierar en COM-pekare från *src* till *dst* och returnerar det Windows-specifika :c:type:`!HRESULT`-värdet.",
+    "proposal": "Kopierar en COM-pekare från *src* till *dst* och returnerar det Windows-specifika :c:type:`!HRESULT`-värdet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:ab9ced50d8220dd75f97d980d388c812:l:sv",
+    "source": "If *src* is not ``NULL``, its ``AddRef`` method is called, incrementing the reference count.",
+    "previous": "Om *src* inte är ``NULL`` anropas dess metod ``AddRef``, vilket ökar referensantalet.",
+    "proposal": "Om *src* inte är ``NULL`` anropas dess metod ``AddRef``, vilket ökar referensantalet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:cd36b81986a5b79201952b883b14974b:l:sv",
+    "source": "In contrast, the reference count of *dst* will not be decremented before assigning the new value. Unless *dst* is ``NULL``, the caller is responsible for decrementing the reference count by calling its ``Release`` method when necessary.",
+    "previous": "Däremot kommer referensantalet för *dst* inte att decimeras innan det nya värdet tilldelas. Om inte *dst* är ``NULL`` är anroparen ansvarig för att decimera referensantalet genom att anropa dess ``Release``-metod vid behov.",
+    "proposal": "Däremot kommer referensantalet för *dst* inte att decimeras innan det nya värdet tilldelas. Om inte *dst* är ``NULL`` är anroparen ansvarig för att decimera referensantalet genom att anropa dess ``Release``-metod vid behov.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:b9006d6c5ec2c265f21e5ebc6569d743:l:sv",
+    "source": "This function is similar to the cast operator in C. It returns a new instance of *type* which points to the same memory block as *obj*.  *type* must be a pointer type, and *obj* must be an object that can be interpreted as a pointer.",
+    "previous": "Denna funktion liknar cast-operatorn i C. Den returnerar en ny instans av *type* som pekar på samma minnesblock som *obj*.  *typ* måste vara en pekartyp och *obj* måste vara ett objekt som kan tolkas som en pekare.",
+    "proposal": "Denna funktion liknar cast-operatorn i C. Den returnerar en ny instans av *type* som pekar på samma minnesblock som *obj*.  *type* måste vara en pekartyp och *obj* måste vara ett objekt som kan tolkas som en pekare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:1effda81db49e69769a2fbf54a7253ca:l:sv",
+    "source": "This function creates a mutable character buffer. The returned object is a ctypes array of :class:`c_char`.",
+    "previous": "Denna funktion skapar en föränderlig teckenbuffert. Det returnerade objektet är en ctypes-array av :class:`c_char`.",
+    "proposal": "Denna funktion skapar en föränderlig teckenbuffert. Det returnerade objektet är en ctypes-array av :class:`c_char`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:89f21b4cdbbb989a23f691c0c5128155:l:sv",
+    "source": "If *size* is given (and not ``None``), it must be an :class:`int`. It specifies the size of the returned array.",
+    "previous": "Om *size* anges (och inte ``None``) måste det vara en :class:`int`. Den anger storleken på den returnerade arrayen.",
+    "proposal": "Om *size* anges (och inte ``None``) måste det vara en :class:`int`. Den anger storleken på den returnerade arrayen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:a056466e10fd02ecfc8470281859141b:l:sv",
+    "source": "If the *init* argument is given, it must be :class:`bytes`. It is used to initialize the array items. Bytes not initialized this way are set to zero (NUL).",
+    "previous": "Om *init*-argumentet anges måste det vara :class:`bytes`. Det används för att initialisera arrayobjekten. Bytes som inte initieras på detta sätt sätts till noll (NUL).",
+    "proposal": "Om *init*-argumentet anges måste det vara :class:`bytes`. Det används för att initialisera arrayobjekten. Bytes som inte initieras på detta sätt sätts till noll (NUL).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:fead30434ab49e439ee95367c2d2ca04:l:sv",
+    "source": "If *size* is not given (or if it is ``None``), the buffer is made one element larger than *init*, effectively adding a NUL terminator.",
+    "previous": "Om *size* inte anges (eller om den är ``None``) görs bufferten ett element större än *init*, vilket innebär att en NUL-terminator läggs till.",
+    "proposal": "Om *size* inte anges (eller om den är ``None``) görs bufferten ett element större än *init*, vilket innebär att en NUL-terminator läggs till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:7505abb5b1a8e4efee6663c7bcf6f47c:l:sv",
+    "source": "If both arguments are given, *size* must not be less than ``len(init)``.",
+    "previous": "Om båda argumenten anges får *size* inte vara mindre än ``len(init)``.",
+    "proposal": "Om båda argumenten anges får *size* inte vara mindre än ``len(init)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:f8dbfda27c8e65ef9503a6bfab09b37b:l:sv",
+    "source": "If *size* is equal to ``len(init)``, a NUL terminator is not added. Do not treat such a buffer as a C string.",
+    "previous": "Om *size* är lika med ``len(init)``, läggs ingen NUL-terminator till. Behandla inte en sådan buffert som en C-sträng.",
+    "proposal": "Om *size* är lika med ``len(init)``, läggs ingen NUL-terminator till. Behandla inte en sådan buffert som en C-sträng.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:8c292bd00957271ecc1d292ce9b01647:l:sv",
+    "source": "For example::",
+    "previous": "Till exempel::",
+    "proposal": "Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:7919be7b16393386c8a249f578337097:l:sv",
+    "source": ">>> bytes(create_string_buffer(2))\nb'\\x00\\x00'\n>>> bytes(create_string_buffer(b'ab'))\nb'ab\\x00'\n>>> bytes(create_string_buffer(b'ab', 2))\nb'ab'\n>>> bytes(create_string_buffer(b'ab', 4))\nb'ab\\x00\\x00'\n>>> bytes(create_string_buffer(b'abcdef', 2))\nTraceback (most recent call last):\n   ...\nValueError: byte string too long",
+    "previous": ">>> bytes(skapa_sträng_buffer(2))\nb'\\x00\\x00'\n>>> byte(skapa_sträng_buffer(b'ab'))\nb'ab\\x00'\n>>> byte(skapa_sträng_buffer(b'ab', 2))\nb'ab'\n>>> byte(skapa_sträng_buffer(b'ab', 4))\nb'ab\\x00\\x00'\n>>> byte(skapa_sträng_buffert(b'abcdef', 2))\nTraceback (senaste anropet senast):\n   ...\nValueError: byte-strängen är för lång",
+    "proposal": ">>> bytes(create_string_buffer(2))\nb'\\x00\\x00'\n>>> bytes(create_string_buffer(b'ab'))\nb'ab\\x00'\n>>> bytes(create_string_buffer(b'ab', 2))\nb'ab'\n>>> bytes(create_string_buffer(b'ab', 4))\nb'ab\\x00\\x00'\n>>> bytes(create_string_buffer(b'abcdef', 2))\nTraceback (most recent call last):\n   ...\nValueError: byte string too long",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:b4800eedfc2179e24d71e562267e05b4:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``ctypes.create_string_buffer`` with arguments ``init``, ``size``.",
+    "previous": "Utlöser en :ref:`auditing event <auditing>` ``ctypes.create_string_buffer`` med argumenten ``init``, ``size``.",
+    "proposal": "Utlöser en :ref:`auditing event <auditing>` ``ctypes.create_string_buffer`` med argumenten ``init``, ``size``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:5dd74a91814a9c570110e4bf38ed630e:l:sv",
+    "source": "This function creates a mutable unicode character buffer. The returned object is a ctypes array of :class:`c_wchar`.",
+    "previous": "Denna funktion skapar en mutabel unicode-teckenbuffert. Det returnerade objektet är en ctypes-array av :class:`c_wchar`.",
+    "proposal": "Denna funktion skapar en mutabel unicode-teckenbuffert. Det returnerade objektet är en ctypes-array av :class:`c_wchar`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:1b7fb056e3b481ba2d37eba888cdf19d:l:sv",
+    "source": "The function takes the same arguments as :func:`~create_string_buffer` except *init* must be a string and *size* counts :class:`c_wchar`.",
+    "previous": "Funktionen tar samma argument som :func:`~create_string_buffer` förutom att *init* måste vara en sträng och *size* räknar :class:`c_wchar`.",
+    "proposal": "Funktionen tar samma argument som :func:`~create_string_buffer` förutom att *init* måste vara en sträng och *size* räknar :class:`c_wchar`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:06ec6e0883069bcb59fc2d29f395e620:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``ctypes.create_unicode_buffer`` with arguments ``init``, ``size``.",
+    "previous": "Utlöser en :ref:`auditing event <auditing>` ``ctypes.create_unicode_buffer`` med argumenten ``init``, ``size``.",
+    "proposal": "Utlöser en :ref:`auditing event <auditing>` ``ctypes.create_unicode_buffer`` med argumenten ``init``, ``size``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
