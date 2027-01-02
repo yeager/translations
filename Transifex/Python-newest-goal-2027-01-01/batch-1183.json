@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:510b174b9ee9140a0905487fe292346c:l:sv",
+    "source": "``copy_call_args`` is called with the mock that will be called. It returns a new mock that we do the assertion on. The ``side_effect`` function makes a copy of the args and calls our ``new_mock`` with the copy.",
+    "previous": "``copy_call_args`` anropas med den mock som kommer att anropas. Den returnerar en ny mock som vi gör assertionen på. Funktionen ``side_effect`` gör en kopia av args och anropar vår ``new_mock`` med kopian.",
+    "proposal": "``copy_call_args`` anropas med den mock som kommer att anropas. Den returnerar en ny mock som vi gör kontrollen mot. Funktionen ``side_effect`` gör en kopia av argumenten och anropar vår ``new_mock`` med kopian.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:77db248eb160ff2fb15fe71244322162:l:sv",
+    "source": "If your mock is only going to be used once there is an easier way of checking arguments at the point they are called. You can simply do the checking inside a ``side_effect`` function.",
+    "previous": "Om din mock bara ska användas en gång finns det ett enklare sätt att kontrollera argumenten vid den punkt de anropas. Du kan helt enkelt göra kontrollen inuti en ``side_effect``\\-funktion.",
+    "proposal": "Om din mock bara ska användas en gång finns det ett enklare sätt att kontrollera argumenten vid den punkt de anropas. Du kan helt enkelt göra kontrollen inuti en ``side_effect``\\-funktion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:8c4a23e023edfe82c1306111c53f5765:l:sv",
+    "source": "An alternative approach is to create a subclass of :class:`Mock` or :class:`MagicMock` that copies (using :func:`copy.deepcopy`) the arguments. Here's an example implementation:",
+    "previous": "Ett alternativt tillvägagångssätt är att skapa en subklass av :class:`Mock` eller :class:`MagicMock` som kopierar (med :func:`copy.deepcopy`) argumenten. Här är ett exempel på en implementation:",
+    "proposal": "Ett alternativt tillvägagångssätt är att skapa en subklass av :class:`Mock` eller :class:`MagicMock` som kopierar (med :func:`copy.deepcopy`) argumenten. Här är ett exempel på en implementation:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:4ba62d268e2cee49b170f855d936768c:l:sv",
+    "source": "When you subclass ``Mock`` or ``MagicMock`` all dynamically created attributes, and the ``return_value`` will use your subclass automatically. That means all children of a ``CopyingMock`` will also have the type ``CopyingMock``.",
+    "previous": "När du subklassar ``Mock`` eller ``MagicMock`` kommer alla dynamiskt skapade attribut och ``return_value`` att använda din subklass automatiskt. Det betyder att alla barn till en ``CopyingMock`` också kommer att ha typen ``CopyingMock``.",
+    "proposal": "När du subklassar ``Mock`` eller ``MagicMock`` kommer alla dynamiskt skapade attribut och ``return_value`` att använda din subklass automatiskt. Det betyder att alla barn till en ``CopyingMock`` också kommer att ha typen ``CopyingMock``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:8fd39f0b980ba28519395925a4e8bd0b:l:sv",
+    "source": "Using patch as a context manager is nice, but if you do multiple patches you can end up with nested with statements indenting further and further to the right::",
+    "previous": "Att använda patch som en kontexthanterare är trevligt, men om du gör flera patchar kan du sluta med nästlade med uttalanden som indenteras längre och längre åt höger::",
+    "proposal": "Det är praktiskt att använda patch som kontexthanterare, men med flera patchar kan nästlade with-satser ge allt större indrag::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:3a0e0b033e4f4c59fec1669db16d42c9:l:sv",
+    "source": "With unittest ``cleanup`` functions and the :ref:`start-and-stop` we can achieve the same effect without the nested indentation. A simple helper method, ``create_patch``, puts the patch in place and returns the created mock for us::",
+    "previous": "Med unittest ``cleanup`` funktioner och :ref:`start-and-stop` kan vi uppnå samma effekt utan den nästlade indragningen. En enkel hjälpmetod, ``create_patch``, sätter patchen på plats och returnerar den skapade mocken för oss::",
+    "proposal": "Med unittests funktioner för ``cleanup`` och :ref:`start-and-stop` kan vi uppnå samma effekt utan nästlade indrag. En enkel hjälpmetod, ``create_patch``, tillämpar patchen och returnerar det skapade mockobjektet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:d3e5f9a4317539396575b503a94445f6:l:sv",
+    "source": "Mocking a dictionary with MagicMock",
+    "previous": "Mocka en ordbok med MagicMock",
+    "proposal": "Mocka en ordbok med MagicMock",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:3821a72ca846390f2b062b183d057d91:l:sv",
+    "source": "You may want to mock a dictionary, or other container object, recording all access to it whilst having it still behave like a dictionary.",
+    "previous": "Du kanske vill låtsas vara en ordbok eller ett annat containerobjekt och registrera all åtkomst till det samtidigt som det fortfarande beter sig som en ordbok.",
+    "proposal": "Du kanske vill låtsas vara en ordbok eller ett annat containerobjekt och registrera all åtkomst till det samtidigt som det fortfarande beter sig som en ordbok.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:86ce6f352500752da7c013f18f95ddf9:l:sv",
+    "source": "We can do this with :class:`MagicMock`, which will behave like a dictionary, and using :data:`~Mock.side_effect` to delegate dictionary access to a real underlying dictionary that is under our control.",
+    "previous": "Vi kan göra detta med :class:`MagicMock`, som kommer att bete sig som en ordbok, och använda :data:`~Mock.side_effect` för att delegera ordboksåtkomst till en verklig underliggande ordbok som är under vår kontroll.",
+    "proposal": "Vi kan göra detta med :class:`MagicMock`, som kommer att bete sig som en ordbok, och använda :data:`~Mock.side_effect` för att delegera ordboksåtkomst till en verklig underliggande ordbok som är under vår kontroll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:057a2ef144dcd6be3e0070ee74e8e0cd:l:sv",
+    "source": "When the :meth:`~object.__getitem__` and :meth:`~object.__setitem__` methods of our ``MagicMock`` are called (normal dictionary access) then ``side_effect`` is called with the key (and in the case of ``__setitem__`` the value too). We can also control what is returned.",
+    "previous": "När metoderna :meth:`~object.__getitem__` och :meth:`~object.__setitem__` i vår ``MagicMock`` anropas (normal dictionary access) så anropas ``side_effect`` med nyckeln (och i fallet ``__setitem__`` även värdet). Vi kan också kontrollera vad som returneras.",
+    "proposal": "När metoderna :meth:`~object.__getitem__` och :meth:`~object.__setitem__` i vår ``MagicMock`` anropas (normal dictionary access) så anropas ``side_effect`` med nyckeln (och i fallet ``__setitem__`` även värdet). Vi kan också kontrollera vad som returneras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:e0f534cc2d5934b5ef2c67f7bf918e45:l:sv",
+    "source": "After the ``MagicMock`` has been used we can use attributes like :data:`~Mock.call_args_list` to assert about how the dictionary was used:",
+    "previous": "Efter att ``MagicMock`` har använts kan vi använda attribut som :data:`~Mock.call_args_list` för att hävda hur ordlistan användes:",
+    "proposal": "När ``MagicMock`` har använts kan vi använda attribut som :data:`~Mock.call_args_list` för att kontrollera hur ordboken användes:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:c2483d73c9df8a46d4b6ac211d8daec9:l:sv",
+    "source": "An alternative to using ``MagicMock`` is to use ``Mock`` and *only* provide the magic methods you specifically want:",
+    "previous": "Ett alternativ till att använda ``MagicMock`` är att använda ``Mock`` och *endast* tillhandahålla de magiska metoder som du specifikt vill ha:",
+    "proposal": "Ett alternativ till att använda ``MagicMock`` är att använda ``Mock`` och *endast* tillhandahålla de magiska metoder som du specifikt vill ha:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:1cfb0155f29e7dd9bef2890f3753dc37:l:sv",
+    "source": "A *third* option is to use ``MagicMock`` but passing in ``dict`` as the *spec* (or *spec_set*) argument so that the ``MagicMock`` created only has dictionary magic methods available:",
+    "previous": "Ett *tredje* alternativ är att använda ``MagicMock`` men skicka in ``dict`` som *spec* (eller *spec_set*) argument så att den ``MagicMock`` som skapas endast har magiska metoder för ordböcker tillgängliga:",
+    "proposal": "Ett *tredje* alternativ är att använda ``MagicMock`` men skicka in ``dict`` som *spec* (eller *spec_set*) argument så att den ``MagicMock`` som skapas endast har magiska metoder för ordböcker tillgängliga:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:4f71aaa97abf4504e8df157d7d3d87e0:l:sv",
+    "source": "With these side effect functions in place, the ``mock`` will behave like a normal dictionary but recording the access. It even raises a :exc:`KeyError` if you try to access a key that doesn't exist.",
+    "previous": "Med dessa bieffektsfunktioner på plats kommer ``mock`` att bete sig som en vanlig ordbok men registrera åtkomsten. Den ger till och med upphov till ett :exc:`KeyError` om du försöker komma åt en nyckel som inte finns.",
+    "proposal": "Med dessa bieffektsfunktioner på plats kommer ``mock`` att bete sig som en vanlig ordbok men registrera åtkomsten. Den ger till och med upphov till ett :exc:`KeyError` om du försöker komma åt en nyckel som inte finns.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:69a3731f57436f4c906e2d0a043ac7a4:l:sv",
+    "source": "After it has been used you can make assertions about the access using the normal mock methods and attributes:",
+    "previous": "När den har använts kan du göra påståenden om åtkomsten med hjälp av de vanliga mock-metoderna och -attributen:",
+    "proposal": "När den har använts kan du göra påståenden om åtkomsten med hjälp av de vanliga mock-metoderna och -attributen:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:9c455d6367e1717ab34a34f3b2db9676:l:sv",
+    "source": "Mock subclasses and their attributes",
+    "previous": "Mock-subklasser och deras attribut",
+    "proposal": "Mock-subklasser och deras attribut",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:fbaec2a8cf8331f91a079c4880fa0ba4:l:sv",
+    "source": "There are various reasons why you might want to subclass :class:`Mock`. One reason might be to add helper methods. Here's a silly example:",
+    "previous": "Det finns olika anledningar till varför du kanske vill underklassa :class:`Mock`. En anledning kan vara att lägga till hjälpmetoder. Här är ett fånigt exempel:",
+    "proposal": "Det finns olika anledningar till varför du kanske vill underklassa :class:`Mock`. En anledning kan vara att lägga till hjälpmetoder. Här är ett fånigt exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:130bd20017e19d0183f67a3febf55873:l:sv",
+    "source": "The standard behaviour for ``Mock`` instances is that attributes and the return value mocks are of the same type as the mock they are accessed on. This ensures that ``Mock`` attributes are ``Mocks`` and ``MagicMock`` attributes are ``MagicMocks`` [#]_. So if you're subclassing to add helper methods then they'll also be available on the attributes and return value mock of instances of your subclass.",
+    "previous": "Standardbeteendet för ``Mock``\\-instanser är att attribut och returvärdesmockar är av samma typ som den mock de åtkomstas på. Detta säkerställer att ``Mock``\\-attribut är ``Mocks`` och ``MagicMock``\\-attribut är ``MagicMocks`` [#]_. Om du skapar en underklass för att lägga till hjälpfunktioner kommer dessa också att vara tillgängliga på attributen och returvärdet mock för instanser av din underklass.",
+    "proposal": "Standardbeteendet för ``Mock``\\-instanser är att attribut och returvärdesmockar är av samma typ som den mock de åtkomstas på. Detta säkerställer att ``Mock``\\-attribut är ``Mocks`` och ``MagicMock``\\-attribut är ``MagicMocks`` [#]_. Om du skapar en underklass för att lägga till hjälpfunktioner kommer dessa också att vara tillgängliga på attributen och returvärdet mock för instanser av din underklass.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:ae16bfb4bc1c2df262d92db6dbbe4e6c:l:sv",
+    "source": "Sometimes this is inconvenient. For example, `one user <https://code.google.com/archive/p/mock/issues/105>`_ is subclassing mock to created a `Twisted adaptor <https://twisted.org/documents/11.0.0/api/twisted.python.components.html>`_. Having this applied to attributes too actually causes errors.",
+    "previous": "Ibland är detta obekvämt. Till exempel, `en användare <https://code.google.com/archive/p/mock/issues/105>`_ subklassar mock för att skapa en `Twisted adapter <https://twisted.org/documents/11.0.0/api/twisted.python.components.html>`_. Att ha detta tillämpat på attribut också orsakar faktiskt fel.",
+    "proposal": "Ibland är detta obekvämt. Till exempel, `en användare <https://code.google.com/archive/p/mock/issues/105>`_ subklassar mock för att skapa en `Twisted adapter <https://twisted.org/documents/11.0.0/api/twisted.python.components.html>`_. Att ha detta tillämpat på attribut också orsakar faktiskt fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:269870956bea44434bc56790bee38b53:l:sv",
+    "source": "``Mock`` (in all its flavours) uses a method called ``_get_child_mock`` to create these \"sub-mocks\" for attributes and return values. You can prevent your subclass being used for attributes by overriding this method. The signature is that it takes arbitrary keyword arguments (``**kwargs``) which are then passed onto the mock constructor:",
+    "previous": "``Mock`` (i alla dess varianter) använder en metod som heter ``_get_child_mock`` för att skapa dessa \"sub-mocks\" för attribut och returvärden. Du kan förhindra att din subklass används för attribut genom att åsidosätta den här metoden. Signaturen är att den tar godtyckliga nyckelordsargument (``**kwargs``) som sedan skickas till mock-konstruktören:",
+    "proposal": "``Mock`` (i alla dess varianter) använder en metod som heter ``_get_child_mock`` för att skapa dessa \"sub-mocks\" för attribut och returvärden. Du kan förhindra att din subklass används för attribut genom att åsidosätta den här metoden. Signaturen är att den tar godtyckliga nyckelordsargument (``**kwargs``) som sedan skickas till mock-konstruktören:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:dd81b0c69eec86e6387a3280ec222541:l:sv",
+    "source": "An exception to this rule are the non-callable mocks. Attributes use the callable variant because otherwise non-callable mocks couldn't have callable methods.",
+    "previous": "Ett undantag från denna regel är de icke-kallbara mockarna. Attributen använder den anropsbara varianten eftersom icke anropsbara mocks annars inte skulle kunna ha anropsbara metoder.",
+    "proposal": "Ett undantag från denna regel är de icke-kallbara mockarna. Attributen använder den anropsbara varianten eftersom icke anropsbara mocks annars inte skulle kunna ha anropsbara metoder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:ea4a272cccd61e9d2f06ee16844d31f1:l:sv",
+    "source": "Mocking imports with patch.dict",
+    "previous": "Mocking-import med patch.dict",
+    "proposal": "Mockning av importer med patch.dict",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:256174e08273edcf90163d0493a47c9f:l:sv",
+    "source": "One situation where mocking can be hard is where you have a local import inside a function. These are harder to mock because they aren't using an object from the module namespace that we can patch out.",
+    "previous": "En situation där mocking kan vara svårt är när du har en lokal import inuti en funktion. Dessa är svårare att mocka eftersom de inte använder ett objekt från modulens namnrymd som vi kan patcha ut.",
+    "proposal": "En situation där mocking kan vara svårt är när du har en lokal import inuti en funktion. Dessa är svårare att mocka eftersom de inte använder ett objekt från modulens namnrymd som vi kan patcha ut.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:2817e3dbf06ea5f3649ea2891bd75135:l:sv",
+    "source": "Generally local imports are to be avoided. They are sometimes done to prevent circular dependencies, for which there is *usually* a much better way to solve the problem (refactor the code) or to prevent \"up front costs\" by delaying the import. This can also be solved in better ways than an unconditional local import (store the module as a class or module attribute and only do the import on first use).",
+    "previous": "I allmänhet bör lokal import undvikas. De görs ibland för att förhindra cirkulära beroenden, för vilka det *vanligtvis* finns ett mycket bättre sätt att lösa problemet (refaktorisera koden) eller för att förhindra \"up front-kostnader\" genom att fördröja importen. Detta kan också lösas på bättre sätt än en ovillkorlig lokal import (lagra modulen som ett klass- eller modulattribut och gör bara importen vid första användningen).",
+    "proposal": "I allmänhet bör lokal import undvikas. De görs ibland för att förhindra cirkulära beroenden, för vilka det *vanligtvis* finns ett mycket bättre sätt att lösa problemet (refaktorisera koden) eller för att förhindra \"up front-kostnader\" genom att fördröja importen. Detta kan också lösas på bättre sätt än en ovillkorlig lokal import (lagra modulen som ett klass- eller modulattribut och gör bara importen vid första användningen).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:724254b7c12ec640f2cbdb0c611d3dc0:l:sv",
+    "source": "That aside there is a way to use ``mock`` to affect the results of an import. Importing fetches an *object* from the :data:`sys.modules` dictionary. Note that it fetches an *object*, which need not be a module. Importing a module for the first time results in a module object being put in ``sys.modules``, so usually when you import something you get a module back. This need not be the case however.",
+    "previous": "Bortsett från det finns det ett sätt att använda ``mock`` för att påverka resultatet av en import. Import hämtar ett *objekt* från ordlistan :data:`sys.modules`. Observera att det hämtar ett *objekt*, som inte behöver vara en modul. Om du importerar en modul för första gången resulterar det i att ett modulobjekt läggs in i ``sys.modules``, så när du importerar något får du vanligtvis en modul tillbaka. Detta behöver dock inte vara fallet.",
+    "proposal": "Bortsett från det finns det ett sätt att använda ``mock`` för att påverka resultatet av en import. Import hämtar ett *objekt* från ordboken :data:`sys.modules`. Observera att det hämtar ett *objekt*, som inte behöver vara en modul. Om du importerar en modul för första gången resulterar det i att ett modulobjekt läggs in i ``sys.modules``, så när du importerar något får du vanligtvis en modul tillbaka. Detta behöver dock inte vara fallet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:ee00544ed30c6af7c0735ada34e7b2e1:l:sv",
+    "source": "This means you can use :func:`patch.dict` to *temporarily* put a mock in place in :data:`sys.modules`. Any imports whilst this patch is active will fetch the mock. When the patch is complete (the decorated function exits, the with statement body is complete or ``patcher.stop()`` is called) then whatever was there previously will be restored safely.",
+    "previous": "Detta innebär att du kan använda :func:`patch.dict` för att *tillfälligt* sätta en mock på plats i :data:`sys.modules`. Alla importer medan den här patchen är aktiv kommer att hämta mocken. När patchen är klar (den dekorerade funktionen avslutas, with-satsens kropp är klar eller ``patcher.stop()`` anropas) kommer det som fanns där tidigare att återställas på ett säkert sätt.",
+    "proposal": "Detta innebär att du kan använda :func:`patch.dict` för att *tillfälligt* sätta en mock på plats i :data:`sys.modules`. Alla importer medan den här patchen är aktiv kommer att hämta mocken. När patchen är klar (den dekorerade funktionen avslutas, with-satsens kropp är klar eller ``patcher.stop()`` anropas) kommer det som fanns där tidigare att återställas på ett säkert sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:1979df7eb96081e834c3895705034317:l:sv",
+    "source": "Here's an example that mocks out the 'fooble' module.",
+    "previous": "Här är ett exempel som låtsas vara modulen \"fooble\".",
+    "proposal": "Här är ett exempel som låtsas vara modulen \"fooble\".",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:fa48b01e725fd13ed90125c30dd21326:l:sv",
+    "source": "As you can see the ``import fooble`` succeeds, but on exit there is no 'fooble' left in :data:`sys.modules`.",
+    "previous": "Som du kan se lyckas ``import fooble``, men vid avslut finns det ingen `fooble` kvar i :data:`sys.modules`.",
+    "proposal": "Som du kan se lyckas ``import fooble``, men vid avslut finns det ingen `fooble` kvar i :data:`sys.modules`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:60594373189b715ba45fea8603848531:l:sv",
+    "source": "This also works for the ``from module import name`` form:",
+    "previous": "Detta fungerar också för formuläret ``från modulens importnamn``:",
+    "proposal": "Detta fungerar också för formen ``from module import name``:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:63c80f5659e1c34dc3ab9ca51b1ce4f4:l:sv",
+    "source": "With slightly more work you can also mock package imports:",
+    "previous": "Med lite mer arbete kan du också mocka paketimport:",
+    "proposal": "Med lite mer arbete kan du också mocka paketimport:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:59592a5e5095411de72fae37ff7e1d82:l:sv",
+    "source": "Tracking order of calls and less verbose call assertions",
+    "previous": "Spårning av anropsordning och mindre verbala anropsutlåtanden",
+    "proposal": "Spåra anropsordning och göra mer koncisa anropskontroller",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:668d39505d9abb3bfb21ea206b547573:l:sv",
+    "source": "The :class:`Mock` class allows you to track the *order* of method calls on your mock objects through the :attr:`~Mock.method_calls` attribute. This doesn't allow you to track the order of calls between separate mock objects, however we can use :attr:`~Mock.mock_calls` to achieve the same effect.",
+    "previous": "Klassen :class:`Mock` låter dig spåra *ordningen* på metodanropen på dina mock-objekt genom attributet :attr:`~Mock.method_calls`. Detta tillåter dig inte att spåra ordningen på anrop mellan separata mock-objekt, men vi kan använda :attr:`~Mock.mock_calls` för att uppnå samma effekt.",
+    "proposal": "Klassen :class:`Mock` låter dig spåra *ordningen* på metodanropen på dina mock-objekt genom attributet :attr:`~Mock.method_calls`. Detta tillåter dig inte att spåra ordningen på anrop mellan separata mock-objekt, men vi kan använda :attr:`~Mock.mock_calls` för att uppnå samma effekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:82dc37c286cad6d8a281680e9df3f81c:l:sv",
+    "source": "Because mocks track calls to child mocks in ``mock_calls``, and accessing an arbitrary attribute of a mock creates a child mock, we can create our separate mocks from a parent one. Calls to those child mock will then all be recorded, in order, in the ``mock_calls`` of the parent:",
+    "previous": "Eftersom attrapper spårar anrop till barnattrapper i ``mock_calls``, och åtkomst till ett godtyckligt attribut hos en attrapp skapar en barnattrapp, kan vi skapa våra separata attrapper från en förälder. Anrop till dessa barn mock kommer då alla att registreras, i ordning, i ``mock_calls`` av föräldern:",
+    "proposal": "Eftersom mockobjekt spårar anrop till underordnade mockobjekt i ``mock_calls``, och åtkomst till ett godtyckligt attribut skapar ett underordnat mockobjekt, kan vi skapa våra separata mockobjekt från ett överordnat objekt. Alla anrop till de underordnade objekten registreras då i ordning i det överordnade objektets ``mock_calls``:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:a52b693eefabf3c1067b3ce0569ff09e:l:sv",
+    "source": "We can then assert about the calls, including the order, by comparing with the ``mock_calls`` attribute on the manager mock:",
+    "previous": "Vi kan sedan hävda anropen, inklusive ordningen, genom att jämföra med attributet ``mock_calls`` på manager mock:",
+    "proposal": "Vi kan sedan hävda anropen, inklusive ordningen, genom att jämföra med attributet ``mock_calls`` på manager mock:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:35b9a428ff7c7597f402cf0d4e2a4d4e:l:sv",
+    "source": "If ``patch`` is creating, and putting in place, your mocks then you can attach them to a manager mock using the :meth:`~Mock.attach_mock` method. After attaching calls will be recorded in ``mock_calls`` of the manager. ::",
+    "previous": "Om ``patch`` skapar, och sätter på plats, dina mockar så kan du koppla dem till en manager mock med hjälp av :meth:`~Mock.attach_mock` metoden. Efter att ha bifogat anrop kommer att spelas in i ``mock_calls`` av chefen. ::",
+    "proposal": "Om ``patch`` skapar och tilldelar dina mockobjekt kan du koppla dem till ett hanterande mockobjekt med metoden :meth:`~Mock.attach_mock`. Därefter registreras anropen i det hanterande objektets ``mock_calls``. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:7ddce945e3fb6a6622a64aa2c1c94493:l:sv",
+    "source": ">>> manager = MagicMock()\n>>> with patch('mymodule.Class1') as MockClass1:\n...     with patch('mymodule.Class2') as MockClass2:\n...         manager.attach_mock(MockClass1, 'MockClass1')\n...         manager.attach_mock(MockClass2, 'MockClass2')\n...         MockClass1().foo()\n...         MockClass2().bar()\n<MagicMock name='mock.MockClass1().foo()' id='...'>\n<MagicMock name='mock.MockClass2().bar()' id='...'>\n>>> manager.mock_calls\n[call.MockClass1(),\ncall.MockClass1().foo(),\ncall.MockClass2(),\ncall.MockClass2().bar()]",
+    "previous": ">>> manager = MagicMock()\n>>> with patch('mymodule.Class1') as MockClass1:\n...     with patch('mymodule.Class2') as MockClass2:\n...         manager.attach_mock(MockClass1, 'MockClass1')\n...         manager.attach_mock(MockClass2, 'MockClass2')\n...         MockClass1().foo()\n...         MockClass2().bar()\n<MagicMock name='mock.MockClass1().foo()' id='...'>\n<MagicMock name='mock.MockClass2().bar()' id='...'>\n>>> manager.mock_calls\n[call.MockClass1(),\ncall.MockClass1().foo(),\ncall.MockClass2(),\ncall.MockClass2().bar()]",
+    "proposal": ">>> manager = MagicMock()\n>>> with patch('mymodule.Class1') as MockClass1:\n...     with patch('mymodule.Class2') as MockClass2:\n...         manager.attach_mock(MockClass1, 'MockClass1')\n...         manager.attach_mock(MockClass2, 'MockClass2')\n...         MockClass1().foo()\n...         MockClass2().bar()\n<MagicMock name='mock.MockClass1().foo()' id='...'>\n<MagicMock name='mock.MockClass2().bar()' id='...'>\n>>> manager.mock_calls\n[call.MockClass1(),\ncall.MockClass1().foo(),\ncall.MockClass2(),\ncall.MockClass2().bar()]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:63e7fac46c649ca92c07eff1174f74d6:l:sv",
+    "source": "If many calls have been made, but you're only interested in a particular sequence of them then an alternative is to use the :meth:`~Mock.assert_has_calls` method. This takes a list of calls (constructed with the :data:`call` object). If that sequence of calls are in :attr:`~Mock.mock_calls` then the assert succeeds.",
+    "previous": "Om många anrop har gjorts, men du bara är intresserad av en viss sekvens av dem, är ett alternativ att använda metoden :meth:`~Mock.assert_has_calls`. Denna tar en lista med anrop (konstruerad med :data:`call`\\-objektet). Om den sekvensen av anrop finns i :attr:`~Mock.mock_calls` så lyckas assert.",
+    "proposal": "Om många anrop har gjorts, men du bara är intresserad av en viss sekvens av dem, är ett alternativ att använda metoden :meth:`~Mock.assert_has_calls`. Denna tar en lista med anrop (konstruerad med :data:`call`\\-objektet). Om den sekvensen av anrop finns i :attr:`~Mock.mock_calls` så lyckas kontrollen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:a5a579da95a823247aaca72bd04ed297:l:sv",
+    "source": "Even though the chained call ``m.one().two().three()`` aren't the only calls that have been made to the mock, the assert still succeeds.",
+    "previous": "Trots att de kedjade anropen ``m.one().two().three()`` inte är de enda anrop som har gjorts till mock, lyckas ändå assert.",
+    "proposal": "Trots att de kedjade anropen ``m.one().two().three()`` inte är de enda anrop som har gjorts till mockobjektet, lyckas kontrollen ändå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:ce9c2f3b9fb7b33ad11b1405b4faddd7:l:sv",
+    "source": "Sometimes a mock may have several calls made to it, and you are only interested in asserting about *some* of those calls. You may not even care about the order. In this case you can pass ``any_order=True`` to ``assert_has_calls``:",
+    "previous": "Ibland kan en mock ha flera anrop till sig, och du är bara intresserad av att försäkra dig om *vissa* av dessa anrop. Du kanske inte ens bryr dig om ordningen. I det här fallet kan du skicka ``any_order=True`` till ``assert_has_calls``:",
+    "proposal": "Ibland kan en mock ha flera anrop till sig, och du är bara intresserad av att försäkra dig om *vissa* av dessa anrop. Du kanske inte ens bryr dig om ordningen. I det här fallet kan du skicka ``any_order=True`` till ``assert_has_calls``:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock-examples:s:068b64835dbf9163be772a8c42840408:l:sv",
+    "source": "More complex argument matching",
+    "previous": "Mer komplex argumentmatchning",
+    "proposal": "Mer komplex argumentmatchning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
