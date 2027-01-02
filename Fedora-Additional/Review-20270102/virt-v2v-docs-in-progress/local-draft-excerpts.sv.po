@@ -2701,3 +2701,226 @@ msgstr "Du kan också använda VMware:s proprietära C<ovftool>:"
 #: docs/virt-v2v-input-vmware.pod:413
 msgid "To connect to vCenter:"
 msgstr "För att ansluta till vCenter:"
+
+#. type: verbatim
+#: docs/virt-v2v-input-vmware.pod:423
+#, no-wrap
+msgid ""
+" vi://DOMAIN%5cUSER:PASSWORD@...\n"
+"\n"
+msgstr ""
+" vi://DOMAIN%5cUSER:PASSWORD@...\n"
+"\n"
+
+#. type: =head2
+#: docs/virt-v2v-input-vmware.pod:425
+msgid "OVA: Importing a guest"
+msgstr "OVA: Importera en gäst"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:427
+msgid "To import an OVA file called F<VM.ova>, do:"
+msgstr "Kör följande för att importera en OVA-fil som heter F<VM.ova>:"
+
+#. type: verbatim
+#: docs/virt-v2v-input-vmware.pod:429
+#, no-wrap
+msgid ""
+" $ virt-v2v -i ova VM.ova -o local -os /var/tmp\n"
+"\n"
+msgstr ""
+" $ virt-v2v -i ova VM.ova -o local -os /var/tmp\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:431
+msgid ""
+"If you exported the guest as a \"Folder of files\", I<or> if you unpacked "
+"the OVA tarball yourself, then you can point virt-v2v at the directory "
+"containing the files:"
+msgstr ""
+"Om du exporterade gästen som en ”Mapp med filer”, I<eller> om du själv "
+"packade upp OVA-arkivet, kan du ange katalogen med filerna för virt-v2v:"
+
+#. type: verbatim
+#: docs/virt-v2v-input-vmware.pod:435
+#, no-wrap
+msgid ""
+" $ virt-v2v -i ova /path/to/files -o local -os /var/tmp\n"
+"\n"
+msgstr ""
+" $ virt-v2v -i ova /path/to/files -o local -os /var/tmp\n"
+"\n"
+
+#. type: =head2
+#: docs/virt-v2v-input-vmware.pod:437
+msgid "OVA: Permissions issues with oVirt import"
+msgstr "OVA: Behörighetsproblem vid import i oVirt"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:439
+msgid ""
+"oVirt provides a graphical user interface for importing from OVA files which"
+" uses this method.  It requires that oVirt is able to access the OVA file "
+"which can be a problem if the file is owned by root (oVirt runs as a non-"
+"root user)."
+msgstr ""
+"oVirt har ett grafiskt gränssnitt för import från OVA-filer som använder den"
+" här metoden. oVirt måste kunna komma åt OVA-filen, vilket kan vara ett "
+"problem om root äger filen eftersom oVirt körs som en annan användare."
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:444
+msgid ""
+"The suggested workaround is to copy the OVA to a public directory such as "
+"F</var/tmp> before doing the import and perhaps change the user and group "
+"ownership of the file."
+msgstr ""
+"En föreslagen lösning är att kopiera OVA-filen till en allmänt tillgänglig "
+"katalog, till exempel F</var/tmp>, före importen och vid behov ändra filens "
+"användar- och gruppägare."
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:448
+msgid "For more information see these links:"
+msgstr "Mer information finns på följande länkar:"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:454
+msgid ""
+"L<https://access.redhat.com/documentation/en-"
+"us/red_hat_virtualization/4.4/html-"
+"single/virtual_machine_management_guide/index#Importing_a_virtual_machine_from_a_host>"
+msgstr ""
+"L<https://access.redhat.com/documentation/en-"
+"us/red_hat_virtualization/4.4/html-"
+"single/virtual_machine_management_guide/index#Importing_a_virtual_machine_from_a_host>"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:458
+msgid "L<https://bugzilla.redhat.com/show_bug.cgi?id=2039597>"
+msgstr "L<https://bugzilla.redhat.com/show_bug.cgi?id=2039597>"
+
+#. type: =head1
+#: docs/virt-v2v-input-vmware.pod:462
+msgid "INPUT FROM VMWARE VCENTER SERVER"
+msgstr "INDATA FRÅN VMWARE VCENTER SERVER"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:464
+msgid "Virt-v2v is able to import guests from VMware vCenter Server."
+msgstr "Virt-v2v kan importera gäster från VMware vCenter Server."
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:466
+msgid ""
+"vCenter E<ge> 5.0 is required.  If you don’t have vCenter, using OVA or VMX "
+"is recommended instead (see L</INPUT FROM VMWARE OVA> and/or L</INPUT FROM "
+"VMWARE VMX>)."
+msgstr ""
+"vCenter E<ge> 5.0 krävs. Om du saknar vCenter rekommenderas i stället OVA "
+"eller VMX, se L</INPUT FROM VMWARE OVA> och/eller L</INPUT FROM VMWARE VMX>."
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:470
+msgid ""
+"Virt-v2v uses libvirt for access to vCenter, and therefore the input mode "
+"should be I<-i libvirt>.  As this is the default, you don't need to specify "
+"it on the command line."
+msgstr ""
+"Virt-v2v använder libvirt för åtkomst till vCenter, så indataläget ska vara "
+"I<-i libvirt>. Eftersom det är standardläget behöver du inte ange det på "
+"kommandoraden."
+
+#. type: =head2
+#: docs/virt-v2v-input-vmware.pod:474
+msgid "vCenter: URI"
+msgstr "vCenter: URI"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:476
+msgid "The libvirt URI of a vCenter server looks something like this:"
+msgstr "Libvirt-URI:n för en vCenter-server ser ungefär ut så här"
+
+#. type: verbatim
+#: docs/virt-v2v-input-vmware.pod:478
+#, no-wrap
+msgid ""
+" vpx://user@server/Datacenter/esxi\n"
+"\n"
+msgstr ""
+" vpx://user@server/Datacenter/esxi\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:480
+msgid "where:"
+msgstr "där"
+
+#. type: =item
+#: docs/virt-v2v-input-vmware.pod:484
+msgid "C<user@>"
+msgstr "C<user@>"
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:115
+msgid ""
+"If you need to copy F<overcloudrc> to another machine, check if it "
+"references the C<OS_CLOUD> environment variable.  If so, you may have to "
+"copy the F<clouds.yaml> file from F</etc/openstack/> or "
+"F<$HOME/.config/openstack/> to the other machine as well.  See the section "
+"\"CLOUD CONFIGURATION\" in the openstack CLI manual."
+msgstr ""
+"Om du behöver kopiera F<overcloudrc> till en annan maskin, kontrollera om "
+"filen hänvisar till miljövariabeln C<OS_CLOUD>. I så fall kan du också "
+"behöva kopiera F<clouds.yaml> från F</etc/openstack/> eller "
+"F<$HOME/.config/openstack/> till den andra maskinen. Se avsnittet ”CLOUD "
+"CONFIGURATION” i handboken för OpenStack CLI."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.12.pod:103
+msgid ""
+"Remove C<AM_GNU_GETTEXT> macro and replace it with simpler C<LIBINTL> checks"
+" (Cole Robinson)."
+msgstr ""
+"Ta bort makrot C<AM_GNU_GETTEXT> och ersätt det med enklare kontroller av "
+"C<LIBINTL> (Cole Robinson)."
+
+#. type: textblock
+#: docs/virt-v2v.pod:2032
+msgid ""
+"L<virt-p2v(1)>, L<virt-v2v-inspector(1)>, L<virt-v2v-in-place(1)>, "
+"L<virt-v2v-open(1)>, L<virt-customize(1)>, L<virt-df(1)>, L<virt-"
+"filesystems(1)>, L<virt-inspector(1)>, L<virt-sparsify(1)>, L<virt-"
+"sysprep(1)>, L<virt-win-reg(1)>, L<guestfs(3)>, L<guestfish(1)>, L<qemu-"
+"img(1)>, L<engine-image-uploader(8)>, L<import-to-"
+"ovirt.pl|http://git.annexia.org/?p=import-to-ovirt.git>, L<nbdkit(1)>, "
+"L<nbdkit-vddk-plugin(1)>, L<http://libguestfs.org/>."
+msgstr ""
+"L<virt-p2v(1)>, L<virt-v2v-inspector(1)>, L<virt-v2v-in-place(1)>, "
+"L<virt-v2v-open(1)>, L<virt-customize(1)>, L<virt-df(1)>, L<virt-"
+"filesystems(1)>, L<virt-inspector(1)>, L<virt-sparsify(1)>, L<virt-"
+"sysprep(1)>, L<virt-win-reg(1)>, L<guestfs(3)>, L<guestfish(1)>, L<qemu-"
+"img(1)>, L<engine-image-uploader(8)>, L<import-to-"
+"ovirt.pl|http://git.annexia.org/?p=import-to-ovirt.git>, L<nbdkit(1)>, "
+"L<nbdkit-vddk-plugin(1)>, L<http://libguestfs.org/>."
+
+#. type: textblock
+#: inspector/virt-v2v-inspector.pod:20
+msgid ""
+"This manual page only documents the estimation feature, not all of the "
+"I<-i*> options which are the same as virt-v2v.  You should read "
+"L<virt-v2v(1)> first."
+msgstr ""
+"Den här manualsidan beskriver bara uppskattningsfunktionen, inte alla "
+"alternativen för I<-i*> som är desamma som i virt-v2v. Läs först "
+"L<virt-v2v(1)>."
+
+#. type: textblock
+#: open/virt-v2v-open.pod:48
+msgid ""
+"You can run virt-v2v-open with the same I<-i*> options as virt-v2v.  (Don't "
+"use any I<-o*> options).  This will select the guest that you want to open."
+msgstr ""
+"Du kan köra virt-v2v-open med samma I<-i*>-alternativ som virt-v2v. (Använd "
+"inga I<-o*>-alternativ.) Det väljer gästen som du vill öppna."
