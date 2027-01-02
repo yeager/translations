@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:cf3dd6fc0cb3715629bc09d951d5e95a:l:sv",
+    "source": "Return ``timedelta(0)`` if DST is not in effect. If DST is in effect, return the offset as a :class:`timedelta` object (see :meth:`utcoffset` for details). Note that DST offset, if applicable, has already been added to the UTC offset returned by :meth:`utcoffset`, so there's no need to consult :meth:`dst` unless you're interested in obtaining DST info separately. For example, :meth:`datetime.timetuple` calls its :attr:`~.datetime.tzinfo` attribute's :meth:`dst` method to determine how the :attr:`~time.struct_time.tm_isdst` flag should be set, and :meth:`tzinfo.fromutc` calls :meth:`dst` to account for DST changes when crossing time zones.",
+    "previous": "Returnerar ``timedelta(0)`` om DST inte är i kraft. Om DST gäller, returneras förskjutningen som ett :class:`timedelta`-objekt (se :meth:`utcoffset` för detaljer). Observera att DST-offset, om tillämpligt, redan har lagts till UTC-offset som returneras av :meth:`utcoffset`, så det finns inget behov av att konsultera :meth:`dst` om du inte är intresserad av att få DST-information separat. Till exempel anropar :meth:`datetime.timetuple` sitt :attr:`~.datetime.tzinfo`-attributs :meth:`dst`-metod för att avgöra hur flaggan :attr:`~time.struct_time.tm_isdst` ska sättas, och :meth:`tzinfo.fromutc` anropar :meth:`dst` för att ta hänsyn till DST-ändringar när man korsar tidszoner.",
+    "proposal": "Returnerar ``timedelta(0)`` om DST inte är i kraft. Om DST gäller, returneras förskjutningen som ett :class:`timedelta`-objekt (se :meth:`utcoffset` för detaljer). Observera att DST-offset, om tillämpligt, redan har lagts till UTC-offset som returneras av :meth:`utcoffset`, så det finns inget behov av att konsultera :meth:`dst` om du inte är intresserad av att få DST-information separat. Till exempel anropar :meth:`datetime.timetuple` sitt :attr:`~.datetime.tzinfo`-attributs :meth:`dst`-metod för att avgöra hur flaggan :attr:`~time.struct_time.tm_isdst` ska sättas, och :meth:`tzinfo.fromutc` anropar :meth:`dst` för att ta hänsyn till DST-ändringar när man korsar tidszoner.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:9b89452bf89f6a1dad3bd38e92d222f0:l:sv",
+    "source": "An instance *tz* of a :class:`tzinfo` subclass that models both standard and daylight times must be consistent in this sense:",
+    "previous": "En instans *tz* av en :class:`tzinfo`-underklass som modellerar både standardtid och dagtid måste vara konsekvent i denna mening:",
+    "proposal": "En instans *tz* av en :class:`tzinfo`-underklass som modellerar både normaltid och sommartid måste vara konsekvent i följande avseende:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:06187a0b90a24f844546340e2e6c5259:l:sv",
+    "source": "``tz.utcoffset(dt) - tz.dst(dt)``",
+    "previous": "``tz.utcoffset(dt) - tz.dst(dt)``",
+    "proposal": "``tz.utcoffset(dt) - tz.dst(dt)``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:53e1f86cd6b3a4937a552e4d5328f362:l:sv",
+    "source": "Most implementations of :meth:`dst` will probably look like one of these two::",
+    "previous": "De flesta implementationer av :meth:`dst` kommer förmodligen att se ut som en av dessa två::",
+    "proposal": "De flesta implementationer av :meth:`dst` kommer förmodligen att se ut som en av dessa två::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:898007aa96843965367b893ff703178a:l:sv",
+    "source": "or::",
+    "previous": "eller::",
+    "proposal": "eller::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:1f13033316e65ca49a41a81ce3d22f38:l:sv",
+    "source": "The default implementation of :meth:`dst` raises :exc:`NotImplementedError`.",
+    "previous": "Standardimplementeringen av :meth:`dst` ger upphov till :exc:`NotImplementedError`.",
+    "proposal": "Standardimplementeringen av :meth:`dst` ger upphov till :exc:`NotImplementedError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:956df0d9de70d2ee3cb2387a0d2609ae:l:sv",
+    "source": "The default implementation of :meth:`tzname` raises :exc:`NotImplementedError`.",
+    "previous": "Standardimplementeringen av :meth:`tzname` ger upphov till :exc:`NotImplementedError`.",
+    "proposal": "Standardimplementeringen av :meth:`tzname` ger upphov till :exc:`NotImplementedError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:9589201a6679e25dca1bf882462e2194:l:sv",
+    "source": "When ``None`` is passed, it's up to the class designer to decide the best response. For example, returning ``None`` is appropriate if the class wishes to say that time objects don't participate in the :class:`tzinfo` protocols. It may be more useful for ``utcoffset(None)`` to return the standard UTC offset, as there is no other convention for discovering the standard offset.",
+    "previous": "När ``None`` skickas, är det upp till klassens designer att bestämma det bästa svaret. Att returnera ``None`` är till exempel lämpligt om klassen vill säga att tidsobjekt inte deltar i :class:`tzinfo`-protokollen. Det kan vara mer användbart för ``utcoffset(None)`` att returnera standard UTC-offset, eftersom det inte finns någon annan konvention för att upptäcka standardoffset.",
+    "proposal": "När ``None`` skickas är det upp till klassens konstruktör att avgöra vilket svar som är bäst. Att returnera ``None`` är exempelvis lämpligt om klassen vill ange att tidsobjekt inte deltar i :class:`tzinfo`-protokollen. Det kan vara mer användbart att låta ``utcoffset(None)`` returnera den normala UTC-förskjutningen, eftersom det inte finns någon annan konvention för att ta reda på den.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:1fe38a91d54b5564e8dea93504f8a156:l:sv",
+    "source": "There is one more :class:`tzinfo` method that a subclass may wish to override:",
+    "previous": "Det finns ytterligare en :class:`tzinfo`-metod som en subklass kan vilja åsidosätta:",
+    "proposal": "Det finns ytterligare en :class:`tzinfo`-metod som en subklass kan vilja åsidosätta:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:e642c11f3970af5e783ff243a4740f6e:l:sv",
+    "source": "This is called from the default :meth:`datetime.astimezone` implementation. When called from that, ``dt.tzinfo`` is *self*, and *dt*'s date and time data are to be viewed as expressing a UTC time. The purpose of :meth:`fromutc` is to adjust the date and time data, returning an equivalent datetime in *self*'s local time.",
+    "previous": "Detta anropas från standardimplementeringen :meth:`datetime.astimezone`. När det anropas därifrån är ``dt.tzinfo`` *self*, och *dt*:s datum- och tidsdata ska ses som uttryck för en UTC-tid. Syftet med :meth:`fromutc` är att justera datum- och tidsdata och returnera en motsvarande datatid i *self*:s lokala tid.",
+    "proposal": "Detta anropas från standardimplementeringen :meth:`datetime.astimezone`. När det anropas därifrån är ``dt.tzinfo`` *self*, och *dt*:s datum- och tidsdata ska ses som uttryck för en UTC-tid. Syftet med :meth:`fromutc` är att justera datum- och tidsdata och returnera ett motsvarande datum- och tidsobjekt i *self*:s lokala tid.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:dd5e9984ed8b0accccc37771a96d956a:l:sv",
+    "source": "Most :class:`tzinfo` subclasses should be able to inherit the default :meth:`fromutc` implementation without problems. It's strong enough to handle fixed-offset time zones, and time zones accounting for both standard and daylight time, and the latter even if the DST transition times differ in different years. An example of a time zone the default :meth:`fromutc` implementation may not handle correctly in all cases is one where the standard offset (from UTC) depends on the specific date and time passed, which can happen for political reasons. The default implementations of :meth:`~.datetime.astimezone` and :meth:`fromutc` may not produce the result you want if the result is one of the hours straddling the moment the standard offset changes.",
+    "previous": "De flesta :class:`tzinfo`-underklasser bör kunna ärva standardimplementeringen av :meth:`fromutc` utan problem. Den är tillräckligt stark för att hantera tidszoner med fast offset och tidszoner som redovisar både standardtid och sommartid, och det senare även om övergångstiderna till sommartid skiljer sig åt mellan olika år. Ett exempel på en tidszon som standardimplementeringen av :meth:`fromutc` kanske inte hanterar korrekt i alla fall är en tidszon där standardförskjutningen (från UTC) beror på det specifika datumet och tiden som passerat, vilket kan hända av politiska skäl. Standardimplementeringarna av :meth:`~.datetime.astimezone` och :meth:`fromutc` kanske inte ger det resultat du vill ha om resultatet är en av de timmar som sträcker sig över det ögonblick då standardförskjutningen ändras.",
+    "proposal": "De flesta :class:`tzinfo`-underklasser bör kunna ärva standardimplementeringen av :meth:`fromutc` utan problem. Den är tillräckligt stark för att hantera tidszoner med fast förskjutning och tidszoner som redovisar både standardtid och sommartid, och det senare även om övergångstiderna till sommartid skiljer sig åt mellan olika år. Ett exempel på en tidszon som standardimplementeringen av :meth:`fromutc` kanske inte hanterar korrekt i alla fall är en tidszon där standardförskjutningen (från UTC) beror på det specifika datumet och tiden som skickas in, vilket kan hända av politiska skäl. Standardimplementeringarna av :meth:`~.datetime.astimezone` och :meth:`fromutc` kanske inte ger det resultat du vill ha om resultatet är en av de timmar som sträcker sig över det ögonblick då standardförskjutningen ändras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:33d3fedb567460a56e611f7421b97973:l:sv",
+    "source": "Skipping code for error cases, the default :meth:`fromutc` implementation acts like::",
+    "previous": "Standardimplementeringen av :meth:`fromutc`, som hoppar över kod för felfall, fungerar på följande sätt::",
+    "proposal": "Standardimplementeringen av :meth:`fromutc`, som hoppar över kod för felfall, fungerar på följande sätt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:802d7b35defb8289eab7795c2b6940a1:l:sv",
+    "source": "In the following :download:`tzinfo_examples.py <../includes/tzinfo_examples.py>` file there are some examples of :class:`tzinfo` classes:",
+    "previous": "I följande :download:`tzinfo_examples.py <../includes/tzinfo_examples.py>`-fil finns några exempel på :class:`tzinfo`-klasser:",
+    "proposal": "I följande :download:`tzinfo_examples.py <../includes/tzinfo_examples.py>`-fil finns några exempel på :class:`tzinfo`-klasser:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:9b514c2ba964e5c20f1d05dd5ac563c8:l:sv",
+    "source": "Note that there are unavoidable subtleties twice per year in a :class:`tzinfo` subclass accounting for both standard and daylight time, at the DST transition points. For concreteness, consider US Eastern (UTC -0500), where EDT begins the minute after 1:59 (EST) on the second Sunday in March, and ends the minute after 1:59 (EDT) on the first Sunday in November::",
+    "previous": "Observera att det finns oundvikliga subtiliteter två gånger per år i en :class:`tzinfo`-underklass som tar hänsyn till både standardtid och sommartid, vid övergångspunkterna för sommartid. För att vara konkret, tänk på US Eastern (UTC -0500), där EDT börjar minuten efter 1:59 (EST) den andra söndagen i mars och slutar minuten efter 1:59 (EDT) den första söndagen i november::",
+    "proposal": "Observera att det finns oundvikliga subtiliteter två gånger per år i en :class:`tzinfo`-underklass som tar hänsyn till både standardtid och sommartid, vid övergångspunkterna för sommartid. För att vara konkret, tänk på amerikansk östlig tid (UTC -0500), där EDT börjar minuten efter 1:59 (EST) den andra söndagen i mars och slutar minuten efter 1:59 (EDT) den första söndagen i november::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:374e2cf35dd94e90038e62f6a2945639:l:sv",
+    "source": "  UTC   3:MM  4:MM  5:MM  6:MM  7:MM  8:MM\n  EST  22:MM 23:MM  0:MM  1:MM  2:MM  3:MM\n  EDT  23:MM  0:MM  1:MM  2:MM  3:MM  4:MM\n\nstart  22:MM 23:MM  0:MM  1:MM  3:MM  4:MM\n\n  end  23:MM  0:MM  1:MM  1:MM  2:MM  3:MM",
+    "previous": "  UTC 3:MM 4:MM 5:MM 6:MM 7:MM 8:MM\n  EST 22:MM 23:MM 0:MM 1:MM 2:MM 3:MM\n  EDT 23:MM 0:MM 1:MM 2:MM 3:MM 4:MM\n\nstart 22:MM 23:MM 0:MM 1:MM 3:MM 4:MM\n\n  slut 23:MM 0:MM 1:MM 1:MM 2:MM 3:MM",
+    "proposal": "  UTC   3:MM  4:MM  5:MM  6:MM  7:MM  8:MM\n  EST  22:MM 23:MM  0:MM  1:MM  2:MM  3:MM\n  EDT  23:MM  0:MM  1:MM  2:MM  3:MM  4:MM\n\nstart  22:MM 23:MM  0:MM  1:MM  3:MM  4:MM\n\n  end  23:MM  0:MM  1:MM  1:MM  2:MM  3:MM",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:92e896c09c6ce9544450be17835b5dc4:l:sv",
+    "source": "When DST starts (the \"start\" line), the local wall clock leaps from 1:59 to 3:00. A wall time of the form 2:MM doesn't really make sense on that day, so ``astimezone(Eastern)`` won't deliver a result with ``hour == 2`` on the day DST begins. For example, at the Spring forward transition of 2016, we get::",
+    "previous": "När DST startar (startlinjen) hoppar den lokala väggklockan från 1:59 till 3:00. En väggtid av formen 2:MM är inte riktigt meningsfull den dagen, så ``astimezone(Eastern)`` kommer inte att leverera ett resultat med ``hour == 2`` den dagen DST börjar. Till exempel, vid vårens framåtriktade övergång 2016 får vi::",
+    "proposal": "När DST startar (startlinjen) hoppar den lokala väggklockan från 1:59 till 3:00. En väggtid av formen 2:MM är inte riktigt meningsfull den dagen, så ``astimezone(Eastern)`` kommer inte att leverera ett resultat med ``hour == 2`` den dagen DST börjar. Till exempel, vid vårens framåtriktade övergång 2016 får vi::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:dd7f72ca419a4e0a612cc00e623b27c2:l:sv",
+    "source": "When DST ends (the \"end\" line), there's a potentially worse problem: there's an hour that can't be spelled unambiguously in local wall time: the last hour of daylight time. In Eastern, that's times of the form 5:MM UTC on the day daylight time ends. The local wall clock leaps from 1:59 (daylight time) back to 1:00 (standard time) again. Local times of the form 1:MM are ambiguous. :meth:`~.datetime.astimezone` mimics the local clock's behavior by mapping two adjacent UTC hours into the same local hour then. In the Eastern example, UTC times of the form 5:MM and 6:MM both map to 1:MM when converted to Eastern, but earlier times have the :attr:`~.datetime.fold` attribute set to 0 and the later times have it set to 1. For example, at the Fall back transition of 2016, we get::",
+    "previous": "När sommartiden upphör (raden \"end\") uppstår ett potentiellt värre problem: det finns en timme som inte kan stavas entydigt i lokal väggtid: den sista timmen med sommartid. I Eastern är det tider av formen 5:MM UTC på den dag då sommartiden slutar. Den lokala väggklockan hoppar från 1:59 (sommartid) tillbaka till 1:00 (normaltid) igen. Lokala tider av formen 1:MM är tvetydiga. :meth:`~.datetime.astimezone` efterliknar den lokala klockans beteende genom att mappa två intilliggande UTC-timmar till samma lokala timme. I exemplet Eastern mappar UTC-tider av formen 5:MM och 6:MM båda till 1:MM när de konverteras till Eastern, men de tidigare tiderna har attributet :attr:`~.datetime.fold` satt till 0 och de senare tiderna har det satt till 1. Till exempel, vid övergången Fall back 2016, får vi::",
+    "proposal": "När sommartiden upphör (raden \"end\") uppstår ett potentiellt värre problem: det finns en timme som inte kan stavas entydigt i lokal väggtid: den sista timmen med sommartid. I Eastern är det tider av formen 5:MM UTC på den dag då sommartiden slutar. Den lokala väggklockan hoppar från 1:59 (sommartid) tillbaka till 1:00 (normaltid) igen. Lokala tider av formen 1:MM är tvetydiga. :meth:`~.datetime.astimezone` efterliknar den lokala klockans beteende genom att mappa två intilliggande UTC-timmar till samma lokala timme. I exemplet Eastern mappar UTC-tider av formen 5:MM och 6:MM båda till 1:MM när de konverteras till Eastern, men de tidigare tiderna har attributet :attr:`~.datetime.fold` satt till 0 och de senare tiderna har det satt till 1. Till exempel, vid övergången Fall back 2016, får vi::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:728bf3fd074faaf89c2558ab4553f9df:l:sv",
+    "source": "Note that the :class:`.datetime` instances that differ only by the value of the :attr:`~.datetime.fold` attribute are considered equal in comparisons.",
+    "previous": "Observera att :class:`.datetime`-instanser som skiljer sig åt endast genom värdet på attributet :attr:`~.datetime.fold` betraktas som likvärdiga i jämförelser.",
+    "proposal": "Observera att :class:`.datetime`-instanser som skiljer sig åt endast genom värdet på attributet :attr:`~.datetime.fold` betraktas som likvärdiga i jämförelser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:8c6837acaf5a162994f1ca4a5a907b7c:l:sv",
+    "source": "The :mod:`!datetime` module has a basic :class:`timezone` class (for handling arbitrary fixed offsets from UTC) and its :attr:`timezone.utc` attribute (a UTC :class:`!timezone` instance).",
+    "previous": "Modulen :mod:`!datetime` har en grundläggande :class:`timezone`-klass (för hantering av godtyckliga fasta förskjutningar från UTC) och dess :attr:`timezone.utc`-attribut (en UTC :class:`!timezone`-instans).",
+    "proposal": "Modulen :mod:`!datetime` har en grundläggande :class:`timezone`-klass (för hantering av godtyckliga fasta förskjutningar från UTC) och dess :attr:`timezone.utc`-attribut (en UTC :class:`!timezone`-instans).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:f668c6ad881f71dda8795deab418f3a4:l:sv",
+    "source": "``zoneinfo`` brings the *IANA time zone database* (also known as the Olson database) to Python, and its usage is recommended.",
+    "previous": "``zoneinfo`` ger *IANA-tidszonsdatabasen* (även känd som Olson-databasen) till Python, och dess användning rekommenderas.",
+    "proposal": "``zoneinfo`` ger *IANA-tidszonsdatabasen* (även känd som Olson-databasen) till Python, och dess användning rekommenderas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:26eaf0cc4edc7a8bc85cb46108f1efd6:l:sv",
+    "source": "`IANA time zone database <https://www.iana.org/time-zones>`_",
+    "previous": "`IANA tidszon databas <https://www.iana.org/time-zones>`_",
+    "proposal": "`IANA:s tidszonsdatabas <https://www.iana.org/time-zones>`_",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:b56345b5448b9d7f6f3a706804445c7c:l:sv",
+    "source": "The Time Zone Database (often called tz, tzdata or zoneinfo) contains code and data that represent the history of local time for many representative locations around the globe. It is updated periodically to reflect changes made by political bodies to time zone boundaries, UTC offsets, and daylight-saving rules.",
+    "previous": "Time Zone Database (ofta kallad tz, tzdata eller zoneinfo) innehåller kod och data som representerar den lokala tidens historia för många representativa platser runt om i världen. Den uppdateras regelbundet för att återspegla ändringar som gjorts av politiska organ i tidszonsgränser, UTC-förskjutningar och regler för sommartid.",
+    "proposal": "Tidszonsdatabasen (ofta kallad tz, tzdata eller zoneinfo) innehåller kod och data som representerar den lokala tidens historia för många representativa platser runt om i världen. Den uppdateras regelbundet för att återspegla ändringar som gjorts av politiska organ i tidszonsgränser, UTC-förskjutningar och regler för sommartid.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:e776f7121accd880d1c43260bcc2d5e7:l:sv",
+    "source": "The :class:`timezone` class is a subclass of :class:`tzinfo`, each instance of which represents a time zone defined by a fixed offset from UTC.",
+    "previous": "Klassen :class:`timezone` är en underklass till :class:`tzinfo`, där varje instans representerar en tidszon som definieras av en fast förskjutning från UTC.",
+    "proposal": "Klassen :class:`timezone` är en underklass till :class:`tzinfo`, där varje instans representerar en tidszon som definieras av en fast förskjutning från UTC.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:5bf52ed1e0fc5437a558bc97b830ae88:l:sv",
+    "source": "Objects of this class cannot be used to represent time zone information in the locations where different offsets are used in different days of the year or where historical changes have been made to civil time.",
+    "previous": "Objekt av denna klass kan inte användas för att representera tidszonsinformation på platser där olika förskjutningar används under olika dagar på året eller där historiska förändringar har gjorts av civiltiden.",
+    "proposal": "Objekt av denna klass kan inte användas för att representera tidszonsinformation på platser där olika förskjutningar används under olika dagar på året eller där historiska förändringar har gjorts i den civila tiden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:c23f9547fd13b0ba4e3eeccc5fc187da:l:sv",
+    "source": "The *offset* argument must be specified as a :class:`timedelta` object representing the difference between the local time and UTC. It must be strictly between ``-timedelta(hours=24)`` and ``timedelta(hours=24)``, otherwise :exc:`ValueError` is raised.",
+    "previous": "Argumentet *offset* måste anges som ett :class:`timedelta`-objekt som representerar skillnaden mellan den lokala tiden och UTC. Det måste vara strikt mellan ``-timedelta(hours=24)`` och ``timedelta(hours=24)``, annars uppstår :exc:`ValueError`.",
+    "proposal": "Argumentet *offset* måste anges som ett :class:`timedelta`-objekt som representerar skillnaden mellan den lokala tiden och UTC. Det måste vara strikt mellan ``-timedelta(hours=24)`` och ``timedelta(hours=24)``, annars uppstår :exc:`ValueError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:5ad44ebb9e793f3c276a4917dd25cab9:l:sv",
+    "source": "The *name* argument is optional. If specified it must be a string that will be used as the value returned by the :meth:`datetime.tzname` method.",
+    "previous": "Argumentet *name* är valfritt. Om det anges måste det vara en sträng som kommer att användas som det värde som returneras av :meth:`datetime.tzname`-metoden.",
+    "proposal": "Argumentet *name* är valfritt. Om det anges måste det vara en sträng som kommer att användas som det värde som returneras av :meth:`datetime.tzname`-metoden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:1792f91f6b0718e49f8da358fe12fad7:l:sv",
+    "source": "Return the fixed value specified when the :class:`timezone` instance is constructed.",
+    "previous": "Returnerar det fasta värde som anges när :class:`timezone`-instansen konstrueras.",
+    "proposal": "Returnerar det fasta värde som anges när :class:`timezone`-instansen konstrueras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:ce104178600fdaf358bc2dee51d3137a:l:sv",
+    "source": "The *dt* argument is ignored. The return value is a :class:`timedelta` instance equal to the difference between the local time and UTC.",
+    "previous": "Argumentet *dt* ignoreras. Returvärdet är en :class:`timedelta`-instans som är lika med skillnaden mellan den lokala tiden och UTC.",
+    "proposal": "Argumentet *dt* ignoreras. Returvärdet är en :class:`timedelta`-instans som är lika med skillnaden mellan den lokala tiden och UTC.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:3729365841652b21047f573eaa2b2ba9:l:sv",
+    "source": "If *name* is not provided in the constructor, the name returned by ``tzname(dt)`` is generated from the value of the ``offset`` as follows. If *offset* is ``timedelta(0)``, the name is \"UTC\", otherwise it is a string in the format ``UTC±HH:MM``, where ± is the sign of ``offset``, HH and MM are two digits of ``offset.hours`` and ``offset.minutes`` respectively.",
+    "previous": "Om *name* inte anges i konstruktorn, genereras det namn som returneras av ``tzname(dt)`` från värdet på ``offset`` enligt följande. Om *offset* är ``timedelta(0)`` är namnet \"UTC\", annars är det en sträng i formatet ``UTC±HH:MM``, där ± är tecknet för ``offset``, HH och MM är två siffror i ``offset.hours`` respektive ``offset.minutes``.",
+    "proposal": "Om *name* inte anges i konstruktorn, genereras det namn som returneras av ``tzname(dt)`` från värdet på ``offset`` enligt följande. Om *offset* är ``timedelta(0)`` är namnet \"UTC\", annars är det en sträng i formatet ``UTC±HH:MM``, där ± är tecknet för ``offset``, HH och MM är två siffror i ``offset.hours`` respektive ``offset.minutes``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:cfb56a94592c3874dd3141597748f45d:l:sv",
+    "source": "Name generated from ``offset=timedelta(0)`` is now plain ``'UTC'``, not ``'UTC+00:00'``.",
+    "previous": "Namn som genereras från ``offset=timedelta(0)`` är nu vanligt ``'UTC'``, inte ``'UTC+00:00'``.",
+    "proposal": "Namn som genereras från ``offset=timedelta(0)`` är nu vanligt ``'UTC'``, inte ``'UTC+00:00'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:940fe64f70d829598ddd90ae25b47b51:l:sv",
+    "source": "Always returns ``None``.",
+    "previous": "Returnerar alltid ``None``.",
+    "proposal": "Returnerar alltid ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:8735bd895c849baf1d3a3e61dc53d371:l:sv",
+    "source": "Return ``dt + offset``. The *dt* argument must be an aware :class:`.datetime` instance, with ``tzinfo`` set to ``self``.",
+    "previous": "Returnerar ``dt + offset``. Argumentet *dt* måste vara en medveten :class:`.datetime`-instans, med ``tzinfo`` satt till ``self``.",
+    "proposal": "Returnerar ``dt + offset``. Argumentet *dt* måste vara en medveten :class:`.datetime`-instans, med ``tzinfo`` satt till ``self``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:162adff7153f968144e3cf3146cfa6c0:l:sv",
+    "source": "The UTC time zone, ``timezone(timedelta(0))``.",
+    "previous": "UTC-tidszonen, ``timezone(timedelta(0))``.",
+    "proposal": "UTC-tidszonen, ``timezone(timedelta(0))``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:4d15320d3810d9558f61c52ee33290f0:l:sv",
+    "source": ":class:`date`, :class:`.datetime`, and :class:`.time` objects all support a ``strftime(format)`` method, to create a string representing the time under the control of an explicit format string.",
+    "previous": "objekten :class:`date`, :class:`.datetime` och :class:`.time` har alla stöd för metoden ``strftime(format)``, som skapar en sträng som representerar tiden under kontroll av en explicit formatsträng.",
+    "proposal": "Objekten :class:`date`, :class:`.datetime` och :class:`.time` stöder alla metoden ``strftime(format)``, som skapar en sträng som representerar tiden enligt en uttrycklig formatsträng.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:6c4080381ba9cb98a1572db3249a11c9:l:sv",
+    "source": "Conversely, the :meth:`date.strptime`, :meth:`datetime.strptime` and :meth:`time.strptime` class methods create an object from a string representing the time and a corresponding format string.",
+    "previous": "Omvänt skapar klassmetoderna :meth:`date.strptime`, :meth:`datetime.strptime` och :meth:`time.strptime` ett objekt från en sträng som representerar tiden och en motsvarande formatsträng.",
+    "proposal": "Omvänt skapar klassmetoderna :meth:`date.strptime`, :meth:`datetime.strptime` och :meth:`time.strptime` ett objekt från en sträng som representerar tiden och en motsvarande formatsträng.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:d2453a00c0b1359b420e7b84cafd2bc0:l:sv",
+    "source": "The table below provides a high-level comparison of :meth:`~.datetime.strftime` versus :meth:`~.datetime.strptime`:",
+    "previous": "Tabellen nedan ger en jämförelse på hög nivå mellan :meth:`~.datetime.strftime` och :meth:`~.datetime.strptime`:",
+    "proposal": "Tabellen nedan ger en jämförelse på hög nivå mellan :meth:`~.datetime.strftime` och :meth:`~.datetime.strptime`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:b95cae2e12e566ac57f25eff5be46da9:l:sv",
+    "source": "Usage",
+    "previous": "Användning",
+    "proposal": "Usage",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:79303675fcd0fd3dc9c137f050ca90b3:l:sv",
+    "source": "Convert object to a string according to a given format",
+    "previous": "Konverterar objekt till en sträng enligt ett givet format",
+    "proposal": "Konverterar objekt till en sträng enligt ett givet format",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:8828db215f7eb0a3de6113aafccffa51:l:sv",
+    "source": "Parse a string into an object given a corresponding format",
+    "previous": "Parsa en sträng till ett objekt med ett motsvarande format",
+    "proposal": "Parsa en sträng till ett objekt med ett motsvarande format",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:4771512a1c43dd49f408bdf049cdb6cb:l:sv",
+    "source": "Type of method",
+    "previous": "Typ av metod",
+    "proposal": "Typ av metod",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
