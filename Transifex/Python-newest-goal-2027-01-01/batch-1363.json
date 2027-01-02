@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:506747d6da2bfabfc7518fd57fe3724e:l:sv",
+    "source": "One notable difference about iOS as a platform is that App Store distribution imposes hard requirements on the packaging of an application. One of these requirements governs how binary extension modules are distributed.",
+    "previous": "En märkbar skillnad med iOS som plattform är att distributionen via App Store ställer hårda krav på paketeringen av en applikation. Ett av dessa krav reglerar hur binära tilläggsmoduler distribueras.",
+    "proposal": "En märkbar skillnad med iOS som plattform är att distributionen via App Store ställer hårda krav på paketeringen av en applikation. Ett av dessa krav reglerar hur binära tilläggsmoduler distribueras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:1ba72a7540766d9751d0d808d54f03c7:l:sv",
+    "source": "The iOS App Store requires that *all* binary modules in an iOS app must be dynamic libraries, contained in a framework with appropriate metadata, stored in the ``Frameworks`` folder of the packaged app. There can be only a single binary per framework, and there can be no executable binary material outside the ``Frameworks`` folder.",
+    "previous": "IOS App Store kräver att *alla* binära moduler i en iOS-app måste vara dynamiska bibliotek, som ingår i ett ramverk med lämpliga metadata, som lagras i mappen ``Frameworks`` i den paketerade appen. Det får bara finnas en enda binär modul per ramverk och det får inte finnas något körbart binärt material utanför mappen \"Frameworks\".",
+    "proposal": "iOS App Store kräver att *alla* binära moduler i en iOS-app måste vara dynamiska bibliotek, som ingår i ett ramverk med lämpliga metadata, som lagras i mappen ``Frameworks`` i den paketerade appen. Det får bara finnas en enda binär modul per ramverk och det får inte finnas något körbart binärt material utanför mappen \"Frameworks\".",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:c148afc811b6f74058540a555b6fa55b:l:sv",
+    "source": "This conflicts with the usual Python approach for distributing binaries, which allows a binary extension module to be loaded from any location on ``sys.path``. To ensure compliance with App Store policies, an iOS project must post-process any Python packages, converting ``.so`` binary modules into individual standalone frameworks with appropriate metadata and signing. For details on how to perform this post-processing, see the guide for :ref:`adding Python to your project <adding-ios>`.",
+    "previous": "Detta strider mot den vanliga Python-metoden för distribution av binära filer, som gör det möjligt att ladda en binär tilläggsmodul från valfri plats på ``sys.path``. För att säkerställa efterlevnad av App Store-policyer måste ett iOS-projekt efterbehandla alla Python-paket och konvertera binära moduler av typen ``.so`` till enskilda fristående ramverk med lämpliga metadata och signering. Mer information om hur du utför denna efterbearbetning finns i guiden för :ref:`addding Python to your project <adding-ios>`.",
+    "proposal": "Detta strider mot den vanliga Python-metoden för distribution av binära filer, som gör det möjligt att ladda en binär tilläggsmodul från valfri plats på ``sys.path``. För att säkerställa efterlevnad av App Store-policyer måste ett iOS-projekt efterbehandla alla Python-paket och konvertera binära moduler av typen ``.so`` till enskilda fristående ramverk med lämpliga metadata och signering. Mer information om hur du utför denna efterbearbetning finns i guiden för :ref:`lägga till Python i projektet <adding-ios>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:d3ce06dde80c74588819002ea0db7929:l:sv",
+    "source": "To help Python discover binaries in their new location, the original ``.so`` file on ``sys.path`` is replaced with a ``.fwork`` file. This file is a text file containing the location of the framework binary, relative to the app bundle. To allow the framework to resolve back to the original location, the framework must contain a ``.origin`` file that contains the location of the ``.fwork`` file, relative to the app bundle.",
+    "previous": "För att hjälpa Python att upptäcka binärfiler på deras nya plats ersätts den ursprungliga filen ``.so`` på ``sys.path`` med en fil ``.fwork``. Den här filen är en textfil som innehåller platsen för ramverkets binärfil i förhållande till appbunten. För att ramverket ska kunna återgå till den ursprungliga platsen måste ramverket innehålla en fil med namnet ``.origin`` som innehåller platsen för filen ``.fwork`` i förhållande till appbunten.",
+    "proposal": "För att hjälpa Python att upptäcka binärfiler på deras nya plats ersätts den ursprungliga filen ``.so`` på ``sys.path`` med en fil ``.fwork``. Den här filen är en textfil som innehåller platsen för ramverkets binärfil i förhållande till appbunten. För att ramverket ska kunna återgå till den ursprungliga platsen måste ramverket innehålla en fil med namnet ``.origin`` som innehåller platsen för filen ``.fwork`` i förhållande till appbunten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:cc439128bd97c3bc0f54cf2a0952bfc0:l:sv",
+    "source": "For example, consider the case of an import ``from foo.bar import _whiz``, where ``_whiz`` is implemented with the binary module ``sources/foo/bar/_whiz.abi3.so``, with ``sources`` being the location registered on ``sys.path``, relative to the application bundle. This module *must* be distributed as ``Frameworks/foo.bar._whiz.framework/foo.bar._whiz`` (creating the framework name from the full import path of the module), with an ``Info.plist`` file in the ``.framework`` directory identifying the binary as a framework. The ``foo.bar._whiz`` module would be represented in the original location with a ``sources/foo/bar/_whiz.abi3.fwork`` marker file, containing the path ``Frameworks/foo.bar._whiz/foo.bar._whiz``. The framework would also contain ``Frameworks/foo.bar._whiz.framework/foo.bar._whiz.origin``, containing the path to the ``.fwork`` file.",
+    "previous": "Tänk till exempel på fallet med en import ``from foo.bar import _whiz``, där ``_whiz`` implementeras med den binära modulen ``sources/foo/bar/_whiz.abi3.so``, där ``sources`` är den plats som registrerats på ``sys.path``, relativt programpaketet. Den här modulen *måste* distribueras som ``Frameworks/foo.bar._whiz.framework/foo.bar._whiz`` (ramverkets namn skapas från modulens fullständiga importsökväg), med en ``Info.plist``\\-fil i katalogen ``.framework`` som identifierar binärfilen som ett ramverk. Modulen ``foo.bar._whiz`` skulle representeras på den ursprungliga platsen med en ``källor/foo/bar/_whiz.abi3.fwork`` markörfil, som innehåller sökvägen ``Frameworks/foo.bar._whiz/foo.bar._whiz``. Ramverket skulle också innehålla ``Frameworks/foo.bar._whiz.framework/foo.bar._whiz.origin``, som innehåller sökvägen till filen ``.fwork``.",
+    "proposal": "Tänk till exempel på fallet med en import ``from foo.bar import _whiz``, där ``_whiz`` implementeras med den binära modulen ``sources/foo/bar/_whiz.abi3.so``, där ``sources`` är den plats som registrerats på ``sys.path``, relativt programpaketet. Den här modulen *måste* distribueras som ``Frameworks/foo.bar._whiz.framework/foo.bar._whiz`` (ramverkets namn skapas från modulens fullständiga importsökväg), med en ``Info.plist``\\-fil i katalogen ``.framework`` som identifierar binärfilen som ett ramverk. Modulen ``foo.bar._whiz`` skulle representeras på den ursprungliga platsen med en ``sources/foo/bar/_whiz.abi3.fwork`` markörfil, som innehåller sökvägen ``Frameworks/foo.bar._whiz/foo.bar._whiz``. Ramverket skulle också innehålla ``Frameworks/foo.bar._whiz.framework/foo.bar._whiz.origin``, som innehåller sökvägen till filen ``.fwork``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:deb8fc162a2cecb116c7db33dc49704a:l:sv",
+    "source": "When running on iOS, the Python interpreter will install an :class:`~importlib.machinery.AppleFrameworkLoader` that is able to read and import ``.fwork`` files. Once imported, the ``__file__`` attribute of the binary module will report as the location of the ``.fwork`` file. However, the :class:`~importlib.machinery.ModuleSpec` for the loaded module will report the ``origin`` as the location of the binary in the framework folder.",
+    "previous": "När du kör på iOS kommer Python-tolken att installera en :class:`~importlib.machinery.AppleFrameworkLoader` som kan läsa och importera ``.fwork``\\-filer. När den har importerats kommer attributet ``__file__`` i den binära modulen att rapportera platsen för filen ``.fwork``. Men :class:`~importlib.machinery.ModuleSpec` för den inlästa modulen kommer att rapportera ``origin`` som platsen för den binära filen i ramverksmappen.",
+    "proposal": "När du kör på iOS kommer Python-tolken att installera en :class:`~importlib.machinery.AppleFrameworkLoader` som kan läsa och importera ``.fwork``\\-filer. När den har importerats kommer attributet ``__file__`` i den binära modulen att rapportera platsen för filen ``.fwork``. Men :class:`~importlib.machinery.ModuleSpec` för den inlästa modulen kommer att rapportera ``origin`` som platsen för den binära filen i ramverksmappen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:98a9e1bc78b3abed5f5f287e52b33f11:l:sv",
+    "source": "Compiler stub binaries",
+    "previous": "Kompilatorns stubbinaries",
+    "proposal": "Stubbinarfiler för kompilatorn",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:0727d5e7f6304fc654bf4d295f518fbf:l:sv",
+    "source": "Xcode doesn't expose explicit compilers for iOS; instead, it uses an ``xcrun`` script that resolves to a full compiler path (e.g., ``xcrun --sdk iphoneos clang`` to get the ``clang`` for an iPhone device). However, using this script poses two problems:",
+    "previous": "Xcode exponerar inte explicita kompilatorer för iOS, utan använder istället ett ``xcrun`` -skript som löser till en fullständig kompilatorväg (t.ex. ``xcrun --sdk iphoneos clang`` för att få ``clang`` för en iPhone-enhet). Användningen av detta skript medför dock två problem:",
+    "proposal": "Xcode exponerar inte explicita kompilatorer för iOS, utan använder istället ett ``xcrun``-skript som ger en fullständig kompilatorväg (t.ex. ``xcrun --sdk iphoneos clang`` för att få ``clang`` för en iPhone-enhet). Användningen av detta skript medför dock två problem:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:c06811806cedd25b74c78bd298dfbe31:l:sv",
+    "source": "The output of ``xcrun`` includes paths that are machine specific, resulting in a sysconfig module that cannot be shared between users; and",
+    "previous": "Utdata från ``xcrun`` innehåller sökvägar som är maskinspecifika, vilket resulterar i en sysconfig-modul som inte kan delas mellan användare; och",
+    "proposal": "Utdata från ``xcrun`` innehåller sökvägar som är maskinspecifika, vilket resulterar i en sysconfig-modul som inte kan delas mellan användare; och",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:05cf94fbb03ba013ac221d3193e73dda:l:sv",
+    "source": "It results in ``CC``/``CPP``/``LD``/``AR`` definitions that include spaces. There is a lot of C ecosystem tooling that assumes that you can split a command line at the first space to get the path to the compiler executable; this isn't the case when using ``xcrun``.",
+    "previous": "Det resulterar i ``CC``/``CPP``/``LD``/``AR``\\-definitioner som innehåller mellanslag. Det finns många verktyg för C-ekosystem som förutsätter att du kan dela en kommandorad vid det första mellanslaget för att få sökvägen till kompilatorns körbara fil; detta är inte fallet när du använder ``xcrun``.",
+    "proposal": "Det resulterar i ``CC``/``CPP``/``LD``/``AR``\\-definitioner som innehåller mellanslag. Det finns många verktyg för C-ekosystem som förutsätter att du kan dela en kommandorad vid det första mellanslaget för att få sökvägen till kompilatorns körbara fil; detta är inte fallet när du använder ``xcrun``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:8376c293ea44ec2f991e504d18a78869:l:sv",
+    "source": "To avoid these problems, Python provided stubs for these tools. These stubs are shell script wrappers around the underingly ``xcrun`` tools, distributed in a ``bin`` folder distributed alongside the compiled iOS framework. These scripts are relocatable, and will always resolve to the appropriate local system paths. By including these scripts in the bin folder that accompanies a framework, the contents of the ``sysconfig`` module becomes useful for end-users to compile their own modules. When compiling third-party Python modules for iOS, you should ensure these stub binaries are on your path.",
+    "previous": "För att undvika dessa problem tillhandahöll Python stubbar för dessa verktyg. Dessa stubbar är skalskriptomslag runt de underliggande ``xcrun``\\-verktygen, som distribueras i en ``bin``\\-mapp som distribueras tillsammans med det kompilerade iOS-ramverket. Dessa skript är flyttbara och kommer alltid att lösa upp till lämpliga lokala systemsökvägar. Genom att inkludera dessa skript i bin-mappen som följer med ett ramverk blir innehållet i modulen ``sysconfig`` användbart för slutanvändare som vill kompilera sina egna moduler. När du kompilerar Python-moduler från tredje part för iOS bör du se till att dessa stubbinaries finns på din sökväg.",
+    "proposal": "För att undvika dessa problem tillhandahöll Python stubbar för dessa verktyg. Dessa stubbar är omslutande skalskript runt de underliggande ``xcrun``\\-verktygen, som distribueras i en ``bin``\\-mapp som distribueras tillsammans med det kompilerade iOS-ramverket. Dessa skript är flyttbara och kommer alltid att ange lämpliga lokala systemsökvägar. Genom att inkludera dessa skript i bin-mappen som följer med ett ramverk blir innehållet i modulen ``sysconfig`` användbart för slutanvändare som vill kompilera sina egna moduler. När du kompilerar Python-moduler från tredje part för iOS bör du se till att dessa binära stubbfiler finns på din sökväg.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:8d02af7f4313f9a7c6472d5e4f113455:l:sv",
+    "source": "Installing Python on iOS",
+    "previous": "Installera Python på iOS",
+    "proposal": "Installera Python på iOS",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:ff1bd9c7258634b7e49fff0c1350c83c:l:sv",
+    "source": "Tools for building iOS apps",
+    "previous": "Verktyg för att bygga iOS-appar",
+    "proposal": "Verktyg för att bygga iOS-appar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:a6be686393d2deb4bb004203ab9b8be3:l:sv",
+    "source": "Building for iOS requires the use of Apple's Xcode tooling. It is strongly recommended that you use the most recent stable release of Xcode. This will require the use of the most (or second-most) recently released macOS version, as Apple does not maintain Xcode for older macOS versions. The Xcode Command Line Tools are not sufficient for iOS development; you need a *full* Xcode install.",
+    "previous": "För att bygga för iOS krävs att du använder Apples Xcode-verktyg. Vi rekommenderar starkt att du använder den senaste stabila versionen av Xcode. Detta kräver att du använder den senaste (eller näst senaste) macOS-versionen, eftersom Apple inte underhåller Xcode för äldre macOS-versioner. Xcode Command Line Tools är inte tillräckligt för iOS-utveckling; du behöver en *fullständig* Xcode-installation.",
+    "proposal": "För att bygga för iOS krävs att du använder Apples Xcode-verktyg. Vi rekommenderar starkt att du använder den senaste stabila versionen av Xcode. Detta kräver att du använder den senaste (eller näst senaste) macOS-versionen, eftersom Apple inte underhåller Xcode för äldre macOS-versioner. Xcode Command Line Tools är inte tillräckligt för iOS-utveckling; du behöver en *fullständig* Xcode-installation.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:89adffe815c3b2909245eb47ae20adff:l:sv",
+    "source": "If you want to run your code on the iOS simulator, you'll also need to install an iOS Simulator Platform. You should be prompted to select an iOS Simulator Platform when you first run Xcode. Alternatively, you can add an iOS Simulator Platform by selecting from the Platforms tab of the Xcode Settings panel.",
+    "previous": "Om du vill köra din kod på iOS-simulatorn måste du också installera en iOS Simulator Platform. Du bör uppmanas att välja en iOS Simulator Platform när du först kör Xcode. Alternativt kan du lägga till en iOS-simulatorplattform genom att välja på fliken Plattformar i panelen Inställningar i Xcode.",
+    "proposal": "Om du vill köra din kod på iOS-simulatorn måste du också installera en plattform för iOS-simulatorn. Du bör uppmanas att välja en plattform för iOS-simulatorn när du först kör Xcode. Alternativt kan du lägga till en iOS-simulatorplattform genom att välja på fliken Plattformar i panelen Inställningar i Xcode.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:71a6ea9761325af0ef94323c4ce5a972:l:sv",
+    "source": "Adding Python to an iOS project",
+    "previous": "Lägga till Python i ett iOS-projekt",
+    "proposal": "Lägga till Python i ett iOS-projekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:6357163a7a1b27cd8024c5a7e1507f8d:l:sv",
+    "source": "Python can be added to any iOS project, using either Swift or Objective C. The following examples will use Objective C; if you are using Swift, you may find a library like `PythonKit <https://github.com/pvieito/PythonKit>`__ to be helpful.",
+    "previous": "Python kan läggas till i alla iOS-projekt med hjälp av antingen Swift eller Objective C. I följande exempel används Objective C; om du använder Swift kan du ha nytta av ett bibliotek som `PythonKit <https://github.com/pvieito/PythonKit>`__.",
+    "proposal": "Python kan läggas till i alla iOS-projekt med hjälp av antingen Swift eller Objective C. I följande exempel används Objective C; om du använder Swift kan du ha nytta av ett bibliotek som `PythonKit <https://github.com/pvieito/PythonKit>`__.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:238e54704e10952ecaf5988630d271c7:l:sv",
+    "source": "To add Python to an iOS Xcode project:",
+    "previous": "Så här lägger du till Python i ett iOS Xcode-projekt:",
+    "proposal": "Så här lägger du till Python i ett iOS Xcode-projekt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:fee1a3e524a2bba58abd7e3ad50f457d:l:sv",
+    "source": "Drag the ``XCframework`` into your iOS project. In the following instructions, we'll assume you've dropped the ``XCframework`` into the root of your project; however, you can use any other location that you want by adjusting paths as needed.",
+    "previous": "Dra ``XCframework`` in i ditt iOS-projekt. I följande instruktioner antar vi att du har släppt ``XCframework`` i roten till ditt projekt; du kan dock använda vilken annan plats du vill genom att justera sökvägar efter behov.",
+    "proposal": "Dra ``XCframework`` in i ditt iOS-projekt. I följande instruktioner antar vi att du har släppt ``XCframework`` i roten till ditt projekt; du kan dock använda vilken annan plats du vill genom att justera sökvägar efter behov.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:cfbc355fca1ca10ea00173c64c231afa:l:sv",
+    "source": "Add your application code as a folder in your Xcode project. In the following instructions, we'll assume that your user code is in a folder named ``app`` in the root of your project; you can use any other location by adjusting paths as needed. Ensure that this folder is associated with your app target.",
+    "previous": "Lägg till din applikationskod som en mapp i ditt Xcode-projekt. I följande instruktioner antar vi att din användarkod finns i en mapp med namnet ``app`` i roten av ditt projekt; du kan använda någon annan plats genom att justera sökvägar efter behov. Se till att den här mappen är kopplad till ditt appmål.",
+    "proposal": "Lägg till din applikationskod som en mapp i ditt Xcode-projekt. I följande instruktioner antar vi att din användarkod finns i en mapp med namnet ``app`` i roten av ditt projekt; du kan använda någon annan plats genom att justera sökvägar efter behov. Se till att den här mappen är kopplad till ditt appmål.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:088a4ab73dcb2946c9c2f0b0ea0df13d:l:sv",
+    "source": "Select the app target by selecting the root node of your Xcode project, then the target name in the sidebar that appears.",
+    "previous": "Välj appens mål genom att välja rotnoden i ditt Xcode-projekt och sedan målnamnet i sidofältet som visas.",
+    "proposal": "Välj appens mål genom att välja rotnoden i ditt Xcode-projekt och sedan målnamnet i sidofältet som visas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:bc8f34d548930333a90cf0aa23c2b22d:l:sv",
+    "source": "In the \"General\" settings, under \"Frameworks, Libraries and Embedded Content\", add ``Python.xcframework``, with \"Embed & Sign\" selected.",
+    "previous": "I inställningarna \"General\", under \"Frameworks, Libraries and Embedded Content\", lägg till ``Python.xcframework``, med \"Embed & Sign\" markerat.",
+    "proposal": "I inställningarna \"General\", under \"Frameworks, Libraries and Embedded Content\", lägg till ``Python.xcframework``, med \"Embed & Sign\" markerat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:bb7cb77942774ab39b0a3a48133607bb:l:sv",
+    "source": "In the \"Build Settings\" tab, modify the following:",
+    "previous": "På fliken \"Build Settings\" ändrar du följande:",
+    "proposal": "På fliken \"Build Settings\" ändrar du följande:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:e40791baffb4ffb6e7e7bdae659f4008:l:sv",
+    "source": "Build Options",
+    "previous": "Byggalternativ",
+    "proposal": "Byggalternativ",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:a23ff4a70675161431aa42e4b56256f6:l:sv",
+    "source": "User Script Sandboxing: No",
+    "previous": "Sandbox för användarskript: Nej",
+    "proposal": "Sandbox för användarskript: Nej",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:a3dc7579cee61700bb03de799dcbdfd8:l:sv",
+    "source": "Enable Testability: Yes",
+    "previous": "Aktivera testbarhet: Ja",
+    "proposal": "Aktivera testbarhet: Ja",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:351d56c311f3e492a3b4b18631ef6b53:l:sv",
+    "source": "Search Paths",
+    "previous": "Sökvägar",
+    "proposal": "Sökvägar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:60bef9744cf16e7e366570bfe72745ce:l:sv",
+    "source": "Framework Search Paths: ``$(PROJECT_DIR)``",
+    "previous": "Sökvägar för ramverk: ``$(PROJECT_DIR)``",
+    "proposal": "Sökvägar för ramverk: ``$(PROJECT_DIR)``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:87c7aa0412f259f81d22f9531bcecd08:l:sv",
+    "source": "Header Search Paths: ``\"$(BUILT_PRODUCTS_DIR)/Python.framework/Headers\"``",
+    "previous": "Sökvägar för rubriker: ``\"$(BUILT_PRODUCTS_DIR)/Python.framework/Headers\"``",
+    "proposal": "Sökvägar för huvudfiler: ``\"$(BUILT_PRODUCTS_DIR)/Python.framework/Headers\"``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:da8dc3480a13825b31dd6e404abf767b:l:sv",
+    "source": "Apple Clang - Warnings - All languages",
+    "previous": "Apple Clang - Varningar - Alla språk",
+    "proposal": "Apple Clang - Varningar - Alla språk",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:88ef41920040497bfb4c092a294e7633:l:sv",
+    "source": "Quoted Include In Framework Header: No",
+    "previous": "Quoted inkluderas i ramverkets huvud: Nej",
+    "proposal": "Quoted Include In Framework Header: Nej",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:ccaf06214a7d906ee32b6432a85cdd21:l:sv",
+    "source": "Add Objective C code to initialize and use a Python interpreter in embedded mode. You should ensure that:",
+    "previous": "Lägg till Objective C-kod för att initiera och använda en Python-tolk i inbäddat läge. Du bör se till att:",
+    "proposal": "Lägg till Objective C-kod för att initiera och använda en Python-tolk i inbäddat läge. Du bör se till att:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:88584f7436d6e3e6d2a2d604e9b39b4b:l:sv",
+    "source": "UTF-8 mode (:c:member:`PyPreConfig.utf8_mode`) is *enabled*;",
+    "previous": "UTF-8-läget (:c:member:`PyPreConfig.utf8_mode`) är *aktiverat*;",
+    "proposal": "UTF-8-läget (:c:member:`PyPreConfig.utf8_mode`) är *aktiverat*;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:4fe8a06a88822427fbca1b4bf31c0b94:l:sv",
+    "source": "Buffered stdio (:c:member:`PyConfig.buffered_stdio`) is *disabled*;",
+    "previous": "Buffered stdio (:c:member:`PyConfig.buffered_stdio`) är *inaktiverad*;",
+    "proposal": "Buffered stdio (:c:member:`PyConfig.buffered_stdio`) är *inaktiverad*;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:444887b8534d82ffb360bcd149d1260f:l:sv",
+    "source": "Writing bytecode (:c:member:`PyConfig.write_bytecode`) is *disabled*;",
+    "previous": "Skrivning av bytecode (:c:member:`PyConfig.write_bytecode`) är *inaktiverad*;",
+    "proposal": "Skrivning av bytekod (:c:member:`PyConfig.write_bytekod`) är *inaktiverad*;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:7f9f637fe1c4ec25e14c1ba8d5c67a2c:l:sv",
+    "source": "Signal handlers (:c:member:`PyConfig.install_signal_handlers`) are *enabled*;",
+    "previous": "Signalhanterare (:c:member:`PyConfig.install_signal_handlers`) är *aktiverade*;",
+    "proposal": "Signalhanterare (:c:member:`PyConfig.install_signal_handlers`) är *aktiverade*;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:3aca41c1e6e9aabb32e5b79d65b48c10:l:sv",
+    "source": "System logging (:c:member:`PyConfig.use_system_logger`) is *enabled* (optional, but strongly recommended; this is enabled by default);",
+    "previous": "Systemloggning (:c:member:`PyConfig.use_system_logger`) är *aktiverad* (valfritt, men rekommenderas starkt; detta är aktiverat som standard);",
+    "proposal": "Systemloggning (:c:member:`PyConfig.use_system_logger`) är *aktiverad* (valfritt, men rekommenderas starkt; detta är aktiverat som standard);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:72831c61dd838ca3d9146c2491fee2bc:l:sv",
+    "source": "Your app's bundle location can be determined using ``[[NSBundle mainBundle] resourcePath]``.",
+    "previous": "Appens bundle-plats kan bestämmas med hjälp av ``[[NSBundle mainBundle] resourcePath]``.",
+    "proposal": "Appens paketplats kan bestämmas med hjälp av ``[[NSBundle mainBundle] resourcePath]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:fe78ad0140cb4e9b69fe63d49ca26355:l:sv",
+    "source": "Testing a Python package",
+    "previous": "Testa ett Python-paket",
+    "proposal": "Testa ett Python-paket",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--ios:s:146cb1e3f1b44fb0b2654d3b179f38d6:l:sv",
+    "source": "You can then use the ``app-testbed`` folder to run the test suite for your app, For example, if ``module1.tests`` was the entry point to your test suite, you could run:",
+    "previous": "Du kan sedan använda mappen ``app-testbed`` för att köra testsviten för din app, Till exempel, om ``module1.tests`` var ingångspunkten till din testsvit, kan du köra:",
+    "proposal": "Du kan sedan använda mappen ``app-testbed`` för att köra testsviten för din app. Till exempel, om ``module1.tests`` var ingångspunkten till din testsvit, kan du köra:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
