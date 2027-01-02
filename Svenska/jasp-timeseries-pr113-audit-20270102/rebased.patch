@@ -1,0 +1,298 @@
+From b9cc7c9d98085109ff19d2f70595740e5085484a Mon Sep 17 00:00:00 2001
+From: Daniel Nylander <po@danielnylander.se>
+Date: Thu, 31 Dec 2026 11:42:34 +0100
+Subject: [PATCH 1/3] i18n: translate forecast warning and spectral axes
+
+---
+ DESCRIPTION            | 2 +-
+ NEWS.md                | 2 ++
+ R/ARIMATimeSeries.R    | 4 ++--
+ R/SpectralTimeSeries.R | 4 ++--
+ 4 files changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/DESCRIPTION b/DESCRIPTION
+index 1db3fc0..af75f52 100644
+--- a/DESCRIPTION
++++ b/DESCRIPTION
+@@ -1,7 +1,7 @@
+ Package: jaspTimeSeries
+ Type: Package
+ Title: Time Series Module for JASP
+-Version: 0.96.3.3
++Version: 0.96.3.4
+ Date: 2023-06-23
+ Author: Sophie Berkhout, Fridtjof Petersen, Henrik Godmann
+ Website: https://jasp-stats.org
+diff --git a/NEWS.md b/NEWS.md
+index 0372b60..ebe9662 100644
+--- a/NEWS.md
++++ b/NEWS.md
+@@ -28,6 +28,8 @@
+ * Updated module metadata to use the project website and a consistent package title.
+ 
+ ## Fixed
++* Made the insufficient-future-covariate warning a complete translatable sentence instead of constructing its plural with an English suffix.
++* Made the spectral plot's logarithmic frequency and power axis labels translatable.
+ * Changing only the fixed factors or the MCMC timeout in Bayesian state space models now refits the model, instead of possibly keeping the previous results.
+ * Stationarity tests now note when detrending invalidates their p-values. Each difference applied after detrending lowers the removed trend's degree by one. When the removed trend still has degree 2 or higher, all p-values are flagged, because the tests' reference distributions assume at most a linear trend. When it is linear, the KPSS Level p-value is flagged: that test assumes only the mean was removed, so its p-value is too large and it almost never rejects (this was already the case before); the KPSS Trend test applies instead.
+ * In Stationarity and Spectral analysis, the Time index and Date filters are now disabled while no Time variable is assigned, as in ARIMA; previously a broken condition left them always enabled, and choosing one gave an error.
+diff --git a/R/ARIMATimeSeries.R b/R/ARIMATimeSeries.R
+index 04459a1..c2938a4 100644
+--- a/R/ARIMATimeSeries.R
++++ b/R/ARIMATimeSeries.R
+@@ -552,8 +552,8 @@ ARIMATimeSeriesInternal <- function(jaspResults, dataset, options) {
+       if (options[["forecastLength"]] > availableForecasts) {
+         .quitAnalysis(
+           gettextf(
+-            "Not enough observations in the covariate%1$s. The maximum number of forecasts is %2$s.",
+-            ifelse(ncol(covariates) == 1L, "", "s"), availableForecasts
++            "Not enough observations in the covariate data. The maximum number of forecasts is %s.",
++            availableForecasts
+           )
+         )
+       }
+diff --git a/R/SpectralTimeSeries.R b/R/SpectralTimeSeries.R
+index 9537b0f..6af49b2 100644
+--- a/R/SpectralTimeSeries.R
++++ b/R/SpectralTimeSeries.R
+@@ -112,8 +112,8 @@ SpectralTimeSeriesInternal <- function(jaspResults, dataset, options) {
+ 
+   dat <- as.data.frame(apply(dat, 2, log))
+ 
+-  xName <- "log(Frequency)"
+-  yName <- "log(Power)"
++  xName <- gettext("log(Frequency)")
++  yName <- gettext("log(Power)")
+ 
+   xBreaks <- jaspGraphs::getPrettyAxisBreaks(dat$x)
+   yRange <- dat$y
+-- 
+2.55.0
+
+
+From 91c349125d8a396cc2bde8862f09eade4ae800c5 Mon Sep 17 00:00:00 2001
+From: Daniel Nylander <po@danielnylander.se>
+Date: Thu, 31 Dec 2026 11:58:13 +0100
+Subject: [PATCH 2/3] i18n: translate stationarity labels and seasonal
+ placeholder
+
+---
+ DESCRIPTION                     | 2 +-
+ NEWS.md                         | 4 +++-
+ R/ARIMATimeSeries.R             | 2 +-
+ R/StationarityTimeSeries.R      | 8 +++++---
+ inst/qml/bayesianStateSpace.qml | 2 +-
+ 5 files changed, 11 insertions(+), 7 deletions(-)
+
+diff --git a/DESCRIPTION b/DESCRIPTION
+index af75f52..a878bb5 100644
+--- a/DESCRIPTION
++++ b/DESCRIPTION
+@@ -1,7 +1,7 @@
+ Package: jaspTimeSeries
+ Type: Package
+ Title: Time Series Module for JASP
+-Version: 0.96.3.4
++Version: 0.96.3.6
+ Date: 2023-06-23
+ Author: Sophie Berkhout, Fridtjof Petersen, Henrik Godmann
+ Website: https://jasp-stats.org
+diff --git a/NEWS.md b/NEWS.md
+index ebe9662..ac6d549 100644
+--- a/NEWS.md
++++ b/NEWS.md
+@@ -28,8 +28,10 @@
+ * Updated module metadata to use the project website and a consistent package title.
+ 
+ ## Fixed
++* Made the stationarity-test labels translatable as complete strings rather than combining English descriptions and translated fragments.
++* Made the seasonal component's "Yearly" placeholder translatable.
+ * Made the insufficient-future-covariate warning a complete translatable sentence instead of constructing its plural with an English suffix.
+-* Made the spectral plot's logarithmic frequency and power axis labels translatable.
++* Made the spectral plot's logarithmic frequency and power axis labels and the ARIMA drift coefficient label translatable.
+ * Changing only the fixed factors or the MCMC timeout in Bayesian state space models now refits the model, instead of possibly keeping the previous results.
+ * Stationarity tests now note when detrending invalidates their p-values. Each difference applied after detrending lowers the removed trend's degree by one. When the removed trend still has degree 2 or higher, all p-values are flagged, because the tests' reference distributions assume at most a linear trend. When it is linear, the KPSS Level p-value is flagged: that test assumes only the mean was removed, so its p-value is too large and it almost never rejects (this was already the case before); the KPSS Trend test applies instead.
+ * In Stationarity and Spectral analysis, the Time index and Date filters are now disabled while no Time variable is assigned, as in ARIMA; previously a broken condition left them always enabled, and choosing one gave an error.
+diff --git a/R/ARIMATimeSeries.R b/R/ARIMATimeSeries.R
+index c2938a4..ade7151 100644
+--- a/R/ARIMATimeSeries.R
++++ b/R/ARIMATimeSeries.R
+@@ -302,7 +302,7 @@ ARIMATimeSeriesInternal <- function(jaspResults, dataset, options) {
+       }
+ 
+       if (hasDrift) {
+-        coefficients <- c(coefficients, "Drift")
++        coefficients <- c(coefficients, gettext("Drift"))
+         group <- c(group, TRUE)
+ 
+         # Drift should be on the second row if intercept, otherwise first row
+diff --git a/R/StationarityTimeSeries.R b/R/StationarityTimeSeries.R
+index 743fbc2..de3c169 100644
+--- a/R/StationarityTimeSeries.R
++++ b/R/StationarityTimeSeries.R
+@@ -210,9 +210,11 @@ StationarityTimeSeriesInternal <- function(jaspResults, dataset, options) {
+   jaspResults[["stationaryTable"]] <- stationaryTable
+ 
+   test <- c(
+-    "Augmented Dickey-Fuller t",
+-    paste("Phillips-Perron", c("regression coefficient \u03C1", "studentized \u03C4")),
+-    paste("Kwiatkowski-Phillips-Schmidt-Shin", c(gettext("Level"), gettext("Trend")), "\u03B7")
++    gettextf("Augmented Dickey-Fuller %s", "t"),
++    gettextf("Phillips-Perron regression coefficient %s", "\u03C1"),
++    gettextf("Phillips-Perron studentized %s", "\u03C4"),
++    gettextf("Kwiatkowski-Phillips-Schmidt-Shin Level %s", "\u03B7"),
++    gettextf("Kwiatkowski-Phillips-Schmidt-Shin Trend %s", "\u03B7")
+   )
+ 
+   null <- c(
+diff --git a/inst/qml/bayesianStateSpace.qml b/inst/qml/bayesianStateSpace.qml
+index 4b22589..d1471ee 100644
+--- a/inst/qml/bayesianStateSpace.qml
++++ b/inst/qml/bayesianStateSpace.qml
+@@ -204,7 +204,7 @@ Form
+ 				{
+ 					name: "name"
+ 					fieldWidth: 80 * preferencesModel.uiScale
+-					placeholderText: "Yearly"
++					placeholderText: qsTr("Yearly")
+ 				}
+ 
+ 				IntegerField
+-- 
+2.55.0
+
+
+From 0d8d1a65204dde865820fef200d99710bd983ca9 Mon Sep 17 00:00:00 2001
+From: Daniel Nylander <po@danielnylander.se>
+Date: Fri, 1 Jan 2027 08:41:36 +0100
+Subject: [PATCH 3/3] test: cover TimeSeries localization contracts
+
+---
+ .../test-regression-arimatimeseries.R         | 46 +++++++++++++++++++
+ .../test-regression-spectraltimeseries.R      | 21 +++++++++
+ .../test-regression-stationaritytimeseries.R  | 30 ++++++++++++
+ 3 files changed, 97 insertions(+)
+ create mode 100644 tests/testthat/test-regression-spectraltimeseries.R
+
+diff --git a/tests/testthat/test-regression-arimatimeseries.R b/tests/testthat/test-regression-arimatimeseries.R
+index 807ac70..ade7da8 100644
+--- a/tests/testthat/test-regression-arimatimeseries.R
++++ b/tests/testthat/test-regression-arimatimeseries.R
+@@ -765,3 +765,49 @@ test_that("ARIMA defaults omit missing residuals only for diagnostics and report
+   expect_equal(match("residContainer_residualLjungBoxMissingNote", order), match("residContainer_ljungPlot", order) + 1L)
+   expect_identical(serialize(input, NULL), before)
+ })
++
++# Localization contract: real production functions with plain R output collectors.
++test_that("ARIMA drift coefficient labels reach the translator", {
++  fit <- forecast::Arima(c(3, 4, 2, 5, 6, 4, 7, 5, 8, 9),
++                        order = c(0, 1, 0), include.drift = TRUE)
++  table <- new.env(parent = emptyenv())
++  table$rows <- NULL
++  table$dependOn <- function(...) invisible(NULL)
++  table$addColumnInfo <- function(...) invisible(NULL)
++  table$addFootnote <- function(...) invisible(NULL)
++  table$addRows <- function(rows, ...) table$rows <- rbind(table$rows, rows)
++  builder <- getFromNamespace(".tsCreateTableCoefficients", "jaspTimeSeries")
++  scope <- new.env(parent = environment(builder))
++  scope$createJaspTable <- function(...) table
++  scope$gettext <- function(message, ...) if (message == "Drift") "i18n drift" else message
++  environment(builder) <- scope
++  builder(new.env(parent = emptyenv()), fit, NULL,
++          list(intercept = TRUE, covariates = character()), TRUE, 1L, character())
++  expect_identical(table$rows$coefficients, "i18n drift")
++  expect_equal(table$rows$estimate, unname(fit$coef))
++  expect_equal(table$rows$SE, unname(sqrt(diag(fit$var.coef))))
++})
++
++test_that("ARIMA forecast limits use a whole covariate-data translation", {
++  forecast <- getFromNamespace(".tsForecasts", "jaspTimeSeries")
++  scope <- new.env(parent = environment(forecast))
++  scope$.quitAnalysis <- function(message) stop(message, call. = FALSE)
++  scope$gettextf <- function(format, ...) {
++    if (format == "Not enough observations in the covariate data. The maximum number of forecasts is %s.")
++      format <- "i18n forecast maximum %s"
++    sprintf(format, ...)
++  }
++  environment(forecast) <- scope
++  for (columns in 1:2) for (available in 1:2) {
++    raw <- data.frame(y = seq_len(10L + available), t = seq_len(10L + available))
++    for (column in seq_len(columns)) raw[[paste0("xreg", column)]] <- raw$t + column
++    options <- list(time = "", covariates = paste0("x", seq_len(columns)),
++                    forecastLength = available + 1L)
++    actual <- tryCatch({
++      forecast(NULL, raw[seq_len(10L), , drop = FALSE], raw, options,
++               new.env(parent = emptyenv()), TRUE)
++      NULL
++    }, error = function(error) conditionMessage(error))
++    expect_identical(actual, paste("i18n forecast maximum", available))
++  }
++})
+diff --git a/tests/testthat/test-regression-spectraltimeseries.R b/tests/testthat/test-regression-spectraltimeseries.R
+new file mode 100644
+index 0000000..7057b4e
+--- /dev/null
++++ b/tests/testthat/test-regression-spectraltimeseries.R
+@@ -0,0 +1,21 @@
++
++# A real spectrum is cached in a plain R collector; no native output object is constructed.
++test_that("Spectral logarithmic axes translate without changing the plotted spectrum", {
++  series <- withr::with_seed(801, stats::rnorm(64))
++  spectrum <- stats::spec.pgram(series, plot = FALSE, taper = 0)
++  results <- new.env(parent = emptyenv())
++  results$spectralResultWithMissingValues <- list(object = list(spectrum = spectrum))
++  plot <- new.env(parent = emptyenv())
++  builder <- getFromNamespace(".tsFillPowerSpectralDensity", "jaspTimeSeries")
++  scope <- new.env(parent = environment(builder))
++  scope$gettext <- function(message, ...) {
++    switch(message, "log(Frequency)" = "i18n log frequency", "log(Power)" = "i18n log power", message)
++  }
++  environment(builder) <- scope
++  builder(plot, results, data.frame(y = series),
++          list(whiteNoise = FALSE, pinkNoise = FALSE, brownNoise = FALSE), TRUE)
++  expect_identical(plot$plotObject$scales$get_scales("x")$name, "i18n log frequency")
++  expect_identical(plot$plotObject$scales$get_scales("y")$name, "i18n log power")
++  expect_equal(plot$plotObject$data$x, log(spectrum$freq))
++  expect_equal(plot$plotObject$data$y, log(spectrum$spec))
++})
+diff --git a/tests/testthat/test-regression-stationaritytimeseries.R b/tests/testthat/test-regression-stationaritytimeseries.R
+index 93a63ae..b0e9aa6 100644
+--- a/tests/testthat/test-regression-stationaritytimeseries.R
++++ b/tests/testthat/test-regression-stationaritytimeseries.R
+@@ -266,3 +266,33 @@ test_that("Stationarity plots use higher-order differences with Time and missing
+     expect_true(!is.null(actual$result$results$timeSortingNote))
+   }
+ })
++
++# Whole messages keep the test names and their mathematical symbols together.
++test_that("Stationarity placeholders translate complete test names", {
++  translations <- c(
++    "Augmented Dickey-Fuller %s" = "i18n ADF %s",
++    "Phillips-Perron regression coefficient %s" = "i18n PP regression %s",
++    "Phillips-Perron studentized %s" = "i18n PP studentized %s",
++    "Kwiatkowski-Phillips-Schmidt-Shin Level %s" = "i18n KPSS level %s",
++    "Kwiatkowski-Phillips-Schmidt-Shin Trend %s" = "i18n KPSS trend %s"
++  )
++  table <- new.env(parent = emptyenv())
++  table$rows <- NULL
++  table$dependOn <- function(...) invisible(NULL)
++  table$addColumnInfo <- function(...) invisible(NULL)
++  table$addRows <- function(rows, ...) table$rows <- rbind(table$rows, rows)
++  builder <- getFromNamespace(".tsCreateTableStationarityTests", "jaspTimeSeries")
++  scope <- new.env(parent = environment(builder))
++  scope$createJaspTable <- function(...) table
++  scope$gettextf <- function(format, ...) {
++    if (format %in% names(translations)) format <- translations[[format]]
++    sprintf(format, ...)
++  }
++  environment(builder) <- scope
++  options <- list(adfTest = TRUE, ppTestRegressionCoefficient = TRUE,
++                  ppTestStudentized = TRUE, kpssLevel = TRUE, kpssTrend = TRUE)
++  builder(new.env(parent = emptyenv()), NULL, options, FALSE, 1L, character())
++  expect_identical(table$rows$test, c("i18n ADF t", "i18n PP regression \u03c1",
++    "i18n PP studentized \u03c4", "i18n KPSS level \u03b7", "i18n KPSS trend \u03b7"))
++  expect_identical(row.names(table$rows), paste0("row", 1:5))
++})
+-- 
+2.55.0
+
