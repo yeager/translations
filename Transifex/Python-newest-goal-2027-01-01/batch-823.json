@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--intro:s:53fb2a9ff90cdf48caecdb064bfa1525:l:sv",
+    "source": "The properties and behavior of Python on WebAssembly platforms depend on the `Emscripten`_-SDK or `WASI`_-SDK version, WASM runtimes (browser, NodeJS, `wasmtime`_), and Python build time flags. WebAssembly, Emscripten, and WASI are evolving standards; some features like networking may be supported in the future.",
+    "previous": "Pythons egenskaper och beteende på WebAssembly-plattformar beror på `Emscripten`_-SDK- eller `WASI`_-SDK-versionen, WASM-runtimes (webbläsare, NodeJS, `wasmtime`_) och Pythons byggtidsflaggor. WebAssembly, Emscripten och WASI är standarder under utveckling; vissa funktioner, t.ex. nätverk, kan komma att stödjas i framtiden.",
+    "proposal": "Pythons egenskaper och beteende på WebAssembly-plattformar beror på versionen av `Emscripten`_- eller `WASI`_-SDK:t, WASM-körmiljön (webbläsare, NodeJS, `wasmtime`_) och flaggorna som användes när Python byggdes. WebAssembly, Emscripten och WASI är standarder under utveckling. Vissa funktioner, till exempel nätverk, kan komma att stödjas i framtiden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--intro:s:a98bd9693a44e47ac6704a68f8bd7fa2:l:sv",
+    "source": "For Python in the browser, users should consider `Pyodide`_ or `PyScript`_. PyScript is built on top of Pyodide, which itself is built on top of CPython and Emscripten. Pyodide provides access to browsers' JavaScript and DOM APIs as well as limited networking capabilities with JavaScript's ``XMLHttpRequest`` and ``Fetch`` APIs.",
+    "previous": "För Python i webbläsaren bör användarna överväga `Pyodide`_ eller `PyScript`_. PyScript är byggt ovanpå Pyodide, som i sin tur är byggt ovanpå CPython och Emscripten. Pyodide ger tillgång till webbläsarnas JavaScript och DOM API:er samt begränsade nätverksfunktioner med JavaScript:s ``XMLHttpRequest`` och ``Fetch`` API:er.",
+    "proposal": "För Python i webbläsaren kan du överväga `Pyodide`_ eller `PyScript`_. PyScript bygger på Pyodide, som i sin tur bygger på CPython och Emscripten. Pyodide ger tillgång till webbläsarnas JavaScript- och DOM-API:er samt begränsade nätverksfunktioner via JavaScripts `XMLHttpRequest`- och `Fetch`-API:er.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--intro:s:d5ac640d4bbbcb083a8723486e106f69:l:sv",
+    "source": "Process-related APIs are not available or always fail with an error. That includes APIs that spawn new processes (:func:`~os.fork`, :func:`~os.execve`), wait for processes (:func:`~os.waitpid`), send signals (:func:`~os.kill`), or otherwise interact with processes. The :mod:`subprocess` is importable but does not work.",
+    "previous": "Processrelaterade API:er är inte tillgängliga eller misslyckas alltid med ett fel. Det inkluderar API:er som skapar nya processer (:func:`~os.fork`, :func:`~os.execve`), väntar på processer (:func:`~os.waitpid`), skickar signaler (:func:`~os.kill`) eller på annat sätt interagerar med processer. Modulen :mod:`subprocess` är importerbar men fungerar inte.",
+    "proposal": "Processrelaterade API:er är inte tillgängliga eller misslyckas alltid med ett fel. Det inkluderar API:er som skapar nya processer (:func:`~os.fork`, :func:`~os.execve`), väntar på processer (:func:`~os.waitpid`), skickar signaler (:func:`~os.kill`) eller på annat sätt interagerar med processer. Modulen :mod:`subprocess` är importerbar men fungerar inte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--intro:s:13a6f065affaa41ec12df2e2513ed285:l:sv",
+    "source": "The :mod:`socket` module is available, but is limited and behaves differently from other platforms. On Emscripten, sockets are always non-blocking and require additional JavaScript code and helpers on the server to proxy TCP through WebSockets; see `Emscripten Networking`_ for more information. WASI snapshot preview 1 only permits sockets from an existing file descriptor.",
+    "previous": "Modulen :mod:`socket` finns tillgänglig, men den är begränsad och beter sig annorlunda än på andra plattformar. På Emscripten är sockets alltid icke-blockerande och kräver ytterligare JavaScript-kod och hjälpare på servern för att proxy TCP genom WebSockets; se `Emscripten Networking`_ för mer information. WASI snapshot preview 1 tillåter endast sockets från en befintlig filbeskrivare.",
+    "proposal": "Modulen :mod:`socket` finns tillgänglig, men den är begränsad och beter sig annorlunda än på andra plattformar. På Emscripten är sockets alltid icke-blockerande och kräver ytterligare JavaScript-kod och hjälpare på servern för att proxy TCP genom WebSockets; se `Emscripten Networking`_ för mer information. WASI snapshot preview 1 tillåter endast sockets från en befintlig filbeskrivare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--intro:s:fcc81ef6fc46c8760a40178a8c21e2aa:l:sv",
+    "source": "Some functions are stubs that either don't do anything and always return hardcoded values.",
+    "previous": "Vissa funktioner är stubbar som antingen inte gör någonting och alltid returnerar hårdkodade värden.",
+    "proposal": "Vissa funktioner är stubbar som antingen inte gör någonting och alltid returnerar hårdkodade värden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--intro:s:1ce5f750b6d97c09a456fbede3ec06b9:l:sv",
+    "source": "Functions related to file descriptors, file permissions, file ownership, and links are limited and don't support some operations. For example, WASI does not permit symlinks with absolute file names.",
+    "previous": "Funktioner relaterade till filbeskrivningar, filbehörigheter, filägande och länkar är begränsade och stöder inte vissa operationer. WASI tillåter t.ex. inte symlinks med absoluta filnamn.",
+    "proposal": "Funktioner för filbeskrivare, filbehörigheter, filägande och länkar är begränsade och stöder inte vissa operationer. WASI tillåter till exempel inte symboliska länkar med absoluta filnamn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--intro:s:6f8fbefb59f2655de83f9a033899badd:l:sv",
+    "source": "Mobile platforms",
+    "previous": "Mobila plattformar",
+    "proposal": "Mobila plattformar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--intro:s:bb2f0d9869621b1040966a649de4d83f:l:sv",
+    "source": "Android and iOS are, in most respects, POSIX operating systems. File I/O, socket handling, and threading all behave as they would on any POSIX operating system. However, there are several major differences:",
+    "previous": "Android och iOS är i de flesta avseenden POSIX-operativsystem. Fil-I/O, socket-hantering och trådning fungerar på samma sätt som i alla POSIX-operativsystem. Det finns dock flera stora skillnader:",
+    "proposal": "Android och iOS är i de flesta avseenden POSIX-operativsystem. Fil-I/O, socket-hantering och trådning fungerar på samma sätt som i alla POSIX-operativsystem. Det finns dock flera stora skillnader:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--intro:s:b0b08bc8a3c2999acd92609db4c61688:l:sv",
+    "source": "Mobile platforms can only use Python in \"embedded\" mode. There is no Python REPL, and no ability to use separate executables such as :program:`python` or :program:`pip`. To add Python code to your mobile app, you must use the :ref:`Python embedding API <embedding>`. For more details, see :ref:`using-android` and :ref:`using-ios`.",
+    "previous": "Mobila plattformar kan bara använda Python i \"inbäddat\" läge. Det finns ingen Python REPL och ingen möjlighet att använda separata körbara filer som :program:`python` eller :program:`pip`. Om du vill lägga till Python-kod i din mobilapp måste du använda :ref:`Python embedding API <embedding>`. För mer information, se :ref:`using-android` och :ref:`using-ios`.",
+    "proposal": "Mobila plattformar kan bara använda Python i \"inbäddat\" läge. Det finns ingen Python REPL och ingen möjlighet att använda separata körbara filer som :program:`python` eller :program:`pip`. Om du vill lägga till Python-kod i din mobilapp måste du använda :ref:`Python embedding API <embedding>`. För mer information, se :ref:`using-android` och :ref:`using-ios`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--intro:s:6843deb84e03e3ac3f2d9e54ad6db2df:l:sv",
+    "source": "Subprocesses:",
+    "previous": "Underprocesser:",
+    "proposal": "Underprocesser:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--intro:s:6857cc7de12be68584ef419c2c2d6ef0:l:sv",
+    "source": "On Android, creating subprocesses is possible but `officially unsupported <https://issuetracker.google.com/issues/128554619#comment4>`__. In particular, Android does not support any part of the System V IPC API, so :mod:`multiprocessing` is not available.",
+    "previous": "På Android är det möjligt att skapa underprocesser, men det `stöds inte officiellt <https://issuetracker.google.com/issues/128554619#comment4>`__. I synnerhet stöder Android inte någon del av System V IPC API, så :mod:`multiprocessing` är inte tillgängligt.",
+    "proposal": "På Android är det möjligt att skapa underprocesser, men det `stöds inte officiellt <https://issuetracker.google.com/issues/128554619#comment4>`__. I synnerhet stöder Android inte någon del av System V IPC API, så :mod:`multiprocessing` är inte tillgängligt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--intro:s:43330adea5d1ca241289ea485187ec8f:l:sv",
+    "source": "An iOS app cannot use any form of subprocessing, multiprocessing, or inter-process communication. If an iOS app attempts to create a subprocess, the process creating the subprocess will either lock up, or crash. An iOS app has no visibility of other applications that are running, nor any ability to communicate with other running applications, outside of the iOS-specific APIs that exist for this purpose.",
+    "previous": "En iOS-app kan inte använda någon form av subprocessing, multiprocessing eller kommunikation mellan processer. Om en iOS-app försöker skapa en subprocess kommer den process som skapar subprocessen antingen att låsas eller krascha. En iOS-app har ingen insyn i andra applikationer som körs eller någon möjlighet att kommunicera med andra applikationer som körs, utöver de iOS-specifika API:er som finns för detta ändamål.",
+    "proposal": "En iOS-app kan inte använda underprocesser, flera processer eller kommunikation mellan processer. Om en iOS-app försöker skapa en underprocess kommer processen som skapar den antingen att låsa sig eller krascha. En iOS-app kan varken se andra appar som körs eller kommunicera med dem, utöver via de iOS-specifika API:er som finns för detta ändamål.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--intro:s:0fec282411df70e94e88e9f67ee89412:l:sv",
+    "source": "Mobile apps have limited access to modify system resources (such as the system clock). These resources will often be *readable*, but attempts to modify those resources will usually fail.",
+    "previous": "Mobilappar har begränsad tillgång till att modifiera systemresurser (t.ex. systemklockan). Dessa resurser är ofta *läsbara*, men försök att ändra dessa resurser misslyckas vanligtvis.",
+    "proposal": "Mobilappar har begränsad tillgång till att modifiera systemresurser (t.ex. systemklockan). Dessa resurser är ofta *läsbara*, men försök att ändra dessa resurser misslyckas vanligtvis.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--intro:s:34d55902aeb5d71f852e42671e9e3ba9:l:sv",
+    "source": "Console input and output:",
+    "previous": "Konsolens in- och utmatning:",
+    "proposal": "Konsolens in- och utmatning:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--intro:s:fe403473bd09bbb6cb49b3136714b0cf:l:sv",
+    "source": "On Android, the native ``stdout`` and ``stderr`` are not connected to anything, so Python installs its own streams which redirect messages to the system log. These can be seen under the tags ``python.stdout`` and ``python.stderr`` respectively.",
+    "previous": "På Android är de inbyggda ``stdout`` och ``stderr`` inte kopplade till någonting, så Python installerar sina egna strömmar som omdirigerar meddelanden till systemloggen. Dessa kan ses under taggarna ``python.stdout`` respektive ``python.stderr``.",
+    "proposal": "På Android är de inbyggda ``stdout`` och ``stderr`` inte kopplade till någonting, så Python installerar sina egna strömmar som omdirigerar meddelanden till systemloggen. Dessa kan ses under taggarna ``python.stdout`` respektive ``python.stderr``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--intro:s:8e6b0c508024dd0965f80e4b9100bd9b:l:sv",
+    "source": "iOS apps have a limited concept of console output. ``stdout`` and ``stderr`` *exist*, and content written to ``stdout`` and ``stderr`` will be visible in logs when running in Xcode, but this content *won't* be recorded in the system log. If a user who has installed your app provides their app logs as a diagnostic aid, they will not include any detail written to ``stdout`` or ``stderr``.",
+    "previous": "iOS-appar har ett begränsat koncept för konsolutmatning. ``stdout`` och ``stderr`` *existerar*, och innehåll som skrivs till ``stdout`` och ``stderr`` kommer att synas i loggar när de körs i Xcode, men detta innehåll *kommer* inte att registreras i systemloggen. Om en användare som har installerat din app tillhandahåller sina apploggar som ett diagnostiskt hjälpmedel kommer de inte att innehålla några detaljer som skrivits till ``stdout`` eller ``stderr``.",
+    "proposal": "iOS-appar har begränsat stöd för konsolutdata. `stdout` och `stderr` *finns*, och innehåll som skrivs till dem syns i loggarna när appen körs i Xcode, men innehållet *registreras inte* i systemloggen. Om en användare som installerat din app tillhandahåller apploggar som diagnostikhjälp innehåller de inga uppgifter som skrivits till `stdout` eller `stderr`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--intro:s:04e82ea6a5af68acd45faa93915957f9:l:sv",
+    "source": "Mobile apps have no usable ``stdin`` at all. While apps can display an on-screen keyboard, this is a software feature, not something that is attached to ``stdin``.",
+    "previous": "Mobilappar har ingen användbar ``stdin`` överhuvudtaget. Även om appar kan visa ett tangentbord på skärmen är detta en programvarufunktion, inte något som är kopplat till ``stdin``.",
+    "proposal": "Mobilappar har ingen användbar ``stdin`` överhuvudtaget. Även om appar kan visa ett tangentbord på skärmen är detta en programvarufunktion, inte något som är kopplat till ``stdin``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--intro:s:aa2468f674706a6d16652642a6563d33:l:sv",
+    "source": "As a result, Python modules that involve console manipulation (such as :mod:`curses` and :mod:`readline`) are not available on mobile platforms.",
+    "previous": "Därför är Python-moduler som innebär konsolmanipulation (t.ex. :mod:`curses` och :mod:`readline`) inte tillgängliga på mobila plattformar.",
+    "proposal": "Därför är Python-moduler som innebär konsolmanipulation (t.ex. :mod:`curses` och :mod:`readline`) inte tillgängliga på mobila plattformar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:a606c6aa8fdfba138acf5d01df6189ed:l:sv",
+    "source": ":mod:`!io` --- Core tools for working with streams",
+    "previous": ":mod:`!io` --- Kärnverktyg för att arbeta med strömmar",
+    "proposal": ":mod:`!io` --- Kärnverktyg för att arbeta med strömmar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:fe2d418e04c705e739b3291d11d827c9:l:sv",
+    "source": "**Source code:** :source:`Lib/io.py`",
+    "previous": "**Källkod:** :source:`Lib/io.py`",
+    "proposal": "**Källkod:** :source:`Lib/io.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:349c80369e23ae493cb4112ef996a75b:l:sv",
+    "source": "Overview",
+    "previous": "Översikt",
+    "proposal": "Översikt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:00f7557381eea2c4448fc40512a36b53:l:sv",
+    "source": "Independent of its category, each concrete stream object will also have various capabilities: it can be read-only, write-only, or read-write. It can also allow arbitrary random access (seeking forwards or backwards to any location), or only sequential access (for example in the case of a socket or pipe).",
+    "previous": "Oberoende av sin kategori kommer varje konkret strömobjekt också att ha olika funktioner: det kan vara skrivskyddat, skrivskyddat eller skrivskyddat. Det kan också tillåta godtycklig slumpmässig åtkomst (sökning framåt eller bakåt till valfri plats), eller endast sekventiell åtkomst (till exempel i fallet med en socket eller pipe).",
+    "proposal": "Oavsett kategori har varje konkret strömobjekt också olika funktioner. Det kan vara enbart läsbart, enbart skrivbart eller både läsbart och skrivbart. Det kan också tillåta godtycklig direktåtkomst (förflyttning framåt eller bakåt till valfri position) eller endast sekventiell åtkomst, som för en socket eller ett rör.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:84058710436eaafc97425ed53bf5cdd9:l:sv",
+    "source": "All streams are careful about the type of data you give to them.  For example giving a :class:`str` object to the :meth:`!write` method of a binary stream will raise a :exc:`TypeError`.  So will giving a :class:`bytes` object to the :meth:`!write` method of a text stream.",
+    "previous": "Alla strömmar är försiktiga med vilken typ av data du ger till dem.  Om du till exempel ger ett :class:`str`\\-objekt till :meth:`!write`\\-metoden för en binär ström kommer ett :exc:`TypeError` att uppstå.  Detsamma gäller om man ger ett :class:`bytes`\\-objekt till :meth:`!write`\\-metoden för en textström.",
+    "proposal": "Alla strömmar kräver rätt datatyp. Om du till exempel ger ett :class:`str`-objekt till en binär ströms :meth:`!write`-metod reses ett :exc:`TypeError`. Detsamma gäller om du ger ett :class:`bytes`-objekt till en textströms :meth:`!write`-metod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:4e2d99776ac4db9e4d6bfe42bdbda7e7:l:sv",
+    "source": "Operations that used to raise :exc:`IOError` now raise :exc:`OSError`, since :exc:`IOError` is now an alias of :exc:`OSError`.",
+    "previous": "Operationer som tidigare gav upphov till :exc:`IOError` ger nu upphov till :exc:`OSError`, eftersom :exc:`IOError` nu är ett alias för :exc:`OSError`.",
+    "proposal": "Operationer som tidigare gav upphov till :exc:`IOError` ger nu upphov till :exc:`OSError`, eftersom :exc:`IOError` nu är ett alias för :exc:`OSError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:531e62beefb02460ed85beb511c0a651:l:sv",
+    "source": "Text I/O",
+    "previous": "Text I/O",
+    "proposal": "Text I/O",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:d60bf7c95b6af6911816e831a05df13f:l:sv",
+    "source": "Text I/O expects and produces :class:`str` objects.  This means that whenever the backing store is natively made of bytes (such as in the case of a file), encoding and decoding of data is made transparently as well as optional translation of platform-specific newline characters.",
+    "previous": "Text-I/O förväntar sig och producerar :class:`str`\\-objekt.  Detta innebär att när backing-lagret är uppbyggt av bytes (som i fallet med en fil), sker kodning och avkodning av data på ett transparent sätt, liksom valfri översättning av plattformsspecifika newline-tecken.",
+    "proposal": "Text-I/O tar emot och producerar :class:`str`-objekt. När den underliggande lagringen består av byte, som för en fil, kodas och avkodas data automatiskt och plattformsspecifika radslutstecken kan vid behov översättas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:75fa35e65822a817c03bfe2e0cf1e0b3:l:sv",
+    "source": "The easiest way to create a text stream is with :meth:`open`, optionally specifying an encoding::",
+    "previous": "Det enklaste sättet att skapa en textström är med :meth:`open`, med möjlighet att ange en kodning::",
+    "proposal": "Det enklaste sättet att skapa en textström är med :meth:`open`, med möjlighet att ange en kodning::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:2899e188782f15987357f9e07c69fe9e:l:sv",
+    "source": "f = open(\"myfile.txt\", \"r\", encoding=\"utf-8\")",
+    "previous": "f = open(\"myfile.txt\", \"r\", encoding=\"utf-8\")",
+    "proposal": "f = open(\"myfile.txt\", \"r\", encoding=\"utf-8\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:7bf77e2237eea18996cfc549afa50ab4:l:sv",
+    "source": "In-memory text streams are also available as :class:`StringIO` objects::",
+    "previous": "Textflöden i minnet finns också tillgängliga som :class:`StringIO`\\-objekt::",
+    "proposal": "Textströmmar i minnet finns också som :class:`StringIO`-objekt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:75cd03399b1df3b83c3966cb255028e1:l:sv",
+    "source": "f = io.StringIO(\"some initial text data\")",
+    "previous": "f = io.StringIO(\"några inledande textdata\")",
+    "proposal": "f = io.StringIO(\"some initial text data\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:ef80dd6e688462baf4b95c55b3da6a5b:l:sv",
+    "source": "When working with a non-blocking stream, be aware that read operations on text I/O objects might raise a :exc:`BlockingIOError` if the stream cannot perform the operation immediately.",
+    "previous": "När du arbetar med en icke-blockerande ström bör du vara medveten om att läsoperationer på text-I/O-objekt kan ge upphov till ett :exc:`BlockingIOError` om strömmen inte kan utföra operationen omedelbart.",
+    "proposal": "När du arbetar med en icke-blockerande ström bör du vara medveten om att läsoperationer på text-I/O-objekt kan ge upphov till ett :exc:`BlockingIOError` om strömmen inte kan utföra operationen omedelbart.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:639a48e0a1fc9eb6fd3d21e3b473cc61:l:sv",
+    "source": "The text stream API is described in detail in the documentation of :class:`TextIOBase`.",
+    "previous": "API:et för textströmmar beskrivs i detalj i dokumentationen för :class:`TextIOBase`.",
+    "proposal": "API:et för textströmmar beskrivs i detalj i dokumentationen för :class:`TextIOBase`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:ae5e3d11d0e2213e28fd4ae35e27d68f:l:sv",
+    "source": "Binary I/O",
+    "previous": "Binär I/O",
+    "proposal": "Binär I/O",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:ef657038fb36ee003f60012f33557496:l:sv",
+    "source": "Binary I/O (also called *buffered I/O*) expects :term:`bytes-like objects <bytes-like object>` and produces :class:`bytes` objects.  No encoding, decoding, or newline translation is performed.  This category of streams can be used for all kinds of non-text data, and also when manual control over the handling of text data is desired.",
+    "previous": "Binär I/O (även kallad *buffrad I/O*) förväntar sig :term:`bytesliknande objekt <bytes-like object>` och producerar :class:`bytes`\\-objekt.  Ingen kodning, avkodning eller översättning av nya rader utförs.  Denna kategori av strömmar kan användas för alla typer av data som inte är textdata och även när manuell kontroll över hanteringen av textdata önskas.",
+    "proposal": "Binär I/O (även kallad *buffrad I/O*) tar emot :term:`bytes-like objects <bytes-like object>` och producerar :class:`bytes`-objekt. Ingen kodning, avkodning eller översättning av radslut utförs. Dessa strömmar kan användas för alla slags data som inte är text och när du vill hantera textdata manuellt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:f847c9d20afe1d735706e14d1f841358:l:sv",
+    "source": "The easiest way to create a binary stream is with :meth:`open` with ``'b'`` in the mode string::",
+    "previous": "Det enklaste sättet att skapa en binär ström är med :meth:`open` med ``'b'`` i läget string::",
+    "proposal": "Det enklaste sättet att skapa en binär ström är med :meth:`open` och `'b'` i lägessträngen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:038fb93357d069895b15ed94fc6e77bc:l:sv",
+    "source": "f = open(\"myfile.jpg\", \"rb\")",
+    "previous": "f = open(\"minfil.jpg\", \"rb\")",
+    "proposal": "f = open(\"myfile.jpg\", \"rb\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:b093ba6d95f3b0d142501bdf86756638:l:sv",
+    "source": "In-memory binary streams are also available as :class:`BytesIO` objects::",
+    "previous": "Binära strömmar i minnet finns också tillgängliga som :class:`BytesIO`\\-objekt::",
+    "proposal": "Binära strömmar i minnet finns också tillgängliga som :class:`BytesIO`\\-objekt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:d083528653724f2f08757ba4b192f85c:l:sv",
+    "source": "The binary stream API is described in detail in the docs of :class:`BufferedIOBase`.",
+    "previous": "API:et för binära strömmar beskrivs i detalj i dokumentationen för :class:`BufferedIOBase`.",
+    "proposal": "API:et för binära strömmar beskrivs i detalj i dokumentationen för :class:`BufferedIOBase`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:a1c6bec9781bb1c64b6146f75a25c41b:l:sv",
+    "source": "Other library modules may provide additional ways to create text or binary streams.  See :meth:`socket.socket.makefile` for example.",
+    "previous": "Andra biblioteksmoduler kan tillhandahålla ytterligare sätt att skapa text- eller binärströmmar.  Se :meth:`socket.socket.makefile` för exempel.",
+    "proposal": "Andra biblioteksmoduler kan tillhandahålla ytterligare sätt att skapa text- eller binärströmmar.  Se :meth:`socket.socket.makefile` för exempel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:8cb0d94f06b0b2c9938c009638573440:l:sv",
+    "source": "Raw I/O",
+    "previous": "Rå I/O",
+    "proposal": "Rå I/O",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
