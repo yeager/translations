@@ -1,0 +1,1 @@
+Local author and separate reviewer evidence for Ubuntu reuse 002 040–059 and 003 000–019. Original and corrected revisions remain distinct. QA warnings and holds require separate resolution. No public approval is asserted.
