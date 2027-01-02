@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:17a97b069153e74faff0b4f6d4bcbe8a:l:sv",
+    "source": "import linecache\nimport os\nimport tracemalloc\n\ndef display_top(snapshot, key_type='lineno', limit=10):\n    snapshot = snapshot.filter_traces((\n        tracemalloc.Filter(False, \"<frozen importlib._bootstrap>\"),\n        tracemalloc.Filter(False, \"<unknown>\"),\n    ))\n    top_stats = snapshot.statistics(key_type)\n\n    print(\"Top %s lines\" % limit)\n    for index, stat in enumerate(top_stats[:limit], 1):\n        frame = stat.traceback[0]\n        print(\"#%s: %s:%s: %.1f KiB\"\n              % (index, frame.filename, frame.lineno, stat.size / 1024))\n        line = linecache.getline(frame.filename, frame.lineno).strip()\n        if line:\n            print('    %s' % line)\n\n    other = top_stats[limit:]\n    if other:\n        size = sum(stat.size for stat in other)\n        print(\"%s other: %.1f KiB\" % (len(other), size / 1024))\n    total = sum(stat.size for stat in top_stats)\n    print(\"Total allocated size: %.1f KiB\" % (total / 1024))\n\ntracemalloc.start()\n\n# ... run your application ...\n\nsnapshot = tracemalloc.take_snapshot()\ndisplay_top(snapshot)",
+    "previous": "import linecache\nimport os\nimport tracemalloc\n\ndef display_top(snapshot, key_type='lineno', limit=10):\n    snapshot = snapshot.filter_traces((\n        tracemalloc.Filter(False, \"<frozen importlib._bootstrap>\"),\n        tracemalloc.Filter(False, \"<unknown>\"),\n    ))\n    top_stats = snapshot.statistics(key_type)\n\n    print(\"Top %s lines\" % limit)\n    for index, stat in enumerate(top_stats[:limit], 1):\n        frame = stat.traceback[0]\n        print(\"#%s: %s:%s: %.1f KiB\"\n              % (index, frame.filename, frame.lineno, stat.size / 1024))\n        line = linecache.getline(frame.filename, frame.lineno).strip()\n        if line:\n            print('    %s' % line)\n\n    other = top_stats[limit:]\n    if other:\n        size = sum(stat.size for stat in other)\n        print(\"%s other: %.1f KiB\" % (len(other), size / 1024))\n    total = sum(stat.size for stat in top_stats)\n    print(\"Total allocated size: %.1f KiB\" % (total / 1024))\n\ntracemalloc.start()\n\n# ... run your application ...\n\nsnapshot = tracemalloc.take_snapshot()\ndisplay_top(snapshot)",
+    "proposal": "import linecache\nimport os\nimport tracemalloc\n\ndef display_top(snapshot, key_type='lineno', limit=10):\n    snapshot = snapshot.filter_traces((\n        tracemalloc.Filter(False, \"<frozen importlib._bootstrap>\"),\n        tracemalloc.Filter(False, \"<unknown>\"),\n    ))\n    top_stats = snapshot.statistics(key_type)\n\n    print(\"Top %s lines\" % limit)\n    for index, stat in enumerate(top_stats[:limit], 1):\n        frame = stat.traceback[0]\n        print(\"#%s: %s:%s: %.1f KiB\"\n              % (index, frame.filename, frame.lineno, stat.size / 1024))\n        line = linecache.getline(frame.filename, frame.lineno).strip()\n        if line:\n            print('    %s' % line)\n\n    other = top_stats[limit:]\n    if other:\n        size = sum(stat.size for stat in other)\n        print(\"%s other: %.1f KiB\" % (len(other), size / 1024))\n    total = sum(stat.size for stat in top_stats)\n    print(\"Total allocated size: %.1f KiB\" % (total / 1024))\n\ntracemalloc.start()\n\n# ... run your application ...\n\nsnapshot = tracemalloc.take_snapshot()\ndisplay_top(snapshot)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:cda446951babeceab9a2828d41a8f51f:l:sv",
+    "source": "Top 10 lines\n#1: Lib/base64.py:414: 419.8 KiB\n    _b85chars2 = [(a + b) for a in _b85chars for b in _b85chars]\n#2: Lib/base64.py:306: 419.8 KiB\n    _a85chars2 = [(a + b) for a in _a85chars for b in _a85chars]\n#3: collections/__init__.py:368: 293.6 KiB\n    exec(class_definition, namespace)\n#4: Lib/abc.py:133: 115.2 KiB\n    cls = super().__new__(mcls, name, bases, namespace)\n#5: unittest/case.py:574: 103.1 KiB\n    testMethod()\n#6: Lib/linecache.py:127: 95.4 KiB\n    lines = fp.readlines()\n#7: urllib/parse.py:476: 71.8 KiB\n    for a in _hexdig for b in _hexdig}\n#8: <string>:5: 62.0 KiB\n#9: Lib/_weakrefset.py:37: 60.0 KiB\n    self.data = set()\n#10: Lib/base64.py:142: 59.8 KiB\n    _b32tab2 = [a + b for a in _b32tab for b in _b32tab]\n6220 other: 3602.8 KiB\nTotal allocated size: 5303.1 KiB",
+    "previous": "Top 10 lines\n#1: Lib/base64.py:414: 419.8 KiB\n    _b85chars2 = [(a + b) for a in _b85chars for b in _b85chars]\n#2: Lib/base64.py:306: 419.8 KiB\n    _a85chars2 = [(a + b) for a in _a85chars for b in _a85chars]\n#3: collections/__init__.py:368: 293.6 KiB\n    exec(class_definition, namespace)\n#4: Lib/abc.py:133: 115.2 KiB\n    cls = super().__new__(mcls, name, bases, namespace)\n#5: unittest/case.py:574: 103.1 KiB\n    testMethod()\n#6: Lib/linecache.py:127: 95.4 KiB\n    lines = fp.readlines()\n#7: urllib/parse.py:476: 71.8 KiB\n    for a in _hexdig for b in _hexdig}\n#8: <string>:5: 62.0 KiB\n#9: Lib/_weakrefset.py:37: 60.0 KiB\n    self.data = set()\n#10: Lib/base64.py:142: 59.8 KiB\n    _b32tab2 = [a + b for a in _b32tab for b in _b32tab]\n6220 other: 3602.8 KiB\nTotal allocated size: 5303.1 KiB",
+    "proposal": "Top 10 lines\n#1: Lib/base64.py:414: 419.8 KiB\n    _b85chars2 = [(a + b) for a in _b85chars for b in _b85chars]\n#2: Lib/base64.py:306: 419.8 KiB\n    _a85chars2 = [(a + b) for a in _a85chars for b in _a85chars]\n#3: collections/__init__.py:368: 293.6 KiB\n    exec(class_definition, namespace)\n#4: Lib/abc.py:133: 115.2 KiB\n    cls = super().__new__(mcls, name, bases, namespace)\n#5: unittest/case.py:574: 103.1 KiB\n    testMethod()\n#6: Lib/linecache.py:127: 95.4 KiB\n    lines = fp.readlines()\n#7: urllib/parse.py:476: 71.8 KiB\n    for a in _hexdig for b in _hexdig}\n#8: <string>:5: 62.0 KiB\n#9: Lib/_weakrefset.py:37: 60.0 KiB\n    self.data = set()\n#10: Lib/base64.py:142: 59.8 KiB\n    _b32tab2 = [a + b for a in _b32tab for b in _b32tab]\n6220 other: 3602.8 KiB\nTotal allocated size: 5303.1 KiB",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:d5336a7a8949d7fd6362514e176af157:l:sv",
+    "source": "Record the current and peak size of all traced memory blocks",
+    "previous": "Registrera den aktuella och maximala storleken på alla spårade minnesblock",
+    "proposal": "Registrera aktuell och maximal storlek för alla spårade minnesblock",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:941df226856b7afc37436781658b59b4:l:sv",
+    "source": "The following code computes two sums like ``0 + 1 + 2 + ...`` inefficiently, by creating a list of those numbers. This list consumes a lot of memory temporarily. We can use :func:`get_traced_memory` and :func:`reset_peak` to observe the small memory usage after the sum is computed as well as the peak memory usage during the computations::",
+    "previous": "Följande kod beräknar två summor som ``0 + 1 + 2 + ...`` ineffektivt genom att skapa en lista med dessa tal. Denna lista förbrukar mycket minne temporärt. Vi kan använda :func:`get_traced_memory` och :func:`reset_peak` för att observera den lilla minnesanvändningen efter att summan har beräknats samt den maximala minnesanvändningen under beräkningarna::",
+    "proposal": "Följande kod beräknar ineffektivt två summor av typen ``0 + 1 + 2 + ...`` genom att skapa en lista med dessa tal. Denna lista förbrukar mycket minne temporärt. Vi kan använda :func:`get_traced_memory` och :func:`reset_peak` för att observera den lilla minnesanvändningen efter att summan har beräknats samt den maximala minnesanvändningen under beräkningarna::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:452f584c85f59275c84902d946ac1de1:l:sv",
+    "source": "import tracemalloc\n\ntracemalloc.start()\n\n# Example code: compute a sum with a large temporary list\nlarge_sum = sum(list(range(100000)))\n\nfirst_size, first_peak = tracemalloc.get_traced_memory()\n\ntracemalloc.reset_peak()\n\n# Example code: compute a sum with a small temporary list\nsmall_sum = sum(list(range(1000)))\n\nsecond_size, second_peak = tracemalloc.get_traced_memory()\n\nprint(f\"{first_size=}, {first_peak=}\")\nprint(f\"{second_size=}, {second_peak=}\")",
+    "previous": "import tracemalloc\n\ntracemalloc.start()\n\n# Example code: compute a sum with a large temporary list\nlarge_sum = sum(list(range(100000)))\n\nfirst_size, first_peak = tracemalloc.get_traced_memory()\n\ntracemalloc.reset_peak()\n\n# Example code: compute a sum with a small temporary list\nsmall_sum = sum(list(range(1000)))\n\nsecond_size, second_peak = tracemalloc.get_traced_memory()\n\nprint(f\"{first_size=}, {first_peak=}\")\nprint(f\"{second_size=}, {second_peak=}\")",
+    "proposal": "import tracemalloc\n\ntracemalloc.start()\n\n# Example code: compute a sum with a large temporary list\nlarge_sum = sum(list(range(100000)))\n\nfirst_size, first_peak = tracemalloc.get_traced_memory()\n\ntracemalloc.reset_peak()\n\n# Example code: compute a sum with a small temporary list\nsmall_sum = sum(list(range(1000)))\n\nsecond_size, second_peak = tracemalloc.get_traced_memory()\n\nprint(f\"{first_size=}, {first_peak=}\")\nprint(f\"{second_size=}, {second_peak=}\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:85c5a8b9c1b01dc0b6ec474e975b6993:l:sv",
+    "source": "Output::",
+    "previous": "Utdata::",
+    "proposal": "Utdata::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:8f82802610ce19a907839cbe56400943:l:sv",
+    "source": "first_size=664, first_peak=3592984\nsecond_size=804, second_peak=29704",
+    "previous": "first_size=664, first_peak=3592984\nsecond_size=804, second_peak=29704",
+    "proposal": "first_size=664, first_peak=3592984\nsecond_size=804, second_peak=29704",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:54a607ff1f55af712a25e7fb89504344:l:sv",
+    "source": "Using :func:`reset_peak` ensured we could accurately record the peak during the computation of ``small_sum``, even though it is much smaller than the overall peak size of memory blocks since the :func:`start` call. Without the call to :func:`reset_peak`, ``second_peak`` would still be the peak from the computation ``large_sum`` (that is, equal to ``first_peak``). In this case, both peaks are much higher than the final memory usage, and which suggests we could optimise (by removing the unnecessary call to :class:`list`, and writing ``sum(range(...))``).",
+    "previous": "Genom att använda :func:`reset_peak` säkerställde vi att vi korrekt kunde registrera toppen under beräkningen av ``small_sum``, även om den är mycket mindre än den totala toppstorleken för minnesblock sedan anropet till :func:`start`. Utan anropet till :func:`reset_peak` skulle ``second_peak`` fortfarande vara toppen från beräkningen av ``large_sum`` (dvs. lika med ``first_peak``). I det här fallet är båda topparna mycket högre än den slutliga minnesanvändningen, vilket tyder på att vi kan optimera (genom att ta bort det onödiga anropet till :class:`list` och skriva ``sum(range(...))``).",
+    "proposal": "Genom att använda :func:`reset_peak` säkerställde vi att vi korrekt kunde registrera toppen under beräkningen av ``small_sum``, även om den är mycket mindre än den högsta totala storleken för minnesblock sedan anropet till :func:`start`. Utan anropet till :func:`reset_peak` skulle ``second_peak`` fortfarande vara toppen från beräkningen av ``large_sum`` (dvs. lika med ``first_peak``). I det här fallet är båda topparna mycket högre än den slutliga minnesanvändningen, vilket tyder på att vi kan optimera (genom att ta bort det onödiga anropet till :class:`list` och skriva ``sum(range(...))``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:851ccc31fa4c0012d6b307d57b2cecf7:l:sv",
+    "source": "API",
+    "previous": "API",
+    "proposal": "API",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:8dfd532734d85658304ca3650119aa04:l:sv",
+    "source": "Functions",
+    "previous": "Funktioner",
+    "proposal": "Funktioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:f973a6627c820f894020d21dc3c9f3ff:l:sv",
+    "source": "Clear traces of memory blocks allocated by Python.",
+    "previous": "Tydliga spår av minnesblock som allokerats av Python.",
+    "proposal": "Rensa spår av minnesblock som allokerats av Python.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:99ea01af2508062dfc38d209e6c7f2c7:l:sv",
+    "source": "See also :func:`stop`.",
+    "previous": "Se även :func:`stop`.",
+    "proposal": "Se även :func:`stop`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:541a182dc0c3e2b563fc9c1456c3f069:l:sv",
+    "source": "See also :func:`gc.get_referrers` and :func:`sys.getsizeof` functions.",
+    "previous": "Se även funktionerna :func:`gc.get_referrers` och :func:`sys.getsizeof`.",
+    "proposal": "Se även funktionerna :func:`gc.get_referrers` och :func:`sys.getsizeof`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:f1ccf61226ecaffd99d820794a0aa6a9:l:sv",
+    "source": "Get the maximum number of frames stored in the traceback of a trace.",
+    "previous": "Hämta det maximala antalet bildrutor som lagras i traceback för en trace.",
+    "proposal": "Hämta det maximala antalet stackramar som lagras i stackspåret för ett spår.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:fc2793d4bc82e462df2ff9eb40837a15:l:sv",
+    "source": "The limit is set by the :func:`start` function.",
+    "previous": "Gränsen sätts av funktionen :func:`start`.",
+    "proposal": "Gränsen sätts av funktionen :func:`start`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:b740e9b61ec3774351556d51557fc63f:l:sv",
+    "source": "This function only modifies the recorded peak size, and does not modify or clear any traces, unlike :func:`clear_traces`. Snapshots taken with :func:`take_snapshot` before a call to :func:`reset_peak` can be meaningfully compared to snapshots taken after the call.",
+    "previous": "Denna funktion ändrar bara den registrerade toppstorleken och ändrar eller rensar inte några spår, till skillnad från :func:`clear_traces`. Ögonblicksbilder som tagits med :func:`take_snapshot` före ett anrop till :func:`reset_peak` kan på ett meningsfullt sätt jämföras med ögonblicksbilder som tagits efter anropet.",
+    "proposal": "Denna funktion ändrar bara den registrerade toppstorleken och ändrar eller rensar inte några spår, till skillnad från :func:`clear_traces`. Ögonblicksbilder som tagits med :func:`take_snapshot` före ett anrop till :func:`reset_peak` kan på ett meningsfullt sätt jämföras med ögonblicksbilder som tagits efter anropet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:f08fa7ab9cab44eb73f595806eac1295:l:sv",
+    "source": "See also :func:`get_traced_memory`.",
+    "previous": "Se även :func:`get_traced_memory`.",
+    "proposal": "Se även :func:`get_traced_memory`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:35b1e7a2269da71425258779a7a7c94e:l:sv",
+    "source": "See also :func:`start` and :func:`stop` functions.",
+    "previous": "Se även funktionerna :func:`start` och :func:`stop`.",
+    "proposal": "Se även funktionerna :func:`start` och :func:`stop`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:9d3d02acfe881334d50bbc48ae749c9e:l:sv",
+    "source": "Start tracing Python memory allocations: install hooks on Python memory allocators. Collected tracebacks of traces will be limited to *nframe* frames. By default, a trace of a memory block only stores the most recent frame: the limit is ``1``. *nframe* must be greater or equal to ``1``.",
+    "previous": "Börja spåra Python-minnesallokeringar: installera hooks på Python-minnesallokatorer. Insamlade spårningar av spårningar kommer att begränsas till *nframe*-ramar. Som standard lagrar en spårning av ett minnesblock endast den senaste ramen: gränsen är ``1``. *nframe* måste vara större än eller lika med ``1``.",
+    "proposal": "Börja spåra Pythons minnesallokeringar genom att installera krokar i Pythons minnesallokerare. Insamlade stackspår begränsas till *nframe* ramar. Som standard lagras bara den senaste ramen för varje minnesblock, med gränsen ``1``. *nframe* måste vara minst ``1``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:9495808dee198a47b2ac1878b06d6103:l:sv",
+    "source": "You can still read the original number of total frames that composed the traceback by looking at the :attr:`Traceback.total_nframe` attribute.",
+    "previous": "Du kan fortfarande läsa det ursprungliga antalet totala bildrutor som utgjorde traceback genom att titta på attributet :attr:`Traceback.total_nframe`.",
+    "proposal": "Du kan fortfarande läsa det ursprungliga totala antalet stackramar i stackspåret genom att titta på attributet :attr:`Traceback.total_nframe`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:0516f7c7777b2452e261ea1806b1054b:l:sv",
+    "source": "Storing more than ``1`` frame is only useful to compute statistics grouped by ``'traceback'`` or to compute cumulative statistics: see the :meth:`Snapshot.compare_to` and :meth:`Snapshot.statistics` methods.",
+    "previous": "Att lagra mer än ``1`` ram är endast användbart för att beräkna statistik grupperad efter ``'traceback'`` eller för att beräkna kumulativ statistik: se metoderna :meth:`Snapshot.compare_to` och :meth:`Snapshot.statistics`.",
+    "proposal": "Att lagra mer än ``1`` ram är endast användbart för att beräkna statistik grupperad efter ``'traceback'`` eller för att beräkna kumulativ statistik: se metoderna :meth:`Snapshot.compare_to` och :meth:`Snapshot.statistics`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:90abaf425cfe4117b17d8bd8a4dc125a:l:sv",
+    "source": "The :envvar:`PYTHONTRACEMALLOC` environment variable (``PYTHONTRACEMALLOC=NFRAME``) and the :option:`-X` ``tracemalloc=NFRAME`` command line option can be used to start tracing at startup.",
+    "previous": "Miljövariabeln :envvar:`PYTHONTRACEMALLOC` (``PYTHONTRACEMALLOC=NFRAME``) och kommandoradsalternativet :option:`\\-X` ``tracemalloc=NFRAME`` kan användas för att starta spårning vid uppstart.",
+    "proposal": "Miljövariabeln :envvar:`PYTHONTRACEMALLOC` (``PYTHONTRACEMALLOC=NFRAME``) och kommandoradsalternativet :option:`\\-X` ``tracemalloc=NFRAME`` kan användas för att starta spårning vid uppstart.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:b30bb24323528b69db615095ae242d8a:l:sv",
+    "source": "See also :func:`stop`, :func:`is_tracing` and :func:`get_traceback_limit` functions.",
+    "previous": "Se även funktionerna :func:`stop`, :func:`is_tracing` och :func:`get_traceback_limit`.",
+    "proposal": "Se även funktionerna :func:`stop`, :func:`is_tracing` och :func:`get_traceback_limit`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:8d7d2fdc21cadfce4649d552bfc88707:l:sv",
+    "source": "Stop tracing Python memory allocations: uninstall hooks on Python memory allocators. Also clears all previously collected traces of memory blocks allocated by Python.",
+    "previous": "Sluta spåra Python-minnesallokeringar: avinstallera hooks på Python-minnesallokatorer. Rensar även alla tidigare insamlade spår av minnesblock som allokerats av Python.",
+    "proposal": "Sluta spåra Python-minnesallokeringar: avinstallera krokar i Pythons minnesallokerare. Rensar även alla tidigare insamlade spår av minnesblock som allokerats av Python.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:f7b44f54dd9f18b8618e005da75b08ec:l:sv",
+    "source": "Call :func:`take_snapshot` function to take a snapshot of traces before clearing them.",
+    "previous": "Anropa funktionen :func:`take_snapshot` för att ta en ögonblicksbild av spåren innan de rensas.",
+    "proposal": "Anropa funktionen :func:`take_snapshot` för att ta en ögonblicksbild av spåren innan de rensas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:31d13594c5b828f2101bb3c816764212:l:sv",
+    "source": "See also :func:`start`, :func:`is_tracing` and :func:`clear_traces` functions.",
+    "previous": "Se även funktionerna :func:`start`, :func:`is_tracing` och :func:`clear_traces`.",
+    "proposal": "Se även funktionerna :func:`start`, :func:`is_tracing` och :func:`clear_traces`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:191bc4f17d991741ba81190d396c2689:l:sv",
+    "source": "Take a snapshot of traces of memory blocks allocated by Python. Return a new :class:`Snapshot` instance.",
+    "previous": "Ta en ögonblicksbild av spår av minnesblock som allokerats av Python. Returnerar en ny :class:`Snapshot`\\-instans.",
+    "proposal": "Ta en ögonblicksbild av spår av minnesblock som allokerats av Python. Returnerar en ny :class:`Snapshot`\\-instans.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:d6f81cb21a3d75234db615aa5b35a190:l:sv",
+    "source": "Tracebacks of traces are limited to :func:`get_traceback_limit` frames. Use the *nframe* parameter of the :func:`start` function to store more frames.",
+    "previous": "Spårningar av spårningar är begränsade till :func:`get_traceback_limit`\\-ramar. Använd parametern *nframe* i funktionen :func:`start` för att lagra fler ramar.",
+    "proposal": "Stackspåren för spåren begränsas till :func:`get_traceback_limit` ramar. Använd parametern *nframe* i funktionen :func:`start` för att lagra fler ramar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:4a39d2f727d1bc6ce46b51f917c38e30:l:sv",
+    "source": "See also the :func:`get_object_traceback` function.",
+    "previous": "Se även funktionen :func:`get_object_traceback`.",
+    "proposal": "Se även funktionen :func:`get_object_traceback`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:d0ce4c3520a1da637732251dd39ef9dd:l:sv",
+    "source": "DomainFilter",
+    "previous": "DomainFilter",
+    "proposal": "DomainFilter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:3f6e175e68f6f26ad46dbc3e7e07d187:l:sv",
+    "source": "Filter traces of memory blocks by their address space (domain).",
+    "previous": "Filtrera spår av minnesblock efter deras adressutrymme (domän).",
+    "proposal": "Filtrera spår av minnesblock efter deras adressutrymme (domän).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:844ddb6954ffe498523e13fcb8aa18ef:l:sv",
+    "source": "If *inclusive* is ``True`` (include), match memory blocks allocated in the address space :attr:`domain`.",
+    "previous": "Om *inclusive* är ``True`` (include), matcha minnesblock som allokerats i adressrymden :attr:`domain`.",
+    "proposal": "Om *inclusive* är ``True`` (include), matcha minnesblock som allokerats i adressrymden :attr:`domain`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:4c1c9db08cf9f51336b31896e96749d5:l:sv",
+    "source": "If *inclusive* is ``False`` (exclude), match memory blocks not allocated in the address space :attr:`domain`.",
+    "previous": "Om *inclusive* är ``False`` (exkludera), matchas minnesblock som inte allokerats i adressutrymmet :attr:`domain`.",
+    "proposal": "Om *inclusive* är ``False`` (exkludera), matchas minnesblock som inte allokerats i adressutrymmet :attr:`domain`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:184f9cbcad335ffa4fc703fcebc8e781:l:sv",
+    "source": "Address space of a memory block (``int``). Read-only property.",
+    "previous": "Adressrymd för ett minnesblock (``int``). Skrivskyddad egenskap.",
+    "proposal": "Adressrymd för ett minnesblock (``int``). Skrivskyddad egenskap.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:f1117307e696cf5dc323c4f226d84e45:l:sv",
+    "source": "Filter",
+    "previous": "Filtrera",
+    "proposal": "Filter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:5e04ce91389243cc976b052ab372f7b7:l:sv",
+    "source": "Filter on traces of memory blocks.",
+    "previous": "Filtrera på spår av minnesblock.",
+    "proposal": "Filtrera på spår av minnesblock.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:9769053a533d21332ecfcd1167761f1c:l:sv",
+    "source": "See the :func:`fnmatch.fnmatch` function for the syntax of *filename_pattern*. The ``'.pyc'`` file extension is replaced with ``'.py'``.",
+    "previous": "Se funktionen :func:`fnmatch.fnmatch` för syntaxen för *filename_pattern*. Filändelsen ``'.pyc'`` ersätts med ``'.py'``.",
+    "proposal": "Se funktionen :func:`fnmatch.fnmatch` för syntaxen för *filename_pattern*. Filändelsen ``'.pyc'`` ersätts med ``'.py'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:9270850e97cefc83decc6aeb70938ddc:l:sv",
+    "source": "Examples:",
+    "previous": "Exempel:",
+    "proposal": "Exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:fbe1ae5c84e27c55a21a9dcbcb2c2494:l:sv",
+    "source": "``Filter(True, subprocess.__file__)`` only includes traces of the :mod:`subprocess` module",
+    "previous": "``Filter(True, subprocess.__file__)`` innehåller bara spår av modulen :mod:`subprocess`",
+    "proposal": "``Filter(True, subprocess.__file__)`` innehåller bara spår av modulen :mod:`subprocess`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:5b283dc1a1adb103d1a5ac12366737dd:l:sv",
+    "source": "``Filter(False, \"<unknown>\")`` excludes empty tracebacks",
+    "previous": "``Filter(False, \"<unknown>\")`` utesluter tomma spårningar",
+    "proposal": "``Filter(False, \"<unknown>\")`` utesluter tomma spårningar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
