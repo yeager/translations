@@ -1,0 +1,13 @@
+De två lösenorden du anger anges i _config.yml_ som `keystorepass` respektive `keypass`. Sökvägen till nyckellagerfilen anges i `keystore` och aliaset du valde för nyckeln anges i `repo_keyalias` i samma fil.
+För att konfigurera `fdroid publish` gör du följande på den dator dit du kopierar APK-filerna och där du kör `fdroid update`. Ange först _keydname_ i _config.yml_, ungefär så här:
+Skapa en katalog som heter _unsigned/_ bredvid katalogerna _metadata/_ och _repo/_. Kör sedan dessa kommandon för att flytta APK-filen på plats med ett nytt namn baserat på _Application ID_ och _Version Code_:
+APK-filen finns på standardplatsen för ett Gradle-projekt och kontrolleras så att `versionName` och `versionCode` stämmer. Till sist signeras och publiceras APK-filen tillsammans med övriga APK-filer.
+De kontrollerar om appen använder förkompilerade bibliotek eller andra binära datablock.
+De försöker hitta en lämplig uppdateringsprocess för appen, exempelvis genom att se hur utgåvorna förhåller sig till taggar i versionshanteringen och/eller versionsinformation i _AndroidManifest.xml_, build.gradle.kts, pubspec.yaml eller någon annanstans.
+Vanligtvis används GitLab CI, men för appar som kräver mer resurser _(lagring, minne, tid)_ än CI-körarna kan erbjuda kan lokala datorer användas för att förbereda och testa metadata.
+En begäran om borttagning kan inte vara konfidentiell. Genom att skicka den ger du automatiskt tillstånd till att vi publicerar den på våra webbplatser och i våra ärendehanterare. Integritetskänsliga uppgifter maskeras.
+När du kör kommandot `fdroid checkupdates` används metoden för varje app i förrådet och fälten _CurrentVersion_ och _CurrentVersionCode_ i metadatafilerna uppdateras.
+Som vanligt kan du använda alternativet `-p` för att köra kontrollen för en viss app.
+Du hittar fler detaljer i dokumentationen om [utgivningskanaler och signeringsnycklar](../Release_Channels_and_Signing_Keys). För att göra det lättare att förstå för den som inte är utvecklare följer här stegen i korthet:
+Därefter söker *gradle* automatiskt igenom alla katalogerna efter anpassade versioner av filerna:
+Den gamla metoden för att lägga till förråd med en XML-fil fungerar inte i F-Droid 2.0. Vi rekommenderar att du börjar skicka med både JSON- och XML-filen så snart som möjligt och fortsätter tills F-Droid 2.0 har stabiliserats.
