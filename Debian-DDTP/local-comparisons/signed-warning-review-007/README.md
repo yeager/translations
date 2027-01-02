@@ -1,0 +1,1 @@
+Read-only exact-source semantic review of Icinga 2 common/bin signed warning fields. monitoring-plugins* is a literal Debian package pattern; generic plugin semantics are expressed in Swedish. Hash-bound to current signed source/candidate and QA reports. No DDTSS action or publication is claimed.
