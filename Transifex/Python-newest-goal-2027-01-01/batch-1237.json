@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:9b3a86ec6b80136c51dd63f0ffd665d6:l:sv",
+    "source": "This class is the low-level building block of the module.  It uses :mod:`xml.parsers.expat` for efficient, event-based parsing of XML.  It can be fed XML data incrementally with the :meth:`feed` method, and parsing events are translated to a push API - by invoking callbacks on the *target* object.  If *target* is omitted, the standard :class:`TreeBuilder` is used. If *encoding* [1]_ is given, the value overrides the encoding specified in the XML file.",
+    "previous": "Den här klassen är modulens byggsten på låg nivå.  Den använder :mod:`xml.parsers.expat` för effektiv, händelsebaserad parsning av XML.  Den kan matas med XML-data stegvis med metoden :meth:`feed`, och parsinghändelser översätts till ett push-API - genom att anropa callbacks på objektet *target*.  Om *target* utelämnas används standardklassen :class:`TreeBuilder`. Om *encoding* [1]_ anges, åsidosätter värdet den kodning som anges i XML-filen.",
+    "proposal": "Den här klassen är modulens byggsten på låg nivå.  Den använder :mod:`xml.parsers.expat` för effektiv, händelsebaserad parsning av XML.  Den kan matas med XML-data stegvis med metoden :meth:`feed`, och parsningshändelser förmedlas via ett push-API - genom att anropa återanropsfunktioner på objektet *target*.  Om *target* utelämnas används standardklassen :class:`TreeBuilder`. Om *encoding* [1]_ anges, åsidosätter värdet den kodning som anges i XML-filen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:02d0e68ac8463cd3521074fb228bca60:l:sv",
+    "source": "Parameters are now :ref:`keyword-only <keyword-only_parameter>`. The *html* argument is no longer supported.",
+    "previous": "Parametrar är nu :ref:`keyword-only <keyword-only_parameter>`. Argumentet *html* stöds inte längre.",
+    "proposal": "Parametrar är nu :ref:`keyword-only <keyword-only_parameter>`. Argumentet *html* stöds inte längre.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:2ee9304e85bb2d8d052c89a69d6e8e20:l:sv",
+    "source": "Finishes feeding data to the parser.  Returns the result of calling the ``close()`` method of the *target* passed during construction; by default, this is the toplevel document element.",
+    "previous": "Avslutar matningen av data till parsern.  Returnerar resultatet av anropet av ``close()``\\-metoden för det *mål* som skickades under konstruktionen; som standard är detta dokumentelementet på toppnivå.",
+    "proposal": "Avslutar matningen av data till parsern.  Returnerar resultatet av anropet av ``close()``\\-metoden för det *target* som skickades under konstruktionen; som standard är detta dokumentelementet på toppnivå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:842ba2b88a1bfe434a98617ad5403880:l:sv",
+    "source": "Triggers parsing of any previously fed unparsed data, which can be used to ensure more immediate feedback, in particular with Expat >=2.6.0. The implementation of :meth:`flush` temporarily disables reparse deferral with Expat (if currently enabled) and triggers a reparse. Disabling reparse deferral has security consequences; please see :meth:`xml.parsers.expat.xmlparser.SetReparseDeferralEnabled` for details.",
+    "previous": "Utlöser parsning av tidigare matade oanalyserade data, vilket kan användas för att säkerställa mer omedelbar återkoppling, i synnerhet med Expat >=2.6.0. Implementeringen av :meth:`flush` inaktiverar tillfälligt reparse deferral med Expat (om det för närvarande är aktiverat) och utlöser en reparse. Att inaktivera reparse deferral har säkerhetsmässiga konsekvenser; se :meth:`xml.parsers.expat.xmlparser.SetReparseDeferralEnabled` för detaljer.",
+    "proposal": "Utlöser parsning av tidigare matade oanalyserade data, vilket kan användas för att säkerställa mer omedelbar återkoppling, i synnerhet med Expat >=2.6.0. Implementeringen av :meth:`flush` inaktiverar tillfälligt uppskjuten omparsning med Expat (om det för närvarande är aktiverat) och utlöser en ny parsning. Att inaktivera uppskjuten omparsning har säkerhetsmässiga konsekvenser; se :meth:`xml.parsers.expat.xmlparser.SetReparseDeferralEnabled` för detaljer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:844e0c4bbf1b3d45ea54a32507815bec:l:sv",
+    "source": ":meth:`XMLParser.feed` calls *target*\\'s ``start(tag, attrs_dict)`` method for each opening tag, its ``end(tag)`` method for each closing tag, and data is processed by method ``data(data)``.  For further supported callback methods, see the :class:`TreeBuilder` class.  :meth:`XMLParser.close` calls *target*\\'s method ``close()``. :class:`XMLParser` can be used not only for building a tree structure. This is an example of counting the maximum depth of an XML file::",
+    "previous": ":meth:`XMLParser.feed` anropar *target*:s metod ``start(tag, attrs_dict)`` för varje inledande tagg, dess metod ``end(tag)`` för varje avslutande tagg, och data bearbetas med metoden ``data(data)``.  För fler callback-metoder som stöds, se :class:`TreeBuilder`\\-klassen. :meth:`XMLParser.close` anropar *target*:s metod ``close()``. :class:`XMLParser` kan inte bara användas för att bygga en trädstruktur. Detta är ett exempel på hur man räknar det maximala djupet på en XML-fil::",
+    "proposal": ":meth:`XMLParser.feed` anropar *target*:s metod ``start(tag, attrs_dict)`` för varje inledande tagg, dess metod ``end(tag)`` för varje avslutande tagg, och data bearbetas med metoden ``data(data)``.  För fler återanropsmetoder som stöds, se :class:`TreeBuilder`\\-klassen. :meth:`XMLParser.close` anropar *target*:s metod ``close()``. :class:`XMLParser` kan inte bara användas för att bygga en trädstruktur. Detta är ett exempel på hur man räknar det maximala djupet på en XML-fil::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:b51fec05abf050fc3655f4767aafb20d:l:sv",
+    "source": "XMLPullParser Objects",
+    "previous": "XMLPullParser-objekt",
+    "proposal": "XMLPullParser-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:e9d3968d554204d1f042b4bfa6085e01:l:sv",
+    "source": "A pull parser suitable for non-blocking applications.  Its input-side API is similar to that of :class:`XMLParser`, but instead of pushing calls to a callback target, :class:`XMLPullParser` collects an internal list of parsing events and lets the user read from it. *events* is a sequence of events to report back.  The supported events are the strings ``\"start\"``, ``\"end\"``, ``\"comment\"``, ``\"pi\"``, ``\"start-ns\"`` and ``\"end-ns\"`` (the \"ns\" events are used to get detailed namespace information).  If *events* is omitted, only ``\"end\"`` events are reported.",
+    "previous": "En pull-parser som lämpar sig för icke-blockerande applikationer.  Dess API på inmatningssidan liknar det för :class:`XMLParser`, men istället för att skicka anrop till ett återuppringningsmål samlar :class:`XMLPullParser` in en intern lista över parsinghändelser och låter användaren läsa från den. *events* är en sekvens av händelser som ska rapporteras tillbaka.  De händelser som stöds är strängarna ``\"start\"``, ``\"end\"``, ``\"comment\"``, ``\"pi\"``, ``\"start-ns\"`` och ``\"end-ns\"`` (händelserna \"ns\" används för att få detaljerad information om namnrymden).  Om *events* utelämnas, rapporteras endast ``\"end\"``\\-händelser.",
+    "proposal": "En pull-parser som lämpar sig för icke-blockerande applikationer.  Dess API på inmatningssidan liknar det för :class:`XMLParser`, men i stället för att skicka anrop till ett återanropsobjekt samlar :class:`XMLPullParser` in en intern lista över parsningshändelser och låter användaren läsa från den. *events* är en sekvens av händelser som ska rapporteras tillbaka.  De händelser som stöds är strängarna ``\"start\"``, ``\"end\"``, ``\"comment\"``, ``\"pi\"``, ``\"start-ns\"`` och ``\"end-ns\"`` (händelserna \"ns\" används för att få detaljerad information om namnrymden).  Om *events* utelämnas, rapporteras endast ``\"end\"``\\-händelser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:4224dc5809cf208088bc4209a19867dd:l:sv",
+    "source": "Signal the parser that the data stream is terminated. Unlike :meth:`XMLParser.close`, this method always returns :const:`None`. Any events not yet retrieved when the parser is closed can still be read with :meth:`read_events`.",
+    "previous": "Signalerar till parsern att dataflödet är avslutat. Till skillnad från :meth:`XMLParser.close` returnerar denna metod alltid :const:`None`. Eventuella händelser som ännu inte hämtats när parsern stängs kan fortfarande läsas med :meth:`read_events`.",
+    "proposal": "Signalerar till parsern att dataflödet är avslutat. Till skillnad från :meth:`XMLParser.close` returnerar denna metod alltid :const:`None`. Eventuella händelser som ännu inte hämtats när parsern stängs kan fortfarande läsas med :meth:`read_events`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:3b23c46f1730f71f95a69d310df2bacb:l:sv",
+    "source": "Return an iterator over the events which have been encountered in the data fed to the parser.  The iterator yields ``(event, elem)`` pairs, where *event* is a string representing the type of event (e.g. ``\"end\"``) and *elem* is the encountered :class:`Element` object, or other context value as follows.",
+    "previous": "Returnerar en iterator över de händelser som har påträffats i de data som matats in i parsern.  Iteratorn ger paren ``(event, elem)``, där *event* är en sträng som representerar händelsens typ (t.ex. ``\"end\"``) och *elem* är det påträffade :class:`Element`\\-objektet, eller annat kontextvärde enligt följande.",
+    "proposal": "Returnerar en iterator över de händelser som har påträffats i de data som matats in i parsern.  Iteratorn ger paren ``(event, elem)``, där *event* är en sträng som representerar händelsens typ (t.ex. ``\"end\"``) och *elem* är det påträffade :class:`Element`\\-objektet, eller annat kontextvärde enligt följande.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:1ddc7d579bc76990609a4cd186a4a7a3:l:sv",
+    "source": "``start``, ``end``: the current Element.",
+    "previous": "``start``, ``end``: det aktuella elementet.",
+    "proposal": "``start``, ``end``: det aktuella elementet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:6b4be3ad1a4d50e3bc0f2a53f94bfbcf:l:sv",
+    "source": "``comment``, ``pi``: the current comment / processing instruction",
+    "previous": "``comment``, ``pi``: den aktuella kommentaren / bearbetningsinstruktionen",
+    "proposal": "``comment``, ``pi``: den aktuella kommentaren / bearbetningsinstruktionen",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:7ad9112b93c4076ce6af2cbcca519006:l:sv",
+    "source": "``start-ns``: a tuple ``(prefix, uri)`` naming the declared namespace mapping.",
+    "previous": "``start-ns``: en tupel ``(prefix, uri)`` som namnger den deklarerade namnrymdsmappningen.",
+    "proposal": "``start-ns``: en tupel ``(prefix, uri)`` som namnger den deklarerade namnrymdsmappningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:df8ec6f613e219883fa18710f3cef539:l:sv",
+    "source": "``end-ns``: :const:`None` (this may change in a future version)",
+    "previous": "``end-ns``: :const:`None` (detta kan ändras i en framtida version)",
+    "proposal": "``end-ns``: :const:`None` (detta kan ändras i en framtida version)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:689120badf493a7103b0964e84517a14:l:sv",
+    "source": "Events provided in a previous call to :meth:`read_events` will not be yielded again.  Events are consumed from the internal queue only when they are retrieved from the iterator, so multiple readers iterating in parallel over iterators obtained from :meth:`read_events` will have unpredictable results.",
+    "previous": "Händelser som tillhandahållits i ett tidigare anrop till :meth:`read_events` kommer inte att återskapas.  Händelser konsumeras från den interna kön endast när de hämtas från iteratorn, så flera läsare som parallellt itererar över iteratorer som erhållits från :meth:`read_events` kommer att få oförutsägbara resultat.",
+    "proposal": "Händelser som tillhandahållits i ett tidigare anrop till :meth:`read_events` kommer inte att återskapas.  Händelser konsumeras från den interna kön endast när de hämtas från iteratorn, så flera läsare som parallellt itererar över iteratorer som erhållits från :meth:`read_events` kommer att få oförutsägbara resultat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:d91d73fcd14fdf6a2151ab15534fff02:l:sv",
+    "source": ":class:`XMLPullParser` only guarantees that it has seen the \">\" character of a starting tag when it emits a \"start\" event, so the attributes are defined, but the contents of the text and tail attributes are undefined at that point.  The same applies to the element children; they may or may not be present.",
+    "previous": ":class:`XMLPullParser` garanterar bara att den har sett tecknet \">\" i en starttagg när den sänder ut en \"start\"-händelse, så attributen är definierade, men innehållet i text- och tail-attributen är odefinierat vid den tidpunkten.  Detsamma gäller för elementets barn; de kan vara närvarande eller inte.",
+    "proposal": ":class:`XMLPullParser` garanterar bara att den har sett tecknet \">\" i en starttagg när den sänder ut en \"start\"-händelse, så attributen är definierade, men innehållet i text- och tail-attributen är odefinierat vid den tidpunkten.  Detsamma gäller för elementets barn; de kan vara närvarande eller inte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:38f9b7a0259983b2ee4ba0bced82774b:l:sv",
+    "source": "Exceptions",
+    "previous": "Undantag",
+    "proposal": "Undantag",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:089ba1416c2034852b75b2e1f04916b9:l:sv",
+    "source": "XML parse error, raised by the various parsing methods in this module when parsing fails.  The string representation of an instance of this exception will contain a user-friendly error message.  In addition, it will have the following attributes available:",
+    "previous": "XML-parsefel, som uppstår när de olika parsningsmetoderna i denna modul misslyckas med parsningen.  Strängrepresentationen av en instans av detta undantag kommer att innehålla ett användarvänligt felmeddelande.  Dessutom kommer den att ha följande attribut tillgängliga:",
+    "proposal": "XML-parsefel, som uppstår när de olika parsningsmetoderna i denna modul misslyckas med parsningen.  Strängrepresentationen av en instans av detta undantag kommer att innehålla ett användarvänligt felmeddelande.  Dessutom kommer den att ha följande attribut tillgängliga:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:ef2cedf47938316f8019d43b10a2ffcd:l:sv",
+    "source": "A numeric error code from the expat parser. See the documentation of :mod:`xml.parsers.expat` for the list of error codes and their meanings.",
+    "previous": "En numerisk felkod från expat-parsern. Se dokumentationen för :mod:`xml.parsers.expat` för en lista över felkoder och deras innebörd.",
+    "proposal": "En numerisk felkod från expat-parsern. Se dokumentationen för :mod:`xml.parsers.expat` för en lista över felkoder och deras innebörd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:8a5a8061203c419d274c1ebbdcc98a07:l:sv",
+    "source": "A tuple of *line*, *column* numbers, specifying where the error occurred.",
+    "previous": "En tupel av *rad*, *kolumn*-nummer, som anger var felet inträffade.",
+    "proposal": "En tupel av *rad*, *kolumn*-nummer, som anger var felet inträffade.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:3af7e1ce56b52e3a2d2c7f9034b33769:l:sv",
+    "source": "Footnotes",
+    "previous": "Fotnoter",
+    "proposal": "Fotnoter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:5373490caee85537398eca9242901c74:l:sv",
+    "source": "The encoding string included in XML output should conform to the appropriate standards.  For example, \"UTF-8\" is valid, but \"UTF8\" is not.  See https://www.w3.org/TR/2006/REC-xml11-20060816/#NT-EncodingDecl and https://www.iana.org/assignments/character-sets/character-sets.xhtml.",
+    "previous": "Kodningssträngen som ingår i XML-utdata bör överensstämma med lämpliga standarder.  Till exempel är \"UTF-8\" giltig, men \"UTF8\" är det inte.  Se https://www.w3.org/TR/2006/REC-xml11-20060816/#NT-EncodingDecl och https://www.iana.org/assignments/character-sets/character-sets.xhtml.",
+    "proposal": "Kodningssträngen som ingår i XML-utdata bör överensstämma med lämpliga standarder.  Till exempel är \"UTF-8\" giltig, men \"UTF8\" är det inte.  Se https://www.w3.org/TR/2006/REC-xml11-20060816/#NT-EncodingDecl och https://www.iana.org/assignments/character-sets/character-sets.xhtml.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_sax:s:ae8d392ede049f3655e6007bd4eae4f0:l:sv",
+    "source": ":mod:`!xml.sax` --- Support for SAX2 parsers",
+    "previous": ":mod:`!xml.sax` --- Stöd för SAX2-parser",
+    "proposal": ":mod:`!xml.sax` --- Stöd för SAX2-parser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_sax:s:e71388b55949910923186e0a43e7eaa8:l:sv",
+    "source": "**Source code:** :source:`Lib/xml/sax/__init__.py`",
+    "previous": "**Källkod:** :source:`Lib/xml/sax/__init__.py`",
+    "proposal": "**Källkod:** :source:`Lib/xml/sax/__init__.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_sax:s:ccd543a8620c5d3b6635d5669b48637b:l:sv",
+    "source": "If you need to parse untrusted or unauthenticated data, see :ref:`xml-security`.",
+    "previous": "Om du behöver analysera otillförlitliga eller oautentiserade data, se :ref:`xml-security`.",
+    "proposal": "Om du behöver analysera otillförlitliga eller oautentiserade data, se :ref:`xml-security`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_sax:s:94aea5dff7a7a6dd5f8d3527b43dd993:l:sv",
+    "source": "The SAX parser no longer processes general external entities by default to increase security. Before, the parser created network connections to fetch remote files or loaded local files from the file system for DTD and entities. The feature can be enabled again with method :meth:`~xml.sax.xmlreader.XMLReader.setFeature` on the parser object and argument :data:`~xml.sax.handler.feature_external_ges`.",
+    "previous": "SAX-parsern bearbetar inte längre allmänna externa entiteter som standard för att öka säkerheten. Tidigare skapade parsern nätverksanslutningar för att hämta fjärrfiler eller läste in lokala filer från filsystemet för DTD och entiteter. Funktionen kan aktiveras igen med metod :meth:`~xml.sax.xmlreader.XMLReader.setFeature` på parserobjektet och argument :data:`~xml.sax.handler.feature_external_ges`.",
+    "proposal": "SAX-parsern bearbetar inte längre allmänna externa entiteter som standard för att öka säkerheten. Tidigare skapade parsern nätverksanslutningar för att hämta fjärrfiler eller läste in lokala filer från filsystemet för DTD och entiteter. Funktionen kan aktiveras igen med metod :meth:`~xml.sax.xmlreader.XMLReader.setFeature` på parserobjektet och argument :data:`~xml.sax.handler.feature_external_ges`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_sax:s:09f673d811c9fd40011510f26d3e351e:l:sv",
+    "source": "Create and return a SAX :class:`~xml.sax.xmlreader.XMLReader` object.  The first parser found will be used.  If *parser_list* is provided, it must be an iterable of strings which name modules that have a function named :func:`create_parser`.  Modules listed in *parser_list* will be used before modules in the default list of parsers.",
+    "previous": "Skapar och returnerar ett SAX :class:`~xml.sax.xmlreader.XMLReader`\\-objekt.  Den första parsern som hittas kommer att användas.  Om *parser_list* anges måste det vara en iterabel av strängar som namnger moduler som har en funktion med namnet :func:`create_parser`.  Moduler som listas i *parser_list* kommer att användas före moduler i standardlistan över parsers.",
+    "proposal": "Skapar och returnerar ett SAX :class:`~xml.sax.xmlreader.XMLReader`\\-objekt.  Den första parsern som hittas kommer att användas.  Om *parser_list* anges måste det vara en iterabel av strängar som namnger moduler som har en funktion med namnet :func:`create_parser`.  Moduler som listas i *parser_list* kommer att användas före moduler i standardlistan över parsrar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_sax:s:c2b8864b4943c2000462d0a8d7cadd1b:l:sv",
+    "source": "The *parser_list* argument can be any iterable, not just a list.",
+    "previous": "Argumentet *parser_list* kan vara vilken iterabel som helst, inte bara en lista.",
+    "proposal": "Argumentet *parser_list* kan vara vilken iterabel som helst, inte bara en lista.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_sax:s:5619b86eb99489e1ddd54603aa386acb:l:sv",
+    "source": "Similar to :func:`parse`, but parses from a buffer *string* received as a parameter.  *string* must be a :class:`str` instance or a :term:`bytes-like object`.",
+    "previous": "Liknar :func:`parse`, men analyserar från en buffert *string* som tas emot som en parameter.  *string* måste vara en :class:`str`\\-instans eller en :term:`bytes-like object`.",
+    "proposal": "Liknar :func:`parse`, men analyserar från en buffert *string* som tas emot som en parameter.  *string* måste vara en :class:`str`\\-instans eller en :term:`bytesliknande objekt <bytes-like object>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_sax:s:83085a5f44160fed57cce9fa7e8ec639:l:sv",
+    "source": "Added support of :class:`str` instances.",
+    "previous": "Lagt till stöd för :class:`str`\\-instanser.",
+    "proposal": "Lagt till stöd för :class:`str`\\-instanser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_sax:s:19cc1abd9a16e50e923f057b54ddabb9:l:sv",
+    "source": "A typical SAX application uses three kinds of objects: readers, handlers and input sources.  \"Reader\" in this context is another term for parser, i.e. some piece of code that reads the bytes or characters from the input source, and produces a sequence of events. The events then get distributed to the handler objects, i.e. the reader invokes a method on the handler.  A SAX application must therefore obtain a reader object, create or open the input sources, create the handlers, and connect these objects all together.  As the final step of preparation, the reader is called to parse the input. During parsing, methods on the handler objects are called based on structural and syntactic events from the input data.",
+    "previous": "En typisk SAX-applikation använder tre typer av objekt: läsare, hanterare och indatakällor.  \"Reader\" är i det här sammanhanget en annan term för parser, dvs. en kod som läser bytes eller tecken från inmatningskällan och producerar en sekvens av händelser. Händelserna distribueras sedan till hanterarobjekten, dvs. läsaren anropar en metod i hanteraren.  En SAX-applikation måste därför skaffa ett läsarobjekt, skapa eller öppna inmatningskällorna, skapa hanterarna och koppla ihop alla dessa objekt.  Som sista steg i förberedelserna anropas läsaren för att parsa indata. Under parsningen anropas metoder i hanterarobjekten baserat på strukturella och syntaktiska händelser från indata.",
+    "proposal": "En typisk SAX-applikation använder tre typer av objekt: läsare, hanterare och indatakällor.  \"Reader\" är i det här sammanhanget en annan term för parser, dvs. kod som läser bytes eller tecken från inmatningskällan och producerar en sekvens av händelser. Händelserna distribueras sedan till hanterarobjekten, dvs. läsaren anropar en metod i hanteraren.  En SAX-applikation måste därför skaffa ett läsarobjekt, skapa eller öppna inmatningskällorna, skapa hanterarna och koppla ihop alla dessa objekt.  Som sista steg i förberedelserna anropas läsaren för att parsa indata. Under parsningen anropas metoder i hanterarobjekten baserat på strukturella och syntaktiska händelser från indata.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_sax:s:e65dca1a743b291eb24de142a45094b5:l:sv",
+    "source": "Encapsulate an XML error or warning.  This class can contain basic error or warning information from either the XML parser or the application: it can be subclassed to provide additional functionality or to add localization.  Note that although the handlers defined in the :class:`~xml.sax.handler.ErrorHandler` interface receive instances of this exception, it is not required to actually raise the exception --- it is also useful as a container for information.",
+    "previous": "Kapslar in ett XML-fel eller en XML-varning.  Den här klassen kan innehålla grundläggande fel- eller varningsinformation från antingen XML-parsern eller programmet: den kan underklassas för att ge ytterligare funktionalitet eller för att lägga till lokalisering.  Observera att även om de hanterare som definieras i :class:`~xml.sax.handler.ErrorHandler`\\-gränssnittet tar emot instanser av detta undantag, är det inte nödvändigt att faktiskt lyfta undantaget --- det är också användbart som en behållare för information.",
+    "proposal": "Kapslar in ett XML-fel eller en XML-varning.  Den här klassen kan innehålla grundläggande fel- eller varningsinformation från antingen XML-parsern eller programmet: den kan underklassas för att ge ytterligare funktionalitet eller för att lägga till lokalisering.  Observera att även om de hanterare som definieras i :class:`~xml.sax.handler.ErrorHandler`\\-gränssnittet tar emot instanser av detta undantag, är det inte nödvändigt att faktiskt utlösa undantaget --- det är också användbart som en behållare för information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_sax:s:29281c0da56edcf6c3be08343b6fb392:l:sv",
+    "source": "When instantiated, *msg* should be a human-readable description of the error. The optional *exception* parameter, if given, should be ``None`` or an exception that was caught by the parsing code and is being passed along as information.",
+    "previous": "När *msg* instansieras bör det vara en mänskligt läsbar beskrivning av felet. Den valfria parametern *exception*, om den anges, ska vara ``None`` eller ett undantag som fångades upp av parsningskoden och som skickas vidare som information.",
+    "proposal": "När klassen instansieras ska *msg* vara en mänskligt läsbar beskrivning av felet. Den valfria parametern *exception*, om den anges, ska vara ``None`` eller ett undantag som fångades upp av parsningskoden och som skickas vidare som information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_sax:s:c695ddf37b1e3e7507961ccb230b001a:l:sv",
+    "source": "This is the base class for the other SAX exception classes.",
+    "previous": "Detta är basklassen för de andra SAX-undantagsklasserna.",
+    "proposal": "Detta är basklassen för de andra SAX-undantagsklasserna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_sax:s:2913cf28422556a34919433d6affe84d:l:sv",
+    "source": "Subclass of :exc:`SAXException` raised on parse errors. Instances of this class are passed to the methods of the SAX :class:`~xml.sax.handler.ErrorHandler` interface to provide information about the parse error.  This class supports the SAX :class:`~xml.sax.xmlreader.Locator` interface as well as the :class:`SAXException` interface.",
+    "previous": "Underklass till :exc:`SAXException` som uppstår vid parse-fel. Instanser av den här klassen skickas till metoderna i SAX :class:`~xml.sax.handler.ErrorHandler`\\-gränssnittet för att ge information om parse-felet.  Denna klass stöder SAX :class:`~xml.sax.xmlreader.Locator`\\-gränssnittet samt :class:`SAXException`\\-gränssnittet.",
+    "proposal": "Underklass till :exc:`SAXException` som uppstår vid parsningsfel. Instanser av den här klassen skickas till metoderna i SAX :class:`~xml.sax.handler.ErrorHandler`\\-gränssnittet för att ge information om parsningsfelet.  Denna klass stöder SAX :class:`~xml.sax.xmlreader.Locator`\\-gränssnittet samt :class:`SAXException`\\-gränssnittet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_sax:s:b46c974e2e2f97a72b0271f46cd33d6b:l:sv",
+    "source": "Subclass of :exc:`SAXException` raised when a SAX :class:`~xml.sax.xmlreader.XMLReader` is confronted with an unrecognized feature or property.  SAX applications and extensions may use this class for similar purposes.",
+    "previous": "Subklass av :exc:`SAXException` som uppstår när en SAX :class:`~xml.sax.xmlreader.XMLReader` konfronteras med en funktion eller egenskap som inte känns igen.  SAX-applikationer och tillägg kan använda denna klass för liknande ändamål.",
+    "proposal": "Underklass av :exc:`SAXException` som uppstår när en SAX :class:`~xml.sax.xmlreader.XMLReader` konfronteras med en funktion eller egenskap som inte känns igen.  SAX-applikationer och tillägg kan använda denna klass för liknande ändamål.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_sax:s:1fb9af65a385dae0fa7c215591b3aa00:l:sv",
+    "source": "Subclass of :exc:`SAXException` raised when a SAX :class:`~xml.sax.xmlreader.XMLReader` is asked to enable a feature that is not supported, or to set a property to a value that the implementation does not support.  SAX applications and extensions may use this class for similar purposes.",
+    "previous": "Subklass av :exc:`SAXException` som uppstår när en SAX :class:`~xml.sax.xmlreader.XMLReader` ombeds aktivera en funktion som inte stöds, eller att sätta en egenskap till ett värde som implementationen inte stöder.  SAX-applikationer och tillägg kan använda denna klass för liknande ändamål.",
+    "proposal": "Underklass av :exc:`SAXException` som uppstår när en SAX :class:`~xml.sax.xmlreader.XMLReader` ombeds aktivera en funktion som inte stöds, eller att sätta en egenskap till ett värde som implementationen inte stöder.  SAX-applikationer och tillägg kan använda denna klass för liknande ändamål.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_sax:s:427e3c33c63d5a6bb1c0be583dc2d4d0:l:sv",
+    "source": "`SAX: The Simple API for XML <http://www.saxproject.org/>`_",
+    "previous": "`SAX: Det enkla API:et för XML <http://www.saxproject.org/>`_",
+    "proposal": "`SAX: Det enkla API:et för XML <http://www.saxproject.org/>`_",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_sax:s:e037f409a9dcf2cd1118492bea8f6b82:l:sv",
+    "source": "This site is the focal point for the definition of the SAX API.  It provides a Java implementation and online documentation.  Links to implementations and historical information are also available.",
+    "previous": "Den här webbplatsen är en samlingsplats för definitionen av SAX API.  Här finns en Java-implementation och dokumentation online.  Länkar till implementationer och historisk information finns också tillgängliga.",
+    "proposal": "Den här webbplatsen är en samlingsplats för definitionen av SAX API.  Här finns en Java-implementation och dokumentation online.  Länkar till implementationer och historisk information finns också tillgängliga.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_sax:s:bd6ef3305e38429b83bfcfafd1fd7368:l:sv",
+    "source": "Module :mod:`xml.sax.handler`",
+    "previous": "Modul :mod:`xml.sax.handler`",
+    "proposal": "Modul :mod:`xml.sax.handler`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_sax:s:1f90e7f8ec87747d15bd451f85ab6c4a:l:sv",
+    "source": "Definitions of the interfaces for application-provided objects.",
+    "previous": "Definitioner av gränssnitt för objekt som tillhandahålls av applikationen.",
+    "proposal": "Definitioner av gränssnitt för objekt som tillhandahålls av applikationen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
