@@ -1,0 +1,3649 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Swedish (Scripty)\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-02 13:39+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Swedish <https://hosted.weblate.org/projects/scripty-bot/"
+"scripty-bot/sv/>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
+"Language: sv\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+# Suggested in Weblate: Gå med
+# .description = Gå med i en röstchatt. Utskrifter loggas till den kanal där du kör kommandot.
+# .voice_channel = röst_kanal
+# .voice_channel-description = Röstchatt att binda till.
+# .record_transcriptions = spela in_avskrifter
+# .record_transcriptions-description = Logga alla transkriptioner? Användare kommer att bli DMed när Scripty lämnar kanalen. Standardinställningen är false.
+# .target_channel = mål_kanal
+# .target_channel-description = Skicka transkriptioner hit, istället för till den aktuella kanalen. Ange ett forum för att skapa ett nytt inlägg.
+# .create_thread = skapa_tråd
+# .create_thread-description = Skapa en ny tråd för den här transkriberingen? Standardinställningen är false.
+#. join command
+#. This and all attributes show up exclusively in the slash command picker when `join` is selected.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_join"
+msgid ""
+"join\n"
+".description = Join a voice chat. Transcripts will be logged to the channel "
+"you run this command in.\n"
+".voice_channel = voice_channel\n"
+".voice_channel-description = Voice chat to bind to.\n"
+".record_transcriptions = record_transcriptions\n"
+".record_transcriptions-description = Log all transcripts? Users will be DMed "
+"when Scripty leaves the channel. Defaults to false.\n"
+".target_channel = target_channel\n"
+".target_channel-description = Send transcripts here, instead of the current "
+"channel. Target a forum to create a new post.\n"
+".create_thread = create_thread\n"
+".create_thread-description = Create a new thread for this transcription? "
+"Defaults to false."
+msgstr ""
+"join\n"
+".description = Joina en röstchatt. Transkriptioner loggas i kanalen där du "
+"kör kommandot.\n"
+".voice_channel = voice_channel\n"
+".voice_channel-description = Röstchatt att ansluta till.\n"
+".record_transcriptions = record_transcriptions\n"
+".record_transcriptions-description = Logga alla transkriptioner? Användarna "
+"får ett direktmeddelande när Scripty lämnar kanalen. Standard är falskt.\n"
+".target_channel = target_channel\n"
+".target_channel-description = Skicka transkriptioner hit i stället för till "
+"den aktuella kanalen. Välj ett forum för att skapa ett nytt inlägg.\n"
+".create_thread = create_thread\n"
+".create_thread-description = Skapa en ny tråd för den här transkriptionen? "
+"Standard är falskt."
+
+# Suggested in Weblate: Du är inte i en röstchatt och du har inte heller angett en kanal att ansluta till. Försök med `{ $contextPrefix }join <channel>` för att ange en röstchatt, eller gå med i en röstchatt själv och kör kommandot igen.
+#. join command
+#. This message is shown when the user is not in a voice channel, nor was a voice channel specified.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags, priority:10
+msgctxt "no-channel-specified"
+msgid ""
+"You're not in a voice chat, nor did you tell me a channel to join. Try `{ "
+"$contextPrefix }join <channel>` to specify a voice chat, or join a voice "
+"chat yourself and re-run this command."
+msgstr ""
+"Du är inte i en röstchatt och har inte angett vilken kanal jag ska gå med i. "
+"Prova `{ $contextPrefix }join <channel>` för att ange en röstchatt, eller gå "
+"själv med i en röstchatt och kör kommandot igen."
+
+#. join command
+#. This message is shown on successfuly joining a voice channel.
+#. { $targetMention } is the mention of the channel the bot joined.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "join-success-description"
+msgid ""
+"Successfully joined { $voiceTargetMention }, and sending transcription "
+"output to { $outputChannelMention }."
+msgstr ""
+"Anslöt till { $voiceTargetMention } och skickar transkriptioner till { "
+"$outputChannelMention }."
+
+#. join command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "join-success-premium"
+msgid "You can check out this server's Premium status with `/premium info`."
+msgstr "Du kan se serverns Premium-status med `/premium info`."
+
+#. join command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "join-success-help-title"
+msgid "Need help?"
+msgstr "Behöver du hjälp?"
+
+#. join command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "join-success-help-description"
+msgid ""
+"You can either join the support server at { $supportServerInvite }, or DM "
+"the bot."
+msgstr ""
+"Du kan gå med på supportservern på { $supportServerInvite } eller skicka ett "
+"direktmeddelande till boten."
+
+#. join command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "join-success-footer-free-trial-upsell"
+msgid ""
+"This server is eligible for a free trial of Premium. DM the bot to request "
+"one."
+msgstr ""
+"Den här servern är berättigad till en kostnadsfri provperiod av Premium. "
+"Skicka ett direktmeddelande till boten för att begära en."
+
+# Suggested in Weblate: Det finns ingen på { $targetMention }. Jag går inte med om det inte finns någon där, eftersom det är ett slöseri med begränsade resurser.
+#. join command
+#. This message is shown when the user attempts to make Scripty join a voice channel, but there is no one in the channel.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags, priority:10
+msgctxt "join-no-one-in-channel"
+msgid ""
+"There's no one in { $targetMention }. I'm not joining if there's no one "
+"there, as that's a waste of limited resources."
+msgstr ""
+"Ingen är i { $targetMention }. Jag går inte med när ingen är där eftersom "
+"det slösar på begränsade resurser."
+
+# Suggested in Weblate: Discord verkar ha problem, vi kan inte göra något åt detta. Vänligen försök igen senare.
+#. join command
+#. This message is shown when Discord tosses a Dropped or TimedOut error when trying to join a voice channel.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags, priority:10
+msgctxt "join-failed-dropped"
+msgid ""
+"Discord appears to be having issues, we cannot do anything about this. "
+"Please try again later."
+msgstr "Discord verkar ha problem som vi inte kan åtgärda. Försök igen senare."
+
+# Suggested in Weblate: Jag har inte behörighet att gå med i { $targetMention }. Ge mig behörigheterna Visa kanal och Gå med, eller gå med i en annan röstchatt där jag har behörighet.
+#. join command
+#. This message is shown when the bot does not have permissions for the voice channel it is trying to join.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags, priority:10
+msgctxt "join-no-permission"
+msgid ""
+"I don't have permission to join { $targetMention }. Please give me the View "
+"Channel and Join permissions, or join a different voice chat where I do have "
+"permissions."
+msgstr ""
+"Jag saknar behörighet att gå med i { $targetMention }. Ge mig behörigheterna "
+"Visa kanal och Anslut, eller gå med i en annan röstchatt där jag har "
+"behörighet."
+
+# Suggested in Weblate: Jag kan inte skapa en tråd medan jag är i en tråd. Kör kommandot i en normal kanal, troligen { $parentChannelMention }.
+#. join command
+#. This message is shown when the user has told the bot to create a thread while in a thread.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags, priority:10
+msgctxt "join-create-thread-in-thread"
+msgid ""
+"I can't create a thread while in a thread. Please run this command in a "
+"normal channel, likely { $parentChannelMention }."
+msgstr ""
+"Jag kan inte skapa en tråd inuti en tråd. Kör kommandot i en vanlig kanal, "
+"förmodligen { $parentChannelMention }."
+
+# Suggested in Weblate: Transkription från { $timestamp }
+#. join command
+#. If the user specifies they would like to create a thread, this is set as the thread name. { $timestamp } is the current timestamp, in ISO format.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags, priority:9
+msgctxt "join-thread-title"
+msgid "Transcription from { $timestamp }"
+msgstr "Transkription från { $timestamp }"
+
+# Suggested in Weblate: { $authorMention } påbörjade en transkription på { $timestamp }.
+#. join command
+#. If the user specifies they would like to create a forum post, this is the contents of the initial message. { $timestamp } will be a Discord formatted timestamp (20 April 2021 at 16:20), and { $authorMention } is the mention of the user who ran the command.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags, priority:9
+msgctxt "join-forum-thread-content"
+msgid "{ $authorMention } started a transcription { $timestamp }."
+msgstr "{ $authorMention } startade en transkription { $timestamp }."
+
+#. join command
+#. When an automatic forum post is created by auto-join, this is the content of the initial message. { $timestamp } will be a Discord formatted timestamp (20 April 2021 at 16:20) rendered natively on the client side.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "join-forum-thread-content-auto"
+msgid "An automatic transcript was started { $timestamp }."
+msgstr "En automatisk transkription startades { $timestamp }."
+
+#. join command
+#. This is the initial message sent to the target channel when joining a voice channel
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "join-sending-to-target"
+msgid "A transcript session was started { $timestamp }."
+msgstr "En transkriptionssession startades { $timestamp }."
+
+#. join command
+#. Message shown when a user tries to use an ephemeral thread but cannot do so as a thread was not selected
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "join-ephemeral-not-thread"
+msgid ""
+"To use the ephemeral parameter, you must select a thread as the target, by "
+"either setting `create_thread` to true or by targeting a thread with "
+"`target_channel`."
+msgstr ""
+"För att använda parametern ephemeral måste du välja en tråd som mål genom "
+"att sätta `create_thread` till true eller ange en tråd i `target_channel`."
+
+# Suggested in Weblate: Forumkanalen som du försökte få mig att använda kräver taggar. Jag har inget sätt att veta vilka taggar jag ska använda, så jag kan inte gå med i den kanalen. Använd en annan kanal eller be en administratör att ta bort taggkravet.
+#. join command
+#. This message is shown when the user has told a bot to join a forum channel, but the forum requires tags. This is not possible for the bot to work around as it has no way of knowing what tags to use.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "join-forum-requires-tags"
+msgid ""
+"The forum channel you tried to make me use requires tags. I have no way of "
+"knowing what tags to use, so I cannot join that channel. Please use a "
+"different channel, or ask an admin to remove the tag requirement."
+msgstr ""
+"Forumkanalen du försökte använda kräver taggar. Jag kan inte veta vilka "
+"taggar jag ska använda och kan därför inte gå med i kanalen. Använd en annan "
+"kanal eller be en administratör ta bort taggkravet."
+
+#. join command
+#. This message is shown when the user has told the bot to send transcripts to a non-text-based channel (ie category).
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "join-target-not-text-based"
+msgid ""
+"The channel you told me to send transcripts to ({ $targetMention }) is not a "
+"text-based channel. Please use a text-based channel, or pick a different "
+"channel in the `target_channel` argument."
+msgstr ""
+"Kanalen du angav för transkriptioner ({ $targetMention }) är inte en "
+"textkanal. Använd en textkanal eller välj en annan kanal i argumentet "
+"`target_channel`."
+
+#. join command
+#. This message is shown when the user has told Scripty to join a channel that isn't a voice channel.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "join-voice-channel-not-voice"
+msgid ""
+"The channel you told me to join ({ $targetMention }) isn't a voice channel. "
+"Try again with a voice channel."
+msgstr ""
+"Kanalen du bad mig gå med i ({ $targetMention }) är ingen röstkanal. Försök "
+"igen med en röstkanal."
+
+#. join command
+#. This message is shown when the user requests the bot create a new thread in a channel, but the channel doesn't support threads being created (usually voice channels)
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "join-create-thread-in-unsupported"
+msgid ""
+"Discord does not support threads in { $targetMention }. Please use a "
+"different channel, or do not create a thread."
+msgstr ""
+"Discord stöder inte trådar i { $targetMention }. Använd en annan kanal eller "
+"skapa ingen tråd."
+
+#. join command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "join-ephemeral-with-thread-target-warn"
+msgid ""
+"You're trying to use { $targetThreadMention } as an ephemeral thread. This "
+"will delete it after Scripty leaves! Are you sure you want to do this?"
+msgstr ""
+"Du försöker använda { $targetThreadMention } som en tillfällig tråd. Den "
+"raderas när Scripty lämnar den! Är du säker?"
+
+#. join command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "join-ephemeral-with-thread-target-timed-out"
+msgid "Timed out. Rerun if you still want to try again."
+msgstr "Tidsgränsen överskreds. Kör igen om du fortfarande vill försöka."
+
+#. join command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "join-ephemeral-with-thread-target-cancelled"
+msgid "You selected not to proceed, cancelling."
+msgstr "Du valde att inte fortsätta. Avbryter."
+
+#. join command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "join-give-feedback-button"
+msgid "Give feedback on Scripty"
+msgstr "Ge återkoppling om Scripty"
+
+# Suggested in Weblate: Lämna
+# .description = Lämna ett pågående röstsamtal.
+#. Leave command
+#. This and all attributes show up exclusively in the slash command picker when `leave` is selected.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_leave"
+msgid ""
+"leave\n"
+".description = Leave any current voice call."
+msgstr ""
+"leave\n"
+".description = Lämna det aktuella röstsamtalet."
+
+# Suggested in Weblate: Vänster VC framgångsrikt.
+#. Leave command
+#. This is shown when the bot successfully leaves a voice call
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "leave-success"
+msgid "Left VC successfully."
+msgstr "Lämnade röstchatten."
+
+# Suggested in Weblate: Hjälp
+# .description = Visa denna hjälpmeny
+# .command = Kommando
+# .command-description = Specifikt kommando för att visa hjälp om
+#. Help command
+#. This and all attributes show up exclusively in the slash command picker when `help` is selected.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_help"
+msgid ""
+"help\n"
+".description = Show this help menu\n"
+".command = command\n"
+".command-description = Specific command to show help about"
+msgstr ""
+"help\n"
+".description = Visa den här hjälpmenyn\n"
+".command = command\n"
+".command-description = Specifikt kommando att visa hjälp för"
+
+#. Help command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "help-no-arguments-list"
+msgid ""
+"You can find guides and more information on Scripty on our docs at https://"
+"docs.scripty.org/en:start\n"
+"For a command list, visit https://docs.scripty.org/en:commands\n"
+"If you need more help, feel free to join our support server at https://"
+"discord.gg/VH35msCN38"
+msgstr ""
+"Du hittar guider och mer information om Scripty i dokumentationen på https://"
+"docs.scripty.org/en:start\n"
+"En kommandolista finns på https://docs.scripty.org/en:commands\n"
+"Om du behöver mer hjälp kan du gå med på supportservern på https://"
+"discord.gg/VH35msCN38"
+
+#. Help command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "help-docs-info-page"
+msgid "For more information on this command, visit the online docs:"
+msgstr "Mer information om kommandot finns i onlinedokumentationen:"
+
+#. transcribe_message command
+#. This and all attributes show up exclusively in the slash command picker when `transcribe_message` is selected.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_transcribe_message"
+msgid ""
+"transcribe_message\n"
+".description = Transcribe a message. Reply to a message to transcribe it."
+msgstr ""
+"transcribe_message\n"
+".description = Transkribera ett meddelande. Svara på ett meddelande för att "
+"transkribera det."
+
+#. transcribe_message command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "transcribe-message-initial-reply"
+msgid "Loading..."
+msgstr "Läser in …"
+
+#. transcribe_message command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "transcribe-message-not-slash-command"
+msgid ""
+"Due to Discord limitations, this command is not available as a slash "
+"command. Use the prefix or context menu versions."
+msgstr ""
+"På grund av begränsningar hos Discord finns kommandot inte som "
+"slashkommando. Använd prefixet eller snabbmenyn."
+
+#. transcribe_message command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "transcribe-message-needs-reply"
+msgid "You must reply to the message you want to transcribe."
+msgstr "Du måste svara på meddelandet du vill transkribera."
+
+#. transcribe_message command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "transcribe-message-timed-out-after-reply"
+msgid ""
+"A fatal internal error occured. This should never happen, and is a bug. "
+"(timed out waiting for final result after stream disappeared, ID { $msgId })"
+msgstr ""
+"Ett allvarligt internt fel inträffade. Det här ska aldrig hända och är ett "
+"fel i programmet. (Tidsgränsen för slutresultatet överskreds efter att "
+"strömmen försvann, ID { $msgId })"
+
+#. transcribe_message command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "transcribe-message-downloading-file"
+msgid "Downloading file `{ $filename }`... (size { $fileSize } bytes)"
+msgstr "Laddar ner filen `{ $filename }` … (storlek { $fileSize } byte)"
+
+#. transcribe_message command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "transcribe-message-probing-file"
+msgid "Probing file `{ $filename }`..."
+msgstr "Undersöker filen `{ $filename }` …"
+
+#. transcribe_message command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "transcribe-message-transcoding-file"
+msgid "Transcoding file `{ $filename }`... ({ $fileLength } seconds long)"
+msgstr "Omvandlar filen `{ $filename }` … ({ $fileLength } sekunder lång)"
+
+#. transcribe_message command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "transcribe-message-transcribing-file"
+msgid "Transcribing file `{ $filename }`... ({ $fileLength } seconds long)"
+msgstr "Transkriberar filen `{ $filename }` … ({ $fileLength } sekunder lång)"
+
+#. transcribe_message command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "transcribe-message-no-results"
+msgid ""
+"No transcripts returned. The linked message probably has no supported "
+"attachments. If you think Scripty should have transcribed this anyways, "
+"please let us know by DMing Scripty with the filename."
+msgstr ""
+"Inga transkriptioner returnerades. Det länkade meddelandet har troligen inga "
+"bilagor som stöds. Om du anser att Scripty borde ha transkriberat det kan du "
+"skicka filnamnet till Scripty i ett direktmeddelande."
+
+#. transcribe_message command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "transcribe-message-inline-header"
+msgid "Transcript:"
+msgstr "Transkription:"
+
+#. transcribe_message command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "transcribe-message-time-taken-single-file"
+msgid "Took { $timeTaken } seconds to transcribe { $fileLength } second file."
+msgstr ""
+"Det tog { $timeTaken } sekunder att transkribera filen på { $fileLength } "
+"sekunder."
+
+#. transcribe_message command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "transcribe-message-time-taken-named-file"
+msgid ""
+"File `{ $filename }` took { $timeTaken } seconds to transcribe ({ "
+"$fileLength } seconds long)"
+msgstr ""
+"Det tog { $timeTaken } sekunder att transkribera filen `{ $filename }` ({ "
+"$fileLength } sekunder lång)"
+
+#. transcribe_message command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "transcribe-message-unusually-long"
+msgid ""
+"This shouldn't take so long. If you're willing to share the content with us, "
+"please let us know in our support server."
+msgstr ""
+"Det här borde inte ta så lång tid. Om du vill dela innehållet med oss kan du "
+"meddela oss på supportservern."
+
+#. transcribe_message command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "transcribe-message-no-transcript"
+msgid ""
+"No transcript returned for file `{ $filename }` in { $took } ({ "
+"$fileLength } second file)"
+msgstr ""
+"Ingen transkription returnerades för filen `{ $filename }` inom { $took } "
+"(filen är { $fileLength } sekunder lång)"
+
+#. transcribe_message command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "transcribe-message-too-long"
+msgid ""
+"With your current Premium status, you can transcribe files at most { "
+"$maxFileLength } seconds long. `{ $filename }` is { $fileLength } seconds "
+"long, and has been ignored."
+msgstr ""
+"Med din nuvarande Premium-status kan du transkribera filer på högst { "
+"$maxFileLength } sekunder. `{ $filename }` är { $fileLength } sekunder lång "
+"och har ignorerats."
+
+#. transcribe_message command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "transcribe-message-video-needs-premium"
+msgid ""
+"Videos are more computationally expensive to transcode, and require Premium. "
+"{ $filename } has been detected as a video, and has been ignored."
+msgstr ""
+"Videor kräver mer datorkraft att omvandla och kräver därför Premium. { "
+"$filename } identifierades som en video och har ignorerats."
+
+#. transcribe_message command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "transcribe-message-result-error"
+msgid ""
+"An error was encountered while processing `{ $filename }`: `{ $error }`. "
+"Please report this in our support server."
+msgstr ""
+"Ett fel inträffade när `{ $filename }` bearbetades: `{ $error }`. Rapportera "
+"det på vår supportserver."
+
+#. transcribe_message command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "transcribe-message-malformed-input"
+msgid ""
+"Malformed input was detected while processing `{ $filename }`. Fix it and "
+"try again. `{ $error }`"
+msgstr ""
+"Ogiltiga indata upptäcktes när `{ $filename }` bearbetades. Rätta felet och "
+"försök igen. `{ $error }`"
+
+#. transcribe_message command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "transcribe-message-discord-error"
+msgid ""
+"Discord broke while processing `{ $filename }`! There's likely nothing we "
+"can do about this, read the error and check permissions if necessary. `{ "
+"$error }`"
+msgstr ""
+"Discord slutade fungera när `{ $filename }` bearbetades! Vi kan troligen "
+"inte göra något åt det. Läs felet och kontrollera behörigheterna vid behov. `"
+"{ $error }`"
+
+#. premium command
+#. This and all attributes show up exclusively in the slash command picker when `premium` is selected.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_premium_root"
+msgid ""
+"premium\n"
+".description = Premium commands"
+msgstr ""
+"premium\n"
+".description = Premiumkommandon"
+
+# Suggested in Weblate: anspråk
+# .description = Gör anspråk på din premie inom den server där detta kommando utförs.
+#. premium command
+#. This and all attributes show up exclusively in the slash command picker when `premium claim` is selected.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_premium_claim"
+msgid ""
+"claim\n"
+".description = Claim your premium within the server where this command is "
+"executed."
+msgstr ""
+"claim\n"
+".description = Gör anspråk på din premiumstatus på servern där kommandot "
+"körs."
+
+# Suggested in Weblate: ta bort
+# .description = Ta bort din premium från den server där detta kommando utförs.
+#. premium command
+#. This and all attributes show up exclusively in the slash command picker when `premium remove` is selected.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_premium_remove"
+msgid ""
+"remove\n"
+".description = Remove your premium from the server where this command is "
+"executed."
+msgstr ""
+"remove\n"
+".description = Ta bort din premiumstatus från servern där kommandot körs."
+
+#. premium command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_premium_info"
+msgid ""
+"info\n"
+".description = Get information on this server's Scripty Premium status."
+msgstr ""
+"info\n"
+".description = Visa information om serverns Scripty Premium-status."
+
+# Suggested in Weblate: Du är inte en premiumprenumerant. Prenumerera på https://scripty.org/premium. Om du vet att du är en, vänligen DM bot så att vi kan återinföra din premie.
+#. premium command
+#. This is shown to the user when they are not subscribed to premium.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "premium-not-premium"
+msgid ""
+"You are not a premium subscriber. Subscribe at https://scripty.org/premium. "
+"If you know you are one, please DM the bot that way we can reinstate your "
+"premium."
+msgstr ""
+"Du har ingen premiumprenumeration. Prenumerera på https://scripty.org/"
+"premium. Om du vet att du har en prenumeration kan du skicka ett "
+"direktmeddelande till boten så återställer vi din premiumstatus."
+
+# Suggested in Weblate: Du har gjort anspråk på { $totalServers } premiumnycklar. Du kan inte lägga till fler, såvida du inte uppgraderar din premiumprenumeration på <https://dash.scripty.org/premium> eller tar bort några med kommandot `{ $commandPrefix }premium remove`.
+#. premium command
+#. This is shown to the user when they have too many used servers to add more.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "premium-too-many-guilds"
+msgid ""
+"You have claimed { $totalServers } premium keys. You cannot add any more, "
+"unless you upgrade your premium subscription at <https://dash.scripty.org/"
+"premium>, or remove some with the `{ $commandPrefix }premium remove` command."
+msgstr ""
+"Du har gjort anspråk på { $totalServers } premiumnycklar. Du kan inte lägga "
+"till fler utan att uppgradera din premiumprenumeration på <https://"
+"dash.scripty.org/premium> eller ta bort några med kommandot `{ "
+"$commandPrefix }premium remove`."
+
+# Suggested in Weblate: Du har framgångsrikt gjort anspråk på premium på denna server. Om du vill uppgradera eller köpa fler slots, gå till <https://dash.scripty.org/premium>. Om du vill ta bort din premium från det här gillet, kör `{ $commandPrefix }premium remove`.
+#. premium command
+#. This is shown when the user successfully claims one of their premium subscriptions.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "premium-claimed"
+msgid ""
+"You have successfully claimed premium on this server. If you would like to "
+"upgrade, or purchase more slots, head to <https://dash.scripty.org/premium>. "
+"If you would like to remove your premium from this guild, run `{ "
+"$commandPrefix }premium remove`."
+msgstr ""
+"Du har gjort anspråk på premium på den här servern. Om du vill uppgradera "
+"eller köpa fler platser kan du gå till <https://dash.scripty.org/premium>. "
+"Om du vill ta bort premium från den här servern kör du `{ $commandPrefix }"
+"premium remove`."
+
+# Suggested in Weblate: Om du är användaren som hade gjort anspråk på Premium, har du nu framgångsrikt tagit bort din premium från den här servern. Om du vill uppgradera eller köpa fler slots, gå till <https://dash.scripty.org/premium>.
+#. premium command
+#. This is shown when the user successfully removes their premium from this guild.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "premium-removed"
+msgid ""
+"If you are the user who had claimed Premium, you have now successfully "
+"removed your premium from this server. If you would like to upgrade, or "
+"purchase more slots, head to <https://dash.scripty.org/premium>."
+msgstr ""
+"Om det var du som gjorde anspråk på Premium har du nu tagit bort det från "
+"den här servern. Om du vill uppgradera eller köpa fler platser kan du gå "
+"till <https://dash.scripty.org/premium>."
+
+#. premium command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "premium-info-embed-title"
+msgid "Premium Status"
+msgstr "Premium-status"
+
+#. premium command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "premium-info-embed-description-no-subscription"
+msgid ""
+"You can subscribe to Premium at <https://dash.scripty.org/premium>. On top "
+"of the perks you get, you also help us in our goal to make Scripty the best "
+"bot out there for speech-to-text :)"
+msgstr ""
+"Du kan prenumerera på Premium på <https://dash.scripty.org/premium>. Utöver "
+"förmånerna hjälper du oss att göra Scripty till den bästa boten för "
+"taligenkänning :)"
+
+#. premium command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "premium-info-embed-description-has-subscription"
+msgid ""
+"You can manage your subscription at <https://dash.scripty.org/premium>. "
+"Thanks for supporting Scripty!"
+msgstr ""
+"Du kan hantera din prenumeration på <https://dash.scripty.org/premium>. Tack "
+"för att du stöder Scripty!"
+
+#. premium command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "premium-info-embed-current-tier"
+msgid "Current tier"
+msgstr "Aktuell nivå"
+
+#. premium command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "premium-info-embed-max-users"
+msgid "Maximum concurrent users"
+msgstr "Maximalt antal samtidiga användare"
+
+#. premium command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "premium-info-embed-max-duration"
+msgid "Maximum session duration (seconds)"
+msgstr "Maximal sessionslängd (sekunder)"
+
+#. premium command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "premium-info-embed-max-file-length"
+msgid "Maximum file length (seconds)"
+msgstr "Maximal fillängd (sekunder)"
+
+#. premium command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "premium-info-embed-trial-available-title"
+msgid "Want a free trial of Premium?"
+msgstr "Vill du prova Premium kostnadsfritt?"
+
+#. premium command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "premium-info-embed-trial-available-description"
+msgid "DM the bot to get started on setting up a 3 day trial of Premium."
+msgstr ""
+"Skicka ett direktmeddelande till boten för att starta en 3 dagars provperiod "
+"av Premium."
+
+#. premium command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "premium-info-embed-manage-subscription-user-has-unclaimed-title"
+msgid "Looks like you purchased Premium!"
+msgstr "Det verkar som att du har köpt Premium!"
+
+#. premium command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "premium-info-embed-manage-subscription-user-has-unclaimed-description"
+msgid "To claim it in this server, run { $claimCommand }."
+msgstr ""
+"För att göra anspråk på det på den här servern kör du { $claimCommand }."
+
+#. config - verbose command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_config_verbose"
+msgid ""
+"verbose\n"
+".description = Toggle whether Scripty is verbose during transcriptions.\n"
+".verbose = verbose\n"
+".verbose-description = Defaults to false"
+msgstr ""
+"verbose\n"
+".description = Välj om Scripty ska ge utförlig information vid "
+"transkription.\n"
+".verbose = verbose\n"
+".verbose-description = Standard är falskt"
+
+#. config - verbose command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-verbose-enabled"
+msgid "Scripty will now be verbose during transcriptions."
+msgstr "Scripty kommer nu att ge utförlig information vid transkription."
+
+#. config - verbose command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-verbose-disabled"
+msgid "Scripty will no longer be verbose during transcriptions."
+msgstr ""
+"Scripty kommer inte längre att ge utförlig information vid transkription."
+
+#. config - denoise_audio command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_config_denoise_audio"
+msgid ""
+"denoise_audio\n"
+".description = Should Scripty denoise all audio? May negatively affect "
+"output quality if your mic is already good.\n"
+".verbose = denoise_audio\n"
+".verbose-description = Defaults to true"
+msgstr ""
+"denoise_audio\n"
+".description = Ska Scripty brusreducera allt ljud? Det kan försämra "
+"kvaliteten om mikrofonen redan är bra.\n"
+".verbose = denoise_audio\n"
+".verbose-description = Standard är sant"
+
+#. config - denoise_audio command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-denoise-audio-enabled"
+msgid ""
+"Scripty will now denoise all audio before transcribing it. These changes "
+"will take effect in any active session within five minutes, or instantly if "
+"you make Scripty leave and rejoin."
+msgstr ""
+"Scripty brusreducerar nu allt ljud före transkription. Ändringen träder i "
+"kraft i aktiva sessioner inom fem minuter eller direkt om Scripty lämnar och "
+"går med igen."
+
+#. config - denoise_audio command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-denoise-audio-disabled"
+msgid ""
+"Scripty will no longer denoise all audio before transcribing it. These "
+"changes will take effect in any active session within five minutes, or "
+"instantly if you make Scripty leave and rejoin.\n"
+"Be careful using this, as this applies to this *entire server*. Consider "
+"using the user-level setting if appropriate."
+msgstr ""
+"Scripty brusreducerar inte längre allt ljud före transkription. Ändringen "
+"träder i kraft inom fem minuter eller direkt om Scripty lämnar och går med "
+"igen.\n"
+"Var försiktig eftersom detta gäller för *hela servern*. Överväg att använda "
+"användarinställningen om det passar bättre."
+
+#. config tts enable command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_config_tts_enable"
+msgid ""
+"tts\n"
+".description = Toggle Scripty's TTS feature for this entire server.\n"
+".enabled = enabled\n"
+".enabled-description = Enable text-to-speech?"
+msgstr ""
+"tts\n"
+".description = Aktivera eller inaktivera Scriptys talsyntes för hela "
+"servern.\n"
+".enabled = enabled\n"
+".enabled-description = Aktivera talsyntes?"
+
+#. config tts enable command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-enable-tts-enabled"
+msgid ""
+"Text-to-speech has been enabled for this entire server.\n"
+"Any messages sent in the same channel that Scripty is sending transcripts to "
+"will be spoken in the VC.\n"
+"Each user can configure their personal TTS settings and voice via the `/"
+"user_config tts` commands.\n"
+"If Scripty is currently in a voice call, this will not apply until it leaves "
+"and rejoins."
+msgstr ""
+"Talsyntes har aktiverats för hela servern.\n"
+"Alla meddelanden i samma kanal som Scripty skickar transkriptioner till "
+"läses upp i röstkanalen.\n"
+"Varje användare kan konfigurera sina personliga inställningar för talsyntes "
+"och röst med kommandona `/user_config tts`.\n"
+"Om Scripty är i ett röstsamtal gäller ändringen först när den har lämnat och "
+"gått med igen."
+
+#. config tts enable command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-enable-tts-disabled"
+msgid ""
+"Text-to-speech has been disabled for this entire server.\n"
+"Scripty will no longer speak messages.\n"
+"If desired, you can disable this for your user account globally using `/"
+"user_config tts enabled`.\n"
+"If Scripty is currently in a voice call, this will not apply until it leaves "
+"and rejoins."
+msgstr ""
+"Talsyntes har inaktiverats för hela servern.\n"
+"Scripty läser inte längre upp meddelanden.\n"
+"Du kan också inaktivera funktionen för ditt användarkonto globalt med `/"
+"user_config tts enabled`.\n"
+"Om Scripty är i ett röstsamtal gäller ändringen först när den har lämnat och "
+"gått med igen."
+
+#. config tts react_on_success command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_config_tts_react_on_success"
+msgid ""
+"react_on_success\n"
+".description = Should Scripty react with a check mark when it finishes "
+"speaking a TTS message?\n"
+".enabled = enabled\n"
+".enabled-description = Enable reacting with a check mark when TTS is "
+"complete?"
+msgstr ""
+"react_on_success\n"
+".description = Ska Scripty reagera med en bock när ett meddelande har lästs "
+"upp?\n"
+".enabled = enabled\n"
+".enabled-description = Aktivera en bock när uppläsningen är klar?"
+
+#. config tts react_on_success command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-tts-react-on-success-enabled"
+msgid ""
+"Scripty will now react with a check mark when it finishes speaking a TTS "
+"message in VC."
+msgstr ""
+"Scripty reagerar nu med en bock när uppläsningen av ett talsyntesmeddelande "
+"är klar i röstkanalen."
+
+#. config tts react_on_success command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-tts-react-on-success-disabled"
+msgid ""
+"Scripty will no longer react with a check mark when it finishes speaking a "
+"TTS message in VC."
+msgstr ""
+"Scripty reagerar inte längre med en bock när uppläsningen av ett "
+"talsyntesmeddelande är klar i röstkanalen."
+
+#. config tts prefix_with_author command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_config_tts_prefix_with_author"
+msgid ""
+"prefix_with_author\n"
+".description = Should Scripty prefix spoken TTS messages with the user who "
+"sent them?\n"
+".enabled = enabled\n"
+".enabled-description = Enable prefixing TTS messages with the user who sent "
+"them?"
+msgstr ""
+"prefix_with_author\n"
+".description = Ska Scripty läsa upp avsändarens namn före meddelandet?\n"
+".enabled = enabled\n"
+".enabled-description = Aktivera uppläsning av avsändarens namn?"
+
+#. config tts prefix_with_author command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-tts-prefix-with-author-enabled"
+msgid "Scripty will now say \"{ $sampleMessage }\" before every TTS message."
+msgstr "Scripty säger nu \"{ $sampleMessage }\" före varje uppläst meddelande."
+
+#. config tts prefix_with_author command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-tts-prefix-with-author-disabled"
+msgid ""
+"Scripty will no longer say \"{ $sampleMessage }\" before every TTS message."
+msgstr ""
+"Scripty säger inte längre \"{ $sampleMessage }\" före varje uppläst "
+"meddelande."
+
+#. config tts prefix_with_author command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "tts-prefix-with-author"
+msgid "{ $invokingUser } said { $messageContent }"
+msgstr "{ $invokingUser } sa { $messageContent }"
+
+#. config tts prefix_with_author command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "sample-tts-prefix-with-author"
+msgid "{ \"[\" }user] said"
+msgstr "{ \"[\" }användare] sa"
+
+#. config - send transcript DM command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_config_send_transcript_dm"
+msgid ""
+"send_transcript_dm\n"
+".description = Toggle whether Scripty sends everyone in the VC a DM when "
+"it's recording to a text file.\n"
+".send_transcript_dm = send_transcript_dm\n"
+".send_transcript_dm-description = Should Scripty send everyone in the VC a "
+"DM with the recorded text file?"
+msgstr ""
+"send_transcript_dm\n"
+".description = Välj om Scripty ska skicka ett direktmeddelande till alla i "
+"röstkanalen när den spelar in till en textfil.\n"
+".send_transcript_dm = send_transcript_dm\n"
+".send_transcript_dm-description = Ska Scripty skicka den inspelade textfilen "
+"i ett direktmeddelande till alla i röstkanalen?"
+
+#. config - send transcript DM command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-send-transcript-dm-enabled"
+msgid ""
+"Scripty will now send everyone in the VC the resulting transcript file, when "
+"record_transcriptions is enabled."
+msgstr ""
+"Scripty skickar nu transkriptionsfilen till alla i röstkanalen när "
+"record_transcriptions är aktiverat."
+
+#. config - send transcript DM command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-send-transcript-dm-disabled"
+msgid ""
+"Scripty will no longer send everyone in the VC the resulting transcript "
+"file, when record_transcriptions is enabled."
+msgstr ""
+"Scripty skickar inte längre transkriptionsfilen till alla i röstkanalen när "
+"record_transcriptions är aktiverat."
+
+#. config - transcribe voice messages command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_config_transcribe_voice_messages"
+msgid ""
+"transcribe_voice_messages\n"
+".description = Toggle whether Scripty transcribes voice messages.\n"
+".transcribe_voice_messages = transcribe_voice_messages\n"
+".transcribe_voice_messages-description = Defaults to true"
+msgstr ""
+"transcribe_voice_messages\n"
+".description = Välj om Scripty ska transkribera röstmeddelanden.\n"
+".transcribe_voice_messages = transcribe_voice_messages\n"
+".transcribe_voice_messages-description = Standard är sant"
+
+#. config - transcribe voice messages command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-transcribe-voice-messages-enabled"
+msgid "Scripty will now transcribe voice messages."
+msgstr "Scripty kommer nu att transkribera röstmeddelanden."
+
+#. config - transcribe voice messages command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-transcribe-voice-messages-disabled"
+msgid "Scripty will no longer transcribe voice messages."
+msgstr "Scripty kommer inte längre att transkribera röstmeddelanden."
+
+#. config - transcribe audio command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_config_transcribe_audio"
+msgid ""
+"transcribe_audio\n"
+".description = Toggle whether Scripty transcribes arbitrary audio files.\n"
+".transcribe_audio = transcribe_audio\n"
+".transcribe_audio-description = Defaults to false"
+msgstr ""
+"transcribe_audio\n"
+".description = Välj om Scripty ska transkribera ljudfiler.\n"
+".transcribe_audio = transcribe_audio\n"
+".transcribe_audio-description = Standard är falskt"
+
+#. config - transcribe audio command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-transcribe-audio-enabled"
+msgid "Scripty will now transcribe audio files."
+msgstr "Scripty kommer nu att transkribera ljudfiler."
+
+#. config - transcribe audio command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-transcribe-audio-disabled"
+msgid "Scripty will no longer transcribe audio files."
+msgstr "Scripty kommer inte längre att transkribera ljudfiler."
+
+#. config - transcribe video command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_config_transcribe_video"
+msgid ""
+"transcribe_video\n"
+".description = Toggle whether Scripty transcribes arbitrary video files.\n"
+".transcribe_video = transcribe_video\n"
+".transcribe_video-description = Defaults to false"
+msgstr ""
+"transcribe_video\n"
+".description = Välj om Scripty ska transkribera videofiler.\n"
+".transcribe_video = transcribe_video\n"
+".transcribe_video-description = Standard är falskt"
+
+#. config - transcribe video command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-transcribe-video-enabled"
+msgid "Scripty will now transcribe video files."
+msgstr "Scripty kommer nu att transkribera videofiler."
+
+#. config - transcribe video command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-transcribe-video-disabled"
+msgid "Scripty will no longer transcribe video files."
+msgstr "Scripty kommer inte längre att transkribera videofiler."
+
+#. config - auto detect language command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_config_auto_detect_lang"
+msgid ""
+"auto_detect_lang\n"
+".description = Try to automatically detect the language being spoken? Very "
+"inaccurate vs setting a language.\n"
+".auto_detect_lang = auto_detect_lang\n"
+".auto_detect_lang-description = Defaults to false"
+msgstr ""
+"auto_detect_lang\n"
+".description = Försöka identifiera språket automatiskt? Det är mycket mindre "
+"tillförlitligt än att ange ett språk.\n"
+".auto_detect_lang = auto_detect_lang\n"
+".auto_detect_lang-description = Standard är falskt"
+
+#. config - auto detect language command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-auto-detect-lang-enabled"
+msgid "Scripty will now automatically detect the language being spoken."
+msgstr "Scripty kommer nu att identifiera det talade språket automatiskt."
+
+#. config - auto detect language command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-auto-detect-lang-disabled"
+msgid "Scripty will no longer automatically detect the language being spoken."
+msgstr ""
+"Scripty kommer inte längre att identifiera det talade språket automatiskt."
+
+#. config - auto detect language command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-auto-detect-lang-requires-premium"
+msgid ""
+"Automatically detecting the language is a Premium feature, as it is "
+"extremely computationally expensive to re-run the model twice to figure out "
+"the language.\n"
+"If you would like to upgrade to Premium, head to https://dash.scripty.org/"
+"premium. You can also request a free trial of Premium by DMing the bot.\n"
+"If this feature was enabled before, it is now disabled."
+msgstr ""
+"Automatisk språkidentifiering är en premiumfunktion eftersom det kräver "
+"mycket datorkraft att köra modellen två gånger för att identifiera språket.\n"
+"Uppgradera till Premium på https://dash.scripty.org/premium. Du kan också "
+"begära en kostnadsfri provperiod genom att skicka ett direktmeddelande till "
+"boten.\n"
+"Om funktionen var aktiverad är den nu inaktiverad."
+
+#. config - auto join command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_config_auto_join"
+msgid ""
+"auto_join\n"
+".description = Should Scripty automatically join a voice channel when "
+"someone joins it?\n"
+".auto_join = auto_join\n"
+".auto_join-description = Defaults to false\n"
+".modify_channel = modify_channel\n"
+".modify_channel-description = Optionally set a channel this setting should "
+"apply to. If not set, the server setting is modified."
+msgstr ""
+"auto_join\n"
+".description = Ska Scripty automatiskt gå med i en röstkanal när någon går "
+"med?\n"
+".auto_join = auto_join\n"
+".auto_join-description = Standard är falskt\n"
+".modify_channel = modify_channel\n"
+".modify_channel-description = Ange valfritt en kanal som inställningen ska "
+"gälla för. Annars ändras serverinställningen."
+
+#. config - auto join command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-auto-join-enabled"
+msgid "Scripty will now automatically join VCs when a user does."
+msgstr "Scripty går nu automatiskt med i röstkanaler när en användare gör det."
+
+#. config - auto join command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-auto-join-disabled"
+msgid "Scripty will no longer automatically join VCs when a use does."
+msgstr ""
+"Scripty går inte längre automatiskt med i röstkanaler när en användare gör "
+"det."
+
+#. config - auto join command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-auto-join-enabled-channel"
+msgid ""
+"Scripty will now automatically join { $modifyChannelMention } when a user "
+"does."
+msgstr ""
+"Scripty går nu automatiskt med i { $modifyChannelMention } när en användare "
+"gör det."
+
+#. config - auto join command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-auto-join-disabled-channel"
+msgid ""
+"Scripty will no longer automatically join { $modifyChannelMention } when a "
+"user does."
+msgstr ""
+"Scripty går inte längre automatiskt med i { $modifyChannelMention } när en "
+"användare gör det."
+
+#. config - auto join command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-auto-join-modify-channel-must-be-vc"
+msgid ""
+"{ $modifyChannelMention } isn't a voice channel. Try again with a voice "
+"channel."
+msgstr ""
+"{ $modifyChannelMention } är ingen röstkanal. Försök igen med en röstkanal."
+
+#. config - auto join command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-auto-join-needs-target-channel"
+msgid ""
+"Enabling auto-join requires a default target channel be set. Do that with `{ "
+"$contextPrefix }config default target_channel`."
+msgstr ""
+"För att aktivera automatisk anslutning måste du ange en standardkanal för "
+"transkriptioner. Gör det med `{ $contextPrefix }config default "
+"target_channel`."
+
+#. config - auto join temp disable command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_config_auto_join_temp_disable"
+msgid ""
+"temp_disable\n"
+".description = Temporarily disable auto-join in this server for the "
+"specified number of seconds.\n"
+".disable_for = disable_for\n"
+".disable_for-description = Number of seconds to disable auto-join for - "
+"leave empty to enable again"
+msgstr ""
+"temp_disable\n"
+".description = Inaktivera automatisk anslutning på servern under angivet "
+"antal sekunder.\n"
+".disable_for = disable_for\n"
+".disable_for-description = Antal sekunder att inaktivera automatisk "
+"anslutning. Lämna tomt för att aktivera den igen."
+
+#. config - auto join temp disable command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-auto-join-temp-disable"
+msgid ""
+"{ $timeLeft ->\n"
+"    [0] Auto-join has been re-enabled in this server.\n"
+"    [1] Auto-join has been disabled in this server for 1 second.\n"
+"   *[other] Auto-join has been disabled in this server for { $timeLeft } "
+"seconds.\n"
+"}"
+msgstr ""
+"{ $timeLeft ->\n"
+"    [0] Automatisk anslutning har aktiverats igen på den här servern.\n"
+"    [1] Automatisk anslutning har inaktiverats på den här servern i 1 "
+"sekund.\n"
+"   *[other] Automatisk anslutning har inaktiverats på den här servern i { "
+"$timeLeft } sekunder.\n"
+"}"
+
+#. config - auto join with role command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_config_auto_join_with_role"
+msgid ""
+"with_role\n"
+".description = Configure auto-join to have special behaviour for users with "
+"a specific role.\n"
+".target_role = target_role\n"
+".target_role-description = The role to be special about - leave empty to "
+"disable\n"
+".role_treatment = role_treatment\n"
+".role_treatment-description = Should Scripty treat this role as an allowlist "
+"or a denylist?\n"
+".role_treatment-choice-Allow = Allowlist (only users with this role)\n"
+".role_treatment-choice-Deny = Denylist (only users without this role)"
+msgstr ""
+"with_role\n"
+".description = Konfigurera automatisk anslutning för användare med en viss "
+"roll.\n"
+".target_role = target_role\n"
+".target_role-description = Rollen som ska behandlas särskilt. Lämna tomt för "
+"att inaktivera.\n"
+".role_treatment = role_treatment\n"
+".role_treatment-description = Ska Scripty använda rollen för att tillåta "
+"eller neka anslutning?\n"
+".role_treatment-choice-Allow = Tillåtelselista (endast användare med rollen)"
+"\n"
+".role_treatment-choice-Deny = Spärrlista (endast användare utan rollen)"
+
+#. config - auto join with role command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-auto-join-with-role-allowlist"
+msgid ""
+"Scripty will now only automatically join when users with { $roleMention } "
+"join a VC."
+msgstr ""
+"Scripty går nu bara automatiskt med när användare med { $roleMention } går "
+"med i en röstkanal."
+
+#. config - auto join with role command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-auto-join-with-role-denylist"
+msgid ""
+"Scripty will now only automatically join when users without { $roleMention } "
+"join a VC."
+msgstr ""
+"Scripty går nu bara automatiskt med när användare utan { $roleMention } går "
+"med i en röstkanal."
+
+#. config - auto join with role command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-auto-join-with-role-disabled"
+msgid ""
+"Scripty will now automatically join alongside any user joining a VC, "
+"regardless of their roles."
+msgstr ""
+"Scripty går nu automatiskt med när någon går med i en röstkanal, oavsett "
+"roll."
+
+#. config - transcribe only role command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_config_transcribe_only_role"
+msgid ""
+"transcribe_only_role\n"
+".description = Limit Scripty's transcriptions to only users with this role "
+"in a voice chat.\n"
+".transcribe_only_role = transcribe_only_role\n"
+".transcribe_only_role-description = Role to limit to: set empty to disable."
+msgstr ""
+"transcribe_only_role\n"
+".description = Begränsa Scriptys transkriptioner till användare med den här "
+"rollen i en röstchatt.\n"
+".transcribe_only_role = transcribe_only_role\n"
+".transcribe_only_role-description = Roll att begränsa till. Lämna tomt för "
+"att inaktivera."
+
+#. config - transcribe only role command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-transcribe-only-role-enabled"
+msgid "Scripty will now only transcribe messages from users in { $roleId }."
+msgstr ""
+"Scripty kommer nu bara att transkribera meddelanden från användare med { "
+"$roleId }."
+
+#. config - transcribe only role command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-transcribe-only-role-disabled"
+msgid "Scripty will now transcribe all users, regardless of role."
+msgstr "Scripty kommer nu att transkribera alla användare oavsett roll."
+
+#. config - translate command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_config_translate"
+msgid ""
+"translate\n"
+".description = Automatically translate transcriptions to English?\n"
+".translate = translate\n"
+".translate-description = Defaults to false"
+msgstr ""
+"translate\n"
+".description = Översätta transkriptioner automatiskt till engelska?\n"
+".translate = translate\n"
+".translate-description = Standard är falskt"
+
+#. config - translate command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-translate-enabled"
+msgid "Scripty will now translate transcriptions to English."
+msgstr "Scripty kommer nu att översätta transkriptioner till engelska."
+
+#. config - translate command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-translate-disabled"
+msgid ""
+"Scripty will now attempt to match the phrases being spoken to English words, "
+"but will not translate."
+msgstr ""
+"Scripty kommer nu att försöka matcha det som sägs med engelska ord utan att "
+"översätta."
+
+#. config - translate command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-translate-not-english"
+msgid ""
+"You must set your language to English to enable translation. Do so with `{ "
+"$contextPrefix }config language en`."
+msgstr ""
+"Du måste ställa in engelska som språk för att aktivera översättning. Gör det "
+"med `{ $contextPrefix }config language en`."
+
+#. config - show names command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_config_user_identity"
+msgid ""
+"user_identity\n"
+".description = Change between username/display name/PluralKit being shown in "
+"output.\n"
+".user_identity = user_identity\n"
+".user_identity-description = The type of output to show.\n"
+".user_identity-choice-Username = Username\n"
+".user_identity-choice-DisplayName = Display name\n"
+".user_identity-choice-PluralKit = PluralKit fronter (fallback to display "
+"name)\n"
+".user_identity-choice-PluralKitUsername = PluralKit fronter (fallback to "
+"username)"
+msgstr ""
+"user_identity\n"
+".description = Välj om användarnamn, visningsnamn eller PluralKit ska visas "
+"i utdata.\n"
+".user_identity = user_identity\n"
+".user_identity-description = Typ av information att visa.\n"
+".user_identity-choice-Username = Användarnamn\n"
+".user_identity-choice-DisplayName = Visningsnamn\n"
+".user_identity-choice-PluralKit = Aktiv PluralKit-medlem (visningsnamn som "
+"reserv)\n"
+".user_identity-choice-PluralKitUsername = Aktiv PluralKit-medlem "
+"(användarnamn som reserv)"
+
+#. config - show names command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-user-identity-username"
+msgid "Scripty will now show the user's username in all output logs."
+msgstr "Scripty visar nu användarens användarnamn i alla loggar."
+
+#. config - show names command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-user-identity-display-name"
+msgid ""
+"Scripty will now show the user's display name/nickname in all output logs."
+msgstr "Scripty visar nu användarens visningsnamn eller smeknamn i alla loggar."
+
+#. config - show names command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-user-identity-pluralkit-display-fallback"
+msgid ""
+"Scripty will now prefer showing an active PluralKit fronter, but fall back "
+"to display name if there isn't one."
+msgstr ""
+"Scripty visar nu i första hand den aktiva PluralKit-medlemmen och annars "
+"visningsnamnet."
+
+#. config - show names command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-user-identity-pluralkit-username-fallback"
+msgid ""
+"Scripty will now prefer showing an active PluralKit fronter, but fall back "
+"to username if there isn't one."
+msgstr ""
+"Scripty visar nu i första hand den aktiva PluralKit-medlemmen och annars "
+"användarnamnet."
+
+#. config - enable_kiai command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_config_enable_kiai"
+msgid ""
+"enable_kiai\n"
+".description = Enable Scripty's Kiai integration. Run this command with no "
+"arguments to get info on Kiai.\n"
+".enable_kiai = enable_kiai\n"
+".enable_kiai-description = Defaults to false"
+msgstr ""
+"enable_kiai\n"
+".description = Aktivera Scriptys Kiai-integration. Kör kommandot utan "
+"argument för information om Kiai.\n"
+".enable_kiai = enable_kiai\n"
+".enable_kiai-description = Standard är falskt"
+
+#. config - enable_kiai command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-kiai-enabled-without-disable-nag"
+msgid "Scripty will now send any voice XP gained to Kiai."
+msgstr "Scripty skickar nu all intjänad röst-XP till Kiai."
+
+#. config - enable_kiai command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-kiai-enabled"
+msgid ""
+"Scripty will now send any voice XP gained to Kiai. Disable Kiai's voice XP "
+"leveling to prevent users getting double XP."
+msgstr ""
+"Scripty skickar nu all intjänad röst-XP till Kiai. Inaktivera Kiais "
+"nivåsystem för röst-XP så att användarna inte får dubbel XP."
+
+#. config - enable_kiai command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-kiai-disabled"
+msgid "Scripty will no longer send any voice XP gained to Kiai's API."
+msgstr "Scripty skickar inte längre intjänad röst-XP till Kiais API."
+
+#. config - enable_kiai command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-kiai-info"
+msgid ""
+"You can find more info about Kiai at [kiai.app](https://www.kiai.app/"
+"?utm_source=scripty_info).\n"
+"{ \"\" }\n"
+"If you use this integration, be sure to disable Kiai's voice XP module as "
+"they will conflict."
+msgstr ""
+"Du hittar mer information om Kiai på [kiai.app](https://www.kiai.app/"
+"?utm_source=scripty_info).\n"
+"{ \"\" }\n"
+"Om du använder integrationen bör du inaktivera Kiais modul för röst-XP "
+"eftersom de annars krockar."
+
+#. config - enable_kiai command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-kiai-missing-perms"
+msgid ""
+"Scripty is missing permissions to work in this server. Authorize it with the "
+"`/application authorize` command, using an application ID of "
+"`811652199100317726`, and giving Scripty the \"Levels\" permission."
+msgstr ""
+"Scripty saknar behörigheter för att fungera på den här servern. Auktorisera "
+"den med kommandot `/application authorize`, använd program-ID "
+"`811652199100317726` och ge Scripty behörigheten \"Levels\"."
+
+#. config - enable_kiai command
+#. This and all attributes show up exclusively in the slash command picker when `guild_language` is selected.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_config_prefix"
+msgid ""
+"prefix\n"
+".description = Set this server's language to one of the available "
+"languages.\n"
+".language = language\n"
+".language-description = The language you want to set your guild language to."
+msgstr ""
+"prefix\n"
+".description = Ställ in serverns språk på ett av de tillgängliga språken.\n"
+".language = language\n"
+".language-description = Språket du vill ställa in för servern."
+
+#. config - enable_kiai command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-prefix-too-long"
+msgid ""
+"Prefixes must be at most eight characters. Try again with a shorter one."
+msgstr "Läser in …"
+
+#. config - enable_kiai command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-prefix-unset"
+msgid ""
+"The custom prefix for this guild has been cleared. The default prefix (`{ "
+"$updatedPrefix }`) will now be used."
+msgstr ""
+"Det anpassade prefixet för servern har rensats. Standardprefixet (`{ "
+"$updatedPrefix }`) används nu."
+
+#. config - enable_kiai command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-prefix-updated"
+msgid ""
+"Scripty will no longer respond to the default prefix in this guild, but only "
+"to `{ $updatedPrefix }`."
+msgstr ""
+"Scripty svarar inte längre på standardprefixet på den här servern, utan bara "
+"på `{ $updatedPrefix }`."
+
+#. config - default settings - ephemeral command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_config_default_settings_ephemeral"
+msgid ""
+"ephemeral\n"
+".description = Should Scripty, by default, create ephemeral transcripts that "
+"disappear when the last user has left?\n"
+".ephemeral = ephemeral\n"
+".ephemeral-description = Default value for ephemeral on the join command"
+msgstr ""
+"ephemeral\n"
+".description = Ska Scripty som standard skapa tillfälliga transkriptioner "
+"som försvinner när den sista användaren har lämnat?\n"
+".ephemeral = ephemeral\n"
+".ephemeral-description = Standardvärde för ephemeral i kommandot join"
+
+#. config - default settings - ephemeral command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-default-ephemeral-cant-target-thread"
+msgid ""
+"Setting ephemeral when targeting a thread will delete it as soon as the "
+"transcription is over, leaving an invalid default channel. Either change the "
+"default target channel to a place where threads can be created, or don't use "
+"ephemeral."
+msgstr ""
+"Om du anger ephemeral för en tråd raderas den så snart transkriptionen är "
+"klar, vilket gör standardkanalen ogiltig. Välj en standardkanal där trådar "
+"kan skapas eller använd inte ephemeral."
+
+#. config - default settings - ephemeral command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-default-ephemeral-cant-use-voice-channels"
+msgid ""
+"Voice channels don't support threads, so ephemeral transcripts are "
+"impossible. Either change the default target channel, or don't use ephemeral."
+msgstr ""
+"Röstkanaler stöder inte trådar, så tillfälliga transkriptioner är omöjliga. "
+"Välj en annan standardkanal eller använd inte ephemeral."
+
+#. config - default settings - ephemeral command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-default-ephemeral-enabled"
+msgid "Scripty will now make all transcripts ephemeral."
+msgstr "Scripty gör nu alla transkriptioner tillfälliga."
+
+#. config - default settings - ephemeral command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-default-ephemeral-disabled"
+msgid "Scripty will no longer make all transcripts ephemeral."
+msgstr "Scripty gör inte längre alla transkriptioner tillfälliga."
+
+#. config - default settings - new_thread command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_config_default_settings_new_thread"
+msgid ""
+"new_thread\n"
+".description = Should Scripty, by default, create a new thread for all "
+"transcriptions?\n"
+".new_thread = new_thread\n"
+".new_thread-description = Default value for new_thread on the join command"
+msgstr ""
+"new_thread\n"
+".description = Ska Scripty som standard skapa en ny tråd för alla "
+"transkriptioner?\n"
+".new_thread = new_thread\n"
+".new_thread-description = Standardvärde för new_thread i kommandot join"
+
+#. config - default settings - new_thread command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-default-new-thread-cant-make-thread-in-thread"
+msgid ""
+"You can't make a thread in a thread. Either pick a different default target "
+"channel or don't enable new_thread."
+msgstr ""
+"Du kan inte skapa en tråd i en tråd. Välj en annan standardkanal eller "
+"inaktivera new_thread."
+
+#. config - default settings - new_thread command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-default-new-thread-cant-make-thread-in-vc"
+msgid ""
+"Voice channels can't have threads. Either pick a different default target "
+"channel or don't enable new_thread."
+msgstr ""
+"Röstkanaler kan inte ha trådar. Välj en annan standardkanal eller inaktivera "
+"new_thread."
+
+#. config - default settings - new_thread command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-default-forum-need-new-thread"
+msgid "new_thread must be enabled if you're targeting a forum by default."
+msgstr ""
+"new_thread måste vara aktiverat om du använder ett forum som standardmål."
+
+#. config - default settings - new_thread command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-default-new-thread-enabled"
+msgid "Scripty will now create a new thread for all transcriptions."
+msgstr "Scripty skapar nu en ny tråd för alla transkriptioner."
+
+#. config - default settings - new_thread command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-default-new-thread-disabled"
+msgid "Scripty will no longer create a new thread for all transcriptions."
+msgstr "Scripty skapar inte längre en ny tråd för alla transkriptioner."
+
+#. config - default settings - record_transcriptions command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_config_default_settings_record_transcriptions"
+msgid ""
+"record_transcriptions\n"
+".description = Should Scripty, by default, record all transcriptions to a "
+"text file?\n"
+".record_transcriptions = record_transcriptions\n"
+".record_transcriptions-description = Default value for record_transcriptions "
+"on the join command"
+msgstr ""
+"record_transcriptions\n"
+".description = Ska Scripty som standard spara alla transkriptioner i en "
+"textfil?\n"
+".record_transcriptions = record_transcriptions\n"
+".record_transcriptions-description = Standardvärde för record_transcriptions "
+"i kommandot join"
+
+#. config - default settings - record_transcriptions command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-default-record-transcriptions-enabled"
+msgid "Scripty will now record all transcriptions to a text file."
+msgstr "Scripty sparar nu alla transkriptioner i en textfil."
+
+#. config - default settings - record_transcriptions command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-default-record-transcriptions-disabled"
+msgid "Scripty will no longer record all transcriptions to a text file."
+msgstr "Scripty sparar inte längre alla transkriptioner i en textfil."
+
+#. config - default settings - target_channel command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_config_default_settings_target_channel"
+msgid ""
+"target_channel\n"
+".description = Set the default target channel where Scripty will output "
+"transcripts if none are specified.\n"
+".target_channel = target_channel\n"
+".target_channel-description = Default value for target_channel on the join "
+"command\n"
+".modify_channel = modify_channel\n"
+".modify_channel-description = If this is set, this target channel will only "
+"apply when Scripty joins this voice channel."
+msgstr ""
+"target_channel\n"
+".description = Ange standardkanal för transkriptioner när ingen kanal har "
+"angetts.\n"
+".target_channel = target_channel\n"
+".target_channel-description = Standardvärde för target_channel i kommandot "
+"join\n"
+".modify_channel = modify_channel\n"
+".modify_channel-description = Om detta anges används målkanalen bara när "
+"Scripty går med i den här röstkanalen."
+
+#. config - default settings - target_channel command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-default-target-channel-enabled-per-channel"
+msgid ""
+"Scripty will now, by default, send all transcripts to { "
+"$targetChannelMention } when joining { $modifyChannelMention }."
+msgstr ""
+"Scripty skickar nu som standard alla transkriptioner till { "
+"$targetChannelMention } när den går med i { $modifyChannelMention }."
+
+#. config - default settings - target_channel command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-default-target-channel-disabled-per-channel"
+msgid ""
+"Scripty will now, by default, send all transcripts to the server default "
+"target channel when joining { $modifyChannelMention }."
+msgstr ""
+"Scripty skickar nu som standard alla transkriptioner till serverns "
+"standardkanal när den går med i { $modifyChannelMention }."
+
+#. config - default settings - target_channel command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-default-target-channel-enabled"
+msgid ""
+"Scripty will now, by default, send all transcripts to { "
+"$targetChannelMention }."
+msgstr ""
+"Scripty skickar nu som standard alla transkriptioner till { "
+"$targetChannelMention }."
+
+#. config - default settings - target_channel command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-default-target-channel-disabled"
+msgid ""
+"Scripty will now, by default, send all transcripts to the channel where `/"
+"join` is executed."
+msgstr ""
+"Scripty skickar nu som standard alla transkriptioner till kanalen där `/"
+"join` körs."
+
+#. config - default settings - target_channel command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-default-target-channel-cant-disable-with-auto-join"
+msgid ""
+"You can't remove any default target channel if auto-join is enabled. Either "
+"disable auto-join or change the target channel instead of removing it."
+msgstr ""
+"Du kan inte ta bort standardkanalen om automatisk anslutning är aktiverad. "
+"Inaktivera automatisk anslutning eller byt målkanal."
+
+#. config - default settings - target_channel command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "config-default-target-channel-need-permissions"
+msgid ""
+"Scripty needs Send Messages and Manage Webhooks in the target channel. Give "
+"it those permissions and try again."
+msgstr ""
+"Scripty behöver behörigheterna Skicka meddelanden och Hantera webhooks i "
+"målkanalen. Ge boten dessa behörigheter och försök igen."
+
+#. debug command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_debug"
+msgid ""
+"debug\n"
+".description = Output debugging information about Scripty internal state."
+msgstr ""
+"debug\n"
+".description = Visa felsökningsinformation om Scriptys interna tillstånd."
+
+#. debug command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "debug-info-message"
+msgid ""
+"Forward this message to whoever in the Scripty support server is asking you "
+"for it."
+msgstr ""
+"Vidarebefordra det här meddelandet till den som ber om det på Scriptys "
+"supportserver."
+
+#. debug command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "debug-not-in-call"
+msgid "This command is useless if Scripty isn't in a VC."
+msgstr "Kommandot är oanvändbart om Scripty inte är i en röstkanal."
+
+# Suggested in Weblate: Inget kommando med namnet `{ $commandName }` hittades.
+#. Help menu translation strings
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "command-not-found"
+msgid "No command with name `{ $commandName }` found."
+msgstr "Inget kommando med namnet `{ $commandName }` hittades."
+
+# Suggested in Weblate: Menade du `{ $suggestion }`?
+#. Help menu translation strings
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "command-not-found-suggestions"
+msgid "Did you mean `{ $suggestion }`?"
+msgstr "Menade du `{ $suggestion }`?"
+
+# Suggested in Weblate: Ingen hjälp hittades för kommandot `{ $commandName }`.
+#. Help menu translation strings
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "no-help-found"
+msgid "No help found for command `{ $commandName }`."
+msgstr "Ingen hjälp hittades för kommandot `{ $commandName }`."
+
+#. Language configuration strings
+#. This and all attributes show up exclusively in the slash command picker when `user_config language` is selected.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_user_config_language"
+msgid ""
+"user\n"
+".description = Set your user language to one of the available languages.\n"
+".language = language\n"
+".language-description = The language you want to set your user language to."
+msgstr ""
+"user\n"
+".description = Ställ in ditt användarspråk på ett av de tillgängliga "
+"språken.\n"
+".language = language\n"
+".language-description = Språket du vill använda."
+
+#. Language configuration strings
+#. This and all attributes show up exclusively in the slash command picker when `config language` is selected.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_config_server_language"
+msgid ""
+"guild\n"
+".description = Set this server's language to one of the available "
+"languages.\n"
+".language = language\n"
+".language-description = The language you want to set your guild language to."
+msgstr ""
+"guild\n"
+".description = Ställ in serverns språk på ett av de tillgängliga språken.\n"
+".language = language\n"
+".language-description = Språket du vill ställa in för servern."
+
+# Suggested in Weblate: Användarspråk inställt på `{ $language }`.
+#. Language configuration strings
+#. This message is shown as the embed title when the user sets their language successfully.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-language-set-success"
+msgid "User language set to `{ $language }`."
+msgstr "Användarspråket har ändrats till `{ $language }`."
+
+# Suggested in Weblate: För att återgå till engelska, skriv `{ $contextPrefix }language user_language en`.
+#. Language configuration strings
+#. This message is shown as the embed description when the user sets their language successfully.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-language-set-success-description"
+msgid "To return to English, type `{ $contextPrefix }user_config language en`."
+msgstr ""
+"Om du vill återgå till engelska skriver du `{ $contextPrefix }user_config "
+"language en`."
+
+# Suggested in Weblate: Guild language inställt på `{ $language }`.
+#. Language configuration strings
+#. This message is shown as the embed title when the guild sets their language successfully.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "guild-language-set-success"
+msgid "Guild language set to `{ $language }`."
+msgstr "Serverns språk har ändrats till `{ $language }`."
+
+# Suggested in Weblate: För att återgå till engelska, skriv `{ $contextPrefix }language guild_language en`.
+#. Language configuration strings
+#. This message is shown as the embed description when the guild sets their language successfully.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "guild-language-set-success-description"
+msgid "To return to English, type `{ $contextPrefix }config language en`."
+msgstr ""
+"Om du vill återgå till engelska skriver du `{ $contextPrefix }config "
+"language en`."
+
+#. Language configuration strings
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "language-set-partially-translated-help"
+msgid ""
+"Want to help translate Scripty into your language? Check out the translation "
+"project at https://hosted.weblate.org/engage/scripty-bot/."
+msgstr ""
+"Vill du hjälpa till att översätta Scripty till ditt språk? Besök "
+"översättningsprojektet på https://hosted.weblate.org/engage/scripty-bot/."
+
+# Suggested in Weblate: Det språk du angav stöds inte av botten.
+#. Language configuration strings
+#. This message is shown as the embed title when an entity tries to set their language to an unsupported language.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "language-set-failure-title-unsupported"
+msgid "The language you specified is not supported by the bot."
+msgstr "Botten stöder inte språket du angav."
+
+# Suggested in Weblate: Om du vill hjälpa till att lägga till stöd för detta språk kan du ansluta dig till supportservern på { $supportServerInvite }.
+#. Language configuration strings
+#. This message is shown as the embed description when an entity tries to set their language to an unsupported language.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "language-set-failure-description-unsupported"
+msgid ""
+"If you'd like to help with adding support for this language, please join the "
+"support server at { $supportServerInvite }."
+msgstr ""
+"Om du vill hjälpa till att lägga till stöd för språket kan du gå med på "
+"supportservern på { $supportServerInvite }."
+
+# Suggested in Weblate: Språk `{ $language }` hittades inte.
+#. Language configuration strings
+#. This message is shown as the embed title when an entity tries to set their language to an invalid language.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "language-set-failure-title-invalid"
+msgid "Language `{ $language }` not found."
+msgstr "Språket `{ $language }` hittades inte."
+
+# Suggested in Weblate: Det språk du angav är en ogiltig språkidentifierare. Orsak till detta: { $error }
+#. Language configuration strings
+#. This message is shown as the embed description when an entity tries to set their language to an invalid language.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "language-set-failure-description-invalid"
+msgid ""
+"The language you specified is an invalid language identifier. Reason: { "
+"$error }"
+msgstr "Språket du angav har en ogiltig språkidentifierare. Orsak: { $error }"
+
+# Suggested in Weblate: Fel i databasen.
+#. Language configuration strings
+#. This message is shown as the embed title when the database returns an error when setting the language for an entity.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "language-set-failure-title-db"
+msgid "Database error."
+msgstr "Databasfel."
+
+# Suggested in Weblate: Ett fel uppstod när databasen försökte ställa in ditt språk. Detta fel har rapporterats och vi kommer att undersöka det. Spamma inte det här kommandot. (Om du är nyfiken, här är felet: { $error })
+#. Language configuration strings
+#. This message is shown as the embed description when the database returns an error when setting the language for an entity.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "language-set-failure-description-db"
+msgid ""
+"The database encountered an error while attempting to set your language. "
+"This error has been reported, and we'll look into it. Please do not spam "
+"this command. (If you're curious, here's the error: { $error })"
+msgstr ""
+"Databasen stötte på ett fel när ditt språk skulle ändras. Felet har "
+"rapporterats och vi ska undersöka det. Spamma inte kommandot. Om du undrar "
+"är felet: { $error }"
+
+#. Language configuration strings
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "guild-language-set-failure-translate-enabled"
+msgid ""
+"Your server has auto-translation enabled. This is only supported when "
+"translating to English. Disable this feature if you want to set your "
+"language."
+msgstr ""
+"Automatisk översättning är aktiverad på servern och stöds bara vid "
+"översättning till engelska. Inaktivera funktionen om du vill ställa in ditt "
+"språk."
+
+# Suggested in Weblate: Detta är ett rotkommando!
+#. Command invocation contexts
+#. This message is shown as the embed title when a user tries to invoke the root command of a group.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "root-command-invoked-title"
+msgid "This is a root command!"
+msgstr "Det här är ett rotkommando!"
+
+# Suggested in Weblate: Använd endast detta kommandos underkommandon för att använda det. Se `{ $contextPrefix }help { $commandName }` för mer information.
+#. Command invocation contexts
+#. This message is shown as the embed description when a user tries to invoke the root command of a group.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "root-command-invoked-description"
+msgid ""
+"Please invoke only this command's subcommands to use it. See `{ "
+"$contextPrefix }help { $commandName }` for more info."
+msgstr ""
+"Använd endast det här kommandots underkommandon. Se `{ $contextPrefix }help "
+"{ $commandName }` för mer information."
+
+#. Command invocation contexts
+#. This message is shown as the embed title when the user tries to invoke a guild-only command in DMs
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "guild-only-command-invoked-title"
+msgid "This command can only be used in a server!"
+msgstr "Kommandot kan bara användas på en server!"
+
+#. Command invocation contexts
+#. This message is shown as the embed contents when the user tries to invoke a guild-only command in DMs
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "guild-only-command-invoked-description"
+msgid "Try using this command in a server."
+msgstr "Prova att använda kommandot på en server."
+
+#. DM message handlers
+#. Sent in reply to any failed slash commands in DMs
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "dm-reply-to-failed-slash"
+msgid ""
+"Scripty doesn't support slash commands in DMs, largely in part because "
+"Discord does not let bots join voice channels outside of a server.\n"
+"If you haven't already, you can [invite Scripty to a server](https://"
+"scripty.org/invite). Either way, you must run this command in a server."
+msgstr ""
+"Scripty stöder inte slashkommandon i direktmeddelanden, främst eftersom "
+"Discord inte låter botar gå med i röstkanaler utanför en server.\n"
+"Om du inte redan har gjort det kan du [bjuda in Scripty till en server]"
+"(https://scripty.org/invite). Kommandot måste köras på en server."
+
+#. DM message handlers
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "dm-reply-to-invite-no-guild"
+msgid ""
+"Bots can only join servers. User invite links don't work. You can make a new "
+"server and invite Scripty to it at { $inviteLink }."
+msgstr ""
+"Botar kan bara gå med på servrar. Inbjudningslänkar för användare fungerar "
+"inte. Du kan skapa en ny server och bjuda in Scripty på { $inviteLink }."
+
+#. DM message handlers
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "dm-reply-to-invite-resolved"
+msgid ""
+"Bots cannot use invite links. An admin of that server can invite Scripty at "
+"this link: { $inviteLink }."
+msgstr ""
+"Botar kan inte använda inbjudningslänkar. En administratör på servern kan "
+"bjuda in Scripty via länken: { $inviteLink }."
+
+#. DM message handlers
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "dm-reply-to-invite-resolved-to-voice-channel"
+msgid ""
+"Bots cannot use invite links. An admin of that server can invite Scripty at "
+"this link: { $inviteLink }.\n"
+"Scripty will automatically join { $resolvedChannelMention } once added."
+msgstr ""
+"Botar kan inte använda inbjudningslänkar. En administratör på servern kan "
+"bjuda in Scripty via länken: { $inviteLink }.\n"
+"Scripty går automatiskt med i { $resolvedChannelMention } när den har lagts "
+"till."
+
+#. DM message handlers
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "dm-reply-to-invite-resolved-already-in-server"
+msgid ""
+"Scripty is already in this server. Use the `/join` commmand in the server to "
+"use it. If you need help with Scripty, feel free to ask a question right "
+"here in our DMs."
+msgstr ""
+"Scripty finns redan på servern. Använd kommandot `/join` på servern för att "
+"använda den. Om du behöver hjälp med Scripty kan du ställa en fråga här i "
+"våra direktmeddelanden."
+
+# Suggested in Weblate: ping
+# .description = Hämta botens latenstid.
+#. ping command
+#. This and all attributes show up exclusively in the slash command picker when `ping` is selected.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_ping"
+msgid ""
+"ping\n"
+".description = Get the bot latency."
+msgstr ""
+"ping\n"
+".description = Visa botens fördröjning."
+
+# Suggested in Weblate: WebSocket-fördröjning: { $wsLatencyMs }ms ({ $wsLatencyNs }ns)
+# HTTP-fördröjning: { $httpLatencyMs }ms ({ $httpLatencyNs }ns)
+# Latens för databas: { $pgLatencyMs }ms ({ $pgLatencyNs }ns)
+#
+# Obs: om någon latens är lika med 0 ms betyder det att den specifika latensen inte kunde beräknas just nu.
+# Försök igen senare.
+#. ping command
+#. This message is shown when the user requests latency information.
+#. Note: the numbers here will be formatted according to the language set for the context.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "latency-description"
+msgid ""
+"WebSocket latency: { $wsLatencyMs }ms ({ $wsLatencyNs }ns)\n"
+"HTTP latency: { $httpLatencyMs }ms ({ $httpLatencyNs }ns)\n"
+"Database latency: { $pgLatencyMs }ms ({ $pgLatencyNs }ns)\n"
+"\n"
+"Note: if any latency is equal to 0ms, it means that specific latency could "
+"not be calculated right now.\n"
+"Try again later."
+msgstr ""
+"WebSocket-latens: { $wsLatencyMs }ms ({ $wsLatencyNs }ns)\n"
+"HTTP-latens: { $httpLatencyMs }ms ({ $httpLatencyNs }ns)\n"
+"Databaslatens: { $pgLatencyMs }ms ({ $pgLatencyNs }ns)\n"
+"\n"
+"Obs! Om en latens är 0 ms kunde den inte beräknas just nu.\n"
+"Försök igen senare."
+
+#. user_config toggle_pluralkit command
+#. This and all attributes show up in the slash command picker when `user_config toggle_pluralkit` is selected.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_user_config_toggle_pluralkit"
+msgid ""
+"toggle_pluralkit\n"
+".description = Change whether Scripty will use your current PluralKit "
+"fronter when sending messages as you.\n"
+".enable_proxy = enable_proxy\n"
+".enable_proxy-description = Enable proxying as last PluralKit fronter?"
+msgstr ""
+"toggle_pluralkit\n"
+".description = Välj om Scripty ska använda din aktuella PluralKit-medlem när "
+"den skickar meddelanden som dig.\n"
+".enable_proxy = enable_proxy\n"
+".enable_proxy-description = Aktivera sändning som senast aktiva PluralKit-"
+"medlem?"
+
+#. user_config toggle_pluralkit command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "toggle-pluralkit-proxying-enabled"
+msgid ""
+"Sending messages as last PluralKit fronter has been enabled. Note that this "
+"applies globally in any server PluralKit is also in."
+msgstr ""
+"Sändning som senast aktiva PluralKit-medlem har aktiverats. Det gäller på "
+"alla servrar där PluralKit finns."
+
+#. user_config toggle_pluralkit command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "toggle-pluralkit-proxying-disabled"
+msgid "Sending messages as last PluralKit fronter has been disabled."
+msgstr "Sändning som senast aktiva PluralKit-medlem har inaktiverats."
+
+#. user_config denoise_audio command
+#. This and all attributes show up in the slash command picker when `user_config denoise_audio` is selected.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_user_config_denoise_audio"
+msgid ""
+"denoise_audio\n"
+".description = Change whether Scripty will denoise audio coming from you. "
+"Disable this if you have a good mic.\n"
+".denoise_audio = denoise_audio\n"
+".denoise_audio-description = Enable denoising audio from you? Defaults to "
+"false."
+msgstr ""
+"denoise_audio\n"
+".description = Välj om Scripty ska brusreducera ditt ljud. Inaktivera detta "
+"om du har en bra mikrofon.\n"
+".denoise_audio = denoise_audio\n"
+".denoise_audio-description = Brusreducera ditt ljud? Standard är falskt."
+
+#. user_config denoise_audio command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-denoise-audio-enabled"
+msgid ""
+"Scripty will now denoise any audio coming from you. If you're in a VC, "
+"rejoin to apply this setting."
+msgstr ""
+"Scripty brusreducerar nu allt ljud från dig. Om du är i en röstkanal måste "
+"du gå med igen för att tillämpa inställningen."
+
+#. user_config denoise_audio command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-denoise-audio-disabled"
+msgid ""
+"Scripty will no longer denoise any audio coming from you. If you're in a VC, "
+"rejoin to apply this setting."
+msgstr ""
+"Scripty brusreducerar inte längre ljud från dig. Om du är i en röstkanal "
+"måste du gå med igen för att tillämpa inställningen."
+
+#. user_config vote_reminder command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_user_config_vote_reminder"
+msgid ""
+"vote_reminder\n"
+".description = Toggle whether Scripty will remind you to vote for the bot "
+"after the time limit has passed.\n"
+".enabled = enabled\n"
+".enabled-description = Enable vote reminders?"
+msgstr ""
+"vote_reminder\n"
+".description = Välj om Scripty ska påminna dig om att rösta på boten när "
+"tidsgränsen har passerat.\n"
+".enabled = enabled\n"
+".enabled-description = Aktivera röstningspåminnelser?"
+
+#. user_config vote_reminder command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "vote-reminders-enabled"
+msgid "Vote reminders enabled."
+msgstr "Röstningspåminnelser aktiverade."
+
+#. user_config vote_reminder command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "vote-reminders-disabled"
+msgid "Vote reminders disabled."
+msgstr "Röstningspåminnelser inaktiverade."
+
+#. user_config tts command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_user_config_tts"
+msgid ""
+"tts\n"
+".description = Configure your personal settings for TTS."
+msgstr ""
+"tts\n"
+".description = Konfigurera dina personliga inställningar för talsyntes."
+
+#. user_config tts enable command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_user_config_tts_enable"
+msgid ""
+"enable\n"
+".description = Should Scripty run any of your messages through TTS?\n"
+".enabled = enabled\n"
+".enabled-description = Enable text-to-speech? Defaults to true."
+msgstr ""
+"enable\n"
+".description = Ska Scripty läsa upp dina meddelanden med talsyntes?\n"
+".enabled = enabled\n"
+".enabled-description = Aktivera talsyntes? Standard är sant."
+
+#. user_config tts enable command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-enabled"
+msgid "Text-to-speech has been enabled for your user account."
+msgstr "Talsyntes har aktiverats för ditt användarkonto."
+
+#. user_config tts enable command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-disabled"
+msgid "Text-to-speech has been disabled for your user account."
+msgstr "Talsyntes har inaktiverats för ditt användarkonto."
+
+#. user_config tts engine command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_user_config_tts_engine"
+msgid ""
+"engine\n"
+".description = Change the TTS engine Scripty will use for you."
+msgstr ""
+"engine\n"
+".description = Ändra talsyntesmotor för dig."
+
+#. user_config tts engine command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-engine-option-list"
+msgid ""
+"Pick the TTS engine you want to use below. **Changing your engine will wipe "
+"all your current settings, and randomize the new ones!**"
+msgstr ""
+"Välj talsyntesmotorn nedan. **Om du byter motor raderas alla dina nuvarande "
+"inställningar och de nya slumpas fram!**"
+
+#. user_config tts engine command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-engine-current-option"
+msgid "{ $engine } (current)"
+msgstr "{ $engine } (aktuell)"
+
+#. user_config tts engine command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-engine-option-timed-out"
+msgid "Timed out. Rerun if you still want to change your language."
+msgstr "Tidsgränsen överskreds. Kör igen om du fortfarande vill ändra språk."
+
+#. user_config tts engine command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-engine-option-unexpected-custom-id"
+msgid "Discord sent us bad data. Blame Discord and try again. Sorry :("
+msgstr "Discord skickade ogiltiga data. Försök igen. Beklagar :("
+
+#. user_config tts engine command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-engine-espeak"
+msgid "Scripty will now use the ESpeakNG TTS engine for you."
+msgstr "Scripty använder nu talsyntesmotorn ESpeakNG för dig."
+
+#. user_config tts engine command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-engine-flite"
+msgid "Scripty will now use the Flite TTS engine for you."
+msgstr "Scripty använder nu talsyntesmotorn Flite för dig."
+
+#. user_config tts engine command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-engine-piper"
+msgid "Scripty will now use the Piper TTS engine for you."
+msgstr "Scripty använder nu talsyntesmotorn Piper för dig."
+
+#. user_config tts engine command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-engine-no-voices-available"
+msgid "No voices were available for this engine in your configured language."
+msgstr "Det fanns inga röster för den här motorn på språket du har angett."
+
+#. user_config tts engine command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-engine-piper-request-voice-support"
+msgid ""
+"If you'd like to request such support for Piper voices, reach out to us in "
+"the support server (find a link in Scripty's bio) and we'll see what we can "
+"do."
+msgstr ""
+"Om du vill begära sådant stöd för Piper-röster kan du kontakta oss på "
+"supportservern (länken finns i Scriptys profil) så ser vi vad vi kan göra."
+
+#. user_config tts engine command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-engine-randomized-voice"
+msgid ""
+"Your voice has been randomized. Configure that with `/user_config tts voice`."
+msgstr ""
+"Din röst har valts slumpmässigt. Ändra den med `/user_config tts voice`."
+
+#. user_config tts voice command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_user_config_tts_voice"
+msgid ""
+"voice\n"
+".description = Configure the voice Scripty uses for you when speaking as "
+"you.\n"
+".voice = voice\n"
+".voice-description = The voice to use for you. Options depend on the TTS "
+"engine you use, and on your language."
+msgstr ""
+"voice\n"
+".description = Ställ in rösten som Scripty använder när den talar för dig.\n"
+".voice = voice\n"
+".voice-description = Rösten som ska användas för dig. Alternativen beror på "
+"talsyntesmotorn och ditt språk."
+
+#. user_config tts voice command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-voice-set"
+msgid "Your voice has been set to { $prettyName }."
+msgstr "Din röst har ändrats till { $prettyName }."
+
+#. user_config tts voice command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-voice-invalid"
+msgid ""
+"{ $rawString } is not a valid voice identifier. Pick one from the "
+"autocomplete."
+msgstr ""
+"{ $rawString } är ingen giltig röstidentifierare. Välj en från "
+"autokompletteringen."
+
+#. user_config tts options command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_user_config_tts_options"
+msgid ""
+"options\n"
+".description = Configure per-engine options for TTS."
+msgstr ""
+"options\n"
+".description = Konfigurera alternativ för respektive talsyntesmotor."
+
+#. user_config tts options command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-options-espeak-ng-title"
+msgid "ESpeakNG Options (leave blank to keep)"
+msgstr "Alternativ för ESpeakNG (lämna tomt för att behålla)"
+
+#. user_config tts options command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-options-espeak-ng-variants"
+msgid "Voice variant (\"none\" to unset)"
+msgstr "Röstvariant (\"none\" för att rensa)"
+
+#. user_config tts options command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-options-espeak-ng-amplitude"
+msgid "Volume of spoken text (0-200)"
+msgstr "Uppläsningsvolym (0–200)"
+
+#. user_config tts options command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-options-espeak-ng-word-gap"
+msgid "Pause between words in 10s of ms (0-256)"
+msgstr "Paus mellan ord i tiotal millisekunder (0–256)"
+
+#. user_config tts options command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-options-espeak-ng-pitch"
+msgid "Pitch adjustment (0-100)"
+msgstr "Tonhöjdsjustering (0–100)"
+
+#. user_config tts options command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-options-espeak-ng-speaking-rate"
+msgid "Speaking speed in words per minute (0-65536)"
+msgstr "Talhastighet i ord per minut (0–65536)"
+
+#. user_config tts options command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-options-flite-no-opts"
+msgid ""
+"Flite is an extremely fast engine, which unfortunately means it doesn't "
+"support any configuration. Sorry :("
+msgstr ""
+"Flite är en mycket snabb motor som tyvärr inte stöder någon konfiguration. "
+"Beklagar :("
+
+#. user_config tts options command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-options-piper-title"
+msgid "Piper Options (leave blank to keep)"
+msgstr "Alternativ för Piper (lämna tomt för att behålla)"
+
+#. user_config tts options command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-options-piper-speaker-id"
+msgid "The voice to use (0-{ $maximumVoice })"
+msgstr "Röst att använda (0–{ $maximumVoice })"
+
+#. user_config tts options command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-options-piper-speaking-rate"
+msgid "Speaking rate (0.0-inf)"
+msgstr "Uppläsningshastighet (0.0–inf)"
+
+#. user_config tts options command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-options-success"
+msgid "Successfully updated your preferences."
+msgstr "Dina inställningar har uppdaterats."
+
+#. user_config tts options command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-options-success-with-parse-errors"
+msgid ""
+"Succesfully updated your preferences, with some errors.\n"
+"You can find detailed information on every parameter at https://"
+"docs.scripty.org/en:commands_user_config_tts_options.\n"
+"{ $errors }"
+msgstr ""
+"Dina inställningar uppdaterades med vissa fel.\n"
+"Detaljer om varje parameter finns på https://docs.scripty.org/"
+"en:commands_user_config_tts_options.\n"
+"{ $errors }"
+
+#. user_config tts options command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-options-espeak-ng-invalid-variant"
+msgid ""
+"{ $variant } is not a valid ESpeakNG variant. You can find a list at the "
+"above link."
+msgstr ""
+"{ $variant } är ingen giltig ESpeakNG-variant. Du hittar en lista på länken "
+"ovan."
+
+#. user_config tts options command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-options-espeak-ng-amplitude-parse-failed"
+msgid "Failed to parse amplitude: { $error }"
+msgstr "Kunde inte tolka amplituden: { $error }"
+
+#. user_config tts options command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-options-espeak-ng-word-gap-parse-failed"
+msgid "Failed to parse word gap: { $error }"
+msgstr "Kunde inte tolka ordmellanrummet: { $error }"
+
+#. user_config tts options command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-options-espeak-ng-pitch-parse-failed"
+msgid "Failed to parse pitch: { $error }"
+msgstr "Kunde inte tolka tonhöjden: { $error }"
+
+#. user_config tts options command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-options-espeak-ng-speaking-rate-parse-failed"
+msgid "Failed to parse speaking rate: { $error }"
+msgstr "Kunde inte tolka uppläsningshastigheten: { $error }"
+
+#. user_config tts options command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-options-piper-speaker-id-parse-failed"
+msgid "Failed to parse speaker ID: { $error }"
+msgstr "Kunde inte tolka talar-ID: { $error }"
+
+#. user_config tts options command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-options-piper-speaker-id-invalid"
+msgid "Speaker ID { $passedId } is out of range (0 to { $maxId })"
+msgstr "Talar-ID { $passedId } ligger utanför intervallet (0 till { $maxId })"
+
+#. user_config tts options command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "user-config-tts-options-piper-speak-speed-parse-failed"
+msgid "Failed to parse speak speed: { $error }"
+msgstr "Kunde inte tolka talhastigheten: { $error }"
+
+#. Data deletion command
+#. This and all attributes show up exclusively in the slash command picker when `delete_all_data` is selected.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_user_config_delete_all_data"
+msgid ""
+"delete_all_data\n"
+".description = Delete all your data."
+msgstr ""
+"delete_all_data\n"
+".description = Radera alla dina data."
+
+# Suggested in Weblate: Radera data
+#. Data deletion command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "delete-data-title"
+msgid "Delete data"
+msgstr "Radera data"
+
+# Suggested in Weblate: Då raderas alla dina data. Åtgärden är permanent, oåterkallelig och kan inte ångras.
+#
+# När vi säger "alla dina data" menar vi *alla* dem. Detta inkluderar dina röstdata och din användare i databasen.
+# Detta inkluderar dock *inte* några meddelanden som vi kan ha lagrat från dig om du valde att göra det. Vi kan inte radera dessa meddelanden, helt enkelt för att vi inte vet vilken användare som skickade vilket meddelande.
+#
+# Om du också vill bli förbjuden att använda botten efter denna åtgärd, så att du inte av misstag läser dig själv, kan du klicka på lämplig knapp nedan.
+# Observera att detta kräver att vi lagrar ditt användar-ID för att hålla ett register över förbjudna användare.
+# Om du vid något tillfälle efter denna åtgärd vill bli avbanad kan du kontakta supportservern och be om en manuell avbanning.
+#
+# Är du säker på att du vill radera alla dina data?
+#. Data deletion command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "delete-data-description"
+msgid ""
+"This will delete all of your data. This action is permanent, irreversible, "
+"and cannot be undone.\n"
+"\n"
+"When we say \"all of your data\" we mean *all* of it. This includes your "
+"voice data, and your user in the database.\n"
+"This however, *does not* include any messages we may have stored from you if "
+"you opted into that. We cannot delete those messages, simply because we "
+"don't know what user sent what message.\n"
+"\n"
+"If you would like to also be banned from using the bot after this action, "
+"that way you do not accidentally readd yourself, you can click the "
+"appropriate button below.\n"
+"Note that doing so will require us to store your user ID to keep a record of "
+"banned users.\n"
+"If at any point after this action you would like to be unbanned, you can "
+"contact the support server and ask for a manual unban.\n"
+"\n"
+"Are you sure you want to delete all of your data?"
+msgstr ""
+"Detta raderar alla dina data. Åtgärden är permanent och kan inte ångras.\n"
+"\n"
+"Med *alla dina data* menar vi verkligen alla. Det omfattar dina röstdata och "
+"din användare i databasen.\n"
+"Det omfattar dock *inte* meddelanden som vi kan ha lagrat från dig om du har "
+"valt att aktivera det. Vi kan inte radera dessa meddelanden eftersom vi inte "
+"vet vilken användare som skickade vilket meddelande.\n"
+"\n"
+"Om du också vill bli avstängd från boten efter åtgärden så att du inte råkar "
+"lägga till dig själv igen kan du klicka på lämplig knapp nedan.\n"
+"Observera att vi då måste lagra ditt användar-ID för att hålla reda på "
+"avstängda användare.\n"
+"Om du senare vill häva avstängningen kan du kontakta supportservern och be "
+"om att få avstängningen hävd.\n"
+"\n"
+"Är du säker på att du vill radera alla dina data?"
+
+# Suggested in Weblate: Ja, radera alla data
+#. Data deletion command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "delete-data-confirm"
+msgid "Yes, delete all data"
+msgstr "Ja, radera alla data"
+
+# Suggested in Weblate: Ja, radera alla data och förbjud mig själv
+#. Data deletion command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "delete-data-confirm-banned"
+msgid "Yes, delete all data and ban myself"
+msgstr "Ja, radera alla data och stäng av mig"
+
+# Suggested in Weblate: Nej, avbryt
+#. Data deletion command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "delete-data-cancel"
+msgid "No, cancel"
+msgstr "Nej, avbryt"
+
+# Suggested in Weblate: Automod
+# .description = Hantera Scriptys automod
+#. automod root command
+#. This and all attributes show up exclusively in the slash command picker when `automod` is selected.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_automod"
+msgid ""
+"automod\n"
+".description = Manage Scripty's automod"
+msgstr ""
+"automod\n"
+".description = Hantera Scriptys automatiska moderering"
+
+#. automod setup command
+#. This and all attributes show up exclusively in the slash command picker when `automod setup` is selected.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_automod_setup"
+msgid ""
+"setup\n"
+".description = Get started with Scripty's automod.\n"
+".target_channel = target_channel\n"
+".target_channel-description = The channel to send automod logs to.\n"
+".log_recording = log_recording\n"
+".log_recording-description = Should a recording of offending speech be sent "
+"to the target channel? Defaults to false.\n"
+".auto_join = auto_join\n"
+".auto_join-description = Should the bot automatically join voice if a user "
+"joins? Defaults to true."
+msgstr ""
+"setup\n"
+".description = Konfigurera Scriptys automatiska moderering.\n"
+".target_channel = target_channel\n"
+".target_channel-description = Kanalen som loggar från automatisk moderering "
+"skickas till.\n"
+".log_recording = log_recording\n"
+".log_recording-description = Skicka en inspelning av det regelbrytande talet "
+"till målkanalen? Standard är falskt.\n"
+".auto_join = auto_join\n"
+".auto_join-description = Ska boten automatiskt gå med i en röstkanal när en "
+"användare gör det? Standard är sant."
+
+# Suggested in Weblate: Automod-installation komplett!
+#. automod setup command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "automod-setup-embed-complete-title"
+msgid "Automod setup complete!"
+msgstr "Automodereringen är konfigurerad!"
+
+# Suggested in Weblate: Du kan nu använda `{ $contextPrefix }automod rule add` för att lägga till en automodregel. { $extraDetails }
+#. automod setup command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "automod-setup-embed-complete-description"
+msgid ""
+"You can now use `{ $contextPrefix }automod rule add` to add an automod rule. "
+"{ $extraDetails }"
+msgstr ""
+"Du kan nu använda `{ $contextPrefix }automod rule add` för att lägga till en "
+"regel för automatisk moderering. { $extraDetails }"
+
+# Suggested in Weblate: Observera att gratis servrar är begränsade till 25 regler. Om du vill ta bort denna begränsning kan du kolla in vår Premium på https://scripty.org/premium.
+#. automod setup command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "automod-setup-embed-complete-free-limit"
+msgid ""
+"Note that free servers are limited to 25 rules. If you'd like to remove this "
+"limit, check out our Premium over at https://scripty.org/premium."
+msgstr ""
+"Observera att kostnadsfria servrar är begränsade till 25 regler. Om du vill "
+"ta bort gränsen kan du läsa om Premium på https://scripty.org/premium."
+
+# Suggested in Weblate: Du har inte godkänt Scriptys användarvillkor och integritetspolicy ännu.
+#. automod setup command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "automod-setup-embed-not-setup-title"
+msgid ""
+"You haven't agreed to Scripty's Terms of Service and Privacy Policy yet."
+msgstr ""
+"Du har ännu inte godkänt Scriptys användarvillkor och integritetspolicy."
+
+# Suggested in Weblate: Gör det först genom att köra `{ $contextPrefix } terms_of_service`.
+#. automod setup command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "automod-setup-embed-not-setup-description"
+msgid "Do so first by running `{ $contextPrefix } terms_of_service`."
+msgstr "Gör det först genom att köra `{ $contextPrefix } terms_of_service`."
+
+#. automod add rule command
+#. This and all attributes show up exclusively in the slash command picker when `automod add rule` is selected.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_automod_add_rule"
+msgid ""
+"add_rule\n"
+".description = Add an automod rule.\n"
+".rule_type = rule_type\n"
+".rule_type-description = The type of rule to add. See `/automod rule_help` "
+"for more info.\n"
+".rule_type-choice-Regular = Regular\n"
+".content = content\n"
+".content-description = The rule content to add.\n"
+".action = action\n"
+".action-description = The action to take when the rule is triggered.\n"
+".action-choice-SilentDelete = Silent delete\n"
+".action-choice-DeleteAndLog = Delete and log\n"
+".action-choice-DeleteLogAndKick = Delete, log, and remove user from voice\n"
+".action-choice-DeleteLogAndSilence = Delete, log, and mute user"
+msgstr ""
+"add_rule\n"
+".description = Lägg till en regel för automatisk moderering.\n"
+".rule_type = rule_type\n"
+".rule_type-description = Typ av regel att lägga till. Se `/automod "
+"rule_help` för mer information.\n"
+".rule_type-choice-Regular = Vanlig\n"
+".content = content\n"
+".content-description = Regelns innehåll.\n"
+".action = action\n"
+".action-description = Åtgärd när regeln utlöses.\n"
+".action-choice-SilentDelete = Radera utan loggning\n"
+".action-choice-DeleteAndLog = Radera och logga\n"
+".action-choice-DeleteLogAndKick = Radera, logga och koppla från användaren "
+"från röstkanalen\n"
+".action-choice-DeleteLogAndSilence = Radera, logga och stäng av användarens "
+"mikrofon"
+
+# Suggested in Weblate: Regel { $ruleId } tillagd!
+#. automod add rule command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "automod-add-rule-embed-success-title"
+msgid "Rule { $ruleId } added!"
+msgstr "Regel { $ruleId } tillagd!"
+
+# Suggested in Weblate: { $rulesLeft } regler som inte finns på { $maxRules }. { $extraDetails }
+#. automod add rule command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "automod-add-rule-embed-success-description"
+msgid "{ $rulesLeft } rules left out of { $maxRules }. { $extraDetails }"
+msgstr "{ $rulesLeft } regler kvar av { $maxRules }. { $extraDetails }"
+
+# Suggested in Weblate: Gratis servrar är begränsade till 25 vanliga regler. Om du vill öka denna gräns kan du kolla in vår Premium på https://scripty.org/premium.
+#. automod add rule command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "automod-add-rule-embed-extra-details-free-limit"
+msgid ""
+"Free servers are limited to 25 regular rules. If you'd like to increase this "
+"limit, check out our Premium over at https://scripty.org/premium."
+msgstr ""
+"Kostnadsfria servrar är begränsade till 25 vanliga regler. Om du vill höja "
+"gränsen kan du läsa om Premium på https://scripty.org/premium."
+
+# Suggested in Weblate: Misslyckades med att lägga till regel!
+#. automod add rule command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "automod-add-rule-embed-failure-title"
+msgid "Failed to add rule!"
+msgstr "Kunde inte lägga till regeln!"
+
+# Suggested in Weblate: Gratis servrar är begränsade till 25 vanliga regler. Om du vill öka denna gräns kan du kolla in vår Premium på https://scripty.org/premium.
+#. automod add rule command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "automod-add-rule-embed-failure-description-free-limit"
+msgid ""
+"Free servers are limited to 25 regular rules. If you'd like to increase this "
+"limit, check out our Premium over at https://scripty.org/premium."
+msgstr ""
+"Kostnadsfria servrar är begränsade till 25 vanliga regler. Om du vill höja "
+"gränsen kan du läsa om Premium på https://scripty.org/premium."
+
+# Suggested in Weblate: Servrar på premiumnivån { $tier } är begränsade till { $maxRules } -regler. Om du uppgraderar till nivån { $nextTier } kan du lägga till { $nextTierMaxRules } -regler.
+#. automod add rule command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "automod-add-rule-embed-failure-description-premium-limit"
+msgid ""
+"Premium tier { $tier } servers are limited to { $maxRules } rules. If you "
+"upgrade to tier { $nextTier }, you can add { $nextTierMaxRules } rules."
+msgstr ""
+"Servrar på premiumnivå { $tier } är begränsade till { $maxRules } regler. Om "
+"du uppgraderar till nivå { $nextTier } kan du lägga till { "
+"$nextTierMaxRules } regler."
+
+# Suggested in Weblate: Du har nått det absolut maximala antalet regler ({ $hardCap }). Denna gräns finns för att säkerställa att vi inte lägger till för mycket latens i ett enda meddelande.
+#. automod add rule command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "automod-add-rule-embed-failure-description-premium-limit-hard-cap"
+msgid ""
+"You've reached the absolute maximum number of rules ({ $hardCap }). This "
+"limit exists to ensure we don't add too much latency in a single message."
+msgstr ""
+"Du har nått det absoluta maxantalet regler ({ $hardCap }). Gränsen finns för "
+"att undvika alltför lång fördröjning för ett enskilt meddelande."
+
+# Suggested in Weblate: Ogiltig regeltyp. Se `{ $contextPrefix }automod rule_help` för mer information.
+#. automod add rule command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "automod-add-rule-embed-failure-description-invalid-type"
+msgid ""
+"Invalid rule type. See `{ $contextPrefix }automod rule_help` for more info."
+msgstr ""
+"Ogiltig regeltyp. Se `{ $contextPrefix }automod rule_help` för mer "
+"information."
+
+# Suggested in Weblate: Gratis servrar kan bara använda vanliga regler. Om du vill använda andra regeltyper kan du kolla in vår Premium på https://scripty.org/premium.
+#. automod add rule command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "automod-add-rule-embed-failure-description-free-locked-type"
+msgid ""
+"Free servers can only use regular rules. If you'd like to use other rule "
+"types, check out our Premium over at https://scripty.org/premium."
+msgstr ""
+"Kostnadsfria servrar kan bara använda vanliga regler. Om du vill använda "
+"andra regeltyper kan du läsa om Premium på https://scripty.org/premium."
+
+# Suggested in Weblate: Du måste köra `{ $contextPrefix }automod setup` innan du lägger till regler.
+#. automod add rule command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "automod-add-rule-embed-failure-description-not-setup"
+msgid "You must run `{ $contextPrefix }automod setup` before adding rules."
+msgstr ""
+"Du måste köra `{ $contextPrefix }automod setup` innan du lägger till regler."
+
+#. automod remove rule command
+#. This and all attributes show up exclusively in the slash command picker when `automod remove rule` is selected.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_automod_remove_rule"
+msgid ""
+"remove_rule\n"
+".description = Remove an automod rule.\n"
+".rule_id = rule_id\n"
+".rule_id-description = The rule ID to remove."
+msgstr ""
+"remove_rule\n"
+".description = Ta bort en regel för automatisk moderering.\n"
+".rule_id = rule_id\n"
+".rule_id-description = ID för regeln som ska tas bort."
+
+# Suggested in Weblate: Regel borttagen!
+#. automod remove rule command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "automod-remove-rule-embed-success-title"
+msgid "Rule removed!"
+msgstr "Regeln har tagits bort!"
+
+# Suggested in Weblate: { $rulesLeft } regler som inte finns på { $maxRules }.
+#. automod remove rule command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "automod-remove-rule-embed-success-description"
+msgid "{ $rulesLeft } rules left out of { $maxRules }."
+msgstr "{ $rulesLeft } regler kvar av { $maxRules }."
+
+# Suggested in Weblate: Misslyckades med att ta bort regeln!
+#. automod remove rule command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "automod-remove-rule-embed-failure-title"
+msgid "Failed to remove rule!"
+msgstr "Kunde inte ta bort regeln!"
+
+# Suggested in Weblate: Ogiltigt regel-ID. Se `{ $contextPrefix }automod list` för mer information.
+#. automod remove rule command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "automod-remove-rule-embed-failure-description-invalid-id"
+msgid "Invalid rule ID. See `{ $contextPrefix }automod list` for more info."
+msgstr ""
+"Ogiltigt regel-ID. Se `{ $contextPrefix }automod list` för mer information."
+
+# Suggested in Weblate: Du måste köra `{ $contextPrefix }automod setup` innan du tar bort regler.
+#. automod remove rule command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "automod-remove-rule-embed-failure-description-not-setup"
+msgid "You must run `{ $contextPrefix }automod setup` before removing rules."
+msgstr ""
+"Du måste köra `{ $contextPrefix }automod setup` innan du tar bort regler."
+
+#. automod list rules command
+#. This and all attributes show up exclusively in the slash command picker when `automod list rules` is selected.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "cmds_automod_list_rules"
+msgid ""
+"list_rules\n"
+".description = List all automod rules.\n"
+".filter_by = filter_by\n"
+".filter_by-description = Filter rules by their content. Leave empty to show "
+"all rules."
+msgstr ""
+"list_rules\n"
+".description = Lista alla regler för automatisk moderering.\n"
+".filter_by = filter_by\n"
+".filter_by-description = Filtrera regler efter innehåll. Lämna tomt för att "
+"visa alla regler."
+
+# Suggested in Weblate: Regler för automod
+#. automod list rules command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "automod-list-rules-embed-title"
+msgid "Automod rules"
+msgstr "Regler för automatisk moderering"
+
+# Suggested in Weblate: { $rulesLeft } regler som inte finns på { $maxRules }.
+#. automod list rules command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "automod-list-rules-embed-description"
+msgid "{ $rulesLeft } rules left out of { $maxRules }."
+msgstr "{ $rulesLeft } regler kvar av { $maxRules }."
+
+# Suggested in Weblate: Regel { $ruleId }
+#. automod list rules command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "automod-list-rules-embed-field-name"
+msgid "Rule { $ruleId }"
+msgstr "Regel { $ruleId }"
+
+# Suggested in Weblate: Typ: { $ruleType }
+# Innehåll: { $ruleContent }
+# Åtgärd: { $ruleAction }
+#. automod list rules command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "automod-list-rules-embed-field-value"
+msgid ""
+"Type: { $ruleType }\n"
+"Content: { $ruleContent }\n"
+"Action: { $ruleAction }"
+msgstr ""
+"Typ: { $ruleType }\n"
+"Innehåll: { $ruleContent }\n"
+"Åtgärd: { $ruleAction }"
+
+# Suggested in Weblate: Sida { $page } av { $maxPage }
+#. automod list rules command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "automod-list-rules-footer"
+msgid "Page { $page } of { $maxPage }"
+msgstr "Sida { $page } av { $maxPage }"
+
+# Suggested in Weblate: Du har inga regler!
+#. automod list rules command
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "automod-list-rules-no-rules"
+msgid "You don't have any rules!"
+msgstr "Du har inga regler!"
+
+# Suggested in Weblate: Inget skäl angavs för blockeringen.
+#. blocked entities description
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "blocked-entity-no-reason-given"
+msgid "No reason was given for the block."
+msgstr "Ingen anledning angavs för blockeringen."
+
+# Suggested in Weblate: Skäl till blockeringen: { $reason }.
+#. blocked entities description
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "blocked-entity-reason-given"
+msgid "Reason given for the block: { $reason }."
+msgstr "Angiven anledning till blockeringen: { $reason }."
+
+# Suggested in Weblate: Det här gillet är blockerat från att använda Scripty. { $reason } Du kan försöka överklaga blockeringen via supportservern: { $supportServerInvite }.
+#. blocked entities description
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "blocked-entity-guild"
+msgid ""
+"This guild is blocked from using Scripty. { $reason } You may attempt to "
+"appeal this block in the support server: { $supportServerInvite }."
+msgstr ""
+"Den här servern är blockerad från att använda Scripty. { $reason } Du kan "
+"försöka överklaga blockeringen på supportservern: { $supportServerInvite }."
+
+# Suggested in Weblate: Du är blockerad från att använda Scripty. { $reason } Du kan försöka överklaga blockeringen via supportservern: { $supportServerInvite }.
+#. blocked entities description
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "blocked-entity-user"
+msgid ""
+"You are blocked from using Scripty. { $reason } You may attempt to appeal "
+"this block in the support server: { $supportServerInvite }."
+msgstr ""
+"Du är blockerad från att använda Scripty. { $reason } Du kan försöka "
+"överklaga blockeringen på supportservern: { $supportServerInvite }."
+
+# Suggested in Weblate: Internt fel i biblioteket
+#. voice connection errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "voice-connection-error-internal-lib-error"
+msgid "library internal error"
+msgstr "Internt biblioteksfel"
+
+# Suggested in Weblate: Host IO-fel
+#. voice connection errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "voice-connection-error-host-io-error"
+msgid "host IO error"
+msgstr "I/O-fel på värden"
+
+# Suggested in Weblate: library och discord oense om protokoll
+#. voice connection errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "voice-connection-error-proto-violation"
+msgid "library and discord disagreed on protocol"
+msgstr "Biblioteket och Discord var oense om protokollet"
+
+# Suggested in Weblate: tidsinställd i väntan på anslutning
+#. voice connection errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "voice-connection-error-timed-out"
+msgid "timed out waiting for connection"
+msgstr "Tidsgränsen för att vänta på anslutning överskreds"
+
+# Suggested in Weblate: discord stängde anslutningen utan anledning
+#. voice connection errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "voice-connection-error-ws-closed-no-reason"
+msgid "discord closed connection without reason"
+msgstr "Discord stängde anslutningen utan anledning"
+
+# Suggested in Weblate: discord stängde anslutningen på grund av okänd opkod
+#. voice connection errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "voice-connection-error-ws-closed-unknown-opcode"
+msgid "discord closed connection due to unknown opcode"
+msgstr "Discord stängde anslutningen på grund av en okänd kod"
+
+# Suggested in Weblate: discord stängde anslutningen på grund av en ogiltig nyttolast
+#. voice connection errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "voice-connection-error-ws-closed-invalid-payload"
+msgid "discord closed connection due to an invalid payload"
+msgstr "Discord stängde anslutningen på grund av ogiltiga data"
+
+# Suggested in Weblate: discord stängde anslutningen på grund av att du inte var autentiserad
+#. voice connection errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "voice-connection-error-ws-closed-not-authenticated"
+msgid "discord closed connection due to not being authenticated"
+msgstr "Discord stängde anslutningen eftersom den inte var autentiserad"
+
+# Suggested in Weblate: discord stängde anslutningen på grund av autentiseringsfel
+#. voice connection errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "voice-connection-error-ws-closed-authentication-failed"
+msgid "discord closed connection due to authentication failure"
+msgstr "Discord stängde anslutningen på grund av ett autentiseringsfel"
+
+# Suggested in Weblate: discord stängde anslutningen på grund av att du redan var autentiserad
+#. voice connection errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "voice-connection-error-ws-closed-already-authenticated"
+msgid "discord closed connection due to already being authenticated"
+msgstr "Discord stängde anslutningen eftersom den redan var autentiserad"
+
+# Suggested in Weblate: oenighet ogiltig session
+#. voice connection errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "voice-connection-error-ws-closed-session-invalid"
+msgid "discord invalidated session"
+msgstr "Discord ogiltigförklarade sessionen"
+
+# Suggested in Weblate: sessionen tog slut
+#. voice connection errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "voice-connection-error-ws-closed-session-timeout"
+msgid "session timed out"
+msgstr "Sessionens tidsgräns överskreds"
+
+# Suggested in Weblate: röstserver kunde inte hittas
+#. voice connection errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "voice-connection-error-ws-closed-server-not-found"
+msgid "voice server couldn't be found"
+msgstr "Röstservern kunde inte hittas"
+
+# Suggested in Weblate: discord kände inte igen protokollet
+#. voice connection errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "voice-connection-error-ws-closed-unknown-protocol"
+msgid "discord didn't recognize protocol"
+msgstr "Discord kände inte igen protokollet"
+
+# Suggested in Weblate: Discords röstserver kraschade
+#. voice connection errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "voice-connection-error-ws-closed-server-crashed"
+msgid "discord voice server crashed"
+msgstr "Discords röstserver kraschade"
+
+# Suggested in Weblate: discord kände inte igen krypteringsschemat
+#. voice connection errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "voice-connection-error-ws-closed-unknown-encryption-mode"
+msgid "discord didn't recognize encryption scheme"
+msgstr "Discord kände inte igen krypteringsmetoden"
+
+# Suggested in Weblate: bortkopplad av okänd anledning
+#. voice connection errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "voice-connection-error-unknown"
+msgid "disconnected for unknown reason"
+msgstr "Frånkopplad av okänd anledning"
+
+# Suggested in Weblate: Jag hade ett problem ({ $reason }) och kopplade bort mig från röstchatten.
+#. voice connection errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "voice-connection-error-msg-no-reconnect"
+msgid "I had an issue ({ $reason }) and disconnected from the voice chat."
+msgstr "Jag stötte på ett problem ({ $reason }) och kopplades från röstchatten."
+
+# Suggested in Weblate: Jag hade ett problem ({ $reason }) och kopplades bort från röstchatten. Jag ska försöka återansluta om 30 sekunder.
+#. voice connection errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "voice-connection-error-msg-reconnect"
+msgid ""
+"I had an issue ({ $reason }) and disconnected from the voice chat. I'll try "
+"reconnecting in 30 seconds."
+msgstr ""
+"Jag stötte på ett problem ({ $reason }) och kopplades från röstchatten. Jag "
+"försöker ansluta igen om 30 sekunder."
+
+#. feedback modal strings
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "feedback-modal-title"
+msgid "Give feedback on Scripty"
+msgstr "Ge återkoppling om Scripty"
+
+#. feedback modal strings
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "feedback-modal-details"
+msgid ""
+"Please let us know any issues you've had with Scripty, or any ideas you "
+"have. We appreciate any and all feedback. Note that hostile language will "
+"result in a bot ban. Thanks for using Scripty!"
+msgstr ""
+"Berätta gärna om problem du har haft med Scripty eller om dina idéer. Vi "
+"uppskattar all återkoppling. Fientligt språk leder till att du stängs av "
+"från boten. Tack för att du använder Scripty!"
+
+#. feedback modal strings
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "feedback-modal-freeform-input"
+msgid "Give any feedback here (max 3000 characters)"
+msgstr "Skriv din återkoppling här (högst 3000 tecken)"
+
+#. feedback modal strings
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "feedback-modal-no-components"
+msgid ""
+"Discord tossed away your message. There's nothing we can do about this. "
+"Perhaps try again?"
+msgstr ""
+"Discord kastade bort ditt meddelande. Vi kan inte göra något åt det. Vill du "
+"försöka igen?"
+
+#. feedback modal strings
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "feedback-modal-failed-to-fetch-hook"
+msgid ""
+"An error happened while fetching the feedback webhook. ({ $errorMsg }) Your "
+"message has been lost, but if you'd like to resubmit feel free to do so."
+msgstr ""
+"Ett fel inträffade när webhooken för återkoppling hämtades. ({ $errorMsg }) "
+"Ditt meddelande gick förlorat, men du får gärna skicka det igen."
+
+#. feedback modal strings
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "feedback-modal-failed-to-send-hook"
+msgid ""
+"An error happened while sending your feedback. ({ $errorMsg })  Your message "
+"has been lost, but if you'd like to resubmit feel free to do so."
+msgstr ""
+"Ett fel inträffade när din återkoppling skickades. ({ $errorMsg }) Ditt "
+"meddelande gick förlorat, men du får gärna skicka det igen."
+
+#. feedback modal strings
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "feedback-modal-successful"
+msgid ""
+"Thanks for submitting your feedback. We'll read it, but you will not get a "
+"reply due to the nature of this communication. If you'd like to get a reply, "
+"join our support server and send your suggestion or issue in the appropriate "
+"forum. You can find a link in Scripty's profile."
+msgstr ""
+"Tack för din återkoppling. Vi läser den, men på grund av "
+"kommunikationsformen får du inget svar. Om du vill ha svar kan du gå med på "
+"vår supportserver och skicka ditt förslag eller problem i lämpligt forum. En "
+"länk finns i Scriptys profil."
+
+# Suggested in Weblate: Ett fel uppstod under bearbetningen av { $command }.
+#. general errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "general-error-command-process-title"
+msgid "An error happened while processing { $command }."
+msgstr "Ett fel inträffade när { $command } bearbetades."
+
+# Suggested in Weblate: ```
+# { $errorFmt }
+# ```
+# Detta har rapporterats automatiskt. Försök inte att upprepa detta kommando.
+#. general errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "general-error-command-process-description"
+msgid ""
+"```\n"
+"{ $errorFmt }\n"
+"```\n"
+"This has been automatically reported. Please do not attempt to repeatedly "
+"use this command."
+msgstr ""
+"```\n"
+"{ $errorFmt }\n"
+"```\n"
+"Detta har rapporterats automatiskt. Försök inte använda kommandot upprepade "
+"gånger."
+
+# Suggested in Weblate: Ogiltiga argument vid tolkning av { $command }.
+#. general errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "general-error-invalid-args-title"
+msgid "Invalid arguments while parsing { $command }."
+msgstr "Ogiltiga argument vid tolkning av { $command }."
+
+# Suggested in Weblate: Misslyckades med att analysera `{ $input }` eftersom `{ $error }`
+#. general errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "general-error-invalid-args-description"
+msgid "Failed to parse `{ $input }` because `{ $error }`"
+msgstr "Kunde inte tolka `{ $input }` på grund av `{ $error }`"
+
+# Suggested in Weblate: Ogiltig struktur från Discord under analys av { $command }.
+#. general errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "general-error-invalid-structure-title"
+msgid "Invalid structure from Discord while parsing { $command }."
+msgstr "Ogiltig struktur från Discord vid tolkning av { $command }."
+
+# Suggested in Weblate: { $description }
+#
+# { "**" }Note**: detta är ett Discord-fel.
+# Den enda lösningen på detta är att vänta på att Discord ska sprida slash-kommandon, vilket kan ta upp till en timme.
+# Om du inte vill vänta den här timmen bör du använda prefixkommandona: kör det här kommandot med `~{ $qualifiedName } { $args }`.
+#. general errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "general-error-invalid-structure-description"
+msgid ""
+"{ $description }\n"
+"\n"
+"{ \"**\" }Note**: this is a Discord error.\n"
+"The only fix for this is to wait for Discord to propagate slash commands, "
+"which can take up to one hour.\n"
+"If you do not want to wait this hour, you should use the prefix commands: "
+"run this command with `~{ $qualifiedName } { $args }`."
+msgstr ""
+"{ $description }\n"
+"\n"
+"{ \"**\" }Obs!** Detta är ett Discord-fel.\n"
+"Den enda lösningen är att vänta på att Discord sprider slashkommandona, "
+"vilket kan ta upp till en timme.\n"
+"Om du inte vill vänta kan du använda prefixkommandona. Kör kommandot med `~{ "
+"$qualifiedName } { $args }`."
+
+# Suggested in Weblate: Cooldown hit på { $command }
+#. general errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "general-error-cooldown-hit-title"
+msgid "Cooldown hit on { $command }"
+msgstr "Väntetiden aktiverades för { $command }"
+
+# Suggested in Weblate: { $time } sekunder kvar på cooldown.
+#. general errors
+#. Note $time will be a decimal with two digits of accuracy.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "general-error-cooldown-hit-description"
+msgid "{ $time } seconds left on cooldown."
+msgstr "{ $time } sekunder kvar av väntetiden."
+
+# Suggested in Weblate: Du saknar perms för att köra { $command }.
+#. general errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "general-error-user-missing-perms-title"
+msgid "You are missing perms to run { $command }."
+msgstr "Du saknar behörighet att köra { $command }."
+
+# Suggested in Weblate: Behörigheter saknas: { $perms }
+#. general errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "general-error-user-missing-perms-description-known"
+msgid "Permissions missing: { $perms }"
+msgstr "Behörigheter som saknas: { $perms }"
+
+# Suggested in Weblate: Jag är inte säker på vilka behörigheter du saknar.
+#. general errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "general-error-user-missing-perms-description-unknown"
+msgid "I'm not sure what permissions you're missing."
+msgstr "Jag är inte säker på vilka behörigheter du saknar."
+
+# Suggested in Weblate: Inte ägare av denna bot.
+#. general errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "general-error-user-missing-perms-description-not-owner"
+msgid "Not an owner of this bot."
+msgstr "Inte ägare till den här boten."
+
+# Suggested in Weblate: En förutsättning för { $command } misslyckades.
+#. general errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "general-error-command-check-failed-title"
+msgid "A precondition for { $command } failed."
+msgstr "Ett förvillkor för { $command } uppfylldes inte."
+
+# Suggested in Weblate: ingen orsak angiven
+#. general errors
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "general-error-command-check-failed-description-no-reason"
+msgid "no reason provided"
+msgstr "ingen anledning angiven"
+
+# Suggested in Weblate: Transkript 1 av { $count }.
+#. transcription info - verbose mode
+#. This is shown as the number of transcriptions the algorithm has discovered.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "transcription-info-transcript-count"
+msgid "Transcript 1 of { $count }."
+msgstr "Transkription 1 av { $count }."
+
+# Suggested in Weblate: Utskrift
+#. transcription info - verbose mode
+#. This is shown as the title of the transcript
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "transcription-info-transcription-title"
+msgid "Transcript"
+msgstr "Transkription"
+
+# Suggested in Weblate: Förtroende
+#. transcription info - verbose mode
+#. This is shown as the percent accuracy of the transcription (roughly)
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "transcription-info-transcription-confidence"
+msgid "Confidence"
+msgstr "Tillförlitlighet"
+
+# Suggested in Weblate: SSRC { $ssrc }
+#. transcription info - verbose mode
+#. This is shown as the user's SSRC (Synchonization Source)
+#. You do not need to translate this, but it is here if your language can provide a more accurate translation.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-same, ignore-xml-invalid, ignore-xml-tags
+msgctxt "transcription-info-transcription-ssrc"
+msgid "SSRC { $ssrc }"
+msgstr "SSRC { $ssrc }"
+
+# Suggested in Weblate: internt fel: körning av stt-algoritm misslyckades med fel: { $error }
+# SSRC: { $ssrc }
+# Detta har loggats och kommer att åtgärdas så snart som möjligt.
+# Om möjligt, vänligen kontakta kärnutvecklarna i supportservern: { $supportServerInvite }.
+# Tack för hjälpen!
+#. transcription info - verbose mode
+#. This is shown when the algorithm encounters an error
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "transcription-info-transcription-error"
+msgid ""
+"internal error: running stt algorithm failed with error: { $error }\n"
+"SSRC: { $ssrc }\n"
+"This has been logged and will be fixed as soon as possible.\n"
+"If possible, please contact the core devs in the support server: { "
+"$supportServerInvite }.\n"
+"Thanks!"
+msgstr ""
+"Internt fel när taligenkänningsalgoritmen kördes: { $error }\n"
+"SSRC: { $ssrc }\n"
+"Detta har loggats och kommer att åtgärdas så snart som möjligt.\n"
+"Kontakta om möjligt kärnutvecklarna på supportservern: { "
+"$supportServerInvite }.\n"
+"Tack!"
+
+# Suggested in Weblate: Vi erbjuder 3-dagars testversioner av Scripty Premium om du vill prova det och se om det är rätt för dig. Skicka ett DM till boten för att komma igång med en kostnadsfri testperiod.
+#. generic strings
+#. Message shown if a guild has not claimed their free trial of premium. Always appears on its own standalone line in the surrounding message.
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "free-trial-upsell"
+msgid ""
+"We offer 3-day trials of Scripty Premium if you would like to try it out and "
+"see if it is right for you. Send the bot a DM to get started with a free "
+"trial."
+msgstr ""
+"Vi erbjuder 3 dagars provperiod av Scripty Premium om du vill testa och se "
+"om det passar dig. Skicka ett direktmeddelande till boten för att starta en "
+"kostnadsfri provperiod."
+
+#. generic strings
+#. Generic string for yes
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "generic-yes"
+msgid "Yes"
+msgstr "Ja"
+
+#. generic strings
+#. Generic string for no
+#.
+#, fluent-parts, fluent-references, fluent-source-inner-html, fluent-source-syntax, fluent-target-inner-html, fluent-target-syntax, fluent-type:Message, ignore-fluent-target-inner-html, ignore-xml-invalid, ignore-xml-tags
+msgctxt "generic-no"
+msgid "No"
+msgstr "Nej"
