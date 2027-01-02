@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:bdc5afcf7d6faded710a716016a574d9:l:sv",
+    "source": "There is one class defined for each left-hand side symbol in the abstract grammar (for example, :class:`ast.stmt` or :class:`ast.expr`).  In addition, there is one class defined for each constructor on the right-hand side; these classes inherit from the classes for the left-hand side trees.  For example, :class:`ast.BinOp` inherits from :class:`ast.expr`.  For production rules with alternatives (aka \"sums\"), the left-hand side class is abstract: only instances of specific constructor nodes are ever created.",
+    "previous": "Det finns en klass definierad för varje symbol på vänstersidan i den abstrakta grammatiken (t.ex. :class:`ast.stmt` eller :class:`ast.expr`).  Dessutom finns det en klass definierad för varje konstruktör på högersidan; dessa klasser ärver från klasserna för vänstersidans träd.  Till exempel ärver :class:`ast.BinOp` från :class:`ast.expr`.  För produktionsregler med alternativ (även kallade \"summor\") är klassen på vänster sida abstrakt: endast instanser av specifika konstruktörsnoder skapas någonsin.",
+    "proposal": "En klass definieras för varje symbol på vänstersidan i den abstrakta grammatiken (till exempel :class:`ast.stmt` eller :class:`ast.expr`). Dessutom definieras en klass för varje konstruktör på högersidan. Dessa klasser ärver från klasserna för träden på vänstersidan. Till exempel ärver :class:`ast.BinOp` från :class:`ast.expr`. För produktionsregler med alternativ (så kallade summor) är klassen på vänstersidan abstrakt. Endast instanser av specifika konstruktörsnoder skapas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:79d371c313518ffe5356b6e44a796dac:l:sv",
+    "source": "Each concrete class has an attribute :attr:`!_fields` which gives the names of all child nodes.",
+    "previous": "Varje konkret klass har ett attribut :attr:`!_fields` som anger namnen på alla underordnade noder.",
+    "proposal": "Varje konkret klass har ett attribut :attr:`!_fields` som anger namnen på alla underordnade noder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:fc456e7587e19e5c8890233bdf5b2ba4:l:sv",
+    "source": "Each instance of a concrete class has one attribute for each child node, of the type as defined in the grammar.  For example, :class:`ast.BinOp` instances have an attribute :attr:`left` of type :class:`ast.expr`.",
+    "previous": "Varje instans av en konkret klass har ett attribut för varje underordnad nod, av den typ som definieras i grammatiken.  Exempelvis har instanser av :class:`ast.BinOp` ett attribut :attr:`left` av typen :class:`ast.expr`.",
+    "proposal": "Varje instans av en konkret klass har ett attribut för varje underordnad nod, av den typ som definieras i grammatiken.  Exempelvis har instanser av :class:`ast.BinOp` ett attribut :attr:`left` av typen :class:`ast.expr`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:3df6bee5b4ebaad803d6458b8a799618:l:sv",
+    "source": "If these attributes are marked as optional in the grammar (using a question mark), the value might be ``None``.  If the attributes can have zero-or-more values (marked with an asterisk), the values are represented as Python lists.  All possible attributes must be present and have valid values when compiling an AST with :func:`compile`.",
+    "previous": "Om dessa attribut är markerade som valfria i grammatiken (med ett frågetecken) kan värdet vara ``None``.  Om attributen kan ha noll eller fler värden (markerade med en asterisk), representeras värdena som Python-listor.  Alla möjliga attribut måste finnas och ha giltiga värden när man kompilerar en AST med :func:`compile`.",
+    "proposal": "Om dessa attribut är markerade som valfria i grammatiken (med ett frågetecken) kan värdet vara ``None``.  Om attributen kan ha noll eller fler värden (markerade med en asterisk), representeras värdena som Python-listor.  Alla möjliga attribut måste finnas och ha giltiga värden när man kompilerar en AST med :func:`compile`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:11007b8636b0e0524f4836e4bca69f4e:l:sv",
+    "source": "The :attr:`!_field_types` attribute on each concrete class is a dictionary mapping field names (as also listed in :attr:`_fields`) to their types.",
+    "previous": "Attributet :attr:`!_field_types` på varje konkret klass är en ordbok som mappar fältnamn (som också listas i :attr:`_fields`) till deras typer.",
+    "proposal": "Attributet :attr:`!_field_types` på varje konkret klass är en ordbok som mappar fältnamn (som också listas i :attr:`_fields`) till deras typer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:19850abab12069261b91032eeb1111fe:l:sv",
+    "source": "Instances of :class:`ast.expr` and :class:`ast.stmt` subclasses have :attr:`lineno`, :attr:`col_offset`, :attr:`end_lineno`, and :attr:`end_col_offset` attributes.  The :attr:`lineno` and :attr:`end_lineno` are the first and last line numbers of source text span (1-indexed so the first line is line 1) and the :attr:`col_offset` and :attr:`end_col_offset` are the corresponding UTF-8 byte offsets of the first and last tokens that generated the node. The UTF-8 offset is recorded because the parser uses UTF-8 internally.",
+    "previous": "Instanser av underklasserna :class:`ast.expr` och :class:`ast.stmt` har attributen :attr:`lineno`, :attr:`col_offset`, :attr:`end_lineno` och :attr:`end_col_offset`.  Attributen :attr:`lineno` och :attr:`end_lineno` är det första och sista radnumret i källtexten (1-indexerat så att den första raden är rad 1) och attributen :attr:`col_offset` och :attr:`end_col_offset` är motsvarande UTF-8-byteoffset för den första och sista tokens som genererade noden. UTF-8-offset registreras eftersom parsern använder UTF-8 internt.",
+    "proposal": "Instanser av underklasser till :class:`ast.expr` och :class:`ast.stmt` har attributen :attr:`lineno`, :attr:`col_offset`, :attr:`end_lineno` och :attr:`end_col_offset`. Attributen :attr:`lineno` och :attr:`end_lineno` anger det första och sista radnumret i källtextavsnittet (numreringen börjar vid 1). Attributen :attr:`col_offset` och :attr:`end_col_offset` anger motsvarande bytepositioner i UTF-8 för de första och sista token som gav upphov till noden. Positionerna anges i UTF-8 eftersom parsern använder UTF-8 internt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:f3e42e6d3618e64c0ef27308aba07808:l:sv",
+    "source": "Note that the end positions are not required by the compiler and are therefore optional. The end offset is *after* the last symbol, for example one can get the source segment of a one-line expression node using ``source_line[node.col_offset : node.end_col_offset]``.",
+    "previous": "Observera att slutpositionerna inte krävs av kompilatorn och därför är valfria. Slutoffsetet är *efter* den sista symbolen, till exempel kan man få källsegmentet för en nod med enradigt uttryck med hjälp av ``source_line[node.col_offset : node.end_col_offset]``.",
+    "proposal": "Observera att slutpositionerna inte krävs av kompilatorn och därför är valfria. Slutoffsetet är *efter* den sista symbolen, till exempel kan man få källsegmentet för en nod med enradigt uttryck med hjälp av ``source_line[node.col_offset : node.end_col_offset]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:aaf67d020f95209c07dfd0aef1f6d481:l:sv",
+    "source": "The constructor of a class :class:`ast.T` parses its arguments as follows:",
+    "previous": "Konstruktören för en klass :class:`ast.T` analyserar sina argument på följande sätt:",
+    "proposal": "Konstruktören för en klass :class:`ast.T` analyserar sina argument på följande sätt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:be50b1f46ab46ffc618f369a8823dbdd:l:sv",
+    "source": "If there are positional arguments, there must be as many as there are items in :attr:`T._fields`; they will be assigned as attributes of these names.",
+    "previous": "Om det finns positionella argument måste det finnas lika många som det finns objekt i :attr:`T._fields`; de kommer att tilldelas som attribut till dessa namn.",
+    "proposal": "Om det finns positionella argument måste antalet vara lika stort som antalet element i :attr:`T._fields`. De tilldelas som attribut med dessa namn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:2360bb7dadaf3bf359ff65227d80b4e4:l:sv",
+    "source": "If there are keyword arguments, they will set the attributes of the same names to the given values.",
+    "previous": "Om det finns nyckelordsargument kommer de att ställa in attributen med samma namn till de angivna värdena.",
+    "proposal": "Om det finns nyckelordsargument kommer de att ställa in attributen med samma namn till de angivna värdena.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:1e2ed715dae017eee75a57089b46e65d:l:sv",
+    "source": "For example, to create and populate an :class:`ast.UnaryOp` node, you could use ::",
+    "previous": "Om du till exempel vill skapa och fylla i en :class:`ast.UnaryOp`\\-nod kan du använda ::",
+    "proposal": "Om du till exempel vill skapa och fylla i en :class:`ast.UnaryOp`\\-nod kan du använda ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:d9eb98412ece22543876563dd9a94f82:l:sv",
+    "source": "node = ast.UnaryOp(ast.USub(), ast.Constant(5, lineno=0, col_offset=0),\n                   lineno=0, col_offset=0)",
+    "previous": "node = ast.UnaryOp(ast.USub(), ast.Constant(5, lineno=0, col_offset=0),\n                   lineno=0, col_offset=0)",
+    "proposal": "node = ast.UnaryOp(ast.USub(), ast.Constant(5, lineno=0, col_offset=0),\n                   lineno=0, col_offset=0)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:9445a4f43690cb98476f13874247a562:l:sv",
+    "source": "If a field that is optional in the grammar is omitted from the constructor, it defaults to ``None``. If a list field is omitted, it defaults to the empty list. If a field of type :class:`!ast.expr_context` is omitted, it defaults to :class:`Load() <ast.Load>`. If any other field is omitted, a :exc:`DeprecationWarning` is raised and the AST node will not have this field. In Python 3.15, this condition will raise an error.",
+    "previous": "Om ett fält som är valfritt i grammatiken utelämnas från konstruktorn, blir standardvärdet ``None``. Om ett listfält utelämnas är standardvärdet den tomma listan. Om ett fält av typen :class:`!ast.expr_context` utelämnas, blir standardvärdet :class:`Load() <ast.Load>`. Om något annat fält utelämnas, kommer en :exc:`DeprecationWarning` att visas och AST-noden kommer inte att ha detta fält. I Python 3.15 kommer detta villkor att ge upphov till ett fel.",
+    "proposal": "Om ett fält som är valfritt i grammatiken utelämnas från konstruktorn, blir standardvärdet ``None``. Om ett listfält utelämnas är standardvärdet den tomma listan. Om ett fält av typen :class:`!ast.expr_context` utelämnas, blir standardvärdet :class:`Load() <ast.Load>`. Om något annat fält utelämnas, kommer en :exc:`DeprecationWarning` att visas och AST-noden kommer inte att ha detta fält. I Python 3.15 kommer detta villkor att ge upphov till ett fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:cf00aee327e66dde76df9b3a798e86e0:l:sv",
+    "source": "Class :class:`ast.Constant` is now used for all constants.",
+    "previous": "Klassen :class:`ast.Constant` används nu för alla konstanter.",
+    "proposal": "Klassen :class:`ast.Constant` används nu för alla konstanter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:20db40fefc17f23f5dc5f7f4efcf2a3f:l:sv",
+    "source": "Simple indices are represented by their value, extended slices are represented as tuples.",
+    "previous": "Enkla index representeras av sitt värde, extended slices representeras som tupler.",
+    "proposal": "Enkla index representeras av sina värden, medan utökade skivor representeras som tupler.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:4b50592dd0a3fa1900717e2bf254bad1:l:sv",
+    "source": "The :meth:`~object.__repr__` output of :class:`~ast.AST` nodes includes the values of the node fields.",
+    "previous": "Utmatningen :meth:`~object.__repr__` av :class:`~ast.AST`\\-noder innehåller värdena för nodfälten.",
+    "proposal": "Utmatningen :meth:`~object.__repr__` av :class:`~ast.AST`\\-noder innehåller värdena för nodfälten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:b3cea54b5c7d504be17c46f47e0fd75c:l:sv",
+    "source": "Old classes :class:`!ast.Index` and :class:`!ast.ExtSlice` are still available, but they will be removed in future Python releases. In the meantime, instantiating them will return an instance of a different class.",
+    "previous": "Gamla klasser :class:`!ast.Index` och :class:`!ast.ExtSlice` är fortfarande tillgängliga, men de kommer att tas bort i framtida Python-versioner. Under tiden kommer instansiering av dem att returnera en instans av en annan klass.",
+    "proposal": "Gamla klasser :class:`!ast.Index` och :class:`!ast.ExtSlice` är fortfarande tillgängliga, men de kommer att tas bort i framtida Python-versioner. Under tiden kommer instansiering av dem att returnera en instans av en annan klass.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:baecc1a1a42a5c5a21ed4b5a278cd04a:l:sv",
+    "source": "The descriptions of the specific node classes displayed here were initially adapted from the fantastic `Green Tree Snakes <https://greentreesnakes.readthedocs.io/en/latest/>`__ project and all its contributors.",
+    "previous": "Beskrivningarna av de specifika nodklasserna som visas här anpassades ursprungligen från det fantastiska projektet `Green Tree Snakes <https://greentreesnakes.readthedocs.io/en/latest/>`__ och alla dess bidragsgivare.",
+    "proposal": "Beskrivningarna av de specifika nodklasserna som visas här anpassades ursprungligen från det fantastiska projektet `Green Tree Snakes <https://greentreesnakes.readthedocs.io/en/latest/>`__ och alla dess bidragsgivare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:b6aabb2a448d6c32b5af08e728469e75:l:sv",
+    "source": "Root nodes",
+    "previous": "Rotnoder",
+    "proposal": "Rotnoder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:94e1f6107bb87ce2b6f684b22ede7105:l:sv",
+    "source": "A Python module, as with :ref:`file input <file-input>`. Node type generated by :func:`ast.parse` in the default ``\"exec\"`` *mode*.",
+    "previous": "En Python-modul, som med :ref:`file input <file-input>`. Nodtyp genererad av :func:`ast.parse` i standard ``\"exec\"`` *mode*.",
+    "proposal": "En Python-modul, som med :ref:`file input <file-input>`. Nodtyp genererad av :func:`ast.parse` i standard ``\"exec\"`` *mode*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:f42447d42c68fed1529969332faf58b6:l:sv",
+    "source": "``type_ignores`` is a :class:`list` of the module's type ignore comments; see :func:`ast.parse` for more details.",
+    "previous": "``type_ignores`` är en :class:`lista` över modulens kommentarer för ignorerade typer; se :func:`ast.parse` för mer information.",
+    "proposal": "``type_ignores`` är en :class:`list` med modulens kommentarer om typignorerande. Se :func:`ast.parse` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:9fa670cd1b86b0ce13d471c3c94bf2cd:l:sv",
+    "source": ">>> print(ast.dump(ast.parse('x = 1'), indent=4))\nModule(\n    body=[\n        Assign(\n            targets=[\n                Name(id='x', ctx=Store())],\n            value=Constant(value=1))])",
+    "previous": ">>> print(ast.dump(ast.parse('x = 1'), indent=4))\nModule(\n    body=[\n        Assign(\n            targets=[\n                Name(id='x', ctx=Store())],\n            value=Constant(value=1))])",
+    "proposal": ">>> print(ast.dump(ast.parse('x = 1'), indent=4))\nModule(\n    body=[\n        Assign(\n            targets=[\n                Name(id='x', ctx=Store())],\n            value=Constant(value=1))])",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:50056611d0cc06e96e9319a95cf4052d:l:sv",
+    "source": "A single Python :ref:`expression input <expression-input>`. Node type generated by :func:`ast.parse` when *mode* is ``\"eval\"``.",
+    "previous": "En enda Python :ref:`uttrycksinmatning <expression-input>`. Nodtyp som genereras av :func:`ast.parse` när *mode* är ``\"eval\"``.",
+    "proposal": "En enda Python :ref:`uttrycksinmatning <expression-input>`. Nodtyp som genereras av :func:`ast.parse` när *mode* är ``\"eval\"``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:0078e8e32984f9b3a0d71376dc484ce3:l:sv",
+    "source": "``body`` is a single node, one of the :ref:`expression types <ast-expressions>`.",
+    "previous": "``body`` är en enskild nod, en av :ref:`uttryckstyperna <ast-expressions>`.",
+    "proposal": "``body`` är en enskild nod, en av :ref:`uttryckstyperna <ast-expressions>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:00ad6b185113f2d66e588e3a191ad3fe:l:sv",
+    "source": ">>> print(ast.dump(ast.parse('123', mode='eval'), indent=4))\nExpression(\n    body=Constant(value=123))",
+    "previous": ">>> print(ast.dump(ast.parse('123', mode='eval'), indent=4))\nExpression(\n    body=Constant(value=123))",
+    "proposal": ">>> print(ast.dump(ast.parse('123', mode='eval'), indent=4))\nExpression(\n    body=Constant(value=123))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:558457afa25f2ef37ab95e2f45be9aa7:l:sv",
+    "source": "A single :ref:`interactive input <interactive>`, like in :ref:`tut-interac`. Node type generated by :func:`ast.parse` when *mode* is ``\"single\"``.",
+    "previous": "En enda :ref:`interaktiv inmatning <interactive>`, som i :ref:`tut-interac`. Nodtyp som genereras av :func:`ast.parse` när *mode* är ``\"single\"``.",
+    "proposal": "En enda :ref:`interaktiv inmatning <interactive>`, som i :ref:`tut-interac`. Nodtyp som genereras av :func:`ast.parse` när *mode* är ``\"single\"``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:6559fb9d86e7e6f38b6d8eaace2d0f5e:l:sv",
+    "source": "``body`` is a :class:`list` of :ref:`statement nodes <ast-statements>`.",
+    "previous": "``body`` är en :class:`list` av :ref:`statement nodes <ast-statements>`.",
+    "proposal": "``body`` är en :class:`list` med :ref:`satsnoder <ast-statements>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:e4d6a1e612b7287be8abc54880728073:l:sv",
+    "source": ">>> print(ast.dump(ast.parse('x = 1; y = 2', mode='single'), indent=4))\nInteractive(\n    body=[\n        Assign(\n            targets=[\n                Name(id='x', ctx=Store())],\n            value=Constant(value=1)),\n        Assign(\n            targets=[\n                Name(id='y', ctx=Store())],\n            value=Constant(value=2))])",
+    "previous": ">>> print(ast.dump(ast.parse('x = 1; y = 2', mode='single'), indent=4))\nInteractive(\n    body=[\n        Assign(\n            targets=[\n                Name(id='x', ctx=Store())],\n            value=Constant(value=1)),\n        Assign(\n            targets=[\n                Name(id='y', ctx=Store())],\n            value=Constant(value=2))])",
+    "proposal": ">>> print(ast.dump(ast.parse('x = 1; y = 2', mode='single'), indent=4))\nInteractive(\n    body=[\n        Assign(\n            targets=[\n                Name(id='x', ctx=Store())],\n            value=Constant(value=1)),\n        Assign(\n            targets=[\n                Name(id='y', ctx=Store())],\n            value=Constant(value=2))])",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:8d1feca488e342b13506068fd70062ce:l:sv",
+    "source": "A representation of an old-style type comments for functions, as Python versions prior to 3.5 didn't support :pep:`484` annotations. Node type generated by :func:`ast.parse` when *mode* is ``\"func_type\"``.",
+    "previous": "En representation av en gammal typkommentar för funktioner, eftersom Python-versioner före 3.5 inte hade stöd för :pep:`484`\\-annoteringar. Nodtyp som genereras av :func:`ast.parse` när *mode* är ``\"func_type\"``.",
+    "proposal": "En representation av typkommentarer för funktioner av äldre slag, eftersom Python-versioner före 3.5 inte stödde :pep:`484`-annoteringar. Nodtypen genereras av :func:`ast.parse` när *mode* är ``\"func_type\"``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:71beaea07d2db8d9f27dc784ff7c3766:l:sv",
+    "source": "Such type comments would look like this::",
+    "previous": "En sådan typ av kommentarer skulle se ut så här::",
+    "proposal": "En sådan typ av kommentarer skulle se ut så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:512ac0b82ff62e90cc5bce33c2a8a04a:l:sv",
+    "source": "def sum_two_number(a, b):\n    # type: (int, int) -> int\n    return a + b",
+    "previous": "def sum_two_number(a, b):\n    # typ: (int, int) -> int\n    returnerar a + b",
+    "proposal": "def sum_two_number(a, b):\n    # type: (int, int) -> int\n    return a + b",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:35d816891c971c24d6470da9592965f7:l:sv",
+    "source": "``argtypes`` is a :class:`list` of :ref:`expression nodes <ast-expressions>`.",
+    "previous": "``argtypes`` är en :class:`list` av :ref:`uttrycksnoder <ast-expressions>`.",
+    "proposal": "``argtypes`` är en :class:`list` av :ref:`uttrycksnoder <ast-expressions>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:df74def42d13757a453dad6116aa95b7:l:sv",
+    "source": "``returns`` is a single :ref:`expression node <ast-expressions>`.",
+    "previous": "``returns`` är en enda :ref:`uttrycksnod <ast-expressions>`.",
+    "proposal": "``returns`` är en enda :ref:`uttrycksnod <ast-expressions>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:1260818ca0bb80219578b67caba4c9d5:l:sv",
+    "source": "Literals",
+    "previous": "Bokstäver",
+    "proposal": "Literaler",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:094442b663fd650fea2db7caf04553ad:l:sv",
+    "source": "A constant value. The ``value`` attribute of the ``Constant`` literal contains the Python object it represents. The values represented can be instances of :class:`str`, :class:`bytes`, :class:`int`, :class:`float`, :class:`complex`, and :class:`bool`, and the constants :data:`None` and :data:`Ellipsis`.",
+    "previous": "Ett konstant värde. Attributet ``value`` för ``Constant`` literalen innehåller det Python-objekt som den representerar. De värden som representeras kan vara instanser av :class:`str`, :class:`bytes`, :class:`int`, :class:`float`, :class:`complex` och :class:`bool`, samt konstanterna :data:`None` och :data:`Ellipsis`.",
+    "proposal": "Ett konstant värde. Attributet ``value`` för literalen ``Constant`` innehåller Python-objektet som den representerar. Värdena kan vara instanser av :class:`str`, :class:`bytes`, :class:`int`, :class:`float`, :class:`complex` och :class:`bool` samt konstanterna :data:`None` och :data:`Ellipsis`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:863ba7781110226d4d87d2528c03e0a4:l:sv",
+    "source": "Node representing a single formatting field in an f-string. If the string contains a single formatting field and nothing else the node can be isolated otherwise it appears in :class:`JoinedStr`.",
+    "previous": "Nod som representerar ett enda formateringsfält i en f-sträng. Om strängen innehåller ett enda formateringsfält och inget annat kan noden isoleras, annars visas den i :class:`JoinedStr`.",
+    "proposal": "Nod som representerar ett enda formateringsfält i en f-sträng. Om strängen innehåller ett enda formateringsfält och inget annat kan noden isoleras, annars visas den i :class:`JoinedStr`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:0f3e7007446c821535655b22320e2d55:l:sv",
+    "source": "``value`` is any expression node (such as a literal, a variable, or a function call).",
+    "previous": "``värde`` är vilken uttrycksnod som helst (t.ex. en bokstav, en variabel eller ett funktionsanrop).",
+    "proposal": "``value`` är en godtycklig uttrycksnod, till exempel en literal, en variabel eller ett funktionsanrop.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:ce8149972e249c7589e2b71ffa467ed2:l:sv",
+    "source": "``conversion`` is an integer:",
+    "previous": "``konvertering`` är ett heltal:",
+    "proposal": "``conversion`` är ett heltal:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:1bbd25cb8d6a811d24a6315058ac11d8:l:sv",
+    "source": "-1: no formatting",
+    "previous": "-1: ingen formatering",
+    "proposal": "-1: ingen formatering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ast:s:c2d1e18a9598def0c8bcb3b6f5e47708:l:sv",
+    "source": "97 (``ord('a')``): ``!a`` :func:`ASCII <ascii>` formatting",
+    "previous": "97 (``ord('a')``): ``!a`` :func:`ASCII <ascii>`\\ -formatering",
+    "proposal": "97 (``ord('a')``): ``!a`` :func:`ASCII <ascii>`\\ -formatering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
