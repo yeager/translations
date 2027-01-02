@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:2901e45580f0944093833a928ccd2697:l:sv",
+    "source": "All of the functions and methods that accept a *timeout* parameter, such as :func:`run` and :meth:`Popen.communicate` will raise :exc:`TimeoutExpired` if the timeout expires before the process exits.",
+    "previous": "Alla funktioner och metoder som accepterar en *timeout*-parameter, t.ex. :func:`run` och :meth:`Popen.communicate`, ger upphov till :exc:`TimeoutExpired` om timeouten löper ut innan processen avslutas.",
+    "proposal": "Alla funktioner och metoder som accepterar en *timeout*-parameter, t.ex. :func:`run` och :meth:`Popen.communicate`, kastar undantaget :exc:`TimeoutExpired` om timeouten löper ut innan processen avslutas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:3d737c4342cb47e09459a5ee0cd9b5d8:l:sv",
+    "source": "Exceptions defined in this module all inherit from :exc:`SubprocessError`.",
+    "previous": "Undantag som definieras i denna modul ärver alla från :exc:`SubprocessError`.",
+    "proposal": "Undantag som definieras i denna modul ärver alla från :exc:`SubprocessError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:99a08b2227f23815534e1f3402d9f81b:l:sv",
+    "source": "The :exc:`SubprocessError` base class was added.",
+    "previous": "Basklassen :exc:`SubprocessError` lades till.",
+    "proposal": "Basklassen :exc:`SubprocessError` lades till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:ff588b0cd2586f88f127891aa155a8e7:l:sv",
+    "source": "Security Considerations",
+    "previous": "Säkerhetsöverväganden",
+    "proposal": "Säkerhetsöverväganden",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:96e6f78f98cc62cf16462d933c581bf8:l:sv",
+    "source": "Unlike some other popen functions, this library will not implicitly choose to call a system shell.  This means that all characters, including shell metacharacters, can safely be passed to child processes. If the shell is invoked explicitly, via ``shell=True``, it is the application's responsibility to ensure that all whitespace and metacharacters are quoted appropriately to avoid `shell injection <https://en.wikipedia.org/wiki/Shell_injection#Shell_injection>`_ vulnerabilities. On :ref:`some platforms <shlex-quote-warning>`, it is possible to use :func:`shlex.quote` for this escaping.",
+    "previous": "Till skillnad från vissa andra popen-funktioner kommer detta bibliotek inte att implicit välja att anropa ett systemskal.  Detta innebär att alla tecken, inklusive metatecken i skalet, kan skickas vidare till underordnade processer på ett säkert sätt. Om skalet anropas explicit, via ``shell=True``, är det applikationens ansvar att se till att alla blanksteg och metatecken citeras på rätt sätt för att undvika `shell injection <https://en.wikipedia.org/wiki/Shell_injection#Shell_injection>`_\\ -sårbarheter. På :ref:`vissa plattformar <shlex-quote-warning>` är det möjligt att använda :func:`shlex.quote` för denna escaping.",
+    "proposal": "Till skillnad från vissa andra popen-funktioner kommer detta bibliotek inte att automatiskt välja att anropa ett systemskal.  Detta innebär att alla tecken, inklusive metatecken i skalet, kan skickas vidare till underordnade processer på ett säkert sätt. Om skalet anropas explicit, via ``shell=True``, är det applikationens ansvar att se till att alla blanksteg och metatecken citeras på rätt sätt för att undvika `shell injection <https://en.wikipedia.org/wiki/Shell_injection#Shell_injection>`_\\ -sårbarheter. På :ref:`vissa plattformar <shlex-quote-warning>` är det möjligt att använda :func:`shlex.quote` för denna citering.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:9c80deb60b98f2442da2877fe9802fa1:l:sv",
+    "source": "On Windows, batch files (:file:`*.bat` or :file:`*.cmd`) may be launched by the operating system in a system shell regardless of the arguments passed to this library. This could result in arguments being parsed according to shell rules, but without any escaping added by Python. If you are intentionally launching a batch file with arguments from untrusted sources, consider passing ``shell=True`` to allow Python to escape special characters. See :gh:`114539` for additional discussion.",
+    "previous": "På Windows kan batchfiler (:file:`*.bat` eller :file:`*.cmd`) startas av operativsystemet i ett systemskal oavsett vilka argument som skickas till detta bibliotek. Detta kan resultera i att argumenten tolkas enligt skalets regler, men utan någon escaping som Python lägger till. Om du avsiktligt startar en batchfil med argument från opålitliga källor, överväg att skicka ``shell=True`` för att tillåta Python att undkomma specialtecken. Se :gh:`114539` för ytterligare diskussion.",
+    "proposal": "På Windows kan batchfiler (:file:`*.bat` eller :file:`*.cmd`) startas av operativsystemet i ett systemskal oavsett vilka argument som skickas till detta bibliotek. Detta kan resultera i att argumenten tolkas enligt skalets regler, men utan att Python skyddar specialtecknen. Om du avsiktligt startar en batchfil med argument från opålitliga källor, överväg att skicka ``shell=True`` för att tillåta Python att undkomma specialtecken. Se :gh:`114539` för ytterligare diskussion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:1f45a47c7c96991744d17c0d6e4bf92e:l:sv",
+    "source": "Popen Objects",
+    "previous": "Popen Objekt",
+    "proposal": "Popen-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:637ee037183a359c1ab7451ee007c215:l:sv",
+    "source": "Instances of the :class:`Popen` class have the following methods:",
+    "previous": "Instanser av klassen :class:`Popen` har följande metoder:",
+    "proposal": "Instanser av klassen :class:`Popen` har följande metoder:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:e8054fbee24dbcf9219e1d53a284f861:l:sv",
+    "source": "Check if child process has terminated.  Set and return :attr:`~Popen.returncode` attribute. Otherwise, returns ``None``.",
+    "previous": "Kontrollera om underordnad process har avslutats.  Ställ in och returnera :attr:`~Popen.returncode` attribut. Annars returneras ``None``.",
+    "proposal": "Kontrollera om underordnad process har avslutats.  Ställ in och returnera :attr:`~Popen.returncode`-attributet. Annars returneras ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:38c252e51212bcfb79b821a18fd48606:l:sv",
+    "source": "Wait for child process to terminate.  Set and return :attr:`~Popen.returncode` attribute.",
+    "previous": "Vänta på att underordnad process avslutas.  Ställ in och returnera :attr:`~Popen.returncode` attribut.",
+    "proposal": "Vänta på att underordnad process avslutas.  Ställ in och returnera :attr:`~Popen.returncode`-attributet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:3f6b43da8aae205aecbe71335ed2172f:l:sv",
+    "source": "If the process does not terminate after *timeout* seconds, raise a :exc:`TimeoutExpired` exception.  It is safe to catch this exception and retry the wait.",
+    "previous": "Om processen inte har avslutats efter *timeout* sekunder, uppstår ett :exc:`TimeoutExpired`\\-undantag.  Det är säkert att fånga upp detta undantag och försöka vänta igen.",
+    "proposal": "Om processen inte har avslutats efter *timeout* sekunder, uppstår ett :exc:`TimeoutExpired`-undantag.  Det är säkert att fånga upp detta undantag och försöka vänta igen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:00a47deb8d75fd0b0fa1b557b1ac8cde:l:sv",
+    "source": "This will deadlock when using ``stdout=PIPE`` or ``stderr=PIPE`` and the child process generates enough output to a pipe such that it blocks waiting for the OS pipe buffer to accept more data. Use :meth:`Popen.communicate` when using pipes to avoid that.",
+    "previous": "Detta leder till dödläge när man använder ``stdout=PIPE`` eller ``stderr=PIPE`` och barnprocessen genererar tillräckligt med utdata till en pipe så att den blockeras i väntan på att OS-pipe-bufferten ska ta emot mer data. Använd :meth:`Popen.communicate` när du använder pipes för att undvika detta.",
+    "proposal": "Detta leder till dödläge när man använder ``stdout=PIPE`` eller ``stderr=PIPE`` och den underordnade processen genererar tillräckligt med utdata till en pipe så att den blockeras i väntan på att OS-pipe-bufferten ska ta emot mer data. Använd :meth:`Popen.communicate` när du använder pipes för att undvika detta.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:9f47c7bfd6113971ea2e7abb9e2bb749:l:sv",
+    "source": "*timeout* was added.",
+    "previous": "*timeout* har lagts till.",
+    "proposal": "*timeout* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:9e3de3a56b4af27101b8f9d80e2d14a5:l:sv",
+    "source": "Interact with process: Send data to stdin.  Read data from stdout and stderr, until end-of-file is reached.  Wait for process to terminate and set the :attr:`~Popen.returncode` attribute.  The optional *input* argument should be data to be sent to the child process, or ``None``, if no data should be sent to the child.  If streams were opened in text mode, *input* must be a string. Otherwise, it must be bytes.",
+    "previous": "Interagera med processen: Skicka data till stdin.  Läs data från stdout och stderr, tills slutet av filen nås.  Vänta på att processen avslutas och ställ in attributet :attr:`~Popen.returncode`.  Det valfria argumentet *input* ska vara data som ska skickas till den underordnade processen, eller ``None``, om inga data ska skickas till den underordnade processen.  Om strömmarna öppnades i textläge måste *input* vara en sträng. Annars måste det vara bytes.",
+    "proposal": "Interagera med processen: Skicka data till stdin.  Läs data från stdout och stderr, tills slutet av filen nås.  Vänta på att processen avslutas och ställ in attributet :attr:`~Popen.returncode`.  Det valfria argumentet *input* ska vara data som ska skickas till den underordnade processen, eller ``None``, om inga data ska skickas till den underordnade processen.  Om strömmarna öppnades i textläge måste *input* vara en sträng. Annars måste det vara bytes.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:1e12a0aca2841af51acfae24821763fe:l:sv",
+    "source": ":meth:`communicate` returns a tuple ``(stdout_data, stderr_data)``. The data will be strings if streams were opened in text mode; otherwise, bytes.",
+    "previous": ":meth:`communicate` returnerar en tupel ``(stdout_data, stderr_data)``. Data kommer att vara strängar om strömmarna öppnades i textläge; annars bytes.",
+    "proposal": ":meth:`communicate` returnerar en tupel ``(stdout_data, stderr_data)``. Data kommer att vara strängar om strömmarna öppnades i textläge; annars bytes.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:3cc7d638d3ea6b0220c1da192f8966b6:l:sv",
+    "source": "Note that if you want to send data to the process's stdin, you need to create the Popen object with ``stdin=PIPE``.  Similarly, to get anything other than ``None`` in the result tuple, you need to give ``stdout=PIPE`` and/or ``stderr=PIPE`` too.",
+    "previous": "Observera att om du vill skicka data till processens stdin måste du skapa Popen-objektet med ``stdin=PIPE``.  På samma sätt måste du också ange ``stdout=PIPE`` och/eller ``stderr=PIPE`` för att få något annat än ``None`` i resultattupeln.",
+    "proposal": "Observera att om du vill skicka data till processens stdin måste du skapa Popen-objektet med ``stdin=PIPE``.  På samma sätt måste du också ange ``stdout=PIPE`` och/eller ``stderr=PIPE`` för att få något annat än ``None`` i resultattupeln.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:6d03d2b2c2c0b3723f40995f9673ad93:l:sv",
+    "source": "The child process is not killed if the timeout expires, so in order to cleanup properly a well-behaved application should kill the child process and finish communication::",
+    "previous": "Barnprocessen dödas inte om timeouten går ut, så för att rensa upp ordentligt bör en väluppfostrad applikation döda barnprocessen och avsluta kommunikationen::",
+    "proposal": "Barnprocessen dödas inte om timeouten går ut, så för att rensa upp ordentligt bör en välfungerande applikation döda barnprocessen och avsluta kommunikationen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:2a4ba15e911ad6d3ba545256cfb9ae90:l:sv",
+    "source": "The data read is buffered in memory, so do not use this method if the data size is large or unlimited.",
+    "previous": "De data som läses buffras i minnet, så använd inte den här metoden om datastorleken är stor eller obegränsad.",
+    "proposal": "De data som läses buffras i minnet, så använd inte den här metoden om datamängden är stor eller obegränsad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:d94b67f962ed669ee36bf10ecfdcc345:l:sv",
+    "source": "Sends the signal *signal* to the child.",
+    "previous": "Sänder signalen *signal* till barnet.",
+    "proposal": "Sänder signalen *signal* till den underordnade processen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:a047e801711d4fd4f816e0d391818345:l:sv",
+    "source": "Do nothing if the process completed.",
+    "previous": "Gör ingenting om processen är klar.",
+    "proposal": "Gör ingenting om processen är klar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:59a0ead8d36ea3f2d57b6463a5b8a785:l:sv",
+    "source": "Stop the child. On POSIX OSs the method sends :py:const:`~signal.SIGTERM` to the child. On Windows the Win32 API function :c:func:`!TerminateProcess` is called to stop the child.",
+    "previous": "Stoppar det underordnade programmet. På POSIX-operativsystem skickar metoden :py:const:`~signal.SIGTERM` till den underordnade enheten. På Windows anropas Win32 API-funktionen :c:func:`!TerminateProcess` för att stoppa den underordnade.",
+    "proposal": "Stoppar den underordnade processen. På POSIX-operativsystem skickar metoden :py:const:`~signal.SIGTERM` till den underordnade processen. På Windows anropas Win32 API-funktionen :c:func:`!TerminateProcess` för att stoppa processen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:e2523ae257431c544ba6f27513f4ac9e:l:sv",
+    "source": "Kills the child. On POSIX OSs the function sends SIGKILL to the child. On Windows :meth:`kill` is an alias for :meth:`terminate`.",
+    "previous": "Dödar barnet. På POSIX-operativsystem skickar funktionen SIGKILL till barnet. På Windows är :meth:`kill` ett alias för :meth:`terminate`.",
+    "proposal": "Avslutar den underordnade processen med tvång. På POSIX-operativsystem skickar funktionen SIGKILL till barnet. På Windows är :meth:`kill` ett alias för :meth:`terminate`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:0914abbc0782f13351eb945fbd4000c8:l:sv",
+    "source": "The following attributes are also set by the class for you to access. Reassigning them to new values is unsupported:",
+    "previous": "Följande attribut ställs också in av klassen så att du kan komma åt dem. Att tilldela dem nya värden stöds inte:",
+    "proposal": "Följande attribut ställs också in av klassen så att du kan komma åt dem. Att tilldela dem nya värden stöds inte:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:b5c4b872efd03cbdd2cfe5fe65e85b4e:l:sv",
+    "source": "The *args* argument as it was passed to :class:`Popen` -- a sequence of program arguments or else a single string.",
+    "previous": "Argumentet *args* som det skickades till :class:`Popen` -- en sekvens av programargument eller en enda sträng.",
+    "proposal": "Argumentet *args* som det skickades till :class:`Popen` -- en sekvens av programargument eller en enda sträng.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:fee1bdfc184718fe3aee35f841042109:l:sv",
+    "source": "If the *stdin* argument was :data:`PIPE`, this attribute is a writeable stream object as returned by :func:`open`. If the *encoding* or *errors* arguments were specified or the *text* or *universal_newlines* argument was ``True``, the stream is a text stream, otherwise it is a byte stream. If the *stdin* argument was not :data:`PIPE`, this attribute is ``None``.",
+    "previous": "Om *stdin*-argumentet var :data:`PIPE`, är detta attribut ett skrivbart strömobjekt som returneras av :func:`open`. Om argumenten *encoding* eller *errors* specificerades eller om argumentet *text* eller *universal_newlines* var ``True``, är strömmen en textström, annars är den en byte-ström. Om argumentet *stdin* inte var :data:`PIPE`, är detta attribut ``None``.",
+    "proposal": "Om *stdin*-argumentet var :data:`PIPE`, är detta attribut ett skrivbart strömobjekt som returneras av :func:`open`. Om argumenten *encoding* eller *errors* specificerades eller om argumentet *text* eller *universal_newlines* var ``True``, är strömmen en textström, annars är den en byteström. Om argumentet *stdin* inte var :data:`PIPE`, är detta attribut ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:9f958ad5b2ff44cba0ace26458613c17:l:sv",
+    "source": "If the *stdout* argument was :data:`PIPE`, this attribute is a readable stream object as returned by :func:`open`. Reading from the stream provides output from the child process. If the *encoding* or *errors* arguments were specified or the *text* or *universal_newlines* argument was ``True``, the stream is a text stream, otherwise it is a byte stream. If the *stdout* argument was not :data:`PIPE`, this attribute is ``None``.",
+    "previous": "Om argumentet *stdout* var :data:`PIPE`, är detta attribut ett läsbart strömobjekt som returneras av :func:`open`. Läsning från strömmen ger utdata från barnprocessen. Om argumenten *encoding* eller *errors* specificerades eller om argumentet *text* eller *universal_newlines* var ``True``, är strömmen en textström, annars är den en byte-ström. Om argumentet *stdout* inte var :data:`PIPE`, är detta attribut ``None``.",
+    "proposal": "Om argumentet *stdout* var :data:`PIPE`, är detta attribut ett läsbart strömobjekt som returneras av :func:`open`. Läsning från strömmen ger utdata från barnprocessen. Om argumenten *encoding* eller *errors* specificerades eller om argumentet *text* eller *universal_newlines* var ``True``, är strömmen en textström, annars är den en byteström. Om argumentet *stdout* inte var :data:`PIPE`, är detta attribut ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:00cc38bb266f8809927aee86f12ae4dc:l:sv",
+    "source": "If the *stderr* argument was :data:`PIPE`, this attribute is a readable stream object as returned by :func:`open`. Reading from the stream provides error output from the child process. If the *encoding* or *errors* arguments were specified or the *text* or *universal_newlines* argument was ``True``, the stream is a text stream, otherwise it is a byte stream. If the *stderr* argument was not :data:`PIPE`, this attribute is ``None``.",
+    "previous": "Om argumentet *stderr* var :data:`PIPE`, är detta attribut ett läsbart strömobjekt som returneras av :func:`open`. Läsning från strömmen ger felutmatning från underordnad process. Om argumenten *encoding* eller *errors* specificerades eller om argumentet *text* eller *universal_newlines* var ``True``, är strömmen en textström, annars är den en byte-ström. Om argumentet *stderr* inte var :data:`PIPE`, är detta attribut ``None``.",
+    "proposal": "Om argumentet *stderr* var :data:`PIPE`, är detta attribut ett läsbart strömobjekt som returneras av :func:`open`. Läsning från strömmen ger felutmatning från underordnad process. Om argumenten *encoding* eller *errors* specificerades eller om argumentet *text* eller *universal_newlines* var ``True``, är strömmen en textström, annars är den en byteström. Om argumentet *stderr* inte var :data:`PIPE`, är detta attribut ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:da87844220e83a48461b2ca7bbdd2ec0:l:sv",
+    "source": "Use :meth:`~Popen.communicate` rather than :attr:`.stdin.write <Popen.stdin>`, :attr:`.stdout.read <Popen.stdout>` or :attr:`.stderr.read <Popen.stderr>` to avoid deadlocks due to any of the other OS pipe buffers filling up and blocking the child process.",
+    "previous": "Använd :meth:`~Popen.communicate` i stället för :attr:`.stdin.write <Popen.stdin>`, :attr:`.stdout.read <Popen.stdout>` eller :attr:`.stderr.read <Popen.stderr>` för att undvika dödlägen på grund av att någon av de andra OS-pipebuffertarna fylls och blockerar barnprocessen.",
+    "proposal": "Använd :meth:`~Popen.communicate` i stället för :attr:`.stdin.write <Popen.stdin>`, :attr:`.stdout.read <Popen.stdout>` eller :attr:`.stderr.read <Popen.stderr>` för att undvika dödlägen på grund av att någon av de andra OS-pipebuffertarna fylls och blockerar barnprocessen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:08e537954b37cf3a5b30aecb7b639460:l:sv",
+    "source": "The process ID of the child process.",
+    "previous": "Process-ID för den underordnade processen.",
+    "proposal": "Process-ID för den underordnade processen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:63175175c339d71703a37fb4c61f139e:l:sv",
+    "source": "Note that if you set the *shell* argument to ``True``, this is the process ID of the spawned shell.",
+    "previous": "Observera att om du anger argumentet *shell* till ``True``, är detta process-ID för det skapade skalet.",
+    "proposal": "Observera att om du anger argumentet *shell* till ``True``, är detta process-ID för det skapade skalet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:4e711f9ff9802897b7cbd0d5d34a357a:l:sv",
+    "source": "The child return code. Initially ``None``, :attr:`returncode` is set by a call to the :meth:`poll`, :meth:`wait`, or :meth:`communicate` methods if they detect that the process has terminated.",
+    "previous": "Barnets returkod. Ursprungligen ``None``, :attr:`returncode`` sätts av ett anrop till metoderna :meth:`poll`, :meth:`wait`, eller :meth:`communicate` om de upptäcker att processen har avslutats.",
+    "proposal": "Barnets returkod. Ursprungligen ``None``, :attr:`returncode` sätts av ett anrop till metoderna :meth:`poll`, :meth:`wait`, eller :meth:`communicate` om de upptäcker att processen har avslutats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:04729dbb655ed27493234bc7a409b7ad:l:sv",
+    "source": "A ``None`` value indicates that the process hadn't yet terminated at the time of the last method call.",
+    "previous": "Ett värde på ``None`` anger att processen ännu inte hade avslutats vid tidpunkten för det senaste metodanropet.",
+    "proposal": "Ett värde på ``None`` anger att processen ännu inte hade avslutats vid tidpunkten för det senaste metodanropet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:5cd3e9d7ae6371ee2456f8b53d6600a8:l:sv",
+    "source": "Windows Popen Helpers",
+    "previous": "Windows Popen Hjälpmedel",
+    "proposal": "Hjälpmedel för Popen i Windows",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:cc5c4cd082171af7263c82bbaa1f482d:l:sv",
+    "source": "The :class:`STARTUPINFO` class and following constants are only available on Windows.",
+    "previous": "Klassen :class:`STARTUPINFO` och följande konstanter är endast tillgängliga i Windows.",
+    "proposal": "Klassen :class:`STARTUPINFO` och följande konstanter är endast tillgängliga i Windows.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:cddc021307e01442a6224ba633d70c0f:l:sv",
+    "source": "Partial support of the Windows `STARTUPINFO <https://msdn.microsoft.com/en-us/library/ms686331(v=vs.85).aspx>`__ structure is used for :class:`Popen` creation.  The following attributes can be set by passing them as keyword-only arguments.",
+    "previous": "Delvis stöd för Windows `STARTUPINFO <https://msdn.microsoft.com/en-us/library/ms686331(v=vs.85).aspx>`__-struktur används för skapande av :class:`Popen`.  Följande attribut kan ställas in genom att skicka dem som argument med endast nyckelord.",
+    "proposal": "Delvis stöd för Windows `STARTUPINFO <https://msdn.microsoft.com/en-us/library/ms686331(v=vs.85).aspx>`__-struktur används för skapande av :class:`Popen`.  Följande attribut kan ställas in genom att skicka dem som argument med endast nyckelord.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:fccac3e55fa3a3ed33ef5416cd96eb2d:l:sv",
+    "source": "Keyword-only argument support was added.",
+    "previous": "Stöd för argument med enbart nyckelord har lagts till.",
+    "proposal": "Stöd för argument som endast får anges med nyckelord har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:2564321862ebb725932b069defd052de:l:sv",
+    "source": "A bit field that determines whether certain :class:`STARTUPINFO` attributes are used when the process creates a window. ::",
+    "previous": "Ett bitfält som avgör om vissa :class:`STARTUPINFO`\\-attribut ska användas när processen skapar ett fönster. ::",
+    "proposal": "Ett bitfält som avgör om vissa :class:`STARTUPINFO`\\-attribut ska användas när processen skapar ett fönster. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:6167a78f557e5ceb8c7acbc28e742035:l:sv",
+    "source": "si = subprocess.STARTUPINFO()\nsi.dwFlags = subprocess.STARTF_USESTDHANDLES | subprocess.STARTF_USESHOWWINDOW",
+    "previous": "si = underprocess.STARTUPINFO()\nsi.dwFlags = subprocess.STARTF_USESTDHANDLES | subprocess.STARTF_USESHOWWINDOW",
+    "proposal": "si = subprocess.STARTUPINFO()\nsi.dwFlags = subprocess.STARTF_USESTDHANDLES | subprocess.STARTF_USESHOWWINDOW",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:81999310fb6dd6cafb23416a6ffaa9ce:l:sv",
+    "source": "If :attr:`dwFlags` specifies :data:`STARTF_USESTDHANDLES`, this attribute is the standard input handle for the process. If :data:`STARTF_USESTDHANDLES` is not specified, the default for standard input is the keyboard buffer.",
+    "previous": "Om :attr:`dwFlags` anger :data:`STARTF_USESTDHANDLES`, är detta attribut processens standardinmatningshandtag. Om :data:`STARTF_USESTDHANDLES` inte anges, är standardinmatningen tangentbordsbufferten.",
+    "proposal": "Om :attr:`dwFlags` anger :data:`STARTF_USESTDHANDLES`, är detta attribut processens standardinmatningshandtag. Om :data:`STARTF_USESTDHANDLES` inte anges, är standardinmatningen tangentbordsbufferten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--subprocess:s:ca5a9f46bedbdb6b502459096e880317:l:sv",
+    "source": "If :attr:`dwFlags` specifies :data:`STARTF_USESTDHANDLES`, this attribute is the standard output handle for the process. Otherwise, this attribute is ignored and the default for standard output is the console window's buffer.",
+    "previous": "Om :attr:`dwFlags` anger :data:`STARTF_USESTDHANDLES`, är detta attribut processens standardutdatahandtag. I annat fall ignoreras attributet och standardvärdet för standardutdata är konsolfönstrets buffert.",
+    "proposal": "Om :attr:`dwFlags` anger :data:`STARTF_USESTDHANDLES`, är detta attribut processens standardutdatahandtag. I annat fall ignoreras attributet och standardvärdet för standardutdata är konsolfönstrets buffert.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
