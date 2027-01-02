@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:7ace3a9876178419d1ebb74bd645b09d:l:sv",
+    "source": "It is possible (though not recommended!) for the :meth:`__del__` method to postpone destruction of the instance by creating a new reference to it.  This is called object *resurrection*.  It is implementation-dependent whether :meth:`__del__` is called a second time when a resurrected object is about to be destroyed; the current :term:`CPython` implementation only calls it once.",
+    "previous": "Det är möjligt (men inte rekommenderat!) för metoden :meth:`__del__` att skjuta upp destruktionen av instansen genom att skapa en ny referens till den.  Detta kallas objektets *återuppståndelse*.  Det är implementationsberoende om :meth:`__del__` anropas en andra gång när ett återuppstått objekt är på väg att förstöras; den nuvarande :term:`CPython`\\-implementationen anropar den bara en gång.",
+    "proposal": "Det är möjligt (men inte rekommenderat!) för metoden :meth:`__del__` att skjuta upp destruktionen av instansen genom att skapa en ny referens till den.  Detta kallas objektets *återuppståndelse*.  Det är implementationsberoende om :meth:`__del__` anropas en andra gång när ett återuppstått objekt är på väg att förstöras; den nuvarande :term:`CPython`\\-implementationen anropar den bara en gång.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:6645f7511a97bf2317cebd069ee5358c:l:sv",
+    "source": "It is not guaranteed that :meth:`__del__` methods are called for objects that still exist when the interpreter exits. :class:`weakref.finalize` provides a straightforward way to register a cleanup function to be called when an object is garbage collected.",
+    "previous": "Det är inte garanterat att :meth:`__del__`\\-metoder anropas för objekt som fortfarande existerar när tolken avslutas. :class:`weakref.finalize` ger ett enkelt sätt att registrera en rensningsfunktion som ska anropas när ett objekt samlas in.",
+    "proposal": "Det är inte garanterat att :meth:`__del__`\\-metoder anropas för objekt som fortfarande existerar när tolken avslutas. :class:`weakref.finalize` ger ett enkelt sätt att registrera en rensningsfunktion som ska anropas när ett objekt tas bort av skräpsamlaren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:cff08a7ce812ac39057e5b8a45c2c6de:l:sv",
+    "source": "``del x`` doesn't directly call ``x.__del__()`` --- the former decrements the reference count for ``x`` by one, and the latter is only called when ``x``'s reference count reaches zero.",
+    "previous": "``del x`` anropar inte direkt ``x.__del__()`` --- den förra minskar referensantalet för ``x`` med ett, och den senare anropas endast när ``x`` referensantal når noll.",
+    "proposal": "``del x`` anropar inte direkt ``x.__del__()``. Det förra minskar referensantalet för ``x`` med ett, och det senare anropas bara när referensantalet för ``x`` når noll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:af1228e328b28b5638a207490cd3667f:l:sv",
+    "source": "It is possible for a reference cycle to prevent the reference count of an object from going to zero.  In this case, the cycle will be later detected and deleted by the :term:`cyclic garbage collector <garbage collection>`.  A common cause of reference cycles is when an exception has been caught in a local variable.  The frame's locals then reference the exception, which references its own traceback, which references the locals of all frames caught in the traceback.",
+    "previous": "Det är möjligt för en referenscykel att förhindra att referensantalet för ett objekt går ner till noll.  I så fall kommer cykeln senare att upptäckas och raderas av :term:`cyklisk skräpsamlare <garbage collection>`.  En vanlig orsak till referenscykler är när ett undantag har fångats upp i en lokal variabel.  Ramens lokala variabler refererar då till undantaget, som refererar till sin egen traceback, som refererar till de lokala variablerna i alla ramar som fångas i tracebacken.",
+    "proposal": "Det är möjligt för en referenscykel att förhindra att referensantalet för ett objekt går ner till noll.  I så fall kommer cykeln senare att upptäckas och raderas av :term:`cyklisk skräpsamlare <garbage collection>`.  En vanlig orsak till referenscykler är när ett undantag har fångats upp i en lokal variabel.  Ramens lokala variabler refererar då till undantaget, som refererar till sin egen stackspårning, som refererar till de lokala variablerna i alla ramar som fångas i stackspårningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:62d999ae9235a83d26c74e2947d15dc7:l:sv",
+    "source": "Documentation for the :mod:`gc` module.",
+    "previous": "Dokumentation för modulen :mod:`gc`.",
+    "proposal": "Dokumentation för modulen :mod:`gc`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:2a322a672482ad4f041362475046ee5e:l:sv",
+    "source": "Due to the precarious circumstances under which :meth:`__del__` methods are invoked, exceptions that occur during their execution are ignored, and a warning is printed to ``sys.stderr`` instead.  In particular:",
+    "previous": "På grund av de prekära omständigheter under vilka :meth:`__del__`\\-metoderna anropas, ignoreras undantag som inträffar under deras exekvering och en varning skrivs ut till ``sys.stderr`` istället.  I synnerhet:",
+    "proposal": "På grund av de osäkra omständigheter under vilka :meth:`__del__`\\-metoderna anropas, ignoreras undantag som inträffar under deras exekvering och en varning skrivs ut till ``sys.stderr`` i stället.  I synnerhet:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:c5426acf1f5b18afa481c460a15ee24c:l:sv",
+    "source": ":meth:`__del__` can be invoked when arbitrary code is being executed, including from any arbitrary thread.  If :meth:`__del__` needs to take a lock or invoke any other blocking resource, it may deadlock as the resource may already be taken by the code that gets interrupted to execute :meth:`__del__`.",
+    "previous": ":meth:`__del__` kan anropas när godtycklig kod körs, inklusive från en godtycklig tråd.  Om :meth:`__del__` behöver ta ett lås eller anropa någon annan blockerande resurs kan det leda till dödläge eftersom resursen redan kan vara tagen av den kod som avbryts för att exekvera :meth:`__del__`.",
+    "proposal": ":meth:`__del__` kan anropas när godtycklig kod körs, inklusive från en godtycklig tråd.  Om :meth:`__del__` behöver ta ett lås eller använda någon annan blockerande resurs kan det leda till dödläge eftersom resursen redan kan vara upptagen av den kod som avbryts för att exekvera :meth:`__del__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:e15dca1bb6bc34f179f668f7661a6192:l:sv",
+    "source": ":meth:`__del__` can be executed during interpreter shutdown.  As a consequence, the global variables it needs to access (including other modules) may already have been deleted or set to ``None``. Python guarantees that globals whose name begins with a single underscore are deleted from their module before other globals are deleted; if no other references to such globals exist, this may help in assuring that imported modules are still available at the time when the :meth:`__del__` method is called.",
+    "previous": ":meth:`__del__` kan köras när tolken stängs av.  Som en följd av detta kan de globala variabler som den behöver komma åt (inklusive andra moduler) redan ha raderats eller satts till ``None``. Python garanterar att globaler vars namn börjar med ett enda understreck raderas från sin modul innan andra globaler raderas; om det inte finns några andra referenser till sådana globaler kan detta hjälpa till att säkerställa att importerade moduler fortfarande är tillgängliga vid den tidpunkt då metoden :meth:`__del__` anropas.",
+    "proposal": ":meth:`__del__` kan köras när tolken stängs av.  Som en följd av detta kan de globala variabler som den behöver komma åt (inklusive andra moduler) redan ha raderats eller satts till ``None``. Python garanterar att globaler vars namn börjar med ett enda understreck raderas från sin modul innan andra globaler raderas; om det inte finns några andra referenser till sådana globaler kan detta hjälpa till att säkerställa att importerade moduler fortfarande är tillgängliga vid den tidpunkt då metoden :meth:`__del__` anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:b98d28a4798d1cee40b98b3660fe7dfd:l:sv",
+    "source": "Called by the :func:`repr` built-in function to compute the \"official\" string representation of an object.  If at all possible, this should look like a valid Python expression that could be used to recreate an object with the same value (given an appropriate environment).  If this is not possible, a string of the form ``<...some useful description...>`` should be returned. The return value must be a string object. If a class defines :meth:`__repr__` but not :meth:`__str__`, then :meth:`__repr__` is also used when an \"informal\" string representation of instances of that class is required.",
+    "previous": "Anropas av den inbyggda funktionen :func:`repr` för att beräkna den \"officiella\" strängrepresentationen av ett objekt.  Om det är möjligt bör detta se ut som ett giltigt Python-uttryck som kan användas för att återskapa ett objekt med samma värde (i en lämplig miljö).  Om detta inte är möjligt bör en sträng av formen ``<...some useful description...>`` returneras. Returvärdet måste vara ett strängobjekt. Om en klass definierar :meth:`__repr__` men inte :meth:`__str__`, så används :meth:`__repr__` också när en \"informell\" strängrepresentation av instanser av klassen krävs.",
+    "proposal": "Anropas av den inbyggda funktionen :func:`repr` för att beräkna den \"officiella\" strängrepresentationen av ett objekt.  Om det är möjligt bör detta se ut som ett giltigt Python-uttryck som kan användas för att återskapa ett objekt med samma värde (i en lämplig miljö).  Om detta inte är möjligt bör en sträng av formen ``<...some useful description...>`` returneras. Returvärdet måste vara ett strängobjekt. Om en klass definierar :meth:`__repr__` men inte :meth:`__str__`, så används :meth:`__repr__` också när en \"informell\" strängrepresentation av instanser av klassen krävs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:9ec15b2fac8a04a0d089a593e471fc19:l:sv",
+    "source": "This is typically used for debugging, so it is important that the representation is information-rich and unambiguous. A default implementation is provided by the :class:`object` class itself.",
+    "previous": "Detta används vanligtvis för felsökning, så det är viktigt att representationen är informationsrik och otvetydig. En standardimplementation tillhandahålls av :class:`object`\\-klassen själv.",
+    "proposal": "Detta används vanligtvis för felsökning, så det är viktigt att representationen är informationsrik och otvetydig. En standardimplementation tillhandahålls av :class:`object`\\-klassen själv.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:e84b727f2de6723f7fee4bde2660cfa9:l:sv",
+    "source": "Called by :func:`str(object) <str>`, the default :meth:`__format__` implementation, and the built-in function :func:`print`, to compute the \"informal\" or nicely printable string representation of an object.  The return value must be a :ref:`str <textseq>` object.",
+    "previous": "Anropas av :func:`str(object) <str>`, standardimplementeringen :meth:`__format__` och den inbyggda funktionen :func:`print`, för att beräkna den \"informella\" eller snyggt utskrivbara strängrepresentationen av ett objekt.  Returvärdet måste vara ett :ref:`str <textseq>`\\-objekt.",
+    "proposal": "Anropas av :func:`str(object) <str>`, standardimplementationen av :meth:`__format__` och den inbyggda funktionen :func:`print`, för att beräkna den \"informella\" eller snyggt utskrivbara strängrepresentationen av ett objekt.  Returvärdet måste vara ett :ref:`str <textseq>`\\-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:d7c5aa2a37829dbf7173711f2bf93b77:l:sv",
+    "source": "This method differs from :meth:`object.__repr__` in that there is no expectation that :meth:`__str__` return a valid Python expression: a more convenient or concise representation can be used.",
+    "previous": "Den här metoden skiljer sig från :meth:`object.__repr__` genom att det inte finns någon förväntan på att :meth:`__str__` ska returnera ett giltigt Python-uttryck: en mer bekväm eller kortfattad representation kan användas.",
+    "proposal": "Den här metoden skiljer sig från :meth:`object.__repr__` genom att det inte finns någon förväntan på att :meth:`__str__` ska returnera ett giltigt Python-uttryck: en mer bekväm eller kortfattad representation kan användas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:251bb3071ec85f560d4ceba7f9dcf55f:l:sv",
+    "source": "The default implementation defined by the built-in type :class:`object` calls :meth:`object.__repr__`.",
+    "previous": "Standardimplementeringen som definieras av den inbyggda typen :class:`object` anropar :meth:`object.__repr__`.",
+    "proposal": "Standardimplementeringen som definieras av den inbyggda typen :class:`object` anropar :meth:`object.__repr__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:9f52e2b3a097b8d1237d548186e22241:l:sv",
+    "source": "Called by :ref:`bytes <func-bytes>` to compute a byte-string representation of an object. This should return a :class:`bytes` object. The :class:`object` class itself does not provide this method.",
+    "previous": "Anropas av :ref:`bytes <func-bytes>` för att beräkna en byte-strängrepresentation av ett objekt. Detta bör returnera ett :class:`bytes`\\-objekt. Klassen :class:`object` tillhandahåller inte själv denna metod.",
+    "proposal": "Anropas av :ref:`bytes <func-bytes>` för att beräkna en bytesträngsrepresentation av ett objekt. Detta bör returnera ett :class:`bytes`\\-objekt. Klassen :class:`object` tillhandahåller inte själv denna metod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:8d9cce076b9fa49531ecdea11d8ae6ee:l:sv",
+    "source": "Called by the :func:`format` built-in function, and by extension, evaluation of :ref:`formatted string literals <f-strings>` and the :meth:`str.format` method, to produce a \"formatted\" string representation of an object. The *format_spec* argument is a string that contains a description of the formatting options desired. The interpretation of the *format_spec* argument is up to the type implementing :meth:`__format__`, however most classes will either delegate formatting to one of the built-in types, or use a similar formatting option syntax.",
+    "previous": "Anropas av den inbyggda funktionen :func:`format`, och i förlängningen utvärdering av :ref:`formatted string literals <f-strings>` och metoden :meth:`str.format`, för att producera en \"formaterad\" strängrepresentation av ett objekt. Argumentet *format_spec* är en sträng som innehåller en beskrivning av de formateringsalternativ som önskas. Tolkningen av argumentet *format_spec* är upp till den typ som implementerar :meth:`__format__`, men de flesta klasser kommer antingen att delegera formateringen till en av de inbyggda typerna eller använda en liknande syntax för formateringsalternativ.",
+    "proposal": "Anropas av den inbyggda funktionen :func:`format`, och därmed även vid utvärdering av :ref:`formatted string literals <f-strings>` och metoden :meth:`str.format`, för att producera en \"formaterad\" strängrepresentation av ett objekt. Argumentet *format_spec* är en sträng som innehåller en beskrivning av de formateringsalternativ som önskas. Tolkningen av argumentet *format_spec* är upp till den typ som implementerar :meth:`__format__`, men de flesta klasser kommer antingen att delegera formateringen till en av de inbyggda typerna eller använda en liknande syntax för formateringsalternativ.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:7fbf07175c7db0cea1c3bb01b42a149c:l:sv",
+    "source": "See :ref:`formatspec` for a description of the standard formatting syntax.",
+    "previous": "Se :ref:`formatspec` för en beskrivning av standardformateringssyntaxen.",
+    "proposal": "Se :ref:`formatspec` för en beskrivning av standardformateringssyntaxen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:a44dda16e422898bfc4173a4db06942a:l:sv",
+    "source": "The return value must be a string object.",
+    "previous": "Returvärdet måste vara ett strängobjekt.",
+    "proposal": "Returvärdet måste vara ett strängobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:752e1687c23acfdb0c5bd2304255124b:l:sv",
+    "source": "The default implementation by the :class:`object` class should be given an empty *format_spec* string. It delegates to :meth:`__str__`.",
+    "previous": "Standardimplementeringen av :class:`object`\\-klassen bör ges en tom *format_spec*-sträng. Den delegerar till :meth:`__str__`.",
+    "proposal": "Standardimplementeringen av :class:`object`\\-klassen bör ges en tom *format_spec*-sträng. Den delegerar till :meth:`__str__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:77af5e6911f4a69cdd8eb56561e7b5d0:l:sv",
+    "source": "The __format__ method of ``object`` itself raises a :exc:`TypeError` if passed any non-empty string.",
+    "previous": "Metoden __format__ i ``object`` själv ger upphov till ett :exc:`TypeError` om den skickar en icke-tom sträng.",
+    "proposal": "Metoden ``__format__`` i själva ``object`` ger upphov till ett :exc:`TypeError` om den får en sträng som inte är tom.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:f0c919076c530c5bcf4a1634f3e3da42:l:sv",
+    "source": "``object.__format__(x, '')`` is now equivalent to ``str(x)`` rather than ``format(str(x), '')``.",
+    "previous": "``object.__format__(x, '')`` är nu likvärdigt med ``str(x)`` i stället för ``format(str(x), '')``.",
+    "proposal": "``object.__format__(x, '')`` är nu likvärdigt med ``str(x)`` i stället för ``format(str(x), '')``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:6ea54d59555e683974b9f93a4876abe8:l:sv",
+    "source": "These are the so-called \"rich comparison\" methods. The correspondence between operator symbols and method names is as follows: ``x<y`` calls ``x.__lt__(y)``, ``x<=y`` calls ``x.__le__(y)``, ``x==y`` calls ``x.__eq__(y)``, ``x!=y`` calls ``x.__ne__(y)``, ``x>y`` calls ``x.__gt__(y)``, and ``x>=y`` calls ``x.__ge__(y)``.",
+    "previous": "Dessa är de så kallade \"rich comparison\"-metoderna. Korrespondensen mellan operatorsymboler och metodnamn är följande: ``x<y`` kallar ``x.__lt__(y)``, ``x<=y`` kallar ``x.__le__(y)``, ``x==y`` kallar ``x.__eq__(y)``, ``x!=y`` kallar ``x.__ne__(y)``, ``x>y`` kallar ``x.__gt__(y)`` och ``x>=y`` kallar ``x.__ge__(y)``.",
+    "proposal": "Dessa är de så kallade rika jämförelse-metoderna. Korrespondensen mellan operatorsymboler och metodnamn är följande: ``x<y`` anropar ``x.__lt__(y)``, ``x<=y`` anropar ``x.__le__(y)``, ``x==y`` anropar ``x.__eq__(y)``, ``x!=y`` anropar ``x.__ne__(y)``, ``x>y`` anropar ``x.__gt__(y)`` och ``x>=y`` anropar ``x.__ge__(y)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:3a8125dc317871dabddfcd5e0865c758:l:sv",
+    "source": "A rich comparison method may return the singleton :data:`NotImplemented` if it does not implement the operation for a given pair of arguments. By convention, ``False`` and ``True`` are returned for a successful comparison. However, these methods can return any value, so if the comparison operator is used in a Boolean context (e.g., in the condition of an ``if`` statement), Python will call :func:`bool` on the value to determine if the result is true or false.",
+    "previous": "En rik jämförelsemetod kan returnera singleton :data:`NotImplemented` om den inte implementerar operationen för ett givet par argument. Av konvention returneras ``False`` och ``True`` för en lyckad jämförelse. Dessa metoder kan dock returnera vilket värde som helst, så om jämförelseoperatorn används i ett booleskt sammanhang (t.ex. i villkoret för en ``if``\\-sats), kommer Python att anropa :func:`bool` på värdet för att avgöra om resultatet är sant eller falskt.",
+    "proposal": "En rik jämförelsemetod kan returnera singletonobjektet :data:`NotImplemented` om den inte implementerar operationen för ett givet par argument. Av konvention returneras ``False`` och ``True`` för en lyckad jämförelse. Dessa metoder kan dock returnera vilket värde som helst, så om jämförelseoperatorn används i ett booleskt sammanhang (t.ex. i villkoret för en ``if``\\-sats), kommer Python att anropa :func:`bool` på värdet för att avgöra om resultatet är sant eller falskt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:1d902d0d972f0d5abd8093508bee122d:l:sv",
+    "source": "By default, the :class:`object` class provides implementations consistent with :ref:`expressions-value-comparisons`: equality compares according to object identity, and order comparisons raise :exc:`TypeError`. Each default method may generate these results directly, but may also return :data:`NotImplemented`.",
+    "previous": "Som standard tillhandahåller klassen :class:`object` implementeringar som överensstämmer med :ref:`expressions-value-comparisons`: jämlikhet jämförs enligt objektets identitet, och ordningsjämförelser ger upphov till :exc:`TypeError`. Varje standardmetod kan generera dessa resultat direkt, men kan också returnera :data:`NotImplemented`.",
+    "proposal": "Som standard tillhandahåller klassen :class:`object` implementeringar som överensstämmer med :ref:`expressions-value-comparisons`: likhet avgörs utifrån objektidentitet, och ordningsjämförelser ger upphov till :exc:`TypeError`. Varje standardmetod kan generera dessa resultat direkt, men kan också returnera :data:`NotImplemented`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:4182a5d047ebe517a59e5e1fce7abfd1:l:sv",
+    "source": "See the paragraph on :meth:`__hash__` for some important notes on creating :term:`hashable` objects which support custom comparison operations and are usable as dictionary keys.",
+    "previous": "Se stycket om :meth:`__hash__` för några viktiga anvisningar om hur du skapar :term:`hashable`\\-objekt som stöder anpassade jämförelseoperationer och kan användas som nycklar i ordböcker.",
+    "proposal": "Se stycket om :meth:`__hash__` för några viktiga anvisningar om hur du skapar :term:`hashbara <hashable>`\\-objekt som stöder anpassade jämförelseoperationer och kan användas som nycklar i ordböcker.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:de8afc9a5f84d77c9239692e43f283e6:l:sv",
+    "source": "There are no swapped-argument versions of these methods (to be used when the left argument does not support the operation but the right argument does); rather, :meth:`__lt__` and :meth:`__gt__` are each other's reflection, :meth:`__le__` and :meth:`__ge__` are each other's reflection, and :meth:`__eq__` and :meth:`__ne__` are their own reflection. If the operands are of different types, and the right operand's type is a direct or indirect subclass of the left operand's type, the reflected method of the right operand has priority, otherwise the left operand's method has priority.  Virtual subclassing is not considered.",
+    "previous": "Det finns inga versioner med utbytta argument av dessa metoder (som ska användas när det vänstra argumentet inte stöder operationen men det högra argumentet gör det); istället är :meth:`__lt__` och :meth:`__gt__` varandras reflektion, :meth:`__le__` och :meth:`__ge__` är varandras reflektion, och :meth:`__eq__` och :meth:`__ne__` är deras egen reflektion. Om operanderna är av olika typer och den högra operandens typ är en direkt eller indirekt subklass av den vänstra operandens typ, har den reflekterade metoden för den högra operanden prioritet, annars har den vänstra operandens metod prioritet.  Virtuell subklassning beaktas inte.",
+    "proposal": "Det finns inga versioner med utbytta argument av dessa metoder (som ska användas när det vänstra argumentet inte stöder operationen men det högra argumentet gör det); i stället är :meth:`__lt__` och :meth:`__gt__` varandras reflektion, :meth:`__le__` och :meth:`__ge__` är varandras reflektion, och :meth:`__eq__` och :meth:`__ne__` är deras egen reflektion. Om operanderna är av olika typer och den högra operandens typ är en direkt eller indirekt subklass av den vänstra operandens typ, har den reflekterade metoden för den högra operanden prioritet, annars har den vänstra operandens metod prioritet.  Virtuell subklassning beaktas inte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:b4b507eb05d9c4c57337a0baca22deca:l:sv",
+    "source": "When no appropriate method returns any value other than :data:`NotImplemented`, the ``==`` and ``!=`` operators will fall back to ``is`` and ``is not``, respectively.",
+    "previous": "När ingen lämplig metod returnerar något annat värde än :data:`NotImplemented`, kommer operatorerna ``==`` och ``!=`` att falla tillbaka till ``is`` respektive ``is not``.",
+    "proposal": "När ingen lämplig metod returnerar något annat värde än :data:`NotImplemented`, kommer operatorerna ``==`` och ``!=`` att falla tillbaka till ``is`` respektive ``is not``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:8eb53754628e7c9ba4a6080a16140275:l:sv",
+    "source": "def __hash__(self):\n    return hash((self.name, self.nick, self.color))",
+    "previous": "def __hash__(self):\n    return hash((self.name, self.nick, self.color))",
+    "proposal": "def __hash__(self):\n    return hash((self.name, self.nick, self.color))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:e1b46cbd9ed4a4323d432889425b155e:l:sv",
+    "source": ":func:`hash` truncates the value returned from an object's custom :meth:`__hash__` method to the size of a :c:type:`Py_ssize_t`.  This is typically 8 bytes on 64-bit builds and 4 bytes on 32-bit builds.  If an object's   :meth:`__hash__` must interoperate on builds of different bit sizes, be sure to check the width on all supported builds.  An easy way to do this is with ``python -c \"import sys; print(sys.hash_info.width)\"``.",
+    "previous": ":func:`hash` trunkerar värdet som returneras från ett objekts anpassade :meth:`__hash__`\\-metod till storleken på en :c:type:`Py_ssize_t`.  Detta är vanligtvis 8 byte på 64-bitarsversioner och 4 byte på 32-bitarsversioner.  Om ett objekts :meth:`__hash__` måste fungera på byggsystem med olika bitstorlekar, se till att kontrollera bredden på alla byggsystem som stöds.  Ett enkelt sätt att göra detta är med ``python -c \"import sys; print(sys.hash_info.width)\"``.",
+    "proposal": ":func:`hash` trunkerar värdet som returneras från ett objekts anpassade :meth:`__hash__`\\-metod till storleken på en :c:type:`Py_ssize_t`.  Detta är vanligtvis 8 byte på 64-bitarsversioner och 4 byte på 32-bitarsversioner.  Om ett objekts :meth:`__hash__` måste fungera på byggen med olika bitstorlekar, se till att kontrollera bredden på alla byggen som stöds.  Ett enkelt sätt att göra detta är med ``python -c \"import sys; print(sys.hash_info.width)\"``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:aa15bd54bc3d65fc8f79a1db51e643ce:l:sv",
+    "source": "If a class does not define an :meth:`__eq__` method it should not define a :meth:`__hash__` operation either; if it defines :meth:`__eq__` but not :meth:`__hash__`, its instances will not be usable as items in hashable collections.  If a class defines mutable objects and implements an :meth:`__eq__` method, it should not implement :meth:`__hash__`, since the implementation of :term:`hashable` collections requires that a key's hash value is immutable (if the object's hash value changes, it will be in the wrong hash bucket).",
+    "previous": "Om en klass inte definierar en :meth:`__eq__`\\-metod bör den inte heller definiera en :meth:`__hash__`\\-operation; om den definierar :meth:`__eq__` men inte :meth:`__hash__` kommer dess instanser inte att kunna användas som objekt i hashbara samlingar.  Om en klass definierar föränderliga objekt och implementerar en :meth:`__eq__`\\-metod, bör den inte implementera :meth:`__hash__`, eftersom implementeringen av :term:`hashable`\\-samlingar kräver att en nyckels hashvärde är oföränderligt (om objektets hashvärde ändras kommer det att finnas i fel hashhink).",
+    "proposal": "Om en klass inte definierar en :meth:`__eq__`\\-metod bör den inte heller definiera en :meth:`__hash__`\\-operation; om den definierar :meth:`__eq__` men inte :meth:`__hash__` kommer dess instanser inte att kunna användas som objekt i hashbara samlingar.  Om en klass definierar föränderliga objekt och implementerar en :meth:`__eq__`\\-metod, bör den inte implementera :meth:`__hash__`, eftersom implementeringen av :term:`hashable`\\-samlingar kräver att en nyckels hashvärde är oföränderligt (om objektets hashvärde ändras kommer det att finnas i fel hashfack).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:1af7f96ee8f37e5f857fc4f0a1b7975c:l:sv",
+    "source": "User-defined classes have :meth:`__eq__` and :meth:`__hash__` methods by default (inherited from the :class:`object` class); with them, all objects compare unequal (except with themselves) and ``x.__hash__()`` returns an appropriate value such that ``x == y`` implies both that ``x is y`` and ``hash(x) == hash(y)``.",
+    "previous": "Användardefinierade klasser har metoderna :meth:`__eq__` och :meth:`__hash__` som standard (ärvda från klassen :class:`object`); med dem jämförs alla objekt olika (utom med sig själva) och ``x.__hash__()`` returnerar ett lämpligt värde så att ``x == y`` innebär både att ``x är y`` och ``hash(x) == hash(y)``.",
+    "proposal": "Användardefinierade klasser har metoderna :meth:`__eq__` och :meth:`__hash__` som standard (ärvda från klassen :class:`object`); med dem jämförs alla objekt som olika (utom med sig själva) och ``x.__hash__()`` returnerar ett lämpligt värde så att ``x == y`` innebär både att ``x is y`` och ``hash(x) == hash(y)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:2aa9d8e97684b0019d8cbb4fc6645f10:l:sv",
+    "source": "A class that overrides :meth:`__eq__` and does not define :meth:`__hash__` will have its :meth:`__hash__` implicitly set to ``None``.  When the :meth:`__hash__` method of a class is ``None``, instances of the class will raise an appropriate :exc:`TypeError` when a program attempts to retrieve their hash value, and will also be correctly identified as unhashable when checking ``isinstance(obj, collections.abc.Hashable)``.",
+    "previous": "En klass som åsidosätter :meth:`__eq__` och inte definierar :meth:`__hash__` kommer att ha sin :meth:`__hash__` implicit satt till ``None``.  När metoden :meth:`__hash__` för en klass är ``None``, kommer instanser av klassen att ge upphov till ett lämpligt :exc:`TypeError`` när ett program försöker hämta deras hashvärde, och kommer också att identifieras korrekt som unhashable när man kontrollerar ``isinstance(obj, collections.abc.Hashable)``.",
+    "proposal": "En klass som åsidosätter :meth:`__eq__` och inte definierar :meth:`__hash__` kommer att ha sin :meth:`__hash__` implicit satt till ``None``.  När metoden :meth:`__hash__` för en klass är ``None``, kommer instanser av klassen att ge upphov till ett lämpligt :exc:`TypeError` när ett program försöker hämta deras hashvärde, och kommer också att identifieras korrekt som icke-hashbara när man kontrollerar ``isinstance(obj, collections.abc.Hashable)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:abb7439559ff9085bd3b5d9db8f45d10:l:sv",
+    "source": "If a class that overrides :meth:`__eq__` needs to retain the implementation of :meth:`__hash__` from a parent class, the interpreter must be told this explicitly by setting ``__hash__ = <ParentClass>.__hash__``.",
+    "previous": "Om en klass som åsidosätter :meth:`__eq__` behöver behålla implementeringen av :meth:`__hash__` från en överordnad klass, måste tolken uttryckligen få veta detta genom att ange ``__hash__ = <ParentClass>.__hash__``.",
+    "proposal": "Om en klass som åsidosätter :meth:`__eq__` behöver behålla implementeringen av :meth:`__hash__` från en överordnad klass, måste tolken uttryckligen få veta detta genom att ange ``__hash__ = <ParentClass>.__hash__``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:c951e27828826b0ec5aeca0f519f14e3:l:sv",
+    "source": "If a class that does not override :meth:`__eq__` wishes to suppress hash support, it should include ``__hash__ = None`` in the class definition. A class which defines its own :meth:`__hash__` that explicitly raises a :exc:`TypeError` would be incorrectly identified as hashable by an ``isinstance(obj, collections.abc.Hashable)`` call.",
+    "previous": "Om en klass som inte åsidosätter :meth:`__eq__` vill undertrycka hash-stöd, bör den inkludera ``__hash__ = None`` i klassdefinitionen. En klass som definierar sin egen :meth:`__hash__` som uttryckligen ger upphov till ett :exc:`TypeError` skulle felaktigt identifieras som hashable av ett ``isinstance(obj, collections.abc.Hashable)``\\-anrop.",
+    "proposal": "Om en klass som inte åsidosätter :meth:`__eq__` vill undertrycka hashstöd, bör den inkludera ``__hash__ = None`` i klassdefinitionen. En klass som definierar sin egen :meth:`__hash__` som uttryckligen ger upphov till ett :exc:`TypeError` skulle felaktigt identifieras som hashbar av ett ``isinstance(obj, collections.abc.Hashable)``\\-anrop.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:5eb20279605e8b618f5ad4c809cf55cf:l:sv",
+    "source": "By default, the :meth:`__hash__` values of str and bytes objects are \"salted\" with an unpredictable random value.  Although they remain constant within an individual Python process, they are not predictable between repeated invocations of Python.",
+    "previous": "Som standard är :meth:`__hash__`\\-värdena för str- och bytes-objekt \"saltade\" med ett oförutsägbart slumpmässigt värde.  Även om de förblir konstanta inom en enskild Python-process, är de inte förutsägbara mellan upprepade anrop av Python.",
+    "proposal": "Som standard är :meth:`__hash__`\\-värdena för str- och bytes-objekt \"saltade\" med ett oförutsägbart slumpmässigt värde.  Även om de förblir konstanta inom en enskild Python-process, är de inte förutsägbara mellan upprepade anrop av Python.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:78a8eca1c3c3b21ba01eb8732499760c:l:sv",
+    "source": "Changing hash values affects the iteration order of sets. Python has never made guarantees about this ordering (and it typically varies between 32-bit and 64-bit builds).",
+    "previous": "Om du ändrar hashvärden påverkas iterationsordningen för uppsättningar. Python har aldrig gett några garantier för denna ordning (och den varierar vanligtvis mellan 32-bitars och 64-bitars versioner).",
+    "proposal": "Om du ändrar hashvärden påverkas iterationsordningen för uppsättningar. Python har aldrig gett några garantier för denna ordning (och den varierar vanligtvis mellan 32-bitars och 64-bitars versioner).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:cde8127cc2af60fc88964e81485e4e11:l:sv",
+    "source": "See also :envvar:`PYTHONHASHSEED`.",
+    "previous": "Se även :envvar:`PYTHONHASHSEED`.",
+    "proposal": "Se även :envvar:`PYTHONHASHSEED`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:4093d838946260a9a5aa36ea28e4c09b:l:sv",
+    "source": "Hash randomization is enabled by default.",
+    "previous": "Hash-randomisering är aktiverad som standard.",
+    "proposal": "Hamslumpning är aktiverad som standard.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:bb32d4cb6eee2da37fb2e22cfd3bb824:l:sv",
+    "source": "Called to implement truth value testing and the built-in operation ``bool()``; should return ``False`` or ``True``.  When this method is not defined, :meth:`~object.__len__` is called, if it is defined, and the object is considered true if its result is nonzero.  If a class defines neither :meth:`!__len__` nor :meth:`!__bool__` (which is true of the :class:`object` class itself), all its instances are considered true.",
+    "previous": "Anropas för att implementera sanningsvärdestestning och den inbyggda operationen ``bool()``; bör returnera ``False`` eller ``True``.  När denna metod inte är definierad anropas :meth:`~object.__len__`, om den är definierad, och objektet anses vara sant om resultatet är ett annat än noll.  Om en klass varken definierar :meth:`!__len__` eller :meth:`!__bool__` (vilket gäller för själva klassen :class:`object`), anses alla dess instanser vara sanna.",
+    "proposal": "Anropas för att implementera sanningsvärdestestning och den inbyggda operationen ``bool()``; bör returnera ``False`` eller ``True``.  När denna metod inte är definierad anropas :meth:`~object.__len__`, om den är definierad, och objektet anses vara sant om resultatet inte är noll.  Om en klass varken definierar :meth:`!__len__` eller :meth:`!__bool__` (vilket gäller för själva klassen :class:`object`), anses alla dess instanser vara sanna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:f6f411416a60e97ea4815e9ad51aea32:l:sv",
+    "source": "Customizing attribute access",
+    "previous": "Anpassning av attributåtkomst",
+    "proposal": "Anpassning av attributåtkomst",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:faedff106241d73984754d9ac50593f4:l:sv",
+    "source": "The following methods can be defined to customize the meaning of attribute access (use of, assignment to, or deletion of ``x.name``) for class instances.",
+    "previous": "Följande metoder kan definieras för att anpassa betydelsen av attributåtkomst (användning av, tilldelning till eller borttagning av ``x.name``) för klassinstanser.",
+    "proposal": "Följande metoder kan definieras för att anpassa betydelsen av attributåtkomst (användning av, tilldelning till eller borttagning av ``x.name``) för klassinstanser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
