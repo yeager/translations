@@ -1,0 +1,559 @@
+0	Jämförelse av projekt för licensefterlevnad
+1	Det är lätt att bli förvirrad av mängden initiativ och verktyg som hjälper till med efterlevnad av programvarulicenser. Nedan följer en kort och ofullständig översikt över några anmärkningsvärda projekt.
+2	REUSE avser inte att ersätta dem, utan snarare komplettera dem. Vi försöker åtgärda oklar och saknad licens- och upphovsrättsinformation direkt från källan. Vi ger utvecklare möjlighet att säkerställa korrekt och uttömmande licensiering av sina projekt.
+3	[**SPDX**](https://spdx.org) är den klippa som REUSE bygger på. SPDX definierar ett standardiserat sätt att dela upphovsrätts- och licensinformation mellan projekt och människor. Läs mer i [vår FAQ](/faq/#what-is-spdx).
+4	[**ClearlyDefined**](https://clearlydefined.io) samlar in och visar meta- och säkerhetsinformation om ett stort antal projekt distribuerade på olika paketregister. Det motiverar också utvecklare och kuratorer att utöka data om ett projekts licens- och upphovsrättssituation. REUSE koncentrerar sig däremot på att åtgärda problemet på filnivå för enskilda projekt, vilket i sin tur underlättar ClearlyDefineds ansträngningar.
+5	[**OpenChain**](https://www.openchainproject.org) fokuserar på att göra efterlevnaden av licenser för Fri Programvara mer transparent, förutsägbar och begriplig för deltagare i programvaruleveranskedjan. OpenChain rekommenderar REUSE som en komponent för att öka tydligheten kring licens- och upphovsrättssituationen, men har högre krav för att uppnå fullständig efterlevnad.
+6	Hjälp för utvecklare
+7	Licensiering ska vara enkel för utvecklare. Vi erbjuder flera verktyg och tjänster så att du kan koncentrera dig på kodningen.
+8	Innehåll: [Hjälpverktyg](#tool), [exempelförråd](#repos), [REUSE API](#api), [CI/CD-arbetsflöden](#ci)
+9	Exempelförråd {#repos}
+10	Hur ser ett REUSE-kompatibelt projekt ut? Följande arkiv är grundläggande, men vart och ett av dem är REUSE-kompatibla. Vi gör dem tillgängliga för att demonstrera hur REUSE fungerar i praktiken.
+11	Överväg att registrera ditt projekt med [REUSE API](#api) för att inkludera ett dynamiskt efterlevnadsmärke.
+12	API {#api}
+13	[REUSE API](https://api.reuse.software) hjälper dig att kontinuerligt kontrollera och visa efterlevnaden av REUSE-riktlinjerna. Du kan inkludera en etikett som anger livestatus i din README-fil och analysera utdata med hjälp av den genererade JSON-filen.
+14	Så här kommer märket att se ut för ett REUSE-kompatibelt projekt. Du kan klicka på märket för att se mer information: [![REUSE status](https://api.reuse.software/badge/git.fsfe.org/reuse/api)](https://api.reuse.software/info/git.fsfe.org/reuse/api)
+15	Precis som allt annat i REUSE är API:et [offentligt tillgängligt](https://git.fsfe.org/reuse/api) under fri programvarulicenser.
+16	Pre-commit hook {#pre-commit-hook}
+17	Du kan automatiskt köra `reuse lint` på varje commit som en pre-commit hook för Git. Detta använder [pre-commit](https://pre-commit.com/). När du [har installerat det](https://pre-commit.com/#install), lägg till detta i `.pre-commit-config.yaml` i ditt repository:
+18	Kör sedan `pre-commit install`. Nu, varje gång du gör en commit, körs `reuse lint` i bakgrunden och kommer att förhindra att din commit går igenom om det uppstod ett fel.
+19	Inkludering i CI/CD-arbetsflöden {#ci}
+20	REUSE kan enkelt integreras i dina befintliga CI/CD-processer för att kontinuerligt testa ditt arkiv och dess ändringar för REUSE-kompatibilitet.
+21	FSFE erbjuder en Docker-avbildning som kan användas i många CI-lösningar. Här är några exempel:
+22	Inkludera följande kodavsnitt i din `.gitlab-ci.yml`-fil:
+23	Travis CI
+24	Inkludera följande kodavsnitt i din `.travis.yml`-fil:
+25	Resurser
+26	Har du redan utforskat delar av REUSE-universumet och vill gå ett steg längre? Läs mer bakgrund, kontakta communityn och hjälp oss att sprida budskapet!
+27	{{< component fa="fas fa-users" headline="Kontakta oss" id="contact" >}}\nPrecis som fri programvara är REUSE-projektet baserat på dess community\noch de människor som stöder och använder det. Bli en del av det genom att gå med i\n[e-postlistan](https://lists.fsfe.org/mailman/listinfo/reuse) för att\nlära känna andra användare och påverka hur REUSE utvecklas.\nPå samma sätt kan du kontakta REUSE-koordinatorerna direkt via\nvår e-postlista.\n{{< /component >}}\n
+28	{{< component fa="fas fa-rocket" headline="REUSE Booster">}}\nFör att hjälpa ännu fler projekt att anamma bästa praxis för REUSE har vi \ninitierat [REUSE Booster](/booster/): ett program som ger Fria \nProgramvaruprojekt möjlighet att kontakta oss och få hjälp \nav FSFE:s licensexperter. Vårt REUSE Booster-team kontaktar \nockså aktivt projekt. Med individuella bedömningar och \ndirekt teknisk assistans stärker vi kommunikationen av \nlicens- och upphovsrättsinformation. \n{{< /component >}}\n
+29	{{< component fa="fas fa-info-circle" headline="Senaste nyheterna">}}\n  REUSE utvecklas snabbt tack vare sin aktiva gemenskap. Läs [de senaste officiella nyheterna](https://fsfe.org/tags/tagged-reuse.html). Prenumerera också på [e-postlistan](https://lists.fsfe.org/mailman/listinfo/reuse) för att följa de viktigaste diskussionerna.\n{{< /component >}}\n
+30	{{< component fa="fas fa-exchange-alt" headline="Liknande initiativ">}}\n  Många initiativ arbetar med licensiering och licensuppfyllelse för fri programvara. REUSE bidrar till arbetet men ersätter inte verktyg och bästa praxis i andra delar av kedjan. Läs om [andra projekt](/comparison) som vi samarbetar med och vad som utmärker dem.\n{{< /component >}}\n
+31	{{< component fa="far fa-comments" headline="Sprid ordet">}}\n  Ju fler projekt som förstår och använder REUSE, desto enklare blir det för alla att använda och återanvända programvara. Använd gärna vårt färdiga material för att sprida informationen. [REUSE-grafiken](https://git.fsfe.org/reuse/reuse-ci/) kan användas under en Creative Commons-licens. Videon finns i olika versioner och filformat direkt på [vår nedladdningsserver](https://download.fsfe.org/videos/reuse/).\n{{< /component >}}\n
+32	Supportrar
+33	Vi är tacksamma för alla som stöder REUSE. Det ständigt växande ekosystemet av specifikationer, dokumentation, hjälpverktyg, API och mycket mer kräver tid och pengar. Tack vare volontärer, samarbetsorganisationer och projekt, samt företagssponsorer kan REUSE ständigt utvecklas och förbättras.
+34	Användare och projekt som använder REUSE
+35	Ett projekt som följer REUSE bästa praxis gör sin licens- och upphovsrättssituation transparent, säkerställer att tredjepartskod tillskrivs korrekt och gör det enkelt återanvändbart för andra utvecklare. Eftersom REUSE inte kräver registrering och till och med kan användas offline har vi inte exakt användarstatistik. Nedan hittar du en del statistik vi känner till.
+36	Alla 1000+ [kompatibla projekt](https://api.reuse.software/projects) i REUSE API:et
+37	Vi hjälper många projekt inom [det EU-finansierade projektet Next Generation Internet](https://fsfe.org/activities/ngi/) att uppfylla REUSE-kraven från början.
+38	KDE-gemenskapen gjorde REUSE till standard för sin [licenspolicy](https://community.kde.org/Policies/Licensing_Policy#License_Statements). Läs även [denna intervju](https://fsfe.org/news/2020/news-20201215-01.html) om deras resonemang och väg.
+39	Företagslicenspolicyer för Siemens, SAP, Huawei, Liferay och många fler.
+40	Stora delar av Linuxkärnan med ~70% vid det här laget.
+41	[Du?](/tutorial/)
+42	Om din gemenskap eller ditt företag har infört REUSE men inte finns med i listan är du välkommen att [kontakta oss](/resources/#contact).
+43	Företagssponsorer
+44	Vi uppmanar företag att anamma och stödja REUSE. Eftersom standardiserade och enkla bästa praxis för att deklarera upphovsrätt och licensinformation i hög grad förbättrar interna efterlevnadsprocesser, är vi glada om företagsaktörer bidrar tillbaka till REUSE.
+45	Om ert företag är intresserat av att bli REUSE-sponsor, [vänligen kontakta oss](/resources/#contact).
+46	{{< supporters >}}\n
+47	Vanliga frågor
+48	<!-- REUSE-IgnoreStart -->\n
+49	Den här sidan listar vanliga frågor och svar gällande licensiering och upphovsrätt, och specifikt införandet av REUSE. Observera att ingenting här är juridisk rådgivning.
+50	{{< toc >}}\n
+51	Generellt {#general}
+52	Jag har ont om tid. Kan du ge mig den snabbaste möjliga sammanfattningen? {#quick-summary}
+53	1. Välj och tillhandahåll licenser {#step-1}
+54	Välj en [Free Software](https://fsfe.org/about/basics/freesoftware)-licens för ditt projekt. Hitta SPDX-identifieraren för din licens i [SPDX License List](https://spdx.org/licenses/). Ladda ner licenstexten för din licens från [license-list-data](https://github.com/spdx/license-list-data/tree/master/text)-arkivet och placera den i katalogen `LICENSES/`.
+55	2. Lägg till upphovsrätts- och licensinformation i varje fil {#step-2}
+56	Redigera sedan rubriken för alla filer så att den innehåller följande:
+57	# SPDX-FileCopyrightText: [år] [copyright-hållaren] <[e-postadress]>\n#\n# SPDX-License-Identifier: [identifierare]\n
+58	3. Bekräfta att REUSE-kraven är uppfyllda {#step-3}
+59	Jag är van vid att göra saker annorlunda; kan jag inte bara fortsätta göra det jag alltid har gjort? {#tradition}
+60	Vissa som först möter REUSE stöter på saker som skiljer sig mycket från vad de är vana vid. De saknar de långa juridiska texterna högst upp i filerna och filen `COPYING`/`LICENSE` i förrådets rotkatalog. De tycker att `.license`-filer belamrar katalogen eller att det är märkligt att även obetydliga filer som inte är kodfiler får licenshuvuden. Det som skiljer REUSE från tidigare praxis kan på så sätt verka märkligt.
+61	Ett av REUSEs huvudmål är att vara så kompatibelt som möjligt med befintliga bästa praxis. Det bryter dock uttryckligen med vissa gamla traditioner. Vi anser att REUSE är bättre för det. Genom att bryta ny mark är REUSE enklare, mer omfattande och mer entydigt än det skulle ha varit om vi försökt bibehålla kompatibilitet med gamla traditioner.
+62	Flera filformat stöder lagring av metadatainformation i själva filen, och vissa innehåller till och med fält för upphovsrätt och licens. Vi stöder dock inte dessa i REUSE av praktiska skäl:
+63	Vissa verktyg redigerar metadatafält, till exempel för att göra filer mindre eller ta bort potentiellt känslig personlig information. Detta kan också radera din eller någon annans upphovsrättsinformation, och det är svårt att upptäcka detta misstag.
+64	Med vissa filtyper finns det konkurrerande och ostandardiserade metoder för att lagra metadata.
+65	Denna fråga är också relaterad till [varför vi inte kan använda versionshantering för att registrera upphovsrätt](#vcs-copyright).
+66	Vad är SPDX? {#what-is-spdx}
+67	I övrigt kan du inte undanta filer från kontrollen av REUSE-efterlevnad. Det skulle helt motverka syftet med REUSE, som är att säkerställa att varje fil har en upphovsrätts- och licenstagg.
+68	För att få verktyget att ignorera ett visst avsnitt med strängar som felaktigt kan tolkas som upphovsrätts- eller licensuppgifter kan du omsluta det med kommentarerna `REUSE-IgnoreStart` och `REUSE-IgnoreEnd`.
+69	Observera att detta inte får användas för att ignorera giltig upphovsrätts- och licensinformation från dig själv eller en tredje part. Ignoreringsblocken får endast markera block som kan ge falska positiva träffar och fel.
+70	# SPDX-FileCopyrightText: 2021 Jane Doe\n#\n# SPDX-License-Identifier: GPL-3.0-or-later\n\necho "SPDX-FileCopyrightText: $(date +'%Y') John Doe" > file.txt\necho "SPDX-License-Identifier: MIT" >> file.txt\n
+71	# SPDX-FileCopyrightText: 2021 Jane Doe\n#\n# SPDX-License-Identifier: GPL-3.0-or-later\n\n# REUSE-IgnoreStart\necho "SPDX-FileCopyrightText: $(date +'%Y') John Doe" > file.txt\necho "SPDX-License-Identifier: MIT" >> file.txt\n# REUSE-IgnoreEnd\n
+72	Upphovsrätt {#copyright}
+73	Vad är upphovsrätt? {#what-is-copyright}
+74	Creative Commons ger ett bättre och mer utförligt svar i sina [Vanliga frågor (FAQ)](https://creativecommons.org/faq/#what-is-copyright-and-why-does-it-matter).
+75	Finns det ett standardformat för att ange upphovsrätt? {#standard-copyright}
+76	Specifikationen innehåller ett avsnitt om det exakta formatet för upphovsrättsmeddelandet. Se [specifikationen](/spec) och [nästa fråga](#copyright-symbol).
+77	Använder jag SPDX-FileCopyrightText, Copyright eller ©? {#copyright-symbol}
+78	Specifikationen listar följande upphovsrättsmeddelanden som giltiga:
+79	SPDX-FileCopyrightText: 2019 Jane Doe <jane@example.com>\nSPDX-FileCopyrightText: © 2019 John Doe <joe@example.com>\n© Example Corporation <https://corp.example.com>\nCopyright 2016, 2018-2019 Joe Anybody\nCopyright (c) Alice\n
+80	Av dessa rekommenderas de två första starkt. De andra finns främst för att vara kompatibla med befintliga konventioner.
+81	<!-- ATT GÖRA: Länk till en annan fråga om © -->\n
+82	Vilka årtal ska jag inkludera i upphovsrättsförklaringen? {#years-copyright}
+83	Generellt sett finns det fyra alternativ för dig att välja mellan:
+84	Året för den första publiceringen.
+85	Året för den senaste publikationen.
+86	Alla publikationsår, antingen som intervall (t.ex. 2017–2019) eller som separata poster (t.ex. 2017, 2018, 2019).
+87	Inkludera inte något år.
+88	Vilka filer är upphovsrättsskyddade? {#what-is-copyrightable}
+89	Alla filer som är originalverk är upphovsrättsskyddade. I grund och botten, om någon satte sig ner och skrev sina egna originaltankar på ett tangentbord, så innehar den personen upphovsrätten till resultatet. Vanliga exempel är källkod, dokumentation, ljud och video.
+90	Vad är en upphovsrättsinnehavare och vad är en upphovsman? {#copyright-holder-author}
+91	I dessa resurser gör vi en åtskillnad mellan upphovsrättsinnehavaren och författaren. Författaren (även känd som skaparen) är den person som satte sig ner och skapade ett verk. Tänk på författaren som en programmerare, författare eller konstnär.
+92	Upphovsrättsinnehavaren är den person som har exklusiva rättigheter till verket. Ofta är upphovsmannen och upphovsrättsinnehavaren densamma. Men om upphovsmannen får betalt av sin arbetsgivare för att skapa ett verk, är det ofta arbetsgivaren som är upphovsrättsinnehavaren.
+93	Tänk på att i vissa jurisdiktioner används ordet "upphovsman" ofta som en synonym för "upphovsrättsinnehavare". I andra jurisdiktioner behåller upphovsmän vissa rättigheter till sitt verk även om de inte är upphovsrättsinnehavare.
+94	Ett annat hinder är att versionshanteringshistoriken kan innehålla fel, och att åtgärda ett sådant fel skulle kräva att historiken skrivs om, vilket skulle göra att alla bidragsgivare måste ladda ner den nya stammen igen.
+95	Vissa filer redigeras av många personer och har en extremt lång lista över upphovsrättsinnehavare i rubriken. Detta kan vara estetiskt otilltalande, men är inte felaktigt.
+96	Om du hellre inte vill ha så många upphovsrättsmeddelanden kringgår vissa projekt, som Chromium, detta problem genom att använda "Copyright (c) 2013 The Chromium Authors" som sin upphovsrättstagg. Du kan överväga att göra detta, men då bör du ha en lista över upphovsrättsinnehavare och författare i en separat fil i ditt projekt.
+97	Jag ändrade en enda kodrad. Ska jag lägga till en SPDX-FileCopyrightText-tagg med mitt namn? {#when-copyright}
+98	Kärnfrågan här är: Vid vilken tidpunkt ska jag betrakta mig själv som upphovsrättsinnehavare till en fil? Detta är upp till dig. Det kan vara bra att vara konsekvent och lägga till taggen till varje fil du berör, men det är kanske mer värdefullt att nå enighet om detta inom ditt projekt.
+99	Vad är en licens? {#what-is-license}
+100	Ett problem med upphovsrätt när det gäller programvara är att det som standard gör programvara odelbar. En licens ändrar på det. En licens definierar de villkor under vilka upphovsrättsinnehavaren tillåter mottagaren av licensen att använda programvaran.
+101	Om licensen tillåter mottagaren att [använda, studera, dela och förbättra](https://fsfe.org/freesoftware/basics/4freedoms.html) programvaran är den [fri programvara](https://fsfe.org/about/basics/freesoftware).
+102	Vilken licens bör jag välja? {#which-license}
+103	Framför allt, om du värdesätter frihet, bör du välja en licens som gör din programvara [Fri programvara](https://fsfe.org/about/basics/freesoftware.en.html).
+104	Måste jag inkludera både GPL-3.0-or-later och GPL-3.0-only i mitt förråd? {#gpl-plus}
+105	GPL-familjens licenser listas separat i SPDX-licenslistan som -only och -or-later, trots att licenstexterna är identiska. Om du har kod under endast en av dessa licenser rekommenderar vi att du bara inkluderar den licensen.
+106	Om du har kod under både en -only-licens och en -or-later-licens rekommenderar vi att du inkluderar båda licenserna separat.
+107	Vad är licensundantag och vad gör jag med dem? {#license-exceptions}
+108	Licensundantag är tillägg eller ändringar i en licens som ofta tillåter en viss användning av koden som inte skulle vara tillåten enligt den ursprungliga licensen. Det används ofta av kompilatorer, där en del av kompilatorkoden kan hamna i den resulterande binärfilen. Undantaget kan avstå från rättigheter över delar av kod som hamnar i binärfiler.
+109	Undantag behandlas nästan identiskt med licenser. För att kombinera en licens med ett undantag markerar du en fil med följande tagg: `SPDX-License-Identifier: GPL-3.0-or-later WITH GCC-exception-3.1`.
+110	Var annars lägger jag min licensinformation? {#where-else}
+111	Att märka varje fil med `SPDX-License-Identifier`-taggar förmedlar projektets licensinformation tydligt. Det hjälper också att beskriva licensinformationen med vanliga ord. Ge gärna en sammanfattning i projektets README eller hänvisa läsaren till katalogen `LICENSES/`.
+112	Ett sådant annoterat kodavsnitt måste börja med `SPDX-SnippetBegin` och sluta med `SPDX-SnippetEnd` för att markera avsnittets gränser.
+113	Exempel:
+114	# SPDX-SnippetBegin\n# SPDX-License-Identifier: MIT\n# SPDX-SnippetCopyrightText: 2023 Jane Doe <jane@example.com>\n\n{$snippet_code_goes_here}\n\n# SPDX-SnippetEnd\n
+115	Kodavsnitt kan nästlas genom att par av `SPDX-SnippetBegin` och `SPDX-SnippetEnd` placeras inom andra par, på samma sätt som parenteser nästlas i matematiska uttryck. För nästlade avsnitt anses SPDX-filtaggarna gälla det innersta avsnittet. Exempel
+116	# SPDX-SnippetBegin\n# SPDX-License-Identifier: MIT\n# SPDX-SnippetCopyrightText: 2023 Jane Doe <jane@example.com>\n\n{$snippet_code_under_MIT}\n\n# SPDX-SnippetBegin\n# SPDX-License-Identifier: BSD-2-Clause\n# SPDX-SnippetCopyrightText: Copyright Example Company\n\n{$snippet_code_under_BSD-2-Clause}\n\n# SPDX-SnippetEnd\n\n{$more_snippet_code_under_MIT}\n\n# SPDX-SnippetEnd\n
+117	Det anses också vara god praxis att ange kodavsnittets ursprung närmare, till exempel med en kommentar som ”Klassen Foo är kopierad från projektet Bar”.
+118	Du bör alltid inkludera alla licenser i katalogen `LICENSES/`.
+119	Vilket SPDX-licensuttryck som gäller för filen beror på avsikten. Om all kod i filen är licensierad under flera licenser, och licenstagaren kan välja under vilken licens de konsumerar verket, använd `SPDX-License-Identifier: MPL-1.1 OR GPL-2.0-or-later OR LGPL-2.1-or-later`, precis som delar av Firefox gör.
+120	Om all kod i filen är licensierad under flera licenser, och användaren måste följa alla licenser samtidigt, använd `SPDX-License-Identifier: LGPL-2.0-or-later AND AML`, som finns i Simple DirectMedia Layer (SDL).
+121	Vissa licenstexter, såsom MIT- eller BSD-licensfamiljen, kan modifieras för att innehålla anpassade upphovsrättsmeddelanden.
+122	Om du släpper kod under en sådan licens rekommenderar vi att du lägger till licenstexten i projektet utan några som helst ändringar. Ett bra sätt att få tag på den omodifierade licenstexten är att använda hjälpverktyget REUSE (t.ex. `reuse download MIT`). Istället för att infoga din upphovsrättsmeddelande i själva licenstexten lägger du till upphovsrättsmeddelanden i dina projektfiler enligt normal praxis för REUSE.
+123	När du återanvänder kod från flera källor som använder en MIT/BSD-licens stöter du snabbt på problem. Både MIT-licensen och BSD-licensfamiljen innehåller en klausul som kräver att omfördelaren (det vill säga du) reproducerar upphovsrättsmeddelandet och licenstexten. Till exempel kan Projekt A och Projekt B båda använda en MIT-licens, men de faktiska licensfilerna kommer att skilja sig åt eftersom de har olika upphovsrättsmeddelanden inbäddade i sig. Om du vill återanvända kod från båda dessa projekt kanske du inte är säker på var du ska placera dina kopior av dessa projekts licensfiler.
+124	Vi rekommenderar två alternativ:
+125	Den mest pragmatiska lösningen är att lägga den omodifierade licenstexten (dvs. licenstextmallen utan några upphovsrättsmeddelanden) i din `LICENSES/`-mapp. Du bäddar sedan in uppströmsprojektets upphovsrättsmeddelanden i motsvarande källkodsfiler som du återanvände, som vanligt.
+126	Den mer grundliga och arbetskrävande lösningen är att behandla alla dessa licenstexter med modifierade upphovsrättsmeddelanden som en [anpassad licens med LicenseRef](#custom-license). Men om du återanvänder kod från många tredje parter under dessa licenser kan du få många av dessa anpassade licenser.
+127	Jag har bara en licensfil. Ska jag ändå skapa en LICENSES-katalog? {#single-license}
+128	Ja. Det kan verka onödigt, men förhindrar framtida förvirring när kod med andra licenser införs. Med alla licenser i en enda katalog kan användaren snabbt hitta de licenser som måste följas.
+129	Ska jag lägga till kommentarrubriker i mina licensfiler? {#header-in-license}
+130	Du ska inte redigera licensfiler. Se [den här frågan](#edit-license).
+131	I det här exemplet kan rubriken i filer som omfattas av den här anpassade licensen se ut så här
+132	# SPDX-License-Identifier: LicenseRef-MyLicense\n# SPDX-FileCopyrightText: 2017 Jane Doe <jane@example.com>\n
+133	Detta kan också behövas när du hanterar flera varianter av [anpassningsbara licenstextfiler som MIT eller BSD](#license-templates).
+134	Observera: Det rekommenderas starkt att [använda etablerade och godkända licenser](#which-license).
+135	Det går inte att skapa ett anpassat undantag. Istället kan du [skapa en anpassad licens](#custom-license) som bäddar in undantaget.
+136	Ska jag redigera mina licensfiler? {#edit-license}
+137	Du ska aldrig redigera licensfiler. När du använder en befintlig licens ska du alltid kopiera den ordagrant.
+138	Vissa licenser, till exempel MIT och BSD-licenserna, har en rad som säger "Copyright (c) [year] [copyright holder]". Se [den här frågan](#license-templates) om hur du hanterar dessa licenser.
+139	Om någon annan har gjort sitt verk tillgängligt för användning och kopiering kan du införliva det i ditt projekt. När du lägger in verket i en av projektets filer bör du lägga till en `SPDX-FileCopyrightText`-tagg för upphovsrättsinnehavarna och en `SPDX-License-Identifier`-tagg för licenserna som verket gjordes tillgängligt under.
+140	Kontrollera alltid först att upphovsrätts- och licensinformationen finns någon annanstans. Vissa projekt har bara informationen i rotkatalogen eller i sin README-fil.
+141	Om verket saknar licens har du inte rätt att kopiera det. Om du tror att det är ett misstag och upphovsmannen tydligt avsåg att du skulle kunna kopiera verket bör du kontakta personen och be om en licens. Du kan hänvisa till <https://reuse.software>.
+142	Kan jag redigera upphovsrättsmeddelanden och ansvarsfriskrivningar för licenser? {#edit-copyright-and-licensing}
+143	Om du upptäcker att information är felaktig får du rätta den. Annars är det vanligtvis bäst att låta upphovsrättsmeddelanden och ansvarsfriskrivningar för licenser vara oförändrade. Det finns dock ingen lösning som passar alla situationer.
+144	Kan jag ta bort licens- och upphovsrättsinformation från minifierad kod (t.ex. JavaScript)? {#minified}
+145	Det går, men du bör förmodligen låta bli. Många minifierare har ett alternativ för att behålla kommentaren i rubriken. Använd det om det finns, särskilt om licensen kräver att du inkluderar en ansvarsfriskrivning.
+146	<!-- REUSE-IgnoreEnd -->\n
+147	Handledning för att uppfylla REUSE-kraven
+148	Välj och tillhandahålla licenser
+149	Lägg till information om upphovsrätt och licens till varje fil
+150	Bekräfta att REUSE-kraven är uppfyllda
+151	I den här handledningen antar vi att katalogen för ditt projekt ser ut så här:
+152	Det första du behöver göra är att [välja en licens]({{< relref\n"faq.md#which-license" >}}). I den här handledningen antar vi att du valde GNU General Public License (GPL) v3.0 eller en senare version. Du behöver också lägga licensen i projektets katalog.\n
+153	{{< box-tool >}}\n
+154	{{< /box-tool >}}\n
+155	Efter taggen `SPDX-License-Identifier` följer ett [giltigt SPDX-licensuttryck](https://spdx.org/specifications), vanligtvis bara licensens SPDX-identifierare.
+156	I exempelprojektet redigerar du också `Makefile` och `README.md` med informationen i huvudet, men med motsvarande kommentarsyntax.
+157	[Dokumentationen för REUSE-verktyget](https://reuse.readthedocs.io/) beskriver installation och användning.
+158	Vår [hjälp för utvecklare](https://reuse.software/dev/) listar resurser för programmerare, till exempel verktyget, API:et och hur du lägger in kontroller i CI/CD-arbetsflöden.
+159	Om ingen av länkarna ovan besvarade din fråga kan du kontakta oss genom att
+160	öppna ett ärende på [reuse-website](https://github.com/fsfe/reuse-website) för frågor om handledningen, vanliga frågor eller specifikationen,
+161	eller [skicka ett e-postmeddelande till FSFE](https://fsfe.org/contact). Vi föredrar ärenden eftersom andra kan söka efter dem offentligt.
+162	Tack för ditt värdefulla bidrag till att göra programvara återanvändbar!
+163	REUSE-praxis – version 1.2
+164	1. Tillhandahåll den exakta texten för varje licens som används
+165	Licenser för fri programvara och programvara med öppen källkod är standardiserade och har standardtexter. Oavsett vilken licens du använder bör du inkludera licenstexten i projektet. Inkludera också licenstexten för kod som kan ha en annan licens och ändra inte licenstexterna för annan programvara som du inkluderar.
+166	Om projektet bara innehåller kod under en licens kan du lägga licenstexten i en fil som heter `LICENSE`, `LICENCE` eller `COPYING` i förrådets rotkatalog. Vid behov kan du lägga till ett filnamnssuffix, till exempel `LICENSE.md`.
+167	Eftersom många projekt innehåller kod under olika licenser är det ofta opraktiskt att lägga alla licenser i rotkatalogen. Skapa då katalogen `LICENSES` där och lägg licenstexten för varje använd licens i den.
+168	Du måste inkludera alla licenser som används i projektet och får aldrig ändra licenstexter, även om de är mycket lika befintliga texter.
+169	Vissa licenser, till exempel BSD 2 Clause, måste anpassas med upphovsrättsinnehavarens namn i licenstexten. Projektet kan därför innehålla flera versioner av samma BSD 2 Clause-licens om Alice har skrivit vissa delar och Bob andra. Då blir det två olika licensfiler även om den enda skillnaden är upphovsrättsinnehavaren.
+170	> ### Tänk på\n>  \n
+171	> * Ändra inga licenstexter. Använd dem ordagrant.\n> * Ta inte bort några licenstexter. Inkludera licenstexterna för all programvara.\n> * Använd konsekventa filnamn för licenserna så att du kan hänvisa till dem från källkodsfilerna.\n
+172	[^1]: https://spdx.org/licenses/ [^2]: https://github.com/spdx/license-list
+173	<br />\n<br />\n<br />\n
+174	2. Inkludera ett upphovsrättsmeddelande och en licens i varje fil
+175	Se till att alla filer i projektet har ett licenshuvud och att alla licenshuvuden har samma format. Även om projektets licenshuvuden ser annorlunda ut än andra projekts är det bra att ha en enhetlig stil. Ta dock inte bort information ur befintliga huvuden.
+176	Källkodsfiler återanvänds ofta i flera projekt eller för andra ändamål och kan på så sätt hamna i förråd långt från sitt ursprung. Varje fil bör därför själv innehålla tillräcklig upphovsrättsinformation.
+177	Ditt licenshuvud bör innehålla upphovsrättsmeddelanden, en `SPDX-License-Identifier` enligt SPDX-standarden och en `License-Filename`-tagg enligt REUSE-praxis.
+178	Upphovsrättsmeddelanden i ett licenshuvud bör ha ett enhetligt format och sorteras efter år. De bör ange den faktiska upphovsrättsinnehavaren, som kan vara en organisation snarare än upphovsmannen. Till exempel
+179	 /*\n  * Copyright (c) 2017 Alice Commit <alice@example.com>\n  * Copyright (c) 2009-2016 Bob Denver <bob@example.com>\n  * Copyright (c) 2007 Company Example <charlie@example.com>\n  * \n  * SPDX-License-Identifier: BSD-2-Clause\n  * License-Filename: LICENSES/BSD-2-Clause_Charlie.txt\n  */\n
+180	Taggen `License-Filename` ska ange en beständig URL eller ett filnamn i förrådet där själva licenstexten finns. Det är mer precist än SPDX-identifieraren och säkerställer att varje källfil hänvisar till hela licenstexten. Taggen kan upprepas om flera licensfiler är relevanta.
+181	Information om projektets praxis bör finnas i README eller en liknande fil.
+182	Om projektet innehåller binärfiler eller källkodsfiler där kommentarer inte kan placeras bör du tillhandahålla informationen separat på något av följande två sätt.
+183	Om du har filer med olika upphovsrättsmeddelanden och licenser bör du för varje fil med namnet `FILENAME` inkludera textfilen `FILENAME.license`. Den ska innehålla ett upphovsrättshuvud i det format du brukar använda.
+184	Om du har många sådana filer med samma upphovsrättsmeddelande och licens kan du i stället använda formatet [DEP-5/copyright](https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/) och lägga till en enda upphovsrättsfil som dokumenterar dem.
+185	Om du vill ange licensen för en utdatafil som saknas i förrådet men skapas när projektet byggs kan du inkludera en `.license`-fil utan motsvarande binärfil.
+186	Du kan dokumentera upphovsrätt genom att förlita dig på versionskontrollsystemet, men då krävs särskild omsorg. Versionskontrollsystem registrerar vanligtvis upphovsmannaskap, inte upphovsrätt.
+187	Om ett projekt använder versionskontrollsystemet för att förmedla upphovsrättsinformation måste du göra följande.
+188	Se till att versionskontrollsystemet är offentligt tillgängligt och vidta åtgärder[^3] för att det ska förbli så,
+189	ge en länk från varje huvud tillbaka till originalfilen i versionskontrollsystemet,
+190	se till att relevanta metadata från versionskontrollsystemet för att fastställa upphovsrätten följer med även om någon kopierar källkodsförrådet utan systemets metadata, till exempel som en tar-fil. Det kan ske genom en materialförteckning (se nedan), en automatiskt genererad loggfil eller liknande,
+191	se till att metadata för incheckningarna återspeglar den faktiska upphovsrätten. Det är särskilt viktigt om projektet tar emot kod via e-postlistor, felspårare eller liknande, där den ursprungliga upphovsrättsinnehavaren inte själv skickar koden till versionskontrollsystemet eller där en organisation snarare än upphovsmannen innehar upphovsrätten.
+192	Ett lämpligt huvud i det här fallet kan se ut så här
+193	 /*\n  * This file is part of project X. It's copyrighted by the contributors\n  * recorded in the version control history of the file, available from\n  * its original location http://git.example.com/X/filename.c\n  * \n  * SPDX-License-Identifier: BSD-2-Clause\n  * License-Filename: LICENSES/BSD-2-Clause_Charlie.txt\n  */\n
+194	> ### Tänk på\n> \n> * Använd en enhetlig stil för huvudena i hela projektet.\n> * Ta inte bort befintliga huvuden, lägg bara till information.\n> * Överväg att använda versionskontrollsystem för att dokumentera upphovsrättsinnehavare.\n> * Håll versionskontrollsystemet offentligt om du använder det på detta sätt.\n> * Hänvisa till licenstexten och SPDX-identifieraren från varje källkodsfil.\n
+195	[^3]: Inrätta en projektstyrning som värnar offentlig åtkomst, granska material som läggs till för att minska risken för att det måste tas bort, inkludera bara material under en fri licens för öppen källkod så att det kan kopieras och arkiveras fritt och se till att institutioner för långsiktigt bevarande av programkod, till exempel Software Heritage, arkiverar projektet.
+196	3. Tillhandahåll en förteckning över inkluderad programvara
+197	Utöver projektets licensfiler och upphovsrättsinformationen på filnivå kan du inkludera en materialförteckning, men bara om den genereras automatiskt.
+198	En materialförteckning kan vara mycket omfattande och komplicerad och därmed svår att underhålla. Om den inte genereras automatiskt är det stor risk att någon glömmer att uppdatera den vid ändringar. Då är det bäst att avstå från förteckningen och enbart använda informationen som hör till källkodsfilerna.
+199	Om du har ett sätt att automatiskt skapa en materialförteckning och väljer att göra det bör du generera den från den mest tillförlitliga informationen om varje fil i projektet. Det omfattar upphovsrättsinformation i versionskontrollsystem och licenser i filer med ett standardhuvud eller ett separat huvud.
+200	Du kan också välja att ta med utdatafilerna som skapas när projektet kompileras. Då kan materialförteckningen visa vilken licens som gäller för utdatafilerna utifrån den källkod som ingår.
+201	Materialförteckningen bör följa SPDX-specifikationen och finnas i en fil som heter `LICENSE.spdx` i förrådets rotkatalog.
+202	> ### Tänk på\n>\n> * Skapa ingen materialförteckning om du inte kan generera den automatiskt.\n> * Om du genererar en automatiskt är det bra att inkludera den.\n> * Låt materialförteckningen följa SPDX-specifikationen.\n> * Kör gärna projektet genom ScanCode eller FOSSology för att kontrollera att verktygen kan tolka projektets licensiering.\n
+203	REUSE-praxis – version 2.0
+204	Licenser för fri programvara och programvara med öppen källkod är standardiserade och har standardtexter. Oavsett vilken licens du använder bör du inkludera licenstexten i projektet.
+205	Det enklaste sättet att tillhandahålla en oförändrad licens är att kopiera den ordagrant från [detta licensförråd](https://github.com/spdx/license-list), som underhålls av SPDX-arbetsgruppen. Gruppen underhåller en [lista över vanliga licenser][spdx-licenses].
+206	Om projektet bara innehåller kod under en licens kan du lägga licenstexten i en fil som heter `LICENSE`, `LICENCE`, `COPYING` eller `COPYRIGHT` i förrådets rotkatalog. Du kan också lägga till ett suffix, till exempel `LICENSE.txt`.
+207	Vissa licenser, till exempel BSD 2 Clause, finns i många varianter där den enda skillnaden är upphovsrättsinnehavarens namn i licenstexten. Ditt projekt kan därför innehålla flera versioner av samma BSD 2 Clause-licens om Alice har skrivit vissa delar och Bob andra. Då behövs två olika licensfiler även om den enda skillnaden är upphovsrättsinnehavaren.
+208	När du har lagt till alla licensfiler bör de matcha globmönstret `{LICENSE*, LICENCE*, COPYING*, COPYRIGHT*, LICENSES/**}`. Det är de vanligaste platserna för licenser. Om du placerar licensen någon annanstans kan både människor och datorer missa den.
+209	För att kunna hänvisa till licensfilen från källkoden bör du lägga in varje licens SPDX-identifierare, till exempel `GPL-3.0` eller `MIT`, i motsvarande licensfil. Det enklaste sättet är att ta med licensens namn i filnamnet.
+210	Om det inte går att byta namn på filen, till exempel om du vill ha licenstexten i `COPYING`, bör du lägga till ett huvud i tagg-värde-format. Du kan lägga huvudet i själva licensfilen eller i en fil med samma namn och suffixet `.license`. Huvudet måste innehålla taggen `Valid-License-Identifier` med licensens SPDX-identifierare som värde. Det bör avslutas med taggen `License-Text`, som markerar början på licensen. Huvudet får innehålla andra taggar.
+211	Här är ett exempel på en MIT-licensfil som anger att alla hänvisningar till SPDX-identifieraren `MIT` bör peka på den här licensfilen.
+212	Valid-License-Identifier: MIT\nLicense-Text:\n\nMIT License\n\nCopyright (c) <year> <copyright holders>\n\nPermission is hereby granted, free of charge, to any person obtaining a\ncopy of this software and associated documentation files (the "Software"),\n etc...\n
+213	Identifieraren bör finnas i SPDX-licenslistan. Själva licenstexten behöver dock inte vara utgiven under den licensen, och taggen gör inte heller något sådant påstående.
+214	Licensidentifieraren kan upprepas om samma licensfil används med flera licensidentifierare. Exemplet nedan gäller `GPL-2.0` och `GPL-2.0+`, men observera att det inte är obligatoriskt att ange `GPL-2.0+` separat.
+215	Valid-License-Identifier: GPL-2.0\nValid-License-Identifier: GPL-2.0+\n
+216	Om licensen saknas i SPDX-licenslistan eller är en ändrad version av en licens i listan bör du skapa en egen identifierare på formen `LicenseRef-<unique_code>`.
+217	Valid-License-Identifier: LicenseRef-MyLicense\n
+218	Om källkoden innehåller undantag, till exempel [Classpath-undantag 2.0](https://spdx.org/licenses/Classpath-exception-2.0.html), kan du lägga dem på samma plats som licenserna. Använd samma huvudformat eller taggarna `SPDX-Exception-Identifier` och `Exception-Text`. Här är ett exempel på ett giltigt undantag.
+219	SPDX-Exception-Identifier: Classpath-exception-2.0\nException-Text:\n\n Linking this library statically or dynamically with other modules is\n making a combined work based on this library. Thus, the terms and\n conditions of the GNU General Public License cover the whole combination. \n
+220	> * Ändra inga licenstexter. Använd dem ordagrant.\n> * Ta inte bort några licenstexter. Inkludera licenstexterna för all programvara.\n> * Ta med SPDX-identifieraren i varje licensfil, antingen i filnamnet eller i ett huvud, så att källkodsfilerna kan hänvisa till licensen.\n
+221	[spdx-licenses]: https://spdx.org/licenses/
+222	Källkodsfiler återanvänds ofta i flera projekt eller för andra ändamål och kan på så sätt hamna i förråd långt från sitt ursprung. Se därför till att alla filer i projektet har ett kommentarshuvud som förmedlar filens upphovsrätts- och licensinformation.
+223	Det rekommenderas starkt att du använder ett enhetligt format för huvudena i alla filer. Ta dock inte bort information ur huvuden i filer som du inte är ensam upphovsman till.
+224	Du måste förmedla källkodsfilens licensinformation på ett standardiserat sätt så att datorer kan tolka den. Det kan du göra med taggen `SPDX-License-Identifier` följd av ett SPDX-uttryck enligt SPDX-specifikationerna.
+225	Upphovsrättsmeddelanden i ett kommentarshuvud bör ha ett enhetligt format och sorteras efter år. De bör ange den faktiska upphovsrättsinnehavaren, som kan vara en organisation snarare än upphovsmannen. Till exempel
+226	 /*\n  * Copyright (c) 2017 Alice Commit <alice@example.com>\n  * Copyright (c) 2009-2016 Bob Denver <bob@example.com>\n  * Copyright (c) 2007 Company Example <charlie@example.com>\n  * \n  * SPDX-License-Identifier: GPL-2.0\n  */\n
+227	Information om projektets praxis bör finnas i README eller en liknande fil. Det kan räcka att länka till denna praxis.
+228	Alla källkodsfiler som ingår i projektets slutliga bygge måste innehålla upphovsrätts- och licensinformation, oavsett om de ingår oförändrade, ändrade, delvis eller i kompilerad form. Om du inte kan lägga till ett huvud i filen för att den är en binärfil eller formatet inte stöder kommentarer måste du ange informationen separat på något av tre sätt.
+229	Du kan lägga till en textfil som heter `FILENAME.license` och lagra ditt vanliga kommentarshuvud där med all information som behövs för att ange licensen för filen `FILENAME`.
+230	Om du har många sådana filer med samma upphovsrättsmeddelande och licens kan du i stället använda formatet [DEP-5/copyright](https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/) och lägga till ett enda upphovsrättsmeddelande som dokumenterar filerna.
+231	Om du kan generera en förteckning över inkluderade filer automatiskt i SPDX-format (se praxis 3) kan du använda den utan att separat inkludera en `.license`-fil eller en DEP-5/copyright-fil.
+232	Om projektet innehåller dokumentation som inte ingår i den slutliga byggartefakten uppmuntras du att inkludera licensinformation även för den, men du måste inte göra det.
+233	Om källkoden omfattas av en licens som `BSD-2-Clause`, där licenstexterna kan skilja sig åt för olika upphovsrättsinnehavare, bör du hänvisa till den specifika licensen varje gång. Hänvisa därför till `LicenseRef-BSD-2-Clause-Alice` för filer av Alice och till `LicenseRef-BSD-2-Clause-Evil-Corp` för filer av Evil Corp. Inkludera båda licenserna separat i `LICENSES` (se praxis 1).
+234	se till att versionskontrollsystemet är offentligt tillgängligt och vidta åtgärder[^1] för att det ska förbli så,
+235	se till att relevanta metadata från versionskontrollsystemet för att fastställa upphovsrätten ändå följer med om någon kopierar källkodsförrådet utan systemets metadata, till exempel som en tar-fil. Det kan ske genom en materialförteckning (se nedan), en automatiskt genererad loggfil eller liknande,
+236	 /*\n  * This file is part of project X. It's copyrighted by the contributors\n  * recorded in the version control history of the file, available from\n  * its original location http://git.example.com/X/filename.c\n  * \n  * SPDX-License-Identifier: GPL-3.0\n  */\n
+237	> ### Tänk på\n> \n> * Använd en enhetlig stil för huvudena i hela projektet.\n> * Ta inte bort befintliga huvuden, lägg bara till information.\n> * Överväg att använda versionskontrollsystem för att dokumentera upphovsrättsinnehavare.\n> * Håll versionskontrollsystemet offentligt om du använder det på detta sätt.\n> * Hänvisa till SPDX-identifieraren från varje källkodsfil.\n> * Dokumentera upphovsrättsinformation i varje källkodsfil.\n> * Inkludera även licens- och upphovsrättsinformation för filer som inte kan innehålla ett korrekt huvud, antingen i en separat .license-fil eller enligt DEP-5/copyright-specifikationen.\n
+238	[^1]: Inrätta en projektstyrning som värnar offentlig åtkomst, granska material som läggs till för att minska risken för att det måste tas bort, inkludera bara material under en fri licens för öppen källkod så att det kan kopieras och arkiveras fritt och se till att institutioner för långsiktigt bevarande av programkod, till exempel Software Heritage, arkiverar projektet.
+239	Utöver projektets licensfiler och upphovsrättsinformationen på filnivå kan du inkludera en materialförteckning, men bara om den genereras automatiskt.
+240	En materialförteckning kan vara mycket omfattande och komplicerad och därmed svår att underhålla. Om den inte genereras automatiskt är det stor risk att någon glömmer att uppdatera den vid ändringar. Då är det bäst att avstå från förteckningen och enbart använda informationen som hör till källkodsfilerna.
+241	Om du kan skapa en materialförteckning automatiskt och väljer att göra det bör du generera den från den mest tillförlitliga informationen om varje fil i projektet. Det omfattar upphovsrättsinformation i versionskontrollsystem och licenser i filer med ett standardhuvud eller med huvudet i en separat licensfil.
+242	Du kan också välja att ta med utdatafilerna som skapas när projektet kompileras. Då kan materialförteckningen visa vilken licens som gäller för utdatafilerna utifrån den källkod som ingår.
+243	Materialförteckningen bör följa SPDX-specifikationen och finnas i en fil som heter `LICENSE.spdx` i förrådets rotkatalog.
+244	> ### Tänk på\n> \n> * Skapa ingen materialförteckning om du inte kan generera den automatiskt.\n> * Om du genererar en automatiskt är det bra att inkludera den.\n> * Låt materialförteckningen följa SPDX-specifikationen.\n> * Kör gärna projektet genom ScanCode eller FOSSology för att kontrollera att verktygen kan tolka projektets licensiering.\n
+245	REUSE-specifikationen – version 3.0
+246	Den här specifikationen definierar en standardiserad metod för att ange upphovsrätt och licensiering för programvaruprojekt. Målet är att varje fil i ett projekt ska ha entydig upphovsrätts- och licensinformation som kan läsas av både människor och maskiner. Helst bäddas informationen in i varje fil så att den bevaras när tredje part kopierar och återanvänder filen.
+247	Specifikationen tillämpar [IETF RFC 2119: Key words for use in RFCs to Indicate Requirement Levels](https://tools.ietf.org/html/rfc2119).
+248	Definitioner
+249	Här följer definitionerna av några av termerna som används i specifikationen.
+250	Projekt – varje innehållsenhet som kan förknippas med en programvarudistribution. Ett projekt består vanligtvis av en eller flera filer. Det kallas ibland också paket.
+251	Licensfil – en fil som innehåller en licenstext.
+252	Upphovsrätts- och licensinformation – information som anger upphovsrättsinnehavarna till en fil eller ett verk och beskriver vilka licenser filen eller verket tillhandahålls under.
+253	SPDX-specifikationen – SPDX-specifikationen, version 2.1, som finns på <https://spdx.org/specifications>.
+254	SPDX-identifierare – SPDX-identifierare i kortform enligt SPDX-specifikationen. Se även <https://spdx.org/ids> för en kort introduktion och exempel.
+255	SPDX-licensuttryck – enligt definitionen i SPDX-specifikationen.
+256	SPDX-licenslistan – en lista över vanligt förekommande licenser och undantag som finns på <https://spdx.org/licenses/>.
+257	DEP5 – [maskinläsbar `debian/copyright`-fil, version 1.0](https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/). Om REUSE-specifikationen och DEP5 anger olika saker har REUSE-specifikationen företräde. Det gäller särskilt taggarna `Copyright` och `License`.
+258	Licensfiler
+259	Ett projekt MÅSTE inkludera en licensfil för varje licens som projektets filer omfattas av.
+260	Varje licensfil MÅSTE placeras i katalogen `LICENSES/` i projektets rotkatalog. Licensfilens namn MÅSTE vara licensens SPDX-identifierare följd av ett lämpligt filnamnssuffix, till exempel `LICENSES/GPL-3.0-or-later.txt`. Licensfilen MÅSTE vara i ren text.
+261	Om en licens saknas i SPDX-licenslistan MÅSTE dess SPDX-identifierare vara `LicenseRef-[idstring]` enligt SPDX-specifikationen.
+262	Ett projekt FÅR INTE inkludera licensfiler för licenser som ingen av projektets filer omfattas av.
+263	Allt som gäller licenser i detta avsnitt gäller även licensundantag. Det går dock INTE att ha ett licensundantag som saknas i SPDX-licenslistan.
+264	Upphovsrätts- och licensinformation
+265	Varje fil i projektet MÅSTE ha tillhörande upphovsrätts- och licensinformation, med undantag för följande filer.
+266	Licensfilerna.
+267	Filerna som tillhör projektets versionskontrollsystem, till exempel `.git/`.
+268	Filerna som versionskontrollsystemet ignorerar, till exempel filer som anges i `.gitignore`.
+269	Filerna i katalogen `.reuse/` i projektets rotkatalog. Katalogen FÅR ENDAST innehålla filer som behövs för att REUSE-verktyget ska fungera.
+270	Det finns två sätt att koppla upphovsrätts- och licensinformation till en fil.
+271	Kommentarshuvuden
+272	För att använda denna metod MÅSTE varje ren textfil som kan innehålla kommentarer ha kommentarer överst i filen (ett kommentarshuvud) som anger filens upphovsrätts- och licensinformation.
+273	Om en fil inte är en ren textfil eller inte tillåter kommentarer BÖR kommentarshuvudet med filens upphovsrätts- och licensinformation finnas i en intilliggande fil med samma namn och tillägget `.license`, till exempel `cat.jpg.license` om originalfilen heter `cat.jpg`.
+274	Kommentarshuvudet MÅSTE innehålla en eller flera `SPDX-FileCopyrightText`-taggar och en eller flera `SPDX-License-Information`-taggar. Efter en tagg följer ett kolon och ett textvärde, och raden avslutas med en nyrad.
+275	Efter taggen `SPDX-FileCopyrightText` MÅSTE ett upphovsrättsmeddelande följa enligt beskrivningen i <!-- FIXME: Refer to an internal section -->. 
+276	I stället för taggen `SPDX-FileCopyrightText` FÅR symbolen `©` eller ordet `Copyright` användas. Då behövs inget kolon.
+277	Efter taggen `SPDX-License-Identifier` MÅSTE ett giltigt SPDX-licensuttryck som beskriver filens licensiering följa, till exempel `SPDX-License-Identifier: GPL-3.0-or-later OR Apache-2.0`. Om separata delar av filen har olika licenser MÅSTE en separat `SPDX-License-Identifier`-tagg inkluderas för varje del.
+278	Ett exempel på ett kommentarshuvud
+279	# SPDX-FileCopyrightText: 2016, 2018-2019 Jane Doe <jane@example.com>\n# SPDX-FileCopyrightText: 2019 Example Company\n#\n# SPDX-License-Identifier: GPL-3.0-or-later\n
+280	DEP5
+281	Upphovsrätts- och licensinformation FÅR också kopplas till en fil via en DEP5-fil. Metoden är avsedd för stora kataloger där det är omöjligt eller olämpligt att lägga ett kommentarshuvud i varje fil eller i tillhörande `.license`-filer.
+282	DEP5-filen MÅSTE heta `dep5` och lagras i katalogen `.reuse/` i projektets rotkatalog, alltså `.reuse/dep5`.
+283	Efter taggen `License` MÅSTE ett giltigt SPDX-licensuttryck som beskriver de berörda filernas licensiering följa.
+284	Efter taggen `Copyright` MÅSTE ett upphovsrättsmeddelande enligt beskrivningen i <!-- FIXME: Refer to an internal section --> följa.
+285	Ett exempel på en DEP5-fil
+286	Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\nUpstream-Name: Project\nUpstream-Contact: Jane Doe <jane@example.com>\nSource: https://example.com/jane/project\n\nFiles: po/*\nCopyright: 2019 Translation Company\nLicense: GPL-3.0-or-later\n
+287	Format för upphovsrättsmeddelanden
+288	Ett upphovsrättsmeddelande MÅSTE inledas med en tagg, symbol eller ett ord som betecknar ett upphovsrättsmeddelande enligt denna specifikation.
+289	Upphovsrättsmeddelandet MÅSTE innehålla upphovsrättsinnehavarens namn. Det BÖR innehålla publiceringsåret och innehavarens kontaktadress. Ordningen BÖR vara år, namn, kontaktadress.
+290	Publiceringsåret FÅR anges som ett enskilt år, flera år eller ett årsintervall.
+291	Upphovsrättsinnehavaren FÅR vara en person, en lista över personer, en grupp, en juridisk person eller någon annan beteckning som gör innehavaren lätt att identifiera.
+292	En eventuell kontaktadress BÖR stå inom vinkelparenteser.
+293	Exempel på giltiga upphovsrättsmeddelanden
+294	Den här specifikationen definierar en standardiserad metod för att ange upphovsrätt och licensiering för programvaruprojekt. Målet är att varje fil i ett projekt ska ha fullständig och entydig upphovsrätts- och licensinformation som kan läsas av både människor och maskiner. Helst bäddas informationen in i varje fil så att den bevaras när tredje part kopierar och återanvänder filen.
+295	Licensinformation – information som anger upphovsrättsinnehavarna till en fil eller ett verk och beskriver vilka licenser filen eller verket tillhandahålls under.
+296	Upphovsrättsmeddelande – en textrad som förmedlar en innehavares upphovsrätt. Formatet definieras i avsnittet [Format för upphovsrättsmeddelanden](#format-of-copyright-notices).
+297	Licensfilerna som lagras i katalogen `LICENSES/`.
+298	`COPYING` och `LICENSE`, med eller utan filändelser.
+299	Filerna som versionskontrollsystemet ignorerar, till exempel filer som anges i `.gitignore`.
+300	Symboliska länkar och tomma filer på noll byte.
+301	SPDX-dokument i de olika format som definieras i [SPDX-specifikationen, klausul 4.4](https://spdx.github.io/spdx-spec/v2.3/conformance/#44-standard-data-format-requirements), till exempel `sbom.spdx.json`.
+302	Kommenterbar fil – en ren textfil som kan innehålla kommentarer.
+303	Kodavsnitt – en del av texten i en kommenterbar fil som omfattas av annan licensinformation.
+304	Fil som inte kan kommenteras – en ren textfil som inte kan innehålla kommentarer eller en fil som inte är ren text.
+305	SPDX-specifikationen – SPDX-specifikationen, version 2.3, som finns på <https://spdx.org/specifications>.
+306	SPDX-licensidentifierare – SPDX-identifierare i kortform enligt SPDX-specifikationen. Se även <https://spdx.org/ids> för en kort introduktion och exempel.
+307	SPDX-licensuttryck – enligt SPDX-specifikationen, bilaga D, på <https://spdx.github.io/spdx-spec/v2.3/SPDX-license-expressions/>.
+308	TOML – ett konfigurationsfilsformat som beskrivs på <https://toml.io/en/v1.0.0>.
+309	Licensfiler
+310	Ett projekt MÅSTE inkludera en licensfil för varje licens som de omfattade filerna har.
+311	Varje licensfil MÅSTE placeras i katalogen `LICENSES/` i projektets rotkatalog. Filnamnet MÅSTE bestå av licensens SPDX-identifierare följd av en lämplig filändelse, till exempel `LICENSES/GPL-3.0-or-later.txt`. Licensfilen MÅSTE vara i ren text.
+312	Om en licens saknas i SPDX-licenslistan MÅSTE dess SPDX-licensidentifierare vara `LicenseRef-[idstring]` enligt SPDX-specifikationen, klausul 10 på <https://spdx.github.io/spdx-spec/v2.3/other-licensing-information-detected/>.
+313	Ett projekt FÅR INTE inkludera licensfiler för licenser som ingen av projektets filer omfattas av. Katalogen `LICENSES/` FÅR INTE innehålla några andra filer.
+314	För att undvika tvivel innebär detta i praktiken att det MÅSTE finnas en licensfil enligt detta avsnitt för varje licens och undantag som ingår i ett SPDX-licensuttryck i licensinformationen för någon omfattad fil.
+315	Du FÅR inkludera en fil som heter `COPYING` eller `LICENSE`, med eller utan filändelse, i projektet för att följa andra standarder, konventioner eller verktyg. Filerna FÅR innehålla en kopia av licenstexten, en sammanfattning av licensieringen eller något annat. REUSE-verktyget ignorerar dessa filer.
+316	Licensinformation
+317	Varje omfattad fil MÅSTE ha tillhörande licensinformation. Du kan koppla licensinformation till en fil på följande sätt.
+318	REUSE.toml
+319	DEP5 (föråldrad)
+320	REUSE.toml och DEP5 utesluter varandra. Du FÅR INTE använda båda samtidigt.
+321	Du kan också koppla licensinformation till kodavsnitt inuti filer.
+322	Där det är möjligt BÖR du försöka använda kommentarshuvuden för att förmedla filens licensinformation. Jämfört med andra metoder är huvudena tydligare och den tillhörande licensinformationen bevaras bättre när filen flyttas eller kopieras.
+323	För att använda denna metod MÅSTE en kommenterbar fil ange sin licensinformation i ett kommentarshuvud. Licensinformationen BÖR stå så nära filens början som möjligt i ett kommentarshuvud. Den kommenterbara filen BÖR använda UTF-8.
+324	För filer som inte kan kommenteras MÅSTE kommentarshuvudet med filens licensinformation finnas i en intilliggande textfil med samma namn och tillägget `.license`, till exempel `cat.jpg.license` om originalfilen heter `cat.jpg`. Den intilliggande filen BÖR använda UTF-8.
+325	`.license`-filer FÅR användas med kommenterbara filer, men det REKOMMENDERAS fortfarande att kommentarshuvuden placeras i de kommenterbara filerna.
+326	Kommentarshuvudet MÅSTE innehålla ett eller flera upphovsrättsmeddelanden och ett eller flera `SPDX-License-Identifier`-par med tagg och värde. Efter taggen följer ett kolon och ett textvärde, och raden avslutas med en nyrad.
+327	Efter taggen `SPDX-License-Identifier` MÅSTE ett giltigt SPDX-licensuttryck som beskriver filens licensiering följa, till exempel `SPDX-License-Identifier: GPL-3.0-or-later OR Apache-2.0`.
+328	# SPDX-FileCopyrightText: 2016, 2018-2019 Jane Doe <jane@example.com>\n# SPDX-FileCopyrightText: 2019 Example Organisation\n#\n# SPDX-License-Identifier: GPL-3.0-or-later\n
+329	Kommentarer i kodavsnitt
+330	Ibland gäller licensinformationen bara ett visst kodavsnitt i stället för hela den kommenterbara filen. Då MÅSTE SPDX-taggar för kodavsnitt användas för avsnittet enligt [SPDX-specifikationen, bilaga H](https://spdx.github.io/spdx-spec/v2.3/file-tags/#h3-snippet-tags-format). Det innebär att upphovsrättsmeddelanden i kodavsnitt MÅSTE ha prefixet `SPDX-SnippetCopyrightText`.
+331	Liksom i kommentarshuvuden BÖR SPDX-taggarna för kodavsnitt skrivas som kommentarer.
+332	Ett kodavsnitt BÖR innehålla både ett upphovsrättsmeddelande och ett SPDX-licensuttryck.
+333	# SPDX-SnippetBegin\n# SPDX-SnippetCopyrightText: 2022 Jane Doe <jane@example.com>\n# SPDX-License-Identifier: MIT\n\nprint("Hello, world!")\n\n# SPDX-SnippetEnd\n
+334	Ignoreringsblock
+335	Om licensinformation anges i en fil utan att beskriva filens eller kodavsnittets faktiska licens eller upphovsrätt, till exempel som del av ett utmatningskommando eller dokumentation, BÖR dessa förekomster placeras mellan två kommentarer, `REUSE-IgnoreStart` och `REUSE-IgnoreEnd`. REUSE-verktyget ignorerar då all licensinformation mellan kommentarerna. Tekniken FÅR INTE användas för att ignorera giltig licensinformation.
+336	Ett exempel på ett ignorerat block
+337	# SPDX-FileCopyrightText: 2021 Jane Doe\n#\n# SPDX-License-Identifier: GPL-3.0-or-later\n\n# REUSE-IgnoreStart\necho "SPDX-FileCopyrightText: $(date +'%Y') John Doe" > file.txt\necho "SPDX-License-Identifier: MIT" > file.txt\n# REUSE-IgnoreEnd\n
+338	Licensinformation FÅR kopplas till en fil via en `REUSE.toml`-fil, som MÅSTE vara en giltig TOML-fil. Metoden är avsedd för stora kataloger där det är omöjligt eller olämpligt att lägga ett kommentarshuvud i varje fil eller i tillhörande `.license`-filer.
+339	En `REUSE.toml`-fil FÅR finnas i valfri katalog och kan omfatta filer i katalogen eller längre ned. Du FÅR ha flera `REUSE.toml`-filer i olika kataloger.
+340	Nyckeln `version` (OBLIGATORISK) MÅSTE ha ett heltalsvärde som anger filens schemaversion. Den här specifikationen beskriver version 1 av `REUSE.toml`.
+341	Varje `[[annotations]]`-tabell kopplar licensinformation till noll eller flera omfattade filer. Den har följande nycklar.
+342	`path` (OBLIGATORISK), en sträng eller lista med strängar som representerar sökvägar. En sökväg MÅSTE använda snedstreck som avgränsare. Den BÖR motsvara en eller flera omfattade filer relativt katalogen med `REUSE.toml`. En sökväg som motsvarar en obefintlig eller ej omfattad fil ignoreras. Den MÅSTE peka på en plats i katalogen med `REUSE.toml` eller längre ned. Den FÅR använda globmönster för att matcha flera omfattade filer i ett uttryck. Följande regler gäller.
+343	`*` matchar allt utom snedstreck, alltså sökvägsavgränsare.
+344	`**` och `**/` matchar allt, inklusive snedstreck, alltså sökvägsavgränsare.
+345	För att maskera en asterisk och ta med den ordagrant anger du `\\` före den. Du kan inte ange `\` före den eftersom det är ogiltig TOML. Använd `\\\\` för att ta med ett omvänt snedstreck ordagrant. `\\` följt av ett annat tecken motsvarar i praktiken att bara skriva det tecknet.
+346	`precedence` (VALFRI), en bokstavlig sträng. Den anger företrädesordningen för licensinformation mellan `REUSE.toml` och de omfattade filerna i tabellen, samt mellan flera `REUSE.toml`-filer som innehåller licensinformation för samma omfattade fil. Möjliga värden följer nedan.
+347	`closest` är standardvärdet när `precedence` saknas. Det innebär att licensinformationen i de omfattade filerna eller deras intilliggande `.license`-filer ska användas om den finns. Annars används informationen i tabellen i den närmaste `REUSE.toml` som omfattar filen. Algoritmen tillämpas separat på upphovsrätt och licensiering. Om en tabell för samma fil i en närmare `REUSE.toml` har värdet `override` gäller det och `closest` ignoreras. Detta fungerar som ett reservval.
+348	`aggregate` innebär att licensinformationen i tabellen alltid kopplas till tabellens omfattade filer. Därefter tillämpas också logiken för `closest`.
+349	`override` innebär att licensinformationen i tabellen kopplas till de omfattade filerna och att annan licensinformation närmare filerna ignoreras. Tabellen i den `REUSE.toml` som ligger närmast projektets rotkatalog har företräde.
+350	`SPDX-FileCopyrightText` (VALFRI), en sträng eller lista med strängar. Varje sträng MÅSTE vara ett upphovsrättsmeddelande som kopplas till tabellens omfattade filer. Upphovsrättsmeddelandets prefix FÅR utelämnas.
+351	`SPDX-License-Identifier` (VALFRI), en sträng eller lista med strängar. Varje sträng MÅSTE vara ett giltigt SPDX-licensuttryck som beskriver licensieringen av tabellens omfattade filer.
+352	Även om nycklarna för att koppla licensinformation till den omfattade filen är VALFRIA MÅSTE den fullständiga licensinformationen ändå kopplas till filen på något sätt.
+353	Om flera `[[annotations]]`-tabeller i samma `REUSE.toml` omfattar en fil används endast den sista matchande tabellen i filen för den omfattade filen.
+354	Ett exempel på en `REUSE.toml`-fil
+355	Licensinformation FÅR kopplas till en fil via en DEP5-fil, men du BÖR i stället skapa en `REUSE.toml`-fil. DEP5-filen är föråldrad och förväntas försvinna i en kommande version av specifikationen.
+356	Företrädesordning
+357	Om en kommenterbar fil innehåller licensinformation men också har en intilliggande `.license`-fil har informationen i `.license`-filen företräde och den kommenterbara filens innehåll ignoreras. Detta räknas i alla avseenden som att licensinformationen i `.license`-filen finns i den kommenterbara filen.
+358	Licensinformation i `.reuse/dep5` kombineras med licensinformationen i de omfattade filerna. Om SPDX-licensuttrycken i en fils kommentarshuvud och i avsnittet för filen i `.reuse/dep5` skiljer sig åt gäller båda uttrycken för filen.
+359	Företrädesordningen för `REUSE.toml`-filer beskrivs i respektive avsnitt och styrs med nyckeln `precedence`.
+360	Format för upphovsrättsmeddelanden
+361	Ett upphovsrättsmeddelande MÅSTE börja med en tagg, ett ord eller en symbol, gemensamt kallade prefix, från följande lista.
+362	`SPDX-FileCopyrightText` (eller `SPDX-SnippetCopyrightText` i kodavsnitt)
+363	Upphovsrätt
+364	©
+365	Det REKOMMENDERAS att använda taggen `SPDX-FileCopyrightText`. Du FÅR lägga till '(C)', '(c)' eller '©' efter prefixet.
+366	I kommenterbara filer avslutas ett upphovsrättsmeddelande med en nyrad.
+367	Upphovsrättsmeddelandet MÅSTE innehålla upphovsrättsinnehavarens namn. Det BÖR innehålla publiceringsåret och innehavarens kontaktadress. Ordningen BÖR vara år, namn, kontaktadress.
+368	Upphovsrättsinnehavaren BÖR vara en person, en lista över personer, en grupp, en juridisk person eller någon annan beteckning som gör innehavaren lätt att identifiera.
+369	Du FÅR lägga till ytterligare information i upphovsrättsmeddelandet.
+370	Exempel på giltiga upphovsrättsmeddelanden
+371	SPDX-FileCopyrightText: 2019 Jane Doe <jane@example.com>\nSPDX-FileCopyrightText: © 2019 John Doe <john@example.com>\nSPDX-FileCopyrightText: Contributors to Example Project <https://project.example.com>\nSPDX-FileCopyrightText: 2023 Alice Hack and (other) contributors to Project X <https://git.example.com/alicehack/projectx/CONTRIBUTORS.md>\nSPDX-SnippetCopyrightText: (C) Example Cooperative <info@coop.example.com>\n© Example Corporation <https://corp.example.com>\nCopyright 2016, 2018-2019 Joe Anybody\nCopyright (c) Alice, some rights reserved\n
+372	Omfattad fil – en fil som måste innehålla licensinformation enligt definitionen i [Omfattade och ignorerade filer](#covered-and-ignored-files).
+373	Omfattade och ignorerade filer
+374	Omfattade filer är alla filer som måste innehålla licensinformation. Det innebär alla filer i ett projekt med följande undantag.
+375	Undermoduler i projektets versionskontrollsystem och Meson-underprojekt. Varje undermodul och Meson-underprojekt räknas som ett separat projekt.
+376	Du FÅR inkludera andra nycklar och tabeller för att förmedla ytterligare information. Deras betydelse definieras inte i denna specifikation. Om du vill inkludera andra nycklar REKOMMENDERAS befintliga SPDX-taggar. Du kan till exempel använda `SPDX-FileComment` i en `[[annotations]]`-tabell för att ge sammanhang eller `SPDX-FileContributor` för att ange ytterligare bidragsgivare.
+377	Efter taggen `Files` MÅSTE en eller flera sökvägar följa som omfattas av styckets licensinformation.
+378	Efter taggen `Copyright` MÅSTE ett eller flera upphovsrättsmeddelanden följa. Meddelandenas prefix FÅR utelämnas.
+379	Licensfil – en fil som innehåller en licenstext enligt definitionen i [Licensfiler](#license-files).
+380	DEP5 – maskinläsbar `debian/copyright`-fil, version 1.0, som finns på <https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/> och beskrivs närmare i [DEP5 (föråldrad)](#dep5-deprecated). Om REUSE-specifikationen och DEP5 anger olika saker har REUSE-specifikationen företräde.
+381	[**FOSSology**](https://www.fossology.org) är en verktygslåda för efterlevnad av fri programvara. Den lagrar information i en databas och inkluderar licens-, upphovsrätts- och 'export scanners'. Den är mer komplex än REUSE och dess verktyg, och snarare optimerad för efterlevnadsansvariga och jurister. REUSE avser istället att ha all licens- och upphovsrättsinformation lagrad i eller bredvid källfilerna för att skydda denna information när den återanvänds någon annanstans. Projekt som är REUSE-kompatibla får sin licensinformation mycket lättare upptäckt av FOSSology (särskilt dess "Ojo"-agent).
+382	[**ORT**](https://oss-review-toolkit.org/), OSS Review Toolkit, är en uppsättning verktyg som kompletterar befintliga efterlevnadsprojekt. Dess skannerverktyg kör den licensskanner du väljer på källkoden för projekt och deras transitiva beroenden. Om dessa är REUSE-kompatibla blir det mycket enklare för ORT att korrekt fastställa licenserna för alla filer som används i projektet.
+383	[**AboutCode**](https://aboutcode.org/) är en samling verktyg för programvarukompositionsanalys, framför allt [ScanCode Toolkit](https://github.com/nexB/scancode-toolkit). Dessa verktyg identifierar licensinformation och genererar en inventering av komponenter. Projekt som är REUSE-kompatibla får sin licensinformation mycket lättare upptäckt av ScanCode.
+384	REUSE-verktyget {#tool}
+385	Läs [dokumentationen](https://reuse.readthedocs.io) för att lära dig mer om\nverktyget. Du hittar också en ['Hur gör jag ...' i vår FAQ]({{< relref "faq.md#howto"\n>}}) för att lära dig mer om olika verktygsinteraktioner.\n
+386	[reuse-tutorial-example](https://codeberg.org/fsfe/reuse-tutorial-example) - ett REUSE-kompatibelt arkiv som matchar exemplet i [handledningen]({{< relref "tutorial.md" >}}). Inkluderar en icke-kompatibel gren för testning.
+387	API:et är det perfekta verktyget för alla som vill visa att deras arkiv följer bästa praxis för att tillhandahålla licens- och upphovsrättsinformation. Det gör det möjligt för tredjepartstjänster att integrera den aktuella REUSE-statusen och erbjuder ett enkelt alternativ för personer som inte vill installera [REUSE-verktyget](#tool) för en första snabbkontroll.
+388	GitHub-användare kan integrera åtgärden REUSE i sitt arbetsflöde. Inkludera följande fil som `.github/workflows/reuse.yaml`:
+389	Besök [åtgärdens sida på GitHub Marketplace](https://github.com/marketplace/actions/reuse-compliance-check) för fler användningsanvisningar.
+390	Vi vill göra det **enkelt, fullständigt, entydigt och maskinläsbart** att licensiera programvaruprojekt. Vi föreslår tre steg för att nå dit.
+391	SPDX står för [Software Package Data Exchange](https://spdx.org/). Det är ett projekt av [Linux Foundation](https://www.linuxfoundation.org/) och den klippa som REUSE bygger på. SPDX definierar ett standardiserat sätt att dela upphovsrätts- och licensinformation mellan projekt och personer. Viktigast av allt för REUSE är att SPDX upprätthåller [SPDX License List](https://spdx.org/licenses/), som definierar standardiserade identifierare för många licenser.
+392	Upphovsrätt är en juridisk konstruktion som ger någon exklusiv rätt till ett kreativt verk. Den viktigaste exklusiva rätten finns i namnet: rätten att framställa kopior. Endast upphovsrättsinnehavaren får ge nya kopior av sitt verk till andra. Du behöver inte göra någonting för att få upphovsrätt. Så snart du skapar ett kreativt verk får du omedelbart upphovsrätt till det.
+393	Vanligtvis är författaren upphovsrättsinnehavare, men ofta överförs upphovsrätten till författarens arbetsgivare.
+394	Om du vill att andra ska kunna använda, studera och dela din kod fritt måste du släppa den under en licens.
+395	Generellt sett rekommenderar vi att du använder `SPDX-FileCopyrightText: [year] [upphovsrättsinnehavare] <[kontaktadress]>`. Du kan välja att ta bort objekt förutom upphovsrättsinnehavaren, som alltid måste inkluderas. Vi rekommenderar dock att du inkluderar alla objekt.\n
+396	Vilket alternativ du väljer är i slutändan upp till dig. [Denna artikel](https://matija.suklje.name/how-and-why-to-properly-write-copyright-statements-in-your-code) argumenterar starkt för att använda året för filens första publicering.
+397	Det finns dock några gränsfall. Till exempel uppfyller programmet `print("Hello, REUSE!")` förmodligen inte gränsen för originalitet. På samma sätt kanske datafiler och konfigurationsfiler inte heller uppfyller den gränsen. För dessa filer, se [denna fråga](#uncopyrightable).
+398	Licensiering {#licensing}
+399	Vad är en copyleft-licens? En permissiv licens? {#copyleft-permissive-license}
+400	Det finns två breda kategorier av licenser för fri programvara, copyleft-licenser och permissiva licenser.
+401	En copyleft-licens ger dig rätt att använda, studera, dela och förbättra programvara på ett strikt villkor. Om du ändrar programmet och delar din version med någon annan måste du dela ändringarna under samma licens som originalet. En välkänd copyleft-licens är [GNU General Public License version 3](https://www.gnu.org/licenses/gpl-3.0.html).
+402	En permissiv licens ger dig samma rättigheter till fri programvara men innehåller inte detta villkor. Den som ändrar en permissivt licensierad programvara kan behålla den ändrade versionen som proprietär. En välkänd permissiv licens är [Apache-licensen, version 2](https://www.apache.org/licenses/LICENSE-2.0.html).
+403	Välj alltid en Fri Programvarulicens, d.v.s. en licens som ger mottagaren friheten att använda, studera, dela och förbättra programvaran. Utöver det är det upp till dig vilken licens du väljer. Om du bidrar till ett befintligt projekt bör du släppa dina ändringar under samma licens som projektet. Annars har [Free Software Foundation](https://www.gnu.org/licenses/license-recommendations.html), [choosealicense.com](https://choosealicense.com/) och [joinup.eu](https://joinup.ec.europa.eu/collection/eupl/joinup-licensing-assistant-jla) några bra rekommendationer. Observera att dessa resurser betonar olika värden och har sina egna partiskheter.
+404	Du hittar en lista över vanliga undantag på [SPDX License Exceptions](https://spdx.org/licenses/exceptions-index.html).
+405	Hur fungerar licenskompatibilitet? {#license-compatibility}
+406	Fria programvarulicenser skiljer sig ofta åt i detalj, men ger dig alltid rätt att använda, studera, dela och förbättra programvaran. Många licenser är kompatibla, vilket innebär att du kan använda kod från flera licenser i samma projekt och fortfarande kunna respektera villkoren för varje licens samtidigt.
+407	Vissa licenser är [mindre tillåtande än andra](#copyleft-permissive-license), vilket innebär att ett kombinerat verk som innehåller kod under båda licenserna effektivt måste respektera villkoren i den minst tillåtande licensen.
+408	Vissa licenser har ömsesidigt uteslutande krav. [CC-BY-NC-4.0](https://creativecommons.org/licenses/by-nc/4.0/)-licensen förbjuder till exempel kommersiell användning av ett verk, medan [GPL-3.0-or-later](https://www.gnu.org/licenses/gpl-3.0.html) förbjuder ytterligare begränsningar som inte finns i GPL-licensen. Eftersom GPL-licensen saknar en klausul om kommersiella ändamål går det inte att följa båda licenserna samtidigt. De anses därför vara inkompatibla.
+409	Exakt vilka licenser som är kompatibla är en svår fråga, och det beror också på vad man vill. Att integrera verk som är licensierade på olika sätt kan innebära att man måste respektera licensvillkor som man inte vill respektera.
+410	Specifikt vad gäller GNU GPL kan [denna GNU-artikel](https://www.gnu.org/licenses/license-compatibility.html) och [GNU:s licenslista](https://www.gnu.org/licenses/license-list.html) hjälpa dig att utreda kompatibilitet.
+411	Det är viktigt att notera att REUSE inte hjälper dig att lösa licenskompatibilitet. REUSE:s mål är att hjälpa dig att uttömmande deklarera dina licensmetadata, inte att kontrollera om dessa metadata är korrekta eller giltiga. För det behöver du andra verktyg och processer.
+412	Utöver detta kan du behålla filen `LICENSE`/`COPYING` om du vill. Se [den här frågan](#tradition).
+413	Det finns många skäl att inte ändra licenstexter, men om du ändå ändrar dem bör du använda en annan SPDX-identifierare för licensen. Se [den här frågan](#custom-license).
+414	Om jag enbart använder LGPL-3.0-or-later, bör jag också inkludera GPL-3.0-or-later-texten? {#lgpl-only}
+415	LGPL-texten är ett tillägg till GPL-texten. Om du bara ger dina mottagare LGPL-texten ger du dem inte hela licensen. Därför bör du också lägga licensen GPL-3.0-or-later i katalogen `LICENSES/`. REUSE:s lintverktyg kan klaga på att ingen fil använder GPL-3.0-or-later. För att lösa det kan du licensiera en fil under `LGPL-3.0-or-later OR GPL-3.0-or-later`.
+416	Hjälper REUSE mig med mina beroendens licenser? {#dependencies-licenses}
+417	Nej, det ligger utanför REUSE:s område. Om du behöver kontrollera att projektet följer alla beroendens licenser eller att du inte av misstag har tagit in ett beroende med en oönskad licens behöver du andra verktyg och processer. Några verktyg på [jämförelsesidan]({{< ref "/comparison.md" >}}) kan vara till hjälp.
+418	Hur gör jag … {#howto}
+419	… för att installera REUSE-verktyget? {#install-tool}
+420	Se installationsanvisningarna och verktygets dokumentation på <https://reuse.readthedocs.io/en/stable/readme.html#install>. I korthet ser det ut så här
+421	$ pipx install reuse\n$ pipx ensurepath\n$ reuse --help\n
+422	… för att skapa en programvaruförteckning? {#bill-of-materials}
+423	… för att lägga till upphovsrätts- och licensinformation i en fil som inte kan kommenteras? {#uncommentable-file}
+424	Binärfiler, till exempel bilder och videor, och vissa textfiler, som JSON, kan inte förses med ett REUSE-huvud som kommentar. De bör ändå ha upphovsrätts- och licensinformation.
+425	Det finns två sätt att koppla information till en sådan fil.
+426	Lägg en fil med suffixet `.license` bredvid den, till exempel `cat.jpg.license` för filen `cat.jpg`, och skriv kommentarshuvudet i den. Originalfilens innehåll ignoreras då, vilket kan vara användbart i vissa fall.
+427	Licensiera filen via [`REUSE.toml`](#bulk-license), en REUSE-konfigurationsfil.
+428	… för att licensiera hela kataloger på en gång? {#bulk-license}
+429	Där det är möjligt bör du lägga till REUSE-huvuden i varje fil. I vissa fall är det dock olämpligt eller omöjligt att lägga till ett sådant huvud i varje fil i en katalog. Till exempel
+430	Du får inte redigera filerna eftersom de är testfiler eller kommer från tredje part.
+431	Att lägga till `.license`-filer skulle bryta byggsystemet, särskilt för bilder och video.
+432	Du kan licensiera filer gemensamt med filen `REUSE.toml`, som vanligtvis placeras i projektets rotkatalog men kan ligga var som helst i förhållande till filerna. Här är ett exempel på filen.
+433	version = 1\n\n# A simple glob of all files in resources/img/\n[[annotations]]\npath = "resources/img/*"\nSPDX-FileCopyrightText = "2024 Jane Doe <jane@example.com>"\nSPDX-License-Identifier = "CC0-1.0"\n\n# All files in resources/vid/, with multiple copyright holders\n[[annotations]]\npath = "resources/vid/*"\nSPDX-FileCopyrightText = [\n    "2024 Jane Doe <jane@example.com>",\n    "2024 John Doe <john@example.com>"\n]\nSPDX-License-Identifier = "CC-BY-4.0"\n\n# A recursive glob of all files and directories in tests/resources/,\n# and the REUSE information of these files is overridden.\n[[annotations]]\npath = "tests/resources/**"\nprecedence = "override"\nSPDX-FileCopyrightText = "2024 Jane Doe <jane@example.com>"\nSPDX-License-Identifier = "CC0-1.0"\n\n# Two computer-generated files.\n[[annotations]]\npath = [\n    "poetry.lock",\n    "requirements.txt"\n]\nSPDX-FileCopyrightText = "NONE"\nSPDX-License-Identifier = "CC0-1.0"\n
+434	… för att åsidosätta felaktig REUSE-information? {#override-info}
+435	En fil kan innehålla felaktiga upphovsrätts- eller licenstaggar. Det kan vara avsiktligt, eller så kan du ha goda skäl att inte redigera filerna. Du har några alternativ för att instruera REUSE att ignorera den felaktiga informationen och använda rätt information i stället.
+436	Använd [taggarna `REUSE-IgnoreStart` och `REUSE-IgnoreEnd`](#exclude-lines) inuti filen.
+437	Använd [en `.license`-fil för att åsidosätta filens innehåll](#uncommentable-file).
+438	Använd [en `REUSE.toml`-fil](#bulk-license) med nyckelvärdet `precedence = "override"`.
+439	… för att lägga till REUSE-information i en fil utan att redigera huvudet? {#aggregate-info}
+440	I ett särskilt fall kan en fil innehålla giltig REUSE-information, vanligtvis upphovsrättsinnehavare, samtidigt som du vill lägga till mer information utan att redigera kommentarshuvudet för hand. Ett bra exempel är `.po`-filer från översättare. Beroende på översättarnas program och inställningar kan de innehålla upphovsrätts- och licensinformation eller sakna den.
+441	Du kan lägga till information med nyckelvärdet `precedence = "aggregate"` i din [`REUSE.toml`-fil](#bulk-license). Så här kan det se ut
+442	[[annotations]]\npath = "po/*.po"\nprecedence = "aggregate"\nSPDX-FileCopyrightText = "Contributors to My Project"\nSPDX-License-Identifier = "GPL-3.0-or-later"\n
+443	I exemplet ovan läggs ”Contributors to My Project” till bland filens upphovsrättsinnehavare, om det finns några, och ”GPL-3.0-or-later” läggs till bland filens licenser, om det finns några.
+444	… för att kopiera någon annans verk? {#copy-work}
+445	Om verket har en annan licens än ditt projekt bör du [kontrollera om licenserna är kompatibla](#license-compatibility) och lägga till de nya licenserna i projektet.
+446	… för att kopiera ett verk som publicerats under pseudonym eller smeknamn? {#copy-pseudonym}
+447	Du kan ange pseudonymen som upphovsrättsinnehavare. Vissa projekt tillåter inte bidrag under pseudonym.
+448	… för att kopiera ett verk utan upphovsrättsmeddelande eller licens? {#no-copyright-license}
+449	Om du inte hittar något upphovsrättsmeddelande kan du försöka lägga till ett genom att härleda upphovsrättsinnehavaren från upphovsmannen. Se [den här frågan](#copyright-holder-author) för skillnaden mellan dem. Kontakta upphovsmannen för att få klarhet om du är osäker.
+450	Det kan hända att upphovsmannen vill förbli anonym, vilket är personens rättighet. Du kan ange [`NONE` eller `NOASSERTION` som upphovsrättsinnehavare](https://spdx.github.io/spdx-spec/v2.3/file-information/#88-copyright-text-field).
+451	… för att undanta en fil från kontrollen av REUSE-efterlevnad? {#exclude-file}
+452	Säkerställ att filen täcks av din `.gitignore`-fil om filen är en byggnationsartifakt och om du använder Git.
+453	Om du verkligen vill undanta en fil kan du överväga licensen [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) för den. Då överför du filen till [allmän egendom eller motsvarande i ditt land](https://fsfe.org/freesoftware/legal/faq.html#public-domain).
+454	Om du vill ”undanta” en hel katalog från kontrollen av REUSE-efterlevnad kan du [använda `REUSE.toml`](#bulk-license).
+455	… för att undanta vissa rader från kontrollen av REUSE-efterlevnad? {#exclude-lines}
+456	Ett exempel på en fil med kommandon eller dokumentation som förvirrar REUSE-verktyget
+457	Så här kan avsnittet ignoreras
+458	… för att hantera filer som saknar upphovsrättsligt skydd? {#uncopyrightable}
+459	Vissa filer, till exempel sådana som genereras av kod eller konfigurationsfiler utan kreativt uttryck, kanske saknar upphovsrättsligt skydd. REUSE kräver dock licensinformation för varje fil. Eftersom vi [inte tillåter att filer undantas](#exclude-file) måste viss information anges även för dessa filer.
+460	Du har två alternativ.
+461	Använd din vanliga upphovsrätt och licens för filen. Ingenting hindrar dig från att ”göra anspråk” på upphovsrätt till dina egna verk även om en domstol hypotetiskt skulle kunna finna att filerna saknar upphovsrättsligt skydd.
+462	Avstå från upphovsrätten med [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) eller ett liknande sätt att överföra verket till allmän egendom.
+463	Du kan använda en upphovsrättstagg som `SPDX-FileCopyrightText: NONE` för att ange att ingen upphovsrättsinnehavare finns.
+464	Filerna _måste_ licensieras eftersom man kan ha rimligt olika uppfattningar om verkshöjd. Du kanske anser att en fil är så obetydlig att den inte behöver licensinformation, men en mottagare kan hålla med om att filen omfattas av upphovsrätt och då i praktiken sakna rätt att använda den utan licens.
+465	Det är viktigt att du bara kan tillämpa licenser på egna verk. Om någon annan har skrivit filen bör du ange personens upphovsrätt och licens i huvudet. Kontakta upphovsmannen om sådan information saknas.
+466	… för att separat ange upphovsrätt och licens för en del av en fil? {#partial-license}
+467	Ibland kopierar du kod från tredje part till en större fil. Du kan lägga till upphovsrätts- och licensinformationen i filens huvud eller omsluta det nya kodblocket med kommentarer för kodavsnitt.
+468	Observera att SPDX-taggar inuti kodavsnitt måste börja med `SPDX-Snippet`. Den enda korrekta upphovsrättstaggen i ett kodavsnitt är alltså `SPDX-SnippetCopyrightText`. `SPDX-License-Identifier` är ett undantag.
+469	Ett alternativ till kodavsnitt är att bryta ut kodblocket och lägga det i en egen fil.
+470	… för att använda en licens som inte finns i SPDX-licenslistan? {#custom-license}
+471	Om du har en egen eller ändrad licens som saknas i SPDX-licenslistan placerar du den i filen `LICENSES/LicenseRef-MyLicense.txt`. Genom att använda prefixet `LicenseRef-` kan verktyg som stöder SPDX fortfarande känna igen licensen.
+472	... använda ett anpassat licensundantag? {#custom-exception}
+473	... korrekt deklarera multilicensering? {#multi-licensing}
+474	Om all kod i filen omfattas av den ena eller andra licensen, till exempel om all kod är under GPL-2.0-only men en funktion är under MIT, använder du [kodavsnitt](#partial-license).
+475	<!-- TODO: bump SPDX spec -->\n
+476	Du kan läsa mer om SPDX-uttryck [i specifikationen](https://spdx.github.io/spdx-spec/v2.3/SPDX-license-expressions/).
+477	… för att hantera licenstexter med upphovsrättsmeddelanden, som MIT och BSD? {#license-templates}
+478	… för att hantera en fil som många personer har redigerat? {#many-copyright-statements}
+479	Varför REUSE
+480	Behöver jag verkligen ha licens- och upphovsrättshuvuden i alla filer? Varför ska jag bry mig? {#why-care}
+481	Stora projekt med komplicerade upphovsrätts- och licensförhållanden har mest att vinna på att REUSE skapar ordning och reder ut otydlig licensiering. Ett huvud i varje fil är ett nödvändigt ont för att nå den tydligheten. Metadata måste finnas någonstans, och vi anser att de bör ligga så nära informationen som möjligt, i ett huvud i varje fil.
+482	Även mindre projekt och projekt med enkel licensiering har nytta av REUSE. På gott och ont är licensiering en hörnsten i rörelsen för fri programvara. Den möjliggör delning och hjälper oss med copyleft att hålla programvaran fri. Korrekt licensiering är viktig för att andra ska kunna använda din programvara, och REUSE är ett enkelt stöd för detta.
+483	Ditt projekt kanske är enkelt _nu_, men så behöver det inte alltid vara. Om du kopierar kod från ett annat projekt med en annan licens måste du ofta ange upphovet korrekt och tillhandahålla den tillhörande licenstexten. Med REUSE från början blir det mycket enklare att skilja din kod från tredjepartskod och hålla reda på informationen.
+484	Att införa REUSE är också till hjälp för andra. Som programvaruutvecklare kan det vara frustrerande att hitta kod som löser just ditt problem men inte kunna ta reda på vilken licens den har och därför inte kunna återanvända den. Med REUSE hjälper du andra utvecklare att återanvända din kod, en av de stora fördelarna med fri programvara.
+485	Du kan fortfarande lägga till långa juridiska texter i dina huvuden eller placera en `COPYING`-fil i katalogens rot. Det väljer du själv. Vissa andra delar av REUSE går däremot inte att välja bort. Enligt REUSE ska _varje enskild fil innehålla licensinformation_, så att även de minsta filerna har licensmetadata. Det följer av REUSE:s mål, och vi hoppas att dessa egenheter snart blir så vanliga att de inte längre verkar märkliga.
+486	Varför använder inte REUSE metadatafälten i bilder, SVG, textdokument etc.? {#metadata}
+487	För både människor och maskiner är det inte alltid lätt att hitta denna information. REUSE avser att göra det enkelt att hitta licens- och upphovsrättsinformation.
+488	Varför använder inte REUSE versionskontroll för att registrera upphovsrätt? {#vcs-copyright}
+489	I [en annan fråga](#copyright-holder-author) skiljer vi mellan upphovsrättsinnehavare och upphovsmän, som inte alltid är desamma. Versionskontroll registrerar vanligtvis bara upphovsmannaskap och är därför olämplig för att registrera upphovsrätt.
+490	Ett ytterligare problem med versionshantering är att `blame`-kommandot (klandra), som vanligtvis (fel)används för att hitta författarskap rad för rad, bara visar författaren till den senaste incheckningen på den raden, även om det bara var något så trivialt som att rätta ett stavfel eller flytta ett kodblock till en annan plats.
+491	Vad hände med `.reuse/dep5`? {#dep5-history}
+492	REUSE använder för närvarande [`REUSE.toml` för att masslicensiera filer](#bulk-license). Men före version 3.2 av specifikationen använde REUSE `.reuse/dep5`, en nästan ordagrann kopia av [DEP5/`debian/copyright`](https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/).
+493	I version 3.2 är `.reuse/dep5` föråldrat men stöds fortfarande, även om det utesluter varandra med `REUSE.toml`. Du kan använda `reuse convert-dep5` för att automatiskt konvertera en `.reuse/dep5`-fil till en semantiskt ekvivalent `REUSE.toml`-fil.
+494	`.reuse/dep5` togs bort till förmån för `REUSE.toml` av olika anledningar:
+495	`debian/copyright` utformades aldrig särskilt för REUSE. Debian använder filen för att ange licensieringen av ett helt paket. REUSE använder den för att fylla luckor i licensinformationen.
+496	`.reuse/dep5` var tvetydig när en fils licensinformation angavs både i själva filen och i `.reuse/dep5`. Vilken information gäller? I version 3.2 kombineras informationen uttryckligen. Det hade varit svårt att lägga till en ny nyckel för att ange företräde, eftersom …
+497	`.reuse/dep5` är svår att tolka. Det finns en Python-modul i [python-debian](https://salsa.debian.org/python-debian-team/python-debian), men formatet är specialanpassat och oflexibelt. Ett av REUSE:s huvudmål är maskinläsbarhet, och detta format underlättade inte det.
+498	TOML är mer flexibelt. Du kan skriva valfria nyckelvärden, vilket kan vara användbart för anpassade arbetsflöden.
+499	TOML är mycket enklare att skriva. Utvecklare vet redan hur man skriver TOML och behöver inte vänja sig vid ett specialformat.
+500	`REUSE.toml` kan placeras var som helst i förhållande till filerna, och sådana filer kan nästlas. Det är till stor hjälp för monorepon och liknande projekt.
+501	För kompatibilitetens skull kommer `.reuse/dep5` att fortsätta stödjas under lång tid trots att formatet är föråldrat, åtminstone fram till 2029.
+502	Den här handledningen förklarar grunderna i att göra ett programvaruprojekt REUSE-kompatibelt. Målet är att **enkelt, omfattande och otvetydigt** deklarera din upphovsrätt och licens på ett sätt som är **maskinläsbart**. I slutet av den här handledningen kommer du att förstå de tre grundläggande stegen i REUSE:
+503	project/\n├── src/\n│   └── main.c\n├── Makefile\n└── README.md\n
+504	Om du vill återskapa stegen i den här handledningen på din egen dator kan du klona [exempelförrådet](https://codeberg.org/fsfe/reuse-tutorial-example). Grenen `non-compliant` matchar strukturen ovan, medan grenen `compliant` är det lyckade resultatet av den här handledningen.
+505	Hitta din licens i [SPDX-licenslistan](https://spdx.org/licenses/). SPDX är en öppen standard för att förmedla licens- och upphovsrättsinformation. Varje licens har en unik SPDX-licensidentifierare i kortform. För licensen du har valt är identifieraren `GPL-3.0-or-later`.
+506	Skapa en katalog som heter `LICENSES/` i projektets rotkatalog. Den ska innehålla alla licenser som används i projektet. Skapa i det här fallet filen `GPL-3.0-or-later.txt` i katalogen med hela licenstexten. Filnamnet är en SPDX-licensidentifierare. Licenstexter för många licenser för fri programvara finns i [license-list-data](https://github.com/spdx/license-list-data/tree/master/text).
+507	[Kommandot `reuse download`](https://reuse.readthedocs.io/en/stable/man/reuse-download.html) låter dig hämta en viss licens. `reuse download GPL-3.0-or-later` utför uppgiften i de manuella anvisningarna ovan. Med `reuse download --all` hämtas automatiskt alla licenser som REUSE-verktyget upptäcker att projektet använder.
+508	När du har en licens behöver du ange i de berörda filerna att de omfattas av den. Redigera kommentarshuvudet i `src/main.c` så här
+509	/*\n * SPDX-FileCopyrightText: 2024 Jane Doe <jane@example.com>\n *\n * SPDX-License-Identifier: GPL-3.0-or-later\n */\n
+510	Taggen `SPDX-FileCopyrightText` anger publiceringsåren och upphovsrättsinnehavaren för filens innehåll. Läs mer om [vilka publiceringsår du ska ange]({{< relref "faq.md#years-copyright" >}}) och [vad upphovsrättsinnehavare är]({{< relref "faq.md#copyright-holder-author" >}}) i vanliga frågor.
+511	Varje fil måste alltid innehålla dessa två taggar i huvudet. Du får använda taggen `SPDX-FileCopyrightText` flera gånger om du har flera upphovsrättsinnehavare.
+512	[Kommandot `reuse annotate`](https://reuse.readthedocs.io/en/stable/man/reuse-annotate.html) hjälper dig att lägga till licens- och upphovsrättsinformation i filerna. För uppgiften ovan gör följande kommando jobbet
+513	reuse annotate --copyright="Jane Doe <jane@example.com>" --license="GPL-3.0-or-later" src/main.c Makefile README.md\n
+514	När du har lagt till en licens i förrådet och upphovsrätts- och licensinformation i varje fil ser projektträdet ut så här
+515	project/\n├── LICENSES/\n│   └── GPL-3.0-or-later.txt\n├── src/\n│   └── main.c\n├── Makefile\n└── README.md\n
+516	För att säkerställa att du inte har missat något bör du kontrollera REUSE-efterlevnaden med REUSE-verktyget. Följ [installationsanvisningarna](https://reuse.readthedocs.io/en/latest/readme.html#install) för din plattform, gå sedan till projektkatalogen och kör lintverktyget.
+517	$ reuse lint\n\n# SUMMARY\n\n* Bad licenses: 0\n* Deprecated licenses: 0\n* Licenses without file extension: 0\n* Missing licenses: 0\n* Unused licenses: 0\n* Used licenses: GPL-3.0-or-later\n* Read errors: 0\n* Files with copyright information: 3 / 3\n* Files with license information: 3 / 3\n\nCongratulations! Your project is compliant with version 3.2 of the REUSE Specification :-)\n
+518	Som du ser på sista raden bekräftar verktyget att projektet nu uppfyller REUSE-kraven. Läs [dokumentationen för kommandot lint](https://reuse.readthedocs.io/en/stable/man/reuse-lint.html) för att få veta vad de olika kriterierna betyder.
+519	Mer information
+520	Den här handledningen var en mycket snabb introduktion till REUSE. Alla användningsfall täcks inte här, särskilt inte [hur man annoterar filer som inte kan kommenteras]({{< relref "faq.md#uncommentable-file" >}}), [hur man annoterar flera filer samtidigt]({{< relref "faq.md#bulk-license" >}}) och [hur man använder en licens som saknas i SPDX-listan]({{< relref "faq.md#custom-license" >}}). För dessa och fler praktiska exempel, se [avsnittet ”Hur gör jag …” i vanliga frågor]({{< relref "faq.md#howto" >}}).
+521	Andra informationskällor
+522	Våra [vanliga frågor](https://reuse.software/faq) täcker både vanliga frågor och ovanliga fall och uppdateras löpande.
+523	[REUSE-specifikationen](https://reuse.software/spec) kan hjälpa dig att förstå REUSE fullt ut.
+524	REUSE-specifikationen – version 3.2
+525	Kommentarshuvuden är den REKOMMENDERADE metoden.
+526	version = 1\n\n[[annotations]]\npath = ["po/*.po", "po/*.pot"]\nprecedence = "aggregate"\nSPDX-FileCopyrightText = "2019 Translation Company"\nSPDX-License-Identifier = "GPL-3.0-or-later"\n\n[[annotations]]\npath = "tests/resources/**"\nprecedence = "override"\nSPDX-FileCopyrightText = "2019 Jane Doe"\nSPDX-License-Identifier = "CC0-1.0"\n
+527	Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\n\nFiles: po/*.po po/*.pot\nCopyright: 2019 Translation Company\nLicense: GPL-3.0-or-later\n\nFiles: tests/resources/*\nCopyright: 2019 Jane Doe\nLicense: CC0-1.0\n
+528	Se [ändringsloggen](https://github.com/fsfe/reuse-website/blob/main/CHANGELOG.md) för specifikationens ändringshistorik.
+529	# SPDX-FileCopyrightText: 2020 Free Software Foundation Europe e.V.\n# SPDX-License-Identifier: CC0-1.0\nsteps:\n  - name: reuse\n    image: fsfe/reuse:latest\n
+530	# SPDX-FileCopyrightText: 2020 Free Software Foundation Europe e.V.\n# SPDX-License-Identifier: CC0-1.0\nreuse:\n  image:\n    name: fsfe/reuse:latest\n    entrypoint: [""]\n  script:\n    - reuse lint\n
+531	# SPDX-FileCopyrightText: 2020 Free Software Foundation Europe e.V.\n# SPDX-License-Identifier: CC0-1.0\nlanguage: minimal\n\nservices:\n  - docker\n\nbefore_install:\n  - docker pull fsfe/reuse:latest\n  - docker run -v ${TRAVIS_BUILD_DIR}:/data fsfe/reuse:latest lint\n
+532	[REUSE-specifikationen](/spec) beskriver närmare hur `REUSE.toml` kan användas. Ett JSON-schema för `REUSE.toml` finns på <https://reuse.software/reuse-toml-v1.schema.json>.
+533	Som hjälp finns ett JSON-schema för version 1 av `REUSE.toml` på <https://reuse.software/reuse-toml-v1.schema.json>.
+534	Installera REUSE-verktyget och kör `reuse spdx -o reuse.spdx` i projektets rotkatalog för att skapa ett [SPDX-dokument](https://spdx.dev/use/specifications/).
+535	Verktyget [REUSE](https://codeberg.org/fsfe/reuse-tool) hjälper till att uppnå och bekräfta REUSE-efterlevnad. Det laddar ner de fullständiga licenstexterna, lägger till upphovsrätts- och licensinformation i filrubriker och innehåller ett meddelande för att identifiera problem. Så småningom kan du generera en stycklista för programvaran.
+536	[reuse-tool](https://codeberg.org/fsfe/reuse-tool) - själva hjälpverktyget är kompatibelt, precis som [alla andra REUSE-arkiv](https://git.fsfe.org/reuse/).
+537	# SPDX-FileCopyrightText: 2020 Free Software Foundation Europe e.V.\n# SPDX-License-Identifier: CC0-1.0\nrepos:\n  - repo: https://codeberg.org/fsfe/reuse-tool\n    rev: v6.2.0\n    hooks:\n      - id: reuse\n
+538	Använd [REUSE-verktyget](https://codeberg.org/fsfe/reuse-tool) för att automatisera några av dessa steg och för att kontrollera om du gjorde allt korrekt.
+539	Många webbplatser som lagrar paket förväntar sig också att du anger paketets licensinformation. Till exempel anger [REUSE-verktygets pyproject.toml-fil](https://codeberg.org/fsfe/reuse-tool/src/branch/main/pyproject.toml) alla licenser som verktyget använder i det format som Pythons paketeringsinfrastruktur förväntar sig.
+540	För vart och ett av dessa steg kommer du först att lära dig hur du utför dem manuellt. [REUSE-verktyget](https://codeberg.org/fsfe/reuse-tool) stöder dig dock med de flesta uppgifter, och de nödvändiga kommandona kommer också att listas i de hopfällbara rutorna. Vi rekommenderar att du först förstår grundprincipen innan du bara kör verktygets kommandon.
+541	öppna ett ärende på [reuse-tool](https://codeberg.org/fsfe/reuse-tool) för frågor om REUSE-verktyget,
+542	REUSE-verktyget – hjälpverktyg för att uppfylla denna specifikation, tillgängligt på <https://codeberg.org/fsfe/reuse-tool>.
+543	REUSE-verktyget – hjälpverktyg för att uppfylla denna specifikation, tillgängligt på <https://codeberg.org/fsfe/reuse-tool>.
+544	Drone/Woodpecker CI
+545	Inkludera följande kodavsnitt i din `.drone.yml`-fil eller `.woodpecker/reuse.yaml`-fil:
+546	Mer information om Drone finns på [docs.drone.io](https://docs.drone.io), och mer information om Woodpecker CI finns på [woodpecker-ci.org](https://woodpecker-ci.org).
+547	Forgejo Actions
+548	Inkludera följande kodavsnitt i din `.forgejo/workflows/reuse.yaml`-fil:
+549	# SPDX-FileCopyrightText: 2020 Free Software Foundation Europe e.V.\n# SPDX-License-Identifier: CC0-1.0\nname: REUSE compliance check\non: [push, pull_request]\n\njobs:\n  test:\n    runs-on: <a tag for your runner>\n    container: fsfe/reuse:latest\n    steps:\n      - run: |\n          apk add nodejs\n      - uses: actions/checkout@v5\n      - name: Verify REUSE compliance\n        run: |\n          reuse lint\n
+550	Om din runner inte kan köra Docker-containrar, överväg följande utdrag:
+551	Mer information om Forgejo Actions finns på [forgejo.org](https://forgejo.org/docs/latest/user/actions/).
+552	GitHub Actions
+553	# SPDX-FileCopyrightText: 2020 Free Software Foundation Europe e.V.\n# SPDX-License-Identifier: CC0-1.0\nname: REUSE compliance check\non: [push, pull_request]\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v5\n      - name: REUSE Compliance Check\n        uses: fsfe/reuse-action@v6\n
+554	Mer information om GitHub Actions finns på [docs.github.com](https://docs.github.com/en/actions/).
+555	GitLab
+556	Mer information om GitLabs CI finns på [docs.gitlab.com](https://docs.gitlab.com/ci/).
+557	Mer information om Travis CI på [travis-ci.com](https://travis-ci.com).
+558	# SPDX-FileCopyrightText: 2020 Free Software Foundation Europe e.V.\n# SPDX-License-Identifier: CC0-1.0\nname: REUSE compliance check\non: [push, pull_request]\n\njobs:\n  test:\n    runs-on: <a tag for your runner>\n    steps:\n      - run: |\n          apt-get update\n          apt-get install -y pipx\n      - uses: actions/checkout@v5\n      - name: Verify REUSE compliance\n        run: |\n          pipx run reuse lint\n
