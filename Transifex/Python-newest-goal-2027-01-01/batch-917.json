@@ -52,7 +52,7 @@
     "id": "o:python-doc:p:python-newest:r:library--os:s:2c9badf4ed8e42ca575ee899350583f4:l:sv",
     "source": "Return the value of the environment variable *key* as a string if it exists, or *default* if it doesn't. *key* is a string. Note that since :func:`getenv` uses :data:`os.environ`, the mapping of :func:`getenv` is similarly also captured on import, and the function may not reflect future environment changes.",
     "previous": "Returnerar värdet på miljövariabeln *key* som en sträng om den finns, eller *default* om den inte finns. *key* är en sträng. Observera att eftersom :func:`getenv` använder :data:`os.environ`, fångas mappningen av :func:`getenv` på samma sätt vid import, och funktionen kanske inte återspeglar framtida miljöförändringar.",
-    "proposal": "Returnera miljövariabeln *keys* värde som en sträng om variabeln finns, annars *default*. *key* är en sträng. Observera att :func:`getenv` använder :data:`os.environ`. Mappningen som :func:`getenv` använder hämtas också vid importen, så funktionen kanske inte återspeglar senare ändringar i miljön.",
+    "proposal": "Returnera miljövariabeln *key* som en sträng om den finns, annars *default*. *key* är en sträng. Eftersom :func:`getenv` använder :data:`os.environ` hämtas mappningen som funktionen använder vid importen. Funktionen kanske därför inte återspeglar senare ändringar i miljön.",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {
@@ -66,7 +66,7 @@
     "id": "o:python-doc:p:python-newest:r:library--os:s:b56716e8af47aca41d0eb17a0e714619:l:sv",
     "source": "Return the value of the environment variable *key* as bytes if it exists, or *default* if it doesn't. *key* must be bytes. Note that since :func:`getenvb` uses :data:`os.environb`, the mapping of :func:`getenvb` is similarly also captured on import, and the function may not reflect future environment changes.",
     "previous": "Returnerar värdet på miljövariabeln *key* som bytes om den finns, eller *default* om den inte finns. *key* måste vara bytes. Observera att eftersom :func:`getenvb` använder :data:`os.environb`, fångas mappningen av :func:`getenvb` på samma sätt vid import, och funktionen kanske inte återspeglar framtida miljöförändringar.",
-    "proposal": "Returnera miljövariabeln *keys* värde som byte om variabeln finns, annars *default*. *key* måste vara byte. Eftersom :func:`getenvb` använder :data:`os.environb` hämtas mappningen som :func:`getenvb` använder också vid importen. Funktionen kanske därför inte återspeglar senare ändringar i miljön.",
+    "proposal": "Returnera miljövariabeln *key* som byte om den finns, annars *default*. *key* måste vara byte. Eftersom :func:`getenvb` använder :data:`os.environb` hämtas mappningen som funktionen använder vid importen. Funktionen kanske därför inte återspeglar senare ändringar i miljön.",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {
@@ -192,7 +192,7 @@
     "id": "o:python-doc:p:python-newest:r:library--os:s:d6af05c663d7491337476e7d6fb950dd:l:sv",
     "source": "Return a tuple (rgid, egid, sgid) denoting the current process's real, effective, and saved group ids.",
     "previous": "Returnerar en tupel (rgid, egid, sgid) som anger den aktuella processens verkliga, effektiva och sparade grupp-id.",
-    "proposal": "I Windows konverteras nycklarna till versaler. Detta gäller även när ett objekt hämtas, ställs in eller tas bort. Exempelvis kopplar ``environ['monty'] = 'python'`` nyckeln ``'MONTY'`` till värdet ``'python'``.",
+    "proposal": "Returnera en tupel (rgid, egid, sgid) som anger den aktuella processens verkliga, effektiva och sparade grupp-ID:n.",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {
