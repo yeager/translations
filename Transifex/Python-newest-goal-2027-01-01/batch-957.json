@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:3a029b71e9a75696c5e2ce260aef27c7:l:sv",
+    "source": "Here is a trivial example where we implement a :class:`bytearray` subclass able to participate in out-of-band buffer pickling::",
+    "previous": "Här är ett trivialt exempel där vi implementerar en :class:`bytearray`\\-underklass som kan delta i buffer pickling utanför bandet::",
+    "proposal": "Här är ett enkelt exempel där vi implementerar en underklass till :class:`bytearray` som kan serialiseras med buffertar utanför pickle-strömmen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:18da29a816f4216ba30fdeadb28c30b2:l:sv",
+    "source": "class ZeroCopyByteArray(bytearray):\n\n    def __reduce_ex__(self, protocol):\n        if protocol >= 5:\n            return type(self)._reconstruct, (PickleBuffer(self),), None\n        else:\n            # PickleBuffer is forbidden with pickle protocols <= 4.\n            return type(self)._reconstruct, (bytearray(self),)\n\n    @classmethod\n    def _reconstruct(cls, obj):\n        with memoryview(obj) as m:\n            # Get a handle over the original buffer object\n            obj = m.obj\n            if type(obj) is cls:\n                # Original buffer object is a ZeroCopyByteArray, return it\n                # as-is.\n                return obj\n            else:\n                return cls(obj)",
+    "previous": "class ZeroCopyByteArray(bytearray):\n\n    def __reduce_ex__(self, protocol):\n        if protocol >= 5:\n            return type(self)._reconstruct, (PickleBuffer(self),), None\n        else:\n            # PickleBuffer is forbidden with pickle protocols <= 4.\n            return type(self)._reconstruct, (bytearray(self),)\n\n    @classmethod\n    def _reconstruct(cls, obj):\n        with memoryview(obj) as m:\n            # Get a handle over the original buffer object\n            obj = m.obj\n            if type(obj) is cls:\n                # Original buffer object is a ZeroCopyByteArray, return it\n                # as-is.\n                return obj\n            else:\n                return cls(obj)",
+    "proposal": "class ZeroCopyByteArray(bytearray):\n\n    def __reduce_ex__(self, protocol):\n        if protocol >= 5:\n            return type(self)._reconstruct, (PickleBuffer(self),), None\n        else:\n            # PickleBuffer is forbidden with pickle protocols <= 4.\n            return type(self)._reconstruct, (bytearray(self),)\n\n    @classmethod\n    def _reconstruct(cls, obj):\n        with memoryview(obj) as m:\n            # Get a handle over the original buffer object\n            obj = m.obj\n            if type(obj) is cls:\n                # Original buffer object is a ZeroCopyByteArray, return it\n                # as-is.\n                return obj\n            else:\n                return cls(obj)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:71681effc8a9953617509962d0348452:l:sv",
+    "source": "The reconstructor (the ``_reconstruct`` class method) returns the buffer's providing object if it has the right type.  This is an easy way to simulate zero-copy behaviour on this toy example.",
+    "previous": "Rekonstruktören (klassmetoden ``_reconstruct``) returnerar buffertens tillhandahållande objekt om det har rätt typ.  Detta är ett enkelt sätt att simulera nollkopieringsbeteende i detta leksaksexempel.",
+    "proposal": "Rekonstruktören (klassmetoden ``_reconstruct``) returnerar objektet som tillhandahåller bufferten om det har rätt typ. Det är ett enkelt sätt att simulera kopieringsfritt beteende i detta förenklade exempel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:a89c883d480fd39e5a3eb568794027ea:l:sv",
+    "source": "On the consumer side, we can pickle those objects the usual way, which when unserialized will give us a copy of the original object::",
+    "previous": "På konsumentsidan kan vi plocka upp dessa objekt på vanligt sätt, vilket när det är oserialiserat ger oss en kopia av det ursprungliga objektet::",
+    "proposal": "På konsumentsidan kan vi serialisera objekten på vanligt sätt. När vi sedan deserialiserar dem får vi en kopia av det ursprungliga objektet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:7f671e45599b2d22a57b5150af2a5c0d:l:sv",
+    "source": "b = ZeroCopyByteArray(b\"abc\")\ndata = pickle.dumps(b, protocol=5)\nnew_b = pickle.loads(data)\nprint(b == new_b)  # True\nprint(b is new_b)  # False: a copy was made",
+    "previous": "b = ZeroCopyByteArray(b\"abc\")\ndata = pickle.dumps(b, protocol=5)\nnew_b = pickle.loads(data)\nprint(b == new_b)  # True\nprint(b is new_b)  # False: a copy was made",
+    "proposal": "b = ZeroCopyByteArray(b\"abc\")\ndata = pickle.dumps(b, protocol=5)\nnew_b = pickle.loads(data)\nprint(b == new_b)  # True\nprint(b is new_b)  # False: a copy was made",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:bd198b4ccccc28fad4712e1d81be231f:l:sv",
+    "source": "But if we pass a *buffer_callback* and then give back the accumulated buffers when unserializing, we are able to get back the original object::",
+    "previous": "Men om vi skickar en *buffer_callback* och sedan ger tillbaka de ackumulerade buffertarna när vi unserialiserar, kan vi få tillbaka det ursprungliga objektet::",
+    "proposal": "Men om vi skickar en *buffer_callback* och sedan lämnar tillbaka de insamlade buffertarna vid deserialiseringen kan vi få tillbaka det ursprungliga objektet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:7a669e8f0700d15b10c2a194978667dc:l:sv",
+    "source": "b = ZeroCopyByteArray(b\"abc\")\nbuffers = []\ndata = pickle.dumps(b, protocol=5, buffer_callback=buffers.append)\nnew_b = pickle.loads(data, buffers=buffers)\nprint(b == new_b)  # True\nprint(b is new_b)  # True: no copy was made",
+    "previous": "b = ZeroCopyByteArray(b\"abc\")\nbuffers = []\ndata = pickle.dumps(b, protocol=5, buffer_callback=buffers.append)\nnew_b = pickle.loads(data, buffers=buffers)\nprint(b == new_b)  # True\nprint(b is new_b)  # True: no copy was made",
+    "proposal": "b = ZeroCopyByteArray(b\"abc\")\nbuffers = []\ndata = pickle.dumps(b, protocol=5, buffer_callback=buffers.append)\nnew_b = pickle.loads(data, buffers=buffers)\nprint(b == new_b)  # True\nprint(b is new_b)  # True: no copy was made",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:aecf9dabbc6d9b50c059115811d78def:l:sv",
+    "source": "This example is limited by the fact that :class:`bytearray` allocates its own memory: you cannot create a :class:`bytearray` instance that is backed by another object's memory.  However, third-party datatypes such as NumPy arrays do not have this limitation, and allow use of zero-copy pickling (or making as few copies as possible) when transferring between distinct processes or systems.",
+    "previous": "Detta exempel begränsas av det faktum att :class:`bytearray` allokerar sitt eget minne: du kan inte skapa en :class:`bytearray`\\-instans som backas upp av ett annat objekts minne.  Tredjepartsdatatyper som NumPy-arrays har dock inte denna begränsning och tillåter användning av zero-copy pickling (eller att göra så få kopior som möjligt) vid överföring mellan olika processer eller system.",
+    "proposal": "Det här exemplet begränsas av att :class:`bytearray` allokerar eget minne. Det går inte att skapa en :class:`bytearray`-instans som använder ett annat objekts minne. Datatyper från tredje part, som NumPy-arrayer, har däremot inte denna begränsning och gör det möjligt att serialisera utan att kopiera, eller med så få kopior som möjligt, vid överföring mellan olika processer eller system.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:ee6c63d3fb3a804d305f1f8ad3d6963d:l:sv",
+    "source": ":pep:`574` -- Pickle protocol 5 with out-of-band data",
+    "previous": ":pep:`574` -- Pickle protokoll 5 med data utanför bandet",
+    "proposal": ":pep:`574` -- Pickle-protokoll 5 med data utanför strömmen",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:3b8b12f20aea9d73782475ed4d30000d:l:sv",
+    "source": "Security considerations",
+    "previous": "Överväganden om säkerhet",
+    "proposal": "Säkerhetsaspekter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:faf2376bc5d01b68a25cfa67f7d384d1:l:sv",
+    "source": "Performance",
+    "previous": "Prestanda",
+    "proposal": "Prestanda",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:fd05d7f6bfc90e815087880e8e915b43:l:sv",
+    "source": "Examples",
+    "previous": "Exempel",
+    "proposal": "Exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:f6a1e5dd137f82eeb918e949c0674a4a:l:sv",
+    "source": "For the simplest code, use the :func:`dump` and :func:`load` functions. ::",
+    "previous": "För den enklaste koden, använd funktionerna :func:`dump` och :func:`load`. ::",
+    "proposal": "För den enklaste koden kan du använda funktionerna :func:`dump` och :func:`load`. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:0e274cc6ae8f9d0d49e8daf2f770feec:l:sv",
+    "source": "import pickle\n\n# An arbitrary collection of objects supported by pickle.\ndata = {\n    'a': [1, 2.0, 3+4j],\n    'b': (\"character string\", b\"byte string\"),\n    'c': {None, True, False}\n}\n\nwith open('data.pickle', 'wb') as f:\n    # Pickle the 'data' dictionary using the highest protocol available.\n    pickle.dump(data, f, pickle.HIGHEST_PROTOCOL)",
+    "previous": "import pickle\n\n# An arbitrary collection of objects supported by pickle.\ndata = {\n    'a': [1, 2.0, 3+4j],\n    'b': (\"character string\", b\"byte string\"),\n    'c': {None, True, False}\n}\n\nwith open('data.pickle', 'wb') as f:\n    # Pickle the 'data' dictionary using the highest protocol available.\n    pickle.dump(data, f, pickle.HIGHEST_PROTOCOL)",
+    "proposal": "import pickle\n\n# An arbitrary collection of objects supported by pickle.\ndata = {\n    'a': [1, 2.0, 3+4j],\n    'b': (\"character string\", b\"byte string\"),\n    'c': {None, True, False}\n}\n\nwith open('data.pickle', 'wb') as f:\n    # Pickle the 'data' dictionary using the highest protocol available.\n    pickle.dump(data, f, pickle.HIGHEST_PROTOCOL)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:9cdffd873335f5f4fba9c6bfa917b46b:l:sv",
+    "source": "The following example reads the resulting pickled data. ::",
+    "previous": "I följande exempel läses den resulterande picklade datan. ::",
+    "proposal": "Följande exempel läser de serialiserade data som skapades. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:65f4ee5dfa0130ddc24fff6724ebac2b:l:sv",
+    "source": "import pickle\n\nwith open('data.pickle', 'rb') as f:\n    # The protocol version used is detected automatically, so we do not\n    # have to specify it.\n    data = pickle.load(f)",
+    "previous": "import pickle\n\nwith open('data.pickle', 'rb') as f:\n    # The protocol version used is detected automatically, so we do not\n    # have to specify it.\n    data = pickle.load(f)",
+    "proposal": "import pickle\n\nwith open('data.pickle', 'rb') as f:\n    # The protocol version used is detected automatically, so we do not\n    # have to specify it.\n    data = pickle.load(f)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:acfd66d2986c76d39a2ea1ebdda38093:l:sv",
+    "source": "Command-line interface",
+    "previous": "Kommandoradsgränssnitt",
+    "proposal": "Kommandoradsgränssnitt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:f4d7a65c6e64b710c6ff16ad2d805d4f:l:sv",
+    "source": "python -m pickle pickle_file [pickle_file ...]",
+    "previous": "python -m pickle pickle_file [pickle_file ...]",
+    "proposal": "python -m pickle pickle_file [pickle_file ...]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:d37676c524069f285dd654fe8b36bfa2:l:sv",
+    "source": "The following option is accepted:",
+    "previous": "Följande alternativ accepteras:",
+    "proposal": "Följande alternativ accepteras:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:31db0d6847d539e375c910ba914f6e9c:l:sv",
+    "source": "A pickle file to read, or ``-`` to indicate reading from standard input.",
+    "previous": "En pickle-fil som ska läsas, eller ``\\-`` för att ange läsning från standardinmatning.",
+    "proposal": "En pickle-fil att läsa, eller ``-`` för att ange läsning från standardinmatningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:4828d61d1f05e28639b124cb24120bf8:l:sv",
+    "source": "Module :mod:`copyreg`",
+    "previous": "Modul :mod:`copyreg`",
+    "proposal": "Modul :mod:`copyreg`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:a9fd107b457147696d9eb0196895ccd8:l:sv",
+    "source": "Pickle interface constructor registration for extension types.",
+    "previous": "Registrering av Pickle-gränssnittskonstruktörer för tilläggstyper.",
+    "proposal": "Registrering av konstruktörer för tilläggstyper i pickle-gränssnittet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:ebd100d67e014bf0569de88dc40890c6:l:sv",
+    "source": "Module :mod:`pickletools`",
+    "previous": "Modul :mod:`pickletools`",
+    "proposal": "Modul :mod:`pickletools`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:1deb02527f8c1811c59aedbeb5d1f340:l:sv",
+    "source": "Tools for working with and analyzing pickled data.",
+    "previous": "Verktyg för att arbeta med och analysera betade data.",
+    "proposal": "Verktyg för att arbeta med och analysera data som serialiserats med pickle.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:564c05ab8f7887c5633e489414b7971c:l:sv",
+    "source": "Module :mod:`shelve`",
+    "previous": "Modul :mod:`shelve`",
+    "proposal": "Modul :mod:`shelve`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:0e6d9bf1c8e4445db2787c6708c865b8:l:sv",
+    "source": "Module :mod:`copy`",
+    "previous": "Modul :mod:`copy`",
+    "proposal": "Modul :mod:`copy`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:5212e5f30f8bffeca154b7c1bd762f39:l:sv",
+    "source": "Shallow and deep object copying.",
+    "previous": "Kopiering av grunda och djupa objekt.",
+    "proposal": "Ytlig och djup kopiering av objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:bdc82fc7134fa5982dc38779daf4ab9a:l:sv",
+    "source": "Module :mod:`marshal`",
+    "previous": "Modul :mod:`marshal`",
+    "proposal": "Modul :mod:`marshal`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:62bf3b4c2e250362beec8433def672d1:l:sv",
+    "source": "High-performance serialization of built-in types.",
+    "previous": "Högpresterande serialisering av inbyggda typer.",
+    "proposal": "Snabb serialisering av inbyggda typer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:3af7e1ce56b52e3a2d2c7f9034b33769:l:sv",
+    "source": "Footnotes",
+    "previous": "Fotnoter",
+    "proposal": "Fotnoter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:dacda854ed09d27d33b62d4769150cc1:l:sv",
+    "source": "This is why :keyword:`lambda` functions cannot be pickled:  all :keyword:`!lambda` functions share the same name:  ``<lambda>``.",
+    "previous": "Det är därför som :keyword:`lambda` funktioner inte kan picklas: alla :keyword:`!lambda` funktioner har samma namn: ``<lambda>``.",
+    "proposal": "Det är därför funktioner som skapas med :keyword:`lambda` inte kan serialiseras med pickle. Alla :keyword:`!lambda`-funktioner har samma namn, ``<lambda>``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:099e59c99d95419451e79b52891ba0e7:l:sv",
+    "source": "The :mod:`copy` module uses this protocol for shallow and deep copying operations.",
+    "previous": "Modulen :mod:`copy` använder detta protokoll för ytliga och djupa kopieringsoperationer.",
+    "proposal": "Modulen :mod:`copy` använder detta protokoll för ytliga och djupa kopieringsoperationer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:3257bb4d2bf933881252bb497c23e1b4:l:sv",
+    "source": "The limitation on alphanumeric characters is due to the fact that persistent IDs in protocol 0 are delimited by the newline character.  Therefore if any kind of newline characters occurs in persistent IDs, the resulting pickled data will become unreadable.",
+    "previous": "Begränsningen av alfanumeriska tecken beror på att beständiga ID i protokoll 0 avgränsas av tecknet newline.  Om det förekommer någon form av tecken för nya rader i beständiga ID:n blir därför de betade data som blir resultatet oläsliga.",
+    "proposal": "Begränsningen till alfanumeriska tecken beror på att beständiga ID:n i protokoll 0 avgränsas av radmatningstecknet. Om ett beständigt ID innehåller någon typ av radbrytning blir de serialiserade data som skapas därför oläsliga.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:4365a7c8880aeb195b28fac12ced02d3:l:sv",
+    "source": "persistence",
+    "previous": "bestående",
+    "proposal": "beständighet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:bd213ccb1e28f776dc4c4454cec24f56:l:sv",
+    "source": "persistent",
+    "previous": "ihållande",
+    "proposal": "beständig",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:a0d6b0ce97bb7fd75b1034cec4f4b4df:l:sv",
+    "source": "objects",
+    "previous": "objekt",
+    "proposal": "objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:d515fbde95d042838dc5ff638edc3607:l:sv",
+    "source": "serializing",
+    "previous": "serialisering",
+    "proposal": "serialisering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:4eca3bd08530dd89ec91bd83ca5d718a:l:sv",
+    "source": "marshalling",
+    "previous": "marshalling",
+    "proposal": "marshallering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:b39b3f95e38d823abacfb765e013acf0:l:sv",
+    "source": "flattening",
+    "previous": "tillplattning",
+    "proposal": "utplattning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:cf671d6b1a536ff0d36a776b845aca05:l:sv",
+    "source": "pickling",
+    "previous": "inläggning",
+    "proposal": "serialisering med pickle",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
