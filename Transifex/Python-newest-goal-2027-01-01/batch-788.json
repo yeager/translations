@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:d4ae4d06b3563e5e0abfcd1dde18f214:l:sv",
+    "source": "In addition to implementing the methods above, implementations of the :class:`CookiePolicy` interface must also supply the following attributes, indicating which protocols should be used, and how.  All of these attributes may be assigned to.",
+    "previous": "Förutom att implementera metoderna ovan måste implementationer av :class:`CookiePolicy`\\-gränssnittet också tillhandahålla följande attribut, som anger vilka protokoll som skall användas och hur.  Alla dessa attribut kan tilldelas till.",
+    "proposal": "Utöver att implementera metoderna ovan måste implementationer av :class:`CookiePolicy`-gränssnittet tillhandahålla följande attribut, som anger vilka protokoll som ska användas och hur. Alla dessa attribut kan tilldelas värden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:f00abe52661b7119edc1d87e2ae638df:l:sv",
+    "source": "Implement Netscape protocol.",
+    "previous": "Implementera Netscape-protokollet.",
+    "proposal": "Implementera Netscape-protokollet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:54aabeb8a8d8bd92db98c84ec2e4628a:l:sv",
+    "source": "Implement :rfc:`2965` protocol.",
+    "previous": "Implementera :rfc:`2965` protokoll.",
+    "proposal": "Implementera :rfc:`2965` protokoll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:d170627f898e9acddb824d497e828cd2:l:sv",
+    "source": "Don't add :mailheader:`Cookie2` header to requests (the presence of this header indicates to the server that we understand :rfc:`2965` cookies).",
+    "previous": "Lägg inte till :mailheader:`Cookie2` header till förfrågningar (närvaron av denna header indikerar för servern att vi förstår :rfc:`2965` cookies).",
+    "proposal": "Lägg inte till :mailheader:`Cookie2` header till förfrågningar (närvaron av denna header indikerar för servern att vi förstår :rfc:`2965` cookies).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:d2a5fbf12393237549d0baea8726af8e:l:sv",
+    "source": "The most useful way to define a :class:`CookiePolicy` class is by subclassing from :class:`DefaultCookiePolicy` and overriding some or all of the methods above.  :class:`CookiePolicy` itself may be used as a 'null policy' to allow setting and receiving any and all cookies (this is unlikely to be useful).",
+    "previous": "Det mest användbara sättet att definiera en :class:`CookiePolicy`\\-klass är genom att subklassa från :class:`DefaultCookiePolicy` och åsidosätta några eller alla metoder ovan.  :class:`CookiePolicy` i sig kan användas som en \"nollpolicy\" för att tillåta inställning och mottagning av alla cookies (detta är troligen inte användbart).",
+    "proposal": "Det mest användbara sättet att definiera en :class:`CookiePolicy`\\-klass är genom att subklassa från :class:`DefaultCookiePolicy` och åsidosätta några eller alla metoder ovan.  :class:`CookiePolicy` i sig kan användas som en \"nollpolicy\" för att tillåta inställning och mottagning av alla cookies (detta är troligen inte användbart).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:0a765fd95a0156ff0d34cca2a985e8a4:l:sv",
+    "source": "Implements the standard rules for accepting and returning cookies.",
+    "previous": "Implementerar standardreglerna för att acceptera och returnera cookies.",
+    "proposal": "Implementerar standardreglerna för att acceptera och returnera cookies.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:aacc312efa9965f3bb9e3be9fa29070c:l:sv",
+    "source": "Both :rfc:`2965` and Netscape cookies are covered.  RFC 2965 handling is switched off by default.",
+    "previous": "Både :rfc:`2965` och Netscape cookies omfattas.  RFC 2965-hantering är avstängd som standard.",
+    "proposal": "Både :rfc:`2965` och Netscape cookies omfattas.  RFC 2965-hantering är avstängd som standard.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:7b72d8d999d0fa13213139e03bba65c8:l:sv",
+    "source": "The easiest way to provide your own policy is to override this class and call its methods in your overridden implementations before adding your own additional checks::",
+    "previous": "Det enklaste sättet att skapa en egen policy är att överskriva denna klass och anropa dess metoder i dina överskrivna implementationer innan du lägger till dina egna ytterligare kontroller::",
+    "proposal": "Det enklaste sättet att skapa en egen policy är att åsidosätta klassen och anropa dess metoder i dina implementationer innan du lägger till egna kontroller::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:d4347abd8fe38417cff14da0cc6219f0:l:sv",
+    "source": "import http.cookiejar\nclass MyCookiePolicy(http.cookiejar.DefaultCookiePolicy):\n    def set_ok(self, cookie, request):\n        if not http.cookiejar.DefaultCookiePolicy.set_ok(self, cookie, request):\n            return False\n        if i_dont_want_to_store_this_cookie(cookie):\n            return False\n        return True",
+    "previous": "import http.cookiejar\nclass MyCookiePolicy(http.cookiejar.DefaultCookiePolicy):\n    def set_ok(self, cookie, request):\n        if not http.cookiejar.DefaultCookiePolicy.set_ok(self, cookie, request):\n            return False\n        if i_dont_want_to_store_this_cookie(cookie):\n            return False\n        return True",
+    "proposal": "import http.cookiejar\nclass MyCookiePolicy(http.cookiejar.DefaultCookiePolicy):\n    def set_ok(self, cookie, request):\n        if not http.cookiejar.DefaultCookiePolicy.set_ok(self, cookie, request):\n            return False\n        if i_dont_want_to_store_this_cookie(cookie):\n            return False\n        return True",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:8c84c2e972dbce9395edfccfb7b641e0:l:sv",
+    "source": "In addition to the features required to implement the :class:`CookiePolicy` interface, this class allows you to block and allow domains from setting and receiving cookies.  There are also some strictness switches that allow you to tighten up the rather loose Netscape protocol rules a little bit (at the cost of blocking some benign cookies).",
+    "previous": "Förutom de funktioner som krävs för att implementera :class:`CookiePolicy`\\-gränssnittet, kan du med den här klassen blockera och tillåta domäner från att sätta och ta emot cookies.  Det finns också några strikthetsomkopplare som gör att du kan skärpa de ganska lösa Netscape-protokollreglerna lite grann (på bekostnad av att blockera vissa godartade cookies).",
+    "proposal": "Förutom de funktioner som krävs för att implementera :class:`CookiePolicy`\\-gränssnittet, kan du med den här klassen blockera och tillåta domäner från att sätta och ta emot cookies.  Det finns också några strikthetsomkopplare som gör att du kan skärpa de ganska lösa Netscape-protokollreglerna lite grann (på bekostnad av att blockera vissa godartade cookies).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:1231d8a666c6eefa65d278cd65885d23:l:sv",
+    "source": "Domains in block or allow lists that do not start with a dot must equal the cookie domain to be matched.  For example, ``\"example.com\"`` matches a blocklist entry of ``\"example.com\"``, but ``\"www.example.com\"`` does not.  Domains that do start with a dot are matched by more specific domains too. For example, both ``\"www.example.com\"`` and ``\"www.coyote.example.com\"`` match ``\".example.com\"`` (but ``\"example.com\"`` itself does not).  IP addresses are an exception, and must match exactly.  For example, if blocked_domains contains ``\"192.168.1.2\"`` and ``\".168.1.2\"``, 192.168.1.2 is blocked, but 193.168.1.2 is not.",
+    "previous": "Domäner i block- eller tillåt-listor som inte börjar med en punkt måste vara lika med cookiedomänen för att matchas.  Till exempel matchar ``\"example.com\"`` en post i blocklistan för ``\"example.com\"``, men ``\"www.example.com\"`` gör det inte.  Domäner som börjar med en punkt matchas också av mer specifika domäner. Till exempel matchar både ``\"www.example.com\"`` och ``\"www.coyote.example.com\"`` ``\".example.com\"`` (men ``\"example.com\"`` gör det inte).  IP-adresser är ett undantag och måste matcha exakt.  Om blocked_domains till exempel innehåller ``\"192.168.1.2\"`` och ``\".168.1.2\"`` blockeras 192.168.1.2, men inte 193.168.1.2.",
+    "proposal": "Domäner i block- eller tillåt-listor som inte börjar med en punkt måste vara lika med cookiedomänen för att matchas.  Till exempel matchar ``\"example.com\"`` en post i blocklistan för ``\"example.com\"``, men ``\"www.example.com\"`` gör det inte.  Domäner som börjar med en punkt matchas också av mer specifika domäner. Till exempel matchar både ``\"www.example.com\"`` och ``\"www.coyote.example.com\"`` ``\".example.com\"`` (men ``\"example.com\"`` gör det inte).  IP-adresser är ett undantag och måste matcha exakt.  Om blocked_domains till exempel innehåller ``\"192.168.1.2\"`` och ``\".168.1.2\"`` blockeras 192.168.1.2, men inte 193.168.1.2.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:0d8a7763b29e04193872cbd3d3b9611f:l:sv",
+    "source": ":class:`DefaultCookiePolicy` implements the following additional methods:",
+    "previous": ":class:`DefaultCookiePolicy` implementerar följande ytterligare metoder:",
+    "proposal": ":class:`DefaultCookiePolicy` implementerar följande ytterligare metoder:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:6c5c8dbea58ca812b33ac45fa4b2b1e8:l:sv",
+    "source": "Return the sequence of blocked domains (as a tuple).",
+    "previous": "Returnerar sekvensen av blockerade domäner (som en tupel).",
+    "proposal": "Returnerar sekvensen av blockerade domäner (som en tupel).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:0b25f8b5d75791cfe728e5ff4b71e5b5:l:sv",
+    "source": "Set the sequence of blocked domains.",
+    "previous": "Ange ordningsföljden för blockerade domäner.",
+    "proposal": "Ange sekvensen av blockerade domäner.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:4e18d5013b918c04373caca63f3f8dc3:l:sv",
+    "source": "Return ``True`` if *domain* is on the blocklist for setting or receiving cookies.",
+    "previous": "Returnerar ``True`` om *domain* finns på blocklistan för att ställa in eller ta emot cookies.",
+    "proposal": "Returnerar ``True`` om *domain* finns på blocklistan för att ställa in eller ta emot cookies.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:5aed274db93f5159081eb7b5c4490b39:l:sv",
+    "source": "Return ``True`` if *domain* is not on the allowlist for setting or receiving cookies.",
+    "previous": "Returnerar ``True`` om *domän* inte finns med på listan över tillåtna cookies för inställning eller mottagning.",
+    "proposal": "Returnerar ``True`` om *domain* inte finns i listan över domäner som får sätta eller ta emot cookies.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:36593c4f92af6c244aebd15b377f54c9:l:sv",
+    "source": ":class:`DefaultCookiePolicy` instances have the following attributes, which are all initialised from the constructor arguments of the same name, and which may all be assigned to.",
+    "previous": ":class:`DefaultCookiePolicy`\\-instanser har följande attribut, som alla initialiseras från konstruktorargumenten med samma namn, och som alla kan tilldelas.",
+    "proposal": ":class:`DefaultCookiePolicy`\\-instanser har följande attribut, som alla initialiseras från konstruktorargumenten med samma namn, och som alla kan tilldelas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:c9957fdf67ed57175b2fc3f3bf29626d:l:sv",
+    "source": "General strictness switches:",
+    "previous": "Allmänna strikthetsbrytare:",
+    "proposal": "Allmänna strikthetsbrytare:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:e3c718a8b11bea8e1d0e10d215e0ee80:l:sv",
+    "source": "Don't allow sites to set two-component domains with country-code top-level domains like ``.co.uk``, ``.gov.uk``, ``.co.nz``.etc.  This is far from perfect and isn't guaranteed to work!",
+    "previous": "Tillåt inte webbplatser att ställa in tvåkomponentsdomäner med toppdomäner med landskod som ``.co.uk``, ``.gov.uk``, ``.co.nz``.etc.  Detta är långt ifrån perfekt och det är inte garanterat att det fungerar!",
+    "proposal": "Tillåt inte webbplatser att ställa in tvåkomponentsdomäner med toppdomäner med landskod som ``.co.uk``, ``.gov.uk``, ``.co.nz``.etc.  Detta är långt ifrån perfekt och det är inte garanterat att det fungerar!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:6d40c6e673ff096d84d4d79b19e1c95a:l:sv",
+    "source": ":rfc:`2965` protocol strictness switches:",
+    "previous": ":rfc:`2965` växlar för strikthet i protokoll:",
+    "proposal": ":rfc:`2965` växlar för strikthet i protokoll:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:c31e8e3d5fc46d24eb0bf655890d424e:l:sv",
+    "source": "Follow :rfc:`2965` rules on unverifiable transactions (usually, an unverifiable transaction is one resulting from a redirect or a request for an image hosted on another site).  If this is false, cookies are *never* blocked on the basis of verifiability",
+    "previous": "Följ :rfc:`2965` regler för transaktioner som inte kan verifieras (vanligtvis är en transaktion som inte kan verifieras en transaktion som beror på en omdirigering eller en begäran om en bild som finns på en annan webbplats).  Om detta är felaktigt blockeras cookies *aldrig* på grundval av verifierbarhet",
+    "proposal": "Följ :rfc:`2965`-reglerna för transaktioner som inte kan verifieras. En sådan transaktion uppstår vanligen genom en omdirigering eller en begäran om en bild på en annan webbplats. Om detta är falskt blockeras cookies *aldrig* på grundval av verifierbarhet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:c9358e7de45abe3fcfb4e35a36ab0046:l:sv",
+    "source": "Netscape protocol strictness switches:",
+    "previous": "Omkopplare för strikthet i Netscape-protokollet:",
+    "proposal": "Omkopplare för strikthet i Netscape-protokollet:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:516d4ae9e0687cc66af65a78a0b7e5f4:l:sv",
+    "source": "Apply :rfc:`2965` rules on unverifiable transactions even to Netscape cookies.",
+    "previous": "Tillämpa :rfc:`2965` regler om overifierbara transaktioner även på Netscape cookies.",
+    "proposal": "Tillämpa :rfc:`2965`-reglerna för transaktioner som inte kan verifieras även på Netscape-cookies.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:6071968b895e5cf617deffef11db34dc:l:sv",
+    "source": "Flags indicating how strict to be with domain-matching rules for Netscape cookies.  See below for acceptable values.",
+    "previous": "Flaggor som anger hur strikt man ska vara med reglerna för domänmatchning för Netscape-cookies.  Se nedan för acceptabla värden.",
+    "proposal": "Flaggor som anger hur strikt man ska vara med reglerna för domänmatchning för Netscape-cookies.  Se nedan för acceptabla värden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:2999b9157b33ade2bb6430e883ae5bef:l:sv",
+    "source": "Ignore cookies in Set-Cookie: headers that have names starting with ``'$'``.",
+    "previous": "Ignorera cookies i Set-Cookie: rubriker som har namn som börjar med ``'$'``.",
+    "proposal": "Ignorera cookies i Set-Cookie: rubriker som har namn som börjar med ``'$'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:026efc80df07b34bb3da68f4be86caed:l:sv",
+    "source": "Don't allow setting cookies whose path doesn't path-match request URI.",
+    "previous": "Tillåt inte inställning av cookies vars sökväg inte matchar sökvägen för begäran URI.",
+    "proposal": "Tillåt inte inställning av cookies vars sökväg inte matchar sökvägen för begäran URI.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:a9d8135932cb3374c836a02c77f883e1:l:sv",
+    "source": ":attr:`~DefaultCookiePolicy.strict_ns_domain` is a collection of flags.  Its value is constructed by or-ing together (for example, ``DomainStrictNoDots|DomainStrictNonDomain`` means both flags are set).",
+    "previous": ":attr:`~DefaultCookiePolicy.strict_ns_domain` är en samling flaggor.  Dess värde konstrueras genom att sätta ihop eller (t.ex. ``DomainStrictNoDots|DomainStrictNonDomain`` betyder att båda flaggorna är inställda).",
+    "proposal": ":attr:`~DefaultCookiePolicy.strict_ns_domain` är en samling flaggor. Värdet konstrueras genom att kombinera dem med bitvis OR. Exempelvis betyder ``DomainStrictNoDots|DomainStrictNonDomain`` att båda flaggorna är satta.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:8e9f50bdd51730c04274577801f70d86:l:sv",
+    "source": "When setting cookies, require a full :rfc:`2965` domain-match.",
+    "previous": "Vid inställning av cookies krävs en fullständig :rfc:`2965` domänmatchning.",
+    "proposal": "Vid inställning av cookies krävs en fullständig :rfc:`2965` domänmatchning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:cf21012445d6eadcbee3ad6e6bd8b31d:l:sv",
+    "source": "The following attributes are provided for convenience, and are the most useful combinations of the above flags:",
+    "previous": "Följande attribut tillhandahålls för enkelhetens skull och är de mest användbara kombinationerna av ovanstående flaggor:",
+    "proposal": "Följande attribut tillhandahålls för enkelhetens skull och är de mest användbara kombinationerna av ovanstående flaggor:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:8636d98db5f566c8c430b07a3378c665:l:sv",
+    "source": "Equivalent to ``DomainStrictNoDots|DomainStrictNonDomain``.",
+    "previous": "Motsvarar ``DomainStrictNoDots|DomainStrictNonDomain``.",
+    "proposal": "Motsvarar ``DomainStrictNoDots|DomainStrictNonDomain``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:31e7eb1d22a0a74bb1f92fe5100745f8:l:sv",
+    "source": "Assignment to these attributes should not be necessary other than in rare circumstances in a :class:`CookiePolicy` method.  The class does not enforce internal consistency, so you should know what you're doing if you do that.",
+    "previous": "Tilldelning till dessa attribut bör inte vara nödvändig annat än i sällsynta fall i en :class:`CookiePolicy`\\-metod.  Klassen upprätthåller inte intern konsistens, så du bör veta vad du gör om du gör det.",
+    "proposal": "Tilldelning till dessa attribut bör inte vara nödvändig annat än i sällsynta fall i en :class:`CookiePolicy`\\-metod.  Klassen upprätthåller inte intern konsistens, så du bör veta vad du gör om du gör det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:ce5993ee0999880804dc2788873af3c0:l:sv",
+    "source": "Cookie name (a string).",
+    "previous": "Namnet på cookien (en sträng).",
+    "proposal": "Namnet på cookien (en sträng).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:a880d94a3e3ca8f41d6cccdc262dfd29:l:sv",
+    "source": "Cookie domain (a string).",
+    "previous": "Domän för cookie (en sträng).",
+    "proposal": "Domän för cookie (en sträng).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:46010796f0ac8bfdab26b21905e10b74:l:sv",
+    "source": "``True`` if cookie should only be returned over a secure connection.",
+    "previous": "``True`` om cookien endast ska returneras via en säker anslutning.",
+    "proposal": "``True`` om cookien endast ska returneras via en säker anslutning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:dade26e4baa1a7d51565ba82a1857e25:l:sv",
+    "source": "``True`` if this is a session cookie.",
+    "previous": "``True`` om detta är en sessionscookie.",
+    "proposal": "``True`` om detta är en sessionscookie.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:58035d9454dcad2d5714575d324524e5:l:sv",
+    "source": "``True`` if a port or set of ports was explicitly specified by the server (in the :mailheader:`Set-Cookie` / :mailheader:`Set-Cookie2` header).",
+    "previous": "``True`` om en port eller en uppsättning portar uttryckligen har angetts av servern (i rubriken :mailheader:`Set-Cookie` / :mailheader:`Set-Cookie2`).",
+    "proposal": "``True`` om en port eller en uppsättning portar uttryckligen har angetts av servern (i rubriken :mailheader:`Set-Cookie` / :mailheader:`Set-Cookie2`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:e9be56910afe3e84eeabf4e224155530:l:sv",
+    "source": "``True`` if a domain was explicitly specified by the server.",
+    "previous": "``True`` om en domän uttryckligen har angetts av servern.",
+    "proposal": "``True`` om en domän uttryckligen har angetts av servern.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:e56b8dc3b3c9d5813b5da9a28042ffaf:l:sv",
+    "source": "``True`` if the domain explicitly specified by the server began with a dot (``'.'``).",
+    "previous": "``True`` om den domän som uttryckligen anges av servern började med en punkt (``'.'``).",
+    "proposal": "``True`` om den domän som uttryckligen anges av servern började med en punkt (``'.'``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:62620f3725d8dfcc6bb4963f46d93970:l:sv",
+    "source": "Cookies may have additional non-standard cookie-attributes.  These may be accessed using the following methods:",
+    "previous": "Cookies kan ha ytterligare icke-standardiserade cookie-attribut.  Dessa kan nås med hjälp av följande metoder:",
+    "proposal": "Cookies kan ha ytterligare icke-standardiserade cookie-attribut.  Dessa kan nås med hjälp av följande metoder:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--http_cookiejar:s:366d0adb1fc20466390cda63d2f0cf0c:l:sv",
+    "source": "Return ``True`` if cookie has the named cookie-attribute.",
+    "previous": "Returnerar ``True`` om cookien har det angivna cookie-attributet.",
+    "proposal": "Returnerar ``True`` om cookien har det angivna cookie-attributet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
