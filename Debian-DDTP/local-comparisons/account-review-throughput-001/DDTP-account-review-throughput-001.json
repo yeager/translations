@@ -1,0 +1,120 @@
+{
+  "measured_at_unix": 1798894746.2175732,
+  "measured_at_utc": "2027-01-02T12:59:06.217573+00:00",
+  "goal_distinct_review_receipts_per_account_per_24h": 600,
+  "accounts": {
+    "malin": {
+      "journal": "DDTP-documented-malin-reviews.jsonl",
+      "journal_sha256": "1521a48327b791ec060a596ac1316899cfa989d0ac22ac032476618fa9a9ccc7",
+      "qualifying_statuses": [
+        "reviewed"
+      ],
+      "windows": {
+        "24h": {
+          "receipt_rows": 594,
+          "distinct_revisions": 594,
+          "daily_equivalent": 594.0
+        },
+        "12h": {
+          "receipt_rows": 229,
+          "distinct_revisions": 229,
+          "daily_equivalent": 458.0
+        },
+        "6h": {
+          "receipt_rows": 181,
+          "distinct_revisions": 181,
+          "daily_equivalent": 724.0
+        },
+        "3h": {
+          "receipt_rows": 147,
+          "distinct_revisions": 147,
+          "daily_equivalent": 1176.0
+        },
+        "1h": {
+          "receipt_rows": 66,
+          "distinct_revisions": 66,
+          "daily_equivalent": 1584.0
+        }
+      },
+      "most_recent_receipt": 1798894730.0266569
+    },
+    "axel": {
+      "journal": "DDTP-assistent-ordered-reviews-001.jsonl",
+      "journal_sha256": "c8bb9483cb3a9bbb74e1b6075bf2a3ffbcaba40200b12656e22b7a8004922fab",
+      "qualifying_statuses": [
+        "reviewed"
+      ],
+      "windows": {
+        "24h": {
+          "receipt_rows": 589,
+          "distinct_revisions": 589,
+          "daily_equivalent": 589.0
+        },
+        "12h": {
+          "receipt_rows": 269,
+          "distinct_revisions": 269,
+          "daily_equivalent": 538.0
+        },
+        "6h": {
+          "receipt_rows": 239,
+          "distinct_revisions": 239,
+          "daily_equivalent": 956.0
+        },
+        "3h": {
+          "receipt_rows": 106,
+          "distinct_revisions": 106,
+          "daily_equivalent": 848.0
+        },
+        "1h": {
+          "receipt_rows": 46,
+          "distinct_revisions": 46,
+          "daily_equivalent": 1104.0
+        }
+      },
+      "most_recent_receipt": 1798894594.5093234
+    },
+    "alma": {
+      "journal": "DDTP-assistent-ordered-reviews-001.jsonl",
+      "journal_sha256": "c8bb9483cb3a9bbb74e1b6075bf2a3ffbcaba40200b12656e22b7a8004922fab",
+      "qualifying_statuses": [
+        "published",
+        "reviewed"
+      ],
+      "windows": {
+        "24h": {
+          "receipt_rows": 541,
+          "distinct_revisions": 541,
+          "daily_equivalent": 541.0
+        },
+        "12h": {
+          "receipt_rows": 230,
+          "distinct_revisions": 230,
+          "daily_equivalent": 460.0
+        },
+        "6h": {
+          "receipt_rows": 209,
+          "distinct_revisions": 209,
+          "daily_equivalent": 836.0
+        },
+        "3h": {
+          "receipt_rows": 109,
+          "distinct_revisions": 109,
+          "daily_equivalent": 872.0
+        },
+        "1h": {
+          "receipt_rows": 40,
+          "distinct_revisions": 40,
+          "daily_equivalent": 960.0
+        }
+      },
+      "most_recent_receipt": 1798894736.1491642
+    }
+  },
+  "model_passes_last_24h": {
+    "axel": 725,
+    "alma": 705
+  },
+  "live_write_rate": "Globally paced by existing ddtp_write_gate; no pace change made.",
+  "interpretation": "Rolling 24h counts are slightly below 600, while recent 6h and 1h receipt rates exceed 600/day for all three accounts. Axel and Alma model pass counts exceed their review receipts. No current scheduling bottleneck was established; preserve quality and write gates.",
+  "limitations": "A completed Alma published status is counted as a review receipt, not proof of inclusion in the signed Debian Translation-sv index. Rates from short windows are projections, not guaranteed sustained throughput. Journal hashes bind this time-bound snapshot."
+}
