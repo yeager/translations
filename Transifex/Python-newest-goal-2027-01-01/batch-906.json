@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:35bdb19ae3670a046790ffd60ea09516:l:sv",
+    "source": "As a concrete example, consider the following two command line argument parsing configurations, the first using ``optparse``, and the second using ``argparse``:",
+    "previous": "Ett konkret exempel är följande två konfigurationer för analys av argument på kommandoraden, där den första använder ``optparse`` och den andra ``argparse``:",
+    "proposal": "Ett konkret exempel är följande två konfigurationer för analys av argument på kommandoraden, där den första använder ``optparse`` och den andra ``argparse``:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:1f4f48073ea4439acfe2d3b7b520eb08:l:sv",
+    "source": "The most obvious difference is that in the ``optparse`` version, the non-option arguments are processed separately by the application after the option processing is complete. In the ``argparse`` version, positional arguments are declared and processed in the same way as the named options.",
+    "previous": "Den mest uppenbara skillnaden är att i ``optparse``-versionen bearbetas argumenten som inte är alternativ separat av programmet efter att alternativbearbetningen är klar. I ``argparse``-versionen deklareras och bearbetas positionella argument på samma sätt som de namngivna alternativen.",
+    "proposal": "Den mest uppenbara skillnaden är att i ``optparse``-versionen bearbetas argumenten som inte är alternativ separat av programmet efter att alternativbearbetningen är klar. I ``argparse``-versionen deklareras och bearbetas positionella argument på samma sätt som de namngivna alternativen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:7db46200e653bcec89b4d3d28adc0e91:l:sv",
+    "source": "However, the ``argparse`` version will also handle some parameter combination differently from the way the ``optparse`` version would handle them. For example (amongst other differences):",
+    "previous": "Men ``argparse``-versionen kommer också att hantera vissa parameterkombinationer på ett annat sätt än ``optparse``-versionen skulle hantera dem. Till exempel (bland andra skillnader):",
+    "proposal": "Men ``argparse``-versionen kommer också att hantera vissa parameterkombinationer på ett annat sätt än ``optparse``-versionen skulle hantera dem. Till exempel (bland andra skillnader):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:644c2a6e0e9927b7662609502a53fa0f:l:sv",
+    "source": "supplying ``-o -v`` gives ``output=\"-v\"`` and ``verbose=False`` when using ``optparse``, but a usage error with ``argparse`` (complaining that no value has been supplied for ``-o/--output``, since ``-v`` is interpreted as meaning the verbosity flag)",
+    "previous": "att tillhandahålla ``-o -v`` ger ``output=\"-v\"`` och ``verbose=False`` när du använder ``optparse``, men ett användningsfel med ``argparse`` (klagar på att inget värde har tillhandahållits för ``-o/--output``, eftersom ``-v`` tolkas som att betyda verbosity-flaggan)",
+    "proposal": "om man anger ``-o -v`` får man ``output=\"-v\"`` och ``verbose=False`` med ``optparse``, men ett användningsfel med ``argparse``. Felet anger att inget värde har angetts för ``-o/--output``, eftersom ``-v`` tolkas som flaggan för utförlig utmatning)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:0cc66161d4e6f420d12fd207a2e619b3:l:sv",
+    "source": "similarly, supplying ``-o --`` gives ``output=\"--\"`` and ``args=()`` when using ``optparse``, but a usage error with ``argparse`` (also complaining that no value has been supplied for ``-o/--output``, since ``--`` is interpreted as terminating the option processing and treating all remaining values as positional arguments)",
+    "previous": "på samma sätt ger ``-o --`` ``output=\"--\"`` och ``args=()`` när du använder ``optparse``, men ett användningsfel med ``argparse`` (klagar också på att inget värde har levererats för ``-o/--output``, eftersom ``--`` tolkas som att avsluta alternativbehandlingen och behandla alla återstående värden som positionella argument)",
+    "proposal": "på samma sätt ger ``-o --`` ``output=\"--\"`` och ``args=()`` med ``optparse``, men ett användningsfel med ``argparse``. Även här anges att inget värde har angetts för ``-o/--output``, eftersom ``--`` tolkas som slutet på alternativbearbetningen och alla återstående värden behandlas som positionsargument)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:63ab246977b7d1b822b27d96d0115502:l:sv",
+    "source": "supplying ``-o=foo`` gives ``output=\"=foo\"`` when using ``optparse``, but gives ``output=\"foo\"`` with ``argparse`` (since ``=`` is special cased as an alternative separator for option parameter values)",
+    "previous": "att leverera ``-o=foo`` ger ``output=\"=foo\"`` när man använder ``optparse``, men ger ``output=\"foo\"`` med ``argparse`` (eftersom ``=`` är special cased som en alternativ separator för alternativparametervärden)",
+    "proposal": "om man anger ``-o=foo`` får man ``output=\"=foo\"`` med ``optparse``, men ``output=\"foo\"`` med ``argparse``, eftersom ``=`` behandlas särskilt som en alternativ avskiljare för alternativens parametervärden)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:79495fc41f4bb763afde754da84478cb:l:sv",
+    "source": "Whether these differing behaviors in the ``argparse`` version are considered desirable or a problem will depend on the specific command line application use case.",
+    "previous": "Huruvida dessa olika beteenden i ``argparse``-versionen anses vara önskvärda eller ett problem beror på det specifika användningsfallet för kommandoradsapplikationen.",
+    "proposal": "Huruvida dessa olika beteenden i ``argparse``-versionen anses vara önskvärda eller ett problem beror på det specifika användningsfallet för kommandoradsapplikationen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:192cc208fb3dab1e5a4b148487bfe1b3:l:sv",
+    "source": ":pypi:`click` is a third party argument processing library (originally based on ``optparse``), which allows command line applications to be developed as a set of decorated command implementation functions.",
+    "previous": ":pypi:`click` är ett tredjepartsbibliotek för argumentbehandling (ursprungligen baserat på ``optparse``), som gör det möjligt att utveckla kommandoradsapplikationer som en uppsättning dekorerade funktioner för implementering av kommandon.",
+    "proposal": ":pypi:`click` är ett tredjepartsbibliotek för argumentbehandling (ursprungligen baserat på ``optparse``), som gör det möjligt att utveckla kommandoradsapplikationer som en uppsättning dekorerade funktioner för implementering av kommandon.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:2d14b50c293e0bf78ed04fb956fc8432:l:sv",
+    "source": "Other third party libraries, such as :pypi:`typer` or :pypi:`msgspec-click`, allow command line interfaces to be specified in ways that more effectively integrate with static checking of Python type annotations.",
+    "previous": "Andra tredjepartsbibliotek, som :pypi:`typer` eller :pypi:`msgspec-click`, gör det möjligt att specificera kommandoradsgränssnitt på sätt som mer effektivt integrerar med statisk kontroll av Python-typannoteringar.",
+    "proposal": "Andra tredjepartsbibliotek, som :pypi:`typer` eller :pypi:`msgspec-click`, gör det möjligt att specificera kommandoradsgränssnitt på sätt som mer effektivt integrerar med statisk kontroll av Python-typannoteringar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:98b74440fab1e5968a4cf4748dee6524:l:sv",
+    "source": "Introduction",
+    "previous": "Introduktion",
+    "proposal": "Introduktion",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:5a5f461c86338b53e091242b8eff522d:l:sv",
+    "source": "from optparse import OptionParser\n...\nparser = OptionParser()\nparser.add_option(\"-f\", \"--file\", dest=\"filename\",\n                  help=\"write report to FILE\", metavar=\"FILE\")\nparser.add_option(\"-q\", \"--quiet\",\n                  action=\"store_false\", dest=\"verbose\", default=True,\n                  help=\"don't print status messages to stdout\")\n\n(options, args) = parser.parse_args()",
+    "previous": "from optparse import OptionParser\n...\nparser = OptionParser()\nparser.add_option(\"-f\", \"--file\", dest=\"filnamn\",\n                  help=\"skriv rapport till FILE\", metavar=\"FILE\")\nparser.add_option(\"-q\", \"--quiet\",\n                  action=\"store_false\", dest=\"verbose\", default=True,\n                  help=\"skriv inte ut statusmeddelanden till stdout\")\n\n(alternativ, args) = parser.parse_args()",
+    "proposal": "from optparse import OptionParser\n...\nparser = OptionParser()\nparser.add_option(\"-f\", \"--file\", dest=\"filename\",\n                  help=\"write report to FILE\", metavar=\"FILE\")\nparser.add_option(\"-q\", \"--quiet\",\n                  action=\"store_false\", dest=\"verbose\", default=True,\n                  help=\"don't print status messages to stdout\")\n\n(options, args) = parser.parse_args()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:04481820a47656815ddd7e9b682b349e:l:sv",
+    "source": "With these few lines of code, users of your script can now do the \"usual thing\" on the command-line, for example::",
+    "previous": "Med dessa få rader kod kan användare av ditt skript nu göra det \"vanliga\" på kommandoraden, till exempel::",
+    "proposal": "Med dessa få rader kod kan användare av ditt skript nu göra det \"vanliga\" på kommandoraden, till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:2b8aabe3e509b0c0a1fb85cd7760b118:l:sv",
+    "source": "<yourscript> --file=outfile -q",
+    "previous": "<yourscript> --file=outfile -q",
+    "proposal": "<yourscript> --file=outfile -q",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:935e04ef1d31740862ba43fbbef8d464:l:sv",
+    "source": "<yourscript> -f outfile --quiet\n<yourscript> --quiet --file outfile\n<yourscript> -q -foutfile\n<yourscript> -qfoutfile",
+    "previous": "<yourscript> -f utfil --tyst\n<yourscript> --tyst --fil utfil\n<yourscript> -q -foutfile\n<yourscript> -qfoutfile",
+    "proposal": "<yourscript> -f outfile --quiet\n<yourscript> --quiet --file outfile\n<yourscript> -q -foutfile\n<yourscript> -qfoutfile",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:793b9d7f1c97d9e7ff257490a1490d91:l:sv",
+    "source": "Additionally, users can run one of the following ::",
+    "previous": "Dessutom kan användare köra en av följande ::",
+    "proposal": "Dessutom kan användare köra en av följande ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:a2a7d9a6b6a709cfc315747e20f1074e:l:sv",
+    "source": "<yourscript> -h\n<yourscript> --help",
+    "previous": "<yourscript> -h\n<yourscript> --hjälp",
+    "proposal": "<yourscript> -h\n<yourscript> --help",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:05c43cf0a733d332536eb7403dca9374:l:sv",
+    "source": "Usage: <yourscript> [options]\n\nOptions:\n  -h, --help            show this help message and exit\n  -f FILE, --file=FILE  write report to FILE\n  -q, --quiet           don't print status messages to stdout",
+    "previous": "Användning: <yourscript> [alternativ]\n\nAlternativ:\n  -h, --help visa detta hjälpmeddelande och avsluta\n  -f FILE, --file=FILE skriva rapport till FILE\n  -q, --quiet skriver inte ut statusmeddelanden till stdout",
+    "proposal": "Användning: <yourscript> [alternativ]\n\nAlternativ:\n  -h, --help visa detta hjälpmeddelande och avsluta\n  -f FILE, --file=FILE skriva rapport till FILE\n  -q, --quiet skriver inte ut statusmeddelanden till stdout",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:3b9472436816f1a69c116f14eb405a24:l:sv",
+    "source": "where the value of *yourscript* is determined at runtime (normally from ``sys.argv[0]``).",
+    "previous": "där värdet på *yourscript* bestäms vid körning (normalt från ``sys.argv[0]``).",
+    "proposal": "där värdet på *yourscript* bestäms vid körning (normalt från ``sys.argv[0]``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:d73d2bdc982d68f7f6095a91b0d4d86c:l:sv",
+    "source": "Background",
+    "previous": "Bakgrund",
+    "proposal": "Bakgrund",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:f67b062bac4c11ab155558baa94b265e:l:sv",
+    "source": "Terminology",
+    "previous": "Terminologi",
+    "proposal": "Terminologi",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:cb64fac7851b72306351cb32be347c29:l:sv",
+    "source": "argument",
+    "previous": "argument",
+    "proposal": "argument",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:d555c3fcb00d8bbf2731d8f799e286d9:l:sv",
+    "source": "a string entered on the command-line, and passed by the shell to ``execl()`` or ``execv()``.  In Python, arguments are elements of ``sys.argv[1:]`` (``sys.argv[0]`` is the name of the program being executed).  Unix shells also use the term \"word\".",
+    "previous": "en sträng som anges på kommandoraden och som skickas av skalet till ``execl()`` eller ``execv()``.  I Python är argument element i ```sys.argv[1:]`` (```sys.argv[0]`` är namnet på det program som körs).  Unix-skal använder också termen \"word\".",
+    "proposal": "en sträng som anges på kommandoraden och skickas av skalet till ``execl()`` eller ``execv()``. I Python är argument element i ``sys.argv[1:]`` (``sys.argv[0]`` är namnet på programmet som körs). Unix-skal använder också termen ”ord”.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:9e7ca0913ba73c519a6513ae8e3ffd47:l:sv",
+    "source": "It is occasionally desirable to substitute an argument list other than ``sys.argv[1:]``, so you should read \"argument\" as \"an element of ``sys.argv[1:]``, or of some other list provided as a substitute for ``sys.argv[1:]``\".",
+    "previous": "Det är ibland önskvärt att ersätta en annan argumentlista än ``sys.argv[1:]``, så du bör läsa \"argument\" som \"ett element i ``sys.argv[1:]``, eller i någon annan lista som tillhandahålls som ett substitut för ``sys.argv[1:]``\".",
+    "proposal": "Ibland vill man använda en annan argumentlista än ``sys.argv[1:]``. Läs därför ”argument” som ”ett element i ``sys.argv[1:]`` eller i någon annan lista som används i stället för ``sys.argv[1:]``”.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:bee8b915fbb0f2a6d3ac5a4b24bd94ae:l:sv",
+    "source": "option",
+    "previous": "alternativ",
+    "proposal": "alternativ",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:a06c1b52aa3b3e9d443c45b459b1d9f7:l:sv",
+    "source": "Some other option syntaxes that the world has seen include:",
+    "previous": "Några andra syntaxer för alternativ som världen har sett inkluderar:",
+    "proposal": "Några andra syntaxer för alternativ som världen har sett inkluderar:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:41abdbe4c346da1a0444c4ca116fee8b:l:sv",
+    "source": "a hyphen followed by a few letters, e.g. ``-pf`` (this is *not* the same as multiple options merged into a single argument)",
+    "previous": "ett bindestreck följt av några bokstäver, t.ex. ``-pf`` (detta är *inte* samma sak som flera alternativ som slås samman till ett enda argument)",
+    "proposal": "ett bindestreck följt av några bokstäver, t.ex. ``-pf`` (detta är *inte* samma sak som flera alternativ som slås samman till ett enda argument)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:4b25c6bb3e18f4d0f1f757cf3b50e4bc:l:sv",
+    "source": "a hyphen followed by a whole word, e.g. ``-file`` (this is technically equivalent to the previous syntax, but they aren't usually seen in the same program)",
+    "previous": "ett bindestreck följt av ett helt ord, t.ex. ``-fil`` (detta är tekniskt sett likvärdigt med föregående syntax, men de förekommer vanligtvis inte i samma program)",
+    "proposal": "ett bindestreck följt av ett helt ord, t.ex. ``-file`` (detta är tekniskt sett likvärdigt med föregående syntax, men de förekommer vanligtvis inte i samma program)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:04abf2620ed2697e48e5c6b65b8eaec0:l:sv",
+    "source": "a plus sign followed by a single letter, or a few letters, or a word, e.g. ``+f``, ``+rgb``",
+    "previous": "ett plustecken följt av en eller flera bokstäver eller ett ord, t.ex. ``+f``, ``+rgb``",
+    "proposal": "ett plustecken följt av en eller flera bokstäver eller ett ord, t.ex. ``+f``, ``+rgb``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:b38626610994fec98e152b28b2f5a80b:l:sv",
+    "source": "a slash followed by a letter, or a few letters, or a word, e.g. ``/f``, ``/file``",
+    "previous": "ett snedstreck följt av en bokstav, några bokstäver eller ett ord, t.ex. ``/f``, ``/file``",
+    "proposal": "ett snedstreck följt av en bokstav, några bokstäver eller ett ord, t.ex. ``/f``, ``/file``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:cc09cc4c73c57e58f6f80b7333bb353c:l:sv",
+    "source": "option argument",
+    "previous": "alternativ argument",
+    "proposal": "alternativargument",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:4daa6c7858fb83ea3442a40b88b885d0:l:sv",
+    "source": "-f foo\n--file foo",
+    "previous": "-f foo\n--fil foo",
+    "proposal": "-f foo\n--file foo",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:a7d636705a3a5a6250cd69e161d3f344:l:sv",
+    "source": "or included in the same argument:",
+    "previous": "eller ingår i samma argument:",
+    "proposal": "eller ingår i samma argument:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:4c74cf0fd5f6224c4076f557bfefcb14:l:sv",
+    "source": "-ffoo\n--file=foo",
+    "previous": "-ffoo\n--fil=foo",
+    "proposal": "-ffoo\n--file=foo",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:3d6b63a719b051472b91529f0a0206cc:l:sv",
+    "source": "positional argument",
+    "previous": "positionsargument",
+    "proposal": "positionsargument",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:7e8ab7cc971805d7067dbed1506d5b23:l:sv",
+    "source": "something leftover in the argument list after options have been parsed, i.e. after options and their arguments have been parsed and removed from the argument list.",
+    "previous": "något som finns kvar i argumentlistan efter att alternativen har analyserats, dvs. efter att alternativen och deras argument har analyserats och tagits bort från argumentlistan.",
+    "proposal": "något som finns kvar i argumentlistan efter att alternativen har analyserats, dvs. efter att alternativen och deras argument har analyserats och tagits bort från argumentlistan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:c7f7766135b319eda010523654c593f0:l:sv",
+    "source": "required option",
+    "previous": "önskat alternativ",
+    "proposal": "obligatoriskt alternativ",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:b14bc18084eeff41e5ddfa8c3fb7acd9:l:sv",
+    "source": "For example, consider this hypothetical command-line::",
+    "previous": "Tänk till exempel på denna hypotetiska kommandorad::",
+    "proposal": "Tänk till exempel på denna hypotetiska kommandorad::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:ea6d64c2499f7dbfad66e944d5bbe20e:l:sv",
+    "source": "prog -v --report report.txt foo bar",
+    "previous": "prog -v --rapport rapport.txt foo bar",
+    "proposal": "prog -v --report report.txt foo bar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:a5da341dd1df048ef5b7006f1e9ec02b:l:sv",
+    "source": "``-v`` and ``--report`` are both options.  Assuming that ``--report`` takes one argument, ``report.txt`` is an option argument.  ``foo`` and ``bar`` are positional arguments.",
+    "previous": "``-v`` och ``--report`` är båda alternativ.  Om man antar att ``--report`` tar ett argument, är ``report.txt`` ett alternativargument.  ``foo`` och ``bar`` är positionella argument.",
+    "proposal": "``-v`` och ``--report`` är båda alternativ.  Om man antar att ``--report`` tar ett argument, är ``report.txt`` ett alternativargument.  ``foo`` och ``bar`` är positionella argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:a24b58709708dbbb4f92ee4ece7d031e:l:sv",
+    "source": "What are options for?",
+    "previous": "Vad är alternativ till för?",
+    "proposal": "Vad används alternativ till?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
