@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:7fca9f8d654697b86201fe5616270b28:l:sv",
+    "source": "*eventmask* is an optional bitmask describing the type of events you want to check for, and can be a combination of the constants :const:`POLLIN`, :const:`POLLPRI`, and :const:`POLLOUT`, described in the table below.  If not specified, the default value used will check for all 3 types of events.",
+    "previous": "*eventmask* är en valfri bitmask som beskriver vilken typ av händelser du vill kontrollera för och kan vara en kombination av konstanterna :const:`POLLIN`, :const:`POLLPRI` och :const:`POLLOUT`, som beskrivs i tabellen nedan.  Om inget anges kommer standardvärdet att användas för att kontrollera alla 3 typerna av händelser.",
+    "proposal": "*eventmask* är en valfri bitmask som beskriver vilka typer av händelser du vill kontrollera. Den kan vara en kombination av konstanterna :const:`POLLIN`, :const:`POLLPRI` och :const:`POLLOUT`, som beskrivs i tabellen nedan. Om inget anges kontrollerar standardvärdet alla tre typerna av händelser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:90a086c74ad84c21234064d5b8b84d57:l:sv",
+    "source": "Registering a file descriptor that's already registered is not an error, and has the same effect as registering the descriptor exactly once.",
+    "previous": "Att registrera en filbeskrivare som redan är registrerad är inte ett fel, och har samma effekt som att registrera beskrivaren exakt en gång.",
+    "proposal": "Att registrera en filbeskrivare som redan är registrerad är inte ett fel, och har samma effekt som att registrera beskrivaren exakt en gång.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:e5d10d45031f5a8f695623991848eebe:l:sv",
+    "source": "Modifies an already registered fd. This has the same effect as ``register(fd, eventmask)``.  Attempting to modify a file descriptor that was never registered causes an :exc:`OSError` exception with errno :const:`ENOENT` to be raised.",
+    "previous": "Ändrar en redan registrerad fd. Detta har samma effekt som ``register(fd, eventmask)``.  Försök att modifiera en filbeskrivare som aldrig registrerats orsakar ett :exc:`OSError` undantag med errno :const:`ENOENT`.",
+    "proposal": "Ändrar en redan registrerad filbeskrivare. Detta har samma effekt som ``register(fd, eventmask)``. Ett försök att ändra en filbeskrivare som aldrig registrerats ger upphov till ett :exc:`OSError` med errno :const:`ENOENT`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:4131d796a4f0a832a8b6e9de41422b8c:l:sv",
+    "source": "Attempting to remove a file descriptor that was never registered causes a :exc:`KeyError` exception to be raised.",
+    "previous": "Försök att ta bort en filbeskrivare som aldrig registrerats orsakar ett :exc:`KeyError` undantag.",
+    "proposal": "Försök att ta bort en filbeskrivare som aldrig registrerats ger upphov till ett :exc:`KeyError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:37a0d9e66e0c0aafe01ea914913635d1:l:sv",
+    "source": "Polls the set of registered file descriptors, and returns a possibly empty list containing ``(fd, event)`` 2-tuples for the descriptors that have events or errors to report. *fd* is the file descriptor, and *event* is a bitmask with bits set for the reported events for that descriptor --- :const:`POLLIN` for waiting input, :const:`POLLOUT` to indicate that the descriptor can be written to, and so forth. An empty list indicates that the call timed out and no file descriptors had any events to report. If *timeout* is given, it specifies the length of time in milliseconds which the system will wait for events before returning. If *timeout* is omitted, negative, or :const:`None`, the call will block until there is an event for this poll object.",
+    "previous": "Undersöker uppsättningen av registrerade filbeskrivare och returnerar en eventuellt tom lista som innehåller ``(fd, event)`` 2-tuples för de beskrivare som har händelser eller fel att rapportera. *fd* är filbeskrivaren, och *event* är en bitmask med bitar inställda för de rapporterade händelserna för den beskrivaren --- :const:`POLLIN` för väntande inmatning, :const:`POLLOUT` för att ange att beskrivaren kan skrivas till, och så vidare. En tom lista indikerar att anropet timade ut och att inga filbeskrivare hade några händelser att rapportera. Om *timeout* anges, specificeras den tid i millisekunder som systemet ska vänta på händelser innan det återvänder. Om *timeout* utelämnas, är negativ eller :const:`None`, kommer anropet att blockeras tills det finns en händelse för detta poll-objekt.",
+    "proposal": "Undersöker de registrerade filbeskrivarna och returnerar en eventuellt tom lista med 2-tupler av formen ``(fd, event)`` för de filbeskrivare som har händelser eller fel att rapportera. *fd* är filbeskrivaren och *event* är en bitmask där bitarna för de rapporterade händelserna är satta, till exempel :const:`POLLIN` för väntande indata och :const:`POLLOUT` för att ange att det går att skriva till filbeskrivaren. En tom lista betyder att anropet nådde tidsgränsen utan att någon filbeskrivare hade några händelser att rapportera. Om *timeout* anges är det tiden i millisekunder som systemet väntar på händelser innan det återvänder. Om *timeout* utelämnas, är negativt eller är :const:`None` blockeras anropet tills det finns en händelse för detta pollningsobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:67ddd5d3f662571b7c249214932170d5:l:sv",
+    "source": "Close the control file descriptor of the kqueue object.",
+    "previous": "Stäng kontrollfilens deskriptor för kqueue-objektet.",
+    "proposal": "Stäng kontrollfilbeskrivaren för kqueue-objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:bfd261af109fd7f1a38785f0023af967:l:sv",
+    "source": "``True`` if the kqueue object is closed.",
+    "previous": "``True`` om kqueue-objektet är stängt.",
+    "proposal": "``True`` om kqueue-objektet är stängt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:7af65181d1340554210a86b513990694:l:sv",
+    "source": "Create a kqueue object from a given file descriptor.",
+    "previous": "Skapa ett kqueue-objekt från en given filbeskrivning.",
+    "proposal": "Skapa ett kqueue-objekt från en given filbeskrivare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:46712592e8a8c956d4c80de2d1f8cc0a:l:sv",
+    "source": "Low level interface to kevent",
+    "previous": "Lågnivågränssnitt till kevent",
+    "proposal": "Lågnivågränssnitt till kevent",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:1fa1d5b6421e1b2677e8075ed9ce1ea3:l:sv",
+    "source": "changelist must be an iterable of kevent objects or ``None``",
+    "previous": "changelist måste vara en iterabel av kevent-objekt eller ``None``",
+    "proposal": "changelist måste vara en iterabel av kevent-objekt eller ``None``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:9cd840625e44187f1900a65ac2ed5642:l:sv",
+    "source": "max_events must be 0 or a positive integer",
+    "previous": "max_events måste vara 0 eller ett positivt heltal",
+    "proposal": "max_events måste vara 0 eller ett positivt heltal",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:ab5ef3873cdfc8d8b2088c2e93e78bb9:l:sv",
+    "source": "https://man.freebsd.org/cgi/man.cgi?query=kqueue&sektion=2",
+    "previous": "https://man.freebsd.org/cgi/man.cgi?query=kqueue&sektion=2",
+    "proposal": "https://man.freebsd.org/cgi/man.cgi?query=kqueue&sektion=2",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:eb068d6881188687c58e03835c2adbd5:l:sv",
+    "source": "Value used to identify the event. The interpretation depends on the filter but it's usually the file descriptor. In the constructor ident can either be an int or an object with a :meth:`~io.IOBase.fileno` method. kevent stores the integer internally.",
+    "previous": "Värde som används för att identifiera händelsen. Tolkningen beror på filtret men det är vanligtvis filbeskrivaren. I konstruktorn kan ident antingen vara en int eller ett objekt med en :meth:`~io.IOBase.fileno`\\-metod. kevent lagrar heltalet internt.",
+    "proposal": "Värde som används för att identifiera händelsen. Tolkningen beror på filtret, men värdet är vanligtvis filbeskrivaren. I konstruktorn kan ident vara antingen ett heltal eller ett objekt med en metod :meth:`~io.IOBase.fileno`. kevent lagrar heltalet internt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:1db10e0c3797143eb2bb3de2782a7f51:l:sv",
+    "source": "Name of the kernel filter.",
+    "previous": "Namn på kernelfiltret.",
+    "proposal": "Namn på kernelfiltret.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:8c55616fdf99dfbfd4f5fc299159bd9d:l:sv",
+    "source": "Filter action.",
+    "previous": "Filteråtgärd.",
+    "proposal": "Filteråtgärd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:be93d89d8d2cce33bf3be6b2c7324212:l:sv",
+    "source": ":const:`KQ_FILTER_READ` and  :const:`KQ_FILTER_WRITE` filter flags:",
+    "previous": ":const:`KQ_FILTER_READ` och :const:`KQ_FILTER_WRITE` filterflaggor:",
+    "proposal": "Filterflaggor för :const:`KQ_FILTER_READ` och :const:`KQ_FILTER_WRITE`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:192d7c0bb548f5e83e5222f8f79ba54d:l:sv",
+    "source": ":const:`KQ_FILTER_VNODE` filter flags:",
+    "previous": ":const:`KQ_FILTER_VNODE` filterflaggor:",
+    "proposal": "Filterflaggor för :const:`KQ_FILTER_VNODE`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:408f57f1ec25e41159aab3293d8f9560:l:sv",
+    "source": ":const:`KQ_FILTER_PROC` filter flags:",
+    "previous": ":const:`KQ_FILTER_PROC` filterflaggor:",
+    "proposal": "Filterflaggor för :const:`KQ_FILTER_PROC`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:0027b18a7ea1db575a50354635872249:l:sv",
+    "source": ":const:`KQ_FILTER_NETDEV` filter flags (not available on macOS):",
+    "previous": ":const:`KQ_FILTER_NETDEV` filterflaggor (inte tillgängligt på macOS):",
+    "proposal": "Filterflaggor för :const:`KQ_FILTER_NETDEV` (inte tillgängliga på macOS):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:1a0d6ab9c077873c0576373e0875daa4:l:sv",
+    "source": "socket() (in module socket)",
+    "previous": "socket() (i modul socket)",
+    "proposal": "socket() (i modul socket)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:a0d6a6a872f1e0b1b0fba6f5bba4902c:l:sv",
+    "source": "popen() (in module os)",
+    "previous": "popen() (i modul os)",
+    "proposal": "popen() (i modul os)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--select:s:cb4f4161085fd212a29ea86e429a9ed4:l:sv",
+    "source": "WinSock",
+    "previous": "WinSock",
+    "proposal": "WinSock",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--selectors:s:956a7684f831b93988d30b78bca42e0c:l:sv",
+    "source": ":mod:`!selectors` --- High-level I/O multiplexing",
+    "previous": ":mod:`!selectors` --- I/O-multiplexering på hög nivå",
+    "proposal": ":mod:`!selectors` --- I/O-multiplexering på hög nivå",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--selectors:s:cce8072f44bf5d4660e7031b19096089:l:sv",
+    "source": "**Source code:** :source:`Lib/selectors.py`",
+    "previous": "**Källkod:** :source:`Lib/selectors.py`",
+    "proposal": "**Källkod:** :source:`Lib/selectors.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--selectors:s:98b74440fab1e5968a4cf4748dee6524:l:sv",
+    "source": "Introduction",
+    "previous": "Introduktion",
+    "proposal": "Introduktion",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--selectors:s:fcf2823ddcbc65331ff60d0d2fd00dc2:l:sv",
+    "source": "This module allows high-level and efficient I/O multiplexing, built upon the :mod:`select` module primitives. Users are encouraged to use this module instead, unless they want precise control over the OS-level primitives used.",
+    "previous": "Den här modulen möjliggör effektiv I/O-multiplexering på hög nivå och bygger på :mod:`select`\\-modulens primitiver. Användare uppmanas att använda den här modulen istället, såvida de inte vill ha exakt kontroll över de primitiver på OS-nivå som används.",
+    "proposal": "Den här modulen möjliggör effektiv I/O-multiplexering på hög nivå och bygger på primitiverna i :mod:`select`. Användare uppmanas att använda den här modulen i stället, såvida de inte vill ha exakt kontroll över vilka primitiver på operativsystemnivå som används.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--selectors:s:8bfad3833af0a2b79e6daa92c46a4f07:l:sv",
+    "source": "It defines a :class:`BaseSelector` abstract base class, along with several concrete implementations (:class:`KqueueSelector`, :class:`EpollSelector`...), that can be used to wait for I/O readiness notification on multiple file objects. In the following, \"file object\" refers to any object with a :meth:`~io.IOBase.fileno` method, or a raw file descriptor. See :term:`file object`.",
+    "previous": "Den definierar en :class:`BaseSelector` abstrakt basklass, tillsammans med flera konkreta implementationer (:class:`KqueueSelector`, :class:`EpollSelector`...), som kan användas för att vänta på I/O-beredskapsmeddelande på flera filobjekt. I det följande avser \"filobjekt\" alla objekt med en :meth:`~io.IOBase.fileno`\\-metod eller en rå filbeskrivare. Se :term:`filobjekt`.",
+    "proposal": "Den definierar den abstrakta basklassen :class:`BaseSelector` tillsammans med flera konkreta implementationer (:class:`KqueueSelector`, :class:`EpollSelector` ...) som kan användas för att invänta besked om I/O-beredskap för flera filobjekt. I det följande avser ”filobjekt” alla objekt med en metod :meth:`~io.IOBase.fileno` eller en rå filbeskrivare. Se :term:`filobjekt <file object>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--selectors:s:84a3c49009eb809aa90e1c8f51688db0:l:sv",
+    "source": ":class:`DefaultSelector` is an alias to the most efficient implementation available on the current platform: this should be the default choice for most users.",
+    "previous": ":class:`DefaultSelector` är ett alias för den mest effektiva implementationen som finns tillgänglig på den aktuella plattformen: detta bör vara standardvalet för de flesta användare.",
+    "proposal": ":class:`DefaultSelector` är ett alias för den mest effektiva implementationen som finns tillgänglig på den aktuella plattformen: detta bör vara standardvalet för de flesta användare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--selectors:s:38677c4ab56d036092e50c5938d133ba:l:sv",
+    "source": "The type of file objects supported depends on the platform: on Windows, sockets are supported, but not pipes, whereas on Unix, both are supported (some other types may be supported as well, such as fifos or special file devices).",
+    "previous": "Vilken typ av filobjekt som stöds beror på plattformen: på Windows stöds sockets, men inte pipes, medan båda stöds på Unix (vissa andra typer kan också stödjas, t.ex. fifos eller speciella filenheter).",
+    "proposal": "Vilka typer av filobjekt som stöds beror på plattformen. På Windows stöds sockets men inte rör, medan båda stöds på Unix. Även andra typer kan stödjas, till exempel FIFO-rör eller speciella filenheter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--selectors:s:30526da1bf9b98ac186e4ab7d127ce8d:l:sv",
+    "source": "Low-level I/O multiplexing module.",
+    "previous": "Modul för I/O-multiplexering på låg nivå.",
+    "proposal": "Modul för I/O-multiplexering på låg nivå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--selectors:s:3f6daa62d1f031af81635b38661fa76e:l:sv",
+    "source": "This module does not work or is not available on WebAssembly. See :ref:`wasm-availability` for more information.",
+    "previous": "Den här modulen fungerar inte eller är inte tillgänglig på WebAssembly. Se :ref:`wasm-availability` för mer information.",
+    "proposal": "Den här modulen fungerar inte eller är inte tillgänglig på WebAssembly. Se :ref:`wasm-availability` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--selectors:s:feb74d478b48e5072df332b4b9d9a20d:l:sv",
+    "source": "Classes hierarchy::",
+    "previous": "Klasser-hierarki::",
+    "proposal": "Klasshierarki::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--selectors:s:99b85e3dde55dfb5ba2b58763d032634:l:sv",
+    "source": "BaseSelector\n+-- SelectSelector\n+-- PollSelector\n+-- EpollSelector\n+-- DevpollSelector\n+-- KqueueSelector",
+    "previous": "BaseSelector\n+-- SelectSelector\n+-- PollSelector\n+-- EpollSelector\n+-- DevpollSelector\n+-- KqueueSelector",
+    "proposal": "BaseSelector\n+-- SelectSelector\n+-- PollSelector\n+-- EpollSelector\n+-- DevpollSelector\n+-- KqueueSelector",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--selectors:s:79deecfc12a2e34785e1f7a436eeb888:l:sv",
+    "source": "Constant",
+    "previous": "Konstant",
+    "proposal": "Konstant",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--selectors:s:1820140b00401cc864fbf436d472811c:l:sv",
+    "source": "Meaning",
+    "previous": "Betydelse",
+    "proposal": "Betydelse",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--selectors:s:b7a4a8c3d19ac55026db45cda984fb52:l:sv",
+    "source": "Available for read",
+    "previous": "Tillgänglig för läsning",
+    "proposal": "Tillgänglig för läsning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--selectors:s:5577aa0368d8a3bcb58a9e111e05cfce:l:sv",
+    "source": "Available for write",
+    "previous": "Tillgänglig för skrivning",
+    "proposal": "Tillgänglig för skrivning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--selectors:s:094d1dbb90c98da524c1cfec8add7032:l:sv",
+    "source": "A :class:`SelectorKey` is a :class:`~collections.namedtuple` used to associate a file object to its underlying file descriptor, selected event mask and attached data. It is returned by several :class:`BaseSelector` methods.",
+    "previous": "En :class:`SelectorKey` är en :class:`~collections.namedtuple` som används för att associera ett filobjekt till dess underliggande filbeskrivning, valda händelsemask och bifogade data. Den returneras av flera :class:`BaseSelector`\\-metoder.",
+    "proposal": "En :class:`SelectorKey` är en :class:`~collections.namedtuple` som används för att koppla ett filobjekt till dess underliggande filbeskrivare, vald händelsemask och tillhörande data. Den returneras av flera metoder i :class:`BaseSelector`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--selectors:s:9d1ac7f48358e118ba5c865ba67bb300:l:sv",
+    "source": "File object registered.",
+    "previous": "Filobjekt registrerat.",
+    "proposal": "Filobjekt registrerat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--selectors:s:3ce5fa39893db320e5283180a4f0c32c:l:sv",
+    "source": "Underlying file descriptor.",
+    "previous": "Underliggande filbeskrivare.",
+    "proposal": "Underliggande filbeskrivare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
