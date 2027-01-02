@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:700ff67f198510c96833f89a4ee58553:l:sv",
+    "source": "CA certificates",
+    "previous": "CA-certifikat",
+    "proposal": "CA-certifikat",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:ea883455f969b02230302e5b4fd0a479:l:sv",
+    "source": "If you are going to require validation of the other side of the connection's certificate, you need to provide a \"CA certs\" file, filled with the certificate chains for each issuer you are willing to trust.  Again, this file just contains these chains concatenated together.  For validation, Python will use the first chain it finds in the file which matches.  The platform's certificates file can be used by calling :meth:`SSLContext.load_default_certs`, this is done automatically with :func:`.create_default_context`.",
+    "previous": "Om du ska kräva validering av den andra sidan av anslutningens certifikat måste du tillhandahålla en \"CA certs\"-fil, fylld med certifikatkedjorna för varje utfärdare som du är villig att lita på.  Återigen innehåller den här filen bara dessa kedjor sammankopplade tillsammans.  För validering kommer Python att använda den första kedjan som den hittar i filen som matchar.  Plattformens certifikatfil kan användas genom att anropa :meth:`SSLContext.load_default_certs`, detta görs automatiskt med :func:`.create_default_context`.",
+    "proposal": "Om du vill kräva validering av motpartens certifikat behöver du tillhandahålla en fil med CA-certifikat som innehåller certifikatkedjorna för varje utfärdare du litar på. Filen innehåller dessa kedjor sammanfogade. För valideringen använder Python den första matchande kedjan i filen. Plattformens certifikatfil kan användas genom att anropa :meth:`SSLContext.load_default_certs`, vilket sker automatiskt med :func:`.create_default_context`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:10294ef358425b1b58c2afbcf3e38538:l:sv",
+    "source": "Combined key and certificate",
+    "previous": "Kombinerad nyckel och certifikat",
+    "proposal": "Kombinerad nyckel och certifikat",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:fb1b634e09686645c414beebe7d16c19:l:sv",
+    "source": "Often the private key is stored in the same file as the certificate; in this case, only the ``certfile`` parameter to :meth:`SSLContext.load_cert_chain` needs to be passed.  If the private key is stored with the certificate, it should come before the first certificate in the certificate chain::",
+    "previous": "Ofta lagras den privata nyckeln i samma fil som certifikatet; i detta fall behöver endast parametern ``certfile`` till :meth:`SSLContext.load_cert_chain` skickas.  Om den privata nyckeln lagras med certifikatet bör den komma före det första certifikatet i certifikatkedjan::",
+    "proposal": "Ofta lagras den privata nyckeln i samma fil som certifikatet; i detta fall behöver endast parametern ``certfile`` till :meth:`SSLContext.load_cert_chain` skickas.  Om den privata nyckeln lagras med certifikatet bör den komma före det första certifikatet i certifikatkedjan::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:2d04f7d7c8c56c7f47b916b23f4b3f96:l:sv",
+    "source": "-----BEGIN RSA PRIVATE KEY-----\n... (private key in base64 encoding) ...\n-----END RSA PRIVATE KEY-----\n-----BEGIN CERTIFICATE-----\n... (certificate in base64 PEM encoding) ...\n-----END CERTIFICATE-----",
+    "previous": "-----BEGIN RSA PRIVAT NYCKEL-----\n... (privat nyckel i base64-kodning) ...\n-----AVSLUTA RSA PRIVAT NYCKEL-----\n-----BEGIN CERTIFIKAT-----\n... (certifikat i base64 PEM-kodning) ...\n-----AVSLUTA CERTIFIKAT-----",
+    "proposal": "-----BEGIN RSA PRIVATE KEY-----\n... (private key in base64 encoding) ...\n-----END RSA PRIVATE KEY-----\n-----BEGIN CERTIFICATE-----\n... (certificate in base64 PEM encoding) ...\n-----END CERTIFICATE-----",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:07ab76ba29ac645f8affdad0c8a2fef7:l:sv",
+    "source": "Self-signed certificates",
+    "previous": "Självsignerade certifikat",
+    "proposal": "Självsignerade certifikat",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:9d70bf9f8eef8d6bcbaf2d80e17a14d2:l:sv",
+    "source": "If you are going to create a server that provides SSL-encrypted connection services, you will need to acquire a certificate for that service.  There are many ways of acquiring appropriate certificates, such as buying one from a certification authority.  Another common practice is to generate a self-signed certificate.  The simplest way to do this is with the OpenSSL package, using something like the following::",
+    "previous": "Om du ska skapa en server som tillhandahåller SSL-krypterade anslutningstjänster måste du skaffa ett certifikat för den tjänsten.  Det finns många sätt att skaffa lämpliga certifikat, t.ex. genom att köpa ett från en certifikatutfärdare.  Ett annat vanligt sätt är att skapa ett självsignerat certifikat.  Det enklaste sättet att göra detta är med OpenSSL-paketet, genom att använda något i stil med följande::",
+    "proposal": "Om du ska skapa en server som tillhandahåller SSL-krypterade anslutningstjänster måste du skaffa ett certifikat för den tjänsten.  Det finns många sätt att skaffa lämpliga certifikat, t.ex. genom att köpa ett från en certifikatutfärdare.  Ett annat vanligt sätt är att skapa ett självsignerat certifikat.  Det enklaste sättet att göra detta är med OpenSSL-paketet, genom att använda något i stil med följande::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:295e9a90ca4ef1fe373d3ed7c509d94d:l:sv",
+    "source": "% openssl req -new -x509 -days 365 -nodes -out cert.pem -keyout cert.pem\nGenerating a 1024 bit RSA private key\n.......++++++\n.............................++++++\nwriting new private key to 'cert.pem'\n-----\nYou are about to be asked to enter information that will be incorporated\ninto your certificate request.\nWhat you are about to enter is what is called a Distinguished Name or a DN.\nThere are quite a few fields but you can leave some blank\nFor some fields there will be a default value,\nIf you enter '.', the field will be left blank.\n-----\nCountry Name (2 letter code) [AU]:US\nState or Province Name (full name) [Some-State]:MyState\nLocality Name (eg, city) []:Some City\nOrganization Name (eg, company) [Internet Widgits Pty Ltd]:My Organization, Inc.\nOrganizational Unit Name (eg, section) []:My Group\nCommon Name (eg, YOUR name) []:myserver.mygroup.myorganization.com\nEmail Address []:ops@myserver.mygroup.myorganization.com\n%",
+    "previous": "% openssl req -new -x509 -days 365 -nodes -out cert.pem -keyout cert.pem\nGenerera en 1024 bitars RSA privat nyckel\n.......++++++\n.............................++++++\nskriver ny privat nyckel till 'cert.pem'\n-----\nDu kommer nu att bli ombedd att ange information som kommer att ingå\ni din certifikatbegäran.\nDet du ska ange är vad som kallas ett Distinguished Name eller en DN.\nDet finns ganska många fält, men du kan lämna vissa tomma\nFör vissa fält finns det ett standardvärde,\nOm du anger '.' lämnas fältet tomt.\n-----\nLandsnamn (2-bokstavskod) [AU]:US\nDelstatens eller provinsens namn (fullständigt namn) [Some-State]:MyState\nNamn på lokalitet (t.ex. stad) []:Some City\nOrganisationsnamn (t.ex. företag) [Internet Widgits Pty Ltd]:My Organization, Inc.\nNamn på organisatorisk enhet (t.ex. sektion) []:My Group\nGemensamt namn (t.ex. ditt namn) []:myserver.mygroup.myorganization.com\nE-postadress []:ops@myserver.mygroup.myorganization.com\n%",
+    "proposal": "% openssl req -new -x509 -days 365 -nodes -out cert.pem -keyout cert.pem\nGenerating a 1024 bit RSA private key\n.......++++++\n.............................++++++\nwriting new private key to 'cert.pem'\n-----\nYou are about to be asked to enter information that will be incorporated\ninto your certificate request.\nWhat you are about to enter is what is called a Distinguished Name or a DN.\nThere are quite a few fields but you can leave some blank\nFor some fields there will be a default value,\nIf you enter '.', the field will be left blank.\n-----\nCountry Name (2 letter code) [AU]:US\nState or Province Name (full name) [Some-State]:MyState\nLocality Name (eg, city) []:Some City\nOrganization Name (eg, company) [Internet Widgits Pty Ltd]:My Organization, Inc.\nOrganizational Unit Name (eg, section) []:My Group\nCommon Name (eg, YOUR name) []:myserver.mygroup.myorganization.com\nEmail Address []:ops@myserver.mygroup.myorganization.com\n%",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:c0011ec6c9d15ad771fc140a6394eb29:l:sv",
+    "source": "The disadvantage of a self-signed certificate is that it is its own root certificate, and no one else will have it in their cache of known (and trusted) root certificates.",
+    "previous": "Nackdelen med ett självsignerat certifikat är att det är ett eget rotcertifikat, och ingen annan kommer att ha det i sin cache av kända (och betrodda) rotcertifikat.",
+    "proposal": "Nackdelen med ett självsignerat certifikat är att det är ett eget rotcertifikat, och ingen annan kommer att ha det i sin cache av kända (och betrodda) rotcertifikat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:fd05d7f6bfc90e815087880e8e915b43:l:sv",
+    "source": "Examples",
+    "previous": "Exempel",
+    "proposal": "Exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:0ca2563f8bee9c661278ee2452d24ed0:l:sv",
+    "source": "Testing for SSL support",
+    "previous": "Testning för SSL-stöd",
+    "proposal": "Testning för SSL-stöd",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:3d7573eed58de657af8d64c9cc35d636:l:sv",
+    "source": "To test for the presence of SSL support in a Python installation, user code should use the following idiom::",
+    "previous": "För att testa om det finns SSL-stöd i en Python-installation bör användarkoden använda följande idiom::",
+    "proposal": "För att testa om det finns SSL-stöd i en Python-installation bör användarkoden använda följande idiom::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:a3eb5279fffe1f39e1339226ff734bd0:l:sv",
+    "source": "try:\n    import ssl\nexcept ImportError:\n    pass\nelse:\n    ...  # do something that requires SSL support",
+    "previous": "try:\n    import ssl\nexcept ImportError:\n    pass\nelse:\n    ...  # do something that requires SSL support",
+    "proposal": "try:\n    import ssl\nexcept ImportError:\n    pass\nelse:\n    ...  # do something that requires SSL support",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:79e8fdf21bae1e8574c8e46c1d78791f:l:sv",
+    "source": "Client-side operation",
+    "previous": "Operation på klientsidan",
+    "proposal": "Drift på klientsidan",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:842640175aa906816f323250845fb7aa:l:sv",
+    "source": "This example creates a SSL context with the recommended security settings for client sockets, including automatic certificate verification::",
+    "previous": "I detta exempel skapas en SSL-kontext med rekommenderade säkerhetsinställningar för klientsocklar, inklusive automatisk certifikatverifiering::",
+    "proposal": "I detta exempel skapas en SSL-kontext med rekommenderade säkerhetsinställningar för klientsocklar, inklusive automatisk certifikatverifiering::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:a625456ffd914f5ad16b0d7bc22370c7:l:sv",
+    "source": "If you prefer to tune security settings yourself, you might create a context from scratch (but beware that you might not get the settings right)::",
+    "previous": "Om du föredrar att göra säkerhetsinställningarna själv kan du skapa ett sammanhang från början (men tänk på att du kanske inte får rätt inställningar)::",
+    "proposal": "Om du föredrar att göra säkerhetsinställningarna själv kan du skapa en kontext från början (men tänk på att du kanske inte får rätt inställningar)::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:b407da990a02c807fab07590c6cc4652:l:sv",
+    "source": "(this snippet assumes your operating system places a bundle of all CA certificates in ``/etc/ssl/certs/ca-bundle.crt``; if not, you'll get an error and have to adjust the location)",
+    "previous": "(detta utdrag förutsätter att ditt operativsystem placerar ett paket med alla CA-certifikat i ``/etc/ssl/certs/ca-bundle.crt``; om inte, får du ett fel och måste justera platsen)",
+    "proposal": "(detta utdrag förutsätter att ditt operativsystem placerar ett paket med alla CA-certifikat i ``/etc/ssl/certs/ca-bundle.crt``; om inte, får du ett fel och måste justera platsen)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:5a25e9d2cf1605a8d81f4c289894808a:l:sv",
+    "source": "The :data:`PROTOCOL_TLS_CLIENT` protocol configures the context for cert validation and hostname verification. :attr:`~SSLContext.verify_mode` is set to :data:`CERT_REQUIRED` and :attr:`~SSLContext.check_hostname` is set to ``True``. All other protocols create SSL contexts with insecure defaults.",
+    "previous": "Protokollet :data:`PROTOCOL_TLS_CLIENT` konfigurerar kontexten för validering av certifikat och verifiering av värdnamn. :attr:`~SSLContext.verify_mode` är inställd på :data:`CERT_REQUIRED` och :attr:`~SSLContext.check_hostname` är inställd på ``True``. Alla andra protokoll skapar SSL-kontexter med osäkra standardvärden.",
+    "proposal": "Protokollet :data:`PROTOCOL_TLS_CLIENT` konfigurerar kontexten för validering av certifikat och verifiering av värdnamn. :attr:`~SSLContext.verify_mode` är inställd på :data:`CERT_REQUIRED` och :attr:`~SSLContext.check_hostname` är inställd på ``True``. Alla andra protokoll skapar SSL-kontextobjekt med osäkra standardvärden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:6e6ee012872f9a9128adc31c6b979e6b:l:sv",
+    "source": "When you use the context to connect to a server, :const:`CERT_REQUIRED` and :attr:`~SSLContext.check_hostname` validate the server certificate: it ensures that the server certificate was signed with one of the CA certificates, checks the signature for correctness, and verifies other properties like validity and identity of the hostname::",
+    "previous": "När du använder kontexten för att ansluta till en server validerar :const:`CERT_REQUIRED` och :attr:`~SSLContext.check_hostname` servercertifikatet: det säkerställer att servercertifikatet har signerats med ett av CA-certifikaten, kontrollerar att signaturen är korrekt och verifierar andra egenskaper som giltighet och identitet för värdnamnet::",
+    "proposal": "När du använder kontexten för att ansluta till en server validerar :const:`CERT_REQUIRED` och :attr:`~SSLContext.check_hostname` servercertifikatet: de säkerställer att servercertifikatet har signerats med ett av CA-certifikaten, kontrollerar att signaturen är korrekt och verifierar andra egenskaper som giltighet och identitet för värdnamnet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:0f1bd0fc433fae5cd0b91256553419f4:l:sv",
+    "source": "You may then fetch the certificate::",
+    "previous": "Du kan då hämta ut certifikatet::",
+    "proposal": "Du kan då hämta ut certifikatet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:3a40ece4a4e9e1cd13f60f9cbbc3bfbc:l:sv",
+    "source": "Visual inspection shows that the certificate does identify the desired service (that is, the HTTPS host ``www.python.org``)::",
+    "previous": "En visuell kontroll visar att certifikatet identifierar den önskade tjänsten (dvs. HTTPS-värden ``www.python.org``)::",
+    "proposal": "En visuell kontroll visar att certifikatet identifierar den önskade tjänsten (dvs. HTTPS-värden ``www.python.org``)::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:250fcdeabd2d5ac6d9eb39200b61bf68:l:sv",
+    "source": "Now the SSL channel is established and the certificate verified, you can proceed to talk with the server::",
+    "previous": "Nu när SSL-kanalen har upprättats och certifikatet har verifierats kan du fortsätta att prata med servern::",
+    "proposal": "Nu när SSL-kanalen har upprättats och certifikatet har verifierats kan du fortsätta att prata med servern::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:80aa56c674c2788b35cc093e8ef39409:l:sv",
+    "source": "Server-side operation",
+    "previous": "Drift på serversidan",
+    "proposal": "Drift på serversidan",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:01a060b2570e0a52fef5059aa6d2d0f1:l:sv",
+    "source": "For server operation, typically you'll need to have a server certificate, and private key, each in a file.  You'll first create a context holding the key and the certificate, so that clients can check your authenticity.  Then you'll open a socket, bind it to a port, call :meth:`listen` on it, and start waiting for clients to connect::",
+    "previous": "För serverdrift behöver du vanligtvis ha ett servercertifikat och en privat nyckel i varsin fil.  Du skapar först en kontext som innehåller nyckeln och certifikatet, så att klienterna kan kontrollera din äkthet.  Sedan öppnar du en socket, binder den till en port, anropar :meth:`listen` på den och börjar vänta på att klienter ska ansluta::",
+    "proposal": "För serverdrift behöver du vanligtvis ha ett servercertifikat och en privat nyckel i varsin fil.  Du skapar först en kontext som innehåller nyckeln och certifikatet, så att klienterna kan kontrollera din äkthet.  Sedan öppnar du en socket, binder den till en port, anropar :meth:`listen` på den och börjar vänta på att klienter ska ansluta::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:0a8c63d04f289fda0a0fec6104696c09:l:sv",
+    "source": "import socket, ssl\n\ncontext = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH)\ncontext.load_cert_chain(certfile=\"mycertfile\", keyfile=\"mykeyfile\")\n\nbindsocket = socket.socket()\nbindsocket.bind(('myaddr.example.com', 10023))\nbindsocket.listen(5)",
+    "previous": "import socket, ssl\n\ncontext = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH)\ncontext.load_cert_chain(certfile=\"mycertfile\", keyfile=\"mykeyfile\")\n\nbindsocket = socket.socket()\nbindsocket.bind(('myaddr.example.com', 10023))\nbindsocket.listen(5)",
+    "proposal": "import socket, ssl\n\ncontext = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH)\ncontext.load_cert_chain(certfile=\"mycertfile\", keyfile=\"mykeyfile\")\n\nbindsocket = socket.socket()\nbindsocket.bind(('myaddr.example.com', 10023))\nbindsocket.listen(5)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:cd0e95bcd06890bb0057e2fc526bb4bd:l:sv",
+    "source": "When a client connects, you'll call :meth:`accept` on the socket to get the new socket from the other end, and use the context's :meth:`SSLContext.wrap_socket` method to create a server-side SSL socket for the connection::",
+    "previous": "När en klient ansluter anropar du :meth:`accept` på sockeln för att hämta den nya sockeln från andra änden och använder kontextens :meth:`SSLContext.wrap_socket`\\-metod för att skapa en SSL-socket på serversidan för anslutningen:",
+    "proposal": "När en klient ansluter anropar du :meth:`accept` på sockeln för att hämta den nya sockeln från andra änden och använder kontextens :meth:`SSLContext.wrap_socket`\\-metod för att skapa en SSL-socket på serversidan för anslutningen:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:00f853d9591d7f068368e1917cde9634:l:sv",
+    "source": "Then you'll read data from the ``connstream`` and do something with it till you are finished with the client (or the client is finished with you)::",
+    "previous": "Sedan läser du data från ``connstream`` och gör något med den tills du är klar med klienten (eller klienten är klar med dig)::",
+    "proposal": "Sedan läser du data från ``connstream`` och gör något med den tills du är klar med klienten (eller klienten är klar med dig)::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:3d8246784a162ae3a2cf938b0af45ebb:l:sv",
+    "source": "def deal_with_client(connstream):\n    data = connstream.recv(1024)\n    # empty data means the client is finished with us\n    while data:\n        if not do_something(connstream, data):\n            # we'll assume do_something returns False\n            # when we're finished with client\n            break\n        data = connstream.recv(1024)\n    # finished with client",
+    "previous": "def deal_with_client(connstream):\n    data = connstream.recv(1024)\n    # tomma data betyder att klienten är klar med oss\n    while data:\n        if not do_something(connstream, data):\n            # vi antar att do_something returnerar False\n            # när vi är färdiga med klienten\n            paus\n        data = connstream.recv(1024)\n    # färdig med klienten",
+    "proposal": "def deal_with_client(connstream):\n    data = connstream.recv(1024)\n    # tomma data betyder att klienten är klar med oss\n    while data:\n        if not do_something(connstream, data):\n            # vi antar att do_something returnerar False\n            # när vi är färdiga med klienten\n            break\n        data = connstream.recv(1024)\n    # färdig med klienten",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:b06c57dbe900f5f8c1fc164264aa2a8a:l:sv",
+    "source": "And go back to listening for new client connections (of course, a real server would probably handle each client connection in a separate thread, or put the sockets in :ref:`non-blocking mode <ssl-nonblocking>` and use an event loop).",
+    "previous": "Och gå tillbaka till att lyssna efter nya klientanslutningar (naturligtvis skulle en riktig server förmodligen hantera varje klientanslutning i en separat tråd, eller sätta socklarna i :ref:`icke-blockerande läge <ssl-nonblocking>` och använda en händelseslinga).",
+    "proposal": "Och gå tillbaka till att lyssna efter nya klientanslutningar (naturligtvis skulle en riktig server förmodligen hantera varje klientanslutning i en separat tråd, eller sätta socklarna i :ref:`icke-blockerande läge <ssl-nonblocking>` och använda en händelseslinga).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:40b38fa01ad30ddb554052714527e19d:l:sv",
+    "source": "Notes on non-blocking sockets",
+    "previous": "Anteckningar om icke-blockerande sockets",
+    "proposal": "Anteckningar om icke-blockerande sockets",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:58c9f1f10417da671d042e10bb13ec12:l:sv",
+    "source": "SSL sockets behave slightly different than regular sockets in non-blocking mode. When working with non-blocking sockets, there are thus several things you need to be aware of:",
+    "previous": "SSL-uttag beter sig något annorlunda än vanliga uttag i icke-blockerande läge. När du arbetar med icke-blockerande sockets finns det därför flera saker du måste vara medveten om:",
+    "proposal": "SSL-uttag beter sig något annorlunda än vanliga uttag i icke-blockerande läge. När du arbetar med icke-blockerande sockets finns det därför flera saker du måste vara medveten om:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:12bdcd1b8d8f7f46b2ffff75a3358fac:l:sv",
+    "source": "Most :class:`SSLSocket` methods will raise either :exc:`SSLWantWriteError` or :exc:`SSLWantReadError` instead of :exc:`BlockingIOError` if an I/O operation would block. :exc:`SSLWantReadError` will be raised if a read operation on the underlying socket is necessary, and :exc:`SSLWantWriteError` for a write operation on the underlying socket. Note that attempts to *write* to an SSL socket may require *reading* from the underlying socket first, and attempts to *read* from the SSL socket may require a prior *write* to the underlying socket.",
+    "previous": "De flesta :class:`SSLSocket`\\-metoder kommer att ge upphov till antingen :exc:`SSLWantWriteError` eller :exc:`SSLWantReadError` istället för :exc:`BlockingIOError` om en I/O-operation skulle blockeras. :exc:`SSLWantReadError` kommer att ges upphov till om en läsoperation på den underliggande sockeln är nödvändig, och :exc:`SSLWantWriteError` för en skrivoperation på den underliggande sockeln. Observera att försök att *skriva* till ett SSL-uttag kan kräva att man först *läser* från det underliggande uttaget, och försök att *läsa* från SSL-uttaget kan kräva att man först *skriver* till det underliggande uttaget.",
+    "proposal": "De flesta :class:`SSLSocket`-metoder utlöser antingen :exc:`SSLWantWriteError` eller :exc:`SSLWantReadError` i stället för :exc:`BlockingIOError` om en I/O-operation skulle blockera. :exc:`SSLWantReadError` utlöses om en läsoperation på den underliggande socketen behövs, och :exc:`SSLWantWriteError` om en skrivoperation behövs. Ett försök att *skriva* till en SSL-socket kan kräva att man först *läser* från den underliggande socketen, och ett försök att *läsa* från SSL-socketen kan kräva att man först *skriver* till den underliggande socketen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:4fb89b81ab354c5e99d6a0d5b05138e8:l:sv",
+    "source": "In earlier Python versions, the :meth:`!SSLSocket.send` method returned zero instead of raising :exc:`SSLWantWriteError` or :exc:`SSLWantReadError`.",
+    "previous": "I tidigare Python-versioner returnerade metoden :meth:`!SSLSocket.send` noll istället för att ge upphov till :exc:`SSLWantWriteError` eller :exc:`SSLWantReadError`.",
+    "proposal": "I tidigare Python-versioner returnerade metoden :meth:`!SSLSocket.send` noll i stället för att ge upphov till :exc:`SSLWantWriteError` eller :exc:`SSLWantReadError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:1d89998f6c4b82da5b014dcbf49ca412:l:sv",
+    "source": "Calling :func:`~select.select` tells you that the OS-level socket can be read from (or written to), but it does not imply that there is sufficient data at the upper SSL layer.  For example, only part of an SSL frame might have arrived.  Therefore, you must be ready to handle :meth:`SSLSocket.recv` and :meth:`SSLSocket.send` failures, and retry after another call to :func:`~select.select`.",
+    "previous": "Om du anropar :func:`~select.select` får du veta att det går att läsa från (eller skriva till) sockeln på OS-nivå, men det innebär inte att det finns tillräckligt med data i det övre SSL-lagret.  Det kan t.ex. hända att bara en del av en SSL-ram har kommit fram.  Därför måste du vara redo att hantera misslyckanden med :meth:`SSLSocket.recv` och :meth:`SSLSocket.send`, och försöka igen efter ett nytt anrop till :func:`~select.select`.",
+    "proposal": "Om du anropar :func:`~select.select` får du veta att det går att läsa från (eller skriva till) socketen på OS-nivå, men det innebär inte att det finns tillräckligt med data i det övre SSL-lagret.  Det kan t.ex. hända att bara en del av en SSL-ram har kommit fram.  Därför måste du vara redo att hantera misslyckanden med :meth:`SSLSocket.recv` och :meth:`SSLSocket.send`, och försöka igen efter ett nytt anrop till :func:`~select.select`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:790fcea997fcbcacb1b599d3d63bd5d9:l:sv",
+    "source": "Conversely, since the SSL layer has its own framing, a SSL socket may still have data available for reading without :func:`~select.select` being aware of it.  Therefore, you should first call :meth:`SSLSocket.recv` to drain any potentially available data, and then only block on a :func:`~select.select` call if still necessary.",
+    "previous": "Omvänt, eftersom SSL-lagret har sin egen inramning, kan ett SSL-uttag fortfarande ha data tillgängliga för läsning utan att :func:`~select.select` är medveten om det.  Därför bör du först anropa :meth:`SSLSocket.recv` för att tömma alla potentiellt tillgängliga data, och sedan bara blockera på ett :func:`~select.select`\\-anrop om det fortfarande är nödvändigt.",
+    "proposal": "Omvänt, eftersom SSL-lagret har sin egen inramning, kan ett SSL-socket fortfarande ha data tillgängliga för läsning utan att :func:`~select.select` har upptäckt det.  Därför bör du först anropa :meth:`SSLSocket.recv` för att tömma alla potentiellt tillgängliga data, och sedan bara blockera på ett :func:`~select.select`\\-anrop om det fortfarande är nödvändigt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:90c3b5f16ae5c2e7fe26ce7eccc05e53:l:sv",
+    "source": "(of course, similar provisions apply when using other primitives such as :func:`~select.poll`, or those in the :mod:`selectors` module)",
+    "previous": "(Naturligtvis gäller liknande bestämmelser när du använder andra primitiver som :func:`~select.poll`, eller de i :mod:`selectors`\\-modulen)",
+    "proposal": "(Naturligtvis gäller liknande bestämmelser när du använder andra primitiver som :func:`~select.poll`, eller de i :mod:`selectors`\\-modulen)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:f490e4177d6cc21bb141c8727ac9a58f:l:sv",
+    "source": "The SSL handshake itself will be non-blocking: the :meth:`SSLSocket.do_handshake` method has to be retried until it returns successfully.  Here is a synopsis using :func:`~select.select` to wait for the socket's readiness::",
+    "previous": "Själva SSL-handskakningen kommer att vara icke-blockerande: metoden :meth:`SSLSocket.do_handshake` måste prövas igen tills den returneras framgångsrikt.  Här är en sammanfattning som använder :func:`~select.select` för att vänta på att uttaget är redo::",
+    "proposal": "Själva SSL-handskakningen kommer att vara icke-blockerande: metoden :meth:`SSLSocket.do_handshake` måste prövas igen tills den returneras framgångsrikt.  Här är en sammanfattning som använder :func:`~select.select` för att vänta på att uttaget är redo::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:18bfef7faa2c97221df4d3a23355c582:l:sv",
+    "source": "while True:\n    try:\n        sock.do_handshake()\n        break\n    except ssl.SSLWantReadError:\n        select.select([sock], [], [])\n    except ssl.SSLWantWriteError:\n        select.select([], [sock], [])",
+    "previous": "medan True:\n    try:\n        sock.do_handshake()\n        bryt\n    except ssl.SSLWantReadError:\n        select.select([sock], [], [])\n    except ssl.SSLWantWriteError:\n        select.select([], [sock], [])",
+    "proposal": "while True:\n    try:\n        sock.do_handshake()\n        break\n    except ssl.SSLWantReadError:\n        select.select([sock], [], [])\n    except ssl.SSLWantWriteError:\n        select.select([], [sock], [])",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:5b84e177b87566e3da4745add466e1d5:l:sv",
+    "source": "The :mod:`asyncio` module supports :ref:`non-blocking SSL sockets <ssl-nonblocking>` and provides a higher level :ref:`Streams API <asyncio-streams>`. It polls for events using the :mod:`selectors` module and handles :exc:`SSLWantWriteError`, :exc:`SSLWantReadError` and :exc:`BlockingIOError` exceptions. It runs the SSL handshake asynchronously as well.",
+    "previous": "Modulen :mod:`asyncio` stöder :ref:`non-blocking SSL sockets <ssl-nonblocking>` och tillhandahåller en högre nivå :ref:`Streams API <asyncio-streams>`. Den pollar efter händelser med hjälp av modulen :mod:`selectors` och hanterar undantagen :exc:`SSLWantWriteError`, :exc:`SSLWantReadError` och :exc:`BlockingIOError`. Den kör även SSL-handskakningen asynkront.",
+    "proposal": "Modulen :mod:`asyncio` stöder :ref:`icke-blockerande SSL-socketar <ssl-nonblocking>` och tillhandahåller ett API på högre nivå :ref:`för strömmar <asyncio-streams>`. Den pollar efter händelser med hjälp av modulen :mod:`selectors` och hanterar undantagen :exc:`SSLWantWriteError`, :exc:`SSLWantReadError` och :exc:`BlockingIOError`. Den kör även SSL-handskakningen asynkront.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:a41182267bca6dd23ba8dc801601ff8d:l:sv",
+    "source": "Ever since the SSL module was introduced in Python 2.6, the :class:`SSLSocket` class has provided two related but distinct areas of functionality:",
+    "previous": "Ända sedan SSL-modulen introducerades i Python 2.6 har :class:`SSLSocket`\\-klassen tillhandahållit två relaterade men distinkta områden av funktionalitet:",
+    "proposal": "Ända sedan SSL-modulen introducerades i Python 2.6 har :class:`SSLSocket`\\-klassen tillhandahållit två relaterade men distinkta områden av funktionalitet:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
