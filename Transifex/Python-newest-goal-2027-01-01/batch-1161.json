@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:481130d79cf639075f0b18cad610f796:l:sv",
+    "source": "class Point2D(TypedDict, total=False):\n    x: int\n    y: int\n\n# Alternative syntax\nPoint2D = TypedDict('Point2D', {'x': int, 'y': int}, total=False)",
+    "previous": "class Point2D(TypedDict, total=False):\n    x: int\n    y: int\n\n# Alternativ syntax\nPoint2D = TypedDict('Point2D', {'x': int, 'y': int}, total=False)",
+    "proposal": "class Point2D(TypedDict, total=False):\n    x: int\n    y: int\n\n# Alternativ syntax\nPoint2D = TypedDict('Point2D', {'x': int, 'y': int}, total=False)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:bf259de037753e3b678b1edf94ae27c8:l:sv",
+    "source": "Individual keys of a ``total=False`` ``TypedDict`` can be marked as required using :data:`Required`::",
+    "previous": "Enskilda nycklar i en ``TypedDict`` med ``total=False`` kan markeras som obligatoriska med :data:`Required`::",
+    "proposal": "Enskilda nycklar i en ``TypedDict`` med ``total=False`` kan markeras som obligatoriska med :data:`Required`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:5c9e47ccfbc405d26f174f320b734a61:l:sv",
+    "source": "class Point2D(TypedDict, total=False):\n    x: Required[int]\n    y: Required[int]\n    label: str\n\n# Alternative syntax\nPoint2D = TypedDict('Point2D', {\n    'x': Required[int],\n    'y': Required[int],\n    'label': str\n}, total=False)",
+    "previous": "class Point2D(TypedDict, total=False):\n    x: Krävs[int]\n    y: Krävs[int]\n    etikett: str\n\n# Alternativ syntax\nPoint2D = TypedDict('Point2D', {\n    'x': Krävs[int],\n    'y': Krävs[int],\n    'label': str\n}, total=False)",
+    "proposal": "class Point2D(TypedDict, total=False):\n    x: Required[int]\n    y: Required[int]\n    label: str\n\n# Alternative syntax\nPoint2D = TypedDict('Point2D', {\n    'x': Required[int],\n    'y': Required[int],\n    'label': str\n}, total=False)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:3baf09c7c13d1caa2c636abfe9173111:l:sv",
+    "source": "It is possible for a ``TypedDict`` type to inherit from one or more other ``TypedDict`` types using the class-based syntax. Usage::",
+    "previous": "Det är möjligt för en typ av ``TypedDict`` att ärva från en eller flera andra typer av ``TypedDict`` med hjälp av den klassbaserade syntaxen. Användning::",
+    "proposal": "Det är möjligt för en typ av ``TypedDict`` att ärva från en eller flera andra typer av ``TypedDict`` med hjälp av den klassbaserade syntaxen. Användning::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:1a02cbe3f48b4923e1482c5ae1afae4c:l:sv",
+    "source": "class Point3D(Point2D):\n    z: int",
+    "previous": "class Point3D(Point2D):\n    z: int",
+    "proposal": "class Point3D(Point2D):\n    z: int",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:5c2973e9d50deff08b6cc67dcce6ea9e:l:sv",
+    "source": "``Point3D`` has three items: ``x``, ``y`` and ``z``. It is equivalent to this definition::",
+    "previous": "``Point3D`` har tre objekt: ``x``, ``y`` och ``z``. Den är ekvivalent med denna definition::",
+    "proposal": "``Point3D`` har tre objekt: ``x``, ``y`` och ``z``. Den är ekvivalent med denna definition::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:bc7b97d5b1868714964be1b078345684:l:sv",
+    "source": "class Point3D(TypedDict):\n    x: int\n    y: int\n    z: int",
+    "previous": "class Point3D(TypedDict):\n    x: int\n    y: int\n    z: int",
+    "proposal": "class Point3D(TypedDict):\n    x: int\n    y: int\n    z: int",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:a175c44bb6a22bbf55104d1afafd1fa0:l:sv",
+    "source": "A ``TypedDict`` cannot inherit from a non-\\ ``TypedDict`` class, except for :class:`Generic`. For example::",
+    "previous": "En ``TypedDict`` kan inte ärva från en icke ``TypedDict``\\-klass, förutom :class:`Generic``. Till exempel::",
+    "proposal": "En ``TypedDict`` kan inte ärva från en icke ``TypedDict``\\-klass, förutom :class:`Generic``. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:9ab8c01a4f9b29db122dd486218ce3a9:l:sv",
+    "source": "class X(TypedDict):\n    x: int\n\nclass Y(TypedDict):\n    y: int\n\nclass Z(object): pass  # A non-TypedDict class\n\nclass XY(X, Y): pass  # OK\n\nclass XZ(X, Z): pass  # raises TypeError",
+    "previous": "class X(TypedDict):\n    x: int\n\nclass Y(TypedDict):\n    y: int\n\nclass Z(object): pass  # A non-TypedDict class\n\nclass XY(X, Y): pass  # OK\n\nclass XZ(X, Z): pass  # raises TypeError",
+    "proposal": "class X(TypedDict):\n    x: int\n\nclass Y(TypedDict):\n    y: int\n\nclass Z(object): pass  # A non-TypedDict class\n\nclass XY(X, Y): pass  # OK\n\nclass XZ(X, Z): pass  # raises TypeError",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:b8da391ac3de7933cdefff77ff07766e:l:sv",
+    "source": "A ``TypedDict`` can be generic::",
+    "previous": "En ``TypedDict`` kan vara generisk::",
+    "proposal": "En ``TypedDict`` kan vara generisk::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:d1acaf439b6e1e5a2d99ddd45ccbea88:l:sv",
+    "source": "class Group[T](TypedDict):\n    key: T\n    group: list[T]",
+    "previous": "class Group[T](TypedDict):\n    nyckel: T\n    group: lista[T]",
+    "proposal": "class Group[T](TypedDict):\n    key: T\n    group: list[T]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:e4d4fa7d7b574b35119f88829b1f041c:l:sv",
+    "source": "To create a generic ``TypedDict`` that is compatible with Python 3.11 or lower, inherit from :class:`Generic` explicitly:",
+    "previous": "För att skapa en generisk ``TypedDict`` som är kompatibel med Python 3.11 eller lägre, ärva från :class:`Generic` explicit:",
+    "proposal": "För att skapa en generisk ``TypedDict`` som är kompatibel med Python 3.11 eller äldre, ärv uttryckligen från :class:`Generic`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:5f0b6de50cc476061637fd4c846f2eb3:l:sv",
+    "source": "T = TypeVar(\"T\")\n\nclass Group(TypedDict, Generic[T]):\n    key: T\n    group: list[T]",
+    "previous": "T = TypeVar(\"T\")\n\nclass Group(TypedDict, Generic[T]):\n    key: T\n    group: list[T]",
+    "proposal": "T = TypeVar(\"T\")\n\nclass Group(TypedDict, Generic[T]):\n    key: T\n    group: list[T]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:366a9a2bbbf5c14e99d2864f06de3f9f:l:sv",
+    "source": "This attribute reflects *only* the value of the ``total`` argument to the current ``TypedDict`` class, not whether the class is semantically total. For example, a ``TypedDict`` with ``__total__`` set to ``True`` may have keys marked with :data:`NotRequired`, or it may inherit from another ``TypedDict`` with ``total=False``. Therefore, it is generally better to use :attr:`__required_keys__` and :attr:`__optional_keys__` for introspection.",
+    "previous": "Detta attribut återspeglar *endast* värdet av argumentet ``total`` för den aktuella klassen ``TypedDict``, inte om klassen är semantiskt total. Till exempel kan en ``TypedDict`` med ``__total__`` inställd på ``True`` ha nycklar markerade med :data:`NotRequired`, eller så kan den ärva från en annan ``TypedDict`` med ``total=False``. Därför är det i allmänhet bättre att använda :attr:`__required_keys__` och :attr:`__optional_keys__` för introspektion.",
+    "proposal": "Detta attribut återspeglar *endast* värdet av argumentet ``total`` för den aktuella klassen ``TypedDict``, inte om klassen är semantiskt total. Till exempel kan en ``TypedDict`` med ``__total__`` inställd på ``True`` ha nycklar markerade med :data:`NotRequired`, eller så kan den ärva från en annan ``TypedDict`` med ``total=False``. Därför är det i allmänhet bättre att använda :attr:`__required_keys__` och :attr:`__optional_keys__` för introspektion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:3fa3d57fe8fccede2438a00ed2d3d8ec:l:sv",
+    "source": "``Point2D.__required_keys__`` and ``Point2D.__optional_keys__`` return :class:`frozenset` objects containing required and non-required keys, respectively.",
+    "previous": "``Point2D.__required_keys__`` och ``Point2D.__optional_keys__`` returnerar :class:`frozenset`\\-objekt som innehåller obligatoriska respektive icke-obligatoriska nycklar.",
+    "proposal": "``Point2D.__required_keys__`` och ``Point2D.__optional_keys__`` returnerar :class:`frozenset`\\-objekt som innehåller obligatoriska respektive icke-obligatoriska nycklar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:a8566d8afa1b271f0938c4b3f215132e:l:sv",
+    "source": "Keys marked with :data:`Required` will always appear in ``__required_keys__`` and keys marked with :data:`NotRequired` will always appear in ``__optional_keys__``.",
+    "previous": "Nycklar som är markerade med :data:`Required` kommer alltid att visas i ``__required_keys__`` och nycklar som är markerade med :data:`NotRequired`` kommer alltid att visas i ``__optional_keys__``.",
+    "proposal": "Nycklar som är markerade med :data:`Required` kommer alltid att visas i ``__required_keys__`` och nycklar som är markerade med :data:`NotRequired`` kommer alltid att visas i ``__optional_keys__``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:4bcedcc3e6135c2081c108a84cf12ed0:l:sv",
+    "source": "If ``from __future__ import annotations`` is used or if annotations are given as strings, annotations are not evaluated when the ``TypedDict`` is defined. Therefore, the runtime introspection that ``__required_keys__`` and ``__optional_keys__`` rely on may not work properly, and the values of the attributes may be incorrect.",
+    "previous": "Om ``from __future__ import annotations`` används eller om annoteringar anges som strängar, utvärderas inte annoteringarna när ``TypedDict`` definieras. Därför kan det hända att den introspektion under körning som ``__required_keys__`` och ``__optional_keys__`` förlitar sig på inte fungerar korrekt, och attributens värden kan vara felaktiga.",
+    "proposal": "Om ``from __future__ import annotations`` används eller om annoteringar anges som strängar, utvärderas inte annoteringarna när ``TypedDict`` definieras. Därför kan det hända att den introspektion under körning som ``__required_keys__`` och ``__optional_keys__`` förlitar sig på inte fungerar korrekt, och attributens värden kan vara felaktiga.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:6fd094848a9e0def133aae7e416528f2:l:sv",
+    "source": "A :class:`frozenset` containing the names of all read-only keys. Keys are read-only if they carry the :data:`ReadOnly` qualifier.",
+    "previous": "En :class:`frozenset` som innehåller namnen på alla skrivskyddade nycklar. Nycklar är skrivskyddade om de har :data:`ReadOnly`\\-kvalificeraren.",
+    "proposal": "En :class:`frozenset` som innehåller namnen på alla skrivskyddade nycklar. Nycklar är skrivskyddade om de har :data:`ReadOnly`\\-kvalificeraren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:81d93a5548b3e1decb47ad38ed383d76:l:sv",
+    "source": "A :class:`frozenset` containing the names of all mutable keys. Keys are mutable if they do not carry the :data:`ReadOnly` qualifier.",
+    "previous": "En :class:`frozenset` som innehåller namnen på alla mutabla nycklar. Nycklar är mutabla om de inte har :data:`ReadOnly`\\-kvalificeraren.",
+    "proposal": "En :class:`frozenset` som innehåller namnen på alla ändringsbara nycklar. Nycklar är ändringsbara om de saknar kvalificeraren :data:`ReadOnly`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:67ed2c264ce9f451eae338ac1e4daeaf:l:sv",
+    "source": "See the `TypedDict <https://typing.python.org/en/latest/spec/typeddict.html#typeddict>`_ section in the typing documentation for more examples and detailed rules.",
+    "previous": "Se avsnittet `TypedDict <https://typing.python.org/en/latest/spec/typeddict.html#typeddict>`_ i typningsdokumentationen för fler exempel och detaljerade regler.",
+    "proposal": "Se avsnittet `TypedDict <https://typing.python.org/en/latest/spec/typeddict.html#typeddict>`_ i typningsdokumentationen för fler exempel och detaljerade regler.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:1f7b9f60464dc50a9ffac8353a19ac9f:l:sv",
+    "source": "Added support for marking individual keys as :data:`Required` or :data:`NotRequired`. See :pep:`655`.",
+    "previous": "Lagt till stöd för att markera enskilda nycklar som :data:`Required` eller :data:`NotRequired`. Se :pep:`655`.",
+    "proposal": "Lagt till stöd för att markera enskilda nycklar som :data:`Required` eller :data:`NotRequired`. Se :pep:`655`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:368abf4af6b30fa56219ab9ccde72752:l:sv",
+    "source": "Added support for generic ``TypedDict``\\ s.",
+    "previous": "Lagt till stöd för generiska ``TypedDict``.",
+    "proposal": "Lagt till stöd för generiska ``TypedDict``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:f323c18d85454093e2b939b18dca23a8:l:sv",
+    "source": "Removed support for the keyword-argument method of creating ``TypedDict``\\ s.",
+    "previous": "Borttaget stöd för nyckelord-argument-metoden för att skapa ``TypedDict``.",
+    "proposal": "Stöd för att skapa ``TypedDict`` med nyckelordsargument har tagits bort.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:ad882ed7a09c04a2c5479a54e76d01b8:l:sv",
+    "source": "Protocols",
+    "previous": "Protokoll",
+    "proposal": "Protokoll",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:6ead32f5aefe2788b52d958b7d401b5b:l:sv",
+    "source": "ABCs and Protocols for working with I/O",
+    "previous": "ABC och protokoll för att arbeta med I/O",
+    "proposal": "ABC och protokoll för att arbeta med I/O",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:2c609c92a851720715775c25aee62113:l:sv",
+    "source": "Generic class ``IO[AnyStr]`` and its subclasses ``TextIO(IO[str])`` and ``BinaryIO(IO[bytes])`` represent the types of I/O streams such as returned by :func:`open`. Please note that these classes are not protocols, and their interface is fairly broad.",
+    "previous": "Den generiska klassen ``IO[AnyStr]`` och dess underklasser ``TextIO(IO[str])`` och ``BinaryIO(IO[bytes])`` representerar de typer av I/O-strömmar som returneras av :func:`open`. Observera att dessa klasser inte är protokoll och att deras gränssnitt är ganska brett.",
+    "proposal": "Den generiska klassen ``IO[AnyStr]`` och dess underklasser ``TextIO(IO[str])`` och ``BinaryIO(IO[bytes])`` representerar de typer av I/O-strömmar som returneras av :func:`open`. Observera att dessa klasser inte är protokoll och att deras gränssnitt är ganska omfattande.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:864c7e731f01b3b3474080a0c7125a47:l:sv",
+    "source": "The protocols :class:`io.Reader` and :class:`io.Writer` offer a simpler alternative for argument types, when only the ``read()`` or ``write()`` methods are accessed, respectively::",
+    "previous": "Protokollen :class:`io.Reader` och :class:`io.Writer` erbjuder ett enklare alternativ för argumenttyper, när endast metoderna ``read()`` respektive ``write()`` används::",
+    "proposal": "Protokollen :class:`io.Reader` och :class:`io.Writer` erbjuder ett enklare alternativ för argumenttyper, när endast metoderna ``read()`` respektive ``write()`` används::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:f2d95b242501476f4192ebbbab6fe443:l:sv",
+    "source": "def read_and_write(reader: Reader[str], writer: Writer[bytes]):\n    data = reader.read()\n    writer.write(data.encode())",
+    "previous": "def read_and_write(reader: Reader[str], writer: Writer[bytes]):\n    data = reader.read()\n    writer.write(data.encode())",
+    "proposal": "def read_and_write(reader: Reader[str], writer: Writer[bytes]):\n    data = reader.read()\n    writer.write(data.encode())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:85802bdb1828a5e71c210dff5ec54a28:l:sv",
+    "source": "Also consider using :class:`collections.abc.Iterable` for iterating over the lines of an input stream::",
+    "previous": "Överväg också att använda :class:`collections.abc.Iterable` för att iterera över raderna i en inmatningsström::",
+    "proposal": "Överväg också att använda :class:`collections.abc.Iterable` för att iterera över raderna i en inmatningsström::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:699ff72368507e7b146f1f38dda0b4cd:l:sv",
+    "source": "Functions and decorators",
+    "previous": "Funktioner och dekoratorer",
+    "proposal": "Funktioner och dekoratorer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:89c98d086bf0ecf767ee7f5f44c31830:l:sv",
+    "source": "Cast a value to a type.",
+    "previous": "Kasta ett värde till en typ.",
+    "proposal": "Typkonvertera ett värde till en typ.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:944246dc77d4479fb507fed776652fdb:l:sv",
+    "source": "This returns the value unchanged.  To the type checker this signals that the return value has the designated type, but at runtime we intentionally don't check anything (we want this to be as fast as possible).",
+    "previous": "Detta returnerar värdet oförändrat.  För typkontrollanten signalerar detta att returvärdet har den angivna typen, men vid körning kontrollerar vi avsiktligt ingenting (vi vill att det ska gå så snabbt som möjligt).",
+    "proposal": "Detta returnerar värdet oförändrat.  För typkontrolleraren signalerar detta att returvärdet har den angivna typen, men vid körning kontrollerar vi avsiktligt ingenting (vi vill att det ska gå så snabbt som möjligt).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:248d28c70219c326ad69fe0dc936c87a:l:sv",
+    "source": "Ask a static type checker to confirm that *val* has an inferred type of *typ*.",
+    "previous": "Be en statisk typkontrollör att bekräfta att *val* har en härledd typ av *typ*.",
+    "proposal": "Be en statisk typkontrollerare att bekräfta att den härledda typen för *val* är *typ*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:3b6ddee5236c63b646f427f683ba4007:l:sv",
+    "source": "At runtime this does nothing: it returns the first argument unchanged with no checks or side effects, no matter the actual type of the argument.",
+    "previous": "Vid körning gör detta ingenting: det returnerar det första argumentet oförändrat utan kontroller eller sidoeffekter, oavsett argumentets faktiska typ.",
+    "proposal": "Vid körning gör detta ingenting: det returnerar det första argumentet oförändrat utan kontroller eller sidoeffekter, oavsett argumentets faktiska typ.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:65f38cdb40802f7e4f304154a1e3fd40:l:sv",
+    "source": "When a static type checker encounters a call to ``assert_type()``, it emits an error if the value is not of the specified type::",
+    "previous": "När en statisk typkontrollör stöter på ett anrop till ``assert_type()``, avger den ett fel om värdet inte är av den angivna typen::",
+    "proposal": "När en statisk typkontrollerare stöter på ett anrop till ``assert_type()``, avger den ett fel om värdet inte är av den angivna typen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:32ce4ceaeba71111accf2bbafc4a2f1d:l:sv",
+    "source": "def greet(name: str) -> None:\n    assert_type(name, str)  # OK, inferred type of `name` is `str`\n    assert_type(name, int)  # type checker error",
+    "previous": "def greet(namn: str) -> None:\n    assert_type(name, str) # OK, den härledda typen av `namn` är `str`\n    assert_type(name, int) # fel i typkontrollen",
+    "proposal": "def greet(name: str) -> None:\n    assert_type(name, str)  # OK, inferred type of `name` is `str`\n    assert_type(name, int)  # type checker error",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:506c17f864b4ff864fcf625caea6c1e9:l:sv",
+    "source": "This function is useful for ensuring the type checker's understanding of a script is in line with the developer's intentions::",
+    "previous": "Denna funktion är användbar för att säkerställa att typkontrollantens förståelse av ett skript är i linje med utvecklarens avsikter::",
+    "proposal": "Denna funktion är användbar för att säkerställa att typkontrollerarens förståelse av ett skript är i linje med utvecklarens avsikter::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:4645b28fd424b081577bcde8ccd330a2:l:sv",
+    "source": "def complex_function(arg: object):\n    # Do some complex type-narrowing logic,\n    # after which we hope the inferred type will be `int`\n    ...\n    # Test whether the type checker correctly understands our function\n    assert_type(arg, int)",
+    "previous": "def komplex_funktion(arg: objekt):\n    # Gör en del komplex logik för typbegränsning,\n    # varefter vi hoppas att den härledda typen kommer att vara `int`\n    ...\n    # Testa om typkontrollen förstår vår funktion korrekt\n    assert_type(arg, int)",
+    "proposal": "def complex_function(arg: object):\n    # Do some complex type-narrowing logic,\n    # after which we hope the inferred type will be `int`\n    ...\n    # Test whether the type checker correctly understands our function\n    assert_type(arg, int)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:b918e3e725a6e9955daa66994ba37e0a:l:sv",
+    "source": "Ask a static type checker to confirm that a line of code is unreachable.",
+    "previous": "Be en statisk typkontroll att bekräfta att en kodrad är oåtkomlig.",
+    "proposal": "Be en statisk typkontrollerare att bekräfta att en kodrad är oåtkomlig.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:d7a94e2bb180d9c046c987784f2a5f1a:l:sv",
+    "source": "Here, the annotations allow the type checker to infer that the last case can never execute, because ``arg`` is either an :class:`int` or a :class:`str`, and both options are covered by earlier cases.",
+    "previous": "Här gör annotationerna det möjligt för typkontrollen att dra slutsatsen att det sista fallet aldrig kan utföras, eftersom ``arg`` antingen är en :class:`int` eller en :class:`str`, och båda alternativen täcks av tidigare fall.",
+    "proposal": "Här gör annotationerna det möjligt för typkontrolleraren att dra slutsatsen att det sista fallet aldrig kan utföras, eftersom ``arg`` antingen är en :class:`int` eller en :class:`str`, och båda alternativen täcks av tidigare fall.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
