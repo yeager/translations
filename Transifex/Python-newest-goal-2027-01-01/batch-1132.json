@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tokenize:s:774e4b0e2c63b430cc84fbfef95ebffa:l:sv",
+    "source": "Example of a script rewriter that transforms float literals into Decimal objects::",
+    "previous": "Exempel på en script rewriter som omvandlar float-literaler till Decimal-objekt::",
+    "proposal": "Exempel på ett skript som skriver om flyttalsliteraler till Decimal-objekt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tokenize:s:b1d810e2eeb5f8de0f2cd9bfe3962286:l:sv",
+    "source": "from tokenize import tokenize, untokenize, NUMBER, STRING, NAME, OP\nfrom io import BytesIO\n\ndef decistmt(s):\n    \"\"\"Substitute Decimals for floats in a string of statements.\n\n    >>> from decimal import Decimal\n    >>> s = 'print(+21.3e-5*-.1234/81.7)'\n    >>> decistmt(s)\n    \"print (+Decimal ('21.3e-5')*-Decimal ('.1234')/Decimal ('81.7'))\"\n\n    The format of the exponent is inherited from the platform C library.\n    Known cases are \"e-007\" (Windows) and \"e-07\" (not Windows).  Since\n    we're only showing 12 digits, and the 13th isn't close to 5, the\n    rest of the output should be platform-independent.\n\n    >>> exec(s)  #doctest: +ELLIPSIS\n    -3.21716034272e-0...7\n\n    Output from calculations with Decimal should be identical across all\n    platforms.\n\n    >>> exec(decistmt(s))\n    -3.217160342717258261933904529E-7\n    \"\"\"\n    result = []\n    g = tokenize(BytesIO(s.encode('utf-8')).readline)  # tokenize the string\n    for toknum, tokval, _, _, _ in g:\n        if toknum == NUMBER and '.' in tokval:  # replace NUMBER tokens\n            result.extend([\n                (NAME, 'Decimal'),\n                (OP, '('),\n                (STRING, repr(tokval)),\n                (OP, ')')\n            ])\n        else:\n            result.append((toknum, tokval))\n    return untokenize(result).decode('utf-8')",
+    "previous": "from tokenize import tokenize, untokenize, NUMBER, STRING, NAME, OP\nfrom io import BytesIO\n\ndef decistmt(s):\n    \"\"\"Substitute Decimals for floats in a string of statements.\n\n    >>> from decimal import Decimal\n    >>> s = 'print(+21.3e-5*-.1234/81.7)'\n    >>> decistmt(s)\n    \"print (+Decimal ('21.3e-5')*-Decimal ('.1234')/Decimal ('81.7'))\"\n\n    The format of the exponent is inherited from the platform C library.\n    Known cases are \"e-007\" (Windows) and \"e-07\" (not Windows).  Since\n    we're only showing 12 digits, and the 13th isn't close to 5, the\n    rest of the output should be platform-independent.\n\n    >>> exec(s)  #doctest: +ELLIPSIS\n    -3.21716034272e-0...7\n\n    Output from calculations with Decimal should be identical across all\n    platforms.\n\n    >>> exec(decistmt(s))\n    -3.217160342717258261933904529E-7\n    \"\"\"\n    result = []\n    g = tokenize(BytesIO(s.encode('utf-8')).readline)  # tokenize the string\n    for toknum, tokval, _, _, _ in g:\n        if toknum == NUMBER and '.' in tokval:  # replace NUMBER tokens\n            result.extend([\n                (NAME, 'Decimal'),\n                (OP, '('),\n                (STRING, repr(tokval)),\n                (OP, ')')\n            ])\n        else:\n            result.append((toknum, tokval))\n    return untokenize(result).decode('utf-8')",
+    "proposal": "from tokenize import tokenize, untokenize, NUMBER, STRING, NAME, OP\nfrom io import BytesIO\n\ndef decistmt(s):\n    \"\"\"Substitute Decimals for floats in a string of statements.\n\n    >>> from decimal import Decimal\n    >>> s = 'print(+21.3e-5*-.1234/81.7)'\n    >>> decistmt(s)\n    \"print (+Decimal ('21.3e-5')*-Decimal ('.1234')/Decimal ('81.7'))\"\n\n    The format of the exponent is inherited from the platform C library.\n    Known cases are \"e-007\" (Windows) and \"e-07\" (not Windows).  Since\n    we're only showing 12 digits, and the 13th isn't close to 5, the\n    rest of the output should be platform-independent.\n\n    >>> exec(s)  #doctest: +ELLIPSIS\n    -3.21716034272e-0...7\n\n    Output from calculations with Decimal should be identical across all\n    platforms.\n\n    >>> exec(decistmt(s))\n    -3.217160342717258261933904529E-7\n    \"\"\"\n    result = []\n    g = tokenize(BytesIO(s.encode('utf-8')).readline)  # tokenize the string\n    for toknum, tokval, _, _, _ in g:\n        if toknum == NUMBER and '.' in tokval:  # replace NUMBER tokens\n            result.extend([\n                (NAME, 'Decimal'),\n                (OP, '('),\n                (STRING, repr(tokval)),\n                (OP, ')')\n            ])\n        else:\n            result.append((toknum, tokval))\n    return untokenize(result).decode('utf-8')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tokenize:s:7cfd6cadec28c09acfc43e6ece1414cc:l:sv",
+    "source": "Example of tokenizing from the command line.  The script::",
+    "previous": "Exempel på tokenisering från kommandoraden.  Skriptet::",
+    "proposal": "Exempel på tokenisering från kommandoraden.  Skriptet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tokenize:s:93cbefeef0c7a2945989ffbbcd684ebf:l:sv",
+    "source": "def say_hello():\n    print(\"Hello, World!\")\n\nsay_hello()",
+    "previous": "def say_hello():\n    print(\"Hello, World!\")\n\nsay_hello()",
+    "proposal": "def say_hello():\n    print(\"Hello, World!\")\n\nsay_hello()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tokenize:s:6ad5dc3d88e4944f38dffd7a0949e432:l:sv",
+    "source": "$ python -m tokenize hello.py\n0,0-0,0:            ENCODING       'utf-8'\n1,0-1,3:            NAME           'def'\n1,4-1,13:           NAME           'say_hello'\n1,13-1,14:          OP             '('\n1,14-1,15:          OP             ')'\n1,15-1,16:          OP             ':'\n1,16-1,17:          NEWLINE        '\\n'\n2,0-2,4:            INDENT         '    '\n2,4-2,9:            NAME           'print'\n2,9-2,10:           OP             '('\n2,10-2,25:          STRING         '\"Hello, World!\"'\n2,25-2,26:          OP             ')'\n2,26-2,27:          NEWLINE        '\\n'\n3,0-3,1:            NL             '\\n'\n4,0-4,0:            DEDENT         ''\n4,0-4,9:            NAME           'say_hello'\n4,9-4,10:           OP             '('\n4,10-4,11:          OP             ')'\n4,11-4,12:          NEWLINE        '\\n'\n5,0-5,0:            ENDMARKER      ''",
+    "previous": "$ python -m tokenize hello.py\n0,0-0,0:            ENCODING       'utf-8'\n1,0-1,3:            NAME           'def'\n1,4-1,13:           NAME           'say_hello'\n1,13-1,14:          OP             '('\n1,14-1,15:          OP             ')'\n1,15-1,16:          OP             ':'\n1,16-1,17:          NEWLINE        '\\n'\n2,0-2,4:            INDENT         '    '\n2,4-2,9:            NAME           'print'\n2,9-2,10:           OP             '('\n2,10-2,25:          STRING         '\"Hello, World!\"'\n2,25-2,26:          OP             ')'\n2,26-2,27:          NEWLINE        '\\n'\n3,0-3,1:            NL             '\\n'\n4,0-4,0:            DEDENT         ''\n4,0-4,9:            NAME           'say_hello'\n4,9-4,10:           OP             '('\n4,10-4,11:          OP             ')'\n4,11-4,12:          NEWLINE        '\\n'\n5,0-5,0:            ENDMARKER      ''",
+    "proposal": "$ python -m tokenize hello.py\n0,0-0,0:            ENCODING       'utf-8'\n1,0-1,3:            NAME           'def'\n1,4-1,13:           NAME           'say_hello'\n1,13-1,14:          OP             '('\n1,14-1,15:          OP             ')'\n1,15-1,16:          OP             ':'\n1,16-1,17:          NEWLINE        '\\n'\n2,0-2,4:            INDENT         '    '\n2,4-2,9:            NAME           'print'\n2,9-2,10:           OP             '('\n2,10-2,25:          STRING         '\"Hello, World!\"'\n2,25-2,26:          OP             ')'\n2,26-2,27:          NEWLINE        '\\n'\n3,0-3,1:            NL             '\\n'\n4,0-4,0:            DEDENT         ''\n4,0-4,9:            NAME           'say_hello'\n4,9-4,10:           OP             '('\n4,10-4,11:          OP             ')'\n4,11-4,12:          NEWLINE        '\\n'\n5,0-5,0:            ENDMARKER      ''",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tokenize:s:2c8212e7e91a10cc65215a7c7828c077:l:sv",
+    "source": "The exact token type names can be displayed using the :option:`-e` option:",
+    "previous": "De exakta namnen på token-typerna kan visas med hjälp av alternativet :option:`\\-e`:",
+    "proposal": "De exakta namnen på token-typerna kan visas med hjälp av alternativet :option:`\\-e`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tokenize:s:669ff2e55aeacb243103546f76703281:l:sv",
+    "source": "$ python -m tokenize -e hello.py\n0,0-0,0:            ENCODING       'utf-8'\n1,0-1,3:            NAME           'def'\n1,4-1,13:           NAME           'say_hello'\n1,13-1,14:          LPAR           '('\n1,14-1,15:          RPAR           ')'\n1,15-1,16:          COLON          ':'\n1,16-1,17:          NEWLINE        '\\n'\n2,0-2,4:            INDENT         '    '\n2,4-2,9:            NAME           'print'\n2,9-2,10:           LPAR           '('\n2,10-2,25:          STRING         '\"Hello, World!\"'\n2,25-2,26:          RPAR           ')'\n2,26-2,27:          NEWLINE        '\\n'\n3,0-3,1:            NL             '\\n'\n4,0-4,0:            DEDENT         ''\n4,0-4,9:            NAME           'say_hello'\n4,9-4,10:           LPAR           '('\n4,10-4,11:          RPAR           ')'\n4,11-4,12:          NEWLINE        '\\n'\n5,0-5,0:            ENDMARKER      ''",
+    "previous": "$ python -m tokenize -e hello.py\n0,0-0,0:            ENCODING       'utf-8'\n1,0-1,3:            NAME           'def'\n1,4-1,13:           NAME           'say_hello'\n1,13-1,14:          LPAR           '('\n1,14-1,15:          RPAR           ')'\n1,15-1,16:          COLON          ':'\n1,16-1,17:          NEWLINE        '\\n'\n2,0-2,4:            INDENT         '    '\n2,4-2,9:            NAME           'print'\n2,9-2,10:           LPAR           '('\n2,10-2,25:          STRING         '\"Hello, World!\"'\n2,25-2,26:          RPAR           ')'\n2,26-2,27:          NEWLINE        '\\n'\n3,0-3,1:            NL             '\\n'\n4,0-4,0:            DEDENT         ''\n4,0-4,9:            NAME           'say_hello'\n4,9-4,10:           LPAR           '('\n4,10-4,11:          RPAR           ')'\n4,11-4,12:          NEWLINE        '\\n'\n5,0-5,0:            ENDMARKER      ''",
+    "proposal": "$ python -m tokenize -e hello.py\n0,0-0,0:            ENCODING       'utf-8'\n1,0-1,3:            NAME           'def'\n1,4-1,13:           NAME           'say_hello'\n1,13-1,14:          LPAR           '('\n1,14-1,15:          RPAR           ')'\n1,15-1,16:          COLON          ':'\n1,16-1,17:          NEWLINE        '\\n'\n2,0-2,4:            INDENT         '    '\n2,4-2,9:            NAME           'print'\n2,9-2,10:           LPAR           '('\n2,10-2,25:          STRING         '\"Hello, World!\"'\n2,25-2,26:          RPAR           ')'\n2,26-2,27:          NEWLINE        '\\n'\n3,0-3,1:            NL             '\\n'\n4,0-4,0:            DEDENT         ''\n4,0-4,9:            NAME           'say_hello'\n4,9-4,10:           LPAR           '('\n4,10-4,11:          RPAR           ')'\n4,11-4,12:          NEWLINE        '\\n'\n5,0-5,0:            ENDMARKER      ''",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tokenize:s:94d84ee53eb4444f69690d7b5600dc4b:l:sv",
+    "source": "Example of tokenizing a file programmatically, reading unicode strings instead of bytes with :func:`generate_tokens`::",
+    "previous": "Exempel på tokenisering av en fil programmatiskt, läsning av unicode-strängar istället för bytes med :func:`generate_tokens`::",
+    "proposal": "Exempel på tokenisering av en fil via programkod som läser Unicode-strängar i stället för byte med :func:`generate_tokens`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tokenize:s:5f7a04a99abc2bd56d3205e7c28262d5:l:sv",
+    "source": "import tokenize\n\nwith tokenize.open('hello.py') as f:\n    tokens = tokenize.generate_tokens(f.readline)\n    for token in tokens:\n        print(token)",
+    "previous": "import tokenize\n\nwith tokenize.open('hello.py') as f:\n    tokens = tokenize.generate_tokens(f.readline)\n    for token in tokens:\n        print(token)",
+    "proposal": "import tokenize\n\nwith tokenize.open('hello.py') as f:\n    tokens = tokenize.generate_tokens(f.readline)\n    for token in tokens:\n        print(token)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tokenize:s:0d84857a5bd965f74c4f19111f015f02:l:sv",
+    "source": "Or reading bytes directly with :func:`.tokenize`::",
+    "previous": "Eller läsa bytes direkt med :func:`.tokenize`::",
+    "proposal": "Eller läsa bytes direkt med :func:`.tokenize`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tokenize:s:231844dfaee8c3d4b87a9553ede5f568:l:sv",
+    "source": "import tokenize\n\nwith open('hello.py', 'rb') as f:\n    tokens = tokenize.tokenize(f.readline)\n    for token in tokens:\n        print(token)",
+    "previous": "import tokenize\n\nwith open('hello.py', 'rb') as f:\n    tokens = tokenize.tokenize(f.readline)\n    for token in tokens:\n        print(token)",
+    "proposal": "import tokenize\n\nwith open('hello.py', 'rb') as f:\n    tokens = tokenize.tokenize(f.readline)\n    for token in tokens:\n        print(token)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tomllib:s:7da00d1a3b8d6b95b70e0a40537df2e0:l:sv",
+    "source": ":mod:`!tomllib` --- Parse TOML files",
+    "previous": ":mod:`!tomllib` --- Parsa TOML-filer",
+    "proposal": ":mod:`!tomllib` --- Parsa TOML-filer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tomllib:s:bf08e3086b753423197cd2b0afcd5350:l:sv",
+    "source": "**Source code:** :source:`Lib/tomllib`",
+    "previous": "**Källkod:** :source:`Lib/tomllib`",
+    "proposal": "**Källkod:** :source:`Lib/tomllib`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tomllib:s:323f6e1dc30f567622db1b643f0ed766:l:sv",
+    "source": "The :pypi:`Tomli-W package <tomli-w>` is a TOML writer that can be used in conjunction with this module, providing a write API familiar to users of the standard library :mod:`marshal` and :mod:`pickle` modules.",
+    "previous": "Paketet :pypi:`Tomli-W <tomli-w>` är en TOML-skrivare som kan användas tillsammans med den här modulen och som tillhandahåller ett skriv-API som är bekant för användare av standardbibliotekets moduler :mod:`marshal` och :mod:`pickle`.",
+    "proposal": "Paketet :pypi:`Tomli-W <tomli-w>` är en TOML-skrivare som kan användas tillsammans med den här modulen och som tillhandahåller ett skriv-API som är bekant för användare av standardbibliotekets moduler :mod:`marshal` och :mod:`pickle`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tomllib:s:95228304154129ce105d79364b868c3f:l:sv",
+    "source": "The :pypi:`TOML Kit package <tomlkit>` is a style-preserving TOML library with both read and write capability. It is a recommended replacement for this module for editing already existing TOML files.",
+    "previous": "Paketet :pypi:`TOML Kit <tomlkit>` är ett stilbevarande TOML-bibliotek med både läs- och skrivfunktion. Det är en rekommenderad ersättning för denna modul för redigering av redan befintliga TOML-filer.",
+    "proposal": "Paketet :pypi:`TOML Kit <tomlkit>` är ett stilbevarande TOML-bibliotek med både läs- och skrivfunktion. Det är en rekommenderad ersättning för denna modul för redigering av redan befintliga TOML-filer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tomllib:s:aa608d333aec1d24b9a47ee10f8d3367:l:sv",
+    "source": "This module defines the following functions:",
+    "previous": "Denna modul definierar följande funktioner:",
+    "proposal": "Denna modul definierar följande funktioner:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tomllib:s:0c405fe547a0511e6c16b2fb217fca2f:l:sv",
+    "source": "Read a TOML file. The first argument should be a readable and binary file object. Return a :class:`dict`. Convert TOML types to Python using this :ref:`conversion table <toml-to-py-table>`.",
+    "previous": "Läser en TOML-fil. Det första argumentet bör vara ett läsbart och binärt filobjekt. Returnerar en :class:`dict`. Konvertera TOML-typer till Python med hjälp av denna :ref:`konverteringstabell <toml-to-py-table>`.",
+    "proposal": "Läser en TOML-fil. Det första argumentet bör vara ett läsbart och binärt filobjekt. Returnerar en :class:`dict`. Konvertera TOML-typer till Python med hjälp av denna :ref:`konverteringstabell <toml-to-py-table>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tomllib:s:2da7534b08bef6982752ac0ce12488c5:l:sv",
+    "source": "*parse_float* will be called with the string of every TOML float to be decoded.  By default, this is equivalent to ``float(num_str)``. This can be used to use another datatype or parser for TOML floats (e.g. :class:`decimal.Decimal`). The callable must not return a :class:`dict` or a :class:`list`, else a :exc:`ValueError` is raised.",
+    "previous": "*parse_float* kommer att anropas med strängen för varje TOML-flat som ska avkodas.  Som standard är detta likvärdigt med ``float(num_str)``. Detta kan användas för att använda en annan datatyp eller parser för TOML-flottor (t.ex. :class:`decimal.Decimal`). Anropet får inte returnera en :class:`dict` eller en :class:`list`, annars uppstår ett :exc:`ValueError`.",
+    "proposal": "*parse_float* anropas med strängen för varje TOML-flyttal som ska avkodas. Som standard motsvarar detta ``float(num_str)``. Detta gör det möjligt att använda en annan datatyp eller parser för TOML-flyttal (t.ex. :class:`decimal.Decimal`). Det anropbara objektet får inte returnera en :class:`dict` eller en :class:`list`, annars höjs :exc:`ValueError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tomllib:s:16d5148334696bbc785b67e838f049df:l:sv",
+    "source": "A :exc:`TOMLDecodeError` will be raised on an invalid TOML document.",
+    "previous": "Ett :exc:`TOMLDecodeError` kommer att uppstå på ett ogiltigt TOML-dokument.",
+    "proposal": ":exc:`TOMLDecodeError` höjs om TOML-dokumentet är ogiltigt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tomllib:s:483dbcb85c1b4ec4415b91cce7456ec6:l:sv",
+    "source": "Load TOML from a :class:`str` object. Return a :class:`dict`. Convert TOML types to Python using this :ref:`conversion table <toml-to-py-table>`. The *parse_float* argument has the same meaning as in :func:`load`.",
+    "previous": "Laddar TOML från ett :class:`str`\\-objekt. Returnerar en :class:`dict`. Konvertera TOML-typer till Python med hjälp av denna :ref:`konverteringstabell <toml-to-py-table>`. Argumentet *parse_float* har samma betydelse som i :func:`load`.",
+    "proposal": "Laddar TOML från ett :class:`str`\\-objekt. Returnerar en :class:`dict`. Konvertera TOML-typer till Python med hjälp av denna :ref:`konverteringstabell <toml-to-py-table>`. Argumentet *parse_float* har samma betydelse som i :func:`load`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tomllib:s:9dc13695edafb300568e34660d2e505b:l:sv",
+    "source": "The following exceptions are available:",
+    "previous": "Följande undantag är tillgängliga:",
+    "proposal": "Följande undantag är tillgängliga:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tomllib:s:6c3750f94311921bcc4640483634b68d:l:sv",
+    "source": "Subclass of :exc:`ValueError` with the following additional attributes:",
+    "previous": "Underklass till :exc:`ValueError` med följande ytterligare attribut:",
+    "proposal": "Underklass till :exc:`ValueError` med följande ytterligare attribut:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tomllib:s:f58c82f9b7e120f77826c58e5ac9be16:l:sv",
+    "source": "The unformatted error message.",
+    "previous": "Det oformaterade felmeddelandet.",
+    "proposal": "Det oformaterade felmeddelandet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tomllib:s:48dbec542debcf820be2d850777dca7d:l:sv",
+    "source": "The TOML document being parsed.",
+    "previous": "TOML-dokumentet som analyseras.",
+    "proposal": "TOML-dokumentet som analyseras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tomllib:s:ef3b61f09330705236e549aa0bb86d9f:l:sv",
+    "source": "The index of *doc* where parsing failed.",
+    "previous": "Indexet för *doc* där tolkningen misslyckades.",
+    "proposal": "Indexet för *doc* där tolkningen misslyckades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tomllib:s:ddc7ed52cabe86fd6be3a48afe8059cd:l:sv",
+    "source": "The line corresponding to *pos*.",
+    "previous": "Den linje som motsvarar *pos*.",
+    "proposal": "Den rad som motsvarar *pos*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tomllib:s:8d9c1fe48630c57071b9d7383ecdec31:l:sv",
+    "source": "The column corresponding to *pos*.",
+    "previous": "Den kolumn som motsvarar *pos*.",
+    "proposal": "Den kolumn som motsvarar *pos*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tomllib:s:133fc8d24269b5d89fc32b929e98292e:l:sv",
+    "source": "Added the *msg*, *doc* and *pos* parameters. Added the :attr:`msg`, :attr:`doc`, :attr:`pos`, :attr:`lineno` and :attr:`colno` attributes.",
+    "previous": "Parametrarna *msg*, *doc* och *pos* har lagts till. Lagt till attributen :attr:`msg`, :attr:`doc`, :attr:`pos`, :attr:`lineno` och :attr:`colno`.",
+    "proposal": "Parametrarna *msg*, *doc* och *pos* har lagts till. Lagt till attributen :attr:`msg`, :attr:`doc`, :attr:`pos`, :attr:`lineno` och :attr:`colno`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tomllib:s:11fb6547d5eab8d02e47b8d3f27ff00d:l:sv",
+    "source": "Passing free-form positional arguments is deprecated.",
+    "previous": "Att skicka positionella argument i fri form är föråldrat.",
+    "proposal": "Att skicka positionella argument i fri form är utfasat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tomllib:s:fd05d7f6bfc90e815087880e8e915b43:l:sv",
+    "source": "Examples",
+    "previous": "Exempel",
+    "proposal": "Exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tomllib:s:83738e8a91f9fded2fb390e7fc3837db:l:sv",
+    "source": "Parsing a TOML file::",
+    "previous": "Parsning av en TOML-fil::",
+    "proposal": "Parsning av en TOML-fil::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tomllib:s:4890ece7ef70a5f67bd2a7f9bdccb99f:l:sv",
+    "source": "import tomllib\n\nwith open(\"pyproject.toml\", \"rb\") as f:\n    data = tomllib.load(f)",
+    "previous": "import tomllib\n\nwith open(\"pyproject.toml\", \"rb\") as f:\n    data = tomllib.load(f)",
+    "proposal": "import tomllib\n\nwith open(\"pyproject.toml\", \"rb\") as f:\n    data = tomllib.load(f)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tomllib:s:a4dcc7aafca029ab19461d9ec11af41c:l:sv",
+    "source": "Parsing a TOML string::",
+    "previous": "Parsning av en TOML-sträng::",
+    "proposal": "Parsning av en TOML-sträng::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tomllib:s:6b84a18d584b2c45372fbfcbbbf9a29a:l:sv",
+    "source": "import tomllib\n\ntoml_str = \"\"\"\npython-version = \"3.11.0\"\npython-implementation = \"CPython\"\n\"\"\"\n\ndata = tomllib.loads(toml_str)",
+    "previous": "import tomllib\n\ntoml_str = \"\"\"\npython-version = \"3.11.0\"\npython-implementation = \"CPython\"\n\"\"\"\n\ndata = tomllib.loads(toml_str)",
+    "proposal": "import tomllib\n\ntoml_str = \"\"\"\npython-version = \"3.11.0\"\npython-implementation = \"CPython\"\n\"\"\"\n\ndata = tomllib.loads(toml_str)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tomllib:s:9889f8cc37a7587565e97abc07b4260f:l:sv",
+    "source": "Conversion Table",
+    "previous": "Konverteringstabell",
+    "proposal": "Konverteringstabell",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tomllib:s:73aa76cd4dd5e587940e7537dbe4e4cf:l:sv",
+    "source": "TOML",
+    "previous": "TOML",
+    "proposal": "TOML",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tomllib:s:913ffb6e71174bb165d75e7127aff4c1:l:sv",
+    "source": "Python",
+    "previous": "Python",
+    "proposal": "Python",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tomllib:s:0da8389aa9568d53b7df7a4dc1f39552:l:sv",
+    "source": "TOML document",
+    "previous": "TOML-dokument",
+    "proposal": "TOML-dokument",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tomllib:s:6f5d5c47443511e3f7bd56753ccf77b7:l:sv",
+    "source": "dict",
+    "previous": "dict",
+    "proposal": "dict",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tomllib:s:adb83abb849cf16e021496a67364537b:l:sv",
+    "source": "string",
+    "previous": "sträng",
+    "proposal": "sträng",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
