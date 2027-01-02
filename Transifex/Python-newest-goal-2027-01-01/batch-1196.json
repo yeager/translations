@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:9caa227c1807cf2d089783be487fb4b2:l:sv",
+    "source": "URL parsing security",
+    "previous": "Säkerhet för URL-parsning",
+    "proposal": "Säkerhet för URL-parsning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:f0853a690d827ec5234c3b85f59b43c1:l:sv",
+    "source": "The :func:`urlsplit` and :func:`urlparse` APIs do not perform **validation** of inputs.  They may not raise errors on inputs that other applications consider invalid.  They may also succeed on some inputs that might not be considered URLs elsewhere.  Their purpose is for practical functionality rather than purity.",
+    "previous": "API:erna :func:`urlsplit` och :func:`urlparse` utför inte **validering** av indata.  De kanske inte ger upphov till fel på indata som andra program anser vara ogiltiga.  De kan också lyckas med vissa inmatningar som kanske inte betraktas som URL:er någon annanstans.  Deras syfte är praktisk funktionalitet snarare än renhet.",
+    "proposal": "API:erna :func:`urlsplit` och :func:`urlparse` utför inte **validering** av indata.  De kanske inte ger upphov till fel på indata som andra program anser vara ogiltiga.  De kan också lyckas med vissa inmatningar som kanske inte betraktas som URL:er någon annanstans.  Deras syfte är praktisk funktionalitet snarare än renhet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:10481008c0402c4be7a47228d060396e:l:sv",
+    "source": "We recommend that users of these APIs where the values may be used anywhere with security implications code defensively. Do some verification within your code before trusting a returned component part.  Does that ``scheme`` make sense?  Is that a sensible ``path``?  Is there anything strange about that ``hostname``?  etc.",
+    "previous": "Vi rekommenderar att användare av dessa API:er där värdena kan användas var som helst med säkerhetsimplikationer kodar defensivt. Gör lite verifiering i din kod innan du litar på en returnerad komponentdel.  Är det där ``schemat`` vettigt?  Är det en vettig ``väg``?  Är det något konstigt med det där ``hostname``? etc.",
+    "proposal": "Vi rekommenderar att de som använder dessa API:er där värdena kan få säkerhetskonsekvenser programmerar defensivt. Kontrollera komponenterna i din kod innan du litar på dem. Är ``scheme`` rimligt? Är ``path`` en vettig sökväg? Finns det något konstigt med ``hostname``?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:fbe14f9f7caa5b2875a303f65372d694:l:sv",
+    "source": "What constitutes a URL is not universally well defined.  Different applications have different needs and desired constraints.  For instance the living `WHATWG spec`_ describes what user facing web clients such as a web browser require. While :rfc:`3986` is more general.  These functions incorporate some aspects of both, but cannot be claimed compliant with either.  The APIs and existing user code with expectations on specific behaviors predate both standards leading us to be very cautious about making API behavior changes.",
+    "previous": "Vad som utgör en URL är inte universellt väldefinierat.  Olika applikationer har olika behov och önskade begränsningar.  Exempelvis beskriver den levande `WHATWG spec`_ vad webbklienter som vänder sig till användare, t.ex. en webbläsare, kräver. Medan :rfc:`3986` är mer allmän.  Dessa funktioner innehåller vissa aspekter av båda, men kan inte påstås överensstämma med någon av dem.  API:erna och den befintliga användarkoden med förväntningar på specifika beteenden är äldre än båda standarderna, vilket gör att vi måste vara mycket försiktiga med att ändra API-beteenden.",
+    "proposal": "Det finns ingen entydig definition av vad en URL är. Olika program har olika behov och önskade begränsningar. Den löpande uppdaterade `WHATWG-specifikationen <WHATWG spec>`_ beskriver till exempel vad webbläsare och andra webbklienter för användare behöver, medan :rfc:`3986` är mer generell. Funktionerna innehåller vissa aspekter av båda, men följer ingen av dem fullt ut. API:erna och befintlig användarkod som förväntar sig vissa beteenden är äldre än båda standarderna, så vi är mycket försiktiga med att ändra API:ernas beteende.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:4fab69377eae485a4770c3d7dc080ef7:l:sv",
+    "source": "Parsing ASCII Encoded Bytes",
+    "previous": "Parsning av ASCII-kodade byte",
+    "proposal": "Parsning av ASCII-kodade byte",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:16da629216c65da62ec5730b4ee0b3fd:l:sv",
+    "source": "The URL parsing functions were originally designed to operate on character strings only. In practice, it is useful to be able to manipulate properly quoted and encoded URLs as sequences of ASCII bytes. Accordingly, the URL parsing functions in this module all operate on :class:`bytes` and :class:`bytearray` objects in addition to :class:`str` objects.",
+    "previous": "URL-parsingfunktionerna var ursprungligen utformade för att endast fungera på teckensträngar. I praktiken är det användbart att kunna manipulera korrekt citerade och kodade webbadresser som sekvenser av ASCII-bytes. Därför använder alla URL-parsingfunktioner i den här modulen :class:`bytes` och :class:`bytearray`\\-objekt utöver :class:`str`\\-objekt.",
+    "proposal": "URL-parsingfunktionerna var ursprungligen utformade för att endast fungera på teckensträngar. I praktiken är det användbart att kunna manipulera korrekt citerade och kodade webbadresser som sekvenser av ASCII-bytes. Därför använder alla URL-parsingfunktioner i den här modulen :class:`bytes` och :class:`bytearray`\\-objekt utöver :class:`str`\\-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:b06a657f178f51b7e942ca25d70d037b:l:sv",
+    "source": "If :class:`str` data is passed in, the result will also contain only :class:`str` data. If :class:`bytes` or :class:`bytearray` data is passed in, the result will contain only :class:`bytes` data.",
+    "previous": "Om :class:`str`\\-data skickas in kommer resultatet också att innehålla endast :class:`str`\\-data. Om :class:`bytes` eller :class:`bytearray` data skickas in, kommer resultatet endast att innehålla :class:`bytes` data.",
+    "proposal": "Om :class:`str`\\-data skickas in kommer resultatet också att innehålla endast :class:`str`\\-data. Om :class:`bytes` eller :class:`bytearray` data skickas in, kommer resultatet endast att innehålla :class:`bytes` data.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:ea934860a1c6640e326e9b1d9b9ff42b:l:sv",
+    "source": "Attempting to mix :class:`str` data with :class:`bytes` or :class:`bytearray` in a single function call will result in a :exc:`TypeError` being raised, while attempting to pass in non-ASCII byte values will trigger :exc:`UnicodeDecodeError`.",
+    "previous": "Försök att blanda :class:`str`\\-data med :class:`bytes` eller :class:`bytearray` i ett enda funktionsanrop kommer att resultera i att :exc:`TypeError` tas upp, medan försök att skicka in icke-ASCII-bytevärden kommer att utlösa :exc:`UnicodeDecodeError`.",
+    "proposal": "Försök att blanda :class:`str`\\-data med :class:`bytes` eller :class:`bytearray` i ett enda funktionsanrop kommer att resultera i att :exc:`TypeError` utlöses, medan försök att skicka in icke-ASCII-bytevärden kommer att utlösa :exc:`UnicodeDecodeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:c984be4768ffcd7864815620834dc3cf:l:sv",
+    "source": "To support easier conversion of result objects between :class:`str` and :class:`bytes`, all return values from URL parsing functions provide either an :meth:`encode` method (when the result contains :class:`str` data) or a :meth:`decode` method (when the result contains :class:`bytes` data). The signatures of these methods match those of the corresponding :class:`str` and :class:`bytes` methods (except that the default encoding is ``'ascii'`` rather than ``'utf-8'``). Each produces a value of a corresponding type that contains either :class:`bytes` data (for :meth:`encode` methods) or :class:`str` data (for :meth:`decode` methods).",
+    "previous": "För att underlätta konvertering av resultatobjekt mellan :class:`str` och :class:`bytes` innehåller alla returvärden från URL-parsingfunktioner antingen en :meth:`encode`\\-metod (när resultatet innehåller :class:`str`\\-data) eller en :meth:`decode`\\-metod (när resultatet innehåller :class:`bytes`\\-data). Dessa metoder har samma signaturer som motsvarande metoder :class:`str` och :class:`bytes` (förutom att standardkodningen är ``'ascii'`` i stället för ``'utf-8'``). Var och en producerar ett värde av motsvarande typ som innehåller antingen :class:`bytes`\\-data (för :meth:`encode`\\-metoder) eller :class:`str`\\-data (för :meth:`decode`\\-metoder).",
+    "proposal": "För att underlätta konvertering av resultatobjekt mellan :class:`str` och :class:`bytes` erbjuder alla returvärden från URL-parsingfunktioner antingen en :meth:`encode`\\-metod (när resultatet innehåller :class:`str`\\-data) eller en :meth:`decode`\\-metod (när resultatet innehåller :class:`bytes`\\-data). Dessa metoder har samma signaturer som motsvarande metoder :class:`str` och :class:`bytes` (förutom att standardkodningen är ``'ascii'`` i stället för ``'utf-8'``). Var och en producerar ett värde av motsvarande typ som innehåller antingen :class:`bytes`\\-data (för :meth:`encode`\\-metoder) eller :class:`str`\\-data (för :meth:`decode`\\-metoder).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:30b2ea7e44b97d5ead30ad5ce51b1a6b:l:sv",
+    "source": "Applications that need to operate on potentially improperly quoted URLs that may contain non-ASCII data will need to do their own decoding from bytes to characters before invoking the URL parsing methods.",
+    "previous": "Program som behöver arbeta med URL-adresser som kan vara felaktigt citerade och som kan innehålla icke-ASCII-data måste göra sin egen avkodning från bytes till tecken innan URL-parsningsmetoderna anropas.",
+    "proposal": "Program som behöver arbeta med URL-adresser som kan vara felaktigt citerade och som kan innehålla icke-ASCII-data måste göra sin egen avkodning från bytes till tecken innan URL-parsningsmetoderna anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:575e8343d0ba02782011c73cff07b4ed:l:sv",
+    "source": "The behaviour described in this section applies only to the URL parsing functions. The URL quoting functions use their own rules when producing or consuming byte sequences as detailed in the documentation of the individual URL quoting functions.",
+    "previous": "Det beteende som beskrivs i detta avsnitt gäller endast för URL-parsing-funktionerna. URL-citeringsfunktionerna använder sina egna regler när de producerar eller konsumerar byte-sekvenser, vilket beskrivs i dokumentationen för de enskilda URL-citeringsfunktionerna.",
+    "proposal": "Det beteende som beskrivs i detta avsnitt gäller endast för URL-parsing-funktionerna. URL-citeringsfunktionerna använder sina egna regler när de producerar eller konsumerar byte-sekvenser, vilket beskrivs i dokumentationen för de enskilda URL-citeringsfunktionerna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:852d1a642c402b3ff1a2a4ed64d8ab1e:l:sv",
+    "source": "URL parsing functions now accept ASCII encoded byte sequences",
+    "previous": "URL-parsingfunktioner accepterar nu ASCII-kodade byte-sekvenser",
+    "proposal": "URL-parsningsfunktionerna accepterar nu ASCII-kodade bytesekvenser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:46be29d60792dbed8d8a99f1f9424d1e:l:sv",
+    "source": "Structured Parse Results",
+    "previous": "Resultat av strukturerad parsning",
+    "proposal": "Resultat av strukturerad parsning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:d78232cdce28dbee744fa17b63f56a1c:l:sv",
+    "source": "For :func:`urldefrag` results, only empty fragment identifiers will be removed. For :func:`urlsplit` and :func:`urlparse` results, all noted changes will be made to the URL returned by this method.",
+    "previous": "För :func:`urldefrag`\\-resultat kommer endast tomma fragmentidentifierare att tas bort. För :func:`urlsplit` och :func:`urlparse` resultat, kommer alla noterade ändringar att göras i URL:en som returneras av denna metod.",
+    "proposal": "För :func:`urldefrag`\\-resultat kommer endast tomma fragmentidentifierare att tas bort. För :func:`urlsplit` och :func:`urlparse` resultat, kommer alla angivna ändringar att göras i URL:en som returneras av denna metod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:bfc3ebf262f94fffaa5183313000c269:l:sv",
+    "source": "The result of this method remains unchanged if passed back through the original parsing function:",
+    "previous": "Resultatet av denna metod förblir oförändrat om det skickas tillbaka genom den ursprungliga parsingfunktionen:",
+    "proposal": "Resultatet av denna metod förblir oförändrat om det skickas tillbaka genom den ursprungliga parsningsfunktionen:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:5c11d7feb04d25ec4d2cb29ed3bc52fb:l:sv",
+    "source": "The following classes provide the implementations of the structured parse results when operating on :class:`str` objects:",
+    "previous": "Följande klasser innehåller implementeringar av strukturerade parseresultat när de används på :class:`str`\\-objekt:",
+    "proposal": "Följande klasser innehåller implementeringar av strukturerade parseresultat när de används på :class:`str`\\-objekt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:fd5b87b72656bc8a0c93da5a771e7f2b:l:sv",
+    "source": "Concrete class for :func:`urldefrag` results containing :class:`str` data. The :meth:`encode` method returns a :class:`DefragResultBytes` instance.",
+    "previous": "Konkret klass för :func:`urldefrag`\\-resultat som innehåller :class:`str`\\-data. Metoden :meth:`encode` returnerar en instans av :class:`DefragResultBytes`.",
+    "proposal": "Konkret klass för :func:`urldefrag`\\-resultat som innehåller :class:`str`\\-data. Metoden :meth:`encode` returnerar en instans av :class:`DefragResultBytes`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:3a60208b587018067aa79e9770e26976:l:sv",
+    "source": "Concrete class for :func:`urlparse` results containing :class:`str` data. The :meth:`encode` method returns a :class:`ParseResultBytes` instance.",
+    "previous": "Konkret klass för :func:`urlparse`\\-resultat som innehåller :class:`str`\\-data. Metoden :meth:`encode` returnerar en instans av :class:`ParseResultBytes`.",
+    "proposal": "Konkret klass för :func:`urlparse`\\-resultat som innehåller :class:`str`\\-data. Metoden :meth:`encode` returnerar en instans av :class:`ParseResultBytes`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:9f80cf4318370823ce5e5855fc7bff1d:l:sv",
+    "source": "Concrete class for :func:`urlsplit` results containing :class:`str` data. The :meth:`encode` method returns a :class:`SplitResultBytes` instance.",
+    "previous": "Konkret klass för :func:`urlsplit`\\-resultat som innehåller :class:`str`\\-data. Metoden :meth:`encode` returnerar en instans av :class:`SplitResultBytes`.",
+    "proposal": "Konkret klass för :func:`urlsplit`\\-resultat som innehåller :class:`str`\\-data. Metoden :meth:`encode` returnerar en instans av :class:`SplitResultBytes`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:235d7c9778e8f9103ae81bda3c4bcd3f:l:sv",
+    "source": "The following classes provide the implementations of the parse results when operating on :class:`bytes` or :class:`bytearray` objects:",
+    "previous": "Följande klasser innehåller implementeringar av analysresultaten när de används på objekt av typen :class:`bytes` eller :class:`bytearray`:",
+    "proposal": "Följande klasser innehåller implementeringar av analysresultaten när de används på objekt av typen :class:`bytes` eller :class:`bytearray`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:d816ee8d74d3e73107a18887663a6a7e:l:sv",
+    "source": "Concrete class for :func:`urldefrag` results containing :class:`bytes` data. The :meth:`decode` method returns a :class:`DefragResult` instance.",
+    "previous": "Konkret klass för :func:`urldefrag`\\-resultat som innehåller :class:`bytes`\\-data. Metoden :meth:`decode` returnerar en instans av :class:`DefragResult`.",
+    "proposal": "Konkret klass för :func:`urldefrag`\\-resultat som innehåller :class:`bytes`\\-data. Metoden :meth:`decode` returnerar en instans av :class:`DefragResult`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:410115ae2bc581a553ef9cb6e057b2fc:l:sv",
+    "source": "Concrete class for :func:`urlparse` results containing :class:`bytes` data. The :meth:`decode` method returns a :class:`ParseResult` instance.",
+    "previous": "Konkret klass för :func:`urlparse`\\-resultat som innehåller :class:`bytes`\\-data. Metoden :meth:`decode` returnerar en instans av :class:`ParseResult`.",
+    "proposal": "Konkret klass för :func:`urlparse`\\-resultat som innehåller :class:`bytes`\\-data. Metoden :meth:`decode` returnerar en instans av :class:`ParseResult`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:bcd295bdfcc7420a4a049e625d374363:l:sv",
+    "source": "Concrete class for :func:`urlsplit` results containing :class:`bytes` data. The :meth:`decode` method returns a :class:`SplitResult` instance.",
+    "previous": "Konkret klass för :func:`urlsplit`\\-resultat som innehåller :class:`bytes`\\-data. Metoden :meth:`decode` returnerar en instans av :class:`SplitResult`.",
+    "proposal": "Konkret klass för :func:`urlsplit`\\-resultat som innehåller :class:`bytes`\\-data. Metoden :meth:`decode` returnerar en instans av :class:`SplitResult`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:f0bed36f32049a0ea75cc0b004707ab8:l:sv",
+    "source": "URL Quoting",
+    "previous": "URL-citering",
+    "proposal": "URL-citering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:5a670e9bf6bff23aef4a063d23b934de:l:sv",
+    "source": "The URL quoting functions focus on taking program data and making it safe for use as URL components by quoting special characters and appropriately encoding non-ASCII text. They also support reversing these operations to recreate the original data from the contents of a URL component if that task isn't already covered by the URL parsing functions above.",
+    "previous": "URL-citeringsfunktionerna fokuserar på att ta programdata och göra dem säkra för användning som URL-komponenter genom att citera specialtecken och på lämpligt sätt koda icke-ASCII-text. De stöder också reversering av dessa operationer för att återskapa originaldata från innehållet i en URL-komponent om den uppgiften inte redan täcks av URL-parsingfunktionerna ovan.",
+    "proposal": "Funktionerna för URL-kodning fokuserar på att ta programdata och göra dem säkra för användning som URL-komponenter genom att procentkoda specialtecken och på lämpligt sätt koda icke-ASCII-text. De stöder också reversering av dessa operationer för att återskapa originaldata från innehållet i en URL-komponent om den uppgiften inte redan täcks av URL-parsingfunktionerna ovan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:5f8fc393f24d7a66c42a74d49a3db015:l:sv",
+    "source": "Replace special characters in *string* using the :samp:`%{xx}` escape. Letters, digits, and the characters ``'_.-~'`` are never quoted. By default, this function is intended for quoting the path section of a URL. The optional *safe* parameter specifies additional ASCII characters that should not be quoted --- its default value is ``'/'``.",
+    "previous": "Ersätt specialtecken i *string* med hjälp av :samp:`%{xx}` escape. Bokstäver, siffror och tecknen ``'_.-~'`` citeras aldrig. Som standard är den här funktionen avsedd för att citera sökvägsavsnittet i en URL. Den valfria parametern *safe* anger ytterligare ASCII-tecken som inte ska citeras --- dess standardvärde är ``'/'``.",
+    "proposal": "Ersätt specialtecken i *string* med escape-sekvensen :samp:`%{xx}`. Bokstäver, siffror och tecknen ``'_.-~'`` citeras aldrig. Som standard är den här funktionen avsedd för att citera sökvägsavsnittet i en URL. Den valfria parametern *safe* anger ytterligare ASCII-tecken som inte ska citeras --- dess standardvärde är ``'/'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:ae5a29c08b08d71ae06772b0d036b1a3:l:sv",
+    "source": "*string* may be either a :class:`str` or a :class:`bytes` object.",
+    "previous": "*string* kan vara antingen ett :class:`str`\\- eller ett :class:`bytes`\\-objekt.",
+    "proposal": "*string* kan vara antingen ett :class:`str`\\- eller ett :class:`bytes`\\-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:828ba731d65042aab84c0a3239018784:l:sv",
+    "source": "Moved from :rfc:`2396` to :rfc:`3986` for quoting URL strings. \"~\" is now included in the set of unreserved characters.",
+    "previous": "Flyttad från :rfc:`2396` till :rfc:`3986` för citering av URL-strängar. \"~\" ingår nu i uppsättningen av oreserverade tecken.",
+    "proposal": "Flyttad från :rfc:`2396` till :rfc:`3986` för citering av URL-strängar. \"~\" ingår nu i uppsättningen av oreserverade tecken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:6fe96b0cf0d2a8d9ead86da131a90f33:l:sv",
+    "source": "Note that ``quote(string, safe, encoding, errors)`` is equivalent to ``quote_from_bytes(string.encode(encoding, errors), safe)``.",
+    "previous": "Observera att ``quote(string, safe, encoding, errors)`` är likvärdigt med ``quote_from_bytes(string.encode(encoding, errors), safe)``.",
+    "proposal": "Observera att ``quote(string, safe, encoding, errors)`` är likvärdigt med ``quote_from_bytes(string.encode(encoding, errors), safe)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:88eb953f67f618257263ea24cef59a6d:l:sv",
+    "source": "Example: ``quote('/El Niño/')`` yields ``'/El%20Ni%C3%B1o/'``.",
+    "previous": "Exempel: ``quote('/El Niño/')`` ger ``'/El%20Ni%C3%B1o/'``.",
+    "proposal": "Exempel: ``quote('/El Niño/')`` ger ``'/El%20Ni%C3%B1o/'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:3180f09c0e26de20e17d2865c9c67fbb:l:sv",
+    "source": "Like :func:`quote`, but also replace spaces with plus signs, as required for quoting HTML form values when building up a query string to go into a URL. Plus signs in the original string are escaped unless they are included in *safe*.  It also does not have *safe* default to ``'/'``.",
+    "previous": "Som :func:`quote`, men ersätter även mellanslag med plustecken, vilket krävs för att citera HTML-formulärvärden när man bygger upp en frågesträng som ska ingå i en URL. Plustecken i den ursprungliga strängen escapas om de inte ingår i *safe*.  Det har inte heller *safe* som standard till ``'/'``.",
+    "proposal": "Som :func:`quote`, men ersätter även mellanslag med plustecken, vilket krävs för att citera HTML-formulärvärden när man bygger upp en frågesträng som ska ingå i en URL. Plustecken i den ursprungliga strängen escapas om de inte ingår i *safe*.  Det har inte heller *safe* som standard till ``'/'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:ff24235ee9b36f53d61827144c0d5bab:l:sv",
+    "source": "Example: ``quote_plus('/El Niño/')`` yields ``'%2FEl+Ni%C3%B1o%2F'``.",
+    "previous": "Exempel: ``quote_plus('/El Niño/')`` ger ``'%2FEl+Ni%C3%B1o%2F'``.",
+    "proposal": "Exempel: ``quote_plus('/El Niño/')`` ger ``'%2FEl+Ni%C3%B1o%2F'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:c709b0e850e764278d5b2633690780e2:l:sv",
+    "source": "Like :func:`quote`, but accepts a :class:`bytes` object rather than a :class:`str`, and does not perform string-to-bytes encoding.",
+    "previous": "Som :func:`quote`, men accepterar ett :class:`bytes`\\-objekt i stället för ett :class:`str`, och utför inte kodning av sträng till byte.",
+    "proposal": "Som :func:`quote`, men accepterar ett :class:`bytes`\\-objekt i stället för ett :class:`str`, och utför inte kodning av sträng till byte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:9e4ff53a02609016681f2031e0eeead7:l:sv",
+    "source": "Example: ``quote_from_bytes(b'a&\\xef')`` yields ``'a%26%EF'``.",
+    "previous": "Exempel: ``quote_from_bytes(b'a&\\xef')`` ger ``'a%26%EF'``.",
+    "proposal": "Exempel: ``quote_from_bytes(b'a&\\xef')`` ger ``'a%26%EF'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:d053031f0e42506ebed3c440d72451ea:l:sv",
+    "source": "Replace :samp:`%{xx}` escapes with their single-character equivalent. The optional *encoding* and *errors* parameters specify how to decode percent-encoded sequences into Unicode characters, as accepted by the :meth:`bytes.decode` method.",
+    "previous": "Ersätt :samp:`%{xx}` escapes med deras motsvarighet i form av enstaka tecken. De valfria parametrarna *encoding* och *errors* anger hur procentkodade sekvenser ska avkodas till Unicode-tecken, vilket accepteras av metoden :meth:`bytes.decode`.",
+    "proposal": "Ersätt :samp:`%{xx}` escapes med deras motsvarighet i form av enstaka tecken. De valfria parametrarna *encoding* och *errors* anger hur procentkodade sekvenser ska avkodas till Unicode-tecken, vilket accepteras av metoden :meth:`bytes.decode`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:a2458ec069b126deb4aa88f17f4671ab:l:sv",
+    "source": "*encoding* defaults to ``'utf-8'``. *errors* defaults to ``'replace'``, meaning invalid sequences are replaced by a placeholder character.",
+    "previous": "*encoding* standardvärdet är ``'utf-8'``. *errors* har ``'replace'`` som standard, vilket innebär att ogiltiga sekvenser ersätts med ett platshållartecken.",
+    "proposal": "*encoding* standardvärdet är ``'utf-8'``. *errors* har ``'replace'`` som standard, vilket innebär att ogiltiga sekvenser ersätts med ett platshållartecken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:398acdd237f9435a7bd171c6b9ecda3f:l:sv",
+    "source": "Example: ``unquote('/El%20Ni%C3%B1o/')`` yields ``'/El Niño/'``.",
+    "previous": "Exempel: ``unquote('/El%20Ni%C3%B1o/')`` ger ``'/El Niño/'``.",
+    "proposal": "Exempel: ``unquote('/El%20Ni%C3%B1o/')`` ger ``'/El Niño/'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:7966b1200f8e3f8cfcb400b610683dd1:l:sv",
+    "source": "*string* parameter supports bytes and str objects (previously only str).",
+    "previous": "*string*-parametern stöder bytes- och str-objekt (tidigare endast str).",
+    "proposal": "*string*-parametern stöder bytes- och str-objekt (tidigare endast str).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:68456a29957f6f1bf969c406006c65c5:l:sv",
+    "source": "Like :func:`unquote`, but also replace plus signs with spaces, as required for unquoting HTML form values.",
+    "previous": "Som :func:`unquote`, men ersätter även plustecken med mellanslag, vilket krävs för att avcitera HTML-formulärvärden.",
+    "proposal": "Som :func:`unquote`, men ersätter även plustecken med mellanslag, vilket krävs för att avkoda HTML-formulärvärden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_parse:s:efee543b0ab95081a75233d189559e9f:l:sv",
+    "source": "*string* must be a :class:`str`.",
+    "previous": "*string* måste vara en :class:`str`.",
+    "proposal": "*string* måste vara en :class:`str`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
