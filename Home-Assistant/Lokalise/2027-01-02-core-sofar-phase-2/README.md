@@ -1,3 +1,3 @@
-# Svensk granskning av HA Core
+# Återtagen granskning
 
-Två poster granskades mot aktuell källkod, kontrollerades med l10n-lint, svlang, Hunspell, swedish-tm och swedish-foss-terminology samt sparades och återlästes från Lokalise.
+De två posterna hade redan granskats i november 2026. Granskningen återtas enligt instruktionen att hoppa över granskningar från de senaste två månaderna. Vid återläsning fanns de tidigare värdena i Lokalise. Se evidence.md för den tekniska observationen.
