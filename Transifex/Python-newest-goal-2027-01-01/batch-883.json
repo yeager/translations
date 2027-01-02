@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:8050d2a10cd56c996e43814e9285b391:l:sv",
+    "source": "If *trackfd* is ``False``, the file descriptor specified by *fileno* will not be duplicated, and the resulting :class:`!mmap` object will not be associated with the map's underlying file. This means that the :meth:`~mmap.mmap.size` and :meth:`~mmap.mmap.resize` methods will fail. This mode is useful to limit the number of open file descriptors.",
+    "previous": "Om *trackfd* är ``False`` kommer filbeskrivaren som anges av *fileno* inte att dupliceras och det resulterande :class:`!mmap`\\-objektet kommer inte att associeras med mappens underliggande fil. Detta innebär att metoderna :meth:`~mmap.mmap.size` och :meth:`~mmap.mmap.resize` misslyckas. Detta läge är användbart för att begränsa antalet öppna filbeskrivare.",
+    "proposal": "Om *trackfd* är ``False`` kommer filbeskrivaren som anges av *fileno* inte att dupliceras och det resulterande :class:`!mmap`\\-objektet kommer inte att associeras med mappens underliggande fil. Detta innebär att metoderna :meth:`~mmap.mmap.size` och :meth:`~mmap.mmap.resize` misslyckas. Detta läge är användbart för att begränsa antalet öppna filbeskrivare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:715013acda3b6efae73b5d287871f4d7:l:sv",
+    "source": "To ensure validity of the created memory mapping the file specified by the descriptor *fileno* is internally automatically synchronized with the physical backing store on macOS.",
+    "previous": "För att säkerställa giltigheten för den skapade minnesmappningen synkroniseras filen som anges av deskriptorn *fileno* internt automatiskt med det fysiska backinglagret på macOS.",
+    "proposal": "För att säkerställa att den skapade minnesmappningen är giltig synkroniseras filen som anges av deskriptorn *fileno* automatiskt internt med den fysiska lagringen på macOS.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:75387a26e8d7e9628786cee016eab617:l:sv",
+    "source": "This example shows a simple way of using :class:`~mmap.mmap`::",
+    "previous": "Detta exempel visar ett enkelt sätt att använda :class:`~mmap.mmap`::",
+    "proposal": "Detta exempel visar ett enkelt sätt att använda :class:`~mmap.mmap`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:0fb78ba947e4de43fde558bdf883954e:l:sv",
+    "source": "import mmap\n\n# write a simple example file\nwith open(\"hello.txt\", \"wb\") as f:\n    f.write(b\"Hello Python!\\n\")\n\nwith open(\"hello.txt\", \"r+b\") as f:\n    # memory-map the file, size 0 means whole file\n    mm = mmap.mmap(f.fileno(), 0)\n    # read content via standard file methods\n    print(mm.readline())  # prints b\"Hello Python!\\n\"\n    # read content via slice notation\n    print(mm[:5])  # prints b\"Hello\"\n    # update content using slice notation;\n    # note that new content must have same size\n    mm[6:] = b\" world!\\n\"\n    # ... and read again using standard file methods\n    mm.seek(0)\n    print(mm.readline())  # prints b\"Hello  world!\\n\"\n    # close the map\n    mm.close()",
+    "previous": "import mmap\n\n# write a simple example file\nwith open(\"hello.txt\", \"wb\") as f:\n    f.write(b\"Hello Python!\\n\")\n\nwith open(\"hello.txt\", \"r+b\") as f:\n    # memory-map the file, size 0 means whole file\n    mm = mmap.mmap(f.fileno(), 0)\n    # read content via standard file methods\n    print(mm.readline())  # prints b\"Hello Python!\\n\"\n    # read content via slice notation\n    print(mm[:5])  # prints b\"Hello\"\n    # update content using slice notation;\n    # note that new content must have same size\n    mm[6:] = b\" world!\\n\"\n    # ... and read again using standard file methods\n    mm.seek(0)\n    print(mm.readline())  # prints b\"Hello  world!\\n\"\n    # close the map\n    mm.close()",
+    "proposal": "import mmap\n\n# write a simple example file\nwith open(\"hello.txt\", \"wb\") as f:\n    f.write(b\"Hello Python!\\n\")\n\nwith open(\"hello.txt\", \"r+b\") as f:\n    # memory-map the file, size 0 means whole file\n    mm = mmap.mmap(f.fileno(), 0)\n    # read content via standard file methods\n    print(mm.readline())  # prints b\"Hello Python!\\n\"\n    # read content via slice notation\n    print(mm[:5])  # prints b\"Hello\"\n    # update content using slice notation;\n    # note that new content must have same size\n    mm[6:] = b\" world!\\n\"\n    # ... and read again using standard file methods\n    mm.seek(0)\n    print(mm.readline())  # prints b\"Hello  world!\\n\"\n    # close the map\n    mm.close()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:45c0fb5b09dfd3f107c1f169acc91865:l:sv",
+    "source": ":class:`~mmap.mmap` can also be used as a context manager in a :keyword:`with` statement::",
+    "previous": ":class:`~mmap.mmap` kan också användas som en kontexthanterare i en :keyword:`with`\\-sats::",
+    "proposal": ":class:`~mmap.mmap` kan också användas som kontexthanterare i en :keyword:`with`-sats::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:9791dca9cb1943c4c7ba3cada8db49aa:l:sv",
+    "source": "import mmap\n\nwith mmap.mmap(-1, 13) as mm:\n    mm.write(b\"Hello world!\")",
+    "previous": "import mmap\n\nwith mmap.mmap(-1, 13) as mm:\n    mm.write(b\"Hello world!\")",
+    "proposal": "import mmap\n\nwith mmap.mmap(-1, 13) as mm:\n    mm.write(b\"Hello world!\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:286ecedb0575cf5bcaca5c1527bea758:l:sv",
+    "source": "Context manager support.",
+    "previous": "Stöd för kontextansvarig.",
+    "proposal": "Stöd för kontexthanterare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:4b77c94541e76f6b1c33ae6de9e723fe:l:sv",
+    "source": "The next example demonstrates how to create an anonymous map and exchange data between the parent and child processes::",
+    "previous": "I nästa exempel visas hur du skapar en anonym karta och utbyter data mellan föräldra- och barnprocesserna::",
+    "proposal": "I nästa exempel visas hur du skapar en anonym minnesmappning och utbyter data mellan föräldra- och barnprocesserna::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:2b072badf674e546b992f3bd5f1ed4f4:l:sv",
+    "source": "import mmap\nimport os\n\nmm = mmap.mmap(-1, 13)\nmm.write(b\"Hello world!\")\n\npid = os.fork()\n\nif pid == 0:  # In a child process\n    mm.seek(0)\n    print(mm.readline())\n\n    mm.close()",
+    "previous": "import mmap\nimport os\n\nmm = mmap.mmap(-1, 13)\nmm.write(b\"Hello world!\")\n\npid = os.fork()\n\nif pid == 0:  # In a child process\n    mm.seek(0)\n    print(mm.readline())\n\n    mm.close()",
+    "proposal": "import mmap\nimport os\n\nmm = mmap.mmap(-1, 13)\nmm.write(b\"Hello world!\")\n\npid = os.fork()\n\nif pid == 0:  # In a child process\n    mm.seek(0)\n    print(mm.readline())\n\n    mm.close()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:15c19fbd917390362583f456a399327e:l:sv",
+    "source": "Memory-mapped file objects support the following methods:",
+    "previous": "Minnesmappade filobjekt stöder följande metoder:",
+    "proposal": "Minnesmappade filobjekt stöder följande metoder:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:18626e745d4c7c062c3864f4154ec365:l:sv",
+    "source": "Closes the mmap. Subsequent calls to other methods of the object will result in a ValueError exception being raised. This will not close the open file.",
+    "previous": "Stänger mmap. Efterföljande anrop till andra metoder i objektet kommer att resultera i ett ValueError-undantag. Detta kommer inte att stänga den öppna filen.",
+    "proposal": "Stänger mmap. Efterföljande anrop till andra metoder i objektet kommer att resultera i ett ValueError-undantag. Detta kommer inte att stänga den öppna filen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:5d8b0744d52349ab66b92dd5c5a48039:l:sv",
+    "source": "``True`` if the file is closed.",
+    "previous": "``True`` om filen är stängd.",
+    "proposal": "``True`` om filen är stängd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:12e582097ea1994e000419b045e8b82d:l:sv",
+    "source": "Returns the lowest index in the object where the subsequence *sub* is found, such that *sub* is contained in the range [*start*, *end*]. Optional arguments *start* and *end* are interpreted as in slice notation. Returns ``-1`` on failure.",
+    "previous": "Returnerar det lägsta indexet i objektet där underföljden *sub* finns, så att *sub* ingår i intervallet [*start*, *slut*]. De valfria argumenten *start* och *end* tolkas som i slice-notation. Returnerar ``\\-1`` om den misslyckas.",
+    "proposal": "Returnerar det lägsta indexet i objektet där undersekvensen *sub* finns, så att *sub* ingår i intervallet [*start*, *end*]. De valfria argumenten *start* och *end* tolkas som vid skivnotation. Returnerar ``-1`` om ingen träff hittas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:25db4d06e164578c083e565c361f7c47:l:sv",
+    "source": "Writable :term:`bytes-like object` is now accepted.",
+    "previous": "Skrivbar :term:`bytesliknande objekt` är nu accepterad.",
+    "proposal": "Skrivbara :term:`bytes-like object` accepteras nu.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:85e026a6a10d130127aa92ac9e64bf7a:l:sv",
+    "source": "Flushes changes made to the in-memory copy of a file back to disk. Without use of this call there is no guarantee that changes are written back before the object is destroyed.  If *offset* and *size* are specified, only changes to the given range of bytes will be flushed to disk; otherwise, the whole extent of the mapping is flushed.  *offset* must be a multiple of the :const:`PAGESIZE` or :const:`ALLOCATIONGRANULARITY`.",
+    "previous": "Spolar tillbaka ändringar som gjorts i minneskopian av en fil till disken. Utan användning av detta anrop finns det ingen garanti för att ändringar skrivs tillbaka innan objektet förstörs.  Om *offset* och *size* anges, kommer endast ändringar i det angivna intervallet av byte att spolas till disken; annars spolas hela omfattningen av mappningen.  *offset* måste vara en multipel av :const:`PAGESIZE` eller :const:`ALLOCATIONGRANULARITY`.",
+    "proposal": "Skriver tillbaka ändringar som gjorts i minneskopian av en fil till disken. Utan detta anrop finns ingen garanti för att ändringarna skrivs tillbaka innan objektet förstörs. Om *offset* och *size* anges skrivs bara ändringarna i det angivna byteintervallet till disken. Annars skrivs hela mappningen tillbaka. *offset* måste vara en multipel av :const:`PAGESIZE` eller :const:`ALLOCATIONGRANULARITY`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:c4a85f64558c134587df76fcd6e2d06c:l:sv",
+    "source": "``None`` is returned to indicate success.  An exception is raised when the call failed.",
+    "previous": "``None`` returneras för att indikera framgång.  Ett undantag uppstår när anropet misslyckades.",
+    "proposal": "``None`` returneras för att indikera framgång.  Ett undantag uppstår när anropet misslyckades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:22a7293161acf781faaa7895f5c207b7:l:sv",
+    "source": "Previously, a nonzero value was returned on success; zero was returned on error under Windows.  A zero value was returned on success; an exception was raised on error under Unix.",
+    "previous": "Tidigare returnerades ett värde som inte var noll vid framgång, medan noll returnerades vid fel under Windows.  Under Unix returnerades ett nollvärde vid framgång och ett undantag vid fel.",
+    "proposal": "Tidigare returnerades ett värde som inte var noll vid framgång, medan noll returnerades vid fel under Windows.  Under Unix returnerades ett nollvärde vid framgång och ett undantag vid fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:e91d459ec83752603d51935b16a00a4c:l:sv",
+    "source": "Send advice *option* to the kernel about the memory region beginning at *start* and extending *length* bytes.  *option* must be one of the :ref:`MADV_* constants <madvise-constants>` available on the system.  If *start* and *length* are omitted, the entire mapping is spanned.  On some systems (including Linux), *start* must be a multiple of the :const:`PAGESIZE`.",
+    "previous": "Skicka råd *option* till kärnan om minnesregionen som börjar vid *start* och sträcker sig *length* byte.  *option* måste vara en av de :ref:`MADV_*-konstanter <madvise-constants>` som finns tillgängliga i systemet.  Om *start* och *length* utelämnas täcks hela mappningen.  På vissa system (inklusive Linux) måste *start* vara en multipel av :const:`PAGESIZE`.",
+    "proposal": "Skicka råd *option* till kärnan om minnesregionen som börjar vid *start* och sträcker sig *length* byte.  *option* måste vara en av de :ref:`MADV_*-konstanter <madvise-constants>` som finns tillgängliga i systemet.  Om *start* och *length* utelämnas täcks hela mappningen.  På vissa system (inklusive Linux) måste *start* vara en multipel av :const:`PAGESIZE`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:0b1cc3a0c31575b9fa0dfebd647149f7:l:sv",
+    "source": "Availability: Systems with the ``madvise()`` system call.",
+    "previous": "Tillgänglighet: System med systemanropet ``madvise()``.",
+    "proposal": "Tillgänglighet: System med systemanropet ``madvise()``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:db81ea82b1ecaa18f6eeb8b2484fbf95:l:sv",
+    "source": "Copy the *count* bytes starting at offset *src* to the destination index *dest*.  If the mmap was created with :const:`ACCESS_READ`, then calls to move will raise a :exc:`TypeError` exception.",
+    "previous": "Kopierar *antal* byte från offset *src* till destinationsindex *dest*.  Om mmap skapades med :const:`ACCESS_READ`, så kommer anrop till move att ge upphov till ett :exc:`TypeError` undantag.",
+    "proposal": "Kopiera de *count* byte som börjar vid förskjutningen *src* till destinationsindexet *dest*. Om mmap skapades med :const:`ACCESS_READ` ger anrop till move upphov till ett :exc:`TypeError`-undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:c7f3a3a73f1064acd69f84ffbb3ac1de:l:sv",
+    "source": "Return a :class:`bytes` containing up to *n* bytes starting from the current file position. If the argument is omitted, ``None`` or negative, return all bytes from the current file position to the end of the mapping. The file position is updated to point after the bytes that were returned.",
+    "previous": "Returnerar en :class:`bytes` som innehåller upp till *n* byte med start från aktuell filposition. Om argumentet utelämnas, ``None`` eller negativt, returneras alla byte från den aktuella filpositionen till slutet av mappningen. Filpositionen uppdateras så att den pekar efter de byte som returnerades.",
+    "proposal": "Returnerar en :class:`bytes` som innehåller upp till *n* byte med start från aktuell filposition. Om argumentet utelämnas, ``None`` eller negativt, returneras alla byte från den aktuella filpositionen till slutet av mappningen. Filpositionen uppdateras så att den pekar efter de byte som returnerades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:6f2a812ab2bb04595cefe73c8896bee7:l:sv",
+    "source": "Argument can be omitted or ``None``.",
+    "previous": "Argumentet kan utelämnas eller vara ``None``.",
+    "proposal": "Argumentet kan utelämnas eller vara ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:e91803536fe47595a50ad0107ca205ed:l:sv",
+    "source": "Returns a byte at the current file position as an integer, and advances the file position by 1.",
+    "previous": "Returnerar en byte vid den aktuella filpositionen som ett heltal och flyttar fram filpositionen med 1.",
+    "proposal": "Returnerar en byte vid den aktuella filpositionen som ett heltal och flyttar fram filpositionen med 1.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:b5fcae6c05eba2d059d8713f083abd6c:l:sv",
+    "source": "Returns a single line, starting at the current file position and up to the next newline. The file position is updated to point after the bytes that were returned.",
+    "previous": "Returnerar en enda rad, med början vid den aktuella filpositionen och fram till nästa nya rad. Filpositionen uppdateras så att den pekar efter de bytes som returnerades.",
+    "proposal": "Returnerar en enda rad, med början vid den aktuella filpositionen och fram till nästa nya rad. Filpositionen uppdateras så att den pekar efter de bytes som returnerades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:228cf2f65e16362dda19a4fac6f42d39:l:sv",
+    "source": "Resizes the map and the underlying file, if any.",
+    "previous": "Ändrar storlek på kartan och den underliggande filen, om en sådan finns.",
+    "proposal": "Ändrar storlek på mappningen och den underliggande filen, om en sådan finns.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:afd84e7bf9aee6414826ca784e6e0c23:l:sv",
+    "source": "Resizing a map created with *access* of :const:`ACCESS_READ` or :const:`ACCESS_COPY`, will raise a :exc:`TypeError` exception. Resizing a map created with *trackfd* set to ``False``, will raise a :exc:`ValueError` exception.",
+    "previous": "Om du ändrar storlek på en karta som skapats med *access* av :const:`ACCESS_READ` eller :const:`ACCESS_COPY`, kommer det att leda till ett :exc:`TypeError`\\-undantag. Om du ändrar storlek på en karta som skapats med *trackfd* satt till ``False``, kommer ett :exc:`ValueError` undantag att uppstå.",
+    "proposal": "Om du ändrar storlek på en karta som skapats med *access* av :const:`ACCESS_READ` eller :const:`ACCESS_COPY`, kommer det att leda till ett :exc:`TypeError`\\-undantag. Om du ändrar storlek på en karta som skapats med *trackfd* satt till ``False``, kommer ett :exc:`ValueError` undantag att uppstå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:b1a7400273a16e44217a0f64d22c842b:l:sv",
+    "source": "**On Windows**: Resizing the map will raise an :exc:`OSError` if there are other maps against the same named file. Resizing an anonymous map (ie against the pagefile) will silently create a new map with the original data copied over up to the length of the new size.",
+    "previous": "**På Windows**: Om du ändrar storlek på kartan kommer det att uppstå ett :exc:`OSError` om det finns andra kartor mot samma namngivna fil. Om du ändrar storlek på en anonym karta (dvs. mot sidfilen) skapas en ny karta i tysthet med originaldata som kopieras över upp till längden på den nya storleken.",
+    "proposal": "**På Windows**: Om du ändrar storlek på kartan kommer det att uppstå ett :exc:`OSError` om det finns andra kartor mot samma namngivna fil. Om du ändrar storlek på en anonym karta (dvs. mot sidfilen) skapas en ny karta i tysthet med originaldata som kopieras över upp till längden på den nya storleken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:e91b7fd4ff11b2663ec5d1a768f16fc8:l:sv",
+    "source": "Correctly fails if attempting to resize when another map is held Allows resize against an anonymous map on Windows",
+    "previous": "Misslyckas korrekt vid försök att ändra storlek när en annan karta hålls kvar Tillåter ändring av storlek mot en anonym karta i Windows",
+    "proposal": "Misslyckas som avsett vid försök att ändra storlek när en annan mappning finns. Tillåter storleksändring av en anonym mappning i Windows.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:42b35feac381b8d28f1856bc93abefae:l:sv",
+    "source": "Returns the highest index in the object where the subsequence *sub* is found, such that *sub* is contained in the range [*start*, *end*]. Optional arguments *start* and *end* are interpreted as in slice notation. Returns ``-1`` on failure.",
+    "previous": "Returnerar det högsta indexet i objektet där underföljden *sub* finns, så att *sub* ingår i intervallet [*start*, *slut*]. De valfria argumenten *start* och *end* tolkas som i slice-notation. Returnerar ``\\-1`` om den misslyckas.",
+    "proposal": "Returnerar det högsta indexet i objektet där undersekvensen *sub* finns, så att *sub* ingår i intervallet [*start*, *end*]. De valfria argumenten *start* och *end* tolkas som vid skivnotation. Returnerar ``-1`` om ingen träff hittas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:e34e1221f0b17845e3dd224fb9dee25f:l:sv",
+    "source": "Set the file's current position.  *whence* argument is optional and defaults to ``os.SEEK_SET`` or ``0`` (absolute file positioning); other values are ``os.SEEK_CUR`` or ``1`` (seek relative to the current position) and ``os.SEEK_END`` or ``2`` (seek relative to the file's end).",
+    "previous": "Ställ in filens aktuella position.  *whence*-argumentet är valfritt och standardvärdet är ``os.SEEK_SET`` eller ``0`` (absolut filpositionering); andra värden är ``os.SEEK_CUR`` eller ``1`` (sök relativt den aktuella positionen) och ``os.SEEK_END`` eller ``2`` (sök relativt filens slut).",
+    "proposal": "Ställ in filens aktuella position.  *whence*-argumentet är valfritt och standardvärdet är ``os.SEEK_SET`` eller ``0`` (absolut filpositionering); andra värden är ``os.SEEK_CUR`` eller ``1`` (sök relativt den aktuella positionen) och ``os.SEEK_END`` eller ``2`` (sök relativt filens slut).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:441af348e743a353eedf4c1cb4148194:l:sv",
+    "source": "Return the new absolute position instead of ``None``.",
+    "previous": "Returnerar den nya absoluta positionen istället för ``None``.",
+    "proposal": "Returnerar den nya absoluta positionen istället för ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:67281db0f3226db6d97076d6a4251f47:l:sv",
+    "source": "Return whether the file supports seeking, and the return value is always ``True``.",
+    "previous": "Returnerar om filen stöder sökning, och returvärdet är alltid ``True``.",
+    "proposal": "Returnerar om filen stöder sökning, och returvärdet är alltid ``True``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:dc8cf15fb0c8cba05eacb962580e9b6c:l:sv",
+    "source": "Returns the current position of the file pointer.",
+    "previous": "Returnerar den aktuella positionen för filpekaren.",
+    "proposal": "Returnerar den aktuella positionen för filpekaren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:102d6717816dbfdb5ff63364e49868af:l:sv",
+    "source": "Write the bytes in *bytes* into memory at the current position of the file pointer and return the number of bytes written (never less than ``len(bytes)``, since if the write fails, a :exc:`ValueError` will be raised).  The file position is updated to point after the bytes that were written.  If the mmap was created with :const:`ACCESS_READ`, then writing to it will raise a :exc:`TypeError` exception.",
+    "previous": "Skriv bytena i *bytes* till minnet vid filpekarens aktuella position och returnera antalet skrivna byte (aldrig mindre än ``len(bytes)``, eftersom om skrivningen misslyckas kommer ett :exc:`ValueError` att uppstå).  Filpositionen uppdateras så att den pekar efter de byte som skrevs.  Om mmap skapades med :const:`ACCESS_READ`, så kommer skrivning till den att ge upphov till ett :exc:`TypeError` undantag.",
+    "proposal": "Skriv de byte som finns i *bytes* till minnet vid filpekarens aktuella position och returnera antalet skrivna byte (aldrig mindre än ``len(bytes)``, eftersom ett :exc:`ValueError`-undantag utlöses om skrivningen misslyckas). Filpositionen uppdateras så att den pekar efter de byte som skrevs. Om mmap skapades med :const:`ACCESS_READ` ger skrivning till den upphov till ett :exc:`TypeError`-undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:5c3ae0405eb9be87548c5f154c52f5b7:l:sv",
+    "source": "The number of bytes written is now returned.",
+    "previous": "Antalet skrivna bytes returneras nu.",
+    "proposal": "Antalet skrivna bytes returneras nu.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:92e55d42f0463d2db9758064ec635e4f:l:sv",
+    "source": "Write the integer *byte* into memory at the current position of the file pointer; the file position is advanced by ``1``. If the mmap was created with :const:`ACCESS_READ`, then writing to it will raise a :exc:`TypeError` exception.",
+    "previous": "Skriv in heltalet *byte* i minnet vid filpekarens aktuella position; filpositionen flyttas fram med ``1``. Om mmap skapades med :const:`ACCESS_READ`, så kommer skrivning till den att ge upphov till ett :exc:`TypeError` undantag.",
+    "proposal": "Skriv in heltalet *byte* i minnet vid filpekarens aktuella position; filpositionen flyttas fram med ``1``. Om mmap skapades med :const:`ACCESS_READ`, så kommer skrivning till den att ge upphov till ett :exc:`TypeError` undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:9704ee6d1a90063c4848d6cc716a9706:l:sv",
+    "source": "These options can be passed to :meth:`mmap.madvise`.  Not every option will be present on every system.",
+    "previous": "Dessa alternativ kan skickas till :meth:`mmap.madvise`.  Alla alternativ kommer inte att finnas på alla system.",
+    "proposal": "Dessa alternativ kan skickas till :meth:`mmap.madvise`.  Alla alternativ kommer inte att finnas på alla system.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:39d6ed63bce14e4254f0ec586699bd50:l:sv",
+    "source": "Availability: Systems with the madvise() system call.",
+    "previous": "Tillgänglighet: System med systemanropet madvise().",
+    "proposal": "Tillgänglighet: System med systemanropet madvise().",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:c46381c0850c812dc6820b2afab9fe7a:l:sv",
+    "source": "These are the various flags that can be passed to :meth:`mmap.mmap`.  :data:`MAP_ALIGNED_SUPER` is only available at FreeBSD and :data:`MAP_CONCEAL` is only available at OpenBSD.  Note that some options might not be present on some systems.",
+    "previous": "Dessa är de olika flaggor som kan skickas till :meth:`mmap.mmap`. :data:`MAP_ALIGNED_SUPER` är endast tillgänglig på FreeBSD och :data:`MAP_CONCEAL` är endast tillgänglig på OpenBSD.  Observera att vissa alternativ kanske inte finns på vissa system.",
+    "proposal": "Dessa är de olika flaggor som kan skickas till :meth:`mmap.mmap`. :data:`MAP_ALIGNED_SUPER` är endast tillgänglig på FreeBSD och :data:`MAP_CONCEAL` är endast tillgänglig på OpenBSD.  Observera att vissa alternativ kanske inte finns på vissa system.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mmap:s:521df3e873472eb07bc25808dba55d2b:l:sv",
+    "source": "Added :data:`MAP_POPULATE` constant.",
+    "previous": "Lagt till :data:`MAP_POPULATE` konstant.",
+    "proposal": "Konstanten :data:`MAP_POPULATE` har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
