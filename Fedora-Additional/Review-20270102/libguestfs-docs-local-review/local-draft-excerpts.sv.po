@@ -7149,6 +7149,524 @@ msgid "Adding tests for an API"
 msgstr "Lägga till tester för ett API"
 
 #. type: textblock
+#: docs/guestfs-hacking.pod:436
+#, fuzzy
+msgid ""
+"You can supply zero or as many tests as you want per API call.  The tests "
+"can either be added as part of the API description "
+"(F<generator/actions_*.ml>), or in some rarer cases you may want to drop a "
+"script into C<tests/*/>.  Note that adding a script to C<tests/*/> is "
+"slower, so if possible use the first method."
+msgstr ""
+"Du kan ange valfritt antal tester per API-anrop, även noll. Testerna kan "
+"läggas till som en del av API-beskrivningen (F<generator/actions_*.ml>), "
+"eller i mer sällsynta fall som ett skript i C<tests/*/>. Observera att det "
+"går långsammare att lägga till ett skript i C<tests/*/>, så använd om "
+"möjligt den första metoden."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:442
+#, fuzzy
+msgid ""
+"The following describes the test environment used when you add an API test "
+"in F<actions_*.ml>."
+msgstr ""
+"Följande beskriver testmiljön som används när du lägger till ett API-test i "
+"F<actions_*.ml>."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:445
+#, fuzzy
+msgid "The test environment has 4 block devices:"
+msgstr "Testmiljön har 4 blockenheter:"
+
+#. type: =item
+#: docs/guestfs-hacking.pod:449
+#, fuzzy
+msgid "F</dev/sda> 2 GB"
+msgstr "F</dev/sda> 2 GB"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:451
+#, fuzzy
+msgid "General block device for testing."
+msgstr "Allmän blockenhet för tester."
+
+#. type: =item
+#: docs/guestfs-hacking.pod:453
+#, fuzzy
+msgid "F</dev/sdb> 2 GB"
+msgstr "F</dev/sdb> 2 GB"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:455
+#, fuzzy
+msgid ""
+"F</dev/sdb1> is an ext2 filesystem used for testing filesystem write "
+"operations."
+msgstr ""
+"F</dev/sdb1> är ett ext2-filsystem som används för att testa skrivningar "
+"till filsystem."
+
+#. type: =item
+#: docs/guestfs-hacking.pod:458
+#, fuzzy
+msgid "F</dev/sdc> 10 MB"
+msgstr "F</dev/sdc> 10 MB"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:460
+#, fuzzy
+msgid "Used in a few tests where two block devices are needed."
+msgstr "Används i några tester där två blockenheter behövs."
+
+#. type: =item
+#: docs/guestfs-hacking.pod:462
+#, fuzzy
+msgid "F</dev/sdd>"
+msgstr "F</dev/sdd>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:464
+#, fuzzy
+msgid "ISO with fixed content (see F<images/test.iso>)."
+msgstr "ISO med fast innehåll (se F<images/test.iso>)."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:468
+#, fuzzy
+msgid ""
+"To be able to run the tests in a reasonable amount of time, the libguestfs "
+"appliance and block devices are reused between tests.  So don't try testing "
+"L<guestfs(3)/guestfs_kill_subprocess> :-x"
+msgstr ""
+"För att testerna ska kunna köras på rimlig tid återanvänds libguestfs "
+"hjälpsystem och blockenheterna mellan testerna. Försök därför inte testa "
+"L<guestfs(3)/guestfs_kill_subprocess> :-x"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:472
+#, fuzzy
+msgid ""
+"Each test starts with an initial scenario, selected using one of the "
+"C<Init*> expressions, described in F<generator/types.ml>.  These initialize "
+"the disks mentioned above in a particular way as documented in F<types.ml>."
+"  You should not assume anything about the previous contents of other disks "
+"that are not initialized."
+msgstr ""
+"Varje test börjar med ett inledande scenario som väljs med ett av "
+"C<Init*>-uttrycken, vilka beskrivs i F<generator/types.ml>. Dessa initierar "
+"de ovan nämnda diskarna på ett visst sätt enligt beskrivningen i "
+"F<types.ml>. Gör inga antaganden om det tidigare innehållet på andra diskar "
+"som inte initieras."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:478
+#, fuzzy
+msgid ""
+"You can add a prerequisite clause to any individual test.  This is a run-"
+"time check, which, if it fails, causes the test to be skipped.  Useful if "
+"testing a command which might not work on all variations of libguestfs "
+"builds.  A test that has prerequisite of C<Always> means to run "
+"unconditionally."
+msgstr ""
+"Du kan lägga till ett förkunskapsvillkor till varje enskilt test. Det "
+"kontrolleras vid körning och om kontrollen misslyckas hoppas testet över. "
+"Det är användbart när du testar ett kommando som kanske inte fungerar i alla"
+" varianter av libguestfs-byggen. Ett test med villkoret C<Always> ska alltid"
+" köras."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:484
+#, fuzzy
+msgid ""
+"In addition, packagers can skip individual tests by setting environment "
+"variables before running C<make check>."
+msgstr ""
+"Paketansvariga kan dessutom hoppa över enskilda tester genom att sätta "
+"miljövariabler innan C<make check> körs."
+
+#. type: verbatim
+#: docs/guestfs-hacking.pod:487
+#, no-wrap, fuzzy
+msgid ""
+" SKIP_TEST_<CMD>_<NUM>=1\n"
+"\n"
+msgstr ""
+" SKIP_TEST_<CMD>_<NUM>=1\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:489
+#, fuzzy
+msgid ""
+"eg: C<SKIP_TEST_COMMAND_3=1> skips test #3 of L<guestfs(3)/guestfs_command>."
+msgstr ""
+"Till exempel: C<SKIP_TEST_COMMAND_3=1> hoppar över test 3 av "
+"L<guestfs(3)/guestfs_command>."
+
+#. type: verbatim
+#: docs/guestfs-hacking.pod:493
+#, no-wrap, fuzzy
+msgid ""
+" SKIP_TEST_<CMD>=1\n"
+"\n"
+msgstr ""
+" SKIP_TEST_<CMD>=1\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:495
+#, fuzzy
+msgid ""
+"eg: C<SKIP_TEST_ZEROFREE=1> skips all L<guestfs(3)/guestfs_zerofree> tests."
+msgstr ""
+"Till exempel: C<SKIP_TEST_ZEROFREE=1> hoppar över alla tester av "
+"L<guestfs(3)/guestfs_zerofree>."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:497
+#, fuzzy
+msgid "Packagers can run only certain tests by setting for example:"
+msgstr ""
+"Paketansvariga kan köra enbart vissa tester genom att till exempel sätta "
+"följande:"
+
+#. type: verbatim
+#: docs/guestfs-hacking.pod:499
+#, no-wrap, fuzzy
+msgid ""
+" TEST_ONLY=\"vfs_type zerofree\"\n"
+"\n"
+msgstr ""
+" TEST_ONLY=\"vfs_type zerofree\"\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:501
+#, fuzzy
+msgid ""
+"See F<tests/c-api/tests.c> for more details of how these environment "
+"variables work."
+msgstr ""
+"Se F<tests/c-api/tests.c> för mer information om hur dessa miljövariabler "
+"fungerar."
+
+#. type: =head3
+#: docs/guestfs-hacking.pod:504
+#, fuzzy
+msgid "Debugging new APIs"
+msgstr "Felsöka nya API:er"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:506
+#, fuzzy
+msgid "Test new actions work before submitting them."
+msgstr "Testa att nya åtgärder fungerar innan du skickar in dem."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:508
+#, fuzzy
+msgid "You can use guestfish to try out new commands."
+msgstr "Du kan använda guestfish för att prova nya kommandon."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:510
+#, fuzzy
+msgid ""
+"Debugging the daemon is a problem because it runs inside a minimal "
+"environment.  However you can fprintf messages in the daemon to stderr, and "
+"they will show up if you use C<guestfish -v>."
+msgstr ""
+"Att felsöka demonen är svårt eftersom den körs i en minimal miljö. Du kan "
+"dock skriva meddelanden med fprintf i demonen till stderr, så visas de om du"
+" använder C<guestfish -v>."
+
+#. type: =head2
+#: docs/guestfs-hacking.pod:514
+#, fuzzy
+msgid "ADDING A NEW LANGUAGE BINDING"
+msgstr "LÄGGA TILL EN NY SPRÅKBINDNING"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:516
+#, fuzzy
+msgid ""
+"All language bindings must be generated by the generator (see the "
+"F<generator> subdirectory)."
+msgstr ""
+"Alla språkbindningar måste genereras av generatorn (se underkatalogen "
+"F<generator>)."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:519
+#, fuzzy
+msgid ""
+"There is no documentation for this yet.  We suggest you look at an existing "
+"binding, eg. F<generator/ocaml.ml> or F<generator/perl.ml>."
+msgstr ""
+"Det finns ännu ingen dokumentation om detta. Vi föreslår att du tittar på en"
+" befintlig bindning, till exempel F<generator/ocaml.ml> eller "
+"F<generator/perl.ml>."
+
+#. type: =head3
+#: docs/guestfs-hacking.pod:523
+#, fuzzy
+msgid "Adding tests for language bindings"
+msgstr "Lägga till tester för språkbindningar"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:525
+#, fuzzy
+msgid ""
+"Language bindings should come with tests.  Previously testing of language "
+"bindings was rather ad-hoc, but we have been trying to formalize the set of "
+"tests that every language binding should use."
+msgstr ""
+"Språkbindningar bör åtföljas av tester. Tidigare testades språkbindningarna "
+"ganska ad hoc, men vi har försökt formalisera den uppsättning tester som "
+"varje språkbindning bör använda."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:529
+#, fuzzy
+msgid ""
+"Currently only the OCaml and Perl bindings actually implement the full set "
+"of tests, and the OCaml bindings are canonical, so you should emulate what "
+"the OCaml tests do."
+msgstr ""
+"För närvarande är det bara OCaml- och Perl-bindningarna som faktiskt "
+"genomför hela testuppsättningen. OCaml-bindningarna är vägledande, så du bör"
+" följa vad OCaml-testerna gör."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:533
+#, fuzzy
+msgid "This is the numbering scheme used by the tests:"
+msgstr "Det här är numreringsschemat som testerna använder:"
+
+#. type: verbatim
+#: docs/guestfs-hacking.pod:535
+#, no-wrap, fuzzy
+msgid ""
+" - 000+ basic tests:\n"
+" \n"
+msgstr ""
+" - 000+ basic tests:\n"
+" \n"
+
+#. type: verbatim
+#: docs/guestfs-hacking.pod:537
+#, no-wrap, fuzzy
+msgid ""
+"   010  load the library\n"
+"   020  create\n"
+"   030  create-flags\n"
+"   040  create multiple handles\n"
+"   050  test setting and getting config properties\n"
+"   060  explicit close\n"
+"   065  implicit close (in GC'd languages)\n"
+"   070  optargs\n"
+"   080  version\n"
+"   090  retvalues\n"
+" \n"
+msgstr ""
+"   010  load the library\n"
+"   020  create\n"
+"   030  create-flags\n"
+"   040  create multiple handles\n"
+"   050  test setting and getting config properties\n"
+"   060  explicit close\n"
+"   065  implicit close (in GC'd languages)\n"
+"   070  optargs\n"
+"   080  version\n"
+"   090  retvalues\n"
+" \n"
+
+#. type: verbatim
+#: docs/guestfs-hacking.pod:548
+#, no-wrap, fuzzy
+msgid ""
+" - 100  launch, create partitions and LVs and filesystems\n"
+" \n"
+msgstr ""
+" - 100  launch, create partitions and LVs and filesystems\n"
+" \n"
+
+#. type: verbatim
+#: docs/guestfs-hacking.pod:550
+#, no-wrap, fuzzy
+msgid ""
+" - 400+ events:\n"
+" \n"
+msgstr ""
+" - 400+ events:\n"
+" \n"
+
+#. type: verbatim
+#: docs/guestfs-hacking.pod:552
+#, no-wrap, fuzzy
+msgid ""
+"   410  close event\n"
+"   420  log messages\n"
+"   430  progress messages\n"
+" \n"
+msgstr ""
+"   410  close event\n"
+"   420  log messages\n"
+"   430  progress messages\n"
+" \n"
+
+#. type: verbatim
+#: docs/guestfs-hacking.pod:556
+#, no-wrap, fuzzy
+msgid ""
+" - 800+ regression tests (specific to the language)\n"
+" \n"
+msgstr ""
+" - 800+ regression tests (specific to the language)\n"
+" \n"
+
+#. type: verbatim
+#: docs/guestfs-hacking.pod:558
+#, no-wrap, fuzzy
+msgid ""
+" - 900+ any other custom tests for the language\n"
+"\n"
+msgstr ""
+" - 900+ any other custom tests for the language\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:560
+#, fuzzy
+msgid ""
+"To save time when running the tests, only 100, 430, 800+, 900+ should launch"
+" the handle."
+msgstr ""
+"För att spara tid när testerna körs bör endast 100, 430, 800+, 900+ starta "
+"handtaget."
+
+#. type: =head2
+#: docs/guestfs-hacking.pod:563
+#, fuzzy
+msgid "FORMATTING CODE"
+msgstr "FORMATERA KOD"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:565
+#, fuzzy
+msgid ""
+"Our C source code generally adheres to some basic code-formatting "
+"conventions.  The existing code base is not totally consistent on this "
+"front, but we do prefer that contributed code be formatted similarly.  In "
+"short, use spaces-not-TABs for indentation, use 2 spaces for each "
+"indentation level, and other than that, follow the K&R style."
+msgstr ""
+"Vår C-källkod följer i allmänhet några grundläggande "
+"formateringskonventioner. Den befintliga kodbasen är inte helt konsekvent på"
+" den punkten, men vi ser gärna att bidragen formateras på samma sätt. Använd"
+" kort sagt blanksteg i stället för tabbar för indrag, två blanksteg per "
+"indragsnivå och följ i övrigt K&R-stilen."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:571
+#, fuzzy
+msgid ""
+"If you use Emacs, add the following to one of your start-up files (e.g., "
+"~/.emacs), to help ensure that you get indentation right:"
+msgstr ""
+"Om du använder Emacs kan du lägga till följande i en av dina startfiler "
+"(till exempel ~/.emacs) för att få rätt indrag:"
+
+#. type: verbatim
+#: docs/guestfs-hacking.pod:574
+#, no-wrap, fuzzy
+msgid ""
+" ;;; In libguestfs, indent with spaces everywhere (not TABs).\n"
+" ;;; Exceptions: Makefile and ChangeLog modes.\n"
+" (add-hook 'find-file-hook\n"
+"     '(lambda () (if (and buffer-file-name\n"
+"                          (string-match \"/libguestfs\\\\>\"\n"
+"                              (buffer-file-name))\n"
+"                          (not (string-equal mode-name \"Change Log\"))\n"
+"                          (not (string-equal mode-name \"Makefile\")))\n"
+"                     (setq indent-tabs-mode nil))))\n"
+" \n"
+msgstr ""
+" ;;; In libguestfs, indent with spaces everywhere (not TABs).\n"
+" ;;; Exceptions: Makefile and ChangeLog modes.\n"
+" (add-hook 'find-file-hook\n"
+"     '(lambda () (if (and buffer-file-name\n"
+"                          (string-match \"/libguestfs\\\\>\"\n"
+"                              (buffer-file-name))\n"
+"                          (not (string-equal mode-name \"Change Log\"))\n"
+"                          (not (string-equal mode-name \"Makefile\")))\n"
+"                     (setq indent-tabs-mode nil))))\n"
+" \n"
+
+#. type: verbatim
+#: docs/guestfs-hacking.pod:584
+#, no-wrap, fuzzy
+msgid ""
+" ;;; When editing C sources in libguestfs, use this style.\n"
+" (defun libguestfs-c-mode ()\n"
+"   \"C mode with adjusted defaults for use with libguestfs.\"\n"
+"   (interactive)\n"
+"   (c-set-style \"K&R\")\n"
+"   (setq c-indent-level 2)\n"
+"   (setq c-basic-offset 2))\n"
+" (add-hook 'c-mode-hook\n"
+"           '(lambda () (if (string-match \"/libguestfs\\\\>\"\n"
+"                               (buffer-file-name))\n"
+"                           (libguestfs-c-mode))))\n"
+"\n"
+msgstr ""
+" ;;; When editing C sources in libguestfs, use this style.\n"
+" (defun libguestfs-c-mode ()\n"
+"   \"C mode with adjusted defaults for use with libguestfs.\"\n"
+"   (interactive)\n"
+"   (c-set-style \"K&R\")\n"
+"   (setq c-indent-level 2)\n"
+"   (setq c-basic-offset 2))\n"
+" (add-hook 'c-mode-hook\n"
+"           '(lambda () (if (string-match \"/libguestfs\\\\>\"\n"
+"                               (buffer-file-name))\n"
+"                           (libguestfs-c-mode))))\n"
+"\n"
+
+#. type: =head2
+#: docs/guestfs-hacking.pod:596
+#, fuzzy
+msgid "TESTING YOUR CHANGES"
+msgstr "TESTA DINA ÄNDRINGAR"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:598
+#, fuzzy
+msgid ""
+"Turn warnings into errors when developing to make warnings hard to ignore:"
+msgstr ""
+"Gör varningar till fel under utvecklingen så att varningarna blir svåra att "
+"förbise:"
+
+#. type: verbatim
+#: docs/guestfs-hacking.pod:601
+#, no-wrap, fuzzy
+msgid ""
+" ./configure --enable-werror\n"
+"\n"
+msgstr ""
+" ./configure --enable-werror\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:603
+#, fuzzy
+msgid "Useful targets are:"
+msgstr "Användbara mål är:"
+
+#. type: textblock
 #: docs/guestfs-release-notes-1.34.pod:353
 #, fuzzy
 msgid ""

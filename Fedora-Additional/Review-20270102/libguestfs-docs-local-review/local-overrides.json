@@ -4013,5 +4013,255 @@
     "source_sha256": "72440c0416db899a5f08fb3aaae268bece635bc2138559196045740ca6f8150d",
     "draft": " make help\n\n",
     "status": "locally_compared"
+  },
+  "44270836": {
+    "source_sha256": "e75a0740771119ab7b6b1f48339fcec38d55e45d683d098755f28b8da5b9f462",
+    "draft": "Du kan ange valfritt antal tester per API-anrop, även noll. Testerna kan läggas till som en del av API-beskrivningen (F<generator/actions_*.ml>), eller i mer sällsynta fall som ett skript i C<tests/*/>. Observera att det går långsammare att lägga till ett skript i C<tests/*/>, så använd om möjligt den första metoden.",
+    "status": "locally_compared"
+  },
+  "44270837": {
+    "source_sha256": "9008e176a720f96d0e0dbd89b4bd54354efb3ed6228b90fa35452933462b9f8a",
+    "draft": "Följande beskriver testmiljön som används när du lägger till ett API-test i F<actions_*.ml>.",
+    "status": "locally_compared"
+  },
+  "44270838": {
+    "source_sha256": "f0b581ebdeee970ae0f0bbc84a567a34377faad742dac4394e5543010257849f",
+    "draft": "Testmiljön har 4 blockenheter:",
+    "status": "locally_compared"
+  },
+  "44270840": {
+    "source_sha256": "ce86675e71429a3f8c44a75320835d74579a66d763c85b9132b3b7718c101ce2",
+    "draft": "Allmän blockenhet för tester.",
+    "status": "locally_compared"
+  },
+  "44270842": {
+    "source_sha256": "47a89a9c068ccc0cda86ce4ce9a43a7eda9ed15abc7e0db73018a6c63618f446",
+    "draft": "F</dev/sdb1> är ett ext2-filsystem som används för att testa skrivningar till filsystem.",
+    "status": "locally_compared"
+  },
+  "44270844": {
+    "source_sha256": "582dab5e206b09e35b2e3ecb4c589720fa9bf79f46cb1cbdedbaf7d8ea8bc5f6",
+    "draft": "Används i några tester där två blockenheter behövs.",
+    "status": "locally_compared"
+  },
+  "44270846": {
+    "source_sha256": "8c9eb285212b04fb082dae07f6330fcb71574e4639fc6f674a355018cf23c7cd",
+    "draft": "ISO med fast innehåll (se F<images/test.iso>).",
+    "status": "locally_compared"
+  },
+  "44270847": {
+    "source_sha256": "26ee239e0180c683b859d800234199fdfb842842adb170377a680bb5efffff9b",
+    "draft": "För att testerna ska kunna köras på rimlig tid återanvänds libguestfs hjälpsystem och blockenheterna mellan testerna. Försök därför inte testa L<guestfs(3)/guestfs_kill_subprocess> :-x",
+    "status": "locally_compared"
+  },
+  "44270848": {
+    "source_sha256": "b273f17c8a414746402a624da98b030e33f2b030cb24cbeff4427cd9e7f61cc2",
+    "draft": "Varje test börjar med ett inledande scenario som väljs med ett av C<Init*>-uttrycken, vilka beskrivs i F<generator/types.ml>. Dessa initierar de ovan nämnda diskarna på ett visst sätt enligt beskrivningen i F<types.ml>. Gör inga antaganden om det tidigare innehållet på andra diskar som inte initieras.",
+    "status": "locally_compared"
+  },
+  "44270849": {
+    "source_sha256": "f2d183fdf4f0eaddeabc44ef082fef69afba3750641e93bdd81db013f090c6fe",
+    "draft": "Du kan lägga till ett förkunskapsvillkor till varje enskilt test. Det kontrolleras vid körning och om kontrollen misslyckas hoppas testet över. Det är användbart när du testar ett kommando som kanske inte fungerar i alla varianter av libguestfs-byggen. Ett test med villkoret C<Always> ska alltid köras.",
+    "status": "locally_compared"
+  },
+  "44270850": {
+    "source_sha256": "4e3728d363224ef8fe56220c5aa4cf9c2f9eb688e9644df8c0cef4a61c41d344",
+    "draft": "Paketansvariga kan dessutom hoppa över enskilda tester genom att sätta miljövariabler innan C<make check> körs.",
+    "status": "locally_compared"
+  },
+  "44270852": {
+    "source_sha256": "1854529bc7db5508ae7269c863c83ca9d09484331896089a67bd7ec55f87cecf",
+    "draft": "Till exempel: C<SKIP_TEST_COMMAND_3=1> hoppar över test 3 av L<guestfs(3)/guestfs_command>.",
+    "status": "locally_compared"
+  },
+  "44270854": {
+    "source_sha256": "62ab40064957206285c87722a51c830303090eb09f6285325814a7253d3b3197",
+    "draft": "Till exempel: C<SKIP_TEST_ZEROFREE=1> hoppar över alla tester av L<guestfs(3)/guestfs_zerofree>.",
+    "status": "locally_compared"
+  },
+  "44270855": {
+    "source_sha256": "25967c158a6f8c530bbe0a5670438247d6a2e394ac4a3dbca8c49761e3ecd83d",
+    "draft": "Paketansvariga kan köra enbart vissa tester genom att till exempel sätta följande:",
+    "status": "locally_compared"
+  },
+  "44270857": {
+    "source_sha256": "a4394abe4e0ccaee3094952c2aaf76138052f3315b07530a53df320301719aca",
+    "draft": "Se F<tests/c-api/tests.c> för mer information om hur dessa miljövariabler fungerar.",
+    "status": "locally_compared"
+  },
+  "44270858": {
+    "source_sha256": "69dae16c5c2752da51f81ec8ed94ef31de57f99d3ba6301b0f91550ee46c9eac",
+    "draft": "Felsöka nya API:er",
+    "status": "locally_compared"
+  },
+  "44270859": {
+    "source_sha256": "8810f9b143c43847c5086b6c1e8300d16ae29dd0166088b4d64a582146e9542f",
+    "draft": "Testa att nya åtgärder fungerar innan du skickar in dem.",
+    "status": "locally_compared"
+  },
+  "44270860": {
+    "source_sha256": "cba84272708afd7f79690c428161120fbb05d8e7c6b4f77c61d48935184c4597",
+    "draft": "Du kan använda guestfish för att prova nya kommandon.",
+    "status": "locally_compared"
+  },
+  "44270861": {
+    "source_sha256": "5ef9d9df889c11e8f682f47f34d28905e2915da1fefa62f6a69979dcb9da5de6",
+    "draft": "Att felsöka demonen är svårt eftersom den körs i en minimal miljö. Du kan dock skriva meddelanden med fprintf i demonen till stderr, så visas de om du använder C<guestfish -v>.",
+    "status": "locally_compared"
+  },
+  "44270862": {
+    "source_sha256": "68487ced861dda3f49cbeb7545a13b43802aa93b3bcdfba11bd9c737b1dcecb7",
+    "draft": "LÄGGA TILL EN NY SPRÅKBINDNING",
+    "status": "locally_compared"
+  },
+  "44270863": {
+    "source_sha256": "bcd7714fa29a5454b95736a407e5fe38febad58af23ae18a2f56987cb19221cd",
+    "draft": "Alla språkbindningar måste genereras av generatorn (se underkatalogen F<generator>).",
+    "status": "locally_compared"
+  },
+  "44270864": {
+    "source_sha256": "1162be4116112bfe47f96e1fd7310f4396aaacc8ff734c061b5958553ddb56d8",
+    "draft": "Det finns ännu ingen dokumentation om detta. Vi föreslår att du tittar på en befintlig bindning, till exempel F<generator/ocaml.ml> eller F<generator/perl.ml>.",
+    "status": "locally_compared"
+  },
+  "44270865": {
+    "source_sha256": "e67211d2a7b8c25ceaa4a1e3769d2892338b3d5d9748e1d65b59f979867f9efd",
+    "draft": "Lägga till tester för språkbindningar",
+    "status": "locally_compared"
+  },
+  "44270866": {
+    "source_sha256": "4b28e2faab6d2d9e7cd8281749e4c65856a5a26aa5a7665d9fac92f57e6c2fe3",
+    "draft": "Språkbindningar bör åtföljas av tester. Tidigare testades språkbindningarna ganska ad hoc, men vi har försökt formalisera den uppsättning tester som varje språkbindning bör använda.",
+    "status": "locally_compared"
+  },
+  "44270867": {
+    "source_sha256": "4d824493ac3cc3435ed215301a8b08d084d0eb59e7ca9303e180f967f2f4c2ba",
+    "draft": "För närvarande är det bara OCaml- och Perl-bindningarna som faktiskt genomför hela testuppsättningen. OCaml-bindningarna är vägledande, så du bör följa vad OCaml-testerna gör.",
+    "status": "locally_compared"
+  },
+  "44270868": {
+    "source_sha256": "d9fcf65b0d46653d9a12a8064b4856d25445a050fe80803633daabc85b0de1ef",
+    "draft": "Det här är numreringsschemat som testerna använder:",
+    "status": "locally_compared"
+  },
+  "44270876": {
+    "source_sha256": "6747685d9feb5c2282c3c4eb02c63552c471e4c879c823b3ed91aa743e2966ec",
+    "draft": "För att spara tid när testerna körs bör endast 100, 430, 800+, 900+ starta handtaget.",
+    "status": "locally_compared"
+  },
+  "44270877": {
+    "source_sha256": "c617fc1c5d26a93b7a4b99ef2da5f4361a04f639986a9d59c032169f276ec436",
+    "draft": "FORMATERA KOD",
+    "status": "locally_compared"
+  },
+  "44270878": {
+    "source_sha256": "d61504ee2af601a108dff70660b1f0280323e30aea29e8fdc93776b92c6486ae",
+    "draft": "Vår C-källkod följer i allmänhet några grundläggande formateringskonventioner. Den befintliga kodbasen är inte helt konsekvent på den punkten, men vi ser gärna att bidragen formateras på samma sätt. Använd kort sagt blanksteg i stället för tabbar för indrag, två blanksteg per indragsnivå och följ i övrigt K&R-stilen.",
+    "status": "locally_compared"
+  },
+  "44270879": {
+    "source_sha256": "36db6d50b25cc1292fb35bad539a4aa2aff7eefe5164f41c426c70875f4b6589",
+    "draft": "Om du använder Emacs kan du lägga till följande i en av dina startfiler (till exempel ~/.emacs) för att få rätt indrag:",
+    "status": "locally_compared"
+  },
+  "44270882": {
+    "source_sha256": "eb2f2b7cc13e94c9ba0974f62870634fe56e97a3dac33766fa07ee6458f3da9d",
+    "draft": "TESTA DINA ÄNDRINGAR",
+    "status": "locally_compared"
+  },
+  "44270883": {
+    "source_sha256": "e592757510191f34c1b91d297b3749b10f32b8901b42e92015fb5fba8788592c",
+    "draft": "Gör varningar till fel under utvecklingen så att varningarna blir svåra att förbise:",
+    "status": "locally_compared"
+  },
+  "44270885": {
+    "source_sha256": "9eb26c189377ba3d9991743e75e82068e98036dc26cca77cda5de56c399706c2",
+    "draft": "Användbara mål är:",
+    "status": "locally_compared"
+  },
+  "44270839": {
+    "source_sha256": "de15710bb247999755bfce81b28f7c0b0723c7c835fd9995e58f387fab64ec50",
+    "draft": "F</dev/sda> 2 GB",
+    "status": "locally_compared"
+  },
+  "44270841": {
+    "source_sha256": "633d2c613bd0f1640cfa74953613c5fbcfdaab70b371e13727ece69910303ce7",
+    "draft": "F</dev/sdb> 2 GB",
+    "status": "locally_compared"
+  },
+  "44270843": {
+    "source_sha256": "2fbdbe1d48dc251d5770ce25e14e391f6948eddf48e48f49e46b4ab496ed48b3",
+    "draft": "F</dev/sdc> 10 MB",
+    "status": "locally_compared"
+  },
+  "44270845": {
+    "source_sha256": "42a1069a4b6133d6cb455f8ce8d44427ac049c39082bcbdb9d75b7aabb39b722",
+    "draft": "F</dev/sdd>",
+    "status": "locally_compared"
+  },
+  "44270851": {
+    "source_sha256": "b9b1aea40fafb5efe194be17f682e354f8c8b10decc9b20b3f57f5ebb6aa1f56",
+    "draft": " SKIP_TEST_<CMD>_<NUM>=1\n\n",
+    "status": "locally_compared"
+  },
+  "44270853": {
+    "source_sha256": "d54cb8c0432905e04a7206470728bb9d98cbc93e5ad9c6e4c74efb8b33cb8a85",
+    "draft": " SKIP_TEST_<CMD>=1\n\n",
+    "status": "locally_compared"
+  },
+  "44270856": {
+    "source_sha256": "498bd4ca523377cab74ca85f816ab4994e80cd3248fce986f33fb84973cb6cd5",
+    "draft": " TEST_ONLY=\"vfs_type zerofree\"\n\n",
+    "status": "locally_compared"
+  },
+  "44270869": {
+    "source_sha256": "1100ab94af446f2ea86fade149a0e036414ef0c78c9bfdfe63e75d2e3ea666e8",
+    "draft": " - 000+ basic tests:\n \n",
+    "status": "locally_compared"
+  },
+  "44270870": {
+    "source_sha256": "8fd0693b1bd96c6d72b713d5c5298bc5c6610c766c52fd36789c3f52cd51daac",
+    "draft": "   010  load the library\n   020  create\n   030  create-flags\n   040  create multiple handles\n   050  test setting and getting config properties\n   060  explicit close\n   065  implicit close (in GC'd languages)\n   070  optargs\n   080  version\n   090  retvalues\n \n",
+    "status": "locally_compared"
+  },
+  "44270871": {
+    "source_sha256": "932c57b84855813d859c54fdf421ff48cd2edff91c3e5813511474fcaebef588",
+    "draft": " - 100  launch, create partitions and LVs and filesystems\n \n",
+    "status": "locally_compared"
+  },
+  "44270872": {
+    "source_sha256": "1cb288ad17e61d38161e23ce7001226ba59021f510b7400d3df7be5701c7b1c1",
+    "draft": " - 400+ events:\n \n",
+    "status": "locally_compared"
+  },
+  "44270873": {
+    "source_sha256": "8c88b160f744b08374b90c799bf45a7dc705262fc4e69e43c97542af05c9b988",
+    "draft": "   410  close event\n   420  log messages\n   430  progress messages\n \n",
+    "status": "locally_compared"
+  },
+  "44270874": {
+    "source_sha256": "2dcee9e229e2479c61f95f4b6a175b6badc43acbe9c26dfceb0a75c973599f98",
+    "draft": " - 800+ regression tests (specific to the language)\n \n",
+    "status": "locally_compared"
+  },
+  "44270875": {
+    "source_sha256": "23d253cd3af43b27e45598c0108860fa670ae9330928d5a28c14f3589d7144ff",
+    "draft": " - 900+ any other custom tests for the language\n\n",
+    "status": "locally_compared"
+  },
+  "44270880": {
+    "source_sha256": "128ab7aeaef3d492c4d06c422de3cdd6ed926e60620dfa4b7a7f2590ac6f82e9",
+    "draft": " ;;; In libguestfs, indent with spaces everywhere (not TABs).\n ;;; Exceptions: Makefile and ChangeLog modes.\n (add-hook 'find-file-hook\n     '(lambda () (if (and buffer-file-name\n                          (string-match \"/libguestfs\\\\>\"\n                              (buffer-file-name))\n                          (not (string-equal mode-name \"Change Log\"))\n                          (not (string-equal mode-name \"Makefile\")))\n                     (setq indent-tabs-mode nil))))\n \n",
+    "status": "locally_compared"
+  },
+  "44270881": {
+    "source_sha256": "16ce11f15eee1ae7a2df066462e43f0823325951f6c7872864c99471ab33cdc8",
+    "draft": " ;;; When editing C sources in libguestfs, use this style.\n (defun libguestfs-c-mode ()\n   \"C mode with adjusted defaults for use with libguestfs.\"\n   (interactive)\n   (c-set-style \"K&R\")\n   (setq c-indent-level 2)\n   (setq c-basic-offset 2))\n (add-hook 'c-mode-hook\n           '(lambda () (if (string-match \"/libguestfs\\\\>\"\n                               (buffer-file-name))\n                           (libguestfs-c-mode))))\n\n",
+    "status": "locally_compared"
+  },
+  "44270884": {
+    "source_sha256": "891e2106ce22a238b0f1fb14414be06836d9590cc50b1314c26c5e4549aec2b9",
+    "draft": " ./configure --enable-werror\n\n",
+    "status": "locally_compared"
   }
 }
