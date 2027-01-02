@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:6982be85bc24cd3624894b70ec49b67e:l:sv",
+    "source": ">>> for part in msg.walk():\n...     print(part.get_content_type())\nmultipart/report\ntext/plain\nmessage/delivery-status\ntext/plain\ntext/plain\nmessage/rfc822\ntext/plain",
+    "previous": ">>> for part in msg.walk():\n...     print(part.get_content_type())\nmultipart/report\ntext/plain\nmessage/delivery-status\ntext/plain\ntext/plain\nmessage/rfc822\ntext/plain",
+    "proposal": ">>> for part in msg.walk():\n...     print(part.get_content_type())\nmultipart/report\ntext/plain\nmessage/delivery-status\ntext/plain\ntext/plain\nmessage/rfc822\ntext/plain",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:1f1517147e3b815b69af9c1b978c61a2:l:sv",
+    "source": "``walk`` iterates over the subparts of any part where :meth:`is_multipart` returns ``True``, even though ``msg.get_content_maintype() == 'multipart'`` may return ``False``.  We can see this in our example by making use of the ``_structure`` debug helper function:",
+    "previous": "``walk`` itererar över underdelarna av alla delar där :meth:`is_multipart`` returnerar ``True``, även om ``msg.get_content_maintype() == 'multipart'`` kan returnera ``False``.  Vi kan se detta i vårt exempel genom att använda hjälpfunktionen ``_structure`` debug:",
+    "proposal": "``walk`` itererar över underdelarna av alla delar där :meth:`is_multipart`` returnerar ``True``, även om ``msg.get_content_maintype() == 'multipart'`` kan returnera ``False``.  Vi kan se detta i vårt exempel genom att använda hjälpfunktionen ``_structure`` debug:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:832bff141d923817c1c8390d6940894d:l:sv",
+    "source": ">>> for part in msg.walk():\n...     print(part.get_content_maintype() == 'multipart',\n...           part.is_multipart())\nTrue True\nFalse False\nFalse True\nFalse False\nFalse False\nFalse True\nFalse False\n>>> _structure(msg)\nmultipart/report\n    text/plain\n    message/delivery-status\n        text/plain\n        text/plain\n    message/rfc822\n        text/plain",
+    "previous": ">>> for part in msg.walk():\n...     print(part.get_content_maintype() == 'multipart',\n...           part.is_multipart())\nTrue True\nFalse False\nFalse True\nFalse False\nFalse False\nFalse True\nFalse False\n>>> _structure(msg)\nmultipart/report\n    text/plain\n    message/delivery-status\n        text/plain\n        text/plain\n    message/rfc822\n        text/plain",
+    "proposal": ">>> for part in msg.walk():\n...     print(part.get_content_maintype() == 'multipart',\n...           part.is_multipart())\nTrue True\nFalse False\nFalse True\nFalse False\nFalse False\nFalse True\nFalse False\n>>> _structure(msg)\nmultipart/report\n    text/plain\n    message/delivery-status\n        text/plain\n        text/plain\n    message/rfc822\n        text/plain",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:0f67079a496f1d0468e6b94f747b4274:l:sv",
+    "source": "Here the ``message`` parts are not ``multiparts``, but they do contain subparts. ``is_multipart()`` returns ``True`` and ``walk`` descends into the subparts.",
+    "previous": "Här är ``message`` delarna inte ``multiparts``, men de innehåller subparts. ``is_multipart()`` returnerar ``True`` och ``walk`` går ner i underdelarna.",
+    "proposal": "Här är delarna av typen ``message`` inte ``multiparts``, men de innehåller underdelar. ``is_multipart()`` returnerar ``True`` och ``walk`` går vidare in i underdelarna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:e4477c585818f55d21dcc1dda717e5a6:l:sv",
+    "source": ":class:`Message` objects can also optionally contain two instance attributes, which can be used when generating the plain text of a MIME message.",
+    "previous": ":class:`Message`\\-objekt kan också innehålla två instansattribut, som kan användas när man genererar klartexten i ett MIME-meddelande.",
+    "proposal": ":class:`Message`\\-objekt kan också innehålla två instansattribut, som kan användas när man genererar klartexten i ett MIME-meddelande.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:35c1b6bb131a4b06f349779307a4912d:l:sv",
+    "source": "The format of a MIME document allows for some text between the blank line following the headers, and the first multipart boundary string. Normally, this text is never visible in a MIME-aware mail reader because it falls outside the standard MIME armor.  However, when viewing the raw text of the message, or when viewing the message in a non-MIME aware reader, this text can become visible.",
+    "previous": "Formatet för ett MIME-dokument tillåter viss text mellan blankraden efter rubrikerna och den första multipart boundary-strängen. Normalt är denna text aldrig synlig i en MIME-medveten e-postläsare eftersom den faller utanför MIME-standarden.  Men när man tittar på råtexten i meddelandet, eller när man tittar på meddelandet i en läsare som inte är MIME-medveten, kan denna text bli synlig.",
+    "proposal": "Formatet för ett MIME-dokument tillåter viss text mellan den tomma raden efter huvudena och den första gränssträngen för flerdelade meddelanden. Texten är normalt osynlig i en MIME-medveten e-postläsare eftersom den ligger utanför det vanliga MIME-innehållet. Den kan dock bli synlig när man visar meddelandets råtext eller läser det i en läsare utan MIME-stöd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:c60a1cdb511f1468f5aa2e865088f747:l:sv",
+    "source": "The *preamble* attribute contains this leading extra-armor text for MIME documents.  When the :class:`~email.parser.Parser` discovers some text after the headers but before the first boundary string, it assigns this text to the message's *preamble* attribute.  When the :class:`~email.generator.Generator` is writing out the plain text representation of a MIME message, and it finds the message has a *preamble* attribute, it will write this text in the area between the headers and the first boundary.  See :mod:`email.parser` and :mod:`email.generator` for details.",
+    "previous": "Attributet *preamble* innehåller denna ledande extra pansartext för MIME-dokument.  När :class:`~email.parser.Parser` upptäcker text efter rubrikerna men före den första gränssträngen, tilldelar den denna text till meddelandets *preamble*-attribut.  När :class:`~email.generator.Generator` skriver ut klartextrepresentationen av ett MIME-meddelande och upptäcker att meddelandet har ett *preamble*-attribut, skriver den denna text i området mellan rubrikerna och den första gränssträngen.  Se :mod:`email.parser` och :mod:`email.generator` för mer information.",
+    "proposal": "Attributet *preamble* innehåller denna inledande text utanför MIME-innehållet. När :class:`~email.parser.Parser` hittar text efter huvudena men före den första gränssträngen tilldelar den texten till meddelandets *preamble*-attribut. När :class:`~email.generator.Generator` skriver ut klartextrepresentationen av ett MIME-meddelande och hittar ett *preamble*-attribut skriver den texten mellan huvudena och den första gränsen. Se :mod:`email.parser` och :mod:`email.generator` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:510aaa8087ff2e610900694e1b8a0832:l:sv",
+    "source": "Note that if the message object has no preamble, the *preamble* attribute will be ``None``.",
+    "previous": "Observera att om meddelandeobjektet inte har någon preamble, kommer attributet *preamble* att vara ``None``.",
+    "proposal": "Observera att om meddelandeobjektet inte har någon preamble, kommer attributet *preamble* att vara ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:7193c1165c4af9099ee9387d1ad5c902:l:sv",
+    "source": "The *epilogue* attribute acts the same way as the *preamble* attribute, except that it contains text that appears between the last boundary and the end of the message.",
+    "previous": "Attributet *epilogue* fungerar på samma sätt som attributet *preamble*, förutom att det innehåller text som visas mellan den sista boundary och slutet av meddelandet.",
+    "proposal": "Attributet *epilogue* fungerar som *preamble*, men innehåller texten mellan den sista gränsen och meddelandets slut.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:f8f420504e43589a68341f5ae4840acb:l:sv",
+    "source": "You do not need to set the epilogue to the empty string in order for the :class:`~email.generator.Generator` to print a newline at the end of the file.",
+    "previous": "Du behöver inte sätta epilogen till den tomma strängen för att :class:`~email.generator.Generator` ska skriva ut en ny rad i slutet av filen.",
+    "proposal": "Du behöver inte sätta epilogen till den tomma strängen för att :class:`~email.generator.Generator` ska skriva ut en ny rad i slutet av filen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:6f3c59df97867568d81bfd6e99d5707b:l:sv",
+    "source": "The *defects* attribute contains a list of all the problems found when parsing this message.  See :mod:`email.errors` for a detailed description of the possible parsing defects.",
+    "previous": "Attributet *defects* innehåller en lista över alla problem som upptäcktes när meddelandet analyserades.  Se :mod:`email.errors` för en detaljerad beskrivning av de möjliga defekterna vid tolkningen.",
+    "proposal": "Attributet *defects* innehåller en lista över alla problem som upptäcktes när meddelandet analyserades.  Se :mod:`email.errors` för en detaljerad beskrivning av de möjliga defekterna vid tolkningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:ca78358a1bde96aaeb08742cec8e9f5a:l:sv",
+    "source": ":mod:`!email.contentmanager`: Managing MIME Content",
+    "previous": ":mod:`!email.contentmanager`: Hantering av MIME-innehåll",
+    "proposal": ":mod:`!email.contentmanager`: Hantering av MIME-innehåll",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:ba865fffaf11d3d77bb22139144c8fd4:l:sv",
+    "source": "**Source code:** :source:`Lib/email/contentmanager.py`",
+    "previous": "**Källkod:** :source:`Lib/email/contentmanager.py`",
+    "proposal": "**Källkod:** :source:`Lib/email/contentmanager.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:87e457947c4362e487ac5a01c3804095:l:sv",
+    "source": "Base class for content managers.  Provides the standard registry mechanisms to register converters between MIME content and other representations, as well as the ``get_content`` and ``set_content`` dispatch methods.",
+    "previous": "Basklass för innehållshanterare.  Tillhandahåller standardregistermekanismer för att registrera omvandlare mellan MIME-innehåll och andra representationer, samt leveransmetoderna ``get_content`` och ``set_content``.",
+    "proposal": "Basklass för innehållshanterare. Tillhandahåller standardmekanismer för att registrera konverterare mellan MIME-innehåll och andra representationer samt de vidarebefordrande metoderna ``get_content`` och ``set_content``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:040bf784f19ac440906991aa70420a2d:l:sv",
+    "source": "Look up a handler function based on the ``mimetype`` of *msg* (see next paragraph), call it, passing through all arguments, and return the result of the call.  The expectation is that the handler will extract the payload from *msg* and return an object that encodes information about the extracted data.",
+    "previous": "Leta upp en hanterarfunktion baserad på ``mimetype`` för *msg* (se nästa stycke), anropa den, skicka igenom alla argument och returnera resultatet av anropet.  Förväntningen är att hanteraren kommer att extrahera nyttolasten från *msg* och returnera ett objekt som kodar information om de extraherade data.",
+    "proposal": "Leta upp en hanterarfunktion baserad på ``mimetype`` för *msg* (se nästa stycke), anropa den, skicka igenom alla argument och returnera resultatet av anropet.  Förväntningen är att hanteraren kommer att extrahera nyttolasten från *msg* och returnera ett objekt som kodar information om de extraherade data.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:6e34f7b4ac60b236f90921b4c1c689d7:l:sv",
+    "source": "To find the handler, look for the following keys in the registry, stopping with the first one found:",
+    "previous": "För att hitta hanteraren, leta efter följande nycklar i registret och sluta med den första som hittas:",
+    "proposal": "För att hitta hanteraren, leta efter följande nycklar i registret och sluta med den första som hittas:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:5b9b1fd894cad6b3540e0c36cb92d952:l:sv",
+    "source": "the string representing the full MIME type (``maintype/subtype``)",
+    "previous": "den sträng som representerar den fullständiga MIME-typen (``maintype/subtype``)",
+    "proposal": "den sträng som representerar den fullständiga MIME-typen (``maintype/subtype``)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:8711502d5c1c4abaf9a1e8200e41533c:l:sv",
+    "source": "the string representing the ``maintype``",
+    "previous": "den sträng som representerar ``maintypen``",
+    "proposal": "den sträng som representerar ``maintype``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:913a576750cb3143f67f82574f9b55e7:l:sv",
+    "source": "the empty string",
+    "previous": "den tomma strängen",
+    "proposal": "den tomma strängen",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:e769bbab5dbeb5af1588fcd799802881:l:sv",
+    "source": "If none of these keys produce a handler, raise a :exc:`KeyError` for the full MIME type.",
+    "previous": "Om ingen av dessa nycklar producerar en hanterare, skapa ett :exc:`KeyError` för den fullständiga MIME-typen.",
+    "proposal": "Om ingen av dessa nycklar ger en hanterare kastas :exc:`KeyError` för den fullständiga MIME-typen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:be99597b7b7a1c4e0edba9b92486c777:l:sv",
+    "source": "If the ``maintype`` is ``multipart``, raise a :exc:`TypeError`; otherwise look up a handler function based on the type of *obj* (see next paragraph), call :meth:`~email.message.EmailMessage.clear_content` on the *msg*, and call the handler function, passing through all arguments.  The expectation is that the handler will transform and store *obj* into *msg*, possibly making other changes to *msg* as well, such as adding various MIME headers to encode information needed to interpret the stored data.",
+    "previous": "Om ``maintypen`` är ``multipart``, skapa en :exc:`TypeError`; annars leta upp en hanterarfunktion baserad på typen av *obj* (se nästa stycke), anropa :meth:`~email.message.EmailMessage.clear_content` på *msg*, och anropa hanterarfunktionen, genom att skicka igenom alla argument.  Förväntningen är att hanteraren ska omvandla och lagra *obj* till *msg* och eventuellt göra andra ändringar i *msg*, t.ex. lägga till olika MIME-rubriker för att koda information som behövs för att tolka de lagrade uppgifterna.",
+    "proposal": "Om ``maintype`` är ``multipart`` kastas :exc:`TypeError`. Annars slås en hanterarfunktion upp utifrån typen av *obj* (se nästa stycke), :meth:`~email.message.EmailMessage.clear_content` anropas på *msg* och hanterarfunktionen anropas med alla argument. Hanteraren förväntas omvandla *obj* och lagra det i *msg*, och kan även göra andra ändringar i *msg*, till exempel lägga till MIME-huvuden med information som behövs för att tolka lagrade data.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:d174cca1f805b9b978a8d208e44fb4c7:l:sv",
+    "source": "To find the handler, obtain the type of *obj* (``typ = type(obj)``), and look for the following keys in the registry, stopping with the first one found:",
+    "previous": "För att hitta hanteraren får du fram typen av *obj* (``typ = type(obj)``) och letar efter följande nycklar i registret, med början med den första som hittas:",
+    "proposal": "För att hitta hanteraren hämtas typen av *obj* (``typ = type(obj)``). Följande nycklar söks sedan i registret tills en träff hittas:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:0ad0da980f10135c972ad1fe9752b63f:l:sv",
+    "source": "the type itself (``typ``)",
+    "previous": "själva typen (``typ``)",
+    "proposal": "själva typen (``typ``)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:4b0ed46dc33ca42268d10e060679168c:l:sv",
+    "source": "the type's fully qualified name (``typ.__module__ + '.' + typ.__qualname__``).",
+    "previous": "typens fullständigt kvalificerade namn (``typ.__module__ + '.' + typ.__qualname__``).",
+    "proposal": "typens fullständigt kvalificerade namn (``typ.__module__ + '.' + typ.__qualname__``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:2b13dba0d41e4544e4e1c8680b59bc97:l:sv",
+    "source": "the type's :attr:`qualname <type.__qualname__>` (``typ.__qualname__``)",
+    "previous": "typens :attr:`qualname <typ.__qualname__>` (``typ.__qualname__``)",
+    "proposal": "typens :attr:`qualname <typ.__qualname__>` (``typ.__qualname__``)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:e2e27ecf2f6125feffd053bf76d8f402:l:sv",
+    "source": "the type's :attr:`name <type.__name__>` (``typ.__name__``).",
+    "previous": "typens :attr:`name <type.__name__>` (``typ.__name__``).",
+    "proposal": "typens :attr:`name <type.__name__>` (``typ.__name__``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:db7c82e6daa4f2bae392de99b07bd4a7:l:sv",
+    "source": "If none of the above match, repeat all of the checks above for each of the types in the :term:`MRO` (:attr:`typ.__mro__ <type.__mro__>`). Finally, if no other key yields a handler, check for a handler for the key ``None``.  If there is no handler for ``None``, raise a :exc:`KeyError` for the fully qualified name of the type.",
+    "previous": "Om inget av ovanstående stämmer upprepar du alla kontroller ovan för var och en av typerna i :term:`MRO` (:attr:`typ.__mro__ <type.__mro__>`). Slutligen, om ingen annan nyckel ger en hanterare, kontrollera om det finns en hanterare för nyckeln ``None``.  Om det inte finns någon hanterare för ``None``, skapa ett :exc:`KeyError` för det fullständigt kvalificerade namnet på typen.",
+    "proposal": "Om inget av ovanstående matchar upprepas kontrollerna för varje typ i :term:`MRO` (:attr:`typ.__mro__ <type.__mro__>`). Om ingen annan nyckel ger en hanterare kontrolleras slutligen nyckeln ``None``. Finns ingen hanterare för ``None`` kastas :exc:`KeyError` för typens fullständigt kvalificerade namn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:eb596f21b03f10901c18fe0f80e6c9b9:l:sv",
+    "source": "Also add a :mailheader:`MIME-Version` header if one is not present (see also :class:`.MIMEPart`).",
+    "previous": "Lägg också till en :mailheader:`MIME-Version` header om en sådan saknas (se även :class:`.MIMEPart`).",
+    "proposal": "Lägg också till en :mailheader:`MIME-Version` header om en sådan saknas (se även :class:`.MIMEPart`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:4fb9fb07a4a8e12bb45e75579fa2476a:l:sv",
+    "source": "Record the function *handler* as the handler for *key*.  For the possible values of *key*, see :meth:`get_content`.",
+    "previous": "Registrera funktionen *handler* som hanterare för *key*.  För de möjliga värdena för *key*, se :meth:`get_content`.",
+    "proposal": "Registrera funktionen *handler* som hanterare för *key*.  För de möjliga värdena för *key*, se :meth:`get_content`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:274ebe7da5a46bcb088f5c9eaea700cc:l:sv",
+    "source": "Record *handler* as the function to call when an object of a type matching *typekey* is passed to :meth:`set_content`.  For the possible values of *typekey*, see :meth:`set_content`.",
+    "previous": "Registrera *handler* som den funktion som ska anropas när ett objekt av en typ som matchar *typekey* skickas till :meth:`set_content`.  För de möjliga värdena för *typekey*, se :meth:`set_content`.",
+    "proposal": "Registrera *handler* som den funktion som ska anropas när ett objekt av en typ som matchar *typekey* skickas till :meth:`set_content`.  För de möjliga värdena för *typekey*, se :meth:`set_content`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:05b2711dbac836d4e4db357f23a96ea3:l:sv",
+    "source": "Content Manager Instances",
+    "previous": "Instanser för innehållshanterare",
+    "proposal": "Instanser för innehållshanterare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:f6459c263c568c6bdb3e821d59d295d4:l:sv",
+    "source": "Currently the email package provides only one concrete content manager, :data:`raw_data_manager`, although more may be added in the future. :data:`raw_data_manager` is the :attr:`~email.policy.EmailPolicy.content_manager` provided by :attr:`~email.policy.EmailPolicy` and its derivatives.",
+    "previous": "För närvarande tillhandahåller e-postpaketet endast en konkret innehållshanterare, :data:`raw_data_manager`, men fler kan läggas till i framtiden. :data:`raw_data_manager` är den :attr:`~email.policy.EmailPolicy.content_manager` som tillhandahålls av :attr:`~email.policy.EmailPolicy` och dess derivat.",
+    "proposal": "För närvarande tillhandahåller e-postpaketet bara en konkret innehållshanterare, :data:`raw_data_manager`, men fler kan läggas till. :data:`raw_data_manager` är den :attr:`~email.policy.EmailPolicy.content_manager` som tillhandahålls av :attr:`~email.policy.EmailPolicy` och dess underklasser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:a8786c5c676a6e37663a619be282e63d:l:sv",
+    "source": "Add headers and payload to *msg*:",
+    "previous": "Lägg till rubriker och nyttolast i *msg*:",
+    "proposal": "Lägg till rubriker och nyttolast i *msg*:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:5d0e8f77105b2a62d81c881ba547f46e:l:sv",
+    "source": "Add a :mailheader:`Content-Type` header with a ``maintype/subtype`` value.",
+    "previous": "Lägg till ett :mailheader:`Content-Type`\\-huvud med värdet ``maintype/subtype``.",
+    "proposal": "Lägg till ett :mailheader:`Content-Type`\\-huvud med värdet ``maintype/subtype``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:c30f52c7057edd538c7d16acbb8725e0:l:sv",
+    "source": "For ``str``, set the MIME ``maintype`` to ``text``, and set the subtype to *subtype* if it is specified, or ``plain`` if it is not.",
+    "previous": "För ``str``, sätt MIME ``maintype`` till ``text``, och sätt subtypen till *subtype* om den är specificerad, eller ``plain`` om den inte är det.",
+    "proposal": "För ``str``, sätt MIME ``maintype`` till ``text``, och sätt subtypen till *subtype* om den är specificerad, eller ``plain`` om den inte är det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:517a4c235dc1e8cc6c41a2430497a056:l:sv",
+    "source": "For ``bytes``, use the specified *maintype* and *subtype*, or raise a :exc:`TypeError` if they are not specified.",
+    "previous": "För ``bytes``, använd den angivna *maintype* och *subtype*, eller skapa ett :exc:`TypeError` om de inte är angivna.",
+    "proposal": "För ``bytes``, använd angivna *maintype* och *subtype* eller kasta :exc:`TypeError` om de inte anges.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:ce6710987712049b142b3b34c2fe5de5:l:sv",
+    "source": "For :class:`~email.message.EmailMessage` objects, set the maintype to ``message``, and set the subtype to *subtype* if it is specified or ``rfc822`` if it is not.  If *subtype* is ``partial``, raise an error (``bytes`` objects must be used to construct ``message/partial`` parts).",
+    "previous": "För :class:`~email.message.EmailMessage`\\-objekt, sätt huvudtypen till ``message``, och sätt undertypen till *subtype* om den är specificerad eller ``rfc822`` om den inte är det.  Om *subtype* är ``partial``, uppstår ett fel (``bytes``\\ -objekt måste användas för att konstruera ``message/partial``\\-delar).",
+    "proposal": "För :class:`~email.message.EmailMessage`\\-objekt, sätt huvudtypen till ``message``, och sätt undertypen till *subtype* om den är specificerad eller ``rfc822`` om den inte är det.  Om *subtype* är ``partial``, uppstår ett fel (``bytes``\\ -objekt måste användas för att konstruera ``message/partial``\\-delar).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:edab30f969dc07141f194f91cecee7d1:l:sv",
+    "source": "If *charset* is provided (which is valid only for ``str``), encode the string to bytes using the specified character set.  The default is ``utf-8``.  If the specified *charset* is a known alias for a standard MIME charset name, use the standard charset instead.",
+    "previous": "Om *charset* anges (vilket endast är giltigt för ``str``), kodas strängen till bytes med den angivna teckenuppsättningen.  Standardvärdet är ``utf-8``.  Om den angivna *charset* är ett känt alias för ett MIME-standardcharsetnamn, används standardcharsetet istället.",
+    "proposal": "Om *charset* anges (giltigt endast för ``str``) kodas strängen till byte med den angivna teckenuppsättningen. Standardvärdet är ``utf-8``. Om *charset* är ett känt alias för ett standardnamn i MIME används standardnamnet i stället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:b1ea9cfdb807c1ea392b09614bf82ea4:l:sv",
+    "source": "If *cte* is set, encode the payload using the specified content transfer encoding, and set the :mailheader:`Content-Transfer-Encoding` header to that value.  Possible values for *cte* are ``quoted-printable``, ``base64``, ``7bit``, ``8bit``, and ``binary``.  If the input cannot be encoded in the specified encoding (for example, specifying a *cte* of ``7bit`` for an input that contains non-ASCII values), raise a :exc:`ValueError`.",
+    "previous": "Om *cte* anges, kodas nyttolasten med den angivna innehållsöverföringskodningen och rubriken :mailheader:`Content-Transfer-Encoding` anges till det värdet.  Möjliga värden för *cte* är ``quoted-printable``, ``base64``, ``7bit``, ``8bit`` och ``binary``.  Om indata inte kan kodas i den angivna kodningen (t.ex. om du anger en *cte* på ``7bit`` för indata som innehåller icke-ASCII-värden), uppstår ett :exc:`ValueError`.",
+    "proposal": "Om *cte* anges, kodas nyttolasten med den angivna innehållsöverföringskodningen och rubriken :mailheader:`Content-Transfer-Encoding` anges till det värdet.  Möjliga värden för *cte* är ``quoted-printable``, ``base64``, ``7bit``, ``8bit`` och ``binary``.  Om indata inte kan kodas i den angivna kodningen (t.ex. om du anger en *cte* på ``7bit`` för indata som innehåller icke-ASCII-värden), uppstår ett :exc:`ValueError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:70f15503304ab137b21f15a95c6a4580:l:sv",
+    "source": "For ``str`` objects, if *cte* is not set use heuristics to determine the most compact encoding.  Prior to encoding, :meth:`str.splitlines` is used to normalize all line boundaries, ensuring that each line of the payload is terminated by the current policy's :data:`~email.policy.Policy.linesep` property (even if the original string did not end with one).",
+    "previous": "För ``str``\\ -objekt, om *cte* inte är angivet, används heuristik för att bestämma den mest kompakta kodningen.  Före kodningen används :meth:`str.splitlines` för att normalisera alla radgränser, vilket säkerställer att varje rad i nyttolasten avslutas med den aktuella policyns :data:`~email.policy.Policy.linesep`\\-egenskap (även om den ursprungliga strängen inte slutade med en sådan).",
+    "proposal": "För ``str``-objekt används heuristik för att välja den mest kompakta kodningen om *cte* inte anges. Före kodningen används :meth:`str.splitlines` för att normalisera alla radgränser, så att varje rad i nyttolasten avslutas med den aktuella policyns :data:`~email.policy.Policy.linesep`-egenskap (även om originalsträngen saknade en sådan avslutning).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

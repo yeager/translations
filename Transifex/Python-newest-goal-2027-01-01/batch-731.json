@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:70daf2843f4e238b4cc16689e8015f9c:l:sv",
+    "source": "For ``bytes`` objects, *cte* is taken to be base64 if not set, and the aforementioned newline translation is not performed.",
+    "previous": "För ``bytes``\\ -objekt antas *cte* vara base64 om den inte är inställd, och den tidigare nämnda översättningen av nya rader utförs inte.",
+    "proposal": "För ``bytes``-objekt antas *cte* vara base64 om det inte anges, och den tidigare nämnda översättningen av radbrytningar utförs inte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:653d389678825728f99845c1bc5d71ae:l:sv",
+    "source": "For :class:`~email.message.EmailMessage`, per :rfc:`2046`, raise an error if a *cte* of ``quoted-printable`` or ``base64`` is requested for *subtype* ``rfc822``, and for any *cte* other than ``7bit`` for *subtype* ``external-body``.  For ``message/rfc822``, use ``8bit`` if *cte* is not specified.  For all other values of *subtype*, use ``7bit``.",
+    "previous": "För :class:`~email.message.EmailMessage`, per :rfc:`2046`, skapa ett fel om en *cte* av ``quoted-printable`` eller ``base64`` begärs för *subtype* ``rfc822``, och för någon *cte* annan än ``7bit`` för *subtype* ``external-body``.  För ``message/rfc822``, använd ``8bit`` om *cte* inte är specificerat.  För alla andra värden av *subtype*, använd ``7bit``.",
+    "proposal": "För :class:`~email.message.EmailMessage`, kasta enligt :rfc:`2046` ett fel om *cte* ``quoted-printable`` eller ``base64`` begärs för *subtype* ``rfc822``, eller om något annat *cte* än ``7bit`` begärs för *subtype* ``external-body``. För ``message/rfc822`` används ``8bit`` om *cte* inte anges. För alla andra värden på *subtype* används ``7bit``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:e5070b22a54a67e0f8ad400e6bd30916:l:sv",
+    "source": "A *cte* of ``binary`` does not actually work correctly yet. The ``EmailMessage`` object as modified by ``set_content`` is correct, but :class:`~email.generator.BytesGenerator` does not serialize it correctly.",
+    "previous": "En *cte* av ``binary`` fungerar faktiskt inte korrekt ännu. Objektet ``EmailMessage`` som modifieras av ``set_content`` är korrekt, men :class:`~email.generator.BytesGenerator` serialiserar det inte korrekt.",
+    "proposal": "En *cte* av ``binary`` fungerar faktiskt inte korrekt ännu. Objektet ``EmailMessage`` som modifieras av ``set_content`` är korrekt, men :class:`~email.generator.BytesGenerator` serialiserar det inte korrekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:420b974cefa473f6bd6d84772f5b1746:l:sv",
+    "source": "If *disposition* is set, use it as the value of the :mailheader:`Content-Disposition` header.  If not specified, and *filename* is specified, add the header with the value ``attachment``. If *disposition* is not specified and *filename* is also not specified, do not add the header.  The only valid values for *disposition* are ``attachment`` and ``inline``.",
+    "previous": "Om *disposition* anges används det som värde för rubriken :mailheader:`Content-Disposition`.  Om *disposition* inte har angetts och *filnamn* har angetts, läggs rubriken med värdet ``attachment`` till. Om *disposition* inte anges och *filnamn* inte heller anges, läggs inte rubriken till.  De enda giltiga värdena för *disposition* är ``attachment`` och ``inline``.",
+    "proposal": "Om *disposition* anges används det som värde för :mailheader:`Content-Disposition`-huvudet. Om det inte anges men *filename* anges läggs huvudet till med värdet ``attachment``. Om varken *disposition* eller *filename* anges läggs huvudet inte till. De enda giltiga värdena för *disposition* är ``attachment`` och ``inline``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:fcf1590b273659c52cb23e60aa335d2d:l:sv",
+    "source": "If *filename* is specified, use it as the value of the ``filename`` parameter of the :mailheader:`Content-Disposition` header.",
+    "previous": "Om *filename* anges används det som värde för parametern ``filename`` i rubriken :mailheader:`Content-Disposition`.",
+    "proposal": "Om *filename* anges används det som värde för parametern ``filename`` i rubriken :mailheader:`Content-Disposition`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:0fe5f1a78889b83f9783872353a82588:l:sv",
+    "source": "If *cid* is specified, add a :mailheader:`Content-ID` header with *cid* as its value.",
+    "previous": "Om *cid* anges, lägg till ett :mailheader:`Content-ID`\\-huvud med *cid* som värde.",
+    "proposal": "Om *cid* anges, lägg till ett :mailheader:`Content-ID`\\-huvud med *cid* som värde.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:f1c78b2b8049956575617fab6256557f:l:sv",
+    "source": "If *params* is specified, iterate its ``items`` method and use the resulting ``(key, value)`` pairs to set additional parameters on the :mailheader:`Content-Type` header.",
+    "previous": "Om *params* anges, itererar du dess ``items``\\ -metod och använder de resulterande ``(nyckel, värde)``\\-paren för att ange ytterligare parametrar för :mailheader:`Content-Type`\\-huvudet.",
+    "proposal": "Om *params* anges anropas dess ``items``-metod och de resulterande paren ``(key, value)`` används för att sätta ytterligare parametrar i :mailheader:`Content-Type`-huvudet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:f69c25318acf7303c1b53ec423cd06db:l:sv",
+    "source": "If *headers* is specified and is a list of strings of the form ``headername: headervalue`` or a list of ``header`` objects (distinguished from strings by having a ``name`` attribute), add the headers to *msg*.",
+    "previous": "Om *headers* anges och är en lista med strängar av formen ``headername: headervalue`` eller en lista med ``header``\\ -objekt (som skiljer sig från strängar genom att ha ett ``name``\\ -attribut), lägg till headers i *msg*.",
+    "proposal": "Om *headers* anges och är en lista med strängar av formen ``headername: headervalue`` eller en lista med ``header``-objekt (som skiljer sig från strängar genom att ha attributet ``name``), läggs huvudena till i *msg*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:3af7e1ce56b52e3a2d2c7f9034b33769:l:sv",
+    "source": "Footnotes",
+    "previous": "Fotnoter",
+    "proposal": "Fotnoter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_contentmanager:s:31ec93e86ac3f696200a623729119e46:l:sv",
+    "source": "Originally added in 3.4 as a :term:`provisional module <provisional package>`",
+    "previous": "Ursprungligen tillagd i 3.4 som en :term:`provisorisk modul <provisional package>`",
+    "proposal": "Ursprungligen tillagd i 3.4 som en :term:`provisorisk modul <provisional package>`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_encoders:s:efc64146997c56c76dccb8a4b3324ef5:l:sv",
+    "source": ":mod:`!email.encoders`: Encoders",
+    "previous": ":mod:`!email.encoders`: Kodare",
+    "proposal": ":mod:`!email.encoders`: Kodare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_encoders:s:9c917647c377747f93f8a6a1112a3fd5:l:sv",
+    "source": "**Source code:** :source:`Lib/email/encoders.py`",
+    "previous": "**Källkod:** :source:`Lib/email/encoders.py`",
+    "proposal": "**Källkod:** :source:`Lib/email/encoders.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_encoders:s:ce36be825d2b9c59847fe7018278b945:l:sv",
+    "source": "This module is part of the legacy (``Compat32``) email API.  In the new API the functionality is provided by the *cte* parameter of the :meth:`~email.message.EmailMessage.set_content` method.",
+    "previous": "Denna modul är en del av det äldre (``Compat32``) e-post-API:et.  I det nya API:et tillhandahålls funktionaliteten av parametern *cte* i metoden :meth:`~email.message.EmailMessage.set_content`.",
+    "proposal": "Denna modul är en del av det äldre (``Compat32``) e-post-API:et.  I det nya API:et tillhandahålls funktionaliteten av parametern *cte* i metoden :meth:`~email.message.EmailMessage.set_content`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_encoders:s:a252ebc27040168d83a862a25b0d0dae:l:sv",
+    "source": "This module is deprecated in Python 3.  The functions provided here should not be called explicitly since the :class:`~email.mime.text.MIMEText` class sets the content type and CTE header using the *_subtype* and *_charset* values passed during the instantiation of that class.",
+    "previous": "Denna modul är föråldrad i Python 3.  De funktioner som tillhandahålls här bör inte anropas explicit eftersom :class:`~email.mime.text.MIMEText`\\-klassen ställer in innehållstypen och CTE-huvudet med hjälp av värdena *_subtype* och *_charset* som skickas under instantiering av den klassen.",
+    "proposal": "Denna modul är föråldrad i Python 3. Funktionerna här bör inte anropas uttryckligen eftersom klassen :class:`~email.mime.text.MIMEText` sätter innehållstypen och CTE-huvudet med värdena *_subtype* och *_charset* som skickas när klassen instansieras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_encoders:s:4f45afdaf71846b82a85137fe9dc47b2:l:sv",
+    "source": "The remaining text in this section is the original documentation of the module.",
+    "previous": "Resterande text i detta avsnitt är modulens originaldokumentation.",
+    "proposal": "Resterande text i detta avsnitt är modulens originaldokumentation.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_encoders:s:cf77268cbd7f1fba65eee8333d8bec16:l:sv",
+    "source": "When creating :class:`~email.message.Message` objects from scratch, you often need to encode the payloads for transport through compliant mail servers. This is especially true for :mimetype:`image/\\*` and :mimetype:`text/\\*` type messages containing binary data.",
+    "previous": "När du skapar :class:`~email.message.Message`\\-objekt från grunden behöver du ofta koda nyttolasten för transport genom kompatibla e-postservrar. Detta gäller särskilt för meddelanden av typen :mimetype:`image/\\*` och :mimetype:`text/\\*` som innehåller binära data.",
+    "proposal": "När du skapar :class:`~email.message.Message`\\-objekt från grunden behöver du ofta koda nyttolasten för transport genom kompatibla e-postservrar. Detta gäller särskilt för meddelanden av typen :mimetype:`image/\\*` och :mimetype:`text/\\*` som innehåller binära data.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_encoders:s:3058200345fe7b1bf11b58162dbc9957:l:sv",
+    "source": "The :mod:`email` package provides some convenient encoders in its :mod:`!encoders` module.  These encoders are actually used by the :class:`~email.mime.audio.MIMEAudio` and :class:`~email.mime.image.MIMEImage` class constructors to provide default encodings.  All encoder functions take exactly one argument, the message object to encode.  They usually extract the payload, encode it, and reset the payload to this newly encoded value.  They should also set the :mailheader:`Content-Transfer-Encoding` header as appropriate.",
+    "previous": "Paketet :mod:`email` innehåller praktiska kodningsfunktioner i modulen :mod:`!encoders`. Klassernas :class:`~email.mime.audio.MIMEAudio` och :class:`~email.mime.image.MIMEImage` konstruktorer använder dem för att välja standardkodning. Varje kodningsfunktion tar exakt ett argument: meddelandeobjektet som ska kodas. Funktionen hämtar vanligtvis nyttolasten, kodar den och ersätter den med den kodade versionen. Den bör också ställa in rubriken :mailheader:`Content-Transfer-Encoding` efter behov.",
+    "proposal": "Paketet :mod:`email` innehåller praktiska kodningsfunktioner i modulen :mod:`!encoders`. Klassernas :class:`~email.mime.audio.MIMEAudio` och :class:`~email.mime.image.MIMEImage` konstruktorer använder dem för att välja standardkodning. Varje kodningsfunktion tar exakt ett argument: meddelandeobjektet som ska kodas. Funktionen hämtar vanligtvis nyttolasten, kodar den och ersätter den med den kodade versionen. Den bör också ställa in rubriken :mailheader:`Content-Transfer-Encoding` efter behov.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_encoders:s:af10efcf9e30f825df0c5860e582c442:l:sv",
+    "source": "Note that these functions are not meaningful for a multipart message.  They must be applied to individual subparts instead, and will raise a :exc:`TypeError` if passed a message whose type is multipart.",
+    "previous": "Observera att dessa funktioner inte är meningsfulla för ett flerpartsmeddelande.  De måste tillämpas på enskilda underdelar istället, och kommer att ge upphov till ett :exc:`TypeError` om de skickas till ett meddelande vars typ är multipart.",
+    "proposal": "Dessa funktioner är inte användbara för flerdelade meddelanden. De måste i stället tillämpas på enskilda underdelar och kastar :exc:`TypeError` om de får ett meddelande av typen multipart.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_encoders:s:03ce9b584c6c641c813035f5190fa84f:l:sv",
+    "source": "Here are the encoding functions provided:",
+    "previous": "Här är de kodningsfunktioner som tillhandahålls:",
+    "proposal": "Här är de kodningsfunktioner som tillhandahålls:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_encoders:s:fe4a9162dd9a8c521c0603adb39066c3:l:sv",
+    "source": "Encodes the payload into quoted-printable form and sets the :mailheader:`Content-Transfer-Encoding` header to ``quoted-printable`` [#]_. This is a good encoding to use when most of your payload is normal printable data, but contains a few unprintable characters.",
+    "previous": "Kodar nyttolasten i formatet \"quoted-printable\" och sätter rubriken :mailheader:`Content-Transfer-Encoding` till ``quoted-printable`` [#]_. Det här är en bra kodning att använda när det mesta av innehållet är normala utskrivbara data, men innehåller några få tecken som inte kan skrivas ut.",
+    "proposal": "Kodar nyttolasten i quoted-printable-format och sätter :mailheader:`Content-Transfer-Encoding`-huvudet till ``quoted-printable`` [#]_. Kodningen passar när det mesta av nyttolasten är utskrivbara data men den innehåller några tecken som inte kan skrivas ut.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_encoders:s:3d8d69fc90e16f9db479ddbc03151c7d:l:sv",
+    "source": "Encodes the payload into base64 form and sets the :mailheader:`Content-Transfer-Encoding` header to ``base64``.  This is a good encoding to use when most of your payload is unprintable data since it is a more compact form than quoted-printable.  The drawback of base64 encoding is that it renders the text non-human readable.",
+    "previous": "Kodar nyttolasten till base64-form och sätter rubriken :mailheader:`Content-Transfer-Encoding` till ``base64``.  Detta är en bra kodning att använda när det mesta av din nyttolast är data som inte kan skrivas ut eftersom det är en mer kompakt form än quoted-printable.  Nackdelen med base64-kodning är att den gör texten icke-mänskligt läsbar.",
+    "proposal": "Kodar nyttolasten i base64-format och sätter :mailheader:`Content-Transfer-Encoding`-huvudet till ``base64``. Kodningen passar när det mesta av nyttolasten inte kan skrivas ut, eftersom den är mer kompakt än quoted-printable. Nackdelen är att texten blir svårläst för människor.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_encoders:s:43f7a32e7796ac9ecfd01a4f5f9d2c24:l:sv",
+    "source": "This doesn't actually modify the message's payload, but it does set the :mailheader:`Content-Transfer-Encoding` header to either ``7bit`` or ``8bit`` as appropriate, based on the payload data.",
+    "previous": "Detta ändrar faktiskt inte meddelandets nyttolast, men det ställer in :mailheader:`Content-Transfer-Encoding`\\-rubriken till antingen ``7bit`` eller ``8bit`` som lämpligt, baserat på nyttolastdata.",
+    "proposal": "Detta ändrar inte meddelandets nyttolast men sätter :mailheader:`Content-Transfer-Encoding`-huvudet till ``7bit`` eller ``8bit`` beroende på nyttolastens data.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_encoders:s:0bf19505b13c7118e45806328e3a4de1:l:sv",
+    "source": "This does nothing; it doesn't even set the :mailheader:`Content-Transfer-Encoding` header.",
+    "previous": "Detta gör ingenting; det ställer inte ens in :mailheader:`Content-Transfer-Encoding`\\-rubriken.",
+    "proposal": "Detta gör ingenting; det ställer inte ens in :mailheader:`Content-Transfer-Encoding`\\-rubriken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_encoders:s:3af7e1ce56b52e3a2d2c7f9034b33769:l:sv",
+    "source": "Footnotes",
+    "previous": "Fotnoter",
+    "proposal": "Fotnoter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_encoders:s:c63597fc5a13d876dbeb3f7fa6f3907a:l:sv",
+    "source": "Note that encoding with :meth:`encode_quopri` also encodes all tabs and space characters in the data.",
+    "previous": "Observera att kodning med :meth:`encode_quopri` även kodar alla tabbar och mellanslagstecken i data.",
+    "proposal": "Observera att kodning med :meth:`encode_quopri` även kodar alla tabbar och mellanslagstecken i data.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_errors:s:57ce0c43fef762a711985548f6c0fb45:l:sv",
+    "source": ":mod:`!email.errors`: Exception and Defect classes",
+    "previous": ":mod:`!email.errors`: Klasser för undantag och defekter",
+    "proposal": ":mod:`!email.errors`: Klasser för undantag och defekter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_errors:s:777ab3f9e26acbfdc3a58296493503c9:l:sv",
+    "source": "**Source code:** :source:`Lib/email/errors.py`",
+    "previous": "**Källkod:** :source:`Lib/email/errors.py`",
+    "proposal": "**Källkod:** :source:`Lib/email/errors.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_errors:s:a2129dc4fcbd0e99c167dd4a14f4a7b7:l:sv",
+    "source": "This is the base class for all exceptions that the :mod:`email` package can raise.  It is derived from the standard :exc:`Exception` class and defines no additional methods.",
+    "previous": "Detta är basklassen för alla undantag som paketet :mod:`email` kan ge upphov till.  Den härstammar från standardklassen :exc:`Exception` och definierar inga ytterligare metoder.",
+    "proposal": "Detta är basklassen för alla undantag som paketet :mod:`email` kan ge upphov till.  Den härstammar från standardklassen :exc:`Exception` och definierar inga ytterligare metoder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_errors:s:8b8fccb25aa74d9459b2395a675d3c5e:l:sv",
+    "source": "This is the base class for exceptions raised by the :class:`~email.parser.Parser` class.  It is derived from :exc:`MessageError`.  This class is also used internally by the parser used by :mod:`~email.headerregistry`.",
+    "previous": "Detta är basklassen för undantag som skapas av klassen :class:`~email.parser.Parser`.  Den är härledd från :exc:`MessageError`.  Denna klass används också internt av den parser som används av :mod:`~email.headerregistry`.",
+    "proposal": "Detta är basklassen för undantag som skapas av klassen :class:`~email.parser.Parser`.  Den är härledd från :exc:`MessageError`.  Denna klass används också internt av den parser som används av :mod:`~email.headerregistry`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_errors:s:c2fd7a8a04efba66326287d57fabf398:l:sv",
+    "source": "Raised under some error conditions when parsing the :rfc:`5322` headers of a message, this class is derived from :exc:`MessageParseError`.  The :meth:`~email.message.EmailMessage.set_boundary` method will raise this error if the content type is unknown when the method is called. :class:`~email.header.Header` may raise this error for certain base64 decoding errors, and when an attempt is made to create a header that appears to contain an embedded header (that is, there is what is supposed to be a continuation line that has no leading whitespace and looks like a header).",
+    "previous": "Uppstår under vissa felförhållanden vid analys av :rfc:`5322`\\-rubrikerna i ett meddelande, denna klass härrör från :exc:`MessageParseError`.  Metoden :meth:`~email.message.EmailMessage.set_boundary` kommer att ge upphov till detta fel om innehållstypen är okänd när metoden anropas. :class:`~email.header.Header` kan ge upphov till detta fel för vissa base64-avkodningsfel och när ett försök görs att skapa en rubrik som verkar innehålla en inbäddad rubrik (det vill säga, det finns vad som ska vara en fortsättningsrad som inte har några ledande blanksteg och ser ut som en rubrik).",
+    "proposal": "Uppstår under vissa felförhållanden vid analys av :rfc:`5322`\\-rubrikerna i ett meddelande, denna klass härrör från :exc:`MessageParseError`.  Metoden :meth:`~email.message.EmailMessage.set_boundary` kommer att ge upphov till detta fel om innehållstypen är okänd när metoden anropas. :class:`~email.header.Header` kan ge upphov till detta fel för vissa base64-avkodningsfel och när ett försök görs att skapa en rubrik som verkar innehålla en inbäddad rubrik (det vill säga, det finns vad som ska vara en fortsättningsrad som inte har några ledande blanksteg och ser ut som en rubrik).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_errors:s:f8979313e0d490cc19e5cd4626113e14:l:sv",
+    "source": "Raised if the :meth:`~email.message.Message.attach` method is called on an instance of a class derived from :class:`~email.mime.nonmultipart.MIMENonMultipart` (e.g. :class:`~email.mime.image.MIMEImage`). :exc:`MultipartConversionError` multiply inherits from :exc:`MessageError` and the built-in :exc:`TypeError`.",
+    "previous": "Uppstår om metoden :meth:`~email.message.Message.attach` anropas på en instans av en klass som härrör från :class:`~email.mime.nonmultipart.MIMENonMultipart` (t.ex. :class:`~email.mime.image.MIMEImage`). :exc:`MultipartConversionError` ärver multipelt från :exc:`MessageError` och den inbyggda :exc:`TypeError`.",
+    "proposal": "Kastas om metoden :meth:`~email.message.Message.attach` anropas på en instans av en klass som härletts från :class:`~email.mime.nonmultipart.MIMENonMultipart` (t.ex. :class:`~email.mime.image.MIMEImage`). :exc:`MultipartConversionError` ärver från både :exc:`MessageError` och den inbyggda :exc:`TypeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_errors:s:0452b21ff3a03d1fc027843e0b71da87:l:sv",
+    "source": "Raised when an error occurs when the :mod:`~email.generator` outputs headers.",
+    "previous": "Utlöses när ett fel uppstår när :mod:`~email.generator` matar ut rubriker.",
+    "proposal": "Kastas när ett fel uppstår när :mod:`~email.generator` skriver ut huvuden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_errors:s:eb2407c8ff7815aad93091c245699410:l:sv",
+    "source": "This is the base class for all defects found when parsing email messages. It is derived from :exc:`ValueError`.",
+    "previous": "Detta är basklassen för alla defekter som upptäcks när e-postmeddelanden analyseras. Den är härledd från :exc:`ValueError`.",
+    "proposal": "Detta är basklassen för alla defekter som upptäcks när e-postmeddelanden analyseras. Den är härledd från :exc:`ValueError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_errors:s:61327cda8d821cdfd36c26bec1139585:l:sv",
+    "source": "This is the base class for all defects found when parsing email headers. It is derived from :exc:`MessageDefect`.",
+    "previous": "Detta är basklassen för alla defekter som upptäcks vid analys av e-postrubriker. Den är härledd från :exc:`MessageDefect`.",
+    "proposal": "Detta är basklassen för alla defekter som upptäcks vid analys av e-postrubriker. Den är härledd från :exc:`MessageDefect`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_errors:s:cc00c0e238da7c5fc270e6bd91e4360e:l:sv",
+    "source": "Here is the list of the defects that the :class:`~email.parser.FeedParser` can find while parsing messages.  Note that the defects are added to the message where the problem was found, so for example, if a message nested inside a :mimetype:`multipart/alternative` had a malformed header, that nested message object would have a defect, but the containing messages would not.",
+    "previous": "Här är listan över de defekter som :class:`~email.parser.FeedParser` kan hitta när den analyserar meddelanden.  Observera att defekterna läggs till i det meddelande där problemet hittades, så till exempel om ett meddelande som är kapslat inuti en :mimetype:`multipart/alternative` hade ett felaktigt huvud, skulle det kapslade meddelandeobjektet ha en defekt, men de innehållande meddelandena skulle inte ha det.",
+    "proposal": "Här är listan över fel som :class:`~email.parser.FeedParser` kan hitta när den tolkar meddelanden. Felen läggs till i det meddelande där problemet hittades. Om ett meddelande inuti en :mimetype:`multipart/alternative` till exempel har ett felaktigt huvud får det nästlade meddelandeobjektet ett fel, men de omslutande meddelandena får det inte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_errors:s:54fe638d50296b25cc12362e5def74a9:l:sv",
+    "source": "All defect classes are subclassed from :class:`email.errors.MessageDefect`.",
+    "previous": "Alla defektklasser är underklassade från :class:`email.errors.MessageDefect`.",
+    "proposal": "Alla felklasser ärver från :class:`email.errors.MessageDefect`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_errors:s:a8d21c33c1189a22cf88aaa53c7695f9:l:sv",
+    "source": "A message claimed to be a multipart, but had no :mimetype:`boundary` parameter.",
+    "previous": "Ett meddelande påstod sig vara en multipart, men hade ingen parameter :mimetype:`boundary`.",
+    "proposal": "Ett meddelande påstod sig vara en multipart, men hade ingen parameter :mimetype:`boundary`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_errors:s:1532cb13fa145b062b7c2384c31bc683:l:sv",
+    "source": "The start boundary claimed in the :mailheader:`Content-Type` header was never found.",
+    "previous": "Startgränsen som angavs i :mailheader:`Content-Type` -rubriken hittades aldrig.",
+    "proposal": "Startgränsen som angavs i :mailheader:`Content-Type` -rubriken hittades aldrig.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_errors:s:bf8d74e13af91f3a5ebc2aea502a9e14:l:sv",
+    "source": "A start boundary was found, but no corresponding close boundary was ever found.",
+    "previous": "En startgräns hittades, men ingen motsvarande slutgräns hittades någonsin.",
+    "proposal": "En startgräns hittades, men ingen motsvarande slutgräns hittades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_errors:s:b84ded809960baf5f6bc61253e3ddb11:l:sv",
+    "source": "The message had a continuation line as its first header line.",
+    "previous": "Meddelandet hade en fortsättningsrad som första rubrikrad.",
+    "proposal": "Meddelandet hade en fortsättningsrad som första rubrikrad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
