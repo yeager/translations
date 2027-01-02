@@ -22,6 +22,7 @@ Status bygger på lokala ögonblicksbilder och dokumenterade återläsningar. We
 | rust-coreutils | pågående, 2 205 aktuella rader | Alla fem verktyg körda. 12 rättelser verifierade via API efter försök med helfiler i webbläsaren. 7 rättelser i join, env och stat blockerade av Weblates underhållslås. Ytterligare semantisk kontroll av långa hjälpsidor återstår. En äldre källrad har försvunnit. Se rust-coreutils-review.tar.gz. |
 | speakthat | 2 108 / 2 108 | Alla komponentrader språkgranskade. 2 077 matchar Weblate, 31 skrivskyddade med lokala översättningar. Hela strings-filen importerad, 95 uppdateringar enligt Weblate. Se speakthat-reviewed.tar.gz. |
 | stashix | 1 237 / 1 237 | Alla komponentrader språkgranskade. 1 237 matchar Weblate efter import av hela default- och error-filerna via webbläsaren. Se stashix-reviewed.tar.gz. |
+| tinymediamanager | pågående, 3 413 rader verktygskontrollerade | 4 rättelser verifierade via API efter försök med helfil i webbläsaren. Alla 3 413 måltexter matchar vid återläsning. Fullständig egen semantisk genomgång återstår. Se tinymediamanager-review.tar.gz. |
 | tandem | 6706 / 6706 | 6 706 lokala rader granskade. 6 531 ändringar verifierade. |
 | zrythm | 3175 / 3175 | 3 175 lokala rader granskade. 598 ändringar verifierade, 61 redan på plats, 1 627 låsta enligt bulkloggarna. |
 
