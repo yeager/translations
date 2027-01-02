@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:1a2c6c1680f8e0c4783298d33ddd2325:l:sv",
+    "source": "Using a generic class without specifying type parameters assumes :data:`Any` for each position. In the following example, ``MyIterable`` is not generic but implicitly inherits from ``Iterable[Any]``:",
+    "previous": "Om man använder en generisk klass utan att ange typparametrar antas :data:`Any` för varje position. I följande exempel är ``MyIterable`` inte generisk utan ärver implicit från ``Iterable[Any]``:",
+    "proposal": "Om man använder en generisk klass utan att ange typparametrar antas :data:`Any` för varje position. I följande exempel är ``MyIterable`` inte generisk utan ärver implicit från ``Iterable[Any]``:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:1498077a8a42e9eb56db5d3c59a55572:l:sv",
+    "source": "from collections.abc import Iterable\n\nclass MyIterable(Iterable): # Same as Iterable[Any]\n    ...",
+    "previous": "from collections.abc import Iterable\n\nclass MyIterable(Iterable): # Same as Iterable[Any]\n    ...",
+    "proposal": "from collections.abc import Iterable\n\nclass MyIterable(Iterable): # Same as Iterable[Any]\n    ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:1da01b57dce687f7fd26b1075bbeb580:l:sv",
+    "source": "User-defined generic type aliases are also supported. Examples::",
+    "previous": "Användardefinierade alias för generiska typer stöds också. Exempel::",
+    "proposal": "Användardefinierade alias för generiska typer stöds också. Exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:089f2ad6b38c3ef2a33ebbb04af8f085:l:sv",
+    "source": "from collections.abc import Iterable\n\ntype Response[S] = Iterable[S] | int\n\n# Return type here is same as Iterable[str] | int\ndef response(query: str) -> Response[str]:\n    ...\n\ntype Vec[T] = Iterable[tuple[T, T]]\n\ndef inproduct[T: (int, float, complex)](v: Vec[T]) -> T: # Same as Iterable[tuple[T, T]]\n    return sum(x*y for x, y in v)",
+    "previous": "from collections.abc import Iterable\n\ntype Response[S] = Iterable[S] | int\n\n# Return type here is same as Iterable[str] | int\ndef response(query: str) -> Response[str]:\n    ...\n\ntype Vec[T] = Iterable[tuple[T, T]]\n\ndef inproduct[T: (int, float, complex)](v: Vec[T]) -> T: # Same as Iterable[tuple[T, T]]\n    return sum(x*y for x, y in v)",
+    "proposal": "from collections.abc import Iterable\n\ntype Response[S] = Iterable[S] | int\n\n# Return type here is same as Iterable[str] | int\ndef response(query: str) -> Response[str]:\n    ...\n\ntype Vec[T] = Iterable[tuple[T, T]]\n\ndef inproduct[T: (int, float, complex)](v: Vec[T]) -> T: # Same as Iterable[tuple[T, T]]\n    return sum(x*y for x, y in v)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:b05983bd3d9451cd54e38d6f39147df6:l:sv",
+    "source": "For backward compatibility, generic type aliases can also be created through a simple assignment::",
+    "previous": "För bakåtkompatibilitet kan generiska typaliaser också skapas genom en enkel tilldelning::",
+    "proposal": "För bakåtkompatibilitet kan generiska typaliaser också skapas genom en enkel tilldelning::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:4ff53733db9c67c82bc355cc886a48db:l:sv",
+    "source": "from collections.abc import Iterable\nfrom typing import TypeVar\n\nS = TypeVar(\"S\")\nResponse = Iterable[S] | int",
+    "previous": "from collections.abc import Iterable\nfrom typing import TypeVar\n\nS = TypeVar(\"S\")\nResponse = Iterable[S] | int",
+    "proposal": "from collections.abc import Iterable\nfrom typing import TypeVar\n\nS = TypeVar(\"S\")\nResponse = Iterable[S] | int",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:6f959000ea315de752c00aeec6d3c35f:l:sv",
+    "source": ":class:`Generic` no longer has a custom metaclass.",
+    "previous": ":class:`Generic` har inte längre någon egen metaklass.",
+    "proposal": ":class:`Generic` har inte längre någon egen metaklass.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:0ecd496e604c4d02c302b555431a5e13:l:sv",
+    "source": "Syntactic support for generics and type aliases is new in version 3.12. Previously, generic classes had to explicitly inherit from :class:`Generic` or contain a type variable in one of their bases.",
+    "previous": "Syntaktiskt stöd för generiska klasser och typalias är nytt i version 3.12. Tidigare var generiska klasser tvungna att uttryckligen ärva från :class:`Generic` eller innehålla en typvariabel i en av sina baser.",
+    "proposal": "Syntaktiskt stöd för generiska klasser och typalias är nytt i version 3.12. Tidigare var generiska klasser tvungna att uttryckligen ärva från :class:`Generic` eller innehålla en typvariabel i en av sina baser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:882f9a744992077afd85d668e0369a6a:l:sv",
+    "source": "User-defined generics for parameter expressions are also supported via parameter specification variables in the form ``[**P]``.  The behavior is consistent with type variables' described above as parameter specification variables are treated by the :mod:`!typing` module as a specialized type variable.  The one exception to this is that a list of types can be used to substitute a :class:`ParamSpec`::",
+    "previous": "Användardefinierad generik för parameteruttryck stöds också via parameterspecifikationsvariabler i formen ``[**P]``.  Beteendet överensstämmer med typvariabler som beskrivs ovan eftersom parameterspecifikationsvariabler behandlas av modulen :mod:`!typing` som en specialiserad typvariabel.  Det enda undantaget från detta är att en lista med typer kan användas för att ersätta en :class:`ParamSpec`::",
+    "proposal": "Användardefinierad generik för parameteruttryck stöds också via parameterspecifikationsvariabler i formen ``[**P]``.  Beteendet överensstämmer med typvariabler som beskrivs ovan eftersom parameterspecifikationsvariabler behandlas av modulen :mod:`!typing` som en specialiserad typvariabel.  Det enda undantaget från detta är att en lista med typer kan användas för att ersätta en :class:`ParamSpec`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:f75613c2440f018c4d7d01b85ef0a1d8:l:sv",
+    "source": ">>> class Z[T, **P]: ...  # T is a TypeVar; P is a ParamSpec\n...\n>>> Z[int, [dict, float]]\n__main__.Z[int, [dict, float]]",
+    "previous": ">>> class Z[T, **P]: ...  # T is a TypeVar; P is a ParamSpec\n...\n>>> Z[int, [dict, float]]\n__main__.Z[int, [dict, float]]",
+    "proposal": ">>> class Z[T, **P]: ...  # T is a TypeVar; P is a ParamSpec\n...\n>>> Z[int, [dict, float]]\n__main__.Z[int, [dict, float]]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:a35f159f463783b0d727f49b35dbf3ad:l:sv",
+    "source": "Classes generic over a :class:`ParamSpec` can also be created using explicit inheritance from :class:`Generic`. In this case, ``**`` is not used::",
+    "previous": "Klasser som är generiska över en :class:`ParamSpec` kan också skapas med hjälp av explicit arv från :class:`Generic`. I detta fall används inte ``**``:",
+    "proposal": "Klasser som är generiska över en :class:`ParamSpec` kan också skapas med hjälp av explicit arv från :class:`Generic`. I detta fall används inte ``**``:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:130c87292bc76f41514086327ffba282:l:sv",
+    "source": "from typing import ParamSpec, Generic\n\nP = ParamSpec('P')\n\nclass Z(Generic[P]):\n    ...",
+    "previous": "from typing import ParamSpec, Generic\n\nP = ParamSpec('P')\n\nclass Z(Generic[P]):\n    ...",
+    "proposal": "from typing import ParamSpec, Generic\n\nP = ParamSpec('P')\n\nclass Z(Generic[P]):\n    ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:5c90cc19eee596c36e80e9ffa2228839:l:sv",
+    "source": "Another difference between :class:`TypeVar` and :class:`ParamSpec` is that a generic with only one parameter specification variable will accept parameter lists in the forms ``X[[Type1, Type2, ...]]`` and also ``X[Type1, Type2, ...]`` for aesthetic reasons.  Internally, the latter is converted to the former, so the following are equivalent::",
+    "previous": "En annan skillnad mellan :class:`TypeVar` och :class:`ParamSpec` är att en generik med endast en parameterspecifikationsvariabel kommer att acceptera parameterlistor i formerna ``X[[Type1, Type2, ...]]`` och även ``X[Type1, Type2, ...]`` av estetiska skäl.  Internt konverteras den senare till den förra, så följande är likvärdiga::",
+    "proposal": "En annan skillnad mellan :class:`TypeVar` och :class:`ParamSpec` är att en generik med endast en parameterspecifikationsvariabel kommer att acceptera parameterlistor i formerna ``X[[Type1, Type2, ...]]`` och även ``X[Type1, Type2, ...]`` av estetiska skäl.  Internt konverteras den senare till den förra, så följande är likvärdiga::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:48791aa165cffb04cd6ec0923960ee67:l:sv",
+    "source": ">>> class X[**P]: ...\n...\n>>> X[int, str]\n__main__.X[[int, str]]\n>>> X[[int, str]]\n__main__.X[[int, str]]",
+    "previous": ">>> class X[**P]: ...\n...\n>>> X[int, str]\n__main__.X[[int, str]]\n>>> X[[int, str]]\n__main__.X[[int, str]]",
+    "proposal": ">>> class X[**P]: ...\n...\n>>> X[int, str]\n__main__.X[[int, str]]\n>>> X[[int, str]]\n__main__.X[[int, str]]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:8a335591e5c0a25b9f0670c3f65c6540:l:sv",
+    "source": "Note that generics with :class:`ParamSpec` may not have correct ``__parameters__`` after substitution in some cases because they are intended primarily for static type checking.",
+    "previous": "Observera att generiker med :class:`ParamSpec` kanske inte har korrekta ``__parametrar__`` efter substitution i vissa fall eftersom de främst är avsedda för statisk typkontroll.",
+    "proposal": "Observera att generiker med :class:`ParamSpec` kanske inte har korrekta ``__parameters__`` efter substitution i vissa fall eftersom de främst är avsedda för statisk typkontroll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:8b30f9392ca4b72503d56bc533ef93a6:l:sv",
+    "source": ":class:`Generic` can now be parameterized over parameter expressions. See :class:`ParamSpec` and :pep:`612` for more details.",
+    "previous": ":class:`Generic` kan nu parametriseras över parameteruttryck. Se :class:`ParamSpec` och :pep:`612` för mer information.",
+    "proposal": ":class:`Generic` kan nu parametriseras över parameteruttryck. Se :class:`ParamSpec` och :pep:`612` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:4e17b31c3ef03eea97abd4a58837cd4c:l:sv",
+    "source": "A user-defined generic class can have ABCs as base classes without a metaclass conflict. Generic metaclasses are not supported. The outcome of parameterizing generics is cached, and most types in the :mod:`!typing` module are :term:`hashable` and comparable for equality.",
+    "previous": "En användardefinierad generisk klass kan ha ABC som basklasser utan att det uppstår en metaklasskonflikt. Generiska metaklasser stöds inte. Resultatet av parametrisering av generiska klasser cachas och de flesta typer i modulen :mod:`!typing` är :term:`hashable` och jämförbara med avseende på likhet.",
+    "proposal": "En användardefinierad generisk klass kan ha ABC som basklasser utan att det uppstår en metaklasskonflikt. Generiska metaklasser stöds inte. Resultatet av parametrisering av generiska klasser cachas och de flesta typer i modulen :mod:`!typing` är :term:`hashable` och jämförbara med avseende på likhet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:07f91268063777f76d180222ef63b8d6:l:sv",
+    "source": "The :data:`Any` type",
+    "previous": "Typen :data:`Any`",
+    "proposal": "Typen :data:`Any`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:f5c97c43b6a8c45f856a29c4c215fcda:l:sv",
+    "source": "This means that it is possible to perform any operation or method call on a value of type :data:`Any` and assign it to any variable::",
+    "previous": "Detta innebär att det är möjligt att utföra valfri operation eller metodanrop på ett värde av typen :data:`Any` och tilldela det till valfri variabel::",
+    "proposal": "Detta innebär att det är möjligt att utföra valfri operation eller metodanrop på ett värde av typen :data:`Any` och tilldela det till valfri variabel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:78a92537281a8d315c5d40ad4a71c4f5:l:sv",
+    "source": "from typing import Any\n\na: Any = None\na = []          # OK\na = 2           # OK\n\ns: str = ''\ns = a           # OK\n\ndef foo(item: Any) -> int:\n    # Passes type checking; 'item' could be any type,\n    # and that type might have a 'bar' method\n    item.bar()\n    ...",
+    "previous": "from typing import Any\n\na: Any = None\na = []          # OK\na = 2           # OK\n\ns: str = ''\ns = a           # OK\n\ndef foo(item: Any) -> int:\n    # Passes type checking; 'item' could be any type,\n    # and that type might have a 'bar' method\n    item.bar()\n    ...",
+    "proposal": "from typing import Any\n\na: Any = None\na = []          # OK\na = 2           # OK\n\ns: str = ''\ns = a           # OK\n\ndef foo(item: Any) -> int:\n    # Passes type checking; 'item' could be any type,\n    # and that type might have a 'bar' method\n    item.bar()\n    ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:e843665c875162916d602ce4d7a11949:l:sv",
+    "source": "Notice that no type checking is performed when assigning a value of type :data:`Any` to a more precise type. For example, the static type checker did not report an error when assigning ``a`` to ``s`` even though ``s`` was declared to be of type :class:`str` and receives an :class:`int` value at runtime!",
+    "previous": "Observera att ingen typkontroll utförs när ett värde av typen :data:`Any` tilldelas till en mer exakt typ. Till exempel rapporterade den statiska typkontrollen inte ett fel när ``a`` tilldelades ``s`` trots att ``s`` deklarerades vara av typen :class:`str` och får ett värde av typen :class:`int` vid körning!",
+    "proposal": "Observera att ingen typkontroll utförs när ett värde av typen :data:`Any` tilldelas till en mer exakt typ. Till exempel rapporterade den statiska typkontrolleraren inte ett fel när ``a`` tilldelades ``s`` trots att ``s`` deklarerades vara av typen :class:`str` och får ett värde av typen :class:`int` vid körning!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:0358ce9c59718946aba915bbaa5e7707:l:sv",
+    "source": "Furthermore, all functions without a return type or parameter types will implicitly default to using :data:`Any`::",
+    "previous": "Dessutom kommer alla funktioner utan returtyp eller parametertyper att implicit använda :data:`Any`::",
+    "proposal": "Dessutom kommer alla funktioner utan returtyp eller parametertyper att implicit använda :data:`Any`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:757a1976d561c3f98cfbd8a2b156ebf8:l:sv",
+    "source": "def legacy_parser(text):\n    ...\n    return data\n\n# A static type checker will treat the above\n# as having the same signature as:\ndef legacy_parser(text: Any) -> Any:\n    ...\n    return data",
+    "previous": "def legacy_parser(text):\n    ...\n    returnera data\n\n# En statisk typkontroll kommer att behandla ovanstående\n# som att den har samma signatur som:\ndef legacy_parser(text: Any) -> Any:\n    ...\n    returnerar data",
+    "proposal": "def legacy_parser(text):\n    ...\n    return data\n\n# A static type checker will treat the above\n# as having the same signature as:\ndef legacy_parser(text: Any) -> Any:\n    ...\n    return data",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:0b03468cff5a0ee55523ecb09b342f91:l:sv",
+    "source": "This behavior allows :data:`Any` to be used as an *escape hatch* when you need to mix dynamically and statically typed code.",
+    "previous": "Detta beteende gör att :data:`Any` kan användas som en *escape-lucka* när du behöver blanda dynamiskt och statiskt typad kod.",
+    "proposal": "Detta beteende gör att :data:`Any` kan användas som en *utväg* när du behöver blanda dynamiskt och statiskt typad kod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:91f4b5dfa488c4fb816272bc1a3ea7bc:l:sv",
+    "source": "Contrast the behavior of :data:`Any` with the behavior of :class:`object`. Similar to :data:`Any`, every type is a subtype of :class:`object`. However, unlike :data:`Any`, the reverse is not true: :class:`object` is *not* a subtype of every other type.",
+    "previous": "Kontrastera beteendet hos :data:`Any` med beteendet hos :class:`object`. I likhet med :data:`Any` är varje typ en subtyp av :class:`object`. Men till skillnad från :data:`Any` är det omvända inte sant: :class:`object` är *inte* en subtyp av alla andra typer.",
+    "proposal": "Kontrastera beteendet hos :data:`Any` med beteendet hos :class:`object`. I likhet med :data:`Any` är varje typ en subtyp av :class:`object`. Men till skillnad från :data:`Any` är det omvända inte sant: :class:`object` är *inte* en subtyp av alla andra typer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:8ead45b58eb098903c4f67ea70e6cb0f:l:sv",
+    "source": "That means when the type of a value is :class:`object`, a type checker will reject almost all operations on it, and assigning it to a variable (or using it as a return value) of a more specialized type is a type error. For example::",
+    "previous": "Det innebär att när typen av ett värde är :class:`object`, kommer en typkontroll att avvisa nästan alla operationer på det, och att tilldela det till en variabel (eller använda det som ett returvärde) av en mer specialiserad typ är ett typfel. Till exempel::",
+    "proposal": "Det innebär att när typen av ett värde är :class:`object`, kommer en typkontrollerare att avvisa nästan alla operationer på det, och att tilldela det till en variabel (eller använda det som ett returvärde) av en mer specialiserad typ är ett typfel. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:8c95111aadec602a8d1e5ac69d5f640c:l:sv",
+    "source": "Use :class:`object` to indicate that a value could be any type in a typesafe manner. Use :data:`Any` to indicate that a value is dynamically typed.",
+    "previous": "Använd :class:`object` för att ange att ett värde kan vara av vilken typ som helst på ett typsäkert sätt. Använd :data:`Any` för att ange att ett värde är dynamiskt typat.",
+    "proposal": "Använd :class:`object` för att ange att ett värde kan vara av vilken typ som helst på ett typsäkert sätt. Använd :data:`Any` för att ange att ett värde är dynamiskt typat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:6c96fac2557b61660adfbd583e9f64a8:l:sv",
+    "source": "Nominal vs structural subtyping",
+    "previous": "Nominell kontra strukturell subtypning",
+    "proposal": "Nominell kontra strukturell subtypning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:72d81101e826208325ec5d3f75beb40c:l:sv",
+    "source": "Initially :pep:`484` defined the Python static type system as using *nominal subtyping*. This means that a class ``A`` is allowed where a class ``B`` is expected if and only if ``A`` is a subclass of ``B``.",
+    "previous": "Ursprungligen definierade :pep:`484` Pythons statiska typsystem som att det använder *nominal subtyping*. Detta innebär att en klass ``A`` är tillåten där en klass ``B`` förväntas om och endast om ``A`` är en subklass av ``B``.",
+    "proposal": "Ursprungligen definierade :pep:`484` Pythons statiska typsystem som att det använder *nominell subtypning*. Detta innebär att en klass ``A`` är tillåten där en klass ``B`` förväntas om och endast om ``A`` är en subklass av ``B``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:7251f43ed3b8bf342bebc31f89e7f792:l:sv",
+    "source": "This requirement previously also applied to abstract base classes, such as :class:`~collections.abc.Iterable`. The problem with this approach is that a class had to be explicitly marked to support them, which is unpythonic and unlike what one would normally do in idiomatic dynamically typed Python code. For example, this conforms to :pep:`484`::",
+    "previous": "Detta krav gällde tidigare även för abstrakta basklasser, såsom :class:`~collections.abc.Iterable`. Problemet med detta tillvägagångssätt är att en klass måste markeras explicit för att stödja dem, vilket är opythoniskt och olikt vad man normalt skulle göra i idiomatisk dynamiskt typad Python-kod. Till exempel överensstämmer detta med :pep:`484`::",
+    "proposal": "Detta krav gällde tidigare även för abstrakta basklasser, såsom :class:`~collections.abc.Iterable`. Problemet med detta tillvägagångssätt är att en klass måste markeras explicit för att stödja dem, vilket är opythoniskt och olikt vad man normalt skulle göra i idiomatisk dynamiskt typad Python-kod. Till exempel överensstämmer detta med :pep:`484`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:057fd704f3196bfe1097b0d4bc45885e:l:sv",
+    "source": "from collections.abc import Sized, Iterable, Iterator\n\nclass Bucket(Sized, Iterable[int]):\n    ...\n    def __len__(self) -> int: ...\n    def __iter__(self) -> Iterator[int]: ...",
+    "previous": "from collections.abc import Sized, Iterable, Iterator\n\nclass Bucket(Sized, Iterable[int]):\n    ...\n    def __len__(self) -> int: ...\n    def __iter__(self) -> Iterator[int]: ...",
+    "proposal": "from collections.abc import Sized, Iterable, Iterator\n\nclass Bucket(Sized, Iterable[int]):\n    ...\n    def __len__(self) -> int: ...\n    def __iter__(self) -> Iterator[int]: ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:03c0fc95213415862bc387383a77722d:l:sv",
+    "source": "from collections.abc import Iterator, Iterable\n\nclass Bucket:  # Note: no base classes\n    ...\n    def __len__(self) -> int: ...\n    def __iter__(self) -> Iterator[int]: ...\n\ndef collect(items: Iterable[int]) -> int: ...\nresult = collect(Bucket())  # Passes type check",
+    "previous": "from collections.abc import Iterator, Iterable\n\nclass Bucket:  # Note: no base classes\n    ...\n    def __len__(self) -> int: ...\n    def __iter__(self) -> Iterator[int]: ...\n\ndef collect(items: Iterable[int]) -> int: ...\nresult = collect(Bucket())  # Passes type check",
+    "proposal": "from collections.abc import Iterator, Iterable\n\nclass Bucket:  # Note: no base classes\n    ...\n    def __len__(self) -> int: ...\n    def __iter__(self) -> Iterator[int]: ...\n\ndef collect(items: Iterable[int]) -> int: ...\nresult = collect(Bucket())  # Passes type check",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:dc05ea5cd0b39641ee86027b36247e0d:l:sv",
+    "source": "Moreover, by subclassing a special class :class:`Protocol`, a user can define new custom protocols to fully enjoy structural subtyping (see examples below).",
+    "previous": "Genom att subklassa en speciell klass :class:`Protocol` kan en användare dessutom definiera nya anpassade protokoll för att fullt ut utnyttja strukturell subtypning (se exempel nedan).",
+    "proposal": "Genom att subklassa en speciell klass :class:`Protocol` kan en användare dessutom definiera nya anpassade protokoll för att fullt ut utnyttja strukturell subtypning (se exempel nedan).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:b024d3f63c914d36554f40c074dd4561:l:sv",
+    "source": "Module contents",
+    "previous": "Modulens innehåll",
+    "proposal": "Modulens innehåll",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:3f810ff92bcd4404b4a195c5cd37ee11:l:sv",
+    "source": "The ``typing`` module defines the following classes, functions and decorators.",
+    "previous": "Modulen ``typing`` definierar följande klasser, funktioner och dekoratorer.",
+    "proposal": "Modulen ``typing`` definierar följande klasser, funktioner och dekoratorer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:67e8d7e1099fa5e157253923d38d04a2:l:sv",
+    "source": "Special typing primitives",
+    "previous": "Särskilda typningsprimitiver",
+    "proposal": "Särskilda typkonstruktioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:39222451af2a7fc14690ca96f6042af3:l:sv",
+    "source": "Special types",
+    "previous": "Särskilda typer",
+    "proposal": "Särskilda typer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:09db5255b9aae762fbfb0e6bba22f7a0:l:sv",
+    "source": "These can be used as types in annotations. They do not support subscription using ``[]``.",
+    "previous": "Dessa kan användas som typer i annoteringar. De stöder inte prenumeration med hjälp av ``[]``.",
+    "proposal": "Dessa kan användas som typer i annoteringar. De stöder inte indexering med typargument med hjälp av ``[]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:ee2e6abb608085734da6a7998666d6ab:l:sv",
+    "source": "Special type indicating an unconstrained type.",
+    "previous": "Särskild typ som anger en obegränsad typ.",
+    "proposal": "Särskild typ som anger en obegränsad typ.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:d8f60bd81de19fd4de389c8a46ec46c1:l:sv",
+    "source": ":data:`Any` can now be used as a base class. This can be useful for avoiding type checker errors with classes that can duck type anywhere or are highly dynamic.",
+    "previous": ":data:`Any` kan nu användas som basklass. Detta kan vara användbart för att undvika fel i typkontrollerna för klasser som kan få typ var som helst eller som är mycket dynamiska.",
+    "proposal": ":data:`Any` kan nu användas som basklass. Detta kan vara användbart för att undvika fel i typkontrollerna för klasser som kan användas strukturellt på olika sätt eller som är mycket dynamiska.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
