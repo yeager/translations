@@ -10,7 +10,7 @@ Antal avser lokala ögonblicksbilder. Språkligt lästa rader räknas separat fr
 | open-web-calendar | 575 | 575 | 411 | 27 | changed 4, read-only 23 |
 | openatv | 9101 | 9101 | 2419 | 0 | — |
 | pokemon-studio | 2108 | 2108 | 18 | 9 | — |
-| rebel-toolbox | 30525 | 4784 | 4533 | 4 | changed 68 |
+| rebel-toolbox | 30525 | 6024 | 4533 | 4 | changed 69, proposed 990 |
 | scribus | 7678 | 7616 | 0 | 0 | blocked 2977 |
 | trail-sense | 2205 | 2142 | 206 | 0 | blocked 191, read-only 2 |
 
@@ -36,7 +36,7 @@ Antal avser lokala ögonblicksbilder. Språkligt lästa rader räknas separat fr
 - openatv/enigma2-7-0-po — 8576/8576 språkligt lästa, publicering {'verified': 2255}
 - openatv/metrixhd — 525/525 språkligt lästa, publicering {'verified': 164}
 - pokemon-studio/pokemon-studio — 2108/2108 språkligt lästa, publicering {'already-present': 9, 'verified': 18}
-- rebel-toolbox/rebel-documentation — 1680/16154 språkligt lästa, publicering {'verified': 1186}
+- rebel-toolbox/rebel-documentation — 2920/16154 språkligt lästa, publicering {'verified': 1186, 'proposed': 990, 'changed': 1}
 - rebel-toolbox/rebel-editor — 3104/3104 språkligt lästa, publicering {'verified': 2657, 'changed': 68, 'already-present': 4}
 - rebel-toolbox/rebel-engine-api — 0/11267 språkligt lästa, publicering {'verified': 690}
 - scribus/scribus-development — 7616/7678 språkligt lästa, publicering {'blocked': 2977}
