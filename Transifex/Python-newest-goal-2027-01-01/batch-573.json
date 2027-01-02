@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:a434f2ffda2efc4580b79e22076ef84d:l:sv",
+    "source": "Buffered Protocols can be used with any event loop method that supports `Streaming Protocols`_.",
+    "previous": "Buffrade protokoll kan användas med alla metoder för händelseslingor som stöder `Streaming Protocols`_.",
+    "proposal": "Buffrade protokoll kan användas med alla metoder för händelseslingor som stöder `Streaming Protocols`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:d4008e26ce06604f285e39f00d88ba69:l:sv",
+    "source": "``BufferedProtocol`` implementations allow explicit manual allocation and control of the receive buffer.  Event loops can then use the buffer provided by the protocol to avoid unnecessary data copies.  This can result in noticeable performance improvement for protocols that receive big amounts of data.  Sophisticated protocol implementations can significantly reduce the number of buffer allocations.",
+    "previous": "implementeringar av ``BufferedProtocol`` tillåter explicit manuell tilldelning och kontroll av mottagningsbufferten.  Händelseslingor kan då använda den buffert som tillhandahålls av protokollet för att undvika onödiga datakopior.  Detta kan resultera i märkbara prestandaförbättringar för protokoll som tar emot stora mängder data.  Sofistikerade protokollimplementeringar kan avsevärt minska antalet buffertallokeringar.",
+    "proposal": "Implementeringar av ``BufferedProtocol`` gör det möjligt att uttryckligen allokera och styra mottagningsbufferten manuellt. Händelseslingor kan då använda bufferten som protokollet tillhandahåller för att undvika onödiga datakopior. Det kan ge märkbara prestandaförbättringar för protokoll som tar emot stora mängder data. Avancerade protokollimplementationer kan minska antalet buffertallokeringar avsevärt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:d0302758db4f0e723b7b16ae670a11b5:l:sv",
+    "source": "The following callbacks are called on :class:`BufferedProtocol` instances:",
+    "previous": "Följande callbacks anropas på :class:`BufferedProtocol`\\-instanser:",
+    "proposal": "Följande återanrop görs på instanser av :class:`BufferedProtocol`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:3e6f569dc1333853390038d832469d46:l:sv",
+    "source": "Called to allocate a new receive buffer.",
+    "previous": "Anropas för att allokera en ny mottagningsbuffert.",
+    "proposal": "Anropas för att allokera en ny mottagningsbuffert.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:27e6591625c73bf622f1a6a91fd161d5:l:sv",
+    "source": "*sizehint* is the recommended minimum size for the returned buffer.  It is acceptable to return smaller or larger buffers than what *sizehint* suggests.  When set to -1, the buffer size can be arbitrary. It is an error to return a buffer with a zero size.",
+    "previous": "*sizehint* är den rekommenderade minimistorleken för den returnerade bufferten.  Det är acceptabelt att returnera mindre eller större buffertar än vad *sizehint* föreslår.  När den är satt till -1 kan buffertstorleken vara godtycklig. Det är ett fel att returnera en buffert med noll i storlek.",
+    "proposal": "*sizehint* är den rekommenderade minimistorleken för den returnerade bufferten.  Det är acceptabelt att returnera mindre eller större buffertar än vad *sizehint* föreslår.  När den är satt till -1 kan buffertstorleken vara godtycklig. Det är ett fel att returnera en buffert med noll i storlek.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:1d1d88a6692c0a95191381ddef593bf4:l:sv",
+    "source": "``get_buffer()`` must return an object implementing the :ref:`buffer protocol <bufferobjects>`.",
+    "previous": "``get_buffer()`` måste returnera ett objekt som implementerar :ref:`buffer protocol <bufferobjects>`.",
+    "proposal": "``get_buffer()`` måste returnera ett objekt som implementerar :ref:`buffer protocol <bufferobjects>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:39572559ad93191acfa4143d992f3aac:l:sv",
+    "source": "Called when the buffer was updated with the received data.",
+    "previous": "Anropas när bufferten har uppdaterats med de mottagna uppgifterna.",
+    "proposal": "Anropas när bufferten har uppdaterats med mottagna data.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:b24be0b6d9a4f4f6c6cbb4b75b9b90f7:l:sv",
+    "source": "*nbytes* is the total number of bytes that were written to the buffer.",
+    "previous": "*nbytes* är det totala antalet bytes som skrevs till bufferten.",
+    "proposal": "*nbytes* är det totala antalet byte som skrevs till bufferten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:96d855dd7ea80a702a3217860616dcf8:l:sv",
+    "source": "See the documentation of the :meth:`protocol.eof_received() <Protocol.eof_received>` method.",
+    "previous": "Se dokumentationen för metoden :meth:`protocol.eof_received() <Protocol.eof_received>`.",
+    "proposal": "Se dokumentationen för metoden :meth:`protocol.eof_received() <Protocol.eof_received>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:2be800b21ca29f082e7e069a842d9e75:l:sv",
+    "source": ":meth:`~BufferedProtocol.get_buffer` can be called an arbitrary number of times during a connection.  However, :meth:`protocol.eof_received() <Protocol.eof_received>` is called at most once and, if called, :meth:`~BufferedProtocol.get_buffer` and :meth:`~BufferedProtocol.buffer_updated` won't be called after it.",
+    "previous": ":meth:`~BufferedProtocol.get_buffer` kan anropas ett godtyckligt antal gånger under en anslutning.  Men :meth:`protocol.eof_received() <Protocol.eof_received>` anropas högst en gång och om den anropas kommer :meth:`~BufferedProtocol.get_buffer` och :meth:`~BufferedProtocol.buffer_updated` inte att anropas efter den.",
+    "proposal": ":meth:`~BufferedProtocol.get_buffer` kan anropas ett godtyckligt antal gånger under en anslutning.  Men :meth:`protocol.eof_received() <Protocol.eof_received>` anropas högst en gång och om den anropas kommer :meth:`~BufferedProtocol.get_buffer` och :meth:`~BufferedProtocol.buffer_updated` inte att anropas efter den.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:51b6a0147eed72ac736c30ca2e19a7b7:l:sv",
+    "source": "start -> connection_made\n    [-> get_buffer\n        [-> buffer_updated]?\n    ]*\n    [-> eof_received]?\n-> connection_lost -> end",
+    "previous": "start -> anslutning_gjord\n    [-> hämta_buffer\n        [-> buffert_uppdaterad]?\n    ]*\n    [-> eof_received]?\n-> anslutning_förlorad -> slut",
+    "proposal": "start -> connection_made\n    [-> get_buffer\n        [-> buffer_updated]?\n    ]*\n    [-> eof_received]?\n-> connection_lost -> end",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:f67a79c47a531bd21a1cf833ce535369:l:sv",
+    "source": "Datagram Protocols",
+    "previous": "Datagram-protokoll",
+    "proposal": "Datagramprotokoll",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:4ea209b9e92dc7e171f08758d1266374:l:sv",
+    "source": "Datagram Protocol instances should be constructed by protocol factories passed to the :meth:`loop.create_datagram_endpoint` method.",
+    "previous": "Datagram-protokollinstanser bör konstrueras av protokollfabriker som skickas till metoden :meth:`loop.create_datagram_endpoint`.",
+    "proposal": "Datagram-protokollinstanser bör konstrueras av protokollfabriker som skickas till metoden :meth:`loop.create_datagram_endpoint`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:216d69dd6d2aae729cafaaca41def997:l:sv",
+    "source": "Called when a datagram is received.  *data* is a bytes object containing the incoming data.  *addr* is the address of the peer sending the data; the exact format depends on the transport.",
+    "previous": "Anropas när ett datagram tas emot.  *data* är ett bytes-objekt som innehåller inkommande data.  *addr* är adressen till den peer som skickar data; det exakta formatet beror på transportmedlet.",
+    "proposal": "Anropas när ett datagram tas emot. *data* är ett bytes-objekt som innehåller inkommande data. *addr* är adressen till motparten som skickar data. Det exakta formatet beror på transporten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:3cd00bfb336d8932422fc3b3eca09599:l:sv",
+    "source": "Called when a previous send or receive operation raises an :class:`OSError`.  *exc* is the :class:`OSError` instance.",
+    "previous": "Anropas när en tidigare sändnings- eller mottagningsoperation ger upphov till ett :class:`OSError`.  *exc* är en instans av :class:`OSError`.",
+    "proposal": "Anropas när en tidigare sändnings- eller mottagningsoperation ger upphov till ett :class:`OSError`.  *exc* är en instans av :class:`OSError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:4e738e981bf5cf9932bbfdee7054f5ff:l:sv",
+    "source": "This method is called in rare conditions, when the transport (e.g. UDP) detects that a datagram could not be delivered to its recipient. In many conditions though, undeliverable datagrams will be silently dropped.",
+    "previous": "Denna metod anropas i sällsynta fall när transporten (t.ex. UDP) upptäcker att ett datagram inte kunde levereras till mottagaren. Under många förhållanden kommer dock datagram som inte kan levereras att släppas i tysthet.",
+    "proposal": "Metoden anropas i sällsynta fall när transporten (t.ex. UDP) upptäcker att ett datagram inte kunde levereras till mottagaren. Under många förhållanden kastas dock olevererbara datagram utan någon avisering.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:fb42eb6f9e4c9d6d95a1c0e3ee276855:l:sv",
+    "source": "On BSD systems (macOS, FreeBSD, etc.) flow control is not supported for datagram protocols, because there is no reliable way to detect send failures caused by writing too many packets.",
+    "previous": "På BSD-system (macOS, FreeBSD etc.) stöds inte flödeskontroll för datagramprotokoll, eftersom det inte finns något tillförlitligt sätt att upptäcka sändningsfel som orsakas av att för många paket skrivs.",
+    "proposal": "På BSD-system (macOS, FreeBSD osv.) stöds inte flödeskontroll för datagramprotokoll, eftersom det inte finns något tillförlitligt sätt att upptäcka sändningsfel som orsakas av att för många paket skrivs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:3bf04cadc7c34effadecd1fc9eca1aab:l:sv",
+    "source": "The socket always appears 'ready' and excess packets are dropped. An :class:`OSError` with ``errno`` set to :const:`errno.ENOBUFS` may or may not be raised; if it is raised, it will be reported to :meth:`DatagramProtocol.error_received` but otherwise ignored.",
+    "previous": "Uttaget verkar alltid \"klart\" och överflödiga paket släpps. Ett :class:`OSError` med ``errno`` satt till :const:`errno.ENOBUFS` kan eller inte kan uppstå; om det uppstår kommer det att rapporteras till :meth:`DatagramProtocol.error_received` men annars ignoreras.",
+    "proposal": "Sockeln verkar alltid vara ”redo” och överskjutande paket kastas. Ett :class:`OSError` med ``errno`` satt till :const:`errno.ENOBUFS` kan men behöver inte utlösas. Om det utlöses rapporteras det till :meth:`DatagramProtocol.error_received` men ignoreras i övrigt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:c0f5fb101317cf25d35df48eb33e9d38:l:sv",
+    "source": "Subprocess Protocols",
+    "previous": "Protokoll för delprocesser",
+    "proposal": "Protokoll för underprocesser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:b37c46e9656b1317f9fd976b1995f6ac:l:sv",
+    "source": "Subprocess Protocol instances should be constructed by protocol factories passed to the :meth:`loop.subprocess_exec` and :meth:`loop.subprocess_shell` methods.",
+    "previous": "Subprocessprotokollinstanser bör konstrueras av protokollfabriker som skickas till metoderna :meth:`loop.subprocess_exec` och :meth:`loop.subprocess_shell`.",
+    "proposal": "Subprocessprotokollinstanser bör konstrueras av protokollfabriker som skickas till metoderna :meth:`loop.subprocess_exec` och :meth:`loop.subprocess_shell`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:fda2c15676197437ef817ba3e86592b3:l:sv",
+    "source": "Called when the child process writes data into its stdout or stderr pipe.",
+    "previous": "Anropas när barnprocessen skriver data till sin stdout- eller stderr-pipeline.",
+    "proposal": "Anropas när barnprocessen skriver data till sitt stdout- eller stderr-rör.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:5b0ad9e51d8400ec50142e4a7a08636f:l:sv",
+    "source": "*fd* is the integer file descriptor of the pipe.",
+    "previous": "*fd* är pipens filbeskrivare i heltal.",
+    "proposal": "*fd* är rörets filbeskrivare som ett heltal.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:115fdd6dd87880d1ac5a06f8c5f314a9:l:sv",
+    "source": "*data* is a non-empty bytes object containing the received data.",
+    "previous": "*data* är ett icke-tomt bytesobjekt som innehåller de mottagna data.",
+    "proposal": "*data* är ett icke-tomt bytesobjekt som innehåller de mottagna data.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:0f43b812a60d0f59cf64c2c41a0e44a9:l:sv",
+    "source": "Called when one of the pipes communicating with the child process is closed.",
+    "previous": "Anropas när ett av de rör som kommunicerar med barnprocessen stängs.",
+    "proposal": "Anropas när ett av de rör som kommunicerar med barnprocessen stängs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:c3cb75efddcba59ff3240a8a99cfb041:l:sv",
+    "source": "*fd* is the integer file descriptor that was closed.",
+    "previous": "*fd* är den heltalsfilsbeskrivare som stängdes.",
+    "proposal": "*fd* är filbeskrivaren (ett heltal) för röret som stängdes.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:51d0956b5eb81e25bc61c1f27932e077:l:sv",
+    "source": "Called when the child process has exited.",
+    "previous": "Anropas när den underordnade processen har avslutats.",
+    "proposal": "Anropas när den underordnade processen har avslutats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:f35767d17e9616e1e80d2e91fbe67292:l:sv",
+    "source": "It can be called before :meth:`~SubprocessProtocol.pipe_data_received` and :meth:`~SubprocessProtocol.pipe_connection_lost` methods.",
+    "previous": "Den kan anropas före metoderna :meth:`~SubprocessProtocol.pipe_data_received` och :meth:`~SubprocessProtocol.pipe_connection_lost`.",
+    "proposal": "Den kan anropas före metoderna :meth:`~SubprocessProtocol.pipe_data_received` och :meth:`~SubprocessProtocol.pipe_connection_lost`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:fd05d7f6bfc90e815087880e8e915b43:l:sv",
+    "source": "Examples",
+    "previous": "Exempel",
+    "proposal": "Exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:9b2f6d0b10d415e3f43cbb6ae8e1a9c4:l:sv",
+    "source": "TCP Echo Server",
+    "previous": "TCP Echo-server",
+    "proposal": "TCP-ekoserver",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:434d8b6a4eed70076dd4a4a7c688c0c9:l:sv",
+    "source": "Create a TCP echo server using the :meth:`loop.create_server` method, send back received data, and close the connection::",
+    "previous": "Skapa en TCP-ekoserver med hjälp av metoden :meth:`loop.create_server`, skicka tillbaka mottagna data och stäng anslutningen::",
+    "proposal": "Skapa en TCP-ekoserver med hjälp av metoden :meth:`loop.create_server`, skicka tillbaka mottagna data och stäng anslutningen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:ac52fd380289efd4264785695baab56e:l:sv",
+    "source": "The :ref:`TCP echo server using streams <asyncio-tcp-echo-server-streams>` example uses the high-level :func:`asyncio.start_server` function.",
+    "previous": "I exemplet :ref:`TCP echo server using streams <asyncio-tcp-echo-server-streams>` används funktionen :func:`asyncio.start_server` på hög nivå.",
+    "proposal": "I exemplet :ref:`TCP-eko med strömmar <asyncio-tcp-echo-server-streams>` används högnivåfunktionen :func:`asyncio.start_server`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:93adc559af70e87e5615e18d272e92fb:l:sv",
+    "source": "TCP Echo Client",
+    "previous": "TCP Echo-klient",
+    "proposal": "TCP-ekoklient",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:c2c754b8cc20ad848f9bac17d777c716:l:sv",
+    "source": "A TCP echo client using the :meth:`loop.create_connection` method, sends data, and waits until the connection is closed::",
+    "previous": "En TCP-ekoklient som använder metoden :meth:`loop.create_connection`, skickar data och väntar tills anslutningen stängs::",
+    "proposal": "En TCP-ekoklient som använder metoden :meth:`loop.create_connection`, skickar data och väntar tills anslutningen stängs::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:d0ee34a9495b3cd9f2ea60b2710c2f62:l:sv",
+    "source": "The :ref:`TCP echo client using streams <asyncio-tcp-echo-client-streams>` example uses the high-level :func:`asyncio.open_connection` function.",
+    "previous": "I exemplet :ref:`TCP echo client using streams <asyncio-tcp-echo-client-streams>` används högnivåfunktionen :func:`asyncio.open_connection`.",
+    "proposal": "I exemplet :ref:`TCP-eko med strömmar <asyncio-tcp-echo-client-streams>` används högnivåfunktionen :func:`asyncio.open_connection`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:40ee7de76194f527c1b96cbe415d7f4d:l:sv",
+    "source": "UDP Echo Server",
+    "previous": "UDP Echo-server",
+    "proposal": "UDP-ekoserver",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:72302f366f36b3c5c594303fe7540715:l:sv",
+    "source": "A UDP echo server, using the :meth:`loop.create_datagram_endpoint` method, sends back received data::",
+    "previous": "En UDP-ekoserver, som använder metoden :meth:`loop.create_datagram_endpoint`, skickar tillbaka mottagna data::",
+    "proposal": "En UDP-ekoserver, som använder metoden :meth:`loop.create_datagram_endpoint`, skickar tillbaka mottagna data::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:4e4e22089ebd5c1dce14a8934c09dbfa:l:sv",
+    "source": "UDP Echo Client",
+    "previous": "UDP Echo-klient",
+    "proposal": "UDP-ekoklient",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:29610c5248e6d210d672122491d62e24:l:sv",
+    "source": "A UDP echo client, using the :meth:`loop.create_datagram_endpoint` method, sends data and closes the transport when it receives the answer::",
+    "previous": "En UDP-eko-klient, som använder metoden :meth:`loop.create_datagram_endpoint`, skickar data och stänger transporten när den får svaret::",
+    "proposal": "En UDP-ekoklient använder metoden :meth:`loop.create_datagram_endpoint` för att skicka data och stänger transporten när den får svaret::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:308cdfe3a0d8a48b89cbabb95bee0a80:l:sv",
+    "source": "import asyncio\n\n\nclass EchoClientProtocol:\n    def __init__(self, message, on_con_lost):\n        self.message = message\n        self.on_con_lost = on_con_lost\n        self.transport = None\n\n    def connection_made(self, transport):\n        self.transport = transport\n        print('Send:', self.message)\n        self.transport.sendto(self.message.encode())\n\n    def datagram_received(self, data, addr):\n        print(\"Received:\", data.decode())\n\n        print(\"Close the socket\")\n        self.transport.close()\n\n    def error_received(self, exc):\n        print('Error received:', exc)\n\n    def connection_lost(self, exc):\n        print(\"Connection closed\")\n        self.on_con_lost.set_result(True)\n\n\nasync def main():\n    # Get a reference to the event loop as we plan to use\n    # low-level APIs.\n    loop = asyncio.get_running_loop()\n\n    on_con_lost = loop.create_future()\n    message = \"Hello World!\"\n\n    transport, protocol = await loop.create_datagram_endpoint(\n        lambda: EchoClientProtocol(message, on_con_lost),\n        remote_addr=('127.0.0.1', 9999))\n\n    try:\n        await on_con_lost\n    finally:\n        transport.close()\n\n\nasyncio.run(main())",
+    "previous": "import asyncio\n\n\nclass EchoClientProtocol:\n    def __init__(self, message, on_con_lost):\n        self.message = message\n        self.on_con_lost = on_con_lost\n        self.transport = None\n\n    def connection_made(self, transport):\n        self.transport = transport\n        print('Send:', self.message)\n        self.transport.sendto(self.message.encode())\n\n    def datagram_received(self, data, addr):\n        print(\"Received:\", data.decode())\n\n        print(\"Close the socket\")\n        self.transport.close()\n\n    def error_received(self, exc):\n        print('Error received:', exc)\n\n    def connection_lost(self, exc):\n        print(\"Connection closed\")\n        self.on_con_lost.set_result(True)\n\n\nasync def main():\n    # Get a reference to the event loop as we plan to use\n    # low-level APIs.\n    loop = asyncio.get_running_loop()\n\n    on_con_lost = loop.create_future()\n    message = \"Hello World!\"\n\n    transport, protocol = await loop.create_datagram_endpoint(\n        lambda: EchoClientProtocol(message, on_con_lost),\n        remote_addr=('127.0.0.1', 9999))\n\n    try:\n        await on_con_lost\n    finally:\n        transport.close()\n\n\nasyncio.run(main())",
+    "proposal": "import asyncio\n\n\nclass EchoClientProtocol:\n    def __init__(self, message, on_con_lost):\n        self.message = message\n        self.on_con_lost = on_con_lost\n        self.transport = None\n\n    def connection_made(self, transport):\n        self.transport = transport\n        print('Send:', self.message)\n        self.transport.sendto(self.message.encode())\n\n    def datagram_received(self, data, addr):\n        print(\"Received:\", data.decode())\n\n        print(\"Close the socket\")\n        self.transport.close()\n\n    def error_received(self, exc):\n        print('Error received:', exc)\n\n    def connection_lost(self, exc):\n        print(\"Connection closed\")\n        self.on_con_lost.set_result(True)\n\n\nasync def main():\n    # Get a reference to the event loop as we plan to use\n    # low-level APIs.\n    loop = asyncio.get_running_loop()\n\n    on_con_lost = loop.create_future()\n    message = \"Hello World!\"\n\n    transport, protocol = await loop.create_datagram_endpoint(\n        lambda: EchoClientProtocol(message, on_con_lost),\n        remote_addr=('127.0.0.1', 9999))\n\n    try:\n        await on_con_lost\n    finally:\n        transport.close()\n\n\nasyncio.run(main())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:1ecc2eaff84d8ff8b1164f002880ed37:l:sv",
+    "source": "Connecting Existing Sockets",
+    "previous": "Anslutning av befintliga uttag",
+    "proposal": "Anslutning av befintliga socklar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
