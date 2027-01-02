@@ -1,0 +1,47 @@
+[
+  {
+    "source": "Seven core contributors and one board member met in Scotland, the birthplace of F-Droid, for the first in-person F-Droid team meeting.  One of the most pressing tasks we needed to take care of was setting up a contributor-controlled backup of all of our signing keys.  The requirements made it necessary to have a lengthy, in-person, consensus-driven planning session.  We found no good documentation of such a procedure, so we're going out on a limb here and publishing the general outline of our process.  This process was informally audited by multiple people with varying expertise before the public key was used to encrypt anything.",
+    "before": "Sju av centrala bidragsgivarna och en styrelseledamot träffades i Skottland, F-Droids födelseplats, för F-Droid-teamets första fysiska möte. En av de mest angelägna uppgifterna var att ordna en säkerhetskopia av alla våra signeringsnycklar som bidragsgivarna kontrollerar. Kraven gjorde det nödvändigt att ägna ett långt fysiskt möte åt gemensam planering med konsensus. Vi hittade ingen bra dokumentation av ett sådant förfarande, så vi tar risken att publicera en översikt över vår process. Flera personer med olika sakkunskap granskade informellt processen innan den publika nyckeln användes för att kryptera något.",
+    "after": "Sju av de centrala bidragsgivarna och en styrelseledamot träffades i Skottland, F-Droids födelseplats, för F-Droid-teamets första fysiska möte. En av de mest angelägna uppgifterna var att ordna en säkerhetskopia av alla våra signeringsnycklar under bidragsgivarnas kontroll. Kraven gjorde det nödvändigt att hålla ett längre fysiskt planeringsmöte där besluten fattades i samförstånd. Vi hittade ingen bra dokumentation av ett sådant förfarande, så vi tar risken att publicera en översikt över vår process. Flera personer med olika sakkunskap granskade informellt processen innan den publika nyckeln användes för att kryptera något."
+  },
+  {
+    "source": "F-Droid manages secret signing keys for thousands of apps.  Someone who has control over those keys could create malicious app releases that could be transparently installed as updates.  On top of that, [Android](https://developer.android.com/about/versions/pie/android-9.0#apk-key-rotation) does [not](https://guardianproject.info/2015/12/29/how-to-migrate-your-android-apps-signing-key/) make it [easy](https://anandbose.gitlab.io/android-development/2020/05/08/android-signing-key-rotation-explained/) to rotate to new signing keys, unlike TLS or Signal. So [these keys]({{ site.baseurl }}/docs/Signing_Process/) are very important to [protect]({{ site.baseurl }}/docs/Building_a_Signing_Server/).  They are also very important to backup, since the Android OS uses the signing key combined with the Application ID as the unique identifier to represent each installed app. This meeting gave us the perfect opportunity to create a new backup process that ensures that at least 4 trusted community members must be physically present in order to decrypt the backup of all the keys.  First, we started with the requirements:",
+    "before": "F-Droid förvaltar hemliga signeringsnycklar för tusentals appar. Den som kontrollerar nycklarna skulle kunna skapa skadliga apputgåvor som utan hinder kunde installeras som uppdateringar. Dessutom gör [Android](https://developer.android.com/about/versions/pie/android-9.0#apk-key-rotation) det [inte](https://guardianproject.info/2015/12/29/how-to-migrate-your-android-apps-signing-key/) [enkelt](https://anandbose.gitlab.io/android-development/2020/05/08/android-signing-key-rotation-explained/) att byta till nya signeringsnycklar, till skillnad från TLS eller Signal. Det är därför mycket viktigt att [skydda]({{ site.baseurl }}/docs/Building_a_Signing_Server/) [dessa nycklar]({{ site.baseurl }}/docs/Signing_Process/). Det är också mycket viktigt att säkerhetskopiera dem eftersom Android använder signeringsnyckeln tillsammans med appens ID som unik identifierare för varje installerad app. Mötet gav oss ett utmärkt tillfälle att skapa en ny process för säkerhetskopiering som kräver att minst fyra betrodda medlemmar i gemenskapen är fysiskt närvarande för att dekryptera säkerhetskopian av alla nycklar. Först fastställde vi kraven",
+    "after": "F-Droid förvaltar hemliga signeringsnycklar för tusentals appar. Den som kontrollerar nycklarna skulle kunna skapa skadliga apputgåvor som utan hinder kunde installeras som uppdateringar. Dessutom gör [Android](https://developer.android.com/about/versions/pie/android-9.0#apk-key-rotation) det [inte](https://guardianproject.info/2015/12/29/how-to-migrate-your-android-apps-signing-key/) [enkelt](https://anandbose.gitlab.io/android-development/2020/05/08/android-signing-key-rotation-explained/) att byta till nya signeringsnycklar, till skillnad från TLS eller Signal. Det är därför mycket viktigt att [skydda]({{ site.baseurl }}/docs/Building_a_Signing_Server/) [dessa nycklar]({{ site.baseurl }}/docs/Signing_Process/). Det är också mycket viktigt att säkerhetskopiera dem eftersom Android använder signeringsnyckeln tillsammans med appens ID som unik identifierare för varje installerad app. Mötet gav oss ett utmärkt tillfälle att skapa en ny process för säkerhetskopiering som kräver att minst fyra betrodda medlemmar i gemenskapen är fysiskt närvarande för att dekryptera säkerhetskopian av alla nycklar. Först fastställde vi kraven:"
+  },
+  {
+    "source": "Minimum of four participants to decrypt.",
+    "before": "Minst fyra deltagare för att dekryptera.",
+    "after": "Minst fyra deltagare för dekryptering."
+  },
+  {
+    "source": "Then we mapped out who was present:",
+    "before": "Sedan kartlade vi vilka som var närvarande",
+    "after": "Sedan kartlade vi vilka som var närvarande:"
+  },
+  {
+    "source": "Three roles for physical control: operator of the signing server, encrypted backup holder, passphrase shard holder.",
+    "before": "Tre roller för fysisk kontroll: Signeringsserverns operatör, innehavare av krypterade säkerhetskopior och innehavare av lösenfrasdelar.",
+    "after": "Tre roller för fysisk kontroll: operatör av signeringsservern, innehavare av krypterade säkerhetskopior och innehavare av lösenfrasdelar."
+  },
+  {
+    "source": "Each removeable storage device with a shard was physically handed each shard holder to pack in a tamper-evident envelope as the others observed.",
+    "before": "Varje flyttbar lagringsenhet med en del överlämnades personligen till sin innehavare, som packade den i ett kuvert som visar om det öppnats medan de andra såg på.",
+    "after": "Varje flyttbar lagringsenhet med en del överlämnades personligen till den person som skulle förvara den, som packade den i ett kuvert som visar om det öppnats medan de andra såg på."
+  },
+  {
+    "source": "All present were observers of each step of the process, and verbally confirmed their agreement.",
+    "before": "Alla närvarande observerade varje steg i processen och bekräftade muntligen att de var överens.",
+    "after": "Alla närvarande observerade varje steg i processen och bekräftade muntligen att de samtyckte."
+  },
+  {
+    "source": "Pieces from a minimum of two jurisdictions are required to decrypt: EU, Europe non-EU, US.",
+    "before": "Delar från minst två jurisdiktioner krävs för dekryptering. EU, övriga Europa och USA.",
+    "after": "För dekryptering krävs delar från minst två jurisdiktioner: EU, övriga Europa och USA."
+  },
+  {
+    "source": "Holding such important secrets also brings some unavoidable stresses to the people holding them. One key design goal was to create a protocol that did not add to the stress of any existing operators.  Furthermore, we aimed to keep the individual stress as low as possible for all roles in this protocol.  That makes it possible to empower volunteer contributors without overburdening them.",
+    "before": "Att förvara så viktiga hemligheter medför också en viss oundviklig stress för dem som förvarar dem. Ett viktigt mål var att skapa ett protokoll som inte ökade stressen för någon av de befintliga operatörerna. Vi ville dessutom hålla den individuella stressnivån så låg som möjligt för alla roller i protokollet. Då kan frivilliga bidragsgivare få ansvar utan att överbelastas.",
+    "after": "Att förvara så viktiga hemligheter medför också en viss oundviklig stress för dem som har hand om dem. Ett viktigt mål var att skapa ett protokoll som inte ökade stressen för någon av de befintliga operatörerna. Vi ville dessutom hålla den individuella stressnivån så låg som möjligt för alla roller i protokollet. Då kan frivilliga bidragsgivare få ansvar utan att överbelastas."
+  }
+]
