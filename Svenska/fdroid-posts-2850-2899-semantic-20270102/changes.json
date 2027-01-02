@@ -1,0 +1,44 @@
+[
+  {
+    "index": 2862,
+    "source": "An alternative that works with F-Droid is to include the open-source library [`Conscrypt`](https://github.com/google/conscrypt/). Bundling the library in AntennaPod was first proposed by @Slinger in a [pull request for AntennaPod](https://github.com/AntennaPod/AntennaPod/pull/4077). While bundling `Conscrypt` with an app is just as easy as using Google's `ProviderInstaller`, it has two major disadvantages:",
+    "context": null,
+    "before": "Ett alternativ som fungerar med F-Droid är att inkludera biblioteket med öppen källkod [`Conscrypt`](https://github.com/google/conscrypt/). Att paketera biblioteket med AntennaPod föreslogs först av @Slinger i en [pullbegäran till AntennaPod](https://github.com/AntennaPod/AntennaPod/pull/4077). Att paketera `Conscrypt` med en app är lika enkelt som att använda Googles `ProviderInstaller`, men det har två stora nackdelar:",
+    "after": "Ett alternativ som fungerar med F-Droid är att inkludera biblioteket med öppen källkod [`Conscrypt`](https://github.com/google/conscrypt/). Att paketera biblioteket med AntennaPod föreslogs först av @Slinger i en [pull request för AntennaPod](https://github.com/AntennaPod/AntennaPod/pull/4077). Att paketera `Conscrypt` med en app är lika enkelt som att använda Googles `ProviderInstaller`, men det har två stora nackdelar:"
+  },
+  {
+    "index": 2863,
+    "source": "App developers are forced to update the provider regularly. This is additional work for the maintainers and might cause trouble with apps that have a slow development cycle.",
+    "context": null,
+    "before": "Apputvecklarna måste uppdatera säkerhetsleverantören regelbundet. Det är extra arbete för underhållarna och kan ställa till problem för appar med en långsam utvecklingscykel.",
+    "after": "Apputvecklarna måste uppdatera säkerhetsprovidern regelbundet. Det är extra arbete för underhållarna och kan ställa till problem för appar med en långsam utvecklingscykel."
+  },
+  {
+    "index": 2865,
+    "source": "Fortunately, there is a solution for this! The idea is to write an open-source provider application (just like Google's provider) that does nothing but bundling `Conscrypt` and providing a stable API that allows other apps to load it. It can then be updated independently of apps like AntennaPod or F-Droid. The provider app could simply have a class with something like this:",
+    "context": null,
+    "before": "Lyckligtvis finns det en lösning! Idén är att skriva en leverantörsapp med öppen källkod, precis som Googles leverantör, som enbart paketerar `Conscrypt` och tillhandahåller ett stabilt API som låter andra appar ladda det. Den kan då uppdateras oberoende av appar som AntennaPod och F-Droid. Leverantörsappen skulle helt enkelt kunna ha en klass med något i stil med detta",
+    "after": "Lyckligtvis finns det en lösning! Idén är att skriva en leverantörsapp med öppen källkod, precis som Googles leverantör, som enbart paketerar `Conscrypt` och tillhandahåller ett stabilt API som låter andra appar ladda det. Den kan då uppdateras oberoende av appar som AntennaPod och F-Droid. Leverantörsappen skulle helt enkelt kunna ha en klass med något i stil med detta:"
+  },
+  {
+    "index": 2870,
+    "source": "Obviously, just including code from another app is a security risk. By including the provider, you execute foreign code in the context of your application. How do you verify that the provider is not malicious? There are some ways to verify that the provider can be trusted:",
+    "context": null,
+    "before": "Det är förstås en säkerhetsrisk att bara inkludera kod från en annan app. När du inkluderar leverantören kör du främmande kod i din egen applikations sammanhang. Hur kontrollerar du att leverantören inte är skadlig? Det finns några sätt att kontrollera att leverantören är tillförlitlig",
+    "after": "Det är förstås en säkerhetsrisk att bara inkludera kod från en annan app. När du inkluderar leverantören kör du främmande kod i din egen applikations kontext. Hur kontrollerar du att leverantören inte är skadlig? Det finns några sätt att kontrollera att leverantören är tillförlitlig:"
+  },
+  {
+    "index": 2873,
+    "source": "To me, the best solution seems to have a standalone app (like `org.fdroid.securityprovider`) that provides `Conscrypt`. This was also discussed on the [F-Droid Forum](https://forum.f-droid.org/t/lack-of-tls-1-2-breaking-apps-in-older-androids/9823) and originally suggested by `@bubu`. A trusted entity like F-Droid could build the provider and sign it with their keys. Those could then be verified by the calling apps that want to include `Conscrypt`.",
+    "context": null,
+    "before": "För mig verkar den bästa lösningen vara en fristående app (som `org.fdroid.securityprovider`) som tillhandahåller `Conscrypt`. Detta diskuterades också på [F-Droids forum](https://forum.f-droid.org/t/lack-of-tls-1-2-breaking-apps-in-older-androids/9823) och föreslogs ursprungligen av `@bubu`. En betrodd aktör som F-Droid skulle kunna bygga leverantören och signera den med sina nycklar. Dessa skulle sedan kunna verifieras av de anropande appar som vill inkludera `Conscrypt`.",
+    "after": "För mig verkar den bästa lösningen vara en fristående app (som `org.fdroid.securityprovider`) som tillhandahåller `Conscrypt`. Detta diskuterades också på [F-Droids forum](https://forum.f-droid.org/t/lack-of-tls-1-2-breaking-apps-in-older-androids/9823) och föreslogs ursprungligen av `@bubu`. En betrodd aktör som F-Droid skulle kunna bygga leverantören och signera den med sina nycklar. Nycklarna skulle sedan kunna verifieras av de anropande appar som vill inkludera `Conscrypt`."
+  },
+  {
+    "index": 2874,
+    "source": "I would love to see some movement in this direction. We should definitely explore the possibilities of a fully open-source security provider app. Unfortunately, I am pretty busy with maintaining AntennaPod. I am therefore not able to maintain the library and installer app. There is a proof-of-concept available on [GitHub Gist](https://gist.github.com/ByteHamster/f488f9993eeb6679c2b5f0180615d518) but it misses security checks. Also, it would probably be good to add some simple ways to prompt users to install the provider on TLS failures. If you are interested in making an open-source provider possible, have a look at the [F-Droid Forum](https://forum.f-droid.org/t/lack-of-tls-1-2-breaking-apps-in-older-androids/9823).",
+    "context": null,
+    "before": "Jag skulle gärna se att något hände på det här området. Vi bör definitivt undersöka möjligheterna med en säkerhetsleverantörsapp med helt öppen källkod. Tyvärr är jag ganska upptagen med att underhålla AntennaPod och kan därför inte underhålla biblioteket och installationsappen. Det finns ett konceptbevis på [GitHub Gist](https://gist.github.com/ByteHamster/f488f9993eeb6679c2b5f0180615d518), men det saknar säkerhetskontroller. Det vore också bra att lägga till enkla sätt att uppmana användarna att installera leverantören vid TLS-fel. Om du är intresserad av att möjliggöra en leverantör med öppen källkod kan du titta på [F-Droids forum](https://forum.f-droid.org/t/lack-of-tls-1-2-breaking-apps-in-older-androids/9823).",
+    "after": "Jag skulle gärna se att något hände på det här området. Vi bör definitivt undersöka möjligheterna med en säkerhetsleverantörsapp med helt öppen källkod. Tyvärr är jag ganska upptagen med att underhålla AntennaPod och kan därför inte underhålla biblioteket och installationsappen. Det finns en konceptdemonstration på [GitHub Gist](https://gist.github.com/ByteHamster/f488f9993eeb6679c2b5f0180615d518), men det saknar säkerhetskontroller. Det vore också bra att lägga till enkla sätt att uppmana användarna att installera leverantören vid TLS-fel. Om du är intresserad av att möjliggöra en leverantör med öppen källkod kan du titta på [F-Droids forum](https://forum.f-droid.org/t/lack-of-tls-1-2-breaking-apps-in-older-androids/9823)."
+  }
+]
