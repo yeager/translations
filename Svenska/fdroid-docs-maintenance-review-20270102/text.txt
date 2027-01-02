@@ -1,0 +1,14 @@
+Kommaseparerad lista över app-ID:n som den här appen tillhandahåller. Fältet var bara ett utkast och användes aldrig till något. Det stöddes varken i _index-v1.json_ eller i _.yml_-metadatafiler.
+F-Droid använder fördefinierade beteckningar som kallas [antifunktioner](../Anti-Features). De varnar för exempelvis begränsningar av användarens frihet eller integritet utan att nödvändigtvis utesluta apparna.
+Appen bör fungera och erbjuda alla funktioner som anges i beskrivningen.
+Om appen visar en webbplats i ett inbyggt skal bör den erbjuda inbyggda funktioner och förbättringar.
+__Hantering av beroenden__ Biblioteksberoenden måste byggas från källkod eller tillhandahållas i ett betrott Maven-förråd. För färdigbyggda SDK:er för Android och Flutter får `scanignore` användas tills paketeringen för Debian är klar.
+Appar som inte går att återskapa från källkod, exempelvis för att de kräver Play Services, eller som innehåller antifunktioner som inte har redovisats avvisas.
+Det är dock vanligt att versionen av _fdroidserver_ i det vanliga paketförrådet är inaktuell.
+Eftersom paketen i dessa distributioner kan vara nyare än de officiella på PyPI kan du kringgå problem med att lösa beroendena genom att installera beroendena i en separat virtuell miljö:
+F-Droid bygger på fri programvara och producerar enbart fri programvara. Vi föredrar generellt GNU-licenserna men överväger andra licenser i enskilda fall. Här är en grov översikt över licenserna som används i projektet.
+Beskrivningstexten och grafiken för varje app omfattas av en särskild licens från respektive projekt. Fri programvara bör också ha fria beskrivningar och fri grafik.
+Vi kontrollerar därför regelbundet om medlemmar i F-Droid-teamet fortfarande är aktiva, genom att kontrollera när de senast bidrog, och tar efter en tid bort de medlemmar som inte svarar på meddelanden. Syftet är att förbättra F-Droids kvalitet, inte att jaga utvecklare.
+Det här förutsätter att appen redan har en _.gitlab-ci.yml_ och att byggen körs i GitLab CI. Det fungerar också för forkar av huvudprojektet som har _.gitlab-ci.yml_.
+Lägg till ett _deploy_-steg i _.gitlab-ci.yml_ som bara skapar nattbygget som ska publiceras och sedan kör `fdroid nightly`. Till exempel:
+Lägg till ett _nightly_-steg i _.github/workflows/_ som bara skapar nattbygget som ska publiceras och sedan kör `fdroid nightly`. Till exempel:
