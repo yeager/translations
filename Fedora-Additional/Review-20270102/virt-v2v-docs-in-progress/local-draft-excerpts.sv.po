@@ -3346,6 +3346,670 @@ msgstr ""
 "annan gäst via SSH, om gästens diskar finns på blockenheter på värden."
 
 #. type: textblock
+#: docs/virt-v2v-input-xen.pod:125
+msgid ""
+"To tell if a Xen guest uses host block devices, look at the guest XML.  You "
+"will see:"
+msgstr ""
+"För att avgöra om en Xen-gäst använder blockenheter på värden tittar du i "
+"gästens XML. Du ser då följande:"
+
+#. type: verbatim
+#: docs/virt-v2v-input-xen.pod:128
+#, no-wrap
+msgid ""
+"  <disk type='block' device='disk'>\n"
+"    ...\n"
+"    <source dev='/dev/VG/guest'/>\n"
+"\n"
+msgstr ""
+"  <disk type='block' device='disk'>\n"
+"    ...\n"
+"    <source dev='/dev/VG/guest'/>\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v-input-xen.pod:132
+msgid ""
+"where C<type='block'>, C<source dev=> and C</dev/...> are all indications "
+"that the disk is located on a host block device."
+msgstr ""
+"där C<type='block'>, C<source dev=> och C</dev/...> alla tyder på att disken"
+" finns på en blockenhet på värden."
+
+#. type: textblock
+#: docs/virt-v2v-input-xen.pod:135
+msgid ""
+"This happens because the qemu ssh block driver that we use to access remote "
+"disks uses the ssh sftp protocol, and this protocol cannot correctly detect "
+"the size of host block devices."
+msgstr ""
+"Det beror på att qemus SSH-blockdrivrutin, som används för åtkomst till "
+"fjärrdiskar, använder SSH-protokollet sftp. Protokollet kan inte identifiera"
+" storleken på värdens blockenheter korrekt."
+
+#. type: textblock
+#: docs/virt-v2v-input-xen.pod:139
+msgid ""
+"The workaround is to copy the block device from the remote Xen server to a "
+"regular local file, copy the libvirt guest XML, adjust the C<disk> element "
+"to point to the local file, and use C<-i libvirtxml> mode instead."
+msgstr ""
+"Lösningen är att kopiera blockenheten från Xen-fjärrservern till en vanlig "
+"lokal fil, kopiera gästens libvirt-XML, ändra C<disk>-elementet så att det "
+"pekar på den lokala filen och i stället använda läget C<-i libvirtxml>."
+
+#. type: textblock
+#: docs/virt-v2v-output-local.pod:3
+msgid ""
+"virt-v2v-output-local - Using virt-v2v to convert guests to local files or "
+"libvirt"
+msgstr ""
+"virt-v2v-output-local – Använda virt-v2v för att konvertera gäster till "
+"lokala filer eller libvirt"
+
+#. type: verbatim
+#: docs/virt-v2v-output-local.pod:8
+#, no-wrap
+msgid ""
+" virt-v2v [-i* options] [-o libvirt] -os POOL\n"
+"\n"
+msgstr ""
+" virt-v2v [-i* options] [-o libvirt] -os POOL\n"
+"\n"
+
+#. type: verbatim
+#: docs/virt-v2v-output-local.pod:10
+#, no-wrap
+msgid ""
+" virt-v2v [-i* options] -o local -os DIRECTORY\n"
+"\n"
+msgstr ""
+" virt-v2v [-i* options] -o local -os DIRECTORY\n"
+"\n"
+
+#. type: verbatim
+#: docs/virt-v2v-output-local.pod:12
+#, no-wrap
+msgid ""
+" virt-v2v [-i* options] -o qemu -os DIRECTORY [-oo qemu-boot]\n"
+"\n"
+msgstr ""
+" virt-v2v [-i* options] -o qemu -os DIRECTORY [-oo qemu-boot]\n"
+"\n"
+
+#. type: verbatim
+#: docs/virt-v2v-output-local.pod:14
+#, no-wrap
+msgid ""
+" virt-v2v [-i* options] -o null\n"
+"\n"
+msgstr ""
+" virt-v2v [-i* options] -o null\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v-output-local.pod:18
+msgid ""
+"This page documents how to use L<virt-v2v(1)> to convert guests to local "
+"files or to a locally running libvirt instance.  There are four output modes"
+" you can select on the virt-v2v command line:"
+msgstr ""
+"Den här sidan beskriver hur L<virt-v2v(1)> används för att konvertera gäster"
+" till lokala filer eller en lokalt körande libvirt-instans. Du kan välja "
+"mellan fyra utdatalägen på virt-v2v-kommandoraden:"
+
+#. type: =item
+#: docs/virt-v2v-output-local.pod:24
+msgid "B<-o libvirt -os> C<POOL>"
+msgstr "B<-o libvirt -os> C<POOL>"
+
+#. type: =item
+#: docs/virt-v2v-output-local.pod:26
+msgid "B<-os> C<POOL>"
+msgstr "B<-os> C<POOL>"
+
+#. type: textblock
+#: docs/virt-v2v-output-local.pod:28
+msgid ""
+"This converts the guest to a libvirt directory pool call C<POOL>, and "
+"instantiates the guest in libvirt (but does not start it running).  See "
+"L</OUTPUT TO LIBVIRT> below."
+msgstr ""
+"Det här konverterar gästen till en libvirt-katalogpool med namnet C<POOL> "
+"och skapar gästen i libvirt utan att starta den. Se L</OUTPUT TO LIBVIRT> "
+"nedan."
+
+#. type: textblock
+#: docs/virt-v2v-output-local.pod:32
+msgid ""
+"I<-o libvirt> is the default if no I<-o> option is given, so you can omit "
+"it."
+msgstr ""
+"I<-o libvirt> är standard om du inte anger något I<-o>-alternativ, så du kan"
+" utelämna det."
+
+#. type: =item
+#: docs/virt-v2v-output-local.pod:35
+msgid "B<-o local -os> C<DIRECTORY>"
+msgstr "B<-o local -os> C<DIRECTORY>"
+
+#. type: textblock
+#: docs/virt-v2v-output-local.pod:37
+msgid ""
+"This converts the guest to files in C<DIRECTORY>.  A libvirt XML file is "
+"also created, but unlike I<-o libvirt> the guest is not instantiated in "
+"libvirt, only files are created."
+msgstr ""
+"Det här konverterar gästen till filer i C<DIRECTORY>. En libvirt-XML-fil "
+"skapas också, men till skillnad från I<-o libvirt> skapas ingen gästinstans "
+"i libvirt. Endast filer skapas."
+
+#. type: textblock
+#: docs/virt-v2v-output-local.pod:41
+msgid "The files will be called:"
+msgstr "Filerna får följande namn:"
+
+#. type: verbatim
+#: docs/virt-v2v-output-local.pod:43
+#, no-wrap
+msgid ""
+" NAME-sda, NAME-sdb, etc.      Guest disk(s).\n"
+" NAME.xml                      Libvirt XML.\n"
+"\n"
+msgstr ""
+" NAME-sda, NAME-sdb, etc.      Gästens diskar.\n"
+" NAME.xml                      Libvirt-XML.\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v-output-local.pod:46
+msgid "where C<NAME> is the guest name."
+msgstr "där C<NAME> är gästens namn."
+
+#. type: =item
+#: docs/virt-v2v-output-local.pod:48
+msgid "B<-o qemu -os> C<DIRECTORY>"
+msgstr "B<-o qemu -os> C<DIRECTORY>"
+
+#. type: =item
+#: docs/virt-v2v-output-local.pod:50
+msgid "B<-o qemu -os> C<DIRECTORY> B<-oo qemu-boot>"
+msgstr "B<-o qemu -os> C<DIRECTORY> B<-oo qemu-boot>"
+
+#. type: textblock
+#: docs/virt-v2v-output-local.pod:52
+msgid ""
+"This converts the guest to files in C<DIRECTORY>.  Unlike I<-o local> above,"
+" a shell script is created which contains the raw qemu command you would "
+"need to boot the guest.  However the shell script is not run, I<unless> you "
+"also add the I<-oo qemu-boot> option."
+msgstr ""
+"Det här konverterar gästen till filer i C<DIRECTORY>. Till skillnad från "
+"I<-o local> ovan skapas ett skalskript med det direkta qemu-kommandot som "
+"behövs för att starta gästen. Skalskriptet körs dock inte om du inte "
+"I<också> lägger till alternativet I<-oo qemu-boot>."
+
+#. type: =item
+#: docs/virt-v2v-output-local.pod:57
+msgid "B<-o null>"
+msgstr "B<-o null>"
+
+#. type: textblock
+#: docs/virt-v2v-output-local.pod:59
+msgid ""
+"The guest is converted, but the final result is thrown away and no metadata "
+"is created.  This is mainly useful for testing."
+msgstr ""
+"Gästen konverteras, men slutresultatet kastas bort och inga metadata skapas."
+" Det här är främst användbart för testning."
+
+#. type: =head1
+#: docs/virt-v2v-output-local.pod:64
+msgid "OUTPUT TO LIBVIRT"
+msgstr "UTDATA TILL LIBVIRT"
+
+#. type: textblock
+#: docs/virt-v2v-output-local.pod:66
+msgid ""
+"The I<-o libvirt> option lets you upload the converted guest to a libvirt-"
+"managed host.  There are several limitations:"
+msgstr ""
+"Med alternativet I<-o libvirt> kan du ladda upp den konverterade gästen till"
+" en värd som hanteras av libvirt. Det finns flera begränsningar."
+
+#. type: textblock
+#: docs/virt-v2v-output-local.pod:73
+msgid ""
+"You can only use a local libvirt connection [see below for how to workaround"
+" this]."
+msgstr ""
+"Du kan bara använda en lokal libvirt-anslutning [se nedan för en lösning]."
+
+#. type: textblock
+#: docs/virt-v2v-output-local.pod:78
+msgid ""
+"The I<-os pool> option must specify a directory pool, not anything more "
+"exotic such as iSCSI [but see below]."
+msgstr ""
+"Alternativet I<-os pool> måste ange en katalogpool, inte någon mer ovanlig "
+"typ som iSCSI [men se nedan]."
+
+#. type: textblock
+#: docs/virt-v2v-output-local.pod:83
+msgid "You can only upload to a KVM hypervisor."
+msgstr "Du kan bara ladda upp till en KVM-hypervisor."
+
+#. type: =head2
+#: docs/virt-v2v-output-local.pod:87
+msgid ""
+"Workaround for output to a remote libvirt instance and/or a non-directory "
+"storage pool"
+msgstr ""
+"Lösning för utdata till en fjärransluten libvirt-instans eller en "
+"lagringspool som inte är en katalogpool"
+
+#. type: textblock
+#: docs/virt-v2v-output-local.pod:94
+msgid ""
+"Use virt-v2v in I<-o local> mode to convert the guest disks and metadata "
+"into a local temporary directory:"
+msgstr ""
+"Använd virt-v2v i läget I<-o local> för att konvertera gästdiskarna och "
+"metadata till en lokal tillfällig katalog:"
+
+#. type: verbatim
+#: docs/virt-v2v-output-local.pod:97
+#, no-wrap
+msgid ""
+" virt-v2v [...] -o local -os /var/tmp\n"
+"\n"
+msgstr ""
+" virt-v2v [...] -o local -os /var/tmp\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v-output-local.pod:99
+msgid "This creates two (or more) files in F</var/tmp> called:"
+msgstr "Det här skapar två eller fler filer i F</var/tmp> med följande namn:"
+
+#. type: verbatim
+#: docs/virt-v2v-output-local.pod:101
+#, no-wrap
+msgid ""
+" /var/tmp/NAME.xml     # the libvirt XML (metadata)\n"
+" /var/tmp/NAME-sda     # the guest’s first disk\n"
+"\n"
+msgstr ""
+" /var/tmp/NAME.xml     # libvirt-XML (metadata)\n"
+" /var/tmp/NAME-sda     # gästens första disk\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v-output-local.pod:104
+msgid "(for C<NAME> substitute the guest’s name)."
+msgstr "(ersätt C<NAME> med gästens namn)."
+
+#. type: textblock
+#: docs/virt-v2v-output-local.pod:108
+msgid "Upload the converted disk(s) into the storage pool called C<POOL>:"
+msgstr "Ladda upp de konverterade diskarna till lagringspoolen C<POOL>:"
+
+#. type: verbatim
+#: docs/virt-v2v-output-local.pod:110
+#, no-wrap
+msgid ""
+" size=$(stat -c%s /var/tmp/NAME-sda)\n"
+" virsh vol-create-as POOL NAME-sda $size --format raw\n"
+" virsh vol-upload --pool POOL NAME-sda /var/tmp/NAME-sda\n"
+"\n"
+msgstr ""
+" size=$(stat -c%s /var/tmp/NAME-sda)\n"
+" virsh vol-create-as POOL NAME-sda $size --format raw\n"
+" virsh vol-upload --pool POOL NAME-sda /var/tmp/NAME-sda\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v-output-local.pod:116
+msgid ""
+"Edit F</var/tmp/NAME.xml> to change F</var/tmp/NAME-sda> to the pool name.  "
+"In other words, locate the following bit of XML:"
+msgstr ""
+"Redigera F</var/tmp/NAME.xml> så att F</var/tmp/NAME-sda> ändras till "
+"poolnamnet. Leta alltså upp följande del av XML-filen:"
+
+#. type: verbatim
+#: docs/virt-v2v-output-local.pod:119
+#, no-wrap
+msgid ""
+" <disk type='file' device='disk'>\n"
+"   <driver name='qemu' type='raw' />\n"
+"   <source file='/var/tmp/NAME-sda' />\n"
+"   <target dev='hda' bus='ide' />\n"
+" </disk>\n"
+"\n"
+msgstr ""
+" <disk type='file' device='disk'>\n"
+"   <driver name='qemu' type='raw' />\n"
+"   <source file='/var/tmp/NAME-sda' />\n"
+"   <target dev='hda' bus='ide' />\n"
+" </disk>\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v-output-local.pod:125
+msgid ""
+"and change two things: The C<type='file'> attribute must be changed to "
+"C<type='volume'>, and the C<E<lt>sourceE<gt>> element must be changed to "
+"include C<pool> and C<volume> attributes:"
+msgstr ""
+"och ändra två saker. Attributet C<type='file'> måste ändras till "
+"C<type='volume'> och elementet C<E<lt>sourceE<gt>> måste få attributen "
+"C<pool> och C<volume>:"
+
+#. type: verbatim
+#: docs/virt-v2v-output-local.pod:129
+#, no-wrap
+msgid ""
+" <disk type='volume' device='disk'>\n"
+"   ...\n"
+"   <source pool='POOL' volume='NAME-sda' />\n"
+"   ...\n"
+" </disk>\n"
+"\n"
+msgstr ""
+" <disk type='volume' device='disk'>\n"
+"   ...\n"
+"   <source pool='POOL' volume='NAME-sda' />\n"
+"   ...\n"
+" </disk>\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v-output-local.pod:137
+msgid "Define the final guest in libvirt:"
+msgstr "Definiera den slutliga gästen i libvirt:"
+
+#. type: verbatim
+#: docs/virt-v2v-output-local.pod:139
+#, no-wrap
+msgid ""
+" virsh define /var/tmp/NAME.xml\n"
+"\n"
+msgstr ""
+" virsh define /var/tmp/NAME.xml\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:3
+msgid ""
+"virt-v2v-output-openstack - Using virt-v2v to convert guests to OpenStack"
+msgstr ""
+"virt-v2v-output-openstack – Använda virt-v2v för att konvertera gäster till "
+"OpenStack"
+
+#. type: verbatim
+#: docs/virt-v2v-output-openstack.pod:13
+#, no-wrap
+msgid ""
+"ifelse(ENABLE_GLANCE, yes, `\n"
+" virt-v2v [-i* options] -o glance\n"
+"')\n"
+"\n"
+msgstr ""
+"ifelse(ENABLE_GLANCE, yes, `\n"
+" virt-v2v [-i* options] -o glance\n"
+"')\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:19
+msgid ""
+"This page documents how to use L<virt-v2v(1)> to convert guests to run on "
+"OpenStack."
+msgstr ""
+"Den här sidan beskriver hur L<virt-v2v(1)> används för att konvertera gäster"
+" som ska köras på OpenStack."
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:22
+msgid ""
+"ifelse(ENABLE_GLANCE, yes, ` There are two output modes you can select, but "
+"only I<-o openstack> should be used normally.  ')"
+msgstr ""
+"ifelse(ENABLE_GLANCE, yes, ` Det finns två utdatalägen att välja mellan, men"
+" normalt bör bara I<-o openstack> användas. ')"
+
+#. type: =item
+#: docs/virt-v2v-output-openstack.pod:29
+msgid "B<-o openstack> B<-oo server-id=>SERVER [...]"
+msgstr "B<-o openstack> B<-oo server-id=>SERVER [...]"
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:31
+msgid "Full description: L</OUTPUT TO OPENSTACK>"
+msgstr "Fullständig beskrivning: L</OUTPUT TO OPENSTACK>"
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:33
+msgid ""
+"This is the modern method for uploading to OpenStack via the REST API.  "
+"Guests can be directly converted into Cinder volumes."
+msgstr ""
+"Det här är den moderna metoden för att ladda upp till OpenStack via REST-"
+"API:t. Gäster kan konverteras direkt till Cinder-volymer."
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:36
+#: docs/virt-v2v-output-openstack.pod:188 docs/virt-v2v.pod:475
+#: docs/virt-v2v.pod:967 docs/virt-v2v.pod:1144
+msgid "ifelse(ENABLE_GLANCE, yes, `"
+msgstr "ifelse(ENABLE_GLANCE, yes, `"
+
+#. type: =item
+#: docs/virt-v2v-output-openstack.pod:38
+msgid "B<-o glance>"
+msgstr "B<-o glance>"
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:40
+msgid "Full description: L</OUTPUT TO GLANCE>"
+msgstr "Fullständig beskrivning: L</OUTPUT TO GLANCE>"
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:42
+msgid ""
+"This is the old method for uploading to Glance.  Unfortunately Glance is not"
+" well suited to storing converted guests (since virt-v2v deals with \"pets\""
+" not templated \"cattle\"), so this method is not recommended unless you "
+"really know what you are doing.  ')"
+msgstr ""
+"Det här är den äldre metoden för uppladdning till Glance. Glance lämpar sig "
+"tyvärr dåligt för lagring av konverterade gäster eftersom virt-v2v hanterar "
+"individuella gäster snarare än gäster från mallar. Metoden rekommenderas "
+"därför bara om du vet vad du gör.  ')"
+
+#. type: =head1
+#: docs/virt-v2v-output-openstack.pod:50
+msgid "OUTPUT TO OPENSTACK"
+msgstr "UTDATA TILL OPENSTACK"
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:52
+msgid "To output to OpenStack, use the I<-o openstack> option."
+msgstr ""
+"Använd alternativet I<-o openstack> för att skicka utdata till OpenStack."
+
+#. type: =head2
+#: docs/virt-v2v-output-openstack.pod:54
+msgid "OpenStack: Setting up a conversion appliance"
+msgstr "OpenStack: Konfigurera en konverteringsapparat"
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:56
+msgid ""
+"When virt-v2v is converting to OpenStack, it is unusual in that virt-v2v "
+"B<must> be running inside a virtual machine running on top of the OpenStack "
+"overcloud.  This virtual machine is called the \"conversion appliance\".  "
+"Note this virtual machine is unrelated to the guest which is being "
+"converted."
+msgstr ""
+"När virt-v2v konverterar till OpenStack är det speciella att virt-v2v "
+"B<måste> köras i en virtuell maskin ovanpå OpenStack-overcloud. Den här "
+"virtuella maskinen kallas ”konverteringsapparaten”. Observera att den inte "
+"är kopplad till gästen som konverteras."
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:62
+msgid ""
+"The reason for this is because to create Cinder volumes that will contain "
+"the guest data (for the converted guest) we must attach those Cinder volumes"
+" to an OpenStack virtual machine."
+msgstr ""
+"Orsaken är att de Cinder-volymer som ska innehålla den konverterade gästens "
+"data måste anslutas till en virtuell OpenStack-maskin för att kunna skapas."
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:66
+msgid ""
+"The C<openstack> command must be installed in the appliance.  We use it for "
+"communicating with OpenStack."
+msgstr ""
+"Kommandot C<openstack> måste vara installerat i apparaten. Det används för "
+"att kommunicera med OpenStack."
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:69
+msgid ""
+"When virt-v2v is running in the conversion appliance, you must supply the "
+"name or UUID of the conversion appliance to virt-v2v, eg:"
+msgstr ""
+"När virt-v2v körs i konverteringsapparaten måste du ange apparatens namn "
+"eller UUID till virt-v2v, till exempel:"
+
+#. type: verbatim
+#: docs/virt-v2v-output-openstack.pod:72
+#, no-wrap
+msgid ""
+" $ openstack server list\n"
+" +--------------------------------------+-----------+--------+\n"
+" | ID                                   | Name      | Status |\n"
+" +--------------------------------------+-----------+--------+\n"
+" | bbb0147a-44b9-4d19-9a9d-10ca9a984744 | test1     | ACTIVE |\n"
+" +--------------------------------------+-----------+--------+\n"
+"\n"
+msgstr ""
+" $ openstack server list\n"
+" +--------------------------------------+-----------+--------+\n"
+" | ID                                   | Name      | Status |\n"
+" +--------------------------------------+-----------+--------+\n"
+" | bbb0147a-44b9-4d19-9a9d-10ca9a984744 | test1     | ACTIVE |\n"
+" +--------------------------------------+-----------+--------+\n"
+"\n"
+
+#. type: verbatim
+#: docs/virt-v2v-output-openstack.pod:79
+#, no-wrap
+msgid ""
+" # virt-v2v [...] \\\n"
+"       -o openstack -oo server-id=bbb0147a-44b9-4d19-9a9d-10ca9a984744\n"
+"\n"
+msgstr ""
+" # virt-v2v [...] \\\n"
+"       -o openstack -oo server-id=bbb0147a-44b9-4d19-9a9d-10ca9a984744\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:82
+#: docs/virt-v2v-output-openstack.pod:105
+msgid "or:"
+msgstr "eller:"
+
+#. type: verbatim
+#: docs/virt-v2v-output-openstack.pod:84
+#, no-wrap
+msgid ""
+" # virt-v2v [...] -o openstack -oo server-id=test1\n"
+"\n"
+msgstr ""
+" # virt-v2v [...] -o openstack -oo server-id=test1\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:86
+msgid ""
+"You can run many parallel conversions inside a single conversion appliance "
+"if you want, subject to having enough resources available.  However "
+"OpenStack itself imposes a limit that you should be aware of: OpenStack "
+"cannot attach more than around 25 disks [the exact number varies with "
+"configuration] to a single appliance, and that limits the number of guests "
+"which can be converted in parallel, because each guest's disk must be "
+"attached to the appliance while being copied."
+msgstr ""
+"Du kan köra flera konverteringar parallellt i en enda konverteringsapparat "
+"om resurserna räcker till. OpenStack har dock en gräns som du bör känna "
+"till. Det går bara att ansluta ungefär 25 diskar till en och samma apparat "
+"[det exakta antalet beror på konfigurationen]. Det begränsar antalet gäster "
+"som kan konverteras parallellt eftersom varje gästs disk måste vara ansluten"
+" till apparaten medan den kopieras."
+
+#. type: =head2
+#: docs/virt-v2v-output-openstack.pod:94
+msgid "OpenStack: Authentication"
+msgstr "OpenStack: Autentisering"
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:96
+msgid ""
+"Converting to OpenStack requires access to the tenant (non-admin) API "
+"endpoints.  You will need to either set up your C<$OS_*> environment "
+"variables or use output options on the virt-v2v command line to authenticate"
+" with OpenStack."
+msgstr ""
+"Konvertering till OpenStack kräver åtkomst till API-slutpunkterna för "
+"projektet utan administratörsbehörighet. Du behöver antingen ställa in "
+"miljövariablerna C<$OS_*> eller använda utdataalternativ på "
+"virt-v2v-kommandoraden för att autentisera dig mot OpenStack."
+
+#. type: verbatim
+#: docs/virt-v2v-output-openstack.pod:103
+#, no-wrap
+msgid ""
+" export OS_USERNAME=admin\n"
+"\n"
+msgstr ""
+" export OS_USERNAME=admin\n"
+"\n"
+
+#. type: verbatim
+#: docs/virt-v2v-output-openstack.pod:107
+#, no-wrap
+msgid ""
+" virt-v2v [...] -o openstack -oo os-username=admin\n"
+"\n"
+msgstr ""
+" virt-v2v [...] -o openstack -oo os-username=admin\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:109
+msgid ""
+"are equivalent, and have the same effect as using I<--os-username> on the "
+"command line of OpenStack tools."
+msgstr ""
+"är likvärdiga och har samma effekt som I<--os-username> på kommandoraden för"
+" OpenStack-verktygen."
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:112
+msgid ""
+"Normally there is a file called F<overcloudrc> or F<keystonerc_admin> which "
+"you can simply C<source> to set everything up."
+msgstr ""
+"Det finns vanligtvis en fil som heter F<overcloudrc> eller "
+"F<keystonerc_admin> som du kan läsa in med C<source> för att ställa in allt."
+
+#. type: textblock
 #: docs/virt-v2v-output-openstack.pod:115
 msgid ""
 "If you need to copy F<overcloudrc> to another machine, check if it "
@@ -3359,6 +4023,407 @@ msgstr ""
 "behöva kopiera F<clouds.yaml> från F</etc/openstack/> eller "
 "F<$HOME/.config/openstack/> till den andra maskinen. Se avsnittet ”CLOUD "
 "CONFIGURATION” i handboken för OpenStack CLI."
+
+#. type: =head2
+#: docs/virt-v2v-output-openstack.pod:121
+msgid "OpenStack: Running as root"
+msgstr "OpenStack: Köra som root"
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:123
+msgid ""
+"Because virt-v2v must access Cinder volumes which are presented as F</dev> "
+"devices to the conversion appliance, virt-v2v must usually run as root in "
+"I<-o openstack> mode."
+msgstr ""
+"Eftersom virt-v2v måste komma åt Cinder-volymer som visas som "
+"F</dev>-enheter för konverteringsapparaten måste virt-v2v vanligtvis köras "
+"som root i läget I<-o openstack>."
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:127
+msgid ""
+"If you use C<sudo> to start virt-v2v and you are using environment variables"
+" for authentication, remember to use the C<sudo -E> option to preserve the "
+"environment."
+msgstr ""
+"Om du använder C<sudo> för att starta virt-v2v och miljövariabler för "
+"autentisering ska du komma ihåg att använda alternativet C<sudo -E> för att "
+"bevara miljön."
+
+#. type: =head2
+#: docs/virt-v2v-output-openstack.pod:131
+msgid "OpenStack: Guest ID"
+msgstr "OpenStack: Gäst-ID"
+
+#. type: verbatim
+#: docs/virt-v2v-output-openstack.pod:133
+#, no-wrap
+msgid ""
+" virt-v2v [...] -o openstack -oo guest-id=123-456-7890\n"
+"\n"
+msgstr ""
+" virt-v2v [...] -o openstack -oo guest-id=123-456-7890\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:135
+msgid ""
+"You may optionally specify I<-oo guest-id=...> on the command line.  The ID "
+"(which can be any string) is saved on each Cinder volume in the "
+"C<virt_v2v_guest_id> volume property."
+msgstr ""
+"Du kan ange I<-oo guest-id=...> på kommandoraden om du vill. ID:t, som kan "
+"vara valfri sträng, sparas på varje Cinder-volym i volymegenskapen "
+"C<virt_v2v_guest_id>."
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:139
+msgid ""
+"This can be used to find disks associated with a guest, or to associate "
+"which disks are related to which guests when converting many guests."
+msgstr ""
+"Det kan användas för att hitta diskar som hör till en gäst eller för att "
+"avgöra vilka diskar som hör till vilka gäster när du konverterar många "
+"gäster."
+
+#. type: =head2
+#: docs/virt-v2v-output-openstack.pod:150
+msgid "OpenStack: Converting a guest"
+msgstr "OpenStack: Konvertera en gäst"
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:152
+msgid "The final command to convert the guest, running as root, will be:"
+msgstr ""
+"Det slutliga kommandot för att konvertera gästen som root blir följande:"
+
+#. type: verbatim
+#: docs/virt-v2v-output-openstack.pod:154
+#, no-wrap
+msgid ""
+" # virt-v2v [-i options ...] \\\n"
+"       -o openstack -oo server-id=NAME|UUID [-oo guest-id=ID]\n"
+"\n"
+msgstr ""
+" # virt-v2v [-i options ...] \\\n"
+"       -o openstack -oo server-id=NAME|UUID [-oo guest-id=ID]\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:157
+msgid "If you include authentication options on the command line then:"
+msgstr ""
+"Om du anger autentiseringsalternativ på kommandoraden gäller följande:"
+
+#. type: verbatim
+#: docs/virt-v2v-output-openstack.pod:159
+#, no-wrap
+msgid ""
+" # virt-v2v [-i options ...] \\\n"
+"       -o openstack -oo server-id=NAME|UUID -oo os-username=admin [etc]\n"
+"\n"
+msgstr ""
+" # virt-v2v [-i options ...] \\\n"
+"       -o openstack -oo server-id=NAME|UUID -oo os-username=admin [etc]\n"
+"\n"
+
+#. type: =head2
+#: docs/virt-v2v-output-openstack.pod:162
+msgid "OpenStack: Booting the guest"
+msgstr "OpenStack: Starta gästen"
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:164
+msgid ""
+"Guests are converted as Cinder volume(s) (one volume per disk in the "
+"original guest).  To boot them use the C<openstack server create --volume> "
+"option:"
+msgstr ""
+"Gäster konverteras till Cinder-volymer, en volym per disk i den ursprungliga"
+" gästen. För att starta dem använder du alternativet C<openstack server "
+"create --volume>:"
+
+#. type: verbatim
+#: docs/virt-v2v-output-openstack.pod:168
+#, no-wrap
+msgid ""
+" $ openstack volume list\n"
+" +--------------------------------------+---------------+-----------+\n"
+" | ID                                   | Name          | Status    |\n"
+" +--------------------------------------+---------------+-----------+\n"
+" | c4d06d15-22ef-462e-9eff-ab54ab285a1f | fedora-27-sda | available |\n"
+" +--------------------------------------+---------------+-----------+\n"
+" $ openstack server create \\\n"
+"       --flavor x1.small \\\n"
+"       --volume c4d06d15-22ef-462e-9eff-ab54ab285a1f \\\n"
+"       myguest\n"
+" $ openstack console url show myguest\n"
+"\n"
+msgstr ""
+" $ openstack volume list\n"
+" +--------------------------------------+---------------+-----------+\n"
+" | ID                                   | Name          | Status    |\n"
+" +--------------------------------------+---------------+-----------+\n"
+" | c4d06d15-22ef-462e-9eff-ab54ab285a1f | fedora-27-sda | available |\n"
+" +--------------------------------------+---------------+-----------+\n"
+" $ openstack server create \\\n"
+"       --flavor x1.small \\\n"
+"       --volume c4d06d15-22ef-462e-9eff-ab54ab285a1f \\\n"
+"       myguest\n"
+" $ openstack console url show myguest\n"
+"\n"
+
+#. type: =head2
+#: docs/virt-v2v-output-openstack.pod:180
+msgid "OpenStack: Other conversion options"
+msgstr "OpenStack: Andra konverteringsalternativ"
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:182
+msgid ""
+"To specify the Cinder volume type, use I<-os>.  If not specified then no "
+"Cinder volume type is used."
+msgstr ""
+"Använd I<-os> för att ange Cinder-volymtypen. Om du inte anger någon typ "
+"används ingen Cinder-volymtyp."
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:185
+msgid ""
+"The following options are B<not> supported with OpenStack: I<-oa>, I<-of>."
+msgstr "Följande alternativ stöds B<inte> med OpenStack: I<-oa>, I<-of>."
+
+#. type: =head1
+#: docs/virt-v2v-output-openstack.pod:190
+msgid "OUTPUT TO GLANCE"
+msgstr "UTDATA TILL GLANCE"
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:192
+msgid ""
+"Note this is a legacy option.  In most cases you should use L</OUTPUT TO "
+"OPENSTACK> instead."
+msgstr ""
+"Observera att det här är ett äldre alternativ. I de flesta fall bör du "
+"använda L</OUTPUT TO OPENSTACK> i stället."
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:195
+msgid "To output to OpenStack Glance, use the I<-o glance> option."
+msgstr ""
+"Använd alternativet I<-o glance> för att skicka utdata till OpenStack "
+"Glance."
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:197
+msgid ""
+"This runs the L<glance(1)> CLI program which must be installed on the "
+"virt-v2v conversion host.  For authentication to work, you will need to set "
+"C<OS_*> environment variables.  See L</OpenStack: Authentication> above."
+msgstr ""
+"Det här kör CLI-programmet L<glance(1)> som måste vara installerat på "
+"virt-v2v-konverteringsvärden. För att autentiseringen ska fungera måste du "
+"ställa in miljövariablerna C<OS_*>. Se L</OpenStack: Authentication> ovan."
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:202
+msgid ""
+"Virt-v2v adds metadata for the guest to Glance, describing such things as "
+"the guest operating system and what drivers it requires.  The command "
+"C<glance image-show> will display the metadata as \"Property\" fields such "
+"as C<os_type> and C<hw_disk_bus>."
+msgstr ""
+"Virt-v2v lägger till metadata för gästen i Glance som bland annat beskriver "
+"gästens operativsystem och vilka drivrutiner det behöver. Kommandot C<glance"
+" image-show> visar metadata som fält av typen ”Property”, till exempel "
+"C<os_type> och C<hw_disk_bus>."
+
+#. type: =head2
+#: docs/virt-v2v-output-openstack.pod:207
+msgid "Glance and sparseness"
+msgstr "Glance och glesa avbildningar"
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:209
+msgid ""
+"Glance image upload doesn’t appear to correctly handle sparseness.  For this"
+" reason, using qcow2 will be faster and use less space on the Glance server."
+"  Use the virt-v2v S<I<-of qcow2>> option."
+msgstr ""
+"Uppladdning av avbildningar i Glance verkar inte hantera glesa filer "
+"korrekt. Med qcow2 går det därför snabbare och går åt mindre utrymme på "
+"Glance-servern. Använd alternativet virt-v2v S<I<-of qcow2>>."
+
+#. type: =head2
+#: docs/virt-v2v-output-openstack.pod:213
+msgid "Glance and multiple disks"
+msgstr "Glance och flera diskar"
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:215
+msgid ""
+"If the guest has a single disk, then the name of the disk in Glance will be "
+"the name of the guest.  You can control this using the I<-on> option."
+msgstr ""
+"Om gästen har en enda disk får disken i Glance samma namn som gästen. Du kan"
+" styra detta med alternativet I<-on>."
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:219
+msgid ""
+"Glance doesn’t have a concept of associating multiple disks with a single "
+"guest, and Nova doesn’t allow you to boot a guest from multiple Glance disks"
+" either.  If the guest has multiple disks, then the first (assumed to be the"
+" system disk) will have the name of the guest, and the second and subsequent"
+" data disks will be called C<I<guestname>-disk2>, C<I<guestname>-disk3> etc."
+"  It may be best to leave the system disk in Glance, and import the data "
+"disks to Cinder.  ')"
+msgstr ""
+"Glance har inget begrepp för att koppla flera diskar till en enda gäst, och "
+"Nova låter dig inte heller starta en gäst från flera Glance-diskar. Om "
+"gästen har flera diskar får den första, som antas vara systemdisken, gästens"
+" namn. Den andra och efterföljande datadiskar får namnen "
+"C<I<guestname>-disk2>, C<I<guestname>-disk3> och så vidare. Det kan vara "
+"bäst att låta systemdisken vara kvar i Glance och importera datadiskarna "
+"till Cinder.  ')"
+
+#. type: textblock
+#: docs/virt-v2v-output-openstack.pod:230
+msgid ""
+"L<virt-v2v(1)>, ifelse(ENABLE_GLANCE, yes, L<glance(1)>,)  "
+"L<https://docs.openstack.org/python-"
+"openstackclient/latest/cli/man/openstack.html>."
+msgstr ""
+"L<virt-v2v(1)>, ifelse(ENABLE_GLANCE, yes, L<glance(1)>,)  "
+"L<https://docs.openstack.org/python-"
+"openstackclient/latest/cli/man/openstack.html>."
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:3
+msgid "virt-v2v-output-ovirt - Using virt-v2v to convert guests to oVirt"
+msgstr ""
+"virt-v2v-output-ovirt – Använda virt-v2v för att konvertera gäster till "
+"oVirt"
+
+#. type: verbatim
+#: docs/virt-v2v-output-ovirt.pod:7
+#, no-wrap
+msgid ""
+" virt-v2v [-i* options] -o ovirt-upload [-oc ENGINE_URL] -os STORAGE\n"
+"                        [-op PASSWORD] [-of raw]\n"
+"                        [-oo ovirt-cafile=FILE]\n"
+"                        [-oo ovirt-cluster=CLUSTER]\n"
+"                        [-oo ovirt-proxy]\n"
+"                        [-oo ovirt-disk-uuid=UUID ...]\n"
+"                        [-oo ovirt-verifypeer]\n"
+"\n"
+msgstr ""
+" virt-v2v [-i* options] -o ovirt-upload [-oc ENGINE_URL] -os STORAGE\n"
+"                        [-op PASSWORD] [-of raw]\n"
+"                        [-oo ovirt-cafile=FILE]\n"
+"                        [-oo ovirt-cluster=CLUSTER]\n"
+"                        [-oo ovirt-proxy]\n"
+"                        [-oo ovirt-disk-uuid=UUID ...]\n"
+"                        [-oo ovirt-verifypeer]\n"
+"\n"
+
+#. type: verbatim
+#: docs/virt-v2v-output-ovirt.pod:15
+#, no-wrap
+msgid ""
+" virt-v2v [-i* options] -o ovirt -os [esd:/path|/path]\n"
+"\n"
+msgstr ""
+" virt-v2v [-i* options] -o ovirt -os [esd:/path|/path]\n"
+"\n"
+
+#. type: verbatim
+#: docs/virt-v2v-output-ovirt.pod:17
+#, no-wrap
+msgid ""
+" virt-v2v [-i* options] -o vdsm\n"
+"                        [-oo vdsm-image-uuid=UUID]\n"
+"                        [-oo vdsm-vol-uuid=UUID]\n"
+"                        [-oo vdsm-vm-uuid=UUID]\n"
+"                        [-oo vdsm-ovf-output=DIR]\n"
+"\n"
+msgstr ""
+" virt-v2v [-i* options] -o vdsm\n"
+"                        [-oo vdsm-image-uuid=UUID]\n"
+"                        [-oo vdsm-vol-uuid=UUID]\n"
+"                        [-oo vdsm-vm-uuid=UUID]\n"
+"                        [-oo vdsm-ovf-output=DIR]\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:25
+msgid ""
+"This page documents how to use L<virt-v2v(1)> to convert guests to an oVirt "
+"management instance.  There are three output modes that you can select, but "
+"only I<-o ovirt-upload> should be used normally, the other two are "
+"deprecated:"
+msgstr ""
+"Den här sidan beskriver hur L<virt-v2v(1)> används för att konvertera gäster"
+" till en oVirt-hanteringsinstans. Det finns tre utdatalägen att välja "
+"mellan, men normalt bör bara I<-o ovirt-upload> användas. De andra två är "
+"föråldrade."
+
+#. type: =item
+#: docs/virt-v2v-output-ovirt.pod:32
+msgid "B<-o ovirt-upload> B<-os> STORAGE"
+msgstr "B<-o ovirt-upload> B<-os> STORAGE"
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:34
+msgid "Full description: L</OUTPUT TO OVIRT>"
+msgstr "Fullständig beskrivning: L</OUTPUT TO OVIRT>"
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:36
+msgid ""
+"This is the modern method for uploading to oVirt via the REST API.  It "
+"requires oVirt E<ge> 4.2."
+msgstr ""
+"Det här är den moderna metoden för att ladda upp till oVirt via REST-API:t. "
+"Den kräver oVirt E<ge> 4.2."
+
+#. type: =item
+#: docs/virt-v2v-output-ovirt.pod:39
+msgid "B<-o ovirt> B<-os> esd:/path"
+msgstr "B<-o ovirt> B<-os> esd:/path"
+
+#. type: =item
+#: docs/virt-v2v-output-ovirt.pod:41
+msgid "B<-o ovirt> B<-os> /path"
+msgstr "B<-o ovirt> B<-os> /path"
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:43
+msgid "Full description: L</OUTPUT TO EXPORT STORAGE DOMAIN>"
+msgstr "Fullständig beskrivning: L</OUTPUT TO EXPORT STORAGE DOMAIN>"
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:45
+msgid ""
+"This is the old method for uploading to oVirt via the Export Storage Domain "
+"(ESD).  The ESD can either be accessed over NFS (using the I<-os esd:/path> "
+"form) or if you have already NFS-mounted it somewhere specify the path to "
+"the mountpoint as I<-os /path>."
+msgstr ""
+"Det här är den äldre metoden för uppladdning till oVirt via Export Storage "
+"Domain (ESD). Du kan antingen komma åt ESD via NFS med formen I<-os "
+"esd:/path> eller, om du redan har NFS-monterat den, ange sökvägen till "
+"monteringspunkten som I<-os /path>."
+
+#. type: textblock
+#: docs/virt-v2v-output-ovirt.pod:50
+msgid ""
+"The Export Storage Domain was deprecated in oVirt 4, and so we expect that "
+"this method will stop working at some point in the future."
+msgstr ""
+"Export Storage Domain förklarades föråldrad i oVirt 4, så vi räknar med att "
+"metoden kommer att sluta fungera någon gång i framtiden."
 
 #. type: textblock
 #: docs/virt-v2v-release-notes-2.12.pod:103
