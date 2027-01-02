@@ -1,0 +1,12 @@
+Olika versioner av `aapt` ger olika resultat, bland annat i XML och i namnen på underkatalogerna i _res/_
+Behovet av diskutrymme växer med varje ny apputgåva.
+Kör helst dessa kommandon i en terminalmultiplexer, exempelvis `screen` eller `tmux`, eftersom de tar en stund att slutföra. Med `--info=progress2` kan du se hur arbetet fortskrider.
+Inaktivera sedan alla andra speglar, dra nedåt för att uppdatera indexet och bläddra sedan bland apparna för att installera några av dem.
+När kärnteamet bedömer att spegeln är tillförlitlig tas den med i den officiella listan.
+Vidarebefordra felmeddelanden från cron-jobb så att du får veta om synkroniseringen misslyckas.
+Övervaka spegeln så att du märker om den går ned, helst genom att kontrollera att ett visst nyckelord finns i _/srv/mymirror.org/htdocs/fdroid/repo/index-v1.jar_.
+Ett förråd definieras framför allt av sin unika signeringsnyckel
+Det nuvarande systemet är redan en stabil grund, men flera förbättringar vore rimliga att genomföra:
+För _f-droid.org_ sker all signering av appar på en särskild dator som är helt nätverksisolerad och frånkopplad.
+Appbeskrivningarna skickas in av alla slags personer och kan också hämtas från appens källkodsförråd. Dessa uppgifter skickas i slutändan till Android-klienten eller användarens webbläsare via _f-droid.org_.
+För att förenkla arbetet med metadatafiler kan du köra `fdroid update` med alternativet `-c`. Det skapar enkla mallar för de metadatafiler som saknas. Sedan kan du redigera dem och fylla i uppgifterna.
