@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:28e455db7701b184a02459b1cbf906f8:l:sv",
+    "source": "The :dfn:`type` of the exception is the exception instance's class, the :dfn:`value` is the instance itself.",
+    "previous": "Undantagets :dfn:`type` är undantagsinstansens klass, och :dfn:`value` är själva instansen.",
+    "proposal": "Undantagets :dfn:`type` är undantagsinstansens klass, och :dfn:`value` är själva instansen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:df1e691737cc7354f6a90cbff7f8e10f:l:sv",
+    "source": "A traceback object is normally created automatically when an exception is raised and attached to it as the :attr:`~BaseException.__traceback__` attribute. You can create an exception and set your own traceback in one step using the :meth:`~BaseException.with_traceback` exception method (which returns the same exception instance, with its traceback set to its argument), like so::",
+    "previous": "Ett traceback-objekt skapas normalt automatiskt när ett undantag uppstår och kopplas till det som attributet :attr:`~BaseException.__traceback__`. Du kan skapa ett undantag och ställa in din egen traceback i ett steg med hjälp av undantagsmetoden :meth:`~BaseException.with_traceback` (som returnerar samma undantagsinstans, med dess traceback inställd på sitt argument), så här::",
+    "proposal": "Ett traceback-objekt skapas normalt automatiskt när ett undantag kastas och kopplas till det som attributet :attr:`~BaseException.__traceback__`. Du kan skapa ett undantag och ange dess traceback i ett steg med undantagsmetoden :meth:`~BaseException.with_traceback` (som returnerar samma undantagsinstans med dess traceback satt till metodens argument), så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:e0a3c1aacc2475bd9b72d15d081d8fdd:l:sv",
+    "source": "raise Exception(\"foo occurred\").with_traceback(tracebackobj)",
+    "previous": "raise Exception(\"foo inträffade\").with_traceback(tracebackobj)",
+    "proposal": "raise Exception(\"foo occurred\").with_traceback(tracebackobj)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:e49906892636cc0f6cf68421febb1746:l:sv",
+    "source": "The ``from`` clause is used for exception chaining: if given, the second *expression* must be another exception class or instance. If the second expression is an exception instance, it will be attached to the raised exception as the :attr:`~BaseException.__cause__` attribute (which is writable). If the expression is an exception class, the class will be instantiated and the resulting exception instance will be attached to the raised exception as the :attr:`!__cause__` attribute. If the raised exception is not handled, both exceptions will be printed:",
+    "previous": "Klausulen ``from`` används för exception chaining: om den ges måste det andra *uttrycket* vara en annan exceptionklass eller -instans. Om det andra uttrycket är en undantagsinstans kommer den att kopplas till det uppkomna undantaget som attributet :attr:`~BaseException.__cause__` (som är skrivbart). Om uttrycket är en undantagsklass instansieras klassen och den resulterande undantagsinstansen kopplas till det uppkomna undantaget som attributet :attr:`!__cause__`. Om det uppkomna undantaget inte hanteras skrivs båda undantagen ut:",
+    "proposal": "Klausulen ``from`` används för att kedja undantag. Om det andra *uttrycket* anges måste det vara en annan undantagsklass eller -instans. Om det andra uttrycket är en undantagsinstans kopplas den till det kastade undantaget som attributet :attr:`~BaseException.__cause__` (som är skrivbart). Om uttrycket är en undantagsklass instansieras klassen och den resulterande undantagsinstansen kopplas till det kastade undantaget som attributet :attr:`!__cause__`. Om det kastade undantaget inte hanteras skrivs båda undantagen ut:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:bf0d252a9d8f47b767c5b98ad158557c:l:sv",
+    "source": ">>> try:\n...     print(1 / 0)\n... except Exception as exc:\n...     raise RuntimeError(\"Something bad happened\") from exc\n...\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\n    print(1 / 0)\n          ~~^~~\nZeroDivisionError: division by zero\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\n    raise RuntimeError(\"Something bad happened\") from exc\nRuntimeError: Something bad happened",
+    "previous": ">>> try:\n...     print(1 / 0)\n... except Exception as exc:\n...     raise RuntimeError(\"Something bad happened\") from exc\n...\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\n    print(1 / 0)\n          ~~^~~\nZeroDivisionError: division by zero\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\n    raise RuntimeError(\"Something bad happened\") from exc\nRuntimeError: Something bad happened",
+    "proposal": ">>> try:\n...     print(1 / 0)\n... except Exception as exc:\n...     raise RuntimeError(\"Something bad happened\") from exc\n...\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\n    print(1 / 0)\n          ~~^~~\nZeroDivisionError: division by zero\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\n    raise RuntimeError(\"Something bad happened\") from exc\nRuntimeError: Something bad happened",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:b02929607c6c43b997eff6c40673eaa1:l:sv",
+    "source": "A similar mechanism works implicitly if a new exception is raised when an exception is already being handled.  An exception may be handled when an :keyword:`except` or :keyword:`finally` clause, or a :keyword:`with` statement, is used.  The previous exception is then attached as the new exception's :attr:`~BaseException.__context__` attribute:",
+    "previous": "En liknande mekanism fungerar implicit om ett nytt undantag tas upp när ett undantag redan håller på att hanteras.  Ett undantag kan hanteras när en :keyword:`except`\\- eller :keyword:`finally`\\-sats, eller en :keyword:`with`\\-sats, används.  Det tidigare undantaget bifogas då som det nya undantagets :attr:`~BaseException.__context__`\\-attribut:",
+    "proposal": "En liknande mekanism fungerar implicit om ett nytt undantag kastas när ett undantag redan hanteras. Ett undantag kan hanteras i en :keyword:`except`- eller :keyword:`finally`-klausul eller en :keyword:`with`-sats. Det föregående undantaget kopplas då till det nya undantaget som attributet :attr:`~BaseException.__context__`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:acdd54c7e51eb7231f8ee3398702b3ed:l:sv",
+    "source": ">>> try:\n...     print(1 / 0)\n... except:\n...     raise RuntimeError(\"Something bad happened\")\n...\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\n    print(1 / 0)\n          ~~^~~\nZeroDivisionError: division by zero\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\n    raise RuntimeError(\"Something bad happened\")\nRuntimeError: Something bad happened",
+    "previous": ">>> try:\n...     print(1 / 0)\n... except:\n...     raise RuntimeError(\"Something bad happened\")\n...\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\n    print(1 / 0)\n          ~~^~~\nZeroDivisionError: division by zero\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\n    raise RuntimeError(\"Something bad happened\")\nRuntimeError: Something bad happened",
+    "proposal": ">>> try:\n...     print(1 / 0)\n... except:\n...     raise RuntimeError(\"Something bad happened\")\n...\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\n    print(1 / 0)\n          ~~^~~\nZeroDivisionError: division by zero\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\n    raise RuntimeError(\"Something bad happened\")\nRuntimeError: Something bad happened",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:7579c2d4057fca08bd78b62c6c3f4df4:l:sv",
+    "source": "Exception chaining can be explicitly suppressed by specifying :const:`None` in the ``from`` clause:",
+    "previous": "Undantagskedjor kan uttryckligen undertryckas genom att ange :const:`None` i ``from``\\-satsen:",
+    "proposal": "Undantagskedjor kan uttryckligen undertryckas genom att ange :const:`None` i ``from``\\-satsen:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:58380c6981b30be372a251d921b7db1d:l:sv",
+    "source": ">>> try:\n...     print(1 / 0)\n... except:\n...     raise RuntimeError(\"Something bad happened\") from None\n...\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\nRuntimeError: Something bad happened",
+    "previous": ">>> try:\n...     print(1 / 0)\n... except:\n...     raise RuntimeError(\"Something bad happened\") from None\n...\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\nRuntimeError: Something bad happened",
+    "proposal": ">>> try:\n...     print(1 / 0)\n... except:\n...     raise RuntimeError(\"Something bad happened\") from None\n...\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\nRuntimeError: Something bad happened",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:e8c89ae165a7cd84308edc0fd7bb743b:l:sv",
+    "source": "Additional information on exceptions can be found in section :ref:`exceptions`, and information about handling exceptions is in section :ref:`try`.",
+    "previous": "Ytterligare information om undantag finns i avsnitt :ref:`exceptions`, och information om hantering av undantag finns i avsnitt :ref:`try`.",
+    "proposal": "Ytterligare information om undantag finns i avsnitt :ref:`exceptions`, och information om hantering av undantag finns i avsnitt :ref:`try`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:18aa540a2ae0fecc22035f963e573e58:l:sv",
+    "source": ":const:`None` is now permitted as ``Y`` in ``raise X from Y``.",
+    "previous": ":const:`None` är nu tillåtet som ``Y`` i ``raise X from Y``.",
+    "proposal": ":const:`None` är nu tillåtet som ``Y`` i ``raise X from Y``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:45ab115d5942031809b8a1c943ba85df:l:sv",
+    "source": "Added the :attr:`~BaseException.__suppress_context__` attribute to suppress automatic display of the exception context.",
+    "previous": "Lagt till attributet :attr:`~BaseException.__suppress_context__` för att undertrycka automatisk visning av undantagskontexten.",
+    "proposal": "Lagt till attributet :attr:`~BaseException.__suppress_context__` för att undertrycka automatisk visning av undantagskontexten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:3910ffbb8a61c7d1cd467147924f3aed:l:sv",
+    "source": "If the traceback of the active exception is modified in an :keyword:`except` clause, a subsequent ``raise`` statement re-raises the exception with the modified traceback. Previously, the exception was re-raised with the traceback it had when it was caught.",
+    "previous": "Om spårningen av det aktiva undantaget ändras i en :keyword:`except`\\-sats, kommer en efterföljande ``raise``\\-sats att återaktivera undantaget med den ändrade spårningen. Tidigare aktiverades undantaget på nytt med den traceback som det hade när det fångades.",
+    "proposal": "Om spårningen för det aktiva undantaget ändras i en :keyword:`except`-klausul kastar en efterföljande ``raise``-sats undantaget på nytt med den ändrade spårningen. Tidigare kastades undantaget på nytt med den spårning det hade när det fångades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:9fba296829c6f5c3fa6b167d27693f59:l:sv",
+    "source": "The :keyword:`!break` statement",
+    "previous": ":keyword:`!break`\\-satsen",
+    "proposal": ":keyword:`!break`\\-satsen",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:d9e4f42df02cd0eee8321e3620da4a36:l:sv",
+    "source": ":keyword:`break` may only occur syntactically nested in a :keyword:`for` or :keyword:`while` loop, but not nested in a function or class definition within that loop.",
+    "previous": ":keyword:`break` kan endast förekomma syntaktiskt inbäddad i en :keyword:`for`\\- eller :keyword:`while`\\-loop, men inte inbäddad i en funktions- eller klassdefinition inom den loopen.",
+    "proposal": ":keyword:`break` kan endast förekomma syntaktiskt inbäddad i en :keyword:`for`\\- eller :keyword:`while`\\-loop, men inte inbäddad i en funktions- eller klassdefinition inom den loopen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:91e1d9c24c5b189675db931b173b2610:l:sv",
+    "source": "It terminates the nearest enclosing loop, skipping the optional :keyword:`!else` clause if the loop has one.",
+    "previous": "Den avslutar den närmaste omslutande slingan och hoppar över den valfria :keyword:`!else`\\-satsen om slingan har en sådan.",
+    "proposal": "Den avslutar den närmaste omslutande slingan och hoppar över den valfria :keyword:`!else`\\-satsen om slingan har en sådan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:c38205e507e851e9a87da89b390878b8:l:sv",
+    "source": "If a :keyword:`for` loop is terminated by :keyword:`break`, the loop control target keeps its current value.",
+    "previous": "Om en :keyword:`for`\\-loop avslutas med :keyword:`break`, behåller loopens kontrollmål sitt aktuella värde.",
+    "proposal": "Om en :keyword:`for`\\-loop avslutas med :keyword:`break`, behåller loopens kontrollmål sitt aktuella värde.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:c3f2c4d6949ce6c2fd4093ad1160a740:l:sv",
+    "source": "When :keyword:`break` passes control out of a :keyword:`try` statement with a :keyword:`finally` clause, that :keyword:`!finally` clause is executed before really leaving the loop.",
+    "previous": "När :keyword:`break` skickar kontrollen ut ur en :keyword:`try`\\-sats med en :keyword:`finally`\\-klausul, exekveras :keyword:`!finally`\\-klausulen innan den lämnar slingan.",
+    "proposal": "När :keyword:`break` skickar kontrollen ut ur en :keyword:`try`\\-sats med en :keyword:`finally`\\-klausul, exekveras :keyword:`!finally`\\-klausulen innan den lämnar slingan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:6d2bcdc06791709e7dab5a58dc838de7:l:sv",
+    "source": "The :keyword:`!continue` statement",
+    "previous": "Nyckelordet: `!continue`\\-satsen",
+    "proposal": ":keyword:`!continue`-satsen",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:add25a60f3b70e1afe7a932b88898b3b:l:sv",
+    "source": ":keyword:`continue` may only occur syntactically nested in a :keyword:`for` or :keyword:`while` loop, but not nested in a function or class definition within that loop.  It continues with the next cycle of the nearest enclosing loop.",
+    "previous": ":keyword:`continue` kan bara förekomma syntaktiskt inbäddad i en :keyword:`for` eller :keyword:`while`\\-loop, men inte inbäddad i en funktions- eller klassdefinition inom den loopen.  Den fortsätter med nästa cykel i den närmaste omslutande slingan.",
+    "proposal": ":keyword:`continue` kan bara förekomma syntaktiskt inbäddad i en :keyword:`for` eller :keyword:`while`\\-loop, men inte inbäddad i en funktions- eller klassdefinition inom den loopen.  Den fortsätter med nästa cykel i den närmaste omslutande slingan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:2ef9a15306adaab8a82bdedf79379b33:l:sv",
+    "source": "When :keyword:`continue` passes control out of a :keyword:`try` statement with a :keyword:`finally` clause, that :keyword:`!finally` clause is executed before really starting the next loop cycle.",
+    "previous": "När :keyword:`continue` skickar ut kontrollen från en :keyword:`try`\\-sats med en :keyword:`finally`\\-klausul, utförs :keyword:`!finally`\\-klausulen innan nästa loopcykel påbörjas.",
+    "proposal": "När :keyword:`continue` skickar ut kontrollen från en :keyword:`try`\\-sats med en :keyword:`finally`\\-klausul, utförs :keyword:`!finally`\\-klausulen innan nästa loopcykel påbörjas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:37b36e9f72fd77d29294276a65a394f9:l:sv",
+    "source": "The :keyword:`!import` statement",
+    "previous": "Nyckelordet: `!import`\\-satsen",
+    "proposal": ":keyword:`!import`-satsen",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:b41319ddf2de12ddbb65c53c12e27367:l:sv",
+    "source": "The basic import statement (no :keyword:`from` clause) is executed in two steps:",
+    "previous": "Den grundläggande importsatsen (ingen :keyword:`from`\\-klausul) utförs i två steg:",
+    "proposal": "Den grundläggande importsatsen (ingen :keyword:`from`\\-klausul) utförs i två steg:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:62be4f171bf5c4058b6ab9e188fc2350:l:sv",
+    "source": "find a module, loading and initializing it if necessary",
+    "previous": "hitta en modul, ladda och initiera den om det behövs",
+    "proposal": "hitta en modul, ladda och initiera den om det behövs",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:cb34021a281e10700c489adabcb49496:l:sv",
+    "source": "When the statement contains multiple clauses (separated by commas) the two steps are carried out separately for each clause, just as though the clauses had been separated out into individual import statements.",
+    "previous": "Om deklarationen innehåller flera klausuler (åtskilda med kommatecken) utförs de två stegen separat för varje klausul, precis som om klausulerna hade varit uppdelade i enskilda importdeklarationer.",
+    "proposal": "När satsen innehåller flera klausuler (åtskilda med kommatecken) utförs de två stegen separat för varje klausul, precis som om klausulerna hade delats upp i enskilda importsatser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:da08f4b2d766e9917d8f20d8778a1544:l:sv",
+    "source": "The details of the first step, finding and loading modules, are described in greater detail in the section on the :ref:`import system <importsystem>`, which also describes the various types of packages and modules that can be imported, as well as all the hooks that can be used to customize the import system. Note that failures in this step may indicate either that the module could not be located, *or* that an error occurred while initializing the module, which includes execution of the module's code.",
+    "previous": "Detaljerna i det första steget, att hitta och ladda moduler, beskrivs mer ingående i avsnittet om :ref:`import system <importsystem>`, där även de olika typerna av paket och moduler som kan importeras beskrivs, liksom alla de hooks som kan användas för att anpassa importsystemet. Observera att fel i det här steget antingen kan bero på att modulen inte kunde hittas, *eller* att ett fel inträffade under initieringen av modulen, vilket inkluderar exekvering av modulens kod.",
+    "proposal": "Detaljerna i det första steget, att hitta och ladda moduler, beskrivs mer ingående i avsnittet om :ref:`import system <importsystem>`, där även de olika typerna av paket och moduler som kan importeras beskrivs, liksom alla de krokar som kan användas för att anpassa importsystemet. Observera att fel i det här steget antingen kan bero på att modulen inte kunde hittas, *eller* att ett fel inträffade under initieringen av modulen, vilket inkluderar exekvering av modulens kod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:8e78456e66d03ec1efe656e24bf6b079:l:sv",
+    "source": "If the requested module is retrieved successfully, it will be made available in the local namespace in one of three ways:",
+    "previous": "Om den begärda modulen hämtas framgångsrikt kommer den att göras tillgänglig i det lokala namnrymden på ett av tre sätt:",
+    "proposal": "Om den begärda modulen hämtas görs den tillgänglig i den lokala namnrymden på ett av tre sätt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:5effc4cc6c266804bd171a855b90004f:l:sv",
+    "source": "If the module name is followed by :keyword:`!as`, then the name following :keyword:`!as` is bound directly to the imported module.",
+    "previous": "Om modulnamnet följs av :keyword:`!as`, så är namnet som följer efter :keyword:`!as` bundet direkt till den importerade modulen.",
+    "proposal": "Om modulnamnet följs av :keyword:`!as`, så är namnet som följer efter :keyword:`!as` bundet direkt till den importerade modulen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:a7c95655d247af923e5b9ed1f9eb89b7:l:sv",
+    "source": "If no other name is specified, and the module being imported is a top level module, the module's name is bound in the local namespace as a reference to the imported module",
+    "previous": "Om inget annat namn anges och den modul som importeras är en modul på högsta nivån, binds modulens namn i det lokala namnrymden som en referens till den importerade modulen",
+    "proposal": "Om inget annat namn anges och den modul som importeras är en modul på högsta nivån, binds modulens namn i det lokala namnrymden som en referens till den importerade modulen",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:b95f14f51a54bda875d8652de9b2aa4d:l:sv",
+    "source": "If the module being imported is *not* a top level module, then the name of the top level package that contains the module is bound in the local namespace as a reference to the top level package. The imported module must be accessed using its full qualified name rather than directly",
+    "previous": "Om den modul som importeras *inte* är en toppnivåmodul, binds namnet på det toppnivåpaket som innehåller modulen i den lokala namnrymden som en referens till toppnivåpaketet. Den importerade modulen måste nås med hjälp av dess fullständiga kvalificerade namn i stället för direkt",
+    "proposal": "Om den modul som importeras *inte* är en toppnivåmodul, binds namnet på det toppnivåpaket som innehåller modulen i den lokala namnrymden som en referens till toppnivåpaketet. Den importerade modulen måste nås med hjälp av dess fullständiga kvalificerade namn i stället för direkt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:a7ef13b7a5323fa65762522ea75c57aa:l:sv",
+    "source": "The :keyword:`from` form uses a slightly more complex process:",
+    "previous": "I formuläret :keyword:`from` används en något mer komplex process:",
+    "proposal": "Formen med :keyword:`from` använder en något mer komplex process:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:97a2ee1b377bb87f69d189bfe1d47939:l:sv",
+    "source": "find the module specified in the :keyword:`from` clause, loading and initializing it if necessary;",
+    "previous": "hittar den modul som anges i :keyword:`from`\\-satsen, laddar och initierar den vid behov;",
+    "proposal": "hittar den modul som anges i :keyword:`from`\\-satsen, laddar och initierar den vid behov;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:ff4128f728204b20cf9c75b4f72c538f:l:sv",
+    "source": "for each of the identifiers specified in the :keyword:`import` clauses:",
+    "previous": "för var och en av de identifierare som anges i :keyword:`import`\\-klausulerna:",
+    "proposal": "för var och en av de identifierare som anges i :keyword:`import`\\-klausulerna:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:81b149239d638604c3710cf44491a98f:l:sv",
+    "source": "check if the imported module has an attribute by that name",
+    "previous": "kontrollera om den importerade modulen har ett attribut med det namnet",
+    "proposal": "kontrollera om den importerade modulen har ett attribut med det namnet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:9f81d8ef26eb3fc6b36cd184fd9ab667:l:sv",
+    "source": "if not, attempt to import a submodule with that name and then check the imported module again for that attribute",
+    "previous": "om inte, försök att importera en undermodul med det namnet och kontrollera sedan den importerade modulen igen för det attributet",
+    "proposal": "om inte, försök att importera en undermodul med det namnet och kontrollera sedan den importerade modulen igen för det attributet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:d4639fd1dda0cc18e89d247078c5a36d:l:sv",
+    "source": "if the attribute is not found, :exc:`ImportError` is raised.",
+    "previous": "om attributet inte hittas, uppstår :exc:`ImportError`.",
+    "proposal": "om attributet inte hittas, uppstår :exc:`ImportError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:5bb93b663a83e5d46b62fbcc94514894:l:sv",
+    "source": "Examples::",
+    "previous": "Exempel::",
+    "proposal": "Exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:276737fd93fda41831d1a53931913c43:l:sv",
+    "source": "import foo                 # foo imported and bound locally\nimport foo.bar.baz         # foo, foo.bar, and foo.bar.baz imported, foo bound locally\nimport foo.bar.baz as fbb  # foo, foo.bar, and foo.bar.baz imported, foo.bar.baz bound as fbb\nfrom foo.bar import baz    # foo, foo.bar, and foo.bar.baz imported, foo.bar.baz bound as baz\nfrom foo import attr       # foo imported and foo.attr bound as attr",
+    "previous": "import foo                 # foo imported and bound locally\nimport foo.bar.baz         # foo, foo.bar, and foo.bar.baz imported, foo bound locally\nimport foo.bar.baz as fbb  # foo, foo.bar, and foo.bar.baz imported, foo.bar.baz bound as fbb\nfrom foo.bar import baz    # foo, foo.bar, and foo.bar.baz imported, foo.bar.baz bound as baz\nfrom foo import attr       # foo imported and foo.attr bound as attr",
+    "proposal": "import foo                 # foo imported and bound locally\nimport foo.bar.baz         # foo, foo.bar, and foo.bar.baz imported, foo bound locally\nimport foo.bar.baz as fbb  # foo, foo.bar, and foo.bar.baz imported, foo.bar.baz bound as fbb\nfrom foo.bar import baz    # foo, foo.bar, and foo.bar.baz imported, foo.bar.baz bound as baz\nfrom foo import attr       # foo imported and foo.attr bound as attr",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:4a5d294a04c1d1ffc87514b12d53bd03:l:sv",
+    "source": "If the list of identifiers is replaced by a star (``'*'``), all public names defined in the module are bound in the local namespace for the scope where the :keyword:`import` statement occurs.",
+    "previous": "Om listan med identifierare ersätts av en stjärna (``'*'``), binds alla publika namn som definieras i modulen i den lokala namnrymden för det scope där :keyword:`import`\\-satsen förekommer.",
+    "proposal": "Om listan med identifierare ersätts av en stjärna (``'*'``), binds alla publika namn som definieras i modulen i den lokala namnrymden för det omfång där :keyword:`import`-satsen förekommer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--simple_stmts:s:c09828651b0cc69d7fd0ee38d1aa2949:l:sv",
+    "source": "The wild card form of import --- ``from module import *`` --- is only allowed at the module level.  Attempting to use it in class or function definitions will raise a :exc:`SyntaxError`.",
+    "previous": "Jokerteckenformen av import --- ``from module import *`` --- är endast tillåten på modulnivå.  Försök att använda den i klass- eller funktionsdefinitioner kommer att ge upphov till ett :exc:`SyntaxError`.",
+    "proposal": "Jokerteckenformen av import --- ``from module import *`` --- är endast tillåten på modulnivå.  Försök att använda den i klass- eller funktionsdefinitioner kommer att ge upphov till ett :exc:`SyntaxError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
