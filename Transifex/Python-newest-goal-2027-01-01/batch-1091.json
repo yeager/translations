@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:6de70788aab2de1bf90519222b848fdb:l:sv",
+    "source": "the truncate method now accepts a *size* argument.",
+    "previous": "trunkeringsmetoden accepterar nu ett *size*-argument.",
+    "proposal": "metoden truncate accepterar nu ett *size*-argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:88d05c17b859a46267c0a7b87f28fedd:l:sv",
+    "source": "Fully implements the :class:`io.BufferedIOBase` and :class:`io.TextIOBase` abstract base classes (depending on whether binary or text *mode* was specified).",
+    "previous": "Implementerar fullständigt de abstrakta basklasserna :class:`io.BufferedIOBase` och :class:`io.TextIOBase` (beroende på om binärt eller text *mode* angavs).",
+    "proposal": "Implementerar fullständigt de abstrakta basklasserna :class:`io.BufferedIOBase` och :class:`io.TextIOBase` (beroende på om binärt eller text *mode* angavs).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:ef6392abaef46b8bef59c29f10e5d5ae:l:sv",
+    "source": "This class securely creates a temporary directory using the same rules as :func:`mkdtemp`. The resulting object can be used as a :term:`context manager` (see :ref:`tempfile-examples`).  On completion of the context or destruction of the temporary directory object, the newly created temporary directory and all its contents are removed from the filesystem.",
+    "previous": "Denna klass skapar en temporär katalog på ett säkert sätt med samma regler som :func:`mkdtemp`. Det resulterande objektet kan användas som en :term:`kontexthanterare` (se :ref:`tempfile-exempel`).  När kontexten är klar eller när objektet för den temporära katalogen förstörs, tas den nyskapade temporära katalogen och allt dess innehåll bort från filsystemet.",
+    "proposal": "Denna klass skapar en temporär katalog på ett säkert sätt med samma regler som :func:`mkdtemp`. Det resulterande objektet kan användas som en :term:`kontexthanterare <context manager>` (se :ref:`exempel för tempfile <tempfile-examples>`).  När kontexten är klar eller när objektet för den temporära katalogen förstörs, tas den nyskapade temporära katalogen och allt dess innehåll bort från filsystemet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:04ed4b1a38334230eb76264781306f97:l:sv",
+    "source": "The directory name can be retrieved from the :attr:`!name` attribute of the returned object.  When the returned object is used as a :term:`context manager`, the :attr:`!name` will be assigned to the target of the :keyword:`!as` clause in the :keyword:`with` statement, if there is one.",
+    "previous": "Katalognamnet kan hämtas från attributet :attr:`!name` i det returnerade objektet.  När det returnerade objektet används som en :term:`context manager`, kommer :attr:`!name` att tilldelas målet för :keyword:`!as` klausulen i :keyword:`with` uttalandet, om det finns ett sådant.",
+    "proposal": "Katalognamnet kan hämtas från attributet :attr:`!name` i det returnerade objektet.  När det returnerade objektet används som en :term:`context manager`, kommer :attr:`!name` att tilldelas målet för :keyword:`!as`-satsen i :keyword:`with`-satsen, om det finns ett sådant.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:6dd71e5c1a440c08cf7ac50914fd06b5:l:sv",
+    "source": "The directory can be explicitly cleaned up by calling the :meth:`!cleanup` method. If *ignore_cleanup_errors* is true, any unhandled exceptions during explicit or implicit cleanup (such as a :exc:`PermissionError` removing open files on Windows) will be ignored, and the remaining removable items deleted on a \"best-effort\" basis. Otherwise, errors will be raised in whatever context cleanup occurs (the :meth:`!cleanup` call, exiting the context manager, when the object is garbage-collected or during interpreter shutdown).",
+    "previous": "Katalogen kan uttryckligen rensas upp genom att anropa metoden :meth:`!cleanup`. Om *ignore_cleanup_errors* är true, kommer alla ohanterade undantag under explicit eller implicit rensning (t.ex. ett :exc:`PermissionError` som tar bort öppna filer i Windows) att ignoreras, och de återstående flyttbara objekten kommer att raderas på \"bästa möjliga\" sätt. I annat fall kommer fel att uppstå i det sammanhang där rensningen sker (anropet :meth:`!cleanup`, när kontexthanteraren avslutas, när objektet samlas in eller när tolken stängs av).",
+    "proposal": "Katalogen kan uttryckligen rensas upp genom att anropa metoden :meth:`!cleanup`. Om *ignore_cleanup_errors* är sant, kommer alla ohanterade undantag under explicit eller implicit rensning (t.ex. ett :exc:`PermissionError` som tar bort öppna filer i Windows) att ignoreras, och de återstående objekt som kan tas bort kommer att raderas så långt det är möjligt. I annat fall kommer fel att uppstå i det sammanhang där rensningen sker (anropet :meth:`!cleanup`, när kontexthanteraren avslutas, när objektet samlas in eller när tolken stängs av).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:62ac34d9df8a6f9405f387fd20c37e2e:l:sv",
+    "source": "The *delete* parameter can be used to disable cleanup of the directory tree upon exiting the context.  While it may seem unusual for a context manager to disable the action taken when exiting the context, it can be useful during debugging or when you need your cleanup behavior to be conditional based on other logic.",
+    "previous": "Parametern *delete* kan användas för att inaktivera rensning av katalogträdet när kontexten avslutas.  Även om det kan verka ovanligt att en kontexthanterare inaktiverar den åtgärd som vidtas när kontexten avslutas, kan det vara användbart vid felsökning eller när du vill att rensningsbeteendet ska vara villkorligt baserat på annan logik.",
+    "proposal": "Parametern *delete* kan användas för att inaktivera rensning av katalogträdet när kontexten avslutas.  Även om det kan verka ovanligt att en kontexthanterare inaktiverar den åtgärd som vidtas när kontexten avslutas, kan det vara användbart vid felsökning eller när du vill att rensningsbeteendet ska vara villkorligt baserat på annan logik.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:066a3f9792ceb8c0b90843d80b009b0c:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``tempfile.mkdtemp`` with argument ``fullpath``.",
+    "previous": "Utlöser en :ref:`auditing event <auditing>` ``tempfile.mkdtemp`` med argumentet ``fullpath``.",
+    "proposal": "Utlöser en :ref:`auditing event <auditing>` ``tempfile.mkdtemp`` med argumentet ``fullpath``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:c78d0e87150b15f9e6ad028fb8da6ece:l:sv",
+    "source": "Added *ignore_cleanup_errors* parameter.",
+    "previous": "Lagt till parametern *ignore_cleanup_errors*.",
+    "proposal": "Lagt till parametern *ignore_cleanup_errors*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:8a0b016999f5c836f42c6465f6eaddb9:l:sv",
+    "source": "Added the *delete* parameter.",
+    "previous": "Lagt till parametern *delete*.",
+    "proposal": "Lagt till parametern *delete*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:1d03fdf2947b9813444ec4902a2022ef:l:sv",
+    "source": "If *suffix* is not ``None``, the file name will end with that suffix, otherwise there will be no suffix.  :func:`mkstemp` does not put a dot between the file name and the suffix; if you need one, put it at the beginning of *suffix*.",
+    "previous": "Om *suffix* inte är ``None``, kommer filnamnet att sluta med det suffixet, annars kommer det inte att finnas något suffix. :func:`mkstemp` sätter inte en punkt mellan filnamnet och suffixet; om du behöver en, sätt den i början av *suffix*.",
+    "proposal": "Om *suffix* inte är ``None``, kommer filnamnet att sluta med det suffixet, annars kommer det inte att finnas något suffix. :func:`mkstemp` sätter inte en punkt mellan filnamnet och suffixet; om du behöver en, sätt den i början av *suffix*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:87ca3e3471d312644fff4f30d2152885:l:sv",
+    "source": "If *prefix* is not ``None``, the file name will begin with that prefix; otherwise, a default prefix is used.  The default is the return value of :func:`gettempprefix` or :func:`gettempprefixb`, as appropriate.",
+    "previous": "Om *prefix* inte är ``None`` kommer filnamnet att börja med det prefixet, annars används ett standardprefix.  Standardvärdet är returvärdet för :func:`gettempprefix` eller :func:`gettempprefixb`, beroende på vad som är lämpligt.",
+    "proposal": "Om *prefix* inte är ``None`` kommer filnamnet att börja med det prefixet, annars används ett standardprefix.  Standardvärdet är returvärdet för :func:`gettempprefix` eller :func:`gettempprefixb`, beroende på vad som är lämpligt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:6ffd48bb9e353ae22dbf410e51311781:l:sv",
+    "source": "If *dir* is not ``None``, the file will be created in that directory; otherwise, a default directory is used.  The default directory is chosen from a platform-dependent list, but the user of the application can control the directory location by setting the *TMPDIR*, *TEMP* or *TMP* environment variables.  There is thus no guarantee that the generated filename will have any nice properties, such as not requiring quoting when passed to external commands via ``os.popen()``.",
+    "previous": "Om *dir* inte är ``None`` kommer filen att skapas i den katalogen, annars används en standardkatalog.  Standardkatalogen väljs från en plattformsberoende lista, men användaren av programmet kan styra katalogplatsen genom att ange miljövariablerna *TMPDIR*, *TEMP* eller *TMP*.  Det finns därför ingen garanti för att det genererade filnamnet kommer att ha några bra egenskaper, som t.ex. att inte kräva citattecken när det skickas till externa kommandon via ``os.popen()``.",
+    "proposal": "Om *dir* inte är ``None`` kommer filen att skapas i den katalogen, annars används en standardkatalog.  Standardkatalogen väljs från en plattformsberoende lista, men användaren av programmet kan styra katalogplatsen genom att ange miljövariablerna *TMPDIR*, *TEMP* eller *TMP*.  Det finns därför ingen garanti för att det genererade filnamnet kommer att ha några bra egenskaper, som t.ex. att inte kräva citattecken när det skickas till externa kommandon via ``os.popen()``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:5519f54224d71b629b6396a549f68efe:l:sv",
+    "source": "If any of *suffix*, *prefix*, and *dir* are not ``None``, they must be the same type. If they are bytes, the returned name will be bytes instead of str. If you want to force a bytes return value with otherwise default behavior, pass ``suffix=b''``.",
+    "previous": "Om något av *suffix*, *prefix* och *dir* inte är ``None`` måste de vara av samma typ. Om de är bytes kommer det returnerade namnet att vara bytes istället för str. Om du vill tvinga fram ett bytes-returvärde med annat standardbeteende, skicka ``uffix=b''``.",
+    "proposal": "Om något av *suffix*, *prefix* och *dir* inte är ``None`` måste de vara av samma typ. Om de är bytes kommer det returnerade namnet att vara bytes i stället för str. Om du vill tvinga fram ett bytes-returvärde med i övrigt oförändrat standardbeteende, skicka ``suffix=b''``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:26817b52e8bdf4836e9479d194be8a65:l:sv",
+    "source": "If *text* is specified and true, the file is opened in text mode. Otherwise, (the default) the file is opened in binary mode.",
+    "previous": "Om *text* anges och true, öppnas filen i textläge. I annat fall (standard) öppnas filen i binärt läge.",
+    "proposal": "Om *text* anges och true, öppnas filen i textläge. I annat fall (standard) öppnas filen i binärt läge.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:e73d46599a5decceddfd714b22587f95:l:sv",
+    "source": ":func:`mkstemp` returns a tuple containing an OS-level handle to an open file (as would be returned by :func:`os.open`) and the absolute pathname of that file, in that order.",
+    "previous": ":func:`mkstemp` returnerar en tupel som innehåller ett OS-nivåhandtag till en öppen fil (som skulle returneras av :func:`os.open`) och det absoluta sökvägsnamnet för den filen, i den ordningen.",
+    "proposal": ":func:`mkstemp` returnerar en tupel som innehåller ett OS-nivåhandtag till en öppen fil (som skulle returneras av :func:`os.open`) och det absoluta sökvägsnamnet för den filen, i den ordningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:7d7439adaab67e617bb0ed2326c0f1f0:l:sv",
+    "source": "*suffix*, *prefix*, and *dir* may now be supplied in bytes in order to obtain a bytes return value.  Prior to this, only str was allowed. *suffix* and *prefix* now accept and default to ``None`` to cause an appropriate default value to be used.",
+    "previous": "*suffix*, *prefix* och *dir* kan nu anges i bytes för att få ett bytes-returvärde.  Tidigare var endast str tillåtet. *suffix* och *prefix* accepterar nu och är standard för ``None`` för att ett lämpligt standardvärde ska användas.",
+    "proposal": "*suffix*, *prefix* och *dir* kan nu anges i bytes för att få ett bytes-returvärde.  Tidigare var endast str tillåtet. *suffix* och *prefix* accepterar nu och är standard för ``None`` för att ett lämpligt standardvärde ska användas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:b25d21402d910ef13a5bba9af864bc11:l:sv",
+    "source": "The *dir* parameter now accepts a :term:`path-like object`.",
+    "previous": "Parametern *dir* accepterar nu en :term:`path-like object`.",
+    "proposal": "Parametern *dir* accepterar nu en :term:`path-like object`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:54250cd47515ce0c1863bb36f1be08b9:l:sv",
+    "source": "Creates a temporary directory in the most secure manner possible. There are no race conditions in the directory's creation.  The directory is readable, writable, and searchable only by the creating user ID.",
+    "previous": "Skapar en tillfällig katalog på säkrast möjliga sätt. Det finns inga tävlingsvillkor i skapandet av katalogen.  Katalogen är läsbar, skrivbar och sökbar endast av det skapande användar-ID:t.",
+    "proposal": "Skapar en tillfällig katalog på säkrast möjliga sätt. Det finns inga kapplöpningsvillkor i skapandet av katalogen.  Katalogen är läsbar, skrivbar och sökbar endast av det skapande användar-ID:t.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:031438c192c1e50c94f3c289f4e89686:l:sv",
+    "source": "The user of :func:`mkdtemp` is responsible for deleting the temporary directory and its contents when done with it.",
+    "previous": "Användaren av :func:`mkdtemp` är ansvarig för att radera den temporära katalogen och dess innehåll när den är klar.",
+    "proposal": "Användaren av :func:`mkdtemp` är ansvarig för att radera den temporära katalogen och dess innehåll när den är klar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:d8b56656f8a54eeb54b2f1b7589faf8b:l:sv",
+    "source": "The *prefix*, *suffix*, and *dir* arguments are the same as for :func:`mkstemp`.",
+    "previous": "Argumenten *prefix*, *suffix* och *dir* är desamma som för :func:`mkstemp`.",
+    "proposal": "Argumenten *prefix*, *suffix* och *dir* är desamma som för :func:`mkstemp`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:24f135140783c66a34e65c1e4a22683e:l:sv",
+    "source": ":func:`mkdtemp` returns the absolute pathname of the new directory.",
+    "previous": ":func:`mkdtemp` returnerar det absoluta sökvägsnamnet för den nya katalogen.",
+    "proposal": ":func:`mkdtemp` returnerar det absoluta sökvägsnamnet för den nya katalogen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:4d51a0ec5621bbe7dfcde66a17d21dde:l:sv",
+    "source": ":func:`mkdtemp` now always returns an absolute path, even if *dir* is relative.",
+    "previous": ":func:`mkdtemp` returnerar nu alltid en absolut sökväg, även om *dir* är relativ.",
+    "proposal": ":func:`mkdtemp` returnerar nu alltid en absolut sökväg, även om *dir* är relativ.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:cd0965fc43730d989edcf55d89e1c722:l:sv",
+    "source": "Return the name of the directory used for temporary files. This defines the default value for the *dir* argument to all functions in this module.",
+    "previous": "Returnerar namnet på den katalog som används för temporära filer. Detta definierar standardvärdet för argumentet *dir* för alla funktioner i denna modul.",
+    "proposal": "Returnerar namnet på den katalog som används för temporära filer. Detta definierar standardvärdet för argumentet *dir* för alla funktioner i denna modul.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:e729dfbbb5954814af25a60e4cd97826:l:sv",
+    "source": "Python searches a standard list of directories to find one which the calling user can create files in.  The list is:",
+    "previous": "Python söker igenom en standardlista med kataloger för att hitta en katalog som den anropande användaren kan skapa filer i.  Listan är följande:",
+    "proposal": "Python söker igenom en standardlista med kataloger för att hitta en katalog som den anropande användaren kan skapa filer i.  Listan är följande:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:77a18691381acfd87edfeb6d24e64608:l:sv",
+    "source": "The directory named by the :envvar:`TMPDIR` environment variable.",
+    "previous": "Den katalog som anges av miljövariabeln :envvar:`TMPDIR`.",
+    "proposal": "Den katalog som anges av miljövariabeln :envvar:`TMPDIR`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:ee309e2bf7be5c121646b6225238c157:l:sv",
+    "source": "The directory named by the :envvar:`TEMP` environment variable.",
+    "previous": "Den katalog som anges av miljövariabeln :envvar:`TEMP`.",
+    "proposal": "Den katalog som anges av miljövariabeln :envvar:`TEMP`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:f69afe6e302928d6be16cf22144f6ed2:l:sv",
+    "source": "The directory named by the :envvar:`TMP` environment variable.",
+    "previous": "Den katalog som anges av miljövariabeln :envvar:`TMP`.",
+    "proposal": "Den katalog som anges av miljövariabeln :envvar:`TMP`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:691c81da65686d0e03746fa8b1f19d48:l:sv",
+    "source": "A platform-specific location:",
+    "previous": "En plattformsspecifik plats:",
+    "proposal": "En plattformsspecifik plats:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:9f6c089a81179ee23fbdd368b7c13a18:l:sv",
+    "source": "On all other platforms, the directories :file:`/tmp`, :file:`/var/tmp`, and :file:`/usr/tmp`, in that order.",
+    "previous": "På alla andra plattformar, katalogerna :file:`/tmp`, :file:`/var/tmp` och :file:`/usr/tmp`, i nämnd ordning.",
+    "proposal": "På alla andra plattformar, katalogerna :file:`/tmp`, :file:`/var/tmp` och :file:`/usr/tmp`, i nämnd ordning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:3929e726177ee2ece92d3f8294f4fae2:l:sv",
+    "source": "As a last resort, the current working directory.",
+    "previous": "Som en sista utväg, den aktuella arbetskatalogen.",
+    "proposal": "Som en sista utväg, den aktuella arbetskatalogen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:3b60045a7c288d880808d95c2da5bcd8:l:sv",
+    "source": "The result of this search is cached, see the description of :data:`tempdir` below.",
+    "previous": "Resultatet av denna sökning cachelagras, se beskrivningen av :data:`tempdir` nedan.",
+    "proposal": "Resultatet av denna sökning cachelagras, se beskrivningen av :data:`tempdir` nedan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:ebf0e0772124880423c9ef84a2186cd1:l:sv",
+    "source": "Always returns a str.  Previously it would return any :data:`tempdir` value regardless of type so long as it was not ``None``.",
+    "previous": "Returnerar alltid en str.  Tidigare returnerade den alla :data:`tempdir`-värden oavsett typ så länge det inte var ``None``.",
+    "proposal": "Returnerar alltid en str.  Tidigare returnerade den alla :data:`tempdir`-värden oavsett typ så länge det inte var ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:11dea97295280b86453cb706b7eeac58:l:sv",
+    "source": "Same as :func:`gettempdir` but the return value is in bytes.",
+    "previous": "Samma som :func:`gettempdir` men returvärdet är i bytes.",
+    "proposal": "Samma som :func:`gettempdir` men returvärdet är i bytes.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:ee4ec9432bd4f4dcda1b48f9ad99ad1a:l:sv",
+    "source": "Return the filename prefix used to create temporary files.  This does not contain the directory component.",
+    "previous": "Returnerar det filnamnsprefix som används för att skapa temporära filer.  Detta innehåller inte katalogkomponenten.",
+    "proposal": "Returnerar det filnamnsprefix som används för att skapa temporära filer.  Detta innehåller inte katalogkomponenten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:eb314136ff11b70d55af5c4319be4ab9:l:sv",
+    "source": "Same as :func:`gettempprefix` but the return value is in bytes.",
+    "previous": "Samma som :func:`gettempprefix` men returvärdet är i bytes.",
+    "proposal": "Samma som :func:`gettempprefix` men returvärdet är i bytes.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:3db0b1f4ba7e95da09b05a6a1f1d03eb:l:sv",
+    "source": "The module uses a global variable to store the name of the directory used for temporary files returned by :func:`gettempdir`.  It can be set directly to override the selection process, but this is discouraged. All functions in this module take a *dir* argument which can be used to specify the directory. This is the recommended approach that does not surprise other unsuspecting code by changing global API behavior.",
+    "previous": "Modulen använder en global variabel för att lagra namnet på den katalog som används för temporära filer som returneras av :func:`gettempdir`.  Den kan ställas in direkt för att åsidosätta urvalsprocessen, men detta avråds. Alla funktioner i den här modulen tar ett *dir*-argument som kan användas för att ange katalogen. Detta är det rekommenderade tillvägagångssättet som inte överraskar annan intet ont anande kod genom att ändra det globala API-beteendet.",
+    "proposal": "Modulen använder en global variabel för att lagra namnet på den katalog som används för temporära filer som returneras av :func:`gettempdir`.  Den kan ställas in direkt för att åsidosätta urvalsprocessen, men detta avråds. Alla funktioner i den här modulen tar ett *dir*-argument som kan användas för att ange katalogen. Detta är det rekommenderade tillvägagångssättet som inte överraskar annan intet ont anande kod genom att ändra det globala API-beteendet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:e9f0fc795656da7f4c932c06d119870f:l:sv",
+    "source": "When set to a value other than ``None``, this variable defines the default value for the *dir* argument to the functions defined in this module, including its type, bytes or str.  It cannot be a :term:`path-like object`.",
+    "previous": "När den här variabeln anges till ett annat värde än ``None`` definierar den standardvärdet för *dir*-argumentet till de funktioner som definieras i den här modulen, inklusive dess typ, bytes eller str.  Det kan inte vara ett :term:`path-liknande objekt`.",
+    "proposal": "När den här variabeln anges till ett annat värde än ``None`` definierar den standardvärdet för *dir*-argumentet till de funktioner som definieras i den här modulen, inklusive dess typ, bytes eller str.  Det kan inte vara ett :term:`sökvägsliknande objekt <path-like object>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:bfc7a5dae32ed422b69e1df28bd8ef6a:l:sv",
+    "source": "If ``tempdir`` is ``None`` (the default) at any call to any of the above functions except :func:`gettempprefix` it is initialized following the algorithm described in :func:`gettempdir`.",
+    "previous": "Om ``tempdir`` är ``None`` (standard) vid något anrop till någon av ovanstående funktioner utom :func:`gettempprefix` initialiseras den enligt algoritmen som beskrivs i :func:`gettempdir`.",
+    "proposal": "Om ``tempdir`` är ``None`` (standard) vid något anrop till någon av ovanstående funktioner utom :func:`gettempprefix` initialiseras den enligt algoritmen som beskrivs i :func:`gettempdir`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:f9366724e4ba703a91b2673e2a9837e8:l:sv",
+    "source": "Beware that if you set ``tempdir`` to a bytes value, there is a nasty side effect: The global default return type of :func:`mkstemp` and :func:`mkdtemp` changes to bytes when no explicit ``prefix``, ``suffix``, or ``dir`` arguments of type str are supplied. Please do not write code expecting or depending on this. This awkward behavior is maintained for compatibility with the historical implementation.",
+    "previous": "Tänk på att om du sätter ``tempdir`` till ett bytes-värde, så finns det en otäck bieffekt: Den globala standardreturtypen för :func:`mkstemp` och :func:`mkdtemp` ändras till bytes när inga explicita ``prefix``, ``uffix`` eller ``dir``-argument av typen str anges. Vänligen skriv inte kod som förväntar sig eller är beroende av detta. Detta besvärliga beteende bibehålls för kompatibilitet med den historiska implementationen.",
+    "proposal": "Tänk på att om du sätter ``tempdir`` till ett bytes-värde, så finns det en otäck bieffekt: Den globala standardreturtypen för :func:`mkstemp` och :func:`mkdtemp` ändras till bytes när inga explicita ``prefix``, ``suffix`` eller ``dir``-argument av typen str anges. Vänligen skriv inte kod som förväntar sig eller är beroende av detta. Detta besvärliga beteende bibehålls för kompatibilitet med den historiska implementationen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:fd05d7f6bfc90e815087880e8e915b43:l:sv",
+    "source": "Examples",
+    "previous": "Exempel",
+    "proposal": "Exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
