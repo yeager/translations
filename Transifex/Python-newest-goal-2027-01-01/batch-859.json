@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:23400c465eb7fdfc509002f3452094fa:l:sv",
+    "source": "If this attribute is set to a callable, the :meth:`rotation_filename` method delegates to this callable. The parameters passed to the callable are those passed to :meth:`rotation_filename`.",
+    "previous": "Om detta attribut är inställt på en anropsbarhet, delegeras metoden :meth:`rotation_filename` till denna anropsbarhet. De parametrar som skickas till anropsbarheten är de som skickas till :meth:`rotation_filename`.",
+    "proposal": "Om attributet sätts till ett anropbart objekt delegerar metoden :meth:`rotation_filename` till det. Objektet får samma parametrar som skickades till :meth:`rotation_filename`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:812592e5d6c9b7a784d1d3becefe9a82:l:sv",
+    "source": "The namer function is called quite a few times during rollover, so it should be as simple and as fast as possible. It should also return the same output every time for a given input, otherwise the rollover behaviour may not work as expected.",
+    "previous": "Namer-funktionen anropas ganska många gånger under rollover, så den bör vara så enkel och snabb som möjligt. Den bör också returnera samma utdata varje gång för en given indata, annars kanske rollover-beteendet inte fungerar som förväntat.",
+    "proposal": "Funktionen namer anropas många gånger vid filrotation och bör därför vara så enkel och snabb som möjligt. Den bör också alltid returnera samma resultat för samma indata, annars kanske rotationen inte fungerar som förväntat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:06a30a585cb99f1084e7019bf7bd3cb6:l:sv",
+    "source": "It's also worth noting that care should be taken when using a namer to preserve certain attributes in the filename which are used during rotation. For example, :class:`RotatingFileHandler` expects to have a set of log files whose names contain successive integers, so that rotation works as expected, and :class:`TimedRotatingFileHandler` deletes old log files (based on the ``backupCount`` parameter passed to the handler's initializer) by determining the oldest files to delete. For this to happen, the filenames should be sortable using the date/time portion of the filename, and a namer needs to respect this. (If a namer is wanted that doesn't respect this scheme, it will need to be used in a subclass of :class:`TimedRotatingFileHandler` which overrides the :meth:`~TimedRotatingFileHandler.getFilesToDelete` method to fit in with the custom naming scheme.)",
+    "previous": "Det är också värt att notera att man bör vara försiktig när man använder en namngivare för att bevara vissa attribut i filnamnet som används under rotationen. Till exempel förväntar sig :class:`RotatingFileHandler` att ha en uppsättning loggfiler vars namn innehåller successiva heltal, så att rotationen fungerar som förväntat, och :class:`TimedRotatingFileHandler` raderar gamla loggfiler (baserat på parametern ``backupCount`` som skickas till hanterarens initierare) genom att bestämma de äldsta filerna som ska raderas. För att detta ska kunna ske måste filnamnen kunna sorteras med hjälp av datum/tid-delen av filnamnet, och en namnkod måste respektera detta. (Om man vill ha en namngivare som inte följer detta schema måste den användas i en underklass till :class:`TimedRotatingFileHandler` som åsidosätter metoden :meth:`~TimedRotatingFileHandler.getFilesToDelete` för att passa in i det anpassade namngivningsschemat)",
+    "proposal": "Var också noga med att en namer-funktion bevarar de delar av filnamnet som används vid rotationen. :class:`RotatingFileHandler` förväntar sig till exempel loggfiler vars namn innehåller på varandra följande heltal. :class:`TimedRotatingFileHandler` avgör vilka gamla loggfiler som ska raderas med hjälp av parametern ``backupCount`` som skickas till hanterarens initialiserare. För att hitta de äldsta filerna måste den kunna sortera filnamnen efter datum- och tidsdelen. En namer-funktion måste därför bevara den möjligheten. Om den inte gör det behöver du använda den i en underklass till :class:`TimedRotatingFileHandler` som åsidosätter :meth:`~TimedRotatingFileHandler.getFilesToDelete` så att metoden passar det anpassade namnschemat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:1c4a88c4e43c5dfafd4b46bcb0d7cacc:l:sv",
+    "source": "If this attribute is set to a callable, the :meth:`rotate` method delegates to this callable.  The parameters passed to the callable are those passed to :meth:`rotate`.",
+    "previous": "Om detta attribut anges för en anropsbarhet, delegeras metoden :meth:`rotate` till denna anropsbarhet.  De parametrar som skickas till anropsbarheten är de som skickas till :meth:`rotate`.",
+    "proposal": "Om attributet sätts till ett anropbart objekt delegerar metoden :meth:`rotate` till det. Objektet får samma parametrar som skickades till :meth:`rotate`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:2f7d2c03f87225d8e9fccd6f287fdac5:l:sv",
+    "source": "Modify the filename of a log file when rotating.",
+    "previous": "Ändra filnamnet på en loggfil när den roteras.",
+    "proposal": "Ändra filnamnet på en loggfil när den roteras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:f5eb6ca17ea2ca91f1facb2894db490f:l:sv",
+    "source": "This is provided so that a custom filename can be provided.",
+    "previous": "Detta är till för att ett anpassat filnamn ska kunna anges.",
+    "proposal": "Detta är till för att ett anpassat filnamn ska kunna anges.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:8ba670636ce008d32b271baf301990b5:l:sv",
+    "source": "The default implementation calls the 'namer' attribute of the handler, if it's callable, passing the default name to it. If the attribute isn't callable (the default is ``None``), the name is returned unchanged.",
+    "previous": "Standardimplementeringen anropar attributet 'namer' i hanteraren, om det är anropsbart, och skickar standardnamnet till det. Om attributet inte är anropbart (standardvärdet är ``None``) returneras namnet oförändrat.",
+    "proposal": "Standardimplementeringen anropar attributet 'namer' i hanteraren, om det är anropsbart, och skickar standardnamnet till det. Om attributet inte är anropbart (standardvärdet är ``None``) returneras namnet oförändrat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:6b0c7bcf6b6c3955995133824a41299b:l:sv",
+    "source": "The default name for the log file.",
+    "previous": "Standardnamnet för loggfilen.",
+    "proposal": "Standardnamnet för loggfilen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:e69207de336a5a8e25c7124f03e4f1d7:l:sv",
+    "source": "When rotating, rotate the current log.",
+    "previous": "När du roterar, rotera den aktuella loggen.",
+    "proposal": "Rotera den aktuella loggfilen vid rotation.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:2c77f34b8b0be5a6543e2507ec309e70:l:sv",
+    "source": "The default implementation calls the 'rotator' attribute of the handler, if it's callable, passing the source and dest arguments to it. If the attribute isn't callable (the default is ``None``), the source is simply renamed to the destination.",
+    "previous": "Standardimplementeringen anropar attributet 'rotator' i hanteraren, om det är anropsbart, och skickar argumenten source och dest till det. Om attributet inte är anropsbart (standard är ``None``), byts källan helt enkelt namn till destinationen.",
+    "proposal": "Standardimplementeringen anropar hanterarens attribut 'rotator' om det är anropbart och skickar argumenten source och dest till det. Om attributet inte är anropbart (standardvärdet är ``None``) byter källfilen helt enkelt namn till destinationsfilens namn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:3ea12d8127ed877644d76b4b1dc40017:l:sv",
+    "source": "The source filename. This is normally the base filename, e.g. 'test.log'.",
+    "previous": "Källans filnamn. Detta är normalt basfilnamnet, t.ex. \"test.log\".",
+    "proposal": "Källans filnamn. Detta är normalt basfilnamnet, t.ex. \"test.log\".",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:7152e9cd560153d813d89e72795ecc85:l:sv",
+    "source": "The destination filename. This is normally what the source is rotated to, e.g. 'test.log.1'.",
+    "previous": "Filnamnet för destinationsfilen. Detta är normalt det som källan roteras till, t.ex. \"test.log.1\".",
+    "proposal": "Filnamnet för destinationsfilen. Detta är normalt det som källan roteras till, t.ex. \"test.log.1\".",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:7d301196a061339d38a114d00a5a021f:l:sv",
+    "source": "The reason the attributes exist is to save you having to subclass - you can use the same callables for instances of :class:`RotatingFileHandler` and :class:`TimedRotatingFileHandler`. If either the namer or rotator callable raises an exception, this will be handled in the same way as any other exception during an :meth:`emit` call, i.e. via the :meth:`handleError` method of the handler.",
+    "previous": "Anledningen till att attributen finns är för att du ska slippa subklassa - du kan använda samma anropbara filer för instanser av :class:`RotatingFileHandler` och :class:`TimedRotatingFileHandler`. Om antingen namer- eller rotator-kallelsen ger upphov till ett undantag, kommer detta att hanteras på samma sätt som alla andra undantag under ett :meth:`emit`\\-anrop, dvs. via :meth:`handleError`\\-metoden i hanteraren.",
+    "proposal": "Attributen finns för att du ska slippa skapa en underklass. Du kan använda samma anropbara objekt för instanser av :class:`RotatingFileHandler` och :class:`TimedRotatingFileHandler`. Om något av objekten namer eller rotator höjer ett undantag hanteras det som andra undantag under ett anrop till :meth:`emit`, det vill säga via hanterarens metod :meth:`handleError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:89e6772401de045b7158084924d1a69c:l:sv",
+    "source": "If you need to make more significant changes to rotation processing, you can override the methods.",
+    "previous": "Om du behöver göra mer betydande ändringar i rotationsbehandlingen kan du åsidosätta metoderna.",
+    "proposal": "Om du behöver göra större ändringar i rotationshanteringen kan du åsidosätta metoderna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:7cda73b0944e514b47de1955c00dadb3:l:sv",
+    "source": "For an example, see :ref:`cookbook-rotator-namer`.",
+    "previous": "För ett exempel, se :ref:`cookbook-rotator-namer`.",
+    "proposal": "För ett exempel, se :ref:`cookbook-rotator-namer`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:d4f052f9a089fc2db892f173f74fa260:l:sv",
+    "source": "RotatingFileHandler",
+    "previous": "RotatingFileHandler",
+    "proposal": "RotatingFileHandler",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:57627f58dc8ef6037977e8bda79ee49c:l:sv",
+    "source": "Returns a new instance of the :class:`RotatingFileHandler` class. The specified file is opened and used as the stream for logging. If *mode* is not specified, ``'a'`` is used.  If *encoding* is not ``None``, it is used to open the file with that encoding.  If *delay* is true, then file opening is deferred until the first call to :meth:`emit`.  By default, the file grows indefinitely. If *errors* is provided, it determines how encoding errors are handled.",
+    "previous": "Returnerar en ny instans av :class:`RotatingFileHandler`\\-klassen. Den angivna filen öppnas och används som ström för loggning. Om *mode* inte specificeras används ``'a'``.  Om *encoding* inte är ``None``, används den för att öppna filen med den kodningen.  Om *delay* är true, skjuts filöppningen upp till det första anropet till :meth:`emit`.  Som standard växer filen på obestämd tid. Om *errors* anges, avgör det hur kodningsfel ska hanteras.",
+    "proposal": "Returnerar en ny instans av klassen :class:`RotatingFileHandler`. Den angivna filen öppnas och används som ström för loggning. Om *mode* inte anges används ``'a'``. Om *encoding* inte är ``None`` öppnas filen med den kodningen. Om *delay* är sant skjuts öppningen upp till det första anropet till :meth:`emit`. Som standard växer filen på obestämd tid. Om *errors* anges avgör värdet hur kodningsfel hanteras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:23f4aa0015f6f165fcf32ced7265badd:l:sv",
+    "source": "You can use the *maxBytes* and *backupCount* values to allow the file to :dfn:`rollover` at a predetermined size. When the size is about to be exceeded, the file is closed and a new file is silently opened for output. Rollover occurs whenever the current log file is nearly *maxBytes* in length; but if either of *maxBytes* or *backupCount* is zero, rollover never occurs, so you generally want to set *backupCount* to at least 1, and have a non-zero *maxBytes*. When *backupCount* is non-zero, the system will save old log files by appending the extensions '.1', '.2' etc., to the filename. For example, with a *backupCount* of 5 and a base file name of :file:`app.log`, you would get :file:`app.log`, :file:`app.log.1`, :file:`app.log.2`, up to :file:`app.log.5`. The file being written to is always :file:`app.log`.  When this file is filled, it is closed and renamed to :file:`app.log.1`, and if files :file:`app.log.1`, :file:`app.log.2`, etc. exist, then they are renamed to :file:`app.log.2`, :file:`app.log.3` etc. respectively.",
+    "previous": "Du kan använda värdena *maxBytes* och *backupCount* för att låta filen :dfn:`rollover` ha en förutbestämd storlek. När storleken är på väg att överskridas stängs filen och en ny fil öppnas tyst för utdata. Rollover inträffar när den aktuella loggfilen är nästan *maxBytes* lång; men om antingen *maxBytes* eller *backupCount* är noll inträffar aldrig rollover, så du vill i allmänhet sätta *backupCount* till minst 1 och ha en *maxBytes* som inte är noll. När *backupCount* inte är noll kommer systemet att spara gamla loggfiler genom att lägga till tillägget '.1', '.2' etc. till filnamnet. Om du till exempel har *backupCount* på 5 och ett basfilnamn på :file:`app.log`, får du :file:`app.log`, :file:`app.log.1`, :file:`app.log.2`, upp till :file:`app.log.5`. Den fil som skrivs till är alltid :file:`app.log`.  När den här filen är fylld stängs den och byter namn till :file:`app.log.1`, och om filerna :file:`app.log.1`, :file:`app.log.2`, etc. finns, byter de namn till :file:`app.log.2`, :file:`app.log.3` etc.",
+    "proposal": "Med *maxBytes* och *backupCount* kan du låta filen genomgå :dfn:`rollover` vid en förutbestämd storlek. När storleken är på väg att överskridas stängs filen och en ny öppnas utan meddelande för utmatning. Rotation sker när den aktuella loggfilen är nästan *maxBytes* lång. Om antingen *maxBytes* eller *backupCount* är noll sker ingen rotation. Sätt därför normalt *backupCount* till minst 1 och *maxBytes* till ett värde större än noll. När *backupCount* inte är noll sparas gamla loggfiler genom att tilläggen '.1', '.2' och så vidare läggs till filnamnet. Med *backupCount* 5 och basnamnet :file:`app.log` får du till exempel :file:`app.log`, :file:`app.log.1`, :file:`app.log.2` och så vidare upp till :file:`app.log.5`. Filen som skrivs till heter alltid :file:`app.log`. När den fyllts stängs den och byter namn till :file:`app.log.1`. Befintliga filer som :file:`app.log.1` och :file:`app.log.2` byter då namn till :file:`app.log.2` respektive :file:`app.log.3` och så vidare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:dfeda1e47761ac49fb01c773eec62aad:l:sv",
+    "source": "Does a rollover, as described above.",
+    "previous": "Gör en vältning, enligt beskrivningen ovan.",
+    "proposal": "Utför en rotation enligt beskrivningen ovan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:b0930a02dc288b727266a2b9eadb15f0:l:sv",
+    "source": "Outputs the record to the file, catering for rollover as described previously.",
+    "previous": "Skickar ut posten till filen och tar hand om rollover enligt tidigare beskrivning.",
+    "proposal": "Matar ut posten till filen och hanterar rotation enligt beskrivningen ovan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:bdc46e62b882b0019abb319036cf99e7:l:sv",
+    "source": "See if the supplied record would cause the file to exceed the configured size limit.",
+    "previous": "Se om den medföljande posten skulle leda till att filen överskrider den konfigurerade storleksgränsen.",
+    "proposal": "Kontrollera om den angivna posten skulle få filen att överskrida den konfigurerade storleksgränsen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:70baea296f1750056e60ba6d5af09b9a:l:sv",
+    "source": "TimedRotatingFileHandler",
+    "previous": "TimedRotatingFileHandler",
+    "proposal": "TimedRotatingFileHandler",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:b58f472c089d2a09c53a4b36f412462a:l:sv",
+    "source": "Returns a new instance of the :class:`TimedRotatingFileHandler` class. The specified file is opened and used as the stream for logging. On rotating it also sets the filename suffix. Rotating happens based on the product of *when* and *interval*.",
+    "previous": "Returnerar en ny instans av klassen :class:`TimedRotatingFileHandler`. Den angivna filen öppnas och används som ström för loggning. Vid rotation sätts även filnamnsuffixet. Rotationen sker baserat på produkten av *when* och *interval*.",
+    "proposal": "Returnerar en ny instans av klassen :class:`TimedRotatingFileHandler`. Den angivna filen öppnas och används som ström för loggning. Vid rotation ställs även filnamnets suffix in. Rotation sker enligt produkten av *when* och *interval*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:f2dfe6cc6eb918b7c83bb920a9ef6ff5:l:sv",
+    "source": "You can use the *when* to specify the type of *interval*. The list of possible values is below.  Note that they are not case sensitive.",
+    "previous": "Du kan använda *when* för att ange typen av *interval*. Listan över möjliga värden finns nedan.  Observera att de inte är skiftlägeskänsliga.",
+    "proposal": "Du kan använda *when* för att ange typen av *interval*. Listan över möjliga värden finns nedan.  Observera att de inte är skiftlägeskänsliga.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:acdb802bfc2b99b15d1782570285c427:l:sv",
+    "source": "Value",
+    "previous": "Värde",
+    "proposal": "Värde",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:6700af79a39617dc7d9f5daa2b149a43:l:sv",
+    "source": "Type of interval",
+    "previous": "Typ av intervall",
+    "proposal": "Typ av intervall",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:2b18ea10621db1f42241a30548421f59:l:sv",
+    "source": "If/how *atTime* is used",
+    "previous": "Om/hur *atTime* används",
+    "proposal": "Om/hur *atTime* används",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:8071ba979b995f9701c269c2a50e6949:l:sv",
+    "source": "Seconds",
+    "previous": "Sekunder",
+    "proposal": "Sekunder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:abc017d12733e35f30d7d87d84146f81:l:sv",
+    "source": "Ignored",
+    "previous": "Ignorerad",
+    "proposal": "Ignorerad",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:3f3e4ad057f265dbf180aa8ef174201e:l:sv",
+    "source": "Minutes",
+    "previous": "Minuter",
+    "proposal": "Minuter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:ad179a1071ebd8b00e0ff4718301dcea:l:sv",
+    "source": "Hours",
+    "previous": "Timmar",
+    "proposal": "Timmar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:c5f6838142fa00b7100236e83e362896:l:sv",
+    "source": "Days",
+    "previous": "Dagar",
+    "proposal": "Dagar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:9a3d07f96ac5c573b21960331573fa81:l:sv",
+    "source": "Weekday (0=Monday)",
+    "previous": "Veckodag (0=Måndag)",
+    "proposal": "Veckodag (0=Måndag)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:bf6845efc0f5db73b70ab7f5f34b3340:l:sv",
+    "source": "Used to compute initial rollover time",
+    "previous": "Används för att beräkna initial rollover-tid",
+    "proposal": "Används för att beräkna tidpunkten för den första rotationen",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:10f7bd204cc219ac42f7ed6ed22ab3e4:l:sv",
+    "source": "Roll over at midnight, if *atTime* not specified, else at time *atTime*",
+    "previous": "Rullar över vid midnatt, om *atTime* inte anges, annars vid tidpunkt *atTime*",
+    "proposal": "Rotera vid midnatt om *atTime* inte anges, annars vid tidpunkten *atTime*",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:ba2642010839386a13757472701d6920:l:sv",
+    "source": "When using weekday-based rotation, specify 'W0' for Monday, 'W1' for Tuesday, and so on up to 'W6' for Sunday. In this case, the value passed for *interval* isn't used.",
+    "previous": "När du använder veckodagsbaserad rotation anger du \"W0\" för måndag, \"W1\" för tisdag och så vidare upp till \"W6\" för söndag. I det här fallet används inte värdet som anges för *interval*.",
+    "proposal": "När du använder veckodagsbaserad rotation anger du \"W0\" för måndag, \"W1\" för tisdag och så vidare upp till \"W6\" för söndag. I det här fallet används inte värdet som anges för *interval*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:e59998540bf0f603f440ce886fa9b3b9:l:sv",
+    "source": "The system will save old log files by appending extensions to the filename. The extensions are date-and-time based, using the strftime format ``%Y-%m-%d_%H-%M-%S`` or a leading portion thereof, depending on the rollover interval.",
+    "previous": "Systemet sparar gamla loggfiler genom att lägga till tillägg till filnamnet. Tilläggen är datum- och tidsbaserade och använder strftime-formatet ``%Y-%m-%d_%H-%M-%S`` eller en inledande del av detta, beroende på rollover-intervallet.",
+    "proposal": "Systemet sparar gamla loggfiler genom att lägga till suffix till filnamnet. Suffixen bygger på datum och tid och använder strftime-formatet ``%Y-%m-%d_%H-%M-%S`` eller en inledande del av det, beroende på rotationsintervallet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:b054d02afd2e4efe92ea32d70ef7c70e:l:sv",
+    "source": "When computing the next rollover time for the first time (when the handler is created), the last modification time of an existing log file, or else the current time, is used to compute when the next rotation will occur.",
+    "previous": "När nästa rollover-tid beräknas för första gången (när hanteraren skapas), används den senaste modifieringstiden för en befintlig loggfil, eller den aktuella tiden, för att beräkna när nästa rotation kommer att ske.",
+    "proposal": "När tidpunkten för nästa rotation beräknas för första gången, när hanteraren skapas, används den senaste ändringstidpunkten för en befintlig loggfil eller annars den aktuella tiden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:d54ea0897f95a9aeef508ea4e2579ca1:l:sv",
+    "source": "If the *utc* argument is true, times in UTC will be used; otherwise local time is used.",
+    "previous": "Om argumentet *utc* är sant används tider i UTC, annars används lokal tid.",
+    "proposal": "Om argumentet *utc* är sant används tider i UTC, annars används lokal tid.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:76c6febe2d1ba8267f0c547732c4b6be:l:sv",
+    "source": "If *backupCount* is nonzero, at most *backupCount* files will be kept, and if more would be created when rollover occurs, the oldest one is deleted. The deletion logic uses the interval to determine which files to delete, so changing the interval may leave old files lying around.",
+    "previous": "Om *backupCount* inte är noll sparas högst *backupCount* filer, och om fler skulle skapas när rollover inträffar raderas den äldsta filen. Raderingslogiken använder intervallet för att avgöra vilka filer som ska raderas, så om du ändrar intervallet kan gamla filer bli liggande kvar.",
+    "proposal": "Om *backupCount* inte är noll sparas högst *backupCount* filer. Om rotationen skulle skapa fler raderas den äldsta. Raderingslogiken använder intervallet för att avgöra vilka filer som ska raderas, så om du ändrar intervallet kan gamla filer bli liggande kvar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
