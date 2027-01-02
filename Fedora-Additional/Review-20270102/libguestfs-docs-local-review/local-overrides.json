@@ -4503,5 +4503,265 @@
     "source_sha256": "a85a7cd88e6711698d8c8d843af402f33e0e3ca0c2b093f2d983fa2fee5ea279",
     "draft": "VALGRIND",
     "status": "locally_compared"
+  },
+  "44270934": {
+    "source_sha256": "42ef090a0d642d7c8071337008b751ef6c14eda671322b7555ab445b8516e53f",
+    "draft": "När du kör C<make check-valgrind> söker det efter alla F<Makefile.am> i trädet som har ett mål C<check-valgrind:> och kör det.",
+    "status": "locally_compared"
+  },
+  "44270935": {
+    "source_sha256": "836296a22f6290c85cd46809faae67edcf72ff6702caa9f72675f96571be3a96",
+    "draft": "Det är en smula komplicerat att skriva F<Makefile.am> och tester så att de fungerar korrekt med valgrind och automakes parallella tester.",
+    "status": "locally_compared"
+  },
+  "44270936": {
+    "source_sha256": "6cada812f1f18bc40ffb7f2f82a7817d96eb6d5be20e97958abbefa7cee26876",
+    "draft": "Om testerna körs via ett omslutande skalskript använder du följande i skriptet:",
+    "status": "locally_compared"
+  },
+  "44270938": {
+    "source_sha256": "8c0abc710e75b835014caf56aaf308291b14877304673b1732a387d1d644321b",
+    "draft": "och i F<Makefile.am> använder du följande:",
+    "status": "locally_compared"
+  },
+  "44270940": {
+    "source_sha256": "a57606a21893d1a60007aaf886ecf719dc76836c4bb816724f667daa46d5b13f",
+    "draft": "Om binärfilerna däremot körs direkt från regeln C<TESTS> måste du ändra F<Makefile.am> så här:",
+    "status": "locally_compared"
+  },
+  "44270942": {
+    "source_sha256": "b7bd9f45cc10f0cd9e52546ea00c21c1dc4c0a9ecb21ad8abd43579db6f63cf0",
+    "draft": "Kontrollera i båda fallen noggrant loggfilerna F<tmp/valgrind*> för att se att rätt program testas.",
+    "status": "locally_compared"
+  },
+  "44270943": {
+    "source_sha256": "cf2a9a7cde6a9f7863b2c1e8e8043476b00cc3b09f308ca112a71d1f6ee9ade0",
+    "draft": "SKICKA IN PROGRAMFIXAR",
+    "status": "locally_compared"
+  },
+  "44270944": {
+    "source_sha256": "0f5278f1b163b8b0e8bac420cfe24956a2408a11947890e39522b0e2ebbe085e",
+    "draft": "Skicka programfixar till e-postlistan L<https://lists.libguestfs.org> och skicka en kopia till L<rjones@redhat.com>.",
+    "status": "locally_compared"
+  },
+  "44270945": {
+    "source_sha256": "6352feec015070afd03d28cb7b4b8a0af893e3e682db0b3be59c12e5513a028b",
+    "draft": "Du behöver inte prenumerera på e-postlistan om du inte vill. Det kan bli en kort fördröjning medan ditt meddelande modereras.",
+    "status": "locally_compared"
+  },
+  "44270946": {
+    "source_sha256": "dd0aff0a3815a5b464642e255df580712656eb5635964123869d0cffe60c9b83",
+    "draft": "STÖD FÖR INTERNATIONALISERING (I18N)",
+    "status": "locally_compared"
+  },
+  "44270947": {
+    "source_sha256": "834d513af61a1590db8c5c9807061c1ba65539a90df6162edb15202469048ad1",
+    "draft": "Vi stöder internationalisering (åtminstone gettext) i biblioteket.",
+    "status": "locally_compared"
+  },
+  "44270948": {
+    "source_sha256": "d41166b520e555f0a56604103ca8b4a628425f3db069ae557d8f4b8db3c9fb9a",
+    "draft": "Många meddelanden kommer dock från demonen, och dem översätter vi för närvarande inte. Ett skäl är att alla lokalfiler i allmänhet tas bort från hjälpsystemet eftersom de tar mycket plats. Vi skulle därför behöva lägga tillbaka några av dem och även kopiera våra PO-filer till hjälpsystemet.",
+    "status": "locally_compared"
+  },
+  "44270949": {
+    "source_sha256": "f0c9847ef68c755fcc6b96ee0ff0ae0e1d44e5e538b33062f94428a17fa93103",
+    "draft": "Felsökningsmeddelanden översätts aldrig, eftersom de är avsedda för programmerarna.",
+    "status": "locally_compared"
+  },
+  "44270950": {
+    "source_sha256": "410b480815dc362ff3f58128b5831871b571fe381d1adbbcdb19506056d19ddc",
+    "draft": "ÖVRIGA ÄMNEN",
+    "status": "locally_compared"
+  },
+  "44270951": {
+    "source_sha256": "5d93642708aa3b8b753f598259848b9cce44e68e27f68d6ea4c722e8c4d89a62",
+    "draft": "HUR OCAML-PROGRAM KOMPILERAS OCH LÄNKAS",
+    "status": "locally_compared"
+  },
+  "44270952": {
+    "source_sha256": "e85371bcc5de7e7756cda7863e645c73354e72e00e65586a6d85dadb1818359a",
+    "draft": "Det här avsnittet handlar mest om ”hur vi får automake och ocamlopt att fungera tillsammans”, eftersom OCaml-program i sig är enkla att kompilera.",
+    "status": "locally_compared"
+  },
+  "44270953": {
+    "source_sha256": "3973f786ea396f724d2d37e0f3f596c4e63c92b01d02d9861f49b62a1916b6c3",
+    "draft": "Automake har inget inbyggt stöd för OCaml-program, ocamlc eller ocamlopt. Vi behandlar i stället OCaml-program som C-program som råkar innehålla dessa ”andra objekt” (C<\"DEPENDENCIES\"> på automake-språk), vilka råkar vara OCaml-objekten. Det fungerar eftersom OCaml-program vanligtvis har C-filer för inbyggda bindningar och liknande.",
+    "status": "locally_compared"
+  },
+  "44270954": {
+    "source_sha256": "46f45bc658b8c0c9fb13dad774b0dfa62b0d18124d5fb3aeff39fc8fdf653edb",
+    "draft": "Ett typiskt program beskrivs alltså enbart med sina C-källfiler:",
+    "status": "locally_compared"
+  },
+  "44270956": {
+    "source_sha256": "2558b3bee5c6f8e206de1d9102cb962ab37079200fe9541514ac1ea3241a8283",
+    "draft": "För program utan uttryckliga C-källfiler skapar vi en tom F<dummy.c>-fil och listar den i stället:",
+    "status": "locally_compared"
+  },
+  "44270958": {
+    "source_sha256": "5fc3346e7937d0059c7ea44214519d3dbaa74297d70e5fda999c06a77b2c54c4",
+    "draft": "OCaml-objekten som innehåller huvuddelen av koden listas som automake-beroenden. Även andra beroenden kan listas:",
+    "status": "locally_compared"
+  },
+  "44270960": {
+    "source_sha256": "71bdbc7a389185a8d79c5c680d0bde13cb3d9ba00dda617702d95379e7a77e9d",
+    "draft": "Det enda andra särskilda vi behöver göra är att ange ett eget länkningskommando. Det behövs eftersom automake annars inte sätter samman ocamlopt-kommandot, objektlistan och C<-cclib>-biblioteken i rätt ordning.",
+    "status": "locally_compared"
+  },
+  "44270962": {
+    "source_sha256": "0de5c4847ba84aa4f945384d565aa5da2c9897ac83a83d3595167ff505130954",
+    "draft": "De faktiska reglerna, som du kan granska i F<customize/Makefile.am>, är lite mer komplicerade eftersom de måste hantera följande:",
+    "status": "locally_compared"
+  },
+  "44270963": {
+    "source_sha256": "e917f594ec3062d79f5c4bb4174e70e9c872c132c0e6a551d440b3971af69b61",
+    "draft": "Kompilering till bytekod eller inbyggd kod.",
+    "status": "locally_compared"
+  },
+  "44270964": {
+    "source_sha256": "39a6971d025e34b4be3d7607a998d6a3898fc46115a1e19f1d09049c25a1f6d6",
+    "draft": "Mönsterreglerna som behövs för att kompilera OCaml-källkoden till objekt.",
+    "status": "locally_compared"
+  },
+  "44270965": {
+    "source_sha256": "28edbe244963ee7e8917e312089c02fb808fa1fea6ce187764c99b2aa8a52eeb",
+    "draft": "Dessa finns nu i F<subdir-rules.mk> på den översta nivån och filen inkluderas i varje underkatalogs F<Makefile.am>.",
+    "status": "locally_compared"
+  },
+  "44270966": {
+    "source_sha256": "ca0060e211c08790a93c33d0d42360cfacb923f5e9fc8b65f38eb61ee83cdd0e",
+    "draft": "Att lägga till OCaml-källfiler i C<EXTRA_DIST>.",
+    "status": "locally_compared"
+  },
+  "44270967": {
+    "source_sha256": "36426bd69006e7199e20dda2df3ca917f26f0e79eaf71aad49db3b0d8c6100bb",
+    "draft": "Automake känner inte till hela listan över källfiler för en binärfil och lägger därför inte till dem alla automatiskt.",
+    "status": "locally_compared"
+  },
+  "44270968": {
+    "source_sha256": "26385eae83372200f6326c67855e491ca75fbfe14bb7885373f45ff2581ad956",
+    "draft": "UPPGIFTER FÖR UNDERHÅLLARE",
+    "status": "locally_compared"
+  },
+  "44270969": {
+    "source_sha256": "8c8603052e5c673a54474831d71a58f26985c0797cbcd362ebdf5441f52fd038",
+    "draft": "MÅL I MAKEFILE FÖR UNDERHÅLLARE",
+    "status": "locally_compared"
+  },
+  "44270970": {
+    "source_sha256": "a234de6ae02cf63330cd8e4413dad0af1c3e15cc2c90e0829ff195c1822c1291",
+    "draft": "Dessa C<make>-mål fungerar förmodligen inte och är bara användbara för den som underhåller libguestfs.",
+    "status": "locally_compared"
+  },
+  "44270972": {
+    "source_sha256": "1336e44b9f224123f1286061f669d4e497d0783ccdbf822bc272679ac99248c9",
+    "draft": "Detta checkar in allt i arbetskatalogen med meddelandet C<Version $(VERSION).>. Du måste först uppdatera F<configure.ac>, städa och bygga om.",
+    "status": "locally_compared"
+  },
+  "44270974": {
+    "source_sha256": "34dc7de62486304e4e650121790a8683f624cecac5991373369b1342d95d446b",
+    "draft": "Detta taggar den aktuella HEAD-incheckningen med taggen C<v$(VERSION)> och ett av följande meddelanden:",
+    "status": "locally_compared"
+  },
+  "44270977": {
+    "source_sha256": "f1a4553f2b1a6b00661cd94eb56234890f991439d6cf234475478bf658480a1c",
+    "draft": "(Se L<guestfs(3)/LIBGUESTFS VERSION NUMBERS> för skillnaden mellan en stabil version och en utvecklingsversion.)",
+    "status": "locally_compared"
+  },
+  "44270979": {
+    "source_sha256": "d5e4ce9cfbcbe5cb7a97c0d515422aa975b45c2f72f524c152db5440bb57ad95",
+    "draft": "Kontrollera att alla författare som finns i gits incheckningsmeddelanden är med i filen F<generator/authors.ml>.",
+    "status": "locally_compared"
+  },
+  "44270981": {
+    "source_sha256": "e39cac091cfce24e323c21a86061d97a1e630b6ca5f5d5f6118d188200c3f67d",
+    "draft": "Den här regeln måste köras efter C<make dist>, så att det finns ett källkodsarkiv i arbetskatalogen. Den jämför arkivets innehåll med gits innehåll för att säkerställa att inga filer saknas i F<Makefile.am>-reglerna för C<EXTRA_DIST>.",
+    "status": "locally_compared"
+  },
+  "44270983": {
+    "source_sha256": "c332d8a19e751cfa4deadf0f46abe4acf7cf656f484e068268b9ba784b2af484",
+    "draft": "Detta används av programvaran som automatiserar libguestfs-utgåvor för att kopiera libguestfs webbplats till ett annat git-arkiv innan den laddas upp till webbservern.",
+    "status": "locally_compared"
+  },
+  "44270984": {
+    "source_sha256": "9b5e7942417d230fb8e2d22fc0af027e6660806de0d302c780882d462fd81caf",
+    "draft": "GÖRA EN STABIL UTGÅVA",
+    "status": "locally_compared"
+  },
+  "44270985": {
+    "source_sha256": "6c789fad8b8144f92cf2fd2eeda56459c030015d9221a8df47326c7a2e215002",
+    "draft": "När vi gör en stabil utgåva finns flera steg dokumenterade här. Se L<guestfs(3)/LIBGUESTFS VERSION NUMBERS> för allmän information om policyn för stabila grenar.",
+    "status": "locally_compared"
+  },
+  "44270937": {
+    "source_sha256": "d69aa602fbf1c4cc7a205dd63fc227fd11d53757b7fad22cc4a53df664db4f3c",
+    "draft": " $VG virt-foo\n\n",
+    "status": "locally_compared"
+  },
+  "44270939": {
+    "source_sha256": "e7b215cd451980ea4eb0ae2e800dd430f066a7b25b212c7d53230d634af5bd4f",
+    "draft": " check-valgrind:\n     make VG=\"@VG@\" check\n\n",
+    "status": "locally_compared"
+  },
+  "44270941": {
+    "source_sha256": "988eee0ae86874cf3bc686c4dfcec7ff3fa3c41bd546724be5423ad9002b29e7",
+    "draft": " LOG_COMPILER = $(VG)\n \n",
+    "status": "locally_compared"
+  },
+  "44270955": {
+    "source_sha256": "dafb4f02e9327276734deab26dff0602f7ca8a6ab560681bb4df0a4e7603b1c9",
+    "draft": " virt_customize_SOURCES = ... crypt-c.c perl_edit-c.c\n\n",
+    "status": "locally_compared"
+  },
+  "44270957": {
+    "source_sha256": "d533c6844e82bb128e32d14966ec6542fc2e6d8d4d8cd16659851bd566c62aa4",
+    "draft": " virt_resize_SOURCES = dummy.c\n\n",
+    "status": "locally_compared"
+  },
+  "44270959": {
+    "source_sha256": "6f8a732bfdbbaf3650c43af74f4676e6b051f2d1d01988535465964e4d331bc5",
+    "draft": " virt_customize_DEPENDENCIES = ... customize_main.cmx\n\n",
+    "status": "locally_compared"
+  },
+  "44270961": {
+    "source_sha256": "de8b9926482176e8e43ea6ad34358274c67572372dc21efe340ea038af7752b0",
+    "draft": " virt_customize_LINK = \\\n     $(top_builddir)/ocaml-link.sh -cclib '-lutils' -- ...\n\n",
+    "status": "locally_compared"
+  },
+  "44270971": {
+    "source_sha256": "67360bc1279c37f3d68f2d04f2572fe300cdc5a49b0f9b0cbe6a1586d47fcf83",
+    "draft": "make maintainer-commit",
+    "status": "locally_compared"
+  },
+  "44270973": {
+    "source_sha256": "80fda570ef1b2fee4ec7d666637c0bf3ec8f41da2fd398bd4cb96ba99ba31647",
+    "draft": "make maintainer-tag",
+    "status": "locally_compared"
+  },
+  "44270975": {
+    "source_sha256": "25ec6d5c63aeb077c80aca6a82de2fe9c7b2730e58223f9d976407b2f45d3445",
+    "draft": " Version $(VERSION) stable\n\n",
+    "status": "locally_compared"
+  },
+  "44270976": {
+    "source_sha256": "6ba8125b97e5e145333841e4b5eea034540b5261e19dbb9d0fbc498907a848f5",
+    "draft": " Version $(VERSION) development\n\n",
+    "status": "locally_compared"
+  },
+  "44270978": {
+    "source_sha256": "72226fd03ed5cbc428ec8cb3767aa0cffe3a40a5ad7e19bebb24e0aa86716435",
+    "draft": "make maintainer-check-authors",
+    "status": "locally_compared"
+  },
+  "44270980": {
+    "source_sha256": "6b68085ed1825b55d5eafda5c863f8e20f3cc30527bdb7a8bd234cbf600d6fba",
+    "draft": "make maintainer-check-extra-dist",
+    "status": "locally_compared"
+  },
+  "44270982": {
+    "source_sha256": "f7be484420e1b00ed3c1cd99ac83dc94956bd81f1597482394fb7d0992dd5d0d",
+    "draft": "make maintainer-upload-website",
+    "status": "locally_compared"
   }
 }

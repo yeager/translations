@@ -8056,6 +8056,480 @@ msgid "VALGRIND"
 msgstr "VALGRIND"
 
 #. type: textblock
+#: docs/guestfs-hacking.pod:775
+#, fuzzy
+msgid ""
+"When you do C<make check-valgrind>, it searches for any F<Makefile.am> in "
+"the tree that has a C<check-valgrind:> target and runs it."
+msgstr ""
+"När du kör C<make check-valgrind> söker det efter alla F<Makefile.am> i "
+"trädet som har ett mål C<check-valgrind:> och kör det."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:778
+#, fuzzy
+msgid ""
+"Writing the F<Makefile.am> and tests correctly to use valgrind and working "
+"with automake parallel tests is subtle."
+msgstr ""
+"Det är en smula komplicerat att skriva F<Makefile.am> och tester så att de "
+"fungerar korrekt med valgrind och automakes parallella tester."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:781
+#, fuzzy
+msgid ""
+"If your tests are run via a shell script wrapper, then in the wrapper use:"
+msgstr ""
+"Om testerna körs via ett omslutande skalskript använder du följande i "
+"skriptet:"
+
+#. type: verbatim
+#: docs/guestfs-hacking.pod:784
+#, no-wrap, fuzzy
+msgid ""
+" $VG virt-foo\n"
+"\n"
+msgstr ""
+" $VG virt-foo\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:786
+#, fuzzy
+msgid "and in the F<Makefile.am> use:"
+msgstr "och i F<Makefile.am> använder du följande:"
+
+#. type: verbatim
+#: docs/guestfs-hacking.pod:788 docs/guestfs-hacking.pod:796
+#, no-wrap, fuzzy
+msgid ""
+" check-valgrind:\n"
+"     make VG=\"@VG@\" check\n"
+"\n"
+msgstr ""
+" check-valgrind:\n"
+"     make VG=\"@VG@\" check\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:791
+#, fuzzy
+msgid ""
+"However, if your binaries run directly from the C<TESTS> rule, you have to "
+"modify the F<Makefile.am> like this:"
+msgstr ""
+"Om binärfilerna däremot körs direkt från regeln C<TESTS> måste du ändra "
+"F<Makefile.am> så här:"
+
+#. type: verbatim
+#: docs/guestfs-hacking.pod:794
+#, no-wrap, fuzzy
+msgid ""
+" LOG_COMPILER = $(VG)\n"
+" \n"
+msgstr ""
+" LOG_COMPILER = $(VG)\n"
+" \n"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:799
+#, fuzzy
+msgid ""
+"In either case, check that the right program is being tested by examining "
+"the F<tmp/valgrind*> log files carefully."
+msgstr ""
+"Kontrollera i båda fallen noggrant loggfilerna F<tmp/valgrind*> för att se "
+"att rätt program testas."
+
+#. type: =head2
+#: docs/guestfs-hacking.pod:802
+#, fuzzy
+msgid "SUBMITTING PATCHES"
+msgstr "SKICKA IN PROGRAMFIXAR"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:804
+#, fuzzy
+msgid ""
+"Submit patches to the mailing list: L<https://lists.libguestfs.org> and CC "
+"to L<rjones@redhat.com>."
+msgstr ""
+"Skicka programfixar till e-postlistan L<https://lists.libguestfs.org> och "
+"skicka en kopia till L<rjones@redhat.com>."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:808
+#, fuzzy
+msgid ""
+"You do not need to subscribe to the mailing list if you don’t want to.  "
+"There may be a short delay while your message is moderated."
+msgstr ""
+"Du behöver inte prenumerera på e-postlistan om du inte vill. Det kan bli en "
+"kort fördröjning medan ditt meddelande modereras."
+
+#. type: =head2
+#: docs/guestfs-hacking.pod:811
+#, fuzzy
+msgid "INTERNATIONALIZATION (I18N) SUPPORT"
+msgstr "STÖD FÖR INTERNATIONALISERING (I18N)"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:813
+#, fuzzy
+msgid "We support i18n (gettext anyhow) in the library."
+msgstr "Vi stöder internationalisering (åtminstone gettext) i biblioteket."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:815
+#, fuzzy
+msgid ""
+"However many messages come from the daemon, and we don’t translate those at "
+"the moment.  One reason is that the appliance generally has all locale files"
+" removed from it, because they take up a lot of space.  So we'd have to re-"
+"add some of those, as well as copying our PO files into the appliance."
+msgstr ""
+"Många meddelanden kommer dock från demonen, och dem översätter vi för "
+"närvarande inte. Ett skäl är att alla lokalfiler i allmänhet tas bort från "
+"hjälpsystemet eftersom de tar mycket plats. Vi skulle därför behöva lägga "
+"tillbaka några av dem och även kopiera våra PO-filer till hjälpsystemet."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:821
+#, fuzzy
+msgid ""
+"Debugging messages are never translated, since they are intended for the "
+"programmers."
+msgstr ""
+"Felsökningsmeddelanden översätts aldrig, eftersom de är avsedda för "
+"programmerarna."
+
+#. type: =head1
+#: docs/guestfs-hacking.pod:824
+#, fuzzy
+msgid "MISCELLANEOUS TOPICS"
+msgstr "ÖVRIGA ÄMNEN"
+
+#. type: =head2
+#: docs/guestfs-hacking.pod:826
+#, fuzzy
+msgid "HOW OCAML PROGRAMS ARE COMPILED AND LINKED"
+msgstr "HUR OCAML-PROGRAM KOMPILERAS OCH LÄNKAS"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:828
+#, fuzzy
+msgid ""
+"Mostly this section is \"how we make automake & ocamlopt work together\" "
+"since OCaml programs themselves are easy to compile."
+msgstr ""
+"Det här avsnittet handlar mest om ”hur vi får automake och ocamlopt att "
+"fungera tillsammans”, eftersom OCaml-program i sig är enkla att kompilera."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:831
+#, fuzzy
+msgid ""
+"Automake has no native support for OCaml programs, ocamlc nor ocamlopt.  "
+"What we do instead is to treat OCaml programs as C programs which happen to "
+"contain these \"other objects\" (C<\"DEPENDENCIES\"> in automake-speak) that"
+" happen to be the OCaml objects.  This works because OCaml programs usually "
+"have C files for native bindings etc."
+msgstr ""
+"Automake har inget inbyggt stöd för OCaml-program, ocamlc eller ocamlopt. Vi"
+" behandlar i stället OCaml-program som C-program som råkar innehålla dessa "
+"”andra objekt” (C<\"DEPENDENCIES\"> på automake-språk), vilka råkar vara "
+"OCaml-objekten. Det fungerar eftersom OCaml-program vanligtvis har C-filer "
+"för inbyggda bindningar och liknande."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:837
+#, fuzzy
+msgid "So a typical program is described as just its C sources:"
+msgstr "Ett typiskt program beskrivs alltså enbart med sina C-källfiler:"
+
+#. type: verbatim
+#: docs/guestfs-hacking.pod:839
+#, no-wrap, fuzzy
+msgid ""
+" virt_customize_SOURCES = ... crypt-c.c perl_edit-c.c\n"
+"\n"
+msgstr ""
+" virt_customize_SOURCES = ... crypt-c.c perl_edit-c.c\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:841
+#, fuzzy
+msgid ""
+"For programs that have no explicit C sources, we create an empty F<dummy.c> "
+"file, and list that instead:"
+msgstr ""
+"För program utan uttryckliga C-källfiler skapar vi en tom F<dummy.c>-fil och"
+" listar den i stället:"
+
+#. type: verbatim
+#: docs/guestfs-hacking.pod:844
+#, no-wrap, fuzzy
+msgid ""
+" virt_resize_SOURCES = dummy.c\n"
+"\n"
+msgstr ""
+" virt_resize_SOURCES = dummy.c\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:846
+#, fuzzy
+msgid ""
+"The OCaml objects which contain most of the code are listed as automake "
+"dependencies (other dependencies may also be listed):"
+msgstr ""
+"OCaml-objekten som innehåller huvuddelen av koden listas som automake-"
+"beroenden. Även andra beroenden kan listas:"
+
+#. type: verbatim
+#: docs/guestfs-hacking.pod:849
+#, no-wrap, fuzzy
+msgid ""
+" virt_customize_DEPENDENCIES = ... customize_main.cmx\n"
+"\n"
+msgstr ""
+" virt_customize_DEPENDENCIES = ... customize_main.cmx\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:851
+#, fuzzy
+msgid ""
+"The only other special thing we need to do is to provide a custom link "
+"command.  This is needed because automake won't assemble the ocamlopt "
+"command, the list of objects and the C<-cclib> libraries in the correct "
+"order otherwise."
+msgstr ""
+"Det enda andra särskilda vi behöver göra är att ange ett eget "
+"länkningskommando. Det behövs eftersom automake annars inte sätter samman "
+"ocamlopt-kommandot, objektlistan och C<-cclib>-biblioteken i rätt ordning."
+
+#. type: verbatim
+#: docs/guestfs-hacking.pod:856
+#, no-wrap, fuzzy
+msgid ""
+" virt_customize_LINK = \\\n"
+"     $(top_builddir)/ocaml-link.sh -cclib '-lutils' -- ...\n"
+"\n"
+msgstr ""
+" virt_customize_LINK = \\\n"
+"     $(top_builddir)/ocaml-link.sh -cclib '-lutils' -- ...\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:859
+#, fuzzy
+msgid ""
+"The actual rules, which you can examine in F<customize/Makefile.am>, are a "
+"little bit more complicated than this because they have to handle:"
+msgstr ""
+"De faktiska reglerna, som du kan granska i F<customize/Makefile.am>, är lite"
+" mer komplicerade eftersom de måste hantera följande:"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:866
+#, fuzzy
+msgid "Compiling for byte code or native code."
+msgstr "Kompilering till bytekod eller inbyggd kod."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:870
+#, fuzzy
+msgid "The pattern rules needed to compile the OCaml sources to objects."
+msgstr ""
+"Mönsterreglerna som behövs för att kompilera OCaml-källkoden till objekt."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:872
+#, fuzzy
+msgid ""
+"These are now kept in F<subdir-rules.mk> at the top level, which is included"
+" in every subdirectory F<Makefile.am>."
+msgstr ""
+"Dessa finns nu i F<subdir-rules.mk> på den översta nivån och filen "
+"inkluderas i varje underkatalogs F<Makefile.am>."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:877
+#, fuzzy
+msgid "Adding OCaml sources files to C<EXTRA_DIST>."
+msgstr "Att lägga till OCaml-källfiler i C<EXTRA_DIST>."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:879
+#, fuzzy
+msgid ""
+"Automake isn't aware of the complete list of sources for a binary, so it "
+"will not add them all automatically."
+msgstr ""
+"Automake känner inte till hela listan över källfiler för en binärfil och "
+"lägger därför inte till dem alla automatiskt."
+
+#. type: =head1
+#: docs/guestfs-hacking.pod:884
+#, fuzzy
+msgid "MAINTAINER TASKS"
+msgstr "UPPGIFTER FÖR UNDERHÅLLARE"
+
+#. type: =head2
+#: docs/guestfs-hacking.pod:886
+#, fuzzy
+msgid "MAINTAINER MAKEFILE TARGETS"
+msgstr "MÅL I MAKEFILE FÖR UNDERHÅLLARE"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:888
+#, fuzzy
+msgid ""
+"These C<make> targets probably won’t work and aren't useful unless you are a"
+" libguestfs maintainer."
+msgstr ""
+"Dessa C<make>-mål fungerar förmodligen inte och är bara användbara för den "
+"som underhåller libguestfs."
+
+#. type: =head3
+#: docs/guestfs-hacking.pod:891
+#, fuzzy
+msgid "make maintainer-commit"
+msgstr "make maintainer-commit"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:893
+#, fuzzy
+msgid ""
+"This commits everything in the working directory with the commit message "
+"C<Version $(VERSION).>.  You must update F<configure.ac>, clean and rebuild "
+"first."
+msgstr ""
+"Detta checkar in allt i arbetskatalogen med meddelandet C<Version "
+"$(VERSION).>. Du måste först uppdatera F<configure.ac>, städa och bygga om."
+
+#. type: =head3
+#: docs/guestfs-hacking.pod:897
+#, fuzzy
+msgid "make maintainer-tag"
+msgstr "make maintainer-tag"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:899
+#, fuzzy
+msgid ""
+"This tags the current HEAD commit with the tag C<v$(VERSION)> and one of the"
+" messages:"
+msgstr ""
+"Detta taggar den aktuella HEAD-incheckningen med taggen C<v$(VERSION)> och "
+"ett av följande meddelanden:"
+
+#. type: verbatim
+#: docs/guestfs-hacking.pod:902
+#, no-wrap, fuzzy
+msgid ""
+" Version $(VERSION) stable\n"
+"\n"
+msgstr ""
+" Version $(VERSION) stable\n"
+"\n"
+
+#. type: verbatim
+#: docs/guestfs-hacking.pod:904
+#, no-wrap, fuzzy
+msgid ""
+" Version $(VERSION) development\n"
+"\n"
+msgstr ""
+" Version $(VERSION) development\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:906
+#, fuzzy
+msgid ""
+"(See L<guestfs(3)/LIBGUESTFS VERSION NUMBERS> for the difference between a "
+"stable and development release.)"
+msgstr ""
+"(Se L<guestfs(3)/LIBGUESTFS VERSION NUMBERS> för skillnaden mellan en stabil"
+" version och en utvecklingsversion.)"
+
+#. type: =head3
+#: docs/guestfs-hacking.pod:909
+#, fuzzy
+msgid "make maintainer-check-authors"
+msgstr "make maintainer-check-authors"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:911
+#, fuzzy
+msgid ""
+"Check that all authors (found in git commit messages) are included in the "
+"F<generator/authors.ml> file."
+msgstr ""
+"Kontrollera att alla författare som finns i gits incheckningsmeddelanden är "
+"med i filen F<generator/authors.ml>."
+
+#. type: =head3
+#: docs/guestfs-hacking.pod:914
+#, fuzzy
+msgid "make maintainer-check-extra-dist"
+msgstr "make maintainer-check-extra-dist"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:916
+#, fuzzy
+msgid ""
+"This rule must be run after C<make dist> (so there is a tarball in the "
+"working directory).  It compares the contents of the tarball with the "
+"contents of git to ensure that no files have been missed from F<Makefile.am>"
+" C<EXTRA_DIST> rules."
+msgstr ""
+"Den här regeln måste köras efter C<make dist>, så att det finns ett "
+"källkodsarkiv i arbetskatalogen. Den jämför arkivets innehåll med gits "
+"innehåll för att säkerställa att inga filer saknas i F<Makefile.am>-reglerna"
+" för C<EXTRA_DIST>."
+
+#. type: =head3
+#: docs/guestfs-hacking.pod:921
+#, fuzzy
+msgid "make maintainer-upload-website"
+msgstr "make maintainer-upload-website"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:923
+#, fuzzy
+msgid ""
+"This is used by the software used to automate libguestfs releases to copy "
+"the libguestfs website to another git repository before it is uploaded to "
+"the web server."
+msgstr ""
+"Detta används av programvaran som automatiserar libguestfs-utgåvor för att "
+"kopiera libguestfs webbplats till ett annat git-arkiv innan den laddas upp "
+"till webbservern."
+
+#. type: =head2
+#: docs/guestfs-hacking.pod:927
+#, fuzzy
+msgid "MAKING A STABLE RELEASE"
+msgstr "GÖRA EN STABIL UTGÅVA"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:929
+#, fuzzy
+msgid ""
+"When we make a stable release, there are several steps documented here.  See"
+" L<guestfs(3)/LIBGUESTFS VERSION NUMBERS> for general information about the "
+"stable branch policy."
+msgstr ""
+"När vi gör en stabil utgåva finns flera steg dokumenterade här. Se "
+"L<guestfs(3)/LIBGUESTFS VERSION NUMBERS> för allmän information om policyn "
+"för stabila grenar."
+
+#. type: textblock
 #: docs/guestfs-release-notes-1.34.pod:353
 #, fuzzy
 msgid ""
