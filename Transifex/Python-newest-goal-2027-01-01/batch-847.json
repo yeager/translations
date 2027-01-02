@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:4592630abfde1510955cbcdd96e1eb22:l:sv",
+    "source": "The keys in the dictionary passed in *extra* should not clash with the keys used by the logging system. (See the section on :ref:`logrecord-attributes` for more information on which keys are used by the logging system.)",
+    "previous": "Nycklarna i den ordbok som skickas till *extra* får inte krocka med de nycklar som används av loggningssystemet. (Se avsnittet om :ref:`logrecord-attributes` för mer information om vilka nycklar som används av loggningssystemet)",
+    "proposal": "Nycklarna i ordboken som skickas till *extra* bör inte kollidera med nycklar som loggningssystemet använder. (Se avsnittet :ref:`logrecord-attributes` för mer information om vilka nycklar som används.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:0e444bb5a7f1f3600db47d3c5dfba742:l:sv",
+    "source": "If you choose to use these attributes in logged messages, you need to exercise some care. In the above example, for instance, the :class:`Formatter` has been set up with a format string which expects 'clientip' and 'user' in the attribute dictionary of the :class:`LogRecord`. If these are missing, the message will not be logged because a string formatting exception will occur. So in this case, you always need to pass the *extra* dictionary with these keys.",
+    "previous": "Om du väljer att använda dessa attribut i loggade meddelanden måste du vara lite försiktig. I exemplet ovan har t.ex. :class:`Formatter` konfigurerats med en formatsträng som förväntar sig att 'clientip' och 'user' finns i attributordlistan för :class:`LogRecord`. Om dessa saknas kommer meddelandet inte att loggas eftersom ett undantag för strängformatering inträffar. Så i det här fallet måste du alltid skicka den *extra* ordlistan med dessa nycklar.",
+    "proposal": "Om du använder dessa attribut i loggade meddelanden behöver du vara försiktig. I exemplet ovan har till exempel :class:`Formatter` konfigurerats med en formatsträng som förutsätter att 'clientip' och 'user' finns i attributordboken för :class:`LogRecord`. Om de saknas uppstår ett undantag vid strängformateringen och meddelandet loggas inte. I det här fallet måste du därför alltid skicka med ordboken *extra* med dessa nycklar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:4737b55eeccf15c90322308446ec76fb:l:sv",
+    "source": "While this might be annoying, this feature is intended for use in specialized circumstances, such as multi-threaded servers where the same code executes in many contexts, and interesting conditions which arise are dependent on this context (such as remote client IP address and authenticated user name, in the above example). In such circumstances, it is likely that specialized :class:`Formatter`\\ s would be used with particular :class:`Handler`\\ s.",
+    "previous": "Även om detta kan vara irriterande är den här funktionen avsedd att användas under speciella omständigheter, t.ex. flertrådade servrar där samma kod körs i många sammanhang och intressanta villkor som uppstår är beroende av detta sammanhang (t.ex. fjärrklientens IP-adress och autentiserat användarnamn i exemplet ovan). Under sådana omständigheter är det troligt att specialiserade :class:`Formatter` s skulle användas med särskilda :class:`Handler` s.",
+    "proposal": "Även om detta kan vara besvärligt är funktionen avsedd för särskilda situationer, till exempel flertrådade servrar där samma kod körs i många sammanhang och de intressanta förhållanden som uppstår beror på sammanhanget. I exemplet ovan gäller det fjärrklientens IP-adress och det autentiserade användarnamnet. I sådana situationer använder man sannolikt specialiserade :class:`Formatter`-objekt med särskilda :class:`Handler`-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:efac1f4cb2aeb0a142a0e826bea7f089:l:sv",
+    "source": "If no handler is attached to this logger (or any of its ancestors, taking into account the relevant :attr:`Logger.propagate` attributes), the message will be sent to the handler set on :data:`lastResort`.",
+    "previous": "Om ingen hanterare är kopplad till denna logger (eller någon av dess förfäder, med hänsyn till relevanta :attr:`Logger.propagate`\\-attribut), kommer meddelandet att skickas till den hanterare som är inställd på :data:`lastResort`.",
+    "proposal": "Om ingen hanterare är kopplad till denna logger (eller någon av dess förfäder, med hänsyn till relevanta :attr:`Logger.propagate`\\-attribut), kommer meddelandet att skickas till den hanterare som är inställd på :data:`lastResort`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:a3558d04f128c3833a537ad3d3cbf29f:l:sv",
+    "source": "The *stack_info* parameter was added.",
+    "previous": "Parametern *stack_info* har lagts till.",
+    "proposal": "Parametern *stack_info* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:1c79bd791bea842c5146281e456fb804:l:sv",
+    "source": "The *exc_info* parameter can now accept exception instances.",
+    "previous": "Parametern *exc_info* kan nu acceptera undantagsinstanser.",
+    "proposal": "Parametern *exc_info* kan nu acceptera undantagsinstanser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:c66d7a5964867421afd3caa7d39fdb76:l:sv",
+    "source": "The *stacklevel* parameter was added.",
+    "previous": "Parametern *stacklevel* har lagts till.",
+    "proposal": "Parametern *stacklevel* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:4176e18d12114f8923e6a6ea1632dc53:l:sv",
+    "source": "Logs a message with level :const:`INFO` on this logger. The arguments are interpreted as for :meth:`debug`.",
+    "previous": "Loggar ett meddelande med nivå :const:`INFO` på denna logger. Argumenten tolkas som för :meth:`debug`.",
+    "proposal": "Loggar ett meddelande med nivå :const:`INFO` på denna logger. Argumenten tolkas som för :meth:`debug`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:086285afb5a4f094f200ecfb92d8470d:l:sv",
+    "source": "Logs a message with level :const:`WARNING` on this logger. The arguments are interpreted as for :meth:`debug`.",
+    "previous": "Loggar ett meddelande med nivå :const:`WARNING` på denna logger. Argumenten tolkas som för :meth:`debug`.",
+    "proposal": "Loggar ett meddelande med nivå :const:`WARNING` på denna logger. Argumenten tolkas som för :meth:`debug`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:fba6c531bb8057aadb5e19fa2e2d998f:l:sv",
+    "source": "There is an obsolete method ``warn`` which is functionally identical to ``warning``. As ``warn`` is deprecated, please do not use it - use ``warning`` instead.",
+    "previous": "Det finns en föråldrad metod ``warn`` som är funktionellt identisk med ``warning``. Eftersom ``warn`` är föråldrad, använd den inte - använd ``warning`` istället.",
+    "proposal": "Det finns en föråldrad metod ``warn`` som fungerar likadant som ``warning``. Eftersom ``warn`` är föråldrad bör du använda ``warning`` i stället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:95728abd39857d5fdfbe2de03d524f5b:l:sv",
+    "source": "Logs a message with level :const:`ERROR` on this logger. The arguments are interpreted as for :meth:`debug`.",
+    "previous": "Loggar ett meddelande med nivån :const:`ERROR` på denna logger. Argumenten tolkas som för :meth:`debug`.",
+    "proposal": "Loggar ett meddelande med nivån :const:`ERROR` på denna logger. Argumenten tolkas som för :meth:`debug`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:a9533599a935a89c7e4a1b1539ad1385:l:sv",
+    "source": "Logs a message with level :const:`CRITICAL` on this logger. The arguments are interpreted as for :meth:`debug`.",
+    "previous": "Loggar ett meddelande med nivå :const:`CRITICAL` på denna logger. Argumenten tolkas som för :meth:`debug`.",
+    "proposal": "Loggar ett meddelande med nivå :const:`CRITICAL` på denna logger. Argumenten tolkas som för :meth:`debug`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:d1f9d576aa16f2b1df3b9919ee132049:l:sv",
+    "source": "Logs a message with integer level *level* on this logger. The other arguments are interpreted as for :meth:`debug`.",
+    "previous": "Loggar ett meddelande med heltalsnivån *level* på denna logger. De andra argumenten tolkas som för :meth:`debug`.",
+    "proposal": "Loggar ett meddelande med heltalsnivån *level* på denna logger. De andra argumenten tolkas som för :meth:`debug`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:61e3c5fd3cb40a0aeb13ba62ce24bf1c:l:sv",
+    "source": "Logs a message with level :const:`ERROR` on this logger. The arguments are interpreted as for :meth:`debug`. Exception info is added to the logging message. This method should only be called from an exception handler.",
+    "previous": "Loggar ett meddelande med nivån :const:`ERROR` på denna logger. Argumenten tolkas som för :meth:`debug`. Undantagsinformation läggs till i logningsmeddelandet. Denna metod bör endast anropas från en undantagshanterare.",
+    "proposal": "Loggar ett meddelande med nivån :const:`ERROR` på denna logger. Argumenten tolkas som för :meth:`debug`. Undantagsinformation läggs till i logningsmeddelandet. Denna metod bör endast anropas från en undantagshanterare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:04bf1f134671b4c7ec2e14e63c7e85b6:l:sv",
+    "source": "Adds the specified filter *filter* to this logger.",
+    "previous": "Lägger till det angivna filtret *filter* till denna logger.",
+    "proposal": "Lägger till det angivna filtret *filter* till denna logger.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:1db7d72024cffb858358fba987ccb490:l:sv",
+    "source": "Removes the specified filter *filter* from this logger.",
+    "previous": "Tar bort det angivna filtret *filter* från den här loggern.",
+    "proposal": "Tar bort det angivna filtret *filter* från den här loggern.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:0a5a0fcd33121217ab76264e39bca01f:l:sv",
+    "source": "Apply this logger's filters to the record and return ``True`` if the record is to be processed. The filters are consulted in turn, until one of them returns a false value. If none of them return a false value, the record will be processed (passed to handlers). If one returns a false value, no further processing of the record occurs.",
+    "previous": "Tillämpa denna loggers filter på posten och returnera ``True`` om posten ska behandlas. Filtren konsulteras i tur och ordning tills ett av dem returnerar ett falskt värde. Om inget av dem returnerar ett falskt värde kommer posten att behandlas (skickas till handläggare). Om ett filter returnerar ett falskt värde sker ingen ytterligare behandling av posten.",
+    "proposal": "Tillämpa loggarens filter på posten och returnera ``True`` om posten ska behandlas. Filtren anropas i tur och ordning tills ett av dem returnerar ett falskt värde. Om inget gör det behandlas posten och skickas till hanterarna. Om ett filter returnerar ett falskt värde behandlas posten inte vidare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:b767d308ef79ceebcdb83c56dcd52a86:l:sv",
+    "source": "Adds the specified handler *hdlr* to this logger.",
+    "previous": "Lägger till den angivna hanteraren *hdlr* till denna logger.",
+    "proposal": "Lägger till den angivna hanteraren *hdlr* till denna logger.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:d1c8ca3dc1fa9d3eb2cb035eb33e4d9a:l:sv",
+    "source": "Removes the specified handler *hdlr* from this logger.",
+    "previous": "Tar bort den angivna hanteraren *hdlr* från denna logger.",
+    "proposal": "Tar bort den angivna hanteraren *hdlr* från denna logger.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:1afbd60e58a092650f9c028e0ec81b6a:l:sv",
+    "source": "Finds the caller's source filename and line number. Returns the filename, line number, function name and stack information as a 4-element tuple. The stack information is returned as ``None`` unless *stack_info* is ``True``.",
+    "previous": "Hittar anroparens källfilnamn och radnummer. Returnerar filnamn, radnummer, funktionsnamn och stackinformation som en tupel med 4 element. Stackinformationen returneras som ``None`` om inte *stack_info* är ``True``.",
+    "proposal": "Hittar anroparens källfilnamn och radnummer. Returnerar filnamn, radnummer, funktionsnamn och stackinformation som en tupel med 4 element. Stackinformationen returneras som ``None`` om inte *stack_info* är ``True``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:e182d356bdfec1a55b3743a060743de3:l:sv",
+    "source": "The *stacklevel* parameter is passed from code calling the :meth:`debug` and other APIs. If greater than 1, the excess is used to skip stack frames before determining the values to be returned. This will generally be useful when calling logging APIs from helper/wrapper code, so that the information in the event log refers not to the helper/wrapper code, but to the code that calls it.",
+    "previous": "Parametern *stacklevel* skickas från kod som anropar :meth:`debug` och andra API:er. Om den är större än 1 används överskottet för att hoppa över stackrutor innan man bestämmer vilka värden som ska returneras. Detta är i allmänhet användbart när loggnings-API:er anropas från hjälp-/omslagskod, så att informationen i händelseloggen inte hänvisar till hjälp-/omslagskoden utan till den kod som anropar den.",
+    "proposal": "Parametern *stacklevel* skickas från kod som anropar :meth:`debug` och andra API:er. Om värdet är större än 1 hoppas motsvarande antal extra stackramar över innan värdena som ska returneras bestäms. Detta är användbart när loggnings-API:er anropas från hjälpkod eller omslagskod, så att informationen i händelseloggen gäller den anropande koden i stället för hjälpkoden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:bbc14ecae68cbb87a718dde349281874:l:sv",
+    "source": "Handles a record by passing it to all handlers associated with this logger and its ancestors (until a false value of *propagate* is found). This method is used for unpickled records received from a socket, as well as those created locally. Logger-level filtering is applied using :meth:`~Logger.filter`.",
+    "previous": "Hanterar en post genom att skicka den till alla hanterare som är associerade med denna logger och dess förfäder (tills ett falskt värde för *propagate* hittas). Den här metoden används för obehandlade poster som tas emot från ett uttag, samt för poster som skapas lokalt. Filtrering på loggarnivå görs med :meth:`~Logger.filter`.",
+    "proposal": "Hanterar en post genom att skicka den till alla hanterare som hör till denna loggare och dess överordnade loggare, tills ett falskt värde för *propagate* hittas. Metoden används för poster som har avpicklats efter att ha tagits emot från en socket och för poster som skapats lokalt. Filtrering på loggarnivå görs med :meth:`~Logger.filter`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:6838b999f37598cfc18ee7a5efc12704:l:sv",
+    "source": "This is a factory method which can be overridden in subclasses to create specialized :class:`LogRecord` instances.",
+    "previous": "Detta är en fabriksmetod som kan åsidosättas i underklasser för att skapa specialiserade :class:`LogRecord`\\-instanser.",
+    "proposal": "Detta är en fabriksmetod som kan åsidosättas i underklasser för att skapa specialiserade :class:`LogRecord`\\-instanser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:2479ea3291aafd6859446f2b731f58be:l:sv",
+    "source": "Checks to see if this logger has any handlers configured. This is done by looking for handlers in this logger and its parents in the logger hierarchy. Returns ``True`` if a handler was found, else ``False``. The method stops searching up the hierarchy whenever a logger with the 'propagate' attribute set to false is found - that will be the last logger which is checked for the existence of handlers.",
+    "previous": "Kontrollerar om denna logger har några hanterare konfigurerade. Detta görs genom att leta efter hanterare i den här loggern och dess föräldrar i loggerhierarkin. Returnerar ``True`` om en hanterare hittades, annars ``False``. Metoden slutar att söka uppåt i hierarkin när en logger med attributet 'propagate' inställt på false hittas - det blir den sista loggern som kontrolleras för förekomsten av hanterare.",
+    "proposal": "Kontrollerar om denna loggare har några konfigurerade hanterare genom att söka i loggaren och dess överordnade loggare i hierarkin. Returnerar ``True`` om en hanterare hittas, annars ``False``. Sökningen uppåt i hierarkin slutar när en loggare med attributet 'propagate' satt till falskt hittas. Det blir den sista loggaren som kontrolleras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:b7f7b1427713e3596fff42c617bf5a42:l:sv",
+    "source": "Loggers can now be pickled and unpickled.",
+    "previous": "Skogshuggare kan nu bli inlagda och oinlagda.",
+    "proposal": "Loggare kan nu picklas och avpicklas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:fb80666a71287e8351c0ca71f599cf09:l:sv",
+    "source": "Logging Levels",
+    "previous": "Loggningsnivåer",
+    "proposal": "Loggningsnivåer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:bccb9994cd332f353a366bedae8e3fd6:l:sv",
+    "source": "The numeric values of logging levels are given in the following table. These are primarily of interest if you want to define your own levels, and need them to have specific values relative to the predefined levels. If you define a level with the same numeric value, it overwrites the predefined value; the predefined name is lost.",
+    "previous": "De numeriska värdena för loggningsnivåerna anges i följande tabell. Dessa är främst intressanta om du vill definiera dina egna nivåer och vill att de ska ha specifika värden i förhållande till de fördefinierade nivåerna. Om du definierar en nivå med samma numeriska värde, skriver den över det fördefinierade värdet; det fördefinierade namnet försvinner.",
+    "proposal": "De numeriska värdena för loggningsnivåerna anges i följande tabell. Dessa är främst intressanta om du vill definiera dina egna nivåer och vill att de ska ha specifika värden i förhållande till de fördefinierade nivåerna. Om du definierar en nivå med samma numeriska värde, skriver den över det fördefinierade värdet; det fördefinierade namnet försvinner.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:07ad815187b53dc2ceaf5ad6e0a12bb1:l:sv",
+    "source": "Level",
+    "previous": "Nivå",
+    "proposal": "Nivå",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:783f69500069b0cb99e1f5d7c375dd12:l:sv",
+    "source": "Numeric value",
+    "previous": "Numeriskt värde",
+    "proposal": "Numeriskt värde",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:1694e84a62cd3a59994582b520273294:l:sv",
+    "source": "What it means / When to use it",
+    "previous": "Vad det betyder / När det ska användas",
+    "proposal": "Vad det betyder / När det ska användas",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:7e9c2d7218b4a3edd718358e0fc98319:l:sv",
+    "source": "When set on a logger, indicates that ancestor loggers are to be consulted to determine the effective level. If that still resolves to :const:`!NOTSET`, then all events are logged. When set on a handler, all events are handled.",
+    "previous": "När den är inställd på en logger indikerar den att föregående loggar ska konsulteras för att bestämma den effektiva nivån. Om detta fortfarande resulterar i :const:`!NOTSET`, loggas alla händelser. När den är inställd på en hanterare hanteras alla händelser.",
+    "proposal": "När värdet anges för en loggare innebär det att överordnade loggare ska användas för att bestämma den effektiva nivån. Om resultatet fortfarande är :const:`!NOTSET`` loggas alla händelser. När värdet anges för en hanterare behandlas alla händelser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:f851f55ac97a982f01f4229522897a42:l:sv",
+    "source": "Detailed information, typically only of interest to a developer trying to diagnose a problem.",
+    "previous": "Detaljerad information som vanligtvis bara är av intresse för en utvecklare som försöker diagnostisera ett problem.",
+    "proposal": "Detaljerad information som vanligtvis bara är av intresse för en utvecklare som försöker diagnostisera ett problem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:cf4399884c14d85ebc6d715a632216ae:l:sv",
+    "source": "Confirmation that things are working as expected.",
+    "previous": "Bekräftelse på att saker och ting fungerar som förväntat.",
+    "proposal": "Bekräftelse på att saker och ting fungerar som förväntat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:6eaf5dd919914b745e730b0fd26d5d04:l:sv",
+    "source": "An indication that something unexpected happened, or that a problem might occur in the near future (e.g. 'disk space low'). The software is still working as expected.",
+    "previous": "En indikation på att något oväntat har hänt eller att ett problem kan uppstå inom en snar framtid (t.ex. \"lågt diskutrymme\"). Programvaran fungerar fortfarande som förväntat.",
+    "proposal": "En indikation på att något oväntat har hänt eller att ett problem kan uppstå inom en snar framtid (t.ex. \"lågt diskutrymme\"). Programvaran fungerar fortfarande som förväntat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:290521b9d03143be1e9f4e943c1e9ab0:l:sv",
+    "source": "Due to a more serious problem, the software has not been able to perform some function.",
+    "previous": "På grund av ett mer allvarligt problem har programvaran inte kunnat utföra någon funktion.",
+    "proposal": "På grund av ett mer allvarligt problem har programvaran inte kunnat utföra någon funktion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:4c22e6d572298d76efb79c2f2f3992cc:l:sv",
+    "source": "A serious error, indicating that the program itself may be unable to continue running.",
+    "previous": "Ett allvarligt fel som indikerar att själva programmet kanske inte kan fortsätta att köras.",
+    "proposal": "Ett allvarligt fel som indikerar att själva programmet kanske inte kan fortsätta att köras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:36b7611fb83e2c3ed209e30149007ddb:l:sv",
+    "source": "Handler Objects",
+    "previous": "Handläggarobjekt",
+    "proposal": "Hanterarobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:fdc1f2c98985d714539ef43d689af464:l:sv",
+    "source": "Handlers have the following attributes and methods. Note that :class:`Handler` is never instantiated directly; this class acts as a base for more useful subclasses. However, the :meth:`!__init__` method in subclasses needs to call :meth:`Handler.__init__`.",
+    "previous": "Hanterare har följande attribut och metoder. Observera att :class:`Handler` aldrig instansieras direkt; denna klass fungerar som en bas för mer användbara subklasser. Metoden :meth:`!__init__` i underklasser måste dock anropa :meth:`Handler.__init__`.",
+    "proposal": "Hanterare har följande attribut och metoder. Observera att :class:`Handler` aldrig instansieras direkt; denna klass fungerar som en bas för mer användbara subklasser. Metoden :meth:`!__init__` i underklasser måste dock anropa :meth:`Handler.__init__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:2230ad7cb2649995a6c13156c86a29cf:l:sv",
+    "source": "Initializes the :class:`Handler` instance by setting its level, setting the list of filters to the empty list and creating a lock (using :meth:`createLock`) for serializing access to an I/O mechanism.",
+    "previous": "Initialiserar :class:`Handler`\\-instansen genom att ange dess nivå, ange listan med filter till den tomma listan och skapa ett lås (med :meth:`createLock`) för serialisering av åtkomst till en I/O-mekanism.",
+    "proposal": "Initialiserar :class:`Handler`-instansen genom att ange dess nivå, sätta filterlistan till en tom lista och skapa ett lås med :meth:`createLock` för att serialisera åtkomsten till en I/O-mekanism.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:af2ea7da015ea977d77c99756cd65ca5:l:sv",
+    "source": "Initializes a thread lock which can be used to serialize access to underlying I/O functionality which may not be threadsafe.",
+    "previous": "Initialiserar ett trådlås som kan användas för att serialisera åtkomst till underliggande I/O-funktionalitet som kanske inte är trådsäker.",
+    "proposal": "Initialiserar ett trådlås som kan användas för att serialisera åtkomst till underliggande I/O-funktionalitet som kanske inte är trådsäker.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
