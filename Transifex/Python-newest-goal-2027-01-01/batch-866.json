@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--lzma:s:0b0dea823d06da5591085f6aca7deb8e:l:sv",
+    "source": "Incremental compression::",
+    "previous": "Inkrementell komprimering::",
+    "proposal": "Inkrementell komprimering::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--lzma:s:5a113a4c49be6830e0a8eaadbcd67311:l:sv",
+    "source": "import lzma\nlzc = lzma.LZMACompressor()\nout1 = lzc.compress(b\"Some data\\n\")\nout2 = lzc.compress(b\"Another piece of data\\n\")\nout3 = lzc.compress(b\"Even more data\\n\")\nout4 = lzc.flush()\n# Concatenate all the partial results:\nresult = b\"\".join([out1, out2, out3, out4])",
+    "previous": "import lzma\nlzc = lzma.LZMACompressor()\nout1 = lzc.compress(b\"Some data\\n\")\nout2 = lzc.compress(b\"Another piece of data\\n\")\nout3 = lzc.compress(b\"Even more data\\n\")\nout4 = lzc.flush()\n# Concatenate all the partial results:\nresult = b\"\".join([out1, out2, out3, out4])",
+    "proposal": "import lzma\nlzc = lzma.LZMACompressor()\nout1 = lzc.compress(b\"Some data\\n\")\nout2 = lzc.compress(b\"Another piece of data\\n\")\nout3 = lzc.compress(b\"Even more data\\n\")\nout4 = lzc.flush()\n# Concatenate all the partial results:\nresult = b\"\".join([out1, out2, out3, out4])",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--lzma:s:81c1e559d49a891f9c49c71577bc8e47:l:sv",
+    "source": "Writing compressed data to an already-open file::",
+    "previous": "Skriva komprimerad data till en redan öppen fil::",
+    "proposal": "Skriva komprimerad data till en redan öppen fil::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--lzma:s:99227895f3bbb5822be5ea14f5f2f8bf:l:sv",
+    "source": "import lzma\nwith open(\"file.xz\", \"wb\") as f:\n    f.write(b\"This data will not be compressed\\n\")\n    with lzma.open(f, \"w\") as lzf:\n        lzf.write(b\"This *will* be compressed\\n\")\n    f.write(b\"Not compressed\\n\")",
+    "previous": "import lzma\nwith open(\"file.xz\", \"wb\") as f:\n    f.write(b\"This data will not be compressed\\n\")\n    with lzma.open(f, \"w\") as lzf:\n        lzf.write(b\"This *will* be compressed\\n\")\n    f.write(b\"Not compressed\\n\")",
+    "proposal": "import lzma\nwith open(\"file.xz\", \"wb\") as f:\n    f.write(b\"This data will not be compressed\\n\")\n    with lzma.open(f, \"w\") as lzf:\n        lzf.write(b\"This *will* be compressed\\n\")\n    f.write(b\"Not compressed\\n\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--lzma:s:33f665ee26d8d48ea3e28ac81478a1a4:l:sv",
+    "source": "Creating a compressed file using a custom filter chain::",
+    "previous": "Skapa en komprimerad fil med hjälp av en anpassad filterkedja::",
+    "proposal": "Skapa en komprimerad fil med hjälp av en anpassad filterkedja::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--lzma:s:7d6611902b81d6bf19877cdbbeab6e3f:l:sv",
+    "source": "import lzma\nmy_filters = [\n    {\"id\": lzma.FILTER_DELTA, \"dist\": 5},\n    {\"id\": lzma.FILTER_LZMA2, \"preset\": 7 | lzma.PRESET_EXTREME},\n]\nwith lzma.open(\"file.xz\", \"w\", filters=my_filters) as f:\n    f.write(b\"blah blah blah\")",
+    "previous": "import lzma\nmy_filters = [\n    {\"id\": lzma.FILTER_DELTA, \"dist\": 5},\n    {\"id\": lzma.FILTER_LZMA2, \"preset\": 7 | lzma.PRESET_EXTREME},\n]\nwith lzma.open(\"file.xz\", \"w\", filters=my_filters) as f:\n    f.write(b\"blah blah blah\")",
+    "proposal": "import lzma\nmy_filters = [\n    {\"id\": lzma.FILTER_DELTA, \"dist\": 5},\n    {\"id\": lzma.FILTER_LZMA2, \"preset\": 7 | lzma.PRESET_EXTREME},\n]\nwith lzma.open(\"file.xz\", \"w\", filters=my_filters) as f:\n    f.write(b\"blah blah blah\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:c4234c7355eabce895b37ac034ff22eb:l:sv",
+    "source": ":mod:`!mailbox` --- Manipulate mailboxes in various formats",
+    "previous": ":mod:`!mailbox` --- Manipulera brevlådor i olika format",
+    "proposal": ":mod:`!mailbox` --- Manipulera brevlådor i olika format",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:1cfbe3c11f75c6d730f1e1924cdfa879:l:sv",
+    "source": "**Source code:** :source:`Lib/mailbox.py`",
+    "previous": "**Källkod:** :source:`Lib/mailbox.py`",
+    "proposal": "**Källkod:** :source:`Lib/mailbox.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:f642b719fe865130f60c6b9c3f2bfb78:l:sv",
+    "source": "This module defines two classes, :class:`Mailbox` and :class:`Message`, for accessing and manipulating on-disk mailboxes and the messages they contain. :class:`!Mailbox` offers a dictionary-like mapping from keys to messages. :class:`!Message` extends the :mod:`email.message` module's :class:`~email.message.Message` class with format-specific state and behavior. Supported mailbox formats are Maildir, mbox, MH, Babyl, and MMDF.",
+    "previous": "Den här modulen definierar två klasser, :class:`Mailbox` och :class:`Message`, för åtkomst till och manipulering av postlådor på disk och de meddelanden de innehåller. :class:`!Mailbox` erbjuder en ordboksliknande mappning från nycklar till meddelanden. :class:`!Message` utökar :mod:`email.message`\\-modulens :class:`~email.message.Message`\\-klass med formatspecifikt tillstånd och beteende. Brevlådeformat som stöds är Maildir, mbox, MH, Babyl och MMDF.",
+    "proposal": "Den här modulen definierar två klasser, :class:`Mailbox` och :class:`Message`, för åtkomst till och manipulering av postlådor på disk och de meddelanden de innehåller. :class:`!Mailbox` erbjuder en ordboksliknande mappning från nycklar till meddelanden. :class:`!Message` utökar :mod:`email.message`\\-modulens :class:`~email.message.Message`\\-klass med formatspecifikt tillstånd och beteende. Brevlådeformat som stöds är Maildir, mbox, MH, Babyl och MMDF.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:a18a2b08dbda660803a061b75cef23cf:l:sv",
+    "source": "Module :mod:`email`",
+    "previous": "Modul :mod:`email`",
+    "proposal": "Modul :mod:`email`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:3a545ca0bec1467fda434818694d9b3c:l:sv",
+    "source": "Represent and manipulate messages.",
+    "previous": "Representera och manipulera meddelanden.",
+    "proposal": "Representera och manipulera meddelanden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:c19e7fd8c8b4fe3bec6964723a5524ce:l:sv",
+    "source": ":class:`!Mailbox` objects",
+    "previous": ":class:`!Mailbox`\\-objekt",
+    "proposal": ":class:`!Mailbox`\\-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:c57c701ae3c4cadff85a0853928270e9:l:sv",
+    "source": "A mailbox, which may be inspected and modified.",
+    "previous": "En brevlåda som kan inspekteras och modifieras.",
+    "proposal": "En brevlåda som kan inspekteras och modifieras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:5328ea5c23e1901783b3d102b993daab:l:sv",
+    "source": "The :class:`!Mailbox` class defines an interface and is not intended to be instantiated.  Instead, format-specific subclasses should inherit from :class:`!Mailbox` and your code should instantiate a particular subclass.",
+    "previous": "Klassen :class:`!Mailbox` definierar ett gränssnitt och är inte avsedd att instansieras.  Istället bör formatspecifika subklasser ärva från :class:`!Mailbox` och din kod bör instansiera en viss subklass.",
+    "proposal": "Klassen :class:`!Mailbox` definierar ett gränssnitt och är inte avsedd att instansieras.  Istället bör formatspecifika subklasser ärva från :class:`!Mailbox` och din kod bör instansiera en viss subklass.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:9b23c13ff22aea0534f0dc16e0834766:l:sv",
+    "source": "The :class:`!Mailbox` interface is dictionary-like, with small keys corresponding to messages. Keys are issued by the :class:`!Mailbox` instance with which they will be used and are only meaningful to that :class:`!Mailbox` instance. A key continues to identify a message even if the corresponding message is modified, such as by replacing it with another message.",
+    "previous": "Gränssnittet :class:`!Mailbox` är ordboksliknande, med små nycklar som motsvarar meddelanden. Nycklar utfärdas av den :class:`!Mailbox`\\-instans som de skall användas med och är endast meningsfulla för den :class:`!Mailbox`\\-instansen. En nyckel fortsätter att identifiera ett meddelande även om det motsvarande meddelandet ändras, t.ex. genom att det ersätts med ett annat meddelande.",
+    "proposal": "Gränssnittet för :class:`!Mailbox` liknar en ordbok, med korta nycklar som motsvarar meddelanden. Nycklarna utfärdas av den :class:`!Mailbox`-instans som de ska användas med och är bara meningsfulla för den instansen. En nyckel fortsätter att identifiera ett meddelande även om meddelandet ändras, till exempel genom att ersättas med ett annat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:d3166062e33c64344e63269ba819d726:l:sv",
+    "source": "Messages may be added to a :class:`!Mailbox` instance using the set-like method :meth:`add` and removed using a ``del`` statement or the set-like methods :meth:`remove` and :meth:`discard`.",
+    "previous": "Meddelanden kan läggas till i en instans av :class:`!Mailbox` med den set-liknande metoden :meth:`add` och tas bort med ``del``\\-satsen eller de set-liknande metoderna :meth:`remove` och :meth:`discard`.",
+    "proposal": "Meddelanden kan läggas till i en :class:`!Mailbox`-instans med den mängdliknande metoden :meth:`add` och tas bort med en `del`-sats eller de mängdliknande metoderna :meth:`remove` och :meth:`discard`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:b82e8eed3960109af1e2a371b8b0792c:l:sv",
+    "source": ":class:`!Mailbox` interface semantics differ from dictionary semantics in some noteworthy ways. Each time a message is requested, a new representation (typically a :class:`Message` instance) is generated based upon the current state of the mailbox. Similarly, when a message is added to a :class:`!Mailbox` instance, the provided message representation's contents are copied. In neither case is a reference to the message representation kept by the :class:`!Mailbox` instance.",
+    "previous": ":class:`!Mailbox` gränssnittssemantik skiljer sig från ordbokssemantik på några anmärkningsvärda sätt. Varje gång ett meddelande begärs genereras en ny representation (vanligtvis en :class:`Message`\\-instans) baserat på brevlådans aktuella tillstånd. På samma sätt kopieras innehållet i den tillhandahållna meddelanderepresentationen när ett meddelande läggs till i en :class:`!Mailbox`\\-instans. Inte i något fall behålls en referens till meddelanderepresentationen av :class:`!Mailbox`\\-instansen.",
+    "proposal": ":class:`!Mailbox`-gränssnittets semantik skiljer sig från ordböckers på några viktiga sätt. Varje gång ett meddelande begärs skapas en ny representation (vanligtvis en :class:`Message`-instans) utifrån brevlådans aktuella tillstånd. När ett meddelande läggs till i en :class:`!Mailbox`-instans kopieras på motsvarande sätt innehållet i den tillhandahållna meddelanderepresentationen. I ingetdera fallet behåller :class:`!Mailbox`-instansen en referens till representationen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:2c49cd2ab27726661dec801286b6500b:l:sv",
+    "source": "The default :class:`!Mailbox` :term:`iterator` iterates over message representations, not keys as the default :class:`dictionary <dict>` iterator does. Moreover, modification of a mailbox during iteration is safe and well-defined. Messages added to the mailbox after an iterator is created will not be seen by the iterator. Messages removed from the mailbox before the iterator yields them will be silently skipped, though using a key from an iterator may result in a :exc:`KeyError` exception if the corresponding message is subsequently removed.",
+    "previous": "Standard :class:`!Mailbox` :term:`iterator` itererar över meddelanderepresentationer, inte nycklar som standard :class:`dictionary <dict>` iterator gör. Dessutom är modifiering av en brevlåda under iteration säker och väldefinierad. Meddelanden som läggs till i brevlådan efter att en iterator har skapats kommer inte att ses av iteratorn. Meddelanden som tas bort från brevlådan innan iteratorn ger dem kommer att tyst hoppas över, men att använda en nyckel från en iterator kan resultera i ett :exc:`KeyError` undantag om motsvarande meddelande därefter tas bort.",
+    "proposal": "Som standard itererar :class:`!Mailbox` :term:`iterator` över meddelanderepresentationer, till skillnad från standarditeratorn för en :class:`dictionary <dict>`, som itererar över nycklar. Det är dessutom säkert och väldefinierat att ändra en brevlåda under iterationen. Meddelanden som läggs till efter att iteratorn skapats kommer inte att ingå. Meddelanden som tas bort innan iteratorn ger dem hoppas över utan felmeddelande. En nyckel från iteratorn kan dock leda till ett :exc:`KeyError`-undantag om motsvarande meddelande därefter tas bort.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:8d884894f92cba2d18011472ae6f0d69:l:sv",
+    "source": "Be very cautious when modifying mailboxes that might be simultaneously changed by some other process.  The safest mailbox format to use for such tasks is :class:`Maildir`; try to avoid using single-file formats such as :class:`mbox` for concurrent writing.  If you're modifying a mailbox, you *must* lock it by calling the :meth:`lock` and :meth:`unlock` methods *before* reading any messages in the file or making any changes by adding or deleting a message.  Failing to lock the mailbox runs the risk of losing messages or corrupting the entire mailbox.",
+    "previous": "Var mycket försiktig när du ändrar brevlådor som samtidigt kan ändras av någon annan process.  Det säkraste brevlådeformatet att använda för sådana uppgifter är :class:`Maildir`; försök att undvika att använda format med en enda fil som :class:`mbox` för samtidig skrivning.  Om du ändrar en brevlåda *måste* du låsa den genom att anropa metoderna :meth:`lock` och :meth:`unlock` *innan* du läser några meddelanden i filen eller gör några ändringar genom att lägga till eller ta bort ett meddelande.  Om du inte låser brevlådan riskerar du att förlora meddelanden eller att hela brevlådan skadas.",
+    "proposal": "Var mycket försiktig när du ändrar brevlådor som samtidigt kan ändras av någon annan process.  Det säkraste brevlådeformatet att använda för sådana uppgifter är :class:`Maildir`; försök att undvika att använda format med en enda fil som :class:`mbox` för samtidig skrivning.  Om du ändrar en brevlåda *måste* du låsa den genom att anropa metoderna :meth:`lock` och :meth:`unlock` *innan* du läser några meddelanden i filen eller gör några ändringar genom att lägga till eller ta bort ett meddelande.  Om du inte låser brevlådan riskerar du att förlora meddelanden eller att hela brevlådan skadas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:aaa07616c5865c1adfb82578e6d1171e:l:sv",
+    "source": "Support for the :keyword:`with` statement was added.",
+    "previous": "Stöd för :keyword:`with` statement har lagts till.",
+    "proposal": "Stöd för satsen :keyword:`with` har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:991a5c9b0a5e6c0225aa8f664b424bf8:l:sv",
+    "source": ":class:`!Mailbox` instances have the following methods:",
+    "previous": ":class:`!Mailbox`\\-instanser har följande metoder:",
+    "proposal": ":class:`!Mailbox`\\-instanser har följande metoder:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:bfb2df0eec9f4c5564767b9cdb40aa1d:l:sv",
+    "source": "Add *message* to the mailbox and return the key that has been assigned to it.",
+    "previous": "Lägg till *message* i brevlådan och returnera den nyckel som har tilldelats den.",
+    "proposal": "Lägg till *message* i brevlådan och returnera den nyckel som har tilldelats den.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:c3ab97e8358245ae07d3baa814a6cd44:l:sv",
+    "source": "Parameter *message* may be a :class:`Message` instance, an :class:`email.message.Message` instance, a string, a byte string, or a file-like object (which should be open in binary mode). If *message* is an instance of the appropriate format-specific :class:`Message` subclass (e.g., if it's an :class:`mboxMessage` instance and this is an :class:`mbox` instance), its format-specific information is used. Otherwise, reasonable defaults for format-specific information are used.",
+    "previous": "Parametern *message* kan vara en instans av :class:`Message`, en instans av :class:`email.message.Message`, en sträng, en byte-sträng eller ett filliknande objekt (som bör öppnas i binärt läge). Om *message* är en instans av den lämpliga formatspecifika :class:`Message`\\-underklassen (t.ex. om det är en :class:`mboxMessage`\\-instans och detta är en :class:`mbox`\\-instans) används dess formatspecifika information. Annars används rimliga standardvärden för formatspecifik information.",
+    "proposal": "Parametern *message* kan vara en instans av :class:`Message`, en instans av :class:`email.message.Message`, en sträng, en byte-sträng eller ett filliknande objekt (som bör öppnas i binärt läge). Om *message* är en instans av den lämpliga formatspecifika :class:`Message`\\-underklassen (t.ex. om det är en :class:`mboxMessage`\\-instans och detta är en :class:`mbox`\\-instans) används dess formatspecifika information. Annars används rimliga standardvärden för formatspecifik information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:18978e9efeb4a2f0467f336140830e7b:l:sv",
+    "source": "Support for binary input was added.",
+    "previous": "Stöd för binär inmatning har lagts till.",
+    "proposal": "Stöd för binär inmatning har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:91b069ff20f5024930ab0dcdca6d2e6b:l:sv",
+    "source": "Delete the message corresponding to *key* from the mailbox.",
+    "previous": "Ta bort meddelandet som motsvarar *key* från brevlådan.",
+    "proposal": "Ta bort meddelandet som motsvarar *key* från brevlådan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:45b76e3a1c28576d249cfa0487a9fb98:l:sv",
+    "source": "If no such message exists, a :exc:`KeyError` exception is raised if the method was called as :meth:`remove` or :meth:`__delitem__` but no exception is raised if the method was called as :meth:`discard`. The behavior of :meth:`discard` may be preferred if the underlying mailbox format supports concurrent modification by other processes.",
+    "previous": "Om inget sådant meddelande finns, uppstår ett :exc:`KeyError` undantag om metoden kallades som :meth:`remove` eller :meth:`__delitem__` men inget undantag uppstår om metoden kallades som :meth:`discard`. Beteendet för :meth:`discard` kan vara att föredra om det underliggande brevlådeformatet stöder samtidig modifiering av andra processer.",
+    "proposal": "Om inget sådant meddelande finns, uppstår ett :exc:`KeyError` undantag om metoden kallades som :meth:`remove` eller :meth:`__delitem__` men inget undantag uppstår om metoden kallades som :meth:`discard`. Beteendet för :meth:`discard` kan vara att föredra om det underliggande brevlådeformatet stöder samtidig modifiering av andra processer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:f0c329b4254f5888748c65f2df9114ff:l:sv",
+    "source": "Replace the message corresponding to *key* with *message*. Raise a :exc:`KeyError` exception if no message already corresponds to *key*.",
+    "previous": "Ersätt meddelandet som motsvarar *key* med *message*. Utlös ett :exc:`KeyError`\\-undantag om inget meddelande redan motsvarar *key*.",
+    "proposal": "Ersätt meddelandet som motsvarar *key* med *message*. Utlös ett :exc:`KeyError`\\-undantag om inget meddelande redan motsvarar *key*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:a19a69aea9691f5cc07ba2440ddcbf6a:l:sv",
+    "source": "As with :meth:`add`, parameter *message* may be a :class:`Message` instance, an :class:`email.message.Message` instance, a string, a byte string, or a file-like object (which should be open in binary mode). If *message* is an instance of the appropriate format-specific :class:`Message` subclass (e.g., if it's an :class:`mboxMessage` instance and this is an :class:`mbox` instance), its format-specific information is used. Otherwise, the format-specific information of the message that currently corresponds to *key* is left unchanged.",
+    "previous": "Precis som med :meth:`add` kan parametern *message* vara en instans av :class:`Message`, en instans av :class:`email.message.Message`, en sträng, en byte-sträng eller ett filliknande objekt (som bör öppnas i binärt läge). Om *message* är en instans av den lämpliga formatspecifika :class:`Message`\\-underklassen (t.ex. om det är en :class:`mboxMessage`\\-instans och detta är en :class:`mbox`\\-instans), används dess formatspecifika information. Annars lämnas den formatspecifika informationen för det meddelande som för närvarande motsvarar *key* oförändrad.",
+    "proposal": "Precis som med :meth:`add` kan parametern *message* vara en instans av :class:`Message`, en instans av :class:`email.message.Message`, en sträng, en byte-sträng eller ett filliknande objekt (som bör öppnas i binärt läge). Om *message* är en instans av den lämpliga formatspecifika :class:`Message`\\-underklassen (t.ex. om det är en :class:`mboxMessage`\\-instans och detta är en :class:`mbox`\\-instans), används dess formatspecifika information. Annars lämnas den formatspecifika informationen för det meddelande som för närvarande motsvarar *key* oförändrad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:5f5bb9e17269d43270ec6704fa0c9a7e:l:sv",
+    "source": "Return an :term:`iterator` over all keys",
+    "previous": "Returnerar en :term:`iterator` över alla nycklar",
+    "proposal": "Returnerar en :term:`iterator` över alla nycklar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:f9240a8a6dd13420e35899b9cc9d45ed:l:sv",
+    "source": "The same as :meth:`iterkeys`, except that a :class:`list` is returned rather than an :term:`iterator`",
+    "previous": "Samma sak som :meth:`iterkeys`, förutom att en :class:`list` returneras istället för en :term:`iterator`",
+    "proposal": "Samma sak som :meth:`iterkeys`, förutom att en :class:`list` returneras istället för en :term:`iterator`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:f3e6ea12bb7c6c188c1c567ffe6633ab:l:sv",
+    "source": "Return an :term:`iterator` over representations of all messages. The messages are represented as instances of the appropriate format-specific :class:`Message` subclass unless a custom message factory was specified when the :class:`!Mailbox` instance was initialized.",
+    "previous": "Returnerar en :term:`iterator` över representationer av alla meddelanden. Meddelandena representeras som instanser av den lämpliga formatspecifika :class:`Message`\\-underklassen om inte en anpassad meddelandefabrik specificerades när :class:`!Mailbox`\\-instansen initialiserades.",
+    "proposal": "Returnerar en :term:`iterator` över representationer av alla meddelanden. Meddelandena representeras som instanser av den lämpliga formatspecifika :class:`Message`\\-underklassen om inte en anpassad meddelandefabrik specificerades när :class:`!Mailbox`\\-instansen initialiserades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:d8927408563e2494ce779ef988b546b2:l:sv",
+    "source": "The behavior of :meth:`__iter__` is unlike that of dictionaries, which iterate over keys.",
+    "previous": "Beteendet hos :meth:`__iter__` skiljer sig från det hos lexikon, som itererar över nycklar.",
+    "proposal": "Beteendet hos :meth:`__iter__` skiljer sig från ordböckers, som itererar över nycklar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:df573ad67345c71334849c21df660358:l:sv",
+    "source": "The same as :meth:`itervalues`, except that a :class:`list` is returned rather than an :term:`iterator`",
+    "previous": "Samma som :meth:`itervalues`, förutom att en :class:`list` returneras istället för en :term:`iterator`",
+    "proposal": "Samma som :meth:`itervalues`, förutom att en :class:`list` returneras istället för en :term:`iterator`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:8762329ea3f9f9659b5bd574828a3556:l:sv",
+    "source": "Return an :term:`iterator` over (*key*, *message*) pairs, where *key* is a key and *message* is a message representation. The messages are represented as instances of the appropriate format-specific :class:`Message` subclass unless a custom message factory was specified when the :class:`!Mailbox` instance was initialized.",
+    "previous": "Returnerar en :term:`iterator` över (*key*, *message*) par, där *key* är en nyckel och *message* är en meddelanderepresentation. Meddelandena representeras som instanser av den lämpliga formatspecifika :class:`Message`\\-underklassen om inte en anpassad meddelandefabrik angavs när :class:`!Mailbox`\\-instansen initialiserades.",
+    "proposal": "Returnerar en :term:`iterator` över (*key*, *message*) par, där *key* är en nyckel och *message* är en meddelanderepresentation. Meddelandena representeras som instanser av den lämpliga formatspecifika :class:`Message`\\-underklassen om inte en anpassad meddelandefabrik angavs när :class:`!Mailbox`\\-instansen initialiserades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:44462a3f44173814dbb97df5436d1328:l:sv",
+    "source": "The same as :meth:`iteritems`, except that a :class:`list` of pairs is returned rather than an :term:`iterator` of pairs.",
+    "previous": "Samma sak som :meth:`iteritems`, förutom att en :class:`list` av par returneras istället för en :term:`iterator` av par.",
+    "proposal": "Samma sak som :meth:`iteritems`, förutom att en :class:`list` av par returneras istället för en :term:`iterator` av par.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:6f4a9657f8d92e7f4c088ca0aedc4837:l:sv",
+    "source": "Return a representation of the message corresponding to *key*. If no such message exists, *default* is returned if the method was called as :meth:`get` and a :exc:`KeyError` exception is raised if the method was called as :meth:`!__getitem__`. The message is represented as an instance of the appropriate format-specific :class:`Message` subclass unless a custom message factory was specified when the :class:`!Mailbox` instance was initialized.",
+    "previous": "Returnerar en representation av det meddelande som motsvarar *key*. Om inget sådant meddelande finns returneras *default* om metoden anropades som :meth:`get` och ett :exc:`KeyError`\\-undantag görs om metoden anropades som :meth:`!__getitem__`. Meddelandet representeras som en instans av den lämpliga formatspecifika :class:`Message`\\-underklassen om inte en anpassad meddelandefabrik specificerades när :class:`!Mailbox`\\-instansen initialiserades.",
+    "proposal": "Returnerar en representation av det meddelande som motsvarar *key*. Om inget sådant meddelande finns returneras *default* om metoden anropades som :meth:`get` och ett :exc:`KeyError`\\-undantag görs om metoden anropades som :meth:`!__getitem__`. Meddelandet representeras som en instans av den lämpliga formatspecifika :class:`Message`\\-underklassen om inte en anpassad meddelandefabrik specificerades när :class:`!Mailbox`\\-instansen initialiserades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:319dfcbac5dcfd5bb06d660899b7ead1:l:sv",
+    "source": "Return a representation of the message corresponding to *key* as an instance of the appropriate format-specific :class:`Message` subclass, or raise a :exc:`KeyError` exception if no such message exists.",
+    "previous": "Returnerar en representation av meddelandet som motsvarar *key* som en instans av den lämpliga formatspecifika :class:`Message`\\-underklassen, eller ger upphov till ett :exc:`KeyError`\\-undantag om inget sådant meddelande finns.",
+    "proposal": "Returnerar en representation av meddelandet som motsvarar *key* som en instans av den lämpliga formatspecifika :class:`Message`\\-underklassen, eller ger upphov till ett :exc:`KeyError`\\-undantag om inget sådant meddelande finns.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:67c7be6842b2d53bcfdd23e8a3a30311:l:sv",
+    "source": "Return a byte representation of the message corresponding to *key*, or raise a :exc:`KeyError` exception if no such message exists.",
+    "previous": "Returnerar en byte-representation av meddelandet som motsvarar *key*, eller ger upphov till ett :exc:`KeyError`\\-undantag om inget sådant meddelande finns.",
+    "proposal": "Returnerar en byte-representation av meddelandet som motsvarar *key*, eller ger upphov till ett :exc:`KeyError`\\-undantag om inget sådant meddelande finns.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:9ec6bffc5541fa5fb54a96ba86bbb2ec:l:sv",
+    "source": "Return a string representation of the message corresponding to *key*, or raise a :exc:`KeyError` exception if no such message exists.  The message is processed through :class:`email.message.Message` to convert it to a 7bit clean representation.",
+    "previous": "Returnerar en strängrepresentation av meddelandet som motsvarar *key*, eller ger upphov till ett :exc:`KeyError`\\-undantag om inget sådant meddelande finns.  Meddelandet bearbetas genom :class:`email.message.Message` för att konvertera det till en 7-bitars ren representation.",
+    "proposal": "Returnerar en strängrepresentation av meddelandet som motsvarar *key*, eller ger upphov till ett :exc:`KeyError`-undantag om inget sådant meddelande finns. Meddelandet bearbetas av :class:`email.message.Message` för att omvandlas till en ren 7-bitarsrepresentation.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--mailbox:s:a6688124b7ec107bda1543d5652e9173:l:sv",
+    "source": "Return a :term:`file-like <file-like object>` representation of the message corresponding to *key*, or raise a :exc:`KeyError` exception if no such message exists.  The file-like object behaves as if open in binary mode.  This file should be closed once it is no longer needed.",
+    "previous": "Returnerar en :term:`filliknande <file-like object>` representation av meddelandet som motsvarar *nyckel*, eller ger upphov till ett :exc:`KeyError` undantag om inget sådant meddelande finns.  Det filliknande objektet beter sig som om det vore öppet i binärt läge.  Den här filen bör stängas när den inte längre behövs.",
+    "proposal": "Returnerar en :term:`file-like <file-like object>`-representation av meddelandet som motsvarar *key*, eller ger upphov till ett :exc:`KeyError`-undantag om inget sådant meddelande finns. Det filliknande objektet beter sig som om det vore öppet i binärt läge. Filen bör stängas när den inte längre behövs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
