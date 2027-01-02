@@ -19,6 +19,8 @@ Status bygger på lokala ögonblicksbilder och dokumenterade återläsningar. We
 | privacyidea | 4650 / 4650 | 4 650 lokala rader granskade. De tre komponenterna är låsta för publicering med befintlig behörighet. |
 | pulp | 351 / 351 | 351 lokala rader granskade. 345 ändringar verifierade. |
 | stellarium-mobile | 605 / 605 | 605 lokala rader granskade. 62 föreslagna ändringar har blandad status, inklusive sex HTTP-fel, ett lås och 55 utan bekräftad publicering. |
+| limusic | 4 610 / 4 610 | 4 589 måltexter matchar vid återläsning. 21 skrivskyddade poster har lokala förslag. Helfiler skickade via webbläsaren, återstående rättelser via API. Se limusic-reviewed.tar.gz. |
+| rethink-dns-firewall | 2 362 / 2 362 | 1 557 måltexter matchar vid återläsning. 805 skrivskyddade poster har lokala förslag. Helfil skickad via webbläsaren, tre markup-strängar återställda via API. Se rethink--dns--firewall-reviewed.tar.gz. |
 | rust-coreutils | pågående, 2 205 aktuella rader | Alla fem verktyg körda. 12 rättelser verifierade via API efter försök med helfiler i webbläsaren. 7 rättelser i join, env och stat blockerade av Weblates underhållslås. Ytterligare semantisk kontroll av långa hjälpsidor återstår. En äldre källrad har försvunnit. Se rust-coreutils-review.tar.gz. |
 | speakthat | 2 108 / 2 108 | Alla komponentrader språkgranskade. 2 077 matchar Weblate, 31 skrivskyddade med lokala översättningar. Hela strings-filen importerad, 95 uppdateringar enligt Weblate. Se speakthat-reviewed.tar.gz. |
 | stashix | 1 237 / 1 237 | Alla komponentrader språkgranskade. 1 237 matchar Weblate efter import av hela default- och error-filerna via webbläsaren. Se stashix-reviewed.tar.gz. |
@@ -35,7 +37,6 @@ Ingen fullständig radgranskning är dokumenterad för dessa projekt i del 2. Pu
 | freeyourgadget | 6843 | 5588 / 2 / 0 |
 | gameplane | 4685 | 4684 / 1 / 0 |
 | kicad | 37688 | 219 / 0 / 0 |
-| limusic | 4610 | 4483 / 8 / 0 |
 | opensudokuce | 907 / 907 | Fortsatt radgranskning. 894 matchar Weblate, 13 skrivskyddade. Två kompletta komponentfiler skickade via webbläsaren. Se opensudokuce-reviewed.tar.gz. |
 | openwrt | 14148 | 24 / 1 / 0 |
 | pikaos | 3359 | 2229 / 5 / 0 |
