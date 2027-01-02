@@ -1,3 +1,3 @@
-# Separate local review binding 447
+# Rejected local batch 447
 
-Six local corrections have hash-bound separate review and five-tool QA. Intake now binds the separate review before inserting new rows; existing qa_pending rows can be bound using the guarded helper. Later states remain unchanged. No live submission or account approval asserted. 
+No intake or bound separate review occurred. Separate comparison flagged missing portability in caneda and mixed-integer terminology in coinor-libcbc-dev. Earlier README and empty intake output were incorrect. A corrected batch requires fresh QA and review. No live submission or approval occurred.
