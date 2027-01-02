@@ -136,7 +136,7 @@
     "id": "o:python-doc:p:python-newest:r:using--cmdline:s:143ddba8c24d83595e7634052326b249:l:sv",
     "source": "If setting one of these locale categories succeeds, then the ``LC_CTYPE`` environment variable will also be set accordingly in the current process environment before the Python runtime is initialized. This ensures that in addition to being seen by both the interpreter itself and other locale-aware components running in the same process (such as the GNU ``readline`` library), the updated setting is also seen in subprocesses (regardless of whether or not those processes are running a Python interpreter), as well as in operations that query the environment rather than the current C locale (such as Python's own :func:`locale.getdefaultlocale`).",
     "previous": "Om inställningen av en av dessa lokala kategorier lyckas, kommer miljövariabeln ``LC_CTYPE`` också att ställas in i enlighet med detta i den aktuella processmiljön innan Python-körtiden initieras. Detta säkerställer att den uppdaterade inställningen, förutom att ses av både tolken själv och andra lokalmedvetna komponenter som körs i samma process (t.ex. GNU-biblioteket ``readline``), även ses i underprocesser (oavsett om dessa processer kör en Python-tolk eller inte), samt i operationer som frågar efter miljön snarare än den aktuella C-lokalen (t.ex. Pythons egen :func:`locale.getdefaultlocale`).",
-    "proposal": "Om inställningen av en av dessa kategorier för lokalinställningar lyckas, kommer miljövariabeln ``LC_CTYPE`` också att ställas in i enlighet med detta i den aktuella processmiljön innan Python-körtiden initieras. Detta säkerställer att den uppdaterade inställningen, förutom att ses av både tolken själv och andra komponenter som tar hänsyn till lokalinställningar som körs i samma process (t.ex. GNU-biblioteket ``readline``), även ses i underprocesser (oavsett om dessa processer kör en Python-tolk eller inte), samt i operationer som frågar efter miljön snarare än den aktuella C-lokalen (t.ex. Pythons egen :func:`locale.getdefaultlocale`).",
+    "proposal": "Om inställningen av en av dessa lokalinställningar lyckas, sätts även miljövariabeln ``LC_CTYPE`` till motsvarande värde i den aktuella processmiljön innan Python-körtiden initieras. Den uppdaterade inställningen blir då synlig för både tolken och andra komponenter i samma process som tar hänsyn till lokalinställningar, till exempel GNU-biblioteket ``readline``. Den blir också synlig i underprocesser, oavsett om de kör en Python-tolk, och i operationer som läser miljön i stället för den aktuella C-lokalinställningen, till exempel Pythons egen :func:`locale.getdefaultlocale`.",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {
@@ -171,7 +171,7 @@
     "id": "o:python-doc:p:python-newest:r:using--cmdline:s:05380175c356adc9dae362b943b31656:l:sv",
     "source": "If this environment variable is set to a non-empty string, enable :ref:`Python Development Mode <devmode>`, introducing additional runtime checks that are too expensive to be enabled by default. This is equivalent to setting the :option:`-X` ``dev`` option.",
     "previous": "Om denna miljövariabel är satt till en icke-tom sträng, aktivera :ref:`Python Development Mode <devmode>`, vilket introducerar ytterligare körtidskontroller som är för dyra för att vara aktiverade som standard. Detta är likvärdigt med att ställa in :option:`\\-X` ``dev`` option.",
-    "proposal": "Om denna miljövariabel är satt till en icke-tom sträng, aktivera :ref:`Python Development Mode <devmode>`, vilket introducerar ytterligare körtidskontroller som är för dyra för att vara aktiverade som standard. Detta är likvärdigt med att ställa in :option:`\\-X` ``dev`` option.",
+    "proposal": "Om denna miljövariabel är inställd på en icke-tom sträng aktiveras :ref:`Python Development Mode <devmode>`, som inför ytterligare körtidskontroller som är för kostsamma för att vara aktiverade som standard. Detta motsvarar alternativet :option:`-X` ``dev``.",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {
@@ -227,7 +227,7 @@
     "id": "o:python-doc:p:python-newest:r:using--cmdline:s:f161278fb2ad001c341f2d9991a227f3:l:sv",
     "source": "If set to ``0``, disable Linux ``perf`` profiler support.",
     "previous": "Om inställningen är ``0``, inaktiveras Linux ``perf`` profileringsstöd.",
-    "proposal": "Om inställningen är ``0``, inaktiveras Linux ``perf`` -profileringens stöd.",
+    "proposal": "Om inställningen är ``0`` inaktiveras stödet för Linux-profilverktyget ``perf``.",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {
