@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:1020e27d356499293628c5b2067cdaf2:l:sv",
+    "source": "Before I explain how auto-speccing works, here's why it is needed.",
+    "previous": "Innan jag förklarar hur autospeccing fungerar ska du få veta varför det behövs.",
+    "proposal": "Innan jag förklarar hur autospeccing fungerar ska du få veta varför det behövs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:a7e86feaee946734270270e9e0435a44:l:sv",
+    "source": ":class:`Mock` is a very powerful and flexible object, but it suffers from a flaw which is general to mocking. If you refactor some of your code, rename members and so on, any tests for code that is still using the *old api* but uses mocks instead of the real objects will still pass. This means your tests can all pass even though your code is broken.",
+    "previous": ":class:`Mock` är ett mycket kraftfullt och flexibelt objekt, men det lider av ett fel som är generellt för mocking. Om du refaktoriserar en del av din kod, byter namn på medlemmar och så vidare, kommer alla tester för kod som fortfarande använder det *gamla api* men använder mocks istället för de riktiga objekten fortfarande att godkännas. Detta innebär att alla dina tester kan godkännas även om din kod är trasig.",
+    "proposal": ":class:`Mock` är ett mycket kraftfullt och flexibelt objekt, men det lider av ett fel som är generellt för mocking. Om du refaktoriserar en del av din kod, byter namn på medlemmar och så vidare, kommer alla tester för kod som fortfarande använder det *gamla api* men använder mocks istället för de riktiga objekten fortfarande att godkännas. Detta innebär att alla dina tester kan godkännas även om din kod är trasig.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:fb46a527ccc37171e5e28c5a4150bc10:l:sv",
+    "source": "Before 3.5, tests with a typo in the word assert would silently pass when they should raise an error. You can still achieve this behavior by passing ``unsafe=True`` to Mock.",
+    "previous": "Före 3.5 kunde tester med ett stavfel i ordet assert godkännas i tysthet när de borde ge upphov till ett fel. Du kan fortfarande uppnå detta beteende genom att skicka ``unsafe=True`` till Mock.",
+    "proposal": "Före 3.5 kunde tester med ett stavfel i ordet ``assert`` godkännas i tysthet när de borde ge upphov till ett fel. Du kan fortfarande uppnå detta beteende genom att skicka ``unsafe=True`` till Mock.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:67c0b4663448f3af5e93e6f11a20b420:l:sv",
+    "source": "Note that this is another reason why you need integration tests as well as unit tests. Testing everything in isolation is all fine and dandy, but if you don't test how your units are \"wired together\" there is still lots of room for bugs that tests might have caught.",
+    "previous": "Observera att detta är ytterligare ett skäl till varför du behöver integrationstester såväl som enhetstester. Det är bra att testa allting isolerat, men om du inte testar hur dina enheter är \"ihopkopplade\" finns det fortfarande gott om utrymme för buggar som testerna kanske hade fångat upp.",
+    "proposal": "Observera att detta är ytterligare ett skäl till varför du behöver integrationstester såväl som enhetstester. Det är bra att testa allting isolerat, men om du inte testar hur dina enheter är \"ihopkopplade\" finns det fortfarande gott om utrymme för buggar som testerna kanske hade fångat upp.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:3a77a6c17bb3350c61e510407ac4d261:l:sv",
+    "source": "The spec only applies to the mock itself, so we still have the same issue with any methods on the mock:",
+    "previous": "Specifikationen gäller bara för själva mocken, så vi har fortfarande samma problem med alla metoder på mocken:",
+    "proposal": "Specifikationen gäller bara för själva mocken, så vi har fortfarande samma problem med alla metoder på mocken:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:777ae8373c59cb378fa078e2fe247e36:l:sv",
+    "source": ">>> mock.header_items()\n<mock.Mock object at 0x...>\n>>> mock.header_items.assret_called_with()  # Intentional typo!",
+    "previous": ">>> mock.header_items()\n<mock.Mock object at 0x...>\n>>> mock.header_items.assret_called_with()  # Intentional typo!",
+    "proposal": ">>> mock.header_items()\n<mock.Mock object at 0x...>\n>>> mock.header_items.assret_called_with()  # Intentional typo!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:7f45274cbff3b1a45793570cc667e410:l:sv",
+    "source": "Auto-speccing solves this problem. You can either pass ``autospec=True`` to :func:`patch` / :func:`patch.object` or use the :func:`create_autospec` function to create a mock with a spec. If you use the ``autospec=True`` argument to :func:`patch` then the object that is being replaced will be used as the spec object. Because the speccing is done \"lazily\" (the spec is created as attributes on the mock are accessed) you can use it with very complex or deeply nested objects (like modules that import modules that import modules) without a big performance hit.",
+    "previous": "Auto-specificering löser detta problem. Du kan antingen skicka ``autospec=True`` till :func:`patch` / :func:`patch.object` eller använda funktionen :func:`create_autospec` för att skapa en mock med en spec. Om du använder argumentet ``autospec=True`` till :func:`patch` så kommer objektet som ersätts att användas som spec-objekt. Eftersom specifikationen görs \"lazily\" (specifikationen skapas när attribut på mocken nås) kan du använda den med mycket komplexa eller djupt nästlade objekt (som moduler som importerar moduler som importerar moduler) utan en stor prestandahit.",
+    "proposal": "Auto-specificering löser detta problem. Du kan antingen skicka ``autospec=True`` till :func:`patch` / :func:`patch.object` eller använda funktionen :func:`create_autospec` för att skapa en mock med en spec. Om du använder argumentet ``autospec=True`` till :func:`patch` så kommer objektet som ersätts att användas som spec-objekt. Eftersom specifikationen görs \"lazily\" (specifikationen skapas när attribut på mocken nås) kan du använda den med mycket komplexa eller djupt nästlade objekt (som moduler som importerar moduler som importerar moduler) utan en stor prestandahit.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:31fbfc0b8036bbda491812917fd35645:l:sv",
+    "source": "Here's an example of it in use::",
+    "previous": "Här är ett exempel på hur det används::",
+    "proposal": "Här är ett exempel på hur det används::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:b864dfd2d588d2907ca755f3d1e28a8e:l:sv",
+    "source": ">>> from urllib import request\n>>> patcher = patch('__main__.request', autospec=True)\n>>> mock_request = patcher.start()\n>>> request is mock_request\nTrue\n>>> mock_request.Request\n<MagicMock name='request.Request' spec='Request' id='...'>",
+    "previous": ">>> from urllib import request\n>>> patcher = patch('__main__.request', autospec=True)\n>>> mock_request = patcher.start()\n>>> request is mock_request\nTrue\n>>> mock_request.Request\n<MagicMock name='request.Request' spec='Request' id='...'>",
+    "proposal": ">>> from urllib import request\n>>> patcher = patch('__main__.request', autospec=True)\n>>> mock_request = patcher.start()\n>>> request is mock_request\nTrue\n>>> mock_request.Request\n<MagicMock name='request.Request' spec='Request' id='...'>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:ee47f72501cbd02b4fce5738018f0405:l:sv",
+    "source": "You can see that :class:`!request.Request` has a spec. :class:`!request.Request` takes two arguments in the constructor (one of which is *self*). Here's what happens if we try to call it incorrectly::",
+    "previous": "Du kan se att :class:`!request.Request` har en spec. :class:`!request.Request` tar två argument i konstruktorn (varav ett är *self*). Här är vad som händer om vi försöker anropa den felaktigt::",
+    "proposal": "Du kan se att :class:`!request.Request` har en spec. :class:`!request.Request` tar två argument i konstruktorn (varav ett är *self*). Här är vad som händer om vi försöker anropa den felaktigt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:2a3666ff159410a5d23059231d39a051:l:sv",
+    "source": "The spec also applies to instantiated classes (i.e. the return value of specced mocks)::",
+    "previous": "Specifikationen gäller också för instansierade klasser (dvs. returvärdet för specificerade mocks)::",
+    "proposal": "Specifikationen gäller också för instansierade klasser (dvs. returvärdet för mockobjekt med specifikation)::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:37fb65f4ff33239815b6be85fc1c8608:l:sv",
+    "source": ">>> req = request.Request('foo')\n>>> req\n<NonCallableMagicMock name='request.Request()' spec='Request' id='...'>",
+    "previous": ">>> req = request.Request('foo')\n>>> req\n<NonCallableMagicMock name='request.Request()' spec='Request' id='...'>",
+    "proposal": ">>> req = request.Request('foo')\n>>> req\n<NonCallableMagicMock name='request.Request()' spec='Request' id='...'>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:de656b6fc21af818b320c1a07e8d4741:l:sv",
+    "source": ":class:`!Request` objects are not callable, so the return value of instantiating our mocked out :class:`!request.Request` is a non-callable mock. With the spec in place any typos in our asserts will raise the correct error::",
+    "previous": ":class:`!Request`\\-objekt är inte anropsbara, så returvärdet för instantiering av vår mockade :class:`!request.Request` är en icke anropsbar mock. Med specifikationen på plats kommer eventuella typfel i våra asserts att ge upphov till rätt fel::",
+    "proposal": ":class:`!Request`\\-objekt är inte anropsbara, så returvärdet för instantiering av vår mockade :class:`!request.Request` är en icke anropsbar mock. Med specifikationen på plats kommer eventuella typfel i våra asserts att ge upphov till rätt fel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:8fdafec164744740f8a8017c575da70f:l:sv",
+    "source": ">>> req.add_header('spam', 'eggs')\n<MagicMock name='request.Request().add_header()' id='...'>\n>>> req.add_header.assret_called_with  # Intentional typo!\nTraceback (most recent call last):\n ...\nAttributeError: Mock object has no attribute 'assret_called_with'\n>>> req.add_header.assert_called_with('spam', 'eggs')",
+    "previous": ">>> req.add_header('spam', 'eggs')\n<MagicMock name='request.Request().add_header()' id='...'>\n>>> req.add_header.assret_called_with  # Intentional typo!\nTraceback (most recent call last):\n ...\nAttributeError: Mock object has no attribute 'assret_called_with'\n>>> req.add_header.assert_called_with('spam', 'eggs')",
+    "proposal": ">>> req.add_header('spam', 'eggs')\n<MagicMock name='request.Request().add_header()' id='...'>\n>>> req.add_header.assret_called_with  # Intentional typo!\nTraceback (most recent call last):\n ...\nAttributeError: Mock object has no attribute 'assret_called_with'\n>>> req.add_header.assert_called_with('spam', 'eggs')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:ed3bcd3a09d07f7f10521a68b014b9b7:l:sv",
+    "source": "In many cases you will just be able to add ``autospec=True`` to your existing :func:`patch` calls and then be protected against bugs due to typos and api changes.",
+    "previous": "I många fall kommer du bara att kunna lägga till ``autospec=True`` till dina befintliga :func:`patch`\\-anrop och sedan vara skyddad mot buggar på grund av typfel och api-ändringar.",
+    "proposal": "I många fall kommer du bara att kunna lägga till ``autospec=True`` till dina befintliga :func:`patch`\\-anrop och sedan vara skyddad mot buggar på grund av typfel och api-ändringar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:f443ae2d0ecbbc2b4f0f3daa1f81fdc1:l:sv",
+    "source": "As well as using *autospec* through :func:`patch` there is a :func:`create_autospec` for creating autospecced mocks directly:",
+    "previous": "Förutom att använda *autospec* genom :func:`patch` finns det en :func:`create_autospec` för att skapa autospecade mockar direkt:",
+    "proposal": "Förutom att använda *autospec* genom :func:`patch` finns det en :func:`create_autospec` för att skapa autospecade mockar direkt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:3adbdcbeb735744645c3597a24d7d5c2:l:sv",
+    "source": "This isn't without caveats and limitations however, which is why it is not the default behaviour. In order to know what attributes are available on the spec object, autospec has to introspect (access attributes) the spec. As you traverse attributes on the mock a corresponding traversal of the original object is happening under the hood. If any of your specced objects have properties or descriptors that can trigger code execution then you may not be able to use autospec. On the other hand it is much better to design your objects so that introspection is safe [#]_.",
+    "previous": "Detta är dock inte utan förbehåll och begränsningar, vilket är anledningen till att det inte är standardbeteendet. För att veta vilka attribut som är tillgängliga på spec-objektet måste autospec introspektera (få tillgång till attribut) spec. När du traverserar attribut på mock sker en motsvarande traversering av det ursprungliga objektet under huven. Om något av dina specificerade objekt har egenskaper eller deskriptorer som kan utlösa kodkörning kanske du inte kan använda autospec. Å andra sidan är det mycket bättre att utforma dina objekt så att introspektion är säker [#]_.",
+    "proposal": "Detta är dock inte utan förbehåll och begränsningar, vilket är anledningen till att det inte är standardbeteendet. För att veta vilka attribut som är tillgängliga på spec-objektet måste autospec introspektera (få tillgång till attribut) spec. När du går igenom attribut på mockobjektet sker en motsvarande genomgång av det ursprungliga objektet under huven. Om något av dina specificerade objekt har egenskaper eller deskriptorer som kan utlösa kodkörning kanske du inte kan använda autospec. Å andra sidan är det mycket bättre att utforma dina objekt så att introspektion är säker [#]_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:4e0b9df80eb45ae13af93e860ae666c4:l:sv",
+    "source": "A more serious problem is that it is common for instance attributes to be created in the :meth:`~object.__init__` method and not to exist on the class at all. *autospec* can't know about any dynamically created attributes and restricts the api to visible attributes. ::",
+    "previous": "Ett allvarligare problem är att det är vanligt att instansattribut skapas i metoden :meth:`~object.__init__` och inte alls finns i klassen. *autospec* kan inte känna till några dynamiskt skapade attribut och begränsar api:et till synliga attribut. ::",
+    "proposal": "Ett allvarligare problem är att det är vanligt att instansattribut skapas i metoden :meth:`~object.__init__` och inte alls finns i klassen. *autospec* kan inte känna till några dynamiskt skapade attribut och begränsar API:t till synliga attribut.::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:0606e144e9295b56bd1c7b2f9521fef8:l:sv",
+    "source": "There are a few different ways of resolving this problem. The easiest, but not necessarily the least annoying, way is to simply set the required attributes on the mock after creation. Just because *autospec* doesn't allow you to fetch attributes that don't exist on the spec it doesn't prevent you setting them::",
+    "previous": "Det finns några olika sätt att lösa detta problem. Det enklaste, men inte nödvändigtvis det minst irriterande, sättet är att helt enkelt ställa in de nödvändiga attributen på mock efter skapandet. Bara för att *autospec* inte tillåter dig att hämta attribut som inte finns i specifikationen hindrar det inte dig från att ställa in dem::",
+    "proposal": "Det finns några olika sätt att lösa detta problem. Det enklaste, men inte nödvändigtvis det minst irriterande, sättet är att helt enkelt ställa in de nödvändiga attributen på mock efter skapandet. Bara för att *autospec* inte tillåter dig att hämta attribut som inte finns i specifikationen hindrar det inte dig från att ställa in dem::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:2e25e590dd505a534761647fccd52e87:l:sv",
+    "source": "There is a more aggressive version of both *spec* and *autospec* that *does* prevent you setting non-existent attributes. This is useful if you want to ensure your code only *sets* valid attributes too, but obviously it prevents this particular scenario:",
+    "previous": "Det finns en mer aggressiv version av både *spec* och *autospec* som *förhindrar* att du anger icke-existerande attribut. Detta är användbart om du vill se till att din kod bara *ställer in* giltiga attribut också, men det förhindrar naturligtvis just detta scenario:",
+    "proposal": "Det finns en mer aggressiv version av både *spec* och *autospec* som *förhindrar* att du anger icke-existerande attribut. Detta är användbart om du vill se till att din kod bara *ställer in* giltiga attribut också, men det förhindrar naturligtvis just detta scenario:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:aff1982647e6e58e5b35aa1dd09cf1da:l:sv",
+    "source": "Probably the best way of solving the problem is to add class attributes as default values for instance members initialised in :meth:`~object.__init__`. Note that if you are only setting default attributes in :meth:`!__init__` then providing them via class attributes (shared between instances of course) is faster too. e.g.",
+    "previous": "Förmodligen är det bästa sättet att lösa problemet att lägga till klassattribut som standardvärden för instansmedlemmar som initieras i :meth:`~object.__init__`. Observera att om du bara ställer in standardattribut i :meth:`!__init__` är det också snabbare att tillhandahålla dem via klassattribut (som naturligtvis delas mellan instanser). t.ex.",
+    "proposal": "Förmodligen är det bästa sättet att lösa problemet att lägga till klassattribut som standardvärden för instansmedlemmar som initieras i :meth:`~object.__init__`. Observera att om du bara ställer in standardattribut i :meth:`!__init__` är det också snabbare att tillhandahålla dem via klassattribut (som naturligtvis delas mellan instanser). t.ex.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:21a194a7c348161380d682fd84fd7fcb:l:sv",
+    "source": "class Something:\n    a = 33",
+    "previous": "class Something:\n    a = 33",
+    "proposal": "class Something:\n    a = 33",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:fc25787b05f2cd4adbb3881378e8d5a8:l:sv",
+    "source": "This brings up another issue. It is relatively common to provide a default value of ``None`` for members that will later be an object of a different type. ``None`` would be useless as a spec because it wouldn't let you access *any* attributes or methods on it. As ``None`` is *never* going to be useful as a spec, and probably indicates a member that will normally of some other type, autospec doesn't use a spec for members that are set to ``None``. These will just be ordinary mocks (well - MagicMocks):",
+    "previous": "Detta ger upphov till en annan fråga. Det är relativt vanligt att tillhandahålla ett standardvärde av ``None`` för medlemmar som senare kommer att vara ett objekt av en annan typ. ``None`` skulle vara värdelös som en specifikation eftersom det inte skulle låta dig komma åt * några * attribut eller metoder på den. Eftersom ``None`` *aldrig* kommer att vara användbar som specifikation, och förmodligen indikerar en medlem som normalt kommer att vara av någon annan typ, använder autospec inte en specifikation för medlemmar som är inställda på ``None``. Dessa kommer bara att vara vanliga mocks (ja - MagicMocks):",
+    "proposal": "Detta ger upphov till en annan fråga. Det är relativt vanligt att tillhandahålla ett standardvärde av ``None`` för medlemmar som senare kommer att vara ett objekt av en annan typ. ``None`` skulle vara värdelös som en specifikation eftersom det inte skulle låta dig komma åt * några * attribut eller metoder på den. Eftersom ``None`` *aldrig* kommer att vara användbar som specifikation, och förmodligen indikerar en medlem som normalt kommer att vara av någon annan typ, använder autospec inte en specifikation för medlemmar som är inställda på ``None``. Dessa kommer bara att vara vanliga mocks (ja - MagicMocks):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:0b4d5148186d19bea0dbe83797ef6900:l:sv",
+    "source": "If modifying your production classes to add defaults isn't to your liking then there are more options. One of these is simply to use an instance as the spec rather than the class. The other is to create a subclass of the production class and add the defaults to the subclass without affecting the production class. Both of these require you to use an alternative object as the spec. Thankfully :func:`patch` supports this - you can simply pass the alternative object as the *autospec* argument::",
+    "previous": "Om du inte gillar att ändra dina produktionsklasser för att lägga till standardvärden finns det fler alternativ. Ett av dessa är att helt enkelt använda en instans som specifikation i stället för klassen. Det andra är att skapa en underklass av produktionsklassen och lägga till standardvärdena i underklassen utan att påverka produktionsklassen. Båda dessa kräver att du använder ett alternativt objekt som spec. Tack och lov stöder :func:`patch` detta - du kan helt enkelt skicka det alternativa objektet som *autospec*-argument::",
+    "proposal": "Om du inte gillar att ändra dina produktionsklasser för att lägga till standardvärden finns det fler alternativ. Ett av dessa är att helt enkelt använda en instans som specifikation i stället för klassen. Det andra är att skapa en underklass av produktionsklassen och lägga till standardvärdena i underklassen utan att påverka produktionsklassen. Båda dessa kräver att du använder ett alternativt objekt som spec. Tack och lov stöder :func:`patch` detta - du kan helt enkelt skicka det alternativa objektet som *autospec*-argument::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:6f2a593d079e69be5eb5a6667ef0cfab:l:sv",
+    "source": ">>> class Something:\n...   def __init__(self):\n...     self.a = 33\n...\n>>> class SomethingForTest(Something):\n...   a = 33\n...\n>>> p = patch('__main__.Something', autospec=SomethingForTest)\n>>> mock = p.start()\n>>> mock.a\n<NonCallableMagicMock name='Something.a' spec='int' id='...'>",
+    "previous": ">>> class Something:\n...   def __init__(self):\n...     self.a = 33\n...\n>>> class SomethingForTest(Something):\n...   a = 33\n...\n>>> p = patch('__main__.Something', autospec=SomethingForTest)\n>>> mock = p.start()\n>>> mock.a\n<NonCallableMagicMock name='Something.a' spec='int' id='...'>",
+    "proposal": ">>> class Something:\n...   def __init__(self):\n...     self.a = 33\n...\n>>> class SomethingForTest(Something):\n...   a = 33\n...\n>>> p = patch('__main__.Something', autospec=SomethingForTest)\n>>> mock = p.start()\n>>> mock.a\n<NonCallableMagicMock name='Something.a' spec='int' id='...'>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:cd41aa3085cda47946ed638ababfa00c:l:sv",
+    "source": "This only applies to classes or already instantiated objects. Calling a mocked class to create a mock instance *does not* create a real instance. It is only attribute lookups - along with calls to :func:`dir` - that are done.",
+    "previous": "Detta gäller endast klasser eller redan instantierade objekt. Att anropa en mockad klass för att skapa en mockad instans *skapar* inte en riktig instans. Det är bara attributuppslagningar - tillsammans med anrop till :func:`dir` - som görs.",
+    "proposal": "Detta gäller endast klasser eller redan instantierade objekt. Att anropa en mockad klass för att skapa en mockad instans *skapar* inte en riktig instans. Det är bara attributuppslagningar - tillsammans med anrop till :func:`dir` - som görs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:bc25183483ba6c4c1e7331dab9fd698f:l:sv",
+    "source": "Sealing mocks",
+    "previous": "Försegling av mockar",
+    "proposal": "Försegling av mockobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:c5b113a6bb80eb1e3c0a3330dd13eca1:l:sv",
+    "source": "Seal will disable the automatic creation of mocks when accessing an attribute of the mock being sealed or any of its attributes that are already mocks recursively.",
+    "previous": "Seal inaktiverar det automatiska skapandet av mockar vid åtkomst till ett attribut för den mock som förseglas eller något av dess attribut som redan är mockar rekursivt.",
+    "proposal": "Seal stänger av automatiskt skapande av mockobjekt vid åtkomst till attribut på det förseglade objektet och rekursivt på dess attribut som redan är mockobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:a050ff62c52bbb28e8efab4030d61033:l:sv",
+    "source": "If a mock instance with a name or a spec is assigned to an attribute it won't be considered in the sealing chain. This allows one to prevent seal from fixing part of the mock object. ::",
+    "previous": "Om en låtsasinstans med ett namn eller en specifikation tilldelas ett attribut kommer den inte att beaktas i tätningskedjan. Detta gör att man kan förhindra att seal fixar en del av mock-objektet:",
+    "proposal": "Om en mockinstans med ett namn eller en specifikation tilldelas ett attribut ingår den inte i förseglingen. Det gör att du kan undanta en del av mockobjektet från förseglingen. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:74ebabce4c0a5af71737d34a466db5c2:l:sv",
+    "source": "Order of precedence of :attr:`!side_effect`, :attr:`!return_value` and *wraps*",
+    "previous": "Prioritetsordning för :attr:`!side_effect`, :attr:`!return_value` och *wraps*",
+    "proposal": "Prioritetsordning för :attr:`!side_effect`, :attr:`!return_value` och *wraps*",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:8c90780e4377f91a7997d99a5c30269b:l:sv",
+    "source": "The order of their precedence is:",
+    "previous": "Ordningen på deras företräde är:",
+    "proposal": "Prioritetsordningen är:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:7485cc6bedccb9a034157e45f0e439dd:l:sv",
+    "source": "*wraps*",
+    "previous": "*wraps*",
+    "proposal": "*wraps*",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:ba6336d60e68415df2b7731e88bf6266:l:sv",
+    "source": "If all three are set, mock will return the value from :attr:`~Mock.side_effect`, ignoring :attr:`~Mock.return_value` and the wrapped object altogether. If any two are set, the one with the higher precedence will return the value. Regardless of the order of which was set first, the order of precedence remains unchanged.",
+    "previous": "Om alla tre är inställda kommer mock att returnera värdet från :attr:`~Mock.side_effect` och ignorera :attr:`~Mock.return_value` och det omslutna objektet helt och hållet. Om två är inställda, kommer den med högst prioritet att returnera värdet. Oavsett vilken som angavs först förblir prioritetsordningen oförändrad.",
+    "proposal": "Om alla tre är inställda kommer mock att returnera värdet från :attr:`~Mock.side_effect` och ignorera :attr:`~Mock.return_value` och det omslutna objektet helt och hållet. Om två är inställda, kommer den med högst prioritet att returnera värdet. Oavsett vilken som angavs först förblir prioritetsordningen oförändrad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:64d0f82c5f332ca69d0543222e303a2b:l:sv",
+    "source": "As ``None`` is the default value of :attr:`~Mock.side_effect`, if you reassign its value back to ``None``, the order of precedence will be checked between :attr:`~Mock.return_value` and the wrapped object, ignoring :attr:`~Mock.side_effect`.",
+    "previous": "Eftersom ``None`` är standardvärdet för :attr:`~Mock.side_effect`, om du tilldelar dess värde tillbaka till ``None``, kommer prioritetsordningen att kontrolleras mellan :attr:`~Mock.return_value` och det inlindade objektet, utan hänsyn till :attr:`~Mock.side_effect`.",
+    "proposal": "Eftersom ``None`` är standardvärdet för :attr:`~Mock.side_effect`, om du tilldelar dess värde tillbaka till ``None``, kommer prioritetsordningen att kontrolleras mellan :attr:`~Mock.return_value` och det inlindade objektet, utan hänsyn till :attr:`~Mock.side_effect`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:f43ec3d4c43a13474e9ba6e41c63a056:l:sv",
+    "source": "If the value being returned by :attr:`~Mock.side_effect` is :data:`DEFAULT`, it is ignored and the order of precedence moves to the successor to obtain the value to return.",
+    "previous": "Om det värde som returneras av :attr:`~Mock.side_effect` är :data:`DEFAULT` ignoreras det och prioritetsordningen flyttas till efterföljaren för att få det värde som ska returneras.",
+    "proposal": "Om värdet som :attr:`~Mock.side_effect` returnerar är :data:`DEFAULT` ignoreras det, och nästa värde i prioritetsordningen används.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:46874f50653b6c920a2c146961a03fc6:l:sv",
+    "source": "When :class:`Mock` wraps an object, the default value of :attr:`~Mock.return_value` will be :data:`DEFAULT`.",
+    "previous": "När :class:`Mock` omsluter ett objekt kommer standardvärdet för :attr:`~Mock.return_value` att vara :data:`DEFAULT`.",
+    "proposal": "När :class:`Mock` omsluter ett objekt kommer standardvärdet för :attr:`~Mock.return_value` att vara :data:`DEFAULT`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:d1eec146496befc4ae60acb1b7cb9806:l:sv",
+    "source": "The order of precedence will ignore this value and it will move to the last successor which is the wrapped object.",
+    "previous": "Prioritetsordningen ignorerar detta värde och går vidare till den sista efterträdaren, vilket är det inplastade objektet.",
+    "proposal": "Detta värde ignoreras och nästa och sista alternativ i prioritetsordningen är det omslutna objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:cff6bb2efa06f78a69f17380906d33bf:l:sv",
+    "source": "As the real call is being made to the wrapped object, creating an instance of this mock will return the real instance of the class. The positional arguments, if any, required by the wrapped object must be passed.",
+    "previous": "Eftersom det verkliga anropet görs till det inlindade objektet, kommer skapandet av en instans av denna mock att returnera den verkliga instansen av klassen. De eventuella positionella argument som krävs av det inkapslade objektet måste skickas.",
+    "proposal": "Eftersom det verkliga anropet görs till det omslutna objektet, kommer skapandet av en instans av denna mock att returnera den verkliga instansen av klassen. De eventuella positionella argument som krävs av det omslutna objektet måste skickas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:6bb334dc89bd74826373ff1ab28d2e66:l:sv",
+    "source": "But if you assign ``None`` to it, this will not be ignored as it is an explicit assignment. So, the order of precedence will not move to the wrapped object.",
+    "previous": "Men om du tilldelar ``None`` till det, kommer detta inte att ignoreras eftersom det är en explicit tilldelning. Så prioritetsordningen kommer inte att flyttas till det inplastade objektet.",
+    "proposal": "Men om du tilldelar ``None`` till det, kommer detta inte att ignoreras eftersom det är en explicit tilldelning. Så prioritetsordningen kommer inte att flyttas till det omslutna objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:28d178e19b5d4fd59aef44fb281e36b4:l:sv",
+    "source": "Even if you set all three at once when initializing the mock, the order of precedence remains the same:",
+    "previous": "Även om du ställer in alla tre på en gång när du initierar mocken, förblir prioritetsordningen densamma:",
+    "proposal": "Även om du ställer in alla tre på en gång när du initierar mocken, förblir prioritetsordningen densamma:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
