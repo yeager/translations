@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:7a887ebf6c5cec9c28133cd27149cd4e:l:sv",
+    "source": "The following example shows the different ways to print and format the stack::",
+    "previous": "Följande exempel visar de olika sätten att skriva ut och formatera stacken::",
+    "proposal": "Följande exempel visar de olika sätten att skriva ut och formatera stacken::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:a9994dca1a71efec0294a1be8f5175b5:l:sv",
+    "source": "This last example demonstrates the final few formatting functions:",
+    "previous": "I det sista exemplet visas de sista formateringsfunktionerna:",
+    "proposal": "I det sista exemplet visas de sista formateringsfunktionerna:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:71531240b5290021550c9e4e9c53b23c:l:sv",
+    "source": "Examples of Using :class:`TracebackException`",
+    "previous": "Exempel på användning av :class:`TracebackException`",
+    "proposal": "Exempel på användning av :class:`TracebackException`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:e7e406d338f031293bd9e0b1b7038c59:l:sv",
+    "source": "With the helper class, we have more options::",
+    "previous": "Med hjälpklassen har vi fler alternativ::",
+    "proposal": "Med hjälpklassen har vi fler alternativ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:3aa00b02b7f8bfd13db41532fc295af6:l:sv",
+    "source": ">>> import sys\n>>> from traceback import TracebackException\n>>>\n>>> def lumberjack():\n...     bright_side_of_life()\n...\n>>> def bright_side_of_life():\n...     t = \"bright\", \"side\", \"of\", \"life\"\n...     return t[5]\n...\n>>> try:\n...     lumberjack()\n... except IndexError as e:\n...     exc = e\n...\n>>> try:\n...     try:\n...         lumberjack()\n...     except:\n...         1/0\n... except Exception as e:\n...     chained_exc = e\n...\n>>> # limit works as with the module-level functions\n>>> TracebackException.from_exception(exc, limit=-2).print()\nTraceback (most recent call last):\n  File \"<python-input-1>\", line 6, in lumberjack\n    bright_side_of_life()\n    ~~~~~~~~~~~~~~~~~~~^^\n  File \"<python-input-1>\", line 10, in bright_side_of_life\n    return t[5]\n           ~^^^\nIndexError: tuple index out of range\n\n>>> # capture_locals adds local variables in frames\n>>> TracebackException.from_exception(exc, limit=-2, capture_locals=True).print()\nTraceback (most recent call last):\n  File \"<python-input-1>\", line 6, in lumberjack\n    bright_side_of_life()\n    ~~~~~~~~~~~~~~~~~~~^^\n  File \"<python-input-1>\", line 10, in bright_side_of_life\n    return t[5]\n           ~^^^\n    t = (\"bright\", \"side\", \"of\", \"life\")\nIndexError: tuple index out of range\n\n>>> # The *chain* kwarg to print() controls whether chained\n>>> # exceptions are displayed\n>>> TracebackException.from_exception(chained_exc).print()\nTraceback (most recent call last):\n  File \"<python-input-19>\", line 4, in <module>\n    lumberjack()\n    ~~~~~~~~~~^^\n  File \"<python-input-8>\", line 7, in lumberjack\n    bright_side_of_life()\n    ~~~~~~~~~~~~~~~~~~~^^\n  File \"<python-input-8>\", line 11, in bright_side_of_life\n    return t[5]\n           ~^^^\nIndexError: tuple index out of range\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<python-input-19>\", line 6, in <module>\n    1/0\n    ~^~\nZeroDivisionError: division by zero\n\n>>> TracebackException.from_exception(chained_exc).print(chain=False)\nTraceback (most recent call last):\n  File \"<python-input-19>\", line 6, in <module>\n    1/0\n    ~^~\nZeroDivisionError: division by zero",
+    "previous": ">>> import sys\n>>> from traceback import TracebackException\n>>>\n>>> def lumberjack():\n...     bright_side_of_life()\n...\n>>> def bright_side_of_life():\n...     t = \"bright\", \"side\", \"of\", \"life\"\n...     return t[5]\n...\n>>> try:\n...     lumberjack()\n... except IndexError as e:\n...     exc = e\n...\n>>> try:\n...     try:\n...         lumberjack()\n...     except:\n...         1/0\n... except Exception as e:\n...     chained_exc = e\n...\n>>> # limit works as with the module-level functions\n>>> TracebackException.from_exception(exc, limit=-2).print()\nTraceback (most recent call last):\n  File \"<python-input-1>\", line 6, in lumberjack\n    bright_side_of_life()\n    ~~~~~~~~~~~~~~~~~~~^^\n  File \"<python-input-1>\", line 10, in bright_side_of_life\n    return t[5]\n           ~^^^\nIndexError: tuple index out of range\n\n>>> # capture_locals adds local variables in frames\n>>> TracebackException.from_exception(exc, limit=-2, capture_locals=True).print()\nTraceback (most recent call last):\n  File \"<python-input-1>\", line 6, in lumberjack\n    bright_side_of_life()\n    ~~~~~~~~~~~~~~~~~~~^^\n  File \"<python-input-1>\", line 10, in bright_side_of_life\n    return t[5]\n           ~^^^\n    t = (\"bright\", \"side\", \"of\", \"life\")\nIndexError: tuple index out of range\n\n>>> # The *chain* kwarg to print() controls whether chained\n>>> # exceptions are displayed\n>>> TracebackException.from_exception(chained_exc).print()\nTraceback (most recent call last):\n  File \"<python-input-19>\", line 4, in <module>\n    lumberjack()\n    ~~~~~~~~~~^^\n  File \"<python-input-8>\", line 7, in lumberjack\n    bright_side_of_life()\n    ~~~~~~~~~~~~~~~~~~~^^\n  File \"<python-input-8>\", line 11, in bright_side_of_life\n    return t[5]\n           ~^^^\nIndexError: tuple index out of range\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<python-input-19>\", line 6, in <module>\n    1/0\n    ~^~\nZeroDivisionError: division by zero\n\n>>> TracebackException.from_exception(chained_exc).print(chain=False)\nTraceback (most recent call last):\n  File \"<python-input-19>\", line 6, in <module>\n    1/0\n    ~^~\nZeroDivisionError: division by zero",
+    "proposal": ">>> import sys\n>>> from traceback import TracebackException\n>>>\n>>> def lumberjack():\n...     bright_side_of_life()\n...\n>>> def bright_side_of_life():\n...     t = \"bright\", \"side\", \"of\", \"life\"\n...     return t[5]\n...\n>>> try:\n...     lumberjack()\n... except IndexError as e:\n...     exc = e\n...\n>>> try:\n...     try:\n...         lumberjack()\n...     except:\n...         1/0\n... except Exception as e:\n...     chained_exc = e\n...\n>>> # limit works as with the module-level functions\n>>> TracebackException.from_exception(exc, limit=-2).print()\nTraceback (most recent call last):\n  File \"<python-input-1>\", line 6, in lumberjack\n    bright_side_of_life()\n    ~~~~~~~~~~~~~~~~~~~^^\n  File \"<python-input-1>\", line 10, in bright_side_of_life\n    return t[5]\n           ~^^^\nIndexError: tuple index out of range\n\n>>> # capture_locals adds local variables in frames\n>>> TracebackException.from_exception(exc, limit=-2, capture_locals=True).print()\nTraceback (most recent call last):\n  File \"<python-input-1>\", line 6, in lumberjack\n    bright_side_of_life()\n    ~~~~~~~~~~~~~~~~~~~^^\n  File \"<python-input-1>\", line 10, in bright_side_of_life\n    return t[5]\n           ~^^^\n    t = (\"bright\", \"side\", \"of\", \"life\")\nIndexError: tuple index out of range\n\n>>> # The *chain* kwarg to print() controls whether chained\n>>> # exceptions are displayed\n>>> TracebackException.from_exception(chained_exc).print()\nTraceback (most recent call last):\n  File \"<python-input-19>\", line 4, in <module>\n    lumberjack()\n    ~~~~~~~~~~^^\n  File \"<python-input-8>\", line 7, in lumberjack\n    bright_side_of_life()\n    ~~~~~~~~~~~~~~~~~~~^^\n  File \"<python-input-8>\", line 11, in bright_side_of_life\n    return t[5]\n           ~^^^\nIndexError: tuple index out of range\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<python-input-19>\", line 6, in <module>\n    1/0\n    ~^~\nZeroDivisionError: division by zero\n\n>>> TracebackException.from_exception(chained_exc).print(chain=False)\nTraceback (most recent call last):\n  File \"<python-input-19>\", line 6, in <module>\n    1/0\n    ~^~\nZeroDivisionError: division by zero",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:c8484f330617a99db0e71d65e9ccbb92:l:sv",
+    "source": "object",
+    "previous": "objekt",
+    "proposal": "objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:c1eba50504afd0127c36682229741069:l:sv",
+    "source": "traceback",
+    "previous": "spårning",
+    "proposal": "spårning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:135badecfb700975c0fe779c58b1013e:l:sv",
+    "source": "^ (caret)",
+    "previous": "^ (caret)",
+    "proposal": "^ (caret)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:07e9cbc4d253907023a97bb337e030aa:l:sv",
+    "source": "marker",
+    "previous": "markör",
+    "proposal": "markör",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:cc1c1ea52f60ea6646660d6375f51cec:l:sv",
+    "source": ":mod:`!tracemalloc` --- Trace memory allocations",
+    "previous": ":mod:`!tracemalloc` --- Spåra minnesallokeringar",
+    "proposal": ":mod:`!tracemalloc` --- Spåra minnesallokeringar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:67158bcf51bb036893285e132b426fc7:l:sv",
+    "source": "**Source code:** :source:`Lib/tracemalloc.py`",
+    "previous": "**Källkod:** :source:`Lib/tracemalloc.py`",
+    "proposal": "**Källkod:** :source:`Lib/tracemalloc.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:654a8db3955260555837a9d9482382c0:l:sv",
+    "source": "The tracemalloc module is a debug tool to trace memory blocks allocated by Python. It provides the following information:",
+    "previous": "Modulen tracemalloc är ett felsökningsverktyg för att spåra minnesblock som allokerats av Python. Den ger följande information:",
+    "proposal": "Modulen tracemalloc är ett felsökningsverktyg för att spåra minnesblock som allokerats av Python. Den ger följande information:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:f84895282cd09c919d5794e56b35c04e:l:sv",
+    "source": "Traceback where an object was allocated",
+    "previous": "Traceback där ett objekt allokerades",
+    "proposal": "Traceback där ett objekt allokerades",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:2c8e47d73ee6d6003af3998a0fabeacc:l:sv",
+    "source": "Statistics on allocated memory blocks per filename and per line number: total size, number and average size of allocated memory blocks",
+    "previous": "Statistik över allokerade minnesblock per filnamn och radnummer: total storlek, antal och genomsnittlig storlek på allokerade minnesblock",
+    "proposal": "Statistik över allokerade minnesblock per filnamn och radnummer: total storlek, antal och genomsnittlig storlek på allokerade minnesblock",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:177f08ae0a033aca08de0e779110263c:l:sv",
+    "source": "Compute the differences between two snapshots to detect memory leaks",
+    "previous": "Beräkna skillnaderna mellan två ögonblicksbilder för att upptäcka minnesläckor",
+    "proposal": "Beräkna skillnaderna mellan två ögonblicksbilder för att upptäcka minnesläckor",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:539cc7d151de158914c4023e0ab6d334:l:sv",
+    "source": "To trace most memory blocks allocated by Python, the module should be started as early as possible by setting the :envvar:`PYTHONTRACEMALLOC` environment variable to ``1``, or by using :option:`-X` ``tracemalloc`` command line option. The :func:`tracemalloc.start` function can be called at runtime to start tracing Python memory allocations.",
+    "previous": "För att spåra de flesta minnesblock som allokeras av Python bör modulen startas så tidigt som möjligt genom att ställa in miljövariabeln :envvar:`PYTHONTRACEMALLOC` till ``1``, eller genom att använda kommandoradsalternativet :option:`\\-X` ``tracemalloc``. Funktionen :func:`tracemalloc.start` kan anropas vid körning för att börja spåra Python-minnesallokeringar.",
+    "proposal": "För att spåra de flesta minnesblock som allokeras av Python bör modulen startas så tidigt som möjligt genom att ställa in miljövariabeln :envvar:`PYTHONTRACEMALLOC` till ``1``, eller genom att använda kommandoradsalternativet :option:`\\-X` ``tracemalloc``. Funktionen :func:`tracemalloc.start` kan anropas vid körning för att börja spåra Python-minnesallokeringar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:d10944e391cb5f8082adee1100a446eb:l:sv",
+    "source": "By default, a trace of an allocated memory block only stores the most recent frame (1 frame). To store 25 frames at startup: set the :envvar:`PYTHONTRACEMALLOC` environment variable to ``25``, or use the :option:`-X` ``tracemalloc=25`` command line option.",
+    "previous": "Som standard lagrar en spårning av ett allokerat minnesblock endast den senaste bilden (1 bild). För att lagra 25 bildrutor vid start: sätt miljövariabeln :envvar:`PYTHONTRACEMALLOC` till ``25``, eller använd kommandoradsalternativet :option:`\\-X` ``tracemalloc=25``.",
+    "proposal": "Som standard lagrar en spårning av ett allokerat minnesblock endast den senaste bilden (1 bild). För att lagra 25 bildrutor vid start: sätt miljövariabeln :envvar:`PYTHONTRACEMALLOC` till ``25``, eller använd kommandoradsalternativet :option:`\\-X` ``tracemalloc=25``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:fd05d7f6bfc90e815087880e8e915b43:l:sv",
+    "source": "Examples",
+    "previous": "Exempel",
+    "proposal": "Exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:cc1a01d9e4be8a42ffdfa2ce8a5a21f2:l:sv",
+    "source": "Display the top 10",
+    "previous": "Visa de 10 bästa",
+    "proposal": "Visa de 10 bästa",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:bf8a4a5d31ffed1aa05518f414e0d38a:l:sv",
+    "source": "Display the 10 files allocating the most memory::",
+    "previous": "Visa de 10 filer som allokerar mest minne::",
+    "proposal": "Visa de 10 filer som allokerar mest minne::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:bcb1791d39241075c3eff56ccff9bda2:l:sv",
+    "source": "import tracemalloc\n\ntracemalloc.start()\n\n# ... run your application ...\n\nsnapshot = tracemalloc.take_snapshot()\ntop_stats = snapshot.statistics('lineno')\n\nprint(\"[ Top 10 ]\")\nfor stat in top_stats[:10]:\n    print(stat)",
+    "previous": "import tracemalloc\n\ntracemalloc.start()\n\n# ... run your application ...\n\nsnapshot = tracemalloc.take_snapshot()\ntop_stats = snapshot.statistics('lineno')\n\nprint(\"[ Top 10 ]\")\nfor stat in top_stats[:10]:\n    print(stat)",
+    "proposal": "import tracemalloc\n\ntracemalloc.start()\n\n# ... run your application ...\n\nsnapshot = tracemalloc.take_snapshot()\ntop_stats = snapshot.statistics('lineno')\n\nprint(\"[ Top 10 ]\")\nfor stat in top_stats[:10]:\n    print(stat)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:e451e8eefcd1ccdf44ee2f878025499d:l:sv",
+    "source": "Example of output of the Python test suite::",
+    "previous": "Exempel på utdata från Python-testsviten::",
+    "proposal": "Exempel på utdata från Python-testsviten::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:6eab4598906bce1dcaa369dce64fd140:l:sv",
+    "source": "[ Top 10 ]\n<frozen importlib._bootstrap>:716: size=4855 KiB, count=39328, average=126 B\n<frozen importlib._bootstrap>:284: size=521 KiB, count=3199, average=167 B\n/usr/lib/python3.4/collections/__init__.py:368: size=244 KiB, count=2315, average=108 B\n/usr/lib/python3.4/unittest/case.py:381: size=185 KiB, count=779, average=243 B\n/usr/lib/python3.4/unittest/case.py:402: size=154 KiB, count=378, average=416 B\n/usr/lib/python3.4/abc.py:133: size=88.7 KiB, count=347, average=262 B\n<frozen importlib._bootstrap>:1446: size=70.4 KiB, count=911, average=79 B\n<frozen importlib._bootstrap>:1454: size=52.0 KiB, count=25, average=2131 B\n<string>:5: size=49.7 KiB, count=148, average=344 B\n/usr/lib/python3.4/sysconfig.py:411: size=48.0 KiB, count=1, average=48.0 KiB",
+    "previous": "[ Top 10 ]\n<frozen importlib._bootstrap>:716: size=4855 KiB, count=39328, average=126 B\n<frozen importlib._bootstrap>:284: size=521 KiB, count=3199, average=167 B\n/usr/lib/python3.4/collections/__init__.py:368: size=244 KiB, count=2315, average=108 B\n/usr/lib/python3.4/unittest/case.py:381: size=185 KiB, count=779, average=243 B\n/usr/lib/python3.4/unittest/case.py:402: size=154 KiB, count=378, average=416 B\n/usr/lib/python3.4/abc.py:133: size=88.7 KiB, count=347, average=262 B\n<frozen importlib._bootstrap>:1446: size=70.4 KiB, count=911, average=79 B\n<frozen importlib._bootstrap>:1454: size=52.0 KiB, count=25, average=2131 B\n<string>:5: size=49.7 KiB, count=148, average=344 B\n/usr/lib/python3.4/sysconfig.py:411: size=48.0 KiB, count=1, average=48.0 KiB",
+    "proposal": "[ Top 10 ]\n<frozen importlib._bootstrap>:716: size=4855 KiB, count=39328, average=126 B\n<frozen importlib._bootstrap>:284: size=521 KiB, count=3199, average=167 B\n/usr/lib/python3.4/collections/__init__.py:368: size=244 KiB, count=2315, average=108 B\n/usr/lib/python3.4/unittest/case.py:381: size=185 KiB, count=779, average=243 B\n/usr/lib/python3.4/unittest/case.py:402: size=154 KiB, count=378, average=416 B\n/usr/lib/python3.4/abc.py:133: size=88.7 KiB, count=347, average=262 B\n<frozen importlib._bootstrap>:1446: size=70.4 KiB, count=911, average=79 B\n<frozen importlib._bootstrap>:1454: size=52.0 KiB, count=25, average=2131 B\n<string>:5: size=49.7 KiB, count=148, average=344 B\n/usr/lib/python3.4/sysconfig.py:411: size=48.0 KiB, count=1, average=48.0 KiB",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:9bcc2819b6011a74713babc778f27278:l:sv",
+    "source": "We can see that Python loaded ``4855 KiB`` data (bytecode and constants) from modules and that the :mod:`collections` module allocated ``244 KiB`` to build :class:`~collections.namedtuple` types.",
+    "previous": "Vi kan se att Python laddade ``4855 KiB`` data (bytekod och konstanter) från moduler och att modulen :mod:`collections` allokerade ``244 KiB`` för att bygga :class:`~collections.namedtuple`\\-typer.",
+    "proposal": "Vi kan se att Python laddade ``4855 KiB`` data (bytekod och konstanter) från moduler och att modulen :mod:`collections` allokerade ``244 KiB`` för att bygga :class:`~collections.namedtuple`\\-typer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:1e1ef40e325e6255598926f671eaba86:l:sv",
+    "source": "See :meth:`Snapshot.statistics` for more options.",
+    "previous": "Se :meth:`Snapshot.statistics` för fler alternativ.",
+    "proposal": "Se :meth:`Snapshot.statistics` för fler alternativ.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:77b8d3c1a8a2e7e955d01fdeddf70015:l:sv",
+    "source": "Compute differences",
+    "previous": "Beräkna skillnader",
+    "proposal": "Beräkna skillnader",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:67f3f423bc099761adbddd4ca7f8d585:l:sv",
+    "source": "Take two snapshots and display the differences::",
+    "previous": "Ta två ögonblicksbilder och visa skillnaderna::",
+    "proposal": "Ta två ögonblicksbilder och visa skillnaderna::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:f37904431311e41ba6345e604ad332f6:l:sv",
+    "source": "import tracemalloc\ntracemalloc.start()\n# ... start your application ...\n\nsnapshot1 = tracemalloc.take_snapshot()\n# ... call the function leaking memory ...\nsnapshot2 = tracemalloc.take_snapshot()\n\ntop_stats = snapshot2.compare_to(snapshot1, 'lineno')\n\nprint(\"[ Top 10 differences ]\")\nfor stat in top_stats[:10]:\n    print(stat)",
+    "previous": "import tracemalloc\ntracemalloc.start()\n# ... start your application ...\n\nsnapshot1 = tracemalloc.take_snapshot()\n# ... call the function leaking memory ...\nsnapshot2 = tracemalloc.take_snapshot()\n\ntop_stats = snapshot2.compare_to(snapshot1, 'lineno')\n\nprint(\"[ Top 10 differences ]\")\nfor stat in top_stats[:10]:\n    print(stat)",
+    "proposal": "import tracemalloc\ntracemalloc.start()\n# ... start your application ...\n\nsnapshot1 = tracemalloc.take_snapshot()\n# ... call the function leaking memory ...\nsnapshot2 = tracemalloc.take_snapshot()\n\ntop_stats = snapshot2.compare_to(snapshot1, 'lineno')\n\nprint(\"[ Top 10 differences ]\")\nfor stat in top_stats[:10]:\n    print(stat)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:ada26a3f54558fb05419905e17d1e372:l:sv",
+    "source": "Example of output before/after running some tests of the Python test suite::",
+    "previous": "Exempel på utdata före/efter körning av några tester i Python-testsviten::",
+    "proposal": "Exempel på utdata före/efter körning av några tester i Python-testsviten::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:44e74bcea02bc387c03b313bfe3249de:l:sv",
+    "source": "[ Top 10 differences ]\n<frozen importlib._bootstrap>:716: size=8173 KiB (+4428 KiB), count=71332 (+39369), average=117 B\n/usr/lib/python3.4/linecache.py:127: size=940 KiB (+940 KiB), count=8106 (+8106), average=119 B\n/usr/lib/python3.4/unittest/case.py:571: size=298 KiB (+298 KiB), count=589 (+589), average=519 B\n<frozen importlib._bootstrap>:284: size=1005 KiB (+166 KiB), count=7423 (+1526), average=139 B\n/usr/lib/python3.4/mimetypes.py:217: size=112 KiB (+112 KiB), count=1334 (+1334), average=86 B\n/usr/lib/python3.4/http/server.py:848: size=96.0 KiB (+96.0 KiB), count=1 (+1), average=96.0 KiB\n/usr/lib/python3.4/inspect.py:1465: size=83.5 KiB (+83.5 KiB), count=109 (+109), average=784 B\n/usr/lib/python3.4/unittest/mock.py:491: size=77.7 KiB (+77.7 KiB), count=143 (+143), average=557 B\n/usr/lib/python3.4/urllib/parse.py:476: size=71.8 KiB (+71.8 KiB), count=969 (+969), average=76 B\n/usr/lib/python3.4/contextlib.py:38: size=67.2 KiB (+67.2 KiB), count=126 (+126), average=546 B",
+    "previous": "[ Top 10 differences ]\n<frozen importlib._bootstrap>:716: size=8173 KiB (+4428 KiB), count=71332 (+39369), average=117 B\n/usr/lib/python3.4/linecache.py:127: size=940 KiB (+940 KiB), count=8106 (+8106), average=119 B\n/usr/lib/python3.4/unittest/case.py:571: size=298 KiB (+298 KiB), count=589 (+589), average=519 B\n<frozen importlib._bootstrap>:284: size=1005 KiB (+166 KiB), count=7423 (+1526), average=139 B\n/usr/lib/python3.4/mimetypes.py:217: size=112 KiB (+112 KiB), count=1334 (+1334), average=86 B\n/usr/lib/python3.4/http/server.py:848: size=96.0 KiB (+96.0 KiB), count=1 (+1), average=96.0 KiB\n/usr/lib/python3.4/inspect.py:1465: size=83.5 KiB (+83.5 KiB), count=109 (+109), average=784 B\n/usr/lib/python3.4/unittest/mock.py:491: size=77.7 KiB (+77.7 KiB), count=143 (+143), average=557 B\n/usr/lib/python3.4/urllib/parse.py:476: size=71.8 KiB (+71.8 KiB), count=969 (+969), average=76 B\n/usr/lib/python3.4/contextlib.py:38: size=67.2 KiB (+67.2 KiB), count=126 (+126), average=546 B",
+    "proposal": "[ Top 10 differences ]\n<frozen importlib._bootstrap>:716: size=8173 KiB (+4428 KiB), count=71332 (+39369), average=117 B\n/usr/lib/python3.4/linecache.py:127: size=940 KiB (+940 KiB), count=8106 (+8106), average=119 B\n/usr/lib/python3.4/unittest/case.py:571: size=298 KiB (+298 KiB), count=589 (+589), average=519 B\n<frozen importlib._bootstrap>:284: size=1005 KiB (+166 KiB), count=7423 (+1526), average=139 B\n/usr/lib/python3.4/mimetypes.py:217: size=112 KiB (+112 KiB), count=1334 (+1334), average=86 B\n/usr/lib/python3.4/http/server.py:848: size=96.0 KiB (+96.0 KiB), count=1 (+1), average=96.0 KiB\n/usr/lib/python3.4/inspect.py:1465: size=83.5 KiB (+83.5 KiB), count=109 (+109), average=784 B\n/usr/lib/python3.4/unittest/mock.py:491: size=77.7 KiB (+77.7 KiB), count=143 (+143), average=557 B\n/usr/lib/python3.4/urllib/parse.py:476: size=71.8 KiB (+71.8 KiB), count=969 (+969), average=76 B\n/usr/lib/python3.4/contextlib.py:38: size=67.2 KiB (+67.2 KiB), count=126 (+126), average=546 B",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:a5d7fb44b8fe5cce9c6643e53070a01c:l:sv",
+    "source": "We can see that Python has loaded ``8173 KiB`` of module data (bytecode and constants), and that this is ``4428 KiB`` more than had been loaded before the tests, when the previous snapshot was taken. Similarly, the :mod:`linecache` module has cached ``940 KiB`` of Python source code to format tracebacks, all of it since the previous snapshot.",
+    "previous": "Vi kan se att Python har laddat ``8173 KiB`` moduldata (bytekod och konstanter), och att detta är ``4428 KiB`` mer än vad som hade laddats före testerna, när den föregående ögonblicksbilden togs. På samma sätt har modulen :mod:`linecache` cachat ``940 KiB`` Python-källkod för att formatera spårningar, allt sedan den föregående ögonblicksbilden.",
+    "proposal": "Vi kan se att Python har laddat ``8173 KiB`` moduldata (bytekod och konstanter), och att detta är ``4428 KiB`` mer än vad som hade laddats före testerna, när den föregående ögonblicksbilden togs. På samma sätt har modulen :mod:`linecache` cachat ``940 KiB`` Python-källkod för att formatera spårningar, allt sedan den föregående ögonblicksbilden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:13866673273cd88225b02988e1c83783:l:sv",
+    "source": "If the system has little free memory, snapshots can be written on disk using the :meth:`Snapshot.dump` method to analyze the snapshot offline. Then use the :meth:`Snapshot.load` method reload the snapshot.",
+    "previous": "Om systemet har lite ledigt minne kan ögonblicksbilder skrivas på disk med hjälp av metoden :meth:`Snapshot.dump` för att analysera ögonblicksbilden offline. Använd sedan metoden :meth:`Snapshot.load` för att ladda om ögonblicksbilden.",
+    "proposal": "Om systemet har lite ledigt minne kan ögonblicksbilder skrivas på disk med hjälp av metoden :meth:`Snapshot.dump` för att analysera ögonblicksbilden offline. Använd sedan metoden :meth:`Snapshot.load` för att ladda om ögonblicksbilden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:55bbdd77bdcacf509befe043cbaa2263:l:sv",
+    "source": "Get the traceback of a memory block",
+    "previous": "Hämta spårningen av ett minnesblock",
+    "proposal": "Hämta spårningen av ett minnesblock",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:f6abcc62d8dc3ab850929b4727b47b50:l:sv",
+    "source": "Code to display the traceback of the biggest memory block::",
+    "previous": "Kod för att visa spårningen av det största minnesblocket::",
+    "proposal": "Kod för att visa spårningen av det största minnesblocket::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:5f38c0c73fada963c4c5b0e26442c8b9:l:sv",
+    "source": "import tracemalloc\n\n# Store 25 frames\ntracemalloc.start(25)\n\n# ... run your application ...\n\nsnapshot = tracemalloc.take_snapshot()\ntop_stats = snapshot.statistics('traceback')\n\n# pick the biggest memory block\nstat = top_stats[0]\nprint(\"%s memory blocks: %.1f KiB\" % (stat.count, stat.size / 1024))\nfor line in stat.traceback.format():\n    print(line)",
+    "previous": "import tracemalloc\n\n# Store 25 frames\ntracemalloc.start(25)\n\n# ... run your application ...\n\nsnapshot = tracemalloc.take_snapshot()\ntop_stats = snapshot.statistics('traceback')\n\n# pick the biggest memory block\nstat = top_stats[0]\nprint(\"%s memory blocks: %.1f KiB\" % (stat.count, stat.size / 1024))\nfor line in stat.traceback.format():\n    print(line)",
+    "proposal": "import tracemalloc\n\n# Store 25 frames\ntracemalloc.start(25)\n\n# ... run your application ...\n\nsnapshot = tracemalloc.take_snapshot()\ntop_stats = snapshot.statistics('traceback')\n\n# pick the biggest memory block\nstat = top_stats[0]\nprint(\"%s memory blocks: %.1f KiB\" % (stat.count, stat.size / 1024))\nfor line in stat.traceback.format():\n    print(line)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:bcde5ae835fb81c1d1f072028cbb2005:l:sv",
+    "source": "Example of output of the Python test suite (traceback limited to 25 frames)::",
+    "previous": "Exempel på utdata från Python-testsviten (traceback begränsad till 25 ramar)::",
+    "proposal": "Exempel på utdata från Python-testsviten (traceback begränsad till 25 ramar)::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:84a258bc22466b4744265ef9a7696aca:l:sv",
+    "source": "903 memory blocks: 870.1 KiB\n  File \"<frozen importlib._bootstrap>\", line 716\n  File \"<frozen importlib._bootstrap>\", line 1036\n  File \"<frozen importlib._bootstrap>\", line 934\n  File \"<frozen importlib._bootstrap>\", line 1068\n  File \"<frozen importlib._bootstrap>\", line 619\n  File \"<frozen importlib._bootstrap>\", line 1581\n  File \"<frozen importlib._bootstrap>\", line 1614\n  File \"/usr/lib/python3.4/doctest.py\", line 101\n    import pdb\n  File \"<frozen importlib._bootstrap>\", line 284\n  File \"<frozen importlib._bootstrap>\", line 938\n  File \"<frozen importlib._bootstrap>\", line 1068\n  File \"<frozen importlib._bootstrap>\", line 619\n  File \"<frozen importlib._bootstrap>\", line 1581\n  File \"<frozen importlib._bootstrap>\", line 1614\n  File \"/usr/lib/python3.4/test/support/__init__.py\", line 1728\n    import doctest\n  File \"/usr/lib/python3.4/test/test_pickletools.py\", line 21\n    support.run_doctest(pickletools)\n  File \"/usr/lib/python3.4/test/regrtest.py\", line 1276\n    test_runner()\n  File \"/usr/lib/python3.4/test/regrtest.py\", line 976\n    display_failure=not verbose)\n  File \"/usr/lib/python3.4/test/regrtest.py\", line 761\n    match_tests=ns.match_tests)\n  File \"/usr/lib/python3.4/test/regrtest.py\", line 1563\n    main()\n  File \"/usr/lib/python3.4/test/__main__.py\", line 3\n    regrtest.main_in_temp_cwd()\n  File \"/usr/lib/python3.4/runpy.py\", line 73\n    exec(code, run_globals)\n  File \"/usr/lib/python3.4/runpy.py\", line 160\n    \"__main__\", fname, loader, pkg_name)",
+    "previous": "903 memory blocks: 870.1 KiB\n  File \"<frozen importlib._bootstrap>\", line 716\n  File \"<frozen importlib._bootstrap>\", line 1036\n  File \"<frozen importlib._bootstrap>\", line 934\n  File \"<frozen importlib._bootstrap>\", line 1068\n  File \"<frozen importlib._bootstrap>\", line 619\n  File \"<frozen importlib._bootstrap>\", line 1581\n  File \"<frozen importlib._bootstrap>\", line 1614\n  File \"/usr/lib/python3.4/doctest.py\", line 101\n    import pdb\n  File \"<frozen importlib._bootstrap>\", line 284\n  File \"<frozen importlib._bootstrap>\", line 938\n  File \"<frozen importlib._bootstrap>\", line 1068\n  File \"<frozen importlib._bootstrap>\", line 619\n  File \"<frozen importlib._bootstrap>\", line 1581\n  File \"<frozen importlib._bootstrap>\", line 1614\n  File \"/usr/lib/python3.4/test/support/__init__.py\", line 1728\n    import doctest\n  File \"/usr/lib/python3.4/test/test_pickletools.py\", line 21\n    support.run_doctest(pickletools)\n  File \"/usr/lib/python3.4/test/regrtest.py\", line 1276\n    test_runner()\n  File \"/usr/lib/python3.4/test/regrtest.py\", line 976\n    display_failure=not verbose)\n  File \"/usr/lib/python3.4/test/regrtest.py\", line 761\n    match_tests=ns.match_tests)\n  File \"/usr/lib/python3.4/test/regrtest.py\", line 1563\n    main()\n  File \"/usr/lib/python3.4/test/__main__.py\", line 3\n    regrtest.main_in_temp_cwd()\n  File \"/usr/lib/python3.4/runpy.py\", line 73\n    exec(code, run_globals)\n  File \"/usr/lib/python3.4/runpy.py\", line 160\n    \"__main__\", fname, loader, pkg_name)",
+    "proposal": "903 memory blocks: 870.1 KiB\n  File \"<frozen importlib._bootstrap>\", line 716\n  File \"<frozen importlib._bootstrap>\", line 1036\n  File \"<frozen importlib._bootstrap>\", line 934\n  File \"<frozen importlib._bootstrap>\", line 1068\n  File \"<frozen importlib._bootstrap>\", line 619\n  File \"<frozen importlib._bootstrap>\", line 1581\n  File \"<frozen importlib._bootstrap>\", line 1614\n  File \"/usr/lib/python3.4/doctest.py\", line 101\n    import pdb\n  File \"<frozen importlib._bootstrap>\", line 284\n  File \"<frozen importlib._bootstrap>\", line 938\n  File \"<frozen importlib._bootstrap>\", line 1068\n  File \"<frozen importlib._bootstrap>\", line 619\n  File \"<frozen importlib._bootstrap>\", line 1581\n  File \"<frozen importlib._bootstrap>\", line 1614\n  File \"/usr/lib/python3.4/test/support/__init__.py\", line 1728\n    import doctest\n  File \"/usr/lib/python3.4/test/test_pickletools.py\", line 21\n    support.run_doctest(pickletools)\n  File \"/usr/lib/python3.4/test/regrtest.py\", line 1276\n    test_runner()\n  File \"/usr/lib/python3.4/test/regrtest.py\", line 976\n    display_failure=not verbose)\n  File \"/usr/lib/python3.4/test/regrtest.py\", line 761\n    match_tests=ns.match_tests)\n  File \"/usr/lib/python3.4/test/regrtest.py\", line 1563\n    main()\n  File \"/usr/lib/python3.4/test/__main__.py\", line 3\n    regrtest.main_in_temp_cwd()\n  File \"/usr/lib/python3.4/runpy.py\", line 73\n    exec(code, run_globals)\n  File \"/usr/lib/python3.4/runpy.py\", line 160\n    \"__main__\", fname, loader, pkg_name)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:562e0fe3b3edab0c6c1371fb53467c5c:l:sv",
+    "source": "We can see that the most memory was allocated in the :mod:`importlib` module to load data (bytecode and constants) from modules: ``870.1 KiB``. The traceback is where the :mod:`importlib` loaded data most recently: on the ``import pdb`` line of the :mod:`doctest` module. The traceback may change if a new module is loaded.",
+    "previous": "Vi kan se att det mesta minnet allokerades i modulen :mod:`importlib` för att ladda data (bytecode och konstanter) från moduler: ``870,1 KiB``. Spårningen är där :mod:`importlib` laddade data senast: på ``import pdb``\\-raden i :mod:`doctest`\\-modulen. Spårningen kan ändras om en ny modul laddas.",
+    "proposal": "Vi kan se att det mesta minnet allokerades i modulen :mod:`importlib` för att ladda data (bytecode och konstanter) från moduler: ``870,1 KiB``. Spårningen är där :mod:`importlib` laddade data senast: på ``import pdb``\\-raden i :mod:`doctest`\\-modulen. Spårningen kan ändras om en ny modul laddas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:ce7d209d0807d0c18b65b22dcfac47ec:l:sv",
+    "source": "Pretty top",
+    "previous": "Snygg topp",
+    "proposal": "Snygg topp",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tracemalloc:s:83cd187f91c5f7a197412519299253fc:l:sv",
+    "source": "Code to display the 10 lines allocating the most memory with a pretty output, ignoring ``<frozen importlib._bootstrap>`` and ``<unknown>`` files::",
+    "previous": "Kod för att visa de 10 rader som allokerar mest minne med en vacker utdata, ignorerar filerna ``<frozen importlib._bootstrap>`` och ``<unknown>``::",
+    "proposal": "Kod för att visa de 10 rader som allokerar mest minne med en vacker utdata, ignorerar filerna ``<frozen importlib._bootstrap>`` och ``<unknown>``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
