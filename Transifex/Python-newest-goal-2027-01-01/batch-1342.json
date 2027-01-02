@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:0eeacaf39414180e7cf21310fdc7df16:l:sv",
+    "source": "Importing \\* From a Package",
+    "previous": "Importera \\* från ett paket",
+    "proposal": "Importera \\* från ett paket",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:cc7bcce73533aad041232281761107f9:l:sv",
+    "source": "Now what happens when the user writes ``from sound.effects import *``?  Ideally, one would hope that this somehow goes out to the filesystem, finds which submodules are present in the package, and imports them all.  This could take a long time and importing sub-modules might have unwanted side-effects that should only happen when the sub-module is explicitly imported.",
+    "previous": "Vad händer nu när användaren skriver ``from sound.effects import *``?  Idealiskt sett skulle man hoppas att detta på något sätt går ut i filsystemet, hittar vilka undermoduler som finns i paketet och importerar dem alla.  Detta kan ta lång tid och import av undermoduler kan ha oönskade bieffekter som bara bör ske när undermodulen uttryckligen importeras.",
+    "proposal": "Vad händer nu när användaren skriver ``from sound.effects import *``?  Idealiskt sett skulle man hoppas att detta på något sätt går ut i filsystemet, hittar vilka undermoduler som finns i paketet och importerar dem alla.  Detta kan ta lång tid och import av undermoduler kan ha oönskade bieffekter som bara bör ske när undermodulen uttryckligen importeras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:1c45c88b2fe5f02f0b36cb5bfdf33201:l:sv",
+    "source": "The only solution is for the package author to provide an explicit index of the package.  The :keyword:`import` statement uses the following convention: if a package's :file:`__init__.py` code defines a list named ``__all__``, it is taken to be the list of module names that should be imported when ``from package import *`` is encountered.  It is up to the package author to keep this list up-to-date when a new version of the package is released.  Package authors may also decide not to support it, if they don't see a use for importing \\* from their package.  For example, the file :file:`sound/effects/__init__.py` could contain the following code::",
+    "previous": "Den enda lösningen är att paketets författare tillhandahåller ett explicit index för paketet.  Satsen :keyword:`import` använder följande konvention: om ett pakets kod :file:`__init__.py` definierar en lista med namnet ``__all__``, anses den vara listan över modulnamn som ska importeras när ``from package import *`` påträffas.  Det är upp till paketets författare att hålla denna lista uppdaterad när en ny version av paketet släpps.  Paketförfattare kan också besluta att inte stödja det, om de inte ser någon användning för att importera \\* från sitt paket.  Till exempel kan filen :file:`sound/effects/__init__.py` innehålla följande kod::",
+    "proposal": "Den enda lösningen är att paketets författare tillhandahåller ett explicit index för paketet.  Satsen :keyword:`import` använder följande konvention: om ett pakets kod :file:`__init__.py` definierar en lista med namnet ``__all__``, anses den vara listan över modulnamn som ska importeras när ``from package import *`` påträffas.  Det är upp till paketets författare att hålla denna lista uppdaterad när en ny version av paketet släpps.  Paketförfattare kan också besluta att inte stödja det, om de inte ser någon användning för att importera \\* från sitt paket.  Till exempel kan filen :file:`sound/effects/__init__.py` innehålla följande kod::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:e946838af379d64fd9d41759034fb7f2:l:sv",
+    "source": "__all__ = [\"echo\", \"surround\", \"reverse\"]",
+    "previous": "__all__ = [\"echo\", \"surround\", \"reverse\"]",
+    "proposal": "__all__ = [\"echo\", \"surround\", \"reverse\"]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:d9b0ab8108d11a4c06b6839ab3b7bd8e:l:sv",
+    "source": "This would mean that ``from sound.effects import *`` would import the three named submodules of the :mod:`!sound.effects` package.",
+    "previous": "Detta skulle innebära att ``from sound.effects import *`` skulle importera de tre namngivna undermodulerna i paketet :mod:`!sound.effects`.",
+    "proposal": "Detta skulle innebära att ``from sound.effects import *`` skulle importera de tre namngivna undermodulerna i paketet :mod:`!sound.effects`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:2c541f1a6c0941d4b6f6d011ec6e5bbd:l:sv",
+    "source": "Be aware that submodules might become shadowed by locally defined names. For example, if you added a ``reverse`` function to the :file:`sound/effects/__init__.py` file, the ``from sound.effects import *`` would only import the two submodules ``echo`` and ``surround``, but *not* the ``reverse`` submodule, because it is shadowed by the locally defined ``reverse`` function::",
+    "previous": "Var medveten om att undermoduler kan bli skuggade av lokalt definierade namn. Om du till exempel lägger till en funktion ``reverse`` i filen :file:`sound/effects/__init__.py``, kommer ``from sound.effects import *`` bara att importera de två undermodulerna ``echo`` och ``surround``, men *inte* undermodulen ``reverse``, eftersom den skuggas av den lokalt definierade funktionen ``reverse``::",
+    "proposal": "Var medveten om att undermoduler kan bli skuggade av lokalt definierade namn. Om du till exempel lägger till en funktion ``reverse`` i filen :file:`sound/effects/__init__.py``, kommer ``from sound.effects import *`` bara att importera de två undermodulerna ``echo`` och ``surround``, men *inte* undermodulen ``reverse``, eftersom den skuggas av den lokalt definierade funktionen ``reverse``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:68feea9cb50e0d157560fa4cbecc0b87:l:sv",
+    "source": "__all__ = [\n    \"echo\",      # refers to the 'echo.py' file\n    \"surround\",  # refers to the 'surround.py' file\n    \"reverse\",   # !!! refers to the 'reverse' function now !!!\n]\n\ndef reverse(msg: str):  # <-- this name shadows the 'reverse.py' submodule\n    return msg[::-1]    #     in the case of a 'from sound.effects import *'",
+    "previous": "__all__ = [\n    \"echo\", # hänvisar till filen 'echo.py'\n    \"surround\", # refererar till filen \"surround.py\n    \"reverse\", # !!! hänvisar till funktionen \"reverse\" nu !!!\n]\n\ndef reverse(msg: str):  # <-- det här namnet skuggar undermodulen 'reverse.py'\n    return msg[::-1] # i fallet med en 'from sound.effects import *'",
+    "proposal": "__all__ = [\n    \"echo\",      # hänvisar till filen 'echo.py'\n    \"surround\",  # hänvisar till filen 'surround.py'\n    \"reverse\",   # !!! hänvisar nu till funktionen 'reverse' !!!\n]\n\ndef reverse(msg: str):  # <-- det här namnet skuggar undermodulen 'reverse.py'\n    return msg[::-1]    #     vid 'from sound.effects import *'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:d54d7cb886ebc7c535f3cbda61550a35:l:sv",
+    "source": "If ``__all__`` is not defined, the statement ``from sound.effects import *`` does *not* import all submodules from the package :mod:`!sound.effects` into the current namespace; it only ensures that the package :mod:`!sound.effects` has been imported (possibly running any initialization code in :file:`__init__.py`) and then imports whatever names are defined in the package.  This includes any names defined (and submodules explicitly loaded) by :file:`__init__.py`.  It also includes any submodules of the package that were explicitly loaded by previous :keyword:`import` statements.  Consider this code::",
+    "previous": "Om ``__all__`` inte är definierad, kommer uttalandet ``from sound.effects import *`` *inte* att importera alla undermoduler från paketet :mod:`!sound.effects` till det aktuella namnområdet; det säkerställer bara att paketet :mod:`!sound.effects` har importerats (eventuellt körs någon initialiseringskod i :file:`__init__.py`) och importerar sedan alla namn som definieras i paketet.  Detta inkluderar alla namn som definieras (och undermoduler som laddas explicit) av :file:`__init__.py`.  Det inkluderar också alla undermoduler i paketet som uttryckligen laddades genom tidigare :keyword:`import`-satser.  Tänk på den här koden::",
+    "proposal": "Om ``__all__`` inte är definierat, kommer satsen ``from sound.effects import *`` *inte* att importera alla undermoduler från paketet :mod:`!sound.effects` till det aktuella namnrymden; det säkerställer bara att paketet :mod:`!sound.effects` har importerats (eventuellt körs någon initialiseringskod i :file:`__init__.py`) och importerar sedan alla namn som definieras i paketet.  Detta inkluderar alla namn som definieras (och undermoduler som laddas explicit) av :file:`__init__.py`.  Det inkluderar också alla undermoduler i paketet som uttryckligen laddades genom tidigare :keyword:`import`-satser.  Tänk på den här koden::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:2cb52d328b18e7d0a756ebbee7b98977:l:sv",
+    "source": "In this example, the :mod:`!echo` and :mod:`!surround` modules are imported in the current namespace because they are defined in the :mod:`!sound.effects` package when the ``from...import`` statement is executed.  (This also works when ``__all__`` is defined.)",
+    "previous": "I det här exemplet importeras modulerna :mod:`!echo` och :mod:`!surround` i det aktuella namnrymden eftersom de definieras i paketet :mod:`!sound.effects` när ``from...import``-satsen körs.  (Detta fungerar även när ``__all__`` är definierat)",
+    "proposal": "I det här exemplet importeras modulerna :mod:`!echo` och :mod:`!surround` i det aktuella namnrymden eftersom de definieras i paketet :mod:`!sound.effects` när ``from...import``-satsen körs.  (Detta fungerar även när ``__all__`` är definierat).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:6ff918c203f1dbe28dfc2592fad25cf4:l:sv",
+    "source": "Although certain modules are designed to export only names that follow certain patterns when you use ``import *``, it is still considered bad practice in production code.",
+    "previous": "Även om vissa moduler är utformade för att endast exportera namn som följer vissa mönster när du använder ``import *``, anses det fortfarande vara dålig praxis i produktionskod.",
+    "proposal": "Även om vissa moduler är utformade för att endast exportera namn som följer vissa mönster när du använder ``import *``, anses det fortfarande vara dålig praxis i produktionskod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:51d8da8f62ad420e8d816f3dc0ffe869:l:sv",
+    "source": "Remember, there is nothing wrong with using ``from package import specific_submodule``!  In fact, this is the recommended notation unless the importing module needs to use submodules with the same name from different packages.",
+    "previous": "Kom ihåg att det inte är något fel med att använda ``from package import specific_submodule``!  I själva verket är detta den rekommenderade notationen om inte den importerande modulen behöver använda undermoduler med samma namn från olika paket.",
+    "proposal": "Kom ihåg att det inte är något fel med att använda ``from package import specific_submodule``!  I själva verket är detta den rekommenderade notationen om inte den importerande modulen behöver använda undermoduler med samma namn från olika paket.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:499230bcbf14d92518a0631e5fe33cac:l:sv",
+    "source": "Intra-package References",
+    "previous": "Referenser inom förpackningen",
+    "proposal": "Referenser inom paket",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:1a36a14e87a53ded3866efa5fa572987:l:sv",
+    "source": "When packages are structured into subpackages (as with the :mod:`!sound` package in the example), you can use absolute imports to refer to submodules of siblings packages.  For example, if the module :mod:`!sound.filters.vocoder` needs to use the :mod:`!echo` module in the :mod:`!sound.effects` package, it can use ``from sound.effects import echo``.",
+    "previous": "När paket är strukturerade i underpaket (som med paketet :mod:`!sound` i exemplet) kan du använda absolut import för att hänvisa till undermoduler i syskonpaket.  Om till exempel modulen :mod:`!sound.filters.vocoder` behöver använda modulen :mod:`!echo` i paketet :mod:`!sound.effects` kan den använda ``from sound.effects import echo``.",
+    "proposal": "När paket är strukturerade i underpaket (som med paketet :mod:`!sound` i exemplet) kan du använda absoluta importer för att hänvisa till undermoduler i syskonpaket.  Om till exempel modulen :mod:`!sound.filters.vocoder` behöver använda modulen :mod:`!echo` i paketet :mod:`!sound.effects` kan den använda ``from sound.effects import echo``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:fe3ee0460a6904b5f529cbb2e105bc34:l:sv",
+    "source": "You can also write relative imports, with the ``from module import name`` form of import statement.  These imports use leading dots to indicate the current and parent packages involved in the relative import.  From the :mod:`!surround` module for example, you might use::",
+    "previous": "Du kan också skriva relativ import med import-satsen ``from module import name``.  Dessa importer använder ledande prickar för att ange det aktuella och överordnade paket som är involverat i den relativa importen.  Från modulen :mod:`!surround` kan du till exempel använda::",
+    "proposal": "Du kan också skriva relativ import med import-satsen ``from module import name``.  Dessa importer använder inledande punkter för att ange det aktuella och överordnade paket som är involverat i den relativa importen.  Från modulen :mod:`!surround` kan du till exempel använda::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:a1e54ae1ab5e6098d4dacc47d9bdf70b:l:sv",
+    "source": "from . import echo\nfrom .. import formats\nfrom ..filters import equalizer",
+    "previous": "från . importera eko\nfrån .. import format\nfrån ..filter importera equalizer",
+    "proposal": "from . import echo\nfrom .. import formats\nfrom ..filters import equalizer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:b65be412c55930dd78eeaea12711b516:l:sv",
+    "source": "Note that relative imports are based on the name of the current module's package. Since the main module does not have a package, modules intended for use as the main module of a Python application must always use absolute imports.",
+    "previous": "Observera att relativ import baseras på namnet på den aktuella modulens paket. Eftersom huvudmodulen inte har något paket, måste moduler som är avsedda att användas som huvudmodul i en Python-applikation alltid använda absolut import.",
+    "proposal": "Observera att relativ import baseras på namnet på den aktuella modulens paket. Eftersom huvudmodulen inte har något paket, måste moduler som är avsedda att användas som huvudmodul i en Python-applikation alltid använda absolut import.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:3af7e1ce56b52e3a2d2c7f9034b33769:l:sv",
+    "source": "Footnotes",
+    "previous": "Fotnoter",
+    "proposal": "Fotnoter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:678c7e0336d8317e83c5ca4a9aec8e27:l:sv",
+    "source": "In fact function definitions are also 'statements' that are 'executed'; the execution of a module-level function definition adds the function name to the module's global namespace.",
+    "previous": "I själva verket är funktionsdefinitioner också \"satser\" som \"exekveras\"; när en funktionsdefinition på modulnivå exekveras läggs funktionsnamnet till i modulens globala namnrymd.",
+    "proposal": "I själva verket är funktionsdefinitioner också \"satser\" som \"exekveras\"; när en funktionsdefinition på modulnivå exekveras läggs funktionsnamnet till i modulens globala namnrymd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:de9aaf3e8231034a063d2a3bbce1003a:l:sv",
+    "source": "module",
+    "previous": "modul",
+    "proposal": "modul",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:2641f7fdd351ca09501e6a6297b8d4b1:l:sv",
+    "source": "search",
+    "previous": "sök",
+    "proposal": "sök",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:5be06a2fc9dc1cb74caab3319623fc33:l:sv",
+    "source": "path",
+    "previous": "väg",
+    "proposal": "väg",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:7a81af89de101bfb74ce2d55a4595cc2:l:sv",
+    "source": "sys",
+    "previous": "system",
+    "proposal": "system",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:dc9e95347a13f68648ba0181f48c4bc7:l:sv",
+    "source": "builtins",
+    "previous": "inbyggda",
+    "proposal": "inbyggda",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--modules:s:1367c2955e20e45f574927b2d12b6f5f:l:sv",
+    "source": "__all__",
+    "previous": "alla",
+    "proposal": "__all__",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib:s:c65a7d61219540179ee3c2359ebf229e:l:sv",
+    "source": "Brief tour of the standard library",
+    "previous": "Kort översikt över standardbiblioteket",
+    "proposal": "Kort översikt över standardbiblioteket",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib:s:e6ebe886c58f72fff35014638ff1243b:l:sv",
+    "source": "Operating system interface",
+    "previous": "Gränssnitt mot operativsystemet",
+    "proposal": "Gränssnitt mot operativsystemet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib:s:03ec281d75d71696333e5aa6f1e44a18:l:sv",
+    "source": "The :mod:`os` module provides dozens of functions for interacting with the operating system::",
+    "previous": "Modulen :mod:`os` innehåller dussintals funktioner för att interagera med operativsystemet::",
+    "proposal": "Modulen :mod:`os` innehåller dussintals funktioner för att samverka med operativsystemet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib:s:cc99c9fec8c23698aa75167aea49ce42:l:sv",
+    "source": "Be sure to use the ``import os`` style instead of ``from os import *``.  This will keep :func:`os.open` from shadowing the built-in :func:`open` function which operates much differently.",
+    "previous": "Var noga med att använda ``import os``-stilen istället för ``from os import *``.  Detta förhindrar att :func:`os.open` skuggar den inbyggda :func:`open`-funktionen som fungerar på ett helt annat sätt.",
+    "proposal": "Var noga med att använda ``import os``-stilen i stället för ``from os import *``.  Detta förhindrar att :func:`os.open` skuggar den inbyggda :func:`open`-funktionen som fungerar på ett helt annat sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib:s:01f8728edff93cf554458f5d20c8a2a2:l:sv",
+    "source": "The built-in :func:`dir` and :func:`help` functions are useful as interactive aids for working with large modules like :mod:`os`::",
+    "previous": "De inbyggda funktionerna :func:`dir` och :func:`help` är användbara som interaktiva hjälpmedel för att arbeta med stora moduler som :mod:`os`::",
+    "proposal": "De inbyggda funktionerna :func:`dir` och :func:`help` är användbara som interaktiva hjälpmedel för att arbeta med stora moduler som :mod:`os`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib:s:e01f65e57566f18d858d53706f5f15ab:l:sv",
+    "source": ">>> import os\n>>> dir(os)\n<returns a list of all module functions>\n>>> help(os)\n<returns an extensive manual page created from the module's docstrings>",
+    "previous": "&gt;&gt;&gt; importera os\n&gt;&gt;&gt; dir(os)\n<returns a list of all module functions>\n&gt;&gt;&gt; hjälp(os)\n&lt;återlämnar en omfattande manualsida skapad från modulens dokumentsträngar&gt",
+    "proposal": ">>> import os\n>>> dir(os)\n<returns a list of all module functions>\n>>> help(os)\n<returns an extensive manual page created from the module's docstrings>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib:s:52013a33e08a3298ac1af0d76d055e0c:l:sv",
+    "source": ">>> import shutil\n>>> shutil.copyfile('data.db', 'archive.db')\n'archive.db'\n>>> shutil.move('/build/executables', 'installdir')\n'installdir'",
+    "previous": ">>> import shutil\n>>> shutil.copyfile('data.db', 'archive.db')\n'archive.db'\n>>> shutil.move('/build/executables', 'installdir')\n\"installdir",
+    "proposal": ">>> import shutil\n>>> shutil.copyfile('data.db', 'archive.db')\n'archive.db'\n>>> shutil.move('/build/executables', 'installdir')\n'installdir'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib:s:7949653e75509b2c4d46cc79fa4d608f:l:sv",
+    "source": "File wildcards",
+    "previous": "Filjokertecken",
+    "proposal": "Jokertecken i filnamn",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib:s:3b6adb20d6c722c3eb9f5bb6e6d15a43:l:sv",
+    "source": "The :mod:`glob` module provides a function for making file lists from directory wildcard searches::",
+    "previous": "Modulen :mod:`glob` tillhandahåller en funktion för att skapa fillistor från katalogsökningar med jokertecken::",
+    "proposal": "Modulen :mod:`glob` tillhandahåller en funktion för att skapa fillistor från katalogsökningar med jokertecken::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib:s:b50c99e2ee56afe0c7fc617544decf3e:l:sv",
+    "source": ">>> import glob\n>>> glob.glob('*.py')\n['primes.py', 'random.py', 'quote.py']",
+    "previous": ">>> importera glob\n>>> glob.glob('*.py')\n['primes.py', 'random.py', 'quote.py']",
+    "proposal": ">>> import glob\n>>> glob.glob('*.py')\n['primes.py', 'random.py', 'quote.py']",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib:s:0c22de3067f3a63b8e4a9e49856969ef:l:sv",
+    "source": "Command-line arguments",
+    "previous": "Kommandoradsargument",
+    "proposal": "Kommandoradsargument",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib:s:5a9a4a55b277fbe3add8f7221afdfc0b:l:sv",
+    "source": "# File demo.py\nimport sys\nprint(sys.argv)",
+    "previous": "# Fil demo.py\nimportera sys\nprint(sys.argv)",
+    "proposal": "# File demo.py\nimport sys\nprint(sys.argv)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib:s:8cf654d1ff9f0b9d3a06cdb099611b60:l:sv",
+    "source": "Here is the output from running ``python demo.py one two three`` at the command line::",
+    "previous": "Här är utdata från att köra ``python demo.py one two three`` på kommandoraden::",
+    "proposal": "Här är utdata från att köra ``python demo.py one two three`` på kommandoraden::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib:s:f3e038d7eefa9bfd94571e88fb11cf50:l:sv",
+    "source": "['demo.py', 'one', 'two', 'three']",
+    "previous": "['demo.py', 'ett', 'två', 'tre']",
+    "proposal": "['demo.py', 'one', 'two', 'three']",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib:s:39fb3b8152a9f12cccb6ae086171297a:l:sv",
+    "source": "When run at the command line with ``python top.py --lines=5 alpha.txt beta.txt``, the script sets ``args.lines`` to ``5`` and ``args.filenames`` to ``['alpha.txt', 'beta.txt']``.",
+    "previous": "När skriptet körs på kommandoraden med ``python top.py --lines=5 alpha.txt beta.txt``, sätts ``args.lines`` till ``5`` och ``args.filenames`` till ``['alpha.txt', 'beta.txt']``.",
+    "proposal": "När skriptet körs på kommandoraden med ``python top.py --lines=5 alpha.txt beta.txt``, sätts ``args.lines`` till ``5`` och ``args.filenames`` till ``['alpha.txt', 'beta.txt']``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib:s:19c75119726c8db7f9e57d91f360da1c:l:sv",
+    "source": "Error output redirection and program termination",
+    "previous": "Omdirigering av standardfel och programavslut",
+    "proposal": "Omdirigering av standardfel och programavslut",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
