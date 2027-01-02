@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:39f47bc4b1ab2df7e30c80dccf1ceffe:l:sv",
+    "source": "For example, using the unpack operator ``*`` on a :ref:`type variable tuple <typevartuple>` is equivalent to using ``Unpack`` to mark the type variable tuple as having been unpacked::",
+    "previous": "Om du till exempel använder uppackningsoperatorn ``*`` på en :ref:`typvariabel-tupel <typevartuple>` är det likvärdigt med att använda ``Unpack`` för att markera att typvariabel-tupeln har packats upp::",
+    "proposal": "Att till exempel använda uppackningsoperatorn ``*`` på en :ref:`typvariabeltupel <typevartuple>` är likvärdigt med att använda ``Unpack`` för att markera att typvariabeltupeln har packats upp::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:a35ef32b04edd9d09a793ee910f2893a:l:sv",
+    "source": "Ts = TypeVarTuple('Ts')\ntup: tuple[*Ts]\n# Effectively does:\ntup: tuple[Unpack[Ts]]",
+    "previous": "Ts = TypeVarTuple('Ts')\ntup: tuple[*Ts]\n# Gör det effektivt:\ntup: tuple[Unpack[Ts]]",
+    "proposal": "Ts = TypeVarTuple('Ts')\ntup: tuple[*Ts]\n# Motsvarar i praktiken:\ntup: tuple[Unpack[Ts]]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:d2051615a775807dddb3f9f00baf6b3b:l:sv",
+    "source": "In fact, ``Unpack`` can be used interchangeably with ``*`` in the context of :class:`typing.TypeVarTuple <TypeVarTuple>` and :class:`builtins.tuple <tuple>` types. You might see ``Unpack`` being used explicitly in older versions of Python, where ``*`` couldn't be used in certain places::",
+    "previous": "I själva verket kan ``Unpack`` användas omväxlande med ``*`` i samband med :class:`typing.TypeVarTuple <TypeVarTuple>` och :class:`builtins.tuple <tuple>` typer. Du kan se ``Unpack`` användas explicit i äldre versioner av Python, där ``*`` inte kunde användas på vissa ställen::",
+    "proposal": "I själva verket kan ``Unpack`` användas omväxlande med ``*`` för typerna :class:`typing.TypeVarTuple <TypeVarTuple>` och :class:`builtins.tuple <tuple>`. I äldre versioner av Python, där ``*`` inte kunde användas på vissa ställen, kan du se att ``Unpack`` används uttryckligen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:7d6b8d3a22b10a5c8ae7747190663a4b:l:sv",
+    "source": "# In older versions of Python, TypeVarTuple and Unpack\n# are located in the `typing_extensions` backports package.\nfrom typing_extensions import TypeVarTuple, Unpack\n\nTs = TypeVarTuple('Ts')\ntup: tuple[*Ts]         # Syntax error on Python <= 3.10!\ntup: tuple[Unpack[Ts]]  # Semantically equivalent, and backwards-compatible",
+    "previous": "# I äldre versioner av Python finns TypeVarTuple och Unpack\n# finns i bakportspaketet `typing_extensions`.\nfrom typing_extensions import TypeVarTuple, Unpack\n\nTs = TypeVarTuple('Ts')\ntup: tuple[*Ts] # Syntaxfel på Python <= 3.10!\ntup: tuple[Unpack[Ts]]  # Semantiskt likvärdig och bakåtkompatibel",
+    "proposal": "# I äldre versioner av Python finns TypeVarTuple och Unpack\n# i bakportspaketet `typing_extensions`.\nfrom typing_extensions import TypeVarTuple, Unpack\n\nTs = TypeVarTuple('Ts')\ntup: tuple[*Ts]         # Syntaxfel i Python <= 3.10!\ntup: tuple[Unpack[Ts]]  # Semantiskt likvärdigt och bakåtkompatibelt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:5ad10a4522c5ec3e7763012ee427bd0c:l:sv",
+    "source": "``Unpack`` can also be used along with :class:`typing.TypedDict` for typing ``**kwargs`` in a function signature::",
+    "previous": "``Unpack`` kan också användas tillsammans med :class:`typing.TypedDict` för att skriva ``**kwargs`` i en funktionssignatur::",
+    "proposal": "``Unpack`` kan också användas tillsammans med :class:`typing.TypedDict` för att skriva ``**kwargs`` i en funktionssignatur::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:0f71a60016d6718285cf86a3925fae6c:l:sv",
+    "source": "from typing import TypedDict, Unpack\n\nclass Movie(TypedDict):\n    name: str\n    year: int\n\n# This function expects two keyword arguments - `name` of type `str`\n# and `year` of type `int`.\ndef foo(**kwargs: Unpack[Movie]): ...",
+    "previous": "from typing import TypedDict, Unpack\n\nclass Movie(TypedDict):\n    name: str\n    year: int\n\n# This function expects two keyword arguments - `name` of type `str`\n# and `year` of type `int`.\ndef foo(**kwargs: Unpack[Movie]): ...",
+    "proposal": "from typing import TypedDict, Unpack\n\nclass Movie(TypedDict):\n    name: str\n    year: int\n\n# This function expects two keyword arguments - `name` of type `str`\n# and `year` of type `int`.\ndef foo(**kwargs: Unpack[Movie]): ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:cb25ce5998aea2289e310fd794f328e9:l:sv",
+    "source": "See :pep:`692` for more details on using ``Unpack`` for ``**kwargs`` typing.",
+    "previous": "Se :pep:`692` för mer information om att använda ``Unpack`` för ``**kwargs`` typning.",
+    "proposal": "Se :pep:`692` för mer information om hur ``Unpack`` används för typning av ``**kwargs``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:32624f4f3cb54451d2b05ab1e958bb68:l:sv",
+    "source": "Building generic types and type aliases",
+    "previous": "Skapa generiska typer och typaliaser",
+    "proposal": "Skapa generiska typer och typaliaser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:8b293517acbaa1d69958189231c8ff11:l:sv",
+    "source": "The following classes should not be used directly as annotations. Their intended purpose is to be building blocks for creating generic types and type aliases.",
+    "previous": "Följande klasser bör inte användas direkt som annotationer. Deras avsedda syfte är att vara byggstenar för att skapa generiska typer och typaliaser.",
+    "proposal": "Följande klasser bör inte användas direkt som annotationer. Deras avsedda syfte är att vara byggstenar för att skapa generiska typer och typaliaser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:20dc54706c001f7c0a80c81e4d58e136:l:sv",
+    "source": "These objects can be created through special syntax (:ref:`type parameter lists <type-params>` and the :keyword:`type` statement). For compatibility with Python 3.11 and earlier, they can also be created without the dedicated syntax, as documented below.",
+    "previous": "Dessa objekt kan skapas genom speciell syntax (:ref:`typ parameterlistor <type-params>` och :keyword:`type`\\-satsen). För kompatibilitet med Python 3.11 och tidigare kan de också skapas utan den särskilda syntaxen, enligt vad som dokumenteras nedan.",
+    "proposal": "Dessa objekt kan skapas med särskild syntax (:ref:`typparameterlistor <type-params>` och satsen :keyword:`type`). För kompatibilitet med Python 3.11 och tidigare kan de också skapas utan den särskilda syntaxen, enligt beskrivningen nedan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:6af3d2becd307f208b8a5009e65f708b:l:sv",
+    "source": "Abstract base class for generic types.",
+    "previous": "Abstrakt basklass för generiska typer.",
+    "proposal": "Abstrakt basklass för generiska typer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:c2855bb383b50d0ec92bc6a1b3c3480a:l:sv",
+    "source": "A generic type is typically declared by adding a list of type parameters after the class name::",
+    "previous": "En generisk typ deklareras vanligen genom att en lista med typparametrar läggs till efter klassnamnet::",
+    "proposal": "En generisk typ deklareras vanligen genom att en lista med typparametrar läggs till efter klassnamnet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:2ca047db2c22b7a271e02530918d7635:l:sv",
+    "source": "class Mapping[KT, VT]:\n    def __getitem__(self, key: KT) -> VT:\n        ...\n        # Etc.",
+    "previous": "class Mapping[KT, VT]:\n    def __getitem__(self, key: KT) -> VT:\n        ...\n        # Etc.",
+    "proposal": "class Mapping[KT, VT]:\n    def __getitem__(self, key: KT) -> VT:\n        ...\n        # Osv.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:6fc3d14ce0d35784142ad5012d2a22e2:l:sv",
+    "source": "Such a class implicitly inherits from ``Generic``. The runtime semantics of this syntax are discussed in the :ref:`Language Reference <generic-classes>`.",
+    "previous": "En sådan klass ärver implicit från ``Generic``. Körtidssemantiken för denna syntax diskuteras i :ref:`Language Reference <generic-classes>`.",
+    "proposal": "En sådan klass ärver implicit från ``Generic``. Körtidssemantiken för denna syntax diskuteras i :ref:`Language Reference <generic-classes>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:fe1af1d1d4d6ec74e9db537e4384f5fe:l:sv",
+    "source": "This class can then be used as follows::",
+    "previous": "Denna klass kan sedan användas på följande sätt::",
+    "proposal": "Denna klass kan sedan användas på följande sätt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:3486105a65dd942edb7c8442757c4521:l:sv",
+    "source": "def lookup_name[X, Y](mapping: Mapping[X, Y], key: X, default: Y) -> Y:\n    try:\n        return mapping[key]\n    except KeyError:\n        return default",
+    "previous": "def lookup_name[X, Y](mapping: Mapping[X, Y], key: X, default: Y) -> Y:\n    try:\n        return mappning[nyckel]\n    utom KeyError:\n        returnera standard",
+    "proposal": "def lookup_name[X, Y](mapping: Mapping[X, Y], key: X, default: Y) -> Y:\n    try:\n        return mapping[key]\n    except KeyError:\n        return default",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:d147a560c68822b23aa2784c4518e9e8:l:sv",
+    "source": "Here the brackets after the function name indicate a :ref:`generic function <generic-functions>`.",
+    "previous": "Här anger parenteserna efter funktionsnamnet en :ref:`generisk funktion <generic-functions>`.",
+    "proposal": "Här anger hakparenteserna efter funktionsnamnet en :ref:`generisk funktion <generic-functions>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:88a4227f7f6e14cc01b4ab77d1a1e55d:l:sv",
+    "source": "For backwards compatibility, generic classes can also be declared by explicitly inheriting from ``Generic``. In this case, the type parameters must be declared separately::",
+    "previous": "För bakåtkompatibilitet kan generiska klasser också deklareras genom att uttryckligen ärva från ``Generic``. I detta fall måste typ-parametrarna deklareras separat::",
+    "proposal": "För bakåtkompatibilitet kan generiska klasser också deklareras genom att uttryckligen ärva från ``Generic``. I detta fall måste typparametrarna deklareras separat::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:48bbfdc737cca5903159d79fb1347c5c:l:sv",
+    "source": "KT = TypeVar('KT')\nVT = TypeVar('VT')\n\nclass Mapping(Generic[KT, VT]):\n    def __getitem__(self, key: KT) -> VT:\n        ...\n        # Etc.",
+    "previous": "KT = TypeVar('KT')\nVT = TypeVar('VT')\n\nclass Mapping(Generic[KT, VT]):\n    def __getitem__(self, key: KT) -> VT:\n        ...\n        # Etc.",
+    "proposal": "KT = TypeVar('KT')\nVT = TypeVar('VT')\n\nclass Mapping(Generic[KT, VT]):\n    def __getitem__(self, key: KT) -> VT:\n        ...\n        # Osv.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:9587085d0463cec1299e139972a0a79d:l:sv",
+    "source": "Type variable.",
+    "previous": "Typ av variabel.",
+    "proposal": "Typvariabel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:1bb34635da7fb497d4544ae5d8188ca0:l:sv",
+    "source": "The preferred way to construct a type variable is via the dedicated syntax for :ref:`generic functions <generic-functions>`, :ref:`generic classes <generic-classes>`, and :ref:`generic type aliases <generic-type-aliases>`::",
+    "previous": "Det föredragna sättet att konstruera en typvariabel är via den särskilda syntaxen för :ref:`generiska funktioner <generic-functions>`, :ref:`generiska klasser <generic-classes>` och :ref:`generiska typalias <generic-type-aliases>`::",
+    "proposal": "Det föredragna sättet att konstruera en typvariabel är via den särskilda syntaxen för :ref:`generiska funktioner <generic-functions>`, :ref:`generiska klasser <generic-classes>` och :ref:`generiska typalias <generic-type-aliases>`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:4a81fc776286cf287523ea00d6faa156:l:sv",
+    "source": "class Sequence[T]:  # T is a TypeVar\n    ...",
+    "previous": "class Sequence[T]:  # T is a TypeVar\n    ...",
+    "proposal": "class Sequence[T]:  # T is a TypeVar\n    ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:ae16f816f5fde57c0918f644040a31a3:l:sv",
+    "source": "This syntax can also be used to create bounded and constrained type variables::",
+    "previous": "Denna syntax kan också användas för att skapa avgränsade och begränsade typvariabler::",
+    "proposal": "Denna syntax kan också användas för att skapa typvariabler med en övre gräns eller med en uppsättning tillåtna typer::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:bec4cf36cfd6f083c61f97ad9bced122:l:sv",
+    "source": "class StrSequence[S: str]:  # S is a TypeVar with a `str` upper bound;\n    ...                     # we can say that S is \"bounded by `str`\"\n\n\nclass StrOrBytesSequence[A: (str, bytes)]:  # A is a TypeVar constrained to str or bytes\n    ...",
+    "previous": "class StrSequence[S: str]:  # S is a TypeVar with a `str` upper bound;\n    ...                     # we can say that S is \"bounded by `str`\"\n\n\nclass StrOrBytesSequence[A: (str, bytes)]:  # A is a TypeVar constrained to str or bytes\n    ...",
+    "proposal": "class StrSequence[S: str]:  # S is a TypeVar with a `str` upper bound;\n    ...                     # we can say that S is \"bounded by `str`\"\n\n\nclass StrOrBytesSequence[A: (str, bytes)]:  # A is a TypeVar constrained to str or bytes\n    ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:19cfa70b632b68333395c2d1f6dd15f1:l:sv",
+    "source": "However, if desired, reusable type variables can also be constructed manually, like so::",
+    "previous": "Om så önskas kan återanvändbara typvariabler dock också konstrueras manuellt, på följande sätt::",
+    "proposal": "Om så önskas kan återanvändbara typvariabler dock också konstrueras manuellt, på följande sätt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:7cc831a144aa15de38e377602a495e3e:l:sv",
+    "source": "Type variables exist primarily for the benefit of static type checkers.  They serve as the parameters for generic types as well as for generic function and type alias definitions. See :class:`Generic` for more information on generic types.  Generic functions work as follows::",
+    "previous": "Typvariabler är främst till för att underlätta för statiska typkontrollanter.  De fungerar som parametrar för generiska typer samt för generiska funktions- och typaliasdefinitioner. Se :class:`Generic` för mer information om generiska typer.  Generiska funktioner fungerar på följande sätt::",
+    "proposal": "Typvariabler är främst till för att underlätta för statiska typkontrollerare.  De fungerar som parametrar för generiska typer samt för generiska funktions- och typaliasdefinitioner. Se :class:`Generic` för mer information om generiska typer.  Generiska funktioner fungerar på följande sätt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:a1f581aa1704ecba25924837d1313b93:l:sv",
+    "source": "def repeat[T](x: T, n: int) -> Sequence[T]:\n    \"\"\"Return a list containing n references to x.\"\"\"\n    return [x]*n\n\n\ndef print_capitalized[S: str](x: S) -> S:\n    \"\"\"Print x capitalized, and return x.\"\"\"\n    print(x.capitalize())\n    return x\n\n\ndef concatenate[A: (str, bytes)](x: A, y: A) -> A:\n    \"\"\"Add two strings or bytes objects together.\"\"\"\n    return x + y",
+    "previous": "def repeat[T](x: T, n: int) -> Sekvens[T]:\n    \"\"\"Returnera en lista som innehåller n referenser till x.\"\"\"\"\n    returnerar [x]*n\n\n\ndef print_capitalized[S: str](x: S) -> S:\n    \"\"\"Skriv ut x med stora bokstäver och returnera x.\"\"\"\n    print(x.capitalize())\n    returnerar x\n\n\ndef concatenate[A: (str, bytes)](x: A, y: A) -> A:\n    \"\"\"Lägg ihop två strängar eller bytes-objekt.\"\"\"\n    returnerar x + y",
+    "proposal": "def repeat[T](x: T, n: int) -> Sequence[T]:\n    \"\"\"Return a list containing n references to x.\"\"\"\n    return [x]*n\n\n\ndef print_capitalized[S: str](x: S) -> S:\n    \"\"\"Print x capitalized, and return x.\"\"\"\n    print(x.capitalize())\n    return x\n\n\ndef concatenate[A: (str, bytes)](x: A, y: A) -> A:\n    \"\"\"Add two strings or bytes objects together.\"\"\"\n    return x + y",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:21c1450bb3713e59d094edded8299124:l:sv",
+    "source": "Note that type variables can be *bounded*, *constrained*, or neither, but cannot be both bounded *and* constrained.",
+    "previous": "Observera att typvariabler kan vara *bounded*, *constrained* eller ingetdera, men kan inte vara både bounded *och* constrained.",
+    "proposal": "Observera att typvariabler kan ha en övre gräns (*bounded*), vara begränsade till vissa typer (*constrained*) eller ingetdera, men de kan inte vara båda delarna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:18f6b3cd7c0d723f1f5cdc3289ffef9a:l:sv",
+    "source": "The variance of type variables is inferred by type checkers when they are created through the :ref:`type parameter syntax <type-params>` or when ``infer_variance=True`` is passed. Manually created type variables may be explicitly marked covariant or contravariant by passing ``covariant=True`` or ``contravariant=True``. By default, manually created type variables are invariant. See :pep:`484` and :pep:`695` for more details.",
+    "previous": "Variansen hos typvariabler härleds av typkontrollanter när de skapas genom :ref:`type-parametersyntaxen <type-params>` eller när ``infer_variance=True`` anges. Manuellt skapade typvariabler kan uttryckligen markeras som covarianta eller contravarianta genom att ange ``covariant=True`` eller ``contravariant=True``. Som standard är manuellt skapade typvariabler invarianta. Se :pep:`484` och :pep:`695` för mer information.",
+    "proposal": "Variansen hos typvariabler härleds av typkontrollanter när de skapas genom :ref:`type-parametersyntaxen <type-params>` eller när ``infer_variance=True`` anges. Manuellt skapade typvariabler kan uttryckligen markeras som covarianta eller contravarianta genom att ange ``covariant=True`` eller ``contravariant=True``. Som standard är manuellt skapade typvariabler invarianta. Se :pep:`484` och :pep:`695` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:e54fd1f1e2c708f206134ab0b40cc095:l:sv",
+    "source": "Bounded type variables and constrained type variables have different semantics in several important ways. Using a *bounded* type variable means that the ``TypeVar`` will be solved using the most specific type possible::",
+    "previous": "Variabler av typen Bounded och variabler av typen Constrained har olika semantik på flera viktiga sätt. Att använda en *begränsad* typvariabel innebär att ``TypeVar`` kommer att lösas med hjälp av den mest specifika typ som är möjlig::",
+    "proposal": "Typvariabler med en övre gräns och typvariabler med en uppsättning tillåtna typer skiljer sig semantiskt på flera viktiga sätt. Om en typvariabel har en övre gräns bestäms dess värde till den mest specifika möjliga typen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:2350c577208417c47ec704fad05a713c:l:sv",
+    "source": "x = print_capitalized('a string')\nreveal_type(x)  # revealed type is str\n\nclass StringSubclass(str):\n    pass\n\ny = print_capitalized(StringSubclass('another string'))\nreveal_type(y)  # revealed type is StringSubclass\n\nz = print_capitalized(45)  # error: int is not a subtype of str",
+    "previous": "x = print_capitalized('a string')\nreveal_type(x)  # revealed type is str\n\nclass StringSubclass(str):\n    pass\n\ny = print_capitalized(StringSubclass('another string'))\nreveal_type(y)  # revealed type is StringSubclass\n\nz = print_capitalized(45)  # error: int is not a subtype of str",
+    "proposal": "x = print_capitalized('a string')\nreveal_type(x)  # revealed type is str\n\nclass StringSubclass(str):\n    pass\n\ny = print_capitalized(StringSubclass('another string'))\nreveal_type(y)  # revealed type is StringSubclass\n\nz = print_capitalized(45)  # error: int is not a subtype of str",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:989cc0c9ab77f63e8b9daeedfa879fb8:l:sv",
+    "source": "The upper bound of a type variable can be a concrete type, abstract type (ABC or Protocol), or even a union of types::",
+    "previous": "Den övre gränsen för en typvariabel kan vara en konkret typ, en abstrakt typ (ABC eller Protocol) eller till och med en sammanslagning av typer::",
+    "proposal": "Den övre gränsen för en typvariabel kan vara en konkret typ, en abstrakt typ (ABC eller Protocol) eller till och med en union av typer::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:3b972a94f6fb7e3fe24914f913b81988:l:sv",
+    "source": "# Can be anything with an __abs__ method\ndef print_abs[T: SupportsAbs](arg: T) -> None:\n    print(\"Absolute value:\", abs(arg))\n\nU = TypeVar('U', bound=str|bytes)  # Can be any subtype of the union str|bytes\nV = TypeVar('V', bound=SupportsAbs)  # Can be anything with an __abs__ method",
+    "previous": "# Can be anything with an __abs__ method\ndef print_abs[T: SupportsAbs](arg: T) -> None:\n    print(\"Absolute value:\", abs(arg))\n\nU = TypeVar('U', bound=str|bytes)  # Can be any subtype of the union str|bytes\nV = TypeVar('V', bound=SupportsAbs)  # Can be anything with an __abs__ method",
+    "proposal": "# Can be anything with an __abs__ method\ndef print_abs[T: SupportsAbs](arg: T) -> None:\n    print(\"Absolute value:\", abs(arg))\n\nU = TypeVar('U', bound=str|bytes)  # Can be any subtype of the union str|bytes\nV = TypeVar('V', bound=SupportsAbs)  # Can be anything with an __abs__ method",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:7465dd3b6a4a53e23c25c317567ac52e:l:sv",
+    "source": "Using a *constrained* type variable, however, means that the ``TypeVar`` can only ever be solved as being exactly one of the constraints given::",
+    "previous": "Att använda en *begränsad* typvariabel innebär dock att ``TypVar`` bara någonsin kan lösas som exakt en av de begränsningar som anges::",
+    "proposal": "Om en typvariabel i stället är begränsad till vissa typer kan ``TypeVar`` endast bestämmas till exakt en av de angivna typerna::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:1cb22969bc0ea9bfa427f3d715b8f665:l:sv",
+    "source": "a = concatenate('one', 'two')\nreveal_type(a)  # revealed type is str\n\nb = concatenate(StringSubclass('one'), StringSubclass('two'))\nreveal_type(b)  # revealed type is str, despite StringSubclass being passed in\n\nc = concatenate('one', b'two')  # error: type variable 'A' can be either str or bytes in a function call, but not both",
+    "previous": "a = konkatenera('ett', 'två')\nreveal_type(a) # avslöjad typ är str\n\nb = konkatenera(StringSubclass('ett'), StringSubclass('två'))\nreveal_type(b) # avslöjad typ är str, trots att StringSubclass skickades in\n\nc = concatenate('one', b'two') # fel: typvariabeln 'A' kan vara antingen str eller bytes i ett funktionsanrop, men inte båda",
+    "proposal": "a = concatenate('one', 'two')\nreveal_type(a)  # revealed type is str\n\nb = concatenate(StringSubclass('one'), StringSubclass('two'))\nreveal_type(b)  # revealed type is str, despite StringSubclass being passed in\n\nc = concatenate('one', b'two')  # error: type variable 'A' can be either str or bytes in a function call, but not both",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:2dcdf6ca92a0e1660446712782992132:l:sv",
+    "source": "At runtime, ``isinstance(x, T)`` will raise :exc:`TypeError`.",
+    "previous": "Vid körning kommer ``isinstance(x, T)`` att ge upphov till :exc:`TypeError`.",
+    "proposal": "Vid körning kommer ``isinstance(x, T)`` att ge upphov till :exc:`TypeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:bae7789c2a3dcd1e164148f988ebd8d2:l:sv",
+    "source": "The name of the type variable.",
+    "previous": "Namnet på typvariabeln.",
+    "proposal": "Namnet på typvariabeln.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:06eaefa6fe1f335b6a894b4a779d212e:l:sv",
+    "source": "Whether the type var has been explicitly marked as covariant.",
+    "previous": "Om typen var uttryckligen har markerats som kovariant.",
+    "proposal": "Om typvariabeln uttryckligen har markerats som kovariant.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:f44afa8683c5fd2adb5c93894139098e:l:sv",
+    "source": "Whether the type var has been explicitly marked as contravariant.",
+    "previous": "Om typen var uttryckligen har markerats som kontravariant.",
+    "proposal": "Om typvariabeln uttryckligen har markerats som kontravariant.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:9e4a1d0f5a94a604f840613ee6b2c5f4:l:sv",
+    "source": "Whether the type variable's variance should be inferred by type checkers.",
+    "previous": "Huruvida typvariabelns varians ska härledas av typkontrollanter.",
+    "proposal": "Huruvida typvariabelns varians ska härledas av typkontrollanter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
