@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:a35f388081bc29d755c26906685d647d:l:sv",
+    "source": "And lets you write code like this::",
+    "previous": "Och låter dig skriva kod så här::",
+    "proposal": "Och låter dig skriva kod så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:4c6d4cad0a825af1d88cb39216f7e8f0:l:sv",
+    "source": "from contextlib import closing\nfrom urllib.request import urlopen\n\nwith closing(urlopen('https://www.python.org')) as page:\n    for line in page:\n        print(line)",
+    "previous": "from contextlib import closing\nfrom urllib.request import urlopen\n\nwith closing(urlopen('https://www.python.org')) as page:\n    for line in page:\n        print(line)",
+    "proposal": "from contextlib import closing\nfrom urllib.request import urlopen\n\nwith closing(urlopen('https://www.python.org')) as page:\n    for line in page:\n        print(line)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:8bc04e11f868b19714409c3a62a14049:l:sv",
+    "source": "without needing to explicitly close ``page``.  Even if an error occurs, ``page.close()`` will be called when the :keyword:`with` block is exited.",
+    "previous": "utan att uttryckligen behöva stänga ``page``.  Även om ett fel inträffar kommer ``page.close()`` att anropas när :keyword:`with`\\-blocket avslutas.",
+    "proposal": "utan att uttryckligen behöva stänga ``page``.  Även om ett fel inträffar kommer ``page.close()`` att anropas när :keyword:`with`\\-blocket avslutas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:8465255ef787de7c2dc4c1602a9d40e3:l:sv",
+    "source": "Most types managing resources support the :term:`context manager` protocol, which closes *thing* on leaving the :keyword:`with` statement. As such, :func:`!closing` is most useful for third party types that don't support context managers. This example is purely for illustration purposes, as :func:`~urllib.request.urlopen` would normally be used in a context manager.",
+    "previous": "De flesta typer som hanterar resurser stöder :term:`context manager`\\-protokollet, som stänger *ting* när det lämnar :keyword:`with`\\-satsen. Som sådan är :func:`!closing` mest användbar för tredjepartstyper som inte stöder kontexthanterare. Detta exempel är enbart för illustrationsändamål, eftersom :func:`~urllib.request.urlopen` normalt skulle användas i en kontexthanterare.",
+    "proposal": "De flesta resurshanterande typer stöder :term:`context manager`-protokollet, som stänger *thing* när :keyword:`with`-satsen lämnas. Därför är :func:`!closing` främst användbar för tredjepartstyper som inte stöder kontexthanterare. Exemplet är enbart illustrativt, eftersom :func:`~urllib.request.urlopen` normalt skulle användas i en kontexthanterare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:dccab2b91a3e1ae64722b5fcf91c24cf:l:sv",
+    "source": "Return an async context manager that calls the ``aclose()`` method of *thing* upon completion of the block.  This is basically equivalent to::",
+    "previous": "Returnerar en asynkron kontexthanterare som anropar ``aclose()``\\-metoden för *ting* när blocket har slutförts.  Detta är i princip likvärdigt med::",
+    "proposal": "Returnerar en asynkron kontexthanterare som anropar metoden ``aclose()`` för *thing* när blocket har slutförts. Detta motsvarar i princip följande::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:164f94f2ab5a62425fb6ede75a976e62:l:sv",
+    "source": "Significantly, ``aclosing()`` supports deterministic cleanup of async generators when they happen to exit early by :keyword:`break` or an exception.  For example::",
+    "previous": "Det är viktigt att ``aclosing()`` stöder deterministisk rensning av async-generatorer när de råkar avslutas tidigt genom :keyword:`break` eller ett undantag.  Till exempel::",
+    "proposal": "Viktigt är att ``aclosing()`` stöder deterministisk städning av asynkrona generatorer när de avslutas tidigt genom :keyword:`break` eller ett undantag. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:c250b2f5132adce9410a42c799e6d6b7:l:sv",
+    "source": "This pattern ensures that the generator's async exit code is executed in the same context as its iterations (so that exceptions and context variables work as expected, and the exit code isn't run after the lifetime of some task it depends on).",
+    "previous": "Detta mönster säkerställer att generatorns asynkrona exitkod exekveras i samma kontext som dess iterationer (så att undantag och kontextvariabler fungerar som förväntat och exitkoden inte körs efter livstiden för någon uppgift som den är beroende av).",
+    "proposal": "Detta mönster säkerställer att generatorns asynkrona exitkod exekveras i samma kontext som dess iterationer (så att undantag och kontextvariabler fungerar som förväntat och exitkoden inte körs efter livstiden för någon uppgift som den är beroende av).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:e240f8043726923f6ca21310e342ffe4:l:sv",
+    "source": "def myfunction(arg, ignore_exceptions=False):\n    if ignore_exceptions:\n        # Use suppress to ignore all exceptions.\n        cm = contextlib.suppress(Exception)\n    else:\n        # Do not ignore any exceptions, cm has no effect.\n        cm = contextlib.nullcontext()\n    with cm:\n        # Do something",
+    "previous": "def myfunction(arg, ignore_exceptions=False):\n    if ignore_exceptions:\n        # Använd suppress för att ignorera alla undantag.\n        cm = contextlib.suppress(Undantag)\n    else:\n        # Ignorera inte några undantag, cm har ingen effekt.\n        cm = contextlib.nullcontext()\n    med cm:\n        # Gör något",
+    "proposal": "def myfunction(arg, ignore_exceptions=False):\n    if ignore_exceptions:\n        # Use suppress to ignore all exceptions.\n        cm = contextlib.suppress(Exception)\n    else:\n        # Do not ignore any exceptions, cm has no effect.\n        cm = contextlib.nullcontext()\n    with cm:\n        # Do something",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:3276eb0f8e1be995089a3a694ac3c4a9:l:sv",
+    "source": "An example using *enter_result*::",
+    "previous": "Ett exempel på användning av *enter_result*::",
+    "proposal": "Ett exempel på användning av *enter_result*::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:4c2bb9fe58b52ac41302f92083e6fcf3:l:sv",
+    "source": "def process_file(file_or_path):\n    if isinstance(file_or_path, str):\n        # If string, open file\n        cm = open(file_or_path)\n    else:\n        # Caller is responsible for closing file\n        cm = nullcontext(file_or_path)\n\n    with cm as file:\n        # Perform processing on the file",
+    "previous": "def process_file(file_or_path):\n    if isinstance(file_or_path, str):\n        # If string, open file\n        cm = open(file_or_path)\n    else:\n        # Caller is responsible for closing file\n        cm = nullcontext(file_or_path)\n\n    with cm as file:\n        # Perform processing on the file",
+    "proposal": "def process_file(file_or_path):\n    if isinstance(file_or_path, str):\n        # If string, open file\n        cm = open(file_or_path)\n    else:\n        # Caller is responsible for closing file\n        cm = nullcontext(file_or_path)\n\n    with cm as file:\n        # Perform processing on the file",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:196ea4d6b7426578420d34d67f597256:l:sv",
+    "source": "It can also be used as a stand-in for :ref:`asynchronous context managers <async-context-managers>`::",
+    "previous": "Det kan också användas som en ersättare för :ref:`asynkrona kontexthanterare <async-context-managers>`::",
+    "proposal": "Det kan också användas som en ersättare för :ref:`asynkrona kontexthanterare <async-context-managers>`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:9a8df874db6ba1133daeecd2e417ef9a:l:sv",
+    "source": "async def send_http(session=None):\n    if not session:\n        # If no http session, create it with aiohttp\n        cm = aiohttp.ClientSession()\n    else:\n        # Caller is responsible for closing the session\n        cm = nullcontext(session)\n\n    async with cm as session:\n        # Send http requests with session",
+    "previous": "async def send_http(session=None):\n    if not session:\n        # If no http session, create it with aiohttp\n        cm = aiohttp.ClientSession()\n    else:\n        # Caller is responsible for closing the session\n        cm = nullcontext(session)\n\n    async with cm as session:\n        # Send http requests with session",
+    "proposal": "async def send_http(session=None):\n    if not session:\n        # If no http session, create it with aiohttp\n        cm = aiohttp.ClientSession()\n    else:\n        # Caller is responsible for closing the session\n        cm = nullcontext(session)\n\n    async with cm as session:\n        # Send http requests with session",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:774e5d1ceda12a59c2da995b228530bf:l:sv",
+    "source": ":term:`asynchronous context manager` support was added.",
+    "previous": "Stöd för :term:`asynchronous context manager` har lagts till.",
+    "proposal": "Stöd för :term:`asynchronous context manager` har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:ad81ec89ba57d4e5e8fad0eb5b9ee73b:l:sv",
+    "source": "Return a context manager that suppresses any of the specified exceptions if they occur in the body of a :keyword:`!with` statement and then resumes execution with the first statement following the end of the :keyword:`!with` statement.",
+    "previous": "Returnerar en kontexthanterare som undertrycker något av de angivna undantagen om de förekommer i en :keyword:`!with`\\-sats och sedan återupptar exekveringen med den första satsen efter slutet av :keyword:`!with`\\-satsen.",
+    "proposal": "Returnerar en kontexthanterare som undertrycker något av de angivna undantagen om de inträffar i kroppen av en :keyword:`!with`-sats och sedan återupptar körningen med den första satsen efter :keyword:`!with`-satsen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:2df1b9b3696df44b7928d60de2bcd4a3:l:sv",
+    "source": "As with any other mechanism that completely suppresses exceptions, this context manager should be used only to cover very specific errors where silently continuing with program execution is known to be the right thing to do.",
+    "previous": "Som med alla andra mekanismer som helt undertrycker undantag, bör denna kontexthanterare endast användas för att täcka mycket specifika fel där det är känt att det är rätt att fortsätta att exekvera programmet i tysthet.",
+    "proposal": "Som med alla andra mekanismer som helt undertrycker undantag, bör denna kontexthanterare endast användas för att täcka mycket specifika fel där det är känt att det är rätt att fortsätta att exekvera programmet i tysthet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:8c292bd00957271ecc1d292ce9b01647:l:sv",
+    "source": "For example::",
+    "previous": "Till exempel::",
+    "proposal": "Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:f11eee88ef4b918d3735507c614f066a:l:sv",
+    "source": "from contextlib import suppress\n\nwith suppress(FileNotFoundError):\n    os.remove('somefile.tmp')\n\nwith suppress(FileNotFoundError):\n    os.remove('someotherfile.tmp')",
+    "previous": "from contextlib import suppress\n\nwith suppress(FileNotFoundError):\n    os.remove('somefile.tmp')\n\nwith suppress(FileNotFoundError):\n    os.remove('someotherfile.tmp')",
+    "proposal": "from contextlib import suppress\n\nwith suppress(FileNotFoundError):\n    os.remove('somefile.tmp')\n\nwith suppress(FileNotFoundError):\n    os.remove('someotherfile.tmp')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:882900c44e8b6b6bbc2434784342d6cb:l:sv",
+    "source": "This code is equivalent to::",
+    "previous": "Denna kod är likvärdig med::",
+    "proposal": "Denna kod är likvärdig med::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:90b884f00982e1b9874f0c30eec2fae8:l:sv",
+    "source": "try:\n    os.remove('somefile.tmp')\nexcept FileNotFoundError:\n    pass\n\ntry:\n    os.remove('someotherfile.tmp')\nexcept FileNotFoundError:\n    pass",
+    "previous": "try:\n    os.remove('somefile.tmp')\nexcept FileNotFoundError:\n    pass\n\ntry:\n    os.remove('someotherfile.tmp')\nexcept FileNotFoundError:\n    pass",
+    "proposal": "try:\n    os.remove('somefile.tmp')\nexcept FileNotFoundError:\n    pass\n\ntry:\n    os.remove('someotherfile.tmp')\nexcept FileNotFoundError:\n    pass",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:6121956ce0b0664af82877aa347efcf6:l:sv",
+    "source": "This context manager is :ref:`reentrant <reentrant-cms>`.",
+    "previous": "Denna kontexthanterare är :ref:`reentrant <reentrant-cms>`.",
+    "proposal": "Denna kontexthanterare är :ref:`reentrant <reentrant-cms>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:a6822372c9ae6f9fe2aae3165e45ebae:l:sv",
+    "source": "If the code within the :keyword:`!with` block raises a :exc:`BaseExceptionGroup`, suppressed exceptions are removed from the group.  Any exceptions of the group which are not suppressed are re-raised in a new group which is created using the original group's :meth:`~BaseExceptionGroup.derive` method.",
+    "previous": "Om koden inom :keyword:`!with`\\-blocket ger upphov till en :exc:`BaseExceptionGroup`, tas undertryckta undantag bort från gruppen.  Alla undantag i gruppen som inte undertryckts tas upp igen i en ny grupp som skapas med hjälp av den ursprungliga gruppens :meth:`~BaseExceptionGroup.derive`\\-metod.",
+    "proposal": "Om koden inom :keyword:`!with`\\-blocket ger upphov till en :exc:`BaseExceptionGroup`, tas undertryckta undantag bort från gruppen.  Alla undantag i gruppen som inte undertryckts tas upp igen i en ny grupp som skapas med hjälp av den ursprungliga gruppens :meth:`~BaseExceptionGroup.derive`\\-metod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:90b5b898e74cba5e9506cceab96133d8:l:sv",
+    "source": "``suppress`` now supports suppressing exceptions raised as part of a :exc:`BaseExceptionGroup`.",
+    "previous": "``suppress`` stöder nu undertryckande av undantag som tagits upp som en del av en :exc:`BaseExceptionGroup`.",
+    "proposal": "``suppress`` stöder nu undertryckande av undantag som tagits upp som en del av en :exc:`BaseExceptionGroup`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:d99f12d19c96c025eafbcef247ca3001:l:sv",
+    "source": "with redirect_stdout(io.StringIO()) as f:\n    help(pow)\ns = f.getvalue()",
+    "previous": "with redirect_stdout(io.StringIO()) as f:\n    help(pow)\ns = f.getvalue()",
+    "proposal": "with redirect_stdout(io.StringIO()) as f:\n    help(pow)\ns = f.getvalue()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:bf94e2405c7c965d479847c99f0b78d2:l:sv",
+    "source": "To send the output of :func:`help` to a file on disk, redirect the output to a regular file::",
+    "previous": "För att skicka utdata från :func:`help` till en fil på disken, omdirigera utdata till en vanlig fil::",
+    "proposal": "För att skicka utdata från :func:`help` till en fil på disken, omdirigera utdata till en vanlig fil::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:da8b2d470306e1eaa780455060f2414b:l:sv",
+    "source": "with open('help.txt', 'w') as f:\n    with redirect_stdout(f):\n        help(pow)",
+    "previous": "with open('help.txt', 'w') as f:\n    with redirect_stdout(f):\n        help(pow)",
+    "proposal": "with open('help.txt', 'w') as f:\n    with redirect_stdout(f):\n        help(pow)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:29646886e94f6a4507306cb6ebbb82e3:l:sv",
+    "source": "To send the output of :func:`help` to *sys.stderr*::",
+    "previous": "För att skicka utdata från :func:`help` till *sys.stderr*::",
+    "proposal": "För att skicka utdata från :func:`help` till *sys.stderr*::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:4934156af1863b9d3d465320484dfe02:l:sv",
+    "source": "with redirect_stdout(sys.stderr):\n    help(pow)",
+    "previous": "with redirect_stdout(sys.stderr):\n    help(pow)",
+    "proposal": "with redirect_stdout(sys.stderr):\n    help(pow)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:caf963785585f7e0bdf36547fb28b971:l:sv",
+    "source": "Note that the global side effect on :data:`sys.stdout` means that this context manager is not suitable for use in library code and most threaded applications. It also has no effect on the output of subprocesses. However, it is still a useful approach for many utility scripts.",
+    "previous": "Observera att den globala bieffekten på :data:`sys.stdout` innebär att denna kontexthanterare inte är lämplig att använda i bibliotekskod och de flesta trådade applikationer. Den har inte heller någon effekt på utdata från underprocesser. Det är dock fortfarande ett användbart tillvägagångssätt för många verktygsskript.",
+    "proposal": "Observera att den globala bieffekten på :data:`sys.stdout` innebär att denna kontexthanterare inte är lämplig att använda i bibliotekskod och de flesta trådade applikationer. Den har inte heller någon effekt på utdata från underprocesser. Det är dock fortfarande ett användbart tillvägagångssätt för många verktygsskript.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:75f4933effd64dd3b3a3b6d0f6a9f662:l:sv",
+    "source": "Non parallel-safe context manager to change the current working directory. As this changes a global state, the working directory, it is not suitable for use in most threaded or async contexts. It is also not suitable for most non-linear code execution, like generators, where the program execution is temporarily relinquished -- unless explicitly desired, you should not yield when this context manager is active.",
+    "previous": "Icke parallell-säker kontexthanterare för att ändra den aktuella arbetskatalogen. Eftersom detta ändrar ett globalt tillstånd, arbetskatalogen, är det inte lämpligt att använda i de flesta trådade eller asynkrona sammanhang. Det är inte heller lämpligt för de flesta icke-linjära kodkörningar, som generatorer, där programkörningen tillfälligt överlåts - om det inte uttryckligen önskas bör du inte överlåta när denna kontexthanterare är aktiv.",
+    "proposal": "Kontexthanterare för att ändra den aktuella arbetskatalogen, som inte är säker vid parallell körning. Eftersom arbetskatalogen är ett globalt tillstånd lämpar den sig inte i de flesta trådade eller asynkrona sammanhang. Den lämpar sig inte heller för de flesta former av icke-linjär kodkörning, till exempel generatorer där programkörningen tillfälligt lämnas över. Gör inte yield när kontexthanteraren är aktiv om det inte uttryckligen är avsikten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:e84817631339dc5f5e7c82883f36b3d7:l:sv",
+    "source": "This is a simple wrapper around :func:`~os.chdir`, it changes the current working directory upon entering and restores the old one on exit.",
+    "previous": "Detta är ett enkelt omslag runt :func:`~os.chdir`, det ändrar den aktuella arbetskatalogen vid inmatning och återställer den gamla vid utmatning.",
+    "proposal": "Detta är ett enkelt omslag kring :func:`~os.chdir`. Det ändrar den aktuella arbetskatalogen vid inträde och återställer den gamla vid utträde.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:0f21585588cb9a0e1b0e3d90c3e1417c:l:sv",
+    "source": "A base class that enables a context manager to also be used as a decorator.",
+    "previous": "En basklass som gör att en kontexthanterare också kan användas som dekorator.",
+    "proposal": "En basklass som gör att en kontexthanterare också kan användas som dekorator.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:71c95e165f979ab5eea207e740f7f30d:l:sv",
+    "source": "Example of ``ContextDecorator``::",
+    "previous": "Exempel på ``ContextDecorator``::",
+    "proposal": "Exempel på ``ContextDecorator``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:bcc3800dae79c69319241c075e12e308:l:sv",
+    "source": "from contextlib import ContextDecorator\n\nclass mycontext(ContextDecorator):\n    def __enter__(self):\n        print('Starting')\n        return self\n\n    def __exit__(self, *exc):\n        print('Finishing')\n        return False",
+    "previous": "from contextlib import ContextDecorator\n\nclass mycontext(ContextDecorator):\n    def __enter__(self):\n        print('Starting')\n        return self\n\n    def __exit__(self, *exc):\n        print('Finishing')\n        return False",
+    "proposal": "from contextlib import ContextDecorator\n\nclass mycontext(ContextDecorator):\n    def __enter__(self):\n        print('Starting')\n        return self\n\n    def __exit__(self, *exc):\n        print('Finishing')\n        return False",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:d9675a94b4529aa211cb5997e5e4f4d6:l:sv",
+    "source": "The class can then be used like this::",
+    "previous": "Klassen kan sedan användas på följande sätt::",
+    "proposal": "Klassen kan sedan användas på följande sätt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:1b5a046ccd0d56291333dad5df1c9672:l:sv",
+    "source": ">>> @mycontext()\n... def function():\n...     print('The bit in the middle')\n...\n>>> function()\nStarting\nThe bit in the middle\nFinishing\n\n>>> with mycontext():\n...     print('The bit in the middle')\n...\nStarting\nThe bit in the middle\nFinishing",
+    "previous": ">>> @mycontext()\n... def function():\n...     print('The bit in the middle')\n...\n>>> function()\nStarting\nThe bit in the middle\nFinishing\n\n>>> with mycontext():\n...     print('The bit in the middle')\n...\nStarting\nThe bit in the middle\nFinishing",
+    "proposal": ">>> @mycontext()\n... def function():\n...     print('The bit in the middle')\n...\n>>> function()\nStarting\nThe bit in the middle\nFinishing\n\n>>> with mycontext():\n...     print('The bit in the middle')\n...\nStarting\nThe bit in the middle\nFinishing",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:84299decc1b6aa7e1f0ec72c8f9b15a0:l:sv",
+    "source": "This change is just syntactic sugar for any construct of the following form::",
+    "previous": "Denna ändring är bara syntaktiskt socker för alla konstruktioner av följande form::",
+    "proposal": "Denna ändring är bara syntaktiskt socker för alla konstruktioner av följande form::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:4771f022820730c64487eae7e218295e:l:sv",
+    "source": "def f():\n    with cm():\n        # Do stuff",
+    "previous": "def f():\n    with cm():\n        # Gör saker",
+    "proposal": "def f():\n    with cm():\n        # Do stuff",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:1b73fec8dde99b187ca33415b3a11c3e:l:sv",
+    "source": "``ContextDecorator`` lets you instead write::",
+    "previous": "``ContextDecorator`` låter dig istället skriva::",
+    "proposal": "``ContextDecorator`` låter dig istället skriva::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:50b2bf5bf0cf7874bdb27febea3ea8bc:l:sv",
+    "source": "@cm()\ndef f():\n    # Do stuff",
+    "previous": "@cm()\ndef f():\n    # Gör saker",
+    "proposal": "@cm()\ndef f():\n    # Do stuff",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:07d8219730f32cd27d6618998929b070:l:sv",
+    "source": "It makes it clear that the ``cm`` applies to the whole function, rather than just a piece of it (and saving an indentation level is nice, too).",
+    "previous": "Det gör det tydligt att ``cm`` gäller hela funktionen, snarare än bara en del av den (och att spara en indragningsnivå är också trevligt).",
+    "proposal": "Det gör det tydligt att ``cm`` gäller hela funktionen, snarare än bara en del av den (och att spara en indragningsnivå är också trevligt).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
