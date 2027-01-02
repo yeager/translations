@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:0d7e537befd2905e15334024093dd428:l:sv",
+    "source": "The default implementation defers to :meth:`readall` and :meth:`readinto`.",
+    "previous": "Standardimplementeringen hänvisar till :meth:`readall` och :meth:`readinto`.",
+    "proposal": "Standardimplementeringen hänvisar till :meth:`readall` och :meth:`readinto`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:691fefdc06583fef544ef2b80b139c38:l:sv",
+    "source": "Read and return all the bytes from the stream until EOF, using multiple calls to the stream if necessary.",
+    "previous": "Läs och returnera alla bytes från strömmen till EOF, med flera anrop till strömmen om det behövs.",
+    "proposal": "Läs och returnera alla byte från strömmen fram till filslutet, med flera anrop till strömmen om det behövs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:0b0a9983b2d1cfc8df5264de0227fc13:l:sv",
+    "source": "Write the given :term:`bytes-like object`, *b*, to the underlying raw stream, and return the number of bytes written.  This can be less than the length of *b* in bytes, depending on specifics of the underlying raw stream, and especially if it is in non-blocking mode.  ``None`` is returned if the raw stream is set not to block and no single byte could be readily written to it.  The caller may release or mutate *b* after this method returns, so the implementation should only access *b* during the method call.",
+    "previous": "Skriver det angivna :term:`bytes-like object`, *b*, till den underliggande råströmmen och returnerar antalet bytes som skrivits.  Detta kan vara mindre än längden på *b* i byte, beroende på detaljerna i den underliggande råströmmen, och särskilt om den är i icke-blockerande läge.  ``None`` returneras om råströmmen är inställd på att inte blockera och ingen enskild byte lätt kan skrivas till den.  Den som anropar kan frigöra eller mutera *b* efter att denna metod returnerats, så implementationen bör endast komma åt *b* under metodanropet.",
+    "proposal": "Skriv det angivna :term:`bytes-like object`, *b*, till den underliggande råströmmen och returnera antalet skrivna byte. Det kan vara mindre än längden på *b* i byte, beroende på råströmmens egenskaper, särskilt i icke-blockerande läge. `None` returneras om råströmmen är inställd på att inte blockera och inte kan skriva ens en byte direkt. Anroparen kan frigöra eller ändra *b* efter att metoden har returnerat, så implementationen bör bara komma åt *b* under metodanropet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:3f9e98a41f7a1bf36b6334d41646741e:l:sv",
+    "source": "The *name* can be one of two things:",
+    "previous": "*Namnet* kan vara en av två saker:",
+    "proposal": "*name* kan vara något av följande:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:0900682d13bd15daa0fc0feeea9184a0:l:sv",
+    "source": "a character string or :class:`bytes` object representing the path to the file which will be opened. In this case closefd must be ``True`` (the default) otherwise an error will be raised.",
+    "previous": "en teckensträng eller ett :class:`bytes`\\-objekt som representerar sökvägen till den fil som ska öppnas. I detta fall måste closefd vara ``True`` (standard) annars kommer ett fel att uppstå.",
+    "proposal": "en teckensträng eller ett :class:`bytes`\\-objekt som representerar sökvägen till den fil som ska öppnas. I detta fall måste closefd vara ``True`` (standard) annars kommer ett fel att uppstå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:7746471683cb049704099a6ca1107d39:l:sv",
+    "source": "an integer representing the number of an existing OS-level file descriptor to which the resulting :class:`FileIO` object will give access. When the FileIO object is closed this fd will be closed as well, unless *closefd* is set to ``False``.",
+    "previous": "ett heltal som representerar numret på en befintlig filbeskrivare på OS-nivå som det resulterande :class:`FileIO`\\-objektet kommer att ge tillgång till. När FileIO-objektet stängs kommer även denna fd att stängas, såvida inte *closefd* är satt till ``False``.",
+    "proposal": "ett heltal som representerar numret på en befintlig filbeskrivare på OS-nivå som det resulterande :class:`FileIO`\\-objektet kommer att ge tillgång till. När FileIO-objektet stängs kommer även denna fd att stängas, såvida inte *closefd* är satt till ``False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:394a7bf46302328b03a652bddacec8d2:l:sv",
+    "source": "The *mode* can be ``'r'``, ``'w'``, ``'x'`` or ``'a'`` for reading (default), writing, exclusive creation or appending. The file will be created if it doesn't exist when opened for writing or appending; it will be truncated when opened for writing. :exc:`FileExistsError` will be raised if it already exists when opened for creating. Opening a file for creating implies writing, so this mode behaves in a similar way to ``'w'``. Add a ``'+'`` to the mode to allow simultaneous reading and writing.",
+    "previous": "*mode* kan vara ``'r'``, ``'w'``, ``'x'`` eller ``'a'`` för läsning (standard), skrivning, exklusivt skapande eller appending. Filen kommer att skapas om den inte existerar när den öppnas för att skrivas eller läggas till; den kommer att avkortas när den öppnas för att skrivas. :exc:`FileExistsError` kommer att uppstå om den redan existerar när den öppnas för att skapas. Att öppna en fil för skapande innebär skrivning, så detta läge beter sig på ett liknande sätt som ``'w'``. Lägg till ett ``'+'`` till läget för att tillåta samtidig läsning och skrivning.",
+    "proposal": "*mode* kan vara `'r'`, `'w'`, `'x'` eller `'a'` för läsning (standard), skrivning, exklusivt skapande respektive tillägg. Filen skapas om den inte finns när den öppnas för skrivning eller tillägg. Den töms när den öppnas för skrivning. :exc:`FileExistsError` reses om filen redan finns när den öppnas för att skapas. Att öppna en fil för att skapa den innebär skrivning, så detta läge fungerar på liknande sätt som `'w'`. Lägg till `'+'` i läget för att tillåta samtidig läsning och skrivning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:7d4acd60bb183cbd7965647de2b1305f:l:sv",
+    "source": "A custom opener can be used by passing a callable as *opener*. The underlying file descriptor for the file object is then obtained by calling *opener* with (*name*, *flags*). *opener* must return an open file descriptor (passing :mod:`os.open` as *opener* results in functionality similar to passing ``None``).",
+    "previous": "En anpassad öppnare kan användas genom att skicka en callable som *opener*. Den underliggande filbeskrivaren för filobjektet erhålls sedan genom att anropa *opener* med (*name*, *flags*). *opener* måste returnera en öppen filbeskrivare (att skicka :mod:`os.open` som *opener* resulterar i funktionalitet som liknar att skicka ``None``).",
+    "proposal": "En egen öppningsfunktion kan anges genom att skicka ett anropsbart objekt som *opener*. Den underliggande filbeskrivaren för filobjektet hämtas då genom att anropa *opener* med (*name*, *flags*). *opener* måste returnera en öppen filbeskrivare. Att ange :mod:`os.open` som *opener* ger funktionalitet som liknar att ange `None`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:fa65dae5bc07f14726e152647d51204e:l:sv",
+    "source": "The newly created file is :ref:`non-inheritable <fd_inheritance>`.",
+    "previous": "Den nyskapade filen är :ref:`icke-ärftlig <fd_inheritance>`.",
+    "proposal": "Den nyskapade filen är :ref:`icke-ärftlig <fd_inheritance>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:c1cabfefe1645346d81f11f177949be5:l:sv",
+    "source": "See the :func:`open` built-in function for examples on using the *opener* parameter.",
+    "previous": "Se den inbyggda funktionen :func:`open` för exempel på hur parametern *opener* kan användas.",
+    "proposal": "Se den inbyggda funktionen :func:`open` för exempel på hur parametern *opener* kan användas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:919e1ad3da050a1cc4b62e32c19b32fc:l:sv",
+    "source": "The *opener* parameter was added. The ``'x'`` mode was added.",
+    "previous": "Parametern *opener* lades till. Läget ``'x'`` lades till.",
+    "proposal": "Parametern *opener* lades till. Läget ``'x'`` lades till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:b5fe5344c63eda30262b2f8f448951e3:l:sv",
+    "source": "The file is now non-inheritable.",
+    "previous": "Filen är nu inte ärftlig.",
+    "proposal": "Filen kan nu inte ärvas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:9677dbb9750396f53c6dc6838acac47e:l:sv",
+    "source": ":class:`FileIO` provides these data attributes in addition to those from :class:`RawIOBase` and :class:`IOBase`:",
+    "previous": ":class:`FileIO` tillhandahåller dessa dataattribut i tillägg till dem från :class:`RawIOBase` och :class:`IOBase`:",
+    "proposal": ":class:`FileIO` tillhandahåller dessa dataattribut i tillägg till dem från :class:`RawIOBase` och :class:`IOBase`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:ff7826d83af5bff5b078a6ee7b3f6291:l:sv",
+    "source": "The mode as given in the constructor.",
+    "previous": "Det läge som anges i konstruktören.",
+    "proposal": "Det läge som anges i konstruktören.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:899c6e098fd444873012bf73b35bbbdb:l:sv",
+    "source": "The file name.  This is the file descriptor of the file when no name is given in the constructor.",
+    "previous": "Filens namn.  Detta är filbeskrivningen för filen om inget namn anges i konstruktorn.",
+    "proposal": "Filnamnet. Om inget namn anges i konstruktorn är detta filens filbeskrivare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:44e92c263fb577d7d027df4d22eca97d:l:sv",
+    "source": "Buffered I/O streams provide a higher-level interface to an I/O device than raw I/O does.",
+    "previous": "Buffrade I/O-strömmar ger ett gränssnitt på högre nivå till en I/O-enhet än vad rå I/O gör.",
+    "proposal": "Buffrade I/O-strömmar ger ett gränssnitt på högre nivå till en I/O-enhet än vad rå I/O gör.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:ab74e1f3fac5ee3677ca87799e0eee32:l:sv",
+    "source": "Base class for binary streams that support some kind of buffering. It inherits from :class:`IOBase`.",
+    "previous": "Basklass för binära strömmar som stöder någon form av buffring. Den ärver från :class:`IOBase`.",
+    "proposal": "Basklass för binära strömmar som stöder någon form av buffring. Den ärver från :class:`IOBase`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:82a8f3c3cc40c5bdc1c5585931353bdd:l:sv",
+    "source": "The main difference with :class:`RawIOBase` is that methods :meth:`read`, :meth:`readinto` and :meth:`write` will try (respectively) to read as much input as requested or to emit all provided data.",
+    "previous": "Den största skillnaden med :class:`RawIOBase` är att metoderna :meth:`read`, :meth:`readinto` och :meth:`write` försöker (respektive) läsa så mycket indata som begärs eller att skicka ut all data som tillhandahålls.",
+    "proposal": "Den främsta skillnaden mot :class:`RawIOBase` är att metoderna :meth:`read`, :meth:`readinto` och :meth:`write` försöker läsa så mycket indata som begärts respektive skriva alla angivna data.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:816225e7caaaa937ea96d196f45264a0:l:sv",
+    "source": "In addition, if the underlying raw stream is in non-blocking mode, when the system returns would block :meth:`write` will raise :exc:`BlockingIOError` with :attr:`BlockingIOError.characters_written` and :meth:`read` will return data read so far or ``None`` if no data is available.",
+    "previous": "Dessutom, om den underliggande råströmmen är i icke-blockerande läge, när systemet återgår skulle blockera :meth:`write` kommer att ge upphov till :exc:`BlockingIOError` med :attr:`BlockingIOError.characters_written` och :meth:`read` kommer att returnera data som lästs hittills eller ``None`` om inga data finns tillgängliga.",
+    "proposal": "Om den underliggande råströmmen är i icke-blockerande läge och systemet anger att operationen skulle blockera reses dessutom :exc:`BlockingIOError` av :meth:`write` med :attr:`BlockingIOError.characters_written`. :meth:`read` returnerar de data som hittills lästs eller `None` om inga data finns tillgängliga.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:b763577d99cb09350b7c4a62e4c5a265:l:sv",
+    "source": "Besides, the :meth:`read` method does not have a default implementation that defers to :meth:`readinto`.",
+    "previous": "Dessutom har metoden :meth:`read` inte någon standardimplementering som hänvisar till :meth:`readinto`.",
+    "proposal": "Dessutom har metoden :meth:`read` inte någon standardimplementering som hänvisar till :meth:`readinto`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:be3b2bcd5784636b240bc06d1e2267c9:l:sv",
+    "source": "A typical :class:`BufferedIOBase` implementation should not inherit from a :class:`RawIOBase` implementation, but wrap one, like :class:`BufferedWriter` and :class:`BufferedReader` do.",
+    "previous": "En typisk :class:`BufferedIOBase`\\-implementation bör inte ärva från en :class:`RawIOBase`\\-implementation, utan omsluta en sådan, som :class:`BufferedWriter` och :class:`BufferedReader` gör.",
+    "proposal": "En typisk :class:`BufferedIOBase`\\-implementation bör inte ärva från en :class:`RawIOBase`\\-implementation, utan omsluta en sådan, som :class:`BufferedWriter` och :class:`BufferedReader` gör.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:e7a3f9a38ab8cc9f7b5dc13fbecfe6da:l:sv",
+    "source": ":class:`BufferedIOBase` provides or overrides these data attributes and methods in addition to those from :class:`IOBase`:",
+    "previous": ":class:`BufferedIOBase` tillhandahåller eller åsidosätter dessa dataattribut och metoder utöver dem från :class:`IOBase`:",
+    "proposal": ":class:`BufferedIOBase` tillhandahåller eller åsidosätter dessa dataattribut och metoder utöver dem från :class:`IOBase`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:d69f6df18b0f904f3582254216051097:l:sv",
+    "source": "The underlying raw stream (a :class:`RawIOBase` instance) that :class:`BufferedIOBase` deals with.  This is not part of the :class:`BufferedIOBase` API and may not exist on some implementations.",
+    "previous": "Den underliggande råströmmen (en :class:`RawIOBase`\\-instans) som :class:`BufferedIOBase` hanterar.  Detta är inte en del av :class:`BufferedIOBase` API och kanske inte existerar i vissa implementationer.",
+    "proposal": "Den underliggande råströmmen (en :class:`RawIOBase`\\-instans) som :class:`BufferedIOBase` hanterar.  Detta är inte en del av :class:`BufferedIOBase` API och kanske inte existerar i vissa implementationer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:d48122b5dd1091ac60d4b405bed05d06:l:sv",
+    "source": "Separate the underlying raw stream from the buffer and return it.",
+    "previous": "Separera den underliggande råströmmen från bufferten och returnera den.",
+    "proposal": "Separera den underliggande råströmmen från bufferten och returnera den.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:74a0fc0d293a00f4d224586b6604d4b4:l:sv",
+    "source": "After the raw stream has been detached, the buffer is in an unusable state.",
+    "previous": "Efter att råströmmen har kopplats bort är bufferten i ett oanvändbart tillstånd.",
+    "proposal": "Efter att råströmmen har kopplats bort är bufferten i ett oanvändbart tillstånd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:f2d139a4a707b2295932fdd31e09499f:l:sv",
+    "source": "Some buffers, like :class:`BytesIO`, do not have the concept of a single raw stream to return from this method.  They raise :exc:`UnsupportedOperation`.",
+    "previous": "Vissa buffertar, som :class:`BytesIO`, har inte konceptet med en enda rå ström att returnera från den här metoden.  De ger upphov till :exc:`UnsupportedOperation`.",
+    "proposal": "Vissa buffertar, som :class:`BytesIO`, har ingen enskild råström att returnera från denna metod. De reser :exc:`UnsupportedOperation`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:b5d81bf3c3aecd83599e314f6e128c2d:l:sv",
+    "source": "Read and return up to *size* bytes. If the argument is omitted, ``None``, or negative read as much as possible.",
+    "previous": "Läser och returnerar upp till *size* bytes. Om argumentet utelämnas, ``None``, eller negativ läs så mycket som möjligt.",
+    "proposal": "Läs och returnera upp till *size* byte. Om argumentet utelämnas, är `None` eller är negativt läses så mycket som möjligt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:ac9104b01512d1d25548f556c10f01c2:l:sv",
+    "source": "Fewer bytes may be returned than requested. An empty :class:`bytes` object is returned if the stream is already at EOF. More than one read may be made and calls may be retried if specific errors are encountered, see :meth:`os.read` and :pep:`475` for more details. Less than size bytes being returned does not imply that EOF is imminent.",
+    "previous": "Färre bytes kan returneras än vad som begärts. Ett tomt :class:`bytes`\\-objekt returneras om strömmen redan är vid EOF. Mer än en läsning kan göras och anrop kan göras om om specifika fel påträffas, se :meth:`os.read` och :pep:`475` för mer information. Att mindre än en byte returneras betyder inte att EOF är nära förestående.",
+    "proposal": "Färre byte kan returneras än vad som begärts. Ett tomt :class:`bytes`-objekt returneras om strömmen redan är vid filslutet. Flera läsningar kan göras och anrop kan upprepas vid vissa fel. Se :meth:`os.read` och :pep:`475` för mer information. Att färre byte än *size* returneras betyder inte att filslutet är nära.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:107b8605e39d03051c9986a191fdb200:l:sv",
+    "source": "When reading as much as possible the default implementation will use ``raw.readall`` if available (which should implement :meth:`RawIOBase.readall`), otherwise will read in a loop until read returns ``None``, an empty :class:`bytes`, or a non-retryable error. For most streams this is to EOF, but for non-blocking streams more data may become available.",
+    "previous": "När man läser så mycket som möjligt kommer standardimplementationen att använda ``raw.readall`` om det finns tillgängligt (vilket bör implementera :meth:`RawIOBase.readall``), annars kommer den att läsa i en loop tills read returnerar ``None``, en tom :class:`bytes`, eller ett fel som inte kan retireras. För de flesta flöden är detta till EOF, men för icke-blockerande flöden kan mer data bli tillgänglig.",
+    "proposal": "Vid läsning av så mycket som möjligt använder standardimplementationen `raw.readall` om den finns (den bör implementera :meth:`RawIOBase.readall`). Annars läser den i en loop tills read returnerar `None`, ett tomt :class:`bytes`-objekt eller ett fel som inte kan hanteras genom ett nytt försök. För de flesta strömmar innebär detta läsning till filslutet, men för icke-blockerande strömmar kan fler data bli tillgängliga.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:5f523046373ada8b3f4026b6ca877142:l:sv",
+    "source": "Read and return up to *size* bytes, calling :meth:`~RawIOBase.readinto` which may retry if :py:const:`~errno.EINTR` is encountered per :pep:`475`. If *size* is ``-1`` or not provided, the implementation will choose an arbitrary value for *size*.",
+    "previous": "Läser och returnerar upp till *size* bytes, anropar :meth:`~RawIOBase.readinto` som kan försöka igen om :py:const:`~errno.EINTR` påträffas enligt :pep:`475`. Om *size* är ``\\-1`` eller inte tillhandahålls, kommer implementationen att välja ett godtyckligt värde för *size*.",
+    "proposal": "Läs och returnera upp till *size* byte genom att anropa :meth:`~RawIOBase.readinto`, som kan försöka igen om :py:const:`~errno.EINTR` inträffar enligt :pep:`475`. Om *size* är `-1` eller inte anges väljer implementationen ett godtyckligt värde för *size*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:92fff078beb1e2419ac360fed9264f2b:l:sv",
+    "source": "Read bytes into a pre-allocated, writable :term:`bytes-like object` *b* and return the number of bytes read. For example, *b* might be a :class:`bytearray`.",
+    "previous": "Läser in bytes i ett förallokerat, skrivbart :term:`bytesliknande objekt` *b* och returnerar antalet lästa bytes. Till exempel kan *b* vara en :class:`bytearray`.",
+    "proposal": "Läser in bytes i ett förallokerat, skrivbart :term:`bytesliknande objekt` *b* och returnerar antalet lästa bytes. Till exempel kan *b* vara en :class:`bytearray`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:dbf39011ce965412eb63aa52f5f19f33:l:sv",
+    "source": "Like :meth:`read`, multiple reads may be issued to the underlying raw stream, unless the latter is interactive.",
+    "previous": "Liksom :meth:`read` kan flera läsningar göras av den underliggande råströmmen, såvida inte den senare är interaktiv.",
+    "proposal": "Liksom :meth:`read` kan flera läsningar göras av den underliggande råströmmen, såvida inte den senare är interaktiv.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:d4e989a8ae7207c675aea2009db08a8a:l:sv",
+    "source": "A :exc:`BlockingIOError` is raised if the underlying raw stream is in non blocking-mode, and has no data available at the moment.",
+    "previous": "Ett :exc:`BlockingIOError` uppstår om den underliggande råströmmen är i icke-blockerande läge och inte har några data tillgängliga för tillfället.",
+    "proposal": "Ett :exc:`BlockingIOError` uppstår om den underliggande råströmmen är i icke-blockerande läge och inte har några data tillgängliga för tillfället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:4ef7a5cf7a892ed54bf34fea0b4f23f1:l:sv",
+    "source": "Read bytes into a pre-allocated, writable :term:`bytes-like object` *b*, using at most one call to the underlying raw stream's :meth:`~RawIOBase.read` (or :meth:`~RawIOBase.readinto`) method. Return the number of bytes read.",
+    "previous": "Läser in bytes i ett förallokerat, skrivbart :term:`bytesliknande objekt` *b*, med högst ett anrop till den underliggande råströmmens :meth:`~RawIOBase.read` (eller :meth:`~RawIOBase.readinto`) metod. Returnerar antalet lästa byte.",
+    "proposal": "Läs byte till ett förallokerat, skrivbart :term:`bytes-like object` *b* med högst ett anrop till den underliggande råströmmens metod :meth:`~RawIOBase.read` (eller :meth:`~RawIOBase.readinto`). Returnera antalet lästa byte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:4165d2078c2a400aeb6aaaeda0e35498:l:sv",
+    "source": "Write the given :term:`bytes-like object`, *b*, and return the number of bytes written (always equal to the length of *b* in bytes, since if the write fails an :exc:`OSError` will be raised).  Depending on the actual implementation, these bytes may be readily written to the underlying stream, or held in a buffer for performance and latency reasons.",
+    "previous": "Skriv det angivna :term:`bytes-like object`, *b*, och returnera antalet skrivna bytes (alltid lika med längden på *b* i bytes, eftersom om skrivningen misslyckas kommer ett :exc:`OSError` att uppstå).  Beroende på den faktiska implementationen kan dessa byte skrivas direkt till den underliggande strömmen eller hållas i en buffert av prestanda- och latensskäl.",
+    "proposal": "Skriv det angivna :term:`bytes-like object`, *b*, och returnera antalet skrivna byte. Det är alltid lika med längden på *b* i byte, eftersom :exc:`OSError` reses om skrivningen misslyckas. Beroende på implementationen kan dessa byte skrivas direkt till den underliggande strömmen eller hållas i en buffert av prestanda- och latensskäl.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:d2af17e9937f935659de3d66bb007546:l:sv",
+    "source": "When in non-blocking mode, a :exc:`BlockingIOError` is raised if the data needed to be written to the raw stream but it couldn't accept all the data without blocking.",
+    "previous": "I icke-blockerande läge uppstår ett :exc:`BlockingIOError` om data behöver skrivas till råströmmen men den inte kan ta emot all data utan att blockera.",
+    "proposal": "I icke-blockerande läge uppstår ett :exc:`BlockingIOError` om data behöver skrivas till råströmmen men den inte kan ta emot all data utan att blockera.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:6f74a1b5daedbac292b6066c2c4fde83:l:sv",
+    "source": "The caller may release or mutate *b* after this method returns, so the implementation should only access *b* during the method call.",
+    "previous": "Anroparen kan frigöra eller mutera *b* efter att denna metod har returnerats, så implementationen bör endast komma åt *b* under metodanropet.",
+    "proposal": "Anroparen kan frigöra eller mutera *b* efter att denna metod har returnerats, så implementationen bör endast komma åt *b* under metodanropet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:743c71077747a858de864432713aff95:l:sv",
+    "source": "A binary stream using an in-memory bytes buffer.  It inherits from :class:`BufferedIOBase`.  The buffer is discarded when the :meth:`~IOBase.close` method is called.",
+    "previous": "En binär ström som använder en bytesbuffert i minnet.  Den ärver från :class:`BufferedIOBase`.  Bufferten kasseras när metoden :meth:`~IOBase.close` anropas.",
+    "proposal": "En binär ström som använder en bytebuffert i minnet. Den ärver från :class:`BufferedIOBase`. Bufferten kasseras när metoden :meth:`~IOBase.close` anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:7b6f1f9904dabbb491f5cd5e3d1833d1:l:sv",
+    "source": "The optional argument *initial_bytes* is a :term:`bytes-like object` that contains initial data.",
+    "previous": "Det valfria argumentet *initial_bytes* är ett :term:`bytesliknande objekt` som innehåller initialdata.",
+    "proposal": "Det valfria argumentet *initial_bytes* är ett :term:`bytes-like object` som innehåller inledande data.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:a0b58ee8052ade32854e9b45abade6f8:l:sv",
+    "source": ":class:`BytesIO` provides or overrides these methods in addition to those from :class:`BufferedIOBase` and :class:`IOBase`:",
+    "previous": ":class:`BytesIO` tillhandahåller eller åsidosätter dessa metoder utöver dem från :class:`BufferedIOBase` och :class:`IOBase`:",
+    "proposal": ":class:`BytesIO` tillhandahåller eller åsidosätter dessa metoder utöver dem från :class:`BufferedIOBase` och :class:`IOBase`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
