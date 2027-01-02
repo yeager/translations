@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:bb6bd72654ac997de2a8a89d9f1d40d6:l:sv",
+    "source": "SSL protocol handling",
+    "previous": "Hantering av SSL-protokoll",
+    "proposal": "Hantering av SSL-protokoll",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:129823150c36c05201a1ec6a6b7004fa:l:sv",
+    "source": "Network IO",
+    "previous": "Nätverk IO",
+    "proposal": "Nätverks-I/O",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:9f2879eb1c3fba73c54a05b4939ca2cf:l:sv",
+    "source": "The network IO API is identical to that provided by :class:`socket.socket`, from which :class:`SSLSocket` also inherits. This allows an SSL socket to be used as a drop-in replacement for a regular socket, making it very easy to add SSL support to an existing application.",
+    "previous": "API:et för nätverks-IO är identiskt med det som tillhandahålls av :class:`socket.socket`, som :class:`SSLSocket` också ärver från. Detta gör att en SSL-socket kan användas som en drop-in-ersättning för en vanlig socket, vilket gör det mycket enkelt att lägga till SSL-stöd i en befintlig applikation.",
+    "proposal": "API:et för nätverks-I/O är identiskt med det som tillhandahålls av :class:`socket.socket`, som :class:`SSLSocket` också ärver från. Detta gör att en SSL-socket kan användas som en drop-in-ersättning för en vanlig socket, vilket gör det mycket enkelt att lägga till SSL-stöd i en befintlig applikation.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:6e4592bacabf35351daac514628e153c:l:sv",
+    "source": "Combining SSL protocol handling and network IO usually works well, but there are some cases where it doesn't. An example is async IO frameworks that want to use a different IO multiplexing model than the \"select/poll on a file descriptor\" (readiness based) model that is assumed by :class:`socket.socket` and by the internal OpenSSL socket IO routines. This is mostly relevant for platforms like Windows where this model is not efficient. For this purpose, a reduced scope variant of :class:`SSLSocket` called :class:`SSLObject` is provided.",
+    "previous": "Att kombinera SSL-protokollhantering och nätverks-IO fungerar vanligtvis bra, men det finns vissa fall där det inte gör det. Ett exempel är asynkrona IO-ramverk som vill använda en annan IO-multiplexeringsmodell än \"select/poll on a file descriptor\"-modellen (beredskapsbaserad) som antas av :class:`socket.socket` och av de interna OpenSSL-socket IO-rutinerna. Detta är mest relevant för plattformar som Windows där denna modell inte är effektiv. För detta ändamål tillhandahålls en variant med reducerat scope av :class:`SSLSocket` som kallas :class:`SSLObject`.",
+    "proposal": "Att kombinera SSL-protokollhantering och nätverks-I/O fungerar vanligtvis bra, men det finns vissa fall där det inte gör det. Ett exempel är asynkrona IO-ramverk som vill använda en annan IO-multiplexeringsmodell än \"select/poll on a file descriptor\"-modellen (beredskapsbaserad) som antas av :class:`socket.socket` och av de interna OpenSSL-socket IO-rutinerna. Detta är mest relevant för plattformar som Windows där denna modell inte är effektiv. För detta ändamål tillhandahålls en variant med reducerat scope av :class:`SSLSocket` som kallas :class:`SSLObject`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:b24d92ba4567610388be0bfc9aca1bde:l:sv",
+    "source": "A reduced-scope variant of :class:`SSLSocket` representing an SSL protocol instance that does not contain any network IO methods. This class is typically used by framework authors that want to implement asynchronous IO for SSL through memory buffers.",
+    "previous": "En reducerad variant av :class:`SSLSocket` som representerar en SSL-protokollinstans som inte innehåller några IO-metoder för nätverk. Den här klassen används vanligtvis av ramverksförfattare som vill implementera asynkron IO för SSL via minnesbuffertar.",
+    "proposal": "En reducerad variant av :class:`SSLSocket` som representerar en SSL-protokollinstans som inte innehåller några nätverksmetoder för I/O. Den här klassen används vanligtvis av ramverksförfattare som vill implementera asynkron IO för SSL via minnesbuffertar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:275afca7953d80a4fe6fed39240983b3:l:sv",
+    "source": "This class implements an interface on top of a low-level SSL object as implemented by OpenSSL. This object captures the state of an SSL connection but does not provide any network IO itself. IO needs to be performed through separate \"BIO\" objects which are OpenSSL's IO abstraction layer.",
+    "previous": "Den här klassen implementerar ett gränssnitt ovanpå ett SSL-objekt på låg nivå som implementeras av OpenSSL. Detta objekt fångar upp tillståndet för en SSL-anslutning men tillhandahåller inte någon egen nätverks-IO. IO måste utföras genom separata \"BIO\"-objekt som är OpenSSL:s abstraktionslager för IO.",
+    "proposal": "Den här klassen implementerar ett gränssnitt ovanpå ett SSL-objekt på låg nivå som implementeras av OpenSSL. Detta objekt representerar tillståndet för en SSL-anslutning men tillhandahåller inte någon egen nätverks-IO. IO måste utföras genom separata \"BIO\"-objekt som är OpenSSL:s abstraktionslager för IO.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:35401477e76b1b65432209dafad111ed:l:sv",
+    "source": "This class has no public constructor.  An :class:`SSLObject` instance must be created using the :meth:`~SSLContext.wrap_bio` method. This method will create the :class:`SSLObject` instance and bind it to a pair of BIOs. The *incoming* BIO is used to pass data from Python to the SSL protocol instance, while the *outgoing* BIO is used to pass data the other way around.",
+    "previous": "Denna klass har ingen offentlig konstruktör.  En instans av :class:`SSLObject` måste skapas med hjälp av metoden :meth:`~SSLContext.wrap_bio`. Denna metod skapar :class:`SSLObject`\\-instansen och binder den till ett par BIO:er. Den *inkommande* BIO används för att skicka data från Python till SSL-protokollinstansen, medan den *utgående* BIO används för att skicka data åt andra hållet.",
+    "proposal": "Denna klass har ingen offentlig konstruktör.  En instans av :class:`SSLObject` måste skapas med hjälp av metoden :meth:`~SSLContext.wrap_bio`. Denna metod skapar :class:`SSLObject`\\-instansen och binder den till ett par BIO:er. Den *inkommande* BIO används för att skicka data från Python till SSL-protokollinstansen, medan den *utgående* BIO används för att skicka data åt andra hållet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:69ef0bcb5c244a489c631231dbdb9676:l:sv",
+    "source": "The following methods are available:",
+    "previous": "Följande metoder finns tillgängliga:",
+    "proposal": "Följande metoder finns tillgängliga:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:216f9eef8cd517fe28954053614856d1:l:sv",
+    "source": "When compared to :class:`SSLSocket`, this object lacks the following features:",
+    "previous": "Jämfört med :class:`SSLSocket` saknar detta objekt följande egenskaper:",
+    "proposal": "Jämfört med :class:`SSLSocket` saknar detta objekt följande egenskaper:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:d298fa89192648cd8e3b61cc3e616094:l:sv",
+    "source": "There is no *do_handshake_on_connect* machinery. You must always manually call :meth:`~SSLSocket.do_handshake` to start the handshake.",
+    "previous": "Det finns ingen *do_handshake_on_connect*-mekanism. Du måste alltid manuellt anropa :meth:`~SSLSocket.do_handshake` för att starta handskakningen.",
+    "proposal": "Det finns ingen *do_handshake_on_connect*-mekanism. Du måste alltid manuellt anropa :meth:`~SSLSocket.do_handshake` för att starta handskakningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:bf2032d1fbef6c1d9e39128653d9491f:l:sv",
+    "source": "There is no handling of *suppress_ragged_eofs*. All end-of-file conditions that are in violation of the protocol are reported via the :exc:`SSLEOFError` exception.",
+    "previous": "Det finns ingen hantering av *suppress_ragged_eofs*. Alla villkor för filändar som bryter mot protokollet rapporteras via undantaget :exc:`SSLEOFError`.",
+    "proposal": "Det finns ingen hantering av *suppress_ragged_eofs*. Alla villkor för filändar som bryter mot protokollet rapporteras via undantaget :exc:`SSLEOFError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:a733180990bfa610595a6881f1ba90b5:l:sv",
+    "source": "The method :meth:`~SSLSocket.unwrap` call does not return anything, unlike for an SSL socket where it returns the underlying socket.",
+    "previous": "Anropet till metoden :meth:`~SSLSocket.unwrap` returnerar ingenting, till skillnad från en SSL-socket där den underliggande sockeln returneras.",
+    "proposal": "Anropet till metoden :meth:`~SSLSocket.unwrap` returnerar ingenting, till skillnad från en SSL-socket där den underliggande sockeln returneras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:6d7b0845b59360b37c60e1aea9759a68:l:sv",
+    "source": "The *server_name_callback* callback passed to :meth:`SSLContext.set_servername_callback` will get an :class:`SSLObject` instance instead of a :class:`SSLSocket` instance as its first parameter.",
+    "previous": "Den *server_name_callback* callback som skickas till :meth:`SSLContext.set_servername_callback` kommer att få en :class:`SSLObject`\\-instans istället för en :class:`SSLSocket`\\-instans som sin första parameter.",
+    "proposal": "Den *server_name_callback* callback som skickas till :meth:`SSLContext.set_servername_callback` kommer att få en :class:`SSLObject`\\-instans istället för en :class:`SSLSocket`\\-instans som sin första parameter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:2a74139787a1f9eff4302a751e987666:l:sv",
+    "source": "Some notes related to the use of :class:`SSLObject`:",
+    "previous": "Några anteckningar relaterade till användningen av :class:`SSLObject`:",
+    "proposal": "Några anteckningar relaterade till användningen av :class:`SSLObject`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:4efb8437440e9eec2f72cbeed4f87a18:l:sv",
+    "source": "All IO on an :class:`SSLObject` is :ref:`non-blocking <ssl-nonblocking>`. This means that for example :meth:`~SSLSocket.read` will raise an :exc:`SSLWantReadError` if it needs more data than the incoming BIO has available.",
+    "previous": "All IO på ett :class:`SSLObject` är :ref:`icke-blockerande <ssl-nonblocking>`. Detta innebär att till exempel :meth:`~SSLSocket.read` kommer att ge upphov till ett :exc:`SSLWantReadError` om det behöver mer data än vad det inkommande IO:t har tillgängligt.",
+    "proposal": "All I/O på ett :class:`SSLObject` är :ref:`icke-blockerande <ssl-nonblocking>`. Detta innebär att till exempel :meth:`~SSLSocket.read` kommer att ge upphov till ett :exc:`SSLWantReadError` om det behöver mer data än vad det inkommande IO:t har tillgängligt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:c97af57abc794852d32369c559ce18f3:l:sv",
+    "source": ":class:`SSLObject` instances must be created with :meth:`~SSLContext.wrap_bio`. In earlier versions, it was possible to create instances directly. This was never documented or officially supported.",
+    "previous": ":class:`SSLObject`\\-instanser måste skapas med :meth:`~SSLContext.wrap_bio`. I tidigare versioner var det möjligt att skapa instanser direkt. Detta har aldrig dokumenterats eller fått officiellt stöd.",
+    "proposal": ":class:`SSLObject`\\-instanser måste skapas med :meth:`~SSLContext.wrap_bio`. I tidigare versioner var det möjligt att skapa instanser direkt. Detta har aldrig dokumenterats eller fått officiellt stöd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:e0dcd558c3bca115526cfa82cab45c0d:l:sv",
+    "source": "An SSLObject communicates with the outside world using memory buffers. The class :class:`MemoryBIO` provides a memory buffer that can be used for this purpose.  It wraps an OpenSSL memory BIO (Basic IO) object:",
+    "previous": "Ett SSLObject kommunicerar med omvärlden med hjälp av minnesbuffertar. Klassen :class:`MemoryBIO` tillhandahåller en minnesbuffert som kan användas för detta ändamål.  Den omsluter ett OpenSSL-minne BIO-objekt (Basic IO):",
+    "proposal": "Ett SSLObject kommunicerar med omvärlden med hjälp av minnesbuffertar. Klassen :class:`MemoryBIO` tillhandahåller en minnesbuffert som kan användas för detta ändamål.  Den omsluter ett OpenSSL-minne BIO-objekt (Basic IO):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:ed32d68912e212758c69f5beadc9efc6:l:sv",
+    "source": "A memory buffer that can be used to pass data between Python and an SSL protocol instance.",
+    "previous": "En minnesbuffert som kan användas för att skicka data mellan Python och en SSL-protokollinstans.",
+    "proposal": "En minnesbuffert som kan användas för att skicka data mellan Python och en SSL-protokollinstans.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:8a2bb194367b7f704fe4797452531960:l:sv",
+    "source": "Return the number of bytes currently in the memory buffer.",
+    "previous": "Returnerar antalet bytes som för närvarande finns i minnesbufferten.",
+    "proposal": "Returnerar antalet bytes som för närvarande finns i minnesbufferten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:6787abb5a5a0b678cbe2b9d3af94bf5b:l:sv",
+    "source": "A boolean indicating whether the memory BIO is current at the end-of-file position.",
+    "previous": "En boolean som anger om minnet BIO är aktuellt vid filens slutposition.",
+    "proposal": "En boolesk variabel som anger om minnes-BIO:n befinner sig vid filslut.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:3843b5a95d5ab023eccd62ffa09d9396:l:sv",
+    "source": "Read up to *n* bytes from the memory buffer. If *n* is not specified or negative, all bytes are returned.",
+    "previous": "Läser upp till *n* bytes från minnesbufferten. Om *n* inte anges eller är negativ returneras alla byte.",
+    "proposal": "Läser upp till *n* byte från minnesbufferten. Om *n* inte anges eller är negativ returneras alla byte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:873372a6809cfe7775a6823204c4312b:l:sv",
+    "source": "Write the bytes from *buf* to the memory BIO. The *buf* argument must be an object supporting the buffer protocol.",
+    "previous": "Skriv bytena från *buf* till minnet BIO. Argumentet *buf* måste vara ett objekt som stöder buffertprotokollet.",
+    "proposal": "Skriv byten från *buf* till minnes-BIO:n. Argumentet *buf* måste vara ett objekt som stöder buffertprotokollet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:0b46f9c1b33270187b76f5d3a69daa61:l:sv",
+    "source": "The return value is the number of bytes written, which is always equal to the length of *buf*.",
+    "previous": "Returvärdet är antalet byte som skrivits, vilket alltid är lika med längden på *buf*.",
+    "proposal": "Returvärdet är antalet byte som skrivits, vilket alltid är lika med längden på *buf*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:dbf4181da5613f82c079c4a188647e7b:l:sv",
+    "source": "Write an EOF marker to the memory BIO. After this method has been called, it is illegal to call :meth:`~MemoryBIO.write`. The attribute :attr:`eof` will become true after all data currently in the buffer has been read.",
+    "previous": "Skriver en EOF-markör till minnet BIO. Efter att denna metod har anropats är det olagligt att anropa :meth:`~MemoryBIO.write`. Attributet :attr:`eof` kommer att bli sant efter att all data som för närvarande finns i bufferten har lästs.",
+    "proposal": "Skriver en EOF-markör till minnes-BIO:n. Efter att denna metod har anropats får man inte längre anropa :meth:`~MemoryBIO.write`. Attributet :attr:`eof` kommer att bli sant efter att all data som för närvarande finns i bufferten har lästs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:eaaa5cf1e9444ea224f106aa060de1b2:l:sv",
+    "source": "SSL session",
+    "previous": "SSL-session",
+    "proposal": "SSL-session",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:711c32fa655e91c703277f002225ed8e:l:sv",
+    "source": "Session object used by :attr:`~SSLSocket.session`.",
+    "previous": "Sessionsobjekt som används av :attr:`~SSLSocket.session`.",
+    "proposal": "Sessionsobjekt som används av :attr:`~SSLSocket.session`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:3b8b12f20aea9d73782475ed4d30000d:l:sv",
+    "source": "Security considerations",
+    "previous": "Överväganden om säkerhet",
+    "proposal": "Överväganden om säkerhet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:62125c05b8b183ea5295cec76add0d5a:l:sv",
+    "source": "Best defaults",
+    "previous": "Bästa standardvärden",
+    "proposal": "Bästa standardvärden",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:7a8448a3926f871a843147603359b4f6:l:sv",
+    "source": "For **client use**, if you don't have any special requirements for your security policy, it is highly recommended that you use the :func:`create_default_context` function to create your SSL context. It will load the system's trusted CA certificates, enable certificate validation and hostname checking, and try to choose reasonably secure protocol and cipher settings.",
+    "previous": "För **klientanvändning**, om du inte har några särskilda krav på din säkerhetspolicy, rekommenderas starkt att du använder funktionen :func:`create_default_context` för att skapa din SSL-kontext. Den kommer att ladda systemets betrodda CA-certifikat, aktivera certifikatvalidering och värdnamnskontroll och försöka välja rimligt säkra protokoll- och chifferinställningar.",
+    "proposal": "För **klientbruk**, om du inte har några särskilda krav på din säkerhetspolicy, rekommenderas starkt att du använder funktionen :func:`create_default_context` för att skapa din SSL-kontext. Den kommer att ladda systemets betrodda CA-certifikat, aktivera certifikatvalidering och värdnamnskontroll och försöka välja rimligt säkra protokoll- och chifferinställningar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:ff04077b308525072a4918c316d13ff6:l:sv",
+    "source": "For example, here is how you would use the :class:`smtplib.SMTP` class to create a trusted, secure connection to a SMTP server::",
+    "previous": "Så här kan du till exempel använda klassen :class:`smtplib.SMTP` för att skapa en betrodd, säker anslutning till en SMTP-server::",
+    "proposal": "Så här kan du till exempel använda klassen :class:`smtplib.SMTP` för att skapa en betrodd, säker anslutning till en SMTP-server::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:13aa871fa6b88bec353d466282068de4:l:sv",
+    "source": "If a client certificate is needed for the connection, it can be added with :meth:`SSLContext.load_cert_chain`.",
+    "previous": "Om det behövs ett klientcertifikat för anslutningen kan det läggas till med :meth:`SSLContext.load_cert_chain`.",
+    "proposal": "Om det behövs ett klientcertifikat för anslutningen kan det läggas till med :meth:`SSLContext.load_cert_chain`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:4a812c9090b41b05d6c4e5f60ef9074b:l:sv",
+    "source": "By contrast, if you create the SSL context by calling the :class:`SSLContext` constructor yourself, it will not have certificate validation nor hostname checking enabled by default.  If you do so, please read the paragraphs below to achieve a good security level.",
+    "previous": "Om du däremot skapar SSL-kontexten genom att anropa :class:`SSLContext`\\-konstruktören själv, kommer den inte att ha certifikatvalidering eller kontroll av värdnamn aktiverat som standard.  Om du gör det bör du läsa nedanstående stycken för att uppnå en bra säkerhetsnivå.",
+    "proposal": "Om du däremot skapar SSL-kontexten genom att anropa :class:`SSLContext`\\-konstruktören själv, kommer den inte ha certifikatvalidering eller kontroll av värdnamn aktiverat som standard.  Om du gör det bör du läsa nedanstående stycken för att uppnå en bra säkerhetsnivå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:bf0eb3dd756e50477bf3c6cdd10bc093:l:sv",
+    "source": "Manual settings",
+    "previous": "Manuella inställningar",
+    "proposal": "Manuella inställningar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:1f7c777c00dadfbcbc5d77de0d472717:l:sv",
+    "source": "Verifying certificates",
+    "previous": "Verifiering av certifikat",
+    "proposal": "Verifiering av certifikat",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:6e200135cfc70e12d1f22aecde85758b:l:sv",
+    "source": "When calling the :class:`SSLContext` constructor directly, :const:`CERT_NONE` is the default.  Since it does not authenticate the other peer, it can be insecure, especially in client mode where most of the time you would like to ensure the authenticity of the server you're talking to. Therefore, when in client mode, it is highly recommended to use :const:`CERT_REQUIRED`.  However, it is in itself not sufficient; you also have to check that the server certificate, which can be obtained by calling :meth:`SSLSocket.getpeercert`, matches the desired service.  For many protocols and applications, the service can be identified by the hostname. This common check is automatically performed when :attr:`SSLContext.check_hostname` is enabled.",
+    "previous": "Vid direkt anrop av :class:`SSLContext`\\-konstruktören är :const:`CERT_NONE` standard.  Eftersom den inte autentiserar den andra motparten kan det vara osäkert, särskilt i klientläge där du för det mesta vill säkerställa att servern du pratar med är äkta. I klientläge rekommenderas därför starkt att använda :const:`CERT_REQUIRED`.  Det är dock inte tillräckligt i sig. Du måste också kontrollera att servercertifikatet, som kan erhållas genom att anropa :meth:`SSLSocket.getpeercert`, matchar den önskade tjänsten.  För många protokoll och applikationer kan tjänsten identifieras med hjälp av värdnamnet. Denna vanliga kontroll utförs automatiskt när :attr:`SSLContext.check_hostname` är aktiverad.",
+    "proposal": "Vid direkt anrop av :class:`SSLContext`\\-konstruktören är :const:`CERT_NONE` standard.  Eftersom den inte autentiserar den andra motparten kan det vara osäkert, särskilt i klientläge där du för det mesta vill säkerställa att servern du pratar med är äkta. I klientläge rekommenderas därför starkt att använda :const:`CERT_REQUIRED`.  Det är dock inte tillräckligt i sig. Du måste också kontrollera att servercertifikatet, som kan erhållas genom att anropa :meth:`SSLSocket.getpeercert`, matchar den önskade tjänsten.  För många protokoll och applikationer kan tjänsten identifieras med hjälp av värdnamnet. Denna vanliga kontroll utförs automatiskt när :attr:`SSLContext.check_hostname` är aktiverad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:a86497e551457a395380957918d37e1a:l:sv",
+    "source": "In server mode, if you want to authenticate your clients using the SSL layer (rather than using a higher-level authentication mechanism), you'll also have to specify :const:`CERT_REQUIRED` and similarly check the client certificate.",
+    "previous": "Om du i serverläget vill autentisera dina klienter med hjälp av SSL-lagret (i stället för att använda en autentiseringsmekanism på högre nivå) måste du också ange :const:`CERT_REQUIRED` och kontrollera klientcertifikatet på samma sätt.",
+    "proposal": "Om du i serverläget vill autentisera dina klienter med hjälp av SSL-lagret (i stället för att använda en autentiseringsmekanism på högre nivå) måste du också ange :const:`CERT_REQUIRED` och kontrollera klientcertifikatet på samma sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:e504e78cabaf4787518456e7fd5836a2:l:sv",
+    "source": "Protocol versions",
+    "previous": "Protokollversioner",
+    "proposal": "Protokollversioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:4655b0df06d7a86fce4cb65c7ef872df:l:sv",
+    "source": "SSL versions 2 and 3 are considered insecure and are therefore dangerous to use.  If you want maximum compatibility between clients and servers, it is recommended to use :const:`PROTOCOL_TLS_CLIENT` or :const:`PROTOCOL_TLS_SERVER` as the protocol version. SSLv2 and SSLv3 are disabled by default.",
+    "previous": "SSL version 2 och 3 anses vara osäkra och är därför farliga att använda.  Om du vill ha maximal kompatibilitet mellan klienter och servrar rekommenderas det att du använder :const:`PROTOCOL_TLS_CLIENT` eller :const:`PROTOCOL_TLS_SERVER` som protokollversion. SSLv2 och SSLv3 är inaktiverade som standard.",
+    "proposal": "SSL-versionerna 2 och 3 anses vara osäkra och är därför farliga att använda.  Om du vill ha maximal kompatibilitet mellan klienter och servrar rekommenderas det att du använder :const:`PROTOCOL_TLS_CLIENT` eller :const:`PROTOCOL_TLS_SERVER` som protokollversion. SSLv2 och SSLv3 är inaktiverade som standard.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:0bdd34356e368d58e64fcf83d0450df4:l:sv",
+    "source": "Cipher selection",
+    "previous": "Val av chiffer",
+    "proposal": "Val av chiffer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:e14c9f8c9964fb710030900a48b39c6b:l:sv",
+    "source": "If you have advanced security requirements, fine-tuning of the ciphers enabled when negotiating a SSL session is possible through the :meth:`SSLContext.set_ciphers` method.  Starting from Python 3.2.3, the ssl module disables certain weak ciphers by default, but you may want to further restrict the cipher choice. Be sure to read OpenSSL's documentation about the `cipher list format <https://docs.openssl.org/1.1.1/man1/ciphers/#cipher-list-format>`_. If you want to check which ciphers are enabled by a given cipher list, use :meth:`SSLContext.get_ciphers` or the ``openssl ciphers`` command on your system.",
+    "previous": "Om du har avancerade säkerhetskrav är det möjligt att finjustera de chiffer som aktiveras när du förhandlar om en SSL-session genom metoden :meth:`SSLContext.set_ciphers`.  Från och med Python 3.2.3 inaktiverar ssl-modulen vissa svaga chiffer som standard, men du kanske vill begränsa valet av chiffer ytterligare. Se till att läsa OpenSSL:s dokumentation om formatet för `cipher list <https://docs.openssl.org/1.1.1/man1/ciphers/#cipher-list-format>`_. Om du vill kontrollera vilka chiffer som aktiveras av en viss chifferlista, använd :meth:`SSLContext.get_ciphers` eller kommandot ``openssl ciphers`` på ditt system.",
+    "proposal": "Om du har avancerade säkerhetskrav är det möjligt att finjustera de chiffer som aktiveras vid förhandling om en SSL-session genom metoden :meth:`SSLContext.set_ciphers`.  Från och med Python 3.2.3 inaktiverar ssl-modulen vissa svaga chiffer som standard, men du kanske vill begränsa valet av chiffer ytterligare. Se till att läsa OpenSSL:s dokumentation om formatet för `cipher list <https://docs.openssl.org/1.1.1/man1/ciphers/#cipher-list-format>`_. Om du vill kontrollera vilka chiffer som aktiveras av en viss chifferlista, använd :meth:`SSLContext.get_ciphers` eller kommandot ``openssl ciphers`` på ditt system.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
