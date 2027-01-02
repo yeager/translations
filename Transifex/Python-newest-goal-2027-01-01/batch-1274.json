@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:a8c88d0773c944e98fecfa48ec572776:l:sv",
+    "source": ":data:`typing.TypeVarTuple`, introduced by a name prefixed with a single asterisk (e.g., ``*Ts``). Semantically, this stands for a tuple of any number of types.",
+    "previous": ":data:`typing.TypeVarTuple`, inleds med ett namn som föregås av en asterisk (t.ex. ``*Ts``). Semantiskt står detta för en tupel av valfritt antal typer.",
+    "proposal": ":data:`typing.TypeVarTuple`, inleds med ett namn som föregås av en asterisk (t.ex. ``*Ts``). Semantiskt står detta för en tupel av valfritt antal typer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:58816d1bb5f27656c6ea218976cccb16:l:sv",
+    "source": ":data:`typing.ParamSpec`, introduced by a name prefixed with two asterisks (e.g., ``**P``). Semantically, this stands for the parameters of a callable.",
+    "previous": ":data:`typing.ParamSpec`, inleds med ett namn som föregås av två asterisker (t.ex. ``**P``). Semantiskt står detta för parametrarna för en callable.",
+    "proposal": ":data:`typing.ParamSpec`, inleds med ett namn som föregås av två asterisker (t.ex. ``**P``). Semantiskt står detta för parametrarna för ett anropbart objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:1da463e1d266a699821a25e0854c467d:l:sv",
+    "source": ":data:`typing.TypeVar` declarations can define *bounds* and *constraints* with a colon (``:``) followed by an expression. A single expression after the colon indicates a bound (e.g. ``T: int``). Semantically, this means that the :data:`!typing.TypeVar` can only represent types that are a subtype of this bound. A parenthesized tuple of expressions after the colon indicates a set of constraints (e.g. ``T: (str, bytes)``). Each member of the tuple should be a type (again, this is not enforced at runtime). Constrained type variables can only take on one of the types in the list of constraints.",
+    "previous": ":data:`typing.TypeVar`\\-deklarationer kan definiera *gränser* och *begränsningar* med ett kolon (``:``) följt av ett uttryck. Ett enda uttryck efter kolon anger en bound (t.ex. ``T: int``). Semantiskt innebär detta att :data:`!typing.TypeVar` endast kan representera typer som är en subtyp av denna bound. En parentesförsedd tupel av uttryck efter kolon anger en uppsättning begränsningar (t.ex. ``T: (str, bytes)``). Varje medlem i tupeln bör vara en typ (återigen, detta verkställs inte vid körning). Variabler av typen Constrained kan bara anta en av typerna i listan med begränsningar.",
+    "proposal": "Deklarationer av :data:`typing.TypeVar` kan ange *gränser* och *begränsningar* med kolon (``:``) följt av ett uttryck. Ett enda uttryck efter kolon anger en gräns (t.ex. ``T: int``). Det innebär att :data:`!typing.TypeVar` bara kan representera typer som är undertyper till denna gräns. En tupel med uttryck inom parentes efter kolon anger en uppsättning begränsningar (t.ex. ``T: (str, bytes)``). Varje element i tupeln bör vara en typ, vilket inte kontrolleras vid körning. Begränsade typvariabler kan bara anta en av typerna i listan med begränsningar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:0a99b7b03baf7f662ad41d06557b4182:l:sv",
+    "source": "For :data:`!typing.TypeVar`\\ s declared using the type parameter list syntax, the bound and constraints are not evaluated when the generic object is created, but only when the value is explicitly accessed through the attributes ``__bound__`` and ``__constraints__``. To accomplish this, the bounds or constraints are evaluated in a separate :ref:`annotation scope <annotation-scopes>`.",
+    "previous": "För :data:`!typing.TypeVar`` som deklareras med hjälp av syntaxen för typ-parameterlistan utvärderas inte bindningarna och begränsningarna när det generiska objektet skapas, utan endast när värdet uttryckligen nås via attributen ``__bound__`` och ``__constraints__``. För att åstadkomma detta utvärderas gränserna eller begränsningarna i en separat :ref:`annotation scope <annotation-scopes>`.",
+    "proposal": "För :data:`!typing.TypeVar` som deklareras med typparameterlistans syntax utvärderas gränsen och begränsningarna inte när det generiska objektet skapas, utan först när värdet uttryckligen hämtas via attributen ``__bound__`` och ``__constraints__``. Därför utvärderas gränserna eller begränsningarna i en separat :ref:`annotation scope <annotation-scopes>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:a052c31bf55d6297d2bf5e53bca8015d:l:sv",
+    "source": ":data:`typing.TypeVarTuple`\\ s and :data:`typing.ParamSpec`\\ s cannot have bounds or constraints.",
+    "previous": ":data:`typing.TypeVarTuple` s och :data:`typing.ParamSpec` s kan inte ha gränser eller begränsningar.",
+    "proposal": ":data:`typing.TypeVarTuple`-objekt och :data:`typing.ParamSpec`-objekt kan inte ha gränser eller begränsningar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:01d4f8df47d8b2cbbda9af23ab0d683a:l:sv",
+    "source": "All three flavors of type parameters can also have a *default value*, which is used when the type parameter is not explicitly provided. This is added by appending a single equals sign (``=``) followed by an expression. Like the bounds and constraints of type variables, the default value is not evaluated when the object is created, but only when the type parameter's ``__default__`` attribute is accessed. To this end, the default value is evaluated in a separate :ref:`annotation scope <annotation-scopes>`. If no default value is specified for a type parameter, the ``__default__`` attribute is set to the special sentinel object :data:`typing.NoDefault`.",
+    "previous": "Alla tre typerna av typparametrar kan också ha ett *standardvärde*, som används när typparametern inte anges explicit. Detta läggs till genom att lägga till ett enda likhetstecken (``=``) följt av ett uttryck. Precis som typvariablernas gränser och begränsningar utvärderas inte standardvärdet när objektet skapas, utan först när typparameterns attribut ``__default__`` används. Därför utvärderas standardvärdet i en separat :ref:`annotation scope <annotation-scopes>`. Om inget standardvärde anges för en typparameter sätts attributet ``__default__`` till det speciella sentinel-objektet :data:`typing.NoDefault`.",
+    "proposal": "Alla tre typerna av typparametrar kan också ha ett *standardvärde*, som används när typparametern inte anges explicit. Detta läggs till genom att lägga till ett enda likhetstecken (``=``) följt av ett uttryck. Precis som typvariablernas gränser och begränsningar utvärderas inte standardvärdet när objektet skapas, utan först när typparameterns attribut ``__default__`` hämtas. Därför utvärderas standardvärdet i en separat :ref:`annotation scope <annotation-scopes>`. Om inget standardvärde anges för en typparameter sätts attributet ``__default__`` till det speciella markörobjektet :data:`typing.NoDefault`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:1532e6d41735dd6f7ab2f12dedb1374a:l:sv",
+    "source": "The following example indicates the full set of allowed type parameter declarations::",
+    "previous": "Följande exempel visar hela uppsättningen av tillåtna deklarationer av typparametrar::",
+    "proposal": "Följande exempel visar hela uppsättningen av tillåtna deklarationer av typparametrar::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:fc3b1fc6de5b1b5977960435e94ea2ab:l:sv",
+    "source": "Generic functions",
+    "previous": "Generiska funktioner",
+    "proposal": "Generiska funktioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:708d95f234aa61e496e682b1366bd58b:l:sv",
+    "source": "Generic functions are declared as follows::",
+    "previous": "Generiska funktioner deklareras på följande sätt::",
+    "proposal": "Generiska funktioner deklareras på följande sätt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:603a982be8b5e2fae060fdf4c839d5c3:l:sv",
+    "source": "def func[T](arg: T): ...",
+    "previous": "def func[T](arg: T): ...",
+    "proposal": "def func[T](arg: T): ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:5c62d5c41b7aea1ce62d9433256526ef:l:sv",
+    "source": "This syntax is equivalent to::",
+    "previous": "Denna syntax är likvärdig med::",
+    "proposal": "Denna syntax är likvärdig med::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:e33ba4a33f72b60556f396472ddaf26d:l:sv",
+    "source": "annotation-def TYPE_PARAMS_OF_func():\n    T = typing.TypeVar(\"T\")\n    def func(arg: T): ...\n    func.__type_params__ = (T,)\n    return func\nfunc = TYPE_PARAMS_OF_func()",
+    "previous": "annotation-def TYPE_PARAMS_OF_func():\n    T = typing.TypeVar(\"T\")\n    def func(arg: T): ...\n    func.__type_params__ = (T,)\n    returnera func\nfunc = TYPE_PARAMS_OF_func()",
+    "proposal": "annotation-def TYPE_PARAMS_OF_func():\n    T = typing.TypeVar(\"T\")\n    def func(arg: T): ...\n    func.__type_params__ = (T,)\n    return func\nfunc = TYPE_PARAMS_OF_func()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:394b2674fb3a6cf2413b437b1507bae7:l:sv",
+    "source": "Here ``annotation-def`` indicates an :ref:`annotation scope <annotation-scopes>`, which is not actually bound to any name at runtime. (One other liberty is taken in the translation: the syntax does not go through attribute access on the :mod:`typing` module, but creates an instance of :data:`typing.TypeVar` directly.)",
+    "previous": "Här anger ``annotation-def`` en :ref:`annotation scope <annotation-scopes>`, som inte är bunden till något namn vid körning. (En annan frihet tas i översättningen: syntaxen går inte genom attributåtkomst på modulen :mod:`typing`, utan skapar en instans av :data:`typing.TypeVar` direkt)",
+    "proposal": "Här anger ``annotation-def`` en :ref:`annotation scope <annotation-scopes>`, som inte är bunden till något namn vid körning. (En annan frihet tas i översättningen: syntaxen går inte genom attributåtkomst på modulen :mod:`typing`, utan skapar en instans av :data:`typing.TypeVar` direkt)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:1eef6dfe8f882060221234b38cec3ca4:l:sv",
+    "source": "The annotations of generic functions are evaluated within the annotation scope used for declaring the type parameters, but the function's defaults and decorators are not.",
+    "previous": "Annoteringarna för generiska funktioner utvärderas inom det annoteringsområde som används för att deklarera typparametrarna, men det gör inte funktionens standardvärden och dekoratorer.",
+    "proposal": "Annoteringarna för generiska funktioner utvärderas inom det annoteringsområde som används för att deklarera typparametrarna, men funktionens standardvärden och dekoratorer utvärderas inte där.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:a52ab8072432d2d5a2985593485b4b2b:l:sv",
+    "source": "The following example illustrates the scoping rules for these cases, as well as for additional flavors of type parameters::",
+    "previous": "Följande exempel illustrerar scopingreglerna för dessa fall, samt för ytterligare varianter av typparametrar::",
+    "proposal": "Följande exempel illustrerar räckviddsreglerna för dessa fall, samt för ytterligare varianter av typparametrar::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:50ae4cce47ad0b586f03d4dd1ed5728c:l:sv",
+    "source": "@decorator\ndef func[T: int, *Ts, **P](*args: *Ts, arg: Callable[P, T] = some_default):\n    ...",
+    "previous": "@dekorator\ndef func[T: int, *Ts, **P](*args: *Ts, arg: Callable[P, T] = some_default):\n    ...",
+    "proposal": "@decorator\ndef func[T: int, *Ts, **P](*args: *Ts, arg: Callable[P, T] = some_default):\n    ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:85ce0094f241a7732af39edacc0c8ebd:l:sv",
+    "source": "Except for the :ref:`lazy evaluation <lazy-evaluation>` of the :class:`~typing.TypeVar` bound, this is equivalent to::",
+    "previous": "Med undantag för :ref:`lazy evaluation <lazy-evaluation>` av :class:`~typing.TypeVar`\\-bindningen, är detta likvärdigt med::",
+    "proposal": "Med undantag för :ref:`lazy evaluation <lazy-evaluation>` av :class:`~typing.TypeVar`\\-bindningen, är detta likvärdigt med::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:f7ecf0aca4e3b62ebbb2654cfac51a6a:l:sv",
+    "source": "DEFAULT_OF_arg = some_default\n\nannotation-def TYPE_PARAMS_OF_func():\n\n    annotation-def BOUND_OF_T():\n        return int\n    # In reality, BOUND_OF_T() is evaluated only on demand.\n    T = typing.TypeVar(\"T\", bound=BOUND_OF_T())\n\n    Ts = typing.TypeVarTuple(\"Ts\")\n    P = typing.ParamSpec(\"P\")\n\n    def func(*args: *Ts, arg: Callable[P, T] = DEFAULT_OF_arg):\n        ...\n\n    func.__type_params__ = (T, Ts, P)\n    return func\nfunc = decorator(TYPE_PARAMS_OF_func())",
+    "previous": "DEFAULT_OF_arg = någon_default\n\nannotation-def TYPE_PARAMS_OF_func():\n\n    annotation-def BOUND_OF_T():\n        returnera int\n    # I verkligheten utvärderas BOUND_OF_T() endast på begäran.\n    T = typing.TypeVar(\"T\", bound=BOUND_OF_T())\n\n    Ts = typing.TypeVarTuple(\"Ts\")\n    P = typing.ParamSpec(\"P\")\n\n    def func(*args: *Ts, arg: Callable[P, T] = DEFAULT_OF_arg):\n        ...\n\n    func.__type_params__ = (T, Ts, P)\n    returnera func\nfunc = dekorator(TYPE_PARAMS_OF_func())",
+    "proposal": "DEFAULT_OF_arg = some_default\n\nannotation-def TYPE_PARAMS_OF_func():\n\n    annotation-def BOUND_OF_T():\n        return int\n    # I verkligheten, BOUND_OF_T() utvärderas endast vid behov.\n    T = typing.TypeVar(\"T\", bound=BOUND_OF_T())\n\n    Ts = typing.TypeVarTuple(\"Ts\")\n    P = typing.ParamSpec(\"P\")\n\n    def func(*args: *Ts, arg: Callable[P, T] = DEFAULT_OF_arg):\n        ...\n\n    func.__type_params__ = (T, Ts, P)\n    return func\nfunc = decorator(TYPE_PARAMS_OF_func())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:86d9988d87e1863c8ab22839c256c007:l:sv",
+    "source": "The capitalized names like ``DEFAULT_OF_arg`` are not actually bound at runtime.",
+    "previous": "De versala namnen som ``DEFAULT_OF_arg`` är faktiskt inte bundna vid körning.",
+    "proposal": "De versala namnen som ``DEFAULT_OF_arg`` är faktiskt inte bundna vid körning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:4313d5a5bbfe37136a4e059b1b644cf7:l:sv",
+    "source": "Generic classes",
+    "previous": "Generiska klasser",
+    "proposal": "Generiska klasser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:6762a6c1fed986743e45747cdf0d20aa:l:sv",
+    "source": "Generic classes are declared as follows::",
+    "previous": "Generiska klasser deklareras på följande sätt::",
+    "proposal": "Generiska klasser deklareras på följande sätt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:f296254e3b2b045e9b8967a921808337:l:sv",
+    "source": "class Bag[T]: ...",
+    "previous": "class Bag[T]: ...",
+    "proposal": "class Bag[T]: ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:14c5a1a7d89724afcc21b0b04e7130bf:l:sv",
+    "source": "annotation-def TYPE_PARAMS_OF_Bag():\n    T = typing.TypeVar(\"T\")\n    class Bag(typing.Generic[T]):\n        __type_params__ = (T,)\n        ...\n    return Bag\nBag = TYPE_PARAMS_OF_Bag()",
+    "previous": "annotation-def TYPE_PARAMS_OF_Bag():\n    T = typing.TypeVar(\"T\")\n    class Bag(typing.Generic[T]):\n        __type_params__ = (T,)\n        ...\n    returnera Bag\nBag = TYPE_PARAMS_OF_Bag()",
+    "proposal": "annotation-def TYPE_PARAMS_OF_Bag():\n    T = typing.TypeVar(\"T\")\n    class Bag(typing.Generic[T]):\n        __type_params__ = (T,)\n        ...\n    return Bag\nBag = TYPE_PARAMS_OF_Bag()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:524bfd3fad5b485db35633b04926521d:l:sv",
+    "source": "Here again ``annotation-def`` (not a real keyword) indicates an :ref:`annotation scope <annotation-scopes>`, and the name ``TYPE_PARAMS_OF_Bag`` is not actually bound at runtime.",
+    "previous": "Även här anger ``annotation-def`` (inte ett riktigt nyckelord) en :ref:`annotation scope <annotation-scopes>`, och namnet ``TYPE_PARAMS_OF_Bag`` är inte faktiskt bundet vid körning.",
+    "proposal": "Även här anger ``annotation-def`` (inte ett riktigt nyckelord) en :ref:`annotation scope <annotation-scopes>`, och namnet ``TYPE_PARAMS_OF_Bag`` är inte faktiskt bundet vid körning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:fe4b3c3db4d35a56b7556649a58e7126:l:sv",
+    "source": "Generic classes implicitly inherit from :data:`typing.Generic`. The base classes and keyword arguments of generic classes are evaluated within the type scope for the type parameters, and decorators are evaluated outside that scope. This is illustrated by this example::",
+    "previous": "Generiska klasser ärver implicit från :data:`typing.Generic`. Basklasserna och nyckelordsargumenten för generiska klasser utvärderas inom typomfånget för typparametrarna, och dekoratorer utvärderas utanför detta omfång. Detta illustreras av detta exempel::",
+    "proposal": "Generiska klasser ärver implicit från :data:`typing.Generic`. Basklasserna och nyckelordsargumenten för generiska klasser utvärderas inom typomfånget för typparametrarna, och dekoratorer utvärderas utanför detta omfång. Detta illustreras av detta exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:57b3323e49e74d37df22611ff541692e:l:sv",
+    "source": "This is equivalent to::",
+    "previous": "Detta är likvärdigt med::",
+    "proposal": "Detta är likvärdigt med::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:bdbe6b516fff27e272b8cdc67bd5a904:l:sv",
+    "source": "annotation-def TYPE_PARAMS_OF_Bag():\n    T = typing.TypeVar(\"T\")\n    class Bag(Base[T], typing.Generic[T], arg=T):\n        __type_params__ = (T,)\n        ...\n    return Bag\nBag = decorator(TYPE_PARAMS_OF_Bag())",
+    "previous": "annotation-def TYPE_PARAMS_OF_Bag():\n    T = typing.TypeVar(\"T\")\n    class Bag(Base[T], typing.Generic[T], arg=T):\n        __type_params__ = (T,)\n        ...\n    return Bag\nBag = dekorator(TYPE_PARAMS_OF_Bag())",
+    "proposal": "annotation-def TYPE_PARAMS_OF_Bag():\n    T = typing.TypeVar(\"T\")\n    class Bag(Base[T], typing.Generic[T], arg=T):\n        __type_params__ = (T,)\n        ...\n    return Bag\nBag = decorator(TYPE_PARAMS_OF_Bag())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:7722f1eb2d84beb6eb6e81ccf92f94c4:l:sv",
+    "source": "Generic type aliases",
+    "previous": "Alias för generiska typer",
+    "proposal": "Alias för generiska typer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:49cad37970d289be1fce0da121432084:l:sv",
+    "source": "The :keyword:`type` statement can also be used to create a generic type alias::",
+    "previous": "Satsen :keyword:`type` kan också användas för att skapa ett generiskt typalias::",
+    "proposal": "Satsen :keyword:`type` kan också användas för att skapa ett generiskt typalias::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:89b21005606488ee576a59c86a3191cd:l:sv",
+    "source": "type ListOrSet[T] = list[T] | set[T]",
+    "previous": "typ ListOrSet[T] = list[T] | set[T]",
+    "proposal": "type ListOrSet[T] = list[T] | set[T]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:0408a67b6c40c54ff7a550b39820b893:l:sv",
+    "source": "Except for the :ref:`lazy evaluation <lazy-evaluation>` of the value, this is equivalent to::",
+    "previous": "Med undantag för :ref:`långsam utvärdering <lazy-evaluation>` av värdet, är detta likvärdigt med::",
+    "proposal": "Med undantag för :ref:`uppskjuten utvärdering <lazy-evaluation>` av värdet, är detta likvärdigt med::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:6a32646e663c478463cdfda97b71f3a7:l:sv",
+    "source": "annotation-def TYPE_PARAMS_OF_ListOrSet():\n    T = typing.TypeVar(\"T\")\n\n    annotation-def VALUE_OF_ListOrSet():\n        return list[T] | set[T]\n    # In reality, the value is lazily evaluated\n    return typing.TypeAliasType(\"ListOrSet\", VALUE_OF_ListOrSet(), type_params=(T,))\nListOrSet = TYPE_PARAMS_OF_ListOrSet()",
+    "previous": "annotation-def TYPE_PARAMS_OF_ListOrSet():\n    T = typing.TypeVar(\"T\")\n\n    annotation-def VALUE_OF_ListOrSet():\n        return list[T] | set[T]\n    # I verkligheten utvärderas värdet lättsinnigt\n    return typing.TypeAliasType(\"ListOrSet\", VALUE_OF_ListOrSet(), type_params=(T,))\nListOrSet = TYPE_PARAMS_OF_ListOrSet()",
+    "proposal": "annotation-def TYPE_PARAMS_OF_ListOrSet():\n    T = typing.TypeVar(\"T\")\n\n    annotation-def VALUE_OF_ListOrSet():\n        return list[T] | set[T]\n    # I verkligheten, the value is lazily evaluated\n    return typing.TypeAliasType(\"ListOrSet\", VALUE_OF_ListOrSet(), type_params=(T,))\nListOrSet = TYPE_PARAMS_OF_ListOrSet()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:41d39458f6baf43961a64c51a93a64bd:l:sv",
+    "source": "Here, ``annotation-def`` (not a real keyword) indicates an :ref:`annotation scope <annotation-scopes>`. The capitalized names like ``TYPE_PARAMS_OF_ListOrSet`` are not actually bound at runtime.",
+    "previous": "Här anger ``annotation-def`` (inte ett riktigt nyckelord) en :ref:`annotation scope <annotation-scopes>`. De versala namnen som ``TYPE_PARAMS_OF_ListOrSet`` är faktiskt inte bundna vid körning.",
+    "proposal": "Här anger ``annotation-def`` (inte ett riktigt nyckelord) en :ref:`annoteringsräckvidd <annotation-scopes>`. De versala namnen som ``TYPE_PARAMS_OF_ListOrSet`` är faktiskt inte bundna vid körning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:0ff8f09564f199f14ff7a19d17eeab3e:l:sv",
+    "source": "Annotations",
+    "previous": "Anteckningar",
+    "proposal": "Annoteringar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:89e9cd80f24dedcce0db7adf2c72235a:l:sv",
+    "source": "Annotations are now lazily evaluated by default.",
+    "previous": "Annotationer utvärderas nu lättsamt som standard.",
+    "proposal": "Annoteringar utvärderas nu som standard först när de behövs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:c9ff5c9987cbab0598d57e18bea0e911:l:sv",
+    "source": "Variables and function parameters may carry :term:`annotations <annotation>`, created by adding a colon after the name, followed by an expression::",
+    "previous": "Variabler och funktionsparametrar kan ha :term:`annotationer <annotation>`, som skapas genom att lägga till ett kolon efter namnet, följt av ett uttryck::",
+    "proposal": "Variabler och funktionsparametrar kan ha :term:`annotationer <annotation>`, som skapas genom att lägga till ett kolon efter namnet, följt av ett uttryck::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:e0dbe1aa34f49db1572def286b9b9548:l:sv",
+    "source": "x: annotation = 1\ndef f(param: annotation): ...",
+    "previous": "x: anteckning = 1\ndef f(param: annotation): ...",
+    "proposal": "x: annotation = 1\ndef f(param: annotation): ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:c3f2a79b802fd865c8a93dfec972170f:l:sv",
+    "source": "Functions may also carry a return annotation following an arrow::",
+    "previous": "Funktioner kan också ha en returannotering som följer en pil::",
+    "proposal": "Funktioner kan också ha en returannotering som följer en pil::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:4c924b8f2de56d6b4a1d49f490e2379e:l:sv",
+    "source": "def f() -> annotation: ...",
+    "previous": "def f() -> annotation: ...",
+    "proposal": "def f() -> annotation: ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--compound_stmts:s:871a5b782cfeb29de8b1137bf27746a0:l:sv",
+    "source": "By default, annotations are lazily evaluated in an :ref:`annotation scope <annotation-scopes>`. This means that they are not evaluated when the code containing the annotation is evaluated. Instead, the interpreter saves information that can be used to evaluate the annotation later if requested. The :mod:`annotationlib` module provides tools for evaluating annotations.",
+    "previous": "Som standard utvärderas annoteringar i ett :ref:`annotation scope <annotation-scopes>`. Detta innebär att de inte utvärderas när koden som innehåller annotationen utvärderas. Istället sparar tolken information som kan användas för att utvärdera annotationen senare om så begärs. Modulen :mod:`annotationlib` tillhandahåller verktyg för att utvärdera annotationer.",
+    "proposal": "Som standard utvärderas annoteringar först när de behövs i ett :ref:`annoteringsräckvidd <annotation-scopes>`. Detta innebär att de inte utvärderas när koden som innehåller annoteringen utvärderas. Istället sparar tolken information som kan användas för att utvärdera annoteringen senare om så begärs. Modulen :mod:`annotationlib` tillhandahåller verktyg för att utvärdera annotationer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
