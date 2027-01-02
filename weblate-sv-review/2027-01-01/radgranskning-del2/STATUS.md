@@ -9,7 +9,7 @@ Antal avser inventerade rader och dokumenterade radloggar. Radloggens täckning 
 | kicad | 154 / 37688 | 6 |
 | limusic | 4557 / 4610 | 21 |
 | opensudokuce | 907 / 907 | 13 |
-| openwrt | 4256 / 14148 | 0 |
+| openwrt | 8578 / 14148 | 0 |
 | pikaos | 0 / 17934 | 0 |
 | rethink-dns-firewall | 2354 / 2362 | 805 |
 | rpgworldapp | 2494 / 8075 | 0 |
