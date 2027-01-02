@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:a26dbddee8ca9cf110ee23246e88751e:l:sv",
+    "source": "The sole argument to :keyword:`raise` indicates the exception to be raised. This must be either an exception instance or an exception class (a class that derives from :class:`BaseException`, such as :exc:`Exception` or one of its subclasses).  If an exception class is passed, it will be implicitly instantiated by calling its constructor with no arguments::",
+    "previous": "Det enda argumentet till :keyword:`raise` anger det undantag som skall tas upp. Detta måste vara antingen en undantagsinstans eller en undantagsklass (en klass som härstammar från :class:`BaseException`, t.ex. :exc:`Exception` eller en av dess underklasser).  Om en undantagsklass skickas, kommer den att instansieras implicit genom att anropa dess konstruktör utan argument::",
+    "proposal": "Det enda argumentet till :keyword:`raise` anger det undantag som ska kastas. Detta måste vara antingen en undantagsinstans eller en undantagsklass (en klass som härleds från :class:`BaseException`, t.ex. :exc:`Exception` eller en av dess underklasser).  Om en undantagsklass skickas, kommer den att implicit instansieras genom att anropa dess konstruktör utan argument::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:ee841b15df958021b0d1e3de17f82b43:l:sv",
+    "source": "raise ValueError  # shorthand for 'raise ValueError()'",
+    "previous": "raise ValueError # förkortning för \"raise ValueError()",
+    "proposal": "raise ValueError  # förkortning för 'raise ValueError()'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:c520cb81b6b8c3117c0207cba0c8df35:l:sv",
+    "source": "If you need to determine whether an exception was raised but don't intend to handle it, a simpler form of the :keyword:`raise` statement allows you to re-raise the exception::",
+    "previous": "Om du behöver avgöra om ett undantag har uppstått, men inte tänker hantera det, kan du använda en enklare form av :keyword:`raise` för att upprepa undantaget::",
+    "proposal": "Om du behöver avgöra om ett undantag har uppstått, men inte tänker hantera det, kan du använda en enklare form av :keyword:`raise` för att kasta undantaget på nytt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:4df97fac427fb37420f5fa59fd449376:l:sv",
+    "source": ">>> try:\n...     raise NameError('HiThere')\n... except NameError:\n...     print('An exception flew by!')\n...     raise\n...\nAn exception flew by!\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\n    raise NameError('HiThere')\nNameError: HiThere",
+    "previous": ">>> try:\n...     raise NameError('HiThere')\n... except NameError:\n...     print('An exception flew by!')\n...     raise\n...\nAn exception flew by!\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\n    raise NameError('HiThere')\nNameError: HiThere",
+    "proposal": ">>> try:\n...     raise NameError('HiThere')\n... except NameError:\n...     print('An exception flew by!')\n...     raise\n...\nAn exception flew by!\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\n    raise NameError('HiThere')\nNameError: HiThere",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:9f36d9a0971ef502cebb50526ffb88df:l:sv",
+    "source": "Exception Chaining",
+    "previous": "Kedjning av undantag",
+    "proposal": "Kedjning av undantag",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:f74c8bb5cea2e513aa8486f6f685be2d:l:sv",
+    "source": "If an unhandled exception occurs inside an :keyword:`except` section, it will have the exception being handled attached to it and included in the error message::",
+    "previous": "Om ett ohanterat undantag inträffar i ett avsnitt med :keyword:`except`, kommer det undantag som hanteras att kopplas till det och inkluderas i felmeddelandet::",
+    "proposal": "Om ett ohanterat undantag inträffar i ett avsnitt med :keyword:`except`, kommer det undantag som hanteras att kopplas till det och inkluderas i felmeddelandet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:7fc778847c2ff3ecb25ed66f25e3a7da:l:sv",
+    "source": ">>> try:\n...     open(\"database.sqlite\")\n... except OSError:\n...     raise RuntimeError(\"unable to handle error\")\n...\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\n    open(\"database.sqlite\")\n    ~~~~^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'database.sqlite'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\n    raise RuntimeError(\"unable to handle error\")\nRuntimeError: unable to handle error",
+    "previous": ">>> try:\n...     open(\"database.sqlite\")\n... except OSError:\n...     raise RuntimeError(\"unable to handle error\")\n...\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\n    open(\"database.sqlite\")\n    ~~~~^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'database.sqlite'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\n    raise RuntimeError(\"unable to handle error\")\nRuntimeError: unable to handle error",
+    "proposal": ">>> try:\n...     open(\"database.sqlite\")\n... except OSError:\n...     raise RuntimeError(\"unable to handle error\")\n...\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\n    open(\"database.sqlite\")\n    ~~~~^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'database.sqlite'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\n    raise RuntimeError(\"unable to handle error\")\nRuntimeError: unable to handle error",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:bcbc2d8066de37cd64081111e03f773e:l:sv",
+    "source": "To indicate that an exception is a direct consequence of another, the :keyword:`raise` statement allows an optional :keyword:`from<raise>` clause::",
+    "previous": "För att indikera att ett undantag är en direkt följd av ett annat, tillåter :keyword:`raise`\\-satsen en valfri :keyword:`from<raise>`\\-klausul::",
+    "proposal": "För att indikera att ett undantag är en direkt följd av ett annat, tillåter :keyword:`raise`\\-satsen en valfri :keyword:`from<raise>`\\-klausul::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:9e0f992177106be506fafb416cffa635:l:sv",
+    "source": "# exc must be exception instance or None.\nraise RuntimeError from exc",
+    "previous": "# exc måste vara en undantagsinstans eller None.\nraise RuntimeError från exc",
+    "proposal": "# exc must be exception instance or None.\nraise RuntimeError from exc",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:37d643b50e01d4b6d636bff03397eb96:l:sv",
+    "source": "This can be useful when you are transforming exceptions. For example::",
+    "previous": "Detta kan vara användbart när du transformerar undantag. Till exempel::",
+    "proposal": "Detta kan vara användbart när du transformerar undantag. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:d46dca73d1821f5a9068ec02228fddf7:l:sv",
+    "source": ">>> def func():\n...     raise ConnectionError\n...\n>>> try:\n...     func()\n... except ConnectionError as exc:\n...     raise RuntimeError('Failed to open database') from exc\n...\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\n    func()\n    ~~~~^^\n  File \"<stdin>\", line 2, in func\nConnectionError\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\n    raise RuntimeError('Failed to open database') from exc\nRuntimeError: Failed to open database",
+    "previous": ">>> def func():\n...     raise ConnectionError\n...\n>>> try:\n...     func()\n... except ConnectionError as exc:\n...     raise RuntimeError('Failed to open database') from exc\n...\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\n    func()\n    ~~~~^^\n  File \"<stdin>\", line 2, in func\nConnectionError\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\n    raise RuntimeError('Failed to open database') from exc\nRuntimeError: Failed to open database",
+    "proposal": ">>> def func():\n...     raise ConnectionError\n...\n>>> try:\n...     func()\n... except ConnectionError as exc:\n...     raise RuntimeError('Failed to open database') from exc\n...\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\n    func()\n    ~~~~^^\n  File \"<stdin>\", line 2, in func\nConnectionError\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\n    raise RuntimeError('Failed to open database') from exc\nRuntimeError: Failed to open database",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:526609134f3c46116cdb4d20556d8543:l:sv",
+    "source": "It also allows disabling automatic exception chaining using the ``from None`` idiom::",
+    "previous": "Det gör det också möjligt att inaktivera automatisk undantagskedja med hjälp av idiomet ``from None``::",
+    "proposal": "Det gör det också möjligt att inaktivera automatisk undantagskedja med hjälp av idiomet ``from None``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:daddcbc33059ec7064f7ab22c02ceffa:l:sv",
+    "source": ">>> try:\n...     open('database.sqlite')\n... except OSError:\n...     raise RuntimeError from None\n...\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\n    raise RuntimeError from None\nRuntimeError",
+    "previous": ">>> try:\n...     open('database.sqlite')\n... except OSError:\n...     raise RuntimeError from None\n...\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\n    raise RuntimeError from None\nRuntimeError",
+    "proposal": ">>> try:\n...     open('database.sqlite')\n... except OSError:\n...     raise RuntimeError from None\n...\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\n    raise RuntimeError from None\nRuntimeError",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:4b36c39264fc639003e32ebad566bd8d:l:sv",
+    "source": "For more information about chaining mechanics, see :ref:`bltin-exceptions`.",
+    "previous": "För mer information om kedjemekanik, se :ref:`bltin-exceptions`.",
+    "proposal": "För mer information om kedjemekanik, se :ref:`bltin-exceptions`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:d9aa0fb16fa5e1d534258e04be424046:l:sv",
+    "source": "User-defined Exceptions",
+    "previous": "Användardefinierade undantag",
+    "proposal": "Användardefinierade undantag",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:b929f4946491c72232a3fae8b15dd5ba:l:sv",
+    "source": "Programs may name their own exceptions by creating a new exception class (see :ref:`tut-classes` for more about Python classes).  Exceptions should typically be derived from the :exc:`Exception` class, either directly or indirectly.",
+    "previous": "Program kan namnge sina egna undantag genom att skapa en ny undantagsklass (se :ref:`tut-classes` för mer information om Python-klasser).  Undantag bör typiskt härledas från klassen :exc:`Exception`, antingen direkt eller indirekt.",
+    "proposal": "Program kan namnge sina egna undantag genom att skapa en ny undantagsklass (se :ref:`tut-classes` för mer information om Python-klasser).  Undantag bör typiskt härledas från klassen :exc:`Exception`, antingen direkt eller indirekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:5ac10a5c70a805d03dc7e2736bed9ad0:l:sv",
+    "source": "Exception classes can be defined which do anything any other class can do, but are usually kept simple, often only offering a number of attributes that allow information about the error to be extracted by handlers for the exception.",
+    "previous": "Undantagsklasser kan definieras som gör allt som andra klasser kan göra, men de är vanligtvis enkla och erbjuder ofta bara ett antal attribut som gör att information om felet kan extraheras av hanterare för undantaget.",
+    "proposal": "Undantagsklasser kan definieras som gör allt som andra klasser kan göra, men de är vanligtvis enkla och erbjuder ofta bara ett antal attribut som gör att information om felet kan extraheras av hanterare för undantaget.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:c30a1e2f274f84804794d2e83a9eb880:l:sv",
+    "source": "Most exceptions are defined with names that end in \"Error\", similar to the naming of the standard exceptions.",
+    "previous": "De flesta undantag definieras med namn som slutar på \"Error\", vilket liknar namngivningen av standardundantagen.",
+    "proposal": "De flesta undantag definieras med namn som slutar på \"Error\", vilket liknar namngivningen av standardundantagen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:70a2ad55be2da4750189f161d0bd0e5b:l:sv",
+    "source": "Many standard modules define their own exceptions to report errors that may occur in functions they define.",
+    "previous": "Många standardmoduler definierar sina egna undantag för att rapportera fel som kan uppstå i funktioner som de definierar.",
+    "proposal": "Många standardmoduler definierar sina egna undantag för att rapportera fel som kan uppstå i funktioner som de definierar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:43db5811278e7be45872ceba76a9a8ed:l:sv",
+    "source": "Defining Clean-up Actions",
+    "previous": "Definiera saneringsåtgärder",
+    "proposal": "Definiera städåtgärder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:baee134298d209373b42c13e93168757:l:sv",
+    "source": "The :keyword:`try` statement has another optional clause which is intended to define clean-up actions that must be executed under all circumstances.  For example::",
+    "previous": "Satsen :keyword:`try` har en annan valfri klausul som är avsedd att definiera rensningsåtgärder som måste utföras under alla omständigheter.  Till exempel::",
+    "proposal": "Satsen :keyword:`try` har en annan valfri klausul som är avsedd att definiera rensningsåtgärder som måste utföras under alla omständigheter.  Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:111d884aafe0f5d23a639fb2178560a2:l:sv",
+    "source": ">>> try:\n...     raise KeyboardInterrupt\n... finally:\n...     print('Goodbye, world!')\n...\nGoodbye, world!\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\n    raise KeyboardInterrupt\nKeyboardInterrupt",
+    "previous": ">>> try:\n...     raise KeyboardInterrupt\n... finally:\n...     print('Goodbye, world!')\n...\nGoodbye, world!\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\n    raise KeyboardInterrupt\nKeyboardInterrupt",
+    "proposal": ">>> try:\n...     raise KeyboardInterrupt\n... finally:\n...     print('Goodbye, world!')\n...\nGoodbye, world!\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\n    raise KeyboardInterrupt\nKeyboardInterrupt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:9f5fe07e05fd2e59d16be1ca70574c56:l:sv",
+    "source": "If a :keyword:`finally` clause is present, the :keyword:`!finally` clause will execute as the last task before the :keyword:`try` statement completes. The :keyword:`!finally` clause runs whether or not the :keyword:`!try` statement produces an exception. The following points discuss more complex cases when an exception occurs:",
+    "previous": "Om en :keyword:`finally`\\-klausul finns, kommer :keyword:`!finally`\\-klausulen att utföras som den sista uppgiften innan :keyword:`try`\\-satsen avslutas. Klausulen :keyword:`!finally` körs oavsett om satsen :keyword:`!try` ger upphov till ett undantag eller inte. I följande punkter diskuteras mer komplexa fall när ett undantag inträffar:",
+    "proposal": "Om en :keyword:`finally`\\-klausul finns, kommer :keyword:`!finally`\\-klausulen att utföras som den sista uppgiften innan :keyword:`try`\\-satsen avslutas. Klausulen :keyword:`!finally` körs oavsett om satsen :keyword:`!try` ger upphov till ett undantag eller inte. I följande punkter diskuteras mer komplexa fall när ett undantag inträffar:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:35a9233b9eac84adb6f615722955022f:l:sv",
+    "source": "If an exception occurs during execution of the :keyword:`!try` clause, the exception may be handled by an :keyword:`except` clause. If the exception is not handled by an :keyword:`!except` clause, the exception is re-raised after the :keyword:`!finally` clause has been executed.",
+    "previous": "Om ett undantag inträffar under exekveringen av :keyword:`!try`\\-satsen, kan undantaget hanteras av en :keyword:`except`\\-sats. Om undantaget inte hanteras av en :keyword:`!except`\\-sats, kommer undantaget att tas upp igen efter att :keyword:`!finally`\\-satsen har exekverats.",
+    "proposal": "Om ett undantag inträffar under exekveringen av :keyword:`!try`\\-satsen, kan undantaget hanteras av en :keyword:`except`\\-sats. Om undantaget inte hanteras av en :keyword:`!except`\\-sats, kommer undantaget att kastas på nytt efter att :keyword:`!finally`\\-satsen har exekverats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:1a564593e3eaa0e9eb84f9b21757c634:l:sv",
+    "source": "An exception could occur during execution of an :keyword:`!except` or :keyword:`!else` clause. Again, the exception is re-raised after the :keyword:`!finally` clause has been executed.",
+    "previous": "Ett undantag kan inträffa under exekvering av en :keyword:`!except` eller :keyword:`!else` klausul. Återigen, undantaget tas upp igen efter att :keyword:`!finally`\\-satsen har exekverats.",
+    "proposal": "Ett undantag kan inträffa när en :keyword:`!except`- eller :keyword:`!else`-klausul körs. Även då kastas undantaget på nytt efter att :keyword:`!finally`-klausulen har körts.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:d090fb21217dd5a6ca4781c610ef85a0:l:sv",
+    "source": "If the :keyword:`!finally` clause executes a :keyword:`break`, :keyword:`continue` or :keyword:`return` statement, exceptions are not re-raised. This can be confusing and is therefore discouraged. From version 3.14 the compiler emits a :exc:`SyntaxWarning` for it (see :pep:`765`).",
+    "previous": "Om :keyword:`!finally`\\-satsen exekverar en :keyword:`break`\\-, :keyword:`continue`\\- eller :keyword:`return`\\-sats, aktiveras inte undantag på nytt. Detta kan vara förvirrande och avrådes därför. Från och med version 3.14 skickar kompilatorn ut en :exc:`SyntaxWarning` för detta (se :pep:`765`).",
+    "proposal": "Om :keyword:`!finally`\\-satsen exekverar en :keyword:`break`\\-, :keyword:`continue`\\- eller :keyword:`return`\\-sats, kastas undantag inte på nytt. Detta kan vara förvirrande och avrådes därför. Från och med version 3.14 skickar kompilatorn ut en :exc:`SyntaxWarning` för detta (se :pep:`765`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:858f1af140fb17ca4b42e90b6c74cf08:l:sv",
+    "source": "If the :keyword:`!try` statement reaches a :keyword:`break`, :keyword:`continue` or :keyword:`return` statement, the :keyword:`!finally` clause will execute just prior to the :keyword:`!break`, :keyword:`!continue` or :keyword:`!return` statement's execution.",
+    "previous": "Om :keyword:`!try`\\-satsen når en :keyword:`break`\\-, :keyword:`continue`\\- eller :keyword:`return`\\-sats, kommer :keyword:`!finally`\\-satsen att exekveras strax före :keyword:`!break`\\-, :keyword:`!continue`\\- eller :keyword:`!return`\\-satsens exekvering.",
+    "proposal": "Om :keyword:`!try`\\-satsen når en :keyword:`break`\\-, :keyword:`continue`\\- eller :keyword:`return`\\-sats, kommer :keyword:`!finally`\\-satsen att exekveras strax före :keyword:`!break`\\-, :keyword:`!continue`\\- eller :keyword:`!return`\\-satsens exekvering.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:c95616a3edd1b0e8c788939e26cfeda2:l:sv",
+    "source": "If a :keyword:`!finally` clause includes a :keyword:`!return` statement, the returned value will be the one from the :keyword:`!finally` clause's :keyword:`!return` statement, not the value from the :keyword:`!try` clause's :keyword:`!return` statement. This can be confusing and is therefore discouraged. From version 3.14 the compiler emits a :exc:`SyntaxWarning` for it (see :pep:`765`).",
+    "previous": "Om en :keyword:`!finally`\\-sats innehåller en :keyword:`!return`\\-sats, kommer det returnerade värdet att vara det från :keyword:`!finally`\\-satsens :keyword:`!return`\\-sats, inte värdet från :keyword:`!try`\\-satsens :keyword:`!return`\\-sats. Detta kan vara förvirrande och avrådes därför. Från version 3.14 ger kompilatorn ut en :exc:`SyntaxWarning` för detta (se :pep:`765`).",
+    "proposal": "Om en :keyword:`!finally`\\-sats innehåller en :keyword:`!return`\\-sats, kommer det returnerade värdet att vara det från :keyword:`!finally`\\-satsens :keyword:`!return`\\-sats, inte värdet från :keyword:`!try`\\-satsens :keyword:`!return`\\-sats. Detta kan vara förvirrande och avrådes därför. Från version 3.14 ger kompilatorn ut en :exc:`SyntaxWarning` för detta (se :pep:`765`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:8c292bd00957271ecc1d292ce9b01647:l:sv",
+    "source": "For example::",
+    "previous": "Till exempel::",
+    "proposal": "Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:4adbc40bfc112f7e989f96331ffe82ff:l:sv",
+    "source": "A more complicated example::",
+    "previous": "Ett mer komplicerat exempel::",
+    "proposal": "Ett mer komplicerat exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:282e81d346359fd9241d01b51a0caa90:l:sv",
+    "source": ">>> def divide(x, y):\n...     try:\n...         result = x / y\n...     except ZeroDivisionError:\n...         print(\"division by zero!\")\n...     else:\n...         print(\"result is\", result)\n...     finally:\n...         print(\"executing finally clause\")\n...\n>>> divide(2, 1)\nresult is 2.0\nexecuting finally clause\n>>> divide(2, 0)\ndivision by zero!\nexecuting finally clause\n>>> divide(\"2\", \"1\")\nexecuting finally clause\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\n    divide(\"2\", \"1\")\n    ~~~~~~^^^^^^^^^^\n  File \"<stdin>\", line 3, in divide\n    result = x / y\n             ~~^~~\nTypeError: unsupported operand type(s) for /: 'str' and 'str'",
+    "previous": ">>> def divide(x, y):\n...     try:\n...         result = x / y\n...     except ZeroDivisionError:\n...         print(\"division by zero!\")\n...     else:\n...         print(\"result is\", result)\n...     finally:\n...         print(\"executing finally clause\")\n...\n>>> divide(2, 1)\nresult is 2.0\nexecuting finally clause\n>>> divide(2, 0)\ndivision by zero!\nexecuting finally clause\n>>> divide(\"2\", \"1\")\nexecuting finally clause\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\n    divide(\"2\", \"1\")\n    ~~~~~~^^^^^^^^^^\n  File \"<stdin>\", line 3, in divide\n    result = x / y\n             ~~^~~\nTypeError: unsupported operand type(s) for /: 'str' and 'str'",
+    "proposal": ">>> def divide(x, y):\n...     try:\n...         result = x / y\n...     except ZeroDivisionError:\n...         print(\"division by zero!\")\n...     else:\n...         print(\"result is\", result)\n...     finally:\n...         print(\"executing finally clause\")\n...\n>>> divide(2, 1)\nresult is 2.0\nexecuting finally clause\n>>> divide(2, 0)\ndivision by zero!\nexecuting finally clause\n>>> divide(\"2\", \"1\")\nexecuting finally clause\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\n    divide(\"2\", \"1\")\n    ~~~~~~^^^^^^^^^^\n  File \"<stdin>\", line 3, in divide\n    result = x / y\n             ~~^~~\nTypeError: unsupported operand type(s) for /: 'str' and 'str'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:d2b4d46443f42e55d87700b3c1884092:l:sv",
+    "source": "As you can see, the :keyword:`finally` clause is executed in any event.  The :exc:`TypeError` raised by dividing two strings is not handled by the :keyword:`except` clause and therefore re-raised after the :keyword:`!finally` clause has been executed.",
+    "previous": "Som du kan se utförs :keyword:`finally`\\-satsen i vilket fall som helst.  Det :exc:`TypeError` som uppstår när två strängar delas upp hanteras inte av :keyword:`except`\\-satsen och uppstår därför igen efter att :keyword:`!finally`\\-satsen har exekverats.",
+    "proposal": "Som du kan se utförs :keyword:`finally`\\-satsen i vilket fall som helst.  Det :exc:`TypeError` som uppstår när två strängar divideras hanteras inte av :keyword:`except`\\-satsen och kastas därför på nytt efter att :keyword:`!finally`\\-satsen har exekverats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:56b39c967ab4a43508678e3954941524:l:sv",
+    "source": "In real world applications, the :keyword:`finally` clause is useful for releasing external resources (such as files or network connections), regardless of whether the use of the resource was successful.",
+    "previous": "I verkliga tillämpningar är klausulen :keyword:`finally` användbar för att frigöra externa resurser (t.ex. filer eller nätverksanslutningar), oavsett om användningen av resursen var framgångsrik eller inte.",
+    "proposal": "I verkliga tillämpningar är klausulen :keyword:`finally` användbar för att frigöra externa resurser (t.ex. filer eller nätverksanslutningar), oavsett om användningen av resursen var framgångsrik eller inte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:6a582e9b888107abcef1935f485e4005:l:sv",
+    "source": "Predefined Clean-up Actions",
+    "previous": "Fördefinierade saneringsåtgärder",
+    "proposal": "Fördefinierade städåtgärder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:d86ae28ab060e47042cf1fcfe9b0e305:l:sv",
+    "source": "Some objects define standard clean-up actions to be undertaken when the object is no longer needed, regardless of whether or not the operation using the object succeeded or failed. Look at the following example, which tries to open a file and print its contents to the screen. ::",
+    "previous": "Vissa objekt definierar standardstädningsåtgärder som ska vidtas när objektet inte längre behövs, oavsett om operationen som använder objektet lyckades eller misslyckades. Titta på följande exempel, som försöker öppna en fil och skriva ut dess innehåll på skärmen. ::",
+    "proposal": "Vissa objekt definierar standardåtgärder för städning som ska vidtas när objektet inte längre behövs, oavsett om operationen som använder objektet lyckades eller misslyckades. Titta på följande exempel, som försöker öppna en fil och skriva ut dess innehåll på skärmen. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:7c3a4989a94ed34e59179c85c3e9cf32:l:sv",
+    "source": "for line in open(\"myfile.txt\"):\n    print(line, end=\"\")",
+    "previous": "för rad i open(\"minfil.txt\"):\n    print(rad, slut=\"\")",
+    "proposal": "for line in open(\"myfile.txt\"):\n    print(line, end=\"\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:ea78c5e43122ace1e67ca088bcb63d31:l:sv",
+    "source": "The problem with this code is that it leaves the file open for an indeterminate amount of time after this part of the code has finished executing. This is not an issue in simple scripts, but can be a problem for larger applications. The :keyword:`with` statement allows objects like files to be used in a way that ensures they are always cleaned up promptly and correctly. ::",
+    "previous": "Problemet med den här koden är att den lämnar filen öppen under en obestämd tid efter att den här delen av koden har exekverats. Detta är inte ett problem i enkla skript, men kan vara ett problem för större applikationer. Med :keyword:`with` kan objekt som filer användas på ett sätt som säkerställer att de alltid rensas upp snabbt och korrekt. ::",
+    "proposal": "Problemet med den här koden är att den lämnar filen öppen under en obestämd tid efter att den här delen av koden har exekverats. Detta är inte ett problem i enkla skript, men kan vara ett problem för större applikationer. Med :keyword:`with` kan objekt som filer användas på ett sätt som säkerställer att de alltid rensas upp snabbt och korrekt. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:866b4d87eb540a023a80b82847310f3a:l:sv",
+    "source": "with open(\"myfile.txt\") as f:\n    for line in f:\n        print(line, end=\"\")",
+    "previous": "med open(\"minfil.txt\") som f:\n    för rad i f:\n        print(rad, slut=\"\")",
+    "proposal": "with open(\"myfile.txt\") as f:\n    for line in f:\n        print(line, end=\"\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:2a4c9c24fd0c61542840fae32bf0cb4b:l:sv",
+    "source": "After the statement is executed, the file *f* is always closed, even if a problem was encountered while processing the lines. Objects which, like files, provide predefined clean-up actions will indicate this in their documentation.",
+    "previous": "Efter att satsen har utförts stängs alltid filen *f*, även om det uppstod ett problem under bearbetningen av raderna. Objekt som, i likhet med filer, har fördefinierade rensningsåtgärder kommer att ange detta i sin dokumentation.",
+    "proposal": "Efter att satsen har utförts stängs alltid filen *f*, även om det uppstod ett problem under bearbetningen av raderna. Objekt som, i likhet med filer, har fördefinierade rensningsåtgärder kommer att ange detta i sin dokumentation.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:6b679ef9ce2973dda979efa9e974942a:l:sv",
+    "source": "Raising and Handling Multiple Unrelated Exceptions",
+    "previous": "Upphävande och hantering av flera orelaterade undantag",
+    "proposal": "Kasta och hantera flera orelaterade undantag",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
