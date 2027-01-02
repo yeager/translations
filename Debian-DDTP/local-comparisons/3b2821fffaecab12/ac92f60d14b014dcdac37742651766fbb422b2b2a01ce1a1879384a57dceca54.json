@@ -1,0 +1,82 @@
+{
+  "package": "node-jest-worker",
+  "source_sha256": "b17141f3d241a46844dfda76210756e8b34c25661e099ea5beb0ef933323fc30",
+  "candidate_sha256": "10f656a5e609f236c4536c4672231da1829f34ac547487c8c1ee48a4fd2e793d",
+  "comparison": {
+    "package": "node-jest-worker",
+    "source_sha256": "b17141f3d241a46844dfda76210756e8b34c25661e099ea5beb0ef933323fc30",
+    "candidate_sha256": "10f656a5e609f236c4536c4672231da1829f34ac547487c8c1ee48a4fd2e793d",
+    "item": {
+      "package": "node-jest-worker",
+      "description_md5": "d8992d5e5577e2b8ed4f6b7275eed07e",
+      "description_id": null,
+      "source_sha256": "b17141f3d241a46844dfda76210756e8b34c25661e099ea5beb0ef933323fc30",
+      "original_short": "Nodejs module for executing heavy tasks under forked processes in parallel",
+      "original_long": " jest-worker provides a `Promise` based interface, minimum overhead and\n bound workers.\n .\n The module works by providing an absolute path of the module to be loaded in\n all forked processes. Files relative to a node module are also accepted. All\n methods are exposed on the parent process as promises, so they can be\n `await`'ed. Child (worker) methods can either be synchronous or asynchronous.\n .\n The module also implements support for bound workers. Binding a worker means\n that, based on certain parameters, the same task will always be executed by\n the same worker. The way bound workers work is by using the returned string\n of the `computeWorkerKey` method. If the string was used before for a task,\n the call will be queued to the related worker that processed the task earlier;\n if not, it will be executed by the first available worker, then sticked to the\n worker that executed it; so the next time it will be processed by the same\n worker. If you have no preference on the worker executing the task, but you\n have defined a `computeWorkerKey` method because you want _some_ of the tasks\n to be sticked, you can return `null` from it.",
+      "popcon_rank": 6780,
+      "candidate_short": "Node.js-modul för parallell körning av tunga uppgifter i underprocesser",
+      "candidate_long": " jest-worker tillhandahåller ett gränssnitt baserat på `Promise`, med minimal\n overhead och bundna arbetare.\n .\n Modulen fungerar genom att man anger en absolut sökväg till modulen som ska\n läsas in i alla underprocesser. Filer med sökvägar relativa till en Node-modul\n accepteras också. Alla metoder exponeras i föräldraprocessen som promises, så\n att de kan användas med `await`. Barnprocessernas (arbetarnas) metoder kan\n vara synkrona eller asynkrona.\n .\n Modulen har också stöd för bundna arbetare. Att binda en arbetare innebär att\n samma uppgift, utifrån vissa parametrar, alltid utförs av samma arbetare.\n Bundna arbetare fungerar genom att använda strängen som metoden\n `computeWorkerKey` returnerar. Om strängen har använts tidigare för en uppgift\n köas anropet hos den arbetare som tidigare behandlade uppgiften. Annars utförs\n det av den första tillgängliga arbetaren och binds sedan till den arbetare som\n utförde det, så att samma arbetare behandlar det nästa gång. Om du inte har\n någon preferens för vilken arbetare som utför uppgiften men har definierat en\n `computeWorkerKey`-metod eftersom du vill binda _vissa_ uppgifter kan du\n returnera `null` från den.",
+      "ubuntu_sources": [
+        "ddtp-ubuntu-universe_ddtp-ubuntu-universe-sv.po"
+      ],
+      "live_source_checked": false,
+      "language_checked": true,
+      "second_pass_checked": false,
+      "advisory_only": true,
+      "provenance": "local candidate; signed Debian source pending verification",
+      "draft_variant": "local",
+      "signed_release_sha256": "2183ecb654098fa500d1dfd3ceba3b7d10cd3a0f4d7fac8e30d56ebba9d0f018"
+    },
+    "status": "local_assistant_compared",
+    "compared_at": 1798740778.0690126,
+    "independent_account_review": false,
+    "manual_note": "Assistant compared the complete source and corrected Swedish text, including technical names and paragraph coverage.",
+    "separate_local_comparison": {
+      "method": "separate_local_model",
+      "report": "model-local-legacy-017.json",
+      "report_sha256": "df045e12b8d5fcecc9d7aa26ea4ea1c4153532dd10d186ab21f0a59b15f981ab",
+      "timestamp": 1798903578.256708,
+      "passed": true,
+      "independent_account_review": false,
+      "model": "qwen3-local",
+      "segments": [
+        {
+          "index": 0,
+          "pair_sha256": "3fc2981bc07671d6cb4f9798286130cf5165865f89ca11041627f2ebdf2c63f1",
+          "verdict": "equivalent",
+          "reason": "Node.js-modul och tunga uppgifter i underprocesser matchar exakt"
+        },
+        {
+          "index": 1,
+          "pair_sha256": "030ae33427a9ada447e6f01551a7ef19440a72147fdc831179d26ac0be9e6c1e",
+          "verdict": "equivalent",
+          "reason": "Promise-gränssnitt, minimal overhead och bundna arbetare korrekt"
+        },
+        {
+          "index": 2,
+          "pair_sha256": "38e6c1ca7a3e21cdfddd9405758296b8d0aea3e7f5ace3b8abdb52b18d1916ad",
+          "verdict": "equivalent",
+          "reason": "Absolut sökväg, relativa filer, promises, synkron/asynkron metoder korrekt"
+        },
+        {
+          "index": 3,
+          "pair_sha256": "3252160cd6da432698f234e71fb479acdce3c4577de32ea9c83985c4cf2504f9",
+          "verdict": "equivalent",
+          "reason": "Full match in meaning, technical terms, and structure; 'bundna arbetare' correctly translates 'b"
+        }
+      ]
+    },
+    "signed_source_revalidation": {
+      "original_release_sha256": "aa30677b74fcabf37802a6be16bacf22febfac56755198cbb15d48648d5f2c7a",
+      "verified_release_sha256": "aa30677b74fcabf37802a6be16bacf22febfac56755198cbb15d48648d5f2c7a",
+      "checked_at": 1798903578.2567203
+    }
+  },
+  "metadata": {
+    "local_comparison_passes": 2,
+    "second_pass_checked": true,
+    "independent_account_review": false
+  },
+  "publication_verified": false,
+  "independent_account_review": false
+}
