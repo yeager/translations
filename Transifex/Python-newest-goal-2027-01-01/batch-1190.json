@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:1f4d5536e04ccb952c8f93be2e30c5aa:l:sv",
+    "source": "Nesting Patch Decorators",
+    "previous": "Nesting Patch Dekoratörer",
+    "proposal": "Nästlade patchdekoratorer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:8eb5b6ca5d65139fedc5380208bdad3b:l:sv",
+    "source": "If you want to perform multiple patches then you can simply stack up the decorators.",
+    "previous": "Om du vill utföra flera patchar kan du helt enkelt stapla dekoratorerna på varandra.",
+    "proposal": "Om du vill utföra flera patchar kan du helt enkelt stapla dekoratorerna på varandra.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:389398d997e7f720026ee586b74977fb:l:sv",
+    "source": "You can stack up multiple patch decorators using this pattern:",
+    "previous": "Du kan stapla upp flera patchdekorationer med hjälp av detta mönster:",
+    "proposal": "Du kan stapla flera patchdekoratorer med hjälp av detta mönster:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:5639d0876f5ed63110cff98db16e2fc2:l:sv",
+    "source": "Note that the decorators are applied from the bottom upwards. This is the standard way that Python applies decorators. The order of the created mocks passed into your test function matches this order.",
+    "previous": "Observera att dekoratorerna appliceras nedifrån och upp. Detta är det vanliga sättet som Python tillämpar dekoratorer på. Ordningen på de skapade mockarna som skickas in i din testfunktion matchar denna ordning.",
+    "proposal": "Observera att dekoratorerna appliceras nedifrån och upp. Detta är det vanliga sättet som Python tillämpar dekoratorer på. Ordningen på de skapade mockarna som skickas in i din testfunktion matchar denna ordning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:59c1f1c7bfeb3fbf1d25568bc8e686f9:l:sv",
+    "source": "Where to patch",
+    "previous": "Var ska man lappa",
+    "proposal": "Var ska man patcha",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:57fec364b5e56c1aefa8afd250786f24:l:sv",
+    "source": ":func:`patch` works by (temporarily) changing the object that a *name* points to with another one. There can be many names pointing to any individual object, so for patching to work you must ensure that you patch the name used by the system under test.",
+    "previous": ":func:`patch` fungerar genom att (tillfälligt) byta ut det objekt som ett *namn* pekar på mot ett annat. Det kan finnas många namn som pekar på ett enskilt objekt, så för att patching ska fungera måste du se till att du patchar det namn som används av det system som testas.",
+    "proposal": ":func:`patch` fungerar genom att (tillfälligt) byta ut det objekt som ett *namn* pekar på mot ett annat. Det kan finnas många namn som pekar på ett enskilt objekt, så för att patchning ska fungera måste du se till att du patchar det namn som används av det system som testas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:e4a8188b6ecbac3924705b7405b34532:l:sv",
+    "source": "The basic principle is that you patch where an object is *looked up*, which is not necessarily the same place as where it is defined. A couple of examples will help to clarify this.",
+    "previous": "Grundprincipen är att man patchar där ett objekt *söks upp*, vilket inte nödvändigtvis är samma plats som där det definieras. Ett par exempel kan hjälpa till att förtydliga detta.",
+    "proposal": "Grundprincipen är att man patchar där ett objekt *söks upp*, vilket inte nödvändigtvis är samma plats som där det definieras. Ett par exempel kan hjälpa till att förtydliga detta.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:da8f81bc5d786dda0012e48a165959d1:l:sv",
+    "source": "Imagine we have a project that we want to test with the following structure::",
+    "previous": "Tänk dig att vi har ett projekt som vi vill testa med följande struktur::",
+    "proposal": "Tänk dig att vi har ett projekt som vi vill testa med följande struktur::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:8f1931911d0db6a76d8a526478881264:l:sv",
+    "source": "a.py\n    -> Defines SomeClass\n\nb.py\n    -> from a import SomeClass\n    -> some_function instantiates SomeClass",
+    "previous": "a.py\n    -> Definierar SomeClass\n\nb.py\n    -> från a import SomeClass\n    -> some_function instansierar SomeClass",
+    "proposal": "a.py\n    -> Definierar SomeClass\n\nb.py\n    -> från a import SomeClass\n    -> some_function instansierar SomeClass",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:65e38def7ee957a86f1324779e9b5b0f:l:sv",
+    "source": "Now we want to test ``some_function`` but we want to mock out ``SomeClass`` using :func:`patch`. The problem is that when we import module b, which we will have to do when it imports ``SomeClass`` from module a. If we use :func:`patch` to mock out ``a.SomeClass`` then it will have no effect on our test; module b already has a reference to the *real* ``SomeClass`` and it looks like our patching had no effect.",
+    "previous": "Nu vill vi testa ``some_function`` men vi vill mocka ut ``SomeClass`` med hjälp av :func:`patch`. Problemet är att när vi importerar modul b, vilket vi kommer att behöva göra när den importerar ``SomeClass`` från modul a. Om vi använder :func:`patch` för att mocka ut ``a.SomeClass`` så kommer det inte att ha någon effekt på vårt test; modul b har redan en referens till den *verkliga* ``SomeClass`` och det ser ut som om vår patchning inte hade någon effekt.",
+    "proposal": "Nu vill vi testa ``some_function`` men vi vill mocka ut ``SomeClass`` med hjälp av :func:`patch`. Problemet är att när vi importerar modul b, vilket vi kommer att behöva göra när den importerar ``SomeClass`` från modul a. Om vi använder :func:`patch` för att mocka ut ``a.SomeClass`` så kommer det inte att ha någon effekt på vårt test; modul b har redan en referens till den *verkliga* ``SomeClass`` och det ser ut som om vår patchning inte hade någon effekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:aa9c3391e108bc771cb8620b9116950d:l:sv",
+    "source": "The key is to patch out ``SomeClass`` where it is used (or where it is looked up). In this case ``some_function`` will actually look up ``SomeClass`` in module b, where we have imported it. The patching should look like::",
+    "previous": "Nyckeln är att patcha ut ``SomeClass`` där den används (eller där den slås upp). I det här fallet kommer ``some_function`` faktiskt att leta upp ``SomeClass`` i modul b, där vi har importerat den. Patchen bör se ut som::",
+    "proposal": "Nyckeln är att patcha ut ``SomeClass`` där den används (eller där den slås upp). I det här fallet kommer ``some_function`` faktiskt att leta upp ``SomeClass`` i modul b, där vi har importerat den. Patchen bör se ut som::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:c02544a483d1bed8e249663209678209:l:sv",
+    "source": "@patch('b.SomeClass')",
+    "previous": "@patch('b.SomeClass')",
+    "proposal": "@patch('b.SomeClass')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:ce63238316bac250fd5a684dbae84940:l:sv",
+    "source": "However, consider the alternative scenario where instead of ``from a import SomeClass`` module b does ``import a`` and ``some_function`` uses ``a.SomeClass``. Both of these import forms are common. In this case the class we want to patch is being looked up in the module and so we have to patch ``a.SomeClass`` instead::",
+    "previous": "Tänk dock på det alternativa scenariot där modul b istället för ``from a import SomeClass`` gör ``import a`` och ``some_function`` använder ``a.SomeClass``. Båda dessa importformer är vanliga. I det här fallet söks den klass vi vill patcha upp i modulen och därför måste vi patcha ``a.SomeClass`` istället::",
+    "proposal": "Tänk dock på det alternativa scenariot där modul b istället för ``from a import SomeClass`` gör ``import a`` och ``some_function`` använder ``a.SomeClass``. Båda dessa importformer är vanliga. I det här fallet söks den klass vi vill patcha upp i modulen och därför måste vi patcha ``a.SomeClass`` istället::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:1b6844da447dc439ac7f9cbfdfd86503:l:sv",
+    "source": "@patch('a.SomeClass')",
+    "previous": "@patch('a.SomeClass')",
+    "proposal": "@patch('a.SomeClass')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:f9e7455ed61107c744d31c54fd871841:l:sv",
+    "source": "Patching Descriptors and Proxy Objects",
+    "previous": "Patchning av deskriptorer och proxyobjekt",
+    "proposal": "Patchning av deskriptorer och proxyobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:46a153592251f3cbba7f15bf44c0391a:l:sv",
+    "source": "Both patch_ and patch.object_ correctly patch and restore descriptors: class methods, static methods and properties. You should patch these on the *class* rather than an instance. They also work with *some* objects that proxy attribute access, like the `django settings object <https://web.archive.org/web/20200603181648/http://www.voidspace.org.uk/python/weblog/arch_d7_2010_12_04.shtml#e1198>`_.",
+    "previous": "Både patch_ och patch.object_ patchar och återställer deskriptorer korrekt: klassmetoder, statiska metoder och egenskaper. Du bör patcha dessa på *klassen* snarare än på en instans. De fungerar också med *vissa* objekt som proxy-attributåtkomst, som `django settings object <https://web.archive.org/web/20200603181648/http://www.voidspace.org.uk/python/weblog/arch_d7_2010_12_04.shtml#e1198>`_.",
+    "proposal": "Både patch_ och patch.object_ patchar och återställer deskriptorer korrekt: klassmetoder, statiska metoder och egenskaper. Du bör patcha dessa på *klassen* snarare än på en instans. De fungerar också med *vissa* objekt som förmedlar attributåtkomst, som `django settings object <https://web.archive.org/web/20200603181648/http://www.voidspace.org.uk/python/weblog/arch_d7_2010_12_04.shtml#e1198>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:9769cb27e129211fa3442d5c94cf3a7f:l:sv",
+    "source": "MagicMock and magic method support",
+    "previous": "Stöd för MagicMock och magiska metoder",
+    "proposal": "Stöd för MagicMock och magiska metoder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:79a83c2cd832e811b92ecfe870fce081:l:sv",
+    "source": "Mocking Magic Methods",
+    "previous": "Mocking av magiska metoder",
+    "proposal": "Mockning av magiska metoder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:4be434db4fe62c156f786d138d452e06:l:sv",
+    "source": ":class:`Mock` supports mocking the Python protocol methods, also known as :term:`\"magic methods\" <magic method>`. This allows mock objects to replace containers or other objects that implement Python protocols.",
+    "previous": ":class:`Mock` stöder mocking av Python-protokollets metoder, även kända som :term:`\"magic methods\" <magic method>`. Detta gör att mock-objekt kan ersätta containers eller andra objekt som implementerar Python-protokoll.",
+    "proposal": ":class:`Mock` stöder mockning av Python-protokollets metoder, även kända som :term:`\"magic methods\" <magic method>`. Detta gör att mock-objekt kan ersätta behållare eller andra objekt som implementerar Python-protokoll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:7c9512454f48ad7f7092a717c5e10ca3:l:sv",
+    "source": "Because magic methods are looked up differently from normal methods [#]_, this support has been specially implemented. This means that only specific magic methods are supported. The supported list includes *almost* all of them. If there are any missing that you need please let us know.",
+    "previous": "Eftersom magiska metoder slås upp på ett annat sätt än vanliga metoder [#]_ har detta stöd implementerats på ett speciellt sätt. Detta innebär att endast specifika magiska metoder stöds. Listan över metoder som stöds innehåller *nästan* alla. Om det är någon som saknas som du behöver, meddela oss.",
+    "proposal": "Eftersom magiska metoder slås upp på ett annat sätt än vanliga metoder [#]_ har detta stöd implementerats på ett speciellt sätt. Detta innebär att endast specifika magiska metoder stöds. Listan över metoder som stöds innehåller *nästan* alla. Om det är någon som saknas som du behöver, meddela oss.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:7be534dc3115175c24ac4ea6c9cc5fdb:l:sv",
+    "source": "You mock magic methods by setting the method you are interested in to a function or a mock instance. If you are using a function then it *must* take ``self`` as the first argument [#]_.",
+    "previous": "Du mockar magiska metoder genom att ställa in den metod du är intresserad av till en funktion eller en mock-instans. Om du använder en funktion så *måste* den ta ``self`` som första argument [#]_.",
+    "proposal": "Du mockar magiska metoder genom att ange den metod du är intresserad av som en funktion eller ett mockobjekt. Om du använder en funktion så *måste* den ta ``self`` som första argument [#]_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:ad08f42da616df581951600b869a69c9:l:sv",
+    "source": "One use case for this is for mocking objects used as context managers in a :keyword:`with` statement:",
+    "previous": "Ett användningsfall för detta är för mocking-objekt som används som kontexthanterare i en :keyword:`with`\\-sats:",
+    "proposal": "Ett användningsfall för detta är för mocking-objekt som används som kontexthanterare i en :keyword:`with`\\-sats:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:7fceb040f6044bd7460402fee02c286b:l:sv",
+    "source": "Calls to magic methods do not appear in :attr:`~Mock.method_calls`, but they are recorded in :attr:`~Mock.mock_calls`.",
+    "previous": "Anrop till magiska metoder visas inte i :attr:`~Mock.method_calls`, men de registreras i :attr:`~Mock.mock_calls`.",
+    "proposal": "Anrop till magiska metoder visas inte i :attr:`~Mock.method_calls`, men de registreras i :attr:`~Mock.mock_calls`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:0b123cb124597a26d693bb1faff15d80:l:sv",
+    "source": "If you use the *spec* keyword argument to create a mock then attempting to set a magic method that isn't in the spec will raise an :exc:`AttributeError`.",
+    "previous": "Om du använder nyckelordsargumentet *spec* för att skapa en mock kommer försök att ställa in en magisk metod som inte finns i specifikationen att ge upphov till ett :exc:`AttributeError`.",
+    "proposal": "Om du använder nyckelordsargumentet *spec* för att skapa en mock kommer försök att ställa in en magisk metod som inte finns i specifikationen att ge upphov till ett :exc:`AttributeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:85d14eef471bad140fc2d2db1d96efd8:l:sv",
+    "source": "The full list of supported magic methods is:",
+    "previous": "Den fullständiga listan över magiska metoder som stöds är:",
+    "proposal": "Den fullständiga listan över magiska metoder som stöds är:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:e94d64ec753ac374a2c0cec323709466:l:sv",
+    "source": "``__hash__``, ``__sizeof__``, ``__repr__`` and ``__str__``",
+    "previous": "``__hash__``, ``__sizeof__``, ``__repr__`` och ``str__``",
+    "proposal": "``__hash__``, ``__sizeof__``, ``__repr__`` och ``__str__``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:0a72bebde7d666639a5f49faeffa064c:l:sv",
+    "source": "``__dir__``, ``__format__`` and ``__subclasses__``",
+    "previous": "``__dir__``, ``__format__`` och ``__subclasses__``",
+    "proposal": "``__dir__``, ``__format__`` och ``__subclasses__``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:cfb515e203b2274593ad64036d75d034:l:sv",
+    "source": "``__round__``, ``__floor__``, ``__trunc__`` and ``__ceil__``",
+    "previous": "\"rund\", \"golv\", \"trunk\" och \"tak",
+    "proposal": "``__round__``, ``__floor__``, ``__trunc__`` och ``__ceil__``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:33a71dbb1a700befcc9a25869fb6d589:l:sv",
+    "source": "Comparisons: ``__lt__``, ``__gt__``, ``__le__``, ``__ge__``, ``__eq__`` and ``__ne__``",
+    "previous": "Jämförelser: ``__lt__``, ``__gt__``, ``__le__``, ``ge__``, ``eq__`` och ``ne__``",
+    "proposal": "Jämförelser: ``__lt__``, ``__gt__``, ``__le__``, ``__ge__``, ``__eq__`` och ``__ne__``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:da703a4c01b03570f6a41203dcc07bfb:l:sv",
+    "source": "Container methods: ``__getitem__``, ``__setitem__``, ``__delitem__``, ``__contains__``, ``__len__``, ``__iter__``, ``__reversed__`` and ``__missing__``",
+    "previous": "Container-metoder: ``__getitem__``, ``__setitem__``, ``__delitem__``, ``__contains__``, ``__len__``, ``__iter__``, ``__reversed__`` och ``__missing__``",
+    "proposal": "Container-metoder: ``__getitem__``, ``__setitem__``, ``__delitem__``, ``__contains__``, ``__len__``, ``__iter__``, ``__reversed__`` och ``__missing__``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:d643198bd04ddc6b75bf94d8db82e74d:l:sv",
+    "source": "Context manager: ``__enter__``, ``__exit__``, ``__aenter__`` and ``__aexit__``",
+    "previous": "Kontexthanterare: ``__enter__``, ``__exit__``, ``__aenter__`` och ``__aexit__``",
+    "proposal": "Kontexthanterare: ``__enter__``, ``__exit__``, ``__aenter__`` och ``__aexit__``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:22fc027b330c8d892b4276372207a7b9:l:sv",
+    "source": "Unary numeric methods: ``__neg__``, ``__pos__`` and ``__invert__``",
+    "previous": "Unära numeriska metoder: ``__neg__``, ``__pos__`` och ``__invert__``",
+    "proposal": "Unära numeriska metoder: ``__neg__``, ``__pos__`` och ``__invert__``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:189a8c6d435f75fa96c3593b261caa57:l:sv",
+    "source": "The numeric methods (including right hand and in-place variants): ``__add__``, ``__sub__``, ``__mul__``, ``__matmul__``, ``__truediv__``, ``__floordiv__``, ``__mod__``, ``__divmod__``, ``__lshift__``, ``__rshift__``, ``__and__``, ``__xor__``, ``__or__``, and ``__pow__``",
+    "previous": "De numeriska metoderna (inklusive högerhands- och in-place-varianter): ``__add__``, ``__sub__``, ``__mul__``, ``__matmul__``, ``__truediv__``, ``__floordiv__``, ``__mod__``, ``__divmod__``, ``__lshift__``, ``__rshift__``, ``__and__``, ``__xor__``, ``or__`` och ``__pow__``",
+    "proposal": "Numeriska metoder (inklusive högeroperander och varianter på plats): ``__add__``, ``__sub__``, ``__mul__``, ``__matmul__``, ``__truediv__``, ``__floordiv__``, ``__mod__``, ``__divmod__``, ``__lshift__``, ``__rshift__``, ``__and__``, ``__xor__``, ``__or__`` och ``__pow__``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:37e35b58ccc95d1451d7d2304826b779:l:sv",
+    "source": "Numeric conversion methods: ``__complex__``, ``__int__``, ``__float__`` and ``__index__``",
+    "previous": "Numeriska omvandlingsmetoder: ``__complex__``, ``__int__``, ``__float__`` och ``__index__``",
+    "proposal": "Numeriska omvandlingsmetoder: ``__complex__``, ``__int__``, ``__float__`` och ``__index__``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:d010f60fadf95d3bcf003788c0f879d2:l:sv",
+    "source": "Descriptor methods: ``__get__``, ``__set__`` and ``__delete__``",
+    "previous": "Deskriptormetoder: ``__get__``, ``__set__`` och ``__delete__``",
+    "proposal": "Deskriptormetoder: ``__get__``, ``__set__`` och ``__delete__``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:991faf6168c4210ed20a73436d98e08c:l:sv",
+    "source": "Pickling: ``__reduce__``, ``__reduce_ex__``, ``__getinitargs__``, ``__getnewargs__``, ``__getstate__`` and ``__setstate__``",
+    "previous": "Betning: ``__reduce__``, ``__reduce_ex__``, ``__getinitargs__``, ``getnewargs__``, ``getstate__`` och ``setstate__``",
+    "proposal": "Serialisering: ``__reduce__``, ``__reduce_ex__``, ``__getinitargs__``, ``__getnewargs__``, ``__getstate__`` och ``__setstate__``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:7a747867e54f3f3bf7134dd9bb838dcd:l:sv",
+    "source": "File system path representation: ``__fspath__``",
+    "previous": "Representation av filsystemets sökväg: ``__fspath__``",
+    "proposal": "Representation av filsystemets sökväg: ``__fspath__``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:1c3adb22a4e2351490c6587245940261:l:sv",
+    "source": "Asynchronous iteration methods: ``__aiter__`` and ``__anext__``",
+    "previous": "Asynkrona iterationsmetoder: ``__aiter__`` och ``__anext__``",
+    "proposal": "Asynkrona iterationsmetoder: ``__aiter__`` och ``__anext__``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:7cd0372a689c47afaaa9fbcbb249d25d:l:sv",
+    "source": "Added support for :func:`os.PathLike.__fspath__`.",
+    "previous": "Lagt till stöd för :func:`os.PathLike.__fspath__`.",
+    "proposal": "Lagt till stöd för :func:`os.PathLike.__fspath__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest_mock:s:b7b9f8e2cfde70476d65787708dfb694:l:sv",
+    "source": "Added support for ``__aenter__``, ``__aexit__``, ``__aiter__`` and ``__anext__``.",
+    "previous": "Lagt till stöd för ``__aenter__``, ``__aexit__``, ``__aiter__`` och ``__anext__``.",
+    "proposal": "Lagt till stöd för ``__aenter__``, ``__aexit__``, ``__aiter__`` och ``__anext__``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
