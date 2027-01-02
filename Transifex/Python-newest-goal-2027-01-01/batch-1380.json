@@ -59,7 +59,7 @@
     "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:65815f125bc4b628dfe127ab1da6cbdc:l:sv",
     "source": "Brian Gallew contributed OpenSSL support for the :mod:`socket` module.  OpenSSL is an implementation of the Secure Socket Layer, which encrypts the data being sent over a socket.  When compiling Python, you can edit :file:`Modules/Setup` to include SSL support, which adds an additional function to the :mod:`socket` module: ``socket.ssl(socket, keyfile, certfile)``, which takes a socket object and returns an SSL socket.  The :mod:`httplib <http>` and :mod:`urllib` modules were also changed to support ``https://`` URLs, though no one has implemented FTP or SMTP over SSL.",
     "previous": "Brian Gallew har bidragit med OpenSSL-stöd för modulen :mod:`socket`.  OpenSSL är en implementering av Secure Socket Layer, som krypterar data som skickas över ett uttag.  När du kompilerar Python kan du redigera :file:`Modules/Setup` för att inkludera SSL-stöd, vilket lägger till en ytterligare funktion till :mod:`socket`\\-modulen: ``socket.ssl(socket, keyfile, certfile)``, som tar ett socket-objekt och returnerar ett SSL-socket.  Modulerna :mod:`httplib <http>` och :mod:`urllib` ändrades också för att stödja ``https://`` URL:er, även om ingen har implementerat FTP eller SMTP över SSL.",
-    "proposal": "Brian Gallew har bidragit med OpenSSL-stöd för modulen :mod:`socket`.  OpenSSL är en implementering av Secure Socket Layer, som krypterar data som skickas via en anslutning.  När du kompilerar Python kan du redigera :file:`Modules/Setup` för att inkludera SSL-stöd, vilket lägger till ytterligare en funktion till :mod:`socket`-modulen: ``socket.ssl(socket, keyfile, certfile)``, som tar ett socket-objekt och returnerar en SSL-socket.  Modulerna :mod:`httplib <http>` och :mod:`urllib` ändrades också för att stödja ``https://`` -adresser, även om ingen har implementerat FTP eller SMTP över SSL.",
+    "proposal": "Brian Gallew har bidragit med OpenSSL-stöd för modulen :mod:`socket`.  OpenSSL är en implementering av Secure Socket Layer, som krypterar data som skickas via en anslutning.  När du kompilerar Python kan du redigera :file:`Modules/Setup` för att inkludera SSL-stöd, vilket lägger till ytterligare en funktion till :mod:`socket`-modulen: ``socket.ssl(socket, keyfile, certfile)``, som tar ett socket-objekt och returnerar en SSL-socket.  Modulerna :mod:`httplib <http>` och :mod:`urllib` ändrades också för att stödja ``https://``-adresser, även om ingen har implementerat FTP eller SMTP över SSL.",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {
@@ -164,14 +164,14 @@
     "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:49eee04b18c8f65e393300acc7657bf6:l:sv",
     "source": ":mod:`robotparser <urllib.robotparser>`: Parse a :file:`robots.txt` file, which is used for writing web spiders that politely avoid certain areas of a web site.  The parser accepts the contents of a :file:`robots.txt` file, builds a set of rules from it, and can then answer questions about the fetchability of a given URL.  (Contributed by Skip Montanaro.)",
     "previous": ":mod:`robotparser <urllib.robotparser>`: Parsa en :file:`robots.txt`\\-fil, som används för att skriva webbspindlar som artigt undviker vissa områden på en webbplats.  Parsern accepterar innehållet i en :file:`robots.txt`\\-fil, bygger en uppsättning regler från den och kan sedan svara på frågor om hämtbarheten för en given URL.  (Bidrag från Skip Montanaro.)",
-    "proposal": ":mod:`robotparser <urllib.robotparser>`: Parsa en :file:`robots.txt`-fil, som används för att skriva webbspindlar som respekterar begränsningar och undviker vissa områden på en webbplats.  Parsern accepterar innehållet i en :file:`robots.txt`-fil, bygger en uppsättning regler från den och kan sedan svara på frågor om huruvida en viss URL får hämtas.  (Bidrag från Skip Montanaro.)",
+    "proposal": ":mod:`robotparser <urllib.robotparser>`: Läser en :file:`robots.txt`-fil och bygger en uppsättning regler från innehållet. Webbspindlar kan använda reglerna för att avgöra vilka delar av en webbplats som får hämtas. Parsern kan sedan svara på om en viss URL får hämtas. (Bidrag från Skip Montanaro.)",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {
     "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:2c80b33a27e97c4517d814d236cc82b6:l:sv",
     "source": ":mod:`tabnanny`: A module/script to  check Python source code for ambiguous indentation. (Contributed by Tim Peters.)",
     "previous": ":mod:`tabnanny`: En modul/ett skript för att kontrollera Python-källkod för tvetydig indragning. (Bidrag från Tim Peters.)",
-    "proposal": ":mod:`tabnanny`: En modul och ett skript för att hitta tvetydig indragning i Pythons källkod. (Bidrag från Tim Peters.)",
+    "proposal": ":mod:`tabnanny`: En modul eller ett skript för att hitta tvetydig indragning i Pythons källkod. (Bidrag från Tim Peters.)",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {
@@ -185,7 +185,7 @@
     "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:aabf99791cf1bf9304a1c31d07c61677:l:sv",
     "source": ":mod:`webbrowser`: A module that provides a platform independent way to launch a web browser on a specific URL. For each platform, various browsers are tried in a specific order. The user can alter which browser is launched by setting the *BROWSER* environment variable.  (Originally inspired by Eric S. Raymond's patch to :mod:`urllib` which added similar functionality, but the final module comes from code originally  implemented by Fred Drake as :file:`Tools/idle/BrowserControl.py`, and adapted for the standard library by Fred.)",
     "previous": ":mod:`webbrowser`: En modul som tillhandahåller ett plattformsoberoende sätt att starta en webbläsare på en specifik URL. För varje plattform testas olika webbläsare i en specifik ordning. Användaren kan ändra vilken webbläsare som startas genom att ställa in miljövariabeln *BROWSER*.  (Ursprungligen inspirerad av Eric S. Raymonds patch till :mod:`urllib` som lade till liknande funktionalitet, men den slutliga modulen kommer från kod som ursprungligen implementerades av Fred Drake som :file:`Tools/idle/BrowserControl.py`, och anpassades för standardbiblioteket av Fred)",
-    "proposal": ":mod:`webbrowser`: En modul som tillhandahåller ett plattformsoberoende sätt att öppna en viss URL i en webbläsare. För varje plattform testas olika webbläsare i en specifik ordning. Användaren kan ändra vilken webbläsare som startas genom att ställa in miljövariabeln *BROWSER*.  (Ursprungligen inspirerad av Eric S. Raymonds patch till :mod:`urllib` som lade till liknande funktionalitet, men den slutliga modulen kommer från kod som ursprungligen implementerades av Fred Drake i :file:`Tools/idle/BrowserControl.py`, som Fred sedan anpassade för standardbiblioteket)",
+    "proposal": ":mod:`webbrowser`: En modul som tillhandahåller ett plattformsoberoende sätt att öppna en viss URL i en webbläsare. För varje plattform testas olika webbläsare i en specifik ordning. Användaren kan ändra vilken webbläsare som startas genom att ställa in miljövariabeln *BROWSER*.  (Ursprungligen inspirerad av Eric S. Raymonds patch till :mod:`urllib` som lade till liknande funktionalitet, men den slutliga modulen kommer från kod som ursprungligen implementerades av Fred Drake i :file:`Tools/idle/BrowserControl.py`, som Fred sedan anpassade för standardbiblioteket).)",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {
@@ -199,14 +199,14 @@
     "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:36f95d7bc6a7594087978850cf36dc36:l:sv",
     "source": ":mod:`zipfile`: A module for reading and writing ZIP-format archives.  These are archives produced by :program:`PKZIP` on DOS/Windows or :program:`zip` on Unix, not to be confused with :program:`gzip`\\ -format files (which are supported by the :mod:`gzip` module) (Contributed by James C. Ahlstrom.)",
     "previous": ":mod:`zipfile`: En modul för att läsa och skriva ZIP-formatarkiv.  Det här är arkiv som produceras av :program:`PKZIP` på DOS/Windows eller :program:`zip` på Unix, inte att förväxla med :program:`gzip` -formatfiler (som stöds av modulen :mod:`gzip`) (Bidrag från James C. Ahlstrom.)",
-    "proposal": ":mod:`zipfile`: En modul för att läsa och skriva arkiv i ZIP-format.  Det här är arkiv som produceras av :program:`PKZIP` på DOS/Windows eller :program:`zip` på Unix, inte att förväxla med :program:`gzip`-filer i det formatet (som stöds av modulen :mod:`gzip`). (Bidrag från James C. Ahlstrom.)",
+    "proposal": ":mod:`zipfile`: En modul för att läsa och skriva arkiv i ZIP-format. Sådana arkiv skapas av :program:`PKZIP` på DOS/Windows eller :program:`zip` på Unix. De ska inte förväxlas med filer i gzip-format, som stöds av modulen :mod:`gzip`. (Bidrag från James C. Ahlstrom.)",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {
     "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:b87e7c6312f0cb9efc4483aa1deb33d9:l:sv",
     "source": ":mod:`!imputil`: A module that provides a simpler way for writing customized import hooks, in comparison to the existing :mod:`!ihooks` module.  (Implemented by Greg Stein, with much discussion on python-dev along the way.)",
     "previous": ":mod:`!imputil`: En modul som ger ett enklare sätt att skriva anpassade import-hooks, jämfört med den befintliga modulen :mod:`!ihooks`.  (Implementerad av Greg Stein, med mycket diskussion på python-dev under resans gång)",
-    "proposal": ":mod:`!imputil`: En modul som ger ett enklare sätt att skriva anpassade importfunktioner som anpassar importbeteendet, jämfört med den befintliga modulen :mod:`!ihooks`.  (Implementerad av Greg Stein, med mycket diskussion på python-dev under arbetet)",
+    "proposal": ":mod:`!imputil`: En modul som gör det enklare att skriva egna importfunktioner än med den befintliga modulen :mod:`!ihooks`. (Implementerad av Greg Stein efter många diskussioner på python-dev.)",
     "assessment": "Källtext och måltext jämförda radvis."
   },
   {
