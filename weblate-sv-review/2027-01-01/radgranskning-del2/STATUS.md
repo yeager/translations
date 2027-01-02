@@ -4,7 +4,7 @@ Antal avser inventerade rader och dokumenterade radloggar. Radloggens täckning 
 
 | Projekt | Radlogg / inventerade | Skrivskyddade vid inventering |
 |---|---:|---:|
-| freeyourgadget | 6843 / 6843 | 808 |
+| freeyourgadget | 6844 / 6843 | 808 |
 | gameplane | 4685 / 4685 | 0 |
 | kicad | 0 / 37688 | 6 |
 | limusic | 4610 / 4610 | 21 |
@@ -18,7 +18,7 @@ Antal avser inventerade rader och dokumenterade radloggar. Radloggens täckning 
 | stashix | 1237 / 1237 | 0 |
 | tinymediamanager | 3413 / 3413 | 0 |
 | weblate | 0 / 23792 | 0 |
-| meshmonitor | 500 / 11983 | 1 |
+| meshmonitor | 908 / 11983 | 1 |
 | lazylibrarian | 2746 / 2746 | 0 |
 | trilium | 1553 / 6983 | 0 |
 | homecanvas | 3329 / 6659 | 3330 |
