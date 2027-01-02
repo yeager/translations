@@ -11,3 +11,7 @@ power-focused.po contains the 57 additions. Msgfmt and l10n-lint passed. Svlang,
 Audit had 105 untranslated QML entries and Meta-Analysis initially had 283. After refreshing the live catalog, two Meta-Analysis entries had already been translated. The remaining 281 were submitted. All 105 Audit and 281 Meta-Analysis changes were verified by downloading the live catalogs after import. Existing translations were retained.
 
 Focused catalogs were checked with msgfmt, l10n-lint, svlang, Hunspell Swedish, Swedish TM and Swedish FOSS Terminology. Lint reported zero errors and warnings on the final focused catalogs. Dictionary and terminology matches are advisory. The source-to-target mapping for Meta-Analysis is in prepare-meta.py. The submission helper refuses to overwrite a changed live catalog.
+
+## Summary Statistics
+
+A further 152 missing QML translations were prepared and checked with the same tools. Weblate rejected the upload with HTTP 403 because the translation is locked. The candidate and checks are archived for later review and submission. No live changes were confirmed for this component. The live inventory lists 79 JASP components, including endpoints that returned errors for Swedish.
