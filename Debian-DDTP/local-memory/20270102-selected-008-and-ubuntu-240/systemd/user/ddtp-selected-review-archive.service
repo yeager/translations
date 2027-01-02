@@ -1,0 +1,9 @@
+[Unit]
+Description=Archive hash-bound local Swedish DDTP review evidence
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Dokument/ChatGPT/Ubuntu
+ExecStart=/usr/bin/python3 -u %h/Dokument/ChatGPT/Ubuntu/ddtp_archive_selected_review.py
+Nice=10
+TimeoutStartSec=30min
