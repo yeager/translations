@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:c82106ebfe486bbb2773619d7919c834:l:sv",
+    "source": "P = ParamSpec('P')",
+    "previous": "P = ParamSpec('P')",
+    "proposal": "P = ParamSpec('P')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:21ef5423bde3bd35e2c18e319227616f:l:sv",
+    "source": "Parameter specification variables exist primarily for the benefit of static type checkers.  They are used to forward the parameter types of one callable to another callable -- a pattern commonly found in higher order functions and decorators.  They are only valid when used in ``Concatenate``, or as the first argument to ``Callable``, or as parameters for user-defined Generics.  See :class:`Generic` for more information on generic types.",
+    "previous": "Parameterspecifikationsvariabler är främst till för att underlätta för statiska typkontrollanter.  De används för att vidarebefordra parametertyperna för en anropbar till en annan anropbar -- ett mönster som är vanligt förekommande i högre ordningens funktioner och dekoratorer.  De är endast giltiga när de används i ``Concatenate``, eller som det första argumentet till ``Callable``, eller som parametrar för användardefinierade Generics.  Se :class:`Generic` för mer information om generiska typer.",
+    "proposal": "Parameterspecifikationsvariabler är främst till för att underlätta för statiska typkontrollanter.  De används för att vidarebefordra parametertyperna för en anropbar till en annan anropbar -- ett mönster som är vanligt förekommande i högre ordningens funktioner och dekoratorer.  De är endast giltiga när de används i ``Concatenate``, eller som det första argumentet till ``Callable``, eller som parametrar för användardefinierade Generics.  Se :class:`Generic` för mer information om generiska typer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:41fc1913455e5d416853f95fed518ee1:l:sv",
+    "source": "For example, to add basic logging to a function, one can create a decorator ``add_logging`` to log function calls.  The parameter specification variable tells the type checker that the callable passed into the decorator and the new callable returned by it have inter-dependent type parameters::",
+    "previous": "Om man t.ex. vill lägga till grundläggande loggning i en funktion kan man skapa en dekorator ``add_logging`` för att logga funktionsanrop.  Parameterspecifikationsvariabeln talar om för typkontrollen att den anropsbarhet som skickas till dekoratorn och den nya anropsbarhet som returneras av den har typparametrar som är beroende av varandra::",
+    "proposal": "För att till exempel lägga till grundläggande loggning i en funktion kan man skapa en dekorator, ``add_logging``, som loggar funktionsanrop. Parameterspecifikationsvariabeln talar om för typkontrolleraren att den anropbara som skickas till dekoratorn och den nya anropbara som den returnerar har typparametrar som är beroende av varandra::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:61568fa31386b44ab4cce72c961b80a9:l:sv",
+    "source": "from collections.abc import Callable\nimport logging\n\ndef add_logging[T, **P](f: Callable[P, T]) -> Callable[P, T]:\n    '''A type-safe decorator to add logging to a function.'''\n    def inner(*args: P.args, **kwargs: P.kwargs) -> T:\n        logging.info(f'{f.__name__} was called')\n        return f(*args, **kwargs)\n    return inner\n\n@add_logging\ndef add_two(x: float, y: float) -> float:\n    '''Add two numbers together.'''\n    return x + y",
+    "previous": "from collections.abc import Callable\nimport logging\n\ndef add_logging[T, **P](f: Callable[P, T]) -> Callable[P, T]:\n    '''A type-safe decorator to add logging to a function.'''\n    def inner(*args: P.args, **kwargs: P.kwargs) -> T:\n        logging.info(f'{f.__name__} was called')\n        return f(*args, **kwargs)\n    return inner\n\n@add_logging\ndef add_two(x: float, y: float) -> float:\n    '''Add two numbers together.'''\n    return x + y",
+    "proposal": "from collections.abc import Callable\nimport logging\n\ndef add_logging[T, **P](f: Callable[P, T]) -> Callable[P, T]:\n    '''A type-safe decorator to add logging to a function.'''\n    def inner(*args: P.args, **kwargs: P.kwargs) -> T:\n        logging.info(f'{f.__name__} was called')\n        return f(*args, **kwargs)\n    return inner\n\n@add_logging\ndef add_two(x: float, y: float) -> float:\n    '''Add two numbers together.'''\n    return x + y",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:00cae0df73f0e049078f65774178ca16:l:sv",
+    "source": "Without ``ParamSpec``, the simplest way to annotate this previously was to use a :class:`TypeVar` with upper bound ``Callable[..., Any]``.  However this causes two problems:",
+    "previous": "Utan ``ParamSpec`` var det enklaste sättet att annotera detta tidigare att använda en :class:`TypeVar` med övre gränsen ``Callable[..., Any]``.  Detta orsakar dock två problem:",
+    "proposal": "Utan ``ParamSpec`` var det enklaste sättet att annotera detta tidigare att använda en :class:`TypeVar` med övre gränsen ``Callable[..., Any]``.  Detta orsakar dock två problem:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:83184d328c572eb6eb49052e4dc9ec65:l:sv",
+    "source": "The type checker can't type check the ``inner`` function because ``*args`` and ``**kwargs`` have to be typed :data:`Any`.",
+    "previous": "Typkontrollen kan inte typkontrollera funktionen ``inner`` eftersom ``*args`` och ``**kwargs`` måste vara typade :data:`Any`.",
+    "proposal": "Typkontrolleraren kan inte typkontrollera funktionen ``inner`` eftersom ``*args`` och ``**kwargs`` måste ha typen :data:`Any`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:8c37aa0e1e57802beb96cc780365d058:l:sv",
+    "source": ":func:`~cast` may be required in the body of the ``add_logging`` decorator when returning the ``inner`` function, or the static type checker must be told to ignore the ``return inner``.",
+    "previous": ":func:`~cast` kan krävas i kroppen av ``add_logging`` dekoratorn när den returnerar ``inner`` funktionen, eller så måste den statiska typkontrollen sägas att ignorera ``return inner``.",
+    "proposal": ":func:`~cast` kan behövas i kroppen av dekoratorn ``add_logging`` när funktionen ``inner`` returneras, eller så måste den statiska typkontrolleraren instrueras att ignorera ``return inner``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:a8637033464b833007ece30bab0def3b:l:sv",
+    "source": "Since ``ParamSpec`` captures both positional and keyword parameters, ``P.args`` and ``P.kwargs`` can be used to split a ``ParamSpec`` into its components.  ``P.args`` represents the tuple of positional parameters in a given call and should only be used to annotate ``*args``.  ``P.kwargs`` represents the mapping of keyword parameters to their values in a given call, and should be only be used to annotate ``**kwargs``.  Both attributes require the annotated parameter to be in scope. At runtime, ``P.args`` and ``P.kwargs`` are instances respectively of :class:`ParamSpecArgs` and :class:`ParamSpecKwargs`.",
+    "previous": "Eftersom ``ParamSpec`` fångar både positionella parametrar och nyckelordsparametrar kan ``P.args`` och ``P.kwargs`` användas för att dela upp en ``ParamSpec`` i dess komponenter.  ``P.args`` representerar tupeln av positionella parametrar i ett givet anrop och bör endast användas för att annotera ``*args``.  ``P.kwargs`` representerar mappningen av nyckelordsparametrar till deras värden i ett givet anrop och bör endast användas för att annotera ``**kwargs``.  Båda attributen kräver att den annoterade parametern är i scope. Vid körning är ``P.args`` och ``P.kwargs`` instanser av :class:`ParamSpecArgs` respektive :class:`ParamSpecKwargs`.",
+    "proposal": "Eftersom ``ParamSpec`` fångar både positionella parametrar och nyckelordsparametrar kan ``P.args`` och ``P.kwargs`` användas för att dela upp en ``ParamSpec`` i dess komponenter.  ``P.args`` representerar tupeln av positionella parametrar i ett givet anrop och bör endast användas för att annotera ``*args``.  ``P.kwargs`` representerar mappningen av nyckelordsparametrar till deras värden i ett givet anrop och bör endast användas för att annotera ``**kwargs``.  Båda attributen kräver att den annoterade parametern är i scope. Vid körning är ``P.args`` och ``P.kwargs`` instanser av :class:`ParamSpecArgs` respektive :class:`ParamSpecKwargs`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:11cb3d284728e687eb9fc74b6ef50bc8:l:sv",
+    "source": "The name of the parameter specification.",
+    "previous": "Namnet på parameterspecifikationen.",
+    "proposal": "Namnet på parameterspecifikationen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:4333d1b6c29efce6d56f896cd87d045c:l:sv",
+    "source": "The default value of the parameter specification, or :data:`typing.NoDefault` if it has no default.",
+    "previous": "Standardvärdet för parameterspecifikationen, eller :data:`typing.NoDefault` om den inte har något standardvärde.",
+    "proposal": "Standardvärdet för parameterspecifikationen, eller :data:`typing.NoDefault` om den inte har något standardvärde.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:bcae5b6760f02f5142ef44a9b1e5fe42:l:sv",
+    "source": "An :term:`evaluate function` corresponding to the :attr:`~ParamSpec.__default__` attribute. When called directly, this method supports only the :attr:`~annotationlib.Format.VALUE` format, which is equivalent to accessing the :attr:`~ParamSpec.__default__` attribute directly, but the method object can be passed to :func:`annotationlib.call_evaluate_function` to evaluate the value in a different format.",
+    "previous": "En :term:`evaluate function` som motsvarar attributet :attr:`~ParamSpec.__default__`. Vid direkt anrop stöder denna metod endast formatet :attr:`~annotationlib.Format.VALUE`, vilket motsvarar direkt åtkomst till attributet :attr:`~ParamSpec.__default__`, men metodobjektet kan skickas till :func:`annotationlib.call_evaluate_function` för att utvärdera värdet i ett annat format.",
+    "proposal": "En :term:`evaluate function` som motsvarar attributet :attr:`~ParamSpec.__default__`. Vid direkt anrop stöder denna metod endast formatet :attr:`~annotationlib.Format.VALUE`, vilket motsvarar direkt åtkomst till attributet :attr:`~ParamSpec.__default__`, men metodobjektet kan skickas till :func:`annotationlib.call_evaluate_function` för att utvärdera värdet i ett annat format.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:bf71f967cfbe0ebe1c401076a3034c64:l:sv",
+    "source": "Return whether or not the parameter specification has a default value. This is equivalent to checking whether :attr:`__default__` is not the :data:`typing.NoDefault` singleton, except that it does not force evaluation of the :ref:`lazily evaluated <lazy-evaluation>` default value.",
+    "previous": "Returnerar om parameterspecifikationen har ett standardvärde eller inte. Detta är likvärdigt med att kontrollera om :attr:`__default__` inte är :data:`typing.NoDefault` singleton, förutom att det inte tvingar fram utvärdering av :ref:`lazily evaluated <lazy-evaluation>` standardvärde.",
+    "proposal": "Returnerar om parameterspecifikationen har ett standardvärde eller inte. Detta är likvärdigt med att kontrollera om :attr:`__default__` inte är singleton-objektet :data:`typing.NoDefault`, men utan att tvinga fram utvärdering av det :ref:`lazily evaluated <lazy-evaluation>` standardvärdet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:b66db453315c8478b766db124f909db9:l:sv",
+    "source": "Parameter specification variables created with ``covariant=True`` or ``contravariant=True`` can be used to declare covariant or contravariant generic types.  The ``bound`` argument is also accepted, similar to :class:`TypeVar`.  However the actual semantics of these keywords are yet to be decided.",
+    "previous": "Parameterspecifikationsvariabler skapade med ``covariant=True`` eller ``contravariant=True`` kan användas för att deklarera kovarianta eller kontravarianta generiska typer.  Argumentet ``bound`` accepteras också, på samma sätt som för :class:`TypeVar`.  Den faktiska semantiken för dessa nyckelord är dock ännu inte fastställd.",
+    "proposal": "Parameterspecifikationsvariabler skapade med ``covariant=True`` eller ``contravariant=True`` kan användas för att deklarera kovarianta eller kontravarianta generiska typer.  Argumentet ``bound`` accepteras också, på samma sätt som för :class:`TypeVar`.  Den faktiska semantiken för dessa nyckelord är dock ännu inte fastställd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:8605fb406ffcd38e66dc76fbf0092c27:l:sv",
+    "source": "Parameter specifications can now be declared using the :ref:`type parameter <type-params>` syntax introduced by :pep:`695`.",
+    "previous": "Parameterspecifikationer kan nu deklareras med hjälp av syntaxen :ref:`type parameter <type-params>` som introducerades av :pep:`695`.",
+    "proposal": "Parameterspecifikationer kan nu deklareras med hjälp av syntaxen :ref:`typparametrar <type-params>` som introducerades av :pep:`695`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:b1bfa09f13872d7234dfb1c74a809728:l:sv",
+    "source": "Only parameter specification variables defined in global scope can be pickled.",
+    "previous": "Endast parameterspecifika variabler som definieras i global omfattning kan picklas.",
+    "proposal": "Endast parameterspecifikationsvariabler som definieras i globalt omfång kan serialiseras med pickle.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:d6c5b73e28a5a712a4e2d232e83dd173:l:sv",
+    "source": "Arguments and keyword arguments attributes of a :class:`ParamSpec`. The ``P.args`` attribute of a ``ParamSpec`` is an instance of ``ParamSpecArgs``, and ``P.kwargs`` is an instance of ``ParamSpecKwargs``. They are intended for runtime introspection and have no special meaning to static type checkers.",
+    "previous": "Attribut för argument och nyckelordsargument för en :class:`ParamSpec`. Attributet ``P.args`` för en ``ParamSpec`` är en instans av ``ParamSpecArgs``, och ``P.kwargs`` är en instans av ``ParamSpecKwargs``. De är avsedda för introspektion under körning och har ingen särskild betydelse för statiska typkontroller.",
+    "proposal": "Attribut för argument och nyckelordsargument för en :class:`ParamSpec`. Attributet ``P.args`` för en ``ParamSpec`` är en instans av ``ParamSpecArgs``, och ``P.kwargs`` är en instans av ``ParamSpecKwargs``. De är avsedda för introspektion under körning och har ingen särskild betydelse för statiska typkontrollerare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:f76b66ba2501e3ac88d7ef9aed27b52b:l:sv",
+    "source": "Calling :func:`get_origin` on either of these objects will return the original ``ParamSpec``:",
+    "previous": "Anrop av :func:`get_origin` på något av dessa objekt kommer att returnera den ursprungliga ``ParamSpec``:",
+    "proposal": "Anrop av :func:`get_origin` på något av dessa objekt kommer att returnera den ursprungliga ``ParamSpec``:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:ad2de4fe0bef3c4532172cf4e1d53865:l:sv",
+    "source": "The type of type aliases created through the :keyword:`type` statement.",
+    "previous": "Typen av typalias som skapas genom :keyword:`type`\\-satsen.",
+    "proposal": "Typen för typalias som skapas genom satsen :keyword:`type`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:705dec4db99d8991ceedb2e5c95a33e9:l:sv",
+    "source": ">>> type Alias = int\n>>> type(Alias)\n<class 'typing.TypeAliasType'>",
+    "previous": ">>> type Alias = int\n>>> type(Alias)\n<class 'typing.TypeAliasType'>",
+    "proposal": ">>> type Alias = int\n>>> type(Alias)\n<class 'typing.TypeAliasType'>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:ee685eb3d6391e703a28e9684f99ffea:l:sv",
+    "source": "The name of the type alias:",
+    "previous": "Namnet på typaliaset:",
+    "proposal": "Namnet på typaliaset:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:cabcea12e2a6dea062c8ae3f0da88775:l:sv",
+    "source": "The type parameters of the type alias, or an empty tuple if the alias is not generic:",
+    "previous": "Typparametrarna för typaliaset, eller en tom tupel om aliaset inte är generiskt:",
+    "proposal": "Typparametrarna för typaliaset, eller en tom tupel om aliaset inte är generiskt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:55457b219f8072dca5c39be7c0700586:l:sv",
+    "source": "The type alias's value. This is :ref:`lazily evaluated <lazy-evaluation>`, so names used in the definition of the alias are not resolved until the ``__value__`` attribute is accessed:",
+    "previous": "Typaliasets värde. Detta är :ref:`lazily evaluated <lazy-evaluation>`, så namn som används i definitionen av aliaset löses inte förrän attributet ``__value__`` används:",
+    "proposal": "Typaliasets värde. Detta är :ref:`lazily evaluated <lazy-evaluation>`, så namn som används i definitionen av aliaset löses inte förrän attributet ``__value__`` läses:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:46294a4669ae097ddc4dcd438611b9a4:l:sv",
+    "source": ">>> type Mutually = Recursive\n>>> type Recursive = Mutually\n>>> Mutually\nMutually\n>>> Recursive\nRecursive\n>>> Mutually.__value__\nRecursive\n>>> Recursive.__value__\nMutually",
+    "previous": ">>> type Mutually = Recursive\n>>> type Recursive = Mutually\n>>> Mutually\nMutually\n>>> Recursive\nRecursive\n>>> Mutually.__value__\nRecursive\n>>> Recursive.__value__\nMutually",
+    "proposal": ">>> type Mutually = Recursive\n>>> type Recursive = Mutually\n>>> Mutually\nMutually\n>>> Recursive\nRecursive\n>>> Mutually.__value__\nRecursive\n>>> Recursive.__value__\nMutually",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:2bca22a6b8d8f492a4e991b83df54680:l:sv",
+    "source": "An :term:`evaluate function` corresponding to the :attr:`__value__` attribute. When called directly, this method supports only the :attr:`~annotationlib.Format.VALUE` format, which is equivalent to accessing the :attr:`__value__` attribute directly, but the method object can be passed to :func:`annotationlib.call_evaluate_function` to evaluate the value in a different format:",
+    "previous": "En :term:`evaluate function` som motsvarar attributet :attr:`__value__`. Vid direkt anrop stöder denna metod endast formatet :attr:`~annotationlib.Format.VALUE`, vilket motsvarar direkt åtkomst till attributet :attr:`__value__`, men metodobjektet kan skickas till :func:`annotationlib.call_evaluate_function` för att utvärdera värdet i ett annat format:",
+    "proposal": "En :term:`evaluate function` som motsvarar attributet :attr:`__value__`. Vid direkt anrop stöder denna metod endast formatet :attr:`~annotationlib.Format.VALUE`, vilket motsvarar direkt åtkomst till attributet :attr:`__value__`, men metodobjektet kan skickas till :func:`annotationlib.call_evaluate_function` för att utvärdera värdet i ett annat format:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:e6d85cef8c40682c7ab58a00f205ced1:l:sv",
+    "source": ">>> type Alias = undefined\n>>> Alias.__value__\nTraceback (most recent call last):\n...\nNameError: name 'undefined' is not defined\n>>> from annotationlib import Format, call_evaluate_function\n>>> Alias.evaluate_value(Format.VALUE)\nTraceback (most recent call last):\n...\nNameError: name 'undefined' is not defined\n>>> call_evaluate_function(Alias.evaluate_value, Format.FORWARDREF)\nForwardRef('undefined')",
+    "previous": ">>> type Alias = undefined\n>>> Alias.__value__\nTraceback (most recent call last):\n...\nNameError: name 'undefined' is not defined\n>>> from annotationlib import Format, call_evaluate_function\n>>> Alias.evaluate_value(Format.VALUE)\nTraceback (most recent call last):\n...\nNameError: name 'undefined' is not defined\n>>> call_evaluate_function(Alias.evaluate_value, Format.FORWARDREF)\nForwardRef('undefined')",
+    "proposal": ">>> type Alias = undefined\n>>> Alias.__value__\nTraceback (most recent call last):\n...\nNameError: name 'undefined' is not defined\n>>> from annotationlib import Format, call_evaluate_function\n>>> Alias.evaluate_value(Format.VALUE)\nTraceback (most recent call last):\n...\nNameError: name 'undefined' is not defined\n>>> call_evaluate_function(Alias.evaluate_value, Format.FORWARDREF)\nForwardRef('undefined')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:5f7115d7069a4ebd88be7de88a5d769f:l:sv",
+    "source": "Unpacking",
+    "previous": "Uppackning",
+    "proposal": "Uppackning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:3a2e86bf92155f7f7b090c29ab57ff33:l:sv",
+    "source": "Type aliases support star unpacking using the ``*Alias`` syntax. This is equivalent to using ``Unpack[Alias]`` directly:",
+    "previous": "Typalias stöder uppackning av stjärnor med hjälp av syntaxen ``*Alias``. Detta är likvärdigt med att använda ``Unpack[Alias]`` direkt:",
+    "proposal": "Typalias stöder uppackning med asterisk med syntaxen ``*Alias``. Detta är likvärdigt med att använda ``Unpack[Alias]`` direkt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:670bdcec98d4f5653b0a84e5c280c467:l:sv",
+    "source": ">>> type Alias = tuple[int, str]\n>>> type Unpacked = tuple[bool, *Alias]\n>>> Unpacked.__value__\ntuple[bool, typing.Unpack[Alias]]",
+    "previous": ">>> type Alias = tuple[int, str]\n>>> type Unpacked = tuple[bool, *Alias]\n>>> Unpacked.__value__\ntuple[bool, typing.Unpack[Alias]]",
+    "proposal": ">>> type Alias = tuple[int, str]\n>>> type Unpacked = tuple[bool, *Alias]\n>>> Unpacked.__value__\ntuple[bool, typing.Unpack[Alias]]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:96e7269579772ba0962c2b010fcb06e7:l:sv",
+    "source": "Other special directives",
+    "previous": "Andra särskilda direktiv",
+    "proposal": "Andra särskilda direktiv",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:8f861d1cb47c843f0b70862d93f9be46:l:sv",
+    "source": "These functions and classes should not be used directly as annotations. Their intended purpose is to be building blocks for creating and declaring types.",
+    "previous": "Dessa funktioner och klasser ska inte användas direkt som annotationer. Deras avsedda syfte är att vara byggstenar för att skapa och deklarera typer.",
+    "proposal": "Dessa funktioner och klasser ska inte användas direkt som annotationer. Deras avsedda syfte är att vara byggstenar för att skapa och deklarera typer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:b1d2564a78ff0024e30bb8053eb83623:l:sv",
+    "source": "Typed version of :func:`collections.namedtuple`.",
+    "previous": "Typad version av :func:`collections.namedtuple`.",
+    "proposal": "Typad version av :func:`collections.namedtuple`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:d12c87a1e142a840a4dad26063f8ba66:l:sv",
+    "source": "Usage::",
+    "previous": "Användning::",
+    "proposal": "Användning::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:771da4fce6d002b6c0da3f714d059bf1:l:sv",
+    "source": "class Employee(NamedTuple):\n    name: str\n    id: int",
+    "previous": "class Anställd(NamedTuple):\n    name: str\n    id: int",
+    "proposal": "class Employee(NamedTuple):\n    name: str\n    id: int",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:57b3323e49e74d37df22611ff541692e:l:sv",
+    "source": "This is equivalent to::",
+    "previous": "Detta är likvärdigt med::",
+    "proposal": "Detta är likvärdigt med::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:e193ddb418308a1c691d4873f525fa59:l:sv",
+    "source": "Employee = collections.namedtuple('Employee', ['name', 'id'])",
+    "previous": "Anställd = collections.namedtuple('Anställd', ['namn', 'id'])",
+    "proposal": "Employee = collections.namedtuple('Employee', ['name', 'id'])",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:141ea88fadf1af7165607aff2adc047d:l:sv",
+    "source": "To give a field a default value, you can assign to it in the class body::",
+    "previous": "För att ge ett fält ett standardvärde kan du tilldela det i klassen body::",
+    "proposal": "För att ge ett fält ett standardvärde kan du tilldela det ett värde i klasskroppen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:94ba2c389f85470c2bec6e10239a1972:l:sv",
+    "source": "class Employee(NamedTuple):\n    name: str\n    id: int = 3\n\nemployee = Employee('Guido')\nassert employee.id == 3",
+    "previous": "class Anställd(NamedTuple):\n    name: str\n    id: int = 3\n\nanställd = Anställd('Guido')\nassert anställd.id == 3",
+    "proposal": "class Employee(NamedTuple):\n    name: str\n    id: int = 3\n\nemployee = Employee('Guido')\nassert employee.id == 3",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:16a7779a89eea59194b159bf4b0ec936:l:sv",
+    "source": "Fields with a default value must come after any fields without a default.",
+    "previous": "Fält med ett standardvärde måste komma efter alla fält utan standardvärde.",
+    "proposal": "Fält med ett standardvärde måste komma efter alla fält utan standardvärde.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:5d38dac9cfdfe6f0eff0cd0d6f247938:l:sv",
+    "source": "``NamedTuple`` subclasses can also have docstrings and methods::",
+    "previous": "``NamedTuple`` subklasser kan också ha docstrings och metoder::",
+    "proposal": "Underklasser till ``NamedTuple`` kan också ha dokumentationssträngar och metoder::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:3b7385eabe8ee4de65ec567262db3731:l:sv",
+    "source": "class Employee(NamedTuple):\n    \"\"\"Represents an employee.\"\"\"\n    name: str\n    id: int = 3\n\n    def __repr__(self) -> str:\n        return f'<Employee {self.name}, id={self.id}>'",
+    "previous": "class Anställd(NamedTuple):\n    \"\"\"Representerar en anställd.\"\"\"\n    namn: str\n    id: int = 3\n\n    def __repr__(self) -> str:\n        return f'<Anställd {self.name}, id={self.id}>'",
+    "proposal": "class Employee(NamedTuple):\n    \"\"\"Represents an employee.\"\"\"\n    name: str\n    id: int = 3\n\n    def __repr__(self) -> str:\n        return f'<Employee {self.name}, id={self.id}>'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
