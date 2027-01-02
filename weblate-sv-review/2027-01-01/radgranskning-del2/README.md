@@ -1,7 +1,11 @@
 # Svensk radgranskning, del 2
 
-Detta är en partiell granskning av de tilldelade projekten. Ingen fullständig manuell radgranskning är dokumenterad. Statusfilen anger ögonblicksbildens radantal och publiceringsstatus för registrerade förslag. Antalen är inte ett mått på manuellt granskade rader.
+Kopian innehåller granskningsloggar, ändringar, verktygsrapporter och komponentfiler. Arbetet är delvis genomfört. STATUS.md och review-status.json visar dokumenterad täckning per projekt och komponent. Radlogg är skild från verifierad publicering. Arbetsfiler ska inte betraktas som färdiga översättningar.
 
-Ändringsfilerna innehåller källtext, tidigare och föreslagen text samt status. verified betyder att målet återlästes efter publicering. already-present betyder att måltexten redan fanns vid kontroll och att publiceringen inte kan tillskrivas denna körning. Weblate-lås har inte brutits.
+Verktygsrapporterna använder svlang, l10n-lint, hunspell-sv, swedish-tm och swedish-foss-terminology. Maskinella träffar behöver bedömas i sitt sammanhang. Rapporterna har olika tidpunkter och underlag. De ursprungliga rapporterna avser ögonblicksbilder, medan kompletterande rapporter omfattar granskade förslag eller senare värden.
 
-all-tools-review.tar.gz innehåller verktygsrapporter för samtliga rader i tillgängliga svenska ögonblicksbilder. Rapporterna använder svlang, l10n-lint, hunspell-sv från projektets ordlista, swedish-tm och swedish-foss-terminology. Resultaten är granskningssignaler. Rapporterna bygger på ögonblicksbilder med verifierade ändringar pålagda och kan därför avvika från senare ändringar i Weblate. manual/ innehåller dokumenterade manuella genomgångar. PikaOS har dessutom komponenter utan svensk översättning enligt inventeringen.
+Ändringsloggarna skiljer verifierade ändringar från redan befintliga värden och blockerade förslag. Weblate-lås och skrivskydd respekteras. Aktuella värden kan ändras efter kontrollen. Filer med skrivskyddade identifierare kan innehålla tomma mål för dessa poster.
+
+partial-review-ledgers.tar.gz innehåller dokumenterade radbeslut och ändringsloggar. partial-tool-reports.tar.gz innehåller kompletterande kontroller. reconciled-live-history.jsonl dokumenterar utvalda skillnader mellan tidigare förslag och aktuella värden. Triliums separata reparationsloggar dokumenterar felaktiga tillfälliga mål och återställningar.
+
+browser-upload-results.json redovisar bekräftade och misslyckade webbläsaruppladdningar. Komponentfiler i exporten har kontrollerats mot Weblate vid exporttillfället. För övriga projekt återstår radgranskning, publicering eller verifiering enligt statusfilerna.
