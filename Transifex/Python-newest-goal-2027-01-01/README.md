@@ -8,4 +8,4 @@ Batchfilerna innehåller källtext, tidigare måltext och förslag. De komprimer
 
 Kontrollerna kördes mot den ursprungliga ögonblicksbilden före omgångens ändringar. l10n-lint, svlang, Hunspell, formatkontroll med msgfmt, strukturella kontroller och uppslag i svensk översättningsminnesdatabas och FOSS-terminologi användes. Nyöversättningarna kontrollerades också separat. Resultaten i checks.json är signaler för fortsatt granskning. Hunspell räknar ordlinjer, inte felaktiga strängar. Term- och minnesträffar bekräftar inte betydelsen. Källkod och Sphinx-referenser kan ge falska larm.
 
-Automatiska kontroller för omgång 1088. Träffar kräver manuell bedömning.
+Automatiska kontroller för omgång 1085. Träffar kräver manuell bedömning.
