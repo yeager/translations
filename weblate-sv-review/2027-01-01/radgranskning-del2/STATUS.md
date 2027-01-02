@@ -18,7 +18,7 @@ Antal avser inventerade rader och dokumenterade radloggar. Radloggens täckning 
 | stashix | 1176 / 1237 | 0 |
 | tinymediamanager | 3413 / 3413 | 0 |
 | weblate | 0 / 23792 | 0 |
-| meshmonitor | 5157 / 11983 | 1 |
+| meshmonitor | 7437 / 11983 | 1 |
 | lazylibrarian | 2746 / 2746 | 0 |
 | trilium | 6983 / 6983 | 0 |
 | homecanvas | 3329 / 6659 | 3330 |
