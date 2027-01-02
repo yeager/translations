@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:29c1e3b043d2378bf059073cbbc8267d:l:sv",
+    "source": "The :func:`getcontext` function accesses a different :class:`Context` object for each thread.  Having separate thread contexts means that threads may make changes (such as ``getcontext().prec=10``) without interfering with other threads.",
+    "previous": "Funktionen :func:`getcontext` ger åtkomst till ett olika :class:`Context`\\-objekt för varje tråd.  Att ha separata trådkontexter innebär att trådar kan göra ändringar (t.ex. ``getcontext().prec=10``) utan att störa andra trådar.",
+    "proposal": "Funktionen :func:`getcontext` ger åtkomst till ett eget :class:`Context`-objekt för varje tråd. Med separata trådkontexter kan trådarna göra ändringar (t.ex. ``getcontext().prec=10``) utan att störa varandra.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:b60800e366dea3671fd454a6e13b85cf:l:sv",
+    "source": "Likewise, the :func:`setcontext` function automatically assigns its target to the current thread.",
+    "previous": "På samma sätt tilldelar funktionen :func:`setcontext` automatiskt sitt mål till den aktuella tråden.",
+    "proposal": "På samma sätt tilldelar funktionen :func:`setcontext` automatiskt sitt mål till den aktuella tråden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:a13ef1272f482bb4eb08f5749602821e:l:sv",
+    "source": "If :func:`setcontext` has not been called before :func:`getcontext`, then :func:`getcontext` will automatically create a new context for use in the current thread.  New context objects have default values set from the :data:`decimal.DefaultContext` object.",
+    "previous": "Om :func:`setcontext` inte har anropats före :func:`getcontext`, kommer :func:`getcontext` automatiskt att skapa en ny kontext för användning i den aktuella tråden.  Nya kontextobjekt har standardvärden från :data:`decimal.DefaultContext`\\-objektet.",
+    "proposal": "Om :func:`setcontext` inte har anropats före :func:`getcontext`, kommer :func:`getcontext` automatiskt att skapa en ny kontext för användning i den aktuella tråden.  Nya kontextobjekt har standardvärden från :data:`decimal.DefaultContext`\\-objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:3c27da55a08f976e43ee4a56163ba3cb:l:sv",
+    "source": "The :data:`sys.flags.thread_inherit_context` flag affects the context for new threads.  If the flag is false, new threads will start with an empty context.  In this case, :func:`getcontext` will create a new context object when called and use the default values from *DefaultContext*.  If the flag is true, new threads will start with a copy of context from the caller of :meth:`threading.Thread.start`.",
+    "previous": "Flaggan :data:`sys.flags.thread_inherit_context` påverkar kontexten för nya trådar.  Om flaggan är false kommer nya trådar att starta med en tom kontext.  I detta fall kommer :func:`getcontext` att skapa ett nytt kontextobjekt när den anropas och använda standardvärdena från *DefaultContext*.  Om flaggan är true kommer nya trådar att starta med en kopia av kontexten från den som anropar :meth:`threading.Thread.start`.",
+    "proposal": "Flaggan :data:`sys.flags.thread_inherit_context` påverkar kontexten för nya trådar.  Om flaggan är falsk kommer nya trådar att starta med en tom kontext.  I detta fall kommer :func:`getcontext` att skapa ett nytt kontextobjekt när den anropas och använda standardvärdena från *DefaultContext*.  Om flaggan är sann kommer nya trådar att starta med en kopia av kontexten från den som anropar :meth:`threading.Thread.start`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:17763b3c65632ee0a3fae7d7f12403f8:l:sv",
+    "source": "To control the defaults so that each thread will use the same values throughout the application, directly modify the *DefaultContext* object. This should be done *before* any threads are started so that there won't be a race condition between threads calling :func:`getcontext`. For example::",
+    "previous": "För att styra standardvärdena så att varje tråd använder samma värden i hela applikationen, modifierar du *DefaultContext*-objektet direkt. Detta bör göras *innan* några trådar startas så att det inte blir ett race condition mellan trådar som anropar :func:`getcontext`. Till exempel::",
+    "proposal": "För att styra standardvärdena så att varje tråd använder samma värden i hela applikationen, modifierar du *DefaultContext*-objektet direkt. Detta bör göras *innan* några trådar startas så att det inte blir ett kapplöpningstillstånd mellan trådar som anropar :func:`getcontext`. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:9eb1f7d4e1c35651da46e27ef38e2eab:l:sv",
+    "source": "# Set applicationwide defaults for all threads about to be launched\nDefaultContext.prec = 12\nDefaultContext.rounding = ROUND_DOWN\nDefaultContext.traps = ExtendedContext.traps.copy()\nDefaultContext.traps[InvalidOperation] = 1\nsetcontext(DefaultContext)\n\n# Afterwards, the threads can be started\nt1.start()\nt2.start()\nt3.start()\n . . .",
+    "previous": "# Ställ in applikationsomfattande standardvärden för alla trådar som ska startas\nDefaultContext.prec = 12\nDefaultContext.avrundning = ROUND_DOWN\nDefaultContext.traps = ExtendedContext.traps.copy()\nDefaultContext.traps[InvalidOperation] = 1\nsetcontext(DefaultContext)\n\n# Efteråt kan trådarna startas\nt1.start()\nt2.start()\nt3.start()\n . . .",
+    "proposal": "# Ställ in standardvärden för alla trådar som ska startas i programmet\nDefaultContext.prec = 12\nDefaultContext.rounding = ROUND_DOWN\nDefaultContext.traps = ExtendedContext.traps.copy()\nDefaultContext.traps[InvalidOperation] = 1\nsetcontext(DefaultContext)\n\n# Därefter kan trådarna startas\nt1.start()\nt2.start()\nt3.start()\n . . .",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:1538b268d8f3b010dea63370c1a65935:l:sv",
+    "source": "Recipes",
+    "previous": "Recept",
+    "proposal": "Recept",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:1a0cd9a0d2076b35f6ada27aada2b9dd:l:sv",
+    "source": "Here are a few recipes that serve as utility functions and that demonstrate ways to work with the :class:`Decimal` class::",
+    "previous": "Här är några recept som fungerar som verktygsfunktioner och som visar hur man kan arbeta med klassen :class:`Decimal`::",
+    "proposal": "Här är några recept som fungerar som verktygsfunktioner och som visar hur man kan arbeta med klassen :class:`Decimal`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:9ded4d2b4cb574e9433ab636524efc80:l:sv",
+    "source": "def moneyfmt(value, places=2, curr='', sep=',', dp='.',\n             pos='', neg='-', trailneg=''):\n    \"\"\"Convert Decimal to a money formatted string.\n\n    places:  required number of places after the decimal point\n    curr:    optional currency symbol before the sign (may be blank)\n    sep:     optional grouping separator (comma, period, space, or blank)\n    dp:      decimal point indicator (comma or period)\n             only specify as blank when places is zero\n    pos:     optional sign for positive numbers: '+', space or blank\n    neg:     optional sign for negative numbers: '-', '(', space or blank\n    trailneg:optional trailing minus indicator:  '-', ')', space or blank\n\n    >>> d = Decimal('-1234567.8901')\n    >>> moneyfmt(d, curr='$')\n    '-$1,234,567.89'\n    >>> moneyfmt(d, places=0, sep='.', dp='', neg='', trailneg='-')\n    '1.234.568-'\n    >>> moneyfmt(d, curr='$', neg='(', trailneg=')')\n    '($1,234,567.89)'\n    >>> moneyfmt(Decimal(123456789), sep=' ')\n    '123 456 789.00'\n    >>> moneyfmt(Decimal('-0.02'), neg='<', trailneg='>')\n    '<0.02>'\n\n    \"\"\"\n    q = Decimal(10) ** -places      # 2 places --> '0.01'\n    sign, digits, exp = value.quantize(q).as_tuple()\n    result = []\n    digits = list(map(str, digits))\n    build, next = result.append, digits.pop\n    if sign:\n        build(trailneg)\n    for i in range(places):\n        build(next() if digits else '0')\n    if places:\n        build(dp)\n    if not digits:\n        build('0')\n    i = 0\n    while digits:\n        build(next())\n        i += 1\n        if i == 3 and digits:\n            i = 0\n            build(sep)\n    build(curr)\n    build(neg if sign else pos)\n    return ''.join(reversed(result))\n\ndef pi():\n    \"\"\"Compute Pi to the current precision.\n\n    >>> print(pi())\n    3.141592653589793238462643383\n\n    \"\"\"\n    getcontext().prec += 2  # extra digits for intermediate steps\n    three = Decimal(3)      # substitute \"three=3.0\" for regular floats\n    lasts, t, s, n, na, d, da = 0, three, 3, 1, 0, 0, 24\n    while s != lasts:\n        lasts = s\n        n, na = n+na, na+8\n        d, da = d+da, da+32\n        t = (t * n) / d\n        s += t\n    getcontext().prec -= 2\n    return +s               # unary plus applies the new precision\n\ndef exp(x):\n    \"\"\"Return e raised to the power of x.  Result type matches input type.\n\n    >>> print(exp(Decimal(1)))\n    2.718281828459045235360287471\n    >>> print(exp(Decimal(2)))\n    7.389056098930650227230427461\n    >>> print(exp(2.0))\n    7.38905609893\n    >>> print(exp(2+0j))\n    (7.38905609893+0j)\n\n    \"\"\"\n    getcontext().prec += 2\n    i, lasts, s, fact, num = 0, 0, 1, 1, 1\n    while s != lasts:\n        lasts = s\n        i += 1\n        fact *= i\n        num *= x\n        s += num / fact\n    getcontext().prec -= 2\n    return +s\n\ndef cos(x):\n    \"\"\"Return the cosine of x as measured in radians.\n\n    The Taylor series approximation works best for a small value of x.\n    For larger values, first compute x = x % (2 * pi).\n\n    >>> print(cos(Decimal('0.5')))\n    0.8775825618903727161162815826\n    >>> print(cos(0.5))\n    0.87758256189\n    >>> print(cos(0.5+0j))\n    (0.87758256189+0j)\n\n    \"\"\"\n    getcontext().prec += 2\n    i, lasts, s, fact, num, sign = 0, 0, 1, 1, 1, 1\n    while s != lasts:\n        lasts = s\n        i += 2\n        fact *= i * (i-1)\n        num *= x * x\n        sign *= -1\n        s += num / fact * sign\n    getcontext().prec -= 2\n    return +s\n\ndef sin(x):\n    \"\"\"Return the sine of x as measured in radians.\n\n    The Taylor series approximation works best for a small value of x.\n    For larger values, first compute x = x % (2 * pi).\n\n    >>> print(sin(Decimal('0.5')))\n    0.4794255386042030002732879352\n    >>> print(sin(0.5))\n    0.479425538604\n    >>> print(sin(0.5+0j))\n    (0.479425538604+0j)\n\n    \"\"\"\n    getcontext().prec += 2\n    i, lasts, s, fact, num, sign = 1, 0, x, 1, x, 1\n    while s != lasts:\n        lasts = s\n        i += 2\n        fact *= i * (i-1)\n        num *= x * x\n        sign *= -1\n        s += num / fact * sign\n    getcontext().prec -= 2\n    return +s",
+    "previous": "def moneyfmt(value, places=2, curr='', sep=',', dp='.',\n             pos='', neg='-', trailneg=''):\n    \"\"\"Convert Decimal to a money formatted string.\n\n    places:  required number of places after the decimal point\n    curr:    optional currency symbol before the sign (may be blank)\n    sep:     optional grouping separator (comma, period, space, or blank)\n    dp:      decimal point indicator (comma or period)\n             only specify as blank when places is zero\n    pos:     optional sign for positive numbers: '+', space or blank\n    neg:     optional sign for negative numbers: '-', '(', space or blank\n    trailneg:optional trailing minus indicator:  '-', ')', space or blank\n\n    >>> d = Decimal('-1234567.8901')\n    >>> moneyfmt(d, curr='$')\n    '-$1,234,567.89'\n    >>> moneyfmt(d, places=0, sep='.', dp='', neg='', trailneg='-')\n    '1.234.568-'\n    >>> moneyfmt(d, curr='$', neg='(', trailneg=')')\n    '($1,234,567.89)'\n    >>> moneyfmt(Decimal(123456789), sep=' ')\n    '123 456 789.00'\n    >>> moneyfmt(Decimal('-0.02'), neg='<', trailneg='>')\n    '<0.02>'\n\n    \"\"\"\n    q = Decimal(10) ** -places      # 2 places --> '0.01'\n    sign, digits, exp = value.quantize(q).as_tuple()\n    result = []\n    digits = list(map(str, digits))\n    build, next = result.append, digits.pop\n    if sign:\n        build(trailneg)\n    for i in range(places):\n        build(next() if digits else '0')\n    if places:\n        build(dp)\n    if not digits:\n        build('0')\n    i = 0\n    while digits:\n        build(next())\n        i += 1\n        if i == 3 and digits:\n            i = 0\n            build(sep)\n    build(curr)\n    build(neg if sign else pos)\n    return ''.join(reversed(result))\n\ndef pi():\n    \"\"\"Compute Pi to the current precision.\n\n    >>> print(pi())\n    3.141592653589793238462643383\n\n    \"\"\"\n    getcontext().prec += 2  # extra digits for intermediate steps\n    three = Decimal(3)      # substitute \"three=3.0\" for regular floats\n    lasts, t, s, n, na, d, da = 0, three, 3, 1, 0, 0, 24\n    while s != lasts:\n        lasts = s\n        n, na = n+na, na+8\n        d, da = d+da, da+32\n        t = (t * n) / d\n        s += t\n    getcontext().prec -= 2\n    return +s               # unary plus applies the new precision\n\ndef exp(x):\n    \"\"\"Return e raised to the power of x.  Result type matches input type.\n\n    >>> print(exp(Decimal(1)))\n    2.718281828459045235360287471\n    >>> print(exp(Decimal(2)))\n    7.389056098930650227230427461\n    >>> print(exp(2.0))\n    7.38905609893\n    >>> print(exp(2+0j))\n    (7.38905609893+0j)\n\n    \"\"\"\n    getcontext().prec += 2\n    i, lasts, s, fact, num = 0, 0, 1, 1, 1\n    while s != lasts:\n        lasts = s\n        i += 1\n        fact *= i\n        num *= x\n        s += num / fact\n    getcontext().prec -= 2\n    return +s\n\ndef cos(x):\n    \"\"\"Return the cosine of x as measured in radians.\n\n    The Taylor series approximation works best for a small value of x.\n    For larger values, first compute x = x % (2 * pi).\n\n    >>> print(cos(Decimal('0.5')))\n    0.8775825618903727161162815826\n    >>> print(cos(0.5))\n    0.87758256189\n    >>> print(cos(0.5+0j))\n    (0.87758256189+0j)\n\n    \"\"\"\n    getcontext().prec += 2\n    i, lasts, s, fact, num, sign = 0, 0, 1, 1, 1, 1\n    while s != lasts:\n        lasts = s\n        i += 2\n        fact *= i * (i-1)\n        num *= x * x\n        sign *= -1\n        s += num / fact * sign\n    getcontext().prec -= 2\n    return +s\n\ndef sin(x):\n    \"\"\"Return the sine of x as measured in radians.\n\n    The Taylor series approximation works best for a small value of x.\n    For larger values, first compute x = x % (2 * pi).\n\n    >>> print(sin(Decimal('0.5')))\n    0.4794255386042030002732879352\n    >>> print(sin(0.5))\n    0.479425538604\n    >>> print(sin(0.5+0j))\n    (0.479425538604+0j)\n\n    \"\"\"\n    getcontext().prec += 2\n    i, lasts, s, fact, num, sign = 1, 0, x, 1, x, 1\n    while s != lasts:\n        lasts = s\n        i += 2\n        fact *= i * (i-1)\n        num *= x * x\n        sign *= -1\n        s += num / fact * sign\n    getcontext().prec -= 2\n    return +s",
+    "proposal": "def moneyfmt(value, places=2, curr='', sep=',', dp='.',\n             pos='', neg='-', trailneg=''):\n    \"\"\"Convert Decimal to a money formatted string.\n\n    places:  required number of places after the decimal point\n    curr:    optional currency symbol before the sign (may be blank)\n    sep:     optional grouping separator (comma, period, space, or blank)\n    dp:      decimal point indicator (comma or period)\n             only specify as blank when places is zero\n    pos:     optional sign for positive numbers: '+', space or blank\n    neg:     optional sign for negative numbers: '-', '(', space or blank\n    trailneg:optional trailing minus indicator:  '-', ')', space or blank\n\n    >>> d = Decimal('-1234567.8901')\n    >>> moneyfmt(d, curr='$')\n    '-$1,234,567.89'\n    >>> moneyfmt(d, places=0, sep='.', dp='', neg='', trailneg='-')\n    '1.234.568-'\n    >>> moneyfmt(d, curr='$', neg='(', trailneg=')')\n    '($1,234,567.89)'\n    >>> moneyfmt(Decimal(123456789), sep=' ')\n    '123 456 789.00'\n    >>> moneyfmt(Decimal('-0.02'), neg='<', trailneg='>')\n    '<0.02>'\n\n    \"\"\"\n    q = Decimal(10) ** -places      # 2 places --> '0.01'\n    sign, digits, exp = value.quantize(q).as_tuple()\n    result = []\n    digits = list(map(str, digits))\n    build, next = result.append, digits.pop\n    if sign:\n        build(trailneg)\n    for i in range(places):\n        build(next() if digits else '0')\n    if places:\n        build(dp)\n    if not digits:\n        build('0')\n    i = 0\n    while digits:\n        build(next())\n        i += 1\n        if i == 3 and digits:\n            i = 0\n            build(sep)\n    build(curr)\n    build(neg if sign else pos)\n    return ''.join(reversed(result))\n\ndef pi():\n    \"\"\"Compute Pi to the current precision.\n\n    >>> print(pi())\n    3.141592653589793238462643383\n\n    \"\"\"\n    getcontext().prec += 2  # extra digits for intermediate steps\n    three = Decimal(3)      # substitute \"three=3.0\" for regular floats\n    lasts, t, s, n, na, d, da = 0, three, 3, 1, 0, 0, 24\n    while s != lasts:\n        lasts = s\n        n, na = n+na, na+8\n        d, da = d+da, da+32\n        t = (t * n) / d\n        s += t\n    getcontext().prec -= 2\n    return +s               # unary plus applies the new precision\n\ndef exp(x):\n    \"\"\"Return e raised to the power of x.  Result type matches input type.\n\n    >>> print(exp(Decimal(1)))\n    2.718281828459045235360287471\n    >>> print(exp(Decimal(2)))\n    7.389056098930650227230427461\n    >>> print(exp(2.0))\n    7.38905609893\n    >>> print(exp(2+0j))\n    (7.38905609893+0j)\n\n    \"\"\"\n    getcontext().prec += 2\n    i, lasts, s, fact, num = 0, 0, 1, 1, 1\n    while s != lasts:\n        lasts = s\n        i += 1\n        fact *= i\n        num *= x\n        s += num / fact\n    getcontext().prec -= 2\n    return +s\n\ndef cos(x):\n    \"\"\"Return the cosine of x as measured in radians.\n\n    The Taylor series approximation works best for a small value of x.\n    For larger values, first compute x = x % (2 * pi).\n\n    >>> print(cos(Decimal('0.5')))\n    0.8775825618903727161162815826\n    >>> print(cos(0.5))\n    0.87758256189\n    >>> print(cos(0.5+0j))\n    (0.87758256189+0j)\n\n    \"\"\"\n    getcontext().prec += 2\n    i, lasts, s, fact, num, sign = 0, 0, 1, 1, 1, 1\n    while s != lasts:\n        lasts = s\n        i += 2\n        fact *= i * (i-1)\n        num *= x * x\n        sign *= -1\n        s += num / fact * sign\n    getcontext().prec -= 2\n    return +s\n\ndef sin(x):\n    \"\"\"Return the sine of x as measured in radians.\n\n    The Taylor series approximation works best for a small value of x.\n    For larger values, first compute x = x % (2 * pi).\n\n    >>> print(sin(Decimal('0.5')))\n    0.4794255386042030002732879352\n    >>> print(sin(0.5))\n    0.479425538604\n    >>> print(sin(0.5+0j))\n    (0.479425538604+0j)\n\n    \"\"\"\n    getcontext().prec += 2\n    i, lasts, s, fact, num, sign = 1, 0, x, 1, x, 1\n    while s != lasts:\n        lasts = s\n        i += 2\n        fact *= i * (i-1)\n        num *= x * x\n        sign *= -1\n        s += num / fact * sign\n    getcontext().prec -= 2\n    return +s",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:0e589001b73b6c7deaedf13d339976f5:l:sv",
+    "source": "Decimal FAQ",
+    "previous": "Decimal FAQ",
+    "proposal": "Decimal FAQ",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:54161f02d8e8fea9bfe86b9864c906fd:l:sv",
+    "source": "In developing fixed-point applications, it is convenient to define functions to handle the :meth:`~Decimal.quantize` step:",
+    "previous": "Vid utveckling av fastpunktstillämpningar är det praktiskt att definiera funktioner för att hantera :meth:`~Decimal.quantize`\\-steget:",
+    "proposal": "Vid utveckling av fastpunktstillämpningar är det praktiskt att definiera funktioner för att hantera :meth:`~Decimal.quantize`\\-steget:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:5c606ec09f28fdc07aa3c9c8c571d67f:l:sv",
+    "source": "If an application does not care about tracking significance, it is easy to remove the exponent and trailing zeroes, losing significance, but keeping the value unchanged:",
+    "previous": "Om en applikation inte bryr sig om att spåra signifikans är det enkelt att ta bort exponenten och de efterföljande nollorna, vilket gör att signifikansen försvinner men värdet förblir oförändrat:",
+    "proposal": "Om en applikation inte bryr sig om att spåra signifikans är det enkelt att ta bort exponenten och de efterföljande nollorna, vilket gör att signifikansen försvinner men värdet förblir oförändrat:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:4aa179acef54dd2665491b0c2a37e646:l:sv",
+    "source": ">>> Decimal(math.pi)\nDecimal('3.141592653589793115997963468544185161590576171875')",
+    "previous": ">>> Decimal(math.pi)\nDecimal('3.141592653589793115997963468544185161590576171875')",
+    "proposal": ">>> Decimal(math.pi)\nDecimal('3.141592653589793115997963468544185161590576171875')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:94c1a6207db382de8ad6e7bb30a15c95:l:sv",
+    "source": ">>> getcontext().prec = 3\n>>> Decimal('3.104') + Decimal('2.104')\nDecimal('5.21')\n>>> Decimal('3.104') + Decimal('0.000') + Decimal('2.104')\nDecimal('5.20')",
+    "previous": ">>> getcontext().prec = 3\n>>> Decimal('3.104') + Decimal('2.104')\nDecimal('5.21')\n>>> Decimal('3.104') + Decimal('0.000') + Decimal('2.104')\nDecimal('5.20')",
+    "proposal": ">>> getcontext().prec = 3\n>>> Decimal('3.104') + Decimal('2.104')\nDecimal('5.21')\n>>> Decimal('3.104') + Decimal('0.000') + Decimal('2.104')\nDecimal('5.20')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:f688a9f9ef77414194324b09f3faa781:l:sv",
+    "source": "The solution is either to increase precision or to force rounding of inputs using the unary plus operation:",
+    "previous": "Lösningen är antingen att öka precisionen eller att tvinga fram avrundning av indata med hjälp av den unära plusoperationen:",
+    "proposal": "Lösningen är antingen att öka precisionen eller att tvinga fram avrundning av indata med hjälp av den unära plusoperationen:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:ec9b5e9c2d7d2db4093cb81c70f6942a:l:sv",
+    "source": ">>> getcontext().prec = 3\n>>> +Decimal('1.23456789')      # unary plus triggers rounding\nDecimal('1.23')",
+    "previous": ">>> getcontext().prec = 3\n>>> +Decimal('1.23456789')      # unary plus triggers rounding\nDecimal('1.23')",
+    "proposal": ">>> getcontext().prec = 3\n>>> +Decimal('1.23456789')      # unary plus triggers rounding\nDecimal('1.23')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:d1cc29a6c02ee4dfef9003ce88d30db9:l:sv",
+    "source": "Alternatively, inputs can be rounded upon creation using the :meth:`Context.create_decimal` method:",
+    "previous": "Alternativt kan indata avrundas vid skapandet med hjälp av metoden :meth:`Context.create_decimal`:",
+    "proposal": "Alternativt kan indata avrundas vid skapandet med hjälp av metoden :meth:`Context.create_decimal`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:b4d0f5d6f31b6a6ede2665ba46d5625b:l:sv",
+    "source": "The context must be adapted for exact arbitrary precision arithmetic. :attr:`~Context.Emin` and :attr:`~Context.Emax` should always be set to the maximum values, :attr:`~Context.clamp` should always be 0 (the default).  Setting :attr:`~Context.prec` requires some care.",
+    "previous": "Kontexten måste anpassas för aritmetik med exakt godtycklig precision. :attr:`~Context.Emin` och :attr:`~Context.Emax` bör alltid sättas till maximala värden, :attr:`~Context.clamp` bör alltid vara 0 (standard).  Att ställa in :attr:`~Context.prec` kräver viss försiktighet.",
+    "proposal": "Kontexten måste anpassas för aritmetik med exakt godtycklig precision. :attr:`~Context.Emin` och :attr:`~Context.Emax` bör alltid sättas till maximala värden, :attr:`~Context.clamp` bör alltid vara 0 (standard).  Att ställa in :attr:`~Context.prec` kräver viss försiktighet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:ff4039f6f0e2a670827c92d096fd4f64:l:sv",
+    "source": "The easiest approach for trying out bignum arithmetic is to use the maximum value for :attr:`~Context.prec` as well [#]_::",
+    "previous": "Den enklaste metoden för att prova bignum-aritmetik är att använda det maximala värdet för :attr:`~Context.prec` samt [#]_::",
+    "proposal": "Den enklaste metoden för att prova bignum-aritmetik är att använda det maximala värdet för :attr:`~Context.prec` samt [#]_::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:a5859040d8d66ddd826ffb06beccaeda:l:sv",
+    "source": ">>> setcontext(Context(prec=MAX_PREC, Emax=MAX_EMAX, Emin=MIN_EMIN))\n>>> x = Decimal(2) ** 256\n>>> x / 128\nDecimal('904625697166532776746648320380374280103671755200316906558262375061821325312')",
+    "previous": ">>> setcontext(Context(prec=MAX_PREC, Emax=MAX_EMAX, Emin=MIN_EMIN))\n>>> x = Decimal(2) ** 256\n>>> x / 128\nDecimal('904625697166532776746648320380374280103671755200316906558262375061821325312')",
+    "proposal": ">>> setcontext(Context(prec=MAX_PREC, Emax=MAX_EMAX, Emin=MIN_EMIN))\n>>> x = Decimal(2) ** 256\n>>> x / 128\nDecimal('904625697166532776746648320380374280103671755200316906558262375061821325312')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:063cbab2a2b82605e275ccfbf18c0b26:l:sv",
+    "source": "For inexact results, :const:`MAX_PREC` is far too large on 64-bit platforms and the available memory will be insufficient::",
+    "previous": "För inexakta resultat är :const:`MAX_PREC` alldeles för stor på 64-bitars plattformar och det tillgängliga minnet kommer inte att räcka till::",
+    "proposal": "För inexakta resultat är :const:`MAX_PREC` alldeles för stor på 64-bitars plattformar och det tillgängliga minnet kommer inte att räcka till::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:6756092c1259b85bfe2bd20feb913e41:l:sv",
+    "source": ">>> Decimal(1) / 3\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nMemoryError",
+    "previous": ">>> Decimal(1) / 3\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nMemoryError",
+    "proposal": ">>> Decimal(1) / 3\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nMemoryError",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:e2b1bc6dba3d28725199583f5312fc39:l:sv",
+    "source": "On systems with overallocation (e.g. Linux), a more sophisticated approach is to adjust :attr:`~Context.prec` to the amount of available RAM.  Suppose that you have 8GB of RAM and expect 10 simultaneous operands using a maximum of 500MB each::",
+    "previous": "På system med overallokering (t.ex. Linux) är en mer sofistikerad metod att justera :attr:`~Context.prec` till mängden tillgängligt RAM-minne.  Anta att du har 8 GB RAM och förväntar dig 10 samtidiga operander som använder maximalt 500 MB vardera::",
+    "proposal": "På system med överallokering (t.ex. Linux) är en mer sofistikerad metod att justera :attr:`~Context.prec` till mängden tillgängligt RAM-minne.  Anta att du har 8 GB RAM och förväntar dig 10 samtidiga operander som använder maximalt 500 MB vardera::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:fd00fb476f43ab673bf86070933a9760:l:sv",
+    "source": "In general (and especially on systems without overallocation), it is recommended to estimate even tighter bounds and set the :attr:`Inexact` trap if all calculations are expected to be exact.",
+    "previous": "I allmänhet (och i synnerhet i system utan overallokering) rekommenderas att man uppskattar ännu snävare gränser och ställer in :attr:`Inexact`\\-fällan om alla beräkningar förväntas vara exakta.",
+    "proposal": "I allmänhet (och i synnerhet i system utan överallokering) rekommenderas att man uppskattar ännu snävare gränser och ställer in :attr:`Inexact`\\-fällan om alla beräkningar förväntas vara exakta.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:3fab0ab41e72f7aa826891ffd063875f:l:sv",
+    "source": "This approach now works for all exact results except for non-integer powers.",
+    "previous": "Detta tillvägagångssätt fungerar nu för alla exakta resultat utom för icke-integrerade potenser.",
+    "proposal": "Detta tillvägagångssätt fungerar nu för alla exakta resultat utom för potenser med exponenter som inte är heltal.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--development:s:44b8bcc933490cd174022b36c4f21a31:l:sv",
+    "source": "Development Tools",
+    "previous": "Utvecklingsverktyg",
+    "proposal": "Utvecklingsverktyg",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--development:s:1f9352d25eec01f2f439d01b34404f0d:l:sv",
+    "source": "The modules described in this chapter help you write software.  For example, the :mod:`pydoc` module takes a module and generates documentation based on the module's contents.  The :mod:`doctest` and :mod:`unittest` modules contains frameworks for writing unit tests that automatically exercise code and verify that the expected output is produced.",
+    "previous": "Modulerna som beskrivs i det här kapitlet hjälper dig att skriva programvara.  Modulen :mod:`pydoc` tar t.ex. en modul och genererar dokumentation baserad på modulens innehåll.  Modulerna :mod:`doctest` och :mod:`unittest` innehåller ramverk för att skriva enhetstester som automatiskt testar kod och verifierar att den förväntade utdata produceras.",
+    "proposal": "Modulerna som beskrivs i det här kapitlet hjälper dig att skriva programvara.  Modulen :mod:`pydoc` tar t.ex. en modul och genererar dokumentation baserad på modulens innehåll.  Modulerna :mod:`doctest` och :mod:`unittest` innehåller ramverk för att skriva enhetstester som automatiskt testar kod och verifierar att de förväntade utdata produceras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--development:s:2a42e1f9803126a68677a76cdaf37292:l:sv",
+    "source": "The list of modules described in this chapter is:",
+    "previous": "Listan över de moduler som beskrivs i detta kapitel är:",
+    "proposal": "Listan över de moduler som beskrivs i detta kapitel är:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--devmode:s:debaf4285bb5e2fee41b3e7daa5e5b7e:l:sv",
+    "source": "Python Development Mode",
+    "previous": "Python-utvecklingsläge",
+    "proposal": "Python-utvecklingsläge",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--devmode:s:c75c8cc0af71c164d38ea568a2806dcc:l:sv",
+    "source": "The Python Development Mode introduces additional runtime checks that are too expensive to be enabled by default. It should not be more verbose than the default if the code is correct; new warnings are only emitted when an issue is detected.",
+    "previous": "Python Development Mode introducerar ytterligare körtidskontroller som är för dyra för att aktiveras som standard. Det bör inte vara mer mångordigt än standardvärdet om koden är korrekt; nya varningar utfärdas endast när ett problem upptäcks.",
+    "proposal": "Pythons utvecklingsläge inför ytterligare körtidskontroller som är för kostsamma för att aktiveras som standard. Om koden är korrekt bör läget inte ge mer utdata än standardläget. Nya varningar visas bara när ett problem upptäcks.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--devmode:s:0535319e383ebd77fcf00b1dd1086dc3:l:sv",
+    "source": "It can be enabled using the :option:`-X dev <-X>` command line option or by setting the :envvar:`PYTHONDEVMODE` environment variable to ``1``.",
+    "previous": "Det kan aktiveras med kommandoradsalternativet :option:`\\-X dev <-X>` eller genom att ställa in miljövariabeln :envvar:`PYTHONDEVMODE` till ``1``.",
+    "proposal": "Det kan aktiveras med kommandoradsalternativet :option:`\\-X dev <-X>` eller genom att ställa in miljövariabeln :envvar:`PYTHONDEVMODE` till ``1``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--devmode:s:0eb60bec9362eee1ce7a0a62e0ebb395:l:sv",
+    "source": "See also :ref:`Python debug build <debug-build>`.",
+    "previous": "Se även :ref:`Python debug build <debug-build>`.",
+    "proposal": "Se även :ref:`Python debug build <debug-build>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--devmode:s:334162fb28d7eb436a429104ba58ff7e:l:sv",
+    "source": "Effects of the Python Development Mode",
+    "previous": "Effekter av Pythons utvecklingsläge",
+    "proposal": "Effekter av Pythons utvecklingsläge",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--devmode:s:a35909971c5ab5b430c4e2e6bbb18037:l:sv",
+    "source": "Enabling the Python Development Mode is similar to the following command, but with additional effects described below::",
+    "previous": "Aktivering av Python Development Mode liknar följande kommando, men med ytterligare effekter som beskrivs nedan::",
+    "proposal": "Aktivering av Python Development Mode liknar följande kommando, men med ytterligare effekter som beskrivs nedan::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--devmode:s:b9c5b011054f05c98bf3156d3723425f:l:sv",
+    "source": "PYTHONMALLOC=debug PYTHONASYNCIODEBUG=1 python -W default -X faulthandler",
+    "previous": "PYTHONMALLOC=debug PYTHONASYNCIODEBUG=1 python -W default -X faulthandler",
+    "proposal": "PYTHONMALLOC=debug PYTHONASYNCIODEBUG=1 python -W default -X faulthandler",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--devmode:s:16ee474f604e9d8f3da6dc894471dea2:l:sv",
+    "source": "Effects of the Python Development Mode:",
+    "previous": "Effekter av Pythons utvecklingsläge:",
+    "proposal": "Effekter av Pythons utvecklingsläge:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--devmode:s:ef865e67b000033379ffefc0a4e18e55:l:sv",
+    "source": "Add ``default`` :ref:`warning filter <describing-warning-filters>`. The following warnings are shown:",
+    "previous": "Lägg till ``default`` :ref:`warning filter <describing-warning-filters>`. Följande varningar visas:",
+    "proposal": "Lägg till ``default`` :ref:`varningsfilter <describing-warning-filters>`. Följande varningar visas:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--devmode:s:0ac4dc75e66b4cc345fcd3cae6bad567:l:sv",
+    "source": "Normally, the above warnings are filtered by the default :ref:`warning filters <describing-warning-filters>`.",
+    "previous": "Normalt filtreras ovanstående varningar med standard :ref:`warning filters <describing-warning-filters>`.",
+    "proposal": "Normalt filtreras ovanstående varningar med standardfiltren för :ref:`varningar <describing-warning-filters>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--devmode:s:7ca14f2518e3752061595affd2fbaa38:l:sv",
+    "source": "It behaves as if the :option:`-W default <-W>` command line option is used.",
+    "previous": "Det beter sig som om kommandoradsalternativet :option:`\\-W default <-W>` används.",
+    "proposal": "Det beter sig som om kommandoradsalternativet :option:`\\-W default <-W>` används.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--devmode:s:f4cd39efb91e5434ba71164a61328184:l:sv",
+    "source": "Use the :option:`-W error <-W>` command line option or set the :envvar:`PYTHONWARNINGS` environment variable to ``error`` to treat warnings as errors.",
+    "previous": "Använd kommandoradsalternativet :option:`\\-W error <-W>` eller sätt miljövariabeln :envvar:`PYTHONWARNINGS` till ``error`` för att behandla varningar som fel.",
+    "proposal": "Använd kommandoradsalternativet :option:`\\-W error <-W>` eller sätt miljövariabeln :envvar:`PYTHONWARNINGS` till ``error`` för att behandla varningar som fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
