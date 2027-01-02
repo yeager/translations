@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:e87efd33ab6f03341183a7085257202e:l:sv",
+    "source": "Returns a pair ``(conn1, conn2)`` of :class:`~multiprocessing.connection.Connection` objects representing the ends of a pipe.",
+    "previous": "Returnerar ett par ``(conn1, conn2)`` av :class:`~multiprocessing.connection.Connection`-objekt som representerar ändarna av ett rör.",
+    "proposal": "Returnerar ett par ``(conn1, conn2)`` av :class:`~multiprocessing.connection.Connection`-objekt som representerar ändarna av ett rör.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:7a151c106147623ba08514f68feabe93:l:sv",
+    "source": "If *duplex* is ``True`` (the default) then the pipe is bidirectional.  If *duplex* is ``False`` then the pipe is unidirectional: ``conn1`` can only be used for receiving messages and ``conn2`` can only be used for sending messages.",
+    "previous": "Om *duplex* är ``True`` (standard) är röret dubbelriktat.  Om *duplex* är ``False`` är pipen enkelriktad: ``conn1`` kan bara användas för att ta emot meddelanden och ``conn2`` kan bara användas för att skicka meddelanden.",
+    "proposal": "Om *duplex* är ``True`` (standard) är röret dubbelriktat.  Om *duplex* är ``False`` är röret enkelriktad: ``conn1`` kan bara användas för att ta emot meddelanden och ``conn2`` kan bara användas för att skicka meddelanden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:f2ae77c4ee8f905c4800d8037065e823:l:sv",
+    "source": "Returns a process shared queue implemented using a pipe and a few locks/semaphores.  When a process first puts an item on the queue a feeder thread is started which transfers objects from a buffer into the pipe.",
+    "previous": "Returnerar en processdelad kö som implementerats med hjälp av en pipe och några lås/semaphores.  När en process först lägger ett objekt i kön startas en matartråd som överför objekt från en buffert till pipen.",
+    "proposal": "Returnerar en kö som delas mellan processer och implementeras med ett rör och några lås och semaforer. När en process lägger ett objekt i kön för första gången startas en matartråd som överför objekt från en buffert till röret.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:28836ea055bbfa6af79bf7269f6a0dc8:l:sv",
+    "source": "The usual :exc:`queue.Empty` and :exc:`queue.Full` exceptions from the standard library's :mod:`queue` module are raised to signal timeouts.",
+    "previous": "De vanliga undantagen :exc:`queue.Empty` och :exc:`queue.Full` från standardbibliotekets modul :mod:`queue` används för att signalera tidsavbrott.",
+    "proposal": "De vanliga undantagen :exc:`queue.Empty` och :exc:`queue.Full` från standardbibliotekets modul :mod:`queue` används för att signalera tidsavbrott.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:15c8426d94d616b49afdaa32404b378a:l:sv",
+    "source": "Return the approximate size of the queue.  Because of multithreading/multiprocessing semantics, this number is not reliable.",
+    "previous": "Returnerar den ungefärliga storleken på kön.  På grund av semantiken för multithreading/multiprocessing är detta tal inte tillförlitligt.",
+    "proposal": "Returnerar köns ungefärliga storlek. På grund av hur flertrådning och flerprocesshantering fungerar är värdet inte tillförlitligt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:569220fed55ce96a31758b463912b5dc:l:sv",
+    "source": "Note that this may raise :exc:`NotImplementedError` on platforms like macOS where ``sem_getvalue()`` is not implemented.",
+    "previous": "Observera att detta kan ge upphov till :exc:`NotImplementedError` på plattformar som macOS där ``sem_getvalue()`` inte är implementerad.",
+    "proposal": "Observera att detta kan ge upphov till :exc:`NotImplementedError` på plattformar som macOS där ``sem_getvalue()`` inte är implementerad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:5c4fef7ac80aaa64059b0780b5c11288:l:sv",
+    "source": "Return ``True`` if the queue is empty, ``False`` otherwise.  Because of multithreading/multiprocessing semantics, this is not reliable.",
+    "previous": "Returnerar ``True`` om kön är tom, annars ``False``.  På grund av semantiken för multithreading/multiprocessing är detta inte tillförlitligt.",
+    "proposal": "Returnerar ``True`` om kön är tom, annars ``False``.  På grund av semantiken för multithreading/multiprocessing är detta inte tillförlitligt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:ae43c7570afd435a33e50d1214f1d82f:l:sv",
+    "source": "May raise an :exc:`OSError` on closed queues. (not guaranteed)",
+    "previous": "Kan ge upphov till ett :exc:`OSError` på stängda köer. (inte garanterat)",
+    "proposal": "Kan ge upphov till ett :exc:`OSError` på stängda köer. (inte garanterat)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:0bdcd0dbdf33b41c87febdc603a5d664:l:sv",
+    "source": "Return ``True`` if the queue is full, ``False`` otherwise.  Because of multithreading/multiprocessing semantics, this is not reliable.",
+    "previous": "Returnerar ``True`` om kön är full, annars ``False``.  På grund av semantiken för multithreading/multiprocessing är detta inte tillförlitligt.",
+    "proposal": "Returnerar ``True`` om kön är full, annars ``False``.  På grund av semantiken för multithreading/multiprocessing är detta inte tillförlitligt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:8bba5cabc875ae8b8266bfdc6ccf5714:l:sv",
+    "source": "Put obj into the queue.  If the optional argument *block* is ``True`` (the default) and *timeout* is ``None`` (the default), block if necessary until a free slot is available.  If *timeout* is a positive number, it blocks at most *timeout* seconds and raises the :exc:`queue.Full` exception if no free slot was available within that time.  Otherwise (*block* is ``False``), put an item on the queue if a free slot is immediately available, else raise the :exc:`queue.Full` exception (*timeout* is ignored in that case).",
+    "previous": "Placerar obj i kön.  Om det valfria argumentet *block* är ``True`` (standard) och *timeout* är ``None`` (standard), blockeras vid behov tills en ledig plats finns tillgänglig.  Om *timeout* är ett positivt tal blockerar den i högst *timeout* sekunder och ger upphov till :exc:`queue.Full`-undantaget om ingen ledig plats fanns tillgänglig inom den tiden.  I annat fall (*block* är ``False``), lägg till ett objekt i kön om en ledig plats omedelbart finns tillgänglig, annars utlöses undantaget :exc:`queue.Full` (*timeout* ignoreras i det fallet).",
+    "proposal": "Lägg *obj* i kön. Om det valfria argumentet *block* är ``True`` (standard) och *timeout* är ``None`` (standard) blockeras anropet vid behov tills en ledig plats finns. Om *timeout* är ett positivt tal blockeras anropet i högst *timeout* sekunder och ger upphov till ett :exc:`queue.Full`-undantag om ingen plats blir ledig inom den tiden. Om *block* är ``False`` läggs objektet i kön omedelbart om det finns en ledig plats, annars utlöses :exc:`queue.Full` (*timeout* ignoreras då).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:a6e90afdae6991fca8631a581a08b504:l:sv",
+    "source": "If the queue is closed, :exc:`ValueError` is raised instead of :exc:`AssertionError`.",
+    "previous": "Om kön är stängd kommer :exc:`ValueError` att uppstå istället för :exc:`AssertionError`.",
+    "proposal": "Om kön är stängd kommer :exc:`ValueError` att uppstå istället för :exc:`AssertionError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:68c745d9fd88e2a9b1f9bc80af98d31c:l:sv",
+    "source": "Equivalent to ``put(obj, False)``.",
+    "previous": "Motsvarar ``put(obj, False)``.",
+    "proposal": "Motsvarar ``put(obj, False)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:ed7761f58b60231c67319269d154d3ea:l:sv",
+    "source": "Remove and return an item from the queue.  If optional args *block* is ``True`` (the default) and *timeout* is ``None`` (the default), block if necessary until an item is available.  If *timeout* is a positive number, it blocks at most *timeout* seconds and raises the :exc:`queue.Empty` exception if no item was available within that time.  Otherwise (block is ``False``), return an item if one is immediately available, else raise the :exc:`queue.Empty` exception (*timeout* is ignored in that case).",
+    "previous": "Tar bort och returnerar ett objekt från kön.  Om de valfria argen *block* är ``True`` (standard) och *timeout* är ``None`` (standard), blockeras vid behov tills ett objekt är tillgängligt.  Om *timeout* är ett positivt tal blockerar den högst *timeout* sekunder och ger upphov till :exc:`queue.Empty`-undantaget om inget objekt var tillgängligt inom den tiden.  I annat fall (block är ``False``) returneras ett objekt om det finns ett omedelbart tillgängligt, annars uppstår undantaget :exc:`queue.Empty` (*timeout* ignoreras i det fallet).",
+    "proposal": "Ta bort och returnera ett objekt från kön. Om det valfria argumentet *block* är ``True`` (standard) och *timeout* är ``None`` (standard) blockeras anropet vid behov tills ett objekt finns. Om *timeout* är ett positivt tal blockeras anropet i högst *timeout* sekunder och ger upphov till ett :exc:`queue.Empty`-undantag om inget objekt blir tillgängligt inom den tiden. Om *block* är ``False`` returneras ett objekt om det är omedelbart tillgängligt, annars utlöses :exc:`queue.Empty` (*timeout* ignoreras då).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:b5379c9139321eb389cb604a1160ca8e:l:sv",
+    "source": "If the queue is closed, :exc:`ValueError` is raised instead of :exc:`OSError`.",
+    "previous": "Om kön är stängd, genereras :exc:`ValueError` istället för :exc:`OSError`.",
+    "proposal": "Om kön är stängd, genereras :exc:`ValueError` istället för :exc:`OSError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:bb3db1d45f294145fd60a2a2aa73bc00:l:sv",
+    "source": "Equivalent to ``get(False)``.",
+    "previous": "Motsvarar ``get(False)``.",
+    "proposal": "Motsvarar ``get(False)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:c312b0492b0326833dd8dc5cdae9e703:l:sv",
+    "source": ":class:`multiprocessing.Queue` has a few additional methods not found in :class:`queue.Queue`.  These methods are usually unnecessary for most code:",
+    "previous": ":class:`multiprocessing.Queue` har några ytterligare metoder som inte finns i :class:`queue.Queue`.  Dessa metoder är vanligtvis onödiga för de flesta koder:",
+    "proposal": ":class:`multiprocessing.Queue` har några ytterligare metoder som inte finns i :class:`queue.Queue`.  Dessa metoder är vanligtvis onödiga för de flesta program:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:3b5814519f356dff10db234cd814e378:l:sv",
+    "source": "Close the queue: release internal resources.",
+    "previous": "Stäng kön: frigör interna resurser.",
+    "proposal": "Stäng kön: frigör interna resurser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:4d3e5fef6221dc97a16f76b91d74c0f8:l:sv",
+    "source": "A queue must not be used anymore after it is closed. For example, :meth:`~Queue.get`, :meth:`~Queue.put` and :meth:`~Queue.empty` methods must no longer be called.",
+    "previous": "En kö får inte längre användas efter att den har stängts. Exempelvis får metoderna :meth:`~Queue.get`, :meth:`~Queue.put` och :meth:`~Queue.empty` inte längre anropas.",
+    "proposal": "En kö får inte längre användas efter att den har stängts. Exempelvis får metoderna :meth:`~Queue.get`, :meth:`~Queue.put` och :meth:`~Queue.empty` inte längre anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:6347ca85b896736a62bde18bf095134f:l:sv",
+    "source": "The background thread will quit once it has flushed all buffered data to the pipe.  This is called automatically when the queue is garbage collected.",
+    "previous": "Bakgrundstråden kommer att avslutas när den har spolat all buffrad data till pipen.  Detta anropas automatiskt när kön samlas in (garbage collected).",
+    "proposal": "Bakgrundstråden kommer att avslutas när den har spolat all buffrad data till pipen.  Detta anropas automatiskt när kön samlas in (garbage collected).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:6fd88554f8ba419645dd942588517b80:l:sv",
+    "source": "Join the background thread.  This can only be used after :meth:`close` has been called.  It blocks until the background thread exits, ensuring that all data in the buffer has been flushed to the pipe.",
+    "previous": "Gå med i bakgrundstråden.  Detta kan endast användas efter att :meth:`close` har anropats.  Den blockerar tills bakgrundstråden avslutas och säkerställer att all data i bufferten har spolats till röret.",
+    "proposal": "Vänta på att bakgrundstråden avslutas. Detta kan bara användas efter att :meth:`close` har anropats. Anropet blockeras tills bakgrundstråden avslutas, så att alla data i bufferten har skrivits till röret.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:f0a5c4ac3af446631b72c6695268cf1b:l:sv",
+    "source": "By default if a process is not the creator of the queue then on exit it will attempt to join the queue's background thread.  The process can call :meth:`cancel_join_thread` to make :meth:`join_thread` do nothing.",
+    "previous": "Om en process inte är skaparen av kön kommer den som standard att försöka ansluta sig till köns bakgrundstråd när den avslutas.  Processen kan anropa :meth:`cancel_join_thread` för att få :meth:`join_thread` att inte göra någonting.",
+    "proposal": "Om en process inte skapade kön försöker den som standard vänta på köns bakgrundstråd när den avslutas. Processen kan anropa :meth:`cancel_join_thread` för att få :meth:`join_thread` att inte göra något.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:4cdc5c0c7db8b4b2f9b84a0b6ce59387:l:sv",
+    "source": "Prevent :meth:`join_thread` from blocking.  In particular, this prevents the background thread from being joined automatically when the process exits -- see :meth:`join_thread`.",
+    "previous": "Förhindrar :meth:`join_thread` från att blockera.  I synnerhet förhindrar detta att bakgrundstråden ansluts automatiskt när processen avslutas -- se :meth:`join_thread`.",
+    "proposal": "Förhindra att :meth:`join_thread` blockerar. Det förhindrar att bakgrundstråden automatiskt inväntas när processen avslutas. Se :meth:`join_thread`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:bed555ae215180762a8486a963f7f79e:l:sv",
+    "source": "A better name for this method might be ``allow_exit_without_flush()``.  It is likely to cause enqueued data to be lost, and you almost certainly will not need to use it. It is really only there if you need the current process to exit immediately without waiting to flush enqueued data to the underlying pipe, and you don't care about lost data.",
+    "previous": "Ett bättre namn på den här metoden skulle kunna vara ``allow_exit_without_flush()``.  Det är troligt att köade data går förlorade och du kommer nästan aldrig att behöva använda den. Den finns egentligen bara där om du vill att den aktuella processen ska avslutas omedelbart utan att vänta på att spola köade data till den underliggande pipen, och du inte bryr dig om förlorade data.",
+    "proposal": "Ett bättre namn på den här metoden skulle kunna vara ``allow_exit_without_flush()``.  Det är troligt att köade data går förlorade och du kommer nästan aldrig att behöva använda den. Den finns egentligen bara där om du vill att den aktuella processen ska avslutas omedelbart utan att vänta på att spola köade data till den underliggande röret, och du inte bryr dig om förlorade data.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:e2e28aae424a19b2061a96ae66a6c895:l:sv",
+    "source": "This class's functionality requires a functioning shared semaphore implementation on the host operating system. Without one, the functionality in this class will be disabled, and attempts to instantiate a :class:`Queue` will result in an :exc:`ImportError`. See :issue:`3770` for additional information.  The same holds true for any of the specialized queue types listed below.",
+    "previous": "Funktionaliteten i denna klass kräver en fungerande implementation av delade semaforer i värdoperativsystemet. Utan en sådan kommer funktionaliteten i denna klass att inaktiveras, och försök att instansiera en :class:`Queue` kommer att resultera i ett :exc:`ImportError`. Se :issue:`3770` för ytterligare information.  Detsamma gäller för någon av de specialiserade kötyper som listas nedan.",
+    "proposal": "Funktionaliteten i denna klass kräver en fungerande implementation av delade semaforer i värdoperativsystemet. Utan en sådan kommer funktionaliteten i denna klass att inaktiveras, och försök att instansiera en :class:`Queue` kommer att resultera i ett :exc:`ImportError`. Se :issue:`3770` för ytterligare information.  Detsamma gäller för var och en av de specialiserade kötyper som listas nedan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:98454d084f5963ac2ed30c5e0684e0ee:l:sv",
+    "source": "It is a simplified :class:`Queue` type, very close to a locked :class:`Pipe`.",
+    "previous": "Det är en förenklad :class:`Queue`-typ, mycket nära en låst :class:`Pipe`.",
+    "proposal": "Det är en förenklad variant av :class:`Queue`, mycket lik en låst :class:`Pipe`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:db59f9fa6b03b56fd3c171e0c963b6ea:l:sv",
+    "source": "A queue must not be used anymore after it is closed. For example, :meth:`get`, :meth:`put` and :meth:`empty` methods must no longer be called.",
+    "previous": "En kö får inte längre användas efter att den har stängts. Till exempel får metoderna :meth:`get`, :meth:`put` och :meth:`empty` inte längre anropas.",
+    "proposal": "En kö får inte längre användas efter att den har stängts. Till exempel får metoderna :meth:`get`, :meth:`put` och :meth:`empty` inte längre anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:dd5e135122408f372a22e55dc65d8082:l:sv",
+    "source": "Return ``True`` if the queue is empty, ``False`` otherwise.",
+    "previous": "Returnerar ``True`` om kön är tom, annars ``False``.",
+    "proposal": "Returnerar ``True`` om kön är tom, annars ``False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:8c4f8aeb7e9652e800a57cd2dc3a106d:l:sv",
+    "source": "Always raises an :exc:`OSError` if the SimpleQueue is closed.",
+    "previous": "Ger alltid upphov till ett :exc:`OSError` om SimpleQueue stängs.",
+    "proposal": "Ger alltid upphov till ett :exc:`OSError` om SimpleQueue stängs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:2cb7bfb598dcbac225dfba2e14d35d61:l:sv",
+    "source": "Remove and return an item from the queue.",
+    "previous": "Ta bort och returnera ett objekt från kön.",
+    "proposal": "Ta bort och returnera ett objekt från kön.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:4e087ddcd3bdfd453fcfa171520226d5:l:sv",
+    "source": "Put *item* into the queue.",
+    "previous": "Lägg *objekt* i kön.",
+    "proposal": "Lägg *item* i kön.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:274cefd7b3d64158cdf0804a80dcbcc3:l:sv",
+    "source": ":class:`JoinableQueue`, a :class:`Queue` subclass, is a queue which additionally has :meth:`task_done` and :meth:`join` methods.",
+    "previous": ":class:`JoinableQueue`, en underklass till :class:`Queue`, är en kö som dessutom har metoderna :meth:`task_done` och :meth:`join`.",
+    "proposal": ":class:`JoinableQueue`, en underklass till :class:`Queue`, är en kö som dessutom har metoderna :meth:`task_done` och :meth:`join`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:a09f02f99efbaff07cac7c87d94ee487:l:sv",
+    "source": "Indicate that a formerly enqueued task is complete. Used by queue consumers.  For each :meth:`~Queue.get` used to fetch a task, a subsequent call to :meth:`task_done` tells the queue that the processing on the task is complete.",
+    "previous": "Anger att en tidigare köad uppgift är slutförd. Används av köanvändare.  För varje :meth:`~Queue.get` som används för att hämta en uppgift, talar ett efterföljande anrop till :meth:`task_done` om för kön att bearbetningen av uppgiften är klar.",
+    "proposal": "Anger att en tidigare köad uppgift är slutförd. Används av köns konsumenter. För varje anrop till :meth:`~Queue.get` som hämtar en uppgift meddelar ett efterföljande anrop till :meth:`task_done` kön att bearbetningen av uppgiften är klar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:81acaf27ffcaff0652bb8fe6a877a87d:l:sv",
+    "source": "If a :meth:`~queue.Queue.join` is currently blocking, it will resume when all items have been processed (meaning that a :meth:`task_done` call was received for every item that had been :meth:`~Queue.put` into the queue).",
+    "previous": "Om en :meth:`~queue.Queue.join` för närvarande blockeras kommer den att återupptas när alla objekt har bearbetats (vilket innebär att ett :meth:`task_done`-anrop har mottagits för varje objekt som har :meth:`~Queue.put` i kön).",
+    "proposal": "Om ett anrop till :meth:`~queue.Queue.join` för närvarande blockerar återupptas det när alla objekt har bearbetats. Det innebär att ett anrop till :meth:`task_done` har gjorts för varje objekt som lagts i kön med :meth:`~Queue.put`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:26965e7d9c32d0e62f78f7f83e014b2c:l:sv",
+    "source": "Raises a :exc:`ValueError` if called more times than there were items placed in the queue.",
+    "previous": "Utlöser ett :exc:`ValueError` om den anropas fler gånger än det finns objekt i kön.",
+    "proposal": "Utlöser :exc:`ValueError` om metoden anropas fler gånger än antalet objekt som lagts i kön.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:db1e145602276e41b9ecda8732cc951d:l:sv",
+    "source": "Block until all items in the queue have been gotten and processed.",
+    "previous": "Blockera tills alla objekt i kön har hämtats och behandlats.",
+    "proposal": "Blockera tills alla objekt i kön har hämtats och behandlats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:3a40514ef8d04e0d61c88a7263538ec8:l:sv",
+    "source": "The count of unfinished tasks goes up whenever an item is added to the queue.  The count goes down whenever a consumer calls :meth:`task_done` to indicate that the item was retrieved and all work on it is complete.  When the count of unfinished tasks drops to zero, :meth:`~queue.Queue.join` unblocks.",
+    "previous": "Antalet oavslutade uppgifter ökar varje gång ett objekt läggs till i kön.  Antalet sjunker när en konsument anropar :meth:`task_done` för att ange att objektet hämtades och att allt arbete med det är slutfört.  När antalet oavslutade uppgifter sjunker till noll avblockeras :meth:`~queue.Queue.join`.",
+    "proposal": "Antalet oavslutade uppgifter ökar varje gång ett objekt läggs till i kön.  Antalet sjunker när en konsument anropar :meth:`task_done` för att ange att objektet hämtades och att allt arbete med det är slutfört.  När antalet oavslutade uppgifter sjunker till noll avblockeras :meth:`~queue.Queue.join`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:34be95fb93511e41177dc3e09a6b3ab6:l:sv",
+    "source": "Miscellaneous",
+    "previous": "Diverse",
+    "proposal": "Diverse",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:ba4f0f4f5d17b902408a7d2b271b0e7e:l:sv",
+    "source": "Return list of all live children of the current process.",
+    "previous": "Returnerar en lista över alla levande barn till den aktuella processen.",
+    "proposal": "Returnerar en lista över alla levande barn till den aktuella processen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:d39e9362584ae4d65d5327225e187d04:l:sv",
+    "source": "Calling this has the side effect of \"joining\" any processes which have already finished.",
+    "previous": "Om du anropar detta får det bieffekten att alla processer som redan har avslutats \"ansluts\".",
+    "proposal": "Om du anropar detta får det bieffekten att alla processer som redan har avslutats \"ansluts\".",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:3b763e037a7c5f32601ad938c76e8628:l:sv",
+    "source": "Return the number of CPUs in the system.",
+    "previous": "Returnerar antalet CPU:er i systemet.",
+    "proposal": "Returnerar antalet CPU:er i systemet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
