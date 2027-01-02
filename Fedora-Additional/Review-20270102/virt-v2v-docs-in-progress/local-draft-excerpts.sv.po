@@ -8336,44 +8336,325 @@ msgid "git shortlog -s v2.0.0.."
 msgstr "git shortlog -s v2.0.0.."
 
 #. type: =item
+#: docs/virt-v2v-release-notes-2.2.pod:292
+#: docs/virt-v2v-release-notes-2.4.pod:169
+msgid "Andrey Drobyshev"
+msgstr "Andrey Drobyshev"
+
+#. type: =item
+#: docs/virt-v2v-release-notes-2.2.pod:304
+msgid "Marcin Stanclik"
+msgstr "Marcin Stanclik"
+
+#. type: =item
+#: docs/virt-v2v-release-notes-2.2.pod:318
+msgid "Tim Kent"
+msgstr "Tim Kent"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:3
+msgid "virt-v2v-release-notes - virt-v2v release notes for 2.4"
+msgstr "virt-v2v-release-notes – Versionsanteckningar för virt-v2v 2.4"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:7
+msgid ""
+"These are the release notes for S<B<virt-v2v 2.4>>.  This describes the "
+"major changes since 2.2."
+msgstr ""
+"Det här är versionsanteckningarna för S<B<virt-v2v 2.4>>. De beskriver de "
+"viktigaste ändringarna sedan 2.2."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:10
+msgid "Virt-v2v 2.4.0 was released on S<B<5 January 2024>>."
+msgstr "Virt-v2v 2.4.0 släpptes den S<B<5 januari 2024>>."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:20
+msgid ""
+"New I<--block-driver> option which can be used to choose to install either "
+"virtio-blk or virtio-scsi drivers (Andrey Drobyshev)."
+msgstr ""
+"Det nya alternativet I<--block-driver> låter dig välja att installera "
+"antingen virtio-blk- eller virtio-scsi-drivrutiner (Andrey Drobyshev)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:23
+msgid ""
+"The virt-v2v I<--key> option now recognizes LVM names like "
+"F</dev/mapper/rhel_bootp--73--75--123-root> (Laszlo Ersek)."
+msgstr ""
+"Alternativet I<--key> för virt-v2v känner nu igen LVM-namn som "
+"F</dev/mapper/rhel_bootp--73--75--123-root> (Laszlo Ersek)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:26
+msgid ""
+"The I<--key> option also supports a new S<I<--key all:...>> selector to try "
+"the same key on all devices."
+msgstr ""
+"Alternativet I<--key> stöder också en ny väljare, S<I<--key all:...>>, för "
+"att pröva samma nyckel på alla enheter."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:31
+msgid "Support for RHEL 3 conversions has been removed."
+msgstr "Stödet för konvertering av RHEL 3 har tagits bort."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:35
+msgid ""
+"Conversions now set the C<host-model> CPU in the output metadata, except "
+"where the source hypervisor overrides this.  The exception is I<-o qemu> "
+"mode which uses I<-cpu host>.  (Thanks Ming Xie, Laszlo Ersek, Dr. David "
+"Alan Gilbert, Daniel Berrangé)"
+msgstr ""
+"Konverteringar anger nu CPU:n C<host-model> i utdatametadata, utom när "
+"källans hypervisor åsidosätter detta. Undantaget är läget I<-o qemu>, som "
+"använder I<-cpu host>. (Tack till Ming Xie, Laszlo Ersek, Dr. David Alan "
+"Gilbert och Daniel Berrangé.)"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:40
+msgid ""
+"virt-v2v will now look for bootloader configuration in "
+"F</boot/grub/grub.cfg> for UEFI guests (Andrey Drobyshev)."
+msgstr ""
+"Virt-v2v söker nu efter startladdarens konfiguration i "
+"F</boot/grub/grub.cfg> för UEFI-gäster (Andrey Drobyshev)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:43
+msgid ""
+"Invoke pnputil (if available) to install drivers, fixing some Windows "
+"conversions (Andrey Drobyshev)."
+msgstr ""
+"Anropa pnputil om det finns tillgängligt för att installera drivrutiner och "
+"rätta vissa Windows-konverteringar (Andrey Drobyshev)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:46
+msgid ""
+"Skip SELinux relabelling if the guest has disabled SELinux (Roman Kagan)."
+msgstr ""
+"Hoppa över SELinux-ommärkning om gästen har inaktiverat SELinux (Roman "
+"Kagan)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:49
+msgid ""
+"Several output modes now generate metadata to indicate whether the guest "
+"requires the RTC to be set to UTC (Linux) or localtime (most Windows).  For "
+"example with I<-o libvirt> this generates S<E<lt>clock "
+"offset=\"utc|localtime\"/E<gt>>.  (Thanks Lee Garrett, Laszlo Ersek)"
+msgstr ""
+"Flera utdatalägen skapar nu metadata som anger om gästen kräver att "
+"realtidsklockan ställs till UTC (Linux) eller lokal tid (de flesta Windows-"
+"system). Med I<-o libvirt> skapas till exempel S<E<lt>clock "
+"offset=\"utc|localtime\"/E<gt>>. (Tack till Lee Garrett och Laszlo Ersek.)"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:55
+msgid ""
+"I<-i ova> mode is now less strict about parsing the manifest file, which "
+"helps when converting some non-conforming OVA files."
+msgstr ""
+"Läget I<-i ova> tolkar nu manifestfilen mindre strikt, vilket hjälper vid "
+"konvertering av vissa OVA-filer som inte följer standarden."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:58
+msgid ""
+"Input modes using I<-it ssh> now use the correct quoting (thanks Bill "
+"Sanders, Laszlo Ersek)."
+msgstr ""
+"Indatalägen som använder I<-it ssh> använder nu korrekt citering (tack Bill "
+"Sanders och Laszlo Ersek)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:61
+msgid ""
+"I<-i vmx> mode now rejects VMDK files explicitly, reducing a source of user "
+"confusion (thanks Ming Xie)."
+msgstr ""
+"Läget I<-i vmx> avvisar nu uttryckligen VMDK-filer, vilket minskar risken "
+"för förvirring (tack Ming Xie)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:64
+msgid ""
+"Multiple fixes to I<-o kubevirt> mode.  Also implement I<-oo compressed> for"
+" this mode.  (Thanks Xiaodai Wang, Ming Xie)"
+msgstr ""
+"Flera rättningar i läget I<-o kubevirt>. Implementera också I<-oo "
+"compressed> för det här läget. (Tack Xiaodai Wang och Ming Xie.)"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:67
+msgid "I<-o libvirt> mode now supports Rocky Linux (thanks Ming Xie)."
+msgstr "Läget I<-o libvirt> stöder nu Rocky Linux (tack Ming Xie)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:69
+msgid ""
+"I<-o openstack> documentation for cloud configurations fixed (thanks Ming "
+"Xie)."
+msgstr ""
+"Dokumentationen för molnkonfigurationer i I<-o openstack> har rättats (tack "
+"Ming Xie)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:72
+msgid ""
+"I<-o rhv-upload> mode has an improved error when the I<-os> parameter is "
+"invalid or missing (thanks Junqin Zhou)."
+msgstr ""
+"Läget I<-o rhv-upload> ger ett tydligare felmeddelande när parametern I<-os>"
+" är ogiltig eller saknas (tack Junqin Zhou)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:77
+msgid ""
+"Support for OCaml 5, and OCaml E<ge> 4.07 is now the minimum (thanks "
+"Guillaume Munch-Maccagnoni, Jerry James, Josh Berdine, Jürgen Hötzel, "
+"Vincent Laviron)."
+msgstr ""
+"Stöd för OCaml 5 har lagts till och lägsta versionen är nu OCaml E<ge> 4.07 "
+"(tack Guillaume Munch-Maccagnoni, Jerry James, Josh Berdine, Jürgen Hötzel "
+"och Vincent Laviron)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:81
+msgid ""
+"Fix several tests so they can handle the case where the operating system "
+"does not support btrfs or NTFS, instead of failing (Laszlo Ersek)."
+msgstr ""
+"Rätta flera tester så att de kan hantera att operativsystemet saknar stöd "
+"för btrfs eller NTFS i stället för att misslyckas (Laszlo Ersek)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:85
+msgid "Fix compatibility issues with libxml2 2.12."
+msgstr "Rätta kompatibilitetsproblem med libxml2 2.12."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:89
+msgid "Fix an off-by-one error which caused very rare crashes in virt-v2v."
+msgstr ""
+"Rätta ett fel med en enhets avvikelse som orsakade mycket sällsynta krascher"
+" i virt-v2v."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:95
+msgid "https_proxy= ./bugs-in-changelog.sh v2.2.0.."
+msgstr "https_proxy= ./bugs-in-changelog.sh v2.2.0.."
+
+#. type: =item
 #: docs/virt-v2v-release-notes-2.4.pod:101
 msgid "L<https://bugzilla.redhat.com/2182024>"
 msgstr "L<https://bugzilla.redhat.com/2182024>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:103
+msgid "improve UX when running as root and we can't chown v2v tmpdir or socks"
+msgstr ""
+"Förbättra användarupplevelsen när programmet körs som root och inte kan "
+"ändra ägare till v2v:s temporära katalog eller socklar"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.4.pod:105
 msgid "L<https://bugzilla.redhat.com/2175703>"
 msgstr "L<https://bugzilla.redhat.com/2175703>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:107
+msgid ""
+"virt-v2v failed to inspect RHEL9.2 guest due to kernel-core / kernel-"
+"modules-core subpackage split"
+msgstr ""
+"Virt-v2v kunde inte inspektera en RHEL 9.2-gäst på grund av uppdelningen i "
+"underpaketen kernel-core och kernel-modules-core"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.4.pod:110
 msgid "L<https://bugzilla.redhat.com/2172075>"
 msgstr "L<https://bugzilla.redhat.com/2172075>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:112
+msgid ""
+"Modify virt-v2v-output-openstack man page to add cloud.yaml related "
+"information"
+msgstr ""
+"Lägg till information om cloud.yaml i manualsidan för virt-v2v-output-"
+"openstack"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.4.pod:115
 msgid "L<https://bugzilla.redhat.com/2168506>"
 msgstr "L<https://bugzilla.redhat.com/2168506>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:117
+msgid ""
+"RFE: Virt-v2v should recognize partition names like '/dev/mapper/rhel boot--"
+"73--75--123-root' in related keys option"
+msgstr ""
+"RFE: Virt-v2v bör känna igen partitionsnamn som ”/dev/mapper/rhel boot--73--"
+"75--123-root” i det relaterade nyckelalternativet"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.4.pod:120
 msgid "L<https://bugzilla.redhat.com/2168082>"
 msgstr "L<https://bugzilla.redhat.com/2168082>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:122
+msgid ""
+"win11/2022 failed to start into OS after converting to local libvirt via "
+"virt-v2v on AMD EPYC-Milan CPU model host"
+msgstr ""
+"Windows 11/2022 startar inte efter konvertering till lokal libvirt med "
+"virt-v2v på en värd med CPU-modellen AMD EPYC-Milan"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.4.pod:125
 msgid "L<https://bugzilla.redhat.com/2166619>"
 msgstr "L<https://bugzilla.redhat.com/2166619>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:127
+msgid ""
+"kernel panic when booting into OS with rocky9 guest converted by v2v to "
+"local libvirt"
+msgstr ""
+"Kärnpanik vid uppstart av Rocky 9-gäst som konverterats av v2v till lokal "
+"libvirt"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.4.pod:130
 msgid "L<https://bugzilla.redhat.com/2166618>"
 msgstr "L<https://bugzilla.redhat.com/2166618>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:132
+msgid ""
+"There is virt-v2v: warning: unknown guest operating system: linux rocky 9.1 "
+"x86_64 when convert rocky guests to local libvirt"
+msgstr ""
+"Varningen ”virt-v2v: warning: unknown guest operating system: linux rocky "
+"9.1 x86_64” visas vid konvertering av Rocky-gäster till lokal libvirt"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.4.pod:135
 msgid "L<https://bugzilla.redhat.com/2162444>"
 msgstr "L<https://bugzilla.redhat.com/2162444>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:137
+msgid "Enable '--oo compressed' for -o kubevirt"
+msgstr "Aktivera ”--oo compressed” för -o kubevirt"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.4.pod:139
@@ -8385,225 +8666,1184 @@ msgstr "L<https://bugzilla.redhat.com/2162332>"
 msgid "L<https://bugzilla.redhat.com/1986386>"
 msgstr "L<https://bugzilla.redhat.com/1986386>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:148
+msgid ""
+"Improve error message when converting to rhv using the wrong data domain "
+"name which has a specific character"
+msgstr ""
+"Förbättra felmeddelandet vid konvertering till rhv när fel datadomännamn "
+"innehåller ett visst tecken"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:159
+msgid "Authors of virt-v2v 2.4:"
+msgstr "Författare till virt-v2v 2.4:"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:163
+msgid "git shortlog -s v2.2.0.."
+msgstr "git shortlog -s v2.2.0.."
+
+#. type: =item
+#: docs/virt-v2v-release-notes-2.4.pod:175
+msgid "HATAYAMA Daisuke"
+msgstr "HATAYAMA Daisuke"
+
+#. type: =item
+#: docs/virt-v2v-release-notes-2.4.pod:179
+msgid "Jürgen Hötzel"
+msgstr "Jürgen Hötzel"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.4.pod:189 docs/virt-v2v.pod:2066
+#: in-place/virt-v2v-in-place.pod:301 inspector/virt-v2v-inspector.pod:261
+#: open/virt-v2v-open.pod:167
+msgid "Roman Kagan"
+msgstr "Roman Kagan"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:3
+msgid "virt-v2v-release-notes - virt-v2v release notes for 2.6"
+msgstr "virt-v2v-release-notes – Versionsanteckningar för virt-v2v 2.6"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:7
+msgid ""
+"These are the release notes for S<B<virt-v2v 2.6>>.  This describes the "
+"major changes since 2.4."
+msgstr ""
+"Det här är versionsanteckningarna för S<B<virt-v2v 2.6>>. De beskriver de "
+"viktigaste ändringarna sedan 2.4."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:10
+msgid "Virt-v2v 2.6.0 was released on S<B<8 October 2024>>."
+msgstr "Virt-v2v 2.6.0 släpptes den S<B<8 oktober 2024>>."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:20
+msgid ""
+"You can now use most L<virt-customize(1)> options, such as installing "
+"arbitrary firstboot scripts, uploading or editing files, etc. during "
+"conversions."
+msgstr ""
+"Du kan nu använda de flesta alternativen för L<virt-customize(1)> under "
+"konverteringar, till exempel för att installera valfria firstboot-skript, "
+"ladda upp eller redigera filer."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:24
+msgid ""
+"Installation of QEMU Guest Agent in Windows guests has been revised and made"
+" much more reliable.  Note that a visible effect of this change is that "
+"Windows guests may reboot four or more times during the first boot after "
+"conversion (which is necessary).  (Thanks Vadim Rozenfeld, Konstantin "
+"Kostiuk, Yuri Benditovich, Yan Vugenfirer)."
+msgstr ""
+"Installationen av QEMU Guest Agent i Windows-gäster har setts över och "
+"blivit betydligt tillförlitligare. En synlig följd av ändringen är att "
+"Windows-gäster kan startas om fyra gånger eller fler vid den första "
+"uppstarten efter konverteringen, vilket är nödvändigt. (Tack till Vadim "
+"Rozenfeld, Konstantin Kostiuk, Yuri Benditovich och Yan Vugenfirer.)"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:30
+msgid ""
+"We now forcibly online all virtio disks during firstboot, working around a "
+"security mitigation in recent versions of Windows that offlines them if they"
+" change bus (Martin Necas)."
+msgstr ""
+"Vi tvingar nu alla virtio-diskar att gå online vid första uppstarten. Det "
+"kringgår en säkerhetsåtgärd i nyare Windows-versioner som tar diskarna "
+"offline om de byter buss (Martin Necas)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:34
+msgid ""
+"QEMU Balloon Server (blnsvr) is now installed in Windows guests, if found on"
+" the virtio-win ISO.  This improves statistics gathering for these guests."
+msgstr ""
+"QEMU Balloon Server (blnsvr) installeras nu i Windows-gäster om den finns på"
+" virtio-win-ISO-avbildningen. Det förbättrar insamlingen av statistik för "
+"dessa gäster."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:38
+msgid "Add support for Circle Linux (Bella Zhang)."
+msgstr "Lägg till stöd för Circle Linux (Bella Zhang)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:40
+msgid "Add some support for LoongArch guests (liuxiang)."
+msgstr "Lägg till visst stöd för LoongArch-gäster (liuxiang)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:50
+msgid ""
+"I<-i ova> mode now uses the detected guest firmware, if it's not specified "
+"in the OVA metadata (Bella Khizgiyaev)."
+msgstr ""
+"Läget I<-i ova> använder nu gästens identifierade fasta programvara om den "
+"inte anges i OVA-metadata (Bella Khizgiyaev)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:53
+msgid ""
+"I<-o kubevirt> output mode has been substantially changed to fix multiple "
+"problems.  It should be more compatible with real KubeVirt instances now.  "
+"(Thanks Arik Hadas, Bella Khizgiyaev, Lee Yarwood, Martin Necas)."
+msgstr ""
+"Utdataläget I<-o kubevirt> har ändrats avsevärt för att rätta flera problem."
+" Det bör nu vara mer kompatibelt med verkliga KubeVirt-instanser. (Tack till"
+" Arik Hadas, Bella Khizgiyaev, Lee Yarwood och Martin Necas.)"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:58
+msgid ""
+"I<-o libvirt> mode now includes an E<lt>os firmwareE<gt> attribute "
+"specifying whether the guest needs BIOS or UEFI to boot."
+msgstr ""
+"Läget I<-o libvirt> innehåller nu attributet E<lt>os firmwareE<gt> som anger"
+" om gästen behöver BIOS eller UEFI för att starta."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:61
+msgid ""
+"The output of L<virt-v2v-inspector(1)> has been revised, with much more "
+"metadata available."
+msgstr ""
+"Utdata från L<virt-v2v-inspector(1)> har setts över och innehåller nu "
+"betydligt fler metadata."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:64
+msgid ""
+"The I<--mac> option now allows the gateway and network mask length to be "
+"empty (Arik Hadas)."
+msgstr ""
+"Alternativet I<--mac> tillåter nu att gateway och nätmasklängd lämnas tomma "
+"(Arik Hadas)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:67
+msgid ""
+"The debug output of virt-v2v has been improved.  Now when searching the log "
+"for important events, you can just use the regular expression C</^info:/>"
+msgstr ""
+"Felsökningsutdata från virt-v2v har förbättrats. För att söka efter viktiga "
+"händelser i loggen kan du nu använda det reguljära uttrycket C</^info:/>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:73
+msgid ""
+"We no longer require external ssh/scp commands for input mode I<-i vmx>.  "
+"Instead we use L<nbdkit-ssh-plugin(1)> (this is not a new requirement as it "
+"is already being used for file transfer).  This makes remote file detection "
+"more predictable, and also allows the I<-ip> option to be used to specify a "
+"password.  (Thanks Ming Xie, Laszlo Ersek)."
+msgstr ""
+"Indataläget I<-i vmx> kräver inte längre externa ssh- eller scp-kommandon. I"
+" stället används L<nbdkit-ssh-plugin(1)>, vilket inte är ett nytt krav "
+"eftersom det redan används för filöverföring. Det gör identifieringen av "
+"fjärrfiler mer förutsägbar och gör det också möjligt att ange lösenord med "
+"I<-ip>. (Tack till Ming Xie och Laszlo Ersek.)"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:80
+msgid ""
+"OCaml bytecode compilation now outputs the whole exe to make it more "
+"resistant to being stripped (Jerry James)."
+msgstr ""
+"Kompileringen av OCaml-bytecode skriver nu ut hela exe-filen för att göra "
+"den mer motståndskraftig mot strippning (Jerry James)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:83
+msgid ""
+"Multiple test files which were copied over from libguestfs but not actually "
+"used by virt-v2v tests have been deleted."
+msgstr ""
+"Flera testfiler som kopierats från libguestfs men som virt-v2v-testerna inte"
+" använder har tagits bort."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:88
+msgid "Added a test for I<-o kubevirt> mode."
+msgstr "Ett test för läget I<-o kubevirt> har lagts till."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:94
+msgid "./bugs-in-changelog.sh v2.4.0.."
+msgstr "./bugs-in-changelog.sh v2.4.0.."
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.6.pod:104
 msgid "L<https://issues.redhat.com/browse/RHEL-21365>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-21365>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:106
+msgid ""
+"Exact string (including the literal *) should be used when converting guest "
+"via vmx by v2v"
+msgstr ""
+"Den exakta strängen, inklusive det bokstavliga tecknet *, bör användas när "
+"v2v konverterar en gäst via vmx"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.6.pod:109
 msgid "L<https://issues.redhat.com/browse/RHEL-28197>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-28197>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:111
+msgid "Missing firmware type for kubvirt and local output"
+msgstr "Firmwaretyp saknas för utdata till kubvirt och lokala filer"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.6.pod:113
 msgid "L<https://issues.redhat.com/browse/RHEL-33699>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-33699>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:115
+msgid "Virt-v2v can't convert guest from maintained ESXi hosts with vddk > 6"
+msgstr ""
+"Virt-v2v kan inte konvertera en gäst från ESXi-värdar i underhållsläge med "
+"vddk > 6"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.6.pod:117
 msgid "L<https://issues.redhat.com/browse/RHEL-36591>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-36591>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:119
+msgid ""
+"Migrated Windows VMs require the BLNSVR.exe service to be installed for "
+"accurate memory reporting"
+msgstr ""
+"Migrerade Windows-VM:ar behöver tjänsten BLNSVR.exe installerad för korrekt "
+"minnesrapportering"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.6.pod:122
 msgid "L<https://issues.redhat.com/browse/RHEL-45527>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-45527>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:124
+msgid ""
+"Re-add the info about non-interactive authentication back into "
+"virt-v2v-input-xen"
+msgstr ""
+"Lägg tillbaka informationen om icke-interaktiv autentisering i "
+"virt-v2v-input-xen"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.6.pod:127
 msgid "L<https://issues.redhat.com/browse/RHEL-45992>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-45992>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:129
+msgid "Missing OS info for kubevirt output"
+msgstr "Operativsystemsinformation saknas för utdata till kubevirt"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.6.pod:131
 msgid "L<https://issues.redhat.com/browse/RHEL-49761>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-49761>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:133
+msgid ""
+"qemu-guest-agent not being installed at first boot in Windows Server 2022"
+msgstr ""
+"qemu-guest-agent installeras inte vid första uppstarten i Windows Server "
+"2022"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.6.pod:135
 msgid "L<https://issues.redhat.com/browse/RHEL-50731>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-50731>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:137
+msgid "Allow --mac gw and len fields to be optional"
+msgstr "Tillåt att fälten gw och len för --mac utelämnas"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.6.pod:139
 msgid "L<https://issues.redhat.com/browse/RHEL-51169>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-51169>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:141
+msgid ""
+"Uninstalling vmware-tools from windows guest sometimes fails with exit code "
+"1618 or exit code 1603"
+msgstr ""
+"Avinstallation av vmware-tools från en Windows-gäst misslyckas ibland med "
+"slutkod 1618 eller 1603"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.6.pod:144
 msgid "L<https://issues.redhat.com/browse/RHEL-53990>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-53990>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:146
+msgid "network configuration script does not work for Windows 10 i386 guest"
+msgstr ""
+"Nätverkskonfigurationsskriptet fungerar inte för en Windows 10 i386-gäst"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.6.pod:148
 msgid "L<https://issues.redhat.com/browse/RHEL-55763>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-55763>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:150
+msgid "Re-enable Windows disks post-live migration [rhel-9.5]"
+msgstr "Aktivera Windows-diskarna igen efter livemigrering [rhel-9.5]"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.6.pod:152
 msgid "L<https://issues.redhat.com/browse/RHEL-55837>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-55837>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:154
+msgid "Re-enable Windows disks post-live migration [rhel-9.4.z]"
+msgstr "Aktivera Windows-diskarna igen efter livemigrering [rhel-9.4.z]"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.6.pod:156
 msgid "L<https://issues.redhat.com/browse/RHEL-56784>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-56784>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:158
+msgid ""
+"window version shows incorrect during converting win11 guest with build "
+"number 22631 by virt-v2v"
+msgstr ""
+"Windows-versionen visas felaktigt vid konvertering av en Windows 11-gäst med"
+" byggnummer 22631 i virt-v2v"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.6.pod:161
 msgid "L<https://issues.redhat.com/browse/RHEL-58065>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-58065>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:163
+msgid "v2v: The -o kubevirt firmware is not compatible with kubevirt api"
+msgstr "v2v: Firmware för -o kubevirt är inte kompatibel med kubevirt-API:t"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.6.pod:165
 msgid "L<https://github.com/libguestfs/virt-v2v/issues/42>"
 msgstr "L<https://github.com/libguestfs/virt-v2v/issues/42>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:167
+msgid "rhv-upload broken since Ovirt 4.5, cause Basic Auth has been removed"
+msgstr ""
+"rhv-upload fungerar inte sedan oVirt 4.5 eftersom Basic Auth har tagits bort"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.6.pod:169
 msgid "L<https://github.com/libguestfs/virt-v2v/issues/45>"
 msgstr "L<https://github.com/libguestfs/virt-v2v/issues/45>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:171
+msgid "virt-v2v missing firmware type for kubvirt and local output"
+msgstr ""
+"Firmwaretyp saknas i virt-v2v för utdata till kubvirt och lokala filer"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.6.pod:173
 msgid "L<https://github.com/libguestfs/virt-v2v/issues/46>"
 msgstr "L<https://github.com/libguestfs/virt-v2v/issues/46>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:175
+msgid ""
+"Clustername not working when on same Data Center, sharing same storage "
+"domains"
+msgstr ""
+"Klusternamnet fungerar inte när klustren finns i samma datacenter och delar "
+"lagringsdomäner"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:186
+msgid "Authors of virt-v2v 2.6:"
+msgstr "Författare till virt-v2v 2.6:"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.6.pod:190
+msgid "git shortlog -s v2.4.0.."
+msgstr "git shortlog -s v2.4.0.."
+
+#. type: =item
+#: docs/virt-v2v-release-notes-2.6.pod:198
+msgid "Bella Khizgiyaev"
+msgstr "Bella Khizgiyaev"
+
+#. type: =item
+#: docs/virt-v2v-release-notes-2.6.pod:200
+msgid "Bella Zhang"
+msgstr "Bella Zhang"
+
+#. type: =item
+#: docs/virt-v2v-release-notes-2.6.pod:202
+msgid "Jerry James"
+msgstr "Jerry James"
+
+#. type: =item
+#: docs/virt-v2v-release-notes-2.6.pod:204
+msgid "liuxiang"
+msgstr "liuxiang"
+
+#. type: =item
+#: docs/virt-v2v-release-notes-2.6.pod:210
+msgid "Schamane187"
+msgstr "Schamane187"
+
+#. type: =item
+#: docs/virt-v2v-release-notes-2.6.pod:212
+msgid "Thorsten Bolten"
+msgstr "Thorsten Bolten"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:3
+msgid "virt-v2v-release-notes - virt-v2v release notes for 2.8"
+msgstr "virt-v2v-release-notes – Versionsanteckningar för virt-v2v 2.8"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:7
+msgid ""
+"These are the release notes for S<B<virt-v2v 2.8>>.  This describes the "
+"major changes since 2.6."
+msgstr ""
+"Det här är versionsanteckningarna för S<B<virt-v2v 2.8>>. De beskriver de "
+"viktigaste ändringarna sedan 2.6."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:10
+msgid "Virt-v2v 2.8.0 was released on S<B<11th June 2025>>."
+msgstr "Virt-v2v 2.8.0 släpptes den S<B<11 juni 2025>>."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:20
+msgid ""
+"New L<virt-v2v-open(1)> tool.  This can be used to open the virt-v2v source "
+"and run a user program on it.  For example L<virt-inspector(1)> or "
+"L<guestfish(1)> can be used to examine the source to discover what operating"
+" systems or files are present before conversion."
+msgstr ""
+"Det nya verktyget L<virt-v2v-open(1)> kan öppna källan för virt-v2v och köra"
+" ett användarprogram på den. Du kan till exempel använda L<virt-"
+"inspector(1)> eller L<guestfish(1)> för att undersöka källan och se vilka "
+"operativsystem eller filer som finns före konverteringen."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:25
+msgid "Windows Server 2025 is supported (thanks Ming Xie)."
+msgstr "Windows Server 2025 stöds (tack Ming Xie)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:27
+msgid ""
+"Two features have been added to enhance data integrity.  Firstly you can "
+"specify a C<E<lt>checksumE<gt>> field for each input disk (when importing "
+"from libvirt).  Virt-v2v will verify the checksum of the actual disk matches"
+" the expected checksum.  Secondly virt-v2v in debug mode now computes the "
+"blkhash (a type of checksum) of the converted disk and prints it out, "
+"allowing you to compare the blkhash with the final output."
+msgstr ""
+"Två funktioner har lagts till för att förbättra dataintegriteten. Du kan "
+"ange fältet C<E<lt>checksumE<gt>> för varje indatadisk vid import från "
+"libvirt. Virt-v2v verifierar att den faktiska diskens kontrollsumma "
+"motsvarar den förväntade. I felsökningsläge beräknar och skriver virt-v2v nu"
+" också ut den konverterade diskens blkhash, en typ av kontrollsumma, så att "
+"du kan jämföra den med slutresultatet."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:35
+msgid ""
+"The UEFI secureboot property is now modelled correctly, and (for outputs "
+"which support it) is reflected in the output metadata (thanks Daniel "
+"Berrange, Andrea Bolognani, Ming Xie)."
+msgstr ""
+"UEFI-egenskapen secureboot modelleras nu korrekt och återspeglas i utdata "
+"för mål som stöder den (tack Daniel Berrange, Andrea Bolognani och Ming "
+"Xie)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:39
+msgid ""
+"Parallel disk copies are now possible, using the I<--parallel=N> option.  "
+"The default behaviour is still to do serial copies."
+msgstr ""
+"Diskar kan nu kopieras parallellt med I<--parallel=N>. Standardbeteendet är "
+"fortfarande att kopiera dem i serie."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:42
+msgid ""
+"L<virt-v2v-in-place(1)> has a new I<-O> option.  This generates the same "
+"output as L<virt-v2v-inspector(1)>, allowing callers to combine both passes "
+"into one."
+msgstr ""
+"L<virt-v2v-in-place(1)> har ett nytt alternativ, I<-O>. Det skapar samma "
+"utdata som L<virt-v2v-inspector(1)> och låter anroparen kombinera båda "
+"körningarna till en."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:46
+msgid ""
+"Virtio-win driver selection has been made more robust.  It now selects the "
+"correct drivers to install in more cases, and avoids installing unnecessary "
+"debugging and SRIOV files.  Libosinfo is no longer used for this as the "
+"osinfo metadata used had grown out of date.  (Cole Robinson)"
+msgstr ""
+"Urvalet av virtio-win-drivrutiner har blivit robustare. Rätt drivrutiner "
+"väljs nu i fler fall och onödiga felsöknings- och SRIOV-filer installeras "
+"inte. Libosinfo används inte längre för detta eftersom osinfo-metadata hade "
+"blivit inaktuella. (Cole Robinson)"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:52
+msgid ""
+"We now check filesystem integrity (using tools like L<fsck(8)>) before and "
+"after conversion, to ensure both that we fully understand the filesystem "
+"before conversion and that no corruption has happened during conversion.  At"
+" the moment this is only implemented for Btrfs, ext4 and XFS."
+msgstr ""
+"Vi kontrollerar nu filsystemets integritet före och efter konverteringen med"
+" verktyg som L<fsck(8)>. Det säkerställer att vi förstår filsystemet före "
+"konverteringen och att det inte skadas under den. För närvarande finns stöd "
+"bara för Btrfs, ext4 och XFS."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:60
+msgid ""
+"Handling of I<kmod-xenpv> has been removed.  This only applied to RHEL 3 and"
+" RHEL 4 guests being converted from very ancient versions of Xen (Cole "
+"Robinson)."
+msgstr ""
+"Hanteringen av I<kmod-xenpv> har tagits bort. Den gällde bara RHEL 3- och "
+"RHEL 4-gäster som konverterades från mycket gamla Xen-versioner (Cole "
+"Robinson)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:64
+msgid ""
+"Some options that have been deprecated since 2018 and earlier were removed:"
+msgstr ""
+"Vissa alternativ som varit föråldrade sedan 2018 eller tidigare har tagits "
+"bort:"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.8.pod:69
 msgid "I<--compressed>"
 msgstr "I<--compressed>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:71
+msgid "Use I<-oo compressed> instead."
+msgstr "Använd I<-oo compressed> i stället."
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.8.pod:73
 msgid "I<--no-trim>"
 msgstr "I<--no-trim>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:75
+#: docs/virt-v2v-release-notes-2.8.pod:95
+msgid "This did nothing."
+msgstr "Det här gjorde ingenting."
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.8.pod:77
 msgid "I<--password-file>"
 msgstr "I<--password-file>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:79
+msgid "Use I<--ip> instead."
+msgstr "Använd I<--ip> i stället."
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.8.pod:81
 msgid "I<--qemu-boot>"
 msgstr "I<--qemu-boot>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:83
+msgid "Use I<-oo qemu-boot> instead."
+msgstr "Använd I<-oo qemu-boot> i stället."
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.8.pod:85
 msgid "I<--vddk-*>"
 msgstr "I<--vddk-*>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:87
+msgid "Use I<--io vddk-*> instead."
+msgstr "Använd I<--io vddk-*> i stället."
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.8.pod:89
 msgid "I<--vdsm-*>"
 msgstr "I<--vdsm-*>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:91
+msgid "Use I<--oo vdsm-*> instead."
+msgstr "Använd I<--oo vdsm-*> i stället."
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.8.pod:93
 msgid "I<--vmtype>"
 msgstr "I<--vmtype>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:99
+msgid ""
+"The options I<-o rhv-upload> and I<-o rhv> have been renamed to I<-o ovirt-"
+"upload> and I<-o ovirt> respectively, although aliases for the other names "
+"remain."
+msgstr ""
+"Alternativen I<-o rhv-upload> och I<-o rhv> har bytt namn till I<-o ovirt-"
+"upload> respektive I<-o ovirt>, men de tidigare namnen finns kvar som alias."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:105
+msgid "Update support page to cover RHEL 10 and Windows Server 2025."
+msgstr ""
+"Uppdatera supportsidan så att den omfattar RHEL 10 och Windows Server 2025."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:107
+msgid ""
+"When importing from libvirt sources, trim whitespace from around the "
+"C<E<lt>nameE<gt>> element, rather than creating a guest name containing that"
+" whitespace."
+msgstr ""
+"Vid import från libvirt-källor tas nu blanksteg runt elementet "
+"C<E<lt>nameE<gt>> bort i stället för att skapa ett gästnamn som innehåller "
+"blankstegen."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:111
+msgid ""
+"We no longer overwrite the EFI grub2 wrapper file "
+"(F</boot/efi/EFI/E<lt>OSE<gt>/grub.cfg>) on Fedora E<ge> 34 and RHEL E<ge> "
+"9.0."
+msgstr ""
+"Vi skriver inte längre över EFI:s grub2-wrapperfil "
+"(F</boot/efi/EFI/E<lt>OSE<gt>/grub.cfg>) i Fedora E<ge> 34 och RHEL E<ge> "
+"9.0."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:115
+msgid ""
+"When removing packages during conversion, use yum, apt, and similar tools so"
+" that dependencies are also removed (Cole Robinson)."
+msgstr ""
+"Använd yum, apt och liknande verktyg när paket tas bort under "
+"konverteringen, så att även beroenden tas bort (Cole Robinson)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:118
+msgid ""
+"When some rpm commands run in the context of the guest produced more than "
+"4MB of output, virt-v2v conversions would fail.  This has now been fixed "
+"(thanks Nijin Ashok)."
+msgstr ""
+"När vissa rpm-kommandon som kördes i gästen gav mer än 4 MB utdata "
+"misslyckades virt-v2v-konverteringar. Det här har nu rättats (tack Nijin "
+"Ashok)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:122
+msgid "Virt-v2v is now compatible with guests that use dnf5."
+msgstr "Virt-v2v är nu kompatibelt med gäster som använder dnf5."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:124
+msgid "I<-i vmx> mode now supports importing guests with SATA-emulated disks."
+msgstr "Läget I<-i vmx> stöder nu import av gäster med SATA-emulerade diskar."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:126
+msgid ""
+"Converting from a VMware snapshot is now possible, when using VDDK, using "
+"the I<io vddk-file=...> options (thanks Martin Necas)."
+msgstr ""
+"Konvertering från en VMware-ögonblicksbild är nu möjlig med VDDK och "
+"alternativen I<io vddk-file=...> (tack Martin Necas)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:129
+msgid ""
+"Conversion failures when guest F</etc/resolv.conf> is immutable are common "
+"enough that we have now documented this problem in the manual (thanks Dan "
+"Clark)."
+msgstr ""
+"Konverteringsfel när gästens F</etc/resolv.conf> är oföränderlig är så "
+"vanliga att vi nu har dokumenterat problemet i handboken (tack Dan Clark)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:133
+msgid ""
+"Debug information now contains much more readable information about guest "
+"mountpoints, similar to the output of L<virt-df(1)>."
+msgstr ""
+"Felsökningsinformationen innehåller nu betydligt mer lättläst information om"
+" gästens monteringspunkter, liknande utdata från L<virt-df(1)>."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:136
+msgid ""
+"I<-o libvirt> mode no longer generates its own osinfo short IDs.  Instead we"
+" use the osinfo short IDs from libguestfs inspection (Cole Robinson)."
+msgstr ""
+"Läget I<-o libvirt> skapar inte längre egna kort-ID:n för osinfo. I stället "
+"används kort-ID:n från libguestfs-inspektionen (Cole Robinson)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:140
+msgid ""
+"Document how to activate Bitlocker for Windows 11 with vTPM (thanks Ming "
+"Xie)."
+msgstr ""
+"Dokumentera hur BitLocker aktiveras för Windows 11 med vTPM (tack Ming Xie)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:145
+msgid ""
+"json-c is now required.  This replaces Jansson which was previously used for"
+" parsing JSON input files."
+msgstr ""
+"json-c krävs nu. Det ersätter Jansson som tidigare användes för att tolka "
+"JSON-indatafiler."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:148
+msgid "libguestfs E<ge> 1.56 is now required."
+msgstr "libguestfs E<ge> 1.56 krävs nu."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:150
+msgid "OCaml E<ge> 4.08 is now required."
+msgstr "OCaml E<ge> 4.08 krävs nu."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:152
+msgid "libnbd E<ge> 1.14 is now required."
+msgstr "libnbd E<ge> 1.14 krävs nu."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:154
+msgid ""
+"nbdkit E<ge> 1.28 is now required, although it is better to use more recent "
+"versions where possible."
+msgstr ""
+"nbdkit E<ge> 1.28 krävs nu, men nyare versioner är bättre när det är "
+"möjligt."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:157
+msgid "OCaml oUnit is no longer used."
+msgstr "OCaml oUnit används inte längre."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:159
+msgid ""
+"We now assume that C<__attribute__((cleanup))> always works.  This requires "
+"gcc or Clang."
+msgstr ""
+"Vi förutsätter nu att C<__attribute__((cleanup))> alltid fungerar. Det "
+"kräver gcc eller Clang."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:162
+msgid ""
+"The configure option I<--with-virt-v2v-nbdkit-python-plugin> has been "
+"removed.  It was only needed for very old versions of nbdkit and Python."
+msgstr ""
+"Configure-alternativet I<--with-virt-v2v-nbdkit-python-plugin> har tagits "
+"bort. Det behövdes bara för mycket gamla versioner av nbdkit och Python."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:166
+msgid ""
+"Tests should no longer break if ntfs-3g is not supported by libguestfs."
+msgstr ""
+"Tester bör inte längre misslyckas om ntfs-3g inte stöds av libguestfs."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:169
+msgid "Fix compatibility with GNU gettext 0.25."
+msgstr "Rätta kompatibiliteten med GNU gettext 0.25."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:173
+msgid ""
+"The tests were modified to use a set of common functions and remove use of "
+"the weird C<$TEST_FUNCTIONS> macro, similar to how we do it in nbdkit."
+msgstr ""
+"Testerna använder nu en uppsättning gemensamma funktioner och det ovanliga "
+"makrot C<$TEST_FUNCTIONS> har tagits bort, ungefär som i nbdkit."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:177
+msgid ""
+"The way we generate the phony virtio-win drivers (for testing) has been "
+"simplified.  Also there are new regression tests to ensure that virt-v2v "
+"installs the correct set of driver files.  (Cole Robinson)."
+msgstr ""
+"Sättet att skapa konstgjorda virtio-win-drivrutiner för tester har "
+"förenklats. Nya regressionstester säkerställer också att virt-v2v "
+"installerar rätt uppsättning drivrutinsfiler. (Cole Robinson)"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:181
+msgid ""
+"Phony Windows guests are now generated for several different versions of "
+"Windows, allowing more broad testing (Cole Robinson)."
+msgstr ""
+"Konstgjorda Windows-gäster skapas nu för flera olika Windows-versioner, "
+"vilket ger bredare testning (Cole Robinson)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:184
+msgid "Some deprecated autoconf macros are no longer used."
+msgstr "Vissa föråldrade autoconf-makron används inte längre."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:186
+msgid ""
+"L<nbdkit-cacheextents-filter(1)> is no longer used, as it did not help "
+"performance now that we have switched to using L<nbdcopy(1)> (thanks Martin "
+"Kletzander)."
+msgstr ""
+"L<nbdkit-cacheextents-filter(1)> används inte längre eftersom det inte "
+"förbättrade prestandan efter övergången till L<nbdcopy(1)> (tack Martin "
+"Kletzander)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:190
+msgid ""
+"With multi-disk guests, in some common cases we are now able to use a single"
+" L<nbdkit(1)> instance to read or write all disks, instead of needing to run"
+" an nbdkit instance per disk, which can greatly reduce the number of "
+"external processes that virt-v2v will run.  The performance and results "
+"should not be different.  To take full advantage of this you have to use "
+"nbdkit E<ge> 1.44."
+msgstr ""
+"För gäster med flera diskar kan vi i vissa vanliga fall nu använda en enda "
+"instans av L<nbdkit(1)> för att läsa eller skriva alla diskar i stället för "
+"en instans per disk. Det kan minska antalet externa processer som virt-v2v "
+"kör avsevärt. Prestandan och resultaten bör vara oförändrade. För att dra "
+"full nytta av detta krävs nbdkit E<ge> 1.44."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:197
+msgid ""
+"Several typos and spelling mistakes in the documentation were fixed (thanks "
+"Eric Blake)."
+msgstr ""
+"Flera skriv- och stavfel i dokumentationen har rättats (tack Eric Blake)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:200
+msgid ""
+"Duplicated code used to parse input (I<-i>) and output (I<-o>) options "
+"across the tools has been refactored in one place."
+msgstr ""
+"Duplicerad kod för att tolka indataalternativ (I<-i>) och utdataalternativ "
+"(I<-o>) i verktygen har samlats på ett ställe."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:203
+msgid ""
+"Some internal OCaml List and String functions that we used have been "
+"replaced by ones from the OCaml stdlib, reducing code maintenance."
+msgstr ""
+"Vissa interna OCaml-funktioner för List och String har ersatts med "
+"funktioner från OCaml:s standardbibliotek, vilket minskar underhållsbehovet."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:212
+msgid "# List below updated to b49ee1436870f720cd0a4aee7593f38fa9f4089f"
+msgstr ""
+"# Listan nedan uppdaterades till b49ee1436870f720cd0a4aee7593f38fa9f4089f"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.8.pod:218
 msgid "L<https://issues.redhat.com/browse/MTV-2256>"
 msgstr "L<https://issues.redhat.com/browse/MTV-2256>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:220
+msgid "Document issues with upgrading Windows guests after conversion"
+msgstr ""
+"Dokumentera problem vid uppgradering av Windows-gäster efter konvertering"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.8.pod:222
 msgid "L<https://issues.redhat.com/browse/RHEL-32099>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-32099>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:224
+msgid ""
+"Harden grub2-mkconfig to avoid overwriting /boot/efi/EFI/redhat/grub.cfg"
+msgstr ""
+"Härda grub2-mkconfig så att /boot/efi/EFI/redhat/grub.cfg inte skrivs över"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.8.pod:226
 msgid "L<https://issues.redhat.com/browse/RHEL-39077>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-39077>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:228
+msgid ""
+"v2v can't convert the guest if info \"add_dracutmodules+=\" network-legacy "
+"\" is added to network-legacy.conf [rhel-9.6]"
+msgstr ""
+"v2v kan inte konvertera gästen om ”add_dracutmodules+= network-legacy” läggs"
+" till i network-legacy.conf [rhel-9.6]"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.8.pod:231
 msgid "L<https://issues.redhat.com/browse/RHEL-58032>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-58032>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:233
+msgid "v2v: add output file after virt-v2v-in-place conversion [rhel-9.6]"
+msgstr ""
+"v2v: lägg till en utdatafil efter virt-v2v-in-place-konvertering [rhel-9.6]"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.8.pod:235
 msgid "L<https://issues.redhat.com/browse/RHEL-65009>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-65009>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:237
+msgid ""
+"Can't find drivers from virtio-win for win2025 guests during v2v conversion "
+"[rhel 10.0]"
+msgstr ""
+"Drivrutiner från virtio-win hittas inte för Windows 2025-gäster under "
+"v2v-konvertering [rhel 10.0]"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.8.pod:240
 msgid "L<https://issues.redhat.com/browse/RHEL-65010>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-65010>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:242
+msgid ""
+"Can't find drivers from virtio-win for win2025 guests during v2v conversion "
+"[rhel 9.6]"
+msgstr ""
+"Drivrutiner från virtio-win hittas inte för Windows 2025-gäster under "
+"v2v-konvertering [rhel 9.6]"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.8.pod:245
 msgid "L<https://issues.redhat.com/browse/RHEL-66197>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-66197>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:247
+msgid ""
+"[MTV] migration failed with module \"network-legacy\" configured in RHEL 8 "
+"guests"
+msgstr ""
+"[MTV] Migreringen misslyckades med modulen ”network-legacy” konfigurerad i "
+"RHEL 8-gäster"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.8.pod:250
 msgid "L<https://issues.redhat.com/browse/RHEL-67007>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-67007>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:252
+msgid "[RFE] Add secureboot info in kubevirt output [rhel-9.7]"
+msgstr ""
+"[RFE] Lägg till secureboot-information i utdata till kubevirt [rhel-9.7]"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.8.pod:254
 msgid "L<https://issues.redhat.com/browse/RHEL-67836>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-67836>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:256
+msgid ""
+"RFE: Get the uefi.secureBoot.enabled setting from VMware sources [rhel-9.6]"
+msgstr ""
+"RFE: Hämta inställningen uefi.secureBoot.enabled från VMware-källor "
+"[rhel-9.6]"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.8.pod:259
 msgid "L<https://issues.redhat.com/browse/RHEL-71522>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-71522>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:261
+msgid ""
+"Migration Plan / vddk pod cannot remove open-vm-tools in case of "
+"dependencies [rhel-9.6]"
+msgstr ""
+"Migreringsplanens vddk-podd kan inte ta bort open-vm-tools när det finns "
+"beroenden [rhel-9.6]"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.8.pod:264
 msgid "L<https://issues.redhat.com/browse/RHEL-77989>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-77989>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:266
+msgid "CentOS 9 Migration from VMWare to Openshift Virt fails [rhel-9.6]"
+msgstr ""
+"Migrering av CentOS 9 från VMware till OpenShift Virtualization misslyckas "
+"[rhel-9.6]"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.8.pod:268
 msgid "L<https://issues.redhat.com/browse/RHEL-80080>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-80080>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:270
+msgid ""
+"Converting a SUSE VM will fail if the kernel-source package is installed in "
+"the source VM"
+msgstr ""
+"Konvertering av en SUSE-VM misslyckas om paketet kernel-source är "
+"installerat i käll-VM:n"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.8.pod:273
 msgid "L<https://issues.redhat.com/browse/RHEL-85508>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-85508>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:275
+msgid ""
+"Improve checksumming and data consistency checks in virt-v2v, libnbd, nbdkit"
+msgstr ""
+"Förbättra kontrollsummor och datakonsistenskontroller i virt-v2v, libnbd och"
+" nbdkit"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.8.pod:278
 msgid "L<https://issues.redhat.com/browse/RHEL-85512>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-85512>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:280
+msgid "Print blkhash of converted image in virt-v2v debugging output [9.7]"
+msgstr ""
+"Skriv ut blkhash för den konverterade avbildningen i felsökningsutdata från "
+"virt-v2v [9.7]"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.8.pod:282
 msgid "L<https://issues.redhat.com/browse/RHEL-85514>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-85514>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:284
+msgid "Print blkhash of converted image in virt-v2v debugging output [10.1]"
+msgstr ""
+"Skriv ut blkhash för den konverterade avbildningen i felsökningsutdata från "
+"virt-v2v [10.1]"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.8.pod:286
 msgid "L<https://issues.redhat.com/browse/RHEL-86022>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-86022>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:288
+msgid ""
+"There is no nbdcopy info in v2v debug log since virt-v2v version 2.7.1-2 "
+"[rhel-9.7]"
+msgstr ""
+"Information om nbdcopy saknas i v2v-felsökningsloggen sedan virt-v2v 2.7.1-2"
+" [rhel-9.7]"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.8.pod:291
 msgid "L<https://issues.redhat.com/browse/RHEL-88543>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-88543>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:293
+msgid "virt-v2v-inspector is failing on snapshots of running VMs [rhel-9.7]"
+msgstr ""
+"virt-v2v-inspector misslyckas med ögonblicksbilder av körande VM:ar "
+"[rhel-9.7]"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.8.pod:295
 msgid "L<https://issues.redhat.com/browse/RHEL-88985>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-88985>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:297
+msgid "Add possible roots to the virt-v2v-inspector output [rhel-9.7]"
+msgstr ""
+"Lägg till möjliga rotfilsystem i utdata från virt-v2v-inspector [rhel-9.7]"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.8.pod:299
 msgid "L<https://issues.redhat.com/browse/RHEL-70840>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-70840>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:301
+msgid ""
+"v2v can't convert win11-efi-secure guest with vtpm: \"Activation of "
+"partially decrypted BITLK device is not supported\" [rhel-9.6]"
+msgstr ""
+"v2v kan inte konvertera en win11-efi-secure-gäst med vTPM. Felet är "
+"”Activation of partially decrypted BITLK device is not supported” [rhel-9.6]"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.8.pod:304
 msgid "L<https://github.com/libguestfs/virt-v2v/issues/79>"
 msgstr "L<https://github.com/libguestfs/virt-v2v/issues/79>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.8.pod:306
+msgid ""
+"virt-v2v 2.7.4 error: libguestfs error: you must call guestfs_add_drive "
+"before guestfs_launch"
+msgstr ""
+"virt-v2v 2.7.4 ger libguestfs-felet ”you must call guestfs_add_drive before "
+"guestfs_launch”"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.8.pod:309
