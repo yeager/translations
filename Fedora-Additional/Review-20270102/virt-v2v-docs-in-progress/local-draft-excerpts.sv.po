@@ -6619,75 +6619,375 @@ msgstr ""
 msgid "For Windows virtio driver installation:"
 msgstr "För installation av Windows virtio-drivrutiner:"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:93
+msgid "Fix this when there is a pending Windows Update (Vadim Rozenfeld)."
+msgstr "Rätta detta när en Windows Update väntar (Vadim Rozenfeld)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:97
+msgid ""
+"Fix this when Windows changes the timezone during firstboot (Vadim "
+"Rozenfeld)."
+msgstr ""
+"Rätta detta när Windows ändrar tidszonen vid första uppstarten (Vadim "
+"Rozenfeld)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:102
+msgid ""
+"Skip driver installation when a newer/better virtio driver is already "
+"installed (Vadim Rozenfeld)."
+msgstr ""
+"Hoppa över drivrutinsinstallationen om en nyare eller bättre virtio-"
+"drivrutin redan är installerad (Vadim Rozenfeld)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:107
+msgid ""
+"Slightly modify how we patch the regsitry so that we don't break both "
+"Windows Update and C<pnputil /e> driver enumeration."
+msgstr ""
+"Ändra något hur registret justeras så att varken Windows Update eller "
+"uppräkningen av drivrutiner med C<pnputil /e> går sönder."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:112
+msgid "Display the versions of libnbd and nbdcopy in debugging output."
+msgstr "Visa versionerna av libnbd och nbdcopy i felsökningsutdata."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:114
+msgid ""
+"Fix SELinux relabelling for guests which use a separate F</usr> partition "
+"(thanks Germano Veit Michel, Ming Xie)."
+msgstr ""
+"Rätta SELinux-ommärkning för gäster som använder en separat "
+"F</usr>-partition (tack Germano Veit Michel och Ming Xie)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:117
+msgid ""
+"We now attempt to generate correct boot order for Linux BIOS guests.  This "
+"is necessary with current SeaBIOS so that it initializes the correct boot "
+"disk, allowing the guest to boot if the bootloader is not on the first disk."
+msgstr ""
+"Vi försöker nu skapa rätt startordning för Linux-gäster med BIOS. Det behövs"
+" med nuvarande SeaBIOS för att rätt startdisk ska initieras, så att gästen "
+"kan starta även om startladdaren inte finns på den första disken."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:122
+msgid ""
+"Name nbdkit subprocesses using the new I<--name> option in S<nbdkit E<ge> "
+"1.46>.  This allows debugging and error messages from different nbdkit "
+"instances to be distinguished in log files."
+msgstr ""
+"Namnge nbdkit-underprocesser med det nya alternativet I<--name> i S<nbdkit "
+"E<ge> 1.46>. Då går det att skilja felsöknings- och felmeddelanden från "
+"olika nbdkit-instanser i loggfilerna."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:126
+msgid ""
+"A virtual floppy disk is no longer added to the output guest if qemu does "
+"not support it, even if the input guest has a floppy disk (Cole Robinson)."
+msgstr ""
+"En virtuell diskett läggs inte längre till i utdatagästen om qemu saknar "
+"stöd för den, även om indatagästen har en diskett (Cole Robinson)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:130
+msgid ""
+"During conversion of Windows guests, if we have to create S<F<C:\\Program "
+"Files\\Guestfs>>, it is now created read-only for non-Administrator accounts"
+" (Cole Robinson)."
+msgstr ""
+"Om S<F<C:\\Program Files\\Guestfs>> måste skapas vid konvertering av "
+"Windows-gäster är katalogen nu skrivskyddad för konton som inte är "
+"administratörer (Cole Robinson)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:134
+msgid ""
+"For RHEL 7.2 conversions, ignore archived LVM VG configuration files, which "
+"previously caused a crash in Augeas during conversion (thanks Sean Haselden,"
+" Alasdair Kergon)."
+msgstr ""
+"Vid konvertering av RHEL 7.2 ignoreras arkiverade LVM VG-konfigurationsfiler"
+" som tidigare fick Augeas att krascha under konverteringen (tack Sean "
+"Haselden och Alasdair Kergon)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:138
+msgid ""
+"Handle .vmdk files in subdirectories on the ESXi server (thanks Ming Xie)."
+msgstr "Hantera .vmdk-filer i underkataloger på ESXi-servern (tack Ming Xie)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:141
+msgid ""
+"Fix UEFI conversions of Windows guests if F<C:\\Windows\\Temp> exists but "
+"has a different upper/lowercase from the directory that Windows normally "
+"creates."
+msgstr ""
+"Rätta UEFI-konverteringar av Windows-gäster om F<C:\\Windows\\Temp> finns "
+"men använder andra stora och små bokstäver än katalogen som Windows normalt "
+"skapar."
+
+#. type: =head2
+#: docs/virt-v2v-release-notes-2.10.pod:145
+#: docs/virt-v2v-release-notes-2.12.pod:83
+msgid "Documentation"
+msgstr "Dokumentation"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:147
+msgid "Refactored and improved documentation (thanks Ming Xie)."
+msgstr "Omstrukturera och förbättra dokumentationen (tack Ming Xie)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:149
+msgid ""
+"Link from L<virt-v2v(1)> directly to official VMware documentation for "
+"removing VMware Tools."
+msgstr ""
+"Länka från L<virt-v2v(1)> direkt till VMwares officiella dokumentation om "
+"hur VMware Tools tas bort."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:154
+msgid "libguestfs E<ge> 1.58 is required."
+msgstr "libguestfs E<ge> 1.58 krävs."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:156
+msgid "nbdkit E<ge> 1.46 is required."
+msgstr "nbdkit E<ge> 1.46 krävs."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:158
+msgid ""
+"Update C<make check-slow> (\"slow tests\") so we test more recent guest "
+"types."
+msgstr ""
+"Uppdatera C<make check-slow> (”slow tests”) så att nyare gästtyper testas."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:161
+msgid "We now test Windows UEFI conversions in the test suite."
+msgstr "Vi testar nu Windows UEFI-konverteringar i testsviten."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:163
+msgid "C<./configure> output has been colourized."
+msgstr "Utdata från C<./configure> visas nu med färg."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:165
+msgid ""
+"New configure I<--disable-block-driver>, I<--disable-glance>, I<--disable-"
+"ovirt> and I<--disable-xen> options allowing you to disable those features "
+"at compile time."
+msgstr ""
+"De nya configure-alternativen I<--disable-block-driver>, I<--disable-"
+"glance>, I<--disable-ovirt> och I<--disable-xen> låter dig inaktivera "
+"funktionerna vid kompilering."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:169
+msgid ""
+"Basic github CI has been implemented.  Pull requests now do the equivalent "
+"of C<./configure --enable-werror && make && make check> on a few common "
+"platforms."
+msgstr ""
+"Grundläggande CI för GitHub har införts. För pull-förfrågningar körs nu "
+"motsvarigheten till C<./configure --enable-werror && make && make check> på "
+"några vanliga plattformar."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:175
+msgid ""
+"The internal podwrapper tool used to process the documentation now has a new"
+" I<--pp> to allow a preprocessor to be used.  In particular we now use "
+"L<m4(1)> to preprocess some documentation."
+msgstr ""
+"Det interna verktyget podwrapper som behandlar dokumentationen har nu "
+"alternativet I<--pp> för att använda en förprocessor. Vi använder nu bland "
+"annat L<m4(1)> för att förbehandla viss dokumentation."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:179
+msgid ""
+"In F<Makefile.am>, C<$(NULL)> can be used as a list terminator.  This "
+"improves patch application."
+msgstr ""
+"I F<Makefile.am> kan C<$(NULL)> användas för att avsluta en lista. Det gör "
+"det enklare att tillämpa programfixar."
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.10.pod:192
 msgid "L<https://issues.redhat.com/browse/RHEL-100682>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-100682>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:194
+msgid ""
+"Installing drivers on firstboot sometimes fail with PnP service not "
+"available [rhel-9.7]"
+msgstr ""
+"Installation av drivrutiner vid första uppstarten misslyckas ibland eftersom"
+" PnP-tjänsten inte är tillgänglig [rhel-9.7]"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.10.pod:197
 msgid "L<https://issues.redhat.com/browse/RHEL-101599>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-101599>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:199
+msgid "RFE: Allow -o kubevirt disks to be specified"
+msgstr "RFE: Tillåt att diskar för -o kubevirt anges"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.10.pod:201
 msgid "L<https://issues.redhat.com/browse/RHEL-102734>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-102734>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:203
+msgid ""
+"virt-v2v can't convert guest with multiple disks from VMware since "
+"nbdkit-1.44.0-1"
+msgstr ""
+"Virt-v2v kan inte konvertera en gäst med flera diskar från VMware sedan "
+"nbdkit-1.44.0-1"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.10.pod:206
 msgid "L<https://issues.redhat.com/browse/RHEL-104352>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-104352>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:208
+msgid "Change permission of guestfs folder created"
+msgstr "Ändra behörigheterna för den skapade guestfs-katalogen"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.10.pod:210
 msgid "L<https://issues.redhat.com/browse/RHEL-108174>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-108174>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:212
+msgid ""
+"selinux-relabel doesn't work across filesystem boundaries (because setfiles "
+"doesn't) [rhel-9.7]"
+msgstr ""
+"selinux-relabel fungerar inte över filsystemsgränser eftersom setfiles inte "
+"gör det [rhel-9.7]"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.10.pod:215
 msgid "L<https://issues.redhat.com/browse/RHEL-108991>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-108991>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:217
+msgid ""
+"RFE: Set boot order for Linux BIOS guests based on grub location [rhel-10.1]"
+msgstr ""
+"RFE: Ange startordning för Linux-gäster med BIOS utifrån var grub finns "
+"[rhel-10.1]"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.10.pod:220
 msgid "L<https://issues.redhat.com/browse/RHEL-110742>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-110742>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:222
+msgid "RFE: Set boot order for guests in -o kubevirt output mode [rhel-10.1]"
+msgstr ""
+"RFE: Ange startordning för gäster i utdataläget -o kubevirt [rhel-10.1]"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.10.pod:224
 msgid "L<https://issues.redhat.com/browse/RHEL-113820>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-113820>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:226
+msgid "guestfs crashed when running aug-init during a conversion"
+msgstr "guestfs kraschade när aug-init kördes under en konvertering"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.10.pod:228
 msgid "L<https://issues.redhat.com/browse/RHEL-121728>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-121728>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:230
+msgid "v2v can't convert guest with multiple windows OS on rhel10"
+msgstr ""
+"v2v kan inte konvertera en gäst med flera Windows-operativsystem på rhel10"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.10.pod:232
 msgid "L<https://issues.redhat.com/browse/RHEL-124569>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-124569>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:234
+msgid ""
+"Windows migration failed: mkdtemp: /Windows/Temp/ESP_XXXXXX: No such file or"
+" directory [rhel-10.2]"
+msgstr ""
+"Windows-migreringen misslyckades med ”mkdtemp: /Windows/Temp/ESP_XXXXXX: No "
+"such file or directory” [rhel-10.2]"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.10.pod:237
 msgid "L<https://issues.redhat.com/browse/RHEL-125116>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-125116>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:239
+msgid "setfiles runs out of memory in glibc fts_read [rhel-10.2 doc fix]"
+msgstr "Minnet tar slut för setfiles i glibc fts_read [rhel-10.2 doc fix]"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.10.pod:241
 msgid "L<https://issues.redhat.com/browse/RHEL-125956>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-125956>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:243
+msgid "virt-inspector detect if AV/GPOs are present in a VM [virt-v2v]"
+msgstr "Låt virt-inspector identifiera om AV/GPO finns i en VM [virt-v2v]"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.10.pod:245
 msgid "L<https://issues.redhat.com/browse/RHEL-90175>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-90175>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:247
+msgid ""
+"Should remove floppy device for the guest after v2v conversion [rhel-10.2]"
+msgstr "Ta bort diskettenheten från gästen efter v2v-konvertering [rhel-10.2]"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.10.pod:250
 msgid "L<https://issues.redhat.com/browse/RHEL-97600>"
 msgstr "L<https://issues.redhat.com/browse/RHEL-97600>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:252
+msgid "Virt-v2v fails to convert some guests with libguestfs error: e2fsck"
+msgstr ""
+"Virt-v2v kan inte konvertera vissa gäster på grund av libguestfs-felet "
+"e2fsck"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.10.pod:254
