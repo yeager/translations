@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:81cc0244b3382f95bc8f6629041c4530:l:sv",
+    "source": "This method is *not* defined in :class:`BaseHandler`, but subclasses should define it if they want to post-process responses of the given protocol.",
+    "previous": "Denna metod är *inte* definierad i :class:`BaseHandler`, men underklasser bör definiera den om de vill efterbehandla svar från det angivna protokollet.",
+    "proposal": "Denna metod är *inte* definierad i :class:`BaseHandler`, men underklasser bör definiera den om de vill efterbehandla svar från det angivna protokollet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:4804ca20850f1c006e9df79681dff5d4:l:sv",
+    "source": "This method, if defined, will be called by the parent :class:`OpenerDirector`. *req* will be a :class:`Request` object. *response* will be an object implementing the same interface as the return value of :func:`urlopen`.  The return value should implement the same interface as the return value of :func:`urlopen`.",
+    "previous": "Denna metod, om den är definierad, kommer att anropas av den överordnade :class:`OpenerDirector`. *req* kommer att vara ett :class:`Request`-objekt. *response* kommer att vara ett objekt som implementerar samma gränssnitt som returvärdet för :func:`urlopen`.  Returvärdet bör implementera samma gränssnitt som returvärdet för :func:`urlopen`.",
+    "proposal": "Denna metod, om den är definierad, kommer att anropas av den överordnade :class:`OpenerDirector`. *req* kommer att vara ett :class:`Request`-objekt. *response* kommer att vara ett objekt som implementerar samma gränssnitt som returvärdet för :func:`urlopen`.  Returvärdet bör implementera samma gränssnitt som returvärdet för :func:`urlopen`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:069cf310a7d9e07ab741c20c1032b648:l:sv",
+    "source": "HTTPRedirectHandler Objects",
+    "previous": "HTTPRedirectHandler-objekt",
+    "proposal": "HTTPRedirectHandler-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:0e0a52ca53be9d27752d6859f1d32893:l:sv",
+    "source": "Some HTTP redirections require action from this module's client code.  If this is the case, :exc:`~urllib.error.HTTPError` is raised.  See :rfc:`2616` for details of the precise meanings of the various redirection codes.",
+    "previous": "Vissa HTTP-omdirigeringar kräver åtgärder från den här modulens klientkod.  Om så är fallet kommer :exc:`~urllib.error.HTTPError` att uppstå.  Se :rfc:`2616` för detaljer om den exakta betydelsen av de olika omdirigeringskoderna.",
+    "proposal": "Vissa HTTP-omdirigeringar kräver åtgärder från den här modulens klientkod.  Om så är fallet kommer :exc:`~urllib.error.HTTPError` att uppstå.  Se :rfc:`2616` för detaljer om den exakta betydelsen av de olika omdirigeringskoderna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:8b2ba729f069fa0644d247324632bcf3:l:sv",
+    "source": "An :exc:`~urllib.error.HTTPError` exception raised as a security consideration if the HTTPRedirectHandler is presented with a redirected URL which is not an HTTP, HTTPS or FTP URL.",
+    "previous": "Ett :exc:`~urllib.error.HTTPError`-undantag som uppstår av säkerhetsskäl om HTTPRedirectHandler presenteras med en omdirigerad URL som inte är en HTTP-, HTTPS- eller FTP-URL.",
+    "proposal": "Ett :exc:`~urllib.error.HTTPError`-undantag som uppstår av säkerhetsskäl om HTTPRedirectHandler presenteras med en omdirigerad URL som inte är en HTTP-, HTTPS- eller FTP-URL.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:fc9f7bc768f56ff50819067a67f8bddf:l:sv",
+    "source": "Return a :class:`Request` or ``None`` in response to a redirect. This is called by the default implementations of the :meth:`!http_error_30\\*` methods when a redirection is received from the server.  If a redirection should take place, return a new :class:`Request` to allow :meth:`!http_error_30\\*` to perform the redirect to *newurl*.  Otherwise, raise :exc:`~urllib.error.HTTPError` if no other handler should try to handle this URL, or return ``None`` if you can't but another handler might.",
+    "previous": "Returnerar en :class:`Request` eller ``None`` som svar på en omdirigering. Detta anropas av standardimplementeringarna av :meth:`!http_error_30\\*`-metoderna när en omdirigering tas emot från servern.  Om en omdirigering ska ske, returnera en ny :class:`Request` för att tillåta :meth:`!http_error_30\\*` att utföra omdirigeringen till *newurl*.  I annat fall, skapa :exc:`~urllib.error.HTTPError` om ingen annan hanterare bör försöka hantera denna URL, eller returnera ``None`` om du inte kan men en annan hanterare kanske kan.",
+    "proposal": "Returnerar en :class:`Request` eller ``None`` som svar på en omdirigering. Detta anropas av standardimplementeringarna av :meth:`!http_error_30\\*`-metoderna när en omdirigering tas emot från servern.  Om en omdirigering ska ske, returnera en ny :class:`Request` för att tillåta :meth:`!http_error_30\\*` att utföra omdirigeringen till *newurl*.  I annat fall, skapa :exc:`~urllib.error.HTTPError` om ingen annan hanterare bör försöka hantera denna URL, eller returnera ``None`` om du inte kan men en annan hanterare kanske kan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:4264a224961edea6ccd215a66ab0ac36:l:sv",
+    "source": "The default implementation of this method does not strictly follow :rfc:`2616`, which says that 301 and 302 responses to ``POST`` requests must not be automatically redirected without confirmation by the user.  In reality, browsers do allow automatic redirection of these responses, changing the POST to a ``GET``, and the default implementation reproduces this behavior.",
+    "previous": "Standardemplementeringen av denna metod följer inte strikt :rfc:`2616`, som säger att 301- och 302-svar på ``POST``-förfrågningar inte får omdirigeras automatiskt utan bekräftelse från användaren.  I verkligheten tillåter webbläsare automatisk omdirigering av dessa svar, genom att ändra POST till en ``GET``, och standardimplementeringen reproducerar detta beteende.",
+    "proposal": "Standardimplementeringen av denna metod följer inte strikt :rfc:`2616`, som säger att 301- och 302-svar på ``POST``-begäranden inte får omdirigeras automatiskt utan bekräftelse från användaren.  I verkligheten tillåter webbläsare automatisk omdirigering av dessa svar, genom att ändra ``POST`` till en ``GET``, och standardimplementeringen reproducerar detta beteende.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:81a3b6cc444b99b1bb835c44a1b1d184:l:sv",
+    "source": "Redirect to the ``Location:`` or ``URI:`` URL.  This method is called by the parent :class:`OpenerDirector` when getting an HTTP 'moved permanently' response.",
+    "previous": "Omdirigera till URL:en ``Location:`` eller ``URI:``.  Denna metod anropas av den överordnade :class:`OpenerDirector` när den får ett HTTP-svar 'moved permanently'.",
+    "proposal": "Omdirigera till URL:en ``Location:`` eller ``URI:``.  Denna metod anropas av den överordnade :class:`OpenerDirector` när den får ett HTTP-svar ”moved permanently”.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:f6c110bccbfde679452751341c8fba83:l:sv",
+    "source": "The same as :meth:`http_error_301`, but called for the 'found' response.",
+    "previous": "Samma sak som :meth:`http_error_301`, men anropas för svaret \"found\".",
+    "proposal": "Samma sak som :meth:`http_error_301`, men anropas för svaret \"found\".",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:9bc20b1d8695ecabc7c8ca9ebb2331d6:l:sv",
+    "source": "The same as :meth:`http_error_301`, but called for the 'see other' response.",
+    "previous": "Samma sak som :meth:`http_error_301`, men kallas för svaret \"see other\".",
+    "proposal": "Samma sak som :meth:`http_error_301`, men anropas för svaret \"see other\".",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:1e57a063e50980bd46f0bd0a6664cb7c:l:sv",
+    "source": "The same as :meth:`http_error_301`, but called for the 'temporary redirect' response. It does not allow changing the request method from ``POST`` to ``GET``.",
+    "previous": "Samma som :meth:`http_error_301`, men kallas för svaret 'temporary redirect'. Det tillåter inte att ändra förfrågningsmetoden från ``POST`` till ``GET``.",
+    "proposal": "Samma som :meth:`http_error_301`, men anropas för svaret 'temporary redirect'. Metoden tillåter inte att man ändrar förfrågningsmetoden från ``POST`` till ``GET``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:beb60ece0bcb2b9368bfd66e5b086bd2:l:sv",
+    "source": "The same as :meth:`http_error_301`, but called for the 'permanent redirect' response. It does not allow changing the request method from ``POST`` to ``GET``.",
+    "previous": "Samma som :meth:`http_error_301`, men kallas för svaret 'permanent redirect'. Det tillåter inte att ändra förfrågningsmetoden från ``POST`` till ``GET``.",
+    "proposal": "Samma som :meth:`http_error_301`, men anropas för svaret 'permanent redirect'. Metoden tillåter inte att man ändrar förfrågningsmetoden från ``POST`` till ``GET``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:7f1ea506ec3c3ea294e920b4894354cb:l:sv",
+    "source": "HTTPCookieProcessor Objects",
+    "previous": "HTTPCookieProcessor-objekt",
+    "proposal": "HTTPCookieProcessor-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:a82bad2009ca5182678452b9158a036f:l:sv",
+    "source": ":class:`HTTPCookieProcessor` instances have one attribute:",
+    "previous": ":class:`HTTPCookieProcessor`-instanser har ett attribut:",
+    "proposal": ":class:`HTTPCookieProcessor`-instanser har ett attribut:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:afbc95fc9f7e80b7aa5b50e279f3fca1:l:sv",
+    "source": "The :class:`http.cookiejar.CookieJar` in which cookies are stored.",
+    "previous": "Den :klass:`http.cookiejar.CookieJar` i vilken cookies lagras.",
+    "proposal": "Den :class:`http.cookiejar.CookieJar` i vilken cookies lagras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:9caed4d07bcd5bcf9eec398426b6842b:l:sv",
+    "source": "ProxyHandler Objects",
+    "previous": "ProxyHandler-objekt",
+    "proposal": "ProxyHandler-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:de6cc51a34271d832fe8ce1f43e6f320:l:sv",
+    "source": "The :class:`ProxyHandler` will have a method :meth:`!<protocol>_open` for every *protocol* which has a proxy in the *proxies* dictionary given in the constructor.  The method will modify requests to go through the proxy, by calling ``request.set_proxy()``, and call the next handler in the chain to actually execute the protocol.",
+    "previous": "Klassen:`ProxyHandler` kommer att ha en metod :meth:`!<protocol>_open` för varje *protokoll* som har en proxy i *proxies*-ordlistan som ges i konstruktören.  Metoden kommer att ändra förfrågningar så att de går genom proxyn, genom att anropa ``request.set_proxy()``, och anropa nästa hanterare i kedjan för att faktiskt exekvera protokollet.",
+    "proposal": ":class:`ProxyHandler` kommer att ha en metod :meth:`!<protocol>_open` för varje *protokoll* som har en proxy i *proxies*-ordlistan som ges i konstruktören.  Metoden kommer att ändra förfrågningar så att de går genom proxyn, genom att anropa ``request.set_proxy()``, och anropa nästa hanterare i kedjan för att faktiskt köra protokollet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:942f6086b414e20ed737e13c5e8911f7:l:sv",
+    "source": "HTTPPasswordMgr Objects",
+    "previous": "HTTPPasswordMgr-objekt",
+    "proposal": "HTTPPasswordMgr-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:5ccd0707621e6552d912c7a00581cdb9:l:sv",
+    "source": "These methods are available on :class:`HTTPPasswordMgr` and :class:`HTTPPasswordMgrWithDefaultRealm` objects.",
+    "previous": "Dessa metoder är tillgängliga för objekten :class:`HTTPPasswordMgr` och :class:`HTTPPasswordMgrWithDefaultRealm`.",
+    "proposal": "Dessa metoder är tillgängliga för objekten :class:`HTTPPasswordMgr` och :class:`HTTPPasswordMgrWithDefaultRealm`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:c175c3018bc4edc074159fce30393ea1:l:sv",
+    "source": "*uri* can be either a single URI, or a sequence of URIs. *realm*, *user* and *passwd* must be strings. The credentials for *realm* apply to any registered URI and to paths below it. If a URI includes a scheme, its credentials only match authentication URIs with the same scheme or no scheme. A URI without a scheme matches authentication URIs with any scheme.",
+    "previous": "*uri* kan vara en enskild URI eller en följd av URI:er. *realm*, *user* och *passwd* måste vara strängar. Autentiseringsuppgifterna för *realm* gäller för alla registrerade URI:er och deras undersökvägar. Om en URI innehåller ett schema matchar dess uppgifter endast autentiserings-URI:er med samma schema eller utan schema. En URI utan schema matchar autentiserings-URI:er med valfritt schema.",
+    "proposal": "*uri* kan vara en enskild URI eller en följd av URI:er. *realm*, *user* och *passwd* måste vara strängar. Autentiseringsuppgifterna för *realm* gäller för alla registrerade URI:er och deras undersökvägar. Om en URI innehåller ett schema matchar dess uppgifter endast autentiserings-URI:er med samma schema eller utan schema. En URI utan schema matchar autentiserings-URI:er med valfritt schema.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:c0a5b6db7f2345e3ffebfa8886e35a6a:l:sv",
+    "source": "Authentication credentials for URIs with a scheme are now scoped by that scheme.",
+    "previous": "Autentiseringsuppgifter för URI:er med ett schema är nu begränsade till det schemat.",
+    "proposal": "Autentiseringsuppgifter för URI:er med ett schema är nu begränsade till det schemat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:201aa74fe56012c376e91791732c97db:l:sv",
+    "source": "Get user/password for given realm and URI, if any.  This method will return ``(None, None)`` if there is no matching user/password.",
+    "previous": "Hämta användare/lösenord för given realm och URI, om någon.  Denna metod returnerar ``(None, None)`` om det inte finns någon matchande användare/lösenord.",
+    "proposal": "Hämta användare och lösenord för angivet område och URI, om sådana finns. Denna metod returnerar ``(None, None)`` om det inte finns någon matchande användare och något matchande lösenord.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:6b3145b994e95bd174494e3fb9b3d1d0:l:sv",
+    "source": "For :class:`HTTPPasswordMgrWithDefaultRealm` objects, the realm ``None`` will be searched if the given *realm* has no matching user/password.",
+    "previous": "För :class:`HTTPPasswordMgrWithDefaultRealm`-objekt kommer sfären ``None`` att sökas om den angivna *sfären* inte har någon matchande användare/lösenord.",
+    "proposal": "För :class:`HTTPPasswordMgrWithDefaultRealm`-objekt söks området ``None`` om det angivna *realm* saknar matchande användare och lösenord.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:4f4c844a9500464424d56e796f4d0f4b:l:sv",
+    "source": "HTTPPasswordMgrWithPriorAuth Objects",
+    "previous": "HTTPPasswordMgrWithPriorAuth Objekt",
+    "proposal": "HTTPPasswordMgrWithPriorAuth-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:df4228156b3497e66873aa7a8bd17ac8:l:sv",
+    "source": "This password manager extends :class:`HTTPPasswordMgrWithDefaultRealm` to support tracking URIs for which authentication credentials should always be sent.",
+    "previous": "Denna lösenordshanterare utökar :class:`HTTPPasswordMgrWithDefaultRealm` för att stödja spårning av URI:er för vilka autentiseringsuppgifter alltid ska skickas.",
+    "proposal": "Denna lösenordshanterare utökar :class:`HTTPPasswordMgrWithDefaultRealm` för att stödja spårning av URI:er för vilka autentiseringsuppgifter alltid ska skickas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:6fd690abe27c55f391726d5296ae6b97:l:sv",
+    "source": "*realm*, *uri*, *user*, *passwd* are as for :meth:`HTTPPasswordMgr.add_password`.  *is_authenticated* sets the initial value of the ``is_authenticated`` flag for the given URI or list of URIs. If *is_authenticated* is specified as ``True``, *realm* is ignored.",
+    "previous": "*realm*, *uri*, *user*, *passwd* är som för :meth:`HTTPPasswordMgr.add_password`.  *is_authenticated* anger det initiala värdet för flaggan ``is_authenticated`` för den angivna URI:n eller listan med URI:er. Om *is_authenticated* anges som ``True`` ignoreras *realm*.",
+    "proposal": "*realm*, *uri*, *user*, *passwd* är som för :meth:`HTTPPasswordMgr.add_password`.  *is_authenticated* anger det initiala värdet för flaggan ``is_authenticated`` för den angivna URI:n eller listan med URI:er. Om *is_authenticated* anges som ``True`` ignoreras *realm*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:ad9ac4fc1d14201af59382e40017f49b:l:sv",
+    "source": "Same as for :class:`HTTPPasswordMgrWithDefaultRealm` objects",
+    "previous": "Samma som för :class:`HTTPPasswordMgrWithDefaultRealm`-objekt",
+    "proposal": "Samma som för :class:`HTTPPasswordMgrWithDefaultRealm`-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:b3bac645cc200a549c984c26979d4553:l:sv",
+    "source": "Update the ``is_authenticated`` flag for the given *uri* or list of URIs.",
+    "previous": "Uppdaterar flaggan ``is_authenticated`` för den angivna *uri* eller listan med URI:er.",
+    "proposal": "Uppdaterar flaggan ``is_authenticated`` för den angivna *uri* eller listan med URI:er.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:cffe6e2e79fc6bfc47f089ab0e318b83:l:sv",
+    "source": "Returns the current state of the ``is_authenticated`` flag for the given URI.",
+    "previous": "Returnerar det aktuella läget för flaggan ``is_authenticated`` för den angivna URI:n.",
+    "proposal": "Returnerar det aktuella läget för flaggan ``is_authenticated`` för den angivna URI:n.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:2f6a99d1b35c4b6a612b14cd56855e46:l:sv",
+    "source": "AbstractBasicAuthHandler Objects",
+    "previous": "AbstractBasicAuthHandler-objekt",
+    "proposal": "AbstractBasicAuthHandler-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:9ae029e772a89d4fe4d8a3ba610f182b:l:sv",
+    "source": "Handle an authentication request by getting a user/password pair, and re-trying the request.  *authreq* should be the name of the header where the information about the realm is included in the request, *host* specifies the URL and path to authenticate for, *req* should be the (failed) :class:`Request` object, and *headers* should be the error headers.",
+    "previous": "Hantera en autentiseringsbegäran genom att hämta ett par av användare/lösenord och försöka igen.  *authreq* ska vara namnet på rubriken där informationen om sfären ingår i begäran, *host* anger URL och sökväg för autentisering, *req* ska vara det (misslyckade) :class:`Request`-objektet och *headers* ska vara felrubrikerna.",
+    "proposal": "Hantera en autentiseringsbegäran genom att hämta ett användarnamn och ett lösenord och försöka igen.  *authreq* ska vara namnet på huvudfältet där informationen om sfären ingår i begäran, *host* anger URL och sökväg för autentisering, *req* ska vara det (misslyckade) :class:`Request`-objektet och *headers* ska vara felhuvudfälten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:9e7d76e36a20d767486283406b2f3d7c:l:sv",
+    "source": "*headers* must be a mapping-like object with case-insensitive lookup that implements the ``get_all()`` method, such as :class:`email.message.Message` or :class:`wsgiref.headers.Headers`.",
+    "previous": "*headers* måste vara ett avbildningsliknande objekt med skiftlägesokänslig uppslagning som implementerar metoden ``get_all()``, till exempel :class:`email.message.Message` eller :class:`wsgiref.headers.Headers`.",
+    "proposal": "*headers* måste vara ett avbildningsliknande objekt med skiftlägesokänslig uppslagning som implementerar metoden ``get_all()``, till exempel :class:`email.message.Message` eller :class:`wsgiref.headers.Headers`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:50231bb5292b88d09639dcef35e6e585:l:sv",
+    "source": "*host* is either an authority (e.g. ``\"python.org\"``) or a URL containing an authority component (e.g. ``\"https://python.org/\"``). In either case, the authority must not contain a userinfo component (so, ``\"python.org\"`` and ``\"python.org:80\"`` are fine, ``\"joe:password@python.org\"`` is not).",
+    "previous": "*host* är antingen en auktoritetsdel (t.ex. ``\"python.org\"``) eller en webbadress som innehåller en sådan del (t.ex. ``\"https://python.org/\"``). Auktoritetsdelen får i ingetdera fallet innehålla användarinformation. ``\"python.org\"`` och ``\"python.org:80\"`` är alltså tillåtna, men inte ``\"joe:password@python.org\"``.",
+    "proposal": "*host* är antingen en auktoritetsdel (t.ex. ``\"python.org\"``) eller en webbadress som innehåller en sådan del (t.ex. ``\"https://python.org/\"``). Auktoritetsdelen får i ingetdera fallet innehålla användarinformation. ``\"python.org\"`` och ``\"python.org:80\"`` är alltså tillåtna, men inte ``\"joe:password@python.org\"``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:f465009e373da2b8a80be3390573aa0c:l:sv",
+    "source": "HTTPBasicAuthHandler Objects",
+    "previous": "HTTPBasicAuthHandler-objekt",
+    "proposal": "HTTPBasicAuthHandler-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:cffa1d66fb7a29d2ddcac9b56ef9b9e7:l:sv",
+    "source": "Retry the request with authentication information, if available.",
+    "previous": "Försök igen med autentiseringsinformation, om sådan finns tillgänglig.",
+    "proposal": "Försök igen med autentiseringsinformation, om sådan finns tillgänglig.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:26f8f2dad4e9095e03090fb9194e19bd:l:sv",
+    "source": "ProxyBasicAuthHandler Objects",
+    "previous": "ProxyBasicAuthHandler-objekt",
+    "proposal": "ProxyBasicAuthHandler-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:2c392eeef561de53dea73c9e92f3635a:l:sv",
+    "source": "AbstractDigestAuthHandler Objects",
+    "previous": "AbstractDigestAuthHandler-objekt",
+    "proposal": "AbstractDigestAuthHandler-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:c4b2269dbe57e08e8bae88e2df4c9677:l:sv",
+    "source": "*authreq* should be the name of the header where the information about the realm is included in the request, *host* should be the host to authenticate to, *req* should be the (failed) :class:`Request` object, and *headers* should be the error headers.",
+    "previous": "*authreq* ska vara namnet på det huvud där informationen om sfären inkluderas i begäran, *host* ska vara värden att autentisera sig mot, *req* ska vara det (misslyckade) :class:`Request`-objektet och *headers* ska vara felhuvudena.",
+    "proposal": "*authreq* ska vara namnet på det huvudfält där informationen om sfären inkluderas i begäran, *host* ska vara värden att autentisera sig mot, *req* ska vara det (misslyckade) :class:`Request`-objektet och *headers* ska vara felhuvudfälten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:f18b3d35e671f6c2359bf6e6ccdcceb1:l:sv",
+    "source": "*headers* must be a mapping-like object with case-insensitive lookup, such as :class:`email.message.Message` or :class:`wsgiref.headers.Headers`.",
+    "previous": "*headers* måste vara ett avbildningsliknande objekt med skiftlägesokänslig uppslagning, till exempel :class:`email.message.Message` eller :class:`wsgiref.headers.Headers`.",
+    "proposal": "*headers* måste vara ett avbildningsliknande objekt med skiftlägesokänslig uppslagning, till exempel :class:`email.message.Message` eller :class:`wsgiref.headers.Headers`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--urllib_request:s:6ee127e4b521e6afd6161abc04219228:l:sv",
+    "source": "HTTPDigestAuthHandler Objects",
+    "previous": "HTTPDigestAuthHandler-objekt",
+    "proposal": "HTTPDigestAuthHandler-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
