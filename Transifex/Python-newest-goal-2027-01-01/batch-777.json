@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:b293ba98f7e239184ec843850f0034ef:l:sv",
+    "source": "Max-heaps satisfy the reverse invariant: every parent node has a value *greater* than any of its children.  These are implemented as lists for which ``maxheap[2*k+1] <= maxheap[k]`` and ``maxheap[2*k+2] <= maxheap[k]`` for all *k* for which the compared elements exist. The root, ``maxheap[0]``, contains the *largest* element; ``heap.sort(reverse=True)`` maintains the max-heap invariant.",
+    "previous": "Max-heaps uppfyller den omvända invarianten: varje överordnad nod har ett värde som är *större* än något av dess barn.  Dessa implementeras som listor för vilka ``maxheap[2*k+1] <= maxheap[k]`` och ``maxheap[2*k+2] <= maxheap[k]`` för alla *k* för vilka de jämförda elementen finns. Roten, ``maxheap[0]``, innehåller det *största* elementet; ``heap.sort(reverse=True)`` upprätthåller max-heap-invariansen.",
+    "proposal": "Max-heapar uppfyller den omvända invarianten. Varje föräldernods värde är minst lika stort som värdet hos vart och ett av dess barn. De implementeras som listor där ``maxheap[2*k+1] <= maxheap[k]`` och ``maxheap[2*k+2] <= maxheap[k]`` för alla *k* där de jämförda elementen finns. Roten, ``maxheap[0]``, innehåller det *största* elementet. ``heap.sort(reverse=True)`` upprätthåller max-heap-invarianten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:55f35ac1ad34427042d40d8db0b4609b:l:sv",
+    "source": "The :mod:`!heapq` API differs from textbook heap algorithms in two aspects: (a) We use zero-based indexing.  This makes the relationship between the index for a node and the indexes for its children slightly less obvious, but is more suitable since Python uses zero-based indexing. (b) Textbooks often focus on max-heaps, due to their suitability for in-place sorting. Our implementation favors min-heaps as they better correspond to Python :class:`lists <list>`.",
+    "previous": "API:et :mod:`!heapq` skiljer sig från lärobokens heap-algoritmer i två avseenden: (a) Vi använder nollbaserad indexering.  Detta gör förhållandet mellan indexet för en nod och indexen för dess barn något mindre uppenbart, men är mer lämpligt eftersom Python använder nollbaserad indexering. (b) Läroböcker fokuserar ofta på max-heaps på grund av deras lämplighet för in-place-sortering. Vår implementation föredrar min-heaps eftersom de bättre motsvarar Python :class:`lists <list>`.",
+    "proposal": "API:et :mod:`!heapq` skiljer sig från lärobokens heap-algoritmer i två avseenden: (a) Vi använder nollbaserad indexering.  Detta gör förhållandet mellan indexet för en nod och indexen för dess barn något mindre uppenbart, men är mer lämpligt eftersom Python använder nollbaserad indexering. (b) Läroböcker fokuserar ofta på max-heaps på grund av deras lämplighet för in-place-sortering. Vår implementation föredrar min-heaps eftersom de bättre motsvarar Python :class:`lists <list>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:c2e76801f867ef917963f95868689b52:l:sv",
+    "source": "These two aspects make it possible to view the heap as a regular Python list without surprises: ``heap[0]`` is the smallest item, and ``heap.sort()`` maintains the heap invariant!",
+    "previous": "Dessa två aspekter gör det möjligt att se högen som en vanlig Python-lista utan överraskningar: ``heap[0]`` är det minsta objektet, och ``heap.sort()`` upprätthåller heap-invarianten!",
+    "proposal": "Dessa två egenskaper gör att heapen kan användas som en vanlig Python-lista utan överraskningar. ``heap[0]`` är det minsta elementet och ``heap.sort()`` upprätthåller heapinvarianten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:c3155a2b84b80480b33d491fda323a91:l:sv",
+    "source": "Like :meth:`list.sort`, this implementation uses only the ``<`` operator for comparisons, for both min-heaps and max-heaps.",
+    "previous": "Liksom :meth:`list.sort` använder denna implementation endast operatorn ``<`` för jämförelser, för både min-heaps och max-heaps.",
+    "proposal": "Liksom :meth:`list.sort` använder denna implementation endast operatorn ``<`` för jämförelser, för både min-heaps och max-heaps.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:4b397fc4cb779a4b818d914879ea09b7:l:sv",
+    "source": "In the API below, and in this documentation, the unqualified term *heap* generally refers to a min-heap. The API for max-heaps is named using a ``_max``  suffix.",
+    "previous": "I API:et nedan, och i den här dokumentationen, avser den okvalificerade termen *heap* i allmänhet en min-heap. API:et för max-heaps namnges med suffixet ``_max``.",
+    "proposal": "I API:et nedan, och i den här dokumentationen, avser den okvalificerade termen *heap* i allmänhet en min-heap. API:et för max-heaps namnges med suffixet ``_max``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:6eeca434202907d6de561a5c7f13b389:l:sv",
+    "source": "To create a heap, use a list initialized as ``[]``, or transform an existing list into a min-heap or max-heap using the :func:`heapify` or :func:`heapify_max` functions, respectively.",
+    "previous": "För att skapa en hög använder du en lista som initierats som ``[]``, eller omvandlar en befintlig lista till en min- eller maxhög med hjälp av funktionerna :func:`heapify` respektive :func:`heapify_max`.",
+    "proposal": "För att skapa en heap använder du en lista som initierats till ``[]``, eller omvandlar en befintlig lista till en min-heap eller max-heap med funktionerna :func:`heapify` respektive :func:`heapify_max`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:48168829bc7b36b9e17c6746ebb50430:l:sv",
+    "source": "The following functions are provided for min-heaps:",
+    "previous": "Följande funktioner finns för min-högar:",
+    "proposal": "Följande funktioner finns för min-högar:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:31c2daf537296ab44483c21fb4db8a61:l:sv",
+    "source": "Transform list *x* into a min-heap, in-place, in linear time.",
+    "previous": "Omvandla listan *x* till en min-heap, på plats, i linjär tid.",
+    "proposal": "Omvandla listan *x* till en min-heap, på plats, i linjär tid.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:df8dcfda4eee2bfc843a7d113ff05994:l:sv",
+    "source": "Push the value *item* onto the *heap*, maintaining the min-heap invariant.",
+    "previous": "Skjut upp värdet *item* på *heap*, med bibehållen min-heap-invariant.",
+    "proposal": "Lägg till värdet *item* i *heap* med bibehållen min-heap-invariant.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:9090acabf496446397124da214b3ea2d:l:sv",
+    "source": "Pop and return the smallest item from the *heap*, maintaining the min-heap invariant.  If the heap is empty, :exc:`IndexError` is raised.  To access the smallest item without popping it, use ``heap[0]``.",
+    "previous": "Plockar ut och returnerar det minsta objektet från *högen*, med bibehållen min-heap-invariant.  Om högen är tom, uppstår :exc:`IndexError`.  För att komma åt det minsta objektet utan att poppa det, använd ``heap[0]``.",
+    "proposal": "Plockar ut och returnerar det minsta objektet från *högen*, med bibehållen min-heap-invariant.  Om högen är tom, uppstår :exc:`IndexError`.  För att komma åt det minsta objektet utan att poppa det, använd ``heap[0]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:b647f61b6dab1599c5f1f7ba9eeb17a9:l:sv",
+    "source": "Push *item* on the heap, then pop and return the smallest item from the *heap*.  The combined action runs more efficiently than :func:`heappush` followed by a separate call to :func:`heappop`.",
+    "previous": "Skjut *objekt* på högen, sedan popa upp och returnera det minsta objektet från *högen*.  Den kombinerade åtgärden körs mer effektivt än :func:`heappush` följt av ett separat anrop till :func:`heappop`.",
+    "proposal": "Lägg till *item* i heapen och ta sedan bort och returnera det minsta elementet från *heap*. Den kombinerade åtgärden är effektivare än :func:`heappush` följt av ett separat anrop till :func:`heappop`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:4a09b8ff274119d50aa4946514d50989:l:sv",
+    "source": "Pop and return the smallest item from the *heap*, and also push the new *item*. The heap size doesn't change. If the heap is empty, :exc:`IndexError` is raised.",
+    "previous": "Popa och returnera det minsta objektet från *heapen*, och även pusha det nya *objektet*. Stapelns storlek ändras inte. Om högen är tom, uppstår :exc:`IndexError`.",
+    "proposal": "Ta bort och returnera det minsta elementet från *heap* och lägg till det nya *item*. Heapens storlek ändras inte. Om heapen är tom utlöses :exc:`IndexError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:a5c70bac7c0b43c4f3410ee0e6566be8:l:sv",
+    "source": "This one step operation is more efficient than a :func:`heappop` followed by :func:`heappush` and can be more appropriate when using a fixed-size heap. The pop/push combination always returns an element from the heap and replaces it with *item*.",
+    "previous": "Denna operation i ett steg är mer effektiv än :func:`heappop` följt av :func:`heappush` och kan vara mer lämplig när man använder en heap med fast storlek. Kombinationen pop/push returnerar alltid ett element från högen och ersätter det med *item*.",
+    "proposal": "Denna operation i ett steg är mer effektiv än :func:`heappop` följt av :func:`heappush` och kan vara mer lämplig när man använder en heap med fast storlek. Kombinationen pop/push returnerar alltid ett element från högen och ersätter det med *item*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:04df2b401282456dc1d8eda5077af2f7:l:sv",
+    "source": "The value returned may be larger than the *item* added.  If that isn't desired, consider using :func:`heappushpop` instead.  Its push/pop combination returns the smaller of the two values, leaving the larger value on the heap.",
+    "previous": "Det returnerade värdet kan vara större än det tillagda *objektet*.  Om detta inte är önskvärt kan du överväga att använda :func:`heappushpop` istället.  Dess push/pop-kombination returnerar det mindre av de två värdena och lämnar det större värdet på högen.",
+    "proposal": "Det returnerade värdet kan vara större än det tillagda *objektet*.  Om detta inte är önskvärt kan du överväga att använda :func:`heappushpop` istället.  Dess push/pop-kombination returnerar det mindre av de två värdena och lämnar det större värdet på högen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:f75c4ec54eed76ab5ee4b9485ad4f9c7:l:sv",
+    "source": "For max-heaps, the following functions are provided:",
+    "previous": "För max-heaps finns följande funktioner:",
+    "proposal": "För max-heaps finns följande funktioner:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:abc93244a4e55d905bbe20d111d9f156:l:sv",
+    "source": "Transform list *x* into a max-heap, in-place, in linear time.",
+    "previous": "Omvandla listan *x* till en max-heap, på plats, i linjär tid.",
+    "proposal": "Omvandla listan *x* till en max-heap, på plats, i linjär tid.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:c00e5d41a4c8ba853385dea1fbe99c6a:l:sv",
+    "source": "Push the value *item* onto the max-heap *heap*, maintaining the max-heap invariant.",
+    "previous": "Skjut upp värdet *item* till max-heap *heap*, med bibehållen max-heap-invariant.",
+    "proposal": "Lägg till värdet *item* i max-heapen *heap* med bibehållen max-heap-invariant.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:da5bc3f4aea004caaea619b0910b0683:l:sv",
+    "source": "Pop and return the largest item from the max-heap *heap*, maintaining the max-heap invariant.  If the max-heap is empty, :exc:`IndexError` is raised. To access the largest item without popping it, use ``maxheap[0]``.",
+    "previous": "Plockar ut och returnerar det största objektet från max-heap *heap*, med bibehållen max-heap-invariant.  Om max-heap är tom, uppstår :exc:`IndexError`. För att komma åt det största objektet utan att poppa det, använd ``maxheap[0]``.",
+    "proposal": "Plockar ut och returnerar det största objektet från max-heap *heap*, med bibehållen max-heap-invariant.  Om max-heap är tom, uppstår :exc:`IndexError`. För att komma åt det största objektet utan att poppa det, använd ``maxheap[0]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:2081f3c97aa0b4e08196da2afb276139:l:sv",
+    "source": "Push *item* on the max-heap *heap*, then pop and return the largest item from *heap*. The combined action runs more efficiently than :func:`heappush_max` followed by a separate call to :func:`heappop_max`.",
+    "previous": "Tryck *item* på max-heap *heap*, sedan popa och returnera det största objektet från *heap*. Den kombinerade åtgärden körs mer effektivt än :func:`heappush_max` följt av ett separat anrop till :func:`heappop_max`.",
+    "proposal": "Lägg till *item* i max-heapen *heap* och ta sedan bort och returnera det största elementet från *heap*. Den kombinerade åtgärden är effektivare än :func:`heappush_max` följt av ett separat anrop till :func:`heappop_max`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:289270f5159bd42400637e7be88943de:l:sv",
+    "source": "Pop and return the largest item from the max-heap *heap* and also push the new *item*. The max-heap size doesn't change. If the max-heap is empty, :exc:`IndexError` is raised.",
+    "previous": "Popa och returnera det största objektet från max-heap *heap* och pusha även det nya *objektet*. Storleken på max-heap ändras inte. Om max-heapen är tom, :exc:`IndexError` tas upp.",
+    "proposal": "Ta bort och returnera det största elementet från max-heapen *heap* och lägg till det nya *item*. Heapens storlek ändras inte. Om den är tom utlöses :exc:`IndexError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:9c76ea29b320e24f4847090ddd8ab33b:l:sv",
+    "source": "The value returned may be smaller than the *item* added.  Refer to the analogous function :func:`heapreplace` for detailed usage notes.",
+    "previous": "Det returnerade värdet kan vara mindre än det tillagda *objektet*.  Se den analoga funktionen :func:`heapreplace` för detaljerade användningsanvisningar.",
+    "proposal": "Det returnerade värdet kan vara mindre än det tillagda *item*. Se den analoga funktionen :func:`heapreplace` för detaljerade användningsanvisningar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:d736eba6ddff131d1a23598e1546e59a:l:sv",
+    "source": "The module also offers three general purpose functions based on heaps.",
+    "previous": "Modulen erbjuder också tre allmänna funktioner baserade på heaps.",
+    "proposal": "Modulen erbjuder också tre allmänna funktioner baserade på heapar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:4a9c7f30f234f9884370ebad721dbf88:l:sv",
+    "source": "Merge multiple sorted inputs into a single sorted output (for example, merge timestamped entries from multiple log files).  Returns an :term:`iterator` over the sorted values.",
+    "previous": "Sammanfogar flera sorterade indata till en enda sorterad utdata (t.ex. sammanfogar tidsstämplade poster från flera loggfiler).  Returnerar en :term:`iterator` över de sorterade värdena.",
+    "proposal": "Sammanfogar flera sorterade indata till en enda sorterad utdata (t.ex. sammanfogar tidsstämplade poster från flera loggfiler).  Returnerar en :term:`iterator` över de sorterade värdena.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:f231fda4eaafb10d2e1fa19d581c1358:l:sv",
+    "source": "Similar to ``sorted(itertools.chain(*iterables))`` but returns an iterable, does not pull the data into memory all at once, and assumes that each of the input streams is already sorted (smallest to largest).",
+    "previous": "Liknar ``sorted(itertools.chain(*iterables))`` men returnerar en iterabel, drar inte in data i minnet på en gång och förutsätter att var och en av inmatningsströmmarna redan är sorterade (minsta till största).",
+    "proposal": "Liknar ``sorted(itertools.chain(*iterables))`` men returnerar en iterabel, drar inte in data i minnet på en gång och förutsätter att var och en av inmatningsströmmarna redan är sorterade (minsta till största).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:4a36282cf44c8a24580f5c3b218b51ac:l:sv",
+    "source": "Has two optional arguments which must be specified as keyword arguments.",
+    "previous": "Har två valfria argument som måste anges som nyckelordsargument.",
+    "proposal": "Har två valfria argument som måste anges som nyckelordsargument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:b64799bef98cd03dd942edc4e7a4bb67:l:sv",
+    "source": "*key* specifies a :term:`key function` of one argument that is used to extract a comparison key from each input element.  The default value is ``None`` (compare the elements directly).",
+    "previous": "*key* anger en :term:`key function` med ett argument som används för att extrahera en jämförelsenyckel från varje inmatat element.  Standardvärdet är ``None`` (jämför elementen direkt).",
+    "proposal": "*key* anger en :term:`key function` med ett argument som används för att extrahera en jämförelsenyckel från varje inmatat element.  Standardvärdet är ``None`` (jämför elementen direkt).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:10986f733e8362a72504be1d02edaa57:l:sv",
+    "source": "*reverse* is a boolean value.  If set to ``True``, then the input elements are merged as if each comparison were reversed. To achieve behavior similar to ``sorted(itertools.chain(*iterables), reverse=True)``, all iterables must be sorted from largest to smallest.",
+    "previous": "*reverse* är ett booleanskt värde.  Om värdet är satt till ``True`` slås inmatningselementen samman som om varje jämförelse var omvänd. För att uppnå ett beteende som liknar ``sorted(itertools.chain(*iterables), reverse=True)`` måste alla iterables sorteras från största till minsta.",
+    "proposal": "*reverse* är ett booleanskt värde.  Om värdet är satt till ``True`` slås inmatningselementen samman som om varje jämförelse var omvänd. För att uppnå ett beteende som liknar ``sorted(itertools.chain(*iterables), reverse=True)`` måste alla iterables sorteras från största till minsta.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:f581add9498a09a174f06ad928ffb27e:l:sv",
+    "source": "Added the optional *key* and *reverse* parameters.",
+    "previous": "Lagt till de valfria parametrarna *key* och *reverse*.",
+    "proposal": "Lagt till de valfria parametrarna *key* och *reverse*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:1d80cd9f277186e9317c37beb5eecae3:l:sv",
+    "source": "Return a list with the *n* largest elements from the dataset defined by *iterable*.  *key*, if provided, specifies a function of one argument that is used to extract a comparison key from each element in *iterable* (for example, ``key=str.lower``).  Equivalent to:  ``sorted(iterable, key=key, reverse=True)[:n]``.",
+    "previous": "Returnerar en lista med de *n* största elementen från datasetet som definieras av *iterable*.  *key*, om den anges, specificerar en funktion med ett argument som används för att extrahera en jämförelsenyckel från varje element i *iterable* (t.ex. ``key=str.lower``).  Likvärdig med:  ``sorted(iterable, key=key, reverse=True)[:n]``.",
+    "proposal": "Returnerar en lista med de *n* största elementen från datasetet som definieras av *iterable*.  *key*, om den anges, specificerar en funktion med ett argument som används för att extrahera en jämförelsenyckel från varje element i *iterable* (t.ex. ``key=str.lower``).  Likvärdig med:  ``sorted(iterable, key=key, reverse=True)[:n]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:24ed3a4e8d18840bfb1823ba3c5b541d:l:sv",
+    "source": "Return a list with the *n* smallest elements from the dataset defined by *iterable*.  *key*, if provided, specifies a function of one argument that is used to extract a comparison key from each element in *iterable* (for example, ``key=str.lower``).  Equivalent to:  ``sorted(iterable, key=key)[:n]``.",
+    "previous": "Returnerar en lista med de *n* minsta elementen från datasetet som definieras av *iterable*.  *key*, om det anges, specificerar en funktion med ett argument som används för att extrahera en jämförelsenyckel från varje element i *iterable* (till exempel ``key=str.lower``).  Likvärdig med:  ``sorted(iterable, key=key)[:n]``.",
+    "proposal": "Returnerar en lista med de *n* minsta elementen från datasetet som definieras av *iterable*.  *key*, om det anges, specificerar en funktion med ett argument som används för att extrahera en jämförelsenyckel från varje element i *iterable* (till exempel ``key=str.lower``).  Likvärdig med:  ``sorted(iterable, key=key)[:n]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:d64d6d0a20ce6dbf698a7bbd268f4d51:l:sv",
+    "source": "The latter two functions perform best for smaller values of *n*.  For larger values, it is more efficient to use the :func:`sorted` function.  Also, when ``n==1``, it is more efficient to use the built-in :func:`min` and :func:`max` functions.  If repeated usage of these functions is required, consider turning the iterable into an actual heap.",
+    "previous": "De två sistnämnda funktionerna fungerar bäst för mindre värden på *n*.  För större värden är det mer effektivt att använda funktionen :func:`sorted`.  När ``n==1`` är det också mer effektivt att använda de inbyggda funktionerna :func:`min` och :func:`max`.  Om det krävs upprepad användning av dessa funktioner bör du överväga att göra om iterabeln till en faktisk hög.",
+    "proposal": "De två sistnämnda funktionerna fungerar bäst för mindre värden på *n*. För större värden är det effektivare att använda funktionen :func:`sorted`. När ``n==1`` är det också effektivare att använda de inbyggda funktionerna :func:`min` och :func:`max`. Vid upprepad användning kan du överväga att omvandla den itererbara samlingen till en heap.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:34795c20dbbf6c9d7c360b6ceef39d91:l:sv",
+    "source": "Basic Examples",
+    "previous": "Grundläggande exempel",
+    "proposal": "Grundläggande exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:5d7ae905b5554a2e15736007e0f3f796:l:sv",
+    "source": "A `heapsort <https://en.wikipedia.org/wiki/Heapsort>`_ can be implemented by pushing all values onto a heap and then popping off the smallest values one at a time::",
+    "previous": "En `heapsort <https://en.wikipedia.org/wiki/Heapsort>`_ kan implementeras genom att lägga alla värden på en hög och sedan plocka bort de minsta värdena ett i taget::",
+    "proposal": "En `heapsort <https://en.wikipedia.org/wiki/Heapsort>`_ kan implementeras genom att lägga alla värden på en hög och sedan plocka bort de minsta värdena ett i taget::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:aecd938bdd59c1605c6f590f43913830:l:sv",
+    "source": "This is similar to ``sorted(iterable)``, but unlike :func:`sorted`, this implementation is not stable.",
+    "previous": "Detta liknar ``sorted(iterable)``, men till skillnad från :func:`sorted` är denna implementation inte stabil.",
+    "proposal": "Detta liknar ``sorted(iterable)``, men till skillnad från :func:`sorted` är denna implementation inte stabil.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:4ba2983081fadc77170d40c5cda7b773:l:sv",
+    "source": "Heap elements can be tuples.  This is useful for assigning comparison values (such as task priorities) alongside the main record being tracked::",
+    "previous": "Heap-element kan vara tupler.  Detta är användbart för att tilldela jämförelsevärden (t.ex. uppgiftsprioriteringar) vid sidan av den huvudsakliga post som spåras::",
+    "proposal": "Heap-element kan vara tupler.  Detta är användbart för att tilldela jämförelsevärden (t.ex. uppgiftsprioriteringar) vid sidan av den huvudsakliga post som spåras::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:8d158ddab8e35ab5e23da3e9ef38d693:l:sv",
+    "source": "Other Applications",
+    "previous": "Andra tillämpningar",
+    "proposal": "Andra tillämpningar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:8c292bd00957271ecc1d292ce9b01647:l:sv",
+    "source": "For example::",
+    "previous": "Till exempel::",
+    "proposal": "Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:4c8643930a17ad9bf86a6f83a3a20428:l:sv",
+    "source": "Priority Queue Implementation Notes",
+    "previous": "Anvisningar för implementering av prioriterad kö",
+    "proposal": "Anvisningar för implementering av prioriterad kö",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:df5bd93cbec6614e7b0032082407d8ed:l:sv",
+    "source": "A `priority queue <https://en.wikipedia.org/wiki/Priority_queue>`_ is common use for a heap, and it presents several implementation challenges:",
+    "previous": "En `prioritetskö <https://en.wikipedia.org/wiki/Priority_queue>`_ är en vanlig användning för en hög, och den innebär flera implementeringsutmaningar:",
+    "proposal": "En `prioritetskö <https://en.wikipedia.org/wiki/Priority_queue>`_ är en vanlig användning för en hög, och den innebär flera implementeringsutmaningar:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:1a90ed47d0e2237e6cd512db2c77cc3d:l:sv",
+    "source": "Sort stability:  how do you get two tasks with equal priorities to be returned in the order they were originally added?",
+    "previous": "Sorteringsstabilitet: Hur får man två uppgifter med samma prioritet att returneras i den ordning de ursprungligen lades till?",
+    "proposal": "Sorteringsstabilitet: Hur får man två uppgifter med samma prioritet att returneras i den ordning de ursprungligen lades till?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
