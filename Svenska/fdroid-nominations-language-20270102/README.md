@@ -1,7 +1,7 @@
 # F-Droid board nominations
 
-Reviewed all 18 entries from 30 March 2025. Four entries were revised to clarify email copying, the deadline time convention, voting and announcement timing. A missing list colon was also restored.
+Reviewed all nine entries against the English article. Revised six strings for clarity, idiom and grammar, including the nomination instructions.
 
-Full-catalog msgfmt and focused l10n-lint passed. Svlang, Hunspell, Swedish FOSS terminology and Swedish TM ran. The AoE convention and email terminology were retained after review.
+Full PO passes msgfmt and focused PO passes l10n-lint without warnings. Hunspell, svlang, terminology and translation-memory output is included for human assessment.
 
-The updated full draft is website-posts.sv.po. Swedish website activation remains pending on Weblate.
+The full draft is in fdroid-weblate-po-upload-20270101. Swedish Weblate activation and upload remain pending.
