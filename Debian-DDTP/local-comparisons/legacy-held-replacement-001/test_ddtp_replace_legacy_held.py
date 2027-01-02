@@ -6,7 +6,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 from ddtp_queue_correct_worker import candidate_sha, sha
-from ddtp_replace_legacy_held import replace
+from ddtp_replace_legacy_held import replace, previous_finding
+from ddtp_bind_model_pending_review import digest
 
 
 class LegacyHeldReplaceTests(unittest.TestCase):
@@ -70,6 +71,33 @@ class LegacyHeldReplaceTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 replace(self.db, [self.row], {'example': {'note': 'Independent check.'}},
                         self.qa, self.review, self.comparison, [], 'new', {'abc'}, apply=True)
+
+    def test_equivalent_predecessor_requires_exact_qa_warning(self):
+        root = Path(self.tmp.name)
+        old_batch = root/'DDTP-legacy-independent-004.json'
+        old_batch.write_text(json.dumps([self.old]))
+        old_qa = root/'DDTP-legacy-independent-004-alla-granskningar.json'
+        warnings = [{'rule': 'inconsistent-capitalization', 'field': 'short'}]
+        old_qa.write_text(json.dumps({'rows': [{'package': 'example',
+            'source_sha256': self.source, 'candidate_sha256': self.prior,
+            'lint_warnings': warnings}]}))
+        old_review = root/'malin-independent-legacy-004.json'
+        old_review.write_text(json.dumps({'batch': old_batch.name, 'batch_sha256': digest(old_batch),
+            'qa_report': old_qa.name, 'qa_sha256': digest(old_qa)}))
+        evidence = dict(self.evidence,
+            separate_local_comparison={'method': 'separate_local_agent', 'report': old_review.name,
+                'report_sha256': digest(old_review), 'passed': True,
+                'independent_account_review': False},
+            local_qa_hold={'report': old_qa.name, 'report_sha256': digest(old_qa),
+                           'warnings': warnings})
+        with patch('ddtp_replace_legacy_held.ROOT', root), \
+             patch('ddtp_replace_legacy_held.verified_finding',
+                   return_value={'verdict': 'equivalent'}):
+            self.assertEqual(previous_finding(self.row, [old_review], self.old, evidence),
+                             {'verdict': 'equivalent'})
+            bad = dict(evidence, local_qa_hold=dict(evidence['local_qa_hold'], warnings=[]))
+            with self.assertRaises(ValueError):
+                previous_finding(self.row, [old_review], self.old, bad)
 
 
 if __name__ == '__main__':

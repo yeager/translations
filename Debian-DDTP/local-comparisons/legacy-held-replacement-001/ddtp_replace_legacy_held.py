@@ -31,15 +31,30 @@ def previous_finding(row, previous_reports, old_item, old_evidence):
                 or digest(qa) != report['qa_sha256']):
             raise ValueError('Stale predecessor report: '+path.name)
         finding = verified_finding(path.name, digest(path), old_item, source, candidate, ROOT)
-        if finding and finding['verdict'] == 'incorrect':
+        if finding and finding['verdict'] in ('incorrect', 'equivalent'):
             matches.append((path, finding))
     separate = old_evidence.get('separate_local_comparison') or {}
     if (len(matches) != 1 or separate.get('method') != 'separate_local_agent'
             or separate.get('report') != matches[0][0].name
             or separate.get('report_sha256') != digest(matches[0][0])
-            or separate.get('passed') is not False
+            or separate.get('passed') is not (matches[0][1]['verdict'] == 'equivalent')
             or separate.get('independent_account_review') is not False):
         raise ValueError('Old incorrect review not exactly bound: '+name)
+    if matches[0][1]['verdict'] == 'equivalent':
+        hold = old_evidence.get('local_qa_hold') or {}
+        qa_path = ROOT / hold.get('report', '')
+        if (qa_path.parent.resolve() != ROOT.resolve() or not qa_path.is_file()
+                or hold.get('report_sha256') != digest(qa_path)
+                or hold.get('report') != matches[0][0].stem.replace('malin-independent-legacy-',
+                   'DDTP-legacy-independent-') + '-alla-granskningar.json'):
+            raise ValueError('Missing exact old QA warning hold: '+name)
+        old_qa = json.loads(qa_path.read_text())
+        checks = [r for r in old_qa['rows'] if r['package'] == name]
+        if (len(checks) != 1 or checks[0].get('source_sha256') != source
+                or checks[0].get('candidate_sha256') != candidate
+                or not checks[0].get('lint_warnings')
+                or checks[0]['lint_warnings'] != hold.get('warnings')):
+            raise ValueError('Old QA warning mismatch: '+name)
     return matches[0][1]
 
 
