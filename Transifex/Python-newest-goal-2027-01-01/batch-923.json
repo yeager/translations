@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:970b983c5f308858cdc1c49065c8d7f6:l:sv",
+    "source": "You can check whether or not *follow_symlinks* is supported for a particular function on your platform using :data:`os.supports_follow_symlinks`. If it's unavailable, using it will raise a :exc:`NotImplementedError`.",
+    "previous": "Du kan kontrollera om *follow_symlinks* stöds för en viss funktion på din plattform med hjälp av :data:`os.supports_follow_symlinks`. Om den inte är tillgänglig kommer den att ge upphov till ett :exc:`NotImplementedError`.",
+    "proposal": "Du kan kontrollera om *follow_symlinks* stöds för en viss funktion på din plattform med hjälp av :data:`os.supports_follow_symlinks`. Om stödet saknas kastas :exc:`NotImplementedError` när du försöker använda funktionen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:70b25db392b582a3e8f72fc74954ac3d:l:sv",
+    "source": "Use the real uid/gid to test for access to *path*.  Note that most operations will use the effective uid/gid, therefore this routine can be used in a suid/sgid environment to test if the invoking user has the specified access to *path*.  *mode* should be :const:`F_OK` to test the existence of *path*, or it can be the inclusive OR of one or more of :const:`R_OK`, :const:`W_OK`, and :const:`X_OK` to test permissions.  Return :const:`True` if access is allowed, :const:`False` if not. See the Unix man page :manpage:`access(2)` for more information.",
+    "previous": "Använd den verkliga uid/gid för att testa åtkomst till *path*.  Observera att de flesta operationer kommer att använda det effektiva uid/gid, därför kan denna rutin användas i en suid/sgid-miljö för att testa om den anropande användaren har den angivna åtkomsten till *path*.  *mode* bör vara :const:`F_OK` för att testa existensen av *sökväg*, eller så kan det vara det inkluderande ELLER av en eller flera av :const:`R_OK`, :const:`W_OK` och :const:`X_OK` för att testa behörigheter.  Returnerar :const:`True` om åtkomst är tillåten, :const:`False` om inte. Se Unix man page :manpage:`access(2)` för mer information.",
+    "proposal": "Använd verkligt uid/gid för att testa åtkomst till *path*. De flesta operationer använder effektivt uid/gid. Därför kan rutinen i en suid/sgid-miljö användas för att kontrollera om den anropande användaren har den angivna åtkomsten till *path*. *mode* ska vara :const:`F_OK` för att testa om *path* finns, eller en bitvis OR-kombination av ett eller flera av värdena :const:`R_OK`, :const:`W_OK` och :const:`X_OK` för att testa behörigheter. Returnera :const:`True` om åtkomst tillåts, annars :const:`False`. Se manualsidan :manpage:`access(2)` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:cab9d315c80971196af7df1e8737c4dc:l:sv",
+    "source": "This function can support specifying :ref:`paths relative to directory descriptors <dir_fd>` and :ref:`not following symlinks <follow_symlinks>`.",
+    "previous": "Den här funktionen kan stödja angivande av :ref:`sökvägar relativt katalogbeskrivare <dir_fd>` och :ref:`inte följa symlänkar <follow_symlinks>`.",
+    "proposal": "Den här funktionen kan stödja angivande av :ref:`sökvägar relativt katalogbeskrivare <dir_fd>` och :ref:`inte följa symlänkar <follow_symlinks>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:6e2f7212d486fe43202b55145bc5413e:l:sv",
+    "source": "If *effective_ids* is ``True``, :func:`access` will perform its access checks using the effective uid/gid instead of the real uid/gid. *effective_ids* may not be supported on your platform; you can check whether or not it is available using :data:`os.supports_effective_ids`.  If it is unavailable, using it will raise a :exc:`NotImplementedError`.",
+    "previous": "Om *effective_ids* är ``True`` kommer :func:`access` att utföra sina åtkomstkontroller med hjälp av det effektiva uid/gid istället för det riktiga uid/gid. *effective_ids* kanske inte stöds på din plattform; du kan kontrollera om det är tillgängligt eller inte med :data:`os.supports_effective_ids`.  Om den inte är tillgänglig kommer den att ge upphov till ett :exc:`NotImplementedError`.",
+    "proposal": "Om *effective_ids* är ``True`` kommer :func:`access` att utföra sina åtkomstkontroller med hjälp av det effektiva uid/gid istället för det riktiga uid/gid. *effective_ids* kanske inte stöds på din plattform; du kan kontrollera om det är tillgängligt eller inte med :data:`os.supports_effective_ids`.  Om den inte är tillgänglig kommer den att ge upphov till ett :exc:`NotImplementedError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:9c23336635a8497a6a663a318f5d50f4:l:sv",
+    "source": "Using :func:`access` to check if a user is authorized to e.g. open a file before actually doing so using :func:`open` creates a security hole, because the user might exploit the short time interval between checking and opening the file to manipulate it. It's preferable to use :term:`EAFP` techniques. For example::",
+    "previous": "Om du använder :func:`access` för att kontrollera om en användare har behörighet att t.ex. öppna en fil innan han eller hon faktiskt gör det med :func:`open` skapas ett säkerhetshål, eftersom användaren kan utnyttja det korta tidsintervallet mellan kontrollen och öppnandet av filen för att manipulera den. Det är att föredra att använda :term:`EAFP`\\-tekniker. Till exempel::",
+    "proposal": "Om du använder :func:`access` för att kontrollera om en användare exempelvis får öppna en fil innan du faktiskt öppnar den med :func:`open` skapas en säkerhetslucka. Användaren kan utnyttja det korta intervallet mellan kontrollen och öppningen för att manipulera filen. Använd hellre tekniker enligt :term:`EAFP`. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:b85371e627f2ae83b2141cb51cebc7f1:l:sv",
+    "source": "if os.access(\"myfile\", os.R_OK):\n    with open(\"myfile\") as fp:\n        return fp.read()\nreturn \"some default data\"",
+    "previous": "if os.access(\"minfil\", os.R_OK):\n    med open(\"myfile\") som fp:\n        return fp.read()\nreturn \"några standarddata\"",
+    "proposal": "if os.access(\"myfile\", os.R_OK):\n    with open(\"myfile\") as fp:\n        return fp.read()\nreturn \"some default data\"",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:9ab8c3ebbdebd387ff41756cfac16f54:l:sv",
+    "source": "is better written as::",
+    "previous": "är bättre skrivet som::",
+    "proposal": "är bättre skrivet som::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:071bc54187f2d282b824f0b907396a52:l:sv",
+    "source": "I/O operations may fail even when :func:`access` indicates that they would succeed, particularly for operations on network filesystems which may have permissions semantics beyond the usual POSIX permission-bit model.",
+    "previous": "I/O-operationer kan misslyckas även om :func:`access` indikerar att de skulle lyckas, särskilt för operationer på nätverksfilsystem som kan ha en behörighetssemantik som går utöver den vanliga POSIX-modellen för behörighetsbitar.",
+    "proposal": "I/O-operationer kan misslyckas även om :func:`access` indikerar att de skulle lyckas, särskilt för operationer på nätverksfilsystem som kan ha en behörighetssemantik som går utöver den vanliga POSIX-modellen för behörighetsbitar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:c285fa2f9b37a634b98fb587986dbb98:l:sv",
+    "source": "Added the *dir_fd*, *effective_ids*, and *follow_symlinks* parameters.",
+    "previous": "Parametrarna *dir_fd*, *effective_ids* och *follow_symlinks* har lagts till.",
+    "proposal": "Parametrarna *dir_fd*, *effective_ids* och *follow_symlinks* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:8e51c18deb76a5b0b0a969cfd0837adc:l:sv",
+    "source": "Values to pass as the *mode* parameter of :func:`access` to test the existence, readability, writability and executability of *path*, respectively.",
+    "previous": "Värden att skicka som *mode*-parameter i :func:`access` för att testa existensen, läsbarheten, skrivbarheten respektive körbarheten för *path*.",
+    "proposal": "Värden att skicka som *mode*-parameter i :func:`access` för att testa existensen, läsbarheten, skrivbarheten respektive körbarheten för *path*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:9e0a9e3bb85a2aff36bed738c75c4262:l:sv",
+    "source": "Change the current working directory to *path*.",
+    "previous": "Ändra den aktuella arbetskatalogen till *path*.",
+    "proposal": "Ändra den aktuella arbetskatalogen till *path*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:71de616b8bf623bc97be0b810ccc7cbc:l:sv",
+    "source": "This function can support :ref:`specifying a file descriptor <path_fd>`.  The descriptor must refer to an opened directory, not an open file.",
+    "previous": "Denna funktion kan stödja :ref:`angivelse av en filbeskrivare <path_fd>`.  Deskriptorn måste referera till en öppnad katalog, inte en öppen fil.",
+    "proposal": "Denna funktion kan stödja :ref:`angivelse av en filbeskrivare <path_fd>`.  Deskriptorn måste referera till en öppnad katalog, inte en öppen fil.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:136aa3e5f5102bfc3bee0727d25a1e85:l:sv",
+    "source": "This function can raise :exc:`OSError` and subclasses such as :exc:`FileNotFoundError`, :exc:`PermissionError`, and :exc:`NotADirectoryError`.",
+    "previous": "Denna funktion kan ge upphov till :exc:`OSError` och underklasser som :exc:`FileNotFoundError`, :exc:`PermissionError` och :exc:`NotADirectoryError`.",
+    "proposal": "Denna funktion kan ge upphov till :exc:`OSError` och underklasser som :exc:`FileNotFoundError`, :exc:`PermissionError` och :exc:`NotADirectoryError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:67a2026e5f245f6e9bfc566fc208a8ad:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``os.chdir`` with argument ``path``.",
+    "previous": "Utlöser en :ref:`auditing event <auditing>` ``os.chdir`` med argumentet ``path``.",
+    "proposal": "Utlöser en :ref:`granskningshändelse <auditing>` ``os.chdir`` med argumentet ``path``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:9f423f7bd2900d0834cdd6fdd9837fc4:l:sv",
+    "source": "Added support for specifying *path* as a file descriptor on some platforms.",
+    "previous": "Lagt till stöd för att ange *path* som filbeskrivare på vissa plattformar.",
+    "proposal": "Lagt till stöd för att ange *path* som filbeskrivare på vissa plattformar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:b5ce4a2023293337e69d7c2d8929f57c:l:sv",
+    "source": "Set the flags of *path* to the numeric *flags*. *flags* may take a combination (bitwise OR) of the following values (as defined in the :mod:`stat` module):",
+    "previous": "Ställ in flaggorna för *sökväg* till det numeriska värdet *flags*. *flags* kan vara en kombination (bitvis ELLER) av följande värden (enligt definitionen i modulen :mod:`stat`):",
+    "proposal": "Ställ in flaggorna för *path* till det numeriska värdet *flags*. *flags* kan vara en bitvis OR-kombination av följande värden enligt modulen :mod:`stat`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:eb175c3230e5fc8b52c11fdf1bf9516e:l:sv",
+    "source": "This function can support :ref:`not following symlinks <follow_symlinks>`.",
+    "previous": "Denna funktion kan stödja :ref:`inte följa symbollänkar <follow_symlinks>`.",
+    "proposal": "Denna funktion kan stödja :ref:`inte följa symbollänkar <follow_symlinks>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:c82c6548da7d957d85e7b1ff73047926:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``os.chflags`` with arguments ``path``, ``flags``.",
+    "previous": "Utlöser en :ref:`auditing event <auditing>` ``os.chflags`` med argumenten ``path``, ``flags``.",
+    "proposal": "Utlöser en :ref:`granskningshändelse <auditing>` ``os.chflags`` med argumenten ``path``, ``flags``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:267664a46e63db004951a49e8e221a11:l:sv",
+    "source": "Added the *follow_symlinks* parameter.",
+    "previous": "Parametern *follow_symlinks* har lagts till.",
+    "proposal": "Parametern *follow_symlinks* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:7eab6edbc7a63bd7b4fb7c2a95e37b54:l:sv",
+    "source": "Change the mode of *path* to the numeric *mode*. *mode* may take one of the following values (as defined in the :mod:`stat` module) or bitwise ORed combinations of them:",
+    "previous": "Ändrar läget för *sökväg* till det numeriska *läge*. *mode* kan anta något av följande värden (enligt definitionerna i modulen :mod:`stat`) eller bitvisa kombinationer av dem:",
+    "proposal": "Ändra läget för *path* till det numeriska värdet *mode*. *mode* kan vara något av följande värden enligt modulen :mod:`stat` eller en bitvis OR-kombination av dem:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:c7cb9bee9eb9f06af5159c6b379c673d:l:sv",
+    "source": "This function can support :ref:`specifying a file descriptor <path_fd>`, :ref:`paths relative to directory descriptors <dir_fd>` and :ref:`not following symlinks <follow_symlinks>`.",
+    "previous": "Den här funktionen kan stödja :ref:`specificera en filbeskrivare <path_fd>`, :ref:`sökvägar relativt katalogbeskrivare <dir_fd>` och :ref:`inte följa symlänkar <follow_symlinks>`.",
+    "proposal": "Den här funktionen kan stödja :ref:`specificera en filbeskrivare <path_fd>`, :ref:`sökvägar relativt katalogbeskrivare <dir_fd>` och :ref:`inte följa symlänkar <follow_symlinks>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:6218cc82a380f74cbfe5aed3f6972274:l:sv",
+    "source": "Although Windows supports :func:`chmod`, you can only set the file's read-only flag with it (via the ``stat.S_IWRITE`` and ``stat.S_IREAD`` constants or a corresponding integer value).  All other bits are ignored. The default value of *follow_symlinks* is ``False`` on Windows.",
+    "previous": "Även om Windows stöder :func:`chmod`, kan du bara ställa in filens skrivskyddade flagga med den (via konstanterna ``stat.S_IWRITE`` och ``stat.S_IREAD`` eller ett motsvarande heltalsvärde).  Alla andra bitar ignoreras. Standardvärdet för *follow_symlinks* är ``False`` i Windows.",
+    "proposal": "Även om Windows stöder :func:`chmod` kan funktionen bara ändra filens skrivskyddsflagga, via konstanterna ``stat.S_IWRITE`` och ``stat.S_IREAD`` eller ett motsvarande heltalsvärde. Alla andra bitar ignoreras. Standardvärdet för *follow_symlinks* är ``False`` i Windows.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:60b965195bfc8cc8bb9f57ba20e61529:l:sv",
+    "source": "Added support for specifying *path* as an open file descriptor, and the *dir_fd* and *follow_symlinks* arguments.",
+    "previous": "Lagt till stöd för att ange *path* som en öppen filbeskrivare, och argumenten *dir_fd* och *follow_symlinks*.",
+    "proposal": "Lagt till stöd för att ange *path* som en öppen filbeskrivare, och argumenten *dir_fd* och *follow_symlinks*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:db164dffbcb3cce2cc1a3b95a0f5b950:l:sv",
+    "source": "Added support for a file descriptor and the *follow_symlinks* argument on Windows.",
+    "previous": "Lagt till stöd för filbeskrivare och argumentet *follow_symlinks* i Windows.",
+    "proposal": "Lagt till stöd för filbeskrivare och argumentet *follow_symlinks* i Windows.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:8d19c4206fc15c00d73034f0aee79cfe:l:sv",
+    "source": "Change the owner and group id of *path* to the numeric *uid* and *gid*.  To leave one of the ids unchanged, set it to -1.",
+    "previous": "Ändra ägar- och grupp-id för *sökväg* till de numeriska värdena *uid* och *gid*.  Om du vill lämna ett av id:en oförändrat anger du -1.",
+    "proposal": "Ändra ägar- och grupp-id för *sökväg* till de numeriska värdena *uid* och *gid*.  Om du vill lämna ett av id:en oförändrat anger du -1.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:d35fd6e7382d14f627429b9fbce2e8cf:l:sv",
+    "source": "See :func:`shutil.chown` for a higher-level function that accepts names in addition to numeric ids.",
+    "previous": "Se :func:`shutil.chown` för en funktion på högre nivå som accepterar namn i tillägg till numeriska id:n.",
+    "proposal": "Se :func:`shutil.chown` för en funktion på högre nivå som accepterar namn i tillägg till numeriska id:n.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:c5e464b20069146b0f3314992803b74c:l:sv",
+    "source": "Supports a :term:`path-like object`.",
+    "previous": "Stöder en :term:`path-like object`.",
+    "proposal": "Stöder en :term:`path-like object`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:7d985d80bffe9d77205beff9b11155dc:l:sv",
+    "source": "Change the root directory of the current process to *path*.",
+    "previous": "Ändra rotkatalogen för den aktuella processen till *path*.",
+    "proposal": "Ändra rotkatalogen för den aktuella processen till *path*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:04cc6daabba7bb937dccaa9343db2b16:l:sv",
+    "source": "Change the current working directory to the directory represented by the file descriptor *fd*.  The descriptor must refer to an opened directory, not an open file.  As of Python 3.3, this is equivalent to ``os.chdir(fd)``.",
+    "previous": "Ändra den aktuella arbetskatalogen till den katalog som representeras av fildeskriptorn *fd*.  Deskriptorn måste referera till en öppnad katalog, inte en öppen fil.  Från och med Python 3.3 är detta likvärdigt med ``os.chdir(fd)``.",
+    "proposal": "Ändra den aktuella arbetskatalogen till katalogen som filbeskrivaren *fd* anger. Filbeskrivaren måste hänvisa till en öppnad katalog, inte en öppen fil. Från och med Python 3.3 är detta likvärdigt med ``os.chdir(fd)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:9a6f6939b88b69fbc7b666bca6c3ab57:l:sv",
+    "source": "Return a string representing the current working directory.",
+    "previous": "Returnerar en sträng som representerar den aktuella arbetskatalogen.",
+    "proposal": "Returnerar en sträng som representerar den aktuella arbetskatalogen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:fc0f8e80319aac37cccecfa4d39867cc:l:sv",
+    "source": "Return a bytestring representing the current working directory.",
+    "previous": "Returnerar en bytestring som representerar den aktuella arbetskatalogen.",
+    "proposal": "Returnerar en bytestring som representerar den aktuella arbetskatalogen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:664d9a138b29cfefffd93b007b3c1b4c:l:sv",
+    "source": "The function now uses the UTF-8 encoding on Windows, rather than the ANSI code page: see :pep:`529` for the rationale. The function is no longer deprecated on Windows.",
+    "previous": "Funktionen använder nu UTF-8-kodning i Windows, snarare än ANSI-kodsidan: se :pep:`529` för motivering. Funktionen är inte längre föråldrad i Windows.",
+    "proposal": "Funktionen använder nu UTF-8-kodning i Windows, snarare än ANSI-kodsidan: se :pep:`529` för motivering. Funktionen är inte längre föråldrad i Windows.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:013f26fd99b572ff3e1cce0adfb60bed:l:sv",
+    "source": "Set the flags of *path* to the numeric *flags*, like :func:`chflags`, but do not follow symbolic links.  As of Python 3.3, this is equivalent to ``os.chflags(path, flags, follow_symlinks=False)``.",
+    "previous": "Ställ in flaggorna för *sökväg* till de numeriska *flaggorna*, som :func:`chflags`, men följ inte symboliska länkar.  Från och med Python 3.3 är detta likvärdigt med ``os.chflags(path, flags, follow_symlinks=False)``.",
+    "proposal": "Ställ in flaggorna för *path* till det numeriska värdet *flags*, som med :func:`chflags`, men följ inte symboliska länkar. Från och med Python 3.3 är detta likvärdigt med ``os.chflags(path, flags, follow_symlinks=False)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:925fdd856254dfa66135e2295678d693:l:sv",
+    "source": "Change the mode of *path* to the numeric *mode*. If path is a symlink, this affects the symlink rather than the target.  See the docs for :func:`chmod` for possible values of *mode*.  As of Python 3.3, this is equivalent to ``os.chmod(path, mode, follow_symlinks=False)``.",
+    "previous": "Ändra läget för *sökväg* till det numeriska *läget*. Om sökvägen är en symbolisk länk påverkar detta den symboliska länken snarare än målet.  Se dokumentationen för :func:`chmod` för möjliga värden för *mode*.  Från och med Python 3.3 är detta likvärdigt med ``os.chmod(path, mode, follow_symlinks=False)``.",
+    "proposal": "Ändra läget för *path* till det numeriska värdet *mode*. Om *path* är en symbolisk länk påverkas länken snarare än målet. Se dokumentationen för :func:`chmod` för möjliga värden för *mode*. Från och med Python 3.3 är detta likvärdigt med ``os.chmod(path, mode, follow_symlinks=False)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:a5411b2a0c1fbb15090800ef7da05afb:l:sv",
+    "source": "``lchmod()`` is not part of POSIX, but Unix implementations may have it if changing the mode of symbolic links is supported.",
+    "previous": "``lchmod()`` är inte en del av POSIX, men Unix-implementationer kan ha det om det finns stöd för att ändra läget för symboliska länkar.",
+    "proposal": "``lchmod()`` är inte en del av POSIX, men Unix-implementationer kan ha det om det finns stöd för att ändra läget för symboliska länkar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:3481fce65503feda37969a51a43b3644:l:sv",
+    "source": "Change the owner and group id of *path* to the numeric *uid* and *gid*.  This function will not follow symbolic links.  As of Python 3.3, this is equivalent to ``os.chown(path, uid, gid, follow_symlinks=False)``.",
+    "previous": "Ändra ägar- och grupp-ID för *sökväg* till de numeriska värdena *uid* och *gid*.  Denna funktion följer inte symboliska länkar.  Från och med Python 3.3 är detta likvärdigt med ``os.chown(path, uid, gid, follow_symlinks=False)``.",
+    "proposal": "Ändra ägar- och grupp-ID för *path* till de numeriska värdena *uid* och *gid*. Funktionen följer inte symboliska länkar. Från och med Python 3.3 är detta likvärdigt med ``os.chown(path, uid, gid, follow_symlinks=False)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:1f285350fd1e7643da32c9b87a9e0973:l:sv",
+    "source": "Create a hard link pointing to *src* named *dst*.",
+    "previous": "Skapa en hård länk som pekar på *src* och heter *dst*.",
+    "proposal": "Skapa en hård länk som pekar på *src* och heter *dst*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:6b0791cbee2b40be79d35e93e04e5c51:l:sv",
+    "source": "This function can support specifying *src_dir_fd* and/or *dst_dir_fd* to supply :ref:`paths relative to directory descriptors <dir_fd>`, and :ref:`not following symlinks <follow_symlinks>`. The default value of *follow_symlinks* is ``False`` on Windows.",
+    "previous": "Denna funktion kan stödja angivande av *src_dir_fd* och/eller *dst_dir_fd* för att tillhandahålla :ref:`sökvägar relativt katalogbeskrivare <dir_fd>`, och :ref:`inte följa symlinks <follow_symlinks>`. Standardvärdet för *follow_symlinks* är ``False`` i Windows.",
+    "proposal": "Denna funktion kan stödja angivande av *src_dir_fd* och/eller *dst_dir_fd* för att tillhandahålla :ref:`sökvägar relativt katalogbeskrivare <dir_fd>`, och :ref:`inte följa symlinks <follow_symlinks>`. Standardvärdet för *follow_symlinks* är ``False`` i Windows.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:346714f4aacbe27dd22dd2c7f0d91a21:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``os.link`` with arguments ``src``, ``dst``, ``src_dir_fd``, ``dst_dir_fd``.",
+    "previous": "Utlöser en :ref:`auditing-händelse <auditing>` ``os.link`` med argumenten ``src``, ``dst``, ``src_dir_fd``, ``dst_dir_fd``.",
+    "proposal": "Utlöser en :ref:`granskningshändelse <auditing>` ``os.link`` med argumenten ``src``, ``dst``, ``src_dir_fd``, ``dst_dir_fd``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:3daa7476bd0f867f380c711e75f116a6:l:sv",
+    "source": "Added Windows support.",
+    "previous": "Stöd för Windows har lagts till.",
+    "proposal": "Stöd för Windows har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
