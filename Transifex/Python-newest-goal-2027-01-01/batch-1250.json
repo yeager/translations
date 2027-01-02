@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:d8ec1025fbb030b2f0a471829c025e99:l:sv",
+    "source": "Read all the files in the archive and check their CRC's and file headers. Return the name of the first bad file, or else return ``None``.",
+    "previous": "Läs alla filer i arkivet och kontrollera deras CRC och filhuvuden. Returnera namnet på den första dåliga filen, annars returneras ``None``.",
+    "proposal": "Läs alla filer i arkivet och kontrollera deras CRC och filhuvuden. Returnera namnet på den första dåliga filen, annars returneras ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:b31d3cd368831733d641c4db82efe391:l:sv",
+    "source": "Calling :meth:`testzip` on a closed ZipFile will raise a :exc:`ValueError`.  Previously, a :exc:`RuntimeError` was raised.",
+    "previous": "Anrop av :meth:`testzip` på en stängd ZipFile ger upphov till ett :exc:`ValueError`.  Tidigare gavs ett :exc:`RuntimeError`.",
+    "proposal": "ZipFile är också en kontexthanterare och stöder därför satsen :keyword:`with`. I exemplet stängs *myzip* när satskroppen för :keyword:`!with` har körts, även om ett undantag inträffar::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:5d01a352a48c03cfa180b522e896fb72:l:sv",
+    "source": "Write the file named *filename* to the archive, giving it the archive name *arcname* (by default, this will be the same as *filename*, but without a drive letter and with leading path separators removed).  If given, *compress_type* overrides the value given for the *compression* parameter to the constructor for the new entry. Similarly, *compresslevel* will override the constructor if given. The archive must be open with mode ``'w'``, ``'x'`` or ``'a'``.",
+    "previous": "Skriv filen med namnet *filnamn* till arkivet och ge det arkivnamnet *arcname* (som standard är detta samma som *filnamn*, men utan enhetsbokstav och med inledande sökvägsavgränsare borttagna).  Om *compress_type* anges åsidosätter den värdet som anges för parametern *compression* i konstruktören för den nya posten. På samma sätt kommer *compresslevel* att åsidosätta konstruktören om den anges. Arkivet måste vara öppet med läge ``'w'``, ``'x'`` eller ``'a'``.",
+    "proposal": "Skriv filen med namnet *filnamn* till arkivet och ge det arkivnamnet *arcname* (som standard är detta samma som *filnamn*, men utan enhetsbokstav och med inledande sökvägsavgränsare borttagna).  Om *compress_type* anges åsidosätter den värdet som anges för parametern *compression* i konstruktören för den nya posten. På samma sätt kommer *compresslevel* att åsidosätta konstruktören om den anges. Arkivet måste vara öppet med läge ``'w'``, ``'x'`` eller ``'a'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:d3839824cebc0a634a85c54c5accd85a:l:sv",
+    "source": "The ZIP file standard historically did not specify a metadata encoding, but strongly recommended CP437 (the original IBM PC encoding) for interoperability.  Recent versions allow use of UTF-8 (only).  In this module, UTF-8 will automatically be used to write the member names if they contain any non-ASCII characters.  It is not possible to write member names in any encoding other than ASCII or UTF-8.",
+    "previous": "ZIP-filstandarden har historiskt sett inte specificerat någon metadatakodning, men rekommenderade starkt CP437 (den ursprungliga IBM PC-kodningen) för interoperabilitet.  De senaste versionerna tillåter användning av UTF-8 (endast).  I den här modulen kommer UTF-8 automatiskt att användas för att skriva medlemsnamnen om de innehåller några icke-ASCII-tecken.  Det är inte möjligt att skriva medlemsnamn i någon annan kodning än ASCII eller UTF-8.",
+    "proposal": "ZIP-filstandarden har historiskt sett inte angett någon metadatakodning, men rekommenderade starkt CP437 (den ursprungliga IBM PC-kodningen) för interoperabilitet.  De senaste versionerna tillåter användning av UTF-8 (endast).  I den här modulen kommer UTF-8 automatiskt att användas för att skriva postnamnen om de innehåller några icke-ASCII-tecken.  Det är inte möjligt att skriva postnamn i någon annan kodning än ASCII eller UTF-8.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:c401a6f3077065f30509fe6d0f1d7822:l:sv",
+    "source": "Archive names should be relative to the archive root, that is, they should not start with a path separator.",
+    "previous": "Arkivnamn ska vara relativa till arkivets rot, dvs. de ska inte börja med en sökvägsseparator.",
+    "proposal": "Arkivnamn ska vara relativa till arkivets rot, dvs. de ska inte börja med en sökvägsseparator.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:947054676cb4ad74b4febe227c71041a:l:sv",
+    "source": "If ``arcname`` (or ``filename``, if ``arcname`` is  not given) contains a null byte, the name of the file in the archive will be truncated at the null byte.",
+    "previous": "Om ``arcname`` (eller ``filename``, om ``arcname`` inte anges) innehåller en null-byte, kommer namnet på filen i arkivet att avkortas vid null-byten.",
+    "proposal": "Om ``arcname`` (eller ``filename``, om ``arcname`` inte anges) innehåller en nollbyte avkortas filnamnet i arkivet vid nollbyten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:95d9693c7a5ba2bcbed0acfed8b4ba59:l:sv",
+    "source": "A leading slash in the filename may lead to the archive being impossible to open in some zip programs on Windows systems.",
+    "previous": "Ett inledande snedstreck i filnamnet kan leda till att arkivet inte går att öppna i vissa zip-program på Windows-system.",
+    "proposal": "Ett inledande snedstreck i filnamnet kan leda till att arkivet inte går att öppna i vissa zip-program på Windows-system.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:9fea33ce8f540dfffa9831b273883ad3:l:sv",
+    "source": "Calling :meth:`write` on a ZipFile created with mode ``'r'`` or a closed ZipFile will raise a :exc:`ValueError`.  Previously, a :exc:`RuntimeError` was raised.",
+    "previous": "Anrop av :meth:`write` på en ZipFile skapad med läge ``'r'`` eller en stängd ZipFile ger upphov till ett :exc:`ValueError`.  Tidigare gavs ett :exc:`RuntimeError`.",
+    "proposal": "Anrop av :meth:`write` på en ZipFile skapad med läge ``'r'`` eller en stängd ZipFile ger upphov till ett :exc:`ValueError`.  Tidigare gavs ett :exc:`RuntimeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:1282a8aca36441a39cc6bfd7480c18d8:l:sv",
+    "source": "Write a file into the archive.  The contents is *data*, which may be either a :class:`str` or a :class:`bytes` instance; if it is a :class:`str`, it is encoded as UTF-8 first.  *zinfo_or_arcname* is either the file name it will be given in the archive, or a :class:`ZipInfo` instance.  If it's an instance, at least the filename, date, and time must be given.  If it's a name, the date and time is set to the current date and time. The archive must be opened with mode ``'w'``, ``'x'`` or ``'a'``.",
+    "previous": "Skriv en fil till arkivet.  Innehållet är *data*, som kan vara antingen en :class:`str` eller en :class:`bytes`\\-instans; om det är en :class:`str` kodas den först som UTF-8.  *zinfo_or_arcname* är antingen filnamnet som det kommer att ges i arkivet, eller en :class:`ZipInfo`\\-instans.  Om det är en instans måste åtminstone filnamn, datum och tid anges.  Om det är ett namn sätts datum och tid till aktuellt datum och tid. Arkivet måste öppnas i läge ``'w'``, ``'x'`` eller ``'a'``.",
+    "proposal": "Skriv en fil till arkivet.  Innehållet är *data*, som kan vara antingen en :class:`str` eller en :class:`bytes`-instans; om det är en :class:`str` kodas den först som UTF-8.  *zinfo_or_arcname* är antingen filnamnet som det kommer att ges i arkivet, eller en :class:`ZipInfo`-instans.  Om det är en instans måste åtminstone filnamn, datum och tid anges.  Om det är ett namn sätts datum och tid till aktuellt datum och tid. Arkivet måste öppnas i läge ``'w'``, ``'x'`` eller ``'a'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:96eccf6159b1eaa748f286fad625be98:l:sv",
+    "source": "If given, *compress_type* overrides the value given for the *compression* parameter to the constructor for the new entry, or in the *zinfo_or_arcname* (if that is a :class:`ZipInfo` instance). Similarly, *compresslevel* will override the constructor if given.",
+    "previous": "Om den anges åsidosätter *compress_type* det värde som anges för parametern *compression* i konstruktören för den nya posten, eller i *zinfo_or_arcname* (om det är en instans av :class:`ZipInfo`). På samma sätt kommer *compresslevel* att åsidosätta konstruktören om den anges.",
+    "proposal": "Om den anges åsidosätter *compress_type* det värde som anges för parametern *compression* i konstruktören för den nya posten, eller i *zinfo_or_arcname* (om det är en instans av :class:`ZipInfo`). På samma sätt kommer *compresslevel* att åsidosätta konstruktörens värde om den anges.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:37c1329e184249d67e093de2559ed029:l:sv",
+    "source": "When passing a :class:`ZipInfo` instance as the *zinfo_or_arcname* parameter, the compression method used will be that specified in the *compress_type* member of the given :class:`ZipInfo` instance.  By default, the :class:`ZipInfo` constructor sets this member to :const:`ZIP_STORED`.",
+    "previous": "När du skickar en :class:`ZipInfo`\\-instans som parameter *zinfo_or_arcname*, kommer den komprimeringsmetod som används att vara den som anges i medlemmen *compress_type* i den givna :class:`ZipInfo`\\-instansen.  Som standard sätter konstruktören för :class:`ZipInfo` denna medlem till :const:`ZIP_STORED`.",
+    "proposal": "När du skickar en :class:`ZipInfo`-instans som parameter *zinfo_or_arcname*, kommer den komprimeringsmetod som används att vara den som anges i attributet *compress_type* i den givna :class:`ZipInfo`-instansen.  Som standard sätter konstruktören för :class:`ZipInfo` detta attribut till :const:`ZIP_STORED`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:d9191464aba4e65f8a96579eea0928b0:l:sv",
+    "source": "The *compress_type* argument.",
+    "previous": "Argumentet *compress_type*.",
+    "proposal": "Argumentet *compress_type*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:24ff12e06c183f330d0174ee1998e1fd:l:sv",
+    "source": "Calling :meth:`writestr` on a ZipFile created with mode ``'r'`` or a closed ZipFile will raise a :exc:`ValueError`.  Previously, a :exc:`RuntimeError` was raised.",
+    "previous": "Anrop av :meth:`writestr` på en ZipFile skapad med läge ``'r'`` eller en stängd ZipFile ger upphov till ett :exc:`ValueError`.  Tidigare gavs ett :exc:`RuntimeError`.",
+    "proposal": "Anrop av :meth:`writestr` på en ZipFile skapad med läge ``'r'`` eller en stängd ZipFile ger upphov till ett :exc:`ValueError`.  Tidigare gavs ett :exc:`RuntimeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:0a57cdb348360d0c384e33880f57b7d1:l:sv",
+    "source": "Create a directory inside the archive.  If *zinfo_or_directory* is a string, a directory is created inside the archive with the mode that is specified in the *mode* argument. If, however, *zinfo_or_directory* is a :class:`ZipInfo` instance then the *mode* argument is ignored.",
+    "previous": "Skapa en katalog inuti arkivet.  Om *zinfo_or_directory* är en sträng skapas en katalog i arkivet med det läge som anges i argumentet *mode*. Om *zinfo_or_directory* däremot är en instans av :class:`ZipInfo` ignoreras *mode*-argumentet.",
+    "proposal": "Skapa en katalog inuti arkivet.  Om *zinfo_or_directory* är en sträng skapas en katalog i arkivet med det läge som anges i argumentet *mode*. Om *zinfo_or_directory* däremot är en instans av :class:`ZipInfo` ignoreras *mode*-argumentet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:5ca0def1b69ab5501da487a4a2def6d3:l:sv",
+    "source": "The archive must be opened with mode ``'w'``, ``'x'`` or ``'a'``.",
+    "previous": "Arkivet måste öppnas med läge ``'w'``, ``'x'`` eller ``'a'``.",
+    "proposal": "Arkivet måste öppnas med läge ``'w'``, ``'x'`` eller ``'a'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:bc718d4a81b6def926d62b46c82cf820:l:sv",
+    "source": "The following data attributes are also available:",
+    "previous": "Följande dataattribut är också tillgängliga:",
+    "proposal": "Följande dataattribut är också tillgängliga:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:b17716e996b1a4f262b3200c5773c176:l:sv",
+    "source": "Name of the ZIP file.",
+    "previous": "Namnet på ZIP-filen.",
+    "proposal": "Namnet på ZIP-filen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:6abdf91de8f517f0185c63385dda5430:l:sv",
+    "source": "The level of debug output to use.  This may be set from ``0`` (the default, no output) to ``3`` (the most output).  Debugging information is written to ``sys.stdout``.",
+    "previous": "Den nivå av debugutdata som ska användas.  Den kan ställas in från ``0`` (standard, ingen utdata) till ``3`` (mest utdata).  Felsökningsinformation skrivs till ``sys.stdout``.",
+    "proposal": "Den mängd felsökningsutdata som ska användas.  Den kan ställas in från ``0`` (standard, ingen utdata) till ``3`` (mest utdata).  Felsökningsinformation skrivs till ``sys.stdout``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:664adbab210a5b2067cd01a9dfc72eb5:l:sv",
+    "source": "The comment associated with the ZIP file as a :class:`bytes` object. If assigning a comment to a :class:`ZipFile` instance created with mode ``'w'``, ``'x'`` or ``'a'``, it should be no longer than 65535 bytes.  Comments longer than this will be truncated.",
+    "previous": "Den kommentar som är associerad med ZIP-filen som ett :class:`bytes`\\-objekt. Om du tilldelar en kommentar till en :class:`ZipFile`\\-instans som skapats med läge ``'w'``, ``'x'`` eller ``'a'``, bör den inte vara längre än 65535 byte.  Kommentarer som är längre än så kommer att trunkeras.",
+    "proposal": "Den kommentar som är associerad med ZIP-filen som ett :class:`bytes`-objekt. Om du tilldelar en kommentar till en :class:`ZipFile`-instans som skapats med läge ``'w'``, ``'x'`` eller ``'a'``, får den inte vara längre än 65535 byte.  Kommentarer som är längre än så kommer att trunkeras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:e05094a1275469d1b3cd9b95e42875ee:l:sv",
+    "source": "Construct a Path object from a ``root`` zipfile (which may be a :class:`ZipFile` instance or ``file`` suitable for passing to the :class:`ZipFile` constructor).",
+    "previous": "Konstruera ett Path-objekt från en ``root`` zipfil (som kan vara en :class:`ZipFile`\\-instans eller ``file`` som är lämplig att skicka till :class:`ZipFile`\\-konstruktören).",
+    "proposal": "Konstruera ett Path-objekt från ett ziparkiv angivet som ``root`` (en instans av :class:`ZipFile` eller ett värde för ``file`` som kan skickas till konstruktören för :class:`ZipFile`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:f272e1fe61f4d7205361d962b46a92e1:l:sv",
+    "source": "``at`` specifies the location of this Path within the zipfile, e.g. 'dir/file.txt', 'dir/', or ''. Defaults to the empty string, indicating the root.",
+    "previous": "``at`` anger platsen för denna sökväg i zipfilen, t.ex. 'dir/file.txt', 'dir/' eller ''. Standardvärdet är den tomma strängen, som anger roten.",
+    "proposal": "``at`` anger platsen för denna sökväg i zipfilen, t.ex. 'dir/file.txt', 'dir/' eller ''. Standardvärdet är den tomma strängen, som anger roten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:d4d9d424e8aa7ac667b0a5501e5c92ab:l:sv",
+    "source": "Path objects expose the following features of :mod:`pathlib.Path` objects:",
+    "previous": "Path-objekt exponerar följande egenskaper hos :mod:`pathlib.Path`\\-objekt:",
+    "proposal": "Path-objekt exponerar följande egenskaper hos :mod:`pathlib.Path`-objekt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:cd79c017f1fcf49061710291986a6e4a:l:sv",
+    "source": "Path objects are traversable using the ``/`` operator or ``joinpath``.",
+    "previous": "Path-objekt kan korsas med hjälp av operatorn ``/`` eller ``joinpath``.",
+    "proposal": "Path-objekt kan traverseras med operatorn ``/`` eller ``joinpath``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:04fef7cc21984137ef6f71c4e5912636:l:sv",
+    "source": "The final path component.",
+    "previous": "Den sista vägkomponenten.",
+    "proposal": "Sökvägens sista komponent.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:74c46923cb386a5aa1480646c8482c50:l:sv",
+    "source": "Invoke :meth:`ZipFile.open` on the current path. Allows opening for read or write, text or binary through supported modes: 'r', 'w', 'rb', 'wb'. Positional and keyword arguments are passed through to :class:`io.TextIOWrapper` when opened as text and ignored otherwise. ``pwd`` is the ``pwd`` parameter to :meth:`ZipFile.open`.",
+    "previous": "Anropar :meth:`ZipFile.open` på den aktuella sökvägen. Tillåter öppning för läsning eller skrivning, text eller binärt genom lägen som stöds: 'r', 'w', 'rb', 'wb'. Positionella argument och nyckelordsargument skickas vidare till :class:`io.TextIOWrapper` när den öppnas som text och ignoreras annars. ``pwd`` är parametern ``pwd`` till :meth:`ZipFile.open`.",
+    "proposal": "Anropar :meth:`ZipFile.open` på den aktuella sökvägen. Tillåter öppning för läsning eller skrivning, text eller binärt genom lägen som stöds: 'r', 'w', 'rb', 'wb'. Positionella argument och nyckelordsargument skickas vidare till :class:`io.TextIOWrapper` när den öppnas som text och ignoreras annars. ``pwd`` är parametern ``pwd`` till :meth:`ZipFile.open`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:2d1644e9faa9548c9e8539f15266ac1a:l:sv",
+    "source": "Added support for text and binary modes for open. Default mode is now text.",
+    "previous": "Lagt till stöd för text- och binärlägen för öppna. Standardläget är nu text.",
+    "proposal": "Stöd för text- och binärläge i open har lagts till. Standardläget är nu text.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:44af5db576317c1aedd203911a90ad46:l:sv",
+    "source": "The ``encoding`` parameter can be supplied as a positional argument without causing a :exc:`TypeError`. As it could in 3.9. Code needing to be compatible with unpatched 3.10 and 3.11 versions must pass all :class:`io.TextIOWrapper` arguments, ``encoding`` included, as keywords.",
+    "previous": "Parametern ``encoding`` kan anges som ett positionellt argument utan att orsaka ett :exc:`TypeError`. Precis som det kunde i 3.9. Kod som behöver vara kompatibel med opatchade versioner av 3.10 och 3.11 måste skicka alla :class:`io.TextIOWrapper`\\-argument, inklusive ``encoding``, som nyckelord.",
+    "proposal": "Parametern ``encoding`` kan anges som ett positionellt argument utan att orsaka ett :exc:`TypeError`. Det gick också i 3.9. Kod som behöver vara kompatibel med opatchade versioner av 3.10 och 3.11 måste skicka alla :class:`io.TextIOWrapper`-argument, inklusive ``encoding``, som nyckelordsargument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:168def7f9e65274a266b9374df25f5f4:l:sv",
+    "source": "Enumerate the children of the current directory.",
+    "previous": "Räkna upp underordnade filer till den aktuella katalogen.",
+    "proposal": "Räkna upp objekten i den aktuella katalogen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:3e802c259bbc62de7f7009b6f69936d2:l:sv",
+    "source": "Return ``True`` if the current context references a directory.",
+    "previous": "Returnerar ``True`` om det aktuella sammanhanget refererar till en katalog.",
+    "proposal": "Returnerar ``True`` om det aktuella kontexten refererar till en katalog.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:5d315122bd20475923cac804b5e95aa8:l:sv",
+    "source": "Return ``True`` if the current context references a file.",
+    "previous": "Returnerar ``True`` om det aktuella sammanhanget refererar till en fil.",
+    "proposal": "Returnerar ``True`` om det aktuella kontexten refererar till en fil.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:b5d17a8cec005f2d01b6bd1e1459f44d:l:sv",
+    "source": "Return ``True`` if the current context references a symbolic link.",
+    "previous": "Returnerar ``True`` om det aktuella sammanhanget refererar till en symbolisk länk.",
+    "proposal": "Returnerar ``True`` om det aktuella kontexten refererar till en symbolisk länk.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:b58a34d6837def62678a3e0bc13113d0:l:sv",
+    "source": "Previously, ``is_symlink`` would unconditionally return ``False``.",
+    "previous": "Tidigare skulle ``is_symlink`` ovillkorligen returnera ``False``.",
+    "proposal": "Tidigare skulle ``is_symlink`` ovillkorligen returnera ``False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:4f36753e4c858f4f30cdf273c38c6878:l:sv",
+    "source": "Return ``True`` if the current context references a file or directory in the zip file.",
+    "previous": "Returnerar ``True`` om den aktuella kontexten refererar till en fil eller katalog i zip-filen.",
+    "proposal": "Returnerar ``True`` om den aktuella kontexten refererar till en fil eller katalog i zip-filen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:62b92b6705471615821de70e7f9a2aef:l:sv",
+    "source": "The last dot-separated portion of the final component, if any. This is commonly called the file extension.",
+    "previous": "Den sista punktseparerade delen av den slutliga komponenten, om sådan finns. Detta kallas vanligen filtillägget.",
+    "proposal": "Den sista punktseparerade delen av den sista komponenten, om sådan finns. Detta kallas vanligen filtillägget.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:47e76b0fdcd11051788e76989d511235:l:sv",
+    "source": "Added :data:`Path.suffix` property.",
+    "previous": "Lagt till egenskapen :data:`Path.suffix`.",
+    "proposal": "Lagt till egenskapen :data:`Path.suffix`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:0012256cc21386a0a69460a17aa13fa8:l:sv",
+    "source": "The final path component, without its suffix.",
+    "previous": "Den sista komponenten i sökvägen, utan dess suffix.",
+    "proposal": "Den sista komponenten i sökvägen, utan dess suffix.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:913e019adff210f0e5f7d435b758ee29:l:sv",
+    "source": "Added :data:`Path.stem` property.",
+    "previous": "Lagt till egenskapen :data:`Path.stem`.",
+    "proposal": "Lagt till egenskapen :data:`Path.stem`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:46b7e55541e2e6d0289641308197c2b3:l:sv",
+    "source": "A list of the path’s suffixes, commonly called file extensions.",
+    "previous": "En lista över sökvägens suffix, vanligen kallade filtillägg.",
+    "proposal": "En lista över sökvägens suffix, vanligen kallade filtillägg.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:489dc3d256f6746ebff833b80dd68d27:l:sv",
+    "source": "Added :data:`Path.suffixes` property.",
+    "previous": "Lagt till egenskapen :data:`Path.suffixes`.",
+    "proposal": "Lagt till egenskapen :data:`Path.suffixes`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:6118af0bbef1caad0b8fb99f82b02e1a:l:sv",
+    "source": "Read the current file as unicode text. Positional and keyword arguments are passed through to :class:`io.TextIOWrapper` (except ``buffer``, which is implied by the context).",
+    "previous": "Läser den aktuella filen som unicode-text. Positionella argument och nyckelordsargument skickas vidare till :class:`io.TextIOWrapper` (utom ``buffer``, som är underförstått av sammanhanget).",
+    "proposal": "Läser den aktuella filen som Unicode-text. Positionella argument och nyckelordsargument skickas vidare till :class:`io.TextIOWrapper` (utom ``buffer``, som är underförstått av sammanhanget).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
