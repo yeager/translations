@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:5bbbc3da2134aefcd060f81a552261b9:l:sv",
+    "source": "Checking ``isinstance(obj, Iterable)`` detects classes that are registered as :class:`Iterable` or that have an :meth:`~container.__iter__` method, but it does not detect classes that iterate with the :meth:`~object.__getitem__` method. The only reliable way to determine whether an object is :term:`iterable` is to call ``iter(obj)``.",
+    "previous": "Kontrollen ``isinstance(obj, Iterable)`` upptäcker klasser som är registrerade som :class:`Iterable` eller som har en :meth:`~container.__iter__`\\-metod, men den upptäcker inte klasser som itererar med :meth:`~object.__getitem__`\\-metoden. Det enda tillförlitliga sättet att avgöra om ett objekt är :term:`iterable` är att anropa ``iter(obj)``.",
+    "proposal": "Kontrollen ``isinstance(obj, Iterable)`` upptäcker klasser som är registrerade som :class:`Iterable` eller som har en :meth:`~container.__iter__`\\-metod, men den upptäcker inte klasser som itererar med :meth:`~object.__getitem__`\\-metoden. Det enda tillförlitliga sättet att avgöra om ett objekt är :term:`iterable` är att anropa ``iter(obj)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:06c280d1f691663451f56c2bebf9f92a:l:sv",
+    "source": "ABC for sized iterable container classes.",
+    "previous": "ABC för stora iterabla containerklasser.",
+    "proposal": "ABC för itererbara containerklasser som har en längd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:3af8cbbd450a99640cd14a01754bf0e1:l:sv",
+    "source": "ABC for classes that provide the :meth:`~iterator.__iter__` and :meth:`~iterator.__next__` methods.  See also the definition of :term:`iterator`.",
+    "previous": "ABC för klasser som tillhandahåller metoderna :meth:`~iterator.__iter__` och :meth:`~iterator.__next__`.  Se även definitionen av :term:`iterator`.",
+    "proposal": "ABC för klasser som tillhandahåller metoderna :meth:`~iterator.__iter__` och :meth:`~iterator.__next__`.  Se även definitionen av :term:`iterator`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:8848217dee21958412fc34d44353efd3:l:sv",
+    "source": "ABC for iterable classes that also provide the :meth:`~object.__reversed__` method.",
+    "previous": "ABC för iterabla klasser som också tillhandahåller metoden :meth:`~object.__reversed__`.",
+    "proposal": "ABC för iterabla klasser som också tillhandahåller metoden :meth:`~object.__reversed__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:7b26131f36c8069085626f0be37e034c:l:sv",
+    "source": "ABC for :term:`generator` classes that implement the protocol defined in :pep:`342` that extends :term:`iterators <iterator>` with the :meth:`~generator.send`, :meth:`~generator.throw` and :meth:`~generator.close` methods.",
+    "previous": "ABC för :term:`generator`\\-klasser som implementerar protokollet definierat i :pep:`342` som utökar :term:`iterators <iterator>` med metoderna :meth:`~generator.send`, :meth:`~generator.throw` och :meth:`~generator.close`.",
+    "proposal": "ABC för :term:`generator`\\-klasser som implementerar protokollet definierat i :pep:`342` som utökar :term:`iterators <iterator>` med metoderna :meth:`~generator.send`, :meth:`~generator.throw` och :meth:`~generator.close`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:f5468e1f0b7255287ae7645f0128e308:l:sv",
+    "source": "See :ref:`annotating-generators-and-coroutines` for details on using :class:`!Generator` in type annotations.",
+    "previous": "Se :ref:`annotating-generators-and-coroutines` för detaljer om hur man använder :class:`!Generator` i typannoteringar.",
+    "proposal": "Se :ref:`annotating-generators-and-coroutines` för detaljer om hur man använder :class:`!Generator` i typannoteringar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:3e3b0fb51744d849389247ee5f707c45:l:sv",
+    "source": "ABCs for read-only and mutable :term:`sequences <sequence>`.",
+    "previous": "ABC för skrivskyddade och muterbara :term:`sekvenser <sequence>`.",
+    "proposal": "ABC för skrivskyddade och muterbara :term:`sekvenser <sequence>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:2bcd04b6f23c5177b34dd11e5da2cf7d:l:sv",
+    "source": ":class:`!ByteString` was originally intended to be an abstract class that would serve as a supertype of both :class:`bytes` and :class:`bytearray`. However, since the ABC never had any methods, knowing that an object was an instance of :class:`!ByteString` never actually told you anything useful about the object. Other common buffer types such as :class:`memoryview` were also never understood as subtypes of :class:`!ByteString` (either at runtime or by static type checkers).",
+    "previous": ":class:`!ByteString` var ursprungligen tänkt att vara en abstrakt klass som skulle fungera som en supertype till både :class:`bytes` och :class:`bytearray`. Men eftersom ABC aldrig hade några metoder, berättade vetskapen om att ett objekt var en instans av :class:`!ByteString` aldrig något användbart om objektet. Andra vanliga bufferttyper som :class:`memoryview` uppfattades heller aldrig som subtyper av :class:`!ByteString` (varken vid körning eller av statiska typkontrollanter).",
+    "proposal": ":class:`!ByteString` var ursprungligen tänkt som en abstrakt klass som skulle fungera som en supertyp till både :class:`bytes` och :class:`bytearray`. Eftersom denna ABC aldrig hade några metoder gav vetskapen om att ett objekt var en instans av :class:`!ByteString` ingen användbar information om objektet. Andra vanliga bufferttyper som :class:`memoryview` uppfattades heller aldrig som undertyper av :class:`!ByteString`, vare sig vid körning eller av statiska typkontrollverktyg.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:0c69f9451602b67dfedc76d81d19d11e:l:sv",
+    "source": "ABCs for read-only and mutable :ref:`sets <types-set>`.",
+    "previous": "ABC för skrivskyddade och muterbara :ref:`sets <types-set>`.",
+    "proposal": "ABC för skrivskyddade och muterbara :ref:`sets <types-set>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:c3cd089322d20d9cab5a305fd609a2a6:l:sv",
+    "source": "ABCs for read-only and mutable :term:`mappings <mapping>`.",
+    "previous": "ABC för skrivskyddade och muterbara :term:`mappningar <mapping>`.",
+    "proposal": "ABC för skrivskyddade och muterbara :term:`mappningar <mapping>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:5cb1a4199cebc0fa7f784f6be5e4529e:l:sv",
+    "source": "ABCs for mapping, items, keys, and values :term:`views <dictionary view>`.",
+    "previous": "ABC för mappning, objekt, nycklar och värden :term:`views <dictionary view>`.",
+    "proposal": "ABC för :term:`vyer <dictionary view>` över mappningar, objekt, nycklar och värden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:b9d7cbb515e4a4198b7694054a1085fa:l:sv",
+    "source": "ABC for :term:`awaitable` objects, which can be used in :keyword:`await` expressions.  Custom implementations must provide the :meth:`~object.__await__` method.",
+    "previous": "ABC för :term:`awaitable`\\-objekt, som kan användas i :keyword:`await`\\-uttryck.  Anpassade implementationer måste tillhandahålla metoden :meth:`~object.__await__`.",
+    "proposal": "ABC för :term:`awaitable`\\-objekt, som kan användas i :keyword:`await`\\-uttryck.  Anpassade implementationer måste tillhandahålla metoden :meth:`~object.__await__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:a22294e780e7bc1ee509f87473aca8fa:l:sv",
+    "source": ":term:`Coroutine <coroutine>` objects and instances of the :class:`~collections.abc.Coroutine` ABC are all instances of this ABC.",
+    "previous": ":term:`Coroutine <coroutine>` objekt och instanser av :class:`~collections.abc.Coroutine` ABC är alla instanser av denna ABC.",
+    "proposal": "Objekt av typen :term:`korutin <coroutine>` och instanser av ABC:n :class:`~collections.abc.Coroutine` är alla instanser av denna ABC.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:161949b4d26d696589770d1f292840fa:l:sv",
+    "source": "ABC for :term:`coroutine` compatible classes.  These implement the following methods, defined in :ref:`coroutine-objects`: :meth:`~coroutine.send`, :meth:`~coroutine.throw`, and :meth:`~coroutine.close`.  Custom implementations must also implement :meth:`~object.__await__`.  All :class:`Coroutine` instances are also instances of :class:`Awaitable`.",
+    "previous": "ABC för :term:`coroutine`\\-kompatibla klasser.  Dessa implementerar följande metoder, definierade i :ref:`coroutine-objects`: :meth:`~coroutine.send`, :meth:`~coroutine.throw`, och :meth:`~coroutine.close`.  Anpassade implementationer måste också implementera :meth:`~object.__await__`.  Alla :class:`Coroutine`\\-instanser är också instanser av :class:`Awaitable`.",
+    "proposal": "ABC för :term:`coroutine`\\-kompatibla klasser.  Dessa implementerar följande metoder, definierade i :ref:`coroutine-objects`: :meth:`~coroutine.send`, :meth:`~coroutine.throw`, och :meth:`~coroutine.close`.  Anpassade implementationer måste också implementera :meth:`~object.__await__`.  Alla :class:`Coroutine`\\-instanser är också instanser av :class:`Awaitable`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:8a323f4c515e19b2a5d8cdf05dcd5812:l:sv",
+    "source": "See :ref:`annotating-generators-and-coroutines` for details on using :class:`!Coroutine` in type annotations. The variance and order of type parameters correspond to those of :class:`Generator`.",
+    "previous": "Se :ref:`annotating-generators-and-coroutines` för detaljer om hur man använder :class:`!Coroutine` i typannoteringar. Variansen och ordningen på typ-parametrarna motsvarar de i :class:`Generator`.",
+    "proposal": "Se :ref:`annotating-generators-and-coroutines` för detaljer om hur man använder :class:`!Coroutine` i typannoteringar. Variansen och ordningen på typparametrarna motsvarar dem i :class:`Generator`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:b597a3f42b2eff654dabe2640d220b41:l:sv",
+    "source": "ABC for classes that provide an ``__aiter__`` method.  See also the definition of :term:`asynchronous iterable`.",
+    "previous": "ABC för klasser som tillhandahåller en ``__aiter__``\\ -metod.  Se även definitionen av :term:`asynkron iterabel`.",
+    "proposal": "ABC för klasser som tillhandahåller en ``__aiter__``-metod. Se även definitionen av :term:`asynkron iterabel <asynchronous iterable>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:35e9c86ef55c8bd91b4931441ba603c4:l:sv",
+    "source": "ABC for classes that provide ``__aiter__`` and ``__anext__`` methods.  See also the definition of :term:`asynchronous iterator`.",
+    "previous": "ABC för klasser som tillhandahåller metoderna ``__aiter__`` och ``__anext__``.  Se även definitionen av :term:`asynkron iterator`.",
+    "proposal": "ABC för klasser som tillhandahåller metoderna ``__aiter__`` och ``__anext__``. Se även definitionen av :term:`asynkron iterator <asynchronous iterator>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:23b417f0790daa08ff637291a41238c6:l:sv",
+    "source": "ABC for :term:`asynchronous generator` classes that implement the protocol defined in :pep:`525` and :pep:`492`.",
+    "previous": "ABC för :term:`asynkron generator`\\-klasser som implementerar protokollet definierat i :pep:`525` och :pep:`492`.",
+    "proposal": "ABC för :term:`asynkrona generatorer <asynchronous generator>` som implementerar protokollet som definieras i :pep:`525` och :pep:`492`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:c9e7593fbd9dad316473daa879f7c3f3:l:sv",
+    "source": "See :ref:`annotating-generators-and-coroutines` for details on using :class:`!AsyncGenerator` in type annotations.",
+    "previous": "Se :ref:`annotating-generators-and-coroutines` för detaljer om hur man använder :class:`!AsyncGenerator` i typannoteringar.",
+    "proposal": "Se :ref:`annotating-generators-and-coroutines` för detaljer om hur man använder :class:`!AsyncGenerator` i typannoteringar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:096cc772ee488a907a53658348e67e47:l:sv",
+    "source": "ABC for classes that provide the :meth:`~object.__buffer__` method, implementing the :ref:`buffer protocol <bufferobjects>`. See :pep:`688`.",
+    "previous": "ABC för klasser som tillhandahåller metoden :meth:`~object.__buffer__` och som implementerar :ref:`buffer protocol <bufferobjects>`. Se :pep:`688`.",
+    "proposal": "ABC för klasser som tillhandahåller metoden :meth:`~object.__buffer__` och som implementerar :ref:`buffer protocol <bufferobjects>`. Se :pep:`688`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:005df5998fd7d83f71c53a6d65907649:l:sv",
+    "source": "Examples and Recipes",
+    "previous": "Exempel och recept",
+    "proposal": "Exempel och recept",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:1450be1e0ec7319422c69a7e50b0cf3d:l:sv",
+    "source": "ABCs allow us to ask classes or instances if they provide particular functionality, for example::",
+    "previous": "ABC gör det möjligt för oss att fråga klasser eller instanser om de tillhandahåller viss funktionalitet, till exempel::",
+    "proposal": "ABC gör det möjligt för oss att fråga klasser eller instanser om de tillhandahåller viss funktionalitet, till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:6eac6c297e3fbede0d3db5f1f4fef5c7:l:sv",
+    "source": "size = None\nif isinstance(myvar, collections.abc.Sized):\n    size = len(myvar)",
+    "previous": "size = Ingen\nif isinstance(myvar, collections.abc.Sized):\n    size = len(myvar)",
+    "proposal": "size = None\nif isinstance(myvar, collections.abc.Sized):\n    size = len(myvar)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:37de690e7f9e5afe6d6d4c43a3a0de2f:l:sv",
+    "source": "Several of the ABCs are also useful as mixins that make it easier to develop classes supporting container APIs.  For example, to write a class supporting the full :class:`Set` API, it is only necessary to supply the three underlying abstract methods: :meth:`~object.__contains__`, :meth:`~container.__iter__`, and :meth:`~object.__len__`. The ABC supplies the remaining methods such as :meth:`!__and__` and :meth:`~frozenset.isdisjoint`::",
+    "previous": "Flera av ABC:erna är också användbara som mixins som gör det enklare att utveckla klasser som stöder container-API:er.  Om du till exempel vill skriva en klass som stöder hela :class:`Set` API behöver du bara tillhandahålla de tre underliggande abstrakta metoderna: :meth:`~object.__contains__`, :meth:`~container.__iter__` och :meth:`~object.__len__`. ABC tillhandahåller de återstående metoderna som :meth:`!__and__` och :meth:`~frozenset.isdisjoint`::",
+    "proposal": "Flera av ABC:erna är också användbara som mixins som gör det enklare att utveckla klasser som stöder container-API:er. Om du till exempel vill skriva en klass som stöder hela API:et för :class:`Set` behöver du bara tillhandahålla de tre underliggande abstrakta metoderna: :meth:`~object.__contains__`, :meth:`~container.__iter__` och :meth:`~object.__len__`. ABC:n tillhandahåller de återstående metoderna, som :meth:`!__and__` och :meth:`~frozenset.isdisjoint`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:07ae0bf354c761a6c47e193673ec9f81:l:sv",
+    "source": "class ListBasedSet(collections.abc.Set):\n    ''' Alternate set implementation favoring space over speed\n        and not requiring the set elements to be hashable. '''\n    def __init__(self, iterable):\n        self.elements = lst = []\n        for value in iterable:\n            if value not in lst:\n                lst.append(value)\n\n    def __iter__(self):\n        return iter(self.elements)\n\n    def __contains__(self, value):\n        return value in self.elements\n\n    def __len__(self):\n        return len(self.elements)\n\ns1 = ListBasedSet('abcdef')\ns2 = ListBasedSet('defghi')\noverlap = s1 & s2            # The __and__() method is supported automatically",
+    "previous": "class ListBasedSet(collections.abc.Set):\n    ''' Alternate set implementation favoring space over speed\n        and not requiring the set elements to be hashable. '''\n    def __init__(self, iterable):\n        self.elements = lst = []\n        for value in iterable:\n            if value not in lst:\n                lst.append(value)\n\n    def __iter__(self):\n        return iter(self.elements)\n\n    def __contains__(self, value):\n        return value in self.elements\n\n    def __len__(self):\n        return len(self.elements)\n\ns1 = ListBasedSet('abcdef')\ns2 = ListBasedSet('defghi')\noverlap = s1 & s2            # The __and__() method is supported automatically",
+    "proposal": "class ListBasedSet(collections.abc.Set):\n    ''' Alternate set implementation favoring space over speed\n        and not requiring the set elements to be hashable. '''\n    def __init__(self, iterable):\n        self.elements = lst = []\n        for value in iterable:\n            if value not in lst:\n                lst.append(value)\n\n    def __iter__(self):\n        return iter(self.elements)\n\n    def __contains__(self, value):\n        return value in self.elements\n\n    def __len__(self):\n        return len(self.elements)\n\ns1 = ListBasedSet('abcdef')\ns2 = ListBasedSet('defghi')\noverlap = s1 & s2            # The __and__() method is supported automatically",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:6511bd84e71a474afab3d2e7a711b0a9:l:sv",
+    "source": "Notes on using :class:`Set` and :class:`MutableSet` as a mixin:",
+    "previous": "Anteckningar om hur man använder :class:`Set` och :class:`MutableSet` som mixin:",
+    "proposal": "Anteckningar om hur man använder :class:`Set` och :class:`MutableSet` som mixin:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:7f9aaa36278ea276966ef284f33ac379:l:sv",
+    "source": "Since some set operations create new sets, the default mixin methods need a way to create new instances from an :term:`iterable`. The class constructor is assumed to have a signature in the form ``ClassName(iterable)``. That assumption is factored-out to an internal :class:`classmethod` called :meth:`!_from_iterable` which calls ``cls(iterable)`` to produce a new set. If the :class:`Set` mixin is being used in a class with a different constructor signature, you will need to override :meth:`!_from_iterable` with a classmethod or regular method that can construct new instances from an iterable argument.",
+    "previous": "Eftersom vissa set-operationer skapar nya set, behöver standardmixinmetoderna ett sätt att skapa nya instanser från en :term:`iterable`. Klasskonstruktören antas ha en signatur i formen ``ClassName(iterable)``. Detta antagande faktureras ut till en intern :class:`classmethod` som kallas :meth:`!_from_iterable` som anropar ``cls(iterable)`` för att producera en ny uppsättning. Om mixinen :class:`Set` används i en klass med en annan konstruktörsignatur, måste du åsidosätta :meth:`!_from_iterable` med en klassmetod eller vanlig metod som kan konstruera nya instanser från ett iterabelt argument.",
+    "proposal": "Eftersom vissa mängdoperationer skapar nya mängder behöver standardmetoderna i mixinen ett sätt att skapa nya instanser från en :term:`iterable`. Klassens konstruktor antas ha signaturen ``ClassName(iterable)``. Detta antagande har brutits ut till en intern :class:`classmethod` med namnet :meth:`!_from_iterable` som anropar ``cls(iterable)`` för att skapa en ny mängd. Om mixinen :class:`Set` används i en klass med en annan konstruktorsignatur behöver du åsidosätta :meth:`!_from_iterable` med en klassmetod eller vanlig metod som kan skapa nya instanser från ett iterabelt argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:09695bb8c26afafe8440fe12d3dcece2:l:sv",
+    "source": "To override the comparisons (presumably for speed, as the semantics are fixed), redefine :meth:`~object.__le__` and :meth:`~object.__ge__`, then the other operations will automatically follow suit.",
+    "previous": "För att åsidosätta jämförelserna (förmodligen för snabbhetens skull, eftersom semantiken är fast), omdefiniera :meth:`~object.__le__` och :meth:`~object.__ge__`, så kommer de andra operationerna automatiskt att följa efter.",
+    "proposal": "För att åsidosätta jämförelserna (förmodligen för snabbhetens skull, eftersom semantiken är fast), omdefiniera :meth:`~object.__le__` och :meth:`~object.__ge__`, så kommer de andra operationerna automatiskt att följa efter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:f23b27211cdedf3a6e040abeaa2bbb63:l:sv",
+    "source": "`OrderedSet recipe <https://code.activestate.com/recipes/576694/>`_ for an example built on :class:`MutableSet`.",
+    "previous": "`OrderedSet recept <https://code.activestate.com/recipes/576694/>`_ för ett exempel som bygger på :class:`MutableSet`.",
+    "proposal": "`OrderedSet recept <https://code.activestate.com/recipes/576694/>`_ för ett exempel som bygger på :class:`MutableSet`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections_abc:s:5f2199eadbc10e03361810032624e294:l:sv",
+    "source": "For more about ABCs, see the :mod:`abc` module and :pep:`3119`.",
+    "previous": "Mer information om ABC finns i modulen :mod:`abc` och :pep:`3119`.",
+    "proposal": "Mer information om ABC finns i modulen :mod:`abc` och :pep:`3119`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--colorsys:s:a4b95e7faf5ad56a10a70b5a55ed7de5:l:sv",
+    "source": ":mod:`!colorsys` --- Conversions between color systems",
+    "previous": ":mod:`!colorsys` --- Konverteringar mellan färgsystem",
+    "proposal": ":mod:`!colorsys` --- Konverteringar mellan färgsystem",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--colorsys:s:840f04803c7a7260c24f5f3ecc1ac52c:l:sv",
+    "source": "**Source code:** :source:`Lib/colorsys.py`",
+    "previous": "**Källkod:** :source:`Lib/colorsys.py`",
+    "proposal": "**Källkod:** :source:`Lib/colorsys.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--colorsys:s:46185e8e2500ee658d07a56df731475f:l:sv",
+    "source": "The :mod:`!colorsys` module defines bidirectional conversions of color values between colors expressed in the RGB (Red Green Blue) color space used in computer monitors and three other coordinate systems: YIQ, HLS (Hue Lightness Saturation) and HSV (Hue Saturation Value).  Coordinates in all of these color spaces are floating-point values.  In the YIQ space, the Y coordinate is between 0 and 1, but the I and Q coordinates can be positive or negative.  In all other spaces, the coordinates are all between 0 and 1.",
+    "previous": "Modulen :mod:`!colorsys` definierar dubbelriktade omvandlingar mellan färgvärden i RGB-färgrymden (rött, grönt, blått), som används på bildskärmar, och tre andra koordinatsystem: YIQ, HLS (nyans, ljushet, mättnad) och HSV (nyans, mättnad, värde). Koordinaterna i alla dessa färgrymder är flyttal. I YIQ-färgrymden ligger Y-koordinaten mellan 0 och 1, medan I- och Q-koordinaterna kan vara positiva eller negativa. I de övriga färgrymderna ligger alla koordinater mellan 0 och 1.",
+    "proposal": "Modulen :mod:`!colorsys` definierar dubbelriktade omvandlingar mellan färgvärden i RGB-färgrymden (rött, grönt, blått), som används på bildskärmar, och tre andra koordinatsystem: YIQ, HLS (nyans, ljushet, mättnad) och HSV (nyans, mättnad, värde). Koordinaterna i alla dessa färgrymder är flyttal. I YIQ-färgrymden ligger Y-koordinaten mellan 0 och 1, medan I- och Q-koordinaterna kan vara positiva eller negativa. I de övriga färgrymderna ligger alla koordinater mellan 0 och 1.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--colorsys:s:eedf2f3b155f8c6f0f9debe0c2c623ae:l:sv",
+    "source": "The :mod:`!colorsys` module defines the following functions:",
+    "previous": "Modulen :mod:`!colorsys` definierar följande funktioner:",
+    "proposal": "Modulen :mod:`!colorsys` definierar följande funktioner:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--colorsys:s:4698d04fbd692d97300d3c11968581cf:l:sv",
+    "source": "Convert the color from RGB coordinates to YIQ coordinates.",
+    "previous": "Konvertera färgen från RGB-koordinater till YIQ-koordinater.",
+    "proposal": "Konvertera färgen från RGB-koordinater till YIQ-koordinater.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--colorsys:s:d7011113f19336021fa3a9467966d4c9:l:sv",
+    "source": "Convert the color from YIQ coordinates to RGB coordinates.",
+    "previous": "Konvertera färgen från YIQ-koordinater till RGB-koordinater.",
+    "proposal": "Konvertera färgen från YIQ-koordinater till RGB-koordinater.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--colorsys:s:a5734f5bbe9c9319a5483e1c57f427b4:l:sv",
+    "source": "Convert the color from RGB coordinates to HLS coordinates.",
+    "previous": "Konvertera färgen från RGB-koordinater till HLS-koordinater.",
+    "proposal": "Konvertera färgen från RGB-koordinater till HLS-koordinater.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--colorsys:s:05a9f955fb88f24ce49462e96d63e349:l:sv",
+    "source": "Convert the color from HLS coordinates to RGB coordinates.",
+    "previous": "Konvertera färgen från HLS-koordinater till RGB-koordinater.",
+    "proposal": "Konvertera färgen från HLS-koordinater till RGB-koordinater.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--colorsys:s:88893b0aaf16ab8da1acdb05ea52dc4a:l:sv",
+    "source": "Convert the color from RGB coordinates to HSV coordinates.",
+    "previous": "Konvertera färgen från RGB-koordinater till HSV-koordinater.",
+    "proposal": "Konvertera färgen från RGB-koordinater till HSV-koordinater.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--colorsys:s:3ffebe773d44a77b3f4963a4fd94897b:l:sv",
+    "source": "Convert the color from HSV coordinates to RGB coordinates.",
+    "previous": "Konvertera färgen från HSV-koordinater till RGB-koordinater.",
+    "proposal": "Konvertera färgen från HSV-koordinater till RGB-koordinater.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
