@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:e1ed2b7bd15f528c04356dfbd52ed74d:l:sv",
+    "source": "See also :func:`get_blocking` and :meth:`socket.socket.setblocking`.",
+    "previous": "Se även :func:`get_blocking` och :meth:`socket.socket.setblocking`.",
+    "proposal": "Se även :func:`get_blocking` och :meth:`socket.socket.setblocking`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:aefb359aec63b498aa5a3ce8e9f61303:l:sv",
+    "source": "Transfer *count* bytes from file descriptor *src*, starting from offset *offset_src*, to file descriptor *dst*, starting from offset *offset_dst*.",
+    "previous": "Överför *count* bytes från filbeskrivaren *src*, med start från offset *offset_src*, till filbeskrivaren *dst*, med start från offset *offset_dst*.",
+    "proposal": "Överför *count* bytes från filbeskrivaren *src*, med start från offset *offset_src*, till filbeskrivaren *dst*, med start från offset *offset_dst*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:078ecfcc77679005ceb487c664fc06e3:l:sv",
+    "source": "The splicing behaviour can be modified by specifying a *flags* value. Any of the following variables may used, combined using bitwise OR (the ``|`` operator):",
+    "previous": "Splicing-beteendet kan ändras genom att ange ett *flags*-värde. Någon av följande variabler kan användas och kombineras med bitvis OR (operatorn ``|``):",
+    "proposal": "Beteendet vid överföring med splice kan ändras genom att ange ett *flags*-värde. Följande värden kan kombineras med bitvis OR (operatorn ``|``):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:9f205c95f61d3d7451f5102e46fdff56:l:sv",
+    "source": "If :const:`SPLICE_F_MOVE` is specified, the kernel is asked to move pages instead of copying, but pages may still be copied if the kernel cannot move the pages from the pipe.",
+    "previous": "Om :const:`SPLICE_F_MOVE` anges ombeds kärnan att flytta sidor i stället för att kopiera, men sidor kan ändå kopieras om kärnan inte kan flytta sidorna från pipen.",
+    "proposal": "Om :const:`SPLICE_F_MOVE` anges ombeds kärnan att flytta sidor i stället för att kopiera, men sidor kan ändå kopieras om kärnan inte kan flytta sidorna från pipen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:7da6bca3f01883a8cda9ec479046a4d2:l:sv",
+    "source": "If :const:`SPLICE_F_NONBLOCK` is specified, the kernel is asked to not block on I/O. This makes the splice pipe operations nonblocking, but splice may nevertheless block because the spliced file descriptors may block.",
+    "previous": "Om :const:`SPLICE_F_NONBLOCK` anges ombeds kärnan att inte blockera vid I/O. Detta gör att splice pipe-operationerna inte blockerar, men splice kan ändå blockera eftersom de splicade filbeskrivarna kan blockera.",
+    "proposal": "Om :const:`SPLICE_F_NONBLOCK` anges ombeds kärnan att inte blockera vid I/O. Det gör röråtgärderna i splice icke-blockerande, men splice kan ändå blockera eftersom de berörda filbeskriverna kan blockera.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:2a359d760a74fef0a6976426d13f0bf9:l:sv",
+    "source": "If :const:`SPLICE_F_MORE` is specified, it hints to the kernel that more data will be coming in a subsequent splice.",
+    "previous": "Om :const:`SPLICE_F_MORE` anges, antyder det för kärnan att mer data kommer att komma i en efterföljande splice.",
+    "proposal": "Om :const:`SPLICE_F_MORE` anges, antyder det för kärnan att mer data kommer att komma i en efterföljande splice.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:e2fa8153739f5762faeb724d66fee9a7:l:sv",
+    "source": "At least one of the file descriptors must refer to a pipe. If *offset_src* is ``None``, then *src* is read from the current position; respectively for *offset_dst*. The offset associated to the file descriptor that refers to a pipe must be ``None``. The files pointed to by *src* and *dst* must reside in the same filesystem, otherwise an :exc:`OSError` is raised with :attr:`~OSError.errno` set to :const:`errno.EXDEV`.",
+    "previous": "Minst en av filbeskrivarna måste referera till en pipe. Om *offset_src* är ``None`` läses *src* från den aktuella positionen; motsvarande gäller för *offset_dst*. Den offset som är kopplad till filbeskrivaren som refererar till en pipe måste vara ``None``. Filerna som pekas ut av *src* och *dst* måste finnas i samma filsystem, annars uppstår ett :exc:`OSError` med :attr:`~OSError.errno` satt till :const:`errno.EXDEV`.",
+    "proposal": "Minst en av filbeskrivarna måste referera till en pipe. Om *offset_src* är ``None`` läses *src* från den aktuella positionen; motsvarande gäller för *offset_dst*. Den offset som är kopplad till filbeskrivaren som refererar till en pipe måste vara ``None``. Filerna som pekas ut av *src* och *dst* måste finnas i samma filsystem, annars uppstår ett :exc:`OSError` med :attr:`~OSError.errno` satt till :const:`errno.EXDEV`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:e2e727cb3ac7bdef2e073ddee93b0abc:l:sv",
+    "source": "This copy is done without the additional cost of transferring data from the kernel to user space and then back into the kernel. Additionally, some filesystems could implement extra optimizations. The copy is done as if both files are opened as binary.",
+    "previous": "Denna kopiering görs utan den extra kostnaden för att överföra data från kärnan till användarutrymmet och sedan tillbaka till kärnan. Dessutom kan vissa filsystem implementera extra optimeringar. Kopian görs som om båda filerna öppnades som binära.",
+    "proposal": "Denna kopiering görs utan den extra kostnaden för att överföra data från kärnan till användarutrymmet och sedan tillbaka till kärnan. Dessutom kan vissa filsystem implementera extra optimeringar. Kopian görs som om båda filerna öppnades som binära.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:5d23a595f5e0a14621a3eddd70e66ad1:l:sv",
+    "source": "Upon successful completion, returns the number of bytes spliced to or from the pipe. A return value of 0 means end of input. If *src* refers to a pipe, then this means that there was no data to transfer, and it would not make sense to block because there are no writers connected to the write end of the pipe.",
+    "previous": "Vid lyckad slutförande returneras antalet bytes som har skarvats till eller från röret. Ett returvärde på 0 betyder att inmatningen är avslutad. Om *src* hänvisar till en pipe betyder det att det inte fanns några data att överföra och att det inte skulle vara meningsfullt att blockera eftersom det inte finns några skrivare anslutna till skrivänden av pipen.",
+    "proposal": "Vid lyckat slutförande returneras antalet byte som överförts till eller från röret. Ett returvärde på 0 betyder att indata är slut. Om *src* hänvisar till ett rör fanns det inga data att överföra. Det vore då inte meningsfullt att blockera, eftersom inga skrivare är anslutna till rörets skrivände.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:e32efd7be8097b25cb054e4dc7243e31:l:sv",
+    "source": "The :manpage:`splice(2)` man page.",
+    "previous": "Manualsidan :manpage:`splice(2)`.",
+    "proposal": "Manualsidan :manpage:`splice(2)`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:4a4895f930107974a11bf1e0e1b71391:l:sv",
+    "source": "Read from a file descriptor *fd* into a number of mutable :term:`bytes-like objects <bytes-like object>` *buffers*. Transfer data into each buffer until it is full and then move on to the next buffer in the sequence to hold the rest of the data.",
+    "previous": "Läser från en filbeskrivare *fd* till ett antal föränderliga :term:`bytesliknande objekt <bytes-like object>` *buffertar*. Överför data till varje buffert tills den är full och gå sedan vidare till nästa buffert i sekvensen för att lagra resten av data.",
+    "proposal": "Läs från filbeskrivaren *fd* till ett antal föränderliga :term:`bytesliknande objekt <bytes-like object>` i *buffers*. Överför data till varje buffert tills den är full och gå sedan vidare till nästa buffert i sekvensen för att lagra resten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:94dfdb463532aaac0690c7e3c5a1b269:l:sv",
+    "source": "Return the process group associated with the terminal given by *fd* (an open file descriptor as returned by :func:`os.open`).",
+    "previous": "Returnerar processgruppen som är associerad med terminalen som anges av *fd* (en öppen filbeskrivare som returneras av :func:`os.open`).",
+    "proposal": "Returnerar processgruppen som är associerad med terminalen som anges av *fd* (en öppen filbeskrivare som returneras av :func:`os.open`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:02349cee4001d3e62d14e914a67576c6:l:sv",
+    "source": "Set the process group associated with the terminal given by *fd* (an open file descriptor as returned by :func:`os.open`) to *pg*.",
+    "previous": "Ställ in processgruppen som är associerad med terminalen som anges av *fd* (en öppen filbeskrivare som returneras av :func:`os.open`) till *pg*.",
+    "proposal": "Ställ in processgruppen som är associerad med terminalen som anges av *fd* (en öppen filbeskrivare som returneras av :func:`os.open`) till *pg*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:473f2f955928de955cbba90b3719f324:l:sv",
+    "source": "Return a string which specifies the terminal device associated with file descriptor *fd*.  If *fd* is not associated with a terminal device, an exception is raised.",
+    "previous": "Returnerar en sträng som anger den terminalenhet som är associerad med filbeskrivaren *fd*.  Om *fd* inte är associerad med en terminalenhet, kommer ett undantag att uppstå.",
+    "proposal": "Returnerar en sträng som anger den terminalenhet som är associerad med filbeskrivaren *fd*.  Om *fd* inte är associerad med en terminalenhet, kommer ett undantag att uppstå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:f58bdb21079a918ebd7f0accd9f83fc2:l:sv",
+    "source": "Unlock the slave pseudo-terminal device associated with the master pseudo-terminal device to which the file descriptor *fd* refers. The file descriptor *fd* is not closed upon failure.",
+    "previous": "Lås upp pseudoterminalenheten för slavar som är associerad med pseudoterminalenheten för master som filbeskrivaren *fd* hänvisar till. Filbeskrivaren *fd* stängs inte om den misslyckas.",
+    "proposal": "Lås upp den underordnade pseudoterminalenhet som hör till den överordnade pseudoterminalenhet som filbeskrivaren *fd* hänvisar till. Filbeskrivaren stängs inte om operationen misslyckas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:3f436e39988dcfc2cc66be525be93eb4:l:sv",
+    "source": "Calls the C standard library function :c:func:`unlockpt`.",
+    "previous": "Anropar C-standardbiblioteksfunktionen :c:func:`unlockpt`.",
+    "proposal": "Anropar C-standardbiblioteksfunktionen :c:func:`unlockpt`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:644f98b3efa73921479686fa2b4f6dde:l:sv",
+    "source": "Write the bytestring in *str* to file descriptor *fd*.",
+    "previous": "Skriv bytesträngen i *str* till filbeskrivaren *fd*.",
+    "proposal": "Skriv bytesträngen i *str* till filbeskrivaren *fd*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:f57c6927e2de22f7d3e04f04f4273651:l:sv",
+    "source": "Write the contents of *buffers* to file descriptor *fd*. *buffers* must be a sequence of :term:`bytes-like objects <bytes-like object>`. Buffers are processed in array order. Entire contents of the first buffer is written before proceeding to the second, and so on.",
+    "previous": "Skriv innehållet i *buffertar* till filbeskrivaren *fd*. *buffertar* måste vara en sekvens av :term:`bytesliknande objekt <bytes-like object>`. Buffertarna bearbetas i array-ordning. Hela innehållet i den första bufferten skrivs innan man går vidare till den andra, och så vidare.",
+    "proposal": "Skriv innehållet i *buffers* till filbeskrivaren *fd*. *buffers* måste vara en sekvens av :term:`bytesliknande objekt <bytes-like object>`. Buffertarna behandlas i arrayordning. Hela innehållet i den första bufferten skrivs innan nästa behandlas, och så vidare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:c32163902680c47af93e0659c89c7c11:l:sv",
+    "source": "Returns the total number of bytes actually written.",
+    "previous": "Returnerar det totala antalet bytes som faktiskt skrivits.",
+    "proposal": "Returnerar det totala antalet bytes som faktiskt skrivits.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:3fc0fd32cf15779418107699b5a80d30:l:sv",
+    "source": "Querying the size of a terminal",
+    "previous": "Fråga om storleken på en terminal",
+    "proposal": "Fråga om storleken på en terminal",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:fa57a74825b12882e6102f3346e68a9b:l:sv",
+    "source": "Return the size of the terminal window as ``(columns, lines)``, tuple of type :class:`terminal_size`.",
+    "previous": "Returnerar storleken på terminalfönstret som ``(kolumner, rader)``, tupel av typen :class:`terminal_size`.",
+    "proposal": "Returnera terminalfönstrets storlek som ``(columns, lines)``, en tupel av typen :class:`terminal_size`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:6e3e21a28582139bec9d3ca1cb25710f:l:sv",
+    "source": "The optional argument ``fd`` (default ``STDOUT_FILENO``, or standard output) specifies which file descriptor should be queried.",
+    "previous": "Det valfria argumentet ``fd`` (standard ``STDOUT_FILENO``, eller standardutdata) anger vilken filbeskrivare som ska tillfrågas.",
+    "proposal": "Det valfria argumentet ``fd`` (standard ``STDOUT_FILENO``, eller standardutdata) anger vilken filbeskrivare som ska tillfrågas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:12e5e9e305e822f435db00a4903845d1:l:sv",
+    "source": "If the file descriptor is not connected to a terminal, an :exc:`OSError` is raised.",
+    "previous": "Om filbeskrivaren inte är ansluten till en terminal, uppstår ett :exc:`OSError`.",
+    "proposal": "Om filbeskrivaren inte är ansluten till en terminal, uppstår ett :exc:`OSError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:340ca773fcae29d6c13df625241b0e17:l:sv",
+    "source": ":func:`shutil.get_terminal_size` is the high-level function which should normally be used, ``os.get_terminal_size`` is the low-level implementation.",
+    "previous": ":func:`shutil.get_terminal_size` är den högnivåfunktion som normalt bör användas, `os.get_terminal_size` är lågnivåimplementeringen.",
+    "proposal": ":func:`shutil.get_terminal_size` är högnivåfunktionen som normalt bör användas. ``os.get_terminal_size`` är lågnivåimplementationen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:8480bb4514633ae7303ef6eabcfb916f:l:sv",
+    "source": "A subclass of tuple, holding ``(columns, lines)`` of the terminal window size.",
+    "previous": "En subklass av tuple, som innehåller ``(kolumner, rader)`` av terminalfönstrets storlek.",
+    "proposal": "En underklass till tuple som innehåller ``(columns, lines)`` för terminalfönstrets storlek.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:b23c6585dbbee1cd65639c3a0a46d35d:l:sv",
+    "source": "Width of the terminal window in characters.",
+    "previous": "Terminalfönstrets bredd i tecken.",
+    "proposal": "Terminalfönstrets bredd i tecken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:f42604d5b8d127dac32da27ab825ede4:l:sv",
+    "source": "Height of the terminal window in characters.",
+    "previous": "Terminalfönstrets höjd i tecken.",
+    "proposal": "Terminalfönstrets höjd i tecken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:bf4d278f57262bb9cb8e9c796180c986:l:sv",
+    "source": "Inheritance of File Descriptors",
+    "previous": "Arv av filbeskrivare",
+    "proposal": "Arv av filbeskrivare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:9b5a84268d5c92ac3ee7c16f6c9c7b50:l:sv",
+    "source": "A file descriptor has an \"inheritable\" flag which indicates if the file descriptor can be inherited by child processes.  Since Python 3.4, file descriptors created by Python are non-inheritable by default.",
+    "previous": "En filbeskrivning har en flagga \"inheritable\" som anger om filbeskrivningen kan ärvas av underordnade processer.  Sedan Python 3.4 är filbeskrivare som skapats av Python inte ärftliga som standard.",
+    "proposal": "En filbeskrivare har en flagga ”inheritable” som anger om underordnade processer kan ärva den. Sedan Python 3.4 är filbeskrivare som skapas av Python som standard inte ärftliga.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:106135c794a2fad76ded34ada9431478:l:sv",
+    "source": "On Windows, non-inheritable handles and file descriptors are closed in child processes, except for standard streams (file descriptors 0, 1 and 2: stdin, stdout and stderr), which are always inherited.  Using :func:`spawn\\* <spawnl>` functions, all inheritable handles and all inheritable file descriptors are inherited. Using the :mod:`subprocess` module, all file descriptors except standard streams are closed, and inheritable handles are only inherited if the *close_fds* parameter is ``False``.",
+    "previous": "I Windows stängs icke-ärftliga handtag och filbeskrivare i underordnade processer, med undantag för standardströmmar (filbeskrivare 0, 1 och 2: stdin, stdout och stderr), som alltid ärvs.  Om du använder funktionerna :func:`spawn\\* <spawnl>` ärvs alla ärftliga handtag och alla ärftliga filbeskrivare. Med modulen :mod:`subprocess` stängs alla filbeskrivare utom standardströmmar, och ärftliga handtag ärvs endast om parametern *close_fds* är ``False``.",
+    "proposal": "I Windows stängs icke-ärftliga handtag och filbeskrivare i underordnade processer, med undantag för standardströmmar (filbeskrivare 0, 1 och 2: stdin, stdout och stderr), som alltid ärvs.  Om du använder funktionerna :func:`spawn\\* <spawnl>` ärvs alla ärftliga handtag och alla ärftliga filbeskrivare. Med modulen :mod:`subprocess` stängs alla filbeskrivare utom standardströmmar, och ärftliga handtag ärvs endast om parametern *close_fds* är ``False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:ba2043368c4057f076bbb8a5d6d78029:l:sv",
+    "source": "On WebAssembly platforms, the file descriptor cannot be modified.",
+    "previous": "På WebAssembly-plattformar kan fildeskriptorn inte ändras.",
+    "proposal": "På WebAssembly-plattformar kan filbeskrivaren inte ändras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:6133a1030d8f18e2f46a5d81ead144a9:l:sv",
+    "source": "Get the \"inheritable\" flag of the specified file descriptor (a boolean).",
+    "previous": "Hämta flaggan \"inheritable\" för den angivna filbeskrivaren (en boolean).",
+    "proposal": "Hämta flaggan \"inheritable\" för den angivna filbeskrivaren (en boolean).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:36dcc567d188330497ce3e3ba6625017:l:sv",
+    "source": "Set the \"inheritable\" flag of the specified file descriptor.",
+    "previous": "Ställ in flaggan \"inheritable\" för den angivna filbeskrivaren.",
+    "proposal": "Ställ in flaggan \"inheritable\" för den angivna filbeskrivaren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:623c22c938a0613c816cfd6e1bca337f:l:sv",
+    "source": "Get the \"inheritable\" flag of the specified handle (a boolean).",
+    "previous": "Hämta flaggan \"inheritable\" för det angivna handtaget (en boolean).",
+    "proposal": "Hämta flaggan \"inheritable\" för det angivna handtaget (en boolean).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:e20df4fda20ae77045c40761f1db63ed:l:sv",
+    "source": "Set the \"inheritable\" flag of the specified handle.",
+    "previous": "Ställ in flaggan \"inheritable\" för det angivna handtaget.",
+    "proposal": "Ställ in flaggan \"inheritable\" för det angivna handtaget.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:35337aa10f3b07c980f3e9215514065c:l:sv",
+    "source": "Files and Directories",
+    "previous": "Filer och kataloger",
+    "proposal": "Filer och kataloger",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:b18cc7ebf19a32820b8ed09af2b7dc16:l:sv",
+    "source": "On some Unix platforms, many of these functions support one or more of these features:",
+    "previous": "På vissa Unix-plattformar har många av dessa funktioner stöd för en eller flera av dessa funktioner:",
+    "proposal": "På vissa Unix-plattformar har många av dessa funktioner stöd för en eller flera av dessa funktioner:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:7aac6cc45946099365b08e6c0ecfb536:l:sv",
+    "source": "You can check whether or not *path* can be specified as a file descriptor for a particular function on your platform using :data:`os.supports_fd`. If this functionality is unavailable, using it will raise a :exc:`NotImplementedError`.",
+    "previous": "Du kan kontrollera om *path* kan anges som en filbeskrivare för en viss funktion på din plattform med hjälp av :data:`os.supports_fd`. Om den här funktionen inte är tillgänglig kommer den att ge upphov till ett :exc:`NotImplementedError`.",
+    "proposal": "Du kan kontrollera om *path* kan anges som en filbeskrivare för en viss funktion på din plattform med hjälp av :data:`os.supports_fd`. Om den här funktionen inte är tillgänglig kommer den att ge upphov till ett :exc:`NotImplementedError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:414eca6fae988c1476c231a75263e3ba:l:sv",
+    "source": "If the function also supports *dir_fd* or *follow_symlinks* arguments, it's an error to specify one of those when supplying *path* as a file descriptor.",
+    "previous": "Om funktionen även stöder argumenten *dir_fd* eller *follow_symlinks* är det fel att ange något av dessa när *path* anges som filbeskrivare.",
+    "proposal": "Om funktionen även stöder argumenten *dir_fd* eller *follow_symlinks* är det fel att ange något av dessa när *path* anges som filbeskrivare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:4a0c4cd8e832309405ae23b2d338f26e:l:sv",
+    "source": "You can check whether or not *dir_fd* is supported for a particular function on your platform using :data:`os.supports_dir_fd`.  If it's unavailable, using it will raise a :exc:`NotImplementedError`.",
+    "previous": "Du kan kontrollera om *dir_fd* stöds för en viss funktion på din plattform med hjälp av :data:`os.supports_dir_fd`.  Om den inte är tillgänglig, kommer användningen av den att ge upphov till ett :exc:`NotImplementedError`.",
+    "proposal": "Du kan kontrollera om *dir_fd* stöds för en viss funktion på din plattform med hjälp av :data:`os.supports_dir_fd`.  Om den inte är tillgänglig, kommer användningen av den att ge upphov till ett :exc:`NotImplementedError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
