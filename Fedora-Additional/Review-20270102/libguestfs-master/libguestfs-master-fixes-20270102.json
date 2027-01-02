@@ -1,0 +1,252 @@
+[
+  {
+    "id": 44268835,
+    "status": "verified",
+    "source": [
+      "reread partition table"
+    ],
+    "target": [
+      "läs in partitionstabellen på nytt"
+    ]
+  },
+  {
+    "id": 44268839,
+    "status": "verified",
+    "source": [
+      "set block device to read-write"
+    ],
+    "target": [
+      "gör blockenheten läs- och skrivbar"
+    ]
+  },
+  {
+    "id": 44268860,
+    "status": "verified",
+    "source": [
+      "trash all qgroup numbers and scan the metadata again with the current config"
+    ],
+    "target": [
+      "rensa alla qgroup-nummer och genomsök metadata igen med den aktuella konfigurationen"
+    ]
+  },
+  {
+    "id": 44268866,
+    "status": "verified",
+    "source": [
+      "resume a previously canceled or interrupted scrub"
+    ],
+    "target": [
+      "återuppta en tidigare inställd eller avbruten skrubbning"
+    ]
+  },
+  {
+    "id": 44268905,
+    "status": "verified",
+    "source": [
+      "copy size bytes from source to destination using dd"
+    ],
+    "target": [
+      "kopiera angivet antal byte från källa till mål med dd"
+    ]
+  },
+  {
+    "id": 44268990,
+    "status": "verified",
+    "source": [
+      "get the current umask"
+    ],
+    "target": [
+      "hämta det aktuella umask-värdet"
+    ]
+  },
+  {
+    "id": 44269093,
+    "status": "verified",
+    "source": [
+      "mapping of disk labels to devices"
+    ],
+    "target": [
+      "mappning av diskarnas etiketter till enheter"
+    ]
+  },
+  {
+    "id": 44269133,
+    "status": "verified",
+    "source": [
+      "maximum number of disks that may be added"
+    ],
+    "target": [
+      "högsta antalet diskar som får läggas till"
+    ]
+  },
+  {
+    "id": 44269186,
+    "status": "verified",
+    "source": [
+      "parse the environment and set handle flags accordingly"
+    ],
+    "target": [
+      "tolka miljön och ange handtagsflaggor i enlighet med dem"
+    ]
+  },
+  {
+    "id": 44269190,
+    "status": "verified",
+    "source": [
+      "move backup GPT header to the end of the disk"
+    ],
+    "target": [
+      "flytta säkerhetskopian av GPT-huvudet till diskens slut"
+    ]
+  },
+  {
+    "id": 44269280,
+    "status": "verified",
+    "source": [
+      "set verbose mode"
+    ],
+    "target": [
+      "ange utförligt läge"
+    ]
+  },
+  {
+    "id": 44269320,
+    "status": "verified",
+    "source": [
+      "set file mode creation mask (umask)"
+    ],
+    "target": [
+      "ange masken för filrättigheter vid skapande (umask)"
+    ]
+  },
+  {
+    "id": 44269332,
+    "status": "verified",
+    "source": [
+      "get minimum filesystem size"
+    ],
+    "target": [
+      "hämta minsta möjliga storlek på filsystemet"
+    ]
+  },
+  {
+    "id": 44269342,
+    "status": "verified",
+    "source": [
+      "get the PV UUIDs containing the volume group"
+    ],
+    "target": [
+      "hämta UUID:n för de PV:er som innehåller volymgruppen"
+    ]
+  },
+  {
+    "id": 44269378,
+    "status": "verified",
+    "source": [
+      "%s: guest filesystem shell\n%s lets you edit virtual machine filesystems\nCopyright (C) 2009-2025 Red Hat Inc.\nUsage:\n  %s [--options] cmd [: cmd : cmd ...]\nOptions:\n  -h|--cmd-help        List available commands\n  -h|--cmd-help cmd    Display detailed help on ‘cmd’\n  -a|--add image       Add image\n  --blocksize[=512|4096]\n                       Set sector size of the disk for -a option\n  -c|--connect uri     Specify libvirt URI for -d option\n  --csh                Make --listen csh-compatible\n  -d|--domain guest    Add disks from libvirt guest\n  --echo-keys          Don’t turn off echo for passphrases\n  -f|--file file       Read commands from file\n  --format[=raw|..]    Force disk format for -a option\n  --help               Display brief help\n  -i|--inspector       Automatically mount filesystems\n  --key selector       Specify a LUKS key\n  --keys-from-stdin    Read passphrases from stdin\n  --listen             Listen for remote commands\n  -m|--mount dev[:mnt[:opts[:fstype]]]\n                       Mount dev on mnt (if omitted, /)\n  --network            Enable network\n  -N|--new [filename=]type\n                       Create prepared disk (test<N>.img or filename)\n  -n|--no-sync         Don’t autosync\n  --no-dest-paths      Don’t tab-complete paths from guest fs\n  --pipe-error         Pipe commands can detect write errors\n  --progress-bars      Enable progress bars even when not interactive\n  --no-progress-bars   Disable progress bars\n  --remote[=pid]       Send commands to remote %s\n  -r|--ro              Mount read-only\n  --selinux            For backwards compat only, does nothing\n  -v|--verbose         Verbose messages\n  -V|--version         Display version and exit\n  -w|--rw              Mount read-write\n  -x                   Echo each command before executing it\n\nTo examine a disk image, ISO, hard disk, filesystem etc:\n  %s [--ro|--rw] -i -a /path/to/disk.img\nor\n  %s [--ro|--rw] -i -d name-of-libvirt-domain\n\n‘--ro’ is recommended to avoid any writes to the disk image.\n\nIf ‘-i’ option fails run again without ‘-i’ and use ‘run’ +\n‘list-filesystems’ + ‘mount’ cmds.\n\nFor more information, see the manpage %s(1).\n"
+    ],
+    "target": [
+      "%s: gästens filsystemsskal\n%s låter dig redigera virtuella maskiners filsystem\nCopyright (C) 2009–2025 Red Hat Inc.\nAnvändning:\n  %s [--options] cmd [: cmd : cmd ...]\nAlternativ:\n  -h|--cmd-help        Lista tillgängliga kommandon\n  -h|--cmd-help cmd    Visa detaljerad hjälp för ”cmd”\n  -a|--add image       Lägg till avbildning\n  --blocksize[=512|4096]\n                       Ange diskens sektorstorlek för alternativet -a\n  -c|--connect uri     Ange libvirt-URI för alternativet -d\n  --csh                Gör --listen kompatibelt med csh\n  -d|--domain guest    Lägg till diskar från libvirt-gäst\n  --echo-keys          Stäng inte av ekot för lösenfraser\n  -f|--file file       Läs kommandon från fil\n  --format[=raw|..]    Tvinga diskformat för alternativet -a\n  --help               Visa kort hjälp\n  -i|--inspector       Montera filsystem automatiskt\n  --key selector       Ange en LUKS-nyckel\n  --keys-from-stdin    Läs lösenfraser från standardinmatningen\n  --listen             Lyssna efter fjärrkommandon\n  -m|--mount dev[:mnt[:opts[:fstype]]]\n                       Montera dev på mnt (standard är /)\n  --network            Aktivera nätverk\n  -N|--new [filename=]type\n                       Skapa förberedd disk (test<N>.img eller filnamn)\n  -n|--no-sync         Inaktivera autosynkronisering\n  --no-dest-paths      Komplettera inte sökvägar från gästens filsystem\n  --pipe-error         Rörledningskommandon kan upptäcka skrivfel\n  --progress-bars      Visa förloppsindikatorer även utan interaktiv terminal\n  --no-progress-bars   Inaktivera förloppsindikatorer\n  --remote[=pid]       Skicka kommandon till fjärr-%s\n  -r|--ro              Montera skrivskyddat\n  --selinux            Endast för bakåtkompatibilitet, gör ingenting\n  -v|--verbose         Utförliga meddelanden\n  -V|--version         Visa version och avsluta\n  -w|--rw              Montera skrivbart\n  -x                   Ekoa varje kommando före körning\n\nUndersök en diskavbildning, ISO, hårddisk, filsystem osv.:\n  %s [--ro|--rw] -i -a /path/to/disk.img\neller\n  %s [--ro|--rw] -i -d name-of-libvirt-domain\n\n”--ro” rekommenderas för att undvika skrivningar till diskavbildningen.\n\nOm alternativet ”-i” misslyckas, kör igen utan ”-i” och använd\nkommandona ”run” + ”list-filesystems” + ”mount”.\n\nMer information finns i manualsidan %s(1).\n"
+    ]
+  },
+  {
+    "id": 44269380,
+    "status": "verified",
+    "source": [
+      "remote: $GUESTFISH_PID must be set to the PID of the remote process"
+    ],
+    "target": [
+      "remote: miljövariabeln $GUESTFISH_PID måste vara inställd på PID för fjärrprocessen"
+    ]
+  },
+  {
+    "id": 44269444,
+    "status": "verified",
+    "source": [
+      "‘%s’ is not a directory or has insecure owner or permissions"
+    ],
+    "target": [
+      "”%s” är inte en katalog eller har olämplig ägare eller olämpliga behörigheter"
+    ]
+  },
+  {
+    "id": 44269462,
+    "status": "verified",
+    "source": [
+      "%s: FUSE module for libguestfs\n%s lets you mount a virtual machine filesystem\nCopyright (C) 2009-2025 Red Hat Inc.\nUsage:\n  %s [--options] mountpoint\nOptions:\n  -a|--add image       Add image\n  --blocksize[=512|4096]\n                       Set sector size of the disk for -a option\n  -c|--connect uri     Specify libvirt URI for -d option\n  --dir-cache-timeout  Set readdir cache timeout (default 5 sec)\n  -d|--domain guest    Add disks from libvirt guest\n  --echo-keys          Don't turn off echo for passphrases\n  --fd=FD              Write to pipe FD when mountpoint is ready\n  --format[=raw|..]    Force disk format for -a option\n  --fuse-help          Display extra FUSE options\n  -i|--inspector       Automatically mount filesystems\n  --help               Display help message and exit\n  --key selector       Specify a LUKS key\n  --keys-from-stdin    Read passphrases from stdin\n  -m|--mount dev[:mnt[:opts[:fstype]] Mount dev on mnt (if omitted, /)\n  --no-fork            Don't daemonize\n  -n|--no-sync         Don't autosync\n  -o|--option opt      Pass extra option to FUSE\n  --pid-file filename  Write PID to filename\n  -r|--ro              Mount read-only\n  --selinux            For backwards compat only, does nothing\n  -v|--verbose         Verbose messages\n  -V|--version         Display version and exit\n  -w|--rw              Mount read-write\n  -x|--trace           Trace guestfs API calls\n"
+    ],
+    "target": [
+      "%s: FUSE-modul för libguestfs\n%s låter dig montera en virtuell maskins filsystem\nCopyright (C) 2009–2025 Red Hat Inc.\nAnvändning:\n  %s [--options] monteringspunkt\nAlternativ:\n  -a|--add image       Lägg till avbildning\n  --blocksize[=512|4096]\n                       Ange diskens sektorstorlek för alternativet -a\n  -c|--connect uri     Ange libvirt-URI för alternativet -d\n  --dir-cache-timeout  Ange timeout för readdir-cache (standard 5 sek)\n  -d|--domain guest    Lägg till diskar från libvirt-gäst\n  --echo-keys          Stäng inte av ekot för lösenfraser\n  --fd=FD              Skriv till rör-FD när monteringspunkten är klar\n  --format[=raw|..]    Tvinga diskformat för alternativet -a\n  --fuse-help          Visa extra FUSE-alternativ\n  -i|--inspector       Montera filsystem automatiskt\n  --help               Visa hjälp och avsluta\n  --key selector       Ange en LUKS-nyckel\n  --keys-from-stdin    Läs lösenfraser från standard in\n  -m|--mount dev[:mnt[:opts[:fstype]] Montera dev på mnt (standard är /)\n  --no-fork            Kör inte som demon\n  -n|--no-sync         Inaktivera autosynkronisering\n  -o|--option opt      Skicka extra alternativ till FUSE\n  --pid-file filename  Skriv PID till filnamnet\n  -r|--ro              Montera skrivskyddat\n  --selinux            Endast för bakåtkompatibilitet, gör ingenting\n  -v|--verbose         Utförliga meddelanden\n  -V|--version         Visa version och avsluta\n  -w|--rw              Montera skrivbart\n  -x|--trace           Spåra anrop till guestfs-API:t\n"
+    ]
+  },
+  {
+    "id": 44269467,
+    "status": "verified",
+    "source": [
+      "%s: clean up a mounted filesystem\nCopyright (C) 2013 Red Hat Inc.\nUsage:\n  %s [--fd=FD] mountpoint\nOptions:\n  --fd=FD              Pipe file descriptor to monitor\n  --help               Display help message and exit\n  -q|--quiet           Don't print fusermount errors\n  --no-retry           Don't retry fusermount\n  --retry=N            Retry fusermount N times (default: 5)\n  -v|--verbose         Verbose messages\n  -V|--version         Display version and exit\n"
+    ],
+    "target": [
+      "%s: rensa upp efter ett monterat filsystem\nCopyright (C) 2013 Red Hat Inc.\nAnvändning:\n  %s [--fd=FD] monteringspunkt\nAlternativ:\n  --fd=FD              Rörfilbeskrivare att övervaka\n  --help               Visa hjälp och avsluta\n  -q|--quiet           Skriv inte ut fel från fusermount\n  --no-retry           Försök inte fusermount igen\n  --retry=N            Försök fusermount N gånger (standard: 5)\n  -v|--verbose         Utförliga meddelanden\n  -V|--version         Visa version och avsluta\n"
+    ]
+  },
+  {
+    "id": 44269583,
+    "status": "verified",
+    "source": [
+      "qemu-img info command produced no output, but didn't return an error status code"
+    ],
+    "target": [
+      "kommandot qemu-img info gav inga utdata men returnerade ingen felstatuskod"
+    ]
+  },
+  {
+    "id": 44269601,
+    "status": "verified",
+    "source": [
+      "unable to parse capabilities XML returned by libvirt"
+    ],
+    "target": [
+      "kunde inte tolka XML för kapabiliteter som returnerades av libvirt"
+    ]
+  },
+  {
+    "id": 44269605,
+    "status": "verified",
+    "source": [
+      "unable to parse domain capabilities XML returned by libvirt"
+    ],
+    "target": [
+      "kunde inte tolka XML för domänkapabiliteter som returnerades av libvirt"
+    ]
+  },
+  {
+    "id": 44269632,
+    "status": "verified",
+    "source": [
+      "%s: disk is marked <readonly/> in libvirt XML, and readonlydisk was set to \"error\""
+    ],
+    "target": [
+      "%s: disken är markerad som <readonly/> i libvirt-XML och parametern readonlydisk är inställd på ”error”"
+    ]
+  },
+  {
+    "id": 44269693,
+    "status": "verified",
+    "source": [
+      "%s: Run a rescue shell on a virtual machine\nCopyright (C) 2009-2025 Red Hat Inc.\nUsage:\n  %s [--options] -d domname\n  %s [--options] -a disk.img [-a disk.img ...]\nOptions:\n  -a|--add image       Add image\n  --append kernelopts  Append kernel options\n  --blocksize[=512|4096]\n                       Set sector size of the disk for -a option\n  -c|--connect uri     Specify libvirt URI for -d option\n  -d|--domain guest    Add disks from libvirt guest\n  -e ^x|none           Set or disable escape key (default ^])\n  --format[=raw|..]    Force disk format for -a option\n  --help               Display brief help\n  -i|--inspector       Automatically mount filesystems\n  -m|--mount dev[:mnt[:opts[:fstype]] Mount dev on mnt (if omitted, /)\n  --memsize MB         Set memory size in megabytes\n  --network            Enable network\n  -r|--ro              Access read-only\n  --scratch[=N]        Add scratch disk(s)\n  --selinux            For backwards compat only, does nothing\n  --smp N              Enable SMP with N >= 2 virtual CPUs\n  -v|--verbose         Verbose messages\n  -V|--version         Display version and exit\n  -w|--rw              Mount read-write\n  -x                   Trace libguestfs API calls\nFor more information, see the manpage %s(1).\n"
+    ],
+    "target": [
+      "%s: kör ett räddningsskal på en virtuell maskin\nCopyright (C) 2009–2025 Red Hat Inc.\nAnvändning:\n  %s [--options] -d domnamn\n  %s [--options] -a disk.img [-a disk.img ...]\nAlternativ:\n  -a|--add image       Lägg till avbildning\n  --append kernelopts  Lägg till kärnalternativ\n  --blocksize[=512|4096]\n                       Ange diskens sektorstorlek för alternativet -a\n  -c|--connect uri     Ange libvirt-URI för -d\n  -d|--domain guest    Lägg till diskar från libvirt-gäst\n  -e ^x|none           Ange eller inaktivera escape-tangent (standard ^])\n  --format[=raw|..]    Tvinga diskformat för alternativet -a\n  --help               Visa kort hjälp\n  -i|--inspector       Montera filsystem automatiskt\n  -m|--mount dev[:mnt[:opts[:fstype]] Montera dev på mnt (standard är /)\n  --memsize MB         Ange minnesstorlek i megabyte\n  --network            Aktivera nätverk\n  -r|--ro              Ge skrivskyddad åtkomst\n  --scratch[=N]        Lägg till arbetsdisk(ar)\n  --selinux            Endast för bakåtkompatibilitet, gör ingenting\n  --smp N              Aktivera SMP med N >= 2 virtuella processorer\n  -v|--verbose         Utförliga meddelanden\n  -V|--version         Visa version och avsluta\n  -w|--rw              Montera skrivbart\n  -x                   Spåra anrop till libguestfs-API:t\nMer information finns i manualsidan %s(1).\n"
+    ]
+  },
+  {
+    "id": 44269707,
+    "status": "verified",
+    "source": [
+      "libguestfs-test-tool: interactive test tool\nCopyright (C) 2009-2025 Red Hat Inc.\nUsage:\n  libguestfs-test-tool [--options]\nOptions:\n  --help         Display usage\n  --qemudir dir  Specify QEMU source directory\n  --qemu qemu    Specify QEMU binary\n  --timeout n\n  -t n           Set launch timeout (default: %d seconds)\n  --version\n  -V             Display libguestfs version and exit\n"
+    ],
+    "target": [
+      "libguestfs-test-tool: interaktivt testverktyg\nCopyright (C) 2009–2025 Red Hat Inc.\nAnvändning:\n  libguestfs-test-tool [--options]\nAlternativ:\n  --help         Visa användning\n  --qemudir dir  Ange QEMU-källkatalog\n  --qemu qemu    Ange QEMU-binärfil\n  --timeout n    Ange tidsgräns\n  -t n           Ange starttimeout (standard: %d sekunder)\n  --version      Visa version\n  -V             Visa libguestfs-version och avsluta\n"
+    ]
+  }
+]
