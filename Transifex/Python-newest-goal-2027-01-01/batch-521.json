@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:97f7ff606bf50ca6a17543c619d4390a:l:sv",
+    "source": "import urllib.parse\nimport urllib.request\n\nurl = 'http://www.someserver.com/cgi-bin/register.cgi'\nuser_agent = 'Mozilla/5.0 (Windows NT 6.1; Win64; x64)'\nvalues = {'name': 'Michael Foord',\n          'location': 'Northampton',\n          'language': 'Python' }\nheaders = {'User-Agent': user_agent}\n\ndata = urllib.parse.urlencode(values)\ndata = data.encode('ascii')\nreq = urllib.request.Request(url, data, headers)\nwith urllib.request.urlopen(req) as response:\n   the_page = response.read()",
+    "previous": "import urllib.parse\nimport urllib.request\n\nurl = 'http://www.someserver.com/cgi-bin/register.cgi'\nuser_agent = 'Mozilla/5.0 (Windows NT 6.1; Win64; x64)'\nvalues = {'name': 'Michael Foord',\n          'location': 'Northampton',\n          'language': 'Python' }\nheaders = {'User-Agent': user_agent}\n\ndata = urllib.parse.urlencode(values)\ndata = data.encode('ascii')\nreq = urllib.request.Request(url, data, headers)\nwith urllib.request.urlopen(req) as response:\n   the_page = response.read()",
+    "proposal": "import urllib.parse\nimport urllib.request\n\nurl = 'http://www.someserver.com/cgi-bin/register.cgi'\nuser_agent = 'Mozilla/5.0 (Windows NT 6.1; Win64; x64)'\nvalues = {'name': 'Michael Foord',\n          'location': 'Northampton',\n          'language': 'Python' }\nheaders = {'User-Agent': user_agent}\n\ndata = urllib.parse.urlencode(values)\ndata = data.encode('ascii')\nreq = urllib.request.Request(url, data, headers)\nwith urllib.request.urlopen(req) as response:\n   the_page = response.read()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:6833718dcdc11d9d8cc4cc4e7fbec54c:l:sv",
+    "source": "The response also has two useful methods. See the section on `info and geturl`_ which comes after we have a look at what happens when things go wrong.",
+    "previous": "Svaret har också två användbara metoder. Se avsnittet om `info och geturl`_ som kommer efter att vi har tittat på vad som händer när saker och ting går fel.",
+    "proposal": "Svaret har också två användbara metoder. Se avsnittet om `info och geturl <info and geturl>`_ efter genomgången av vad som händer när något går fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:0c80025ef9f9cca5f69a839a55052237:l:sv",
+    "source": "Handling Exceptions",
+    "previous": "Hantering av undantag",
+    "proposal": "Hantering av undantag",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:e5c60f8564dd524a8c5d44df5388c72a:l:sv",
+    "source": "*urlopen* raises :exc:`~urllib.error.URLError` when it cannot handle a response (though as usual with Python APIs, built-in exceptions such as :exc:`ValueError`, :exc:`TypeError` etc. may also be raised).",
+    "previous": "*urlopen* ger upphov till :exc:`~urllib.error.URLError` när det inte kan hantera ett svar (men som vanligt med Python API:er kan inbyggda undantag som :exc:`ValueError`, :exc:`TypeError` etc. också ges upphov till).",
+    "proposal": "*urlopen* ger upphov till :exc:`~urllib.error.URLError` när funktionen inte kan hantera ett svar. Som vanligt med Pythons API:er kan även inbyggda undantag som :exc:`ValueError` och :exc:`TypeError` uppstå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:7ec1247d4d863f3ccc9558c1629ea187:l:sv",
+    "source": ":exc:`~urllib.error.HTTPError` is the subclass of :exc:`~urllib.error.URLError` raised in the specific case of HTTP URLs.",
+    "previous": ":exc:`~urllib.error.HTTPError` är underklassen till :exc:`~urllib.error.URLError` som uppstår i det specifika fallet med HTTP-URL:er.",
+    "proposal": ":exc:`~urllib.error.HTTPError` är underklassen till :exc:`~urllib.error.URLError` som uppstår i det specifika fallet med HTTP-URL:er.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:ef8d439b6f1dc4bb612fcff704b5a0fe:l:sv",
+    "source": "The exception classes are exported from the :mod:`urllib.error` module.",
+    "previous": "Undantagsklasserna exporteras från modulen :mod:`urllib.error`.",
+    "proposal": "Undantagsklasserna exporteras från modulen :mod:`urllib.error`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:8577d6b44a00cda35ba904d397b50c76:l:sv",
+    "source": "URLError",
+    "previous": "URLError",
+    "proposal": "URLError",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:dfcf19c1d4fce8a9e8a03e7a4f279ec2:l:sv",
+    "source": "Often, URLError is raised because there is no network connection (no route to the specified server), or the specified server doesn't exist.  In this case, the exception raised will have a 'reason' attribute, which is a tuple containing an error code and a text error message.",
+    "previous": "Ofta uppstår URLError på grund av att det inte finns någon nätverksanslutning (ingen väg till den angivna servern) eller att den angivna servern inte existerar.  I detta fall kommer det undantag som uppstår att ha ett \"reason\"-attribut, som är en tupel som innehåller en felkod och ett textfelmeddelande.",
+    "proposal": "Ofta uppstår URLError på grund av att det inte finns någon nätverksanslutning (ingen väg till den angivna servern) eller att den angivna servern inte existerar.  I detta fall kommer det undantag som uppstår att ha ett \"reason\"-attribut, som är en tupel som innehåller en felkod och ett felmeddelande i textform.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:4ec0ac2859ae3877599ebe29b644e798:l:sv",
+    "source": "e.g. ::",
+    "previous": "t.ex. ::",
+    "proposal": "t.ex. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:a02df80deeece8fdb6b4301f57ff433c:l:sv",
+    "source": "HTTPError",
+    "previous": "HTTPError",
+    "proposal": "HTTPError",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:4224ea42db45c632acef6d5edabc6ada:l:sv",
+    "source": "Every HTTP response from the server contains a numeric \"status code\". Sometimes the status code indicates that the server is unable to fulfil the request. The default handlers will handle some of these responses for you (for example, if the response is a \"redirection\" that requests the client fetch the document from a different URL, urllib will handle that for you). For those it can't handle, urlopen will raise an :exc:`~urllib.error.HTTPError`. Typical errors include '404' (page not found), '403' (request forbidden), and '401' (authentication required).",
+    "previous": "Varje HTTP-svar från servern innehåller en numerisk \"statuskod\". Ibland indikerar statuskoden att servern inte kan uppfylla begäran. Standardhanterarna kommer att hantera vissa av dessa svar åt dig (om svaret till exempel är en \"omdirigering\" som begär att klienten hämtar dokumentet från en annan URL, kommer urllib att hantera det åt dig). För de som inte kan hanteras kommer urlopen att skapa ett :exc:`~urllib.error.HTTPError`. Typiska fel är '404' (sidan hittades inte), '403' (begäran förbjuden) och '401' (autentisering krävs).",
+    "proposal": "Varje HTTP-svar från servern innehåller en numerisk \"statuskod\". Ibland indikerar statuskoden att servern inte kan uppfylla begäran. Standardhanterarna kommer att hantera vissa av dessa svar åt dig (om svaret till exempel är en \"omdirigering\" som begär att klienten hämtar dokumentet från en annan URL, kommer urllib att hantera det åt dig). För de som inte kan hanteras kommer urlopen att skapa ett :exc:`~urllib.error.HTTPError`. Typiska fel är '404' (sidan hittades inte), '403' (begäran förbjuden) och '401' (autentisering krävs).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:c52aaa0f16c9d1a26647e1c62fabafe5:l:sv",
+    "source": "See section 10 of :rfc:`2616` for a reference on all the HTTP error codes.",
+    "previous": "Se avsnitt 10 i :rfc:`2616` för en referens till alla HTTP-felkoder.",
+    "proposal": "Se avsnitt 10 i :rfc:`2616` för en referens till alla HTTP-felkoder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:076a4c77378102bd25fa5100cb06bc69:l:sv",
+    "source": "The :exc:`~urllib.error.HTTPError` instance raised will have an integer 'code' attribute, which corresponds to the error sent by the server.",
+    "previous": "Den :exc:`~urllib.error.HTTPError`\\-instans som skapas kommer att ha ett heltalsattribut 'code', som motsvarar det fel som skickas av servern.",
+    "proposal": "Instansen av :exc:`~urllib.error.HTTPError` som skapas har ett heltalsattribut, ’code’, som motsvarar felet som servern skickar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:e32e287cd7eae8b20c8951f865747986:l:sv",
+    "source": "Error Codes",
+    "previous": "Felkoder",
+    "proposal": "Felkoder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:fa87ce862d65ddc2b76f6acb57c66b48:l:sv",
+    "source": "Because the default handlers handle redirects (codes in the 300 range), and codes in the 100--299 range indicate success, you will usually only see error codes in the 400--599 range.",
+    "previous": "Eftersom standardhanterarna hanterar omdirigeringar (koder i intervallet 300), och koder i intervallet 100-299 indikerar framgång, kommer du vanligtvis bara att se felkoder i intervallet 400-599.",
+    "proposal": "Eftersom standardhanterarna hanterar omdirigeringar (koder i 300-intervallet) och koder i intervallet 100–299 anger att något lyckades, ser du vanligtvis bara felkoder i intervallet 400–599.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:15ff643190443e1b77b38f13d9e20b07:l:sv",
+    "source": ":attr:`http.server.BaseHTTPRequestHandler.responses` is a useful dictionary of response codes that shows all the response codes used by :rfc:`2616`. An excerpt from the dictionary is shown below ::",
+    "previous": ":attr:`http.server.BaseHTTPRequestHandler.responses` är en användbar ordbok över svarskoder som visar alla de svarskoder som används av :rfc:`2616`. Ett utdrag från ordlistan visas nedan ::",
+    "proposal": ":attr:`http.server.BaseHTTPRequestHandler.responses` är en användbar ordbok över svarskoder som visar alla de svarskoder som används av :rfc:`2616`. Ett utdrag från ordlistan visas nedan ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:2a97b8d74515f4016376ebec803be391:l:sv",
+    "source": "responses = {\n    ...\n    <HTTPStatus.OK: 200>: ('OK', 'Request fulfilled, document follows'),\n    ...\n    <HTTPStatus.FORBIDDEN: 403>: ('Forbidden',\n                                  'Request forbidden -- authorization will '\n                                  'not help'),\n    <HTTPStatus.NOT_FOUND: 404>: ('Not Found',\n                                  'Nothing matches the given URI'),\n    ...\n    <HTTPStatus.IM_A_TEAPOT: 418>: (\"I'm a Teapot\",\n                                    'Server refuses to brew coffee because '\n                                    'it is a teapot'),\n    ...\n    <HTTPStatus.SERVICE_UNAVAILABLE: 503>: ('Service Unavailable',\n                                            'The server cannot process the '\n                                            'request due to a high load'),\n    ...\n    }",
+    "previous": "svar = {\n    ...\n    <HTTPStatus.OK: 200>: ('OK', 'Begäran uppfylld, dokumentet följer'),\n    ...\n    <HTTPStatus.FORBIDDEN: 403>: ('Förbjuden',\n                                  'Begäran förbjuden -- auktorisering kommer '\n                                  'inte hjälpa'),\n    <HTTPStatus.NOT_FOUND: 404>: ('Hittades inte',\n                                  \"Inget matchar den angivna URI:n\"),\n    ...\n    <HTTPStatus.IM_A_TEAPOT: 418>: (\"Jag är en tekanna\",\n                                    \"Servern vägrar att brygga kaffe eftersom '\n                                    'den är en tekanna'),\n    ...\n    <HTTPStatus.SERVICE_UNAVAILABLE: 503>: ('Tjänsten är inte tillgänglig',\n                                            'Servern kan inte behandla '\n                                            'begäran på grund av hög belastning'),\n    ...\n    }",
+    "proposal": "responses = {\n    ...\n    <HTTPStatus.OK: 200>: ('OK', 'Request fulfilled, document follows'),\n    ...\n    <HTTPStatus.FORBIDDEN: 403>: ('Forbidden',\n                                  'Request forbidden -- authorization will '\n                                  'not help'),\n    <HTTPStatus.NOT_FOUND: 404>: ('Not Found',\n                                  'Nothing matches the given URI'),\n    ...\n    <HTTPStatus.IM_A_TEAPOT: 418>: (\"I'm a Teapot\",\n                                    'Server refuses to brew coffee because '\n                                    'it is a teapot'),\n    ...\n    <HTTPStatus.SERVICE_UNAVAILABLE: 503>: ('Service Unavailable',\n                                            'The server cannot process the '\n                                            'request due to a high load'),\n    ...\n    }",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:8e41f976886e1d16fb2755a119d86219:l:sv",
+    "source": "When an error is raised the server responds by returning an HTTP error code *and* an error page. You can use the :exc:`~urllib.error.HTTPError` instance as a response on the page returned. This means that as well as the code attribute, it also has read, geturl, and info, methods as returned by the ``urllib.response`` module::",
+    "previous": "När ett fel uppstår svarar servern genom att returnera en HTTP-felkod *och* en felsida. Du kan använda :exc:`~urllib.error.HTTPError`\\-instansen som ett svar på den returnerade sidan. Detta innebär att förutom kodattributet har den också metoderna read, geturl och info, som returneras av modulen ``urllib.response``::",
+    "proposal": "När ett fel uppstår svarar servern med både en HTTP-felkod *och* en felsida. Du kan använda instansen av :exc:`~urllib.error.HTTPError` som svar för den returnerade sidan. Det innebär att den utöver attributet code också har metoderna read, geturl och info som tillhandahålls av modulen ``urllib.response``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:141a307a53cce2e485e02403b1502ecd:l:sv",
+    "source": ">>> req = urllib.request.Request('http://www.python.org/fish.html')\n>>> try:\n...     urllib.request.urlopen(req)\n... except urllib.error.HTTPError as e:\n...     print(e.code)\n...     print(e.read())\n...\n404\nb'<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\"\n  \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\\n\\n\\n<html\n  ...\n  <title>Page Not Found</title>\\n\n  ...",
+    "previous": ">>> req = urllib.request.Request('http://www.python.org/fish.html')\n>>> try:\n...     urllib.request.urlopen(req)\n... except urllib.error.HTTPError as e:\n...     print(e.code)\n...     print(e.read())\n...\n404\nb'<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\"\n  \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\\n\\n\\n<html\n  ...\n  <title>Page Not Found</title>\\n\n  ...",
+    "proposal": ">>> req = urllib.request.Request('http://www.python.org/fish.html')\n>>> try:\n...     urllib.request.urlopen(req)\n... except urllib.error.HTTPError as e:\n...     print(e.code)\n...     print(e.read())\n...\n404\nb'<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\"\n  \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">\\n\\n\\n<html\n  ...\n  <title>Page Not Found</title>\\n\n  ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:720806277368820ec8f03bf39594d8cb:l:sv",
+    "source": "Wrapping it Up",
+    "previous": "Avslutning",
+    "proposal": "Avslutning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:2aa1bc8f0a224499cbafb182d3aa7588:l:sv",
+    "source": "So if you want to be prepared for :exc:`~urllib.error.HTTPError` *or* :exc:`~urllib.error.URLError` there are two basic approaches. I prefer the second approach.",
+    "previous": "Så om du vill vara beredd på :exc:`~urllib.error.HTTPError` *eller* :exc:`~urllib.error.URLError` finns det två grundläggande tillvägagångssätt. Jag föredrar det andra tillvägagångssättet.",
+    "proposal": "Så om du vill vara beredd på :exc:`~urllib.error.HTTPError` *eller* :exc:`~urllib.error.URLError` finns det två grundläggande tillvägagångssätt. Jag föredrar det andra tillvägagångssättet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:7f28592df47098f209bbd29d6c981621:l:sv",
+    "source": "Number 1",
+    "previous": "Nummer 1",
+    "proposal": "Nummer 1",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:42d140e5fba9c6f978f41915310b44af:l:sv",
+    "source": "from urllib.request import Request, urlopen\nfrom urllib.error import URLError, HTTPError\nreq = Request(someurl)\ntry:\n    response = urlopen(req)\nexcept HTTPError as e:\n    print('The server couldn\\'t fulfill the request.')\n    print('Error code: ', e.code)\nexcept URLError as e:\n    print('We failed to reach a server.')\n    print('Reason: ', e.reason)\nelse:\n    # everything is fine",
+    "previous": "from urllib.request import Request, urlopen\nfrom urllib.error import URLError, HTTPError\nreq = Request(someurl)\ntry:\n    response = urlopen(req)\nexcept HTTPError as e:\n    print('The server couldn\\'t fulfill the request.')\n    print('Error code: ', e.code)\nexcept URLError as e:\n    print('We failed to reach a server.')\n    print('Reason: ', e.reason)\nelse:\n    # everything is fine",
+    "proposal": "from urllib.request import Request, urlopen\nfrom urllib.error import URLError, HTTPError\nreq = Request(someurl)\ntry:\n    response = urlopen(req)\nexcept HTTPError as e:\n    print('The server couldn\\'t fulfill the request.')\n    print('Error code: ', e.code)\nexcept URLError as e:\n    print('We failed to reach a server.')\n    print('Reason: ', e.reason)\nelse:\n    # everything is fine",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:dc775a4210d2a2b10e6165ec92784d5c:l:sv",
+    "source": "The ``except HTTPError`` *must* come first, otherwise ``except URLError`` will *also* catch an :exc:`~urllib.error.HTTPError`.",
+    "previous": "``except HTTPError`` *måste* komma först, annars kommer ``except URLError`` *också* att fånga ett :exc:`~urllib.error.HTTPError`.",
+    "proposal": "``except HTTPError`` *måste* komma först, annars kommer ``except URLError`` *också* att fånga ett :exc:`~urllib.error.HTTPError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:7f6ee5a8b2fcac07291a06e6380960a3:l:sv",
+    "source": "Number 2",
+    "previous": "Nummer 2",
+    "proposal": "Nummer 2",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:d4fbb2953b772c567bb2ffcf19dbcf74:l:sv",
+    "source": "from urllib.request import Request, urlopen\nfrom urllib.error import URLError\nreq = Request(someurl)\ntry:\n    response = urlopen(req)\nexcept URLError as e:\n    if hasattr(e, 'reason'):\n        print('We failed to reach a server.')\n        print('Reason: ', e.reason)\n    elif hasattr(e, 'code'):\n        print('The server couldn\\'t fulfill the request.')\n        print('Error code: ', e.code)\nelse:\n    # everything is fine",
+    "previous": "from urllib.request import Request, urlopen\nfrom urllib.error import URLError\nreq = Request(someurl)\ntry:\n    response = urlopen(req)\nexcept URLError as e:\n    if hasattr(e, 'reason'):\n        print('We failed to reach a server.')\n        print('Reason: ', e.reason)\n    elif hasattr(e, 'code'):\n        print('The server couldn\\'t fulfill the request.')\n        print('Error code: ', e.code)\nelse:\n    # everything is fine",
+    "proposal": "from urllib.request import Request, urlopen\nfrom urllib.error import URLError\nreq = Request(someurl)\ntry:\n    response = urlopen(req)\nexcept URLError as e:\n    if hasattr(e, 'reason'):\n        print('We failed to reach a server.')\n        print('Reason: ', e.reason)\n    elif hasattr(e, 'code'):\n        print('The server couldn\\'t fulfill the request.')\n        print('Error code: ', e.code)\nelse:\n    # everything is fine",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:a69a5d318d6963136ae44198b059ea98:l:sv",
+    "source": "info and geturl",
+    "previous": "info och geturl",
+    "proposal": "info och geturl",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:6988e4736baacceb66f2208e28273f58:l:sv",
+    "source": "The response returned by urlopen (or the :exc:`~urllib.error.HTTPError` instance) has two useful methods :meth:`!info` and :meth:`!geturl` and is defined in the module :mod:`urllib.response`.",
+    "previous": "Svaret som returneras av urlopen (eller instansen :exc:`~urllib.error.HTTPError`) har två användbara metoder :meth:`!info` och :meth:`!geturl` och definieras i modulen :mod:`urllib.response`.",
+    "proposal": "Svaret som returneras av urlopen (eller instansen :exc:`~urllib.error.HTTPError`) har två användbara metoder :meth:`!info` och :meth:`!geturl` och definieras i modulen :mod:`urllib.response`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:ac6e635ff6416c0ebe0138430a106bb2:l:sv",
+    "source": "**geturl** - this returns the real URL of the page fetched. This is useful because ``urlopen`` (or the opener object used) may have followed a redirect. The URL of the page fetched may not be the same as the URL requested.",
+    "previous": "**geturl** - returnerar den riktiga URL:en för den hämtade sidan. Detta är användbart eftersom ``urlopen`` (eller det öppningsobjekt som används) kan ha följt en omdirigering. URL:en för den hämtade sidan kanske inte är densamma som den begärda URL:en.",
+    "proposal": "**geturl** - returnerar den faktiska URL:en för den hämtade sidan. Detta är användbart eftersom ``urlopen`` (eller det öppningsobjekt som används) kan ha följt en omdirigering. URL:en för den hämtade sidan kanske inte är densamma som den begärda URL:en.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:db89f419e7f45acdd2b87790c3e3faba:l:sv",
+    "source": "**info** - this returns a dictionary-like object that describes the page fetched, particularly the headers sent by the server. It is currently an :class:`http.client.HTTPMessage` instance.",
+    "previous": "**info** - detta returnerar ett ordboksliknande objekt som beskriver den hämtade sidan, särskilt de rubriker som skickats av servern. Det är för närvarande en instans av :class:`http.client.HTTPMessage`.",
+    "proposal": "**info** - detta returnerar ett ordboksliknande objekt som beskriver den hämtade sidan, särskilt de HTTP-huvuden som skickats av servern. Det är för närvarande en instans av :class:`http.client.HTTPMessage`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:7fbd7ad03f232c2f46a76eb385aab847:l:sv",
+    "source": "Typical headers include 'Content-length', 'Content-type', and so on. See the `Quick Reference to HTTP Headers <https://jkorpela.fi/http.html>`_ for a useful listing of HTTP headers with brief explanations of their meaning and use.",
+    "previous": "Typiska rubriker är \"Content-length\", \"Content-type\" och så vidare. I `Quick Reference to HTTP Headers <https://jkorpela.fi/http.html>`_ finns en användbar lista över HTTP-rubriker med korta förklaringar av deras betydelse och användning.",
+    "proposal": "Typiska HTTP-huvuden är \"Content-length\", \"Content-type\" och så vidare. I `Quick Reference to HTTP Headers <https://jkorpela.fi/http.html>`_ finns en användbar lista över HTTP-huvuden med korta förklaringar av deras betydelse och användning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:640e04d7ea0cd846cbc76949b101cd15:l:sv",
+    "source": "Openers and Handlers",
+    "previous": "Öppnare och hanterare",
+    "proposal": "Öppnare och hanterare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:ec2d7afa39a7e4abaa6cf6a96049a0a0:l:sv",
+    "source": "When you fetch a URL you use an opener (an instance of the perhaps confusingly named :class:`urllib.request.OpenerDirector`). Normally we have been using the default opener - via ``urlopen`` - but you can create custom openers. Openers use handlers. All the \"heavy lifting\" is done by the handlers. Each handler knows how to open URLs for a particular URL scheme (http, ftp, etc.), or how to handle an aspect of URL opening, for example HTTP redirections or HTTP cookies.",
+    "previous": "När du hämtar en URL använder du en öppnare (en instans av den kanske förvirrande benämnda :class:`urllib.request.OpenerDirector`). Normalt har vi använt standardöppnaren - via ``urlopen`` - men du kan skapa egna öppnare. Öppnare använder hanterare. Alla \"tunga lyft\" görs av hanterarna. Varje hanterare vet hur man öppnar URL:er för ett visst URL-schema (http, ftp, etc.), eller hur man hanterar en aspekt av URL-öppning, till exempel HTTP-omdirigeringar eller HTTP-cookies.",
+    "proposal": "När du hämtar en URL använder du en öppnare (en instans av den kanske förvirrande benämnda :class:`urllib.request.OpenerDirector`). Normalt har vi använt standardöppnaren - via ``urlopen`` - men du kan skapa egna öppnare. Öppnare använder hanterare. Det är hanterarna som utför det mesta av arbetet. Varje hanterare vet hur man öppnar URL:er för ett visst URL-schema (http, ftp, etc.), eller hur man hanterar en aspekt av URL-öppning, till exempel HTTP-omdirigeringar eller HTTP-cookies.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:58f5c583da46809a9f58e2b175708d63:l:sv",
+    "source": "You will want to create openers if you want to fetch URLs with specific handlers installed, for example to get an opener that handles cookies, or to get an opener that does not handle redirections.",
+    "previous": "Du behöver skapa öppnare om du vill hämta webbadresser med specifika hanterare installerade, t.ex. för att få en öppnare som hanterar cookies eller för att få en öppnare som inte hanterar omdirigeringar.",
+    "proposal": "Du behöver skapa öppnare om du vill hämta webbadresser med särskilda hanterare installerade, t.ex. för att få en öppnare som hanterar kakor eller för att få en öppnare som inte hanterar omdirigeringar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:cff1c6401315a0147ae0520a0087341e:l:sv",
+    "source": "To create an opener, instantiate an ``OpenerDirector``, and then call ``.add_handler(some_handler_instance)`` repeatedly.",
+    "previous": "För att skapa en öppnare instansierar du en ``OpenerDirector`` och anropar sedan ``.add_handler(some_handler_instance)`` upprepade gånger.",
+    "proposal": "För att skapa en öppnare instansierar du en ``OpenerDirector`` och anropar sedan ``.add_handler(some_handler_instance)`` upprepade gånger.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:f79a9699b424752a44c5b1c2112b5121:l:sv",
+    "source": "Alternatively, you can use ``build_opener``, which is a convenience function for creating opener objects with a single function call.  ``build_opener`` adds several handlers by default, but provides a quick way to add more and/or override the default handlers.",
+    "previous": "Alternativt kan du använda ``build_opener``, som är en bekvämlighetsfunktion för att skapa öppningsobjekt med ett enda funktionsanrop.  ``build_opener`` lägger till flera hanterare som standard, men ger ett snabbt sätt att lägga till fler och/eller åsidosätta standardhanterarna.",
+    "proposal": "Alternativt kan du använda ``build_opener``, som är en bekvämlighetsfunktion för att skapa öppningsobjekt med ett enda funktionsanrop.  ``build_opener`` lägger till flera hanterare som standard, men ger ett snabbt sätt att lägga till fler och/eller åsidosätta standardhanterarna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:3cedd2304b0357bc64e06da97839a668:l:sv",
+    "source": "Other sorts of handlers you might want to can handle proxies, authentication, and other common but slightly specialised situations.",
+    "previous": "Andra typer av hanterare som du kanske vill ha kan hantera proxyservrar, autentisering och andra vanliga men lite specialiserade situationer.",
+    "proposal": "Andra typer av hanterare som du kanske vill ha kan hantera proxyservrar, autentisering och andra vanliga men lite specialiserade situationer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:0f857a1ae4e7a7dfb91e77bdb10aa533:l:sv",
+    "source": "``install_opener`` can be used to make an ``opener`` object the (global) default opener. This means that calls to ``urlopen`` will use the opener you have installed.",
+    "previous": "``install_opener`` kan användas för att göra ett ``opener``\\ -objekt till den (globala) standardöppnaren. Detta innebär att anrop till ``urlopen`` kommer att använda den öppnare du har installerat.",
+    "proposal": "``install_opener`` kan användas för att göra ett ``opener``-objekt till den (globala) standardöppnaren. Detta innebär att anrop till ``urlopen`` kommer att använda den öppnare du har installerat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:82d24f8c0bcc6ac04c54d1eb9dfb9d33:l:sv",
+    "source": "Opener objects have an ``open`` method, which can be called directly to fetch urls in the same way as the ``urlopen`` function: there's no need to call ``install_opener``, except as a convenience.",
+    "previous": "Öppningsobjekt har en metod som heter ``open``, som kan anropas direkt för att hämta webbadresser på samma sätt som funktionen ``urlopen``: det finns ingen anledning att anropa ``install_opener``, förutom för bekvämlighetens skull.",
+    "proposal": "Öppningsobjekt har en metod som heter ``open``, som kan anropas direkt för att hämta webbadresser på samma sätt som funktionen ``urlopen``: det finns ingen anledning att anropa ``install_opener``, förutom för bekvämlighetens skull.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:1de54f1f53a904033d4d2caf1496fe08:l:sv",
+    "source": "Basic Authentication",
+    "previous": "Grundläggande autentisering",
+    "proposal": "Grundläggande autentisering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

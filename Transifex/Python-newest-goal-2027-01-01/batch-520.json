@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:5a3660448b158f443e344165334fa8e2:l:sv",
+    "source": "For example, if you have an input file *f* that's in Latin-1, you can wrap it with a :class:`~codecs.StreamRecoder` to return bytes encoded in UTF-8::",
+    "previous": "Om du till exempel har en inmatningsfil *f* som är i Latin-1 kan du linda in den med en :class:`~codecs.StreamRecoder` för att returnera byte som är kodade i UTF-8::",
+    "proposal": "Om du till exempel har en indatafil *f* i Latin-1 kan du omsluta den med en :class:`~codecs.StreamRecoder` som returnerar byte kodade i UTF-8::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:4aa1edbe5751eb77a6cb4ed73d940b3f:l:sv",
+    "source": "new_f = codecs.StreamRecoder(f,\n    # en/decoder: used by read() to encode its results and\n    # by write() to decode its input.\n    codecs.getencoder('utf-8'), codecs.getdecoder('utf-8'),\n\n    # reader/writer: used to read and write to the stream.\n    codecs.getreader('latin-1'), codecs.getwriter('latin-1') )",
+    "previous": "new_f = codecs.StreamRecoder(f,\n    # en/decoder: används av read() för att koda dess resultat och\n    # av write() för att avkoda dess indata.\n    codecs.getencoder('utf-8'), codecs.getdecoder('utf-8'),\n\n    # läsare/skrivare: används för att läsa och skriva till strömmen.\n    codecs.getreader('latin-1'), codecs.getwriter('latin-1') )",
+    "proposal": "new_f = codecs.StreamRecoder(f,\n    # en/decoder: används av read() för att koda dess resultat och\n    # av write() för att avkoda dess indata.\n    codecs.getencoder('utf-8'), codecs.getdecoder('utf-8'),\n\n    # läsare/skrivare: används för att läsa och skriva till strömmen.\n    codecs.getreader('latin-1'), codecs.getwriter('latin-1') )",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:d8d3a387bf6e3aa6582795cafc4b3947:l:sv",
+    "source": "Files in an Unknown Encoding",
+    "previous": "Filer med okänd kodning",
+    "proposal": "Filer med okänd kodning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:3e35a77c0697fda4ea6758d4ab6365b2:l:sv",
+    "source": "What can you do if you need to make a change to a file, but don't know the file's encoding?  If you know the encoding is ASCII-compatible and only want to examine or modify the ASCII parts, you can open the file with the ``surrogateescape`` error handler::",
+    "previous": "Vad kan du göra om du behöver göra en ändring i en fil, men inte känner till filens kodning?  Om du vet att kodningen är ASCII-kompatibel och bara vill undersöka eller ändra ASCII-delarna, kan du öppna filen med felhanteraren ``surrogateescape``::",
+    "proposal": "Vad kan du göra om du behöver göra en ändring i en fil, men inte känner till filens kodning?  Om du vet att kodningen är ASCII-kompatibel och bara vill undersöka eller ändra ASCII-delarna, kan du öppna filen med felhanteraren ``surrogateescape``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:f4703953ed53516a5bf0f4cb82344863:l:sv",
+    "source": "with open(fname, 'r', encoding=\"ascii\", errors=\"surrogateescape\") as f:\n    data = f.read()\n\n# make changes to the string 'data'\n\nwith open(fname + '.new', 'w',\n          encoding=\"ascii\", errors=\"surrogateescape\") as f:\n    f.write(data)",
+    "previous": "med open(fname, 'r', encoding=\"ascii\", errors=\"surrogateescape\") som f:\n    data = f.read()\n\n# gör ändringar i strängen 'data'\n\nmed open(fnamn + '.new', 'w',\n          encoding=\"ascii\", errors=\"surrogateescape\") som f:\n    f.write(data)",
+    "proposal": "with open(fname, 'r', encoding=\"ascii\", errors=\"surrogateescape\") as f:\n    data = f.read()\n\n# make changes to the string 'data'\n\nwith open(fname + '.new', 'w',\n          encoding=\"ascii\", errors=\"surrogateescape\") as f:\n    f.write(data)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:5450f3028e0d9254ebe587d8b966ac05:l:sv",
+    "source": "The ``surrogateescape`` error handler will decode any non-ASCII bytes as code points in a special range running from U+DC80 to U+DCFF.  These code points will then turn back into the same bytes when the ``surrogateescape`` error handler is used to encode the data and write it back out.",
+    "previous": "Felhanteraren ``surrogateescape`` avkodar alla icke-ASCII-bytes som kodpunkter i ett speciellt intervall som sträcker sig från U+DC80 till U+DCFF.  Dessa kodpunkter förvandlas sedan tillbaka till samma byte när felhanteraren ``urrogateescape`` används för att koda data och skriva ut den igen.",
+    "proposal": "Felhanteraren ``ssurrogateescape`` avkodar alla icke-ASCII-byte som kodpunkter i ett speciellt intervall som sträcker sig från U+DC80 till U+DCFF.  Dessa kodpunkter förvandlas sedan tillbaka till samma byte när felhanteraren ``surrogateescape`` används för att koda data och skriva ut den igen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:637f3d454135668dadac42efb57e7f56:l:sv",
+    "source": "One section of `Mastering Python 3 Input/Output <https://pyvideo.org/video/289/pycon-2010--mastering-python-3-i-o>`_, a PyCon 2010 talk by David Beazley, discusses text processing and binary data handling.",
+    "previous": "Ett avsnitt i `Mastering Python 3 Input/Output <https://pyvideo.org/video/289/pycon-2010--mastering-python-3-i-o>`_, ett föredrag av David Beazley på PyCon 2010, handlar om textbehandling och binär datahantering.",
+    "proposal": "Ett avsnitt i `Mastering Python 3 Input/Output <https://pyvideo.org/video/289/pycon-2010--mastering-python-3-i-o>`_, ett föredrag av David Beazley på PyCon 2010, handlar om textbehandling och binär datahantering.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:5b1deabbebcafd99743b7c6e4dcbd194:l:sv",
+    "source": "The `PDF slides for Marc-André Lemburg's presentation \"Writing Unicode-aware Applications in Python\" <https://downloads.egenix.com/python/LSM2005-Developing-Unicode-aware-applications-in-Python.pdf>`_ discuss questions of character encodings as well as how to internationalize and localize an application.  These slides cover Python 2.x only.",
+    "previous": "`PDF-slides för Marc-André Lemburgs presentation \"Writing Unicode-aware Applications in Python\" <https://downloads.egenix.com/python/LSM2005-Developing-Unicode-aware-applications-in-Python.pdf>`_ diskuterar frågor om teckenkodning samt hur man internationaliserar och lokaliserar en applikation.  Dessa bilder täcker endast Python 2.x.",
+    "proposal": "`PDF-bilder för Marc-André Lemburgs presentation \"Writing Unicode-aware Applications in Python\" <https://downloads.egenix.com/python/LSM2005-Developing-Unicode-aware-applications-in-Python.pdf>`_ diskuterar frågor om teckenkodning samt hur man internationaliserar och lokaliserar en applikation.  Presentationens bilder behandlar endast Python 2.x.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:0691a00029c0b985cbf80b78b148cba8:l:sv",
+    "source": "`The Guts of Unicode in Python <https://pyvideo.org/video/1768/the-guts-of-unicode-in-python>`_ is a PyCon 2013 talk by Benjamin Peterson that discusses the internal Unicode representation in Python 3.3.",
+    "previous": "`The Guts of Unicode in Python <https://pyvideo.org/video/1768/the-guts-of-unicode-in-python>`_ är ett föredrag på PyCon 2013 av Benjamin Peterson som diskuterar den interna Unicode-representationen i Python 3.3.",
+    "proposal": "`The Guts of Unicode in Python <https://pyvideo.org/video/1768/the-guts-of-unicode-in-python>`_ är ett föredrag på PyCon 2013 där Benjamin Peterson diskuterar den interna Unicode-representationen i Python 3.3.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:08ab55662e189451ba047f86a814a382:l:sv",
+    "source": "Acknowledgements",
+    "previous": "Tack till",
+    "proposal": "Tack till",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:345928f366dc3dc084dee8652024aa03:l:sv",
+    "source": "The initial draft of this document was written by Andrew Kuchling. It has since been revised further by Alexander Belopolsky, Georg Brandl, Andrew Kuchling, and Ezio Melotti.",
+    "previous": "Det första utkastet till detta dokument skrevs av Andrew Kuchling. Det har sedan reviderats ytterligare av Alexander Belopolsky, Georg Brandl, Andrew Kuchling och Ezio Melotti.",
+    "proposal": "Det första utkastet till detta dokument skrevs av Andrew Kuchling. Det har sedan reviderats ytterligare av Alexander Belopolsky, Georg Brandl, Andrew Kuchling och Ezio Melotti.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--unicode:s:adbb5f57766db091c127be7680dc96e4:l:sv",
+    "source": "Thanks to the following people who have noted errors or offered suggestions on this article: Éric Araujo, Nicholas Bastin, Nick Coghlan, Marius Gedminas, Kent Johnson, Ken Krugler, Marc-André Lemburg, Martin von Löwis, Terry J. Reedy, Serhiy Storchaka, Eryk Sun, Chad Whitacre, Graham Wideman.",
+    "previous": "Tack till följande personer som har noterat felaktigheter eller lämnat förslag på denna artikel: Éric Araujo, Nicholas Bastin, Nick Coghlan, Marius Gedminas, Kent Johnson, Ken Krugler, Marc-André Lemburg, Martin von Löwis, Terry J. Reedy, Serhiy Storchaka, Eryk Sun, Chad Whitacre, Graham Wideman.",
+    "proposal": "Tack till följande personer som har noterat felaktigheter eller lämnat förslag på denna artikel: Éric Araujo, Nicholas Bastin, Nick Coghlan, Marius Gedminas, Kent Johnson, Ken Krugler, Marc-André Lemburg, Martin von Löwis, Terry J. Reedy, Serhiy Storchaka, Eryk Sun, Chad Whitacre, Graham Wideman.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:98b74440fab1e5968a4cf4748dee6524:l:sv",
+    "source": "Introduction",
+    "previous": "Introduktion",
+    "proposal": "Introduktion",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:d7929d0ee660becb51dcfc1eeb1db7a1:l:sv",
+    "source": "Related Articles",
+    "previous": "Relaterade artiklar",
+    "proposal": "Relaterade artiklar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:d883d7c631425b5741e19633dad23ed4:l:sv",
+    "source": "You may also find useful the following article on fetching web resources with Python:",
+    "previous": "Du kanske också tycker att följande artikel om att hämta webbresurser med Python är användbar:",
+    "proposal": "Du kan också ha nytta av följande artikel om att hämta webbresurser med Python:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:080a6917618ad973c88a75ae2258d10b:l:sv",
+    "source": "A tutorial on *Basic Authentication*, with examples in Python.",
+    "previous": "En handledning om *Basic Authentication*, med exempel i Python.",
+    "proposal": "En handledning om *Basic Authentication*, med exempel i Python.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:9f6caa2497fc77b85399ed71e9a5b632:l:sv",
+    "source": "**urllib.request** is a Python module for fetching URLs (Uniform Resource Locators). It offers a very simple interface, in the form of the *urlopen* function. This is capable of fetching URLs using a variety of different protocols. It also offers a slightly more complex interface for handling common situations - like basic authentication, cookies, proxies and so on. These are provided by objects called handlers and openers.",
+    "previous": "**urllib.request** är en Python-modul för att hämta URL:er (Uniform Resource Locators). Den erbjuder ett mycket enkelt gränssnitt i form av funktionen *urlopen*. Denna kan hämta webbadresser med hjälp av en mängd olika protokoll. Det finns också ett lite mer komplext gränssnitt för att hantera vanliga situationer - som grundläggande autentisering, cookies, proxies och så vidare. Dessa tillhandahålls av objekt som kallas handlers och openers.",
+    "proposal": "**urllib.request** är en Python-modul för att hämta URL:er (Uniform Resource Locators). Den erbjuder ett mycket enkelt gränssnitt i form av funktionen *urlopen*, som kan hämta URL:er med flera olika protokoll. Den erbjuder också ett något mer komplext gränssnitt för vanliga situationer, till exempel grundläggande autentisering, kakor och proxyservrar. Gränssnitten tillhandahålls av objekt som kallas hanterare och öppnare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:95b7948580e8ee91da00eb1b2cbef7ea:l:sv",
+    "source": "urllib.request supports fetching URLs for many \"URL schemes\" (identified by the string before the ``\":\"`` in URL - for example ``\"ftp\"`` is the URL scheme of ``\"ftp://python.org/\"``) using their associated network protocols (e.g. FTP, HTTP). This tutorial focuses on the most common case, HTTP.",
+    "previous": "urllib.request stöder hämtning av webbadresser för många \"URL-scheman\" (identifieras av strängen före ``\":\"`` i URL - till exempel ``\"ftp\"`` är URL-schemat för ``\"ftp://python.org/\"``) med hjälp av deras associerade nätverksprotokoll (t.ex. FTP, HTTP). Denna handledning fokuserar på det vanligaste fallet, HTTP.",
+    "proposal": "urllib.request stöder hämtning av webbadresser för många \"URL-scheman\" (identifieras av strängen före ``\":\"`` i en URL - till exempel ``\"ftp\"`` är URL-schemat för ``\"ftp://python.org/\"``) med hjälp av tillhörande nätverksprotokoll (t.ex. FTP, HTTP). Denna handledning fokuserar på det vanligaste fallet, HTTP.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:83acd256fed72cde95aff057990119fe:l:sv",
+    "source": "Fetching URLs",
+    "previous": "Hämta webbadresser",
+    "proposal": "Hämta webbadresser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:7f029b44493e63d55a21e08beee41640:l:sv",
+    "source": "The simplest way to use urllib.request is as follows::",
+    "previous": "Det enklaste sättet att använda urllib.request är enligt följande::",
+    "proposal": "Det enklaste sättet att använda urllib.request är enligt följande::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:1a5b88d593760999bedae340898dd218:l:sv",
+    "source": "import urllib.request\nwith urllib.request.urlopen('http://python.org/') as response:\n   html = response.read()",
+    "previous": "import urllib.request\nwith urllib.request.urlopen('http://python.org/') as response:\n   html = response.read()",
+    "proposal": "import urllib.request\nwith urllib.request.urlopen('http://python.org/') as response:\n   html = response.read()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:d9d0a7aeda8ccd0485d9d3a774adbdf7:l:sv",
+    "source": "If you wish to retrieve a resource via URL and store it in a temporary location, you can do so via the :func:`shutil.copyfileobj` and :func:`tempfile.NamedTemporaryFile` functions::",
+    "previous": "Om du vill hämta en resurs via URL och lagra den på en tillfällig plats kan du göra det med hjälp av funktionerna :func:`shutil.copyfileobj` och :func:`tempfile.NamedTemporaryFile`::",
+    "proposal": "Om du vill hämta en resurs via URL och lagra den på en tillfällig plats kan du göra det med hjälp av funktionerna :func:`shutil.copyfileobj` och :func:`tempfile.NamedTemporaryFile`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:1fa19d54e51d5416712a2f95f3edb1ce:l:sv",
+    "source": "import shutil\nimport tempfile\nimport urllib.request\n\nwith urllib.request.urlopen('http://python.org/') as response:\n    with tempfile.NamedTemporaryFile(delete=False) as tmp_file:\n        shutil.copyfileobj(response, tmp_file)\n\nwith open(tmp_file.name) as html:\n    pass",
+    "previous": "import shutil\nimport tempfile\nimport urllib.request\n\nwith urllib.request.urlopen('http://python.org/') as response:\n    with tempfile.NamedTemporaryFile(delete=False) as tmp_file:\n        shutil.copyfileobj(response, tmp_file)\n\nwith open(tmp_file.name) as html:\n    pass",
+    "proposal": "import shutil\nimport tempfile\nimport urllib.request\n\nwith urllib.request.urlopen('http://python.org/') as response:\n    with tempfile.NamedTemporaryFile(delete=False) as tmp_file:\n        shutil.copyfileobj(response, tmp_file)\n\nwith open(tmp_file.name) as html:\n    pass",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:e0b02e5452c96c92ae5f0e4600cfc02b:l:sv",
+    "source": "Many uses of urllib will be that simple (note that instead of an 'http:' URL we could have used a URL starting with 'ftp:', 'file:', etc.).  However, it's the purpose of this tutorial to explain the more complicated cases, concentrating on HTTP.",
+    "previous": "Många användningar av urllib kommer att vara så enkla (notera att vi i stället för en \"http:\"-URL kunde ha använt en URL som börjar med \"ftp:\", \"file:\" etc.).  Syftet med denna handledning är dock att förklara de mer komplicerade fallen, med fokus på HTTP.",
+    "proposal": "Många användningsfall för urllib är så här enkla (notera att vi i stället för en \"http:\"-URL kunde ha använt en URL som börjar med \"ftp:\", \"file:\" etc.).  Syftet med denna handledning är dock att förklara de mer komplicerade fallen, med fokus på HTTP.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:1ecb4a2e11f2a4b203a20bae399b9716:l:sv",
+    "source": "HTTP is based on requests and responses - the client makes requests and servers send responses. urllib.request mirrors this with a ``Request`` object which represents the HTTP request you are making. In its simplest form you create a Request object that specifies the URL you want to fetch. Calling ``urlopen`` with this Request object returns a response object for the URL requested. This response is a file-like object, which means you can for example call ``.read()`` on the response::",
+    "previous": "HTTP baseras på förfrågningar och svar – klienten gör förfrågningar och servrarna skickar svar. urllib.request speglar detta med ett ``Request``\\ -objekt som representerar den HTTP-förfrågan du gör. I sin enklaste form skapar du ett Request-objekt som anger den URL du vill hämta. Om du anropar ``urlopen`` med detta Request-objekt returneras ett svarobjekt för den begärda URL:en. Detta svar är ett fil-liknande objekt, vilket innebär att du till exempel kan anropa ``.read()`` på svaret::",
+    "proposal": "HTTP baseras på förfrågningar och svar – klienten gör förfrågningar och servrarna skickar svar. urllib.request speglar detta med ett ``Request``\\ -objekt som representerar den HTTP-förfrågan du gör. I sin enklaste form skapar du ett Request-objekt som anger den URL du vill hämta. Om du anropar ``urlopen`` med detta Request-objekt returneras ett svarsobjekt för den begärda URL:en. Detta svar är ett filliknande objekt, vilket innebär att du till exempel kan anropa ``.read()`` på svaret::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:06558710ca32c145ea7cdf01cee2b4ab:l:sv",
+    "source": "import urllib.request\n\nreq = urllib.request.Request('http://python.org/')\nwith urllib.request.urlopen(req) as response:\n   the_page = response.read()",
+    "previous": "import urllib.request\n\nreq = urllib.request.Request('http://python.org/')\nwith urllib.request.urlopen(req) as response:\n   the_page = response.read()",
+    "proposal": "import urllib.request\n\nreq = urllib.request.Request('http://python.org/')\nwith urllib.request.urlopen(req) as response:\n   the_page = response.read()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:f6e4230a09c3beb3742ad281fd4fb827:l:sv",
+    "source": "Note that urllib.request makes use of the same Request interface to handle all URL schemes.  For example, you can make an FTP request like so::",
+    "previous": "Observera att urllib.request använder samma Request-gränssnitt för att hantera alla URL-scheman.  Du kan till exempel göra en FTP-begäran så här::",
+    "proposal": "Observera att urllib.request använder samma Request-gränssnitt för att hantera alla URL-scheman.  Du kan till exempel göra en FTP-begäran så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:966f734866930bc8ba13fb502c165610:l:sv",
+    "source": "req = urllib.request.Request('ftp://example.com/')",
+    "previous": "req = urllib.request.Request('ftp://example.com/')",
+    "proposal": "req = urllib.request.Request('ftp://example.com/')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:c4535bc9a3a6f3e9df0c3da88cea5ff0:l:sv",
+    "source": "In the case of HTTP, there are two extra things that Request objects allow you to do: First, you can pass data to be sent to the server.  Second, you can pass extra information (\"metadata\") *about* the data or about the request itself, to the server - this information is sent as HTTP \"headers\".  Let's look at each of these in turn.",
+    "previous": "När det gäller HTTP finns det två extra saker som Request-objekten gör det möjligt för dig att göra: För det första kan du skicka data som ska skickas till servern.  För det andra kan du skicka extra information (\"metadata\") *om* data eller om själva begäran till servern - denna information skickas som HTTP-\"headers\".  Låt oss titta på var och en av dessa i tur och ordning.",
+    "proposal": "För HTTP finns två ytterligare möjligheter med Request-objekt. Du kan ange data som ska skickas till servern och bifoga extra information (”metadata”) *om* dessa data eller om själva begäran. Informationen skickas som HTTP-huvuden. Vi går igenom möjligheterna i tur och ordning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:bc32171ed65d7f6e99f4ba9b0fc65f81:l:sv",
+    "source": "Data",
+    "previous": "Data",
+    "proposal": "Data",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:c5cf22897a6d156541db9f31ebe9e17b:l:sv",
+    "source": "Sometimes you want to send data to a URL (often the URL will refer to a CGI (Common Gateway Interface) script or other web application). With HTTP, this is often done using what's known as a **POST** request. This is often what your browser does when you submit a HTML form that you filled in on the web. Not all POSTs have to come from forms: you can use a POST to transmit arbitrary data to your own application. In the common case of HTML forms, the data needs to be encoded in a standard way, and then passed to the Request object as the ``data`` argument. The encoding is done using a function from the :mod:`urllib.parse` library. ::",
+    "previous": "Ibland vill man skicka data till en URL (ofta hänvisar URL:en till ett CGI-skript (Common Gateway Interface) eller en annan webbapplikation). Med HTTP görs detta ofta med hjälp av en så kallad **POST**-begäran. Det är ofta vad din webbläsare gör när du skickar in ett HTML-formulär som du fyllt i på webben. Alla POSTs behöver inte komma från formulär: du kan använda en POST för att överföra godtyckliga data till din egen applikation. I det vanliga fallet med HTML-formulär måste data kodas på ett standardiserat sätt och sedan skickas till Request-objektet som argumentet ``data``. Kodningen görs med hjälp av en funktion från :mod:`urllib.parse`\\-biblioteket. ::",
+    "proposal": "Ibland vill man skicka data till en URL (ofta hänvisar URL:en till ett CGI-skript (Common Gateway Interface) eller en annan webbapplikation). Med HTTP görs detta ofta med hjälp av en så kallad **POST**-begäran. Det är ofta vad din webbläsare gör när du skickar in ett HTML-formulär som du fyllt i på webben. Alla POST-begäranden behöver inte komma från formulär: du kan använda en POST för att överföra godtyckliga data till din egen applikation. I det vanliga fallet med HTML-formulär måste data kodas på ett standardiserat sätt och sedan skickas till Request-objektet som argumentet ``data``. Kodningen görs med hjälp av en funktion från :mod:`urllib.parse`\\-biblioteket. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:98585a930d05452e18497bccca1fb986:l:sv",
+    "source": "import urllib.parse\nimport urllib.request\n\nurl = 'http://www.someserver.com/cgi-bin/register.cgi'\nvalues = {'name' : 'Michael Foord',\n          'location' : 'Northampton',\n          'language' : 'Python' }\n\ndata = urllib.parse.urlencode(values)\ndata = data.encode('ascii') # data should be bytes\nreq = urllib.request.Request(url, data)\nwith urllib.request.urlopen(req) as response:\n   the_page = response.read()",
+    "previous": "import urllib.parse\nimport urllib.request\n\nurl = 'http://www.someserver.com/cgi-bin/register.cgi'\nvalues = {'name' : 'Michael Foord',\n          'location' : 'Northampton',\n          'language' : 'Python' }\n\ndata = urllib.parse.urlencode(values)\ndata = data.encode('ascii') # data should be bytes\nreq = urllib.request.Request(url, data)\nwith urllib.request.urlopen(req) as response:\n   the_page = response.read()",
+    "proposal": "import urllib.parse\nimport urllib.request\n\nurl = 'http://www.someserver.com/cgi-bin/register.cgi'\nvalues = {'name' : 'Michael Foord',\n          'location' : 'Northampton',\n          'language' : 'Python' }\n\ndata = urllib.parse.urlencode(values)\ndata = data.encode('ascii') # data should be bytes\nreq = urllib.request.Request(url, data)\nwith urllib.request.urlopen(req) as response:\n   the_page = response.read()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:c8eb4f41283307769069cb873c1fec5a:l:sv",
+    "source": "Note that other encodings are sometimes required (e.g. for file upload from HTML forms - see `HTML Specification, Form Submission <https://www.w3.org/TR/REC-html40/interact/forms.html#h-17.13>`_ for more details).",
+    "previous": "Observera att andra kodningar ibland krävs (t.ex. för filuppladdning från HTML-formulär - se `HTML Specification, Form Submission <https://www.w3.org/TR/REC-html40/interact/forms.html#h-17.13>`_ för mer information).",
+    "proposal": "Observera att andra kodningar ibland krävs (t.ex. för filuppladdning från HTML-formulär - se `HTML Specification, Form Submission <https://www.w3.org/TR/REC-html40/interact/forms.html#h-17.13>`_ för mer information).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:f861d03aeba79e91d13d3159d4ca0a4a:l:sv",
+    "source": "If you do not pass the ``data`` argument, urllib uses a **GET** request. One way in which GET and POST requests differ is that POST requests often have \"side-effects\": they change the state of the system in some way (for example by placing an order with the website for a hundredweight of tinned spam to be delivered to your door).  Though the HTTP standard makes it clear that POSTs are intended to *always* cause side-effects, and GET requests *never* to cause side-effects, nothing prevents a GET request from having side-effects, nor a POST requests from having no side-effects. Data can also be passed in an HTTP GET request by encoding it in the URL itself.",
+    "previous": "Om du inte skickar med argumentet ``data`` använder urllib en **GET**-begäran. Ett sätt som GET- och POST-begäranden skiljer sig åt är att POST-begäranden ofta har \"bieffekter\": de ändrar systemets tillstånd på något sätt (till exempel genom att göra en beställning på webbplatsen för att få hundra kilo konserverad skräppost levererad till din dörr).  Även om HTTP-standarden klargör att POST-förfrågningar *alltid* ska orsaka bieffekter och GET-förfrågningar *aldrig* ska orsaka bieffekter, finns det inget som hindrar en GET-förfrågan från att ha bieffekter eller en POST-förfrågan från att inte ha några bieffekter. Data kan också skickas i en HTTP GET-begäran genom att koda den i själva URL:en.",
+    "proposal": "Om du inte skickar med argumentet ``data`` använder urllib en **GET**-begäran. Ett sätt som GET- och POST-begäranden skiljer sig åt är att POST-begäranden ofta har \"bieffekter\": de ändrar systemets tillstånd på något sätt (till exempel genom att göra en beställning på webbplatsen för att få hundra kilo konserverad skräppost levererad till din dörr).  Även om HTTP-standarden klargör att POST-förfrågningar *alltid* ska orsaka bieffekter och GET-förfrågningar *aldrig* ska orsaka bieffekter, finns det inget som hindrar en GET-förfrågan från att ha bieffekter eller en POST-förfrågan från att inte ha några bieffekter. Data kan också skickas i en HTTP GET-begäran genom att koda den i själva URL:en.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:52593a3a8b11816783c359cf52d4f4bc:l:sv",
+    "source": "This is done as follows::",
+    "previous": "Detta görs på följande sätt::",
+    "proposal": "Detta görs på följande sätt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:689c23973938dbdef1891e697c299c72:l:sv",
+    "source": ">>> import urllib.request\n>>> import urllib.parse\n>>> data = {}\n>>> data['name'] = 'Somebody Here'\n>>> data['location'] = 'Northampton'\n>>> data['language'] = 'Python'\n>>> url_values = urllib.parse.urlencode(data)\n>>> print(url_values)  # The order may differ from below.\nname=Somebody+Here&language=Python&location=Northampton\n>>> url = 'http://www.example.com/example.cgi'\n>>> full_url = url + '?' + url_values\n>>> data = urllib.request.urlopen(full_url)",
+    "previous": ">>> import urllib.request\n>>> import urllib.parse\n>>> data = {}\n>>> data['name'] = 'Somebody Here'\n>>> data['location'] = 'Northampton'\n>>> data['language'] = 'Python'\n>>> url_values = urllib.parse.urlencode(data)\n>>> print(url_values)  # The order may differ from below.\nname=Somebody+Here&language=Python&location=Northampton\n>>> url = 'http://www.example.com/example.cgi'\n>>> full_url = url + '?' + url_values\n>>> data = urllib.request.urlopen(full_url)",
+    "proposal": ">>> import urllib.request\n>>> import urllib.parse\n>>> data = {}\n>>> data['name'] = 'Somebody Here'\n>>> data['location'] = 'Northampton'\n>>> data['language'] = 'Python'\n>>> url_values = urllib.parse.urlencode(data)\n>>> print(url_values)  # The order may differ from below.\nname=Somebody+Here&language=Python&location=Northampton\n>>> url = 'http://www.example.com/example.cgi'\n>>> full_url = url + '?' + url_values\n>>> data = urllib.request.urlopen(full_url)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:5a2842d740ad6835994cd510c8de05bb:l:sv",
+    "source": "Notice that the full URL is created by adding a ``?`` to the URL, followed by the encoded values.",
+    "previous": "Observera att den fullständiga URL:en skapas genom att lägga till en ``?`` till URL:en, följt av de kodade värdena.",
+    "proposal": "Observera att den fullständiga URL:en skapas genom att lägga till ett ``?`` efter URL:en och sedan de kodade värdena.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:e3a9223f8468057e8d871b95710c6745:l:sv",
+    "source": "Headers",
+    "previous": "Sidhuvud",
+    "proposal": "HTTP-huvuden",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:5523632c674ad962dc9ae937a03025f1:l:sv",
+    "source": "We'll discuss here one particular HTTP header, to illustrate how to add headers to your HTTP request.",
+    "previous": "Vi kommer här att diskutera en särskild HTTP-header för att illustrera hur man lägger till headers i en HTTP-begäran.",
+    "proposal": "Vi ska titta på ett särskilt HTTP-huvud för att visa hur du lägger till huvuden i en HTTP-begäran.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:906d64cf235a672db912100c70a7a3b0:l:sv",
+    "source": "Some websites [#]_ dislike being browsed by programs, or send different versions to different browsers [#]_. By default urllib identifies itself as ``Python-urllib/x.y`` (where ``x`` and ``y`` are the major and minor version numbers of the Python release, e.g. ``Python-urllib/2.5``), which may confuse the site, or just plain not work. The way a browser identifies itself is through the ``User-Agent`` header [#]_. When you create a Request object you can pass a dictionary of headers in. The following example makes the same request as above, but identifies itself as a version of Internet Explorer [#]_. ::",
+    "previous": "Vissa webbplatser [#]_ ogillar att surfas av program, eller skickar olika versioner till olika webbläsare [#]_. Som standard identifierar urllib sig själv som ``Python-urllib/x.y`` (där ``x`` och ``y`` är Python-versionens större och mindre versionsnummer, t.ex. ``Python-urllib/2.5``), vilket kan förvirra webbplatsen eller helt enkelt inte fungera. Det sätt på vilket en webbläsare identifierar sig är genom ``User-Agent``\\-headern [#]_. När du skapar ett Request-objekt kan du skicka in en ordbok med rubriker. Följande exempel gör samma förfrågan som ovan, men identifierar sig själv som en version av Internet Explorer [#]_. ::",
+    "proposal": "Vissa webbplatser [#]_ vill inte bli besökta av program, eller skickar olika versioner till olika webbläsare [#]_. Som standard identifierar urllib sig själv som ``Python-urllib/x.y`` (där ``x`` och ``y`` är Python-versionens huvud- och underversionsnummer, t.ex. ``Python-urllib/2.5``), vilket kan förvirra webbplatsen eller helt enkelt inte fungera. Det sätt på vilket en webbläsare identifierar sig är genom ``User-Agent``\\-headern [#]_. När du skapar ett Request-objekt kan du skicka in en ordbok med HTTP-huvuden. Följande exempel gör samma förfrågan som ovan, men identifierar sig själv som en version av Internet Explorer [#]_. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
