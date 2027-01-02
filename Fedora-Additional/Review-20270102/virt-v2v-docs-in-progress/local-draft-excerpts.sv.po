@@ -3440,7 +3440,7 @@ msgid ""
 " virt-v2v [-i* options] -o local -os DIRECTORY\n"
 "\n"
 msgstr ""
-" virt-v2v [-i* options] -o local -os DIRECTORY\n"
+" virt-v2v [-i* options] -o local -os KATALOG\n"
 "\n"
 
 #. type: verbatim
@@ -3450,7 +3450,7 @@ msgid ""
 " virt-v2v [-i* options] -o qemu -os DIRECTORY [-oo qemu-boot]\n"
 "\n"
 msgstr ""
-" virt-v2v [-i* options] -o qemu -os DIRECTORY [-oo qemu-boot]\n"
+" virt-v2v [-i* options] -o qemu -os KATALOG [-oo qemu-boot]\n"
 "\n"
 
 #. type: verbatim
@@ -3507,7 +3507,7 @@ msgstr ""
 #. type: =item
 #: docs/virt-v2v-output-local.pod:35
 msgid "B<-o local -os> C<DIRECTORY>"
-msgstr "B<-o local -os> C<DIRECTORY>"
+msgstr "B<-o local -os> C<KATALOG>"
 
 #. type: textblock
 #: docs/virt-v2v-output-local.pod:37
@@ -3516,7 +3516,7 @@ msgid ""
 "also created, but unlike I<-o libvirt> the guest is not instantiated in "
 "libvirt, only files are created."
 msgstr ""
-"Det här konverterar gästen till filer i C<DIRECTORY>. En libvirt-XML-fil "
+"Det här konverterar gästen till filer i C<KATALOG>. En libvirt-XML-fil "
 "skapas också, men till skillnad från I<-o libvirt> skapas ingen gästinstans "
 "i libvirt. Endast filer skapas."
 
@@ -3545,12 +3545,12 @@ msgstr "där C<NAME> är gästens namn."
 #. type: =item
 #: docs/virt-v2v-output-local.pod:48
 msgid "B<-o qemu -os> C<DIRECTORY>"
-msgstr "B<-o qemu -os> C<DIRECTORY>"
+msgstr "B<-o qemu -os> C<KATALOG>"
 
 #. type: =item
 #: docs/virt-v2v-output-local.pod:50
 msgid "B<-o qemu -os> C<DIRECTORY> B<-oo qemu-boot>"
-msgstr "B<-o qemu -os> C<DIRECTORY> B<-oo qemu-boot>"
+msgstr "B<-o qemu -os> C<KATALOG> B<-oo qemu-boot>"
 
 #. type: textblock
 #: docs/virt-v2v-output-local.pod:52
@@ -3560,10 +3560,10 @@ msgid ""
 "need to boot the guest.  However the shell script is not run, I<unless> you "
 "also add the I<-oo qemu-boot> option."
 msgstr ""
-"Det här konverterar gästen till filer i C<DIRECTORY>. Till skillnad från "
-"I<-o local> ovan skapas ett skalskript med det direkta qemu-kommandot som "
-"behövs för att starta gästen. Skalskriptet körs dock inte om du inte "
-"I<också> lägger till alternativet I<-oo qemu-boot>."
+"Det här konverterar gästen till filer i C<KATALOG>. Till skillnad från I<-o "
+"local> ovan skapas ett skalskript med det direkta qemu-kommandot som behövs "
+"för att starta gästen. Skalskriptet körs dock inte om du inte I<också> "
+"lägger till alternativet I<-oo qemu-boot>."
 
 #. type: =item
 #: docs/virt-v2v-output-local.pod:57
@@ -4122,7 +4122,7 @@ msgid ""
 "\n"
 msgstr ""
 " # virt-v2v [-i options ...] \\\n"
-"       -o openstack -oo server-id=NAME|UUID [-oo guest-id=ID]\n"
+"       -o openstack -oo server-id=NAMN|UUID [-oo guest-id=ID]\n"
 "\n"
 
 #. type: textblock
@@ -4140,7 +4140,7 @@ msgid ""
 "\n"
 msgstr ""
 " # virt-v2v [-i options ...] \\\n"
-"       -o openstack -oo server-id=NAME|UUID -oo os-username=admin [etc]\n"
+"       -o openstack -oo server-id=NAMN|UUID -oo os-username=admin [etc]\n"
 "\n"
 
 #. type: =head2
@@ -5043,7 +5043,7 @@ msgid ""
 "conversion, since lack of inodes could cause conversion failures (Pino "
 "Toscano)."
 msgstr ""
-"Kräv minst 100 lediga inoder på varje av gästens filsystem före "
+"Kräv minst 100 lediga inoder i vart och ett av gästens filsystem före "
 "konverteringen, eftersom brist på inoder kan leda till konverteringsfel "
 "(Pino Toscano)."
 
@@ -5613,100 +5613,377 @@ msgstr ""
 "gäster kopieras via HTTPS. Det förhindrar att kopiering av stora gäster "
 "eller långsamma kopieringar misslyckas efter ungefär 30 minuter."
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:84
+msgid ""
+"Virt-v2v now sets libguestfs SMP to match number of physical host CPUs, "
+"which helps performance of certain conversion steps."
+msgstr ""
+"Virt-v2v ställer nu in libguestfs SMP så att det motsvarar antalet fysiska "
+"processorer på värden, vilket förbättrar prestandan i vissa "
+"konverteringssteg."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:87
+msgid ""
+"Virt-v2v output to oVirt now attempts to set the machine and firmware type "
+"correctly.  Note an exact mapping is not always possible and oVirt may "
+"ignore our recommendations (incorrectly) sometimes."
+msgstr ""
+"Vid utdata till oVirt försöker virt-v2v nu ange maskin- och firmwaretyp "
+"korrekt. En exakt motsvarighet är inte alltid möjlig och ibland kan oVirt "
+"felaktigt ignorera våra rekommendationer."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:91
+msgid ""
+"Virt-v2v now generates a virtio-vsock device for guests which support it "
+"(Valeriy Vdovin)."
+msgstr ""
+"Virt-v2v genererar nu en virtio-vsock-enhet för gäster som stöder den "
+"(Valeriy Vdovin)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:94
+msgid ""
+"All guests now need at least 100 MB of free space for conversion to succeed "
+"(Ming Xie)."
+msgstr ""
+"Alla gäster behöver nu minst 100 MB ledigt utrymme för att konverteringen "
+"ska lyckas (Ming Xie)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:97
+msgid ""
+"Standard VGA instead of QXL is now used as the video type for converted "
+"guests (Laszlo Ersek)."
+msgstr ""
+"Standard-VGA används nu i stället för QXL som videotyp för konverterade "
+"gäster (Laszlo Ersek)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:100
+msgid ""
+"Older guests (eg RHEL 6) will use the virtio-transitional model after "
+"conversion.  This feature and the machine type are now usually determined "
+"from the libosinfo database, falling back to hard-coded values if libosinfo "
+"is not available (Laszlo Ersek)."
+msgstr ""
+"Äldre gäster, till exempel RHEL 6, använder modellen virtio-transitional "
+"efter konverteringen. Den här funktionen och maskintypen hämtas nu "
+"vanligtvis från libosinfo-databasen. Om libosinfo saknas används hårdkodade "
+"värden (Laszlo Ersek)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:105
+msgid ""
+"When virt-v2v prints messages to a pipe or file it no longer wraps them, "
+"making parsing simpler.  You can enable wrapping in this mode using "
+"I<--wrap> (Laszlo Ersek)."
+msgstr ""
+"När virt-v2v skriver meddelanden till ett rör eller en fil radbryts de inte "
+"längre, vilket förenklar tolkningen. Du kan aktivera radbrytning i det här "
+"läget med I<--wrap> (Laszlo Ersek)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:109
+msgid ""
+"Windows guest firstboot scripts installed by virt-v2v now run in the right "
+"order, making network configuration happen earlier (Laszlo Ersek)."
+msgstr ""
+"Windows-gästernas firstboot-skript som installeras av virt-v2v körs nu i "
+"rätt ordning, så nätverkskonfigurationen sker tidigare (Laszlo Ersek)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:115
+msgid "libguestfs E<ge> 1.44 is now required."
+msgstr "libguestfs E<ge> 1.44 krävs nu."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:117
+msgid ""
+"L<nbdcopy(1)> and OCaml NBD bindings, both from libnbd E<ge> 1.10, are now "
+"required."
+msgstr ""
+"L<nbdcopy(1)> och OCaml-bindningarna till NBD krävs nu. Båda kommer från "
+"libnbd E<ge> 1.10."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:120
+msgid "nbdkit E<ge> 1.22 is now required (Nir Soffer)."
+msgstr "nbdkit E<ge> 1.22 krävs nu (Nir Soffer)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:122
+msgid "pcre2 (instead of pcre) is now required."
+msgstr "pcre2 krävs nu i stället för pcre."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:124
+msgid "gnulib is no longer bundled or used by virt-v2v."
+msgstr "gnulib medföljer inte längre och används inte heller av virt-v2v."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:126
+msgid ""
+"OCaml E<ge> 4.04 is now required.  OCaml 4.13 support has been added in this"
+" release."
+msgstr ""
+"OCaml E<ge> 4.04 krävs nu. Stöd för OCaml 4.13 har lagts till i den här "
+"utgåvan."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:129
+msgid ""
+"OpenSSH scp E<ge> 8.8 is now required.  Earlier versions will fail because "
+"the command line syntax was changed incompatibly."
+msgstr ""
+"OpenSSH scp E<ge> 8.8 krävs nu. Tidigare versioner fungerar inte eftersom "
+"kommandoradssyntaxen ändrades på ett inkompatibelt sätt."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:134
+msgid "Weblate instead of Zanata is now used for translations (Pino Toscano)."
+msgstr ""
+"Weblate används nu för översättningar i stället för Zanata (Pino Toscano)."
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:146
 msgid "L<https://bugzilla.redhat.com/2051394>"
 msgstr "L<https://bugzilla.redhat.com/2051394>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:148
+msgid ""
+"Missing error message of 'insufficient free space in the conversion server "
+"temporary directory'"
+msgstr ""
+"Felmeddelande saknas för ”otillräckligt med ledigt utrymme i "
+"konverteringsserverns temporära katalog”"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:150
 msgid "L<https://bugzilla.redhat.com/2044922>"
 msgstr "L<https://bugzilla.redhat.com/2044922>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:152
+msgid "nbdinfo output to stdout instead of stderr during virt-v2v conversion"
+msgstr ""
+"nbdinfo skriver till stdout i stället för stderr under virt-v2v-konvertering"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:154
 msgid "L<https://bugzilla.redhat.com/2044911>"
 msgstr "L<https://bugzilla.redhat.com/2044911>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:156
+msgid "virt-p2v conversion hangs with RHEL9 virt-v2v"
+msgstr "virt-p2v-konverteringen hänger sig med virt-v2v på RHEL 9"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:158
 msgid "L<https://bugzilla.redhat.com/2043333>"
 msgstr "L<https://bugzilla.redhat.com/2043333>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:160
+msgid ""
+"'model='virtio-transitional' is wrongly added when converting windows guest "
+"to local by rhel9 v2v"
+msgstr ""
+"Attributet model=virtio-transitional läggs felaktigt till vid konvertering "
+"av en Windows-gäst till lokal utdata med RHEL 9 v2v"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:162
 msgid "L<https://bugzilla.redhat.com/2041886>"
 msgstr "L<https://bugzilla.redhat.com/2041886>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:164
+msgid ""
+"virt-v2v hangs for several minutes when using -ic vpx://... -it vddk with "
+"incorrect IP address"
+msgstr ""
+"Virt-v2v hänger sig i flera minuter när -ic vpx://... -it vddk används med "
+"felaktig IP-adress"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:166
 msgid "L<https://bugzilla.redhat.com/2041852>"
 msgstr "L<https://bugzilla.redhat.com/2041852>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:168
+msgid "Improve the unclear assertion failure at input_xen_ssh.ml"
+msgstr "Förtydliga det oklara felet vid en assertion i input_xen_ssh.ml"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:170
 msgid "L<https://bugzilla.redhat.com/2041850>"
 msgstr "L<https://bugzilla.redhat.com/2041850>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:172
+msgid "Can not specify '-oo json-disks-pattern' in '-o json' mode"
+msgstr "Det går inte att ange ”-oo json-disks-pattern” i läget ”-o json”"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:174
 msgid "L<https://bugzilla.redhat.com/2039597>"
 msgstr "L<https://bugzilla.redhat.com/2039597>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:176
+msgid "Failed to import VM when selecting OVA as a source on RHV webadmin"
+msgstr ""
+"Det gick inte att importera en VM när OVA valdes som källa i RHV webadmin"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:178
 msgid "L<https://bugzilla.redhat.com/2039255>"
 msgstr "L<https://bugzilla.redhat.com/2039255>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:180
+msgid ""
+"Conversion performance is not good when convert guest by modular virt-v2v"
+msgstr ""
+"Konverteringsprestandan är dålig när den modulära versionen av virt-v2v "
+"konverterar en gäst"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:182
 msgid "L<https://bugzilla.redhat.com/2034240>"
 msgstr "L<https://bugzilla.redhat.com/2034240>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:184
+msgid ""
+"calling \"get_disk_allocated\" in \"create_ovf\" breaks the rhv-upload "
+"output plugin"
+msgstr ""
+"Anropet till ”get_disk_allocated” i ”create_ovf” gör att insticksmodulen för"
+" rhv-upload-utdata slutar fungera"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:186
 msgid "L<https://bugzilla.redhat.com/2033096>"
 msgstr "L<https://bugzilla.redhat.com/2033096>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:188
+msgid "RFE: Remove -oo rhv-direct and add -oo rhv-proxy option"
+msgstr "RFE: Ta bort alternativet -oo rhv-direct och lägg till -oo rhv-proxy"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:190
 msgid "L<https://bugzilla.redhat.com/2032324>"
 msgstr "L<https://bugzilla.redhat.com/2032324>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:192
+msgid ""
+"nbdcopy command failed when using v2v to convert guest from ESXi6.5 via vddk"
+" > 6.5 + rhv-upload to rhv4.4"
+msgstr ""
+"Kommandot nbdcopy misslyckades när v2v användes för att konvertera en gäst "
+"från ESXi 6.5 via vddk > 6.5 och rhv-upload till rhv4.4"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:194
 msgid "L<https://bugzilla.redhat.com/2032112>"
 msgstr "L<https://bugzilla.redhat.com/2032112>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:196
+msgid "Add virt-v2v and libvirt version to the beginning of v2v debug log"
+msgstr ""
+"Lägg till versionerna av virt-v2v och libvirt i början av "
+"v2v-felsökningsloggen"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:198
 msgid "L<https://bugzilla.redhat.com/2027673>"
 msgstr "L<https://bugzilla.redhat.com/2027673>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:200
+msgid ""
+"V2V can't convert guest from VMware via vmx+ssh when openssh version is "
+"8.7p1-5"
+msgstr ""
+"V2V kan inte konvertera en gäst från VMware via vmx+ssh när OpenSSH-"
+"versionen är 8.7p1-5"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:202
 msgid "L<https://bugzilla.redhat.com/2027598>"
 msgstr "L<https://bugzilla.redhat.com/2027598>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:204
+msgid ""
+"There is no guest listed in export domain if use v2v to convert guest to rhv"
+" via -o rhv"
+msgstr ""
+"Ingen gäst visas i exportdomänen om v2v används för att konvertera gästen "
+"till rhv med -o rhv"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:206
 msgid "L<https://bugzilla.redhat.com/1994984>"
 msgstr "L<https://bugzilla.redhat.com/1994984>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:208
+msgid ""
+"virt-v2v can't convert bitblocker windows guest with libguestfs error: "
+"/dev/mapper/cryptsda: No such file or directory"
+msgstr ""
+"Virt-v2v kan inte konvertera en Windows-gäst med bitblocker. Libguestfs "
+"rapporterar ”/dev/mapper/cryptsda: No such file or directory”"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:210
 msgid "L<https://bugzilla.redhat.com/1977681>"
 msgstr "L<https://bugzilla.redhat.com/1977681>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:212
+msgid ""
+"The usage description of '-oo rhv-disk-uuid=UUID' in man virt-v2v should be "
+"updated"
+msgstr ""
+"Beskrivningen av ”-oo rhv-disk-uuid=UUID” i manualsidan för virt-v2v bör "
+"uppdateras"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:214
 msgid "L<https://bugzilla.redhat.com/1976607>"
 msgstr "L<https://bugzilla.redhat.com/1976607>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:216
+msgid "[RFE] Drop QXL for guests on CentOS 9 clusters"
+msgstr "[RFE] Slopa QXL för gäster på CentOS 9-kluster"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:218
 msgid "L<https://bugzilla.redhat.com/1976024>"
 msgstr "L<https://bugzilla.redhat.com/1976024>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:220
+msgid ""
+"[RFE][v2v] [upload/download disk/CBT] Failed to attach disk to the VM - disk"
+" is OK but image transfer still holds a lock on the disk"
+msgstr ""
+"[RFE][v2v] [uppladdning/nedladdning av disk/CBT] Det gick inte att ansluta "
+"disken till den virtuella maskinen. Disken är OK men avbildningsöverföringen"
+" håller fortfarande ett lås på den"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:222
@@ -5718,50 +5995,129 @@ msgstr "L<https://bugzilla.redhat.com/1972125>"
 msgid "L<https://bugzilla.redhat.com/1967941>"
 msgstr "L<https://bugzilla.redhat.com/1967941>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:228
+msgid ""
+"virt-v2v can't install qemu-guest-agent for rhel9 guest during conversion"
+msgstr ""
+"Virt-v2v kan inte installera qemu-guest-agent i en RHEL 9-gäst under "
+"konverteringen"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:230
 msgid "L<https://bugzilla.redhat.com/1964324>"
 msgstr "L<https://bugzilla.redhat.com/1964324>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:232
+msgid "assertion failed at parse_ova.ml when ova directory ends with '/'"
+msgstr ""
+"En assertion misslyckas i parse_ova.ml när OVA-katalogen slutar med ”/”"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:234
 msgid "L<https://bugzilla.redhat.com/1961107>"
 msgstr "L<https://bugzilla.redhat.com/1961107>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:236
+msgid "Change video type from qxl to vga after v2v conversion"
+msgstr "Ändra videotyp från qxl till vga efter v2v-konvertering"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:238
 msgid "L<https://bugzilla.redhat.com/1960087>"
 msgstr "L<https://bugzilla.redhat.com/1960087>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:240
+msgid ""
+"v2v import from vCenter fails when using interactive password because "
+"cookie-script tries to be interactive"
+msgstr ""
+"v2v-import från vCenter misslyckas med interaktivt lösenord eftersom cookie-"
+"skriptet försöker vara interaktivt"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:242
 msgid "L<https://bugzilla.redhat.com/1949147>"
 msgstr "L<https://bugzilla.redhat.com/1949147>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:244
+msgid ""
+"Should improve the minimum free space for windows guest in v2v man page and "
+"better to improve v2v error message about no space left for windows guest"
+msgstr ""
+"Förbättra beskrivningen av minsta lediga utrymme för Windows-gäster i "
+"v2v-manualen och felmeddelandet om att utrymmet är slut"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:246
 msgid "L<https://bugzilla.redhat.com/1945549>"
 msgstr "L<https://bugzilla.redhat.com/1945549>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:248
+msgid ""
+"Delete or improve the warning info about rhev-apt during v2v converting "
+"windows guest on rhel9"
+msgstr ""
+"Ta bort eller förtydliga varningen om rhev-apt när v2v konverterar Windows-"
+"gäster på RHEL 9"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:250
 msgid "L<https://bugzilla.redhat.com/1942325>"
 msgstr "L<https://bugzilla.redhat.com/1942325>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:252
+msgid ""
+"Virt-v2v should add 'model='virtio-transitional' to RHEL <=6 guest virtio "
+"devices during conversion if target is rhel9 system"
+msgstr ""
+"Virt-v2v bör lägga till ”model='virtio-transitional'” för virtio-enheter i "
+"gäster med RHEL <= 6 vid konvertering om målet är ett RHEL 9-system"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:254
 msgid "L<https://bugzilla.redhat.com/1926102>"
 msgstr "L<https://bugzilla.redhat.com/1926102>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:256
+msgid ""
+"\"virt-v2v: warning: there is no QXL driver for this version of Windows\" "
+"still shows, even though we copied qxldod driver to the guest"
+msgstr ""
+"Varningen ”virt-v2v: warning: there is no QXL driver for this version of "
+"Windows” visas fortfarande trots att qxldod-drivrutinen kopierades till "
+"gästen"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:258
 msgid "L<https://bugzilla.redhat.com/1917760>"
 msgstr "L<https://bugzilla.redhat.com/1917760>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:260
+msgid "VMware tools not getting uninstalled as part of IMS"
+msgstr "VMware Tools avinstalleras inte som en del av IMS"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:262
 msgid "L<https://bugzilla.redhat.com/1903960>"
 msgstr "L<https://bugzilla.redhat.com/1903960>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:264
+msgid ""
+"Should hidden \"virt-v2v: warning: /usr/share/virt-tools/pnp_wait.exe is "
+"missing..\"during conversion"
+msgstr ""
+"Dölj varningen ”virt-v2v: warning: /usr/share/virt-tools/pnp_wait.exe is "
+"missing..” under konverteringen"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:266
@@ -5773,35 +6129,94 @@ msgstr "L<https://bugzilla.redhat.com/1901489>"
 msgid "L<https://bugzilla.redhat.com/1895323>"
 msgstr "L<https://bugzilla.redhat.com/1895323>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:272
+msgid ""
+"After virt-v2v, qemu-ga does not run at Windows firstboot if the timezone is"
+" not M/d/yyyy format"
+msgstr ""
+"Efter virt-v2v körs inte qemu-ga vid Windows första uppstart om tidszonen "
+"inte har formatet M/d/yyyy"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:274
 msgid "L<https://bugzilla.redhat.com/1872100>"
 msgstr "L<https://bugzilla.redhat.com/1872100>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:276
+msgid ""
+"Should correct info about 'UEFI on OpenStack' in virt-v2v-support man page"
+msgstr ""
+"Rätta informationen om ”UEFI on OpenStack” i manualsidan för "
+"virt-v2v-support"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:278
 msgid "L<https://bugzilla.redhat.com/1872094>"
 msgstr "L<https://bugzilla.redhat.com/1872094>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:280
+msgid ""
+"Virt-v2v should convert UEFI guest to openstack via openstack option "
+"successfully"
+msgstr ""
+"Virt-v2v bör kunna konvertera en UEFI-gäst till OpenStack med openstack-"
+"alternativet"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:282
 msgid "L<https://bugzilla.redhat.com/1871754>"
 msgstr "L<https://bugzilla.redhat.com/1871754>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:284
+msgid ""
+"RFE: Should clarify which file is correct authentication file for "
+"openstack/glance conversion in virt-v2v-output-openstack man page"
+msgstr ""
+"RFE: Förtydliga vilken fil som är rätt autentiseringsfil för konvertering "
+"till openstack/glance i manualsidan för virt-v2v-output-openstack"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:286
 msgid "L<https://bugzilla.redhat.com/1868690>"
 msgstr "L<https://bugzilla.redhat.com/1868690>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:288
+msgid ""
+"Ceph block device will be destroyed if v2v convert guest to ceph block "
+"device and guest disk size is greater than ceph block device"
+msgstr ""
+"En Ceph-blockenhet förstörs om v2v konverterar en gäst till den och gästens "
+"disk är större än blockenheten"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:290
 msgid "L<https://bugzilla.redhat.com/1858775>"
 msgstr "L<https://bugzilla.redhat.com/1858775>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:292
+msgid "RFE: virt-v2v should check the ip info when specify guest's ip"
+msgstr ""
+"RFE: virt-v2v bör kontrollera IP-informationen när gästens IP-adress anges"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:294
 msgid "L<https://bugzilla.redhat.com/1858765>"
 msgstr "L<https://bugzilla.redhat.com/1858765>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:296
+msgid ""
+"V2V option --keys-from-stdin gives error: getline: Inappropriate ioctl for "
+"device"
+msgstr ""
+"Alternativet --keys-from-stdin i V2V ger felet ”getline: Inappropriate ioctl"
+" for device”"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:298
@@ -5810,75 +6225,189 @@ msgstr "L<https://bugzilla.redhat.com/1858765>"
 msgid "L<https://bugzilla.redhat.com/1854275>"
 msgstr "L<https://bugzilla.redhat.com/1854275>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:300
+#: docs/virt-v2v-release-notes-2.2.pod:261
+#: docs/virt-v2v-release-notes-2.6.pod:102
+msgid "document that vmx+ssh \"-ip\" auth doesn't cover ssh / scp shell commands"
+msgstr ""
+"Dokumentera att autentiseringen med ”-ip” för vmx+ssh inte omfattar "
+"skalkommandona ssh och scp"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:302
 msgid "L<https://bugzilla.redhat.com/1842440>"
 msgstr "L<https://bugzilla.redhat.com/1842440>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:304
+msgid ""
+"nbdkit cannot read the password interactively when started from virt-v2v"
+msgstr "nbdkit kan inte läsa lösenordet interaktivt när virt-v2v startar det"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:306
 msgid "L<https://bugzilla.redhat.com/1841096>"
 msgstr "L<https://bugzilla.redhat.com/1841096>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:308
+msgid ""
+"Option --bandwidth and --bandwidth-file isn't working as expected during v2v"
+" conversion"
+msgstr ""
+"Alternativen --bandwidth och --bandwidth-file fungerar inte som väntat under"
+" v2v-konvertering"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:310
 msgid "L<https://bugzilla.redhat.com/1839917>"
 msgstr "L<https://bugzilla.redhat.com/1839917>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:312
+msgid ""
+"There is no info \"Opening the source -i libvirt -ic vpx://...\" shown if "
+"any IP is wrong in vpx:// URL during v2v conversion"
+msgstr ""
+"Meddelandet ”Opening the source -i libvirt -ic vpx://...” visas inte om en "
+"IP-adress är felaktig i vpx://-URL:en under v2v-konvertering"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:314
 msgid "L<https://bugzilla.redhat.com/1838425>"
 msgstr "L<https://bugzilla.redhat.com/1838425>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:316
+msgid ""
+"V2V doesn't ask password if there is no option about password file in v2v "
+"command line"
+msgstr ""
+"V2V frågar inte efter lösenord om inget alternativ för lösenordsfil anges på"
+" kommandoraden"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:318
 msgid "L<https://bugzilla.redhat.com/1837453>"
 msgstr "L<https://bugzilla.redhat.com/1837453>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:320
+msgid "[RFE]Remove cache=none for guest after v2v converting to libvirt"
+msgstr ""
+"[RFE] Ta bort cache=none för gästen efter v2v-konvertering till libvirt"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:322
 msgid "L<https://bugzilla.redhat.com/1837328>"
 msgstr "L<https://bugzilla.redhat.com/1837328>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:324
+msgid "Virt-v2v cannot convert guest from ESXI7.0 server without vddk"
+msgstr ""
+"Virt-v2v kan inte konvertera en gäst från en ESXi 7.0-server utan vddk"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:326
 msgid "L<https://bugzilla.redhat.com/1832805>"
 msgstr "L<https://bugzilla.redhat.com/1832805>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:328
+msgid ""
+"v2v conversion will be failed because of memory allocation failure if "
+"convert guest from ESXi6.0 or ESXi6.5 via vddk, or use vddk6.5 to convert "
+"guest from VMware"
+msgstr ""
+"v2v-konverteringen misslyckas på grund av fel vid minnesallokering om en "
+"gäst från ESXi 6.0 eller ESXi 6.5 konverteras via vddk, eller om vddk 6.5 "
+"används för att konvertera en gäst från VMware"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:330
 msgid "L<https://bugzilla.redhat.com/1789279>"
 msgstr "L<https://bugzilla.redhat.com/1789279>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:332
+msgid ""
+"virt-v2v should give more clear error info when use some special invalid "
+"uuids for disks"
+msgstr ""
+"Virt-v2v bör ge tydligare felinformation när vissa särskilda ogiltiga "
+"UUID:er används för diskar"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:334
 msgid "L<https://bugzilla.redhat.com/1788823>"
 msgstr "L<https://bugzilla.redhat.com/1788823>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:336
+msgid ""
+"Virt-v2v firstboot scripts should run in order, with v2v network "
+"configuration happening first"
+msgstr ""
+"Virt-v2v:s firstboot-skript bör köras i ordning och nätverkskonfigurationen "
+"i v2v bör ske först"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:338
 msgid "L<https://bugzilla.redhat.com/1764569>"
 msgstr "L<https://bugzilla.redhat.com/1764569>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:340
+msgid "V2V conversion fails when a filesystem has no free inodes"
+msgstr "V2V-konverteringen misslyckas när ett filsystem saknar lediga inoder"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:342
 msgid "L<https://bugzilla.redhat.com/1658126>"
 msgstr "L<https://bugzilla.redhat.com/1658126>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:344
+msgid "Virt-v2v can't convert guest using LUKS-on-LV"
+msgstr ""
+"Virt-v2v kan inte konvertera en gäst som använder LUKS på en logisk volym"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:346
 msgid "L<https://bugzilla.redhat.com/1637857>"
 msgstr "L<https://bugzilla.redhat.com/1637857>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:348
+msgid ""
+"q35 switch caused: error: unsupported configuration: IDE controllers are "
+"unsupported for this QEMU binary or machine type"
+msgstr ""
+"Byte till q35 orsakade felet ”unsupported configuration: IDE controllers are"
+" unsupported for this QEMU binary or machine type”"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:350
 msgid "L<https://bugzilla.redhat.com/1581428>"
 msgstr "L<https://bugzilla.redhat.com/1581428>"
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:352
+msgid "virt-v2v use Q35 as default machine-type"
+msgstr "Virt-v2v använder Q35 som standardmaskintyp"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.0.pod:354
 msgid "L<https://bugzilla.redhat.com/1534644>"
 msgstr "L<https://bugzilla.redhat.com/1534644>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:356
+msgid "New way of parsing OVF from OVA that was created by VMware fails."
+msgstr ""
+"Det nya sättet att tolka OVF från en OVA som skapats av VMware misslyckas."
 
 #. type: textblock
 #: docs/virt-v2v-release-notes-2.0.pod:362
@@ -5889,10 +6418,206 @@ msgstr ""
 "L<virt-v2v(1)>, L<virt-v2v-release-notes-1.42(1)>, L<guestfs-release-"
 "notes-1.40(1)>."
 
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:368
+msgid "Authors of virt-v2v 2.0:"
+msgstr "Författare till virt-v2v 2.0:"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:372
+msgid "git shortlog -s v1.42.0.."
+msgstr "git shortlog -s v1.42.0.."
+
+#. type: =item
+#: docs/virt-v2v-release-notes-2.0.pod:378
+msgid "Denis Plotnikov"
+msgstr "Denis Plotnikov"
+
+#. type: =item
+#: docs/virt-v2v-release-notes-2.0.pod:380
+msgid "Kevin Locke"
+msgstr "Kevin Locke"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.0.pod:382
+#: docs/virt-v2v-release-notes-2.2.pod:302
+#: docs/virt-v2v-release-notes-2.4.pod:181 docs/virt-v2v.pod:2058
+#: in-place/virt-v2v-in-place.pod:293 inspector/virt-v2v-inspector.pod:253
+#: open/virt-v2v-open.pod:159
+msgid "Laszlo Ersek"
+msgstr "Laszlo Ersek"
+
+#. type: =item
+#: docs/virt-v2v-release-notes-2.0.pod:386
+msgid "Mikhail Gordeev"
+msgstr "Mikhail Gordeev"
+
+#. type: =item
+#: docs/virt-v2v-release-notes-2.0.pod:394
+msgid "Valeriy Vdovin"
+msgstr "Valeriy Vdovin"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:3
+msgid "virt-v2v-release-notes - virt-v2v release notes for 2.10"
+msgstr "virt-v2v-release-notes – Versionsanteckningar för virt-v2v 2.10"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:7
+msgid ""
+"These are the release notes for S<B<virt-v2v 2.10>>.  This describes the "
+"major changes since 2.8."
+msgstr ""
+"Det här är versionsanteckningarna för S<B<virt-v2v 2.10>>. De beskriver de "
+"viktigaste ändringarna sedan 2.8."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:10
+msgid "Virt-v2v 2.10.0 was released on S<B<6th January 2026>>."
+msgstr "Virt-v2v 2.10.0 släpptes den S<B<6 januari 2026>>."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:20
+msgid ""
+"In I<-o kubevirt> output mode, new I<-oo disk> and I<-oo create> options let"
+" you respectively override the output disk names, and avoid disk creation, "
+"letting you pre-create disks before running virt-v2v."
+msgstr ""
+"I utdataläget I<-o kubevirt> kan du med de nya alternativen I<-oo disk> och "
+"I<-oo create> ändra namnen på utdatadiskarna respektive undvika att skapa "
+"diskar. Därmed kan du skapa diskarna innan du kör virt-v2v."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:24
+msgid "For VDDK sources:"
+msgstr "För VDDK-källor:"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:30
+msgid ""
+"A new I<-io vddk-compression> option lets you enable compression for data "
+"read over the network."
+msgstr ""
+"Med det nya alternativet I<-io vddk-compression> kan du aktivera "
+"komprimering av data som läses över nätverket."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:35
+msgid ""
+"I<-io vddk-thumbprint> is now optional.  If omitted, virt-v2v will "
+"automatically work it out from the VMware server."
+msgstr ""
+"I<-io vddk-thumbprint> är nu valfritt. Om det utelämnas hämtar virt-v2v "
+"automatiskt tumavtrycket från VMware-servern."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:40
+msgid ""
+"New I<--memsize> and I<--smp> options which let you override the default "
+"amount of memory and number of vCPUs assigned to the appliance.  For certain"
+" complex guests it is occasionally necessary to adjust these, although "
+"usually virt-v2v should do the right thing automatically."
+msgstr ""
+"De nya alternativen I<--memsize> och I<--smp> låter dig åsidosätta "
+"standardvärdena för mängden minne och antalet virtuella processorer som "
+"tilldelas apparaten. För vissa komplexa gäster behöver värdena ibland "
+"justeras, men vanligtvis bör virt-v2v välja rätt automatiskt."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:46
+msgid ""
+"L<virt-v2v-inspector(1)> now detects Windows Antivirus and Group policy, and"
+" if found adds C<E<lt>windows_antivirus/E<gt>> and "
+"C<E<lt>windows_group_policy/E<gt>> elements respectively."
+msgstr ""
+"L<virt-v2v-inspector(1)> identifierar nu Windows Antivirus och Group Policy "
+"och lägger vid behov till elementen C<E<lt>windows_antivirus/E<gt>> "
+"respektive C<E<lt>windows_group_policy/E<gt>>."
+
+#. type: =head2
+#: docs/virt-v2v-release-notes-2.10.pod:50
+#: docs/virt-v2v-release-notes-2.12.pod:47
+#: docs/virt-v2v-release-notes-2.8.pod:58
+msgid "Features removed"
+msgstr "Borttagna funktioner"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:52
+msgid "The following virt-v2v options have been removed:"
+msgstr "Följande virt-v2v-alternativ har tagits bort:"
+
 #. type: =item
 #: docs/virt-v2v-release-notes-2.10.pod:56
 msgid "I<-io vddk-noextents>"
 msgstr "I<-io vddk-noextents>"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:58
+msgid ""
+"This was an undocumented troubleshooting option.  Any uses of it can simply "
+"be removed."
+msgstr ""
+"Det här var ett odokumenterat felsökningsalternativ. Alla användningar av "
+"det kan helt enkelt tas bort."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:63
+msgid ""
+"The Red Hat Subscription Manager customization options did not work and have"
+" been removed (Cole Robinson)."
+msgstr ""
+"Alternativen för anpassning av Red Hat Subscription Manager fungerade inte "
+"och har tagits bort (Cole Robinson)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:70
+msgid ""
+"When checking ext4 filesystems before conversion, replay the dirty log to "
+"avoid e2fsck failing (thanks Ming Xie)."
+msgstr ""
+"När ext4-filsystem kontrolleras före konverteringen spelas journalens "
+"väntande ändringar upp för att undvika att e2fsck misslyckas (tack Ming "
+"Xie)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:73
+msgid ""
+"When checking XFS filesystems before and after conversion, cap the amount of"
+" memory used by the L<xfs_repair(8)> utility (thanks Ming Xie, Eric "
+"Sandeen)."
+msgstr ""
+"När XFS-filsystem kontrolleras före och efter konverteringen begränsas "
+"mängden minne som verktyget L<xfs_repair(8)> använder (tack Ming Xie och "
+"Eric Sandeen)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:77
+msgid ""
+"For output modes that write to local disk, in debugging output we now report"
+" the amount of space on the local (host) disk, in order to make it easier to"
+" debug certain out of space problems (thanks Martin Necas, Alex Kalenyuk)."
+msgstr ""
+"För utdatalägen som skriver till lokal disk redovisar felsökningsutdata nu "
+"utrymmet på den lokala värddisken. Det underlättar felsökning av vissa "
+"problem med otillräckligt utrymme (tack Martin Necas och Alex Kalenyuk)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:82
+msgid ""
+"Use L<nbdkit-count-filter(1)> (if installed).  In debugging mode this will "
+"print a summary of the number of bytes read, written, trimmed and zeroed "
+"when copying the guest, which can be useful when you want to know how much "
+"data was sent over the wire by virt-v2v."
+msgstr ""
+"Använd L<nbdkit-count-filter(1)> om det är installerat. I felsökningsläge "
+"skrivs en sammanfattning ut av antalet byte som lästs, skrivits, trimmats "
+"och nollställts när gästen kopierades. Det kan vara användbart för att se "
+"hur mycket data virt-v2v skickade över nätverket."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.10.pod:87
+msgid "For Windows virtio driver installation:"
+msgstr "För installation av Windows virtio-drivrutiner:"
 
 #. type: =item
 #: docs/virt-v2v-release-notes-2.10.pod:192
