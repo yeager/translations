@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:39efa4baecac287c25cd7db21e8ec715:l:sv",
+    "source": "If *buffers* is ``None`` (the default), then all data necessary for deserialization must be contained in the pickle stream.  This means that the *buffer_callback* argument was ``None`` when a :class:`Pickler` was instantiated (or when :func:`dump` or :func:`dumps` was called).",
+    "previous": "Om *buffers* är ``None`` (standard) måste all data som behövs för deserialisering finnas i pickle-strömmen.  Detta innebär att argumentet *buffer_callback* var ``None`` när en :class:`Pickler` instantierades (eller när :func:`dump` eller :func:`dumps` anropades).",
+    "proposal": "Om *buffers* är ``None`` (standard) måste all data som behövs för deserialisering finnas i pickle-strömmen.  Detta innebär att argumentet *buffer_callback* var ``None`` när en :class:`Pickler` instantierades (eller när :func:`dump` eller :func:`dumps` anropades).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:7815beb95f8d4ea17238ebb8cf2fd034:l:sv",
+    "source": "If *buffers* is not ``None``, it should be an iterable of buffer-enabled objects that is consumed each time the pickle stream references an :ref:`out-of-band <pickle-oob>` buffer view.  Such buffers have been given in order to the *buffer_callback* of a Pickler object.",
+    "previous": "Om *buffers* inte är ``None``, bör det vara en iterabel av buffertaktiverade objekt som konsumeras varje gång pickle-strömmen refererar till en :ref:`out-of-band <pickle-oob>` buffertvy.  Sådana buffertar har givits i ordning till *buffer_callback* för ett Pickler-objekt.",
+    "proposal": "Om *buffers* inte är ``None`` ska det vara en iterabel samling objekt som stöder buffertprotokollet. Ett objekt hämtas varje gång pickle-strömmen refererar till en buffertvy utanför strömmen (:ref:`out-of-band <pickle-oob>`). Buffertarna har skickats i samma ordning till *buffer_callback* för ett Pickler-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:e710c86488e070ce9c60c36742dd4a35:l:sv",
+    "source": "Read the pickled representation of an object from the open file object given in the constructor, and return the reconstituted object hierarchy specified therein.  Bytes past the pickled representation of the object are ignored.",
+    "previous": "Läser den betade representationen av ett objekt från det öppna filobjektet som anges i konstruktören och returnerar den rekonstruerade objekthierarkin som anges däri.  Byte efter den betade representationen av objektet ignoreras.",
+    "proposal": "Läser den serialiserade representationen av ett objekt från det öppna filobjekt som angavs i konstruktorn och returnerar den återuppbyggda objekthierarki som anges där. Byte efter objektets serialiserade representation ignoreras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:2377f35ec56404222ff2b452114c1650:l:sv",
+    "source": "Raise an :exc:`UnpicklingError` by default.",
+    "previous": "Ger som standard upphov till ett :exc:`UnpicklingError`.",
+    "proposal": "Ger som standard upphov till ett :exc:`UnpicklingError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:0e43fc770219a17274845d644fd0e00f:l:sv",
+    "source": "If defined, :meth:`persistent_load` should return the object specified by the persistent ID *pid*.  If an invalid persistent ID is encountered, an :exc:`UnpicklingError` should be raised.",
+    "previous": "Om definierat bör :meth:`persistent_load` returnera det objekt som anges av det beständiga ID:t *pid*.  Om ett ogiltigt beständigt ID påträffas bör ett :exc:`UnpicklingError` uppstå.",
+    "proposal": "Om definierat bör :meth:`persistent_load` returnera det objekt som anges av det beständiga ID:t *pid*.  Om ett ogiltigt beständigt ID påträffas bör ett :exc:`UnpicklingError` uppstå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:5f46a793b59bb5443580161e70936bd9:l:sv",
+    "source": "Add the default implementation of this method in the C implementation of :class:`!Unpickler`.",
+    "previous": "Lägg till standardimplementationen av denna metod i C-implementationen av :class:`!Unpickler`.",
+    "proposal": "Lägg till standardimplementationen av denna metod i C-implementationen av :class:`!Unpickler`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:7a337bb3ff9caaebdbc882a9b9a78bec:l:sv",
+    "source": "Import *module* if necessary and return the object called *name* from it, where the *module* and *name* arguments are :class:`str` objects.  Note, unlike its name suggests, :meth:`find_class` is also used for finding functions.",
+    "previous": "Importera *modul* om det behövs och returnera objektet som heter *namn* från den, där argumenten *modul* och *namn* är :class:`str`\\-objekt.  Observera att, till skillnad från vad namnet antyder, används :meth:`find_class` också för att hitta funktioner.",
+    "proposal": "Importera *module* vid behov och returnera objektet med namnet *name* från modulen. Argumenten *module* och *name* är :class:`str`-objekt. Observera att :meth:`find_class` också används för att hitta funktioner, trots vad namnet antyder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:0c78f2b0aaff418c45ee09f8c1769649:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``pickle.find_class`` with arguments ``module``, ``name``.",
+    "previous": "Utlöser en :ref:`auditing event <auditing>` ``pickle.find_class`` med argumenten ``module``, ``name``.",
+    "proposal": "Utlöser en :ref:`auditing event <auditing>` ``pickle.find_class`` med argumenten ``module``, ``name``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:9d003648cd4179a1d89bf36abbdb4950:l:sv",
+    "source": "A wrapper for a buffer representing picklable data.  *buffer* must be a :ref:`buffer-providing <bufferobjects>` object, such as a :term:`bytes-like object` or a N-dimensional array.",
+    "previous": "Ett omslag för en buffert som representerar betningsbar data.  *buffer* måste vara ett :ref:`buffer-providing <bufferobjects>`\\-objekt, t.ex. ett :term:`bytesliknande objekt` eller en N-dimensionell array.",
+    "proposal": "En omslutning för en buffert som representerar data som kan serialiseras med pickle. *buffer* måste vara ett objekt som tillhandahåller en buffert (:ref:`buffer-providing <bufferobjects>`), till exempel ett :term:`bytes-like object` eller en N-dimensionell array.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:6c76a548d549ff9282ff6de74b14b309:l:sv",
+    "source": ":class:`PickleBuffer` is itself a buffer provider, therefore it is possible to pass it to other APIs expecting a buffer-providing object, such as :class:`memoryview`.",
+    "previous": ":class:`PickleBuffer` är i sig en buffertleverantör, därför är det möjligt att skicka den till andra API:er som förväntar sig ett buffertlevererande objekt, t.ex. :class:`memoryview`.",
+    "proposal": ":class:`PickleBuffer` tillhandahåller själv en buffert och kan därför skickas till andra API:er som förväntar sig ett objekt som stöder buffertprotokollet, till exempel :class:`memoryview`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:7428c41b0b5858412ec6be9abf0ba7a0:l:sv",
+    "source": ":class:`PickleBuffer` objects can only be serialized using pickle protocol 5 or higher.  They are eligible for :ref:`out-of-band serialization <pickle-oob>`.",
+    "previous": ":class:`PickleBuffer`\\-objekt kan endast serialiseras med pickle protokoll 5 eller högre.  De är kvalificerade för :ref:`out-of-band serialization <pickle-oob>`.",
+    "proposal": ":class:`PickleBuffer`-objekt kan bara serialiseras med pickle-protokoll 5 eller högre. De kan användas för :ref:`out-of-band serialization <pickle-oob>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:6faf7c6c36fad37f369c18e4dc7b2b01:l:sv",
+    "source": "Return a :class:`memoryview` of the memory area underlying this buffer. The returned object is a one-dimensional, C-contiguous memoryview with format ``B`` (unsigned bytes).  :exc:`BufferError` is raised if the buffer is neither C- nor Fortran-contiguous.",
+    "previous": "Returnerar en :class:`memoryview` av minnesområdet som ligger bakom denna buffert. Det returnerade objektet är en endimensionell, C-sluten minnesvy med format ``B`` (osignerade byte). :exc:`BufferError` uppstår om bufferten varken är C- eller Fortran-sluten.",
+    "proposal": "Returnerar en :class:`memoryview` av minnesområdet bakom denna buffert. Det returnerade objektet är en endimensionell minnesvy som är sammanhängande i C-ordning och har formatet ``B`` (osignerade byte). :exc:`BufferError` utlöses om bufferten varken är sammanhängande i C-ordning eller i Fortran-ordning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:e1b2d5143121b72a7a3dfb378ae73e05:l:sv",
+    "source": "Release the underlying buffer exposed by the PickleBuffer object.",
+    "previous": "Frigör den underliggande bufferten som exponeras av PickleBuffer-objektet.",
+    "proposal": "Frigör den underliggande bufferten som exponeras av PickleBuffer-objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:3daeac8b7a9c0f1701fcd4fe9030be8d:l:sv",
+    "source": "Pickling Class Instances",
+    "previous": "Pickling av klassinstanser",
+    "proposal": "Serialisering av klassinstanser med pickle",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:e2a806f589e54a76032223e9bc47c2b3:l:sv",
+    "source": "In this section, we describe the general mechanisms available to you to define, customize, and control how class instances are pickled and unpickled.",
+    "previous": "I det här avsnittet beskriver vi de allmänna mekanismer som finns tillgängliga för att definiera, anpassa och styra hur klassinstanser ska picklas och unpicklas.",
+    "proposal": "I det här avsnittet beskriver vi de allmänna mekanismer som finns för att definiera, anpassa och styra hur klassinstanser serialiseras och deserialiseras med pickle.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:9c85ed719e446ffae61747698b6459f7:l:sv",
+    "source": "In most cases, no additional code is needed to make instances picklable.  By default, pickle will retrieve the class and the attributes of an instance via introspection. When a class instance is unpickled, its :meth:`~object.__init__` method is usually *not* invoked.  The default behaviour first creates an uninitialized instance and then restores the saved attributes.  The following code shows an implementation of this behaviour::",
+    "previous": "I de flesta fall behövs ingen ytterligare kod för att göra instanser plockbara.  Som standard kommer pickle att hämta klassen och attributen för en instans via introspektion. När en klassinstans avplockas anropas dess :meth:`~object.__init__`\\-metod vanligtvis *inte*.  Standardbeteendet skapar först en oinitialiserad instans och återställer sedan de sparade attributen.  Följande kod visar en implementering av detta beteende::",
+    "proposal": "I de flesta fall behövs ingen ytterligare kod för att göra instanser möjliga att serialisera med pickle. Som standard hämtar pickle klassen och attributen för en instans via introspektion. När en klassinstans deserialiseras anropas dess :meth:`~object.__init__`-metod vanligtvis *inte*. Standardbeteendet är att först skapa en oinitialiserad instans och sedan återställa de sparade attributen. Följande kod visar en implementation av detta beteende::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:fdad121b88df4e5ecddd4a8f9f990776:l:sv",
+    "source": "def save(obj):\n    return (obj.__class__, obj.__dict__)\n\ndef restore(cls, attributes):\n    obj = cls.__new__(cls)\n    obj.__dict__.update(attributes)\n    return obj",
+    "previous": "def save(obj):\n    return (obj.__class__, obj.__dict__)\n\ndef restore(cls, attributes):\n    obj = cls.__new__(cls)\n    obj.__dict__.update(attributes)\n    return obj",
+    "proposal": "def save(obj):\n    return (obj.__class__, obj.__dict__)\n\ndef restore(cls, attributes):\n    obj = cls.__new__(cls)\n    obj.__dict__.update(attributes)\n    return obj",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:de66f82e405289e80c153d050f1b80c2:l:sv",
+    "source": "Classes can alter the default behaviour by providing one or several special methods:",
+    "previous": "Klasser kan ändra standardbeteendet genom att tillhandahålla en eller flera specialmetoder:",
+    "proposal": "Klasser kan ändra standardbeteendet genom att tillhandahålla en eller flera specialmetoder:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:1d3ec95875610f9e5072aae9879533ea:l:sv",
+    "source": "You should implement this method if the :meth:`__new__` method of your class requires keyword-only arguments.  Otherwise, it is recommended for compatibility to implement :meth:`__getnewargs__`.",
+    "previous": "Du bör implementera denna metod om metoden :meth:`__new__` i din klass kräver argument som endast innehåller nyckelord.  I annat fall rekommenderas det av kompatibilitetsskäl att implementera :meth:`__getnewargs__`.",
+    "proposal": "Du bör implementera denna metod om :meth:`__new__` i din klass kräver argument som enbart får anges med nyckelord. I annat fall rekommenderas det av kompatibilitetsskäl att implementera :meth:`__getnewargs__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:04693499e328b842a7ae50d65fe16b5f:l:sv",
+    "source": ":meth:`__getnewargs_ex__` is now used in protocols 2 and 3.",
+    "previous": ":meth:`__getnewargs_ex__` används nu i protokoll 2 och 3.",
+    "proposal": ":meth:`__getnewargs_ex__` används nu i protokoll 2 och 3.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:37b412b22f4639dbbe0ddf11d9c66607:l:sv",
+    "source": "This method serves a similar purpose as :meth:`__getnewargs_ex__`, but supports only positional arguments.  It must return a tuple of arguments ``args`` which will be passed to the :meth:`__new__` method upon unpickling.",
+    "previous": "Denna metod tjänar ett liknande syfte som :meth:`__getnewargs_ex__`, men stöder endast positionella argument.  Den måste returnera en tupel av argument ``args`` som kommer att skickas till :meth:`__new__`` metoden vid uppplockning.",
+    "proposal": "Denna metod har ett liknande syfte som :meth:`__getnewargs_ex__`, men stöder endast positionsargument. Den måste returnera en tupel med argumenten ``args``, som skickas till metoden :meth:`__new__` vid deserialisering.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:134e7cdd3f6ebe3619cd75b16d9c077d:l:sv",
+    "source": ":meth:`__getnewargs__` will not be called if :meth:`__getnewargs_ex__` is defined.",
+    "previous": ":meth:`__getnewargs__` kommer inte att anropas om :meth:`__getnewargs_ex__` är definierad.",
+    "proposal": ":meth:`__getnewargs__` kommer inte att anropas om :meth:`__getnewargs_ex__` är definierad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:ca727e970cbf979dd3e481a67cdfb414:l:sv",
+    "source": "Before Python 3.6, :meth:`__getnewargs__` was called instead of :meth:`__getnewargs_ex__` in protocols 2 and 3.",
+    "previous": "Före Python 3.6 anropades :meth:`__getnewargs__` i stället för :meth:`__getnewargs_ex__` i protokoll 2 och 3.",
+    "proposal": "Före Python 3.6 anropades :meth:`__getnewargs__` i stället för :meth:`__getnewargs_ex__` i protokoll 2 och 3.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:7c6a7f737245088820296e7bcb2f7f52:l:sv",
+    "source": "Classes can further influence how their instances are pickled by overriding the method :meth:`__getstate__`.  It is called and the returned object is pickled as the contents for the instance, instead of a default state. There are several cases:",
+    "previous": "Klasser kan ytterligare påverka hur deras instanser picklas genom att åsidosätta metoden :meth:`__getstate__`.  Den anropas och det returnerade objektet picklas som innehåll för instansen, istället för ett standardtillstånd. Det finns flera fall:",
+    "proposal": "Klasser kan ytterligare påverka hur deras instanser serialiseras med pickle genom att åsidosätta metoden :meth:`__getstate__`. Den anropas och det returnerade objektet serialiseras som instansens innehåll i stället för ett standardtillstånd. Det finns flera fall.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:e91bfeb3a5a6ca508c99377bc04bd7ee:l:sv",
+    "source": "For a class that has no instance :attr:`~object.__dict__` and no :attr:`~object.__slots__`, the default state is ``None``.",
+    "previous": "För en klass som inte har någon instans :attr:`~object.__dict__` och ingen :attr:`~object.__slots__` är standardtillståndet ``None``.",
+    "proposal": "För en klass som saknar instansattributet :attr:`~object.__dict__` och :attr:`~object.__slots__` är standardtillståndet ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:26c8a57febfa59034d4fb95f1af2a181:l:sv",
+    "source": "For a class that has an instance :attr:`~object.__dict__` and no :attr:`~object.__slots__`, the default state is ``self.__dict__``.",
+    "previous": "För en klass som har en instans :attr:`~object.__dict__` och ingen :attr:`~object.__slots__`, är standardtillståndet ``self.__dict__``.",
+    "proposal": "För en klass som har instansattributet :attr:`~object.__dict__` men saknar :attr:`~object.__slots__` är standardtillståndet ``self.__dict__``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:4409be77309d81647cfaa93fe0241f03:l:sv",
+    "source": "For a class that has an instance :attr:`~object.__dict__` and :attr:`~object.__slots__`, the default state is a tuple consisting of two dictionaries:  ``self.__dict__``, and a dictionary mapping slot names to slot values.  Only slots that have a value are included in the latter.",
+    "previous": "För en klass som har en instans :attr:`~object.__dict__` och :attr:`~object.__slots__` är standardtillståndet en tupel som består av två lexikon:  ``self.__dict__`` och en ordbok som mappar slotnamn till slotvärden.  Endast slots som har ett värde ingår i den senare.",
+    "proposal": "För en klass som har instansattributet :attr:`~object.__dict__` och :attr:`~object.__slots__` är standardtillståndet en tupel med två ordböcker, ``self.__dict__`` och en ordbok som mappar slotnamn till slotvärden. Endast platser som har ett värde ingår i den senare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:9a2bf7a99286b3467da3eb2758aad9bd:l:sv",
+    "source": "For a class that has :attr:`~object.__slots__` and no instance :attr:`~object.__dict__`, the default state is a tuple whose first item is ``None`` and whose second item is a dictionary mapping slot names to slot values described in the previous bullet.",
+    "previous": "För en klass som har :attr:`~object.__slots__` och ingen instans :attr:`~object.__dict__`, är standardtillståndet en tupel vars första post är ``None`` och vars andra post är en ordbok som mappar slotnamn till slotvärden som beskrivs i föregående punkt.",
+    "proposal": "För en klass som har :attr:`~object.__slots__` men saknar instansattributet :attr:`~object.__dict__` är standardtillståndet en tupel vars första element är ``None`` och vars andra element är en ordbok som mappar slotnamn till slotvärden enligt föregående punkt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:9316ea4c15143f6ca67693095e4a825a:l:sv",
+    "source": "Added the default implementation of the ``__getstate__()`` method in the :class:`object` class.",
+    "previous": "Lade till standardimplementeringen av metoden ``__getstate__()`` i klassen :class:`object`.",
+    "proposal": "Lade till standardimplementeringen av metoden ``__getstate__()`` i klassen :class:`object`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:1b8c3bc73263fa27bb5ef14fade2f9bb:l:sv",
+    "source": "Upon unpickling, if the class defines :meth:`__setstate__`, it is called with the unpickled state.  In that case, there is no requirement for the state object to be a dictionary.  Otherwise, the pickled state must be a dictionary and its items are assigned to the new instance's dictionary.",
+    "previous": "Vid unpickling, om klassen definierar :meth:`__setstate__`, anropas den med det unpicklade tillståndet.  I det fallet finns det inget krav på att state-objektet ska vara en dictionary.  Annars måste det inlagda tillståndet vara en ordbok och dess objekt tilldelas den nya instansens ordbok.",
+    "proposal": "Vid deserialisering anropas :meth:`__setstate__`, om klassen definierar metoden, med det deserialiserade tillståndet. I det fallet behöver tillståndsobjektet inte vara en ordbok. Annars måste det serialiserade tillståndet vara en ordbok och dess poster tilldelas den nya instansens ordbok.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:18f0a6d844134ff93ec882e48a5d832a:l:sv",
+    "source": "If :meth:`__reduce__` returns a state with value ``None`` at pickling, the :meth:`__setstate__` method will not be called upon unpickling.",
+    "previous": "Om :meth:`__reduce__` returnerar ett tillstånd med värdet ``None`` vid pickling, kommer metoden :meth:`__setstate__` inte att anropas vid unpickling.",
+    "proposal": "Om :meth:`__reduce__` returnerar ett tillstånd med värdet ``None`` vid serialisering anropas inte metoden :meth:`__setstate__` vid deserialisering.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:21863445f0c376855ea3e489363b3a76:l:sv",
+    "source": "Refer to the section :ref:`pickle-state` for more information about how to use the methods :meth:`~object.__getstate__` and :meth:`~object.__setstate__`.",
+    "previous": "Se avsnittet :ref:`pickle-state` för mer information om hur du använder metoderna :meth:`~object.__getstate__` och :meth:`~object.__setstate__`.",
+    "proposal": "Se avsnittet :ref:`pickle-state` för mer information om hur du använder metoderna :meth:`~object.__getstate__` och :meth:`~object.__setstate__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:1bcc01e565591d4eb0baf0a05a89991c:l:sv",
+    "source": "At unpickling time, some methods like :meth:`~object.__getattr__`, :meth:`~object.__getattribute__`, or :meth:`~object.__setattr__` may be called upon the instance.  In case those methods rely on some internal invariant being true, the type should implement :meth:`~object.__new__` to establish such an invariant, as :meth:`~object.__init__` is not called when unpickling an instance.",
+    "previous": "Vid unpickling-tiden kan vissa metoder som :meth:`~object.__getattr__`, :meth:`~object.__getattribute__` eller :meth:`~object.__setattr__` anropas på instansen.  Om dessa metoder är beroende av att någon intern invariant är sann, bör typen implementera :meth:`~object.__new__` för att etablera en sådan invariant, eftersom :meth:`~object.__init__` inte anropas när en instans plockas upp.",
+    "proposal": "Vid deserialisering kan vissa metoder, som :meth:`~object.__getattr__`, :meth:`~object.__getattribute__` eller :meth:`~object.__setattr__`, anropas på instansen. Om dessa metoder förutsätter att någon intern invariant gäller bör typen implementera :meth:`~object.__new__` för att upprätta en sådan invariant, eftersom :meth:`~object.__init__` inte anropas när en instans deserialiseras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:2ec0590eab66a89d7c160c17300f0770:l:sv",
+    "source": "As we shall see, pickle does not use directly the methods described above.  In fact, these methods are part of the copy protocol which implements the :meth:`~object.__reduce__` special method.  The copy protocol provides a unified interface for retrieving the data necessary for pickling and copying objects. [#]_",
+    "previous": "Som vi kommer att se använder pickle inte direkt de metoder som beskrivs ovan.  I själva verket är dessa metoder en del av kopieringsprotokollet som implementerar specialmetoden :meth:`~object.__reduce__`.  Kopieringsprotokollet ger ett enhetligt gränssnitt för att hämta de data som behövs för att plocka och kopiera objekt. [#]_",
+    "proposal": "Som vi kommer att se använder pickle inte direkt metoderna som beskrivs ovan. Dessa metoder ingår i själva verket i kopieringsprotokollet, som implementerar specialmetoden :meth:`~object.__reduce__`. Kopieringsprotokollet ger ett enhetligt gränssnitt för att hämta de data som behövs för att serialisera och kopiera objekt med pickle. [#]_",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:3c4a83a642e3287bb31290c63ee568fa:l:sv",
+    "source": "Although powerful, implementing :meth:`~object.__reduce__` directly in your classes is error prone.  For this reason, class designers should use the high-level interface (i.e., :meth:`~object.__getnewargs_ex__`, :meth:`~object.__getstate__` and :meth:`~object.__setstate__`) whenever possible.  We will show, however, cases where using :meth:`!__reduce__` is the only option or leads to more efficient pickling or both.",
+    "previous": "Även om :meth:`~object.__reduce__` är kraftfull är det felbenäget att implementera den direkt i dina klasser.  Av denna anledning bör klassutvecklare använda högnivågränssnittet (dvs. :meth:`~object.__getnewargs_ex__`, :meth:`~object.__getstate__` och :meth:`~object.__setstate__`) när det är möjligt.  Vi kommer dock att visa fall där användning av :meth:`!__reduce__` är det enda alternativet eller leder till effektivare betning eller bådadera.",
+    "proposal": "Även om :meth:`~object.__reduce__` är kraftfull är det lätt att göra fel när den implementeras direkt i en klass. Därför bör klassutvecklare använda högnivågränssnittet (dvs. :meth:`~object.__getnewargs_ex__`, :meth:`~object.__getstate__` och :meth:`~object.__setstate__`) när det är möjligt. Vi visar dock fall där :meth:`!__reduce__` är det enda alternativet eller leder till effektivare serialisering med pickle, eller bådadera.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:b22ad49a2f19c5c6528c6346f2143996:l:sv",
+    "source": "The interface is currently defined as follows.  The :meth:`__reduce__` method takes no argument and shall return either a string or preferably a tuple (the returned object is often referred to as the \"reduce value\").",
+    "previous": "Gränssnittet är för närvarande definierat enligt följande.  Metoden :meth:`__reduce__` tar inget argument och skall returnera antingen en sträng eller helst en tupel (det returnerade objektet kallas ofta för \"reduktionsvärdet\").",
+    "proposal": "Gränssnittet definieras för närvarande enligt följande. Metoden :meth:`__reduce__` tar inga argument och ska returnera antingen en sträng eller, helst, en tupel (det returnerade objektet kallas ofta ”reduce value”).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:7ac25e99b227fb093d4a47d2f735e7d6:l:sv",
+    "source": "When a tuple is returned, it must be between two and six items long. Optional items can either be omitted, or ``None`` can be provided as their value.  The semantics of each item are in order:",
+    "previous": "När en tupel returneras måste den vara mellan två och sex poster lång. Valfria objekt kan antingen utelämnas, eller så kan ``None`` anges som värde.  Semantiken för varje objekt är i ordning:",
+    "proposal": "När en tupel returneras måste den innehålla mellan två och sex element. Valfria element kan utelämnas eller anges med värdet ``None``. Elementens betydelse i ordningsföljd är följande.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:e0bf6bb7977860eebf54a585ff8b74c4:l:sv",
+    "source": "A callable object that will be called to create the initial version of the object.",
+    "previous": "Ett anropsbart objekt som kommer att anropas för att skapa den första versionen av objektet.",
+    "proposal": "Ett anropsbart objekt som anropas för att skapa den första versionen av objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:8f91261cfab5d9d7e0b6dc75a2a24d57:l:sv",
+    "source": "A tuple of arguments for the callable object.  An empty tuple must be given if the callable does not accept any argument.",
+    "previous": "En tupel av argument för det anropbara objektet.  En tom tupel måste anges om det anropbara objektet inte accepterar något argument.",
+    "proposal": "En tupel med argument till det anropsbara objektet. En tom tupel måste anges om det anropsbara objektet inte tar några argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:cd855f0da182c5e85b1a318e29c100ce:l:sv",
+    "source": "Optionally, the object's state, which will be passed to the object's :meth:`__setstate__` method as previously described.  If the object has no such method then, the value must be a dictionary and it will be added to the object's :attr:`~object.__dict__` attribute.",
+    "previous": "Eventuellt objektets tillstånd, som kommer att skickas till objektets :meth:`__setstate__`\\-metod enligt tidigare beskrivning.  Om objektet inte har någon sådan metod måste värdet vara en dictionary och det kommer att läggas till i objektets attribut :attr:`~object.__dict__`.",
+    "proposal": "Valfritt kan objektets tillstånd anges, vilket skickas till objektets :meth:`__setstate__`-metod enligt den tidigare beskrivningen. Om objektet saknar en sådan metod måste värdet vara en ordbok och läggs till i objektets attribut :attr:`~object.__dict__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
