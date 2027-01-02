@@ -1,0 +1,43 @@
+{
+  "libsimdutf39": [
+    "bcd43500b2c347bf4077ee05cfed4fb2e3cfa908efe6ddb501f9a9be0644045b",
+    "Snabb Unicode-validering och transkodning",
+    [
+      "Den mesta moderna programvaran bygger på Unicode-standarden. I minnet representeras Unicode-strängar med antingen UTF-8 eller UTF-16. Formatet UTF-8 är de facto-standard på webben (JSON, HTML med mera) och har antagits som standard i många populära programspråk (Go, Zig, Rust, Swift med flera). Formatet UTF-16 är standard i Java, C# och många Windows-tekniker.",
+      "Alla bytesekvenser är inte giltiga Unicode-strängar. Det är osäkert att använda Unicode-strängar i UTF-8 och UTF-16LE utan att först validera dem. Vi behöver dessutom ofta konvertera strängar från en kodning till en annan genom en process som kallas transkodning. Av säkerhetsskäl bör sådan transkodning validera strängarna: den bör vägra transkoda felaktiga strängar.",
+      "Detta bibliotek tillhandahåller snabba Unicode-funktioner såsom",
+      {
+        "intro": "",
+        "bullets": [
+          "Validering av ASCII, UTF-8, UTF-16LE/BE och UTF-32, med och utan felidentifiering",
+          "Transkodning från Latin1 till UTF-8",
+          "Transkodning från Latin1 till UTF-16LE/BE",
+          "Transkodning från Latin1 till UTF-32",
+          "Transkodning från UTF-8 till Latin1, med eller utan validering, med och utan felidentifiering",
+          "Transkodning från UTF-8 till UTF-16LE/BE, med eller utan validering, med och utan felidentifiering",
+          "Transkodning från UTF-8 till UTF-32, med eller utan validering, med och utan felidentifiering",
+          "Transkodning från UTF-16LE/BE till Latin1, med eller utan validering, med och utan felidentifiering",
+          "Transkodning från UTF-16LE/BE till UTF-8, med eller utan validering, med och utan felidentifiering",
+          "Transkodning från UTF-32 till Latin1, med eller utan validering, med och utan felidentifiering",
+          "Transkodning från UTF-32 till UTF-8, med eller utan validering, med och utan felidentifiering",
+          "Transkodning från UTF-32 till UTF-16LE/BE, med eller utan validering, med och utan felidentifiering",
+          "Transkodning från UTF-16LE/BE till UTF-32, med eller utan validering, med och utan felidentifiering",
+          "Beräkna storleken på motsvarande Latin1-sträng från en UTF-8-sträng",
+          "Beräkna storleken på motsvarande UTF-16-sträng från en UTF-8-sträng",
+          "Beräkna storleken på motsvarande UTF-32-sträng från en UTF-8-sträng (motsvarar att räkna UTF-8-tecken)",
+          "Beräkna storleken på motsvarande Latin1-sträng från en UTF-16LE/BE-sträng",
+          "Beräkna storleken på motsvarande UTF-8-sträng från en UTF-16LE/BE-sträng",
+          "Beräkna storleken på motsvarande UTF-8- eller UTF-16LE-sträng från en UTF-32-sträng",
+          "Beräkna storleken på motsvarande UTF-32-sträng från en UTF-16LE/BE-sträng (motsvarar att räkna UTF-16-tecken)",
+          "Räkning av UTF-8- och UTF-16LE/BE-tecken",
+          "Byte av byteordning för UTF-16 (UTF16-LE/BE till UTF-16-BE/LE)",
+          "WHATWG forgiving-base64 (med eller utan URL-kodning) till binärdata",
+          "Binärdata till base64 (med eller utan URL-kodning)."
+        ]
+      },
+      "Funktionerna accelereras med SIMD-instruktioner (till exempel ARM NEON, SSE, AVX, AVX-512, RISC-V Vector Extension, LoongSon, POWER med flera). När strängarna innehåller hundratals tecken kan vi ofta transkoda dem med hastigheter som överstiger en miljard tecken per sekund. Du kan förvänta dig höga hastigheter inte bara för engelska strängar (ASCII) utan även för kinesiska, japanska, arabiska och så vidare. Vi hanterar hela teckenområdet (däribland exempelvis emojier).",
+      "Biblioteket kompileras till ett litet bibliotek på några hundra kilobyte. Våra funktioner är undantagsfria och allokerar inget minne. Vi har omfattande tester och prestandamätningar.",
+      "Detta paket innehåller den delade objektfilen."
+    ]
+  ]
+}
