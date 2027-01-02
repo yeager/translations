@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:ccd543a8620c5d3b6635d5669b48637b:l:sv",
+    "source": "If you need to parse untrusted or unauthenticated data, see :ref:`xml-security`.",
+    "previous": "Om du behöver analysera otillförlitliga eller oautentiserade data, se :ref:`xml-security`.",
+    "proposal": "Om du behöver analysera otillförlitliga eller oautentiserade data, se :ref:`xml-security`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:965311c5d9ac78c4478bbf0095af4fc2:l:sv",
+    "source": "Tutorial",
+    "previous": "Handledning",
+    "proposal": "Handledning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:4fedf14c3a712cd8f9689751f4018ff4:l:sv",
+    "source": "XML tree and elements",
+    "previous": "XML-träd och element",
+    "proposal": "XML-träd och element",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:d8f31e73e4bd6b889131a9466fb347b6:l:sv",
+    "source": "XML is an inherently hierarchical data format, and the most natural way to represent it is with a tree.  ``ET`` has two classes for this purpose - :class:`ElementTree` represents the whole XML document as a tree, and :class:`Element` represents a single node in this tree.  Interactions with the whole document (reading and writing to/from files) are usually done on the :class:`ElementTree` level.  Interactions with a single XML element and its sub-elements are done on the :class:`Element` level.",
+    "previous": "XML är till sin natur ett hierarkiskt dataformat och det mest naturliga sättet att representera det är med ett träd.  ``ET`` har två klasser för detta ändamål - :class:`ElementTree` representerar hela XML-dokumentet som ett träd, och :class:`Element` representerar en enskild nod i detta träd.  Interaktioner med hela dokumentet (läsa och skriva till/från filer) görs vanligtvis på :class:`ElementTree`\\-nivå.  Interaktioner med ett enskilt XML-element och dess underelement görs på nivån :class:`Element`.",
+    "proposal": "XML är till sin natur ett hierarkiskt dataformat och det mest naturliga sättet att representera det är med ett träd.  ``ET`` har två klasser för detta ändamål - :class:`ElementTree` representerar hela XML-dokumentet som ett träd, och :class:`Element` representerar en enskild nod i detta träd.  Interaktioner med hela dokumentet (läsa och skriva till och från filer) görs vanligtvis på :class:`ElementTree`\\-nivå.  Interaktioner med ett enskilt XML-element och dess underelement görs på nivån :class:`Element`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:034cc53f2050e318dae2aeae42834671:l:sv",
+    "source": "Parsing XML",
+    "previous": "Parsning av XML",
+    "proposal": "Parsning av XML",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:d81b94e1ed8490888dfe1ce7ecb7222b:l:sv",
+    "source": "We'll be using the fictive :file:`country_data.xml` XML document as the sample data for this section:",
+    "previous": "Vi kommer att använda det fiktiva XML-dokumentet :file:`country_data.xml` som exempeldata för detta avsnitt:",
+    "proposal": "Vi kommer att använda det fiktiva XML-dokumentet :file:`country_data.xml` som exempeldata för detta avsnitt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:5f46308bd3d82c700ae0571c3e72f3af:l:sv",
+    "source": "<?xml version=\"1.0\"?>\n<data>\n    <country name=\"Liechtenstein\">\n        <rank>1</rank>\n        <year>2008</year>\n        <gdppc>141100</gdppc>\n        <neighbor name=\"Austria\" direction=\"E\"/>\n        <neighbor name=\"Switzerland\" direction=\"W\"/>\n    </country>\n    <country name=\"Singapore\">\n        <rank>4</rank>\n        <year>2011</year>\n        <gdppc>59900</gdppc>\n        <neighbor name=\"Malaysia\" direction=\"N\"/>\n    </country>\n    <country name=\"Panama\">\n        <rank>68</rank>\n        <year>2011</year>\n        <gdppc>13600</gdppc>\n        <neighbor name=\"Costa Rica\" direction=\"W\"/>\n        <neighbor name=\"Colombia\" direction=\"E\"/>\n    </country>\n</data>",
+    "previous": "<?xml version=\"1.0\"?>\n<data>\n    <country name=\"Liechtenstein\">\n        <rank>1</rank>\n        <year>2008</year>\n        <gdppc>141100</gdppc>\n        <neighbor name=\"Austria\" direction=\"E\"/>\n        <neighbor name=\"Switzerland\" direction=\"W\"/>\n    </country>\n    <country name=\"Singapore\">\n        <rank>4</rank>\n        <year>2011</year>\n        <gdppc>59900</gdppc>\n        <neighbor name=\"Malaysia\" direction=\"N\"/>\n    </country>\n    <country name=\"Panama\">\n        <rank>68</rank>\n        <year>2011</year>\n        <gdppc>13600</gdppc>\n        <neighbor name=\"Costa Rica\" direction=\"W\"/>\n        <neighbor name=\"Colombia\" direction=\"E\"/>\n    </country>\n</data>",
+    "proposal": "<?xml version=\"1.0\"?>\n<data>\n    <country name=\"Liechtenstein\">\n        <rank>1</rank>\n        <year>2008</year>\n        <gdppc>141100</gdppc>\n        <neighbor name=\"Austria\" direction=\"E\"/>\n        <neighbor name=\"Switzerland\" direction=\"W\"/>\n    </country>\n    <country name=\"Singapore\">\n        <rank>4</rank>\n        <year>2011</year>\n        <gdppc>59900</gdppc>\n        <neighbor name=\"Malaysia\" direction=\"N\"/>\n    </country>\n    <country name=\"Panama\">\n        <rank>68</rank>\n        <year>2011</year>\n        <gdppc>13600</gdppc>\n        <neighbor name=\"Costa Rica\" direction=\"W\"/>\n        <neighbor name=\"Colombia\" direction=\"E\"/>\n    </country>\n</data>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:2eaea595b31fe5b428ccf3cf91fe352b:l:sv",
+    "source": "We can import this data by reading from a file::",
+    "previous": "Vi kan importera dessa data genom att läsa från en fil::",
+    "proposal": "Vi kan importera dessa data genom att läsa från en fil::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:c74a843e46c43bbddf523dc3387e9e89:l:sv",
+    "source": "import xml.etree.ElementTree as ET\ntree = ET.parse('country_data.xml')\nroot = tree.getroot()",
+    "previous": "import xml.etree.ElementTree as ET\nträd = ET.parse('land_data.xml')\nroot = träd.getroot()",
+    "proposal": "import xml.etree.ElementTree as ET\ntree = ET.parse('country_data.xml')\nroot = tree.getroot()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:a86858b691705f0ac1590f62f9cd2f82:l:sv",
+    "source": "Or directly from a string::",
+    "previous": "Eller direkt från en sträng::",
+    "proposal": "Eller direkt från en sträng::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:3610617ec41d80826c520ffbef6a9188:l:sv",
+    "source": "root = ET.fromstring(country_data_as_string)",
+    "previous": "root = ET.fromstring(land_data_som_sträng)",
+    "proposal": "root = ET.fromstring(country_data_as_string)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:4814460a5bcceb5a89ebefb48ea95385:l:sv",
+    "source": ":func:`fromstring` parses XML from a string directly into an :class:`Element`, which is the root element of the parsed tree.  Other parsing functions may create an :class:`ElementTree`.  Check the documentation to be sure.",
+    "previous": ":func:`fromstring` parsar XML från en sträng direkt till ett :class:`Element`, som är rotelementet i det parsade trädet.  Andra parsingfunktioner kan skapa ett :class:`ElementTree`.  Kontrollera dokumentationen för att vara säker.",
+    "proposal": ":func:`fromstring` tolkar XML från en sträng direkt till ett :class:`Element`, som är rotelementet i det tolkade trädet.  Andra tolkningsfunktioner kan skapa ett :class:`ElementTree`.  Kontrollera dokumentationen för att vara säker.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:84ef8e6a4a324dc955a829078e09178c:l:sv",
+    "source": "As an :class:`Element`, ``root`` has a tag and a dictionary of attributes::",
+    "previous": "Som ett :class:`Element` har ``root`` en tagg och en ordlista med attribut::",
+    "proposal": "Som ett :class:`Element` har ``root`` en tagg och en ordbok med attribut::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:223419aeeb4342019760c45f338e1e3f:l:sv",
+    "source": "It also has children nodes over which we can iterate::",
+    "previous": "Den har också underordnade noder som vi kan iterera över::",
+    "proposal": "Den har också underordnade noder som vi kan iterera över::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:4d7b59b6b80a56112040e9e196e6f2dd:l:sv",
+    "source": ">>> for child in root:\n...     print(child.tag, child.attrib)\n...\ncountry {'name': 'Liechtenstein'}\ncountry {'name': 'Singapore'}\ncountry {'name': 'Panama'}",
+    "previous": ">>> for child in root:\n...     print(child.tag, child.attrib)\n...\ncountry {'name': 'Liechtenstein'}\ncountry {'name': 'Singapore'}\ncountry {'name': 'Panama'}",
+    "proposal": ">>> for child in root:\n...     print(child.tag, child.attrib)\n...\ncountry {'name': 'Liechtenstein'}\ncountry {'name': 'Singapore'}\ncountry {'name': 'Panama'}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:fad005af6a3f886609163ebf775ff3b2:l:sv",
+    "source": "Children are nested, and we can access specific child nodes by index::",
+    "previous": "Barnen är nästlade och vi kan komma åt specifika barnnoder genom index::",
+    "proposal": "Barnen är nästlade och vi kan komma åt specifika barnnoder genom index::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:448dfa7adb430655638b11886fbb8463:l:sv",
+    "source": "Not all elements of the XML input will end up as elements of the parsed tree. Currently, this module skips over any XML comments, processing instructions, and document type declarations in the input. Nevertheless, trees built using this module's API rather than parsing from XML text can have comments and processing instructions in them; they will be included when generating XML output. A document type declaration may be accessed by passing a custom :class:`TreeBuilder` instance to the :class:`XMLParser` constructor.",
+    "previous": "Inte alla element i XML-data kommer att hamna som element i det analyserade trädet. För närvarande hoppar den här modulen över alla XML-kommentarer, bearbetningsinstruktioner och dokumenttypsdeklarationer i indata. Träd som byggs upp med hjälp av modulens API i stället för att parsa från XML-text kan dock innehålla kommentarer och bearbetningsinstruktioner; de kommer att inkluderas när XML-utdata genereras. En dokumenttypsdeklaration kan nås genom att skicka en anpassad :class:`TreeBuilder`\\-instans till :class:`XMLParser`\\-konstruktören.",
+    "proposal": "Inte alla element i XML-data kommer att hamna som element i det analyserade trädet. För närvarande hoppar den här modulen över alla XML-kommentarer, bearbetningsinstruktioner och dokumenttypsdeklarationer i indata. Träd som byggs upp med hjälp av modulens API i stället för att parsa från XML-text kan dock innehålla kommentarer och bearbetningsinstruktioner; de kommer att inkluderas när XML-utdata genereras. En dokumenttypsdeklaration kan nås genom att skicka en anpassad :class:`TreeBuilder`\\-instans till :class:`XMLParser`\\-konstruktören.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:73c1236f1884f0874f20b914451d6322:l:sv",
+    "source": "Pull API for non-blocking parsing",
+    "previous": "Pull API för icke-blockerande parsing",
+    "proposal": "Pull-API för icke-blockerande parsning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:d09bda1d62886bdab9aca6b71e676474:l:sv",
+    "source": "Most parsing functions provided by this module require the whole document to be read at once before returning any result.  It is possible to use an :class:`XMLParser` and feed data into it incrementally, but it is a push API that calls methods on a callback target, which is too low-level and inconvenient for most needs.  Sometimes what the user really wants is to be able to parse XML incrementally, without blocking operations, while enjoying the convenience of fully constructed :class:`Element` objects.",
+    "previous": "De flesta parsingfunktioner som tillhandahålls av den här modulen kräver att hela dokumentet läses på en gång innan de returnerar något resultat.  Det är möjligt att använda en :class:`XMLParser` och mata in data i den stegvis, men det är ett push-API som anropar metoder på ett callback-mål, vilket är för låg nivå och obekvämt för de flesta behov.  Ibland vill användaren verkligen kunna analysera XML stegvis, utan att blockera operationer, samtidigt som han eller hon kan njuta av bekvämligheten med helt konstruerade :class:`Element`\\-objekt.",
+    "proposal": "De flesta parsingfunktioner som tillhandahålls av den här modulen kräver att hela dokumentet läses på en gång innan de returnerar något resultat.  Det är möjligt att använda en :class:`XMLParser` och mata in data i den stegvis, men det är ett push-API som anropar metoder på ett återanropsobjekt, vilket är alltför lågnivåartat och obekvämt för de flesta behov.  Ibland vill användaren verkligen kunna analysera XML stegvis, utan att blockera operationer, samtidigt som han eller hon kan njuta av bekvämligheten med helt konstruerade :class:`Element`\\-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:cd40cd24010833f4c67da74a9cb0d647:l:sv",
+    "source": "The most powerful tool for doing this is :class:`XMLPullParser`.  It does not require a blocking read to obtain the XML data, and is instead fed with data incrementally with :meth:`XMLPullParser.feed` calls.  To get the parsed XML elements, call :meth:`XMLPullParser.read_events`.  Here is an example::",
+    "previous": "Det mest kraftfulla verktyget för att göra detta är :class:`XMLPullParser`.  Den kräver inte en blockerande läsning för att få XML-data, utan matas istället med data stegvis med :meth:`XMLPullParser.feed`\\-anrop.  För att hämta de analyserade XML-elementen anropas :meth:`XMLPullParser.read_events`.  Här är ett exempel::",
+    "proposal": "Det mest kraftfulla verktyget för att göra detta är :class:`XMLPullParser`.  Det kräver inte en blockerande läsning för att få XML-data, utan matas i stället med data stegvis med :meth:`XMLPullParser.feed`\\-anrop.  För att hämta de analyserade XML-elementen anropas :meth:`XMLPullParser.read_events`.  Här är ett exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:2944b81d46b393b49e9b7f7e77dab217:l:sv",
+    "source": ">>> parser = ET.XMLPullParser(['start', 'end'])\n>>> parser.feed('<mytag>sometext')\n>>> list(parser.read_events())\n[('start', <Element 'mytag' at 0x7fa66db2be58>)]\n>>> parser.feed(' more text</mytag>')\n>>> for event, elem in parser.read_events():\n...     print(event)\n...     print(elem.tag, 'text=', elem.text)\n...\nend\nmytag text= sometext more text",
+    "previous": ">>> parser = ET.XMLPullParser(['start', 'end'])\n>>> parser.feed('<mytag>sometext')\n>>> list(parser.read_events())\n[('start', <Element 'mytag' at 0x7fa66db2be58>)]\n>>> parser.feed(' more text</mytag>')\n>>> for event, elem in parser.read_events():\n...     print(event)\n...     print(elem.tag, 'text=', elem.text)\n...\nend\nmytag text= sometext more text",
+    "proposal": ">>> parser = ET.XMLPullParser(['start', 'end'])\n>>> parser.feed('<mytag>sometext')\n>>> list(parser.read_events())\n[('start', <Element 'mytag' at 0x7fa66db2be58>)]\n>>> parser.feed(' more text</mytag>')\n>>> for event, elem in parser.read_events():\n...     print(event)\n...     print(elem.tag, 'text=', elem.text)\n...\nend\nmytag text= sometext more text",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:fe476db24e48f37bfebecf276fc17026:l:sv",
+    "source": "The obvious use case is applications that operate in a non-blocking fashion where the XML data is being received from a socket or read incrementally from some storage device.  In such cases, blocking reads are unacceptable.",
+    "previous": "Det uppenbara användningsfallet är applikationer som fungerar på ett icke-blockerande sätt där XML-data tas emot från ett uttag eller läses stegvis från någon lagringsenhet.  I sådana fall är blockerande läsningar oacceptabla.",
+    "proposal": "Det uppenbara användningsfallet är applikationer som fungerar på ett icke-blockerande sätt där XML-data tas emot från en sockel eller läses stegvis från någon lagringsenhet.  I sådana fall är blockerande läsningar oacceptabla.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:c54a8e52405ac521355810c75165673a:l:sv",
+    "source": "Where *immediate* feedback through events is wanted, calling method :meth:`XMLPullParser.flush` can help reduce delay; please make sure to study the related security notes.",
+    "previous": "Om *omedelbar* återkoppling genom händelser önskas kan anrop av metoden :meth:`XMLPullParser.flush` bidra till att minska fördröjningen; se till att studera de relaterade säkerhetsnoterna.",
+    "proposal": "Om *omedelbar* återkoppling genom händelser önskas kan anrop av metoden :meth:`XMLPullParser.flush` bidra till att minska fördröjningen; se till att studera de relaterade säkerhetsnoterna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:cfa5e8b0ae169e193f694f9dbe6a2309:l:sv",
+    "source": "Finding interesting elements",
+    "previous": "Hitta intressanta element",
+    "proposal": "Hitta intressanta element",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:b331c99d1777c78cb91e4282441df9a0:l:sv",
+    "source": ":class:`Element` has some useful methods that help iterate recursively over all the sub-tree below it (its children, their children, and so on).  For example, :meth:`Element.iter`::",
+    "previous": ":class:`Element` har några användbara metoder som hjälper till att iterera rekursivt över alla underträd under det (dess barn, deras barn, och så vidare).  Till exempel :meth:`Element.iter`::",
+    "proposal": ":class:`Element` har några användbara metoder som hjälper till att iterera rekursivt över hela underträdet under det (dess barn, deras barn, och så vidare).  Till exempel :meth:`Element.iter`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:d527d95d1b23dde7ebdf527586924b4c:l:sv",
+    "source": ":meth:`Element.findall` finds only elements with a tag which are direct children of the current element.  :meth:`Element.find` finds the *first* child with a particular tag, and :attr:`Element.text` accesses the element's text content.  :meth:`Element.get` accesses the element's attributes::",
+    "previous": ":meth:`Element.findall` hittar bara element med en tagg som är direkta barn till det aktuella elementet. :meth:`Element.find` hittar det *första* barnet med en viss tagg, och :attr:`Element.text` ger tillgång till elementets textinnehåll. :meth:`Element.get` ger tillgång till elementets attribut::",
+    "proposal": ":meth:`Element.findall` hittar bara element med en tagg som är direkta barn till det aktuella elementet. :meth:`Element.find` hittar det *första* barnet med en viss tagg, och :attr:`Element.text` ger tillgång till elementets textinnehåll. :meth:`Element.get` ger tillgång till elementets attribut::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:534e223139a4dda3508bb43fa203fe65:l:sv",
+    "source": ">>> for country in root.findall('country'):\n...     rank = country.find('rank').text\n...     name = country.get('name')\n...     print(name, rank)\n...\nLiechtenstein 1\nSingapore 4\nPanama 68",
+    "previous": ">>> for country in root.findall('country'):\n...     rank = country.find('rank').text\n...     name = country.get('name')\n...     print(name, rank)\n...\nLiechtenstein 1\nSingapore 4\nPanama 68",
+    "proposal": ">>> for country in root.findall('country'):\n...     rank = country.find('rank').text\n...     name = country.get('name')\n...     print(name, rank)\n...\nLiechtenstein 1\nSingapore 4\nPanama 68",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:0ce7ca1244870eca79b1b7ead7092276:l:sv",
+    "source": "More sophisticated specification of which elements to look for is possible by using :ref:`XPath <elementtree-xpath>`.",
+    "previous": "En mer sofistikerad specifikation av vilka element som ska sökas är möjlig genom att använda :ref:`XPath <elementtree-xpath>`.",
+    "proposal": "En mer sofistikerad specifikation av vilka element som ska sökas är möjlig genom att använda :ref:`XPath <elementtree-xpath>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:e4a78fbf90905fe1542e0b80fafbd4ac:l:sv",
+    "source": "Modifying an XML File",
+    "previous": "Ändra en XML-fil",
+    "proposal": "Ändra en XML-fil",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:d38f295d238e1e403b83899808f5596d:l:sv",
+    "source": ":class:`ElementTree` provides a simple way to build XML documents and write them to files. The :meth:`ElementTree.write` method serves this purpose.",
+    "previous": ":class:`ElementTree` ger ett enkelt sätt att bygga XML-dokument och skriva dem till filer. Metoden :meth:`ElementTree.write` tjänar detta syfte.",
+    "proposal": ":class:`ElementTree` ger ett enkelt sätt att bygga XML-dokument och skriva dem till filer. Metoden :meth:`ElementTree.write` tjänar detta syfte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:37750750f9b23b30ecabca93a464c658:l:sv",
+    "source": "Once created, an :class:`Element` object may be manipulated by directly changing its fields (such as :attr:`Element.text`), adding and modifying attributes (:meth:`Element.set` method), as well as adding new children (for example with :meth:`Element.append`).",
+    "previous": "När ett :class:`Element`\\-objekt har skapats kan det manipuleras genom att direkt ändra dess fält (t.ex. :attr:`Element.text`), lägga till och ändra attribut (metoden :meth:`Element.set`) samt lägga till nya barn (t.ex. med :meth:`Element.append`).",
+    "proposal": "När ett :class:`Element`\\-objekt har skapats kan det manipuleras genom att direkt ändra dess fält (t.ex. :attr:`Element.text`), lägga till och ändra attribut (metoden :meth:`Element.set`) samt lägga till nya barn (t.ex. med :meth:`Element.append`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:4185457575ee75f1e13e2ee2b8d07901:l:sv",
+    "source": "Let's say we want to add one to each country's rank, and add an ``updated`` attribute to the rank element::",
+    "previous": "Låt oss säga att vi vill lägga till en till varje lands rankning och lägga till ett ``uppdaterat`` attribut till rank-elementet::",
+    "proposal": "Låt oss säga att vi vill lägga till en till varje lands rankning och lägga till attributet ``updated`` till rank-elementet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:073e02cd63ec26944bfd20926818c76e:l:sv",
+    "source": "Our XML now looks like this:",
+    "previous": "Vår XML ser nu ut så här:",
+    "proposal": "Vår XML ser nu ut så här:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:d108a8b25506ab4f398f0366e02160b5:l:sv",
+    "source": "<?xml version=\"1.0\"?>\n<data>\n    <country name=\"Liechtenstein\">\n        <rank updated=\"yes\">2</rank>\n        <year>2008</year>\n        <gdppc>141100</gdppc>\n        <neighbor name=\"Austria\" direction=\"E\"/>\n        <neighbor name=\"Switzerland\" direction=\"W\"/>\n    </country>\n    <country name=\"Singapore\">\n        <rank updated=\"yes\">5</rank>\n        <year>2011</year>\n        <gdppc>59900</gdppc>\n        <neighbor name=\"Malaysia\" direction=\"N\"/>\n    </country>\n    <country name=\"Panama\">\n        <rank updated=\"yes\">69</rank>\n        <year>2011</year>\n        <gdppc>13600</gdppc>\n        <neighbor name=\"Costa Rica\" direction=\"W\"/>\n        <neighbor name=\"Colombia\" direction=\"E\"/>\n    </country>\n</data>",
+    "previous": "<?xml version=\"1.0\"?>\n<data>\n    <country name=\"Liechtenstein\">\n        <rank updated=\"yes\">2</rank>\n        <year>2008</year>\n        <gdppc>141100</gdppc>\n        <neighbor name=\"Austria\" direction=\"E\"/>\n        <neighbor name=\"Switzerland\" direction=\"W\"/>\n    </country>\n    <country name=\"Singapore\">\n        <rank updated=\"yes\">5</rank>\n        <year>2011</year>\n        <gdppc>59900</gdppc>\n        <neighbor name=\"Malaysia\" direction=\"N\"/>\n    </country>\n    <country name=\"Panama\">\n        <rank updated=\"yes\">69</rank>\n        <year>2011</year>\n        <gdppc>13600</gdppc>\n        <neighbor name=\"Costa Rica\" direction=\"W\"/>\n        <neighbor name=\"Colombia\" direction=\"E\"/>\n    </country>\n</data>",
+    "proposal": "<?xml version=\"1.0\"?>\n<data>\n    <country name=\"Liechtenstein\">\n        <rank updated=\"yes\">2</rank>\n        <year>2008</year>\n        <gdppc>141100</gdppc>\n        <neighbor name=\"Austria\" direction=\"E\"/>\n        <neighbor name=\"Switzerland\" direction=\"W\"/>\n    </country>\n    <country name=\"Singapore\">\n        <rank updated=\"yes\">5</rank>\n        <year>2011</year>\n        <gdppc>59900</gdppc>\n        <neighbor name=\"Malaysia\" direction=\"N\"/>\n    </country>\n    <country name=\"Panama\">\n        <rank updated=\"yes\">69</rank>\n        <year>2011</year>\n        <gdppc>13600</gdppc>\n        <neighbor name=\"Costa Rica\" direction=\"W\"/>\n        <neighbor name=\"Colombia\" direction=\"E\"/>\n    </country>\n</data>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:d011e0d54484e1d5b3b54e806059bd94:l:sv",
+    "source": "We can remove elements using :meth:`Element.remove`.  Let's say we want to remove all countries with a rank higher than 50::",
+    "previous": "Vi kan ta bort element med hjälp av :meth:`Element.remove`.  Låt oss säga att vi vill ta bort alla länder med en rank högre än 50::",
+    "proposal": "Vi kan ta bort element med hjälp av :meth:`Element.remove`.  Låt oss säga att vi vill ta bort alla länder med en rangordning över 50::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:8a308c43c85781bec4cc72728915fdcd:l:sv",
+    "source": "Note that concurrent modification while iterating can lead to problems, just like when iterating and modifying Python lists or dicts. Therefore, the example first collects all matching elements with ``root.findall()``, and only then iterates over the list of matches.",
+    "previous": "Observera att samtidig modifiering under iteration kan leda till problem, precis som när man itererar och modifierar Python-listor eller dicts. Därför samlar exemplet först in alla matchande element med ``root.findall()`` och itererar först därefter över listan med matchningar.",
+    "proposal": "Observera att samtidig modifiering under iteration kan leda till problem, precis som när man itererar och modifierar Python-listor eller ordböcker. Därför samlar exemplet först in alla matchande element med ``root.findall()`` och itererar först därefter över listan med matchningar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:6e00b88d3a0ef9210c1b9183310b4e00:l:sv",
+    "source": "<?xml version=\"1.0\"?>\n<data>\n    <country name=\"Liechtenstein\">\n        <rank updated=\"yes\">2</rank>\n        <year>2008</year>\n        <gdppc>141100</gdppc>\n        <neighbor name=\"Austria\" direction=\"E\"/>\n        <neighbor name=\"Switzerland\" direction=\"W\"/>\n    </country>\n    <country name=\"Singapore\">\n        <rank updated=\"yes\">5</rank>\n        <year>2011</year>\n        <gdppc>59900</gdppc>\n        <neighbor name=\"Malaysia\" direction=\"N\"/>\n    </country>\n</data>",
+    "previous": "<?xml version=\"1.0\"?>\n<data>\n    <country name=\"Liechtenstein\">\n        <rank updated=\"yes\">2</rank>\n        <year>2008</year>\n        <gdppc>141100</gdppc>\n        <neighbor name=\"Austria\" direction=\"E\"/>\n        <neighbor name=\"Switzerland\" direction=\"W\"/>\n    </country>\n    <country name=\"Singapore\">\n        <rank updated=\"yes\">5</rank>\n        <year>2011</year>\n        <gdppc>59900</gdppc>\n        <neighbor name=\"Malaysia\" direction=\"N\"/>\n    </country>\n</data>",
+    "proposal": "<?xml version=\"1.0\"?>\n<data>\n    <country name=\"Liechtenstein\">\n        <rank updated=\"yes\">2</rank>\n        <year>2008</year>\n        <gdppc>141100</gdppc>\n        <neighbor name=\"Austria\" direction=\"E\"/>\n        <neighbor name=\"Switzerland\" direction=\"W\"/>\n    </country>\n    <country name=\"Singapore\">\n        <rank updated=\"yes\">5</rank>\n        <year>2011</year>\n        <gdppc>59900</gdppc>\n        <neighbor name=\"Malaysia\" direction=\"N\"/>\n    </country>\n</data>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:f8313178c4633f227c813af3a9003539:l:sv",
+    "source": "Building XML documents",
+    "previous": "Skapa XML-dokument",
+    "proposal": "Skapa XML-dokument",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:f1dd24691e9f01de84b9a80597f923f1:l:sv",
+    "source": "The :func:`SubElement` function also provides a convenient way to create new sub-elements for a given element::",
+    "previous": "Funktionen :func:`SubElement` ger också ett bekvämt sätt att skapa nya underelement för ett givet element::",
+    "proposal": "Funktionen :func:`SubElement` ger också ett bekvämt sätt att skapa nya underelement för ett givet element::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:7820052e28ee7214e65c9df9ed54ce1f:l:sv",
+    "source": ">>> a = ET.Element('a')\n>>> b = ET.SubElement(a, 'b')\n>>> c = ET.SubElement(a, 'c')\n>>> d = ET.SubElement(c, 'd')\n>>> ET.dump(a)\n<a><b /><c><d /></c></a>",
+    "previous": ">>> a = ET.Element('a')\n>>> b = ET.SubElement(a, 'b')\n>>> c = ET.SubElement(a, 'c')\n>>> d = ET.SubElement(c, 'd')\n>>> ET.dump(a)\n<a><b /><c><d /></c></a>",
+    "proposal": ">>> a = ET.Element('a')\n>>> b = ET.SubElement(a, 'b')\n>>> c = ET.SubElement(a, 'c')\n>>> d = ET.SubElement(c, 'd')\n>>> ET.dump(a)\n<a><b /><c><d /></c></a>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
