@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:f2055da952279b83eb184b18949b54bf:l:sv",
+    "source": "The Document Object Model, or \"DOM,\" is a cross-language API from the World Wide Web Consortium (W3C) for accessing and modifying XML documents.  A DOM implementation presents an XML document as a tree structure, or allows client code to build such a structure from scratch.  It then gives access to the structure through a set of objects which provided well-known interfaces.",
+    "previous": "Document Object Model, eller \"DOM\", är ett språköverskridande API från World Wide Web Consortium (W3C) för åtkomst till och modifiering av XML-dokument.  En DOM-implementering presenterar ett XML-dokument som en trädstruktur, eller låter klientkoden bygga upp en sådan struktur från grunden.  Den ger sedan tillgång till strukturen genom en uppsättning objekt som har välkända gränssnitt.",
+    "proposal": "Document Object Model, eller \"DOM\", är ett språkoberoende API från World Wide Web Consortium (W3C) för åtkomst till och modifiering av XML-dokument.  En DOM-implementering presenterar ett XML-dokument som en trädstruktur, eller låter klientkoden bygga upp en sådan struktur från grunden.  Den ger sedan tillgång till strukturen genom en uppsättning objekt som har välkända gränssnitt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:43f94a6cd2afcc11a8472c359778d930:l:sv",
+    "source": "The DOM is extremely useful for random-access applications.  SAX only allows you a view of one bit of the document at a time.  If you are looking at one SAX element, you have no access to another.  If you are looking at a text node, you have no access to a containing element. When you write a SAX application, you need to keep track of your program's position in the document somewhere in your own code.  SAX does not do it for you.  Also, if you need to look ahead in the XML document, you are just out of luck.",
+    "previous": "DOM är extremt användbart för applikationer med slumpmässig åtkomst.  Med SAX kan du bara se en del av dokumentet åt gången.  Om du tittar på ett SAX-element har du ingen tillgång till ett annat.  Om du tittar på en textnod har du ingen åtkomst till ett innehållande element. När du skriver en SAX-applikation måste du hålla reda på ditt programs position i dokumentet någonstans i din egen kod.  SAX gör inte det åt dig.  Om du behöver titta framåt i XML-dokumentet har du inte heller någon tur.",
+    "proposal": "DOM är extremt användbart för applikationer med slumpmässig åtkomst.  Med SAX kan du bara se en del av dokumentet åt gången.  Om du tittar på ett SAX-element har du ingen tillgång till ett annat.  Om du tittar på en textnod har du ingen åtkomst till det element som innehåller noden. När du skriver en SAX-applikation måste du hålla reda på ditt programs position i dokumentet någonstans i din egen kod.  SAX gör inte det åt dig.  Om du behöver titta framåt i XML-dokumentet går inte heller det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:b27423318f634abd693506985234d750:l:sv",
+    "source": "Some applications are simply impossible in an event driven model with no access to a tree.  Of course you could build some sort of tree yourself in SAX events, but the DOM allows you to avoid writing that code.  The DOM is a standard tree representation for XML data.",
+    "previous": "Vissa applikationer är helt enkelt omöjliga i en händelsestyrd modell utan tillgång till ett träd.  Naturligtvis kan du bygga något slags träd själv i SAX-händelser, men DOM gör att du kan undvika att skriva den koden.  DOM är en standardiserad trädrepresentation för XML-data.",
+    "proposal": "Vissa applikationer är helt enkelt omöjliga i en händelsestyrd modell utan tillgång till ett träd.  Naturligtvis kan du bygga något slags träd själv från SAX-händelser, men DOM gör att du kan undvika att skriva den koden.  DOM är en standardiserad trädrepresentation för XML-data.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:24521d9aeac2972aed15c3f8b06c6ff6:l:sv",
+    "source": "The Document Object Model is being defined by the W3C in stages, or \"levels\" in their terminology.  The Python mapping of the API is substantially based on the DOM Level 2 recommendation.",
+    "previous": "Document Object Model definieras av W3C i etapper, eller \"nivåer\" i deras terminologi.  Python-mappningen av API:et är i huvudsak baserad på DOM Level 2-rekommendationen.",
+    "proposal": "Document Object Model definieras av W3C i etapper, eller \"nivåer\" i deras terminologi.  Python-mappningen av API:et är i huvudsak baserad på DOM Level 2-rekommendationen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:28260ca4e27b695aa2c7e545ca1c8d3d:l:sv",
+    "source": "DOM applications typically start by parsing some XML into a DOM.  How this is accomplished is not covered at all by DOM Level 1, and Level 2 provides only limited improvements: There is a :class:`DOMImplementation` object class which provides access to :class:`Document` creation methods, but no way to access an XML reader/parser/Document builder in an implementation-independent way. There is also no well-defined way to access these methods without an existing :class:`Document` object.  In Python, each DOM implementation will provide a function :func:`getDOMImplementation`. DOM Level 3 adds a Load/Store specification, which defines an interface to the reader, but this is not yet available in the Python standard library.",
+    "previous": "DOM-tillämpningar börjar vanligtvis med att analysera XML till en DOM.  Hur detta görs täcks inte alls av DOM Level 1, och Level 2 ger endast begränsade förbättringar: Det finns en :class:`DOMImplementation`\\-objektklass som ger tillgång till :class:`Document`\\-skapandemetoder, men inget sätt att få tillgång till en XML-läsare/parser/dokumentbyggare på ett implementeringsoberoende sätt. Det finns inte heller något väldefinierat sätt att komma åt dessa metoder utan ett befintligt :class:`Document`\\-objekt.  I Python kommer varje DOM-implementering att tillhandahålla en funktion :func:`getDOMImplementation`. DOM Level 3 lägger till en Load/Store-specifikation, som definierar ett gränssnitt till läsaren, men detta är ännu inte tillgängligt i Pythons standardbibliotek.",
+    "proposal": "DOM-applikationer börjar vanligtvis med att analysera XML till en DOM.  Hur detta görs behandlas inte alls i DOM Level 1, och Level 2 ger endast begränsade förbättringar: Det finns en :class:`DOMImplementation`\\-objektklass som ger tillgång till :class:`Document`\\-skapandemetoder, men inget sätt att få tillgång till en XML-läsare/parser/dokumentbyggare på ett implementeringsoberoende sätt. Det finns inte heller något väldefinierat sätt att komma åt dessa metoder utan ett befintligt :class:`Document`\\-objekt.  I Python kommer varje DOM-implementering att tillhandahålla en funktion :func:`getDOMImplementation`. DOM Level 3 lägger till en Load/Store-specifikation, som definierar ett gränssnitt till läsaren, men detta är ännu inte tillgängligt i Pythons standardbibliotek.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:1d5ece4d72f51b4b112816799d0807a1:l:sv",
+    "source": "Once you have a DOM document object, you can access the parts of your XML document through its properties and methods.  These properties are defined in the DOM specification; this portion of the reference manual describes the interpretation of the specification in Python.",
+    "previous": "När du har ett DOM-dokumentobjekt kan du komma åt delarna av ditt XML-dokument genom dess egenskaper och metoder.  Dessa egenskaper definieras i DOM-specifikationen; denna del av referenshandboken beskriver tolkningen av specifikationen i Python.",
+    "proposal": "När du har ett DOM-dokumentobjekt kan du komma åt delarna av ditt XML-dokument genom dess egenskaper och metoder.  Dessa egenskaper definieras i DOM-specifikationen; denna del av referenshandboken beskriver tolkningen av specifikationen i Python.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:55fd52109fe8ca427ca9d0d1559b8509:l:sv",
+    "source": "The specification provided by the W3C defines the DOM API for Java, ECMAScript, and OMG IDL.  The Python mapping defined here is based in large part on the IDL version of the specification, but strict compliance is not required (though implementations are free to support the strict mapping from IDL).  See section :ref:`dom-conformance` for a detailed discussion of mapping requirements.",
+    "previous": "Den specifikation som tillhandahålls av W3C definierar DOM API för Java, ECMAScript och OMG IDL.  Den Python-mappning som definieras här baseras till stor del på IDL-versionen av specifikationen, men strikt överensstämmelse krävs inte (även om implementationer är fria att stödja den strikta mappningen från IDL).  Se avsnitt :ref:`dom-conformance` för en detaljerad diskussion om mappningskrav.",
+    "proposal": "Den specifikation som tillhandahålls av W3C definierar DOM-API:et för Java, ECMAScript och OMG IDL.  Den Python-mappning som definieras här baseras till stor del på IDL-versionen av specifikationen, men strikt överensstämmelse krävs inte (även om implementationer är fria att stödja den strikta mappningen från IDL).  Se avsnitt :ref:`dom-conformance` för en detaljerad diskussion om mappningskrav.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:1e8b3d98360c87643033d015b8e696c0:l:sv",
+    "source": "`Document Object Model (DOM) Level 2 Specification <https://www.w3.org/TR/2000/REC-DOM-Level-2-Core-20001113/>`_",
+    "previous": "`Dokumentobjektmodell (DOM) Nivå 2-specifikation <https://www.w3.org/TR/2000/REC-DOM-Level-2-Core-20001113/>`_",
+    "proposal": "`Dokumentobjektmodell (DOM) Nivå 2-specifikation <https://www.w3.org/TR/2000/REC-DOM-Level-2-Core-20001113/>`_",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:48d0b79b549fa64a6b7bbf37d4281535:l:sv",
+    "source": "The W3C recommendation upon which the Python DOM API is based.",
+    "previous": "W3C:s rekommendation som Pythons DOM API bygger på.",
+    "proposal": "W3C:s rekommendation som Pythons DOM API bygger på.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:23b3c058bbd90759f985273574d1ead4:l:sv",
+    "source": "`Document Object Model (DOM) Level 1 Specification <https://www.w3.org/TR/REC-DOM-Level-1/>`_",
+    "previous": "`Dokumentobjektmodell (DOM) Nivå 1-specifikation <https://www.w3.org/TR/REC-DOM-Level-1/>`_",
+    "proposal": "`Dokumentobjektmodell (DOM) Nivå 1-specifikation <https://www.w3.org/TR/REC-DOM-Level-1/>`_",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:f9920071a2ac5f6469bc6a04e6684479:l:sv",
+    "source": "The W3C recommendation for the DOM supported by :mod:`xml.dom.minidom`.",
+    "previous": "W3C:s rekommendation för DOM som stöds av :mod:`xml.dom.minidom`.",
+    "proposal": "W3C:s rekommendation för DOM som stöds av :mod:`xml.dom.minidom`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:22c533296c67fba43004626d20002041:l:sv",
+    "source": "`Python Language Mapping Specification <https://www.omg.org/spec/PYTH/1.2/PDF>`_",
+    "previous": "`Specifikation för språkmappning för Python <https://www.omg.org/spec/PYTH/1.2/PDF>`_",
+    "proposal": "`Specifikation för språkmappning för Python <https://www.omg.org/spec/PYTH/1.2/PDF>`_",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:e13517bd3b6fbf857cd507934136545e:l:sv",
+    "source": "This specifies the mapping from OMG IDL to Python.",
+    "previous": "Detta specificerar mappningen från OMG IDL till Python.",
+    "proposal": "Detta specificerar mappningen från OMG IDL till Python.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:b02e0a5fe14f8479ff7ae982efffc102:l:sv",
+    "source": "Module Contents",
+    "previous": "Modulens innehåll",
+    "proposal": "Modulens innehåll",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:8bc49b0ce09303dad8b36fd78eb37c1f:l:sv",
+    "source": "Register the *factory* function with the name *name*.  The factory function should return an object which implements the :class:`DOMImplementation` interface.  The factory function can return the same object every time, or a new one for each call, as appropriate for the specific implementation (e.g. if that implementation supports some customization).",
+    "previous": "Registrera funktionen *factory* med namnet *name*.  Fabriksfunktionen bör returnera ett objekt som implementerar gränssnittet :class:`DOMImplementation`.  Fabriksfunktionen kan returnera samma objekt varje gång, eller ett nytt för varje anrop, beroende på vad som är lämpligt för den specifika implementationen (t.ex. om implementationen stöder viss anpassning).",
+    "proposal": "Registrera funktionen *factory* med namnet *name*.  Fabriksfunktionen bör returnera ett objekt som implementerar gränssnittet :class:`DOMImplementation`.  Fabriksfunktionen kan returnera samma objekt varje gång, eller ett nytt för varje anrop, beroende på vad som är lämpligt för den specifika implementationen (t.ex. om implementationen stöder viss anpassning).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:20481765c705d8e71fa36497301e7132:l:sv",
+    "source": "Some convenience constants are also provided:",
+    "previous": "Vissa bekvämlighetskonstanter tillhandahålls också:",
+    "proposal": "Vissa bekvämlighetskonstanter tillhandahålls också:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:84f36e921ffec111110208d4e3f55767:l:sv",
+    "source": "The namespace URI associated with the reserved prefix ``xml``, as defined by `Namespaces in XML <https://www.w3.org/TR/REC-xml-names/>`_ (section 4).",
+    "previous": "Namnrymds-URI som associeras med det reserverade prefixet ``xml``, enligt definitionen i `Namnrymder i XML <https://www.w3.org/TR/REC-xml-names/>`_ (avsnitt 4).",
+    "proposal": "Namnrymds-URI som associeras med det reserverade prefixet ``xml``, enligt definitionen i `Namnrymder i XML <https://www.w3.org/TR/REC-xml-names/>`_ (avsnitt 4).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:777be0dfb390cbfd3d3c5eeca51d4869:l:sv",
+    "source": "The namespace URI for namespace declarations, as defined by `Document Object Model (DOM) Level 2 Core Specification <https://www.w3.org/TR/DOM-Level-2-Core/core.html>`_ (section 1.1.8).",
+    "previous": "Namnrymds-URI för namnrymdsdeklarationer, enligt definitionen i `Document Object Model (DOM) Level 2 Core Specification <https://www.w3.org/TR/DOM-Level-2-Core/core.html>`_ (avsnitt 1.1.8).",
+    "proposal": "Namnrymds-URI för namnrymdsdeklarationer, enligt definitionen i `Document Object Model (DOM) Level 2 Core Specification <https://www.w3.org/TR/DOM-Level-2-Core/core.html>`_ (avsnitt 1.1.8).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:bfddf7819fdeb870012bd412a61244b6:l:sv",
+    "source": "The URI of the XHTML namespace as defined by `XHTML 1.0: The Extensible HyperText Markup Language <https://www.w3.org/TR/xhtml1/>`_ (section 3.1.1).",
+    "previous": "URI för XHTML-namnrymden enligt definitionen i `XHTML 1.0: The Extensible HyperText Markup Language <https://www.w3.org/TR/xhtml1/>`_ (avsnitt 3.1.1).",
+    "proposal": "URI för XHTML-namnrymden enligt definitionen i `XHTML 1.0: The Extensible HyperText Markup Language <https://www.w3.org/TR/xhtml1/>`_ (avsnitt 3.1.1).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:bfdac143722edb935e79aa45b635064b:l:sv",
+    "source": "Objects in the DOM",
+    "previous": "Objekt i DOM:en",
+    "proposal": "Objekt i DOM",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:39636f4a027229348740775902225122:l:sv",
+    "source": "The definitive documentation for the DOM is the DOM specification from the W3C.",
+    "previous": "Den slutgiltiga dokumentationen för DOM är DOM-specifikationen från W3C.",
+    "proposal": "Den auktoritativa dokumentationen för DOM är DOM-specifikationen från W3C.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:4e29c6a4219f050ea0eb83834b08b326:l:sv",
+    "source": "Note that DOM attributes may also be manipulated as nodes instead of as simple strings.  It is fairly rare that you must do this, however, so this usage is not yet documented.",
+    "previous": "Observera att DOM-attribut också kan manipuleras som noder istället för som enkla strängar.  Det är dock ganska ovanligt att du måste göra detta, så denna användning är ännu inte dokumenterad.",
+    "proposal": "Observera att DOM-attribut också kan manipuleras som noder i stället för som enkla strängar.  Det är dock ganska ovanligt att du måste göra detta, så denna användning är ännu inte dokumenterad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:8b60a51434caaa33b00c73d5ce18ff3d:l:sv",
+    "source": "Interface",
+    "previous": "Gränssnitt",
+    "proposal": "Gränssnitt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:cba64d67a2e999c48f34c027513d18dd:l:sv",
+    "source": "Section",
+    "previous": "Sektion",
+    "proposal": "Sektion",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:977826637b43c22f5e4a1284f366f4da:l:sv",
+    "source": "Purpose",
+    "previous": "Syfte",
+    "proposal": "Syfte",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:79ad1b5f96a41759cfa60518777bbb00:l:sv",
+    "source": "Interface to the underlying implementation.",
+    "previous": "Gränssnitt till den underliggande implementationen.",
+    "proposal": "Gränssnitt till den underliggande implementationen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:7df7acc17baed9591ef7cd6972ced50d:l:sv",
+    "source": "Base interface for most objects in a document.",
+    "previous": "Basgränssnitt för de flesta objekt i ett dokument.",
+    "proposal": "Basgränssnitt för de flesta objekt i ett dokument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:eeaba6b3c4491aa55324617c1741744d:l:sv",
+    "source": "Interface for a sequence of nodes.",
+    "previous": "Gränssnitt för en sekvens av noder.",
+    "proposal": "Gränssnitt för en sekvens av noder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:683ed1ad1f965a75cd5800db8b8d885f:l:sv",
+    "source": "Information about the declarations needed to process a document.",
+    "previous": "Information om de deklarationer som krävs för att behandla ett dokument.",
+    "proposal": "Information om de deklarationer som krävs för att behandla ett dokument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:b7ef88ee01204ccd5599dc0ede2788f9:l:sv",
+    "source": "Object which represents an entire document.",
+    "previous": "Objekt som representerar ett helt dokument.",
+    "proposal": "Objekt som representerar ett helt dokument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:b5beac08591f0395ae20f200b614b488:l:sv",
+    "source": "Element nodes in the document hierarchy.",
+    "previous": "Elementnoder i dokumenthierarkin.",
+    "proposal": "Elementnoder i dokumenthierarkin.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:f62d4389c74b29e2721abc6cfc6684ec:l:sv",
+    "source": "Attribute value nodes on element nodes.",
+    "previous": "Attributvärdesnoder på elementnoder.",
+    "proposal": "Attributvärdesnoder på elementnoder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:23df2d688d6a96ed4de2829bf724c6d6:l:sv",
+    "source": "Representation of comments in the source document.",
+    "previous": "Representation av kommentarer i källdokumentet.",
+    "proposal": "Representation av kommentarer i källdokumentet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:2d0ffc4bdffae52779387456bc24d34f:l:sv",
+    "source": "Nodes containing textual content from the document.",
+    "previous": "Noder som innehåller textinnehåll från dokumentet.",
+    "proposal": "Noder som innehåller textinnehåll från dokumentet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:fb08657f46d902390d573130603f54a0:l:sv",
+    "source": "Processing instruction representation.",
+    "previous": "Representation av bearbetningsinstruktioner.",
+    "proposal": "Representation av bearbetningsinstruktioner.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:273cc234e6fcc228b8351b0fdbc61342:l:sv",
+    "source": "An additional section describes the exceptions defined for working with the DOM in Python.",
+    "previous": "I ett ytterligare avsnitt beskrivs de undantag som definierats för att arbeta med DOM i Python.",
+    "proposal": "I ett ytterligare avsnitt beskrivs de undantag som definierats för att arbeta med DOM i Python.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:481971a49efa4cbf927cc2a3341b66b3:l:sv",
+    "source": "DOMImplementation Objects",
+    "previous": "DOMImplementeringsobjekt",
+    "proposal": "DOMImplementeringsobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:0f947359ab356e36d0a91e7381f3a82d:l:sv",
+    "source": "The :class:`DOMImplementation` interface provides a way for applications to determine the availability of particular features in the DOM they are using. DOM Level 2 added the ability to create new :class:`Document` and :class:`DocumentType` objects using the :class:`DOMImplementation` as well.",
+    "previous": "Gränssnittet :class:`DOMImplementation` ger applikationer möjlighet att avgöra om vissa funktioner är tillgängliga i den DOM de använder. DOM Level 2 lade till möjligheten att skapa nya :class:`Document`\\- och :class:`DocumentType`\\-objekt med hjälp av :class:`DOMImplementation` också.",
+    "proposal": "Gränssnittet :class:`DOMImplementation` ger applikationer möjlighet att avgöra om vissa funktioner är tillgängliga i den DOM de använder. DOM Level 2 lade till möjligheten att skapa nya :class:`Document`\\- och :class:`DocumentType`\\-objekt med hjälp av :class:`DOMImplementation` också.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:025de3712a5f3e5c40ad6507df9683f5:l:sv",
+    "source": "Return ``True`` if the feature identified by the pair of strings *feature* and *version* is implemented.",
+    "previous": "Returnerar ``True`` om den funktion som identifieras av strängparet *feature* och *version* är implementerad.",
+    "proposal": "Returnerar ``True`` om den funktion som identifieras av strängparet *feature* och *version* är implementerad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_dom:s:35040fe57a1f2713f9683f717fe03325:l:sv",
+    "source": "Return a new :class:`Document` object (the root of the DOM), with a child :class:`Element` object having the given *namespaceUri* and *qualifiedName*. The *doctype* must be a :class:`DocumentType` object created by :meth:`createDocumentType`, or ``None``. In the Python DOM API, the first two arguments can also be ``None`` in order to indicate that no :class:`Element` child is to be created.",
+    "previous": "Returnerar ett nytt :class:`Document`\\-objekt (DOM:s rot), med ett underordnat :class:`Element`\\-objekt som har de angivna *namespaceUri* och *qualifiedName*. *doctype* måste vara ett :class:`DocumentType`\\-objekt som skapats av :meth:`createDocumentType`, eller ``None``. I Python DOM API kan de två första argumenten också vara ``None`` för att indikera att inget :class:`Element`\\-barn ska skapas.",
+    "proposal": "Returnerar ett nytt :class:`Document`\\-objekt (DOM:s rot), med ett underordnat :class:`Element`\\-objekt som har de angivna *namespaceUri* och *qualifiedName*. *doctype* måste vara ett :class:`DocumentType`\\-objekt som skapats av :meth:`createDocumentType`, eller ``None``. I Python DOM API kan de två första argumenten också vara ``None`` för att indikera att inget :class:`Element`\\-barn ska skapas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
