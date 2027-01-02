@@ -1,0 +1,9 @@
+Kör förifyllning med INT8-aktiveringar på kompatibla modeller från Qwen, DeepSeek V4.1, MiniMax M3, Muse Glimmer och Mistral Large 5. Kräver M5 eller senare och de inbyggda kärnorna. Utdata kan få ändrad kvalitet och funktionen kan inte kombineras med ANE-förifyllning. På vissa modeller använder långa promptar också INT8 attention. Börjar gälla när modellen läses in igen.
+Låt andra förfrågningar vänta
+API-förfrågningar från andra klienter får vänta tills prestandatestet är klart. Klienter med kort tidsgräns kan ge upp väntan.
+Genomströmningstestet väntar tills pågående förfrågningar är klara och avlastar sedan alla modeller som är inlästa i minnet. Nya förfrågningar från andra klienter får vänta tills testet är klart.
+Klusterresultat laddas inte upp till oMLX:s gemenskapstester eftersom topplistan redovisar varje resultat för en enskild Mac.
+Klusterresultat skickas inte in eftersom topplistan redovisar varje resultat för en enskild Mac.
+Filer…
+Behåller den stora N-gram-tabellen på SSD och läser bara de rader som behövs. Sparar minne, men hastigheten beror på SSD-läsning. Om den här inställningen ändras läses modellen in igen.
+Experimentell GPU-kvantisering av INT8-aktiveringar för förifyllning med Qwen3.5/3.6/3.8 och stödda viktformaten Q4/Q5/Q6/Q8, för routade expertprojektioner av gate/up på Qwen3.8 Flash-Next, expert- och attention-projektioner i DeepSeek V4.1, MiniMax M3 och Mistral Large 5 samt täta attention- och MLP-projektioner i Muse Glimmer. Kräver M5-serien eller nyare och de inbyggda kärnorna. Utdata och modellkvalitet kan förändras, och vissa kvantiseringsformat accelereras inte. På vissa modeller använder långa promptar också INT8 attention. Kan inte kombineras med ANE-förifyllning. Börjar gälla efter att modellen lästs in på nytt.
