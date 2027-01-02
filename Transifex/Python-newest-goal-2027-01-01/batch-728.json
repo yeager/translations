@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:a70856efa2f2caabdff3506ff5f06746:l:sv",
+    "source": "Add the given *payload* to the current payload, which must be ``None`` or a list of :class:`Message` objects before the call. After the call, the payload will always be a list of :class:`Message` objects.  If you want to set the payload to a scalar object (e.g. a string), use :meth:`set_payload` instead.",
+    "previous": "Lägger till den angivna *payload* till den aktuella payloaden, som måste vara ``None`` eller en lista med :class:`Message`\\-objekt före anropet. Efter anropet kommer nyttolasten alltid att vara en lista med :class:`Message`\\-objekt.  Om du vill ställa in nyttolasten till ett skalärt objekt (t.ex. en sträng), använd :meth:`set_payload` istället.",
+    "proposal": "Lägger till den angivna *payload* till den aktuella nyttolasten, som före anropet måste vara ``None`` eller en lista med :class:`Message`-objekt. Efter anropet är nyttolasten alltid en lista med :class:`Message`-objekt. Använd i stället :meth:`set_payload` om du vill sätta nyttolasten till ett skalärt objekt, exempelvis en sträng.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:fcefb7e7a68af6194b42bd8c55283f99:l:sv",
+    "source": "This is a legacy method.  On the :class:`~email.message.EmailMessage` class its functionality is replaced by :meth:`~email.message.EmailMessage.set_content` and the related ``make`` and ``add`` methods.",
+    "previous": "Detta är en äldre metod.  I klassen :class:`~email.message.EmailMessage` ersätts dess funktionalitet av :meth:`~email.message.EmailMessage.set_content` och de relaterade metoderna ``make`` och ``add``.",
+    "proposal": "Detta är en äldre metod.  I klassen :class:`~email.message.EmailMessage` ersätts dess funktionalitet av :meth:`~email.message.EmailMessage.set_content` och de relaterade metoderna ``make`` och ``add``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:178a419c9736a7857401d4d70de111dc:l:sv",
+    "source": "Return the current payload, which will be a list of :class:`Message` objects when :meth:`is_multipart` is ``True``, or a string when :meth:`is_multipart` is ``False``.  If the payload is a list and you mutate the list object, you modify the message's payload in place.",
+    "previous": "Returnerar den aktuella nyttolasten, som kommer att vara en lista av :class:`Message`\\-objekt när :meth:`is_multipart` är ``True``, eller en sträng när :meth:`is_multipart` är ``False``.  Om nyttolasten är en lista och du muterar listobjektet, ändrar du meddelandets nyttolast på plats.",
+    "proposal": "Returnera den aktuella nyttolasten, som är en lista med :class:`Message`-objekt när :meth:`is_multipart` är ``True`` och en sträng när den är ``False``. Om nyttolasten är en lista och du ändrar listobjektet ändrar du meddelandets nyttolast direkt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:4b00793a73cee9eb0eefaedd246b2067:l:sv",
+    "source": "With optional argument *i*, :meth:`get_payload` will return the *i*-th element of the payload, counting from zero, if :meth:`is_multipart` is ``True``.  An :exc:`IndexError` will be raised if *i* is less than 0 or greater than or equal to the number of items in the payload.  If the payload is a string (i.e.  :meth:`is_multipart` is ``False``) and *i* is given, a :exc:`TypeError` is raised.",
+    "previous": "Med det valfria argumentet *i* returnerar :meth:`get_payload` det *i*-tredje elementet i payloaden, räknat från noll, om :meth:`is_multipart` är ``True``.  Ett :exc:`IndexError` kommer att uppstå om *i* är mindre än 0 eller större än eller lika med antalet element i payloaden.  Om nyttolasten är en sträng (d.v.s. :meth:`is_multipart` är ``False``) och *i* anges, kommer ett :exc:`TypeError` att uppstå.",
+    "proposal": "Med det valfria argumentet *i* returnerar :meth:`get_payload` elementet på index *i* i nyttolasten, räknat från noll, om :meth:`is_multipart` är ``True``. Ett :exc:`IndexError` kastas om *i* är mindre än 0 eller större än eller lika med antalet element i nyttolasten. Om nyttolasten är en sträng (dvs. :meth:`is_multipart` är ``False``) och *i* anges kastas ett :exc:`TypeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:95053308191e5dc7d0ca40c14047e693:l:sv",
+    "source": "Optional *decode* is a flag indicating whether the payload should be decoded or not, according to the :mailheader:`Content-Transfer-Encoding` header. When ``True`` and the message is not a multipart, the payload will be decoded if this header's value is ``quoted-printable`` or ``base64``. If some other encoding is used, or :mailheader:`Content-Transfer-Encoding` header is missing, the payload is returned as-is (undecoded).  In all cases the returned value is binary data.  If the message is a multipart and the *decode* flag is ``True``, then ``None`` is returned.  If the payload is base64 and it was not perfectly formed (missing padding, characters outside the base64 alphabet), then an appropriate defect will be added to the message's defect property (:class:`~email.errors.InvalidBase64PaddingDefect` or :class:`~email.errors.InvalidBase64CharactersDefect`, respectively).",
+    "previous": "Valfritt *decode* är en flagga som anger om nyttolasten skall avkodas eller inte, enligt :mailheader:`Content-Transfer-Encoding`\\-rubriken. När ``True`` och meddelandet inte är en multipart, kommer nyttolasten att avkodas om värdet på denna header är ``quoted-printable`` eller ``base64``. Om någon annan kodning används, eller om :mailheader:`Content-Transfer-Encoding`\\-headern saknas, returneras nyttolasten som den är (odekodad).  I samtliga fall är det returnerade värdet binära data.  Om meddelandet är ett multipart och flaggan *decode* är ``True``, returneras ``None``.  Om nyttolasten är base64 och den inte var perfekt formad (saknar utfyllnad, tecken utanför base64-alfabetet), kommer en lämplig defekt att läggas till meddelandets defektegenskap (:class:`~email.errors.InvalidBase64PaddingDefect` eller :class:`~email.errors.InvalidBase64CharactersDefect`, respektive).",
+    "proposal": "Valfritt *decode* är en flagga som anger om nyttolasten skall avkodas eller inte, enligt :mailheader:`Content-Transfer-Encoding`\\-rubriken. När ``True`` och meddelandet inte är en multipart, kommer nyttolasten att avkodas om värdet på denna header är ``quoted-printable`` eller ``base64``. Om någon annan kodning används, eller om :mailheader:`Content-Transfer-Encoding`\\-headern saknas, returneras nyttolasten som den är (odekodad).  I samtliga fall är det returnerade värdet binära data.  Om meddelandet är ett multipart och flaggan *decode* är ``True``, returneras ``None``.  Om nyttolasten är base64 och den inte var perfekt formad (saknar utfyllnad, tecken utanför base64-alfabetet), kommer en lämplig defekt att läggas till meddelandets defektegenskap (:class:`~email.errors.InvalidBase64PaddingDefect` eller :class:`~email.errors.InvalidBase64CharactersDefect`, respektive).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:08fe8e2286ac7b1a25672499f1365cbe:l:sv",
+    "source": "When *decode* is ``False`` (the default) the body is returned as a string without decoding the :mailheader:`Content-Transfer-Encoding`.  However, for a :mailheader:`Content-Transfer-Encoding` of 8bit, an attempt is made to decode the original bytes using the ``charset`` specified by the :mailheader:`Content-Type` header, using the ``replace`` error handler. If no ``charset`` is specified, or if the ``charset`` given is not recognized by the email package, the body is decoded using the default ASCII charset.",
+    "previous": "När *decode* är ``False`` (standard) returneras meddelandet som en sträng utan avkodning av :mailheader:`Content-Transfer-Encoding`.  För en :mailheader:`Content-Transfer-Encoding` på 8bit görs dock ett försök att avkoda de ursprungliga bytena med hjälp av det ``charset`` som anges i :mailheader:`Content-Type`\\-huvudet, med hjälp av felhanteraren ``replace``. Om ingen ``charset`` anges, eller om den ``charset`` som anges inte känns igen av e-postpaketet, avkodas texten med standard ASCII-charset.",
+    "proposal": "När *decode* är ``False`` (standard) returneras brödtexten som en sträng utan avkodning enligt :mailheader:`Content-Transfer-Encoding`. För värdet 8bit i detta huvud försöker metoden dock avkoda de ursprungliga byten med den ``charset`` som anges i :mailheader:`Content-Type` och felhanteraren ``replace``. Om ingen ``charset`` anges eller om e-postpaketet inte känner igen den angivna teckenuppsättningen avkodas brödtexten med standardteckenuppsättningen ASCII.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:cb3c11d7c7d50f38f2c86683ab367942:l:sv",
+    "source": "This is a legacy method.  On the :class:`~email.message.EmailMessage` class its functionality is replaced by :meth:`~email.message.EmailMessage.get_content` and :meth:`~email.message.EmailMessage.iter_parts`.",
+    "previous": "Detta är en äldre metod.  I klassen :class:`~email.message.EmailMessage` ersätts dess funktionalitet av :meth:`~email.message.EmailMessage.get_content` och :meth:`~email.message.EmailMessage.iter_parts`.",
+    "proposal": "Detta är en äldre metod.  I klassen :class:`~email.message.EmailMessage` ersätts dess funktionalitet av :meth:`~email.message.EmailMessage.get_content` och :meth:`~email.message.EmailMessage.iter_parts`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:491d12046ff88689b2450f67e66b1a36:l:sv",
+    "source": "Set the entire message object's payload to *payload*.  It is the client's responsibility to ensure the payload invariants.  Optional *charset* sets the message's default character set; see :meth:`set_charset` for details.",
+    "previous": "Ställ in hela meddelandeobjektets payload till *payload*.  Det är klientens ansvar att se till att nyttolasten är invariant.  Valfri *charset* anger meddelandets standardteckensats; se :meth:`set_charset` för detaljer.",
+    "proposal": "Sätt hela meddelandeobjektets nyttolast till *payload*. Klienten ansvarar för att nyttolastens invarianter upprätthålls. Det valfria argumentet *charset* anger meddelandets standardteckenuppsättning. Se :meth:`set_charset` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:b25071b509cad889ed6c592c4315fb94:l:sv",
+    "source": "This is a legacy method.  On the :class:`~email.message.EmailMessage` class its functionality is replaced by :meth:`~email.message.EmailMessage.set_content`.",
+    "previous": "Detta är en äldre metod.  I klassen :class:`~email.message.EmailMessage` ersätts dess funktionalitet av :meth:`~email.message.EmailMessage.set_content`.",
+    "proposal": "Detta är en äldre metod.  I klassen :class:`~email.message.EmailMessage` ersätts dess funktionalitet av :meth:`~email.message.EmailMessage.set_content`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:21d9db7c5dd141c739f305cd4d2f41c3:l:sv",
+    "source": "Set the character set of the payload to *charset*, which can either be a :class:`~email.charset.Charset` instance (see :mod:`email.charset`), a string naming a character set, or ``None``.  If it is a string, it will be converted to a :class:`~email.charset.Charset` instance.  If *charset* is ``None``, the ``charset`` parameter will be removed from the :mailheader:`Content-Type` header (the message will not be otherwise modified).  Anything else will generate a :exc:`TypeError`.",
+    "previous": "Ställer in teckenuppsättningen för nyttolasten till *charset*, som antingen kan vara en :class:`~email.charset.Charset`\\-instans (se :mod:`email.charset`), en sträng som namnger en teckenuppsättning eller ``None``.  Om det är en sträng kommer den att konverteras till en :class:`~email.charset.Charset`\\-instans.  Om *charset* är ``None`` kommer parametern ``charset`` att tas bort från :mailheader:`Content-Type`\\-rubriken (meddelandet kommer inte att ändras på något annat sätt).  Allt annat kommer att generera ett :exc:`TypeError`.",
+    "proposal": "Ställer in teckenuppsättningen för nyttolasten till *charset*, som antingen kan vara en :class:`~email.charset.Charset`\\-instans (se :mod:`email.charset`), en sträng som namnger en teckenuppsättning eller ``None``.  Om det är en sträng kommer den att konverteras till en :class:`~email.charset.Charset`\\-instans.  Om *charset* är ``None`` kommer parametern ``charset`` att tas bort från :mailheader:`Content-Type`\\-rubriken (meddelandet kommer inte att ändras på något annat sätt).  Allt annat kommer att generera ett :exc:`TypeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:b4f84dcfa0437bb0d2a71febcd77f5a1:l:sv",
+    "source": "If there is no existing :mailheader:`MIME-Version` header one will be added.  If there is no existing :mailheader:`Content-Type` header, one will be added with a value of :mimetype:`text/plain`.  Whether the :mailheader:`Content-Type` header already exists or not, its ``charset`` parameter will be set to *charset.output_charset*.   If *charset.input_charset* and *charset.output_charset* differ, the payload will be re-encoded to the *output_charset*.  If there is no existing :mailheader:`Content-Transfer-Encoding` header, then the payload will be transfer-encoded, if needed, using the specified :class:`~email.charset.Charset`, and a header with the appropriate value will be added.  If a :mailheader:`Content-Transfer-Encoding` header already exists, the payload is assumed to already be correctly encoded using that :mailheader:`Content-Transfer-Encoding` and is not modified.",
+    "previous": "Om det inte finns någon befintlig :mailheader:`MIME-Version` header kommer en sådan att läggas till.  Om det inte finns någon befintlig :mailheader:`Content-Type` header, kommer en sådan att läggas till med värdet :mimetype:`text/plain`.  Oavsett om rubriken :mailheader:`Content-Type` redan finns eller inte, kommer dess parameter ``charset`` att sättas till *charset.output_charset*.   Om *charset.input_charset* och *charset.output_charset* skiljer sig åt kommer nyttolasten att kodas om till *output_charset*.  Om det inte finns något befintligt :mailheader:`Content-Transfer-Encoding`\\-huvud, kommer nyttolasten att överföringskodas, om det behövs, med hjälp av den angivna :class:`~email.charset.Charset`, och ett huvud med lämpligt värde kommer att läggas till.  Om en :mailheader:`Content-Transfer-Encoding` header redan finns, antas nyttolasten redan vara korrekt kodad med hjälp av den :mailheader:`Content-Transfer-Encoding` och ändras inte.",
+    "proposal": "Om inget :mailheader:`MIME-Version`-huvud finns läggs ett till. Om inget :mailheader:`Content-Type`-huvud finns läggs ett till med värdet :mimetype:`text/plain`. Oavsett om huvudet redan finns sätts dess parameter ``charset`` till *charset.output_charset*. Om *charset.input_charset* och *charset.output_charset* skiljer sig åt kodas nyttolasten om till *output_charset*. Om inget :mailheader:`Content-Transfer-Encoding`-huvud finns överföringskodas nyttolasten vid behov med angiven :class:`~email.charset.Charset`, och ett huvud med lämpligt värde läggs till. Om ett sådant huvud redan finns antas nyttolasten vara korrekt kodad enligt det och ändras inte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:1957a115cac395b239c0456de8d76787:l:sv",
+    "source": "This is a legacy method.  On the :class:`~email.message.EmailMessage` class its functionality is replaced by the *charset* parameter of the :meth:`email.message.EmailMessage.set_content` method.",
+    "previous": "Detta är en äldre metod.  I klassen :class:`~email.message.EmailMessage` ersätts dess funktionalitet av parametern *charset* i metoden :meth:`email.message.EmailMessage.set_content`.",
+    "proposal": "Detta är en äldre metod.  I klassen :class:`~email.message.EmailMessage` ersätts dess funktionalitet av parametern *charset* i metoden :meth:`email.message.EmailMessage.set_content`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:cb679459adec8a1e5d5fe95e278571ed:l:sv",
+    "source": "Return the :class:`~email.charset.Charset` instance associated with the message's payload.",
+    "previous": "Returnerar :class:`~email.charset.Charset`\\-instansen som är associerad med meddelandets nyttolast.",
+    "proposal": "Returnerar :class:`~email.charset.Charset`\\-instansen som är associerad med meddelandets nyttolast.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:8e6d469f34f48beb48af3b2d99390d36:l:sv",
+    "source": "This is a legacy method.  On the :class:`~email.message.EmailMessage` class it always returns ``None``.",
+    "previous": "Detta är en äldre metod.  I klassen :class:`~email.message.EmailMessage` returnerar den alltid ``None``.",
+    "proposal": "Detta är en äldre metod.  I klassen :class:`~email.message.EmailMessage` returnerar den alltid ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:926c431d78abed986545c896cb58316b:l:sv",
+    "source": "The following methods implement a mapping-like interface for accessing the message's :rfc:`2822` headers.  Note that there are some semantic differences between these methods and a normal mapping (i.e. dictionary) interface.  For example, in a dictionary there are no duplicate keys, but here there may be duplicate message headers.  Also, in dictionaries there is no guaranteed order to the keys returned by :meth:`keys`, but in a :class:`Message` object, headers are always returned in the order they appeared in the original message, or were added to the message later.  Any header deleted and then re-added are always appended to the end of the header list.",
+    "previous": "Följande metoder implementerar ett mappningsliknande gränssnitt för åtkomst till meddelandets :rfc:`2822`\\-rubriker.  Observera att det finns vissa semantiska skillnader mellan dessa metoder och ett normalt mappningsgränssnitt (dvs. ett dictionary-gränssnitt).  I en dictionary finns det t.ex. inga duplicerade nycklar, men här kan det finnas duplicerade meddelandehuvuden.  I ordböcker finns det inte heller någon garanterad ordning på de nycklar som returneras av :meth:`keys`, men i ett :class:`Message`\\-objekt returneras alltid rubrikerna i den ordning de förekom i det ursprungliga meddelandet eller lades till i meddelandet senare.  Eventuella rubriker som raderats och sedan lagts till igen läggs alltid till i slutet av rubriklistan.",
+    "proposal": "Följande metoder implementerar ett mappningsliknande gränssnitt för åtkomst till meddelandets :rfc:`2822`\\-rubriker.  Observera att det finns vissa semantiska skillnader mellan dessa metoder och ett normalt mappningsgränssnitt (dvs. ett dictionary-gränssnitt).  I en dictionary finns det t.ex. inga duplicerade nycklar, men här kan det finnas duplicerade meddelandehuvuden.  I ordböcker finns det inte heller någon garanterad ordning på de nycklar som returneras av :meth:`keys`, men i ett :class:`Message`\\-objekt returneras alltid rubrikerna i den ordning de förekom i det ursprungliga meddelandet eller lades till i meddelandet senare.  Eventuella rubriker som raderats och sedan lagts till igen läggs alltid till i slutet av rubriklistan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:78171ac2587b74e3202a527ebc163509:l:sv",
+    "source": "These semantic differences are intentional and are biased toward maximal convenience.",
+    "previous": "Dessa semantiska skillnader är avsiktliga och syftar till maximal bekvämlighet.",
+    "proposal": "Dessa semantiska skillnader är avsiktliga och syftar till maximal bekvämlighet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:0c924a116e5cd7af04bbb4f57f70be91:l:sv",
+    "source": "Note that in all cases, any envelope header present in the message is not included in the mapping interface.",
+    "previous": "Observera att i samtliga fall ingår inte eventuella kuvertrubriker som finns i meddelandet i mappningsgränssnittet.",
+    "proposal": "Observera att i samtliga fall ingår inte eventuella kuvertrubriker som finns i meddelandet i mappningsgränssnittet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:b37a14b7da9937700d0beae941ef77d5:l:sv",
+    "source": "In a model generated from bytes, any header values that (in contravention of the RFCs) contain non-ASCII bytes will, when retrieved through this interface, be represented as :class:`~email.header.Header` objects with a charset of ``unknown-8bit``.",
+    "previous": "I en modell som genereras från byte kommer alla rubrikvärden som (i strid med RFC) innehåller icke-ASCII-byte, när de hämtas via detta gränssnitt, att representeras som :class:`~email.header.Header`\\-objekt med en teckenuppsättning på ``unknown-8bit``.",
+    "proposal": "I en modell som genereras från byte kommer alla rubrikvärden som (i strid med RFC) innehåller icke-ASCII-byte, när de hämtas via detta gränssnitt, att representeras som :class:`~email.header.Header`\\-objekt med en teckenuppsättning på ``unknown-8bit``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:fe754a8c5aea82bdbe0e0de5b0caf94c:l:sv",
+    "source": "Return the total number of headers, including duplicates.",
+    "previous": "Returnerar det totala antalet headers, inklusive dubbletter.",
+    "proposal": "Returnera det totala antalet huvuden, inklusive dubbletter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:1f6d939f2a24ee040b009859d938950a:l:sv",
+    "source": "Return ``True`` if the message object has a field named *name*. Matching is done case-insensitively and *name* should not include the trailing colon. Used for the ``in`` operator, e.g.::",
+    "previous": "Returnerar ``True`` om meddelandeobjektet har ett fält med namnet *name*. Matchning sker utan hänsyn till skiftlägesskillnader och *namn* bör inte innehålla kolon. Används för operatorn ``in``, t.ex.::",
+    "proposal": "Returnera ``True`` om meddelandeobjektet har ett fält med namnet *name*. Matchningen tar inte hänsyn till skiftläge och *name* ska inte innehålla det avslutande kolonet. Används för operatorn ``in``, t.ex.::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:4fb8e9824bad5e2630dda0a6490ead72:l:sv",
+    "source": "if 'message-id' in myMessage:\n   print('Message-ID:', myMessage['message-id'])",
+    "previous": "if 'message-id' in myMessage:\n   print('Message-ID:', myMessage['message-id'])",
+    "proposal": "if 'message-id' in myMessage:\n   print('Message-ID:', myMessage['message-id'])",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:aa86253c5ce096a87d8dbc3ce41e45f1:l:sv",
+    "source": "Return the value of the named header field.  *name* should not include the colon field separator.  If the header is missing, ``None`` is returned; a :exc:`KeyError` is never raised.",
+    "previous": "Returnerar värdet för det namngivna rubrikfältet.  *name* bör inte innehålla fältavgränsaren kolon.  Om rubriken saknas returneras ``None``; ett :exc:`KeyError` uppstår aldrig.",
+    "proposal": "Returnerar värdet för det namngivna rubrikfältet.  *name* bör inte innehålla fältavgränsaren kolon.  Om rubriken saknas returneras ``None``; ett :exc:`KeyError` uppstår aldrig.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:ff4348d9d69e90391820acb2d1996e3b:l:sv",
+    "source": "Note that if the named field appears more than once in the message's headers, exactly which of those field values will be returned is undefined.  Use the :meth:`get_all` method to get the values of all the extant named headers.",
+    "previous": "Observera att om det namngivna fältet förekommer mer än en gång i meddelandets rubriker är det odefinierat exakt vilket av dessa fältvärden som kommer att returneras.  Använd metoden :meth:`get_all` för att få värdena för alla befintliga namngivna rubriker.",
+    "proposal": "Observera att om det namngivna fältet förekommer mer än en gång i meddelandets rubriker är det odefinierat exakt vilket av dessa fältvärden som kommer att returneras.  Använd metoden :meth:`get_all` för att få värdena för alla befintliga namngivna rubriker.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:6e1bff53d396502dad4b6d8aa53733bd:l:sv",
+    "source": "Add a header to the message with field name *name* and value *val*.  The field is appended to the end of the message's existing fields.",
+    "previous": "Lägg till en rubrik i meddelandet med fältnamnet *name* och värdet *val*.  Fältet läggs till i slutet av meddelandets befintliga fält.",
+    "proposal": "Lägg till en rubrik i meddelandet med fältnamnet *name* och värdet *val*.  Fältet läggs till i slutet av meddelandets befintliga fält.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:c5b1f4d2eda832d1d0a5103a80ef2f25:l:sv",
+    "source": "Note that this does *not* overwrite or delete any existing header with the same name.  If you want to ensure that the new header is the only one present in the message with field name *name*, delete the field first, e.g.::",
+    "previous": "Observera att detta *inte* skriver över eller raderar någon befintlig header med samma namn.  Om du vill vara säker på att det nya sidhuvudet är det enda som finns i meddelandet med fältnamnet *namn*, raderar du fältet först, t.ex.::",
+    "proposal": "Observera att detta *inte* skriver över eller raderar något befintligt huvud med samma namn. Om du vill säkerställa att det nya huvudet är det enda med fältnamnet *name* i meddelandet ska du först radera fältet, t.ex.::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:b7388e474b66ba9654306688746dcecd:l:sv",
+    "source": "del msg['subject']\nmsg['subject'] = 'Python roolz!'",
+    "previous": "del msg['subject']\nmsg['subject'] = 'Python roolz!'",
+    "proposal": "del msg['subject']\nmsg['subject'] = 'Python roolz!'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:6ad6f126944fc64204fce9aa4b78b9c1:l:sv",
+    "source": "Delete all occurrences of the field with name *name* from the message's headers.  No exception is raised if the named field isn't present in the headers.",
+    "previous": "Ta bort alla förekomster av fältet med namnet *namn* från meddelandets rubriker.  Inget undantag görs om det namngivna fältet inte finns med i sidhuvudet.",
+    "proposal": "Ta bort alla förekomster av fältet med namnet *name* från meddelandets huvuden. Inget undantag kastas om fältet saknas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:06475b84f9916e3ea4e44015c59d4713:l:sv",
+    "source": "Return a list of all the message's header field names.",
+    "previous": "Returnerar en lista med alla namn på fält i meddelandets header.",
+    "proposal": "Returnera en lista med alla meddelandets huvudfältnamn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:a01be26e39a0302ddae65e6ee9e29aae:l:sv",
+    "source": "Return a list of all the message's field values.",
+    "previous": "Returnerar en lista med alla fältvärden i meddelandet.",
+    "proposal": "Returnera en lista med alla meddelandets fältvärden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:bfa408182b45bc49228f61b9423cf07f:l:sv",
+    "source": "Return a list of 2-tuples containing all the message's field headers and values.",
+    "previous": "Returnerar en lista med 2-tuples som innehåller alla meddelandets fältrubriker och värden.",
+    "proposal": "Returnera en lista med tvåtupler som innehåller alla meddelandets fälthuvuden och värden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:15ef119e8597c1583c35e0f0074f2b3b:l:sv",
+    "source": "Return the value of the named header field.  This is identical to :meth:`~object.__getitem__` except that optional *failobj* is returned if the named header is missing (defaults to ``None``).",
+    "previous": "Returnerar värdet för det namngivna rubrikfältet.  Detta är identiskt med :meth:`~object.__getitem__` förutom att den valfria *failobj* returneras om det angivna sidhuvudet saknas (standard är ``None``).",
+    "proposal": "Returnera värdet för det namngivna huvudfältet. Detta är identiskt med :meth:`~object.__getitem__`, men det valfria *failobj* returneras om det namngivna huvudet saknas (standard är ``None``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:46a61210b362b2c494edf7d1de1912fb:l:sv",
+    "source": "Here are some additional useful methods:",
+    "previous": "Här är några ytterligare användbara metoder:",
+    "proposal": "Här är några ytterligare användbara metoder:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:7d8c9941b95721127099536d50a9a2f5:l:sv",
+    "source": "Return a list of all the values for the field named *name*. If there are no such named headers in the message, *failobj* is returned (defaults to ``None``).",
+    "previous": "Returnerar en lista med alla värden för fältet med namnet *name*. Om det inte finns några sådana namngivna rubriker i meddelandet returneras *failobj* (standardvärde är ``None``).",
+    "proposal": "Returnerar en lista med alla värden för fältet med namnet *name*. Om det inte finns några sådana namngivna rubriker i meddelandet returneras *failobj* (standardvärde är ``None``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:4aec8a776e455477fa55fc4b71c41b72:l:sv",
+    "source": "Extended header setting.  This method is similar to :meth:`__setitem__` except that additional header parameters can be provided as keyword arguments.  *_name* is the header field to add and *_value* is the *primary* value for the header.",
+    "previous": "Utökad inställning av sidhuvud.  Den här metoden liknar :meth:`__setitem__` förutom att ytterligare rubrikparametrar kan anges som nyckelordsargument.  *_name* är rubrikfältet som ska läggas till och *_value* är det *primära* värdet för rubriken.",
+    "proposal": "Utökad inställning av meddelandehuvuden. Metoden liknar :meth:`__setitem__`, men ytterligare huvudparametrar kan anges som nyckelordsargument. *_name* är huvudfältet som ska läggas till och *_value* är huvudets *primära* värde.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:e75e15444e3b7b8667bd9d32f1382982:l:sv",
+    "source": "For each item in the keyword argument dictionary *_params*, the key is taken as the parameter name, with underscores converted to dashes (since dashes are illegal in Python identifiers).  Normally, the parameter will be added as ``key=\"value\"`` unless the value is ``None``, in which case only the key will be added.  If the value contains non-ASCII characters, it can be specified as a three tuple in the format ``(CHARSET, LANGUAGE, VALUE)``, where ``CHARSET`` is a string naming the charset to be used to encode the value, ``LANGUAGE`` can usually be set to ``None`` or the empty string (see :rfc:`2231` for other possibilities), and ``VALUE`` is the string value containing non-ASCII code points.  If a three tuple is not passed and the value contains non-ASCII characters, it is automatically encoded in :rfc:`2231` format using a ``CHARSET`` of ``utf-8`` and a ``LANGUAGE`` of ``None``.",
+    "previous": "För varje objekt i nyckelordets argumentordbok *_params* tas nyckeln som parameternamn, med understrykningar konverterade till bindestreck (eftersom bindestreck är olagliga i Python-identifierare).  Normalt kommer parametern att läggas till som ``key=\"value\"`` om inte värdet är ``None``, i vilket fall endast nyckeln kommer att läggas till.  Om värdet innehåller icke-ASCII-tecken kan det specificeras som en tupel med tre tecken i formatet ``(CHARSET, LANGUAGE, VALUE)``, där ``CHARSET`` är en sträng som namnger det teckenuppsättning som skall användas för att koda värdet, ``LANGUAGE`` kan vanligtvis sättas till ``None`` eller tomsträngen (se :rfc:`2231` för andra möjligheter), och ``VALUE`` är strängvärdet som innehåller icke-ASCII-kodpunkter.  Om en tupel med tre inte skickas och värdet innehåller icke-ASCII-tecken, kodas det automatiskt i :rfc:`2231`\\-format med ``CHARSET`` ``utf-8`` och ``LANGUAGE`` ``None``.",
+    "proposal": "För varje post i nyckelordsargumentens ordlista *_params* används nyckeln som parameternamn, med understreck ersatta av bindestreck (eftersom bindestreck inte är tillåtna i Python-identifierare). Normalt läggs parametern till som ``key=\"value\"``, men om värdet är ``None`` läggs bara nyckeln till. Om värdet innehåller icke-ASCII-tecken kan det anges som en tupel med tre element i formatet ``(CHARSET, LANGUAGE, VALUE)``, där ``CHARSET`` är en sträng med namnet på teckenuppsättningen som ska användas för att koda värdet. ``LANGUAGE`` kan vanligtvis sättas till ``None`` eller den tomma strängen (se :rfc:`2231` för andra möjligheter), och ``VALUE`` är strängvärdet med icke-ASCII-kodpunkter. Om ingen sådan tupel skickas och värdet innehåller icke-ASCII-tecken kodas det automatiskt enligt :rfc:`2231` med ``CHARSET`` satt till ``utf-8`` och ``LANGUAGE`` till ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:a25718d8fe05de9c4c3c441b3c6dec06:l:sv",
+    "source": "Here's an example::",
+    "previous": "Här är ett exempel::",
+    "proposal": "Här är ett exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:1b8da0fdaec707e27ca159c9e905e478:l:sv",
+    "source": "msg.add_header('Content-Disposition', 'attachment', filename='bud.gif')",
+    "previous": "msg.add_header('Content-Disposition', 'attachment', filename='bud.gif')",
+    "proposal": "msg.add_header('Content-Disposition', 'attachment', filename='bud.gif')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:ec874063e9c7007bd9e73ef785370767:l:sv",
+    "source": "This will add a header that looks like ::",
+    "previous": "Detta kommer att lägga till en rubrik som ser ut som ::",
+    "proposal": "Detta kommer att lägga till en rubrik som ser ut som ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:87f5e637e0b2bc7ac11db2610239979f:l:sv",
+    "source": "Content-Disposition: attachment; filename=\"bud.gif\"",
+    "previous": "Content-Disposition: attachment; filename=\"bud.gif\"",
+    "proposal": "Content-Disposition: attachment; filename=\"bud.gif\"",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_compat32-message:s:9826d73e6e45e788ab169b280b160b44:l:sv",
+    "source": "An example with non-ASCII characters::",
+    "previous": "Ett exempel med icke-ASCII-tecken::",
+    "proposal": "Ett exempel med icke-ASCII-tecken::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
