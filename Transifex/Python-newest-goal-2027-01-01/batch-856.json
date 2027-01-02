@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:90050bde1fac67a26557940b17004a1f:l:sv",
+    "source": "formatters:\n  brief:\n    format: '%(message)s'\n  default:\n    format: '%(asctime)s %(levelname)-8s %(name)-15s %(message)s'\n    datefmt: '%Y-%m-%d %H:%M:%S'\n  custom:\n      (): my.package.customFormatterFactory\n      bar: baz\n      spam: 99.9\n      answer: 42",
+    "previous": "formatterare:\n  kort:\n    format: '%(message)s'\n  standard:\n    format: '%(asctime)s %(levelname)-8s %(name)-15s %(message)s'\n    datefmt: '%Y-%m-%d %H:%M:%S'\n  custom:\n      (): my.package.customFormatterFactory\n      bar: baz\n      spam: 99.9\n      svar: 42",
+    "proposal": "formatters:\n  brief:\n    format: '%(message)s'\n  default:\n    format: '%(asctime)s %(levelname)-8s %(name)-15s %(message)s'\n    datefmt: '%Y-%m-%d %H:%M:%S'\n  custom:\n      (): my.package.customFormatterFactory\n      bar: baz\n      spam: 99.9\n      answer: 42",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:e8bc3c7a36d6ad8c3839b71e1c84dbd1:l:sv",
+    "source": "The above YAML snippet defines three formatters.  The first, with id ``brief``, is a standard :class:`logging.Formatter` instance with the specified format string.  The second, with id ``default``, has a longer format and also defines the time format explicitly, and will result in a :class:`logging.Formatter` initialized with those two format strings.  Shown in Python source form, the ``brief`` and ``default`` formatters have configuration sub-dictionaries::",
+    "previous": "YAML-utdraget ovan definierar tre formaterare.  Den första, med id ``brief``, är en standard :class:`logging.Formatter`\\-instans med den angivna formatsträngen.  Den andra, med id ``default``, har ett längre format och definierar även tidsformatet explicit, och kommer att resultera i en :class:`logging.Formatter` som initieras med dessa två formatsträngar.  Visas i Python-källform, ``brief`` och ``default`` formatterarna har konfigurationsunderordnade ordböcker::",
+    "proposal": "YAML-utdraget ovan definierar tre formaterare. Den första, med id ``brief``, är en standardinstans av :class:`logging.Formatter` med den angivna formatsträngen. Den andra, med id ``default``, har ett längre format och anger även tidsformatet uttryckligen. Den skapar en :class:`logging.Formatter` med dessa två formatsträngar. I Python-källkod har formaterarna ``brief`` och ``default`` följande underordnade konfigurationsordböcker::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:3859792c326826d1ed0e33e9c58aa08f:l:sv",
+    "source": "{\n  'format' : '%(message)s'\n}",
+    "previous": "{\n  'format' : '%(message)s'\n}",
+    "proposal": "{\n  'format' : '%(message)s'\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:b57a156142042a18ec4d27c232bf39ae:l:sv",
+    "source": "and::",
+    "previous": "och::",
+    "proposal": "och::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:ef1f9f2a676ddfa7ac0c4642932b55f0:l:sv",
+    "source": "{\n  'format' : '%(asctime)s %(levelname)-8s %(name)-15s %(message)s',\n  'datefmt' : '%Y-%m-%d %H:%M:%S'\n}",
+    "previous": "{\n  'format' : '%(asctime)s %(levelname)-8s %(name)-15s %(message)s',\n  'datefmt' : '%Y-%m-%d %H:%M:%S'\n}",
+    "proposal": "{\n  'format' : '%(asctime)s %(levelname)-8s %(name)-15s %(message)s',\n  'datefmt' : '%Y-%m-%d %H:%M:%S'\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:c6633ad0e7b6dc37f67f028be32b77cd:l:sv",
+    "source": "respectively, and as these dictionaries do not contain the special key ``'()'``, the instantiation is inferred from the context: as a result, standard :class:`logging.Formatter` instances are created.  The configuration sub-dictionary for the third formatter, with id ``custom``, is::",
+    "previous": "respektive, och eftersom dessa ordböcker inte innehåller specialnyckeln ``'()'``, härleds instansen från sammanhanget: som ett resultat skapas standard :class:`logging.Formatter`\\-instanser.  Konfigurationsunderordlistan för den tredje formatteraren, med id ``custom``, är::",
+    "proposal": "respektive. Eftersom dessa ordböcker inte innehåller specialnyckeln ``'()'`` avgörs typen av instans utifrån sammanhanget. Resultatet blir vanliga instanser av :class:`logging.Formatter`. Den tredje formaterarens underordnade konfigurationsordbok, med id ``custom``, är::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:15d815ec14b321869dc9ec8568e17d44:l:sv",
+    "source": "{\n  '()' : 'my.package.customFormatterFactory',\n  'bar' : 'baz',\n  'spam' : 99.9,\n  'answer' : 42\n}",
+    "previous": "{\n  '()' : 'my.package.customFormatterFactory',\n  'bar' : 'baz',\n  'spam' : 99.9,\n  'svar' : 42\n}",
+    "proposal": "{\n  '()' : 'my.package.customFormatterFactory',\n  'bar' : 'baz',\n  'spam' : 99.9,\n  'answer' : 42\n}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:19a1d3645dd18f9385f77c465713358b:l:sv",
+    "source": "and this contains the special key ``'()'``, which means that user-defined instantiation is wanted.  In this case, the specified factory callable will be used. If it is an actual callable it will be used directly - otherwise, if you specify a string (as in the example) the actual callable will be located using normal import mechanisms. The callable will be called with the **remaining** items in the configuration sub-dictionary as keyword arguments.  In the above example, the formatter with id ``custom`` will be assumed to be returned by the call::",
+    "previous": "och denna innehåller specialnyckeln ``'()'``, vilket innebär att en användardefinierad instansiering önskas.  I detta fall kommer den angivna fabriksinställningen att användas. Om det är en faktisk callable kommer den att användas direkt - i annat fall, om du anger en sträng (som i exemplet) kommer den faktiska callable att lokaliseras med hjälp av normala importmekanismer. Den anropbara funktionen anropas med de **återstående** objekten i konfigurationsunderordlistan som nyckelordsargument.  I exemplet ovan kommer formatteraren med id ``custom`` att antas returneras av anropet::",
+    "proposal": "Den innehåller specialnyckeln ``'()'``, vilket innebär att en användardefinierad instans ska skapas. Den angivna fabriken används då. Om värdet är anropbart används det direkt. Om du anger en sträng som i exemplet hämtas det anropbara objektet med vanliga importmekanismer. Det anropas med de **återstående** posterna i konfigurationsordboken som nyckelordsargument. I exemplet ovan antas formateraren med id ``custom`` returneras av anropet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:c88c3735fef52a9d28dd2e8ff64b263b:l:sv",
+    "source": "my.package.customFormatterFactory(bar='baz', spam=99.9, answer=42)",
+    "previous": "my.package.customFormatterFactory(bar='baz', spam=99.9, answer=42)",
+    "proposal": "my.package.customFormatterFactory(bar='baz', spam=99.9, answer=42)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:d8d9adc42e4c76ef3df65c7e7e2fa3fe:l:sv",
+    "source": "The values for keys such as ``bar``, ``spam`` and ``answer`` in the above example should not be configuration dictionaries or references such as ``cfg://foo`` or ``ext://bar``, because they will not be processed by the configuration machinery, but passed to the callable as-is.",
+    "previous": "Värdena för nycklar som ``bar``, ``spam`` och ``answer`` i exemplet ovan bör inte vara konfigurationsordböcker eller referenser som ``cfg://foo`` eller ``ext://bar``, eftersom de inte kommer att bearbetas av konfigurationsmaskineriet, utan skickas till den anropsbara som de är.",
+    "proposal": "Värdena för nycklar som ``bar``, ``spam`` och ``answer`` i exemplet ovan bör inte vara konfigurationsordböcker eller referenser som ``cfg://foo`` eller ``ext://bar``, eftersom de inte kommer att bearbetas av konfigurationsmaskineriet, utan skickas till den anropsbara som de är.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:2d01c280c22450585d6234af84296d4e:l:sv",
+    "source": "The key ``'()'`` has been used as the special key because it is not a valid keyword parameter name, and so will not clash with the names of the keyword arguments used in the call.  The ``'()'`` also serves as a mnemonic that the corresponding value is a callable.",
+    "previous": "Nyckeln ``'()'`` har använts som specialnyckel eftersom den inte är ett giltigt nyckelordsparameternamn och därför inte krockar med namnen på de nyckelordsargument som används i anropet.  ``'()'`` fungerar också som en mnemonik för att motsvarande värde är en callable.",
+    "proposal": "Nyckeln ``'()'`` används eftersom den inte är ett giltigt namn på en nyckelordsparameter och därför inte kolliderar med namnen på anropets nyckelordsargument. ``'()'`` påminner också om att motsvarande värde är anropbart.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:99382ad6fc14f755275f839491464913:l:sv",
+    "source": "The ``filters`` member of ``handlers`` and ``loggers`` can take filter instances in addition to ids.",
+    "previous": "Medlemmen ``filters`` i ``handlers`` och ``loggers`` kan ta filterinstanser utöver id:n.",
+    "proposal": "Medlemmen ``filters`` i ``handlers`` och ``loggers`` kan ta filterinstanser utöver id:n.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:8456e492ebb03d55f9543ae239af7619:l:sv",
+    "source": "You can also specify a special key ``'.'`` whose value is a mapping of attribute names to values. If found, the specified attributes will be set on the user-defined object before it is returned. Thus, with the following configuration::",
+    "previous": "Du kan också ange en specialnyckel ``'.'`` vars värde är en mappning av attributnamn till värden. Om den hittas kommer de angivna attributen att ställas in på det användardefinierade objektet innan det returneras. Således, med följande konfiguration::",
+    "proposal": "Du kan också ange en specialnyckel ``'.'`` vars värde är en mappning av attributnamn till värden. Om den hittas kommer de angivna attributen att ställas in på det användardefinierade objektet innan det returneras. Således, med följande konfiguration::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:f59be2a1ca1dbdd450157356e8170057:l:sv",
+    "source": "the returned formatter will have attribute ``foo`` set to ``'bar'`` and attribute ``baz`` set to ``'bozz'``.",
+    "previous": "kommer den returnerade formateraren att ha attributet ``foo`` satt till ``'bar'`` och attributet ``baz`` satt till ``'bozz'``.",
+    "proposal": "kommer den returnerade formateraren att ha attributet ``foo`` satt till ``'bar'`` och attributet ``baz`` satt till ``'bozz'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:12a57f51dd1c2c8d71b5fd049e30b11f:l:sv",
+    "source": "The values for attributes such as ``foo`` and ``baz`` in the above example should not be configuration dictionaries or references such as ``cfg://foo`` or ``ext://bar``, because they will not be processed by the configuration machinery, but set as attribute values as-is.",
+    "previous": "Värdena för attribut som ``foo`` och ``baz`` i exemplet ovan bör inte vara konfigurationsordböcker eller referenser som ``cfg://foo`` eller ``ext://bar``, eftersom de inte kommer att bearbetas av konfigurationsmaskineriet, utan anges som attributvärden som de är.",
+    "proposal": "Värdena för attribut som ``foo`` och ``baz`` i exemplet ovan bör inte vara konfigurationsordböcker eller referenser som ``cfg://foo`` eller ``ext://bar``, eftersom de inte kommer att bearbetas av konfigurationsmaskineriet, utan anges som attributvärden som de är.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:a743cba0152020781c09f55fea1a7103:l:sv",
+    "source": "Handler configuration order",
+    "previous": "Konfigurationsordning för handläggare",
+    "proposal": "Konfigurationsordning för hanterare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:281ce885b07b0ca847d3ee570d80fe8f:l:sv",
+    "source": "Handlers are configured in alphabetical order of their keys, and a configured handler replaces the configuration dictionary in (a working copy of) the ``handlers`` dictionary in the schema. If you use a construct such as ``cfg://handlers.foo``, then initially ``handlers['foo']`` points to the configuration dictionary for the handler named ``foo``, and later (once that handler has been configured) it points to the configured handler instance. Thus, ``cfg://handlers.foo`` could resolve to either a dictionary or a handler instance. In general, it is wise to name handlers in a way such that dependent handlers are configured *after* any handlers they depend on; that allows something like ``cfg://handlers.foo`` to be used in configuring a handler that depends on handler ``foo``. If that dependent handler were named ``bar``, problems would result, because the configuration of ``bar`` would be attempted before that of ``foo``, and ``foo`` would not yet have been configured. However, if the dependent handler were named ``foobar``, it would be configured after ``foo``, with the result that ``cfg://handlers.foo`` would resolve to configured handler ``foo``, and not its configuration dictionary.",
+    "previous": "Hanterare konfigureras i alfabetisk ordning efter sina nycklar, och en konfigurerad hanterare ersätter konfigurationsordlistan i (en arbetskopia av) ordlistan ``handlers`` i schemat. Om du använder en konstruktion som ``cfg://handlers.foo``, pekar ``handlers['foo']`` först på konfigurationsordlistan för hanteraren med namnet ``foo``, och senare (när den hanteraren har konfigurerats) pekar den på den konfigurerade hanterarinstansen. Således kan ``cfg://handlers.foo`` peka på antingen en ordbok eller en hanterarinstans. I allmänhet är det klokt att namnge hanterare på ett sådant sätt att beroende hanterare konfigureras *efter* alla hanterare som de är beroende av. Det gör att något som ``cfg://handlers.foo`` kan användas för att konfigurera en hanterare som är beroende av hanteraren ``foo``. Om den beroende hanteraren hette ``bar`` skulle det uppstå problem, eftersom konfigurationen av ``bar`` skulle försöka göras före konfigurationen av ``foo``, och ``foo`` skulle ännu inte ha konfigurerats. Om den beroende hanteraren däremot hette ``foobar`` skulle den konfigureras efter ``foo``, vilket skulle leda till att ``cfg://handlers.foo`` skulle lösa upp till den konfigurerade hanteraren ``foo``, och inte till dess konfigurationsordbok.",
+    "proposal": "Hanterare konfigureras i alfabetisk ordning efter sina nycklar. En konfigurerad hanterare ersätter konfigurationsordboken i arbetskopian av ``handlers`` i schemat. Med till exempel ``cfg://handlers.foo`` pekar ``handlers['foo']`` först på konfigurationsordboken för hanteraren ``foo`` och sedan, när hanteraren konfigurerats, på instansen. ``cfg://handlers.foo`` kan alltså avse antingen en ordbok eller en hanterarinstans. Namnge helst hanterare så att de konfigureras *efter* de hanterare de är beroende av. Då kan du använda exempelvis ``cfg://handlers.foo`` när du konfigurerar en hanterare som beror på ``foo``. Om den beroende hanteraren hette ``bar`` skulle konfigurationen av den påbörjas före konfigurationen av ``foo``, som då ännu inte vore klar. Om den i stället hette ``foobar`` skulle den konfigureras efter ``foo``, så att ``cfg://handlers.foo`` avser den konfigurerade hanteraren och inte dess konfigurationsordbok.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:28a6a6164bba97240f737269fb688d1c:l:sv",
+    "source": "Access to external objects",
+    "previous": "Tillgång till externa objekt",
+    "proposal": "Tillgång till externa objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:f7f8aee264c9d616cabd6005ac374dd6:l:sv",
+    "source": "There are times where a configuration needs to refer to objects external to the configuration, for example ``sys.stderr``.  If the configuration dict is constructed using Python code, this is straightforward, but a problem arises when the configuration is provided via a text file (e.g. JSON, YAML).  In a text file, there is no standard way to distinguish ``sys.stderr`` from the literal string ``'sys.stderr'``.  To facilitate this distinction, the configuration system looks for certain special prefixes in string values and treat them specially.  For example, if the literal string ``'ext://sys.stderr'`` is provided as a value in the configuration, then the ``ext://`` will be stripped off and the remainder of the value processed using normal import mechanisms.",
+    "previous": "Det finns tillfällen då en konfiguration behöver hänvisa till objekt utanför konfigurationen, till exempel ``sys.stderr``.  Om konfigurationsdikten är konstruerad med Python-kod är detta enkelt, men ett problem uppstår när konfigurationen tillhandahålls via en textfil (t.ex. JSON, YAML).  I en textfil finns det inget standardiserat sätt att skilja ``sys.stderr`` från den bokstavliga strängen ``'sys.stderr``.  För att underlätta denna distinktion letar konfigurationssystemet efter vissa speciella prefix i strängvärden och behandlar dem på ett speciellt sätt.  Om till exempel den bokstavliga strängen ``'ext://sys.stderr'`` anges som ett värde i konfigurationen, kommer ``ext://`` att tas bort och resten av värdet behandlas med normala importmekanismer.",
+    "proposal": "Ibland behöver en konfiguration hänvisa till externa objekt, till exempel ``sys.stderr``. Det är enkelt om konfigurationsordboken skapas med Python-kod, men ett problem uppstår när konfigurationen anges i en textfil, exempelvis JSON eller YAML. Där finns inget standardiserat sätt att skilja ``sys.stderr`` från den bokstavliga strängen ``'sys.stderr'``. För att skilja dem åt söker konfigurationssystemet efter särskilda prefix i strängvärden och behandlar dem särskilt. Om exempelvis strängen ``'ext://sys.stderr'`` anges som värde tas ``ext://`` bort och resten behandlas med vanliga importmekanismer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:7f399791a190336f9dd9a5bd7366569a:l:sv",
+    "source": "The handling of such prefixes is done in a way analogous to protocol handling: there is a generic mechanism to look for prefixes which match the regular expression ``^(?P<prefix>[a-z]+)://(?P<suffix>.*)$`` whereby, if the ``prefix`` is recognised, the ``suffix`` is processed in a prefix-dependent manner and the result of the processing replaces the string value.  If the prefix is not recognised, then the string value will be left as-is.",
+    "previous": "Hanteringen av sådana prefix sker på ett sätt som är analogt med protokollhantering: det finns en generisk mekanism för att leta efter prefix som matchar det reguljära uttrycket ``^(?P<prefix>[a-z]+)://(?P<suffix>.*)$`` varvid, om ``prefixet`` känns igen, ``uffixet`` bearbetas på ett prefixberoende sätt och resultatet av bearbetningen ersätter strängvärdet.  Om prefixet inte känns igen kommer strängvärdet att lämnas som det är.",
+    "proposal": "Prefixen hanteras på ett sätt som liknar protokollhantering. En generell mekanism söker efter prefix som matchar det reguljära uttrycket ``^(?P<prefix>[a-z]+)://(?P<suffix>.*)$``. Om ``prefix`` känns igen behandlas ``suffix`` på det sätt som prefixet anger, och resultatet ersätter strängvärdet. Om prefixet inte känns igen lämnas strängvärdet oförändrat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:41eb25b7e867b5eb246da4a259db3e4c:l:sv",
+    "source": "Access to internal objects",
+    "previous": "Tillgång till interna objekt",
+    "proposal": "Tillgång till interna objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:54f5b550a77de2e3802690c17e9b29ee:l:sv",
+    "source": "As well as external objects, there is sometimes also a need to refer to objects in the configuration.  This will be done implicitly by the configuration system for things that it knows about.  For example, the string value ``'DEBUG'`` for a ``level`` in a logger or handler will automatically be converted to the value ``logging.DEBUG``, and the ``handlers``, ``filters`` and ``formatter`` entries will take an object id and resolve to the appropriate destination object.",
+    "previous": "Förutom externa objekt finns det ibland också behov av att hänvisa till objekt i konfigurationen.  Detta görs implicit av konfigurationssystemet för saker som det känner till.  Till exempel konverteras strängvärdet ``'DEBUG`` för en ``nivå`` i en logger eller hanterare automatiskt till värdet ``logging.DEBUG``, och posterna ``handlers``, ``filters`` och ``formatter`` tar ett objekt-ID och löser upp till lämpligt destinationsobjekt.",
+    "proposal": "Utöver externa objekt behöver man ibland hänvisa till objekt i konfigurationen. För sådant som konfigurationssystemet känner till görs det implicit. Strängvärdet ``'DEBUG'`` för en ``level`` i en loggare eller hanterare konverteras till exempel automatiskt till ``logging.DEBUG``. Poster för ``handlers``, ``filters`` och ``formatter`` använder ett objekt-id för att hitta rätt destinationsobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:bb7983b8f055e7441556a3011b4490aa:l:sv",
+    "source": "However, a more generic mechanism is needed for user-defined objects which are not known to the :mod:`logging` module.  For example, consider :class:`logging.handlers.MemoryHandler`, which takes a ``target`` argument which is another handler to delegate to. Since the system already knows about this class, then in the configuration, the given ``target`` just needs to be the object id of the relevant target handler, and the system will resolve to the handler from the id.  If, however, a user defines a ``my.package.MyHandler`` which has an ``alternate`` handler, the configuration system would not know that the ``alternate`` referred to a handler.  To cater for this, a generic resolution system allows the user to specify:",
+    "previous": "Det behövs dock en mer generisk mekanism för användardefinierade objekt som inte är kända av modulen :mod:`logging`.  Tänk till exempel på :class:`logging.handlers.MemoryHandler`, som tar ett ``target``\\-argument som är en annan hanterare att delegera till. Eftersom systemet redan känner till den här klassen behöver det angivna ``target`` i konfigurationen bara vara objekt-id för den relevanta målhanteraren, och systemet kommer att lösa upp till hanteraren från id.  Om en användare däremot definierar en ``my.package.MyHandler`` som har en ``alternativ`` hanterare, skulle konfigurationssystemet inte veta att ``alternativ`` refererar till en hanterare.  För att tillgodose detta tillåter ett generiskt upplösningssystem användaren att ange:",
+    "proposal": "För användardefinierade objekt som modulen :mod:`logging` inte känner till behövs en mer generell mekanism. :class:`logging.handlers.MemoryHandler` tar till exempel argumentet ``target``, som är en annan hanterare att delegera till. Eftersom systemet känner till klassen behöver ``target`` i konfigurationen bara vara målhanterarens objekt-id. Systemet hittar då hanteraren via id:t. Om en användare däremot definierar ``my.package.MyHandler`` med en ``alternate``-hanterare vet systemet inte att ``alternate`` avser en hanterare. För sådana fall kan användaren ange följande med en generell mekanism för att slå upp objekt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:4d76155f0d75dcd0d7150894cdfe3792:l:sv",
+    "source": "handlers:\n  file:\n    # configuration of file handler goes here\n\n  custom:\n    (): my.package.MyHandler\n    alternate: cfg://handlers.file",
+    "previous": "handlers:\n  file:\n    # configuration of file handler goes here\n\n  custom:\n    (): my.package.MyHandler\n    alternate: cfg://handlers.file",
+    "proposal": "handlers:\n  file:\n    # configuration of file handler goes here\n\n  custom:\n    (): my.package.MyHandler\n    alternate: cfg://handlers.file",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:e55e16e11c564a2d25a8505ed82c949a:l:sv",
+    "source": "The literal string ``'cfg://handlers.file'`` will be resolved in an analogous way to strings with the ``ext://`` prefix, but looking in the configuration itself rather than the import namespace.  The mechanism allows access by dot or by index, in a similar way to that provided by ``str.format``.  Thus, given the following snippet:",
+    "previous": "Den bokstavliga strängen ``'cfg://handlers.file'`` kommer att lösas på ett analogt sätt som strängar med prefixet ``ext://``, men letar i själva konfigurationen snarare än i importnamnrymden.  Mekanismen tillåter åtkomst via punkt eller index, på ett liknande sätt som det som tillhandahålls av ``str.format``.  Således, givet följande utdrag:",
+    "proposal": "Den bokstavliga strängen ``'cfg://handlers.file'`` slås upp på ett sätt som liknar strängar med prefixet ``ext://``, men sökningen görs i själva konfigurationen i stället för i importnamnrymden. Mekanismen tillåter åtkomst med punkt eller index, på ungefär samma sätt som ``str.format``. Givet följande utdrag:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:f6ec121a7c52a9ea681b18308ff46615:l:sv",
+    "source": "handlers:\n  email:\n    class: logging.handlers.SMTPHandler\n    mailhost: localhost\n    fromaddr: my_app@domain.tld\n    toaddrs:\n      - support_team@domain.tld\n      - dev_team@domain.tld\n    subject: Houston, we have a problem.",
+    "previous": "handlers:\n  email:\n    class: logging.handlers.SMTPHandler\n    mailhost: localhost\n    fromaddr: my_app@domain.tld\n    toaddrs:\n      - support_team@domain.tld\n      - dev_team@domain.tld\n    subject: Houston, we have a problem.",
+    "proposal": "handlers:\n  email:\n    class: logging.handlers.SMTPHandler\n    mailhost: localhost\n    fromaddr: my_app@domain.tld\n    toaddrs:\n      - support_team@domain.tld\n      - dev_team@domain.tld\n    subject: Houston, we have a problem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:c2cd065f12edc2decab319f8abf2fb4b:l:sv",
+    "source": "in the configuration, the string ``'cfg://handlers'`` would resolve to the dict with key ``handlers``, the string ``'cfg://handlers.email`` would resolve to the dict with key ``email`` in the ``handlers`` dict, and so on.  The string ``'cfg://handlers.email.toaddrs[1]`` would resolve to ``'dev_team@domain.tld'`` and the string ``'cfg://handlers.email.toaddrs[0]'`` would resolve to the value ``'support_team@domain.tld'``. The ``subject`` value could be accessed using either ``'cfg://handlers.email.subject'`` or, equivalently, ``'cfg://handlers.email[subject]'``.  The latter form only needs to be used if the key contains spaces or non-alphanumeric characters. Please note that the characters ``[`` and ``]`` are not allowed in the keys. If an index value consists only of decimal digits, access will be attempted using the corresponding integer value, falling back to the string value if needed.",
+    "previous": "i konfigurationen, skulle strängen ``'cfg://handlers`` lösas upp mot diktatet med nyckeln ``handlers``, strängen ``'cfg://handlers.email`` skulle lösas upp mot diktatet med nyckeln ``email`` i diktatet ``handlers``, och så vidare.  Strängen ``'cfg://handlers.email.toaddrs[1]`` skulle upplösas till ``'dev_team@domain.tld'`` och strängen ``'cfg://handlers.email.toaddrs[0]'`` skulle upplösas till värdet ``'support_team@domain.tld'``. Värdet ``subject`` kan nås med antingen ``'cfg://handlers.email.subject'`` eller, på motsvarande sätt, ``'cfg://handlers.email[subject]'``.  Den senare formen behöver endast användas om nyckeln innehåller mellanslag eller icke-alfanumeriska tecken. Observera att tecknen ``[`` och ``]`` inte är tillåtna i nycklarna. Om ett indexvärde endast består av decimala siffror kommer åtkomstförsök att göras med hjälp av motsvarande heltalsvärde, med återgång till strängvärdet vid behov.",
+    "proposal": "i konfigurationen, skulle strängen ``'cfg://handlers`` lösas upp mot diktatet med nyckeln ``handlers``, strängen ``'cfg://handlers.email`` skulle lösas upp mot diktatet med nyckeln ``email`` i diktatet ``handlers``, och så vidare.  Strängen ``'cfg://handlers.email.toaddrs[1]`` skulle upplösas till ``'dev_team@domain.tld'`` och strängen ``'cfg://handlers.email.toaddrs[0]'`` skulle upplösas till värdet ``'support_team@domain.tld'``. Värdet ``subject`` kan nås med antingen ``'cfg://handlers.email.subject'`` eller, på motsvarande sätt, ``'cfg://handlers.email[subject]'``.  Den senare formen behöver endast användas om nyckeln innehåller mellanslag eller icke-alfanumeriska tecken. Observera att tecknen ``[`` och ``]`` inte är tillåtna i nycklarna. Om ett indexvärde endast består av decimala siffror kommer åtkomstförsök att göras med hjälp av motsvarande heltalsvärde, med återgång till strängvärdet vid behov.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:0f12ee2aa98be3cc261a6cdbc1951af3:l:sv",
+    "source": "Given a string ``cfg://handlers.myhandler.mykey.123``, this will resolve to ``config_dict['handlers']['myhandler']['mykey']['123']``. If the string is specified as ``cfg://handlers.myhandler.mykey[123]``, the system will attempt to retrieve the value from ``config_dict['handlers']['myhandler']['mykey'][123]``, and fall back to ``config_dict['handlers']['myhandler']['mykey']['123']`` if that fails.",
+    "previous": "Med en sträng ``cfg://handlers.myhandler.mykey.123`` kommer detta att lösas upp till ``config_dict['handlers']['myhandler']['mykey']['123']``. Om strängen anges som ``cfg://handlers.myhandler.mykey[123]`` kommer systemet att försöka hämta värdet från ``config_dict['handlers']['myhandler']['mykey'][123]``, och återgå till ``config_dict['handlers']['myhandler']['mykey']['123']`` om det misslyckas.",
+    "proposal": "Med en sträng ``cfg://handlers.myhandler.mykey.123`` kommer detta att lösas upp till ``config_dict['handlers']['myhandler']['mykey']['123']``. Om strängen anges som ``cfg://handlers.myhandler.mykey[123]`` kommer systemet att försöka hämta värdet från ``config_dict['handlers']['myhandler']['mykey'][123]``, och återgå till ``config_dict['handlers']['myhandler']['mykey']['123']`` om det misslyckas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:530470ed00c2ff8b3a887a933acb2910:l:sv",
+    "source": "Import resolution and custom importers",
+    "previous": "Importupplösning och anpassade importörer",
+    "proposal": "Importuppslagning och anpassade importörer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:50305cea40e7dea3384646075feaa149:l:sv",
+    "source": "Import resolution, by default, uses the builtin :func:`__import__` function to do its importing. You may want to replace this with your own importing mechanism: if so, you can replace the :attr:`importer` attribute of the :class:`DictConfigurator` or its superclass, the :class:`BaseConfigurator` class. However, you need to be careful because of the way functions are accessed from classes via descriptors. If you are using a Python callable to do your imports, and you want to define it at class level rather than instance level, you need to wrap it with :func:`staticmethod`. For example::",
+    "previous": "Importresolution använder som standard den inbyggda funktionen :func:`__import__` för att göra sin import. Du kanske vill ersätta detta med din egen importmekanism: i så fall kan du ersätta attributet :attr:`importer` i :class:`DictConfigurator` eller dess superklass, :class:`BaseConfigurator`. Du måste dock vara försiktig på grund av hur funktioner nås från klasser via deskriptorer. Om du använder en Python callable för att göra din import, och du vill definiera den på klassnivå snarare än instansnivå, måste du linda in den med :func:`staticmethod`. Till exempel::",
+    "proposal": "Importresolution använder som standard den inbyggda funktionen :func:`__import__` för att göra sin import. Du kanske vill ersätta detta med din egen importmekanism: i så fall kan du ersätta attributet :attr:`importer` i :class:`DictConfigurator` eller dess superklass, :class:`BaseConfigurator`. Du måste dock vara försiktig på grund av hur funktioner nås från klasser via deskriptorer. Om du använder en Python callable för att göra din import, och du vill definiera den på klassnivå snarare än instansnivå, måste du linda in den med :func:`staticmethod`. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:a0eee6b9ced95e080b67a53ab92cc378:l:sv",
+    "source": "from importlib import import_module\nfrom logging.config import BaseConfigurator\n\nBaseConfigurator.importer = staticmethod(import_module)",
+    "previous": "from importlib import import_module\nfrom logging.config import BaseConfigurator\n\nBaseConfigurator.importer = staticmethod(import_module)",
+    "proposal": "from importlib import import_module\nfrom logging.config import BaseConfigurator\n\nBaseConfigurator.importer = staticmethod(import_module)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:cf10668fe606f122a384446731370acb:l:sv",
+    "source": "You don't need to wrap with :func:`staticmethod` if you're setting the import callable on a configurator *instance*.",
+    "previous": "Du behöver inte omsluta med :func:`staticmethod` om du ställer in importkallelsen på en konfigurator *instans*.",
+    "proposal": "Du behöver inte använda :func:`staticmethod` om du anger det anropbara importobjektet på en *konfiguratorinstans*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:8eb5212629120836233455e538ad2404:l:sv",
+    "source": "Configuring QueueHandler and QueueListener",
+    "previous": "Konfigurera QueueHandler och QueueListener",
+    "proposal": "Konfigurera QueueHandler och QueueListener",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:7994d5f5b54b942517786d3de776929e:l:sv",
+    "source": "If you want to configure a :class:`~logging.handlers.QueueHandler`, noting that this is normally used in conjunction with a :class:`~logging.handlers.QueueListener`, you can configure both together. After the configuration, the ``QueueListener`` instance will be available as the :attr:`~logging.handlers.QueueHandler.listener` attribute of the created handler, and that in turn will be available to you using :func:`~logging.getHandlerByName` and passing the name you have used for the ``QueueHandler`` in your configuration. The dictionary schema for configuring the pair is shown in the example YAML snippet below.",
+    "previous": "Om du vill konfigurera en :class:`~logging.handlers.QueueHandler`, och observera att denna normalt används tillsammans med en :class:`~logging.handlers.QueueListener`, kan du konfigurera båda tillsammans. Efter konfigurationen kommer ``QueueListener``\\-instansen att vara tillgänglig som attributet :attr:`~logging.handlers.QueueHandler.listener`` för den skapade hanteraren, och den kommer i sin tur att vara tillgänglig för dig genom att använda :func:`~logging.getHandlerByName` och skicka det namn du har använt för ``QueueHandler`` i din konfiguration. Ordboksschemat för konfigurering av paret visas i YAML-exemplet nedan.",
+    "proposal": "En :class:`~logging.handlers.QueueHandler` används normalt tillsammans med en :class:`~logging.handlers.QueueListener`. Du kan konfigurera båda samtidigt. Efter konfigurationen finns :class:`~logging.handlers.QueueListener`-instansen i attributet :attr:`~logging.handlers.QueueHandler.listener` på hanteraren. Hanteraren kan hämtas med :func:`~logging.getHandlerByName` och det namn du använde för ``QueueHandler`` i konfigurationen. Ordboksschemat för paret visas i YAML-exemplet nedan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:6683ffc1606539a616029b209f997baf:l:sv",
+    "source": "handlers:\n  qhand:\n    class: logging.handlers.QueueHandler\n    queue: my.module.queue_factory\n    listener: my.package.CustomListener\n    handlers:\n      - hand_name_1\n      - hand_name_2\n      ...",
+    "previous": "handlers:\n  qhand:\n    class: logging.handlers.QueueHandler\n    queue: my.module.queue_factory\n    listener: my.package.CustomListener\n    handlers:\n      - hand_name_1\n      - hand_name_2\n      ...",
+    "proposal": "handlers:\n  qhand:\n    class: logging.handlers.QueueHandler\n    queue: my.module.queue_factory\n    listener: my.package.CustomListener\n    handlers:\n      - hand_name_1\n      - hand_name_2\n      ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:cc7b902a1ae2eb0d0f90b878c297780d:l:sv",
+    "source": "The ``queue`` and ``listener`` keys are optional.",
+    "previous": "Nycklarna ``queue`` och ``listener`` är valfria.",
+    "proposal": "Nycklarna ``queue`` och ``listener`` är valfria.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:916d5f1d2161e8899eb79b36eecafb5f:l:sv",
+    "source": "If the ``queue`` key is present, the corresponding value can be one of the following:",
+    "previous": "Om nyckeln ``queue`` finns, kan motsvarande värde vara något av följande:",
+    "proposal": "Om nyckeln ``queue`` finns, kan motsvarande värde vara något av följande:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:d41ed78cad76f8e172740ab2ebdcf184:l:sv",
+    "source": "An object implementing the :meth:`Queue.put_nowait <queue.Queue.put_nowait>` and :meth:`Queue.get <queue.Queue.get>` public API. For instance, this may be an actual instance of :class:`queue.Queue` or a subclass thereof, or a proxy obtained by :meth:`multiprocessing.managers.SyncManager.Queue`.",
+    "previous": "Ett objekt som implementerar de publika API:erna :meth:`Queue.put_nowait <queue.Queue.put_nowait>` och :meth:`Queue.get <queue.Queue.get>`. Det kan t.ex. vara en faktisk instans av :class:`queue.Queue` eller en underklass av denna, eller en proxy som erhålls av :meth:`multiprocessing.managers.SyncManager.Queue`.",
+    "proposal": "Ett objekt som implementerar de publika API:erna :meth:`Queue.put_nowait <queue.Queue.put_nowait>` och :meth:`Queue.get <queue.Queue.get>`. Det kan t.ex. vara en faktisk instans av :class:`queue.Queue` eller en underklass av denna, eller en proxy som erhålls av :meth:`multiprocessing.managers.SyncManager.Queue`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:8bfb29d390f6bd90609f8166b9eb367f:l:sv",
+    "source": "This is of course only possible if you are constructing or modifying the configuration dictionary in code.",
+    "previous": "Detta är naturligtvis bara möjligt om du konstruerar eller ändrar konfigurationsordlistan i kod.",
+    "proposal": "Detta är naturligtvis bara möjligt om du konstruerar eller ändrar konfigurationsordlistan i kod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_config:s:b2268553be7513ea3b670152b20d32a0:l:sv",
+    "source": "A string that resolves to a callable which, when called with no arguments, returns the queue instance to use. That callable could be a :class:`queue.Queue` subclass or a function which returns a suitable queue instance, such as ``my.module.queue_factory()``.",
+    "previous": "En sträng som löser upp till en anropsbar som, när den anropas utan argument, returnerar den köinstans som ska användas. Denna anropsbarhet kan vara en :class:`queue.Queue`\\-underklass eller en funktion som returnerar en lämplig köinstans, till exempel ``my.module.queue_factory()``.",
+    "proposal": "En sträng som kan slås upp till ett anropbart objekt som returnerar den köinstans som ska användas när det anropas utan argument. Det kan vara en underklass till :class:`queue.Queue` eller en funktion som returnerar en lämplig köinstans, till exempel ``my.module.queue_factory()``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
