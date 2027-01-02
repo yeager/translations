@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:501f6ceb881f532596e63f90aa7e2f63:l:sv",
+    "source": "A short usage example::",
+    "previous": "Ett kort exempel på användning::",
+    "proposal": "Ett kort exempel på användning::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:984a5c4373ff5785cd94328c1cbb51af:l:sv",
+    "source": ">>> import csv\n>>> with open('eggs.csv', newline='') as csvfile:\n...     spamreader = csv.reader(csvfile, delimiter=' ', quotechar='|')\n...     for row in spamreader:\n...         print(', '.join(row))\nSpam, Spam, Spam, Spam, Spam, Baked Beans\nSpam, Lovely Spam, Wonderful Spam",
+    "previous": ">>> import csv\n>>> with open('eggs.csv', newline='') as csvfile:\n...     spamreader = csv.reader(csvfile, delimiter=' ', quotechar='|')\n...     for row in spamreader:\n...         print(', '.join(row))\nSpam, Spam, Spam, Spam, Spam, Baked Beans\nSpam, Lovely Spam, Wonderful Spam",
+    "proposal": ">>> import csv\n>>> with open('eggs.csv', newline='') as csvfile:\n...     spamreader = csv.reader(csvfile, delimiter=' ', quotechar='|')\n...     for row in spamreader:\n...         print(', '.join(row))\nSpam, Spam, Spam, Spam, Spam, Baked Beans\nSpam, Lovely Spam, Wonderful Spam",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:f2316e3589efc765986599e894eb5c1b:l:sv",
+    "source": "Return a writer object responsible for converting the user's data into delimited strings on the given file-like object.  *csvfile* can be any object with a :meth:`~io.TextIOBase.write` method.  If *csvfile* is a file object, it should be opened with ``newline=''`` [1]_.  An optional *dialect* parameter can be given which is used to define a set of parameters specific to a particular CSV dialect.  It may be an instance of a subclass of the :class:`Dialect` class or one of the strings returned by the :func:`list_dialects` function.  The other optional *fmtparams* keyword arguments can be given to override individual formatting parameters in the current dialect.  For full details about dialects and formatting parameters, see the :ref:`csv-fmt-params` section. To make it as easy as possible to interface with modules which implement the DB API, the value :const:`None` is written as the empty string.  While this isn't a reversible transformation, it makes it easier to dump SQL NULL data values to CSV files without preprocessing the data returned from a ``cursor.fetch*`` call. All other non-string data are stringified with :func:`str` before being written.",
+    "previous": "Returnerar ett skrivarobjekt som ansvarar för att konvertera användarens data till avgränsade strängar på det givna filliknande objektet.  *csvfile* kan vara vilket objekt som helst med en :meth:`~io.TextIOBase.write`\\-metod.  Om *csvfile* är ett filobjekt bör det öppnas med ``newline=''`` [1]_.  En valfri parameter *dialect* kan anges som används för att definiera en uppsättning parametrar som är specifika för en viss CSV-dialekt.  Den kan vara en instans av en underklass till klassen :class:`Dialect` eller en av de strängar som returneras av funktionen :func:`list_dialects`.  De andra valfria *fmtparams* nyckelordsargumenten kan ges för att åsidosätta enskilda formateringsparametrar i den aktuella dialekten.  För fullständig information om dialekter och formateringsparametrar, se avsnittet :ref:`csv-fmt-params`. För att göra det så enkelt som möjligt att interagera med moduler som implementerar DB API, skrivs värdet :const:`None` som den tomma strängen.  Även om detta inte är en reversibel transformation, gör det det lättare att dumpa SQL NULL-datavärden till CSV-filer utan att förbehandla de data som returneras från ett ``cursor.fetch*``\\-anrop. Alla andra data som inte är strängar strängifieras med :func:`str` innan de skrivs.",
+    "proposal": "Returnerar ett skrivarobjekt som ansvarar för att konvertera användarens data till avgränsade strängar på det givna filliknande objektet.  *csvfile* kan vara vilket objekt som helst med en :meth:`~io.TextIOBase.write`\\-metod.  Om *csvfile* är ett filobjekt bör det öppnas med ``newline=''`` [1]_.  En valfri parameter *dialect* kan anges som används för att definiera en uppsättning parametrar som är specifika för en viss CSV-dialekt.  Den kan vara en instans av en underklass till klassen :class:`Dialect` eller en av de strängar som returneras av funktionen :func:`list_dialects`.  De andra valfria *fmtparams* nyckelordsargumenten kan ges för att åsidosätta enskilda formateringsparametrar i den aktuella dialekten.  För fullständig information om dialekter och formateringsparametrar, se avsnittet :ref:`csv-fmt-params`. För att göra det så enkelt som möjligt att interagera med moduler som implementerar DB API, skrivs värdet :const:`None` som den tomma strängen.  Även om detta inte är en reversibel transformation, gör det det lättare att dumpa SQL NULL-datavärden till CSV-filer utan att förbehandla de data som returneras från ett ``cursor.fetch*``\\-anrop. Alla andra data som inte är strängar strängifieras med :func:`str` innan de skrivs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:47cfbd22a16c78b498dcc7188c085a63:l:sv",
+    "source": "import csv\nwith open('eggs.csv', 'w', newline='') as csvfile:\n    spamwriter = csv.writer(csvfile, delimiter=' ',\n                            quotechar='|', quoting=csv.QUOTE_MINIMAL)\n    spamwriter.writerow(['Spam'] * 5 + ['Baked Beans'])\n    spamwriter.writerow(['Spam', 'Lovely Spam', 'Wonderful Spam'])",
+    "previous": "import csv\nwith open('eggs.csv', 'w', newline='') as csvfile:\n    spamwriter = csv.writer(csvfile, delimiter=' ',\n                            quotechar='|', quoting=csv.QUOTE_MINIMAL)\n    spamwriter.writerow(['Spam'] * 5 + ['Baked Beans'])\n    spamwriter.writerow(['Spam', 'Lovely Spam', 'Wonderful Spam'])",
+    "proposal": "import csv\nwith open('eggs.csv', 'w', newline='') as csvfile:\n    spamwriter = csv.writer(csvfile, delimiter=' ',\n                            quotechar='|', quoting=csv.QUOTE_MINIMAL)\n    spamwriter.writerow(['Spam'] * 5 + ['Baked Beans'])\n    spamwriter.writerow(['Spam', 'Lovely Spam', 'Wonderful Spam'])",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:7c91c03c20dea05b2f6d02a61d77caae:l:sv",
+    "source": "Associate *dialect* with *name*.  *name* must be a string. The dialect can be specified either by passing a sub-class of :class:`Dialect`, or by *fmtparams* keyword arguments, or both, with keyword arguments overriding parameters of the dialect. For full details about dialects and formatting parameters, see section :ref:`csv-fmt-params`.",
+    "previous": "Associera *dialekt* med *namn*.  *name* måste vara en sträng. Dialekten kan anges antingen genom att skicka en underklass till :class:`Dialect`, eller genom *fmtparams* nyckelordsargument, eller båda, med nyckelordsargument som åsidosätter parametrar för dialekten. För fullständig information om dialekter och formateringsparametrar, se avsnitt :ref:`csv-fmt-params`.",
+    "proposal": "Associera *dialect* med *name*. *name* måste vara en sträng. Dialekten kan anges genom att skicka en underklass till :class:`Dialect`, genom nyckelordsargument i *fmtparams* eller båda. Nyckelordsargumenten åsidosätter då dialektens parametrar. Se avsnitt :ref:`csv-fmt-params` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:6f5ad9c107222d2bd70f97fab6efba5c:l:sv",
+    "source": "Delete the dialect associated with *name* from the dialect registry.  An :exc:`Error` is raised if *name* is not a registered dialect name.",
+    "previous": "Ta bort den dialekt som associeras med *namn* från dialektregistret.  Ett :exc:`Error` visas om *namn* inte är ett registrerat dialektnamn.",
+    "proposal": "Ta bort dialekten som är associerad med *name* från dialektregistret. Ett :exc:`Error` görs om *name* inte är ett registrerat dialektnamn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:4435a057ff3dc690ce0b6be2a6bd6952:l:sv",
+    "source": "Return the dialect associated with *name*.  An :exc:`Error` is raised if *name* is not a registered dialect name.  This function returns an immutable :class:`Dialect`.",
+    "previous": "Returnerar den dialekt som associeras med *namn*.  Ett :exc:`Error` visas om *namn* inte är ett registrerat dialektnamn.  Denna funktion returnerar en oföränderlig :class:`Dialect`.",
+    "proposal": "Returnera dialekten som är associerad med *name*. Ett :exc:`Error` görs om *name* inte är ett registrerat dialektnamn. Funktionen returnerar en oföränderlig :class:`Dialect`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:376c6b47e6a6b2a526d91392b1debda5:l:sv",
+    "source": "Return the names of all registered dialects.",
+    "previous": "Returnera namnen på alla registrerade dialekter.",
+    "proposal": "Returnera namnen på alla registrerade dialekter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:d44e938223f065f682c548a623bcc279:l:sv",
+    "source": "Returns the current maximum field size allowed by the parser. If *new_limit* is given, this becomes the new limit.",
+    "previous": "Returnerar den aktuella maximala fältstorleken som tillåts av parsern. Om *new_limit* anges blir detta den nya gränsen.",
+    "proposal": "Returnerar den aktuella maximala fältstorleken som tillåts av parsern. Om *new_limit* anges blir detta den nya gränsen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:f610b991319d1a68083bbb1ac228401c:l:sv",
+    "source": "Create an object that operates like a regular reader but maps the information in each row to a :class:`dict` whose keys are given by the optional *fieldnames* parameter.",
+    "previous": "Skapa ett objekt som fungerar som en vanlig läsare men som mappar informationen i varje rad till en :class:`dict` vars nycklar anges av den valfria parametern *fieldnames*.",
+    "proposal": "Skapa ett objekt som fungerar som en vanlig läsare men som mappar informationen i varje rad till en :class:`dict` vars nycklar anges av den valfria parametern *fieldnames*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:da6a8470eb9ade980edd870bf791b00f:l:sv",
+    "source": "The *fieldnames* parameter is a :term:`sequence`.  If *fieldnames* is omitted, the values in the first row of file *f* will be used as the fieldnames and will be omitted from the results. If *fieldnames* is provided, they will be used and the first row will be included in the results.  Regardless of how the fieldnames are determined, the dictionary preserves their original ordering.",
+    "previous": "Parametern *fieldnames* är en :term:`sequence`.  Om *fieldnames* utelämnas kommer värdena i den första raden i filen *f* att användas som fältnamn och utelämnas från resultatet. Om *fieldnames* anges kommer de att användas och den första raden kommer att inkluderas i resultatet.  Oavsett hur fältnamnen bestäms behåller ordlistan deras ursprungliga ordning.",
+    "proposal": "Parametern *fieldnames* är en :term:`sequence`.  Om *fieldnames* utelämnas kommer värdena i den första raden i filen *f* att användas som fältnamn och utelämnas från resultatet. Om *fieldnames* anges kommer de att användas och den första raden kommer att inkluderas i resultatet.  Oavsett hur fältnamnen bestäms behåller ordlistan deras ursprungliga ordning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:35567471bb93590fed1668c6d29fd088:l:sv",
+    "source": "If a row has more fields than fieldnames, the remaining data is put in a list and stored with the fieldname specified by *restkey* (which defaults to ``None``).  If a non-blank row has fewer fields than fieldnames, the missing values are filled-in with the value of *restval* (which defaults to ``None``).",
+    "previous": "Om en rad har fler fält än fältnamn läggs de återstående uppgifterna i en lista och lagras med det fältnamn som anges av *restkey* (som har ``None`` som standard).  Om en rad som inte är blank har färre fält än fältnamn fylls de saknade värdena i med värdet för *restval* (som har ``None`` som standard).",
+    "proposal": "Om en rad har fler fält än fältnamn läggs de återstående uppgifterna i en lista och lagras med det fältnamn som anges av *restkey* (som har ``None`` som standard).  Om en rad som inte är blank har färre fält än fältnamn fylls de saknade värdena i med värdet för *restval* (som har ``None`` som standard).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:0190211358ad82522b5430afdcf2855a:l:sv",
+    "source": "All other optional or keyword arguments are passed to the underlying :class:`reader` instance.",
+    "previous": "Alla andra valfria argument eller nyckelordsargument skickas till den underliggande :class:`reader`\\-instansen.",
+    "proposal": "Alla andra valfria argument eller nyckelordsargument skickas till den underliggande :class:`reader`\\-instansen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:6ab893fa142545577c14c1b81a67d1a3:l:sv",
+    "source": "If the argument passed to *fieldnames* is an iterator, it will be coerced to a :class:`list`.",
+    "previous": "Om argumentet som skickas till *fieldnames* är en iterator, kommer det att tvingas till en :class:`list`.",
+    "proposal": "Om argumentet som skickas till *fieldnames* är en iterator, kommer det att tvingas till en :class:`list`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:a36f8ad1eaceb502569adf0e510cf1f9:l:sv",
+    "source": "Returned rows are now of type :class:`OrderedDict`.",
+    "previous": "Returnerade rader är nu av typen :class:`OrderedDict`.",
+    "proposal": "Returnerade rader är nu av typen :class:`OrderedDict`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:635dbc791df36bcca2525cf19af2c92a:l:sv",
+    "source": "Returned rows are now of type :class:`dict`.",
+    "previous": "Returnerade rader är nu av typen :class:`dict`.",
+    "proposal": "Returnerade rader är nu av typen :class:`dict`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:10738cbba94bf4a44f32e60e065e9770:l:sv",
+    "source": ">>> import csv\n>>> with open('names.csv', newline='') as csvfile:\n...     reader = csv.DictReader(csvfile)\n...     for row in reader:\n...         print(row['first_name'], row['last_name'])\n...\nEric Idle\nJohn Cleese\n\n>>> print(row)\n{'first_name': 'John', 'last_name': 'Cleese'}",
+    "previous": ">>> import csv\n>>> with open('names.csv', newline='') as csvfile:\n...     reader = csv.DictReader(csvfile)\n...     for row in reader:\n...         print(row['first_name'], row['last_name'])\n...\nEric Idle\nJohn Cleese\n\n>>> print(row)\n{'first_name': 'John', 'last_name': 'Cleese'}",
+    "proposal": ">>> import csv\n>>> with open('names.csv', newline='') as csvfile:\n...     reader = csv.DictReader(csvfile)\n...     for row in reader:\n...         print(row['first_name'], row['last_name'])\n...\nEric Idle\nJohn Cleese\n\n>>> print(row)\n{'first_name': 'John', 'last_name': 'Cleese'}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:a9bb8b612358def71896b713d5d5b34a:l:sv",
+    "source": "Create an object which operates like a regular writer but maps dictionaries onto output rows.  The *fieldnames* parameter is a :mod:`sequence <collections.abc>` of keys that identify the order in which values in the dictionary passed to the :meth:`~csvwriter.writerow` method are written to file *f*.  The optional *restval* parameter specifies the value to be written if the dictionary is missing a key in *fieldnames*.  If the dictionary passed to the :meth:`~csvwriter.writerow` method contains a key not found in *fieldnames*, the optional *extrasaction* parameter indicates what action to take. If it is set to ``'raise'``, the default value, a :exc:`ValueError` is raised. If it is set to ``'ignore'``, extra values in the dictionary are ignored. Any other optional or keyword arguments are passed to the underlying :class:`writer` instance.",
+    "previous": "Skapa ett objekt som fungerar som en vanlig skrivare men som mappar ordlistor till utdatarader.  Parametern *fieldnames* är en :mod:`sequence <collections.abc>` av nycklar som identifierar i vilken ordning värdena i den ordbok som skickas till :meth:`~csvwriter.writerow`\\-metoden skrivs till filen *f*.  Den valfria parametern *restval* anger det värde som ska skrivas om ordlistan saknar en nyckel i *fieldnames*.  Om den ordbok som skickas till :meth:`~csvwriter.writerow`\\-metoden innehåller en nyckel som inte finns i *fieldnames*, anger den valfria parametern *extrasaction* vilken åtgärd som ska vidtas. Om den är inställd på ``'raise'``, standardvärdet, skapas ett :exc:`ValueError`. Om den är inställd på ``'ignore'`` ignoreras extra värden i ordlistan. Alla andra valfria argument eller nyckelordsargument skickas till den underliggande :class:`writer`\\-instansen.",
+    "proposal": "Skapa ett objekt som fungerar som en vanlig skrivare men mappar ordböcker till utdatarader. Parametern *fieldnames* är en :term:`sekvens <sequence>` med nycklar som anger i vilken ordning värdena i ordboken som skickas till :meth:`~csvwriter.writerow` skrivs till filen *f*. Det valfria argumentet *restval* anger värdet som ska skrivas om en nyckel i *fieldnames* saknas i ordboken. Om ordboken som skickas till :meth:`~csvwriter.writerow` innehåller en nyckel som saknas i *fieldnames* anger *extrasaction* vad som ska göras. Värdet ``'raise'``, standardvärdet, gör att ett :exc:`ValueError` uppstår. Med ``'ignore'`` ignoreras extra värden. Alla andra valfria argument eller nyckelordsargument skickas till den underliggande :class:`writer`-instansen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:3d1d75aa64e774e6c3b896bb0a685ea8:l:sv",
+    "source": "Note that unlike the :class:`DictReader` class, the *fieldnames* parameter of the :class:`DictWriter` class is not optional.",
+    "previous": "Observera att till skillnad från klassen :class:`DictReader` är parametern *fieldnames* i klassen :class:`DictWriter` inte valfri.",
+    "proposal": "Observera att till skillnad från klassen :class:`DictReader` är parametern *fieldnames* i klassen :class:`DictWriter` inte valfri.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:fa25f07b6a7adea613f12f476fe80b6e:l:sv",
+    "source": "import csv\n\nwith open('names.csv', 'w', newline='') as csvfile:\n    fieldnames = ['first_name', 'last_name']\n    writer = csv.DictWriter(csvfile, fieldnames=fieldnames)\n\n    writer.writeheader()\n    writer.writerow({'first_name': 'Baked', 'last_name': 'Beans'})\n    writer.writerow({'first_name': 'Lovely', 'last_name': 'Spam'})\n    writer.writerow({'first_name': 'Wonderful', 'last_name': 'Spam'})",
+    "previous": "import csv\n\nwith open('names.csv', 'w', newline='') as csvfile:\n    fieldnames = ['first_name', 'last_name']\n    writer = csv.DictWriter(csvfile, fieldnames=fieldnames)\n\n    writer.writeheader()\n    writer.writerow({'first_name': 'Baked', 'last_name': 'Beans'})\n    writer.writerow({'first_name': 'Lovely', 'last_name': 'Spam'})\n    writer.writerow({'first_name': 'Wonderful', 'last_name': 'Spam'})",
+    "proposal": "import csv\n\nwith open('names.csv', 'w', newline='') as csvfile:\n    fieldnames = ['first_name', 'last_name']\n    writer = csv.DictWriter(csvfile, fieldnames=fieldnames)\n\n    writer.writeheader()\n    writer.writerow({'first_name': 'Baked', 'last_name': 'Beans'})\n    writer.writerow({'first_name': 'Lovely', 'last_name': 'Spam'})\n    writer.writerow({'first_name': 'Wonderful', 'last_name': 'Spam'})",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:9710e68303720b8ecb182c12ace3b95d:l:sv",
+    "source": "The :class:`Dialect` class is a container class whose attributes contain information for how to handle doublequotes, whitespace, delimiters, etc. Due to the lack of a strict CSV specification, different applications produce subtly different CSV data.  :class:`Dialect` instances define how :class:`reader` and :class:`writer` instances behave.",
+    "previous": "Klassen :class:`Dialect` är en containerklass vars attribut innehåller information om hur man hanterar dubbla citattecken, blanksteg, avgränsare etc. Eftersom det inte finns någon strikt CSV-specifikation producerar olika applikationer subtilt olika CSV-data. :class:`Dialect`\\-instanser definierar hur :class:`reader`\\- och :class:`writer`\\-instanser beter sig.",
+    "proposal": "Klassen :class:`Dialect` är en containerklass vars attribut innehåller information om hur man hanterar dubbla citattecken, blanksteg, avgränsare etc. Eftersom det inte finns någon strikt CSV-specifikation producerar olika applikationer subtilt olika CSV-data. :class:`Dialect`\\-instanser definierar hur :class:`reader`\\- och :class:`writer`\\-instanser beter sig.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:be89f01d1531af291b3cf8e2919111c4:l:sv",
+    "source": "All available :class:`Dialect` names are returned by :func:`list_dialects`, and they can be registered with specific :class:`reader` and :class:`writer` classes through their initializer (``__init__``) functions like this::",
+    "previous": "Alla tillgängliga :class:`Dialect`\\-namn returneras av :func:`list_dialects`, och de kan registreras med specifika :class:`reader`\\- och :class:`writer`\\-klasser genom deras initialiseringsfunktioner (``__init__``) så här::",
+    "proposal": "Alla tillgängliga :class:`Dialect`\\-namn returneras av :func:`list_dialects`, och de kan registreras med specifika :class:`reader`\\- och :class:`writer`\\-klasser genom deras initialiseringsfunktioner (``__init__``) så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:4e458adcf3468e9eb82ff45230bb576d:l:sv",
+    "source": "import csv\n\nwith open('students.csv', 'w', newline='') as csvfile:\n    writer = csv.writer(csvfile, dialect='unix')",
+    "previous": "import csv\n\nwith open('students.csv', 'w', newline='') as csvfile:\n    writer = csv.writer(csvfile, dialect='unix')",
+    "proposal": "import csv\n\nwith open('students.csv', 'w', newline='') as csvfile:\n    writer = csv.writer(csvfile, dialect='unix')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:409caa9785a7fb8cde231d39313eaddb:l:sv",
+    "source": "The :class:`excel` class defines the usual properties of an Excel-generated CSV file.  It is registered with the dialect name ``'excel'``.",
+    "previous": "Klassen :class:`excel` definierar de vanliga egenskaperna för en Excel-genererad CSV-fil.  Den är registrerad med dialektnamnet ``'excel``.",
+    "proposal": "Klassen :class:`excel` definierar de vanliga egenskaperna för en Excel-genererad CSV-fil. Den är registrerad med dialektnamnet ``'excel'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:7ecd3a3976f10b24be360cf61f05e6de:l:sv",
+    "source": "The :class:`excel_tab` class defines the usual properties of an Excel-generated TAB-delimited file.  It is registered with the dialect name ``'excel-tab'``.",
+    "previous": "Klassen :class:`excel_tab` definierar de vanliga egenskaperna för en Excel-genererad TAB-delimiterad fil.  Den är registrerad med dialektnamnet ``'excel-tab``.",
+    "proposal": "Klassen :class:`excel_tab` definierar de vanliga egenskaperna för en Excel-genererad tabulatoravgränsad fil. Den är registrerad med dialektnamnet ``'excel-tab'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:f6def34796832e8ac6c4c368bebf2e57:l:sv",
+    "source": "The :class:`unix_dialect` class defines the usual properties of a CSV file generated on UNIX systems, i.e. using ``'\\n'`` as line terminator and quoting all fields.  It is registered with the dialect name ``'unix'``.",
+    "previous": "Klassen :class:`unix_dialect` definierar de vanliga egenskaperna hos en CSV-fil som genereras på UNIX-system, dvs. använder ``'\\n'`` som radavslutare och citerar alla fält.  Den är registrerad med dialektnamnet ``'unix``.",
+    "proposal": "Klassen :class:`unix_dialect` definierar de vanliga egenskaperna för en CSV-fil som genereras på Unix-system, med ``'\\n'`` som radavslutare och citattecken runt alla fält. Den är registrerad med dialektnamnet ``'unix'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:f9cd693d44d998fb315cfc3180a35036:l:sv",
+    "source": "The :class:`Sniffer` class is used to deduce the format of a CSV file.",
+    "previous": "Klassen :class:`Sniffer` används för att härleda formatet på en CSV-fil.",
+    "proposal": "Klassen :class:`Sniffer` används för att härleda formatet på en CSV-fil.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:c55c0b21391fb7f93511f4aaa434f19a:l:sv",
+    "source": "The :class:`Sniffer` class provides two methods:",
+    "previous": "Klassen :class:`Sniffer` innehåller två metoder:",
+    "proposal": "Klassen :class:`Sniffer` innehåller två metoder:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:10c51b1c2799b3371d4a90324ade6dc5:l:sv",
+    "source": "Analyze the given *sample* and return a :class:`Dialect` subclass reflecting the parameters found.  If the optional *delimiters* parameter is given, it is interpreted as a string containing possible valid delimiter characters.",
+    "previous": "Analyserar det givna *provet* och returnerar en :class:`Dialect`\\-underklass som återspeglar de parametrar som hittats.  Om den valfria parametern *delimiters* anges tolkas den som en sträng som innehåller möjliga giltiga avgränsningstecken.",
+    "proposal": "Analysera det angivna *sample* och returnera en :class:`Dialect`-underklass som återspeglar parametrarna som hittats. Om den valfria parametern *delimiters* anges tolkas den som en sträng med möjliga giltiga avgränsningstecken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:91308eee3ae11c32f2646b9c124f0efb:l:sv",
+    "source": "Analyze the sample text (presumed to be in CSV format) and return :const:`True` if the first row appears to be a series of column headers. Inspecting each column, one of two key criteria will be considered to estimate if the sample contains a header:",
+    "previous": "Analysera exempeltexten (som antas vara i CSV-format) och returnera :const:`True` om den första raden verkar vara en serie kolumnrubriker. Genom att inspektera varje kolumn kommer ett av två nyckelkriterier att beaktas för att uppskatta om provet innehåller en rubrik:",
+    "proposal": "Analysera exempeltexten (som antas vara i CSV-format) och returnera :const:`True` om den första raden verkar vara en serie kolumnrubriker. Genom att inspektera varje kolumn kommer ett av två nyckelkriterier att beaktas för att uppskatta om provet innehåller en rubrik:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:b867300b7af50556f394179c7032c6e0:l:sv",
+    "source": "the second through n-th rows contain numeric values",
+    "previous": "den andra till n:te raden innehåller numeriska värden",
+    "proposal": "den andra till n:te raden innehåller numeriska värden",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:2c20869c2849e1644e784c691d147546:l:sv",
+    "source": "the second through n-th rows contain strings where at least one value's length differs from that of the putative header of that column.",
+    "previous": "de andra till n:te raderna innehåller strängar där minst ett värdes längd skiljer sig från längden på den förmodade rubriken för den kolumnen.",
+    "proposal": "de andra till n:te raderna innehåller strängar där minst ett värdes längd skiljer sig från längden på den förmodade rubriken för den kolumnen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:444ba0617c90ae9ab89a1ee39ab9f436:l:sv",
+    "source": "This method is a rough heuristic and may produce both false positives and negatives.",
+    "previous": "Denna metod är en grov heuristik och kan ge både falska positiva och negativa resultat.",
+    "proposal": "Denna metod är en grov heuristik och kan ge både falska positiva och negativa resultat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:74196ac4d0bb2fff9626824ea2ba38ba:l:sv",
+    "source": "An example for :class:`Sniffer` use::",
+    "previous": "Ett exempel på :class:`Sniffer` användning::",
+    "proposal": "Ett exempel på hur :class:`Sniffer` används::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:d24b73aa012191798cc0d6d25e191379:l:sv",
+    "source": "with open('example.csv', newline='') as csvfile:\n    dialect = csv.Sniffer().sniff(csvfile.read(1024))\n    csvfile.seek(0)\n    reader = csv.reader(csvfile, dialect)\n    # ... process CSV file contents here ...",
+    "previous": "with open('example.csv', newline='') as csvfile:\n    dialect = csv.Sniffer().sniff(csvfile.read(1024))\n    csvfile.seek(0)\n    reader = csv.reader(csvfile, dialect)\n    # ... process CSV file contents here ...",
+    "proposal": "with open('example.csv', newline='') as csvfile:\n    dialect = csv.Sniffer().sniff(csvfile.read(1024))\n    csvfile.seek(0)\n    reader = csv.reader(csvfile, dialect)\n    # ... process CSV file contents here ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:bbc0295374e7241a76ac058159ae0b7c:l:sv",
+    "source": "Instructs :class:`writer` objects to quote all fields.",
+    "previous": "Instruerar :class:`writer`\\-objekt att citera alla fält.",
+    "proposal": "Instruerar :class:`writer`\\-objekt att citera alla fält.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:d9c795c3caa1a7b422224fa7b8f9206d:l:sv",
+    "source": "Instructs :class:`writer` objects to quote all non-numeric fields.",
+    "previous": "Instruerar :class:`writer`\\-objekt att citera alla icke-numeriska fält.",
+    "proposal": "Instruerar :class:`writer`\\-objekt att citera alla icke-numeriska fält.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:03721da55875593954a7f90a3388d583:l:sv",
+    "source": "Instructs :class:`reader` objects to convert all non-quoted fields to type :class:`float`.",
+    "previous": "Instruerar :class:`reader`\\-objekt att konvertera alla icke-citerade fält till typen :class:`float`.",
+    "proposal": "Instruerar :class:`reader`\\-objekt att konvertera alla icke-citerade fält till typen :class:`float`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:2fbf84a62bb1f5cf2fef907e47597596:l:sv",
+    "source": "Some numeric types, such as :class:`bool`, :class:`~fractions.Fraction`, or :class:`~enum.IntEnum`, have a string representation that cannot be converted to :class:`float`. They cannot be read in the :data:`QUOTE_NONNUMERIC` and :data:`QUOTE_STRINGS` modes.",
+    "previous": "Vissa numeriska typer, t.ex. :class:`bool`, :class:`~fractions.Fraction` eller :class:`~enum.IntEnum`, har en strängrepresentation som inte kan konverteras till :class:`float`. De kan inte läsas i lägena :data:`QUOTE_NONNUMERIC` och :data:`QUOTE_STRINGS`.",
+    "proposal": "Vissa numeriska typer, t.ex. :class:`bool`, :class:`~fractions.Fraction` eller :class:`~enum.IntEnum`, har en strängrepresentation som inte kan konverteras till :class:`float`. De kan inte läsas i lägena :data:`QUOTE_NONNUMERIC` och :data:`QUOTE_STRINGS`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--csv:s:72437d33ca5b39907d2e3dce1ab980e7:l:sv",
+    "source": "Instructs :class:`writer` objects to never quote fields. When the current *delimiter*, *quotechar*, *escapechar*, ``'\\r'``, ``'\\n'`` or any of the characters in *lineterminator* occurs in output data it is preceded by the current *escapechar* character. If *escapechar* is not set, the writer will raise :exc:`Error` if any characters that require escaping are encountered. Set *quotechar* to ``None`` to prevent its escaping.",
+    "previous": "Instruerar :class:`writer`\\-objekt att aldrig citera fält. När det aktuella *delimiter*, *quotechar*, *escapechar*, ``'\\r'``, ``'\\n'`` eller något av tecknen i *lineterminator* förekommer i utdata föregås det av det aktuella *escapechar* tecknet. Om *escapechar* inte är inställt kommer skrivaren att ge :exc:`Error` om några tecken som kräver escaping påträffas. Sätt *quotechar* till ``None`` för att förhindra att det escapas.",
+    "proposal": "Instruerar :class:`writer`\\-objekt att aldrig citera fält. När det aktuella *delimiter*, *quotechar*, *escapechar*, ``'\\r'``, ``'\\n'`` eller något av tecknen i *lineterminator* förekommer i utdata föregås det av det aktuella *escapechar* tecknet. Om *escapechar* inte är inställt kommer skrivaren att ge :exc:`Error` om några tecken som kräver escaping påträffas. Sätt *quotechar* till ``None`` för att förhindra att det escapas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
