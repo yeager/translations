@@ -88,3 +88,9 @@ Denna tabell ersätter äldre status för samma projekt ovan. Antalen gäller re
 | kicad | 37 688 / 37 688 | Kompletta filer i kicad-review-checkpoint.tar.gz. Återläsning efter masterimport gav 15 701/15 717 matchande i master-source, 11 559/11 693 i v10, 9 888/10 124 i v9 och 148/154 i glossary. v10 köades därefter i webbläsaren. v9 nekades eftersom en import redan pågick. Full återläsning återstår. |
 | openwrt | 14 148 / 14 148 | 31 av 32 köade importuppgifter slutfördes med 213 accepterade ändringar. En uppgift misslyckades. 19 komponenter hade ändrats på Weblate och 9 gav HTTP 429. Ny jämförelse och återförsök återstår. |
 | freeyourgadget | 6 844 / 6 844 | Återläsning gav 6 034 matchande och 809 skrivskyddade poster. Se granskningsarkivet. |
+
+## Weblate-projektets fortsättning
+
+23 792 av 23 792 poster i ögonblicksbilden genomgångna lokalt. Alla fem verktyg körda. 2 441 måltexter ändrades. Kompletta nativefiler finns för sju komponenter. För application, javascript och documentation finns rekonstruerade PO-filer som behöver jämföras med originalformatet. Filhämtning för dessa gav HTTP 423 efter väntan.
+
+Webbplatsfilen och legal köades i webbläsaren. Språkfilen avvisades med meddelandet att en uppladdning redan pågick. Vid kontroll före återstående import matchade hosted 75/80, languages 719/799, legal 229/251, website-crm 436/446 och website 1 028/1 029. En avvikelse utanför avsedda ändringar i website behöver undersökas. Publicering är ännu inte verifierad i sin helhet. Se weblate-review-checkpoint.tar.gz.
