@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:ed12db939bdb65effc3622a076e6db0c:l:sv",
+    "source": "Implements ``STACK[-1] = bool(STACK[-1])``.",
+    "previous": "Tillämpar ``STACK[-1] = bool(STACK[-1])``.",
+    "proposal": "Tillämpar ``STACK[-1] = bool(STACK[-1])``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:a29b5cb71b315fb8b9190e2de3dd4b70:l:sv",
+    "source": "**Binary and in-place operations**",
+    "previous": "**Binär- och platsoperationer**",
+    "proposal": "**Binära operationer och operationer på plats**",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:4281df75564d7e7345d8edf22788cbdf:l:sv",
+    "source": "Binary operations remove the top two items from the stack (``STACK[-1]`` and ``STACK[-2]``). They perform the operation, then put the result back on the stack.",
+    "previous": "Binära operationer tar bort de två översta objekten från stacken (``STACK[-1]`` och ``STACK[-2]``). De utför operationen och lägger sedan tillbaka resultatet på stapeln.",
+    "proposal": "Binära operationer tar bort de två översta objekten från stacken (``STACK[-1]`` och ``STACK[-2]``). De utför operationen och lägger sedan tillbaka resultatet på stacken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:a13dd83f48226d2d3ec2e52d5cdb3440:l:sv",
+    "source": "In-place operations are like binary operations, but the operation is done in-place when ``STACK[-2]`` supports it, and the resulting ``STACK[-1]`` may be (but does not have to be) the original ``STACK[-2]``.",
+    "previous": "In-place-operationer är som binära operationer, men operationen görs in-place när ``STACK[-2]`` stöder det, och den resulterande ``STACK[-1]`` kan vara (men behöver inte vara) den ursprungliga ``STACK[-2]``.",
+    "proposal": "Operationer på plats liknar binära operationer, men utförs på plats när ``STACK[-2]`` stöder det. Det resulterande ``STACK[-1]`` kan vara (men behöver inte vara) det ursprungliga ``STACK[-2]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:ed414b04c8620a4e128375a43892fe7b:l:sv",
+    "source": "Implements the binary and in-place operators (depending on the value of *op*)::",
+    "previous": "Implementerar binära och in-place-operatorer (beroende på värdet av *op*)::",
+    "proposal": "Implementerar de binära operatorerna och operatorerna på plats (beroende på värdet av *op*)::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:e901c19a76f87c4ab20bbd1a4274b1f7:l:sv",
+    "source": "rhs = STACK.pop()\nlhs = STACK.pop()\nSTACK.append(lhs op rhs)",
+    "previous": "rhs = STACK.pop()\nlhs = STACK.pop()\nSTACK.append(lhs op rhs)",
+    "proposal": "rhs = STACK.pop()\nlhs = STACK.pop()\nSTACK.append(lhs op rhs)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:cfcf478da554d664a82e4fea3bb2fbfc:l:sv",
+    "source": "With oparg :``NB_SUBSCR``, implements binary subscript (replaces opcode ``BINARY_SUBSCR``)",
+    "previous": "Med oparg :``NB_SUBSCR``, implementerar binärt subscript (ersätter opcode ``BINARY_SUBSCR``)",
+    "proposal": "Med oparg :``NB_SUBSCR`` implementeras binär indexering (ersätter opkoden ``BINARY_SUBSCR``)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:ad8a356d144e9437650085a8cd5af017:l:sv",
+    "source": "Implements::",
+    "previous": "Implementerar::",
+    "proposal": "Implementerar::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:57bccdeb735d819afcd79c2910434ee0:l:sv",
+    "source": "key = STACK.pop()\ncontainer = STACK.pop()\nvalue = STACK.pop()\ncontainer[key] = value",
+    "previous": "key = STACK.pop()\ncontainer = STACK.pop()\nvalue = STACK.pop()\ncontainer[key] = value",
+    "proposal": "key = STACK.pop()\ncontainer = STACK.pop()\nvalue = STACK.pop()\ncontainer[key] = value",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:7fa94c7205e9a0ab2481b888c157c4a2:l:sv",
+    "source": "key = STACK.pop()\ncontainer = STACK.pop()\ndel container[key]",
+    "previous": "key = STACK.pop()\ncontainer = STACK.pop()\ndel container[key]",
+    "proposal": "key = STACK.pop()\ncontainer = STACK.pop()\ndel container[key]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:52a21f738cd8c92d20a1c35827a4e861:l:sv",
+    "source": "end = STACK.pop()\nstart = STACK.pop()\ncontainer = STACK.pop()\nSTACK.append(container[start:end])",
+    "previous": "end = STACK.pop()\nstart = STACK.pop()\ncontainer = STACK.pop()\nSTACK.append(container[start:end])",
+    "proposal": "end = STACK.pop()\nstart = STACK.pop()\ncontainer = STACK.pop()\nSTACK.append(container[start:end])",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:7fbbbc0822458b6edc85487dc16b6271:l:sv",
+    "source": "**Coroutine opcodes**",
+    "previous": "**Coroutine-operationskoder**",
+    "proposal": "**Korutinopkoder**",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:62f8777b830102344f14eb5630323ae5:l:sv",
+    "source": "Implements ``STACK[-1] = get_awaitable(STACK[-1])``, where ``get_awaitable(o)`` returns ``o`` if ``o`` is a coroutine object or a generator object with the :data:`~inspect.CO_ITERABLE_COROUTINE` flag, or resolves ``o.__await__``.",
+    "previous": "Implementerar ``STACK[-1] = get_awaitable(STACK[-1])``, där ``get_awaitable(o)`` returnerar ``o`` om ``o`` är ett coroutine-objekt eller ett generatorobjekt med :data:`~inspect.CO_ITERABLE_COROUTINE`\\-flaggan, eller löser ``o.__await__``.",
+    "proposal": "Implementerar ``STACK[-1] = get_awaitable(STACK[-1])``, där ``get_awaitable(o)`` returnerar ``o`` om ``o`` är ett korutinobjekt eller ett generatorobjekt med flaggan :data:`~inspect.CO_ITERABLE_COROUTINE`, eller slår upp ``o.__await__``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:5bc9faff15d1dd4b09d8b01367361a52:l:sv",
+    "source": "If the ``where`` operand is nonzero, it indicates where the instruction occurs:",
+    "previous": "Om operanden ``where`` inte är noll anger den var instruktionen inträffar:",
+    "proposal": "Om operanden ``where`` inte är noll anger den var instruktionen inträffar:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:b4a285a074d5fd365c87e81d981748f3:l:sv",
+    "source": "``1``: After a call to ``__aenter__``",
+    "previous": "``1``: Efter ett samtal till ``__aenter__``",
+    "proposal": "``1``: Efter ett anrop till ``__aenter__``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:37d9ef174e4b0a801c3370bcf1723f61:l:sv",
+    "source": "``2``: After a call to ``__aexit__``",
+    "previous": "``2``: Efter ett anrop till ``__aexit__``",
+    "proposal": "``2``: Efter ett anrop till ``__aexit__``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:21652dc6756d87ef056b2608405722b2:l:sv",
+    "source": "Previously, this instruction did not have an oparg.",
+    "previous": "Tidigare hade denna instruktion inte någon oparg.",
+    "proposal": "Tidigare hade denna instruktion inte någon oparg.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:43d1c585a0af1cf2eccccfecf8de4697:l:sv",
+    "source": "Implements ``STACK[-1] = STACK[-1].__aiter__()``.",
+    "previous": "Tillämpar ``STACK[-1] = STACK[-1].__aiter__()``.",
+    "proposal": "Tillämpar ``STACK[-1] = STACK[-1].__aiter__()``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:cae616b443a1da0a2164bb0f7d351d0b:l:sv",
+    "source": "Returning awaitable objects from ``__aiter__`` is no longer supported.",
+    "previous": "Att returnera väntande objekt från ``__aiter__`` stöds inte längre.",
+    "proposal": "Det stöds inte längre att returnera väntbara objekt från ``__aiter__``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:edd68fea6683b49e3aa84ee05f61c521:l:sv",
+    "source": "Implement ``STACK.append(get_awaitable(STACK[-1].__anext__()))`` to the stack. See ``GET_AWAITABLE`` for details about ``get_awaitable``.",
+    "previous": "Implementera ``STACK.append(get_awaitable(STACK[-1].__anext__()))`` till stacken. Se ``GET_AWAITABLE`` för detaljer om ``get_awaitable``.",
+    "proposal": "Utför ``STACK.append(get_awaitable(STACK[-1].__anext__()))`` på stacken. Se ``GET_AWAITABLE`` för detaljer om ``get_awaitable``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:2e5658f09bd5a458148a636d75f931f4:l:sv",
+    "source": "Terminates an :keyword:`async for` loop.  Handles an exception raised when awaiting a next item. The stack contains the async iterable in ``STACK[-2]`` and the raised exception in ``STACK[-1]``. Both are popped. If the exception is not :exc:`StopAsyncIteration`, it is re-raised.",
+    "previous": "Avslutar en :keyword:`async for`\\-slinga.  Hanterar ett undantag som uppstår i väntan på nästa objekt. Stapeln innehåller den asynkrona iterabeln i ``STACK[-2]`` och det undantag som uppstod i ``STACK[-1]``. Båda poppas. Om undantaget inte är :exc:`StopAsyncIteration`, tas det upp igen.",
+    "proposal": "Avslutar en :keyword:`async for`-loop. Hanterar ett undantag som uppstår när nästa objekt inväntas. Stacken innehåller det asynkrona itererbara objektet i ``STACK[-2]`` och undantaget i ``STACK[-1]``. Båda tas bort från stacken. Om undantaget inte är :exc:`StopAsyncIteration` kastas det på nytt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:e8f0afdfa1a2cfe6a6d27c69c64aefe8:l:sv",
+    "source": "Exception representation on the stack now consist of one, not three, items.",
+    "previous": "Undantagsrepresentationen på stacken består nu av ett, inte tre, objekt.",
+    "proposal": "Undantagsrepresentationen på stacken består nu av ett, inte tre, objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:c4a592e9f53eba427331b2218b5e1d49:l:sv",
+    "source": "Handles an exception raised during a :meth:`~generator.throw` or :meth:`~generator.close` call through the current frame.  If ``STACK[-1]`` is an instance of :exc:`StopIteration`, pop three values from the stack and push its ``value`` member.  Otherwise, re-raise ``STACK[-1]``.",
+    "previous": "Hanterar ett undantag som uppstår under ett anrop av :meth:`~generator.throw` eller :meth:`~generator.close` genom den aktuella ramen.  Om ``STACK[-1]`` är en instans av :exc:`StopIteration`, popa tre värden från stacken och pusha dess ``value`` medlem.  I annat fall höjer du ``STACK[-1]`` igen.",
+    "proposal": "Hanterar ett undantag som uppstår under ett anrop till :meth:`~generator.throw` eller :meth:`~generator.close` genom den aktuella ramen. Om ``STACK[-1]`` är en instans av :exc:`StopIteration` tas tre värden bort från stacken och dess medlem ``value`` läggs på den. Annars kastas ``STACK[-1]`` på nytt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:8e1661bbff361eaf0f649670bdf8044c:l:sv",
+    "source": "**Miscellaneous opcodes**",
+    "previous": "**Diverse opkoder**",
+    "proposal": "**Diverse opkoder**",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:3bedff97702c6d9365915be0f703bb23:l:sv",
+    "source": "item = STACK.pop()\nset.add(STACK[-i], item)",
+    "previous": "item = STACK.pop()\nset.add(STACK[-i], item)",
+    "proposal": "item = STACK.pop()\nset.add(STACK[-i], item)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:894d016faf9be02f847f8824c0dd1509:l:sv",
+    "source": "Used to implement set comprehensions.",
+    "previous": "Används för att implementera set comprehensions.",
+    "proposal": "Används för att implementera set comprehensions.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:897a1ffa626d462d9b6ebc60555c42e5:l:sv",
+    "source": "item = STACK.pop()\nlist.append(STACK[-i], item)",
+    "previous": "item = STACK.pop()\nlist.append(STACK[-i], item)",
+    "proposal": "item = STACK.pop()\nlist.append(STACK[-i], item)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:dcd84b5c8394ec584496dfa1a479834d:l:sv",
+    "source": "Used to implement list comprehensions.",
+    "previous": "Används för att implementera listförståelse.",
+    "proposal": "Används för att implementera listuttryck med comprehension.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:a0f7c1a86f898995fb9ca7e504482ddc:l:sv",
+    "source": "value = STACK.pop()\nkey = STACK.pop()\ndict.__setitem__(STACK[-i], key, value)",
+    "previous": "value = STACK.pop()\nkey = STACK.pop()\ndict.__setitem__(STACK[-i], key, value)",
+    "proposal": "value = STACK.pop()\nkey = STACK.pop()\ndict.__setitem__(STACK[-i], key, value)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:3a1d730d943f93051df7424933b306c0:l:sv",
+    "source": "Used to implement dict comprehensions.",
+    "previous": "Används för att implementera diktförståelse.",
+    "proposal": "Används för att implementera diktförståelse.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:fc489ca9e001b1b09edb8453a49d5b1b:l:sv",
+    "source": "Map value is ``STACK[-1]`` and map key is ``STACK[-2]``. Before, those were reversed.",
+    "previous": "Kartans värde är ``STACK[-1]`` och kartans nyckel är ``STACK[-2]``. Tidigare var de omvända.",
+    "proposal": "Mappningens värde är ``STACK[-1]`` och dess nyckel är ``STACK[-2]``. Tidigare var de omvända.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:4473d3344ee24dda8d9f140631389963:l:sv",
+    "source": "For all of the :opcode:`SET_ADD`, :opcode:`LIST_APPEND` and :opcode:`MAP_ADD` instructions, while the added value or key/value pair is popped off, the container object remains on the stack so that it is available for further iterations of the loop.",
+    "previous": "För alla instruktionerna :opcode:`SET_ADD`, :opcode:`LIST_APPEND` och :opcode:`MAP_ADD`, medan det tillagda värdet eller nyckel/värde-paret poppas ut, ligger containerobjektet kvar på stacken så att det är tillgängligt för ytterligare iterationer av loopen.",
+    "proposal": "För alla instruktionerna :opcode:`SET_ADD`, :opcode:`LIST_APPEND` och :opcode:`MAP_ADD` ligger behållarobjektet kvar på stacken för kommande loopiterationer när det tillagda värdet eller nyckel/värde-paret tas bort från stacken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:e2618df0d5b34431f9fd463f59225947:l:sv",
+    "source": "Returns with ``STACK[-1]`` to the caller of the function.",
+    "previous": "Returneras med ``STACK[-1]`` till den som anropar funktionen.",
+    "proposal": "Återvänder med ``STACK[-1]`` till den som anropar funktionen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:71bf83f6e275620169763ce3dbb21c45:l:sv",
+    "source": "Yields ``STACK.pop()`` from a :term:`generator`.",
+    "previous": "Ger ``STACK.pop()`` från en :term:`generator`.",
+    "proposal": "Ger tillbaka ``STACK.pop()`` från en :term:`generator`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:1ceb69eb01ee82736cd095e52801b9db:l:sv",
+    "source": "oparg set to be the stack depth.",
+    "previous": "oparg satt till att vara stackdjupet.",
+    "proposal": "oparg satt till att vara stackdjupet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:fbe1458de7813a86dc26fa145831d659:l:sv",
+    "source": "oparg set to be the exception block depth, for efficient closing of generators.",
+    "previous": "oparg satt till att vara undantagsblockets djup, för effektiv stängning av generatorer.",
+    "proposal": "oparg satt till att vara undantagsblockets djup, för effektiv stängning av generatorer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:254f853a96eb3422b2129a42781bcc42:l:sv",
+    "source": "oparg is ``1`` if this instruction is part of a yield-from or await, and ``0`` otherwise.",
+    "previous": "oparg är ``1`` om denna instruktion är en del av en yield-from eller await, och ``0`` annars.",
+    "proposal": "oparg är ``1`` om denna instruktion är en del av en yield-from eller await, och ``0`` annars.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:91441c7c4b5d8e63b6deb5684c20ec01:l:sv",
+    "source": "Checks whether ``__annotations__`` is defined in ``locals()``, if not it is set up to an empty ``dict``. This opcode is only emitted if a class or module body contains :term:`variable annotations <variable annotation>` statically.",
+    "previous": "Kontrollerar om ``__annotations__`` är definierad i ``locals()``, om inte sätts den upp till en tom ``dict``. Denna opcode skickas endast ut om en klass eller modul innehåller :term:`variable annotations <variable annotation>` statiskt.",
+    "proposal": "Kontrollerar om ``__annotations__`` är definierad i ``locals()``. Om den saknas skapas en tom ``dict``. Denna opkod genereras bara om en klass- eller modulkropp statiskt innehåller :term:`variable annotations <variable annotation>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:5c8bfd113cac12a246250a4467c95899:l:sv",
+    "source": "Pops a value from the stack, which is used to restore the exception state.",
+    "previous": "Plockar upp ett värde från stacken, som används för att återställa undantagstillståndet.",
+    "proposal": "Tar bort ett värde från stacken som används för att återställa undantagstillståndet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dis:s:51a3352a31944f5e0f30a5851bfd616f:l:sv",
+    "source": "Re-raises the exception currently on top of the stack. If oparg is non-zero, pops an additional value from the stack which is used to set :attr:`~frame.f_lasti` of the current frame.",
+    "previous": "Återupptar undantaget som för närvarande ligger överst på stacken. Om oparg inte är noll, plockas ett ytterligare värde från stacken som används för att ställa in :attr:`~frame.f_lasti` för den aktuella ramen.",
+    "proposal": "Kastar på nytt det undantag som för närvarande ligger överst på stacken. Om oparg inte är noll tas ytterligare ett värde bort från stacken och används för att ställa in :attr:`~frame.f_lasti` för den aktuella ramen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
