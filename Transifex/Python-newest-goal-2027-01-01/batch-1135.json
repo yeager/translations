@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:8efa5b01224729312f4dd24c181fe6a9:l:sv",
+    "source": "Since Python 3.10, instead of passing *value* and *tb*, an exception object can be passed as the first argument. If *value* and *tb* are provided, the first argument is ignored in order to provide backwards compatibility.",
+    "previous": "Sedan Python 3.10, istället för att skicka *value* och *tb*, kan ett exception-objekt skickas som det första argumentet. Om *value* och *tb* anges ignoreras det första argumentet för att ge bakåtkompatibilitet.",
+    "proposal": "Sedan Python 3.10, i stället för att skicka *value* och *tb*, kan ett undantagsobjekt skickas som det första argumentet. Om *value* och *tb* anges ignoreras det första argumentet för att ge bakåtkompatibilitet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:0d673b52e36f3baed79f650638fec74a:l:sv",
+    "source": "The optional *limit* argument has the same meaning as for :func:`print_tb`. If *chain* is true (the default), then chained exceptions (the :attr:`~BaseException.__cause__` or :attr:`~BaseException.__context__` attributes of the exception) will be printed as well, like the interpreter itself does when printing an unhandled exception.",
+    "previous": "Det valfria argumentet *limit* har samma betydelse som för :func:`print_tb`. Om *chain* är true (standard) kommer även kedjade undantag (attributen :attr:`~BaseException.__cause__` eller :attr:`~BaseException.__context__` för undantaget) att skrivas ut, precis som tolken själv gör när den skriver ut ett ohanterat undantag.",
+    "proposal": "Det valfria argumentet *limit* har samma betydelse som för :func:`print_tb`. Om *chain* är true (standard) kommer även kedjade undantag (attributen :attr:`~BaseException.__cause__` eller :attr:`~BaseException.__context__` för undantaget) att skrivas ut, precis som tolken själv gör när den skriver ut ett ohanterat undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:5f0eba82ec668b559aaa6282cd41be1d:l:sv",
+    "source": "The *etype* argument is ignored and inferred from the type of *value*.",
+    "previous": "Argumentet *etype* ignoreras och härleds från typen av *value*.",
+    "proposal": "Argumentet *etype* ignoreras och härleds från typen av *value*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:9997c2592a2119bc8af3a39eb41936df:l:sv",
+    "source": "The *etype* parameter has been renamed to *exc* and is now positional-only.",
+    "previous": "Parametern *etype* har bytt namn till *exc* och är nu endast positionell.",
+    "proposal": "Parametern *etype* har bytt namn till *exc* och är nu endast positionell.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:9451dde4b0c67f78342eca58677b08db:l:sv",
+    "source": "This is a shorthand for ``print_exception(sys.exception(), limit=limit, file=file, chain=chain)``.",
+    "previous": "Detta är en förkortning av ``print_exception(sys.exception(), limit=limit, file=file, chain=chain)``.",
+    "proposal": "Detta är en förkortning av ``print_exception(sys.exception(), limit=limit, file=file, chain=chain)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:40a02fa932dafb7f5013d11e7ffd3c65:l:sv",
+    "source": "This is a shorthand for ``print_exception(sys.last_exc, limit=limit, file=file, chain=chain)``.  In general it will work only after an exception has reached an interactive prompt (see :data:`sys.last_exc`).",
+    "previous": "Detta är en förkortning av ``print_exception(sys.last_exc, limit=limit, file=file, chain=chain)``.  I allmänhet fungerar det bara efter att ett undantag har nått en interaktiv prompt (se :data:`sys.last_exc`).",
+    "proposal": "Detta är en förkortning av ``print_exception(sys.last_exc, limit=limit, file=file, chain=chain)``.  I allmänhet fungerar det bara efter att ett undantag har nått en interaktiv prompt (se :data:`sys.last_exc`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:a5e36eb929e2a2b50c1c8bd075ae3ced:l:sv",
+    "source": "Print up to *limit* stack trace entries (starting from the invocation point) if *limit* is positive.  Otherwise, print the last ``abs(limit)`` entries.  If *limit* is omitted or ``None``, all entries are printed. The optional *f* argument can be used to specify an alternate :ref:`stack frame <frame-objects>` to start.  The optional *file* argument has the same meaning as for :func:`print_tb`.",
+    "previous": "Skriv ut upp till *limit* stacktrace-poster (med början från anropspunkten) om *limit* är positivt. Annars skrivs de senaste ``abs(limit)``\\-posterna ut. Om *limit* utelämnas eller är ``None`` skrivs alla poster ut. Det valfria argumentet *f* kan användas för att ange en alternativ :ref:`stackruta <frame-objects>` att börja med. Det valfria argumentet *file* har samma betydelse som för :func:`print_tb`.",
+    "proposal": "Skriv ut upp till *limit* stackspårsposter (med början från anropspunkten) om *limit* är positivt. Annars skrivs de senaste ``abs(limit)``\\-posterna ut. Om *limit* utelämnas eller är ``None`` skrivs alla poster ut. Det valfria argumentet *f* kan användas för att ange en alternativ :ref:`stackram <frame-objects>` att börja med. Det valfria argumentet *file* har samma betydelse som för :func:`print_tb`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:84fd1fff66be91c9e5f60f6a223590c3:l:sv",
+    "source": "Extract the raw traceback from the current :ref:`stack frame <frame-objects>`.  The return value has the same format as for :func:`extract_tb`.  The optional *f* and *limit* arguments have the same meaning as for :func:`print_stack`.",
+    "previous": "Extraherar den råa tracebacken från den aktuella :ref:`stack frame <frame-objects>`.  Returvärdet har samma format som för :func:`extract_tb`.  De valfria argumenten *f* och *limit* har samma betydelse som för :func:`print_stack`.",
+    "proposal": "Extraherar den råa stackspårningen från den aktuella :ref:`stack frame <frame-objects>`.  Returvärdet har samma format som för :func:`extract_tb`.  De valfria argumenten *f* och *limit* har samma betydelse som för :func:`print_stack`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:64d44ea8c45c43e7a18d96ec75d36a39:l:sv",
+    "source": "Since Python 3.10, instead of passing *value*, an exception object can be passed as the first argument.  If *value* is provided, the first argument is ignored in order to provide backwards compatibility.",
+    "previous": "Sedan Python 3.10 kan ett exception-objekt skickas som första argument istället för *value*.  Om *value* anges ignoreras det första argumentet för att ge bakåtkompatibilitet.",
+    "proposal": "Sedan Python 3.10 kan ett undantagsobjekt skickas som första argument i stället för *value*.  Om *value* anges ignoreras det första argumentet för att ge bakåtkompatibilitet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:d72f11e4f0302554cbc90d002e060124:l:sv",
+    "source": "When *show_group* is ``True``, and the exception is an instance of :exc:`BaseExceptionGroup`, the nested exceptions are included as well, recursively, with indentation relative to their nesting depth.",
+    "previous": "När *show_group* är ``True``, och undantaget är en instans av :exc:`BaseExceptionGroup`, inkluderas även de nästlade undantagen, rekursivt, med indragning i förhållande till deras nästlingsdjup.",
+    "proposal": "När *show_group* är ``True``, och undantaget är en instans av :exc:`BaseExceptionGroup`, inkluderas även de nästlade undantagen, rekursivt, med indragning i förhållande till deras nästlingsdjup.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:c2e85ec5a7b644793d30b191813f8ce0:l:sv",
+    "source": "The returned list now includes any :attr:`notes <BaseException.__notes__>` attached to the exception.",
+    "previous": "Den returnerade listan innehåller nu alla :attr:`notes <BaseException.__notes__>` som är kopplade till undantaget.",
+    "proposal": "Den returnerade listan innehåller nu alla :attr:`notes <BaseException.__notes__>` som är kopplade till undantaget.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:810ed7d0174cac1657f3b856ce76d226:l:sv",
+    "source": "*show_group* parameter was added.",
+    "previous": "*parametern show_group* har lagts till.",
+    "proposal": "*parametern show_group* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:dd5b30b33f03b99f6151f885ec1952df:l:sv",
+    "source": "Format a stack trace and the exception information.  The arguments  have the same meaning as the corresponding arguments to :func:`print_exception`.  The return value is a list of strings, each ending in a newline and some containing internal newlines.  When these lines are concatenated and printed, exactly the same text is printed as does :func:`print_exception`.",
+    "previous": "Formaterar en stackspårning och information om undantaget.  Argumenten har samma betydelse som motsvarande argument i :func:`print_exception`.  Returvärdet är en lista med strängar som var och en slutar med en ny rad och vissa innehåller interna nya rader.  När dessa rader sammanfogas och skrivs ut, skrivs exakt samma text ut som i :func:`print_exception`.",
+    "proposal": "Formaterar en stackspårning och information om undantaget.  Argumenten har samma betydelse som motsvarande argument i :func:`print_exception`.  Returvärdet är en lista med strängar som var och en slutar med en ny rad och vissa innehåller interna nya rader.  När dessa rader sammanfogas och skrivs ut, skrivs exakt samma text ut som i :func:`print_exception`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:0a3b4fc43d6cac69534e6ae77e97d839:l:sv",
+    "source": "This function's behavior and signature were modified to match :func:`print_exception`.",
+    "previous": "Den här funktionens beteende och signatur har ändrats för att matcha :func:`print_exception`.",
+    "proposal": "Den här funktionens beteende och signatur har ändrats för att matcha :func:`print_exception`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:fe676aa0054c8234df5fb1287659e90e:l:sv",
+    "source": "This is like ``print_exc(limit)`` but returns a string instead of printing to a file.",
+    "previous": "Detta är som ``print_exc(limit)`` men returnerar en sträng istället för att skriva ut till en fil.",
+    "proposal": "Detta är som ``print_exc(limit)`` men returnerar en sträng istället för att skriva ut till en fil.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:56a840881bd41260abcc3f1253b7e864:l:sv",
+    "source": "A shorthand for ``format_list(extract_tb(tb, limit))``.",
+    "previous": "En förkortning för ``format_list(extract_tb(tb, limit))``.",
+    "proposal": "En förkortning för ``format_list(extract_tb(tb, limit))``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:8901bb298423babbf7fa64c70001af3e:l:sv",
+    "source": "A shorthand for ``format_list(extract_stack(f, limit))``.",
+    "previous": "En förkortning för ``format_list(extract_stack(f, limit))``.",
+    "proposal": "En förkortning för ``format_list(extract_stack(f, limit))``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:40a9821ae642de075aab9e1340254aed:l:sv",
+    "source": "Clears the local variables of all the stack frames in a :ref:`traceback <traceback-objects>` *tb* by calling the :meth:`~frame.clear` method of each :ref:`frame object <frame-objects>`.",
+    "previous": "Rensar de lokala variablerna för alla stackramar i en :ref:`traceback <traceback-objects>` *tb* genom att anropa metoden :meth:`~frame.clear` för varje :ref:`frame-objekt <frame-objects>`.",
+    "proposal": "Rensar de lokala variablerna för alla stackramar i en :ref:`traceback <traceback-objects>` *tb* genom att anropa metoden :meth:`~frame.clear` för varje :ref:`frame-objekt <frame-objects>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:775ba34abe9133ee0d13cc3e2248ade4:l:sv",
+    "source": "Walk a stack following :attr:`f.f_back <frame.f_back>` from the given frame, yielding the frame and line number for each frame. If *f* is ``None``, the current stack is used. This helper is used with :meth:`StackSummary.extract`.",
+    "previous": "Går igenom en stack enligt :attr:`f.f_back <frame.f_back>` från den angivna ramen, vilket ger ram- och radnummer för varje ram. Om *f* är ``None`` används den aktuella stacken. Denna hjälp används med :meth:`StackSummary.extract`.",
+    "proposal": "Går igenom en stack enligt :attr:`f.f_back <frame.f_back>` från den angivna ramen, vilket ger ramen och radnumret för varje ram. Om *f* är ``None`` används den aktuella stacken. Denna hjälpfunktion används med :meth:`StackSummary.extract`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:e29b840de2793b07d345fac34c64d80c:l:sv",
+    "source": "This function previously returned a generator that would walk the stack when first iterated over. The generator returned now is the state of the stack when ``walk_stack`` is called.",
+    "previous": "Denna funktion returnerade tidigare en generator som skulle gå igenom stacken när den först itererades över. Den generator som returneras nu är stackens tillstånd när ``walk_stack`` anropas.",
+    "proposal": "Denna funktion returnerade tidigare en generator som skulle gå igenom stacken när den först itererades över. Den generator som returneras nu är stackens tillstånd när ``walk_stack`` anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:acd513e61089141776b1a182df4f5afd:l:sv",
+    "source": "Walk a traceback following :attr:`~traceback.tb_next` yielding the frame and line number for each frame. This helper is used with :meth:`StackSummary.extract`.",
+    "previous": "Går igenom en spårning enligt :attr:`~traceback.tb_next` och ger bildrutan och radnumret för varje bildruta. Detta hjälpmedel används med :meth:`StackSummary.extract`.",
+    "proposal": "Går igenom en spårning enligt :attr:`~traceback.tb_next` och ger stackramen och radnumret för varje stackram. Detta hjälpmedel används med :meth:`StackSummary.extract`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:8cea73b2445d75b877dae9f20c39b118:l:sv",
+    "source": ":class:`!TracebackException` Objects",
+    "previous": ":class:`!TracebackException`\\-objekt",
+    "proposal": ":class:`!TracebackException`\\-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:dde03b680cd4436cfe763a8c78d0ae3c:l:sv",
+    "source": ":class:`!TracebackException` objects are created from actual exceptions to capture data for later printing.  They offer a more lightweight method of storing this information by avoiding holding references to :ref:`traceback<traceback-objects>` and :ref:`frame<frame-objects>` objects. In addition, they expose more options to configure the output compared to the module-level functions described above.",
+    "previous": ":class:`!TracebackException`\\-objekt skapas från faktiska undantag för att fånga data för senare utskrift.  De erbjuder en mer lättviktig metod för att lagra denna information genom att undvika att hålla referenser till :ref:`traceback<traceback-objects>` och :ref:`frame<frame-objects>` objekt. Dessutom ger de fler alternativ för att konfigurera utdata jämfört med de funktioner på modulnivå som beskrivs ovan.",
+    "proposal": ":class:`!TracebackException`\\-objekt skapas från faktiska undantag för att fånga data för senare utskrift.  De erbjuder en mer minnessnål metod för att lagra denna information genom att undvika att hålla referenser till :ref:`traceback<traceback-objects>` och :ref:`frame<frame-objects>`-objekt. Dessutom ger de fler alternativ för att konfigurera utdata jämfört med de funktioner på modulnivå som beskrivs ovan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:aa2deedeca492ab45780fc9498146c5a:l:sv",
+    "source": "Capture an exception for later rendering. The meaning of *limit*, *lookup_lines* and *capture_locals* are as for the :class:`StackSummary` class.",
+    "previous": "Fånga ett undantag för senare rendering. Betydelsen av *limit*, *lookup_lines* och *capture_locals* är densamma som för klassen :class:`StackSummary`.",
+    "proposal": "Fånga ett undantag för senare rendering. Betydelsen av *limit*, *lookup_lines* och *capture_locals* är densamma som för klassen :class:`StackSummary`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:b0620ebc96fc54068ca7340f119241ef:l:sv",
+    "source": "If *compact* is true, only data that is required by :class:`!TracebackException`'s :meth:`format` method is saved in the class attributes. In particular, the :attr:`__context__` field is calculated only if :attr:`__cause__` is ``None`` and :attr:`__suppress_context__` is false.",
+    "previous": "Om *compact* är true, sparas endast data som krävs av :class:`!TracebackException`\\:s :meth:`format`\\-metod i klassens attribut. I synnerhet beräknas fältet :attr:`__context__` endast om :attr:`__cause__` är ``None`` och :attr:`__suppress_context__` är false.",
+    "proposal": "Om *compact* är ``True`` sparas endast de data som metoden :meth:`format` i :class:`!TracebackException` behöver i klassens attribut. Fältet :attr:`__context__` beräknas endast om :attr:`__cause__` är ``None`` och :attr:`__suppress_context__` är ``False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:7755c4b6f3b5715149f9303b7e3408c9:l:sv",
+    "source": "Note that when locals are captured, they are also shown in the traceback.",
+    "previous": "Observera att när lokala funktioner fångas upp visas de också i traceback.",
+    "proposal": "Observera att när lokala variabler fångas upp visas de också i stackspåret.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:0c847664b133cd27725699964e479266:l:sv",
+    "source": "*max_group_width* and *max_group_depth* control the formatting of exception groups (see :exc:`BaseExceptionGroup`). The depth refers to the nesting level of the group, and the width refers to the size of a single exception group's exceptions array. The formatted output is truncated when either limit is exceeded.",
+    "previous": "*max_group_width* och *max_group_depth* styr formateringen av undantagsgrupper (se :exc:`BaseExceptionGroup`). Djupet avser gruppens nestningsnivå och bredden avser storleken på en enskild undantagsgrupps undantagsarray. Den formaterade utdata trunkeras när någon av gränserna överskrids.",
+    "proposal": "*max_group_width* och *max_group_depth* styr formateringen av undantagsgrupper (se :exc:`BaseExceptionGroup`). Djupet avser gruppens nestningsnivå och bredden avser storleken på en enskild undantagsgrupps undantagsarray. Den formaterade utdata trunkeras när någon av gränserna överskrids.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:5b2b4c7a68c9871a089783db3cea86eb:l:sv",
+    "source": "Added the *compact* parameter.",
+    "previous": "Parametern *kompakt* har lagts till.",
+    "proposal": "Parametern *compact* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:b8a8f20468a55c2821850958669b049d:l:sv",
+    "source": "Added the *max_group_width* and *max_group_depth* parameters.",
+    "previous": "Parametrarna *max_group_width* och *max_group_depth* har lagts till.",
+    "proposal": "Parametrarna *max_group_width* och *max_group_depth* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:c52e6bbfc967eec7dfb4483245266063:l:sv",
+    "source": "A :class:`!TracebackException` of the original :attr:`~BaseException.__cause__`.",
+    "previous": "En :class:`!TracebackException` av den ursprungliga :attr:`~BaseException.__cause__`.",
+    "proposal": "En :class:`!TracebackException` av den ursprungliga :attr:`~BaseException.__cause__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:dc2fdb4a97bb2b3c987c1a732846a4ce:l:sv",
+    "source": "A :class:`!TracebackException` of the original :attr:`~BaseException.__context__`.",
+    "previous": "En :class:`!TracebackException` av den ursprungliga :attr:`~BaseException.__context__`.",
+    "proposal": "En :class:`!TracebackException` av den ursprungliga :attr:`~BaseException.__context__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:e125b5d0c767a16959b66e159ed63180:l:sv",
+    "source": "If ``self`` represents an :exc:`ExceptionGroup`, this field holds a list of :class:`!TracebackException` instances representing the nested exceptions. Otherwise it is ``None``.",
+    "previous": "Om ``self`` representerar en :exc:`ExceptionGroup`, innehåller detta fält en lista av :class:`!TracebackException`\\-instanser som representerar de nästlade undantagen. Annars är det ``None``.",
+    "proposal": "Om ``self`` representerar en :exc:`ExceptionGroup`, innehåller detta fält en lista av :class:`!TracebackException`\\-instanser som representerar de nästlade undantagen. Annars är det ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:ddca01d6ea71a4c9a1efbf6f82de53e3:l:sv",
+    "source": "The :attr:`~BaseException.__suppress_context__` value from the original exception.",
+    "previous": "Värdet :attr:`~BaseException.__suppress_context__` från det ursprungliga undantaget.",
+    "proposal": "Värdet :attr:`~BaseException.__suppress_context__` från det ursprungliga undantaget.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:b5ed530c6fd1498ac81c143e73919d33:l:sv",
+    "source": "A :class:`StackSummary` representing the traceback.",
+    "previous": "En :class:`StackSummary` som representerar spårningen.",
+    "proposal": "En :class:`StackSummary` som representerar spårningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:3ceb4b97fa5e0239501465b0d796f6ac:l:sv",
+    "source": "String display of the class of the original exception.",
+    "previous": "Strängvisning av klassen för det ursprungliga undantaget.",
+    "proposal": "Strängrepresentation av det ursprungliga undantagets klass.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:79dd59a90c2cec298620ec714a1d87e6:l:sv",
+    "source": "For syntax errors - the file name where the error occurred.",
+    "previous": "För syntaxfel - filnamnet där felet uppstod.",
+    "proposal": "För syntaxfel - filnamnet där felet uppstod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:012fd416aa1004fd1e05da32f936da6a:l:sv",
+    "source": "For syntax errors - the line number where the error occurred.",
+    "previous": "För syntaxfel - radnumret där felet uppstod.",
+    "proposal": "För syntaxfel - radnumret där felet uppstod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:69b229e62284912852fa040c4deb312c:l:sv",
+    "source": "For syntax errors - the end line number where the error occurred. Can be ``None`` if not present.",
+    "previous": "För syntaxfel - numret på slutraden där felet inträffade. Kan vara ``None`` om det inte finns.",
+    "proposal": "För syntaxfel - numret på slutraden där felet inträffade. Kan vara ``None`` om det inte finns.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:55cb52bcaf756a8c5c33ad690f8fc11c:l:sv",
+    "source": "For syntax errors - the text where the error occurred.",
+    "previous": "För syntaxfel - den text där felet inträffade.",
+    "proposal": "För syntaxfel - den text där felet inträffade.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--traceback:s:7cd018f3ea90857ca5bc23b5af17e13b:l:sv",
+    "source": "For syntax errors - the offset into the text where the error occurred.",
+    "previous": "För syntaxfel - den offset i texten där felet uppstod.",
+    "proposal": "För syntaxfel – positionen i texten där felet uppstod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
