@@ -1,0 +1,73 @@
+Varje arkivenhet i arkivstrukturen ska ha en <emphasis>systemID</emphasis>. Det innebär att arkiv, arkivdel, klassificeringssystem, klass, mapp, registrering, dokumentbeskrivning och dokumentobjekt har en systemID. Andra objekt, som part och korrespondenspart, ska grupperas i den arkivenhet de tillhör och behöver därför inget systemID när informationen levereras.
+&lt;antal underordnade&gt; förekomster av &lt;underordnat objekt&gt; grupperas i &lt;antal överordnade&gt; förekomster av &lt;överordnat objekt&gt;.
+1-M förekomster av <emphasis>arkiv (underarkiv)</emphasis> grupperas i 0-1 förekomster av <emphasis>arkiv</emphasis>.
+Observera: En och endast en av objekttyperna <emphasis>arkiv</emphasis> eller <emphasis>arkivdel</emphasis> grupperas i <emphasis>arkiv</emphasis>.
+1-M förekomster av <emphasis>arkivskaper</emphasis> grupperas i 1-M förekomster av <emphasis>arkiv</emphasis>.
+1-M förekomster av <emphasis>arkivdel</emphasis> grupperas i 1 förekomst av <emphasis>arkiv</emphasis>.
+0-M förekomster av <emphasis>klassifikasjonssystem</emphasis> grupperas i 1-M förekomster av <emphasis>arkivdel</emphasis>.
+Observera: Endast en av objekttyperna <emphasis>klassifikasjonssystem</emphasis>, <emphasis>mappe</emphasis> eller <emphasis>registrering</emphasis> kan grupperas i <emphasis>arkivdel</emphasis>.
+1-M förekomster av <emphasis>klasse</emphasis> grupperas i 1 förekomst av <emphasis>klassifikasjonssystem</emphasis>.
+0-M förekomster av <emphasis>klasse (underklasse)</emphasis> grupperas i 0-1 förekomster av <emphasis>klasse</emphasis>.
+Observera: Endast en av objekttyperna <emphasis>klasse</emphasis>, <emphasis>mappe</emphasis> eller <emphasis>registrering</emphasis> kan grupperas i <emphasis>klasse</emphasis>.
+0-M förekomster av <emphasis>mappe</emphasis> grupperas i 0-1 förekomster av <emphasis>klasse</emphasis>.
+0-M förekomster av <emphasis>mappe (undermappe)</emphasis> grupperas i 0-1 förekomster av <emphasis>mappe</emphasis>.
+0-M förekomster av <emphasis>mappe</emphasis> grupperas i 1 förekomst av <emphasis>arkivdel</emphasis>.
+Observera: Endast en av objekttyperna <emphasis>mappe</emphasis> eller <emphasis>registrering</emphasis> kan grupperas i <emphasis>mappe</emphasis>.
+0-M förekomster av <emphasis>moetedeltaker</emphasis> grupperas i 1-M förekomster av <emphasis>moetemappe</emphasis>.
+0-M förekomster av <emphasis>registrering</emphasis> grupperas i 1 förekomst av <emphasis>mappe</emphasis>.
+0-M förekomster av <emphasis>registrering</emphasis> grupperas i 1 förekomst av <emphasis>klasse</emphasis>.
+0-M förekomster av <emphasis>registrering</emphasis> grupperas i 1 förekomst av <emphasis>arkivdel</emphasis>.
+0-M förekomster av <emphasis>korrespondansepart</emphasis> grupperas i 0-M förekomster av <emphasis>registrering</emphasis>.
+0-M förekomster av <emphasis>avskrivning</emphasis> grupperas i 1-M förekomster av <emphasis>journalpost</emphasis>.
+0-M förekomster av <emphasis>dokumentflyt</emphasis> grupperas i 1 förekomst av <emphasis>journalpost</emphasis>.
+0-M förekomster av <emphasis>dokumentflyt</emphasis> grupperas i 1 förekomst av <emphasis>arkivnotat</emphasis>.
+0-M förekomster av <emphasis>dokumentbeskrivelse</emphasis> grupperas i 1-M förekomster av <emphasis>registrering</emphasis>.
+0-1 förekomster av <emphasis>sletting</emphasis> grupperas i 0-M förekomster av <emphasis>dokumentbeskrivelse</emphasis>.
+0-M förekomster av <emphasis>dokumentobjekt</emphasis> grupperas i 1 förekomst av <emphasis>dokumentbeskrivelse</emphasis>.
+0-M förekomster av <emphasis>konvertering</emphasis> grupperas i 1 förekomst av <emphasis>dokumentobjekt</emphasis>.
+Metadata som kan grupperas i flera arkivenheter
+0-M förekomster av <emphasis>kryssreferanse</emphasis> grupperas i 0-1 förekomster av <emphasis>klasse</emphasis>.
+0-M förekomster av <emphasis>kryssreferanse</emphasis> grupperas i 0-1 förekomster av <emphasis>mappe</emphasis>.
+0-M förekomster av <emphasis>kryssreferanse</emphasis> grupperas i 0-1 förekomster av <emphasis>registrering</emphasis>.
+Observera: En förekomst av <emphasis>kryssreferanse</emphasis> grupperas i en och endast en förekomst av <emphasis>klasse</emphasis>, <emphasis>mappe</emphasis> eller <emphasis>registrering</emphasis>.
+Observera: Referensen kan gå från en <emphasis>klasse</emphasis> till en annan <emphasis>klasse</emphasis>, från en <emphasis>mappe</emphasis> till en annan <emphasis>mappe</emphasis>, från en <emphasis>registrering</emphasis> till en annan <emphasis>registrering</emphasis>, från en <emphasis>mappe</emphasis> till en <emphasis>registrering</emphasis> och från en <emphasis>registrering</emphasis> till en <emphasis>mappe</emphasis>. Korsreferensen omfattar även specialiseringar av mappar. En korsreferens kan därför gå från en <emphasis>moetemappe</emphasis> till en <emphasis>saksmappe</emphasis>. Korsreferenser grupperas i de arkivenheter som referensen går <emphasis role="strong">från</emphasis>.
+0-M förekomster av <emphasis>merknad</emphasis> grupperas i 0-M förekomster av <emphasis>mappe</emphasis>.
+0-M förekomster av <emphasis>merknad</emphasis> grupperas i 0-M förekomster av <emphasis>registrering</emphasis>.
+0-M förekomster av <emphasis>merknad</emphasis> grupperas i 0-M förekomster av <emphasis>dokumentbeskrivelse</emphasis>.
+0-M förekomster av <emphasis>part</emphasis> grupperas i 0-M förekomster av <emphasis>mappe</emphasis>.
+0-M förekomster av <emphasis>part</emphasis> grupperas i 0-M förekomster av <emphasis>registrering</emphasis>.
+0-M förekomster av <emphasis>part</emphasis> grupperas i 0-M förekomster av <emphasis>dokumentbeskrivelse</emphasis>.
+0-1 förekomster av <emphasis>kassasjon</emphasis> grupperas i 0-M förekomster av <emphasis>arkivdel</emphasis>.
+0-1 förekomster av <emphasis>kassasjon</emphasis> grupperas i 0-M förekomster av <emphasis>klasse</emphasis>.
+0-1 förekomster av <emphasis>kassasjon</emphasis> grupperas i 0-M förekomster av <emphasis>mappe</emphasis>.
+0-1 förekomster av <emphasis>kassasjon</emphasis> grupperas i 0-M förekomster av <emphasis>registrering</emphasis>.
+0-1 förekomster av <emphasis>kassasjon</emphasis> grupperas i 0-M förekomster av <emphasis>dokumentbeskrivelse</emphasis>.
+0-1 förekomster av <emphasis>utfoertKassasjon</emphasis> grupperas i 0-M förekomster av <emphasis>arkivdel</emphasis>.
+0-1 förekomster av <emphasis>utfoertKassasjon</emphasis> grupperas i 0-M förekomster av <emphasis>dokumentbeskrivelse</emphasis>.
+0-1 förekomster av <emphasis>skjerming</emphasis> grupperas i 0-M förekomster av <emphasis>arkivdel</emphasis>.
+0-1 förekomster av <emphasis>skjerming</emphasis> grupperas i 0-M förekomster av <emphasis>klasse</emphasis>.
+0-1 förekomster av <emphasis>skjerming</emphasis> grupperas i 0-M förekomster av <emphasis>mappe</emphasis>.
+0-1 förekomster av <emphasis>skjerming</emphasis> grupperas i 0-M förekomster av <emphasis>registrering</emphasis>.
+0-1 förekomster av <emphasis>skjerming</emphasis> grupperas i 0-M förekomster av <emphasis>dokumentbeskrivelse</emphasis>.
+0-1 förekomster av <emphasis>gradering</emphasis> grupperas i 0-M förekomster av <emphasis>arkivdel</emphasis>.
+0-1 förekomster av <emphasis>gradering</emphasis> grupperas i 0-M förekomster av <emphasis>klasse</emphasis>.
+0-1 förekomster av <emphasis>gradering</emphasis> grupperas i 0-M förekomster av <emphasis>mappe</emphasis>.
+0-1 förekomster av <emphasis>gradering</emphasis> grupperas i 0-M förekomster av <emphasis>registrering</emphasis>.
+0-1 förekomster av <emphasis>gradering</emphasis> grupperas i 0-M förekomster av <emphasis>dokumentbeskrivelse</emphasis>.
+0-M förekomster av <emphasis>presedens</emphasis> grupperas i 0-M förekomster av <emphasis>saksmappe</emphasis>.
+0-M förekomster av <emphasis>presedens</emphasis> grupperas i 0-M förekomster av <emphasis>journalpost</emphasis>.
+0-1 förekomster av <emphasis>elektroniskSignatur</emphasis> grupperas i 1 förekomst av <emphasis>journalpost</emphasis>.
+0-1 förekomster av <emphasis>elektroniskSignatur</emphasis> grupperas i 1 förekomst av <emphasis>dokumentbeskrivelse</emphasis>.
+0-1 förekomster av <emphasis>elektroniskSignatur</emphasis> grupperas i 1 förekomst av <emphasis>dokumentobjekt</emphasis>.
+0-M förekomster av <emphasis>nasjonalIdentifikator</emphasis> grupperas i 0-M förekomster av <emphasis>mappe</emphasis>.
+0-M förekomster av <emphasis>nasjonalIdentifikator</emphasis> grupperas i 0-M förekomster av <emphasis>registrering</emphasis>.
+1-M förekomster av <emphasis>endring</emphasis> grupperas i 1 förekomst av <emphasis>endringslogg</emphasis>.
+1 förekomst av <emphasis>journalhode</emphasis> grupperas i 1 förekomst av <emphasis>loependeJournal</emphasis>.
+1-M förekomster av <emphasis>arkivskaper</emphasis> grupperas i 1 förekomster av <emphasis>journalhode</emphasis>.
+1-M förekomster av <emphasis>journalregistrering</emphasis> grupperas i 1 förekomst av <emphasis>loependeJournal</emphasis>.
+0-1 förekomster av <emphasis>klasse</emphasis> grupperas i 1 förekomst av <emphasis>journalregistrering</emphasis>.
+1 förekomst av <emphasis>saksmappe</emphasis> grupperas i 1 förekomst av <emphasis>journalregistrering</emphasis>.
+1 förekomst av <emphasis>journalpost</emphasis> grupperas i 1 förekomst av <emphasis>journalregistrering</emphasis>.
+1-M förekomster av <emphasis>korrespondansepart</emphasis> grupperas i 1 förekomst av <emphasis>registrering</emphasis>.
+1 förekomst av <emphasis>journalhode</emphasis> grupperas i 1 förekomst av <emphasis>offentligJournal</emphasis>.
+1-M förekomster av <emphasis>journalregistrering</emphasis> grupperas i 1 förekomst av <emphasis>offentligJournal</emphasis>.
