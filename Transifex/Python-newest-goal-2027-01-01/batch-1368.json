@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:42025cb690bc22d4253ffa082eee5ef9:l:sv",
+    "source": "To launch a specific runtime, the ``py`` command accepts a ``-V:<TAG>`` option. This option must be specified before any others. The tag is part or all of the identifier for the runtime; for those from the CPython team, it looks like the version, potentially with the platform. For compatibility, the ``V:`` may be omitted in cases where the tag refers to an official release and starts with ``3``.",
+    "previous": "För att starta en specifik körning accepterar kommandot ``py`` ett ``\\-V:<TAG>`` alternativ. Detta alternativ måste specificeras före alla andra. Taggen är en del av eller hela identifieraren för körningen; för dem från CPython-teamet ser det ut som versionen, eventuellt med plattformen. För kompatibilitet kan ``V:`` utelämnas i fall där taggen hänvisar till en officiell version och börjar med ``3``.",
+    "proposal": "För att starta en viss körmiljö tar kommandot ``py`` alternativet ``-V:<TAG>``. Alternativet måste anges före alla andra. Taggen utgör hela eller en del av körmiljöns identifierare. För körmiljöer från CPython-teamet ser den ut som versionsnumret, eventuellt med plattformen. För kompatibilitetens skull kan ``V:`` utelämnas om taggen avser en officiell utgåva och börjar med ``3``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:e3e10eb03087831e952bb4af321ddb8c:l:sv",
+    "source": "$> py -V:Distributor\\1.0 ...\n$> py -V:distrib/ ...",
+    "previous": "$> py -V:Distributor\\1.0 ...\n$> py -V:distrib/ ...",
+    "proposal": "$> py -V:Distributor\\1.0 ...\n$> py -V:distrib/ ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:4af3bb4f940844de14ee93a5fb803b51:l:sv",
+    "source": "If no version is specified, but a script file is passed, the script will be inspected for a *shebang line*. This is a special format for the first line in a file that allows overriding the command. See :ref:`pymanager-shebang` for more information. When there is no shebang line, or it cannot be resolved, the script will be launched with the default runtime.",
+    "previous": "Om ingen version anges, men en skriptfil skickas, kommer skriptet att inspekteras för en *shebang-rad*. Detta är ett speciellt format för den första raden i en fil som gör det möjligt att åsidosätta kommandot. Se :ref:`pymanager-shebang` för mer information. Om det inte finns någon shebang-rad, eller om den inte kan lösas, kommer skriptet att startas med standardkörtiden.",
+    "proposal": "Om ingen version anges, men en skriptfil skickas, söks skriptet igenom efter en *shebang-rad*. Detta är ett speciellt format för den första raden i en fil som gör det möjligt att åsidosätta kommandot. Se :ref:`pymanager-shebang` för mer information. Om det inte finns någon shebang-rad, eller om den inte går att tolka, kommer skriptet att startas med den förvalda körmiljön.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:a06b847ca9fef285975488114978f57b:l:sv",
+    "source": "If you are running in an active virtual environment, have not requested a particular version, and there is no shebang line, the default runtime will be that virtual environment. In this scenario, the ``python`` command was likely already overridden and none of these checks occurred. However, this behaviour ensures that the ``py`` command can be used interchangeably.",
+    "previous": "Om du kör i en aktiv virtuell miljö, inte har begärt en viss version och det inte finns någon shebang-rad, kommer standardkörningen att vara den virtuella miljön. I det här scenariot var kommandot ``python`` troligen redan åsidosatt och ingen av dessa kontroller gjordes. Detta beteende säkerställer dock att kommandot ``py`` kan användas på ett utbytbart sätt.",
+    "proposal": "Om du kör i en aktiv virtuell miljö, inte har begärt en viss version och det inte finns någon shebang-rad, kommer den förvalda körmiljön att vara den virtuella miljön. I det här fallet var kommandot ``python`` troligen redan åsidosatt och ingen av dessa kontroller gjordes. Detta beteende säkerställer dock att kommandot ``py`` kan användas i stället för ``python``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:ab1c676f26e1e3403d6dace562e44d7b:l:sv",
+    "source": "The ``py help`` command will display the full list of supported commands, along with their options. Any command may be passed the ``-?`` option to display its help, or its name passed to ``py help``.",
+    "previous": "Kommandot ``py help`` visar den fullständiga listan över kommandon som stöds, tillsammans med deras alternativ. Alla kommandon kan få alternativet ``\\-?`` för att visa dess hjälp, eller dess namn som skickas till ``py help``.",
+    "proposal": "Kommandot ``py help`` visar alla kommandon som stöds tillsammans med deras alternativ. För att visa hjälpen för ett kommando kan du ange alternativet ``-?`` för det eller skicka dess namn till ``py help``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:ceba3c051f529c969194e9695aa6afef:l:sv",
+    "source": "$> py help\n$> py help install\n$> py install /?",
+    "previous": "$> py help\n$> py help install\n$> py install /?",
+    "proposal": "$> py help\n$> py help install\n$> py install /?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:7657dece35e738b1514ae4469d8ed7fc:l:sv",
+    "source": "All commands support some common options, which will be shown by ``py help``. These options must be specified after any subcommand. Specifying ``-v`` or ``--verbose`` will increase the amount of output shown, and ``-vv`` will increase it further for debugging purposes. Passing ``-q`` or ``--quiet`` will reduce output, and ``-qq`` will reduce it further.",
+    "previous": "Alla kommandon stöder vissa gemensamma alternativ, som visas av ``py help``. Dessa alternativ måste anges efter varje underkommando. Om du anger ``\\-v`` eller ``\\--verbose`` ökar mängden utdata som visas, och ``\\-vv`` ökar den ytterligare för felsökningsändamål. Om du anger ``\\-q`` eller ``\\--quiet`` minskar utdata, och ``\\-qq`` minskar den ytterligare.",
+    "proposal": "Alla kommandon stöder vissa gemensamma alternativ, som visas av ``py help``. Dessa alternativ måste anges efter eventuellt underkommando. Om du anger ``-v`` eller ``--verbose`` ökar mängden utdata som visas, och ``-vv`` ökar den ytterligare för felsökningsändamål. Om du anger ``-q`` eller ``--quiet`` minskar utdata, och ``-qq`` minskar den ytterligare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:b10a460a18c7e7be631c7d5cc3c4b37e:l:sv",
+    "source": "The ``--config=<PATH>`` option allows specifying a configuration file to override multiple settings at once. See :ref:`pymanager-config` below for more information about these files.",
+    "previous": "Alternativet ``\\--config=<PATH>`` gör det möjligt att ange en konfigurationsfil för att åsidosätta flera inställningar på en gång. Se :ref:`pymanager-config` nedan för mer information om dessa filer.",
+    "proposal": "Alternativet ``--config=<PATH>`` gör det möjligt att ange en konfigurationsfil för att åsidosätta flera inställningar på en gång. Se :ref:`pymanager-config` nedan för mer information om dessa filer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:9d07e1fd32e80c47696714b7a69463f9:l:sv",
+    "source": "$> py list [-f=|--format=<FMT>] [-1|--one] [--online|-s=|--source=<URL>] [<TAG>...]",
+    "previous": "$> py list [-f=|--format=<FMT>] [-1|--one] [--online|-s=|--source=<URL>] [<TAG>...]",
+    "proposal": "$> py list [-f=|--format=<FMT>] [-1|--one] [--online|-s=|--source=<URL>] [<TAG>...]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:be628b52cfa524b5031fcec56164a921:l:sv",
+    "source": "The list of installed runtimes can be seen using ``py list``. A filter may be added in the form of one or more tags (with or without company specifier), and each may include a ``<``, ``<=``, ``>=`` or ``>`` prefix to restrict to a range.",
+    "previous": "Listan över installerade körtider kan ses med hjälp av ``py list``. Ett filter kan läggas till i form av en eller flera taggar (med eller utan företagsspecifikator), och var och en kan innehålla ett prefix ``<``, ``<=``, ``>=`` eller ``>`` för att begränsa till ett intervall.",
+    "proposal": "Du kan visa de installerade körmiljöerna med ``py list``. Du kan lägga till ett filter med en eller flera taggar, med eller utan företagsangivelse. Varje tagg kan ha prefixet ``<``, ``<=``, ``>=`` eller ``>`` för att begränsa urvalet till ett intervall.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:e92be8e0531a5fda012929ab79477d0d:l:sv",
+    "source": "The ``--one`` or ``-1`` option only displays a single result. If the default runtime is included, it will be the one. Otherwise, the \"best\" result is shown (\"best\" is deliberately vaguely defined, but will usually be the most recent version). The result shown by ``py list --one <TAG>`` will match the runtime that would be launched by ``py -V:<TAG>``.",
+    "previous": "Alternativet ``\\--one`` eller ``\\-1`` visar bara ett enda resultat. Om standardkörtiden är inkluderad kommer den att vara den enda. Annars visas det \"bästa\" resultatet (\"bästa\" är avsiktligt vagt definierat, men kommer vanligtvis att vara den senaste versionen). Resultatet som visas av ``py list --one <TAG>`` kommer att matcha den körtid som skulle startas av ``py -V:<TAG>``.",
+    "proposal": "Alternativet ``--one`` eller ``-1`` visar bara ett enda resultat. Om den förvalda körmiljön är inkluderad kommer den att vara den enda. Annars visas det \"bästa\" resultatet (\"bästa\" är avsiktligt vagt definierat, men kommer vanligtvis att vara den senaste versionen). Resultatet som visas av ``py list --one <TAG>`` kommer att matcha den körmiljö som skulle startas av ``py -V:<TAG>``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:e493e6c1b6413a4ed9e63488cbee3713:l:sv",
+    "source": "The ``--only-managed`` option excludes results that were not installed by the Python install manager. This is useful when determining which runtimes may be updated or uninstalled through the ``py`` command.",
+    "previous": "Alternativet ``\\--only-managed`` utesluter resultat som inte installerats av Pythons installationshanterare. Detta är användbart när man ska avgöra vilka runtimes som kan uppdateras eller avinstalleras med kommandot ``py``.",
+    "proposal": "Alternativet ``--only-managed`` utesluter resultat som inte installerats av Pythons installationshanterare. Detta är användbart när man ska avgöra vilka körmiljöer som kan uppdateras eller avinstalleras med kommandot ``py``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:0791f7440e2badc1c5e5b52af2c5d41f:l:sv",
+    "source": "The ``--online`` option is short for passing ``--source=<URL>`` with the default source. Passing either of these options will search the online index for runtimes that can be installed. The result shown by ``py list --online --one <TAG>`` will match the runtime that would be installed by ``py install <TAG>``.",
+    "previous": "Alternativet ``\\--online`` är en förkortning för att skicka ``\\--source=<URL>`` med standardkällan. Om något av dessa alternativ anges kommer online-indexet att söka efter körtider som kan installeras. Resultatet som visas av ``py list --online --one <TAG>`` kommer att matcha den körtid som skulle installeras av ``py install <TAG>``.",
+    "proposal": "Alternativet ``--online`` är en förkortning för att skicka ``--source=<URL>`` med standardkällan. Om något av dessa alternativ anges kommer programmet att söka i onlineindexet efter körtider som kan installeras. Resultatet som visas av ``py list --online --one <TAG>`` kommer att matcha den körmiljö som skulle installeras av ``py install <TAG>``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:20509d3fdd27a1763f71b032e2386a46:l:sv",
+    "source": "$> py install [-s=|--source=<URL>] [-f|--force] [-u|--update] [--dry-run] [<TAG>...]",
+    "previous": "$> py install [-s=|--source=<URL>] [-f|--force] [-u|--update] [--dry-run] [<TAG>...]",
+    "proposal": "$> py install [-s=|--source=<URL>] [-f|--force] [-u|--update] [--dry-run] [<TAG>...]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:4ba5db3799effdf176cd7ff2c45ff855:l:sv",
+    "source": "New runtime versions may be added using ``py install``. One or more tags may be specified, and the special tag ``default`` may be used to select the default. Ranges are not supported for installation.",
+    "previous": "Nya körtidsversioner kan läggas till med hjälp av ``py install``. En eller flera taggar kan anges och den speciella taggen ``default`` kan användas för att välja standard. Intervall stöds inte för installation.",
+    "proposal": "Nya versioner av Python-körmiljön kan läggas till med hjälp av ``py install``. En eller flera taggar kan anges och specialtaggen ``default`` kan användas för att välja den förvalda versionen. Intervall stöds inte för installation.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:0df850ebdb1a67b6751dee3f0551fb5f:l:sv",
+    "source": "The ``--source=<URL>`` option allows overriding the online index that is used to obtain runtimes. This may be used with an offline index, as shown in :ref:`pymanager-offline`.",
+    "previous": "Alternativet ``\\--source=<URL>`` gör det möjligt att åsidosätta det onlineindex som används för att få fram körtider. Detta kan användas med ett offline-index, som visas i :ref:`pymanager-offline`.",
+    "proposal": "Alternativet ``--source=<URL>`` gör det möjligt att åsidosätta det onlineindex som används för att få fram körtider. Detta kan användas med ett offlineindex, som visas i :ref:`pymanager-offline`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:cda450bbb4a25062152e57bb90874895:l:sv",
+    "source": "Passing ``--force`` will ignore any cached files and remove any existing install to replace it with the specified one.",
+    "previous": "Om du anger ``\\--force`` ignoreras alla cachade filer och alla befintliga installationer tas bort för att ersättas med den angivna.",
+    "proposal": "Om du anger ``--force`` ignoreras eventuella cachade filer och den befintliga installationen tas bort och ersätts med den angivna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:0072bd6262dea874864bbd245613b3f6:l:sv",
+    "source": "Passing ``--dry-run`` will generate output and logs, but will not modify any installs.",
+    "previous": "Om du anger ``\\--dry-run`` kommer utdata och loggar att genereras, men inga installationer kommer att ändras.",
+    "proposal": "Om du anger ``--dry-run`` kommer utdata och loggar att genereras, men inga installationer kommer att ändras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:998bc784083b504751227d9b0a64e320:l:sv",
+    "source": "$> py install ... [-t=|--target=<PATH>] <TAG>",
+    "previous": "$> py install ... [-t=|--target=<PATH>] <TAG>",
+    "proposal": "$> py install ... [-t=|--target=<PATH>] <TAG>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:e39800a6c87441a9d57a80dcdc55dee8:l:sv",
+    "source": "To perform offline installs of Python, you will need to first create an offline index on a machine that has network access.",
+    "previous": "För att utföra offlineinstallationer av Python måste du först skapa ett offlineindex på en maskin som har nätverksåtkomst.",
+    "proposal": "För att utföra offlineinstallationer av Python måste du först skapa ett offlineindex på en maskin som har nätverksåtkomst.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:b48c6c4b90e46ee2bba24a129892493e:l:sv",
+    "source": "$> py install --download=<PATH> ... <TAG>...",
+    "previous": "$> py install --download=<PATH> ... <TAG>...",
+    "proposal": "$> py install --download=<PATH> ... <TAG>...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:b7cd2fd87e18334865ab7e2a8d69c097:l:sv",
+    "source": "The ``--download=<PATH>`` option will download the packages for the listed tags and create a directory containing them and an ``index.json`` file suitable for later installation. This entire directory can be moved to the offline machine and used to install one or more of the bundled runtimes:",
+    "previous": "Alternativet ``\\--download=<PATH>`` hämtar paketen för de listade taggarna och skapar en katalog som innehåller dem och en ``index.json``\\-fil som är lämplig för senare installation. Hela denna katalog kan flyttas till offlinemaskinen och användas för att installera en eller flera av de medföljande körtiderna:",
+    "proposal": "Alternativet ``--download=<PATH>`` hämtar paketen för de angivna taggarna och skapar en katalog som innehåller dem och en ``index.json``-fil som är lämplig för senare installation. Hela denna katalog kan flyttas till offlinemaskinen och användas för att installera en eller flera av de medföljande körmiljöerna:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:80ad49ccdeb4a52e8cbb95810c510d9b:l:sv",
+    "source": "$> py install --source=\"<PATH>\\index.json\" <TAG>...",
+    "previous": "$> py install --source=\"<PATH>\\index.json\" <TAG>...",
+    "proposal": "$> py install --source=\"<PATH>\\index.json\" <TAG>...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:c144b6d894cbbb33c91c88ffde38dc89:l:sv",
+    "source": "The Python install manager can be installed by downloading its installer and moving it to another machine before installing.",
+    "previous": "Installationshanteraren Python kan installeras genom att ladda ner installationsprogrammet och flytta det till en annan maskin innan det installeras.",
+    "proposal": "Pythons installationshanterare kan installeras genom att du laddar ner installationsprogrammet och flyttar det till en annan maskin före installationen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:1f77b4505100c98d382132b04ce5929b:l:sv",
+    "source": "Alternatively, the ZIP files in an offline index directory can simply be transferred to another machine and extracted. This will not register the install in any way, and so it must be launched by directly referencing the executables in the extracted directory, but it is sometimes a preferable approach in cases where installing the Python install manager is not possible or convenient.",
+    "previous": "Alternativt kan ZIP-filerna i en offline-indexkatalog helt enkelt överföras till en annan maskin och extraheras. Detta kommer inte att registrera installationen på något sätt, och den måste därför startas genom att direkt referera till de körbara filerna i den extraherade katalogen, men det är ibland ett bättre tillvägagångssätt i fall där det inte är möjligt eller bekvämt att installera Pythons installationshanterare.",
+    "proposal": "Alternativt kan ZIP-filerna i en katalog med ett offlineindex helt enkelt överföras till en annan maskin och extraheras. Detta kommer inte att registrera installationen på något sätt, så du måste starta den genom att direkt referera till de körbara filerna i den extraherade katalogen, Det kan vara lämpligare när det inte är möjligt eller bekvämt att installera Pythons installationshanterare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:35040cba732635bf03b16179638efc34:l:sv",
+    "source": "In this way, Python runtimes can be installed and managed on a machine without access to the internet.",
+    "previous": "På så sätt kan Python runtimes installeras och hanteras på en maskin som inte har tillgång till internet.",
+    "proposal": "På så sätt kan Python-körmiljöer installeras och hanteras på en maskin som inte har tillgång till internet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:5d924a374adbe544f78047dc15f00d86:l:sv",
+    "source": "$> py uninstall [-y|--yes] <TAG>...",
+    "previous": "$> py uninstall [-y|--yes] <TAG>...",
+    "proposal": "$> py uninstall [-y|--yes] <TAG>...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:c36a7a72cbcb93fad0f2d0284bbcea75:l:sv",
+    "source": "Runtimes may be removed using the ``py uninstall`` command. One or more tags must be specified. Ranges are not supported here.",
+    "previous": "Runtimes kan tas bort med kommandot ``py uninstall``. En eller flera taggar måste anges. Intervall stöds inte här.",
+    "proposal": "Körmiljöer kan tas bort med kommandot ``py uninstall``. En eller flera taggar måste anges. Intervall stöds inte här.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:64be202d86ea22df3a5741427f0a70fd:l:sv",
+    "source": "The ``--yes`` option bypasses the confirmation prompt before uninstalling.",
+    "previous": "Alternativet ``\\--yes`` förbigår bekräftelseprompten före avinstallationen.",
+    "proposal": "Alternativet ``--yes`` förbigår bekräftelseprompten före avinstallationen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:eaef776ab1004c5cc6ebb318c83b2c8d:l:sv",
+    "source": "Instead of passing tags individually, the ``--purge`` option may be specified. This will remove all runtimes managed by the Python install manager, including cleaning up the Start menu, registry, and any download caches. Runtimes that were not installed by the Python install manager will not be impacted, and neither will manually created configuration files.",
+    "previous": "Istället för att skicka taggar individuellt kan alternativet ``\\--purge`` anges. Detta kommer att ta bort alla runtimes som hanteras av Pythons installationshanterare, inklusive rensning av Start-menyn, registret och eventuella nedladdningscacher. Körtider som inte installerades av Pythons installationshanterare påverkas inte, och inte heller manuellt skapade konfigurationsfiler.",
+    "proposal": "Istället för att skicka taggar individuellt kan alternativet ``--purge`` anges. Detta kommer att ta bort alla körmiljöer som hanteras av Pythons installationshanterare, inklusive rensning av Start-menyn, registret och eventuella cacher med nedladdade filer. Körmiljöer som inte installerades av Pythons installationshanterare påverkas inte, och inte heller manuellt skapade konfigurationsfiler.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:8db0151d8071a67fcf44421a54fa0270:l:sv",
+    "source": "$> py uninstall [-y|--yes] --purge",
+    "previous": "$> py uninstall [-y|--yes] --purge",
+    "proposal": "$> py uninstall [-y|--yes] --purge",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:acbb0a8781c9b357dffcbe19bf89310d:l:sv",
+    "source": "The Python install manager can be uninstalled through the Windows \"Installed apps\" settings page. This does not remove any runtimes, and they will still be usable, though the global ``python`` and ``py`` commands will be removed. Reinstalling the Python install manager will allow you to manage these runtimes again. To completely clean up all Python runtimes, run with ``--purge`` before uninstalling the Python install manager.",
+    "previous": "Installationshanteraren för Python kan avinstalleras via inställningssidan \"Installerade appar\" i Windows. Detta tar inte bort några runtimes, och de kommer fortfarande att vara användbara, även om de globala kommandona ``python`` och ``py`` kommer att tas bort. Om du installerar om Python-installationshanteraren kan du hantera dessa runtimes igen. För att helt rensa upp alla Python-körtider kör du med ``\\--purge`` innan du avinstallerar Python-installationshanteraren.",
+    "proposal": "Installationshanteraren för Python kan avinstalleras via inställningssidan \"Installerade appar\" i Windows. Detta tar inte bort några körmiljöer, och de kommer fortfarande att vara användbara, även om de globala kommandona ``python`` och ``py`` kommer att tas bort. Om du installerar om Python-installationshanteraren kan du hantera dessa körmiljöer igen. För att helt rensa upp alla Python-körmiljöer kör du med ``--purge`` innan du avinstallerar Python-installationshanteraren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:41ce711f2c8e882ba8f384bdc3d45e1f:l:sv",
+    "source": "Configuration",
+    "previous": "Konfiguration",
+    "proposal": "Konfiguration",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:b3df6fa6508470f06cef750167f35b75:l:sv",
+    "source": "Python install manager is configured with a hierarchy of configuration files, environment variables, command-line options, and registry settings. In general, configuration files have the ability to configure everything, including the location of other configuration files, while registry settings are administrator-only and will override configuration files. Command-line options override all other settings, but not every option is available.",
+    "previous": "Python installationshanterare konfigureras med en hierarki av konfigurationsfiler, miljövariabler, kommandoradsalternativ och registerinställningar. I allmänhet har konfigurationsfiler möjlighet att konfigurera allt, inklusive platsen för andra konfigurationsfiler, medan registerinställningar endast är administratörsbehöriga och åsidosätter konfigurationsfiler. Kommandoradsalternativen åsidosätter alla andra inställningar, men alla alternativ är inte tillgängliga.",
+    "proposal": "Pythons installationshanterare konfigureras med en hierarki av konfigurationsfiler, miljövariabler, kommandoradsalternativ och registerinställningar. Konfigurationsfiler kan i allmänhet styra allt, även var andra konfigurationsfiler finns. Registerinställningar kan bara ändras av administratörer och åsidosätter konfigurationsfilerna. Kommandoradsalternativen åsidosätter alla andra inställningar, men alla inställningar kan inte anges på kommandoraden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:8a03e62ff3b1c426e3f2b2f9231c360b:l:sv",
+    "source": "This section will describe the defaults, but be aware that modified or overridden installs may resolve settings differently.",
+    "previous": "I det här avsnittet beskrivs standardinställningarna, men tänk på att modifierade eller åsidosatta installationer kan lösa inställningarna på ett annat sätt.",
+    "proposal": "I det här avsnittet beskrivs standardinställningarna, men tänk på att modifierade eller åsidosatta installationer kan avgöra vilka inställningar som gäller på ett annat sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:eae9ab60fc2bbe1dd958d0f3b571c40c:l:sv",
+    "source": "The following settings are those that are considered likely to be modified in normal use. Later sections list those that are intended for administrative customization.",
+    "previous": "Följande inställningar är sådana som sannolikt kommer att ändras vid normal användning. I senare avsnitt listas de inställningar som är avsedda för administrativ anpassning.",
+    "proposal": "Följande inställningar är sådana som sannolikt kommer att ändras vid normal användning. I senare avsnitt listas de inställningar som är avsedda för administrativ anpassning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:2ecdbf976795b0bbfe9f30f875bf25d3:l:sv",
+    "source": "Standard configuration options",
+    "previous": "Standardkonfigurationsalternativ",
+    "proposal": "Alternativ för standardkonfigurationen",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:72ec65a6623bfcbca7519347bf609c41:l:sv",
+    "source": "Config Key",
+    "previous": "Konfigureringsnyckel",
+    "proposal": "Konfigureringsnyckel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:555fe40b306c88dc9edbfa2a3d9f3010:l:sv",
+    "source": "Environment Variable",
+    "previous": "Miljövariabel",
+    "proposal": "Miljövariabel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:using--windows:s:d0042a700e9bdf79689d63ee6846dc0e:l:sv",
+    "source": "Description",
+    "previous": "Beskrivning",
+    "proposal": "Beskrivning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
