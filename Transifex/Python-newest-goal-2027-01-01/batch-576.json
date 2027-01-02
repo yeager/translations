@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:fc332de55df39ca8dcd4d39396c8e4ca:l:sv",
+    "source": "When :const:`signal.SIGINT` is raised by :kbd:`Ctrl-C`, :exc:`KeyboardInterrupt` exception is raised in the main thread by default. However this doesn't work with :mod:`asyncio` because it can interrupt asyncio internals and can hang the program from exiting.",
+    "previous": "När :const:`signal.SIGINT` utlöses av :kbd:`Ctrl-C`, utlöses :exc:`KeyboardInterrupt` undantag i huvudtråden som standard. Detta fungerar dock inte med :mod:`asyncio` eftersom det kan avbryta asyncio-interna funktioner och kan hindra programmet från att avslutas.",
+    "proposal": "När :const:`signal.SIGINT` utlöses av :kbd:`Ctrl-C` utlöses som standard undantaget :exc:`KeyboardInterrupt` i huvudtråden. Detta fungerar dock inte med :mod:`asyncio` eftersom det kan avbryta interna asyncio-funktioner och hindra programmet från att avslutas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:73fd7456874856f86140648ae4b095a1:l:sv",
+    "source": "To mitigate this issue, :mod:`asyncio` handles :const:`signal.SIGINT` as follows:",
+    "previous": "För att mildra detta problem hanterar :mod:`asyncio` :const:`signal.SIGINT` på följande sätt:",
+    "proposal": "För att mildra problemet hanterar :mod:`asyncio` :const:`signal.SIGINT` på följande sätt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:7d96106f575a7c2d767c830f5a27c11f:l:sv",
+    "source": ":meth:`asyncio.Runner.run` installs a custom :const:`signal.SIGINT` handler before any user code is executed and removes it when exiting from the function.",
+    "previous": ":meth:`asyncio.Runner.run` installerar en anpassad :const:`signal.SIGINT`\\-hanterare innan någon användarkod exekveras och tar bort den när funktionen avslutas.",
+    "proposal": ":meth:`asyncio.Runner.run` installerar en egen hanterare för :const:`signal.SIGINT` innan någon användarkod körs och tar bort den när funktionen avslutas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:0e0a2e8bb2047f151af8f838a354964f:l:sv",
+    "source": "The :class:`~asyncio.Runner` creates the main task for the passed coroutine for its execution.",
+    "previous": ":class:`~asyncio.Runner` skapar en huvuduppgift för den passerade coroutinen för dess exekvering.",
+    "proposal": ":class:`~asyncio.Runner` skapar huvuduppgiften för att köra den korutin som skickats in.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:cf2d268d36c3c8e745f726dd334ade3b:l:sv",
+    "source": "When :const:`signal.SIGINT` is raised by :kbd:`Ctrl-C`, the custom signal handler cancels the main task by calling :meth:`asyncio.Task.cancel` which raises :exc:`asyncio.CancelledError` inside the main task.  This causes the Python stack to unwind, ``try/except`` and ``try/finally`` blocks can be used for resource cleanup.  After the main task is cancelled, :meth:`asyncio.Runner.run` raises :exc:`KeyboardInterrupt`.",
+    "previous": "När :const:`signal.SIGINT` genereras av :kbd:`Ctrl-C`, avbryter den anpassade signalhanteraren huvuduppgiften genom att anropa :meth:`asyncio.Task.cancel` som genererar :exc:`asyncio.CancelledError` inuti huvuduppgiften.  Detta gör att Python-stacken rullas upp, ``try/except`` och ``try/finally`` block kan användas för resursrensning.  Efter att huvuduppgiften har avbrutits ger :meth:`asyncio.Runner.run` upphov till :exc:`KeyboardInterrupt`.",
+    "proposal": "När :const:`signal.SIGINT` genereras av :kbd:`Ctrl-C` avbryter den egna signalhanteraren huvuduppgiften genom att anropa :meth:`asyncio.Task.cancel`, vilket utlöser :exc:`asyncio.CancelledError` i huvuduppgiften. Det gör att Python-stacken avvecklas och att blocken ``try/except`` och ``try/finally`` kan användas för att frigöra resurser. När huvuduppgiften har avbrutits utlöser :meth:`asyncio.Runner.run` :exc:`KeyboardInterrupt`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:7b2e122f03ae0e2eb275294e6edcebbf:l:sv",
+    "source": "A user could write a tight loop which cannot be interrupted by :meth:`asyncio.Task.cancel`, in which case the second following :kbd:`Ctrl-C` immediately raises the :exc:`KeyboardInterrupt` without cancelling the main task.",
+    "previous": "En användare kan skriva en tät loop som inte kan avbrytas av :meth:`asyncio.Task.cancel`, i vilket fall den andra följande :kbd:`Ctrl-C` omedelbart ger upphov till :exc:`KeyboardInterrupt` utan att avbryta huvuduppgiften.",
+    "proposal": "En användare kan skriva en snäv slinga som inte kan avbrytas av :meth:`asyncio.Task.cancel`. Då utlöser nästa :kbd:`Ctrl-C` omedelbart :exc:`KeyboardInterrupt` utan att avbryta huvuduppgiften.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:230130705eea0f18f59a830e08191c24:l:sv",
+    "source": "Streams",
+    "previous": "Streams",
+    "proposal": "Strömmar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:6d9141ebde12d13ae994ae40c04987da:l:sv",
+    "source": "**Source code:** :source:`Lib/asyncio/streams.py`",
+    "previous": "**Källkod:** :source:`Lib/asyncio/streams.py`",
+    "proposal": "**Källkod:** :source:`Lib/asyncio/streams.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:a3a5ceae98348a456fb208c8cdd894d8:l:sv",
+    "source": "Streams are high-level async/await-ready primitives to work with network connections.  Streams allow sending and receiving data without using callbacks or low-level protocols and transports.",
+    "previous": "Streams är async/await-ready-primitiver på hög nivå för att arbeta med nätverksanslutningar.  Streams gör det möjligt att skicka och ta emot data utan att använda callbacks eller lågnivåprotokoll och transporter.",
+    "proposal": "Strömmar är primitiver på hög nivå för arbete med nätverksanslutningar som kan användas med async/await. Strömmar gör det möjligt att skicka och ta emot data utan återanrop eller protokoll och transporter på låg nivå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:8d8a97ff3b24a5f1b35dd8d66d4dfb64:l:sv",
+    "source": "Here is an example of a TCP echo client written using asyncio streams::",
+    "previous": "Här är ett exempel på en TCP-ekoklient som skrivits med hjälp av asyncio-strömmar::",
+    "proposal": "Här är ett exempel på en TCP-ekoklient som skrivits med hjälp av asyncio-strömmar::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:29d7f0209fe8a59dfa897cb716d5f8fe:l:sv",
+    "source": "import asyncio\n\nasync def tcp_echo_client(message):\n    reader, writer = await asyncio.open_connection(\n        '127.0.0.1', 8888)\n\n    print(f'Send: {message!r}')\n    writer.write(message.encode())\n    await writer.drain()\n\n    data = await reader.read(100)\n    print(f'Received: {data.decode()!r}')\n\n    print('Close the connection')\n    writer.close()\n    await writer.wait_closed()\n\nasyncio.run(tcp_echo_client('Hello World!'))",
+    "previous": "import asyncio\n\nasync def tcp_echo_client(message):\n    reader, writer = await asyncio.open_connection(\n        '127.0.0.1', 8888)\n\n    print(f'Send: {message!r}')\n    writer.write(message.encode())\n    await writer.drain()\n\n    data = await reader.read(100)\n    print(f'Received: {data.decode()!r}')\n\n    print('Close the connection')\n    writer.close()\n    await writer.wait_closed()\n\nasyncio.run(tcp_echo_client('Hello World!'))",
+    "proposal": "import asyncio\n\nasync def tcp_echo_client(message):\n    reader, writer = await asyncio.open_connection(\n        '127.0.0.1', 8888)\n\n    print(f'Send: {message!r}')\n    writer.write(message.encode())\n    await writer.drain()\n\n    data = await reader.read(100)\n    print(f'Received: {data.decode()!r}')\n\n    print('Close the connection')\n    writer.close()\n    await writer.wait_closed()\n\nasyncio.run(tcp_echo_client('Hello World!'))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:24cf6c81e0cc4492ac6f85bfca3afc18:l:sv",
+    "source": "See also the `Examples`_ section below.",
+    "previous": "Se även avsnittet `Examples`_ nedan.",
+    "proposal": "Se även avsnittet `Examples`_ nedan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:ba0dfba42371b3a824e9546461904a09:l:sv",
+    "source": "Stream Functions",
+    "previous": "Strömfunktioner",
+    "proposal": "Strömfunktioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:98ba090864a29f8b7dfa04603594fd95:l:sv",
+    "source": "The following top-level asyncio functions can be used to create and work with streams:",
+    "previous": "Följande asynciofunktioner på högsta nivå kan användas för att skapa och arbeta med strömmar:",
+    "proposal": "Följande asyncio-funktioner på toppnivå kan användas för att skapa och arbeta med strömmar:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:b948b7aacb7962819d650999ff6706bc:l:sv",
+    "source": "Establish a network connection and return a pair of ``(reader, writer)`` objects.",
+    "previous": "Upprätta en nätverksanslutning och returnera ett par objekt av typen ``(reader, writer)``.",
+    "proposal": "Upprätta en nätverksanslutning och returnera ett par objekt av typen ``(reader, writer)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:e7994350e308cd6b20ac9bfdfb0b9af6:l:sv",
+    "source": "The returned *reader* and *writer* objects are instances of :class:`StreamReader` and :class:`StreamWriter` classes.",
+    "previous": "De returnerade *reader*- och *writer*-objekten är instanser av klasserna :class:`StreamReader` och :class:`StreamWriter`.",
+    "proposal": "De returnerade *reader*- och *writer*-objekten är instanser av klasserna :class:`StreamReader` och :class:`StreamWriter`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:5a3b32302119c52df2c2d024a91192f8:l:sv",
+    "source": "*limit* determines the buffer size limit used by the returned :class:`StreamReader` instance.  By default the *limit* is set to 64 KiB.",
+    "previous": "*limit* bestämmer den buffertstorleksgräns som används av den returnerade :class:`StreamReader`\\-instansen.  Som standard är *limit* inställd på 64 KiB.",
+    "proposal": "*limit* bestämmer den buffertstorleksgräns som används av den returnerade :class:`StreamReader`\\-instansen.  Som standard är *limit* inställd på 64 KiB.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:b6b38981cfc066b6b2c75884de69530d:l:sv",
+    "source": "The rest of the arguments are passed directly to :meth:`loop.create_connection`.",
+    "previous": "Resten av argumenten skickas direkt till :meth:`loop.create_connection`.",
+    "proposal": "Resten av argumenten skickas direkt till :meth:`loop.create_connection`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:ea132884bcb0f6b3449ca3da281d10a0:l:sv",
+    "source": "The *sock* argument transfers ownership of the socket to the :class:`StreamWriter` created. To close the socket, call its :meth:`~asyncio.StreamWriter.close` method.",
+    "previous": "Argumentet *sock* överför ägandet av sockeln till den skapade :class:`StreamWriter`. För att stänga sockeln, anropa dess :meth:`~asyncio.StreamWriter.close` metod.",
+    "proposal": "Argumentet *sock* överför ägandet av sockeln till den skapade :class:`StreamWriter`-instansen. Stäng sockeln genom att anropa dess :meth:`~asyncio.StreamWriter.close`-metod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:1b4ed9842a51fc1163d5b6ae7329c298:l:sv",
+    "source": "Added the *ssl_handshake_timeout* parameter.",
+    "previous": "Parametern *ssl_handshake_timeout* har lagts till.",
+    "proposal": "Parametern *ssl_handshake_timeout* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:66cb5914e12650536a98479106caaf29:l:sv",
+    "source": "Added the *happy_eyeballs_delay* and *interleave* parameters.",
+    "previous": "Lagt till parametrarna *happy_eyeballs_delay* och *interleave*.",
+    "proposal": "Lagt till parametrarna *happy_eyeballs_delay* och *interleave*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:148d54963b2c77e8304c5578330e534e:l:sv",
+    "source": "Removed the *loop* parameter.",
+    "previous": "Parametern *loop* har tagits bort.",
+    "proposal": "Parametern *loop* har tagits bort.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:5495e553cac112c42a67e4ae3e25b4cb:l:sv",
+    "source": "Added the *ssl_shutdown_timeout* parameter.",
+    "previous": "Parametern *ssl_shutdown_timeout* har lagts till.",
+    "proposal": "Parametern *ssl_shutdown_timeout* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:3aa56fd827bed160da52c28b22150c1d:l:sv",
+    "source": "Start a socket server.",
+    "previous": "Starta en socket-server.",
+    "proposal": "Starta en socket-server.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:0268f45e550e9a04d9bc3cba587db98e:l:sv",
+    "source": "The *client_connected_cb* callback is called whenever a new client connection is established.  It receives a ``(reader, writer)`` pair as two arguments, instances of the :class:`StreamReader` and :class:`StreamWriter` classes.",
+    "previous": "Callbacken *client_connected_cb* anropas när en ny klientanslutning upprättas.  Den får ett par ``(reader, writer)`` som två argument, instanser av klasserna :class:`StreamReader` och :class:`StreamWriter`.",
+    "proposal": "Återanropet *client_connected_cb* görs när en ny klientanslutning upprättas. Det får paret ``(reader, writer)`` som två argument, instanser av klasserna :class:`StreamReader` och :class:`StreamWriter`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:491283a6b91ab85f3b37f72e04203449:l:sv",
+    "source": "*client_connected_cb* can be a plain callable or a :ref:`coroutine function <coroutine>`; if it is a coroutine function, it will be automatically scheduled as a :class:`Task`.",
+    "previous": "*client_connected_cb* kan vara en vanlig callable eller en :ref:`coroutine-funktion <coroutine>`; om det är en coroutine-funktion kommer den automatiskt att schemaläggas som en :class:`Task`.",
+    "proposal": "*client_connected_cb* kan vara ett vanligt anropsbart objekt eller en :ref:`korutinfunktion <coroutine>`. Om det är en korutinfunktion schemaläggs det automatiskt som en :class:`Task`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:32397c479ed371f71a3c04eeb5a40ead:l:sv",
+    "source": "The rest of the arguments are passed directly to :meth:`loop.create_server`.",
+    "previous": "Resten av argumenten skickas direkt till :meth:`loop.create_server`.",
+    "proposal": "Resten av argumenten skickas direkt till :meth:`loop.create_server`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:dc5efcf039e577ceacac16537623c426:l:sv",
+    "source": "The *sock* argument transfers ownership of the socket to the server created. To close the socket, call the server's :meth:`~asyncio.Server.close` method.",
+    "previous": "Argumentet *sock* överför äganderätten till sockeln till den server som skapats. För att stänga sockeln anropar du serverns :meth:`~asyncio.Server.close`\\-metod.",
+    "proposal": "Argumentet *sock* överför äganderätten till sockeln till den server som skapats. För att stänga sockeln anropar du serverns :meth:`~asyncio.Server.close`\\-metod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:82cd27fc0d78d01c40b75acea549437c:l:sv",
+    "source": "Added the *ssl_handshake_timeout* and *start_serving* parameters.",
+    "previous": "Parametrarna *ssl_handshake_timeout* och *start_serving* har lagts till.",
+    "proposal": "Parametrarna *ssl_handshake_timeout* och *start_serving* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:46783ff1e690892a06d8013225ea65ee:l:sv",
+    "source": "Added the *keep_alive* parameter.",
+    "previous": "Parametern *keep_alive* har lagts till.",
+    "proposal": "Parametern *keep_alive* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:4339b36922b9355aefb9fc98fda7bdb9:l:sv",
+    "source": "Unix Sockets",
+    "previous": "Unix Sockets",
+    "proposal": "Unix-socklar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:933e4a1fddb64849da79ff1df0f66914:l:sv",
+    "source": "Establish a Unix socket connection and return a pair of ``(reader, writer)``.",
+    "previous": "Upprätta en Unix-socketanslutning och returnera ett par ``(reader, writer)``.",
+    "proposal": "Upprätta en Unix-sockelanslutning och returnera ett par ``(reader, writer)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:d1e5326a5ec0b414af8902c1167adc43:l:sv",
+    "source": "Similar to :func:`open_connection` but operates on Unix sockets.",
+    "previous": "Liknar :func:`open_connection` men fungerar på Unix-sockets.",
+    "proposal": "Liknar :func:`open_connection` men arbetar med Unix-socklar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:20d1efa5549b5678da2ec27ce7a6f019:l:sv",
+    "source": "See also the documentation of :meth:`loop.create_unix_connection`.",
+    "previous": "Se även dokumentationen av :meth:`loop.create_unix_connection`.",
+    "proposal": "Se även dokumentationen av :meth:`loop.create_unix_connection`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:8c751c4aab0db0b811cdfbddf0b4ea56:l:sv",
+    "source": "Availability",
+    "previous": "Tillgänglighet",
+    "proposal": "Tillgänglighet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:d4caff5d8255308918861f071e76cbdc:l:sv",
+    "source": "Added the *ssl_handshake_timeout* parameter. The *path* parameter can now be a :term:`path-like object`",
+    "previous": "Parametern *ssl_handshake_timeout* har lagts till. Parametern *path* kan nu vara en :term:`path-like object`",
+    "proposal": "Parametern *ssl_handshake_timeout* har lagts till. Parametern *path* kan nu vara en :term:`path-like object`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:3818371fce6953b85dd06d1738834c35:l:sv",
+    "source": "Start a Unix socket server.",
+    "previous": "Starta en Unix-socket-server.",
+    "proposal": "Starta en Unix-sockelserver.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:cd4a4f1796fc55ab9438811f0ee0408a:l:sv",
+    "source": "Similar to :func:`start_server` but works with Unix sockets.",
+    "previous": "Liknar :func:`start_server` men fungerar med Unix-sockets.",
+    "proposal": "Liknar :func:`start_server` men arbetar med Unix-socklar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:2132b30329ccece9d6aa7ef365d9d4d1:l:sv",
+    "source": "If *cleanup_socket* is true then the Unix socket will automatically be removed from the filesystem when the server is closed, unless the socket has been replaced after the server has been created.",
+    "previous": "Om *cleanup_socket* är true kommer Unix-sockeln automatiskt att tas bort från filsystemet när servern stängs, såvida inte sockeln har bytts ut efter att servern skapades.",
+    "proposal": "Om *cleanup_socket* är true kommer Unix-sockeln automatiskt att tas bort från filsystemet när servern stängs, såvida inte sockeln har bytts ut efter att servern skapades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-stream:s:1b8537f6dc23ca924fbc6554f6b03d52:l:sv",
+    "source": "See also the documentation of :meth:`loop.create_unix_server`.",
+    "previous": "Se även dokumentationen av :meth:`loop.create_unix_server`.",
+    "proposal": "Se även dokumentationen av :meth:`loop.create_unix_server`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

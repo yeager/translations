@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:523d75a269671cc0ad242f625bf6f26d:l:sv",
+    "source": "A variant of :class:`Queue` that retrieves most recently added entries first (last in, first out).",
+    "previous": "En variant av :class:`Queue` som hämtar de senast tillagda posterna först (sist in, först ut).",
+    "proposal": "En variant av :class:`Queue` som hämtar de senast tillagda posterna först (sist in, först ut).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:38f9b7a0259983b2ee4ba0bced82774b:l:sv",
+    "source": "Exceptions",
+    "previous": "Undantag",
+    "proposal": "Undantag",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:1ee392af4d61b7068cfb354b66b0b0cf:l:sv",
+    "source": "This exception is raised when the :meth:`~Queue.get_nowait` method is called on an empty queue.",
+    "previous": "Detta undantag uppstår när metoden :meth:`~Queue.get_nowait` anropas på en tom kö.",
+    "proposal": "Detta undantag uppstår när metoden :meth:`~Queue.get_nowait` anropas på en tom kö.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:d9dd8928e857ec97e74d1ce36044880a:l:sv",
+    "source": "Exception raised when the :meth:`~Queue.put_nowait` method is called on a queue that has reached its *maxsize*.",
+    "previous": "Exception som uppstår när metoden :meth:`~Queue.put_nowait` anropas på en kö som har nått sin *maxsize*.",
+    "proposal": "Exception som uppstår när metoden :meth:`~Queue.put_nowait` anropas på en kö som har nått sin *maxsize*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:fd05d7f6bfc90e815087880e8e915b43:l:sv",
+    "source": "Examples",
+    "previous": "Exempel",
+    "proposal": "Exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:6d9e2b0e337984e294ae7ee915cc0519:l:sv",
+    "source": "Queues can be used to distribute workload between several concurrent tasks::",
+    "previous": "Köer kan användas för att fördela arbetsbelastningen mellan flera samtidiga uppgifter::",
+    "proposal": "Köer kan användas för att fördela arbetsbelastningen mellan flera samtidiga uppgifter::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:e497ad55ff3d2950ad12b732dc19dfdc:l:sv",
+    "source": "import asyncio\nimport random\nimport time\n\n\nasync def worker(name, queue):\n    while True:\n        # Get a \"work item\" out of the queue.\n        sleep_for = await queue.get()\n\n        # Sleep for the \"sleep_for\" seconds.\n        await asyncio.sleep(sleep_for)\n\n        # Notify the queue that the \"work item\" has been processed.\n        queue.task_done()\n\n        print(f'{name} has slept for {sleep_for:.2f} seconds')\n\n\nasync def main():\n    # Create a queue that we will use to store our \"workload\".\n    queue = asyncio.Queue()\n\n    # Generate random timings and put them into the queue.\n    total_sleep_time = 0\n    for _ in range(20):\n        sleep_for = random.uniform(0.05, 1.0)\n        total_sleep_time += sleep_for\n        queue.put_nowait(sleep_for)\n\n    # Create three worker tasks to process the queue concurrently.\n    tasks = []\n    for i in range(3):\n        task = asyncio.create_task(worker(f'worker-{i}', queue))\n        tasks.append(task)\n\n    # Wait until the queue is fully processed.\n    started_at = time.monotonic()\n    await queue.join()\n    total_slept_for = time.monotonic() - started_at\n\n    # Cancel our worker tasks.\n    for task in tasks:\n        task.cancel()\n    # Wait until all worker tasks are cancelled.\n    await asyncio.gather(*tasks, return_exceptions=True)\n\n    print('====')\n    print(f'3 workers slept in parallel for {total_slept_for:.2f} seconds')\n    print(f'total expected sleep time: {total_sleep_time:.2f} seconds')\n\n\nasyncio.run(main())",
+    "previous": "import asyncio\nimport random\nimport time\n\n\nasync def worker(name, queue):\n    while True:\n        # Get a \"work item\" out of the queue.\n        sleep_for = await queue.get()\n\n        # Sleep for the \"sleep_for\" seconds.\n        await asyncio.sleep(sleep_for)\n\n        # Notify the queue that the \"work item\" has been processed.\n        queue.task_done()\n\n        print(f'{name} has slept for {sleep_for:.2f} seconds')\n\n\nasync def main():\n    # Create a queue that we will use to store our \"workload\".\n    queue = asyncio.Queue()\n\n    # Generate random timings and put them into the queue.\n    total_sleep_time = 0\n    for _ in range(20):\n        sleep_for = random.uniform(0.05, 1.0)\n        total_sleep_time += sleep_for\n        queue.put_nowait(sleep_for)\n\n    # Create three worker tasks to process the queue concurrently.\n    tasks = []\n    for i in range(3):\n        task = asyncio.create_task(worker(f'worker-{i}', queue))\n        tasks.append(task)\n\n    # Wait until the queue is fully processed.\n    started_at = time.monotonic()\n    await queue.join()\n    total_slept_for = time.monotonic() - started_at\n\n    # Cancel our worker tasks.\n    for task in tasks:\n        task.cancel()\n    # Wait until all worker tasks are cancelled.\n    await asyncio.gather(*tasks, return_exceptions=True)\n\n    print('====')\n    print(f'3 workers slept in parallel for {total_slept_for:.2f} seconds')\n    print(f'total expected sleep time: {total_sleep_time:.2f} seconds')\n\n\nasyncio.run(main())",
+    "proposal": "import asyncio\nimport random\nimport time\n\n\nasync def worker(name, queue):\n    while True:\n        # Get a \"work item\" out of the queue.\n        sleep_for = await queue.get()\n\n        # Sleep for the \"sleep_for\" seconds.\n        await asyncio.sleep(sleep_for)\n\n        # Notify the queue that the \"work item\" has been processed.\n        queue.task_done()\n\n        print(f'{name} has slept for {sleep_for:.2f} seconds')\n\n\nasync def main():\n    # Create a queue that we will use to store our \"workload\".\n    queue = asyncio.Queue()\n\n    # Generate random timings and put them into the queue.\n    total_sleep_time = 0\n    for _ in range(20):\n        sleep_for = random.uniform(0.05, 1.0)\n        total_sleep_time += sleep_for\n        queue.put_nowait(sleep_for)\n\n    # Create three worker tasks to process the queue concurrently.\n    tasks = []\n    for i in range(3):\n        task = asyncio.create_task(worker(f'worker-{i}', queue))\n        tasks.append(task)\n\n    # Wait until the queue is fully processed.\n    started_at = time.monotonic()\n    await queue.join()\n    total_slept_for = time.monotonic() - started_at\n\n    # Cancel our worker tasks.\n    for task in tasks:\n        task.cancel()\n    # Wait until all worker tasks are cancelled.\n    await asyncio.gather(*tasks, return_exceptions=True)\n\n    print('====')\n    print(f'3 workers slept in parallel for {total_slept_for:.2f} seconds')\n    print(f'total expected sleep time: {total_sleep_time:.2f} seconds')\n\n\nasyncio.run(main())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:b232fd40fd16132d03bdb2fb10525729:l:sv",
+    "source": "Runners",
+    "previous": "Löpare",
+    "proposal": "Körning av program",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:65dffec88d2b26119ccdecbfee94e048:l:sv",
+    "source": "**Source code:** :source:`Lib/asyncio/runners.py`",
+    "previous": "**Källkod:** :source:`Lib/asyncio/runners.py`",
+    "proposal": "**Källkod:** :source:`Lib/asyncio/runners.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:bf38603982536ba970b48007d474b7c4:l:sv",
+    "source": "This section outlines high-level asyncio primitives to run asyncio code.",
+    "previous": "I detta avsnitt beskrivs asyncioprimitiver på hög nivå för att köra asynciokod.",
+    "proposal": "I detta avsnitt beskrivs asyncioprimitiver på hög nivå för att köra asynciokod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:35b581936dd25f4837b1f4ffcb469fd0:l:sv",
+    "source": "They are built on top of an :ref:`event loop <asyncio-event-loop>` with the aim to simplify async code usage for common wide-spread scenarios.",
+    "previous": "De är byggda ovanpå en :ref:`event loop <asyncio-event-loop>` med målet att förenkla asynkron kodanvändning för vanliga, utbredda scenarier.",
+    "proposal": "De bygger på en :ref:`händelseslinga <asyncio-event-loop>` för att förenkla användningen av asynkron kod i vanliga situationer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:4e6de913c9575a7fa829e816088934c9:l:sv",
+    "source": "Running an asyncio Program",
+    "previous": "Kör ett asyncioprogram",
+    "proposal": "Kör ett asyncioprogram",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:cf9000f5266cbc93a6e13dd0494f41f1:l:sv",
+    "source": "Execute *coro* in an asyncio event loop and return the result.",
+    "previous": "Kör *coro* i en asynciohändelseslinga och returnera resultatet.",
+    "proposal": "Kör *coro* i en asyncio-händelseslinga och returnera resultatet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:5f99b57b641e91e3fba17ddd5178d02f:l:sv",
+    "source": "The argument can be any awaitable object.",
+    "previous": "Argumentet kan vara vilket väntande objekt som helst.",
+    "proposal": "Argumentet kan vara vilket inväntningsbart objekt som helst.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:62f71397a0f0aa48ec06f0f74ef31010:l:sv",
+    "source": "This function cannot be called when another asyncio event loop is running in the same thread.",
+    "previous": "Denna funktion kan inte anropas när en annan asyncio-händelseslinga körs i samma tråd.",
+    "proposal": "Denna funktion kan inte anropas när en annan asyncio-händelseslinga körs i samma tråd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:590261a6c92e6e0d58e2a2e349ce1a27:l:sv",
+    "source": "If *debug* is ``True``, the event loop will be run in debug mode. ``False`` disables debug mode explicitly. ``None`` is used to respect the global :ref:`asyncio-debug-mode` settings.",
+    "previous": "Om *debug* är ``True`` kommer händelseslingan att köras i debug-läge. ``False`` inaktiverar debug-läget explicit. ``None`` används för att respektera de globala inställningarna för :ref:`asyncio-debug-mode`.",
+    "proposal": "Om *debug* är ``True`` körs händelseslingan i felsökningsläge. ``False`` inaktiverar uttryckligen felsökningsläget. ``None`` gör att de globala inställningarna för :ref:`asyncio-debug-mode` följs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:8595bbdca779540a26ce2fc84cf8fac1:l:sv",
+    "source": "If *loop_factory* is not ``None``, it is used to create a new event loop; otherwise :func:`asyncio.new_event_loop` is used. The loop is closed at the end. This function should be used as a main entry point for asyncio programs, and should ideally only be called once. It is recommended to use *loop_factory* to configure the event loop instead of policies. Passing :class:`asyncio.EventLoop` allows running asyncio without the policy system.",
+    "previous": "Om *loop_factory* inte är ``None`` används den för att skapa en ny händelseslinga; annars används :func:`asyncio.new_event_loop`. Slingan stängs i slutet. Denna funktion bör användas som en huvudingångspunkt för asyncioprogram och bör helst bara anropas en gång. Det rekommenderas att använda *loop_factory* för att konfigurera händelseslingan i stället för policies. Genom att skicka :class:`asyncio.EventLoop` kan man köra asyncio utan policysystemet.",
+    "proposal": "Om *loop_factory* inte är ``None`` används den för att skapa en ny händelseslinga. Annars används :func:`asyncio.new_event_loop`. Slingan stängs när funktionen avslutas. Funktionen bör användas som huvudingångspunkt för asyncio-program och bör helst bara anropas en gång. Använd helst *loop_factory* för att konfigurera händelseslingan i stället för policyer. Genom att skicka :class:`asyncio.EventLoop` kan man köra asyncio utan policysystemet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:49953ed118a545c788b1eafe2aa7b4c1:l:sv",
+    "source": "The executor is given a timeout duration of 5 minutes to shutdown. If the executor hasn't finished within that duration, a warning is emitted and the executor is closed.",
+    "previous": "Exekveraren får en timeout på 5 minuter för att stängas av. Om exekveraren inte har avslutats inom denna tid utfärdas en varning och exekveraren stängs.",
+    "proposal": "Exekveraren får 5 minuter på sig att stängas av. Om den inte har avslutats inom denna tid utfärdas en varning och exekveraren stängs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:8cd6818de3de706493f56e954533e993:l:sv",
+    "source": "Example::",
+    "previous": "Exempel::",
+    "proposal": "Exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:8281bf3fd532926a6bcfb32b8be46575:l:sv",
+    "source": "async def main():\n    await asyncio.sleep(1)\n    print('hello')\n\nasyncio.run(main())",
+    "previous": "async def main():\n    await asyncio.sleep(1)\n    skriv ut('hello')\n\nasyncio.run(main())",
+    "proposal": "async def main():\n    await asyncio.sleep(1)\n    print('hello')\n\nasyncio.run(main())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:237f166ee12137d01fef2b44c218434f:l:sv",
+    "source": "Updated to use :meth:`loop.shutdown_default_executor`.",
+    "previous": "Uppdaterad för att använda :meth:`loop.shutdown_default_executor`.",
+    "proposal": "Uppdaterad för att använda :meth:`loop.shutdown_default_executor`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:dcaa802a4d3da09ef706c631c2ab8e40:l:sv",
+    "source": "*debug* is ``None`` by default to respect the global debug mode settings.",
+    "previous": "*debug* är ``None`` som standard för att respektera de globala inställningarna för felsökningsläget.",
+    "proposal": "*debug* är ``None`` som standard för att respektera de globala inställningarna för felsökningsläget.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:413ddec10054946772b340c38ff681a5:l:sv",
+    "source": "Added *loop_factory* parameter.",
+    "previous": "Lagt till parametern *loop_factory*.",
+    "proposal": "Lagt till parametern *loop_factory*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:1279a2a6626d1a368986c76831e8f867:l:sv",
+    "source": "*coro* can be any awaitable object.",
+    "previous": "*coro* kan vara vilket väntande objekt som helst.",
+    "proposal": "*coro* kan vara vilket inväntningsbart objekt som helst.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:1f2fe4d384666c48147be7fe393d6267:l:sv",
+    "source": "The :mod:`!asyncio` policy system is deprecated and will be removed in Python 3.16; from there on, an explicit *loop_factory* is needed to configure the event loop.",
+    "previous": "Policysystemet :mod:`!asyncio` är föråldrat och kommer att tas bort i Python 3.16; från och med då behövs en explicit *loop_factory* för att konfigurera händelseslingan.",
+    "proposal": "Policysystemet för :mod:`!asyncio` är föråldrat och kommer att tas bort i Python 3.16. Därefter krävs en uttrycklig *loop_factory* för att konfigurera händelseslingan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:2c3a71ab4940ccf5a0db2b10cf862a65:l:sv",
+    "source": "Runner context manager",
+    "previous": "Kontexthanterare för löpare",
+    "proposal": "Kontexthanteraren Runner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:115fbc38eef3ace652e52db3bf5d40ad:l:sv",
+    "source": "A context manager that simplifies *multiple* async function calls in the same context.",
+    "previous": "En kontexthanterare som förenklar *flera* asynkrona funktionsanrop i samma kontext.",
+    "proposal": "En kontexthanterare som förenklar *flera* asynkrona funktionsanrop i samma kontext.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:f33f56bea9a32c37bd1eba27a4c79fd9:l:sv",
+    "source": "Sometimes several top-level async functions should be called in the same :ref:`event loop <asyncio-event-loop>` and :class:`contextvars.Context`.",
+    "previous": "Ibland bör flera asynkrona funktioner på toppnivå anropas i samma :ref:`event loop <asyncio-event-loop>` och :class:`contextvars.Context`.",
+    "proposal": "Ibland bör flera asynkrona funktioner på toppnivå anropas i samma :ref:`event loop <asyncio-event-loop>` och :class:`contextvars.Context`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:686192f32f1d11030a906f03895a9ce2:l:sv",
+    "source": "*loop_factory* could be used for overriding the loop creation. It is the responsibility of the *loop_factory* to set the created loop as the current one. By default :func:`asyncio.new_event_loop` is used and set as current event loop with :func:`asyncio.set_event_loop` if *loop_factory* is ``None``.",
+    "previous": "*loop_factory* kan användas för att åsidosätta skapandet av slingan. Det är *loop_factory*:s ansvar att ställa in den skapade loopen som den aktuella. Som standard används :func:`asyncio.new_event_loop` och ställs in som aktuell händelseslinga med :func:`asyncio.set_event_loop` om *loop_factory* är ``None``.",
+    "proposal": "*loop_factory* kan användas för att åsidosätta hur slingan skapas. Det är *loop_factory* som ansvarar för att göra den skapade slingan till den aktuella. Som standard används :func:`asyncio.new_event_loop` och den skapade slingan görs till aktuell händelseslinga med :func:`asyncio.set_event_loop` om *loop_factory* är ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:67fc8c6178c3f913ec948a9c6e1a5a4e:l:sv",
+    "source": "Basically, :func:`asyncio.run` example can be rewritten with the runner usage::",
+    "previous": "I grund och botten kan :func:`asyncio.run` -exemplet skrivas om med runner-användningen::",
+    "proposal": "Exemplet med :func:`asyncio.run` kan skrivas om med Runner::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:1e510a05562ab0e35baa52e41e5d1842:l:sv",
+    "source": "async def main():\n    await asyncio.sleep(1)\n    print('hello')\n\nwith asyncio.Runner() as runner:\n    runner.run(main())",
+    "previous": "async def main():\n    await asyncio.sleep(1)\n    skriv ut('hello')\n\nmed asyncio.Runner() som runner:\n    runner.run(main())",
+    "proposal": "async def main():\n    await asyncio.sleep(1)\n    print('hello')\n\nwith asyncio.Runner() as runner:\n    runner.run(main())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:0c6d0d9069db751b66de483cf29ee774:l:sv",
+    "source": "Execute *coro* in the embedded event loop.",
+    "previous": "Exekvera *coro* i den inbäddade händelseslingan.",
+    "proposal": "Kör *coro* i den inbäddade händelseslingan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:eac4b6ec3991a87eb9ba4aed0b2b2275:l:sv",
+    "source": "If the argument is a coroutine, it is wrapped in a Task.",
+    "previous": "Om argumentet är en coroutine paketeras det in i en Task.",
+    "proposal": "Om argumentet är en korutin omsluts det av ett Task-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:5bec186b7e3028f28ff9eb7320548be1:l:sv",
+    "source": "An optional keyword-only *context* argument allows specifying a custom :class:`contextvars.Context` for the code to run in. The runner's default context is used if context is ``None``.",
+    "previous": "Ett valfritt argument *context* som endast innehåller nyckelord gör det möjligt att ange en anpassad :class:`contextvars.Context` för koden som ska köras i. Om context är ``None`` används löparens standardkontext.",
+    "proposal": "Det valfria argumentet *context*, som endast får anges som nyckelordsargument, gör det möjligt att ange en egen :class:`contextvars.Context` att köra koden i. Om context är ``None`` används Runner-instansens standardkontext.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:a6d285756fd4dd220cf3c2ed254f9ddc:l:sv",
+    "source": "Returns the awaitable's result or raises an exception.",
+    "previous": "Returnerar awaitable-resultatet eller skapar ett undantag.",
+    "proposal": "Returnerar resultatet av det inväntningsbara objektet eller ger upphov till ett undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:cef41f4840bb876d95b657bb994d62bb:l:sv",
+    "source": "Close the runner.",
+    "previous": "Stäng löparen.",
+    "proposal": "Stäng Runner-instansen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:5e1081590f1446982b7461f9744e3976:l:sv",
+    "source": "Return the event loop associated with the runner instance.",
+    "previous": "Returnerar den händelseslinga som är associerad med runner-instansen.",
+    "proposal": "Returnera händelseslingan som hör till Runner-instansen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:a12c67e0828c4c494ec651395f2f50fc:l:sv",
+    "source": ":class:`Runner` uses the lazy initialization strategy, its constructor doesn't initialize underlying low-level structures.",
+    "previous": ":class:`Runner` använder strategin lazy initialization, dess konstruktör initierar inte underliggande strukturer på låg nivå.",
+    "proposal": ":class:`Runner` använder lat initiering. Konstruktören initierar inte underliggande lågnivåstrukturer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:efac606e6df59fefcf04e52e59758b21:l:sv",
+    "source": "Embedded *loop* and *context* are created at the :keyword:`with` body entering or the first call of :meth:`run` or :meth:`get_loop`.",
+    "previous": "Inbäddade *loop* och *context* skapas vid :keyword:`with` body entry eller vid första anropet av :meth:`run` eller :meth:`get_loop`.",
+    "proposal": "De inbäddade objekten *loop* och *context* skapas när blocket i :keyword:`with` beträds eller vid det första anropet till :meth:`run` eller :meth:`get_loop`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-runner:s:663cb467eba2a8e82bbec674db3fb3dc:l:sv",
+    "source": "Handling Keyboard Interruption",
+    "previous": "Hantering av tangentbordsavbrott",
+    "proposal": "Hantering av tangentbordsavbrott",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

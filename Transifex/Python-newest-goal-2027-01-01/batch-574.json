@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:08f05d294cc2a24dc16f14b9839b465b:l:sv",
+    "source": "Wait until a socket receives data using the :meth:`loop.create_connection` method with a protocol::",
+    "previous": "Vänta tills ett uttag tar emot data med hjälp av metoden :meth:`loop.create_connection` med protokollet::",
+    "proposal": "Vänta tills en sockel tar emot data med hjälp av metoden :meth:`loop.create_connection` och ett protokoll::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:996248b2f2fe14ca3672d9d67ea11ce0:l:sv",
+    "source": "import asyncio\nimport socket\n\n\nclass MyProtocol(asyncio.Protocol):\n\n    def __init__(self, on_con_lost):\n        self.transport = None\n        self.on_con_lost = on_con_lost\n\n    def connection_made(self, transport):\n        self.transport = transport\n\n    def data_received(self, data):\n        print(\"Received:\", data.decode())\n\n        # We are done: close the transport;\n        # connection_lost() will be called automatically.\n        self.transport.close()\n\n    def connection_lost(self, exc):\n        # The socket has been closed\n        self.on_con_lost.set_result(True)\n\n\nasync def main():\n    # Get a reference to the event loop as we plan to use\n    # low-level APIs.\n    loop = asyncio.get_running_loop()\n    on_con_lost = loop.create_future()\n\n    # Create a pair of connected sockets\n    rsock, wsock = socket.socketpair()\n\n    # Register the socket to wait for data.\n    transport, protocol = await loop.create_connection(\n        lambda: MyProtocol(on_con_lost), sock=rsock)\n\n    # Simulate the reception of data from the network.\n    loop.call_soon(wsock.send, 'abc'.encode())\n\n    try:\n        await protocol.on_con_lost\n    finally:\n        transport.close()\n        wsock.close()\n\nasyncio.run(main())",
+    "previous": "import asyncio\nimport socket\n\n\nclass MyProtocol(asyncio.Protocol):\n\n    def __init__(self, on_con_lost):\n        self.transport = None\n        self.on_con_lost = on_con_lost\n\n    def connection_made(self, transport):\n        self.transport = transport\n\n    def data_received(self, data):\n        print(\"Received:\", data.decode())\n\n        # We are done: close the transport;\n        # connection_lost() will be called automatically.\n        self.transport.close()\n\n    def connection_lost(self, exc):\n        # The socket has been closed\n        self.on_con_lost.set_result(True)\n\n\nasync def main():\n    # Get a reference to the event loop as we plan to use\n    # low-level APIs.\n    loop = asyncio.get_running_loop()\n    on_con_lost = loop.create_future()\n\n    # Create a pair of connected sockets\n    rsock, wsock = socket.socketpair()\n\n    # Register the socket to wait for data.\n    transport, protocol = await loop.create_connection(\n        lambda: MyProtocol(on_con_lost), sock=rsock)\n\n    # Simulate the reception of data from the network.\n    loop.call_soon(wsock.send, 'abc'.encode())\n\n    try:\n        await protocol.on_con_lost\n    finally:\n        transport.close()\n        wsock.close()\n\nasyncio.run(main())",
+    "proposal": "import asyncio\nimport socket\n\n\nclass MyProtocol(asyncio.Protocol):\n\n    def __init__(self, on_con_lost):\n        self.transport = None\n        self.on_con_lost = on_con_lost\n\n    def connection_made(self, transport):\n        self.transport = transport\n\n    def data_received(self, data):\n        print(\"Received:\", data.decode())\n\n        # We are done: close the transport;\n        # connection_lost() will be called automatically.\n        self.transport.close()\n\n    def connection_lost(self, exc):\n        # The socket has been closed\n        self.on_con_lost.set_result(True)\n\n\nasync def main():\n    # Get a reference to the event loop as we plan to use\n    # low-level APIs.\n    loop = asyncio.get_running_loop()\n    on_con_lost = loop.create_future()\n\n    # Create a pair of connected sockets\n    rsock, wsock = socket.socketpair()\n\n    # Register the socket to wait for data.\n    transport, protocol = await loop.create_connection(\n        lambda: MyProtocol(on_con_lost), sock=rsock)\n\n    # Simulate the reception of data from the network.\n    loop.call_soon(wsock.send, 'abc'.encode())\n\n    try:\n        await protocol.on_con_lost\n    finally:\n        transport.close()\n        wsock.close()\n\nasyncio.run(main())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:d7dc6bc55364c524864c9f496db9b893:l:sv",
+    "source": "The :ref:`watch a file descriptor for read events <asyncio_example_watch_fd>` example uses the low-level :meth:`loop.add_reader` method to register an FD.",
+    "previous": "I exemplet :ref:`watch a file descriptor for read events <asyncio_example_watch_fd>` används lågnivåmetoden :meth:`loop.add_reader` för att registrera en FD.",
+    "proposal": "I exemplet :ref:`övervaka en filbeskrivare för läshändelser <asyncio_example_watch_fd>` används lågnivåmetoden :meth:`loop.add_reader` för att registrera en filbeskrivare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:e02f109e695740bf2b8913e87dba7829:l:sv",
+    "source": "The :ref:`register an open socket to wait for data using streams <asyncio_example_create_connection-streams>` example uses high-level streams created by the :func:`open_connection` function in a coroutine.",
+    "previous": "I exemplet :ref:`registrera ett öppet uttag för att vänta på data med hjälp av strömmar <asyncio_example_create_connection-streams>` används strömmar på hög nivå som skapas av funktionen :func:`open_connection` i en coroutine.",
+    "proposal": "I exemplet :ref:`registrera en öppen sockel för att vänta på data med hjälp av strömmar <asyncio_example_create_connection-streams>` används strömmar på hög nivå som skapas av funktionen :func:`open_connection` i en korutin.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:6fd04e4ae41842c6fdf1bc0013b9a767:l:sv",
+    "source": "loop.subprocess_exec() and SubprocessProtocol",
+    "previous": "loop.subprocess_exec() och SubprocessProtocol",
+    "proposal": "loop.subprocess_exec() och SubprocessProtocol",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:ea06bf5e451558b618dfe5e8615696d8:l:sv",
+    "source": "An example of a subprocess protocol used to get the output of a subprocess and to wait for the subprocess exit.",
+    "previous": "Ett exempel på ett subprocessprotokoll som används för att få utdata från en subprocess och för att vänta på att subprocessen ska avslutas.",
+    "proposal": "Ett exempel på ett underprocessprotokoll som används för att hämta utdata från en underprocess och vänta på att den avslutas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:4cc90836b3b1daea06162a4ae0dec2db:l:sv",
+    "source": "The subprocess is created by the :meth:`loop.subprocess_exec` method::",
+    "previous": "Subprocessen skapas med metoden :meth:`loop.subprocess_exec`::",
+    "proposal": "Underprocessen skapas med metoden :meth:`loop.subprocess_exec`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-protocol:s:bc7b260a0ffc510ce6073e0e3c0b6bbb:l:sv",
+    "source": "See also the :ref:`same example <asyncio_example_create_subprocess_exec>` written using high-level APIs.",
+    "previous": "Se även :ref:`samme exempel <asyncio_example_create_subprocess_exec>` skrivet med hjälp av API:er på hög nivå.",
+    "proposal": "Se även :ref:`samma exempel <asyncio_example_create_subprocess_exec>` skrivet med API:er på hög nivå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:617680e83bf5bba8dee1f85011bbcc23:l:sv",
+    "source": "Queues",
+    "previous": "Köer",
+    "proposal": "Köer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:f50ce4232ead14e7e91b670601face15:l:sv",
+    "source": "**Source code:** :source:`Lib/asyncio/queues.py`",
+    "previous": "**Källkod:** :source:`Lib/asyncio/queues.py`",
+    "proposal": "**Källkod:** :source:`Lib/asyncio/queues.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:c90ae39caf36c79a9f23ed3fb2c9e9ba:l:sv",
+    "source": "asyncio queues are designed to be similar to classes of the :mod:`queue` module.  Although asyncio queues are not thread-safe, they are designed to be used specifically in async/await code.",
+    "previous": "asyncio-köer är utformade för att likna klasser i modulen :mod:`queue`.  Även om asyncio-köer inte är trådsäkra är de utformade för att användas specifikt i async/await-kod.",
+    "proposal": "asyncio-köer är utformade för att likna klasser i modulen :mod:`queue`.  Även om asyncio-köer inte är trådsäkra är de utformade för att användas specifikt i async/await-kod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:24cf6c81e0cc4492ac6f85bfca3afc18:l:sv",
+    "source": "See also the `Examples`_ section below.",
+    "previous": "Se även avsnittet `Examples`_ nedan.",
+    "proposal": "Se även avsnittet `Examples`_ nedan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:be189e55857ecbd2116bae0f9b31a838:l:sv",
+    "source": "Queue",
+    "previous": "Kö",
+    "proposal": "Kö",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:6e9a2c4839cc73586583ad7f483a6533:l:sv",
+    "source": "A first in, first out (FIFO) queue.",
+    "previous": "En FIFO-kö (först in, först ut).",
+    "proposal": "En FIFO-kö (först in, först ut).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:dfb66a213fd77b766fa7ac5fcf1a5fc8:l:sv",
+    "source": "If *maxsize* is less than or equal to zero, the queue size is infinite.  If it is an integer greater than ``0``, then ``await put()`` blocks when the queue reaches *maxsize* until an item is removed by :meth:`get`.",
+    "previous": "Om *maxsize* är mindre än eller lika med noll är köns storlek oändlig.  Om det är ett heltal större än ``0``, blockerar ``await put()`` när kön når *maxsize* tills ett objekt tas bort med :meth:`get`.",
+    "proposal": "Om *maxsize* är mindre än eller lika med noll är köns storlek oändlig.  Om det är ett heltal större än ``0``, blockerar ``await put()`` när kön når *maxsize* tills ett objekt tas bort med :meth:`get`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:02c87420db08a5a2bf3f86ad9cba8b86:l:sv",
+    "source": "Unlike the standard library threading :mod:`queue`, the size of the queue is always known and can be returned by calling the :meth:`qsize` method.",
+    "previous": "Till skillnad från standardbibliotekets trådning :mod:`queue` är storleken på kön alltid känd och kan returneras genom att anropa metoden :meth:`qsize`.",
+    "proposal": "Till skillnad från kön för trådar i standardbibliotekets modul :mod:`queue` är köns storlek alltid känd och kan hämtas genom att anropa metoden :meth:`qsize`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:148d54963b2c77e8304c5578330e534e:l:sv",
+    "source": "Removed the *loop* parameter.",
+    "previous": "Parametern *loop* har tagits bort.",
+    "proposal": "Parametern *loop* har tagits bort.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:154e8d6593752140c7168a090d7f3dfe:l:sv",
+    "source": "This class is :ref:`not thread safe <asyncio-multithreading>`.",
+    "previous": "Den här klassen är :ref:`inte trådsäker <asyncio-multithreading>`.",
+    "proposal": "Den här klassen är :ref:`inte trådsäker <asyncio-multithreading>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:cb8ba4fa16d6133b812ec1341345d702:l:sv",
+    "source": "Number of items allowed in the queue.",
+    "previous": "Antal objekt som tillåts i kön.",
+    "proposal": "Antal objekt som tillåts i kön.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:dd5e135122408f372a22e55dc65d8082:l:sv",
+    "source": "Return ``True`` if the queue is empty, ``False`` otherwise.",
+    "previous": "Returnerar ``True`` om kön är tom, annars ``False``.",
+    "proposal": "Returnerar ``True`` om kön är tom, annars ``False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:9c5f44152b8e3dd14231c819518b7ab9:l:sv",
+    "source": "Return ``True`` if there are :attr:`maxsize` items in the queue.",
+    "previous": "Returnerar ``True`` om det finns :attr:`maxsize` objekt i kön.",
+    "proposal": "Returnerar ``True`` om det finns :attr:`maxsize` objekt i kön.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:2d3ae5460a1748550e0bb3eb85742b5e:l:sv",
+    "source": "If the queue was initialized with ``maxsize=0`` (the default), then :meth:`full` never returns ``True``.",
+    "previous": "Om kön initialiserades med ``maxsize=0`` (standard) returnerar :meth:`full` aldrig ``True``.",
+    "proposal": "Om kön initialiserades med ``maxsize=0`` (standard) returnerar :meth:`full` aldrig ``True``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:3c1dc4676451808d709f577bdd70f407:l:sv",
+    "source": "Remove and return an item from the queue. If queue is empty, wait until an item is available.",
+    "previous": "Ta bort och returnera ett objekt från kön. Om kön är tom, vänta tills ett objekt är tillgängligt.",
+    "proposal": "Ta bort och returnera ett objekt från kön. Om kön är tom, vänta tills ett objekt är tillgängligt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:04a909c2fecedbcf9d2372df26cc766f:l:sv",
+    "source": "Raises :exc:`QueueShutDown` if the queue has been shut down and is empty, or if the queue has been shut down immediately.",
+    "previous": "Utlöser :exc:`QueueShutDown` om kön har stängts av och är tom, eller om kön har stängts av omedelbart.",
+    "proposal": "Ger upphov till :exc:`QueueShutDown` om kön har stängts av och är tom, eller om kön har stängts av omedelbart.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:257a77a3b9b0d039e3cb331523fda29f:l:sv",
+    "source": "Return an item if one is immediately available, else raise :exc:`QueueEmpty`.",
+    "previous": "Returnera ett objekt om det finns ett omedelbart tillgängligt, annars uppstår :exc:`QueueEmpty`.",
+    "proposal": "Returnera ett objekt om det finns ett omedelbart tillgängligt, annars uppstår :exc:`QueueEmpty`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:3c26bcdf8d2ff7f12da1b27c7df39dce:l:sv",
+    "source": "Block until all items in the queue have been received and processed.",
+    "previous": "Blockera tills alla artiklar i kön har tagits emot och behandlats.",
+    "proposal": "Blockera tills alla objekt i kön har tagits emot och behandlats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:cba9c06816397686f3c20509e3d15f16:l:sv",
+    "source": "The count of unfinished tasks goes up whenever an item is added to the queue. The count goes down whenever a consumer coroutine calls :meth:`task_done` to indicate that the item was retrieved and all work on it is complete.  When the count of unfinished tasks drops to zero, :meth:`join` unblocks.",
+    "previous": "Antalet oavslutade uppgifter ökar varje gång ett objekt läggs till i kön. Antalet sjunker när en consumer coroutine anropar :meth:`task_done` för att ange att objektet har hämtats och att allt arbete med det är slutfört.  När antalet oavslutade uppgifter sjunker till noll avblockeras :meth:`join`.",
+    "proposal": "Antalet oavslutade uppgifter ökar varje gång ett objekt läggs till i kön. Antalet minskar när en konsumentkorutin anropar :meth:`task_done` för att ange att objektet har hämtats och att allt arbete med det är slutfört. När antalet oavslutade uppgifter når noll avblockeras :meth:`join`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:7ad051345f253fcfbd5ef5512c7d5712:l:sv",
+    "source": "Put an item into the queue. If the queue is full, wait until a free slot is available before adding the item.",
+    "previous": "Lägg till ett objekt i kön. Om kön är full väntar du tills en ledig plats finns tillgänglig innan du lägger till objektet.",
+    "proposal": "Lägg till ett objekt i kön. Om kön är full, vänta tills det finns en ledig plats innan objektet läggs till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:a1ba7828a702c6a6ce030809f32cd33d:l:sv",
+    "source": "Raises :exc:`QueueShutDown` if the queue has been shut down.",
+    "previous": "Utlöser :exc:`QueueShutDown` om kön har stängts av.",
+    "proposal": "Ger upphov till :exc:`QueueShutDown` om kön har stängts av.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:c74ec7d2738ae865a3ccf16d1bb6f199:l:sv",
+    "source": "Put an item into the queue without blocking.",
+    "previous": "Lägg in ett objekt i kön utan att blockera.",
+    "proposal": "Lägg in ett objekt i kön utan att blockera.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:8ca3a758bad897a18f1126ac65aae9f6:l:sv",
+    "source": "If no free slot is immediately available, raise :exc:`QueueFull`.",
+    "previous": "Om ingen ledig plats finns omedelbart tillgänglig, uppstår :exc:`QueueFull`.",
+    "proposal": "Om ingen ledig plats finns omedelbart tillgänglig, uppstår :exc:`QueueFull`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:121c9dc13ea8ccaa95778cc4991a1d36:l:sv",
+    "source": "Return the number of items in the queue.",
+    "previous": "Returnerar antalet objekt i kön.",
+    "proposal": "Returnerar antalet objekt i kön.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:a8a8a4e9005e0cb56cc372104cc6e3e9:l:sv",
+    "source": "Indicate that a formerly enqueued work item is complete.",
+    "previous": "Anger att ett arbetsobjekt som tidigare var i kö är klart.",
+    "proposal": "Ange att ett tidigare köat arbetsobjekt är färdigbehandlat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:a1111e0530652618bac1f3466ca77298:l:sv",
+    "source": "Used by queue consumers. For each :meth:`~Queue.get` used to fetch a work item, a subsequent call to :meth:`task_done` tells the queue that the processing on the work item is complete.",
+    "previous": "Används av köanvändare. För varje :meth:`~Queue.get` som används för att hämta ett arbetsobjekt, talar ett efterföljande anrop till :meth:`task_done` om för kön att bearbetningen av arbetsobjektet är klar.",
+    "proposal": "Används av dem som hämtar objekt ur kön. För varje :meth:`~Queue.get` som används för att hämta ett arbetsobjekt anger ett efterföljande anrop till :meth:`task_done` för kön att bearbetningen av arbetsobjektet är klar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:f22e7c4b7ec814c374d6c15c691596de:l:sv",
+    "source": "If a :meth:`join` is currently blocking, it will resume when all items have been processed (meaning that a :meth:`task_done` call was received for every item that had been :meth:`~Queue.put` into the queue).",
+    "previous": "Om en :meth:`join` för närvarande blockeras, kommer den att återupptas när alla objekt har bearbetats (vilket innebär att ett :meth:`task_done`\\-anrop mottogs för varje objekt som hade :meth:`~Queue.put` i kön).",
+    "proposal": "Om :meth:`join` för närvarande blockerar återupptas den när alla objekt har bearbetats (det vill säga när ett anrop till :meth:`task_done` har gjorts för varje objekt som lagts i kön med :meth:`~Queue.put`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:1a2bce6f7e86b8dba4b9efc1063ed3bc:l:sv",
+    "source": "Raises :exc:`ValueError` if called more times than there were items placed in the queue.",
+    "previous": "Utlöser :exc:`ValueError` om den anropas fler gånger än det finns objekt i kön.",
+    "proposal": "Ger upphov till :exc:`ValueError` om metoden anropas fler gånger än antalet objekt som lagts i kön.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:bd5097c48ee9df3c30070317ae644033:l:sv",
+    "source": "Priority Queue",
+    "previous": "Prioriterad kö",
+    "proposal": "Prioriterad kö",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:fde7a04610b2aee5c92c2c247f585caa:l:sv",
+    "source": "A variant of :class:`Queue`; retrieves entries in priority order (lowest first).",
+    "previous": "En variant av :class:`Queue`; hämtar poster i prioritetsordning (lägst först).",
+    "proposal": "En variant av :class:`Queue`; hämtar poster i prioritetsordning (lägst först).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:c047e52382f3668749173783db1f7fa3:l:sv",
+    "source": "Entries are typically tuples of the form ``(priority_number, data)``.",
+    "previous": "Posterna är vanligtvis tupler av formen ``(priority_number, data)``.",
+    "proposal": "Posterna är vanligtvis tupler av formen ``(priority_number, data)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-queue:s:03f63c317df3ac92559b31a0c39d25b7:l:sv",
+    "source": "LIFO Queue",
+    "previous": "LIFO-kö",
+    "proposal": "LIFO-kö",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
