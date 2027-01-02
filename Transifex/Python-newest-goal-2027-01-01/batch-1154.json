@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:10789d9e38184020aa2d8849c8fcd217:l:sv",
+    "source": ":data:`TypeAlias` is deprecated in favor of the :keyword:`type` statement, which creates instances of :class:`TypeAliasType` and which natively supports forward references. Note that while :data:`TypeAlias` and :class:`TypeAliasType` serve similar purposes and have similar names, they are distinct and the latter is not the type of the former. Removal of :data:`TypeAlias` is not currently planned, but users are encouraged to migrate to :keyword:`type` statements.",
+    "previous": ":data:`TypeAlias` är avfört till förmån för :keyword:`type`\\-satsen, som skapar instanser av :class:`TypeAliasType` och som stöder framåtriktade referenser. Observera att även om :data:`TypeAlias` och :class:`TypeAliasType` tjänar liknande syften och har liknande namn, är de distinkta och den senare är inte typen av den förra. Avlägsnande av :data:`TypeAlias` är för närvarande inte planerat, men användare uppmuntras att migrera till :keyword:`type`\\-satser.",
+    "proposal": ":data:`TypeAlias` är utfasat till förmån för :keyword:`type`\\-satsen, som skapar instanser av :class:`TypeAliasType` och som stöder framåtriktade referenser. Observera att även om :data:`TypeAlias` och :class:`TypeAliasType` tjänar liknande syften och har liknande namn, är de distinkta och den senare är inte typen av den förra. Avlägsnande av :data:`TypeAlias` är för närvarande inte planerat, men användare uppmuntras att migrera till :keyword:`type`\\-satser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:f3960618f9a7f1e3af87da6ce27e8fba:l:sv",
+    "source": "Special forms",
+    "previous": "Särskilda formulär",
+    "proposal": "Särskilda former",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:7da92f0816ea2449e43feda148951716:l:sv",
+    "source": "These can be used as types in annotations. They all support subscription using ``[]``, but each has a unique syntax.",
+    "previous": "Dessa kan användas som typer i annoteringar. De stöder alla prenumeration med hjälp av ``[]``, men varje har en unik syntax.",
+    "proposal": "Dessa kan användas som typer i annoteringar. De stöder alla indexering med typargument med hjälp av ``[]``, men varje har en unik syntax.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:92da2781d075e0c694b22480e3b1178f:l:sv",
+    "source": "Union type; ``Union[X, Y]`` is equivalent to ``X | Y`` and means either X or Y.",
+    "previous": "Unionstyp; ``Union[X, Y]`` är ekvivalent med ``X | Y`` och betyder antingen X eller Y.",
+    "proposal": "Unionstyp; ``Union[X, Y]`` är ekvivalent med ``X | Y`` och betyder antingen X eller Y.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:d000f1916ab11cdac24950a739b8cea4:l:sv",
+    "source": "To define a union, use e.g. ``Union[int, str]`` or the shorthand ``int | str``. Using that shorthand is recommended. Details:",
+    "previous": "För att definiera en union, använd t.ex. ``Union[int, str]`` eller kortformen ``int | str``. Det är rekommenderat att använda den kortformen. Mer information:",
+    "proposal": "För att definiera en union, använd t.ex. ``Union[int, str]`` eller kortformen ``int | str``. Det är rekommenderat att använda den kortformen. Mer information:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:5fe2ea0e05c2da950ffc2fe7da36be46:l:sv",
+    "source": "The arguments must be types and there must be at least one.",
+    "previous": "Argumenten måste vara typer och det måste finnas minst ett.",
+    "proposal": "Argumenten måste vara typer och det måste finnas minst ett.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:abbacf0cd0d3882b36dfb72a123a46b6:l:sv",
+    "source": "Unions of unions are flattened, e.g.::",
+    "previous": "Unioner av unioner är tillplattade, t.ex.::",
+    "proposal": "Unioner av unioner är tillplattade, t.ex.::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:ce2af8a87d89cb1a25c8e3277c96f83b:l:sv",
+    "source": "Union[Union[int, str], float] == Union[int, str, float]",
+    "previous": "Union[Union[int, str], float] == Union[int, str, float]",
+    "proposal": "Union[Union[int, str], float] == Union[int, str, float]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:339183e333af18135eb9d225061a6722:l:sv",
+    "source": "However, this does not apply to unions referenced through a type alias, to avoid forcing evaluation of the underlying :class:`TypeAliasType`::",
+    "previous": "Detta gäller dock inte för unioner som refereras till via ett typalias, för att undvika att tvinga fram en utvärdering av den underliggande :class:`TypeAliasType`::",
+    "proposal": "Detta gäller dock inte för unioner som refereras till via ett typalias, för att undvika att tvinga fram en utvärdering av den underliggande :class:`TypeAliasType`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:e7883df6c9aaee75c0dda5b84b7cc441:l:sv",
+    "source": "type A = Union[int, str]\nUnion[A, float] != Union[int, str, float]",
+    "previous": "typ A = Union[int, str]\nUnion[A, float] != Union[int, str, float]",
+    "proposal": "type A = Union[int, str]\nUnion[A, float] != Union[int, str, float]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:9862e40ae56957c59aa1572fb8a5bf6c:l:sv",
+    "source": "Unions of a single argument vanish, e.g.::",
+    "previous": "Sammanslutningar av ett enda argument försvinner, t.ex.::",
+    "proposal": "Unioner med ett enda argument förenklas, t.ex.::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:bc5d4cabdfc98d9b87cf1bd1a3f9646a:l:sv",
+    "source": "Union[int] == int  # The constructor actually returns int",
+    "previous": "Union[int] == int # Konstruktören returnerar faktiskt int",
+    "proposal": "Union[int] == int  # Konstruktorn returnerar faktiskt int",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:655017ec5f9921a567938f6ebae1bbe2:l:sv",
+    "source": "Redundant arguments are skipped, e.g.::",
+    "previous": "Överflödiga argument hoppas över, t.ex.::",
+    "proposal": "Överflödiga argument hoppas över, t.ex.::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:26e26104c6bfbc2b8b7528653ac0f579:l:sv",
+    "source": "Union[int, str, int] == Union[int, str] == int | str",
+    "previous": "Union[int, str, int] == Union[int, str] == int | str",
+    "proposal": "Union[int, str, int] == Union[int, str] == int | str",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:5e7708f0226aa448a1c82a8d3d5db5c6:l:sv",
+    "source": "When comparing unions, the argument order is ignored, e.g.::",
+    "previous": "Vid jämförelse av unioner ignoreras argumentordningen, t.ex.::",
+    "proposal": "Vid jämförelse av unioner ignoreras argumentordningen, t.ex.::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:7f51b6a110989a4cb42ca16fe32b9f9e:l:sv",
+    "source": "Union[int, str] == Union[str, int]",
+    "previous": "Union[int, str] == Union[str, int]",
+    "proposal": "Union[int, str] == Union[str, int]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:09d9b2eca631c396980550e26341ba6e:l:sv",
+    "source": "You cannot subclass or instantiate a ``Union``.",
+    "previous": "Du kan inte underklassa eller instansiera en ``Union``.",
+    "proposal": "Du kan inte underklassa eller instansiera en ``Union``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:aac6ba6775b15ddc475bd19ad8c749e3:l:sv",
+    "source": "You cannot write ``Union[X][Y]``.",
+    "previous": "Du kan inte skriva ``Union[X][Y]``.",
+    "proposal": "Du kan inte skriva ``Union[X][Y]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:4b87531a8a5c73b3fc0dae1c30b070b9:l:sv",
+    "source": "Don't remove explicit subclasses from unions at runtime.",
+    "previous": "Ta inte bort explicita underklasser från unioner vid körning.",
+    "proposal": "Ta inte bort explicita underklasser från unioner vid körning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:599d58c50f2131acbbf54dc9061d2395:l:sv",
+    "source": "Unions can now be written as ``X | Y``. See :ref:`union type expressions<types-union>`.",
+    "previous": "Unioner kan nu skrivas som ``X | Y``. Se :ref:`unionstyputtryck<types-union>`.",
+    "proposal": "Unioner kan nu skrivas som ``X | Y``. Se :ref:`unionstyputtryck<types-union>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:108c2dd73be43e5d3ea5121330f7ec9d:l:sv",
+    "source": ":class:`types.UnionType` is now an alias for :class:`Union`, and both ``Union[int, str]`` and ``int | str`` create instances of the same class. To check whether an object is a ``Union`` at runtime, use ``isinstance(obj, Union)``. For compatibility with earlier versions of Python, use ``get_origin(obj) is typing.Union or get_origin(obj) is types.UnionType``.",
+    "previous": ":class:`types.UnionType` är nu ett alias för :class:`Union`, och både ``Union[int, str]`` och ``int | str`` skapar instanser av samma klass. För att kontrollera om ett objekt är en ``Union`` vid runtime, använd ``isinstance(obj, Union)``. För kompatibilitet med tidigare versioner av Python, använd ``get_origin(obj) is typing.Union or get_origin(obj) is types.UnionType``.",
+    "proposal": ":class:`types.UnionType` är nu ett alias för :class:`Union`, och både ``Union[int, str]`` och ``int | str`` skapar instanser av samma klass. För att kontrollera om ett objekt är en ``Union`` vid runtime, använd ``isinstance(obj, Union)``. För kompatibilitet med tidigare versioner av Python, använd ``get_origin(obj) is typing.Union or get_origin(obj) is types.UnionType``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:b36273079698c0ffa04271bfddd02012:l:sv",
+    "source": "``Optional[X]`` is equivalent to ``X | None`` (or ``Union[X, None]``).",
+    "previous": "``Optional[X]`` är ekvivalent med ``X | None`` (eller ``Union[X, None]``).",
+    "proposal": "``Optional[X]`` är ekvivalent med ``X | None`` (eller ``Union[X, None]``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:23f736638aecf958dde1c6e6e600216e:l:sv",
+    "source": "Note that this is not the same concept as an optional argument, which is one that has a default.  An optional argument with a default does not require the ``Optional`` qualifier on its type annotation just because it is optional. For example::",
+    "previous": "Observera att detta inte är samma koncept som ett optionellt argument, vilket är ett argument som har en default.  Ett valfritt argument med en standard kräver inte ``Optional`` kvalifieraren på sin typannotering bara för att det är valfritt. Till exempel::",
+    "proposal": "Observera att detta skiljer sig från ett valfritt argument, som har ett standardvärde. Ett valfritt argument med ett standardvärde behöver ingen ``Optional``-kvalificerare i typannoteringen enbart för att argumentet är valfritt. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:e2965828bf68e8ca242bd6e7032641cb:l:sv",
+    "source": "def foo(arg: int = 0) -> None:\n    ...",
+    "previous": "def foo(arg: int = 0) -> None:\n    ...",
+    "proposal": "def foo(arg: int = 0) -> None:\n    ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:c40b684b0a3a33b3144bdbf7a79870a0:l:sv",
+    "source": "On the other hand, if an explicit value of ``None`` is allowed, the use of ``Optional`` is appropriate, whether the argument is optional or not. For example::",
+    "previous": "Å andra sidan, om ett explicit värde av ``None`` är tillåtet, är användningen av ``Optional`` lämplig, oavsett om argumentet är valfritt eller inte. Till exempel::",
+    "proposal": "Å andra sidan, om ett explicit värde av ``None`` är tillåtet, är användningen av ``Optional`` lämplig, oavsett om argumentet är valfritt eller inte. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:9d2b40895e466d16b3faf1f4a7a12ba3:l:sv",
+    "source": "def foo(arg: Optional[int] = None) -> None:\n    ...",
+    "previous": "def foo(arg: Valfritt[int] = Ingen) -> Ingen:\n    ...",
+    "proposal": "def foo(arg: Optional[int] = None) -> None:\n    ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:eecd6e25bb856bfa4a267c76097fcfbb:l:sv",
+    "source": "Optional can now be written as ``X | None``. See :ref:`union type expressions<types-union>`.",
+    "previous": "Optional kan nu skrivas som ``X | None``. Se :ref:`unionstyputtryck<types-union>`.",
+    "proposal": "Optional kan nu skrivas som ``X | None``. Se :ref:`unionstyputtryck<types-union>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:9a70a20b7d8b65ab30870de989ea7e70:l:sv",
+    "source": "Special form for annotating higher-order functions.",
+    "previous": "Särskilt formulär för annotering av funktioner av högre ordning.",
+    "proposal": "Särskild form för annotering av funktioner av högre ordning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:2826ba424c97bb1402c97252c3aeef7c:l:sv",
+    "source": "For example, to annotate a decorator ``with_lock`` which provides a :class:`threading.Lock` to the decorated function,  ``Concatenate`` can be used to indicate that ``with_lock`` expects a callable which takes in a ``Lock`` as the first argument, and returns a callable with a different type signature.  In this case, the :class:`ParamSpec` indicates that the returned callable's parameter types are dependent on the parameter types of the callable being passed in::",
+    "previous": "Till exempel, för att annotera en dekorator ``with_lock`` som tillhandahåller en :class:`threading.Lock` till den dekorerade funktionen, kan ``Concatenate`` användas för att indikera att ``with_lock`` förväntar sig en anropbar som tar in en ``Lock`` som första argument, och returnerar en anropbar med en annan typsignatur.  I detta fall indikerar :class:`ParamSpec` att parametertyperna för den returnerade anropbara är beroende av parametertyperna för den anropbara som skickas in::",
+    "proposal": "För att till exempel annotera en dekorator ``with_lock`` som tillhandahåller en :class:`threading.Lock` till den dekorerade funktionen kan ``Concatenate`` ange att ``with_lock`` förväntar sig ett anropbart objekt som tar ett ``Lock`` som första argument och returnerar ett anropbart objekt med en annan typsignatur. Här anger :class:`ParamSpec` att det returnerade objektets parametertyper beror på parametertyperna för objektet som skickas in::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:e64ed5fbff3b24a988bd19938cc01f73:l:sv",
+    "source": "from collections.abc import Callable\nfrom threading import Lock\nfrom typing import Concatenate\n\n# Use this lock to ensure that only one thread is executing a function\n# at any time.\nmy_lock = Lock()\n\ndef with_lock[**P, R](f: Callable[Concatenate[Lock, P], R]) -> Callable[P, R]:\n    '''A type-safe decorator which provides a lock.'''\n    def inner(*args: P.args, **kwargs: P.kwargs) -> R:\n        # Provide the lock as the first argument.\n        return f(my_lock, *args, **kwargs)\n    return inner\n\n@with_lock\ndef sum_threadsafe(lock: Lock, numbers: list[float]) -> float:\n    '''Add a list of numbers together in a thread-safe manner.'''\n    with lock:\n        return sum(numbers)\n\n# We don't need to pass in the lock ourselves thanks to the decorator.\nsum_threadsafe([1.1, 2.2, 3.3])",
+    "previous": "from collections.abc import Callable\nfrom threading import Lock\nfrom typing import Concatenate\n\n# Use this lock to ensure that only one thread is executing a function\n# at any time.\nmy_lock = Lock()\n\ndef with_lock[**P, R](f: Callable[Concatenate[Lock, P], R]) -> Callable[P, R]:\n    '''A type-safe decorator which provides a lock.'''\n    def inner(*args: P.args, **kwargs: P.kwargs) -> R:\n        # Provide the lock as the first argument.\n        return f(my_lock, *args, **kwargs)\n    return inner\n\n@with_lock\ndef sum_threadsafe(lock: Lock, numbers: list[float]) -> float:\n    '''Add a list of numbers together in a thread-safe manner.'''\n    with lock:\n        return sum(numbers)\n\n# We don't need to pass in the lock ourselves thanks to the decorator.\nsum_threadsafe([1.1, 2.2, 3.3])",
+    "proposal": "from collections.abc import Callable\nfrom threading import Lock\nfrom typing import Concatenate\n\n# Use this lock to ensure that only one thread is executing a function\n# at any time.\nmy_lock = Lock()\n\ndef with_lock[**P, R](f: Callable[Concatenate[Lock, P], R]) -> Callable[P, R]:\n    '''A type-safe decorator which provides a lock.'''\n    def inner(*args: P.args, **kwargs: P.kwargs) -> R:\n        # Provide the lock as the first argument.\n        return f(my_lock, *args, **kwargs)\n    return inner\n\n@with_lock\ndef sum_threadsafe(lock: Lock, numbers: list[float]) -> float:\n    '''Add a list of numbers together in a thread-safe manner.'''\n    with lock:\n        return sum(numbers)\n\n# We don't need to pass in the lock ourselves thanks to the decorator.\nsum_threadsafe([1.1, 2.2, 3.3])",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:e217b4c987b0a88a5fcc2cd4b4fdc5ce:l:sv",
+    "source": ":pep:`612` -- Parameter Specification Variables (the PEP which introduced ``ParamSpec`` and ``Concatenate``)",
+    "previous": ":pep:`612` -- Variabler för parameterspecifikation (PEP:n som introducerade ``ParamSpec`` och ``Concatenate``)",
+    "proposal": ":pep:`612` -- Variabler för parameterspecifikation (PEP:n som introducerade ``ParamSpec`` och ``Concatenate``)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:af91478a774981c5b48c67508deb8d07:l:sv",
+    "source": ":ref:`annotating-callables`",
+    "previous": ":ref:`annotating-callables`",
+    "proposal": ":ref:`annotating-callables`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:2f38bf2bc0abe57198a416503e55b624:l:sv",
+    "source": "Special typing form to define \"literal types\".",
+    "previous": "Särskild typform för att definiera \"bokstavstyper\".",
+    "proposal": "Särskild typform för att definiera \"bokstavstyper\".",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:99ee23b1f7c3812588e0f21823f0909c:l:sv",
+    "source": "``Literal`` can be used to indicate to type checkers that the annotated object has a value equivalent to one of the provided literals.",
+    "previous": "``Literal`` kan användas för att indikera för typkontrollanter att det annoterade objektet har ett värde som motsvarar en av de angivna litteralerna.",
+    "proposal": "``Literal`` kan användas för att indikera för typkontrollanter att det annoterade objektet har ett värde som motsvarar en av de angivna litteralerna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:8e412068f9c444aae54aa72271f42a18:l:sv",
+    "source": "def validate_simple(data: Any) -> Literal[True]:  # always returns True\n    ...\n\ntype Mode = Literal['r', 'rb', 'w', 'wb']\ndef open_helper(file: str, mode: Mode) -> str:\n    ...\n\nopen_helper('/some/path', 'r')      # Passes type check\nopen_helper('/other/path', 'typo')  # Error in type checker",
+    "previous": "def validate_simple(data: Any) -> Literal[True]:  # returnerar alltid True\n    ...\n\ntype Mode = Literal['r', 'rb', 'w', 'wb']\ndef open_helper(file: str, mode: Mode) -> str:\n    ...\n\nopen_helper('/some/path', 'r') # Klarar typkontroll\nopen_helper('/other/path', 'typo') # Fel i typkontrollen",
+    "proposal": "def validate_simple(data: Any) -> Literal[True]:  # always returns True\n    ...\n\ntype Mode = Literal['r', 'rb', 'w', 'wb']\ndef open_helper(file: str, mode: Mode) -> str:\n    ...\n\nopen_helper('/some/path', 'r')      # Passes type check\nopen_helper('/other/path', 'typo')  # Error in type checker",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:e18111d2f2e8406b7d832f306bdecb58:l:sv",
+    "source": "``Literal[...]`` cannot be subclassed. At runtime, an arbitrary value is allowed as type argument to ``Literal[...]``, but type checkers may impose restrictions. See :pep:`586` for more details about literal types.",
+    "previous": "``Literal[...]`` kan inte underklassas. Vid körning tillåts ett godtyckligt värde som typargument till ``Literal[...]``, men typkontrollanter kan införa restriktioner. Se :pep:`586` för mer information om litterala typer.",
+    "proposal": "``Literal[...]`` kan inte underklassas. Vid körning tillåts ett godtyckligt värde som typargument till ``Literal[...]``, men typkontrollanter kan införa restriktioner. Se :pep:`586` för mer information om litterala typer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:ce887b4475e5fcb5441a8d4c56cfa3bc:l:sv",
+    "source": "Additional details:",
+    "previous": "Ytterligare detaljer:",
+    "proposal": "Ytterligare detaljer:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:6fb6d995aaa1adc15bb26101f07534d1:l:sv",
+    "source": "The arguments must be literal values and there must be at least one.",
+    "previous": "Argumenten måste vara bokstavliga värden och det måste finnas minst ett.",
+    "proposal": "Argumenten måste vara bokstavliga värden och det måste finnas minst ett.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:7d2a1f02fa7dc40d714909ae5bfca110:l:sv",
+    "source": "Nested ``Literal`` types are flattened, e.g.::",
+    "previous": "Nästlade ``Literal``\\-typer plattas ut, t.ex.::",
+    "proposal": "Nästlade ``Literal``\\-typer plattas ut, t.ex.::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:0229ad0a424a6f7c2e1b68324982023c:l:sv",
+    "source": "assert Literal[Literal[1, 2], 3] == Literal[1, 2, 3]",
+    "previous": "assert Literal[Literal[1, 2], 3] == Literal[1, 2, 3]",
+    "proposal": "assert Literal[Literal[1, 2], 3] == Literal[1, 2, 3]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
