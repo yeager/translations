@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:d1db6e576f2472862af90c73d7ea49ce:l:sv",
+    "source": "The *family*, *proto*, *flags*, *reuse_address*, *reuse_port*, *allow_broadcast*, and *sock* parameters were added.",
+    "previous": "Parametrarna *family*, *proto*, *flags*, *reuse_address*, *reuse_port*, *allow_broadcast* och *sock* har lagts till.",
+    "proposal": "Parametrarna *family*, *proto*, *flags*, *reuse_address*, *reuse_port*, *allow_broadcast* och *sock* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:2726c85c3b2ab6259ca865ccf9246087:l:sv",
+    "source": "Added support for Windows.",
+    "previous": "Stöd för Windows har lagts till.",
+    "proposal": "Stöd för Windows har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:47404b6f911d399168dcebd99e093da2:l:sv",
+    "source": "The *reuse_address* parameter is no longer supported, as using :ref:`socket.SO_REUSEADDR <socket-unix-constants>` poses a significant security concern for UDP. Explicitly passing ``reuse_address=True`` will raise an exception.",
+    "previous": "Parametern *reuse_address* stöds inte längre, eftersom användning av :ref:`socket.SO_REUSEADDR <socket-unix-constants>` utgör ett betydande säkerhetsproblem för UDP. Om du uttryckligen skickar ``reuse_address=True`` kommer ett undantag att uppstå.",
+    "proposal": "Parametern *reuse_address* stöds inte längre, eftersom användning av :ref:`socket.SO_REUSEADDR <socket-unix-constants>` utgör ett betydande säkerhetsproblem för UDP. Om du uttryckligen skickar ``reuse_address=True`` kommer ett undantag att uppstå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:3efe3d70f55ee6de706f424965876732:l:sv",
+    "source": "When multiple processes with differing UIDs assign sockets to an identical UDP socket address with ``SO_REUSEADDR``, incoming packets can become randomly distributed among the sockets.",
+    "previous": "När flera processer med olika UID:er tilldelar uttag till en identisk UDP-socketadress med ``SO_REUSEADDR`` kan inkommande paket fördelas slumpmässigt mellan uttagen.",
+    "proposal": "När flera processer med olika UID:er tilldelar socklar till samma UDP-socketadress med ``SO_REUSEADDR`` kan inkommande paket fördelas slumpmässigt mellan socklarna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:b1ad78e4a41578549d441bd888626b61:l:sv",
+    "source": "For supported platforms, *reuse_port* can be used as a replacement for similar functionality. With *reuse_port*, :ref:`socket.SO_REUSEPORT <socket-unix-constants>` is used instead, which specifically prevents processes with differing UIDs from assigning sockets to the same socket address.",
+    "previous": "För plattformar som stöds kan *reuse_port* användas som ersättning för liknande funktionalitet. Med *reuse_port* används istället :ref:`socket.SO_REUSEPORT <socket-unix-constants>`, vilket specifikt förhindrar att processer med olika UID:n tilldelar uttag till samma uttagsadress.",
+    "proposal": "På plattformar som stöder det kan *reuse_port* användas för liknande funktionalitet. Med *reuse_port* används i stället :ref:`socket.SO_REUSEPORT <socket-unix-constants>`, vilket förhindrar att processer med olika UID:er tilldelar socklar till samma socketadress.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:7ba3bca5bb8324b08cd4da2ca86d60c8:l:sv",
+    "source": "The *reuse_address* parameter, disabled since Python 3.8.1, 3.7.6 and 3.6.10, has been entirely removed.",
+    "previous": "Parametern *reuse_address*, som varit inaktiverad sedan Python 3.8.1, 3.7.6 och 3.6.10, har tagits bort helt.",
+    "proposal": "Parametern *reuse_address*, som varit inaktiverad sedan Python 3.8.1, 3.7.6 och 3.6.10, har tagits bort helt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:fc63704a58779efa72235084fa2ff8ce:l:sv",
+    "source": "Create a Unix connection.",
+    "previous": "Skapa en Unix-anslutning.",
+    "proposal": "Skapa en Unix-anslutning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:7a1fa9f08b06a1c76e77a76b6dfd22ce:l:sv",
+    "source": "The socket family will be :py:const:`~socket.AF_UNIX`; socket type will be :py:const:`~socket.SOCK_STREAM`.",
+    "previous": "Socket-familjen är :py:const:`~socket.AF_UNIX`; socket-typen är :py:const:`~socket.SOCK_STREAM`.",
+    "proposal": "Socket-familjen är :py:const:`~socket.AF_UNIX`; socket-typen är :py:const:`~socket.SOCK_STREAM`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:2eecd05ddba294b96a7fe2c5c1794b07:l:sv",
+    "source": "*path* is the name of a Unix domain socket and is required, unless a *sock* parameter is specified.  Abstract Unix sockets, :class:`str`, :class:`bytes`, and :class:`~pathlib.Path` paths are supported.",
+    "previous": "*path* är namnet på ett Unix-domänuttag och är obligatoriskt om inte parametern *sock* har angetts.  Abstrakta Unix-sockets, :class:`str`, :class:`bytes` och :class:`~pathlib.Path`\\-sökvägar stöds.",
+    "proposal": "*path* är namnet på en Unix-domänsocket och är obligatoriskt om inte parametern *sock* anges. Abstrakta Unix-socklar och sökvägar av typen :class:`str`, :class:`bytes` eller :class:`~pathlib.Path` stöds.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:4a8521b105d0dc1521fa06fbdfb51f90:l:sv",
+    "source": "See the documentation of the :meth:`loop.create_connection` method for information about arguments to this method.",
+    "previous": "Se dokumentationen för metoden :meth:`loop.create_connection` för information om argument till denna metod.",
+    "proposal": "Se dokumentationen för metoden :meth:`loop.create_connection` för information om argument till denna metod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:8c751c4aab0db0b811cdfbddf0b4ea56:l:sv",
+    "source": "Availability",
+    "previous": "Tillgänglighet",
+    "proposal": "Tillgänglighet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:093e682ad3e11716c3f75a3aff9d40d1:l:sv",
+    "source": "Added the *ssl_handshake_timeout* parameter. The *path* parameter can now be a :term:`path-like object`.",
+    "previous": "Parametern *ssl_handshake_timeout* har lagts till. Parametern *path* kan nu vara en :term:`path-like object`.",
+    "proposal": "Parametern *ssl_handshake_timeout* har lagts till. Parametern *path* kan nu vara en :term:`path-like object`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:8f6f2f89c2790052458f6f7d385b0713:l:sv",
+    "source": "Creating network servers",
+    "previous": "Skapa nätverksservrar",
+    "proposal": "Skapa nätverksservrar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:0f33168cb283e2d393bc12604bb1881a:l:sv",
+    "source": "Create a TCP server (socket type :const:`~socket.SOCK_STREAM`) listening on *port* of the *host* address.",
+    "previous": "Skapa en TCP-server (socket-typ :const:`~socket.SOCK_STREAM`) som lyssnar på *port* på *host*-adressen.",
+    "proposal": "Skapa en TCP-server (sockettyp :const:`~socket.SOCK_STREAM`) som lyssnar på *port* på *host*-adressen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:f70e5ce94a8c7374590fd70b54d9a1b9:l:sv",
+    "source": "Returns a :class:`Server` object.",
+    "previous": "Returnerar ett :class:`Server`\\-objekt.",
+    "proposal": "Returnerar ett :class:`Server`\\-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:0876065efb03fcf6b88190cee3e89e08:l:sv",
+    "source": "Arguments:",
+    "previous": "Argument:",
+    "proposal": "Argument:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:90ddfa7b8a3cea4e4016a6578ed4c42a:l:sv",
+    "source": "The *host* parameter can be set to several types which determine where the server would be listening:",
+    "previous": "Parametern *host* kan ställas in på flera olika typer som avgör var servern ska lyssna:",
+    "proposal": "Parametern *host* kan ställas in på flera olika typer som avgör var servern ska lyssna:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:c19f0fc842cc54135c512d3f37c6bf7c:l:sv",
+    "source": "If *host* is a string, the TCP server is bound to a single network interface specified by *host*.",
+    "previous": "Om *host* är en sträng är TCP-servern bunden till ett enda nätverksgränssnitt som anges av *host*.",
+    "proposal": "Om *host* är en sträng är TCP-servern bunden till ett enda nätverksgränssnitt som anges av *host*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:8eb16d133ef5917cf188860a94929df8:l:sv",
+    "source": "If *host* is a sequence of strings, the TCP server is bound to all network interfaces specified by the sequence.",
+    "previous": "Om *host* är en sekvens av strängar, är TCP-servern bunden till alla nätverksgränssnitt som anges av sekvensen.",
+    "proposal": "Om *host* är en sekvens av strängar, är TCP-servern bunden till alla nätverksgränssnitt som anges av sekvensen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:5da83b9766b2a6b6f0cf637970054aa5:l:sv",
+    "source": "If *host* is an empty string or ``None``, all interfaces are assumed and a list of multiple sockets will be returned (most likely one for IPv4 and another one for IPv6).",
+    "previous": "Om *host* är en tom sträng eller ``None`` antas alla gränssnitt och en lista med flera socklar returneras (troligen en för IPv4 och en annan för IPv6).",
+    "proposal": "Om *host* är en tom sträng eller ``None`` antas alla gränssnitt och en lista med flera socklar returneras (troligen en för IPv4 och en annan för IPv6).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:3100b079ae189e72337e54615d3fdd6e:l:sv",
+    "source": "The *port* parameter can be set to specify which port the server should listen on. If ``0`` or ``None`` (the default), a random unused port will be selected (note that if *host* resolves to multiple network interfaces, a different random port will be selected for each interface).",
+    "previous": "Parametern *port* kan användas för att ange vilken port som servern ska lyssna på. Om ``0`` eller ``None`` (standard) väljs en slumpmässig oanvänd port (observera att om *host* är kopplad till flera nätverksgränssnitt väljs en slumpmässig port för varje gränssnitt).",
+    "proposal": "Parametern *port* kan användas för att ange vilken port som servern ska lyssna på. Om ``0`` eller ``None`` (standard) väljs en slumpmässig oanvänd port (observera att om *host* är kopplad till flera nätverksgränssnitt väljs en slumpmässig port för varje gränssnitt).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:f452cc0e996e66360d49696feca3e922:l:sv",
+    "source": "*family* can be set to either :const:`socket.AF_INET` or :const:`~socket.AF_INET6` to force the socket to use IPv4 or IPv6. If not set, the *family* will be determined from host name (defaults to :const:`~socket.AF_UNSPEC`).",
+    "previous": "*family* kan sättas till antingen :const:`socket.AF_INET` eller :const:`~socket.AF_INET6` för att tvinga uttaget att använda IPv4 eller IPv6. Om den inte anges kommer *familjen* att bestämmas utifrån värdnamnet (standard är :const:`~socket.AF_UNSPEC`).",
+    "proposal": "*family* kan sättas till antingen :const:`socket.AF_INET` eller :const:`~socket.AF_INET6` för att tvinga socketen att använda IPv4 eller IPv6. Om värdet inte anges bestäms *family* utifrån värdnamnet (standard är :const:`~socket.AF_UNSPEC`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:dbf8d5d1310748314ae14b67f8c2acc0:l:sv",
+    "source": "*flags* is a bitmask for :meth:`getaddrinfo`.",
+    "previous": "*flags* är en bitmask för :meth:`getaddrinfo`.",
+    "proposal": "*flags* är en bitmask för :meth:`getaddrinfo`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:8ed9e6548347f6a38698abf7eed1f36b:l:sv",
+    "source": "*sock* can optionally be specified in order to use a preexisting socket object. If specified, *host* and *port* must not be specified.",
+    "previous": "*sock* kan eventuellt anges för att använda ett redan befintligt socket-objekt. Om *host* och *port* anges får de inte specificeras.",
+    "proposal": "*sock* kan anges för att använda ett befintligt socketobjekt. Om *sock* anges får *host* och *port* inte anges.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:dc5efcf039e577ceacac16537623c426:l:sv",
+    "source": "The *sock* argument transfers ownership of the socket to the server created. To close the socket, call the server's :meth:`~asyncio.Server.close` method.",
+    "previous": "Argumentet *sock* överför äganderätten till sockeln till den server som skapats. För att stänga sockeln anropar du serverns :meth:`~asyncio.Server.close`\\-metod.",
+    "proposal": "Argumentet *sock* överför ägandet av socketen till den skapade servern. För att stänga socketen anropar du serverns metod :meth:`~asyncio.Server.close`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:41f54134dded460a1fd5805623a89c49:l:sv",
+    "source": "*backlog* is the maximum number of queued connections passed to :meth:`~socket.socket.listen` (defaults to 100).",
+    "previous": "*backlog* är det maximala antalet anslutningar i kö som skickas till :meth:`~socket.socket.listen` (standardvärde 100).",
+    "proposal": "*backlog* är det maximala antalet anslutningar i kö som skickas till :meth:`~socket.socket.listen` (standardvärde 100).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:842aae0076acafcb149fe21affc5aafa:l:sv",
+    "source": "*ssl* can be set to an :class:`~ssl.SSLContext` instance to enable TLS over the accepted connections.",
+    "previous": "*ssl* kan sättas till en :class:`~ssl.SSLContext`\\-instans för att aktivera TLS över de accepterade anslutningarna.",
+    "proposal": "*ssl* kan sättas till en :class:`~ssl.SSLContext`\\-instans för att aktivera TLS över de accepterade anslutningarna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:f299b996ca0f3a3a04a6f2c038dcf1c3:l:sv",
+    "source": "*reuse_address* tells the kernel to reuse a local socket in ``TIME_WAIT`` state, without waiting for its natural timeout to expire. If not specified will automatically be set to ``True`` on Unix.",
+    "previous": "*reuse_address* talar om för kärnan att återanvända en lokal socket i ``TIME_WAIT`` -läge utan att vänta på att dess naturliga timeout löper ut. Om detta inte anges kommer det automatiskt att sättas till ``True`` på Unix.",
+    "proposal": "*reuse_address* anger för kärnan att en lokal socket i tillståndet ``TIME_WAIT`` får återanvändas utan att man väntar tills dess tidsgräns löper ut. Om värdet inte anges sätts det automatiskt till ``True`` på Unix.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:163a4d089a95547cb24b642151d6bd1e:l:sv",
+    "source": "*reuse_port* tells the kernel to allow this endpoint to be bound to the same port as other existing endpoints are bound to, so long as they all set this flag when being created. This option is not supported on Windows.",
+    "previous": "*reuse_port* talar om för kärnan att den här ändpunkten får vara bunden till samma port som andra befintliga ändpunkter är bundna till, så länge de alla sätter denna flagga när de skapas. Detta alternativ stöds inte i Windows.",
+    "proposal": "*reuse_port* talar om för kärnan att den här ändpunkten får vara bunden till samma port som andra befintliga ändpunkter är bundna till, så länge de alla sätter denna flagga när de skapas. Detta alternativ stöds inte i Windows.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:a6a8f6fd164259ad65da83ae8d833845:l:sv",
+    "source": "*keep_alive* set to ``True`` keeps connections active by enabling the periodic transmission of messages.",
+    "previous": "*keep_alive* satt till ``True`` håller anslutningar aktiva genom att möjliggöra periodisk överföring av meddelanden.",
+    "proposal": "*keep_alive* satt till ``True`` håller anslutningar aktiva genom att möjliggöra periodisk överföring av meddelanden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:0d4fc6e852a4a262d976c65167a8b34b:l:sv",
+    "source": "*ssl_handshake_timeout* is (for a TLS server) the time in seconds to wait for the TLS handshake to complete before aborting the connection. ``60.0`` seconds if ``None`` (default).",
+    "previous": "*ssl_handshake_timeout* är (för en TLS-server) den tid i sekunder som ska vänta på att TLS-handskakningen ska slutföras innan anslutningen avbryts. ``60,0`` sekunder om ``None`` (standard).",
+    "proposal": "*ssl_handshake_timeout* är för en TLS-server den tid i sekunder som man väntar på att TLS-handskakningen ska slutföras innan anslutningen avbryts. Om värdet är ``None`` (standard) är tiden ``60.0`` sekunder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:ec2ff5fa35bf0294bf1b78d647dc0c60:l:sv",
+    "source": "*start_serving* set to ``True`` (the default) causes the created server to start accepting connections immediately.  When set to ``False``, the user should await on :meth:`Server.start_serving` or :meth:`Server.serve_forever` to make the server to start accepting connections.",
+    "previous": "*start_serving* satt till ``True`` (standard) gör att den skapade servern börjar ta emot anslutningar omedelbart.  När den är inställd på ``False`` bör användaren vänta på :meth:`Server.start_serving` eller :meth:`Server.serve_forever` för att få servern att börja acceptera anslutningar.",
+    "proposal": "*start_serving* satt till ``True`` (standard) gör att servern börjar ta emot anslutningar omedelbart. Om värdet är ``False`` bör användaren invänta :meth:`Server.start_serving` eller :meth:`Server.serve_forever` för att servern ska börja ta emot anslutningar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:f07dc3f1c33cc7aaefc9a37b007ad8c0:l:sv",
+    "source": "The *host* parameter can be a sequence of strings.",
+    "previous": "Parametern *host* kan vara en sekvens av strängar.",
+    "proposal": "Parametern *host* kan vara en sekvens av strängar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:34e1ce993220080e66df7865605af3f1:l:sv",
+    "source": "Added *ssl_handshake_timeout* and *start_serving* parameters. The socket option :ref:`socket.TCP_NODELAY <socket-unix-constants>` is set by default for all TCP connections.",
+    "previous": "Parametrarna *ssl_handshake_timeout* och *start_serving* har lagts till. Socket-alternativet :ref:`socket.TCP_NODELAY <socket-unix-constants>` är inställt som standard för alla TCP-anslutningar.",
+    "proposal": "Parametrarna *ssl_handshake_timeout* och *start_serving* har lagts till. Socketalternativet :ref:`socket.TCP_NODELAY <socket-unix-constants>` är aktiverat som standard för alla TCP-anslutningar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:46783ff1e690892a06d8013225ea65ee:l:sv",
+    "source": "Added the *keep_alive* parameter.",
+    "previous": "Parametern *keep_alive* har lagts till.",
+    "proposal": "Parametern *keep_alive* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:994b47585937f97ea536444e61c39e58:l:sv",
+    "source": "Similar to :meth:`loop.create_server` but works with the :py:const:`~socket.AF_UNIX` socket family.",
+    "previous": "Liknar :meth:`loop.create_server` men fungerar med socketfamiljen :py:const:`~socket.AF_UNIX`.",
+    "proposal": "Liknar :meth:`loop.create_server` men fungerar med socketfamiljen :py:const:`~socket.AF_UNIX`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:c568ba0924bcdf74be681d1eb6ff8467:l:sv",
+    "source": "*path* is the name of a Unix domain socket, and is required, unless a *sock* argument is provided.  Abstract Unix sockets, :class:`str`, :class:`bytes`, and :class:`~pathlib.Path` paths are supported.",
+    "previous": "*path* är namnet på ett Unix-domänuttag och är obligatoriskt om inte ett *sock*-argument anges.  Abstrakta Unix-sockets, :class:`str`, :class:`bytes` och :class:`~pathlib.Path`\\-sökvägar stöds.",
+    "proposal": "*path* är namnet på en Unix-domänsocket och är obligatoriskt om inte ett *sock*-argument anges. Abstrakta Unix-socklar och sökvägar av typen :class:`str`, :class:`bytes` eller :class:`~pathlib.Path` stöds.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:2132b30329ccece9d6aa7ef365d9d4d1:l:sv",
+    "source": "If *cleanup_socket* is true then the Unix socket will automatically be removed from the filesystem when the server is closed, unless the socket has been replaced after the server has been created.",
+    "previous": "Om *cleanup_socket* är true kommer Unix-sockeln automatiskt att tas bort från filsystemet när servern stängs, såvida inte sockeln har bytts ut efter att servern skapades.",
+    "proposal": "Om *cleanup_socket* är sant tas Unix-socketen automatiskt bort från filsystemet när servern stängs, såvida socketen inte har bytts ut efter att servern skapades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:4b467b7f1ab6b118930e07d21c508412:l:sv",
+    "source": "See the documentation of the :meth:`loop.create_server` method for information about arguments to this method.",
+    "previous": "Se dokumentationen för metoden :meth:`loop.create_server` för information om argument till den här metoden.",
+    "proposal": "Se dokumentationen för metoden :meth:`loop.create_server` för information om argument till den här metoden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:a364f54b8f559c11f84509873f805297:l:sv",
+    "source": "Added the *ssl_handshake_timeout* and *start_serving* parameters. The *path* parameter can now be a :class:`~pathlib.Path` object.",
+    "previous": "Parametrarna *ssl_handshake_timeout* och *start_serving* har lagts till. Parametern *path* kan nu vara ett :class:`~pathlib.Path`\\-objekt.",
+    "proposal": "Parametrarna *ssl_handshake_timeout* och *start_serving* har lagts till. Parametern *path* kan nu vara ett :class:`~pathlib.Path`\\-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
