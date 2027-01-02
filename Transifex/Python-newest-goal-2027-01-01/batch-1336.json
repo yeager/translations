@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:eaf646b18b00d53a224befa11399e251:l:sv",
+    "source": "There are situations where it is necessary to report several exceptions that have occurred. This is often the case in concurrency frameworks, when several tasks may have failed in parallel, but there are also other use cases where it is desirable to continue execution and collect multiple errors rather than raise the first exception.",
+    "previous": "Det finns situationer där det är nödvändigt att rapportera flera undantag som har inträffat. Detta är ofta fallet i ramverk för samtidighet, när flera uppgifter kan ha misslyckats parallellt, men det finns också andra användningsfall där det är önskvärt att fortsätta exekveringen och samla in flera fel i stället för att lösa ut det första undantaget.",
+    "proposal": "Det finns situationer där det är nödvändigt att rapportera flera undantag som har inträffat. Detta är ofta fallet i ramverk för samtidighet, när flera uppgifter kan ha misslyckats parallellt, men det finns också andra användningsfall där det är önskvärt att fortsätta exekveringen och samla in flera fel i stället för att kasta det första undantaget.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:bf377fb03b0e89d6d9924aea7c346957:l:sv",
+    "source": "The builtin :exc:`ExceptionGroup` wraps a list of exception instances so that they can be raised together. It is an exception itself, so it can be caught like any other exception. ::",
+    "previous": "Den inbyggda :exc:`ExceptionGroup` omsluter en lista med undantagsinstanser så att de kan tas upp tillsammans. Det är ett undantag i sig, så det kan fångas som vilket annat undantag som helst. ::",
+    "proposal": "Den inbyggda :exc:`ExceptionGroup` omsluter en lista med undantagsinstanser så att de kan kastas tillsammans. Det är ett undantag i sig, så det kan fångas som vilket annat undantag som helst. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:df71d31d2f716088a6f44fe8a4b1a114:l:sv",
+    "source": "By using ``except*`` instead of ``except``, we can selectively handle only the exceptions in the group that match a certain type. In the following example, which shows a nested exception group, each ``except*`` clause extracts from the group exceptions of a certain type while letting all other exceptions propagate to other clauses and eventually to be reraised. ::",
+    "previous": "Genom att använda ``except*`` istället för ``except`` kan vi selektivt hantera endast de undantag i gruppen som matchar en viss typ. I följande exempel, som visar en nästlad undantagsgrupp, extraherar varje ``except*``\\-klausul undantag av en viss typ från gruppen medan alla andra undantag sprids till andra klausuler och så småningom återkallas:",
+    "proposal": "Genom att använda ``except*`` istället för ``except`` kan vi selektivt hantera endast de undantag i gruppen som matchar en viss typ. I följande exempel, som visar en nästlad undantagsgrupp, extraherar varje ``except*``\\-klausul undantag av en viss typ från gruppen medan alla andra undantag sprids till andra klausuler och så småningom kastas på nytt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:529dffc0bf69762d7ef4ff8b3d22ee86:l:sv",
+    "source": ">>> def f():\n...     raise ExceptionGroup(\n...         \"group1\",\n...         [\n...             OSError(1),\n...             SystemError(2),\n...             ExceptionGroup(\n...                 \"group2\",\n...                 [\n...                     OSError(3),\n...                     RecursionError(4)\n...                 ]\n...             )\n...         ]\n...     )\n...\n>>> try:\n...     f()\n... except* OSError as e:\n...     print(\"There were OSErrors\")\n... except* SystemError as e:\n...     print(\"There were SystemErrors\")\n...\nThere were OSErrors\nThere were SystemErrors\n  + Exception Group Traceback (most recent call last):\n  |   File \"<stdin>\", line 2, in <module>\n  |     f()\n  |     ~^^\n  |   File \"<stdin>\", line 2, in f\n  |     raise ExceptionGroup(\n  |     ...<12 lines>...\n  |     )\n  | ExceptionGroup: group1 (1 sub-exception)\n  +-+---------------- 1 ----------------\n    | ExceptionGroup: group2 (1 sub-exception)\n    +-+---------------- 1 ----------------\n      | RecursionError: 4\n      +------------------------------------\n>>>",
+    "previous": ">>> def f():\n...     raise ExceptionGroup(\n...         \"group1\",\n...         [\n...             OSError(1),\n...             SystemError(2),\n...             ExceptionGroup(\n...                 \"group2\",\n...                 [\n...                     OSError(3),\n...                     RecursionError(4)\n...                 ]\n...             )\n...         ]\n...     )\n...\n>>> try:\n...     f()\n... except* OSError as e:\n...     print(\"There were OSErrors\")\n... except* SystemError as e:\n...     print(\"There were SystemErrors\")\n...\nThere were OSErrors\nThere were SystemErrors\n  + Exception Group Traceback (most recent call last):\n  |   File \"<stdin>\", line 2, in <module>\n  |     f()\n  |     ~^^\n  |   File \"<stdin>\", line 2, in f\n  |     raise ExceptionGroup(\n  |     ...<12 lines>...\n  |     )\n  | ExceptionGroup: group1 (1 sub-exception)\n  +-+---------------- 1 ----------------\n    | ExceptionGroup: group2 (1 sub-exception)\n    +-+---------------- 1 ----------------\n      | RecursionError: 4\n      +------------------------------------\n>>>",
+    "proposal": ">>> def f():\n...     raise ExceptionGroup(\n...         \"group1\",\n...         [\n...             OSError(1),\n...             SystemError(2),\n...             ExceptionGroup(\n...                 \"group2\",\n...                 [\n...                     OSError(3),\n...                     RecursionError(4)\n...                 ]\n...             )\n...         ]\n...     )\n...\n>>> try:\n...     f()\n... except* OSError as e:\n...     print(\"There were OSErrors\")\n... except* SystemError as e:\n...     print(\"There were SystemErrors\")\n...\nThere were OSErrors\nThere were SystemErrors\n  + Exception Group Traceback (most recent call last):\n  |   File \"<stdin>\", line 2, in <module>\n  |     f()\n  |     ~^^\n  |   File \"<stdin>\", line 2, in f\n  |     raise ExceptionGroup(\n  |     ...<12 lines>...\n  |     )\n  | ExceptionGroup: group1 (1 sub-exception)\n  +-+---------------- 1 ----------------\n    | ExceptionGroup: group2 (1 sub-exception)\n    +-+---------------- 1 ----------------\n      | RecursionError: 4\n      +------------------------------------\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:63d5e39a8b9917fd15f1c602d714e29e:l:sv",
+    "source": "Note that the exceptions nested in an exception group must be instances, not types. This is because in practice the exceptions would typically be ones that have already been raised and caught by the program, along the following pattern::",
+    "previous": "Observera att undantagen i en undantagsgrupp måste vara instanser, inte typer. Detta beror på att undantagen i praktiken vanligtvis är sådana som redan har tagits upp och fångats upp av programmet, enligt följande mönster::",
+    "proposal": "Observera att undantagen i en undantagsgrupp måste vara instanser, inte typer. Detta beror på att undantagen i praktiken vanligtvis är sådana som redan har kastats och fångats upp av programmet, enligt följande mönster::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:40c4311a83b8e6f242d45787a9b9e48a:l:sv",
+    "source": "Enriching Exceptions with Notes",
+    "previous": "Berika undantag med anteckningar",
+    "proposal": "Berika undantag med anteckningar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:09f1acdaecef6b64f7383abe6e1a09cb:l:sv",
+    "source": "When an exception is created in order to be raised, it is usually initialized with information that describes the error that has occurred. There are cases where it is useful to add information after the exception was caught. For this purpose, exceptions have a method ``add_note(note)`` that accepts a string and adds it to the exception's notes list. The standard traceback rendering includes all notes, in the order they were added, after the exception. ::",
+    "previous": "När ett undantag skapas för att fångas upp initialiseras det vanligtvis med information som beskriver det fel som har inträffat. Det finns fall där det är användbart att lägga till information efter att undantaget har fångats. För detta ändamål har undantag en metod ``add_note(note)`` som accepterar en sträng och lägger till den i undantagets anteckningslista. Standardåtergivningen av spårningen innehåller alla anteckningar, i den ordning de lades till, efter undantaget. ::",
+    "proposal": "När ett undantag skapas för att kastas initialiseras det vanligtvis med information som beskriver det fel som har inträffat. Det finns fall där det är användbart att lägga till information efter att undantaget har fångats. För detta ändamål har undantag en metod ``add_note(note)`` som accepterar en sträng och lägger till den i undantagets anteckningslista. Standardåtergivningen av spårningen innehåller alla anteckningar, i den ordning de lades till, efter undantaget. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:3f0eee41906c33ca39b783f53c719b6c:l:sv",
+    "source": ">>> try:\n...     raise TypeError('bad type')\n... except Exception as e:\n...     e.add_note('Add some information')\n...     e.add_note('Add some more information')\n...     raise\n...\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\n    raise TypeError('bad type')\nTypeError: bad type\nAdd some information\nAdd some more information\n>>>",
+    "previous": ">>> try:\n...     raise TypeError('bad type')\n... except Exception as e:\n...     e.add_note('Add some information')\n...     e.add_note('Add some more information')\n...     raise\n...\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\n    raise TypeError('bad type')\nTypeError: bad type\nAdd some information\nAdd some more information\n>>>",
+    "proposal": ">>> try:\n...     raise TypeError('bad type')\n... except Exception as e:\n...     e.add_note('Add some information')\n...     e.add_note('Add some more information')\n...     raise\n...\nTraceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\n    raise TypeError('bad type')\nTypeError: bad type\nAdd some information\nAdd some more information\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--errors:s:143c1ea8a086d04bd8cb3f81cad0332f:l:sv",
+    "source": "For example, when collecting exceptions into an exception group, we may want to add context information for the individual errors. In the following each exception in the group has a note indicating when this error has occurred. ::",
+    "previous": "När vi t.ex. samlar undantag i en undantagsgrupp kan vi vilja lägga till kontextinformation för de enskilda felen. I det följande har varje undantag i gruppen en anteckning som anger när detta fel har inträffat. ::",
+    "proposal": "När vi t.ex. samlar undantag i en undantagsgrupp kan vi vilja lägga till kontextinformation för de enskilda felen. I det följande har varje undantag i gruppen en anteckning som anger när detta fel har inträffat. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:bf18950f1b68d873a064d123ee136ae0:l:sv",
+    "source": "Floating-Point Arithmetic:  Issues and Limitations",
+    "previous": "Aritmetik med flyttal: problem och begränsningar",
+    "proposal": "Aritmetik med flyttal: problem och begränsningar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:41910cde80f270c18082e0b5dda43534:l:sv",
+    "source": "Floating-point numbers are represented in computer hardware as base 2 (binary) fractions.  For example, the **decimal** fraction ``0.625`` has value 6/10 + 2/100 + 5/1000, and in the same way the **binary** fraction ``0.101`` has value 1/2 + 0/4 + 1/8. These two fractions have identical values, the only real difference being that the first is written in base 10 fractional notation, and the second in base 2.",
+    "previous": "Flyttal representeras i datorhårdvara som bas 2 (binära) fraktioner.  Till exempel har det **decimala** bråket ``0,625`` värdet 6/10 + 2/100 + 5/1000, och på samma sätt har det **binära** bråket ``0,101`` värdet 1/2 + 0/4 + 1/8. Dessa två bråk har identiska värden, den enda verkliga skillnaden är att det första är skrivet i bråknotation i bas 10 och det andra i bas 2.",
+    "proposal": "Flyttal representeras i datorhårdvara som bas 2 (binära) fraktioner.  Till exempel har det **decimala** bråket ``0.625`` värdet 6/10 + 2/100 + 5/1000, och på samma sätt har det **binära** bråket ``0.101`` värdet 1/2 + 0/4 + 1/8. Dessa två bråk har identiska värden, den enda verkliga skillnaden är att det första är skrivet i bråknotation i bas 10 och det andra i bas 2.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:959984527971ddc3581bcbb68e2b0e8b:l:sv",
+    "source": "Unfortunately, most decimal fractions cannot be represented exactly as binary fractions.  A consequence is that, in general, the decimal floating-point numbers you enter are only approximated by the binary floating-point numbers actually stored in the machine.",
+    "previous": "Tyvärr kan de flesta decimala fraktioner inte representeras exakt som binära fraktioner.  En följd av detta är att de decimala flyttal som du anger i allmänhet endast approximeras av de binära flyttal som faktiskt lagras i maskinen.",
+    "proposal": "Tyvärr kan de flesta decimala fraktioner inte representeras exakt som binära fraktioner.  En följd av detta är att de decimala flyttal som du anger i allmänhet endast approximeras av de binära flyttal som faktiskt lagras i maskinen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:98b04cdf715b852d52618962a105b05c:l:sv",
+    "source": "The problem is easier to understand at first in base 10.  Consider the fraction 1/3.  You can approximate that as a base 10 fraction::",
+    "previous": "Problemet är lättare att förstå till en början i bas 10.  Tänk på bråket 1/3.  Du kan approximera det som ett bas 10-bråk::",
+    "proposal": "Problemet är lättare att förstå till en början i bas 10.  Tänk på bråket 1/3.  Du kan approximera det som ett bas 10-bråk::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:6e75b558eea152d0fc9438dcbed4f96f:l:sv",
+    "source": "or, better, ::",
+    "previous": "eller, bättre, ::",
+    "proposal": "eller, bättre, ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:f87af876a04ea86e1a21b9363fb4f0d6:l:sv",
+    "source": "and so on.  No matter how many digits you're willing to write down, the result will never be exactly 1/3, but will be an increasingly better approximation of 1/3.",
+    "previous": "och så vidare.  Oavsett hur många siffror du är villig att skriva ner kommer resultatet aldrig att bli exakt 1/3, men det kommer att bli en allt bättre approximation av 1/3.",
+    "proposal": "och så vidare.  Oavsett hur många siffror du är villig att skriva ner kommer resultatet aldrig att bli exakt 1/3, men det kommer att bli en allt bättre approximation av 1/3.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:c2fb35cda69fd5204ffdf21acd1f35f7:l:sv",
+    "source": "In the same way, no matter how many base 2 digits you're willing to use, the decimal value 0.1 cannot be represented exactly as a base 2 fraction.  In base 2, 1/10 is the infinitely repeating fraction ::",
+    "previous": "På samma sätt, oavsett hur många bas 2-siffror du är villig att använda, kan decimalvärdet 0,1 inte representeras exakt som ett bas 2-brott.  I bas 2 är 1/10 det oändligt upprepade bråket ::",
+    "proposal": "På samma sätt, oavsett hur många bas 2-siffror du är villig att använda, kan decimalvärdet 0.1 inte representeras exakt som ett bråk i bas 2.  I bas 2 är 1/10 det oändligt upprepade bråket ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:239f14a3b0656bd149f454e307cab84d:l:sv",
+    "source": "Stop at any finite number of bits, and you get an approximation.  On most machines today, floats are approximated using a binary fraction with the numerator using the first 53 bits starting with the most significant bit and with the denominator as a power of two.  In the case of 1/10, the binary fraction is ``3602879701896397 / 2 ** 55`` which is close to but not exactly equal to the true value of 1/10.",
+    "previous": "Om du stannar vid ett ändligt antal bitar får du en approximation.  På de flesta maskiner idag approximeras floats med hjälp av ett binärt bråk där täljaren använder de första 53 bitarna med början med den mest signifikanta biten och där nämnaren är en tvåpotens.  I fallet 1/10 är det binära bråket ``3602879701896397 / 2 ** 55``, vilket är nära men inte exakt lika med det sanna värdet 1/10.",
+    "proposal": "Om du stannar vid ett ändligt antal bitar får du en approximation.  På de flesta maskiner idag approximeras flyttal med hjälp av ett binärt bråk där täljaren använder de första 53 bitarna med början med den mest signifikanta biten och där nämnaren är en tvåpotens.  I fallet 1/10 är det binära bråket ``3602879701896397 / 2 ** 55``, vilket är nära men inte exakt lika med det sanna värdet 1/10.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:9ff5df4e051fe8033ed1daebf67417f6:l:sv",
+    "source": "Many users are not aware of the approximation because of the way values are displayed.  Python only prints a decimal approximation to the true decimal value of the binary approximation stored by the machine.  On most machines, if Python were to print the true decimal value of the binary approximation stored for 0.1, it would have to display::",
+    "previous": "Många användare är inte medvetna om approximationen på grund av hur värdena visas.  Python skriver bara ut en decimal approximation av det sanna decimalvärdet av den binära approximationen som lagras av maskinen.  Om Python skulle skriva ut det sanna decimalvärdet för den binära approximation som lagrats för 0,1, skulle det på de flesta maskiner behöva visa::",
+    "proposal": "Många användare är inte medvetna om approximationen på grund av hur värdena visas.  Python skriver bara ut en decimal approximation av det sanna decimalvärdet av den binära approximationen som lagras av maskinen.  Om Python skulle skriva ut det sanna decimalvärdet för den binära approximation som lagrats för 0.1, skulle det på de flesta maskiner behöva visa::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:fa655aa309b32a0285e3614708b20399:l:sv",
+    "source": "That is more digits than most people find useful, so Python keeps the number of digits manageable by displaying a rounded value instead:",
+    "previous": "Det är fler siffror än de flesta tycker är användbart, så Python håller antalet siffror hanterbart genom att visa ett avrundat värde istället:",
+    "proposal": "Det är fler siffror än de flesta tycker är användbart, så Python håller antalet siffror hanterbart genom att visa ett avrundat värde istället:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:bb32df209e3ec43dea13db1d63ced283:l:sv",
+    "source": "Just remember, even though the printed result looks like the exact value of 1/10, the actual stored value is the nearest representable binary fraction.",
+    "previous": "Kom ihåg att även om det utskrivna resultatet ser ut som det exakta värdet av 1/10, är det faktiska lagrade värdet det närmaste representerbara binära bråket.",
+    "proposal": "Kom ihåg att även om det utskrivna resultatet ser ut som det exakta värdet av 1/10, är det faktiska lagrade värdet det närmaste representerbara binära bråket.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:8082c4621b115d3da8a519de34cd03b3:l:sv",
+    "source": "Interestingly, there are many different decimal numbers that share the same nearest approximate binary fraction.  For example, the numbers ``0.1`` and ``0.10000000000000001`` and ``0.1000000000000000055511151231257827021181583404541015625`` are all approximated by ``3602879701896397 / 2 ** 55``.  Since all of these decimal values share the same approximation, any one of them could be displayed while still preserving the invariant ``eval(repr(x)) == x``.",
+    "previous": "Intressant nog finns det många olika decimaltal som delar samma närmaste approximativa binära fraktion.  Till exempel approximeras siffrorna ``0.1`` och ``0.10000000000000001`` och ``0.1000000000000000055511151231257827021181583404541015625`` alla av ``3602879701896397 / 2 ** 55``.  Eftersom alla dessa decimalvärden har samma approximation kan vilket som helst av dem visas samtidigt som invariansen ``eval(repr(x)) == x`` bevaras.",
+    "proposal": "Intressant nog finns det många olika decimaltal som delar samma närmaste approximativa binära fraktion.  Till exempel approximeras siffrorna ``0.1`` och ``0.10000000000000001`` och ``0.1000000000000000055511151231257827021181583404541015625`` alla av ``3602879701896397 / 2 ** 55``.  Eftersom alla dessa decimalvärden har samma approximation kan vilket som helst av dem visas samtidigt som invariansen ``eval(repr(x)) == x`` bevaras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:e67bcfdd9bf6e207a58614836a7f523d:l:sv",
+    "source": "Historically, the Python prompt and built-in :func:`repr` function would choose the one with 17 significant digits, ``0.10000000000000001``.   Starting with Python 3.1, Python (on most systems) is now able to choose the shortest of these and simply display ``0.1``.",
+    "previous": "Historiskt sett har Pythons prompt och den inbyggda funktionen :func:`repr` valt den med 17 signifikanta siffror, ``0.10000000000000001``.   Från och med Python 3.1 kan Python (på de flesta system) nu välja det kortaste av dessa och helt enkelt visa ``0.1``.",
+    "proposal": "Historiskt sett har Pythons prompt och den inbyggda funktionen :func:`repr` valt den med 17 signifikanta siffror, ``0.10000000000000001``.   Från och med Python 3.1 kan Python (på de flesta system) nu välja det kortaste av dessa och helt enkelt visa ``0.1``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:30e980e004cb59af99d0d22bb3de7078:l:sv",
+    "source": "Note that this is in the very nature of binary floating point: this is not a bug in Python, and it is not a bug in your code either.  You'll see the same kind of thing in all languages that support your hardware's floating-point arithmetic (although some languages may not *display* the difference by default, or in all output modes).",
+    "previous": "Observera att detta ligger i själva naturen för binärt flyttal: detta är inte en bugg i Python, och det är inte heller en bugg i din kod.  Du kommer att se samma sak i alla språk som stöder din hårdvaras aritmetik med flyttal (även om vissa språk kanske inte *visar* skillnaden som standard eller i alla utdatalägen).",
+    "proposal": "Observera att detta ligger i själva naturen för binärt flyttal: detta är inte en bugg i Python, och det är inte heller en bugg i din kod.  Du kommer att se samma sak i alla språk som stöder din hårdvaras aritmetik med flyttal (även om vissa språk kanske inte *visar* skillnaden som standard eller i alla utdatalägen).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:6e50ffc33aad6f9aeb9a30cecdf99a4c:l:sv",
+    "source": "For more pleasant output, you may wish to use string formatting to produce a limited number of significant digits:",
+    "previous": "Om du vill ha en trevligare utmatning kan du använda strängformatering för att få fram ett begränsat antal signifikanta siffror:",
+    "proposal": "Om du vill ha en trevligare utmatning kan du använda strängformatering för att få fram ett begränsat antal signifikanta siffror:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:3f934a2aad4763be06fc8d958496d46f:l:sv",
+    "source": "It's important to realize that this is, in a real sense, an illusion: you're simply rounding the *display* of the true machine value.",
+    "previous": "Det är viktigt att inse att detta i själva verket är en illusion: du avrundar helt enkelt *displayen* av det verkliga maskinvärdet.",
+    "proposal": "Det är viktigt att inse att detta i själva verket är en illusion: du avrundar helt enkelt *visningen* av det verkliga maskinvärdet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:75e20be7587bcba6dc03b7402f9e3309:l:sv",
+    "source": "One illusion may beget another.  For example, since 0.1 is not exactly 1/10, summing three values of 0.1 may not yield exactly 0.3, either:",
+    "previous": "En illusion kan ge upphov till en annan.  Eftersom 0,1 till exempel inte är exakt 1/10, kan summan av tre värden av 0,1 inte heller ge exakt 0,3:",
+    "proposal": "En illusion kan ge upphov till en annan.  Eftersom 0,1 till exempel inte är exakt 1/10, kan summan av tre värden av 0,1 inte heller ge exakt 0,3:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:d4dbc2fad504036763789f176c6f2539:l:sv",
+    "source": "Also, since the 0.1 cannot get any closer to the exact value of 1/10 and 0.3 cannot get any closer to the exact value of 3/10, then pre-rounding with :func:`round` function cannot help:",
+    "previous": "Eftersom 0,1 inte kan komma närmare det exakta värdet av 1/10 och 0,3 inte kan komma närmare det exakta värdet av 3/10, kan förrundning med funktionen :func:`round` inte heller hjälpa:",
+    "proposal": "Eftersom 0.1 inte kan komma närmare det exakta värdet av 1/10 och 0.3 inte kan komma närmare det exakta värdet av 3/10, kan förrundning med funktionen :func:`round` inte heller hjälpa:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:3d2c39ee86f66155a51595861c34ad10:l:sv",
+    "source": "Though the numbers cannot be made closer to their intended exact values, the :func:`math.isclose` function can be useful for comparing inexact values:",
+    "previous": "Även om talen inte kan göras närmare sina avsedda exakta värden, kan funktionen :func:`math.isclose` vara användbar för att jämföra inexakta värden:",
+    "proposal": "Även om talen inte kan göras närmare sina avsedda exakta värden, kan funktionen :func:`math.isclose` vara användbar för att jämföra inexakta värden:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:6f1be56768632b9cef3eb216b607fe31:l:sv",
+    "source": "Alternatively, the :func:`round` function can be used to compare rough approximations:",
+    "previous": "Alternativt kan funktionen :func:`round` användas för att jämföra grova approximationer:",
+    "proposal": "Alternativt kan funktionen :func:`round` användas för att jämföra grova approximationer:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:570e12c8f73d0c39132f4429c9706493:l:sv",
+    "source": "Binary floating-point arithmetic holds many surprises like this.  The problem with \"0.1\" is explained in precise detail below, in the \"Representation Error\" section.  See `Examples of Floating Point Problems <https://jvns.ca/blog/2023/01/13/examples-of-floating-point-problems/>`_ for a pleasant summary of how binary floating point works and the kinds of problems commonly encountered in practice.  Also see `The Perils of Floating Point <http://www.indowsway.com/floatingpoint.htm>`_ for a more complete account of other common surprises.",
+    "previous": "Binär aritmetik med flyttal innehåller många överraskningar som denna.  Problemet med \"0,1\" förklaras i detalj nedan, i avsnittet \"Representation Error\".  Se `Exempel på flyttalsproblem <https://jvns.ca/blog/2023/01/13/examples-of-floating-point-problems/>`_ för en trevlig sammanfattning av hur binär flyttalsaritmetik fungerar och vilka typer av problem som är vanliga i praktiken.  Se även `The Perils of Floating Point <http://www.indowsway.com/floatingpoint.htm>`_ för en mer fullständig redogörelse för andra vanliga överraskningar.",
+    "proposal": "Binär aritmetik med flyttal innehåller många överraskningar som denna.  Problemet med \"0.1\" förklaras i detalj nedan, i avsnittet \"Representation Error\".  Se `Exempel på flyttalsproblem <https://jvns.ca/blog/2023/01/13/examples-of-floating-point-problems/>`_ för en trevlig sammanfattning av hur binär flyttalsaritmetik fungerar och vilka typer av problem som är vanliga i praktiken.  Se även `The Perils of Floating Point <http://www.indowsway.com/floatingpoint.htm>`_ för en mer fullständig redogörelse för andra vanliga överraskningar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:10bfae0d6f4b56432d1ffa8fb0795000:l:sv",
+    "source": "As that says near the end, \"there are no easy answers.\"  Still, don't be unduly wary of floating point!  The errors in Python float operations are inherited from the floating-point hardware, and on most machines are on the order of no more than 1 part in 2\\*\\*53 per operation.  That's more than adequate for most tasks, but you do need to keep in mind that it's not decimal arithmetic and that every float operation can suffer a new rounding error.",
+    "previous": "Som det står i slutet: \"Det finns inga enkla svar.\"  Var ändå inte onödigt försiktig med flyttal!  Felen i Pythons flyttalsoperationer ärvs från flyttalshårdvaran, och på de flesta maskiner är de i storleksordningen högst 1 del i 2\\*\\*53 per operation.  Det är mer än tillräckligt för de flesta uppgifter, men du måste komma ihåg att det inte är decimalaritmetik och att varje flyttalsoperation kan drabbas av ett nytt avrundningsfel.",
+    "proposal": "Som det står i slutet: \"Det finns inga enkla svar.\"  Var ändå inte onödigt försiktig med flyttal!  Felen i Pythons flyttalsoperationer ärvs från flyttalshårdvaran, och på de flesta maskiner är de i storleksordningen högst 1 del i 2\\*\\*53 per operation.  Det är mer än tillräckligt för de flesta uppgifter, men du måste komma ihåg att det inte är decimalaritmetik och att varje flyttalsoperation kan drabbas av ett nytt avrundningsfel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:87fc7466ef03c0840db632dd28a2597a:l:sv",
+    "source": "While pathological cases do exist, for most casual use of floating-point arithmetic you'll see the result you expect in the end if you simply round the display of your final results to the number of decimal digits you expect. :func:`str` usually suffices, and for finer control see the :meth:`str.format` method's format specifiers in :ref:`formatstrings`.",
+    "previous": "Även om patologiska fall finns, för de flesta vardaglig användning av flyttalsaritmetik du kommer att se det resultat du förväntar dig i slutändan om du helt enkelt avrunda visningen av dina slutresultat till antalet decimaler du förväntar dig. :func:`str` oftast räcker, och för finare kontroll se :meth:`str.format` metodens format specificerare i :ref:`formatstrings`.",
+    "proposal": "Även om det finns patologiska fall får du vid vanlig användning av flyttalsaritmetik oftast det resultat du väntar dig om du avrundar visningen av slutresultaten till önskat antal decimaler. :func:`str` räcker vanligtvis. För finare kontroll, se formatspecifikationerna för metoden :meth:`str.format` i :ref:`formatstrings`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:ec396b1eb67dac9ad6ddb01c692f4f81:l:sv",
+    "source": "For use cases which require exact decimal representation, try using the :mod:`decimal` module which implements decimal arithmetic suitable for accounting applications and high-precision applications.",
+    "previous": "För användningsfall som kräver exakt decimal representation, försök använda modulen :mod:`decimal` som implementerar decimal aritmetik som är lämplig för redovisningstillämpningar och högprecisionstillämpningar.",
+    "proposal": "För användningsfall som kräver exakt decimalrepresentation, försök använda modulen :mod:`decimal` som implementerar decimalaritmetik som är lämplig för redovisningstillämpningar och högprecisionstillämpningar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:c7d50ee7686dee35a58c63441c79bb1d:l:sv",
+    "source": "Another form of exact arithmetic is supported by the :mod:`fractions` module which implements arithmetic based on rational numbers (so the numbers like 1/3 can be represented exactly).",
+    "previous": "En annan form av exakt aritmetik stöds av modulen :mod:`fractions` som implementerar aritmetik baserad på rationella tal (så att tal som 1/3 kan representeras exakt).",
+    "proposal": "En annan form av exakt aritmetik stöds av modulen :mod:`fractions` som implementerar aritmetik baserad på rationella tal (så att tal som 1/3 kan representeras exakt).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:e0cd1302eb19a26f0e5303fb7c5effe2:l:sv",
+    "source": "If you are a heavy user of floating-point operations you should take a look at the NumPy package and many other packages for mathematical and statistical operations supplied by the SciPy project. See <https://scipy.org>.",
+    "previous": "Om du är en flitig användare av flyttalsoperationer bör du ta en titt på NumPy-paketet och många andra paket för matematiska och statistiska operationer som tillhandahålls av SciPy-projektet. Se <https://scipy.org>.",
+    "proposal": "Om du är en flitig användare av flyttalsoperationer bör du ta en titt på NumPy-paketet och många andra paket för matematiska och statistiska operationer som tillhandahålls av SciPy-projektet. Se <https://scipy.org>.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:3a214d7a90152cd0d060f94e803c1edb:l:sv",
+    "source": "Python provides tools that may help on those rare occasions when you really *do* want to know the exact value of a float.  The :meth:`float.as_integer_ratio` method expresses the value of a float as a fraction:",
+    "previous": "Python tillhandahåller verktyg som kan hjälpa till vid de sällsynta tillfällen då du verkligen *vill* veta det exakta värdet av en float.  Metoden :meth:`float.as_integer_ratio` uttrycker värdet av en float som ett bråk:",
+    "proposal": "Python tillhandahåller verktyg som kan hjälpa till vid de sällsynta tillfällen då du verkligen *vill* veta det exakta värdet av ett flyttal.  Metoden :meth:`float.as_integer_ratio` uttrycker värdet av ett flyttal som ett bråk:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:7dd18a8a94b363df81957e21fe98c969:l:sv",
+    "source": "Since the ratio is exact, it can be used to losslessly recreate the original value:",
+    "previous": "Eftersom förhållandet är exakt kan det användas för att förlustfritt återskapa originalvärdet:",
+    "proposal": "Eftersom förhållandet är exakt kan det användas för att förlustfritt återskapa originalvärdet:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:c87a86428ba251b432775f7a43aa4027:l:sv",
+    "source": "The :meth:`float.hex` method expresses a float in hexadecimal (base 16), again giving the exact value stored by your computer:",
+    "previous": "Metoden :meth:`float.hex` uttrycker en float i hexadecimal (bas 16), vilket återigen ger det exakta värde som lagras av din dator:",
+    "proposal": "Metoden :meth:`float.hex` uttrycker ett flyttal hexadecimalt (bas 16), vilket återigen ger det exakta värde som lagras av din dator:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:1a7a3b361cb0d61906b003ee9f4f6fca:l:sv",
+    "source": "This precise hexadecimal representation can be used to reconstruct the float value exactly:",
+    "previous": "Denna exakta hexadecimala representation kan användas för att rekonstruera floatvärdet exakt:",
+    "proposal": "Denna exakta hexadecimala representation kan användas för att rekonstruera flyttalsvärdet exakt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:e400226d78650eb31bc6c93f75c515a8:l:sv",
+    "source": "Since the representation is exact, it is useful for reliably porting values across different versions of Python (platform independence) and exchanging data with other languages that support the same format (such as Java and C99).",
+    "previous": "Eftersom representationen är exakt är den användbar för att på ett tillförlitligt sätt överföra värden mellan olika versioner av Python (plattformsoberoende) och utbyta data med andra språk som stöder samma format (t.ex. Java och C99).",
+    "proposal": "Eftersom representationen är exakt är den användbar för att på ett tillförlitligt sätt överföra värden mellan olika versioner av Python (plattformsoberoende) och utbyta data med andra språk som stöder samma format (t.ex. Java och C99).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
