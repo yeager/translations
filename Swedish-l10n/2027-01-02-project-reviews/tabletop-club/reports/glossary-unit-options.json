@@ -1,0 +1,84 @@
+{
+  "name": "Unit Instance",
+  "description": "Units API.",
+  "renders": [
+    "application/json",
+    "text/csv"
+  ],
+  "parses": [
+    "application/json",
+    "application/x-www-form-urlencoded",
+    "multipart/form-data"
+  ],
+  "actions": {
+    "PUT": {
+      "target": {
+        "type": "list",
+        "required": true,
+        "read_only": false,
+        "label": "Target",
+        "child": {
+          "type": "string",
+          "required": true,
+          "read_only": false
+        }
+      },
+      "state": {
+        "type": "choice",
+        "required": false,
+        "read_only": false,
+        "label": "State",
+        "choices": [
+          {
+            "value": 0,
+            "display_name": "Empty"
+          },
+          {
+            "value": 10,
+            "display_name": "Needs editing"
+          },
+          {
+            "value": 11,
+            "display_name": "Needs editing (Needs rewriting)"
+          },
+          {
+            "value": 12,
+            "display_name": "Needs editing (Needs checking)"
+          },
+          {
+            "value": 20,
+            "display_name": "Translated"
+          },
+          {
+            "value": 30,
+            "display_name": "Approved"
+          },
+          {
+            "value": 100,
+            "display_name": "Read-only"
+          }
+        ]
+      },
+      "explanation": {
+        "type": "string",
+        "required": false,
+        "read_only": false,
+        "label": "Explanation",
+        "help_text": "Additional explanation to clarify meaning or usage of the string."
+      },
+      "extra_flags": {
+        "type": "string",
+        "required": false,
+        "read_only": false,
+        "label": "Translation flags",
+        "help_text": "Additional comma-separated flags to influence Weblate behavior."
+      },
+      "labels": {
+        "type": "field",
+        "required": true,
+        "read_only": false,
+        "label": "Labels"
+      }
+    }
+  }
+}

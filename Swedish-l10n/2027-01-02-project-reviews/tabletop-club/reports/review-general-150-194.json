@@ -1,0 +1,286 @@
+{
+  "component": "docs-general",
+  "indices": [
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194
+  ],
+  "all_five_tools_reviewed": true,
+  "remaining_real_errors": 0,
+  "diagnostics_decisions": {
+    "hunspell": "All hits are product/tool/library names, exact flags, code paths, valid technical compounds (enradskommandon) or suffix fragments split from C++/Universal 2.",
+    "lint": "Unchanged distribution names and an opening code literal are correct.",
+    "tm_and_terminology": "Both tools support Krav.",
+    "native_fixture": "Footnote reference preserved exactly and supplied its matching stub in the isolated fixture; strict build passed. No source download or build instructions executed.",
+    "native": "Source references, URLs and inline code preserved; strict Sphinx 9.2.0 text-only fixture passed. Full project documentation build not run."
+  },
+  "rows": [
+    {
+      "index": 150,
+      "source": "Please note that these builds are not officially supported, as they are artifacts from the fork's GitHub Actions rather than the official pipeline. Because of this, it is recommended to compile Godot from source instead if at all possible.",
+      "target": "Dessa byggen har inte officiellt stöd. De är byggartefakter från förgreningens GitHub Actions och kommer inte från det officiella byggflödet. Därför rekommenderas att du om möjligt kompilerar Godot från källkoden i stället."
+    },
+    {
+      "index": 151,
+      "source": "Compiling Godot",
+      "target": "Kompilera Godot"
+    },
+    {
+      "index": 152,
+      "source": "The way you compile Godot's source code is exactly how you would normally compile Godot, the documentation of which can be found `here <https://docs.godotengine.org/en/stable/development/compiling/index.html>`_. For convenience, the instructions from the Godot documentation has been taken, modified slightly, and put here for each platform [#godot-doc-license]_.",
+      "target": "Du kompilerar Godots källkod på samma sätt som vanligt. Dokumentationen finns `här <https://docs.godotengine.org/en/stable/development/compiling/index.html>`_. För enkelhetens skull har anvisningarna från Godots dokumentation kopierats, anpassats något och samlats här för varje plattform [#godot-doc-license]_."
+    },
+    {
+      "index": 153,
+      "source": "For all platforms, you will need *at least* the following:",
+      "target": "På alla plattformar behöver du *minst* följande:"
+    },
+    {
+      "index": 154,
+      "source": "`Python 3.5+ <https://www.python.org/downloads/>`_. Make sure Python is added to your ``PATH`` environment variable.",
+      "target": "`Python 3.5+ <https://www.python.org/downloads/>`_. Kontrollera att Python har lagts till i miljövariabeln ``PATH``."
+    },
+    {
+      "index": 155,
+      "source": "`SCons 3.0+ <https://www.scons.org/>`_.",
+      "target": "`SCons 3.0+ <https://www.scons.org/>`_."
+    },
+    {
+      "index": 156,
+      "source": "You can check to see whether you have installed Python and SCons correctly by running:",
+      "target": "Du kan kontrollera att Python och SCons är korrekt installerade genom att köra:"
+    },
+    {
+      "index": 157,
+      "source": "Compiling Godot for Windows",
+      "target": "Kompilera Godot för Windows"
+    },
+    {
+      "index": 158,
+      "source": "Requirements",
+      "target": "Krav"
+    },
+    {
+      "index": 159,
+      "source": "To compile Godot for Windows, you'll also need the following:",
+      "target": "För att kompilera Godot för Windows behöver du också följande:"
+    },
+    {
+      "index": 160,
+      "source": "`Visual Studio Community <https://visualstudio.microsoft.com/vs/community/>`_ version 2017 or later. You'll need to install it with C++ support - if you've already installed Visual Studio without C++ support, you can re-run the installer and click :guilabel:`Modify` to install the C++ tools.",
+      "target": "`Visual Studio Community <https://visualstudio.microsoft.com/vs/community/>`_ version 2017 eller senare. Installera det med stöd för C++. Om du redan har installerat Visual Studio utan C++-stöd kan du köra installationsprogrammet igen och klicka på :guilabel:`Modify` för att installera C++-verktygen."
+    },
+    {
+      "index": 161,
+      "source": "`MinGW-w64 <http://mingw-w64.org/doku.php>`_ with GCC can be used as an alternative to Visual Studio. You'll need to configure it to use the ``posix`` thread model.",
+      "target": "`MinGW-w64 <http://mingw-w64.org/doku.php>`_ med GCC kan användas som alternativ till Visual Studio. Du behöver konfigurera det för trådmodellen ``posix``."
+    },
+    {
+      "index": 162,
+      "source": "Compiling",
+      "target": "Kompilering"
+    },
+    {
+      "index": 163,
+      "source": "To compile the engine, open a command prompt, change to the root directory of the engine code (using ``cd``), and run:",
+      "target": "För att kompilera motorn öppnar du en kommandotolk, byter till rotkatalogen för motorns kod (med ``cd``) och kör:"
+    },
+    {
+      "index": 164,
+      "source": "The ``-j8`` means that SCons will use eight threads to compile Godot. To make compiling faster, it's best to have this number be the same as the number of logical cores in your CPU.",
+      "target": "``-j8`` innebär att SCons använder åtta trådar för att kompilera Godot. För snabbast kompilering bör antalet motsvara antalet logiska kärnor i din processor."
+    },
+    {
+      "index": 165,
+      "source": "If it compiles successfully, the result binary will be put in ``godot/bin/`` with the name ``godot.windows.opt.tools.32.exe`` or ``godot.windows.opt.tools.64.exe``. By default, SCons will build a binary matching your CPU architecture, but this can be changed by adding ``bits=64`` or ``bits=32`` to the above command.",
+      "target": "Om kompileringen lyckas placeras binärfilen i ``godot/bin/`` med namnet ``godot.windows.opt.tools.32.exe`` eller ``godot.windows.opt.tools.64.exe``. Som standard bygger SCons en binärfil för din processorarkitektur. Du kan ändra detta genom att lägga till ``bits=64`` eller ``bits=32`` i kommandot ovan."
+    },
+    {
+      "index": 166,
+      "source": "Creating a Visual Studio project",
+      "target": "Skapa ett Visual Studio-projekt"
+    },
+    {
+      "index": 167,
+      "source": "If you want to create a Visual Studio solution for compiling Godot instead (which can come in handy if you plan to modify the Godot source code), you can run SCons with the ``vsproj=yes`` parameter added:",
+      "target": "Om du i stället vill skapa en Visual Studio-lösning för att kompilera Godot kan du köra SCons med parametern ``vsproj=yes``. Det kan vara praktiskt om du tänker ändra Godots källkod:"
+    },
+    {
+      "index": 168,
+      "source": "Building an export template",
+      "target": "Bygga en exportmall"
+    },
+    {
+      "index": 169,
+      "source": "If you want to compile an export template to export a release build of the game from the editor, you can use the following comamnd:",
+      "target": "Om du vill kompilera en exportmall för att exportera en utgåveversion av spelet från redigeraren kan du använda följande kommando:"
+    },
+    {
+      "index": 170,
+      "source": "Compiling Godot for macOS",
+      "target": "Kompilera Godot för macOS"
+    },
+    {
+      "index": 171,
+      "source": "To compile Godot for macOS, you'll also need `Xcode <https://apps.apple.com/us/app/xcode/id497799835>`_.",
+      "target": "För att kompilera Godot för macOS behöver du också `Xcode <https://apps.apple.com/us/app/xcode/id497799835>`_."
+    },
+    {
+      "index": 172,
+      "source": "Start a terminal and go to the root directory of the engine code.",
+      "target": "Öppna en terminal och gå till rotkatalogen för motorns kod."
+    },
+    {
+      "index": 173,
+      "source": "To compile for Intel (x86_64) CPUs, use:",
+      "target": "För att kompilera för Intel-processorer (x86_64) använder du:"
+    },
+    {
+      "index": 174,
+      "source": "To compile for Apple Silicon (ARM64) CPUs, use:",
+      "target": "För att kompilera för Apple Silicon-processorer (ARM64) använder du:"
+    },
+    {
+      "index": 175,
+      "source": "To support both architectures in a single \"Universal 2\" binary, run the above two commands, then use ``lipo`` to bundle them together:",
+      "target": "För att stödja båda arkitekturerna i en enda ”Universal 2”-binärfil kör du de två kommandona ovan och använder sedan ``lipo`` för att slå ihop filerna:"
+    },
+    {
+      "index": 176,
+      "source": "If it compiles successfully, the result binary will be put in ``godot/bin/``.",
+      "target": "Om kompileringen lyckas placeras binärfilen i ``godot/bin/``."
+    },
+    {
+      "index": 177,
+      "source": "To create an ``.app`` bundle like in the official builds, you need to use the template provided in ``misc/dist/osx_tools.app``:",
+      "target": "För att skapa ett ``.app``-paket som i de officiella byggena behöver du använda mallen i ``misc/dist/osx_tools.app``:"
+    },
+    {
+      "index": 178,
+      "source": "If you want to compile an export template to export a release build of the game from the editor, you can use the following commands:",
+      "target": "Om du vill kompilera en exportmall för att exportera en utgåveversion av spelet från redigeraren kan du använda följande kommandon:"
+    },
+    {
+      "index": 179,
+      "source": "Compiling Godot for Linux / \\*BSD",
+      "target": "Kompilera Godot för Linux / \\*BSD"
+    },
+    {
+      "index": 180,
+      "source": "To compile Godot for Linux and other Unix systems, you'll also need the following:",
+      "target": "För att kompilera Godot för Linux och andra Unix-system behöver du också följande:"
+    },
+    {
+      "index": 181,
+      "source": "GCC 7+ or Clang 6+.",
+      "target": "GCC 7+ eller Clang 6+."
+    },
+    {
+      "index": 182,
+      "source": "pkg-config.",
+      "target": "pkg-config."
+    },
+    {
+      "index": 183,
+      "source": "X11, Xcursor, Ximerama, Xi and XRandR development libraries.",
+      "target": "Utvecklingsbibliotek för X11, Xcursor, Ximerama, Xi och XRandR."
+    },
+    {
+      "index": 184,
+      "source": "MesaGL development libraries.",
+      "target": "Utvecklingsbibliotek för MesaGL."
+    },
+    {
+      "index": 185,
+      "source": "ALSA development libraries.",
+      "target": "Utvecklingsbibliotek för ALSA."
+    },
+    {
+      "index": 186,
+      "source": "PulseAudio development libraries.",
+      "target": "Utvecklingsbibliotek för PulseAudio."
+    },
+    {
+      "index": 187,
+      "source": "Distro-specific one-liners",
+      "target": "Distributionsspecifika enradskommandon"
+    },
+    {
+      "index": 188,
+      "source": "**Alpine Linux**",
+      "target": "**Alpine Linux**"
+    },
+    {
+      "index": 189,
+      "source": "**Arch Linux**",
+      "target": "**Arch Linux**"
+    },
+    {
+      "index": 190,
+      "source": "**Debian** / **Ubuntu**",
+      "target": "**Debian** / **Ubuntu**"
+    },
+    {
+      "index": 191,
+      "source": "**Fedora**",
+      "target": "**Fedora**"
+    },
+    {
+      "index": 192,
+      "source": "**FreeBSD**",
+      "target": "**FreeBSD**"
+    },
+    {
+      "index": 193,
+      "source": "**Gentoo**",
+      "target": "**Gentoo**"
+    },
+    {
+      "index": 194,
+      "source": "**Mageia**",
+      "target": "**Mageia**"
+    }
+  ]
+}

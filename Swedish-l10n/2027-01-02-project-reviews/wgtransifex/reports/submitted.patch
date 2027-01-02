@@ -1,0 +1,1093 @@
+diff --git a/language/english/blocks.php b/language/english/blocks.php
+index 9185551..93f6903 100644
+--- a/language/english/blocks.php
++++ b/language/english/blocks.php
+@@ -22,7 +22,7 @@ declare(strict_types=1);
+  * @author         Goffy - Email:<webmaster@wedega.com> - Website:<https://wedega.com> / <https://xoops.org>
+  */
+ // Admin Edit
+-\define('_MB_WGTRANSIFEX_DISPLAY', 'How Many Tables to Display');
++\define('_MB_WGTRANSIFEX_DISPLAY', 'Number of packages to display');
+ \define('_MB_WGTRANSIFEX_TITLE_LENGTH', 'Title Length');
+ \define('_MB_WGTRANSIFEX_CATTODISPLAY', 'Categories to Display');
+ \define('_MB_WGTRANSIFEX_ALLCAT', 'All Categories');
+diff --git a/language/english/help/help.tpl b/language/english/help/help.tpl
+index affc844..3bfc922 100644
+--- a/language/english/help/help.tpl
++++ b/language/english/help/help.tpl
+@@ -7,17 +7,17 @@
+     <!-- -----Help Content ---------- -->
+     <h4 class="odd">Description</h4>
+     <p class="even">
+-        The wgTransifex module can be used to modules in XOOPS<br><br>
++        Use wgTransifex to download and provide language packages from Transifex in XOOPS.<br><br>
+     </p>
+     <h4 class="odd">Install/uninstall</h4>
+     <p class="even">
+ No special measures necessary, follow the standard installation process and extract the wgtransifex folder into the ../modules directory. Install the module through Admin -> System Module -> Modules. <br><br>
+-Detailed instructions on installing modules are available in the <a href="http://goo.gl/adT2i">XOOPS Operations Manual</a>
++Detailed instructions on installing modules are available in the <a href="https://xoops.gitbook.io/xoops-operations-guide/the-admin-interface/modules/installing-the-module">XOOPS Operations Manual</a>
+     </p>
+     <h4 class="odd">Features</h4>
+     <p class="even">
+-        The ModuleBuilder module continues to expand, to get to the conditions to create modules, more and more sophisticated.<br>
+-        For this reason, I invite all developers to report and send in svn any changes or additions to this module, so that we can jointly contribute to the development <br><br>
++        The module can read projects, resources and translations from Transifex and create language packages in zip format.<br>
++        Users can also request new language packages and report existing packages as broken. <br><br>
+     </p>
+     <h4 class="odd">Tutorial</h4>
+     <p class="even">
+diff --git a/language/english/modinfo.php b/language/english/modinfo.php
+index 9ff1299..cf4ecdc 100644
+--- a/language/english/modinfo.php
++++ b/language/english/modinfo.php
+@@ -24,7 +24,7 @@ declare(strict_types=1);
+ require_once __DIR__ . '/common.php';
+ // ---------------- Admin Main ----------------
+ \define('_MI_WGTRANSIFEX_NAME', 'wgTransifex');
+-\define('_MI_WGTRANSIFEX_DESC', 'This module is for doing following...');
++\define('_MI_WGTRANSIFEX_DESC', 'Manage and provide language packages from Transifex.');
+ // ---------------- Admin Menu ----------------
+ \define('_MI_WGTRANSIFEX_ADMENU1', 'Dashboard');
+ \define('_MI_WGTRANSIFEX_ADMENU2', 'Projects');
+diff --git a/language/english/transifex_tpl/default.php b/language/english/transifex_tpl/default.php
+index 44f2bd6..9257c10 100644
+--- a/language/english/transifex_tpl/default.php
++++ b/language/english/transifex_tpl/default.php
+@@ -19,4 +19,3 @@ declare(strict_types=1);
+  * @license        GPL 2.0 or later
+  * @author         Goffy - Email:<webmaster@wedega.com> - Website:<https://wedega.com> / <https://xoops.org>
+  */
+- 
+\ No newline at end of file
+diff --git a/language/swedish/admin.php b/language/swedish/admin.php
+new file mode 100644
+index 0000000..41a774c
+--- /dev/null
++++ b/language/swedish/admin.php
+@@ -0,0 +1,343 @@
++<?php
++
++declare(strict_types=1);
++
++/*
++ You may not change or alter any portion of this comment or credits
++ of supporting developers from this source code or any supporting source code
++ which is considered copyrighted (c) material of the original comment or credit authors.
++
++ This program is distributed in the hope that it will be useful,
++ but WITHOUT ANY WARRANTY; without even the implied warranty of
++ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
++*/
++
++/**
++ * wgTransifex module for xoops
++ *
++ * @copyright      2020 XOOPS Project (https://xooops.org)
++ * @license        GPL 2.0 or later
++ * @since          1.0
++ * @min_xoops      2.5.9
++ * @author         Goffy - Email:<webmaster@wedega.com> - Website:<https://wedega.com> / <https://xoops.org>
++ */
++require_once __DIR__ . '/common.php';
++require_once __DIR__ . '/main.php';
++// ---------------- Admin Index ----------------
++\define('_AM_WGTRANSIFEX_STATISTICS', 'Statistik');
++// There are
++\define('_AM_WGTRANSIFEX_THEREARE_PROJECTS', 'Antal projekt i databasen: <span class=\'bold\'>%s</span>');
++\define('_AM_WGTRANSIFEX_THEREARE_RESOURCES', 'Antal resurser i databasen: <span class=\'bold\'>%s</span>');
++\define('_AM_WGTRANSIFEX_THEREARE_SETTINGS', 'Antal inställningar i databasen: <span class=\'bold\'>%s</span>');
++\define('_AM_WGTRANSIFEX_THEREARE_LANGUAGES', 'Antal språk i databasen: <span class=\'bold\'>%s</span>');
++\define('_AM_WGTRANSIFEX_THEREARE_TRANSLATIONS', 'Antal översättningar i databasen: <span class=\'bold\'>%s</span>');
++\define('_AM_WGTRANSIFEX_THEREARE_PACKAGES', 'Antal paket i databasen: <span class=\'bold\'>%s</span>');
++\define('_AM_WGTRANSIFEX_THEREARE_REQUESTS', 'Antal begäranden i databasen: <span class=\'bold\'>%s</span>');
++// ---------------- Admin Files ----------------
++// There aren't
++\define('_AM_WGTRANSIFEX_THEREARENT_PROJECTS', 'Det finns inga projekt');
++\define('_AM_WGTRANSIFEX_THEREARENT_RESOURCES', 'Det finns inga resurser');
++\define('_AM_WGTRANSIFEX_THEREARENT_SETTINGS', 'Det finns inga inställningar');
++\define('_AM_WGTRANSIFEX_THEREARENT_LANGUAGES', 'Det finns inga språk');
++\define('_AM_WGTRANSIFEX_THEREARENT_TRANSLATIONS', 'Det finns inga översättningar');
++\define('_AM_WGTRANSIFEX_THEREARENT_PACKAGES', 'Det finns inga paket');
++\define('_AM_WGTRANSIFEX_THEREARENT_REQUESTS', 'Det finns inga begäranden');
++\define('_AM_WGTRANSIFEX_THEREARENT_MODULEIMAGES', 'Det finns inga modulbilder');
++// Save/Delete
++\define('_AM_WGTRANSIFEX_FORM_OK', 'Sparat');
++\define('_AM_WGTRANSIFEX_FORM_DELETE_OK', 'Borttaget');
++\define('_AM_WGTRANSIFEX_FORM_DELETE_ERROR', 'Fel vid borttagning');
++\define('_AM_WGTRANSIFEX_FORM_SURE_DELETE', 'Vill du verkligen ta bort: <b><span style=\'color : Red;\'>%s </span></b>');
++\define('_AM_WGTRANSIFEX_FORM_SURE_RENEW', 'Vill du verkligen uppdatera: <b><span style=\'color : Red;\'>%s </span></b>');
++\define('_AM_WGTRANSIFEX_INVALID_PARAM', 'Ogiltig parameter');
++//Transifex
++\define('_AM_WGTRANSIFEX_READTX', 'Läs in data från Transifex');
++\define('_AM_WGTRANSIFEX_READTX_PROJECTS', 'Läs in alla projekt från Transifex');
++\define('_AM_WGTRANSIFEX_READTX_RESOURCES', 'Läs in resurser från Transifex');
++\define('_AM_WGTRANSIFEX_READTX_RESOURCES_ALL', 'Läs in resurser för alla projekt från Transifex');
++\define('_AM_WGTRANSIFEX_READTX_TRANSLATIONS', 'Läs in översättningar från Transifex');
++\define('_AM_WGTRANSIFEX_READTX_TRANSLATIONS_ALL', 'Läs in alla översättningar för alla projekt från Transifex');
++\define('_AM_WGTRANSIFEX_READTX_TRANSLATIONS_MISS', 'Läs in saknade översättningar för projekt från Transifex');
++\define('_AM_WGTRANSIFEX_CHECKTX_TRANSLATIONS', 'Kontrollera datum för de senaste översättningarna från Transifex');
++//\define('_AM_WGTRANSIFEX_READTX_LANGUAGES', 'Read all languages from Transifex');
++\define('_AM_WGTRANSIFEX_READTX_OK', 'Inläsningen av data från Transifex har slutförts');
++\define('_AM_WGTRANSIFEX_READTX_NODATA', 'Inläsningen av data från Transifex är klar: inga data hittades');
++\define('_AM_WGTRANSIFEX_READTX_ERROR', 'Fel vid inläsning av data från Transifex');
++\define('_AM_WGTRANSIFEX_READTX_ERROR_API', 'Fel vid datautbyte med Transifex: ');
++\define('_AM_WGTRANSIFEX_READTX_ERROR_API_401', 'Fel vid datautbyte med Transifex: autentisering krävs');
++\define('_AM_WGTRANSIFEX_READTX_ERROR_API_403', 'Fel vid datautbyte med Transifex: åtkomst nekad');
++\define('_AM_WGTRANSIFEX_READTX_ERROR_API_404', 'Fel vid datautbyte med Transifex: filen hittades inte');
++\define('_AM_WGTRANSIFEX_READTX_ERROR_API_405', 'Fel vid datautbyte med Transifex: metoden är inte tillåten');
++//\define('_AM_WGTRANSIFEX_TRANSIFEX_ACTION', 'Transifex actions');
++\define('_AM_WGTRANSIFEX_READTX_PROJECT', 'Läs in detta projekt från Transifex');
++\define('_AM_WGTRANSIFEX_READTX_RESOURCE', 'Läs in denna resurs från Transifex');
++\define('_AM_WGTRANSIFEX_READTX_TRANSLATION', 'Läs in denna översättning från Transifex');
++\define('_AM_WGTRANSIFEX_CHECKTX_TRANSLATION_OK', 'Översättningen är den senaste versionen: ');
++\define('_AM_WGTRANSIFEX_CHECKTX_TRANSLATION_OUTDATED', 'Översättningen är föråldrad: ');
++// Buttons
++\define('_AM_WGTRANSIFEX_ADD_PROJECT', 'Lägg till nytt projekt');
++\define('_AM_WGTRANSIFEX_ADD_RESOURCE', 'Lägg till ny resurs');
++\define('_AM_WGTRANSIFEX_ADD_SETTING', 'Lägg till ny inställning');
++\define('_AM_WGTRANSIFEX_ADD_LANGUAGE', 'Lägg till nytt språk');
++\define('_AM_WGTRANSIFEX_ADD_TRANSLATION', 'Lägg till ny översättning');
++\define('_AM_WGTRANSIFEX_ADD_PACKAGE', 'Skapa nytt paket');
++\define('_AM_WGTRANSIFEX_ADD_REQUEST', 'Lägg till ny begäran');
++\define('_AM_WGTRANSIFEX_ADD_MODULEIMAGES', 'Lägg till ny bild');
++// Lists
++\define('_AM_WGTRANSIFEX_PROJECTS_LIST', 'Projektlista');
++\define('_AM_WGTRANSIFEX_RESOURCES_LIST', 'Lista över projekt med resurser');
++\define('_AM_WGTRANSIFEX_SETTINGS_LIST', 'Inställningslista');
++\define('_AM_WGTRANSIFEX_LANGUAGES_LIST', 'Språklista');
++\define('_AM_WGTRANSIFEX_TRANSLATIONS_LIST', 'Lista över projekt med översättningar');
++\define('_AM_WGTRANSIFEX_PACKAGES_LIST', 'Paketlista');
++\define('_AM_WGTRANSIFEX_REQUESTS_LIST', 'Lista över begäranden');
++\define('_AM_WGTRANSIFEX_MODULEIMAGES_LIST', 'Lista över modulbilder');
++// ---------------- Admin Classes ----------------
++// Project add/edit
++\define('_AM_WGTRANSIFEX_PROJECT_ADD', 'Lägg till projekt');
++\define('_AM_WGTRANSIFEX_PROJECT_EDIT', 'Redigera projekt');
++// Elements of Project
++\define('_AM_WGTRANSIFEX_PROJECT_ID', 'ID');
++\define('_AM_WGTRANSIFEX_PROJECT_DESCRIPTION', 'Beskrivning');
++\define('_AM_WGTRANSIFEX_PROJECT_SOURCE_LANGUAGE_CODE', 'Källspråkets kod');
++\define('_AM_WGTRANSIFEX_PROJECT_SLUG', 'Slugg');
++\define('_AM_WGTRANSIFEX_PROJECT_NAME', 'Projektnamn');
++\define('_AM_WGTRANSIFEX_PROJECT_TXRESOURCES', 'Resurser på Transifex');
++\define('_AM_WGTRANSIFEX_PROJECT_LAST_UPDATED', 'Senaste projektuppdatering på Transifex');
++\define('_AM_WGTRANSIFEX_PROJECT_TEAMS', 'Team på Transifex');
++\define('_AM_WGTRANSIFEX_PROJECT_LOCRES', 'Lokala resurser');
++\define('_AM_WGTRANSIFEX_PROJECT_DATE', 'Datum');
++\define('_AM_WGTRANSIFEX_PROJECT_SUBMITTER', 'Inskickat av');
++\define('_AM_WGTRANSIFEX_PROJECT_ARCHIVED', 'Arkiverat på Transifex');
++\define('_AM_WGTRANSIFEX_PROJECT_STATUS', 'Status');
++\define('_AM_WGTRANSIFEX_PROJECT_SELECT', 'Välj ett projekt');
++\define('_AM_WGTRANSIFEX_PROJECT_RESOURCES', '%p   (%s resurser)');
++\define('_AM_WGTRANSIFEX_PROJECT_LANGUAGES', '%p – %l  (%t översättningar)');
++\define('_AM_WGTRANSIFEX_PROJECT_PKG_FORM', 'Skapa paket direkt från Transifex');
++\define('_AM_WGTRANSIFEX_PROJECT_PKG', 'Observera');
++\define('_AM_WGTRANSIFEX_PROJECT_CLONE', 'Klona resurser till ett annat projekt');
++\define('_AM_WGTRANSIFEX_PROJECT_CLONENEW', 'Klona resurser till ett nytt projekt');
++\define('_AM_WGTRANSIFEX_PROJECT_TYPE', 'Projekttyp');
++\define('_AM_WGTRANSIFEX_PROJECT_LOGO', 'Standardlogotyp för projekt');
++// Resource add/edit
++\define('_AM_WGTRANSIFEX_RESOURCE_ADD', 'Lägg till resurs');
++\define('_AM_WGTRANSIFEX_RESOURCE_EDIT', 'Redigera resurs');
++\define('_AM_WGTRANSIFEX_RESOURCES_SHOW', 'Visa resurser');
++\define('_AM_WGTRANSIFEX_RESOURCES_SURE_DELETEALL', 'Vill du verkligen ta bort alla resurser och översättningar från %s');
++\define('_AM_WGTRANSIFEX_RESOURCES_UPLOADTX', 'Ladda upp resurser till Transifex');
++\define('_AM_WGTRANSIFEX_RESOURCES_UPLOADTX_TEST', 'Testdata för uppladdning av resurser till Transifex');
++\define('_AM_WGTRANSIFEX_RESOURCES_READM', 'Läs in resurser från en befintlig modul');
++// Elements of Resource
++\define('_AM_WGTRANSIFEX_RESOURCES_NB', 'Antal resurser');
++\define('_AM_WGTRANSIFEX_RESOURCE_ID', 'ID');
++\define('_AM_WGTRANSIFEX_RESOURCE_SOURCE_LANGUAGE_CODE', 'Källspråkets kod');
++\define('_AM_WGTRANSIFEX_RESOURCE_NAME', 'Namn');
++\define('_AM_WGTRANSIFEX_RESOURCE_I18N_TYPE', 'Internationaliseringstyp');
++\define('_AM_WGTRANSIFEX_RESOURCE_PRIORITY', 'Prioritet');
++\define('_AM_WGTRANSIFEX_RESOURCE_SLUG', 'Slugg');
++\define('_AM_WGTRANSIFEX_RESOURCE_CATEGORIES', 'Kategorier');
++\define('_AM_WGTRANSIFEX_RESOURCE_METADATA', 'Metadata');
++\define('_AM_WGTRANSIFEX_RESOURCE_DATE', 'Datum');
++\define('_AM_WGTRANSIFEX_RESOURCE_SUBMITTER', 'Inskickat av');
++\define('_AM_WGTRANSIFEX_RESOURCE_STATUS', 'Status');
++\define('_AM_WGTRANSIFEX_RESOURCE_PRO_ID', 'Projekt');
++// Setting add/edit
++\define('_AM_WGTRANSIFEX_SETTING_ADD', 'Lägg till inställning');
++\define('_AM_WGTRANSIFEX_SETTING_EDIT', 'Redigera inställning');
++// Elements of Setting
++\define('_AM_WGTRANSIFEX_SETTING_ID', 'ID');
++\define('_AM_WGTRANSIFEX_SETTING_ORGANIZATION', 'Organisationsslugg');
++\define('_AM_WGTRANSIFEX_SETTING_USERNAME', _AM_WGTRANSIFEX_SETTING_ORGANIZATION);
++\define('_AM_WGTRANSIFEX_SETTING_TOKEN', 'API-token');
++\define('_AM_WGTRANSIFEX_SETTING_PASSWORD', _AM_WGTRANSIFEX_SETTING_TOKEN);
++\define('_AM_WGTRANSIFEX_SETTING_TOKEN_MASKED', 'API-token (maskerad)');
++\define('_AM_WGTRANSIFEX_SETTING_INCOMPLETE', 'Ange först en organisationsslugg och API-token för Transifex i inställningarna.');
++\define('_AM_WGTRANSIFEX_SETTING_OPTIONS', 'Alternativ');
++\define('_AM_WGTRANSIFEX_SETTING_DATE', 'Datum');
++\define('_AM_WGTRANSIFEX_SETTING_SUBMITTER', 'Inskickat av');
++\define('_AM_WGTRANSIFEX_SETTING_PRIMARY', 'Primär');
++\define('_AM_WGTRANSIFEX_SETTING_PRIMARY_DESC', 'Typen ”Primär” bör användas av administratörer');
++\define('_AM_WGTRANSIFEX_SETTING_REQUEST', 'Begäran');
++\define('_AM_WGTRANSIFEX_SETTING_REQUEST_DESC', 'Välj ”Begäran” om du har ett eget Transifex-konto för användarnas begäranden');
++// Language add/edit
++\define('_AM_WGTRANSIFEX_LANGUAGE_ADD', 'Lägg till språk');
++\define('_AM_WGTRANSIFEX_LANGUAGE_EDIT', 'Redigera språk');
++// Elements of Language
++\define('_AM_WGTRANSIFEX_LANGUAGE_ID', 'ID');
++\define('_AM_WGTRANSIFEX_LANGUAGE_NAME', 'Namn');
++\define('_AM_WGTRANSIFEX_LANGUAGE_CODE', 'Kod');
++\define('_AM_WGTRANSIFEX_LANGUAGE_FOLDER', 'Mapp');
++\define('_AM_WGTRANSIFEX_LANGUAGE_DATE', 'Datum');
++\define('_AM_WGTRANSIFEX_LANGUAGE_SUBMITTER', 'Inskickat av');
++\define('_AM_WGTRANSIFEX_LANGUAGE_ISO_639_1', 'ISO 639-1');
++\define('_AM_WGTRANSIFEX_LANGUAGE_ISO_639_2', 'ISO 639-2');
++\define('_AM_WGTRANSIFEX_LANGUAGE_FLAG', 'Flagga');
++\define('_AM_WGTRANSIFEX_LANGUAGE_FLAG_UPLOADS', 'Befintliga flaggor i uppladdningskatalogen: %s');
++\define('_AM_WGTRANSIFEX_LANGUAGE_PRIMARY', 'Primärt språk');
++\define('_AM_WGTRANSIFEX_LANGUAGE_SETPRIMARY', 'Ange som primärt språk');
++\define('_AM_WGTRANSIFEX_LANGUAGE_ONLINE', 'Språk online');
++\define('_AM_WGTRANSIFEX_LANGUAGE_SETONLINE', 'Publicera');
++\define('_AM_WGTRANSIFEX_LANGUAGE_SETONLINE_ALL', 'Publicera alla');
++\define('_AM_WGTRANSIFEX_LANGUAGE_SETOFFLINE', 'Avpublicera');
++\define('_AM_WGTRANSIFEX_LANGUAGE_SETOFFLINE_ALL', 'Avpublicera alla');
++\define('_AM_WGTRANSIFEX_LANGUAGE_MENU', 'Språkpaket: %s');
++// Translation add/edit
++\define('_AM_WGTRANSIFEX_TRANSLATION_ADD', 'Lägg till översättning');
++\define('_AM_WGTRANSIFEX_TRANSLATION_EDIT', 'Redigera översättning');
++\define('_AM_WGTRANSIFEX_TRANSLATIONS_SHOW', 'Visa översättningar');
++\define('_AM_WGTRANSIFEX_TRANSLATIONS_SHOWMORE', 'Visa fler översättningar');
++\define('_AM_WGTRANSIFEX_TRANSLATIONS_DELETE', 'Ta bort översättningar');
++\define('_AM_WGTRANSIFEX_TRANSLATIONS_DELETE_SURE', 'Ta bort alla översättningar för projektet: %s');
++// Elements of Translation
++\define('_AM_WGTRANSIFEX_TRANSLATIONS_NB', 'Antal översättningar');
++\define('_AM_WGTRANSIFEX_TRANSLATION_ID', 'ID');
++\define('_AM_WGTRANSIFEX_TRANSLATION_PRO_ID', 'Projekt');
++\define('_AM_WGTRANSIFEX_TRANSLATION_RES_ID', 'Resurser');
++\define('_AM_WGTRANSIFEX_TRANSLATION_LANG_ID', 'Språk');
++\define('_AM_WGTRANSIFEX_TRANSLATION_CONTENT', 'Innehåll');
++\define('_AM_WGTRANSIFEX_TRANSLATION_MIMETYPE', 'MIME-typ');
++\define('_AM_WGTRANSIFEX_TRANSLATION_LOCAL', 'Lokal sökväg/namn');
++\define('_AM_WGTRANSIFEX_TRANSLATION_STATUS', 'Status');
++\define('_AM_WGTRANSIFEX_TRANSLATION_DATE', 'Datum');
++\define('_AM_WGTRANSIFEX_TRANSLATION_SUBMITTER', 'Inskickat av');
++\define('_AM_WGTRANSIFEX_TRANSLATION_STATS', 'Statistik');
++\define('_AM_WGTRANSIFEX_TRANSLATION_PROOFREAD', 'Korrekturlästa');
++\define('_AM_WGTRANSIFEX_TRANSLATION_PROOFREAD_PERC', 'Korrekturläst andel');
++\define('_AM_WGTRANSIFEX_TRANSLATION_REVIEWED', 'Granskade');
++\define('_AM_WGTRANSIFEX_TRANSLATION_REVIEWED_PERC', 'Granskad andel');
++\define('_AM_WGTRANSIFEX_TRANSLATION_COMPLETED', 'Slutförd');
++\define('_AM_WGTRANSIFEX_TRANSLATION_TRANSLATED_WORDS', 'Översatta ord');
++\define('_AM_WGTRANSIFEX_TRANSLATION_UNTRANSLATED_WORDS', 'Oöversatta ord');
++//\define('_AM_WGTRANSIFEX_TRANSLATION_LAST_COMMITER', 'Commiter');
++\define('_AM_WGTRANSIFEX_TRANSLATION_TRANSLATED_ENT', 'Översatta strängar');
++\define('_AM_WGTRANSIFEX_TRANSLATION_UNTRANSLATED_ENT', 'Oöversatta strängar');
++\define('_AM_WGTRANSIFEX_TRANSLATION_LAST_UPDATE', 'Senaste uppdatering');
++// Package add/edit
++\define('_AM_WGTRANSIFEX_PACKAGE_ADD', 'Skapa nytt paket');
++\define('_AM_WGTRANSIFEX_PACKAGE_EDIT', 'Redigera paket');
++\define('_AM_WGTRANSIFEX_PACKAGES_AUTOCREATE', 'Skapa alla tillgängliga paket automatiskt');
++\define('_AM_WGTRANSIFEX_PACKAGES_ERROR', 'Fel när språkpaket skapades');
++// Elements of Package
++\define('_AM_WGTRANSIFEX_PACKAGE_ID', 'ID');
++\define('_AM_WGTRANSIFEX_PACKAGE_NAME', 'Namn');
++\define('_AM_WGTRANSIFEX_PACKAGE_DESC', 'Beskrivning');
++\define('_AM_WGTRANSIFEX_PACKAGE_PRO_ID', 'Projekt');
++\define('_AM_WGTRANSIFEX_PACKAGE_LANG_ID', 'Språk');
++\define('_AM_WGTRANSIFEX_PACKAGE_DATE', 'Datum och tid');
++\define('_AM_WGTRANSIFEX_PACKAGE_SUBMITTER', 'Inskickat av');
++\define('_AM_WGTRANSIFEX_PACKAGE_STATUS', 'Status');
++\define('_AM_WGTRANSIFEX_PACKAGE_VERSION', 'Version');
++\define('_AM_WGTRANSIFEX_PACKAGE_VERSION_OUTDATED', 'Föråldrad version');
++\define('_AM_WGTRANSIFEX_PACKAGE_VERSION_LAST', 'Senaste version');
++\define('_AM_WGTRANSIFEX_PACKAGE_ERROR_NODATA', 'Det begärda projektet/språket är inte tillgängligt. Hämta det först');
++\define('_AM_WGTRANSIFEX_PACKAGE_ZIPFILE', 'Skapa automatiskt en zip-fil av språkpaketet');
++\define('_AM_WGTRANSIFEX_PACKAGE_ZIP', 'Zip-filens namn');
++\define('_AM_WGTRANSIFEX_PACKAGE_LOGO', 'Logotyp');
++\define('_AM_WGTRANSIFEX_PACKAGE_LOGO_UPLOADS', 'Befintliga logotyper i uppladdningskatalogen: %s');
++\define('_AM_WGTRANSIFEX_PACKAGE_DOWNLOAD', 'Vill du hämta filer från Transifex?');
++\define('_AM_WGTRANSIFEX_PACKAGE_DOWNLOAD_DESC', "Observera: \n<ul><li>om ja: saknade resurser och översättningar hämtas och befintliga resurser och översättningar skrivs över!</li>\n<li>om nej: resurser och översättningar måste ha hämtats i förväg, annars blir paketet ofullständigt!</li></ul>\n");
++\define('_AM_WGTRANSIFEX_PACKAGE_TRAPERC', 'Andel färdiga översättningar');
++\define('_AM_WGTRANSIFEX_PACKAGE_TRAPERC_MIN', 'Minsta andel färdiga översättningar');
++// Broken
++\define('_AM_WGTRANSIFEX_BROKEN_RESULT', 'Trasiga poster i tabellen %s');
++\define('_AM_WGTRANSIFEX_BROKEN_NODATA', 'Inga trasiga poster i tabellen %s');
++\define('_AM_WGTRANSIFEX_BROKEN_TABLE', 'Tabell');
++\define('_AM_WGTRANSIFEX_BROKEN_KEY', 'Nyckelfält');
++\define('_AM_WGTRANSIFEX_BROKEN_KEYVAL', 'Nyckelvärde');
++\define('_AM_WGTRANSIFEX_BROKEN_MAIN', 'Huvudinformation');
++// Request add/edit
++\define('_AM_WGTRANSIFEX_REQUEST_ADD', 'Lägg till begäran');
++\define('_AM_WGTRANSIFEX_REQUEST_EDIT', 'Redigera begäran');
++// Elements of Request
++\define('_AM_WGTRANSIFEX_REQUEST_ID', 'ID');
++\define('_AM_WGTRANSIFEX_REQUEST_PROJECT', 'Projekt');
++\define('_AM_WGTRANSIFEX_REQUEST_LANGUAGE', 'Språk');
++\define('_AM_WGTRANSIFEX_REQUEST_STATUS', 'Status');
++\define('_AM_WGTRANSIFEX_REQUEST_STATUSDATE', 'Datum och tid för status');
++\define('_AM_WGTRANSIFEX_REQUEST_STATUSUID', 'Användar-ID för status');
++\define('_AM_WGTRANSIFEX_REQUEST_DATE', 'Datum och tid');
++\define('_AM_WGTRANSIFEX_REQUEST_SUBMITTER', 'Inskickat av');
++\define('_AM_WGTRANSIFEX_REQUEST_PROJECT_NOTINLIST', '--- Finns inte i listan ---');
++\define('_AM_WGTRANSIFEX_REQUEST_INFO', 'Finns inte i listan');
++\define('_AM_WGTRANSIFEX_REQUEST_INFO_DESC', 'Om projektet/modulen som du vill ha inte finns i listan anger du namnet här');
++// bulk actions
++\define('_AM_WGTRANSIFEX_BULKACTION_INFO1', 'Med massåtgärder kan du utföra flera åtgärder samtidigt. Använd denna funktion endast om du är förtrogen med modulens funktioner!');
++\define('_AM_WGTRANSIFEX_BULKACTION_INFO2', 'Observera: Vid massåtgärder kan olika PHP-fel uppstå (t.ex. att tidsgränsen för PHP överskrids). Om du startar om massåtgärderna fortsätter modulen från den senaste avbrottspunkten.');
++\define('_AM_WGTRANSIFEX_BULKACTION_DESC', 'Beskrivning');
++\define('_AM_WGTRANSIFEX_BULKACTION_DESC_RES', 'Masshämtning av resurser: resurserna för de projekt som finns för närvarande hämtas');
++\define('_AM_WGTRANSIFEX_BULKACTION_DESC_TRA', 'Masshämtning av översättningar: flera projekt med flera språk kan hämtas samtidigt');
++\define('_AM_WGTRANSIFEX_BULKACTION_DESC_PKG', 'Massgenerering av paket: paket för flera projekt och flera språk kan skapas samtidigt. Du kan ange en lägsta andel färdiga översättningar.');
++// General
++\define('_AM_WGTRANSIFEX_FORM_UPLOAD', 'Ladda upp fil');
++\define('_AM_WGTRANSIFEX_FORM_UPLOAD_NEW', 'Ladda upp ny fil: ');
++\define('_AM_WGTRANSIFEX_FORM_UPLOAD_SIZE', 'Största filstorlek: ');
++\define('_AM_WGTRANSIFEX_FORM_UPLOAD_SIZE_MB', 'MB');
++\define('_AM_WGTRANSIFEX_FORM_UPLOAD_IMG_WIDTH', 'Största bildbredd: ');
++\define('_AM_WGTRANSIFEX_FORM_UPLOAD_IMG_HEIGHT', 'Största bildhöjd: ');
++\define('_AM_WGTRANSIFEX_FORM_IMAGE_PATH', 'Filer i %s :');
++\define('_AM_WGTRANSIFEX_FORM_ACTION', 'Åtgärd');
++\define('_AM_WGTRANSIFEX_FORM_EDIT', 'Ändring');
++\define('_AM_WGTRANSIFEX_FORM_DELETE', 'Rensa');
++// Status
++\define('_AM_WGTRANSIFEX_STATUS_NONE', 'Ingen status');
++\define('_AM_WGTRANSIFEX_STATUS_OFFLINE', 'Väntar');
++\define('_AM_WGTRANSIFEX_STATUS_SUBMITTED', 'Inskickad');
++\define('_AM_WGTRANSIFEX_STATUS_APPROVED', 'Godkänd');
++\define('_AM_WGTRANSIFEX_STATUS_READTX', 'Inläst från Transifex');
++\define('_AM_WGTRANSIFEX_STATUS_BROKEN', 'Trasigt');
++\define('_AM_WGTRANSIFEX_STATUS_CREATED', 'Paket tillgängligt');
++\define('_AM_WGTRANSIFEX_STATUS_ARCHIVED', 'Projektet är arkiverat på Transifex');
++\define('_AM_WGTRANSIFEX_STATUS_DELETEDTX', 'Projektet finns inte på Transifex');
++\define('_AM_WGTRANSIFEX_STATUS_READTXNEW', 'Nytt från Transifex');
++\define('_AM_WGTRANSIFEX_STATUS_PENDING', 'Väntar');
++\define('_AM_WGTRANSIFEX_STATUS_OUTDATED', 'Föråldrad');
++\define('_AM_WGTRANSIFEX_STATUS_LOCAL', 'Lokala data');
++// Project types
++\define('_AM_WGTRANSIFEX_PROTYPE_NONE', 'Inte definierad');
++\define('_AM_WGTRANSIFEX_PROTYPE_MODULE', 'Ladda upp från modul');
++\define('_AM_WGTRANSIFEX_PROTYPE_CORE', 'XOOPS kärna');
++// Upload to transifex
++\define('_AM_WGTRANSIFEX_UPLOADTX_ERR_PROTYPE', 'Fel: projekttypen är inte definierad');
++\define('_AM_WGTRANSIFEX_UPLOADTX_ERR_DIR', 'Fel: katalogen för inläsning av filer hittades inte: ');
++\define('_AM_WGTRANSIFEX_UPLOADTX_SUMMARY', 'Sammanfattning av uppladdningen');
++\define('_AM_WGTRANSIFEX_UPLOADTX_SUCCESS', 'Lyckade uppladdningar: ');
++\define('_AM_WGTRANSIFEX_UPLOADTX_ERRORS', 'Uppladdningsfel: ');
++\define('_AM_WGTRANSIFEX_UPLOADTX_SKIPPED', 'Överhoppade uppladdningar: ');
++\define('_AM_WGTRANSIFEX_UPLOADTX_DETAILS', 'Detaljer: ');
++\define('_AM_WGTRANSIFEX_UPLOADTX_NOTSTARTED', 'Uppladdningen har inte startat');
++\define('_AM_WGTRANSIFEX_UPLOADTX_FILENOTFOUND', 'Filen hittades inte: ');
++\define('_AM_WGTRANSIFEX_UPLOADTX_RESNOTEXISTS', 'Resursen finns inte: ');
++\define('_AM_WGTRANSIFEX_UPLOADTX_RESEXISTS', 'Resursen finns redan: ');
++\define('_AM_WGTRANSIFEX_UPLOADTX_RESEXISTSSKIP', 'Överhoppad – resursen finns redan: ');
++\define('_AM_WGTRANSIFEX_UPLOADTX_FILEUPLOADED', 'Filen har laddats upp: ');
++\define('_AM_WGTRANSIFEX_UPLOADTX_FILEUPLOADSKIP', 'Filuppladdningen hoppades över: ');
++\define('_AM_WGTRANSIFEX_UPLOADTX_CHECK_NOERRORS', 'Kontrollen är klar – inga fel hittades');
++\define('_AM_WGTRANSIFEX_UPLOADTX_MODULE', 'Välj källmodul');
++// modules images
++\define('_AM_WGTRANSIFEX_MODULEIMAGES_UPLOADS', 'Befintliga modulbilder i uppladdningsmappen');
++\define('_AM_WGTRANSIFEX_MODULEIMAGES_GH_TITLE', 'Bilder på GitHub XoopsModules25x/moduleimages');
++\define('_AM_WGTRANSIFEX_MODULEIMAGES_GH_INFO', "XOOPS-utvecklarna kan lagra modulbilden på GitHub <a href=\"https://github.com/XoopsModules25x/moduleimages\" title=\"Github\" target=\"_blank\">XoopsModules25x/moduleimages</a>.<br> \nTanken är att använda samma logotyper till exempel i nyheter, bloggar eller för att illustrera översättningspaketen i wgTransifex.");
++\define('_AM_WGTRANSIFEX_MODULEIMAGES_GH_NOTFOUND', 'För att hämta dessa bilder direkt till wgTransifex måste du installera modulen <a href="https://github.com/XoopsModules25x/wggithub" title="wgGithub" target="_blank">wgGithub</a>');
++\define('_AM_WGTRANSIFEX_MODULEIMAGES_GH_FOUND', 'Du kan hämta de aktuella modulbilderna direkt från GitHub');
++\define('_AM_WGTRANSIFEX_MODULEIMAGES_GH_DLOAD', 'Starta hämtning');
++\define('_AM_WGTRANSIFEX_MODULEIMAGE_OVERWRITE', 'Skriv över befintliga bilder? (Nej = hämta endast saknade bilder)');
++\define('_AM_WGTRANSIFEX_MODULEIMAGE_IMAGE', 'Lägg till ny bild');
++\define('_AM_WGGITHUB_THEREARENT_SETTINGS', 'Det finns inga GitHub-inställningar');
++\define('_AM_WGTRANSIFEX_MODULEIMAGE_READGH_SUCCESS', 'Filerna har hämtats från GitHub');
++\define('_AM_WGTRANSIFEX_MODULEIMAGE_READGH_ERROR_API', 'Fel vid hämtning av filer från GitHub');
++// ---------------- Admin Others ----------------
++\define('_AM_WGTRANSIFEX_MAINTAINEDBY', ' underhålls av ');
++\define('_AM_WGTRANSIFEX_NO_CURL', 'Denna modul kräver PHP:s curl-funktioner. Aktivera dem, annars fungerar inte hämtningen!');
++// ---------------- End ----------------
++\define('_AM_WGTRANSIFEX_ABOUT_MAKE_DONATION', 'Donera för att stödja denna modul');
++\define('_AM_WGTRANSIFEX_MAINTAINED', '<strong>%s</strong> underhålls av ');
++\define('_AM_WGTRANSIFEX_SUPPORT_FORUM', 'Supportforum');
++\define('_AM_WGTRANSIFEX_DONATION_AMOUNT', 'Donationsbelopp');
++//version 1.1.2
++\define('_AM_WGTRANSIFEX_CHECKTX_TRANSLATION_SKIPPED', 'Följande kontroller har hoppats över:');
++\define('_AM_WGTRANSIFEX_CHECKTX_PROJECTS_DELETED_1', 'Följande projekt finns inte längre på Transifex:');
++\define('_AM_WGTRANSIFEX_CHECKTX_PROJECTS_DELETED_2', 'Ta bort dem, annars kan oväntade fel uppstå!');
++\define('_AM_WGTRANSIFEX_READTX_PROJECT_TRANSLATIONS_ALL', 'Hämta alla översättningsfiler för detta projekt');
++\define('_AM_WGTRANSIFEX_READTX_TRANSLATIONS_ERROR_SOURCELANG', 'Det valda språket %s (%s) är projektets källspråk och kan därför inte användas för att hämta översättningar!');
++\define('_AM_WGTRANSIFEX_TRANSIFEX_INFO_TITLE', 'Viktig information');
++\define('_AM_WGTRANSIFEX_TRANSIFEX_INFO_TEXT', 'Eftersom hämtning via Transifex API endast ger de delar som faktiskt är översatta går det inte längre att skapa fullständiga översättningsfiler enbart utifrån denna information.<br>Därför används de engelska originalfilerna som mall, och de översatta delarna ersätts i filen.<br>Det är därför nödvändigt att alla engelska språkfiler i den aktuella XOOPS-installationen är uppdaterade till den senaste versionen, annars kan skadade filer skapas!');
+diff --git a/language/swedish/blocks.php b/language/swedish/blocks.php
+new file mode 100644
+index 0000000..1d80566
+--- /dev/null
++++ b/language/swedish/blocks.php
+@@ -0,0 +1,37 @@
++<?php
++
++declare(strict_types=1);
++
++/*
++ You may not change or alter any portion of this comment or credits
++ of supporting developers from this source code or any supporting source code
++ which is considered copyrighted (c) material of the original comment or credit authors.
++
++ This program is distributed in the hope that it will be useful,
++ but WITHOUT ANY WARRANTY; without even the implied warranty of
++ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
++*/
++
++/**
++ * wgTransifex module for xoops
++ *
++ * @copyright     2020 XOOPS Project (https://xooops.org)
++ * @license        GPL 2.0 or later
++ * @since          1.0
++ * @min_xoops      2.5.9
++ * @author         Goffy - Email:<webmaster@wedega.com> - Website:<https://wedega.com> / <https://xoops.org>
++ */
++// Admin Edit
++\define('_MB_WGTRANSIFEX_DISPLAY', 'Antal paket att visa');
++\define('_MB_WGTRANSIFEX_TITLE_LENGTH', 'Titellängd');
++\define('_MB_WGTRANSIFEX_CATTODISPLAY', 'Kategorier att visa');
++\define('_MB_WGTRANSIFEX_ALLCAT', 'Alla kategorier');
++// Packages
++\define('_MB_WGTRANSIFEX_PACKAGES_TO_DISPLAY', 'Paket att visa');
++\define('_MB_WGTRANSIFEX_ALL_PACKAGES', 'Alla paket');
++\define('_MB_WGTRANSIFEX_PKG_NAME', 'Namn');
++\define('_MB_WGTRANSIFEX_PKG_LOGO', 'Logotyp');
++\define('_MB_WGTRANSIFEX_PKG_LANG_ID', 'Språk');
++\define('_MB_WGTRANSIFEX_PKG_SHOWDETAILS', 'Visa detaljer');
++\define('_MB_WGTRANSIFEX_PKG_SHOWMORE', 'Visa fler språkpaket');
++// ---------------- End ----------------
+diff --git a/language/swedish/common.php b/language/swedish/common.php
+new file mode 100644
+index 0000000..0d4f646
+--- /dev/null
++++ b/language/swedish/common.php
+@@ -0,0 +1,164 @@
++<?php
++
++declare(strict_types=1);
++
++/*
++ You may not change or alter any portion of this comment or credits
++ of supporting developers from this source code or any supporting source code
++ which is considered copyrighted (c) material of the original comment or credit authors.
++
++ This program is distributed in the hope that it will be useful,
++ but WITHOUT ANY WARRANTY; without even the implied warranty of
++ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
++ */
++
++/**
++ * Wfdownloads module
++ *
++ * @copyright       XOOPS Project (https://xoops.org)
++ * @license         GNU GPL 2 or later (http://www.gnu.org/licenses/gpl-2.0.html)
++ * @since           3.23
++ * @author          Xoops Development Team
++ */
++$moduleDirName = \basename(\dirname(__DIR__, 2));
++$moduleDirNameUpper = \mb_strtoupper($moduleDirName);
++\define('CO_' . $moduleDirNameUpper . '_GDLIBSTATUS', 'Stöd för GD-biblioteket: ');
++\define('CO_' . $moduleDirNameUpper . '_GDLIBVERSION', 'GD-bibliotekets version: ');
++\define('CO_' . $moduleDirNameUpper . '_GDOFF', '<span style=\'font-weight: bold;\'>Inaktiverat</span> (inga miniatyrbilder tillgängliga)');
++\define('CO_' . $moduleDirNameUpper . '_GDON', '<span style=\'font-weight: bold;\'>Aktiverat</span> (miniatyrbilder tillgängliga)');
++\define('CO_' . $moduleDirNameUpper . '_IMAGEINFO', 'Serverstatus');
++\define('CO_' . $moduleDirNameUpper . '_MAXPOSTSIZE', 'Största tillåtna POST-storlek (direktivet post_max_size i php.ini): ');
++\define('CO_' . $moduleDirNameUpper . '_MAXUPLOADSIZE', 'Största tillåtna uppladdningsstorlek (direktivet upload_max_filesize i php.ini): ');
++\define('CO_' . $moduleDirNameUpper . '_MEMORYLIMIT', 'Minnesgräns (direktivet memory_limit i php.ini): ');
++\define('CO_' . $moduleDirNameUpper . '_METAVERSION', '<span style=\'font-weight: bold;\'>Metaversion för hämtningar:</span> ');
++\define('CO_' . $moduleDirNameUpper . '_OFF', '<span style=\'font-weight: bold;\'>AV</span>');
++\define('CO_' . $moduleDirNameUpper . '_ON', '<span style=\'font-weight: bold;\'>PÅ</span>');
++\define('CO_' . $moduleDirNameUpper . '_SERVERPATH', 'Serversökväg till XOOPS rotkatalog: ');
++\define('CO_' . $moduleDirNameUpper . '_SERVERUPLOADSTATUS', 'Status för uppladdningar på servern: ');
++\define('CO_' . $moduleDirNameUpper . '_SPHPINI', '<span style=\'font-weight: bold;\'>Information hämtad från PHP:s ini-fil:</span>');
++\define('CO_' . $moduleDirNameUpper . '_UPLOADPATHDSC', 'Obs! Uppladdningssökvägen *MÅSTE* innehålla den fullständiga serversökvägen till uppladdningsmappen.');
++\define('CO_' . $moduleDirNameUpper . '_PRINT', '<span style=\'font-weight: bold;\'>Skriv ut</span>');
++\define('CO_' . $moduleDirNameUpper . '_PDF', '<span style=\'font-weight: bold;\'>Skapa PDF</span>');
++\define('CO_' . $moduleDirNameUpper . '_UPGRADEFAILED0', 'Uppdateringen misslyckades – det gick inte att byta namn på fältet \'%s\'');
++\define('CO_' . $moduleDirNameUpper . '_UPGRADEFAILED1', 'Uppdateringen misslyckades – det gick inte att lägga till nya fält');
++\define('CO_' . $moduleDirNameUpper . '_UPGRADEFAILED2', 'Uppdateringen misslyckades – det gick inte att byta namn på tabellen \'%s\'');
++\define('CO_' . $moduleDirNameUpper . '_ERROR_COLUMN', 'Det gick inte att skapa kolumnen i databasen: %s');
++\define('CO_' . $moduleDirNameUpper . '_ERROR_BAD_XOOPS', 'Denna modul kräver XOOPS %s+ (%s är installerad)');
++\define('CO_' . $moduleDirNameUpper . '_ERROR_BAD_PHP', 'Denna modul kräver PHP version %s+ (%s är installerad)');
++\define('CO_' . $moduleDirNameUpper . '_ERROR_TAG_REMOVAL', 'Det gick inte att ta bort taggar från modulen Tag');
++\define('CO_' . $moduleDirNameUpper . '_FOLDERS_DELETED_OK', 'Uppladdningsmapparna har tagits bort');
++// Error Msgs
++\define('CO_' . $moduleDirNameUpper . '_ERROR_BAD_DEL_PATH', 'Det gick inte att ta bort katalogen %s');
++\define('CO_' . $moduleDirNameUpper . '_ERROR_BAD_REMOVE', 'Det gick inte att ta bort %s');
++\define('CO_' . $moduleDirNameUpper . '_ERROR_NO_PLUGIN', 'Det gick inte att läsa in insticksmodulen');
++//Help
++\define('CO_' . $moduleDirNameUpper . '_DIRNAME', \basename(\dirname(__DIR__, 2)));
++\define('CO_' . $moduleDirNameUpper . '_HELP_HEADER', __DIR__ . '/help/helpheader.tpl');
++\define('CO_' . $moduleDirNameUpper . '_BACK_2_ADMIN', 'Tillbaka till administrationen för ');
++\define('CO_' . $moduleDirNameUpper . '_OVERVIEW', 'Översikt');
++//\define('CO_' . $moduleDirNameUpper . '_HELP_DIR', __DIR__);
++//help multi-page
++\define('CO_' . $moduleDirNameUpper . '_DISCLAIMER', 'Ansvarsfriskrivning');
++\define('CO_' . $moduleDirNameUpper . '_LICENSE', 'Licens');
++\define('CO_' . $moduleDirNameUpper . '_SUPPORT', 'Support');
++//Sample Data
++\define('CO_' . $moduleDirNameUpper . '_' . 'ADD_SAMPLEDATA', 'Importera exempeldata (tar bort ALLA nuvarande data)');
++\define('CO_' . $moduleDirNameUpper . '_' . 'SAMPLEDATA_SUCCESS', 'Exempeldata har laddats upp');
++\define('CO_' . $moduleDirNameUpper . '_' . 'SAVE_SAMPLEDATA', 'Exportera tabeller till YAML');
++\define('CO_' . $moduleDirNameUpper . '_' . 'SHOW_SAMPLE_BUTTON', 'Visa knapp för exempeldata?');
++\define('CO_' . $moduleDirNameUpper . '_' . 'SHOW_SAMPLE_BUTTON_DESC', 'Om ja visas knappen ”Lägg till exempeldata” för administratören. Standardvärdet vid första installationen är Ja.');
++\define('CO_' . $moduleDirNameUpper . '_' . 'EXPORT_SCHEMA', 'Exportera databasschema till YAML');
++\define('CO_' . $moduleDirNameUpper . '_' . 'EXPORT_SCHEMA_SUCCESS', 'Databasschemat har exporterats till YAML');
++\define('CO_' . $moduleDirNameUpper . '_' . 'EXPORT_SCHEMA_ERROR', 'FEL: Det gick inte att exportera databasschemat till YAML');
++\define('CO_' . $moduleDirNameUpper . '_' . 'ADD_SAMPLEDATA_OK', 'Vill du verkligen importera exempeldata? (Det tar bort ALLA nuvarande data)');
++\define('CO_' . $moduleDirNameUpper . '_' . 'HIDE_SAMPLEDATA_BUTTONS', 'Dölj importknapparna');
++\define('CO_' . $moduleDirNameUpper . '_' . 'SHOW_SAMPLEDATA_BUTTONS', 'Visa importknapparna');
++\define('CO_' . $moduleDirNameUpper . '_' . 'CONFIRM', 'Bekräfta');
++//letter choice
++\define('CO_' . $moduleDirNameUpper . '_' . 'BROWSETOTOPIC', '<span style=\'font-weight: bold;\'>Bläddra bland poster i alfabetisk ordning</span>');
++\define('CO_' . $moduleDirNameUpper . '_' . 'OTHER', 'Övrigt');
++\define('CO_' . $moduleDirNameUpper . '_' . 'ALL', 'Alla');
++// block defines
++\define('CO_' . $moduleDirNameUpper . '_' . 'ACCESSRIGHTS', 'Åtkomsträttigheter');
++\define('CO_' . $moduleDirNameUpper . '_' . 'ACTION', 'Åtgärd');
++\define('CO_' . $moduleDirNameUpper . '_' . 'ACTIVERIGHTS', 'Aktiva rättigheter');
++\define('CO_' . $moduleDirNameUpper . '_' . 'BADMIN', 'Blockadministration');
++\define('CO_' . $moduleDirNameUpper . '_' . 'BLKDESC', 'Beskrivning');
++\define('CO_' . $moduleDirNameUpper . '_' . 'CBCENTER', 'Mitten av mittområdet');
++\define('CO_' . $moduleDirNameUpper . '_' . 'CBLEFT', 'Vänster i mittområdet');
++\define('CO_' . $moduleDirNameUpper . '_' . 'CBRIGHT', 'Höger i mittområdet');
++\define('CO_' . $moduleDirNameUpper . '_' . 'SBLEFT', 'Vänster');
++\define('CO_' . $moduleDirNameUpper . '_' . 'SBRIGHT', 'Höger');
++\define('CO_' . $moduleDirNameUpper . '_' . 'SIDE', 'Justering');
++\define('CO_' . $moduleDirNameUpper . '_' . 'TITLE', 'Titel');
++\define('CO_' . $moduleDirNameUpper . '_' . 'VISIBLE', 'Synligt');
++\define('CO_' . $moduleDirNameUpper . '_' . 'VISIBLEIN', 'Synligt i');
++\define('CO_' . $moduleDirNameUpper . '_' . 'WEIGHT', 'Vikt');
++\define('CO_' . $moduleDirNameUpper . '_' . 'PERMISSIONS', 'Behörigheter');
++\define('CO_' . $moduleDirNameUpper . '_' . 'BLOCKS', 'Blockadministration');
++\define('CO_' . $moduleDirNameUpper . '_' . 'BLOCKS_DESC', 'Administration av block och grupper');
++\define('CO_' . $moduleDirNameUpper . '_' . 'BLOCKS_MANAGMENT', 'Hantera');
++\define('CO_' . $moduleDirNameUpper . '_' . 'BLOCKS_ADDBLOCK', 'Lägg till ett nytt block');
++\define('CO_' . $moduleDirNameUpper . '_' . 'BLOCKS_EDITBLOCK', 'Redigera ett block');
++\define('CO_' . $moduleDirNameUpper . '_' . 'BLOCKS_CLONEBLOCK', 'Klona ett block');
++//myblocksadmin
++\define('CO_' . $moduleDirNameUpper . '_' . 'AGDS', 'Administratörsgrupper');
++\define('CO_' . $moduleDirNameUpper . '_' . 'BCACHETIME', 'Cachetid');
++\define('CO_' . $moduleDirNameUpper . '_' . 'BLOCKS_ADMIN', 'Blockadministration');
++//Template Admin
++\define('CO_' . $moduleDirNameUpper . '_' . 'TPLSETS', 'Mallhantering');
++\define('CO_' . $moduleDirNameUpper . '_' . 'GENERATE', 'Generera');
++\define('CO_' . $moduleDirNameUpper . '_' . 'FILENAME', 'Filnamn');
++//Menu
++\define('CO_' . $moduleDirNameUpper . '_' . 'ADMENU_MIGRATE', 'Migrera');
++\define('CO_' . $moduleDirNameUpper . '_' . 'FOLDER_YES', 'Mappen ”%s” finns');
++\define('CO_' . $moduleDirNameUpper . '_' . 'FOLDER_NO', 'Mappen ”%s” finns inte. Skapa den angivna mappen med CHMOD 777.');
++\define('CO_' . $moduleDirNameUpper . '_' . 'SHOW_DEV_TOOLS', 'Visa knapp för utvecklingsverktyg?');
++\define('CO_' . $moduleDirNameUpper . '_' . 'SHOW_DEV_TOOLS_DESC', 'Om ja visas fliken ”Migrera” och andra utvecklingsverktyg för administratören.');
++\define('CO_' . $moduleDirNameUpper . '_' . 'ADMENU_FEEDBACK', 'Återkoppling');
++//Latest Version Check
++\define('CO_' . $moduleDirNameUpper . '_' . 'NEW_VERSION', 'Ny version: ');
++//DirectoryChecker
++\define('CO_' . $moduleDirNameUpper . '_' . 'AVAILABLE', '<span style=\'color: green;\'>Tillgänglig</span>');
++\define('CO_' . $moduleDirNameUpper . '_' . 'NOTAVAILABLE', '<span style=\'color: red;\'>Inte tillgänglig</span>');
++\define('CO_' . $moduleDirNameUpper . '_' . 'NOTWRITABLE', '<span style=\'color: red;\'>Ska ha behörighet ( %d ), men har ( %d )</span>');
++\define('CO_' . $moduleDirNameUpper . '_' . 'CREATETHEDIR', 'Skapa den');
++\define('CO_' . $moduleDirNameUpper . '_' . 'SETMPERM', 'Ange behörigheten');
++\define('CO_' . $moduleDirNameUpper . '_' . 'DIRCREATED', 'Katalogen har skapats');
++\define('CO_' . $moduleDirNameUpper . '_' . 'DIRNOTCREATED', 'Det går inte att skapa katalogen');
++\define('CO_' . $moduleDirNameUpper . '_' . 'PERMSET', 'Behörigheten har angetts');
++\define('CO_' . $moduleDirNameUpper . '_' . 'PERMNOTSET', 'Det går inte att ange behörigheten');
++//FileChecker
++//\define('CO_' . $moduleDirNameUpper . '_' . 'AVAILABLE', "<span style='color: green;'>Available</span>");
++//\define('CO_' . $moduleDirNameUpper . '_' . 'NOTAVAILABLE', "<span style='color: red;'>Not available</span>");
++//\define('CO_' . $moduleDirNameUpper . '_' . 'NOTWRITABLE', "<span style='color: red;'>Should have permission ( %d ), but it has ( %d )</span>");
++//\define('CO_' . $moduleDirNameUpper . '_' . 'COPYTHEFILE', 'Copy it');
++//\define('CO_' . $moduleDirNameUpper . '_' . 'CREATETHEFILE', 'Create it');
++//\define('CO_' . $moduleDirNameUpper . '_' . 'SETMPERM', 'Set the permission');
++\define('CO_' . $moduleDirNameUpper . '_' . 'FILECOPIED', 'Filen har kopierats');
++\define('CO_' . $moduleDirNameUpper . '_' . 'FILENOTCOPIED', 'Det går inte att kopiera filen');
++//\define('CO_' . $moduleDirNameUpper . '_' . 'PERMSET', 'The permission has been set');
++//\define('CO_' . $moduleDirNameUpper . '_' . 'PERMNOTSET', 'The permission cannot be set');
++//image config
++\define('CO_' . $moduleDirNameUpper . '_' . 'IMAGE_WIDTH', 'Bildens visningsbredd');
++\define('CO_' . $moduleDirNameUpper . '_' . 'IMAGE_WIDTH_DSC', 'Visningsbredd för bilden');
++\define('CO_' . $moduleDirNameUpper . '_' . 'IMAGE_HEIGHT', 'Bildens visningshöjd');
++\define('CO_' . $moduleDirNameUpper . '_' . 'IMAGE_HEIGHT_DSC', 'Visningshöjd för bilden');
++\define('CO_' . $moduleDirNameUpper . '_' . 'IMAGE_CONFIG', '<span style="color: #FF0000; font-size: Small;  font-weight: bold;">--- EXTERN bildkonfiguration ---</span> ');
++\define('CO_' . $moduleDirNameUpper . '_' . 'IMAGE_CONFIG_DSC', '');
++\define('CO_' . $moduleDirNameUpper . '_' . 'IMAGE_UPLOAD_PATH', 'Sökväg för bilduppladdning');
++\define('CO_' . $moduleDirNameUpper . '_' . 'IMAGE_UPLOAD_PATH_DSC', 'Sökväg för att ladda upp bilder');
++//Preferences
++\define('CO_' . $moduleDirNameUpper . '_' . 'TRUNCATE_LENGTH', 'Antal tecken som långa textfält ska kortas till');
++\define('CO_' . $moduleDirNameUpper . '_' . 'TRUNCATE_LENGTH_DESC', 'Ange högsta antal tecken för att korta långa textfält');
++//Module Stats
++\define('CO_' . $moduleDirNameUpper . '_' . 'STATS_SUMMARY', 'Modulstatistik');
++\define('CO_' . $moduleDirNameUpper . '_' . 'TOTAL_CATEGORIES', 'Kategorier:');
++\define('CO_' . $moduleDirNameUpper . '_' . 'TOTAL_ITEMS', 'Poster');
++\define('CO_' . $moduleDirNameUpper . '_' . 'TOTAL_OFFLINE', 'Offline');
++\define('CO_' . $moduleDirNameUpper . '_' . 'TOTAL_PUBLISHED', 'Publicerade');
++\define('CO_' . $moduleDirNameUpper . '_' . 'TOTAL_REJECTED', 'Avvisade');
++\define('CO_' . $moduleDirNameUpper . '_' . 'TOTAL_SUBMITTED', 'Inskickade');
++//Xoops form Delete
++\define('CO_' . $moduleDirNameUpper . '_DELETE_CONFIRM', 'Bekräfta borttagning');
++\define('CO_' . $moduleDirNameUpper . '_DELETE_LABEL', 'Vill du verkligen ta bort:');
+diff --git a/language/swedish/feedback.php b/language/swedish/feedback.php
+new file mode 100644
+index 0000000..cdc9850
+--- /dev/null
++++ b/language/swedish/feedback.php
+@@ -0,0 +1,43 @@
++<?php
++
++declare(strict_types=1);
++
++/*
++ You may not change or alter any portion of this comment or credits
++ of supporting developers from this source code or any supporting source code
++ which is considered copyrighted (c) material of the original comment or credit authors.
++
++ This program is distributed in the hope that it will be useful,
++ but WITHOUT ANY WARRANTY; without even the implied warranty of
++ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
++*/
++
++/**
++ * feedback plugin for xoops modules
++ *
++ * @copyright      module for xoops
++ * @license        GPL 2.0 or later
++ * @since          1.0
++ * @min_xoops      2.5.9
++ * @author         XOOPS - Website:<https://xoops.org>
++ */
++$moduleDirName = \basename(\dirname(__DIR__, 2));
++$moduleDirNameUpper = \mb_strtoupper($moduleDirName);
++\define('CO_' . $moduleDirNameUpper . '_' . 'FB_FORM_TITLE', 'Skicka återkoppling');
++\define('CO_' . $moduleDirNameUpper . '_' . 'FB_RECIPIENT', 'Mottagare');
++\define('CO_' . $moduleDirNameUpper . '_' . 'FB_NAME', 'Namn');
++\define('CO_' . $moduleDirNameUpper . '_' . 'FB_NAME_PLACEHOLER', 'Ange ditt namn');
++\define('CO_' . $moduleDirNameUpper . '_' . 'FB_SITE', 'Webbplats');
++\define('CO_' . $moduleDirNameUpper . '_' . 'FB_SITE_PLACEHOLER', 'Ange din webbplats');
++\define('CO_' . $moduleDirNameUpper . '_' . 'FB_MAIL', 'E-post');
++\define('CO_' . $moduleDirNameUpper . '_' . 'FB_MAIL_PLACEHOLER', 'Ange din e-postadress');
++\define('CO_' . $moduleDirNameUpper . '_' . 'FB_TYPE', 'Typ av återkoppling');
++\define('CO_' . $moduleDirNameUpper . '_' . 'FB_TYPE_SUGGESTION', 'Förslag');
++\define('CO_' . $moduleDirNameUpper . '_' . 'FB_TYPE_BUGS', 'Fel');
++\define('CO_' . $moduleDirNameUpper . '_' . 'FB_TYPE_TESTIMONIAL', 'Omdömen');
++\define('CO_' . $moduleDirNameUpper . '_' . 'FB_TYPE_FEATURES', 'Funktioner');
++\define('CO_' . $moduleDirNameUpper . '_' . 'FB_TYPE_OTHERS', 'Övrigt');
++\define('CO_' . $moduleDirNameUpper . '_' . 'FB_TYPE_CONTENT', 'Återkopplingens innehåll');
++\define('CO_' . $moduleDirNameUpper . '_' . 'FB_SEND_FOR', 'Återkoppling för modulen ');
++\define('CO_' . $moduleDirNameUpper . '_' . 'FB_SEND_SUCCESS', 'Återkopplingen har skickats');
++\define('CO_' . $moduleDirNameUpper . '_' . 'FB_SEND_ERROR', 'Ett fel inträffade när återkopplingen skickades!');
+diff --git a/language/swedish/help/help.tpl b/language/swedish/help/help.tpl
+new file mode 100644
+index 0000000..aa8e7a0
+--- /dev/null
++++ b/language/swedish/help/help.tpl
+@@ -0,0 +1,27 @@
++<div id="help-template" class="outer">
++    <h1 class="head">Hjälp:
++        <a class="ui-corner-all tooltip" href="<{$xoops_url}>/modules/wgtransifex/admin/index.php"
++           title="Tillbaka till administrationen av wgTransifex"> wgTransifex <img src="<{xoAdminIcons 'home.png'}>"
++                                                                       alt="Tillbaka till administrationen av wgTransifex">
++        </a></h1>
++    <!-- -----Help Content ---------- -->
++    <h4 class="odd">Beskrivning</h4>
++    <p class="even">
++        Med wgTransifex kan du hämta och tillhandahålla språkpaket från Transifex i XOOPS<br><br>
++    </p>
++    <h4 class="odd">Installera/avinstallera</h4>
++    <p class="even">
++Inga särskilda åtgärder behövs. Följ den vanliga installationsprocessen och packa upp mappen wgtransifex i katalogen ../modules. Installera modulen via Administration → Systemmodul → Moduler. <br><br>
++Detaljerade anvisningar för modulinstallation finns i <a href="https://xoops.gitbook.io/xoops-operations-guide/the-admin-interface/modules/installing-the-module">XOOPS användarhandbok</a>
++    </p>
++    <h4 class="odd">Funktioner</h4>
++    <p class="even">
++        Modulen kan läsa in projekt, resurser och översättningar från Transifex och skapa språkpaket i zip-format.<br>
++        Du kan också begära nya språkpaket och anmäla befintliga paket som trasiga. <br><br>
++    </p>
++    <h4 class="odd">Handledning</h4>
++    <p class="even">
++        En mer detaljerad handledning finns <a href="https://xoops.gitbook.io/wgtransifex-module-tutorial/" rel="external">på GitBook</a>
++    </p>
++    <!-- -----Help Content ---------- -->
++</div>
+\ No newline at end of file
+diff --git a/language/swedish/help/index.php b/language/swedish/help/index.php
+new file mode 100644
+index 0000000..6a50543
+--- /dev/null
++++ b/language/swedish/help/index.php
+@@ -0,0 +1,2 @@
++<?php
++header('HTTP/1.0 404 Not Found');
+diff --git a/language/swedish/index.php b/language/swedish/index.php
+new file mode 100644
+index 0000000..6a50543
+--- /dev/null
++++ b/language/swedish/index.php
+@@ -0,0 +1,2 @@
++<?php
++header('HTTP/1.0 404 Not Found');
+diff --git a/language/swedish/mail_template/index.php b/language/swedish/mail_template/index.php
+new file mode 100644
+index 0000000..6a50543
+--- /dev/null
++++ b/language/swedish/mail_template/index.php
+@@ -0,0 +1,2 @@
++<?php
++header('HTTP/1.0 404 Not Found');
+diff --git a/language/swedish/mail_template/package_broken_notify.tpl b/language/swedish/mail_template/package_broken_notify.tpl
+new file mode 100644
+index 0000000..570dd4d
+--- /dev/null
++++ b/language/swedish/mail_template/package_broken_notify.tpl
+@@ -0,0 +1,23 @@
++Hej {X_UNAME},
++
++Paketet ”{ITEM_NAME}” har anmälts som trasigt på {X_SITENAME}.
++
++Du kan se detta paket här:
++{ITEM_URL}
++
++------------------------------------------------------------------
++
++Du får detta meddelande eftersom du har valt att bli aviserad när ett paket anmäls som trasigt på vår webbplats.
++
++Om detta är ett misstag eller om du inte vill få fler sådana aviseringar kan du uppdatera dina prenumerationer via länken nedan:
++{X_UNSUBSCRIBE_URL}
++
++Svara inte på detta meddelande.
++
++------------------------------------------------------------------
++
++{X_SITENAME} ({X_SITEURL})
++Webbansvarig
++{X_ADMINMAIL}
++
++------------------------------------------------------------------
+diff --git a/language/swedish/mail_template/package_new_notify.tpl b/language/swedish/mail_template/package_new_notify.tpl
+new file mode 100644
+index 0000000..4eacf48
+--- /dev/null
++++ b/language/swedish/mail_template/package_new_notify.tpl
+@@ -0,0 +1,23 @@
++Hej {X_UNAME},
++
++Ett nytt paket, ”{ITEM_NAME}”, finns tillgängligt på {X_SITENAME}.
++
++Du kan se detta paket här:
++{ITEM_URL}
++
++------------------------------------------------------------------
++
++Du får detta meddelande eftersom du har valt att bli aviserad när ett paket släpps på vår webbplats.
++
++Om detta är ett misstag eller om du inte vill få fler sådana aviseringar kan du uppdatera dina prenumerationer via länken nedan:
++{X_UNSUBSCRIBE_URL}
++
++Svara inte på detta meddelande.
++
++------------------------------------------------------------------
++
++{X_SITENAME} ({X_SITEURL})
++Webbansvarig
++{X_ADMINMAIL}
++
++------------------------------------------------------------------
+diff --git a/language/swedish/mail_template/request_new_notify.tpl b/language/swedish/mail_template/request_new_notify.tpl
+new file mode 100644
+index 0000000..a3c597e
+--- /dev/null
++++ b/language/swedish/mail_template/request_new_notify.tpl
+@@ -0,0 +1,25 @@
++Hej {X_UNAME},
++
++Begäran om ett nytt språkpaket har skickats till {X_SITENAME}.
++
++Skapa det begärda språkpaketet.
++
++Du kan se denna begäran här:
++{ITEM_URL}
++
++------------------------------------------------------------------
++
++Du får detta meddelande eftersom du har valt att bli aviserad när en begäran skickas på vår webbplats.
++
++Om detta är ett misstag eller om du inte vill få fler sådana aviseringar kan du uppdatera dina prenumerationer via länken nedan:
++{X_UNSUBSCRIBE_URL}
++
++Svara inte på detta meddelande.
++
++------------------------------------------------------------------
++
++{X_SITENAME} ({X_SITEURL})
++Webbansvarig
++{X_ADMINMAIL}
++
++------------------------------------------------------------------
+diff --git a/language/swedish/main.php b/language/swedish/main.php
+new file mode 100644
+index 0000000..34f60bf
+--- /dev/null
++++ b/language/swedish/main.php
+@@ -0,0 +1,97 @@
++<?php
++
++declare(strict_types=1);
++
++/*
++ You may not change or alter any portion of this comment or credits
++ of supporting developers from this source code or any supporting source code
++ which is considered copyrighted (c) material of the original comment or credit authors.
++
++ This program is distributed in the hope that it will be useful,
++ but WITHOUT ANY WARRANTY; without even the implied warranty of
++ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
++*/
++
++/**
++ * wgTransifex module for xoops
++ *
++ * @copyright      2020 XOOPS Project (https://xooops.org)
++ * @license        GPL 2.0 or later
++ * @since          1.0
++ * @min_xoops      2.5.9
++ * @author         Goffy - Email:<webmaster@wedega.com> - Website:<https://wedega.com> / <https://xoops.org>
++ */
++require_once __DIR__ . '/admin.php';
++// ---------------- Main ----------------
++\define('_MA_WGTRANSIFEX_INDEX', 'Hem');
++\define('_MA_WGTRANSIFEX_TITLE', 'wgTransifex');
++\define('_MA_WGTRANSIFEX_DESC', 'Denna modul hanterar språkpaket som hämtats från Transifex');
++\define('_MA_WGTRANSIFEX_INDEX_DESC','Välkommen till startsidan för modulen wgTransifex!<br>Här vill vi erbjuda dig flera språkpaket. Skicka en begäran om ett paket saknas.');
++\define('_MA_WGTRANSIFEX_DETAILS', 'Visa detaljer');
++\define('_MA_WGTRANSIFEX_BROKEN', 'Anmäl som trasigt');
++\define('_MA_WGTRANSIFEX_INVALID_PARAM', 'Ogiltig parameter');
++\define('_MA_WGTRANSIFEX_NOPERM', 'Du saknar nödvändiga behörigheter');
++\define('_MA_WGTRANSIFEX_FORM_OK', 'Sparat');
++\define('_MA_WGTRANSIFEX_FORM_SURE_BROKEN', 'Vill du verkligen anmäla detta som trasigt: <b><span style=\'color : Red;\'>%s </span></b>');
++\define('_MA_WGTRANSIFEX_FILTER_HIDE', 'Dölj filter');
++\define('_MA_WGTRANSIFEX_FILTER_SHOW', 'Visa filter');
++\define('_MA_WGTRANSIFEX_FILTER_RESULT', 'Filterresultat');
++// ---------------- Contents ----------------
++// Project
++\define('_MA_WGTRANSIFEX_PROJECT', 'Projekt');
++\define('_MA_WGTRANSIFEX_PROJECTS', 'Projekt');
++\define('_MA_WGTRANSIFEX_PROJECTS_TITLE', 'Översikt över Transifex-projekt');
++\define('_MA_WGTRANSIFEX_PROJECTS_DESC', 'Översikt över projekt som finns på Transifex');
++\define('_MA_WGTRANSIFEX_PROJECTS_LIST', 'Projektlista');
++\define('_MA_WGTRANSIFEX_PROJECTS_REFRESH', 'Hämta aktuell projektlista från Transifex');
++// Caption of Project
++\define('_MA_WGTRANSIFEX_PROJECT_ID', 'ID');
++\define('_MA_WGTRANSIFEX_PROJECT_DESCRIPTION', 'Beskrivning');
++\define('_MA_WGTRANSIFEX_PROJECT_SOURCE_LANGUAGE_CODE', 'Källspråkets kod');
++\define('_MA_WGTRANSIFEX_PROJECT_TXRESOURCES', 'Resurser på Transifex');
++\define('_MA_WGTRANSIFEX_PROJECT_LAST_UPDATED', 'Senaste projektuppdatering på Transifex');
++\define('_MA_WGTRANSIFEX_PROJECT_TEAMS', 'Team på Transifex');
++\define('_MA_WGTRANSIFEX_PROJECT_SLUG', 'Slugg');
++\define('_MA_WGTRANSIFEX_PROJECT_NAME', 'Namn');
++\define('_MA_WGTRANSIFEX_PROJECT_DATE', 'Datum');
++\define('_MA_WGTRANSIFEX_PROJECT_SUBMITTER', 'Inskickat av');
++\define('_MA_WGTRANSIFEX_PROJECT_STATUS', 'Status');
++// Package
++\define('_MA_WGTRANSIFEX_PACKAGE', 'Paket');
++\define('_MA_WGTRANSIFEX_PACKAGES', 'Paket');
++\define('_MA_WGTRANSIFEX_PACKAGES_TITLE', 'Lista över tillgängliga paket');
++\define('_MA_WGTRANSIFEX_PACKAGES_DESC', 'Paketbeskrivning');
++\define('_MA_WGTRANSIFEX_PACKAGES_LIST', 'Paketlista');
++\define('_MA_WGTRANSIFEX_PACKAGE_DETAILS', 'Paketdetaljer');
++\define('_AM_WGTRANSIFEX_PACKAGE_SEARCH', 'Sök efter paket');
++// Caption of Package
++\define('_MA_WGTRANSIFEX_PACKAGE_ID', 'ID');
++\define('_MA_WGTRANSIFEX_PACKAGE_NAME', 'Språkpaketets namn');
++\define('_MA_WGTRANSIFEX_PACKAGE_DESC', 'Beskrivning');
++\define('_MA_WGTRANSIFEX_PACKAGE_LANG_ID', 'Språk');
++\define('_MA_WGTRANSIFEX_PACKAGE_DATE', 'Skapandedatum');
++\define('_MA_WGTRANSIFEX_PACKAGE_SUBMITTER', 'Inskickat av');
++\define('_MA_WGTRANSIFEX_PACKAGE_STATUS', 'Status');
++\define('_MA_WGTRANSIFEX_PACKAGE_TRAPERC', 'Översatt andel');
++\define('_MA_WGTRANSIFEX_INDEX_THEREARE', 'Antal paket: %s');
++\define('_MA_WGTRANSIFEX_INDEX_LATEST_LIST', 'Lista över de senaste språkpaketen');
++// Languages
++\define('_MA_WGTRANSIFEX_LANGUAGES', 'Språk');
++\define('_MA_WGTRANSIFEX_LANGUAGES_TITLE', 'Lista över aktuella språk i databasen');
++\define('_MA_WGTRANSIFEX_LANGUAGE_FLAG', 'Flagga');
++\define('_MA_WGTRANSIFEX_LANGUAGE_NAME', 'Språknamn');
++\define('_MA_WGTRANSIFEX_LANGUAGE_CODE', 'Språkkod');
++\define('_MA_WGTRANSIFEX_LANGUAGE_ISO_639_1', 'Kort språkkod');
++\define('_MA_WGTRANSIFEX_LANGUAGE_FOLDER', 'Språkmappens namn');
++// download
++\define('_MA_WGTRANSIFEX_DOWNLOAD_PACKAGE', 'Hämta paket');
++\define('_MA_WGTRANSIFEX_DOWNLOAD_ERR_NOFILE', 'Fel: hämtningsfilen hittades inte');
++//requests
++\define('_MA_WGTRANSIFEX_REQUESTS', 'Begäranden');
++\define('_MA_WGTRANSIFEX_REQUEST_NEW', 'Begär ett nytt språkpaket');
++\define('_MA_WGTRANSIFEX_REQUEST_NEW_DESC', 'Hittade du inte det du sökte? Berätta det gärna för oss');
++\define('_MA_WGTRANSIFEX_REQUEST_ERR_EXIST1', 'En begäran finns redan! Vänta tills språkpaketet har släppts!');
++\define('_MA_WGTRANSIFEX_REQUEST_ERR_EXIST2', 'Språkpaketet finns redan! Kontrollera listan över språkpaket!');
++// Admin link
++\define('_MA_WGTRANSIFEX_ADMIN', 'Administration');
++// ---------------- End ----------------
+diff --git a/language/swedish/modinfo.php b/language/swedish/modinfo.php
+new file mode 100644
+index 0000000..f089a95
+--- /dev/null
++++ b/language/swedish/modinfo.php
+@@ -0,0 +1,129 @@
++<?php
++
++declare(strict_types=1);
++
++/*
++ You may not change or alter any portion of this comment or credits
++ of supporting developers from this source code or any supporting source code
++ which is considered copyrighted (c) material of the original comment or credit authors.
++
++ This program is distributed in the hope that it will be useful,
++ but WITHOUT ANY WARRANTY; without even the implied warranty of
++ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
++*/
++
++/**
++ * wgTransifex module for xoops
++ *
++ * @copyright      2020 XOOPS Project (https://xooops.org)
++ * @license        GPL 2.0 or later
++ * @since          1.0
++ * @min_xoops      2.5.9
++ * @author         Goffy - Email:<webmaster@wedega.com> - Website:<https://wedega.com> / <https://xoops.org>
++ */
++require_once __DIR__ . '/common.php';
++// ---------------- Admin Main ----------------
++\define('_MI_WGTRANSIFEX_NAME', 'wgTransifex');
++\define('_MI_WGTRANSIFEX_DESC', 'Hantera och tillhandahåll språkpaket från Transifex.');
++// ---------------- Admin Menu ----------------
++\define('_MI_WGTRANSIFEX_ADMENU1', 'Kontrollpanel');
++\define('_MI_WGTRANSIFEX_ADMENU2', 'Projekt');
++\define('_MI_WGTRANSIFEX_ADMENU3', 'Resurser');
++\define('_MI_WGTRANSIFEX_ADMENU4', 'Översättningar');
++\define('_MI_WGTRANSIFEX_ADMENU5', 'Paket');
++\define('_MI_WGTRANSIFEX_ADMENU6', 'Trasiga paket');
++\define('_MI_WGTRANSIFEX_ADMENU7', 'Inställningar');
++\define('_MI_WGTRANSIFEX_ADMENU8', 'Språk');
++\define('_MI_WGTRANSIFEX_ADMENU9', 'Återkoppling');
++\define('_MI_WGTRANSIFEX_ADMENU10', 'Begäranden');
++\define('_MI_WGTRANSIFEX_ADMENU11', 'Behörigheter');
++\define('_MI_WGTRANSIFEX_ADMENU12', 'Massåtgärder');
++\define('_MI_WGTRANSIFEX_ADMENU13', 'Modulbilder');
++\define('_MI_WGTRANSIFEX_ABOUT', 'Om');
++// ---------------- Admin Nav ----------------
++\define('_MI_WGTRANSIFEX_ADMIN_PAGER', 'Sidindelning för administration');
++\define('_MI_WGTRANSIFEX_ADMIN_PAGER_DESC', 'Antal poster per sida i administrationsgränssnittet');
++// User
++\define('_MI_WGTRANSIFEX_USER_PAGER', 'Sidindelning för användare');
++\define('_MI_WGTRANSIFEX_USER_PAGER_DESC', 'Antal poster per sida i användargränssnittet');
++// Submenu
++\define('_MI_WGTRANSIFEX_SMNAME1', 'Alla språkpaket');
++\define('_MI_WGTRANSIFEX_SMNAME2', 'Språkpaket: %s');
++\define('_MI_WGTRANSIFEX_SMNAME3', 'Visa språklista');
++\define('_MI_WGTRANSIFEX_SMNAME4', 'Visa projektlista');
++// Blocks
++\define('_MI_WGTRANSIFEX_PACKAGES_BLOCK_LAST', 'Block med senaste paketen');
++\define('_MI_WGTRANSIFEX_PACKAGES_BLOCK_LAST_DESC', 'Visar de senaste språkpaketen i ett block');
++\define('_MI_WGTRANSIFEX_PACKAGES_BLOCK_NEW', 'Block med nya paket');
++\define('_MI_WGTRANSIFEX_PACKAGES_BLOCK_NEW_DESC', 'Visar nya språkpaket i ett block');
++//\define('_MI_WGTRANSIFEX_PACKAGES_BLOCK_TOP', 'Packages block top');
++//\define('_MI_WGTRANSIFEX_PACKAGES_BLOCK_TOP_DESC', 'Packages block top description');
++\define('_MI_WGTRANSIFEX_PACKAGES_BLOCK_RANDOM', 'Block med slumpmässiga paket');
++\define('_MI_WGTRANSIFEX_PACKAGES_BLOCK_RANDOM_DESC', 'Visar slumpmässigt valda språkpaket i ett block');
++// Config
++\define('_MI_WGTRANSIFEX_EDITOR_ADMIN', 'Redigerare för administration');
++\define('_MI_WGTRANSIFEX_EDITOR_ADMIN_DESC', 'Välj vilken redigerare som ska användas för textområden i administrationsgränssnittet');
++\define('_MI_WGTRANSIFEX_EDITOR_USER', 'Redigerare för användare');
++\define('_MI_WGTRANSIFEX_EDITOR_USER_DESC', 'Välj vilken redigerare som ska användas för textområden i användargränssnittet');
++\define('_MI_WGTRANSIFEX_EDITOR_MAXCHAR', 'Högsta antal tecken i text');
++\define('_MI_WGTRANSIFEX_EDITOR_MAXCHAR_DESC', 'Högsta antal tecken som visas från ett textområde eller redigerarfält i administrationsgränssnittet');
++\define('_MI_WGTRANSIFEX_SIZE_MB', 'MB');
++\define('_MI_WGTRANSIFEX_MAXSIZE_IMAGE', 'Största bildstorlek');
++\define('_MI_WGTRANSIFEX_MAXSIZE_IMAGE_DESC', 'Ange största tillåtna filstorlek för uppladdade bilder');
++\define('_MI_WGTRANSIFEX_MIMETYPES_IMAGE', 'MIME-typer för bilder');
++\define('_MI_WGTRANSIFEX_MIMETYPES_IMAGE_DESC', 'Ange vilka MIME-typer som tillåts för uppladdade bilder');
++\define('_MI_WGTRANSIFEX_MAXWIDTH_IMAGE', 'Största bildbredd');
++\define('_MI_WGTRANSIFEX_MAXWIDTH_IMAGE_DESC', 'Ange största tillåtna bredd för uppladdade bilder (i bildpunkter)<br>0 innebär att bilderna behåller sin ursprungliga storlek<br>Mindre originalbilder förstoras inte');
++\define('_MI_WGTRANSIFEX_MAXHEIGHT_IMAGE', 'Största bildhöjd');
++\define('_MI_WGTRANSIFEX_MAXHEIGHT_IMAGE_DESC', 'Ange största tillåtna höjd för uppladdade bilder (i bildpunkter)<br>0 innebär att bilderna behåller sin ursprungliga storlek<br>Mindre originalbilder förstoras inte');
++\define('_MI_WGTRANSIFEX_SHOW_TXADMIN', 'Visa Transifex administratörsverktyg');
++\define('_MI_WGTRANSIFEX_SHOW_TXADMIN_DESC', 'Visa Transifex administratörsverktyg (aktivera endast om du har administratörsbehörighet i Transifex)');
++\define('_MI_WGTRANSIFEX_KEYWORDS', 'Nyckelord');
++\define('_MI_WGTRANSIFEX_KEYWORDS_DESC', 'Ange nyckelord här (avgränsade med kommatecken)');
++\define('_MI_WGTRANSIFEX_NUMB_COL', 'Antal kolumner');
++\define('_MI_WGTRANSIFEX_NUMB_COL_DESC', 'Antal kolumner som ska visas.');
++\define('_MI_WGTRANSIFEX_DIVIDEBY', 'Radbrytning efter');
++\define('_MI_WGTRANSIFEX_DIVIDEBY_DESC', 'Bryt raden efter angivet antal kolumner.');
++\define('_MI_WGTRANSIFEX_TABLE_TYPE', 'Tabelltyp');
++\define('_MI_WGTRANSIFEX_TABLE_TYPE_DESC', 'Tabelltypen är en HTML-tabell från Bootstrap.');
++\define('_MI_WGTRANSIFEX_PANEL_TYPE', 'Paneltyp');
++\define('_MI_WGTRANSIFEX_PANEL_TYPE_DESC', 'Paneltypen är ett HTML-div-element från Bootstrap.');
++\define('_MI_WGTRANSIFEX_INDEX_DISPLAY', 'Visningstyp på startsidan');
++\define('_MI_WGTRANSIFEX_INDEX_DISPLAY_DESC', 'Ange hur översättningar ska visas på startsidan.');
++\define('_MI_WGTRANSIFEX_INDEX_DISPLAY_SINGLE', 'Varje paket som en separat post');
++\define('_MI_WGTRANSIFEX_INDEX_DISPLAY_COLLECTION', 'Skapa en samling av alla tillgängliga språkpaket för varje projekt');
++\define('_MI_WGTRANSIFEX_DOWNLOAD_TYPE', 'Hämtningsmetod');
++\define('_MI_WGTRANSIFEX_DOWNLOAD_TYPE_DESC', 'Ange hur paketen ska hämtas');
++\define('_MI_WGTRANSIFEX_DOWNLOAD_TYPE_FPASSTHRU', 'Använd funktionen fpassthru');
++\define('_MI_WGTRANSIFEX_DOWNLOAD_TYPE_REDIRECT', 'Använd funktionen redirect (om fpassthru inte fungerar)');
++\define('_MI_WGTRANSIFEX_IDPAYPAL', 'PayPal-ID');
++\define('_MI_WGTRANSIFEX_IDPAYPAL_DESC', 'Ange ditt PayPal-ID för donationer här.');
++\define('_MI_WGTRANSIFEX_ADVERTISE', 'Annonskod');
++\define('_MI_WGTRANSIFEX_ADVERTISE_DESC', 'Ange annonskoden här');
++\define('_MI_WGTRANSIFEX_MAINTAINEDBY', 'Underhålls av');
++\define('_MI_WGTRANSIFEX_MAINTAINEDBY_DESC', 'Ange URL till en supportwebbplats eller gemenskap');
++\define('_MI_WGTRANSIFEX_BOOKMARKS', 'Sociala bokmärken');
++\define('_MI_WGTRANSIFEX_BOOKMARKS_DESC', 'Visa sociala bokmärken på detaljsidan');
++\define('_MI_WGTRANSIFEX_FACEBOOK_COMMENTS', 'Facebook-kommentarer');
++\define('_MI_WGTRANSIFEX_FACEBOOK_COMMENTS_DESC', 'Tillåt Facebook-kommentarer på detaljsidan');
++\define('_MI_WGTRANSIFEX_DISQUS_COMMENTS', 'Disqus-kommentarer');
++\define('_MI_WGTRANSIFEX_DISQUS_COMMENTS_DESC', 'Tillåt Disqus-kommentarer på detaljsidan');
++\define('_MI_WGTRANSIFEX_GROUPS_REQUEST', 'Grupper för begäranden');
++\define('_MI_WGTRANSIFEX_GROUPS_REQUEST_DESC', 'Ange vilka grupper som får skicka begäranden om språkpaket');
++\define('_MI_WGTRANSIFEX_BULKACTIONS', 'Visa massåtgärder');
++\define('_MI_WGTRANSIFEX_BULKACTIONS_DESC', 'Visa fliken med massåtgärder');
++// Global notifications
++\define('_MI_WGTRANSIFEX_NOTIFY_GLOBAL', 'Global avisering');
++\define('_MI_WGTRANSIFEX_NOTIFY_PACKAGE', 'Paketavisering');
++\define('_MI_WGTRANSIFEX_NOTIFY_PACKAGE_ADMIN', 'Paketavisering (administratör)');
++\define('_MI_WGTRANSIFEX_NOTIFY_REQUEST_ADMIN', 'Avisering om begäran (administratör)');
++\define('_MI_WGTRANSIFEX_NOTIFY_PACKAGE_NEW', 'Nytt språkpaket');
++\define('_MI_WGTRANSIFEX_NOTIFY_PACKAGE_NEW_CAPTION', 'Avisera mig om nya språkpaket');
++\define('_MI_WGTRANSIFEX_NOTIFY_PACKAGE_NEW_SUBJECT', 'Avisering om nytt språkpaket');
++\define('_MI_WGTRANSIFEX_NOTIFY_PACKAGE_BROKEN', 'Trasigt språkpaket');
++\define('_MI_WGTRANSIFEX_NOTIFY_PACKAGE_BROKEN_CAPTION', 'Avisera mig om trasiga språkpaket');
++\define('_MI_WGTRANSIFEX_NOTIFY_PACKAGE_BROKEN_SUBJECT', 'Avisering om trasigt språkpaket');
++\define('_MI_WGTRANSIFEX_NOTIFY_REQUEST_NEW', 'Ny begäran om språkpaket');
++\define('_MI_WGTRANSIFEX_NOTIFY_REQUEST_NEW_CAPTION', 'Avisera mig om nya begäranden om språkpaket');
++\define('_MI_WGTRANSIFEX_NOTIFY_REQUEST_NEW_SUBJECT', 'Avisering om ny begäran om språkpaket');
++// ---------------- End ----------------
+diff --git a/language/swedish/transifex_tpl/default.php b/language/swedish/transifex_tpl/default.php
+new file mode 100644
+index 0000000..9257c10
+--- /dev/null
++++ b/language/swedish/transifex_tpl/default.php
+@@ -0,0 +1,21 @@
++<?php
++
++declare(strict_types=1);
++
++/*
++ You may not change or alter any portion of this comment or credits
++ of supporting developers from this source code or any supporting source code
++ which is considered copyrighted (c) material of the original comment or credit authors.
++
++ This program is distributed in the hope that it will be useful,
++ but WITHOUT ANY WARRANTY; without even the implied warranty of
++ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
++*/
++
++/**
++ * default php template for wgTransifex TransifexBuilder
++ *
++ * @copyright      2026 XOOPS Project (https://xooops.org)
++ * @license        GPL 2.0 or later
++ * @author         Goffy - Email:<webmaster@wedega.com> - Website:<https://wedega.com> / <https://xoops.org>
++ */
+diff --git a/language/swedish/transifex_tpl/index.php b/language/swedish/transifex_tpl/index.php
+new file mode 100644
+index 0000000..6a50543
+--- /dev/null
++++ b/language/swedish/transifex_tpl/index.php
+@@ -0,0 +1,2 @@
++<?php
++header('HTTP/1.0 404 Not Found');

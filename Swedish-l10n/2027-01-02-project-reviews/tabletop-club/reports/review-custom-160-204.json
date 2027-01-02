@@ -1,0 +1,285 @@
+{
+  "component": "docs-custom-assets",
+  "indices": [
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204
+  ],
+  "all_five_tools_reviewed": true,
+  "remaining_real_errors": 0,
+  "diagnostics_decisions": {
+    "hunspell": "All remaining hits are project names, exact filenames/code, image text player or Sphinx identifiers.",
+    "tm_and_terminology": "Read all 11 memory and 11 terminology suggestions. Physical Board=Spelbräde, Piece=Spelpjäs, Token=Spelmark. UI labels agree with reviewed game translations.",
+    "manual": "Image alt text translated without modifying or fetching images. Line breaks retained.",
+    "native": "Strict Sphinx 9.2.0 text-only fixture passed; source refs, URLs, literal code and footnote IDs preserved. Full project documentation build not run."
+  },
+  "rows": [
+    {
+      "index": 160,
+      "source": "The list of languages supported by the game is shown in the `README <https://github.com/drwhut/tabletop-club#languages>`_ file of the project.",
+      "target": "Listan över språk som spelet stöder finns i projektets `README-fil <https://github.com/drwhut/tabletop-club#languages>`_."
+    },
+    {
+      "index": 161,
+      "source": "If the language you are translating to is not on this list, unfortunately you will not be able to see the results in-game. However, you can help to translate the project as a whole so your languages does become supported! See :ref:`translating-the-project` for more information.",
+      "target": "Om språket du översätter till inte finns i listan kan du tyvärr inte se resultatet i spelet. Du kan däremot hjälpa till att översätta hela projektet så att ditt språk får stöd! Mer information finns i :ref:`translating-the-project`."
+    },
+    {
+      "index": 162,
+      "source": "These translation files are treated differently to other configuration files. You can only edit the ``name`` and ``desc`` properties of assets in these files. You also cannot apply translations to multiple assets at the same time with wildcards.",
+      "target": "De här översättningsfilerna hanteras annorlunda än andra konfigurationsfiler. Du kan bara ändra resursernas egenskaper ``name`` och ``desc`` i dem. Du kan inte heller använda jokertecken för att översätta flera resurser samtidigt."
+    },
+    {
+      "index": 163,
+      "source": "Here is an example of a Norwegian translation file, called ``config.nb.cfg``:",
+      "target": "Här är ett exempel på en norsk översättningsfil med namnet ``config.nb.cfg``:"
+    },
+    {
+      "index": 164,
+      "source": "Asset types",
+      "target": "Resurstyper"
+    },
+    {
+      "index": 165,
+      "source": "Object",
+      "target": "Objekt"
+    },
+    {
+      "index": 166,
+      "source": "An object in Tabletop Club refers to anything in-game that is dynamic (that is, it is driven by the physics engine). There are many different types of objects, each with their own special functionality:",
+      "target": "Ett objekt i Tabletop Club är något i spelet som är dynamiskt, det vill säga styrs av fysikmotorn. Det finns flera olika objekttyper med egna specialfunktioner:"
+    },
+    {
+      "index": 167,
+      "source": "Board",
+      "target": "Spelbräde"
+    },
+    {
+      "index": 168,
+      "source": "An empty chess board on a table.",
+      "target": "Ett tomt schackbräde på ett bord."
+    },
+    {
+      "index": 169,
+      "source": "Boards are generic objects with no special functionality. In this way, they are equivalent to :ref:`object-type-piece`, with the exception that they are placed in a separate type in the objects menu.",
+      "target": "Spelbräden är vanliga objekt utan specialfunktioner. De motsvarar därför :ref:`object-type-piece`, men har en egen kategori i objektmenyn."
+    },
+    {
+      "index": 170,
+      "source": "Card",
+      "target": "Kort"
+    },
+    {
+      "index": 171,
+      "source": "A row of five cards in a white rectangle representing the player's\nhand, from left to right, they are the ace of clubs, the ace of diamonds,\nthe ace of hearts, the ace of spades, and a card that is facing down. The\ntext \"player\" is shown in front of the hand.",
+      "target": "Fem kort ligger i rad i en vit rektangel som föreställer spelarens\nhand. Från vänster visas klöveress, ruteress, hjärteress, spaderess\noch ett kort med baksidan uppåt. Texten ”player” visas framför\nhanden."
+    },
+    {
+      "index": 172,
+      "source": "Cards are flat, rectangular-shaped objects that are stackable, and they have the unique functionality to be able to be put in a player's hand, where only the player whose hand it is can see the front face of the card.",
+      "target": "Kort är platta, rektangulära objekt som kan staplas. Deras särskilda funktion är att de kan läggas på en spelares hand, där bara den spelaren kan se kortets framsida."
+    },
+    {
+      "index": 173,
+      "source": "Unlike other objects, you need two separate textures for cards - one for the front face, and one for the back face. The game registers each of the textures in the ``cards/`` folder as the front face of a card, but you need to tell the game where to find the back face in the ``config.cfg`` file.",
+      "target": "Till skillnad från andra objekt kräver kort två separata texturer: en för framsidan och en för baksidan. Spelet registrerar varje textur i mappen ``cards/`` som ett korts framsida, men du måste ange var baksidan finns i filen ``config.cfg``."
+    },
+    {
+      "index": 174,
+      "source": "Cards also have a fixed thickness, so you only have to set the width and height value.",
+      "target": "Kort har också en fast tjocklek, så du behöver bara ange bredd och höjd."
+    },
+    {
+      "index": 175,
+      "source": "Here is a simple example that will apply a back face texture (in this example, ``BackFace.png``) to all of the cards in the folder:",
+      "target": "Här är ett enkelt exempel som ger alla kort i mappen en textur för baksidan (i det här fallet ``BackFace.png``):"
+    },
+    {
+      "index": 176,
+      "source": "When cards are placed in other player's hands, the front face is covered with the colour at the top-left pixel. If your cards use different background colours, consider adding a border around the edge of the front face so that other players cannot tell the difference between the cards.",
+      "target": "När kort ligger på andra spelares händer täcks framsidan med färgen från pixeln längst upp till vänster. Om dina kort har olika bakgrundsfärger kan du lägga till en ram längs framsidans kant så att andra spelare inte kan skilja korten åt."
+    },
+    {
+      "index": 177,
+      "source": "Container",
+      "target": "Behållare"
+    },
+    {
+      "index": 178,
+      "source": "A red plastic cup is placed near the corner of a table.",
+      "target": "En röd plastmugg står nära hörnet på ett bord."
+    },
+    {
+      "index": 179,
+      "source": "Containers are special objects that can hold an unlimited amount of other objects inside themselves (including other containers)! Containers are opaque, meaning you cannot see the objects physically inside of them, but you can peek inside a container by right-clicking it and pressing :guilabel:`Peek inside`, which will open a pop-up showing the contents of the container.",
+      "target": "Behållare är särskilda objekt som kan rymma obegränsat många andra objekt, även andra behållare! De är ogenomskinliga, så du kan inte se objekten inuti dem. Du kan däremot titta i en behållare genom att högerklicka på den och välja :guilabel:`Titta inuti`. Då öppnas en dialogruta som visar innehållet."
+    },
+    {
+      "index": 180,
+      "source": "Objects can be placed inside a container by touching the container with the object you want to add, and objects can be randomly removed from the container by quickly dragging from the container.",
+      "target": "Du lägger ett objekt i en behållare genom att röra vid behållaren med objektet. För att ta ut ett slumpmässigt objekt drar du snabbt från behållaren."
+    },
+    {
+      "index": 181,
+      "source": "Containers can also be configured to drop items out when they are shaken upside-down by setting ``shakable = true`` in the :ref:`config-cfg` file.",
+      "target": "Behållare kan också ställas in så att de släpper ut föremål när de skakas med öppningen nedåt. Ange då ``shakable = true`` i filen :ref:`config-cfg`."
+    },
+    {
+      "index": 182,
+      "source": "On the table is a set of dice of varying colours and sides.",
+      "target": "På bordet ligger tärningar i olika färger och med olika antal sidor."
+    },
+    {
+      "index": 183,
+      "source": "Dice are objects that, when shaken, randomize their orientation.",
+      "target": "Tärningar är objekt som får en slumpmässig orientering när de skakas."
+    },
+    {
+      "index": 184,
+      "source": "They can also be configured to report certain values depending on their orientation in the :ref:`config-cfg` file, using the ``face_values`` property:",
+      "target": "De kan också ställas in så att de rapporterar olika värden beroende på orienteringen. Använd egenskapen ``face_values`` i filen :ref:`config-cfg`:"
+    },
+    {
+      "index": 185,
+      "source": "If the face values are configured correctly, then the player will easily be able to check the total of a set of thrown dice by selecting, then right-clicking the dice. The total will be shown at the top of the context menu.",
+      "target": "Om sidornas värden är korrekt konfigurerade kan spelaren enkelt kontrollera summan för flera kastade tärningar genom att markera och sedan högerklicka på dem. Summan visas överst i snabbmenyn."
+    },
+    {
+      "index": 186,
+      "source": "If ``face_values`` is not configured, the dice will always report ``0`` as its value.",
+      "target": "Om ``face_values`` inte är konfigurerat rapporterar tärningen alltid värdet ``0``."
+    },
+    {
+      "index": 187,
+      "source": "Piece",
+      "target": "Spelpjäs"
+    },
+    {
+      "index": 188,
+      "source": "On the table are two chess pieces, a white pawn and a black queen.",
+      "target": "På bordet står två schackpjäser: en vit bonde och en svart drottning."
+    },
+    {
+      "index": 189,
+      "source": "Pieces are generic objects with no special functionality.",
+      "target": "Spelpjäser är vanliga objekt utan specialfunktioner."
+    },
+    {
+      "index": 190,
+      "source": "Speaker",
+      "target": "Högtalare"
+    },
+    {
+      "index": 191,
+      "source": "By the corner of the table is a large, metallic gramophone.",
+      "target": "Vid bordets hörn står en stor grammofon i metall."
+    },
+    {
+      "index": 192,
+      "source": "Speakers are objects that can play audio tracks. They can be configured to emit sound positionally, so the audio will vary depending on the position of the speaker relative to the camera.",
+      "target": "Högtalare är objekt som kan spela upp ljudspår. De kan ställas in för positionsbaserat ljud, så att ljudet varierar beroende på högtalarens placering i förhållande till kameran."
+    },
+    {
+      "index": 193,
+      "source": "Timer",
+      "target": "Tidtagare"
+    },
+    {
+      "index": 194,
+      "source": "Timers are objects that can be used as countdowns, stopwatches, or to display the system time. If an audio track is loaded, it will automatically play when the countdown reaches 0.",
+      "target": "Tidtagare är objekt som kan användas för nedräkning, som stoppur eller för att visa systemtiden. Om ett ljudspår har lästs in spelas det automatiskt upp när nedräkningen når 0."
+    },
+    {
+      "index": 195,
+      "source": "Token",
+      "target": "Spelmark"
+    },
+    {
+      "index": 196,
+      "source": "On the table are some stacks of poker chips varying in height,\nrepresenting various values, those being 1, 5, 10, 25, and 100.",
+      "target": "På bordet ligger olika höga staplar av pokermarker\nmed värdena 1, 5, 10, 25 och 100."
+    },
+    {
+      "index": 197,
+      "source": "Tokens are objects that are vertically stackable, meaning they join together when their top and bottom faces touch, similar to cards.",
+      "target": "Spelmarker är objekt som kan staplas vertikalt. De fogas samman när deras över- och undersidor rör vid varandra, på samma sätt som kort."
+    },
+    {
+      "index": 198,
+      "source": "Sound",
+      "target": "Ljud"
+    },
+    {
+      "index": 199,
+      "source": "Sounds can be played through either a :ref:`object-type-speaker` or a :ref:`object-type-timer`.",
+      "target": "Ljud kan spelas upp via antingen :ref:`object-type-speaker` eller :ref:`object-type-timer`."
+    },
+    {
+      "index": 200,
+      "source": "Music",
+      "target": "Musik"
+    },
+    {
+      "index": 201,
+      "source": "Music tracks are the same as sounds, but they can also be configured to play in the main menu. See the ``main_menu`` property in :ref:`config-cfg`.",
+      "target": "Musikspår fungerar som ljud, men kan också ställas in för uppspelning i huvudmenyn. Se egenskapen ``main_menu`` i :ref:`config-cfg`."
+    },
+    {
+      "index": 202,
+      "source": "Game",
+      "target": "Spel"
+    },
+    {
+      "index": 203,
+      "source": "A game is a :ref:`file-type-save` that has been pre-made such that players can instantly setup the table to play a particular game.",
+      "target": "Ett spel är en :ref:`file-type-save` som har förberetts så att spelarna direkt kan ställa i ordning bordet för ett visst spel."
+    },
+    {
+      "index": 204,
+      "source": "If there is an image next to the save file with the same name, it will be shown next to the save file in-game.",
+      "target": "Om en bild med samma namn finns bredvid sparfilen visas den bredvid sparfilen i spelet."
+    }
+  ]
+}

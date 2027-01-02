@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+
+<html lang="sv" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Textkontroll &#8212; Translation verification  dokumentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8e8a900e" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=29da98fa" />
+    <script src="_static/documentation_options.js?v=32340df0"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=9581117f"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Sök" href="search.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigering</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="Allmänt index"
+             accesskey="I">index</a></li>
+        <li class="nav-item nav-item-0"><a href="#">Translation verification  dokumentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Textkontroll</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="textkontroll">
+<h1>Textkontroll<a class="headerlink" href="#textkontroll" title="Länk till denna rubrik">¶</a></h1>
+<section id="referens-0">
+<span id="coding-guidelines"></span><h2>Referens 0<a class="headerlink" href="#referens-0" title="Länk till denna rubrik">¶</a></h2>
+</section>
+<section id="referens-1">
+<span id="compiling-from-source"></span><h2>Referens 1<a class="headerlink" href="#referens-1" title="Länk till denna rubrik">¶</a></h2>
+<p>När du ändrar spelets scener och skript ska du följa både Godots <a class="reference external" href="https://docs.godotengine.org/en/stable/getting_started/scripting/gdscript/gdscript_styleguide.html">stilguide för GDScript</a> och följande riktlinjer. Det ger en enhetlig kod och underlättar för alla:</p>
+<p>Använd endast GDScript för skript.</p>
+<p>När du skriver kod ska redigeraren (Godots eller en extern redigerare) vara inställd på att använda tabulatorer i stället för mellanslag.</p>
+<p>När du skapar ett nytt skript ska du använda mallen <code class="docutils literal notranslate"><span class="pre">Copyright</span> <span class="pre">Notice</span></code> i <code class="docutils literal notranslate"><span class="pre">game/Scripts/Templates/CopyrightNotice.gd</span></code>.</p>
+<p>Ange typer för variabler, argument och returvärden där det är möjligt.</p>
+<p>När du skriver funktioner som varken är inbyggda (till exempel <code class="docutils literal notranslate"><span class="pre">_ready()</span></code>) eller anropas av signaler (till exempel <code class="docutils literal notranslate"><span class="pre">_on_*</span></code>) ska du lägga till en kommentar ovanför funktionen. Beskriv vad funktionen gör, dess eventuella returvärde och vilka argument den tar. Till exempel:</p>
+<p>Rätta alla varningar som Godot visar i skripten.</p>
+<p>När du skriver strängar som ska visas i gränssnittet ska du använda funktionen <code class="docutils literal notranslate"><span class="pre">tr()</span></code> så att texten kan översättas.</p>
+<p>När du skapar nya scener ska du fylla i rotnodens beskrivning i redigeraren och förklara vad scenen gör. Fyll också i beskrivningar för de noder vars syfte inte är uppenbart.</p>
+<p>Bidra</p>
+<p>Arbetsflöde för pull-förfrågningar</p>
+<p>Om du vill bidra direkt till projektet genom att rätta ett fel eller implementera en funktion behöver du skapa en <strong>pull-förfrågan</strong> i projektets <a class="reference external" href="https://github.com/drwhut/tabletop-club">GitHub-förråd</a>. På den här sidan beskrivs stegen för att göra det!</p>
+<p>Skapa en förgrening</p>
+<p>Du kan tänka på en förgrening som att ta en sidoväg i en vägkorsning. Du arbetar vidare på sidovägen (din förgrening) medan huvudvägen (förrådets gren <code class="docutils literal notranslate"><span class="pre">master</span></code>) fortsätter. Så småningom ansluter sidovägen till huvudvägen igen (en sammanfogning).</p>
+<p>Du skapar en förgrening av Tabletop Clubs förråd på GitHub genom att gå till <a class="reference external" href="https://github.com/drwhut/tabletop-club">GitHub-förrådet</a> och klicka på knappen <span class="guilabel">Fork</span> uppe till höger. Då får du en egen kopia av förrådet som det ser ut just då. Du kan sedan klona förrådet till din dator med <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clone</span></code>.</p>
+<p>I det klonade förrådet pekar <code class="docutils literal notranslate"><span class="pre">origin</span></code> på din förgrening, som inte uppdateras automatiskt från det ursprungliga förrådet. För att kunna hämta uppdateringar därifrån kan du lägga till det ursprungliga förrådet som ett fjärrförråd med följande kommando:</p>
+<p>När du behöver uppdatera grenen <code class="docutils literal notranslate"><span class="pre">master</span></code> i ditt lokala förråd kan du köra följande kommandon:</p>
+<p>Du kan sedan uppdatera din förgrening på GitHub med dessa ändringar:</p>
+<p>Hämta och kompilera Godot</p>
+<p>Nu när du har en lokal kopia av förgreningen på datorn återstår ett steg innan du kan spela, redigera och testa spelet: hämta och kompilera den modifierade version av Godot som spelet använder. Följ anvisningarna i <a class="reference internal" href="#compiling-from-source"><span class="std std-ref">Referens 1</span></a> fram till avsnittet där du hämtar spelet (det har du redan gjort!) för att få igång Godot.</p>
+<p>Göra ändringar</p>
+<p>Innan du börjar göra ändringar rekommenderas starkt att du skapar en gren i det lokala förrådet för felet eller funktionen du ska arbeta med:</p>
+<p>Nu kan du börja arbeta med koden! I <a class="reference internal" href="#coding-guidelines"><span class="std std-ref">Referens 0</span></a> finns riktlinjer för hur du ska skriva koden.</p>
+<p>När du är klar ska du skapa en incheckning med ändringarna och skicka den till din förgrening med följande kommandon:</p>
+<p>Skapa en pull-förfrågan</p>
+<p>När du har gjort de ändringar du vill göra och testat dem grundligt kan du skicka dem till den egna grenen i din förgrening och skapa en pull-förfrågan!</p>
+<p>Börja med att gå till det ursprungliga <a class="reference external" href="https://github.com/drwhut/tabletop-club">GitHub-förrådet</a> och klicka på <span class="guilabel">Pull requests</span> &gt; <span class="guilabel">New pull request</span>. Kontrollera att du sammanfogar den egna grenen i din förgrening med grenen <code class="docutils literal notranslate"><span class="pre">master</span></code> i <code class="docutils literal notranslate"><span class="pre">drwhut/tabletop-club</span></code>. Om GitHub inte hittar några problem kan du klicka på <span class="guilabel">Create pull request</span> och fylla i uppgifterna för pull-förfrågan.</p>
+<p>Om pull-förfrågan rättar ett ärende ska du ange ärendenumret i den! Om den till exempel rättar ärende <code class="docutils literal notranslate"><span class="pre">69</span></code> kan du skriva: <code class="docutils literal notranslate"><span class="pre">This</span> <span class="pre">PR</span> <span class="pre">fixes</span> <span class="pre">#69</span></code>.</p>
+<p>När du har fyllt i pull-förfrågan kan du skicka in den!</p>
+<p>Om vi ber dig att ändra pull-förfrågan kan du göra ändringarna lokalt på datorn och skicka incheckningarna till den egna grenen i din förgrening. De nya incheckningarna visas automatiskt i pull-förfrågan.</p>
+<p>Lösa sammanfogningskonflikter</p>
+<p>GitHub kanske inte låter oss sammanfoga pull-förfrågan med grenen <code class="docutils literal notranslate"><span class="pre">master</span></code> på grund av en konflikt mellan <code class="docutils literal notranslate"><span class="pre">master</span></code> och grenen i din förgrening. Gör då följande:</p>
+<p>Uppdatera förgreningens gren <code class="docutils literal notranslate"><span class="pre">master</span></code> så att den är i fas med originalet:</p>
+<p>Sammanfoga grenen <code class="docutils literal notranslate"><span class="pre">master</span></code> i ditt lokala förråd med den egna grenen:</p>
+<p>Du kan också använda <code class="docutils literal notranslate"><span class="pre">rebase</span></code> i stället för <code class="docutils literal notranslate"><span class="pre">merge</span></code> här. Vi har ingen preferens, så använd det kommando du känner dig bekvämast med!</p>
+<p>Nu uppstår samma sammanfogningskonflikter som hindrade pull-förfrågan från att sammanfogas. Du måste lösa dem innan du fortsätter.</p>
+<p>Testa att dina ändringar fortfarande fungerar efter sammanfogningen.</p>
+<p>Skicka sammanfogningsincheckningen och eventuella andra incheckningar till din förgrening.</p>
+<p>Gå tillbaka till pull-förfrågan på GitHub och kontrollera att det inte finns några sammanfogningskonflikter.</p>
+<p>Sätt att bidra</p>
+<p>Rapportera ett fel</p>
+<p>Kontrollera följande innan du rapporterar ett fel på GitHub:</p>
+<p>Felet går att återskapa. Om du inte kan få felet att inträffa igen är det troligt att vi inte heller kan det, och då kan vi inte rätta det!</p>
+<p>Felet har inte redan rapporterats. Gå till <a class="reference external" href="https://github.com/drwhut/tabletop-club/issues">ärendesidan</a> på GitHub och sök efter det där.</p>
+<p>Rapportera ett fel genom att <a class="reference external" href="https://github.com/drwhut/tabletop-club/issues/new/choose">skapa ett ärende</a> på GitHub med mallen för felrapporter.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="#">Innehåll</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">Textkontroll</a><ul>
+<li><a class="reference internal" href="#referens-0">Referens 0</a></li>
+<li><a class="reference internal" href="#referens-1">Referens 1</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>Den här sidan</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/index.rst.txt"
+            rel="nofollow">Visa källa</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Snabbsök</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Start" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navigering</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="Allmänt index"
+             >index</a></li>
+        <li class="nav-item nav-item-0"><a href="#">Translation verification  dokumentation</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">Textkontroll</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    © Upphovsrätt .
+      Skapad med hjälp av <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    </div>
+  </body>
+</html>

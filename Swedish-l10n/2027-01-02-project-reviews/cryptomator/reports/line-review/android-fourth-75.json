@@ -1,0 +1,702 @@
+{
+  "batch": "android-fourth-75",
+  "reviewed_at": "2026-12-31T14:09:59.510881+00:00",
+  "all_five_tools_reviewed": true,
+  "remaining_real_errors": 0,
+  "notes": {
+    "corrections": "Five missing labels filled. Password warning updated to acknowledge a saved recovery key, matching actual current creation UI; English source correction prepared separately.",
+    "source_behavior_evidence": [
+      "fragment_set_password.xml uses screen_set_password_hint.",
+      "VaultListPresenter.onVaultCreated shows the recovery-key dialog after creation (lines 680-691 at c1a43ff16589af346f2495df6aae8ff25266ccc4)."
+    ],
+    "terminology": [
+      "Svagt/Starkt agree with lösenord; Skapligt is a strength rating, not Halvklart.",
+      "Juridiskt is a legal settings heading; Betygsätt appen is the action."
+    ],
+    "lint_false_positives": [
+      "%1$s-anslutningar is a Swedish compound formed with the substituted provider name."
+    ],
+    "hunspell_false_positives": [
+      "Cryptomators, SharePoint-anslutningar, pCloud-anslutningar and S3-anslutningar are valid product-name compounds.",
+      "alice.*.jpg is an exact glob example; -anslutningar follows a placeholder."
+    ],
+    "checks": "After warning correction: lint 0 errors/0 warnings/1 reviewed info; msgfmt OK; both svlang and naturalness empty; all 19 TM/17 terminology records read."
+  },
+  "entries": [
+    {
+      "index": 225,
+      "key": "screen_enter_vault_name_button_text",
+      "source": "Create",
+      "source_plural": "",
+      "target": "Skapa",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 226,
+      "key": "screen_set_password_title",
+      "source": "Set password",
+      "source_plural": "",
+      "target": "Ange lösenord",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 227,
+      "key": "screen_set_password_msg_password_mismatch",
+      "source": "Password doesn't match retyped password.",
+      "source_plural": "",
+      "target": "Lösenordet stämmer inte överens med bekräftelsen.",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 228,
+      "key": "screen_set_password_button_text",
+      "source": "Done",
+      "source_plural": "",
+      "target": "Klar",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 229,
+      "key": "screen_set_password_hint",
+      "source": "IMPORTANT: If you forget your password, there is no way to recover your data.",
+      "source_plural": "",
+      "target": "VIKTIGT: Om du glömmer ditt lösenord kan du bara återställa åtkomsten till dina data med en återställningsnyckel som du har sparat.",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 230,
+      "key": "screen_set_password_retype_password_label",
+      "source": "Retype password",
+      "source_plural": "",
+      "target": "Skriv lösenordet igen",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 231,
+      "key": "screen_set_password_strength_indicator_0",
+      "source": "Too weak to create a vault",
+      "source_plural": "",
+      "target": "För svagt för att skapa ett valv",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 232,
+      "key": "screen_set_password_strength_indicator_1",
+      "source": "Weak",
+      "source_plural": "",
+      "target": "Svagt",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 233,
+      "key": "screen_set_password_strength_indicator_2",
+      "source": "Fair",
+      "source_plural": "",
+      "target": "Skapligt",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 234,
+      "key": "screen_set_password_strength_indicator_3",
+      "source": "Strong",
+      "source_plural": "",
+      "target": "Starkt",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 235,
+      "key": "screen_set_password_strength_indicator_4",
+      "source": "Very Strong",
+      "source_plural": "",
+      "target": "Mycket starkt",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 236,
+      "key": "screen_settings_section_general",
+      "source": "General",
+      "source_plural": "",
+      "target": "Allmänt",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 237,
+      "key": "screen_settings_cloud_settings_label",
+      "source": "Cloud services",
+      "source_plural": "",
+      "target": "Molntjänster",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 238,
+      "key": "screen_settings_biometric_auth",
+      "source": "Biometric authentication",
+      "source_plural": "",
+      "target": "Biometrisk autentisering",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 239,
+      "key": "screen_settings_activate_biometric_auth",
+      "source": "Activate biometric authentication",
+      "source_plural": "",
+      "target": "Aktivera biometrisk autentisering",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 240,
+      "key": "screen_settings_confirm_face_unlock",
+      "source": "Confirm face unlock (if available)",
+      "source_plural": "",
+      "target": "Bekräfta ansiktsupplåsning (om tillgängligt)",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 241,
+      "key": "screen_settings_block_app_when_obscured",
+      "source": "Block app when obscured",
+      "source_plural": "",
+      "target": "Blockera appen när den är täckt",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 242,
+      "key": "screen_settings_block_app_when_obscured_summary",
+      "source": "Block intercepting the input and displaying a false user interface",
+      "source_plural": "",
+      "target": "Förhindra att andra appar fångar upp inmatning och visar ett falskt användargränssnitt",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 243,
+      "key": "screen_settings_secure_screen",
+      "source": "Block screenshots",
+      "source_plural": "",
+      "target": "Blockera skärmdumpar",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 244,
+      "key": "screen_settings_secure_screen_summary",
+      "source": "Block screenshots in the recents list and inside the app",
+      "source_plural": "",
+      "target": "Blockera skärmbilder i listan över senaste appar och i appen",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 245,
+      "key": "screen_settings_documents_provider",
+      "source": "Show vaults in the Files app",
+      "source_plural": "",
+      "target": "Visa valv i appen Filer",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 246,
+      "key": "screen_settings_documents_provider_summary",
+      "source": "Lets other apps open and save files in your vaults through the system file picker. Locked vaults are unlocked when opened. Turning this off hides the vaults and removes the access other apps were given.",
+      "source_plural": "",
+      "target": "Låter andra appar öppna och spara filer i dina valv via systemets filväljare. Låsta valv låses upp när de öppnas. Om du stänger av detta döljs valven och andra appars åtkomst till dem återkallas.",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 247,
+      "key": "screen_settings_section_search",
+      "source": "Search",
+      "source_plural": "",
+      "target": "Sök",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 248,
+      "key": "screen_settings_live_search",
+      "source": "Live search",
+      "source_plural": "",
+      "target": "Sök medan du skriver",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 249,
+      "key": "screen_settings_live_search_summary",
+      "source": "Update search results while entering the query",
+      "source_plural": "",
+      "target": "Uppdatera sökresultaten medan du skriver",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 250,
+      "key": "screen_settings_glob_search",
+      "source": "Search using glob pattern",
+      "source_plural": "",
+      "target": "Sök med glob-mönster",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 251,
+      "key": "screen_settings_glob_search_summary",
+      "source": "Use glob pattern matching like alice.*.jpg",
+      "source_plural": "",
+      "target": "Använd glob-mönster som alice.*.jpg",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 252,
+      "key": "screen_hub_reset_unknown_hub_hosts_title",
+      "source": "Reset Unknown Hub Hosts",
+      "source_plural": "",
+      "target": "Återställ okända Hub-värdar",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 253,
+      "key": "screen_settings_section_auto_lock",
+      "source": "Automatic locking",
+      "source_plural": "",
+      "target": "Automatisk låsning",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 254,
+      "key": "screen_settings_auto_lock_timeout",
+      "source": "Lock after",
+      "source_plural": "",
+      "target": "Lås efter",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 255,
+      "key": "screen_settings_auto_lock_on_screen_lock",
+      "source": "When screen is disabled",
+      "source_plural": "",
+      "target": "När skärmen stängs av",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 256,
+      "key": "screen_settings_auto_lock_gracefully",
+      "source": "Wait for transfers",
+      "source_plural": "",
+      "target": "Vänta på överföringar",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 257,
+      "key": "screen_settings_auto_lock_gracefully_summary",
+      "source": "Automatic locking waits until running uploads and downloads have finished",
+      "source_plural": "",
+      "target": "Automatisk låsning väntar tills pågående upp- och nedladdningar är klara",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 258,
+      "key": "screen_settings_section_auto_photo_upload",
+      "source": "Automatic photo upload",
+      "source_plural": "",
+      "target": "Automatisk fotouppladdning",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 259,
+      "key": "screen_settings_section_auto_photo_upload_vault",
+      "source": "Choose vault for upload",
+      "source_plural": "",
+      "target": "Välj valv för uppladdning",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 260,
+      "key": "screen_settings_section_auto_photo_upload_toggle",
+      "source": "Activate",
+      "source_plural": "",
+      "target": "Aktivera",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 261,
+      "key": "screen_settings_section_auto_photo_upload_toggle_summary",
+      "source": "Capture images in the background and once the selected vault is unlocked, start upload",
+      "source_plural": "",
+      "target": "Registrera bilder i bakgrunden och starta uppladdningen när det valda valvet låses upp",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 262,
+      "key": "screen_settings_section_auto_photo_upload_toggle_instant_upload",
+      "source": "Upload instant",
+      "source_plural": "",
+      "target": "Ladda upp omedelbart",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 263,
+      "key": "screen_settings_section_auto_photo_upload_toggle_instant_upload_summary",
+      "source": "Upload directly if the vault is unlocked",
+      "source_plural": "",
+      "target": "Ladda upp direkt om valvet är upplåst",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 264,
+      "key": "screen_settings_section_auto_photo_upload_only_wifi_toggle",
+      "source": "Upload only using WIFI",
+      "source_plural": "",
+      "target": "Ladda endast upp via Wi-Fi",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 265,
+      "key": "screen_settings_section_auto_photo_upload_including_videos",
+      "source": "Upload videos",
+      "source_plural": "",
+      "target": "Ladda upp videor",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 266,
+      "key": "screen_settings_auto_photo_upload_title",
+      "source": "Save auto upload files to…",
+      "source_plural": "",
+      "target": "Spara automatiskt uppladdade filer till…",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 267,
+      "key": "screen_settings_website_label",
+      "source": "Cryptomator website",
+      "source_plural": "",
+      "target": "Cryptomators webbplats",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 268,
+      "key": "screen_settings_mastodon_label",
+      "source": "Follow us on Mastodon",
+      "source_plural": "",
+      "target": "Följ oss på Mastodon",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 269,
+      "key": "screen_settings_facebook_label",
+      "source": "Like us on Facebook",
+      "source_plural": "",
+      "target": "Gilla oss på Facebook",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 270,
+      "key": "screen_settings_section_legal",
+      "source": "Legal",
+      "source_plural": "",
+      "target": "Juridiskt",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 271,
+      "key": "screen_settings_licenses_label",
+      "source": "Licenses",
+      "source_plural": "",
+      "target": "Licenser",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 272,
+      "key": "screen_settings_license_terms_label",
+      "source": "License terms",
+      "source_plural": "",
+      "target": "Licensvillkor",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 273,
+      "key": "screen_settings_section_support",
+      "source": "Support",
+      "source_plural": "",
+      "target": "Support",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 274,
+      "key": "screen_settings_contact_label",
+      "source": "Request help",
+      "source_plural": "",
+      "target": "Be om hjälp",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 275,
+      "key": "screen_settings_rate_app_label",
+      "source": "Rate app",
+      "source_plural": "",
+      "target": "Betygsätt appen",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 276,
+      "key": "screen_settings_debug_mode_label",
+      "source": "Debug mode",
+      "source_plural": "",
+      "target": "Felsökningsläge",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 277,
+      "key": "screen_settings_error_report_label",
+      "source": "Send log file",
+      "source_plural": "",
+      "target": "Skicka loggfil",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 278,
+      "key": "screen_settings_error_report_failed",
+      "source": "Sending failed",
+      "source_plural": "",
+      "target": "Sändningen misslyckades",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 279,
+      "key": "screen_settings_security_label",
+      "source": "Security hints",
+      "source_plural": "",
+      "target": "Säkerhetstips",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 280,
+      "key": "screen_settings_section_version",
+      "source": "Version",
+      "source_plural": "",
+      "target": "Version",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 281,
+      "key": "screen_settings_advanced_settings",
+      "source": "Advanced Settings",
+      "source_plural": "",
+      "target": "Avancerade inställningar",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 282,
+      "key": "screen_settings_microsoft_apps_workaround_label",
+      "source": "Workaround opening Microsoft files",
+      "source_plural": "",
+      "target": "Kringgå problem när Microsoft-filer öppnas",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 283,
+      "key": "screen_settings_microsoft_apps_workaround_summary",
+      "source": "Open files in Microsoft apps with write permission",
+      "source_plural": "",
+      "target": "Öppna filer i Microsoft-appar med skrivbehörighet",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 284,
+      "key": "screen_settings_background_unlock_preparation_label",
+      "source": "Accelerate unlock",
+      "source_plural": "",
+      "target": "Snabbare upplåsning",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 285,
+      "key": "screen_settings_background_unlock_preparation_label_summary",
+      "source": "Download vault config in the background while prompted to enter the password or biometric auth",
+      "source_plural": "",
+      "target": "Ladda ner valvkonfigurationen i bakgrunden medan du anger lösenordet eller autentiserar dig biometriskt",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 286,
+      "key": "screen_settings_keep_unlocked_while_editing_files",
+      "source": "Keep unlocked",
+      "source_plural": "",
+      "target": "Behåll upplåst",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 287,
+      "key": "screen_settings_keep_unlocked_while_editing_files_summary",
+      "source": "Keep vaults unlocked while editing files",
+      "source_plural": "",
+      "target": "Håll valven upplåsta medan filer ändras",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 288,
+      "key": "screen_settings_cryptomator_variants_summary",
+      "source": "Show variants of this app",
+      "source_plural": "",
+      "target": "Visa varianter av den här appen",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 289,
+      "key": "screen_cloud_settings_onedrive_connections",
+      "source": "OneDrive connections",
+      "source_plural": "",
+      "target": "OneDrive-anslutningar",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 290,
+      "key": "screen_cloud_settings_sharepoint_connections",
+      "source": "SharePoint connections",
+      "source_plural": "",
+      "target": "SharePoint-anslutningar",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 291,
+      "key": "screen_cloud_settings_webdav_connections",
+      "source": "WebDAV connections",
+      "source_plural": "",
+      "target": "WebDAV-anslutningar",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 292,
+      "key": "screen_cloud_settings_provider_connections",
+      "source": "%1$s connections",
+      "source_plural": "",
+      "target": "%1$s-anslutningar",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 293,
+      "key": "screen_cloud_settings_pcloud_connections",
+      "source": "pCloud connections",
+      "source_plural": "",
+      "target": "pCloud-anslutningar",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 294,
+      "key": "screen_cloud_settings_box_connections",
+      "source": "Box connections",
+      "source_plural": "",
+      "target": "Box-anslutningar",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 295,
+      "key": "screen_cloud_settings_s3_connections",
+      "source": "S3 connections",
+      "source_plural": "",
+      "target": "S3-anslutningar",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 296,
+      "key": "screen_cloud_settings_local_storage_locations",
+      "source": "Local storage locations",
+      "source_plural": "",
+      "target": "Lokala lagringsplatser",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 297,
+      "key": "screen_cloud_settings_log_in_to",
+      "source": "Log in to",
+      "source_plural": "",
+      "target": "Logga in på",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 298,
+      "key": "screen_cloud_settings_sign_out_from_cloud",
+      "source": "Sign out from",
+      "source_plural": "",
+      "target": "Logga ut från",
+      "target_plural": {},
+      "reviewed": true
+    },
+    {
+      "index": 299,
+      "key": "screen_authenticate_auth_authentication_failed",
+      "source": "%1$s could not be authenticated.",
+      "source_plural": "",
+      "target": "%1$s kunde inte autentiseras.",
+      "target_plural": {},
+      "reviewed": true
+    }
+  ]
+}
