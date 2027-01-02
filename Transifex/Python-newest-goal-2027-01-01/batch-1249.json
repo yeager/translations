@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:0bef60c660fa6ed4ccc352d2b6ae2401:l:sv",
+    "source": "If the file is created with mode ``'w'``, ``'x'`` or ``'a'`` and then :meth:`closed <close>` without adding any files to the archive, the appropriate ZIP structures for an empty archive will be written to the file.",
+    "previous": "Om filen skapas med läge ``'w'``, ``'x'`` eller ``'a'`` och sedan :meth:`closed <close>` utan att några filer läggs till i arkivet, kommer lämpliga ZIP-strukturer för ett tomt arkiv att skrivas till filen.",
+    "proposal": "Om filen skapas med läge ``'w'``, ``'x'`` eller ``'a'`` och sedan :meth:`closed <close>` utan att några filer läggs till i arkivet, kommer lämpliga ZIP-strukturer för ett tomt arkiv att skrivas till filen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:c442b9fb79a74ed6d3bc397ca2c014e2:l:sv",
+    "source": "ZipFile is also a context manager and therefore supports the :keyword:`with` statement.  In the example, *myzip* is closed after the :keyword:`!with` statement's suite is finished---even if an exception occurs::",
+    "previous": "ZipFile är också en kontexthanterare och stöder därför :keyword:`with`\\-satsen.  I exemplet stängs *myzip* efter att :keyword:`!with`\\-satsens svit är klar - även om ett undantag inträffar::",
+    "proposal": "ZipFile är också en kontexthanterare och stöder därför satsen :keyword:`with`. I exemplet stängs *myzip* när satskroppen för :keyword:`!with` har körts, även om ett undantag inträffar::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:41834f4bf15849fbe9184be802a93c96:l:sv",
+    "source": "with ZipFile('spam.zip', 'w') as myzip:\n    myzip.write('eggs.txt')",
+    "previous": "med ZipFile('spam.zip', 'w') som myzip:\n    myzip.write('ägg.txt')",
+    "proposal": "with ZipFile('spam.zip', 'w') as myzip:\n    myzip.write('eggs.txt')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:8b67f01491422b132d373d63ff892807:l:sv",
+    "source": "This attribute is a workaround for legacy implementations which produce archives with names in the current locale encoding or code page (mostly on Windows).  According to the .ZIP standard, the encoding of metadata may be specified to be either IBM code page (default) or UTF-8 by a flag in the archive header. That flag takes precedence over *metadata_encoding*, which is a Python-specific extension.",
+    "previous": "Detta attribut är en lösning för äldre implementeringar som producerar arkiv med namn i den aktuella lokala kodningen eller kodsidan (mestadels i Windows).  Enligt .ZIP-standarden kan kodningen av metadata specificeras till antingen IBM-kodsida (standard) eller UTF-8 med en flagga i arkivhuvudet. Denna flagga har företräde framför *metadata_encoding*, som är ett Python-specifikt tillägg.",
+    "proposal": "Detta attribut är en lösning för äldre implementeringar som producerar arkiv med namn i den aktuella lokalens teckenkodning eller kodsida (mestadels i Windows).  Enligt .ZIP-standarden kan kodningen av metadata anges till antingen IBM-kodsida (standard) eller UTF-8 med en flagga i arkivhuvudet. Denna flagga har företräde framför *metadata_encoding*, som är ett Python-specifikt tillägg.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:464f1dac9b649f561e595bc6756e8780:l:sv",
+    "source": "Added the ability to use :class:`ZipFile` as a context manager.",
+    "previous": "Lagt till möjligheten att använda :class:`ZipFile` som kontexthanterare.",
+    "proposal": "Lagt till möjligheten att använda :class:`ZipFile` som kontexthanterare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:2feb4dfe1e8f0a28a4fdfc7016f588d8:l:sv",
+    "source": "Added support for :mod:`bzip2 <bz2>` and :mod:`lzma` compression.",
+    "previous": "Lagt till stöd för :mod:`bzip2 <bz2>` och :mod:`lzma`\\-komprimering.",
+    "proposal": "Lagt till stöd för komprimering med :mod:`bzip2 <bz2>` och :mod:`lzma`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:06c1fc650bdb47f705b6a725737b2da2:l:sv",
+    "source": "ZIP64 extensions are enabled by default.",
+    "previous": "ZIP64-tillägg är aktiverade som standard.",
+    "proposal": "ZIP64-tillägg är aktiverade som standard.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:33ae94c403405ce33767b0747a18a513:l:sv",
+    "source": "Added support for writing to unseekable streams. Added support for the ``'x'`` mode.",
+    "previous": "Lagt till stöd för att skriva till osökbara strömmar. Lagt till stöd för läget ``'x'``.",
+    "proposal": "Lagt till stöd för att skriva till strömmar där det inte går att söka. Lagt till stöd för läget ``'x'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:1286a96be7febc6d2c556250ca0919f7:l:sv",
+    "source": "Previously, a plain :exc:`RuntimeError` was raised for unrecognized compression values.",
+    "previous": "Tidigare gavs ett vanligt :exc:`RuntimeError` ut för okända komprimeringsvärden.",
+    "proposal": "Tidigare utlöstes ett vanligt :exc:`RuntimeError` för okända komprimeringsvärden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:d46f804350658ff9c655fece258722e3:l:sv",
+    "source": "The *file* parameter accepts a :term:`path-like object`.",
+    "previous": "Parametern *file* accepterar en :term:`path-like object`.",
+    "proposal": "Parametern *file* accepterar en :term:`path-like object`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:41be5ade3bfb67ac5d44e50d7dedbe8d:l:sv",
+    "source": "Add the *compresslevel* parameter.",
+    "previous": "Lägg till parametern *compresslevel*.",
+    "proposal": "Parametern *compresslevel* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:1b68c70f846c4b00fcc21488029cee83:l:sv",
+    "source": "The *strict_timestamps* keyword-only parameter.",
+    "previous": "Parametern *strict_timestamps* är endast nyckelord.",
+    "proposal": "Parametern *strict_timestamps*, som endast får anges som nyckelordsargument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:c48d389cc8c8150e667b804b1670eca5:l:sv",
+    "source": "Added support for specifying member name encoding for reading metadata in the zipfile's directory and file headers.",
+    "previous": "Stöd har lagts till för att ange kodning av medlemsnamn för läsning av metadata i zip-filens katalog och filhuvuden.",
+    "proposal": "Stöd har lagts till för att ange kodning av postnamn för läsning av metadata i zip-filens katalog och filhuvuden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:2991082f060ff8977f9160870abe1b2f:l:sv",
+    "source": "Close the archive file.  You must call :meth:`close` before exiting your program or essential records will not be written.",
+    "previous": "Stäng arkivfilen.  Du måste anropa :meth:`close` innan du avslutar ditt program, annars kommer inte viktiga poster att skrivas.",
+    "proposal": "Stäng arkivfilen.  Du måste anropa :meth:`close` innan du avslutar ditt program, annars kommer inte viktiga poster att skrivas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:747c0b036633bd4b958320f047934f9a:l:sv",
+    "source": "Return a :class:`ZipInfo` object with information about the archive member *name*.  Calling :meth:`getinfo` for a name not currently contained in the archive will raise a :exc:`KeyError`.",
+    "previous": "Returnerar ett :class:`ZipInfo`\\-objekt med information om arkivmedlemmen *namn*.  Anrop av :meth:`getinfo` för ett namn som för närvarande inte finns i arkivet kommer att ge upphov till ett :exc:`KeyError`.",
+    "proposal": "Returnerar ett :class:`ZipInfo`-objekt med information om arkivmedlemmen *name*.  Anrop av :meth:`getinfo` för ett namn som för närvarande inte finns i arkivet kommer att ge upphov till ett :exc:`KeyError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:3d9a22f683081dfe5be7c78f78887755:l:sv",
+    "source": "Return a list containing a :class:`ZipInfo` object for each member of the archive.  The objects are in the same order as their entries in the actual ZIP file on disk if an existing archive was opened.",
+    "previous": "Returnerar en lista som innehåller ett :class:`ZipInfo`\\-objekt för varje medlem i arkivet.  Objekten är i samma ordning som deras poster i den faktiska ZIP-filen på disken om ett befintligt arkiv öppnades.",
+    "proposal": "Returnerar en lista som innehåller ett :class:`ZipInfo`-objekt för varje post i arkivet.  Objekten är i samma ordning som deras poster i den faktiska ZIP-filen på disken om ett befintligt arkiv öppnades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:27184cfdb079ea85af5594483d52869a:l:sv",
+    "source": "Return a list of archive members by name.",
+    "previous": "Returnera en lista med arkivmedlemmar efter namn.",
+    "proposal": "Returnera en lista över arkivets poster efter namn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:c8845ec8ae108135b89e3fc7a5f90da0:l:sv",
+    "source": "Access a member of the archive as a binary file-like object.  *name* can be either the name of a file within the archive or a :class:`ZipInfo` object.  The *mode* parameter, if included, must be ``'r'`` (the default) or ``'w'``.  *pwd* is the password used to decrypt encrypted ZIP files as a :class:`bytes` object.",
+    "previous": "Tillgång till en medlem av arkivet som ett binärt filliknande objekt.  *name* kan vara antingen namnet på en fil i arkivet eller ett :class:`ZipInfo`\\-objekt.  Parametern *mode*, om den ingår, måste vara ``'r'`` (standard) eller ``'w'``.  *pwd* är det lösenord som används för att dekryptera krypterade ZIP-filer som ett :class:`bytes`\\-objekt.",
+    "proposal": "Tillgång till en medlem av arkivet som ett binärt filliknande objekt.  *name* kan vara antingen namnet på en fil i arkivet eller ett :class:`ZipInfo`-objekt.  Parametern *mode*, om den ingår, måste vara ``'r'`` (standard) eller ``'w'``.  *pwd* är det lösenord som används för att dekryptera krypterade ZIP-filer som ett :class:`bytes`-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:20655abcf3811399a657ce139128dba0:l:sv",
+    "source": ":meth:`~ZipFile.open` is also a context manager and therefore supports the :keyword:`with` statement::",
+    "previous": ":meth:`~ZipFile.open` är också en kontexthanterare och stöder därför :keyword:`with` statement::",
+    "proposal": ":meth:`~ZipFile.open` är också en kontexthanterare och stöder därför satsen :keyword:`with`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:939a3a3d80713e86c80d5ce9a0b6b41e:l:sv",
+    "source": "with ZipFile('spam.zip') as myzip:\n    with myzip.open('eggs.txt') as myfile:\n        print(myfile.read())",
+    "previous": "med ZipFile('spam.zip') som myzip:\n    med myzip.open('eggs.txt') som myfile:\n        print(myfile.read())",
+    "proposal": "with ZipFile('spam.zip') as myzip:\n    with myzip.open('eggs.txt') as myfile:\n        print(myfile.read())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:2930d9e0f2cde43966cf111eab8fb723:l:sv",
+    "source": "With *mode* ``'r'`` the file-like object (``ZipExtFile``) is read-only and provides the following methods: :meth:`~io.BufferedIOBase.read`, :meth:`~io.IOBase.readline`, :meth:`~io.IOBase.readlines`, :meth:`~io.IOBase.seek`, :meth:`~io.IOBase.tell`, :meth:`~container.__iter__`, :meth:`~iterator.__next__`. These objects can operate independently of the ZipFile.",
+    "previous": "Med *mode* ``'r'`` är det filliknande objektet (``ZipExtFile``) skrivskyddat och tillhandahåller följande metoder: :meth:`~io.BufferedIOBase.read`, :meth:`~io.IOBase.readline`, :meth:`~io.IOBase.readlines`, :meth:`~io.IOBase.seek`, :meth:`~io.IOBase.tell`, :meth:`~container.__iter__`, :meth:`~iterator.__next__`. Dessa objekt kan fungera oberoende av ZipFile.",
+    "proposal": "Med *mode* ``'r'`` är det filliknande objektet (``ZipExtFile``) skrivskyddat och tillhandahåller följande metoder: :meth:`~io.BufferedIOBase.read`, :meth:`~io.IOBase.readline`, :meth:`~io.IOBase.readlines`, :meth:`~io.IOBase.seek`, :meth:`~io.IOBase.tell`, :meth:`~container.__iter__`, :meth:`~iterator.__next__`. Dessa objekt kan fungera oberoende av ZipFile.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:453c6a9a99e7e612b28b09a1f78058a0:l:sv",
+    "source": "With ``mode='w'``, a writable file handle is returned, which supports the :meth:`~io.BufferedIOBase.write` method.  While a writable file handle is open, attempting to read or write other files in the ZIP file will raise a :exc:`ValueError`.",
+    "previous": "Med ``mode='w'`` returneras ett skrivbart filhandtag som stöder metoden :meth:`~io.BufferedIOBase.write`.  Medan ett skrivbart filhandtag är öppet kommer försök att läsa eller skriva andra filer i ZIP-filen att ge upphov till ett :exc:`ValueError`.",
+    "proposal": "Med ``mode='w'`` returneras ett skrivbart filhandtag som stöder metoden :meth:`~io.BufferedIOBase.write`.  Medan ett skrivbart filhandtag är öppet kommer försök att läsa eller skriva andra filer i ZIP-filen att ge upphov till ett :exc:`ValueError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:5ccc9352ed5bf34954ca0c613c54b427:l:sv",
+    "source": "In both cases the file-like object has also attributes :attr:`!name`, which is equivalent to the name of a file within the archive, and :attr:`!mode`, which is ``'rb'`` or ``'wb'`` depending on the input mode.",
+    "previous": "I båda fallen har det filliknande objektet också attributen :attr:`!name`, som motsvarar namnet på en fil i arkivet, och :attr:`!mode`, som är ``'rb'`` eller ``'wb'`` beroende på inmatningsläget.",
+    "proposal": "I båda fallen har det filliknande objektet också attributen :attr:`!name`, som motsvarar namnet på en fil i arkivet, och :attr:`!mode`, som är ``'rb'`` eller ``'wb'`` beroende på inmatningsläget.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:303b050282bceaf054a4dbe195e98f88:l:sv",
+    "source": "When writing a file, if the file size is not known in advance but may exceed 2 GiB, pass ``force_zip64=True`` to ensure that the header format is capable of supporting large files.  If the file size is known in advance, construct a :class:`ZipInfo` object with :attr:`~ZipInfo.file_size` set, and use that as the *name* parameter.",
+    "previous": "Om filstorleken inte är känd i förväg men kan överstiga 2 GiB när du skriver en fil, ska du ange ``force_zip64=True`` för att säkerställa att rubrikformatet kan stödja stora filer.  Om filstorleken är känd i förväg, konstruera ett :class:`ZipInfo`\\-objekt med :attr:`~ZipInfo.file_size` inställt, och använd det som *name*-parameter.",
+    "proposal": "Om filstorleken inte är känd i förväg men kan överstiga 2 GiB när du skriver en fil, ska du ange ``force_zip64=True`` för att säkerställa att huvudformatet kan stödja stora filer.  Om filstorleken är känd i förväg, konstruera ett :class:`ZipInfo`-objekt med :attr:`~ZipInfo.file_size` inställt, och använd det som *name*-parameter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:973a44b5ea77fd4fe84e39b6d90f1d77:l:sv",
+    "source": "The :meth:`.open`, :meth:`read` and :meth:`extract` methods can take a filename or a :class:`ZipInfo` object.  You will appreciate this when trying to read a ZIP file that contains members with duplicate names.",
+    "previous": "Metoderna :meth:`.open`, :meth:`read` och :meth:`extract` kan ta ett filnamn eller ett :class:`ZipInfo`\\-objekt.  Du kommer att uppskatta detta när du försöker läsa en ZIP-fil som innehåller medlemmar med dubbla namn.",
+    "proposal": "Metoderna :meth:`.open`, :meth:`read` och :meth:`extract` kan ta ett filnamn eller ett :class:`ZipInfo`-objekt.  Du kommer att uppskatta detta när du försöker läsa en ZIP-fil som innehåller poster med samma namn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:576589d87ad2a04ac788062604539ab7:l:sv",
+    "source": "Removed support of ``mode='U'``.  Use :class:`io.TextIOWrapper` for reading compressed text files in :term:`universal newlines` mode.",
+    "previous": "Borttaget stöd för ``mode='U'``.  Använd :class:`io.TextIOWrapper` för att läsa komprimerade textfiler i :term:`universal newlines`\\-läge.",
+    "proposal": "Stödet för ``mode='U'`` har tagits bort. Använd :class:`io.TextIOWrapper` för att läsa komprimerade textfiler i läget :term:`universal newlines`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:4a6fdc249c21c034959c5d645eefee3b:l:sv",
+    "source": ":meth:`ZipFile.open` can now be used to write files into the archive with the ``mode='w'`` option.",
+    "previous": ":meth:`ZipFile.open` kan nu användas för att skriva filer till arkivet med alternativet ``mode='w'``.",
+    "proposal": ":meth:`ZipFile.open` kan nu användas för att skriva filer till arkivet med alternativet ``mode='w'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:e195dde2514623062a17b8ae0b82afd8:l:sv",
+    "source": "Calling :meth:`.open` on a closed ZipFile will raise a :exc:`ValueError`. Previously, a :exc:`RuntimeError` was raised.",
+    "previous": "Anrop av :meth:`.open` på en stängd ZipFile ger upphov till ett :exc:`ValueError`. Tidigare gavs ett :exc:`RuntimeError`.",
+    "proposal": "Anrop av :meth:`.open` på en stängd ZipFile ger upphov till ett :exc:`ValueError`. Tidigare gavs ett :exc:`RuntimeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:03fbef07e270c79836618e83f64c5ba9:l:sv",
+    "source": "Added attributes :attr:`!name` and :attr:`!mode` for the writeable file-like object. The value of the :attr:`!mode` attribute for the readable file-like object was changed from ``'r'`` to ``'rb'``.",
+    "previous": "Lagt till attributen :attr:`!name` och :attr:`!mode` för det skrivbara filliknande objektet. Värdet på attributet :attr:`!mode` för det läsbara filliknande objektet ändrades från ``'r'`` till ``'rb'``.",
+    "proposal": "Attributen :attr:`!name` och :attr:`!mode` har lagts till för det skrivbara filliknande objektet. Värdet på attributet :attr:`!mode` för det läsbara filliknande objektet ändrades från ``'r'`` till ``'rb'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:32e2e7de04263dad3d54ac5142bf7db0:l:sv",
+    "source": "Extract a member from the archive to the current working directory; *member* must be its full name or a :class:`ZipInfo` object.  Its file information is extracted as accurately as possible.  *path* specifies a different directory to extract to.  *member* can be a filename or a :class:`ZipInfo` object. *pwd* is the password used for encrypted files as a :class:`bytes` object.",
+    "previous": "Extrahera en medlem från arkivet till den aktuella arbetskatalogen; *medlem* måste vara dess fullständiga namn eller ett :class:`ZipInfo`\\-objekt.  Dess filinformation extraheras så exakt som möjligt.  *path* anger en annan katalog att extrahera till.  *member* kan vara ett filnamn eller ett :class:`ZipInfo`\\-objekt. *pwd* är lösenordet som används för krypterade filer som ett :class:`bytes`\\-objekt.",
+    "proposal": "Extrahera en medlem från arkivet till den aktuella arbetskatalogen; *member* måste vara dess fullständiga namn eller ett :class:`ZipInfo`-objekt.  Dess filinformation extraheras så exakt som möjligt.  *path* anger en annan katalog att extrahera till.  *member* kan vara ett filnamn eller ett :class:`ZipInfo`-objekt. *pwd* är lösenordet som används för krypterade filer som ett :class:`bytes`-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:eea6058dc5ac53865bc0219c90f2eb45:l:sv",
+    "source": "Returns the normalized path created (a directory or new file).",
+    "previous": "Returnerar den normaliserade sökvägen som skapats (en katalog eller en ny fil).",
+    "proposal": "Returnerar den normaliserade sökvägen som skapats (en katalog eller en ny fil).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:0024dae5996eca819e731b32d046df33:l:sv",
+    "source": "If a member filename is an absolute path, a drive/UNC sharepoint and leading (back)slashes will be stripped, e.g.: ``///foo/bar`` becomes ``foo/bar`` on Unix, and ``C:\\foo\\bar`` becomes ``foo\\bar`` on Windows. And all ``\"..\"`` components in a member filename will be removed, e.g.: ``../../foo../../ba..r`` becomes ``foo../ba..r``.  On Windows illegal characters (``:``, ``<``, ``>``, ``|``, ``\"``, ``?``, and ``*``) replaced by underscore (``_``).",
+    "previous": "Om ett medlemsfilnamn är en absolut sökväg, kommer en enhet/UNC-delningspunkt och inledande (bakre) snedstreck att tas bort, t.ex.: ``///foo/bar`` blir ``foo/bar`` på Unix, och ``C:\\foo\\bar`` blir ``foo\\bar`` på Windows. Alla ``\"..\"``\\-komponenter i ett medlemsfilnamn tas bort, t.ex.: ``../../foo../../ba..r`` blir ``foo../ba..r``. I Windows ersätts olagliga tecken (``:``, ``<``, ``>``, ``|``, ``\"``, ``?`` och ``*``) med understreck (``_``).",
+    "proposal": "Om ett postfilnamn är en absolut sökväg tas enhetsbeteckningen eller UNC-resursen och inledande snedstreck eller omvända snedstreck bort. Exempelvis blir ```///foo/bar``` ```foo/bar``` på Unix och ```C:\\\\foo\\\\bar``` blir ```foo\\\\bar``` på Windows. Alla komponenter med värdet ``\"..\"`` i ett postfilnamn tas också bort, till exempel blir ``../../foo../../ba..r`` ``foo../ba..r``. På Windows ersätts olagliga tecken (``:``, ``<``, ``>``, ``|``, ``\"``, ``?`` och ``*``) med understreck (``_``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:ff9061e7da18fdba32a772c713b129ec:l:sv",
+    "source": "Calling :meth:`extract` on a closed ZipFile will raise a :exc:`ValueError`.  Previously, a :exc:`RuntimeError` was raised.",
+    "previous": "Anrop av :meth:`extract` på en stängd ZipFile ger upphov till ett :exc:`ValueError`.  Tidigare gavs ett :exc:`RuntimeError`.",
+    "proposal": "Anrop av :meth:`extract` på en stängd ZipFile ger upphov till ett :exc:`ValueError`.  Tidigare gavs ett :exc:`RuntimeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:b679490718b7aaa6a59a809ae1ca150c:l:sv",
+    "source": "The *path* parameter accepts a :term:`path-like object`.",
+    "previous": "Parametern *path* accepterar en :term:`path-like object`.",
+    "proposal": "Parametern *path* accepterar en :term:`path-like object`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:c7af6d0542f9efa38a9cafe7c5683d42:l:sv",
+    "source": "Extract all members from the archive to the current working directory.  *path* specifies a different directory to extract to.  *members* is optional and must be a subset of the list returned by :meth:`namelist`.  *pwd* is the password used for encrypted files as a :class:`bytes` object.",
+    "previous": "Extraherar alla medlemmar från arkivet till den aktuella arbetskatalogen.  *path* anger en annan katalog att extrahera till.  *members* är valfritt och måste vara en delmängd av den lista som returneras av :meth:`namelist`.  *pwd* är lösenordet som används för krypterade filer som ett :class:`bytes`\\-objekt.",
+    "proposal": "Extraherar alla medlemmar från arkivet till den aktuella arbetskatalogen.  *path* anger en annan katalog att extrahera till.  *members* är valfritt och måste vara en delmängd av den lista som returneras av :meth:`namelist`.  *pwd* är lösenordet som används för krypterade filer som ett :class:`bytes`-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:5741906dc63ea6284bf55687374542df:l:sv",
+    "source": "Calling :meth:`extractall` on a closed ZipFile will raise a :exc:`ValueError`.  Previously, a :exc:`RuntimeError` was raised.",
+    "previous": "Anrop av :meth:`extractall` på en stängd ZipFile ger upphov till ett :exc:`ValueError`.  Tidigare gavs ett :exc:`RuntimeError`.",
+    "proposal": "Anrop av :meth:`extractall` på en stängd ZipFile ger upphov till ett :exc:`ValueError`.  Tidigare gavs ett :exc:`RuntimeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:53fd3aa039e849c2c24dd6990571dce1:l:sv",
+    "source": "Print a table of contents for the archive to ``sys.stdout``.",
+    "previous": "Skriv ut en innehållsförteckning för arkivet till ``sys.stdout``.",
+    "proposal": "Skriv ut en innehållsförteckning för arkivet till ``sys.stdout``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:957cdae68dbce1cf4ccc5277ff7e868a:l:sv",
+    "source": "Set *pwd* (a :class:`bytes` object) as default password to extract encrypted files.",
+    "previous": "Ange *pwd* (ett :class:`bytes`\\-objekt) som standardlösenord för att extrahera krypterade filer.",
+    "proposal": "Ange *pwd* (ett :class:`bytes`-objekt) som standardlösenord för att extrahera krypterade filer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:925af97e6e713ae283dbc13ee5631724:l:sv",
+    "source": "Return the bytes of the file *name* in the archive.  *name* is the name of the file in the archive, or a :class:`ZipInfo` object.  The archive must be open for read or append. *pwd* is the password used for encrypted files as a :class:`bytes` object and, if specified, overrides the default password set with :meth:`setpassword`. Calling :meth:`read` on a ZipFile that uses a compression method other than :const:`ZIP_STORED`, :const:`ZIP_DEFLATED`, :const:`ZIP_BZIP2`, :const:`ZIP_LZMA`, or :const:`ZIP_ZSTANDARD` will raise a :exc:`NotImplementedError`. An error will also be raised if the corresponding compression module is not available.",
+    "previous": "Returnerar bytes för filen *namn* i arkivet.  *name* är namnet på filen i arkivet, eller ett :class:`ZipInfo`\\-objekt.  Arkivet måste vara öppet för läsning eller append. *pwd* är det lösenord som används för krypterade filer som ett :class:`bytes`\\-objekt och, om det anges, åsidosätter det standardlösenord som anges med :meth:`setpassword`. Anrop av :meth:`read` på en ZipFile som använder en annan komprimeringsmetod än :const:`ZIP_STORED`, :const:`ZIP_DEFLATED`, :const:`ZIP_BZIP2`, :const:`ZIP_LZMA` eller :const:`ZIP_ZSTANDARD` kommer att ge upphov till :exc:`NotImplementedError`. Ett fel kommer också att uppstå om motsvarande komprimeringsmodul inte är tillgänglig.",
+    "proposal": "Returnerar bytes för filen *name* i arkivet.  *name* är namnet på filen i arkivet, eller ett :class:`ZipInfo`-objekt.  Arkivet måste vara öppet för läsning eller tillägg. *pwd* är det lösenord som används för krypterade filer som ett :class:`bytes`-objekt och, om det anges, åsidosätter det standardlösenord som anges med :meth:`setpassword`. Anrop av :meth:`read` på en ZipFile som använder en annan komprimeringsmetod än :const:`ZIP_STORED`, :const:`ZIP_DEFLATED`, :const:`ZIP_BZIP2`, :const:`ZIP_LZMA` eller :const:`ZIP_ZSTANDARD` kommer att ge upphov till :exc:`NotImplementedError`. Ett fel kommer också att uppstå om motsvarande komprimeringsmodul inte är tillgänglig.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipfile:s:be9445dc58f3fc1894cbba5289f9e5f7:l:sv",
+    "source": "Calling :meth:`read` on a closed ZipFile will raise a :exc:`ValueError`. Previously, a :exc:`RuntimeError` was raised.",
+    "previous": "Anrop av :meth:`read` på en stängd ZipFile ger upphov till ett :exc:`ValueError`. Tidigare gavs ett :exc:`RuntimeError`.",
+    "proposal": "Anrop av :meth:`read` på en stängd ZipFile ger upphov till ett :exc:`ValueError`. Tidigare gavs ett :exc:`RuntimeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
