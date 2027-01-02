@@ -9,7 +9,7 @@ Antal avser inventerade rader och dokumenterade radloggar. Radloggens täckning 
 | kicad | 154 / 37688 | 6 |
 | limusic | 4557 / 4610 | 21 |
 | opensudokuce | 907 / 907 | 13 |
-| openwrt | 14114 / 14148 | 0 |
+| openwrt | 14118 / 14148 | 0 |
 | pikaos | 0 / 17934 | 0 |
 | rethink-dns-firewall | 2354 / 2362 | 805 |
 | rpgworldapp | 2494 / 8075 | 0 |
@@ -18,9 +18,9 @@ Antal avser inventerade rader och dokumenterade radloggar. Radloggens täckning 
 | stashix | 1176 / 1237 | 0 |
 | tinymediamanager | 3413 / 3413 | 0 |
 | weblate | 0 / 23792 | 0 |
-| meshmonitor | 2087 / 11983 | 1 |
+| meshmonitor | 2397 / 11983 | 1 |
 | lazylibrarian | 2746 / 2746 | 0 |
-| trilium | 4285 / 6983 | 0 |
+| trilium | 6983 / 6983 | 0 |
 | homecanvas | 3329 / 6659 | 3330 |
 | madewithcc | 354 / 1307 | 1 |
 | scripty-bot | 328 / 328 | 0 |
