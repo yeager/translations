@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:88a95886690e484dc07daecbef487527:l:sv",
+    "source": "@dataclass\nclass Base:\n    x: Any = 15.0\n    y: int = 0\n\n@dataclass\nclass C(Base):\n    z: int = 10\n    x: int = 15",
+    "previous": "@dataclass\nclass Base:\n    x: Any = 15.0\n    y: int = 0\n\n@dataclass\nclass C(Base):\n    z: int = 10\n    x: int = 15",
+    "proposal": "@dataclass\nclass Base:\n    x: Any = 15.0\n    y: int = 0\n\n@dataclass\nclass C(Base):\n    z: int = 10\n    x: int = 15",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:0c90394645a07a2bd380da55bb5290db:l:sv",
+    "source": "The final list of fields is, in order, :attr:`!x`, :attr:`!y`, :attr:`!z`.  The final type of :attr:`!x` is :class:`int`, as specified in class :class:`!C`.",
+    "previous": "Den slutliga listan av fält är, i ordning, :attr:`!x`, :attr:`!y`, :attr:`!z`.  Den slutliga typen av :attr:`!x` är :class:`int`, som specificeras i klassen :class:`!C`.",
+    "proposal": "Den slutliga listan av fält är, i ordning, :attr:`!x`, :attr:`!y`, :attr:`!z`.  Den slutliga typen av :attr:`!x` är :class:`int`, som specificeras i klassen :class:`!C`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:fae3c3a1e2f72549c6fd143954008ab4:l:sv",
+    "source": "The generated :meth:`~object.__init__` method for :class:`!C` will look like::",
+    "previous": "Den genererade :meth:`~object.__init__`\\-metoden för :class:`!C` kommer att se ut så här::",
+    "proposal": "Den genererade :meth:`~object.__init__`\\-metoden för :class:`!C` kommer att se ut så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:cdf86b353b0f21c231a0fb219fdd79cd:l:sv",
+    "source": "def __init__(self, x: int = 15, y: int = 0, z: int = 10):",
+    "previous": "def __init__(self, x: int = 15, y: int = 0, z: int = 10):",
+    "proposal": "def __init__(self, x: int = 15, y: int = 0, z: int = 10):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:2d467981f9314102b49262e792199043:l:sv",
+    "source": "Re-ordering of keyword-only parameters in :meth:`!__init__`",
+    "previous": "Omordning av parametrar som endast innehåller nyckelord i :meth:`!__init__`",
+    "proposal": "Ändrad ordning för parametrar som endast får anges med nyckelordsargument i :meth:`!__init__`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:beedde92ba32f98517716ea7c663b9b4:l:sv",
+    "source": "After the parameters needed for :meth:`~object.__init__` are computed, any keyword-only parameters are moved to come after all regular (non-keyword-only) parameters.  This is a requirement of how keyword-only parameters are implemented in Python: they must come after non-keyword-only parameters.",
+    "previous": "Efter att de parametrar som behövs för :meth:`~object.__init__` har beräknats, flyttas alla parametrar med endast nyckelord till att komma efter alla vanliga (icke-nyckelordsbara) parametrar.  Detta är ett krav på hur parametrar med endast nyckelord implementeras i Python: de måste komma efter parametrar utan endast nyckelord.",
+    "proposal": "När parametrarna som behövs för :meth:`~object.__init__` har beräknats flyttas alla parametrar som endast får anges med nyckelordsargument till efter alla vanliga parametrar. Detta krävs av hur sådana parametrar implementeras i Python.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:0c567c9abf014d72d4a3f8d2b7fe4bf2:l:sv",
+    "source": "In this example, :attr:`!Base.y`, :attr:`!Base.w`, and :attr:`!D.t` are keyword-only fields, and :attr:`!Base.x` and :attr:`!D.z` are regular fields::",
+    "previous": "I det här exemplet är :attr:`!Base.y`, :attr:`!Base.w` och :attr:`!D.t` fält med endast nyckelord, och :attr:`!Base.x` och :attr:`!D.z` är vanliga fält:",
+    "proposal": "I det här exemplet är :attr:`!Base.y`, :attr:`!Base.w` och :attr:`!D.t` fält som endast får anges med nyckelordsargument, och :attr:`!Base.x` och :attr:`!D.z` är vanliga fält::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:f409aa38b1f55eed11c7458bc6f19a57:l:sv",
+    "source": "@dataclass\nclass Base:\n    x: Any = 15.0\n    _: KW_ONLY\n    y: int = 0\n    w: int = 1\n\n@dataclass\nclass D(Base):\n    z: int = 10\n    t: int = field(kw_only=True, default=0)",
+    "previous": "@dataclass\nclass Base:\n    x: Any = 15.0\n    _: KW_ONLY\n    y: int = 0\n    w: int = 1\n\n@dataclass\nclass D(Base):\n    z: int = 10\n    t: int = field(kw_only=True, default=0)",
+    "proposal": "@dataclass\nclass Base:\n    x: Any = 15.0\n    _: KW_ONLY\n    y: int = 0\n    w: int = 1\n\n@dataclass\nclass D(Base):\n    z: int = 10\n    t: int = field(kw_only=True, default=0)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:cdcc32529861d087214ecc946b3d48b1:l:sv",
+    "source": "The generated :meth:`!__init__` method for :class:`!D` will look like::",
+    "previous": "Den genererade :meth:`!__init__`\\-metoden för :class:`!D` kommer att se ut så här::",
+    "proposal": "Den genererade :meth:`!__init__`\\-metoden för :class:`!D` kommer att se ut så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:a7befe892dc5d16df2c9f5e3585f2ba4:l:sv",
+    "source": "def __init__(self, x: Any = 15.0, z: int = 10, *, y: int = 0, w: int = 1, t: int = 0):",
+    "previous": "def __init__(self, x: Any = 15.0, z: int = 10, *, y: int = 0, w: int = 1, t: int = 0):",
+    "proposal": "def __init__(self, x: Any = 15.0, z: int = 10, *, y: int = 0, w: int = 1, t: int = 0):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:6a312642c65fcc2a4343544cc9d8587f:l:sv",
+    "source": "Note that the parameters have been re-ordered from how they appear in the list of fields: parameters derived from regular fields are followed by parameters derived from keyword-only fields.",
+    "previous": "Observera att parametrarna har ordnats om från hur de visas i listan över fält: parametrar som härrör från vanliga fält följs av parametrar som härrör från fält som endast innehåller nyckelord.",
+    "proposal": "Observera att parametrarna har ordnats om från hur de visas i listan över fält: parametrar som härrör från vanliga fält följs av parametrar som härrör från fält som endast får anges med nyckelordsargument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:8021471738bd857a5cb5a8b0b1ba7a59:l:sv",
+    "source": "The relative ordering of keyword-only parameters is maintained in the re-ordered :meth:`!__init__` parameter list.",
+    "previous": "Den relativa ordningsföljden för parametrar som endast innehåller nyckelord bibehålls i den omordnade parameterlistan :meth:`!__init__`.",
+    "proposal": "Den relativa ordningsföljden för parametrar som endast får anges med nyckelordsargument bibehålls i den omordnade parameterlistan :meth:`!__init__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:8ccc87f596f65a89f5e90940364539f0:l:sv",
+    "source": "Default factory functions",
+    "previous": "Fabriksinställda funktioner",
+    "proposal": "Standardvärdesfunktioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:aa8fbd502d50a3e6de13012d7eb1c396:l:sv",
+    "source": "If a :func:`field` specifies a *default_factory*, it is called with zero arguments when a default value for the field is needed.  For example, to create a new instance of a list, use::",
+    "previous": "Om en :func:`field` specificerar en *default_factory*, anropas den med noll argument när ett standardvärde för fältet behövs.  Om du t.ex. vill skapa en ny instans av en lista använder du::",
+    "proposal": "Om en :func:`field` specificerar en *default_factory*, anropas den med noll argument när ett standardvärde för fältet behövs.  Om du t.ex. vill skapa en ny instans av en lista använder du::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:a3a5587a13ea1af03263c60e60450b18:l:sv",
+    "source": "mylist: list = field(default_factory=list)",
+    "previous": "mylist: lista = fält(default_factory=lista)",
+    "proposal": "mylist: list = field(default_factory=list)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:320ae6fd6d30311598ac9d517488c841:l:sv",
+    "source": "If a field is excluded from :meth:`~object.__init__` (using ``init=False``) and the field also specifies *default_factory*, then the default factory function will always be called from the generated :meth:`!__init__` function.  This happens because there is no other way to give the field an initial value.",
+    "previous": "Om ett fält utesluts från :meth:`~object.__init__` (med ``init=False``) och fältet också anger *default_factory*, kommer default factory-funktionen alltid att anropas från den genererade :meth:`!__init__`\\-funktionen.  Detta sker eftersom det inte finns något annat sätt att ge fältet ett initialt värde.",
+    "proposal": "Om ett fält utesluts från :meth:`~object.__init__` (med ``init=False``) och fältet också anger *default_factory*, kommer standardvärdesfunktionen alltid att anropas från den genererade :meth:`!__init__`\\-funktionen.  Detta sker eftersom det inte finns något annat sätt att ge fältet ett initialt värde.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:765cb2ccfa3f8fe95610b643babe7807:l:sv",
+    "source": "Mutable default values",
+    "previous": "Föränderliga standardvärden",
+    "proposal": "Föränderliga standardvärden",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:bb69b61a6fe4bb1a5c90a6af01e2c51b:l:sv",
+    "source": "Python stores default member variable values in class attributes. Consider this example, not using dataclasses::",
+    "previous": "Python lagrar standardvärden för medlemsvariabler i klassattribut. Tänk på detta exempel, utan att använda dataklasser::",
+    "proposal": "Python lagrar standardvärden för medlemsvariabler i klassattribut. Tänk på detta exempel, utan att använda dataklasser::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:f428d0a98e9d47d119371af549fe9395:l:sv",
+    "source": "class C:\n    x = []\n    def add(self, element):\n        self.x.append(element)\n\no1 = C()\no2 = C()\no1.add(1)\no2.add(2)\nassert o1.x == [1, 2]\nassert o1.x is o2.x",
+    "previous": "class C:\n    x = []\n    def add(self, element):\n        self.x.append(element)\n\no1 = C()\no2 = C()\no1.add(1)\no2.add(2)\nassert o1.x == [1, 2]\nassert o1.x is o2.x",
+    "proposal": "class C:\n    x = []\n    def add(self, element):\n        self.x.append(element)\n\no1 = C()\no2 = C()\no1.add(1)\no2.add(2)\nassert o1.x == [1, 2]\nassert o1.x is o2.x",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:dca17d6c7657c6b18c4c2929ab07bcec:l:sv",
+    "source": "Note that the two instances of class :class:`!C` share the same class variable :attr:`!x`, as expected.",
+    "previous": "Observera att de två instanserna av klassen :class:`!C` delar samma klassvariabel :attr:`!x`, som förväntat.",
+    "proposal": "Observera att de två instanserna av klassen :class:`!C` delar samma klassvariabel :attr:`!x`, som förväntat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:118605a687ed46c227bf973a70a306cb:l:sv",
+    "source": "Using dataclasses, *if* this code was valid::",
+    "previous": "Med hjälp av dataklasser, *om* denna kod var giltig::",
+    "proposal": "Med dataklasser skulle koden, *om* den vore giltig, generera följande::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:a5ddc5d5e8db1da2429bb2d55f7dc9fb:l:sv",
+    "source": "@dataclass\nclass D:\n    x: list = []      # This code raises ValueError\n    def add(self, element):\n        self.x.append(element)",
+    "previous": "@dataclass\nclass D:\n    x: list = []      # This code raises ValueError\n    def add(self, element):\n        self.x.append(element)",
+    "proposal": "@dataclass\nclass D:\n    x: list = []      # This code raises ValueError\n    def add(self, element):\n        self.x.append(element)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:5c312692b759c9127fea42ed1cdf3f09:l:sv",
+    "source": "it would generate code similar to::",
+    "previous": "skulle det generera kod som liknar::",
+    "proposal": "skulle det generera kod som liknar::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:95970e64cf3bca7f07222dee01fcb6e0:l:sv",
+    "source": "class D:\n    x = []\n    def __init__(self, x=x):\n        self.x = x\n    def add(self, element):\n        self.x.append(element)\n\nassert D().x is D().x",
+    "previous": "class D:\n    x = []\n    def __init__(self, x=x):\n        self.x = x\n    def add(self, element):\n        self.x.append(element)\n\nassert D().x is D().x",
+    "proposal": "class D:\n    x = []\n    def __init__(self, x=x):\n        self.x = x\n    def add(self, element):\n        self.x.append(element)\n\nassert D().x is D().x",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:5fd8f835f1b09dbd94616d3ed4f74c96:l:sv",
+    "source": "Using default factory functions is a way to create new instances of mutable types as default values for fields::",
+    "previous": "Att använda standardfabriksfunktioner är ett sätt att skapa nya instanser av föränderliga typer som standardvärden för fält::",
+    "proposal": "Att använda standardvärdesfunktioner är ett sätt att skapa nya instanser av föränderliga typer som standardvärden för fält::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:c7364a73b6a977dfb099c2d367774519:l:sv",
+    "source": "@dataclass\nclass D:\n    x: list = field(default_factory=list)\n\nassert D().x is not D().x",
+    "previous": "@dataclass\nclass D:\n    x: list = field(default_factory=list)\n\nassert D().x is not D().x",
+    "proposal": "@dataclass\nclass D:\n    x: list = field(default_factory=list)\n\nassert D().x is not D().x",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:1341353002ae6a33d9d95309108a9ce6:l:sv",
+    "source": "Instead of looking for and disallowing objects of type :class:`list`, :class:`dict`, or :class:`set`, unhashable objects are now not allowed as default values.  Unhashability is used to approximate mutability.",
+    "previous": "Istället för att leta efter och förbjuda objekt av typen :class:`list`, :class:`dict` eller :class:`set`, tillåts nu inte ohashbara objekt som standardvärden.  Unhashability används för att approximera mutability.",
+    "proposal": "I stället för att söka efter och underkänna objekt av typen :class:`list`, :class:`dict` eller :class:`set` tillåts nu inga ohashbara objekt som standardvärden. Att ett objekt inte är hashbart används som ett ungefärligt mått på att det är föränderligt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:f5c06e008f645bb8f3e9a99a4d35c8b7:l:sv",
+    "source": "Descriptor-typed fields",
+    "previous": "Deskriptortypade fält",
+    "proposal": "Deskriptortypade fält",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:acb006aada57984e95c435f1ce79ca5d:l:sv",
+    "source": "Fields that are assigned :ref:`descriptor objects <descriptors>` as their default value have the following special behaviors:",
+    "previous": "Fält som tilldelas :ref:`descriptor objects <descriptors>` som standardvärde har följande speciella beteenden:",
+    "proposal": "Fält som tilldelas :ref:`descriptor objects <descriptors>` som standardvärde har följande speciella beteenden:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:c4b0c5dde046116381a88552c20b40bc:l:sv",
+    "source": "The value for the field passed to the dataclass's :meth:`~object.__init__` method is passed to the descriptor's :meth:`~object.__set__` method rather than overwriting the descriptor object.",
+    "previous": "Värdet för det fält som skickas till dataklassens metod :meth:`~object.__init__` skickas till deskriptorns metod :meth:`~object.__set__` i stället för att skriva över deskriptorobjektet.",
+    "proposal": "Fältvärdet som skickas till dataklassens metod :meth:`~object.__init__` skickas till deskriptorns metod :meth:`~object.__set__` i stället för att skriva över deskriptorobjektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:5acb2c94f85a89378fceb53088ee7380:l:sv",
+    "source": "Similarly, when getting or setting the field, the descriptor's :meth:`~object.__get__` or :meth:`!__set__` method is called rather than returning or overwriting the descriptor object.",
+    "previous": "På samma sätt anropas deskriptorns :meth:`~object.__get__`\\- eller :meth:`!__set__`\\-metod när fältet hämtas eller ställs in, i stället för att returnera eller skriva över deskriptorobjektet.",
+    "proposal": "På samma sätt anropas deskriptorns :meth:`~object.__get__`\\- eller :meth:`!__set__`\\-metod när fältet hämtas eller ställs in, i stället för att returnera eller skriva över deskriptorobjektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:695a701d240c54bf995d3bdcfa1a3c02:l:sv",
+    "source": "class IntConversionDescriptor:\n    def __init__(self, *, default):\n        self._default = default\n\n    def __set_name__(self, owner, name):\n        self._name = \"_\" + name\n\n    def __get__(self, obj, type):\n        if obj is None:\n            return self._default\n\n        return getattr(obj, self._name, self._default)\n\n    def __set__(self, obj, value):\n        setattr(obj, self._name, int(value))\n\n@dataclass\nclass InventoryItem:\n    quantity_on_hand: IntConversionDescriptor = IntConversionDescriptor(default=100)\n\ni = InventoryItem()\nprint(i.quantity_on_hand)   # 100\ni.quantity_on_hand = 2.5    # calls __set__ with 2.5\nprint(i.quantity_on_hand)   # 2",
+    "previous": "class IntConversionDescriptor:\n    def __init__(self, *, default):\n        self._default = default\n\n    def __set_name__(self, owner, name):\n        self._name = \"_\" + name\n\n    def __get__(self, obj, type):\n        if obj is None:\n            return self._default\n\n        return getattr(obj, self._name, self._default)\n\n    def __set__(self, obj, value):\n        setattr(obj, self._name, int(value))\n\n@dataclass\nclass InventoryItem:\n    quantity_on_hand: IntConversionDescriptor = IntConversionDescriptor(default=100)\n\ni = InventoryItem()\nprint(i.quantity_on_hand)   # 100\ni.quantity_on_hand = 2.5    # calls __set__ with 2.5\nprint(i.quantity_on_hand)   # 2",
+    "proposal": "class IntConversionDescriptor:\n    def __init__(self, *, default):\n        self._default = default\n\n    def __set_name__(self, owner, name):\n        self._name = \"_\" + name\n\n    def __get__(self, obj, type):\n        if obj is None:\n            return self._default\n\n        return getattr(obj, self._name, self._default)\n\n    def __set__(self, obj, value):\n        setattr(obj, self._name, int(value))\n\n@dataclass\nclass InventoryItem:\n    quantity_on_hand: IntConversionDescriptor = IntConversionDescriptor(default=100)\n\ni = InventoryItem()\nprint(i.quantity_on_hand)   # 100\ni.quantity_on_hand = 2.5    # calls __set__ with 2.5\nprint(i.quantity_on_hand)   # 2",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:644c3a441b0577cfb92e287d6c85f9ba:l:sv",
+    "source": "Note that if a field is annotated with a descriptor type, but is not assigned a descriptor object as its default value, the field will act like a normal field.",
+    "previous": "Observera att om ett fält är annoterat med en deskriptortyp, men inte har tilldelats ett deskriptorobjekt som standardvärde, kommer fältet att fungera som ett vanligt fält.",
+    "proposal": "Observera att om ett fält är annoterat med en deskriptortyp, men inte har tilldelats ett deskriptorobjekt som standardvärde, kommer fältet att fungera som ett vanligt fält.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datatypes:s:025906e5c04911efcbe9c613eb1d2afe:l:sv",
+    "source": "Data Types",
+    "previous": "Datatyper",
+    "proposal": "Datatyper",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datatypes:s:b9f02644f5e0b651237f1434cac09688:l:sv",
+    "source": "The modules described in this chapter provide a variety of specialized data types such as dates and times, fixed-type arrays, heap queues, double-ended queues, and enumerations.",
+    "previous": "De moduler som beskrivs i detta kapitel innehåller en mängd olika specialiserade datatyper, t.ex. datum och klockslag, matriser av fast typ, heap-köer, dubbeländade köer och uppräkningar.",
+    "proposal": "De moduler som beskrivs i detta kapitel innehåller en mängd olika specialiserade datatyper, t.ex. datum och klockslag, matriser av fast typ, heap-köer, dubbeländade köer och uppräkningar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datatypes:s:f56d07e3d77846d65e0c53d6ef9faf86:l:sv",
+    "source": "The following modules are documented in this chapter:",
+    "previous": "Följande moduler dokumenteras i detta kapitel:",
+    "proposal": "Följande moduler dokumenteras i detta kapitel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:0168ca7fa816eb49821f2e8e2fc44756:l:sv",
+    "source": ":mod:`!datetime` --- Basic date and time types",
+    "previous": ":mod:`!datetime` --- Grundläggande datum- och tidstyper",
+    "proposal": ":mod:`!datetime` --- Grundläggande datum- och tidstyper",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:453f593ba92f67f54bb85c08679004e4:l:sv",
+    "source": "**Source code:** :source:`Lib/datetime.py`",
+    "previous": "**Källkod:** :source:`Lib/datetime.py`",
+    "proposal": "**Källkod:** :source:`Lib/datetime.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:96be387d03b802e8b878852320df390f:l:sv",
+    "source": "The :mod:`!datetime` module supplies classes for manipulating dates and times.",
+    "previous": "Modulen :mod:`!datetime` innehåller klasser för manipulering av datum och tid.",
+    "proposal": "Modulen :mod:`!datetime` innehåller klasser för manipulering av datum och tid.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:faacff14fb20f4eebb29776777abe693:l:sv",
+    "source": "While date and time arithmetic is supported, the focus of the implementation is on efficient attribute extraction for output formatting and manipulation.",
+    "previous": "Även om aritmetik för datum och tid stöds ligger fokus i implementeringen på effektiv attributextraktion för formatering och hantering av utdata.",
+    "proposal": "Även om aritmetik för datum och tid stöds ligger fokus i implementeringen på effektiv attributextraktion för formatering och hantering av utdata.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

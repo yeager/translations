@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:648d9310a3f678e8a7a887d95448d460:l:sv",
+    "source": "Example of using :func:`!asdict` on nested dataclasses::",
+    "previous": "Exempel på användning av :func:`!asdict` på nästlade dataklasser::",
+    "proposal": "Exempel på användning av :func:`!asdict` på nästlade dataklasser::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:0467d0ed6f8114e155a3d021eeedbbec:l:sv",
+    "source": "@dataclass\nclass Point:\n     x: int\n     y: int\n\n@dataclass\nclass C:\n     mylist: list[Point]\n\np = Point(10, 20)\nassert asdict(p) == {'x': 10, 'y': 20}\n\nc = C([Point(0, 0), Point(10, 4)])\nassert asdict(c) == {'mylist': [{'x': 0, 'y': 0}, {'x': 10, 'y': 4}]}",
+    "previous": "@dataclass\nclass Point:\n     x: int\n     y: int\n\n@dataclass\nclass C:\n     mylist: list[Point]\n\np = Point(10, 20)\nassert asdict(p) == {'x': 10, 'y': 20}\n\nc = C([Point(0, 0), Point(10, 4)])\nassert asdict(c) == {'mylist': [{'x': 0, 'y': 0}, {'x': 10, 'y': 4}]}",
+    "proposal": "@dataclass\nclass Point:\n     x: int\n     y: int\n\n@dataclass\nclass C:\n     mylist: list[Point]\n\np = Point(10, 20)\nassert asdict(p) == {'x': 10, 'y': 20}\n\nc = C([Point(0, 0), Point(10, 4)])\nassert asdict(c) == {'mylist': [{'x': 0, 'y': 0}, {'x': 10, 'y': 4}]}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:3756e3db3ea00055615d89ff71e9ccb8:l:sv",
+    "source": "To create a shallow copy, the following workaround may be used::",
+    "previous": "Om du vill skapa en ytlig kopia kan du använda följande lösning::",
+    "proposal": "Om du vill skapa en ytlig kopia kan du använda följande lösning::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:c910a4ab6290e3c0a5f22b5747eec058:l:sv",
+    "source": "{field.name: getattr(obj, field.name) for field in fields(obj)}",
+    "previous": "{field.name: getattr(obj, field.name) for field in fields(obj)}",
+    "proposal": "{field.name: getattr(obj, field.name) for field in fields(obj)}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:742bc2284e98a7e14a035b7defccdaec:l:sv",
+    "source": ":func:`!asdict` raises :exc:`TypeError` if *obj* is not a dataclass instance.",
+    "previous": ":func:`!asdict` ger upphov till :exc:`TypeError` om *obj* inte är en dataklassinstans.",
+    "proposal": ":func:`!asdict` ger upphov till :exc:`TypeError` om *obj* inte är en dataklassinstans.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:2a3f4a4f80492cd706af39ae39152f33:l:sv",
+    "source": "Continuing from the previous example::",
+    "previous": "Fortsättning från föregående exempel::",
+    "proposal": "Fortsättning från föregående exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:3ce32e158aee8df2f8fb519eb27a2b44:l:sv",
+    "source": "assert astuple(p) == (10, 20)\nassert astuple(c) == ([(0, 0), (10, 4)],)",
+    "previous": "assert astuple(p) == (10, 20)\nassert astuple(c) == ([(0, 0), (10, 4)],)",
+    "proposal": "assert astuple(p) == (10, 20)\nassert astuple(c) == ([(0, 0), (10, 4)],)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:b7c5af06a7fa1cefaea3192a4aed8031:l:sv",
+    "source": "tuple(getattr(obj, field.name) for field in dataclasses.fields(obj))",
+    "previous": "tuple(getattr(obj, field.name) for field in dataclasses.fields(obj))",
+    "proposal": "tuple(getattr(obj, field.name) for field in dataclasses.fields(obj))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:46fbeb727c45d89ecea9f567bf50ca08:l:sv",
+    "source": ":func:`!astuple` raises :exc:`TypeError` if *obj* is not a dataclass instance.",
+    "previous": ":func:`!astuple` ger upphov till :exc:`TypeError` om *obj* inte är en dataklassinstans.",
+    "proposal": ":func:`!astuple` ger upphov till :exc:`TypeError` om *obj* inte är en dataklassinstans.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:b9c91913803b0b8e803d4e8ca44426be:l:sv",
+    "source": "If *module* is defined, the :attr:`!__module__` attribute of the dataclass is set to that value. By default, it is set to the module name of the caller.",
+    "previous": "Om *module* är definierat, kommer attributet :attr:`!__module__` i dataklassen att sättas till det värdet. Som standard sätts det till modulnamnet för den som anropar.",
+    "proposal": "Om *module* är definierat, kommer attributet :attr:`!__module__` i dataklassen att sättas till det värdet. Som standard sätts det till modulnamnet för den som anropar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:aa854bc7fb010b5c5e7f50f7c8d717d7:l:sv",
+    "source": "C = make_dataclass('C',\n                   [('x', int),\n                     'y',\n                    ('z', int, field(default=5))],\n                   namespace={'add_one': lambda self: self.x + 1})",
+    "previous": "C = make_dataclass('C',\n                   [('x', int),\n                     'y',\n                    ('z', int, field(default=5))],\n                   namespace={'add_one': lambda self: self.x + 1})",
+    "proposal": "C = make_dataclass('C',\n                   [('x', int),\n                     'y',\n                    ('z', int, field(default=5))],\n                   namespace={'add_one': lambda self: self.x + 1})",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:0ac28edce063f7050ec04c512f822ee0:l:sv",
+    "source": "Is equivalent to::",
+    "previous": "Är likvärdig med::",
+    "proposal": "Är likvärdig med::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:31f9182b75f1cd95b04c6d6aba07c73a:l:sv",
+    "source": "@dataclass\nclass C:\n    x: int\n    y: 'typing.Any'\n    z: int = 5\n\n    def add_one(self):\n        return self.x + 1",
+    "previous": "@dataclass\nclass C:\n    x: int\n    y: 'typing.Any'\n    z: int = 5\n\n    def add_one(self):\n        return self.x + 1",
+    "proposal": "@dataclass\nclass C:\n    x: int\n    y: 'typing.Any'\n    z: int = 5\n\n    def add_one(self):\n        return self.x + 1",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:8b6b2d151e3b5654ab8bea290c3841e2:l:sv",
+    "source": "Added the *decorator* parameter.",
+    "previous": "Parametern *decorator* har lagts till.",
+    "proposal": "Parametern *decorator* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:d9645f10fb5ab6df3adc7aa7e7e7d447:l:sv",
+    "source": "Creates a new object of the same type as *obj*, replacing fields with values from *changes*.  If *obj* is not a Data Class, raises :exc:`TypeError`.  If keys in *changes* are not field names of the given dataclass, raises :exc:`TypeError`.",
+    "previous": "Skapar ett nytt objekt av samma typ som *obj* och ersätter fälten med värden från *changes*.  Om *obj* inte är en dataklass, uppstår :exc:`TypeError`.  Om nycklarna i *changes* inte är fältnamn i den angivna dataklassen, uppstår :exc:`TypeError`.",
+    "proposal": "Skapar ett nytt objekt av samma typ som *obj* och ersätter fälten med värden från *changes*.  Om *obj* inte är en dataklass, uppstår :exc:`TypeError`.  Om nycklarna i *changes* inte är fältnamn i den angivna dataklassen, uppstår :exc:`TypeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:dfea062a737aa66038c778d00dc47169:l:sv",
+    "source": "The newly returned object is created by calling the :meth:`~object.__init__` method of the dataclass.  This ensures that :meth:`__post_init__`, if present, is also called.",
+    "previous": "Det nyligen returnerade objektet skapas genom anrop av metoden :meth:`~object.__init__` i dataklassen.  Detta säkerställer att :meth:`__post_init__`, om sådan finns, också anropas.",
+    "proposal": "Det nyligen returnerade objektet skapas genom anrop av metoden :meth:`~object.__init__` i dataklassen.  Detta säkerställer att :meth:`__post_init__`, om sådan finns, också anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:3f5cacbd460b7edb622fa2fd9557205f:l:sv",
+    "source": "Init-only variables without default values, if any exist, must be specified on the call to :func:`!replace` so that they can be passed to :meth:`!__init__` and :meth:`__post_init__`.",
+    "previous": "Init-only variabler utan standardvärden, om sådana finns, måste anges i anropet till :func:`!replace` så att de kan skickas till :meth:`!__init__` och :meth:`__post_init__`.",
+    "proposal": "Variabler som endast används vid initiering och saknar standardvärden måste, om de finns, anges i anropet till :func:`!replace` så att de kan skickas till :meth:`!__init__` och :meth:`__post_init__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:f718a29ed852ca2dda6023b7b6670e7d:l:sv",
+    "source": "It is an error for *changes* to contain any fields that are defined as having ``init=False``.  A :exc:`ValueError` will be raised in this case.",
+    "previous": "Det är ett fel om *changes* innehåller några fält som definieras som att de har ``init=False``.  Ett :exc:`ValueError` kommer att uppstå i detta fall.",
+    "proposal": "Det är ett fel om *changes* innehåller några fält som definieras som att de har ``init=False``.  Ett :exc:`ValueError` kommer att uppstå i detta fall.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:248c7de9c490a0724b936e7259515049:l:sv",
+    "source": "Be forewarned about how ``init=False`` fields work during a call to :func:`!replace`.  They are not copied from the source object, but rather are initialized in :meth:`__post_init__`, if they're initialized at all.  It is expected that ``init=False`` fields will be rarely and judiciously used.  If they are used, it might be wise to have alternate class constructors, or perhaps a custom :func:`!replace` (or similarly named) method which handles instance copying.",
+    "previous": "Var uppmärksam på hur fält med ``init=False`` fungerar under ett anrop till :func:`!replace`. De kopieras inte från källobjektet, utan initialiseras i :meth:`__post_init__`, om de initialiseras överhuvudtaget. Det förväntas att fält med ``init=False`` används sällan och med omdöme. Om de används kan det vara klokt att ha alternativa klasskonstruktörer eller kanske en anpassad :func:`!replace` (eller liknande) metod som hanterar kopiering av instanser.",
+    "proposal": "Observera hur fält med ``init=False`` fungerar vid ett anrop till :func:`!replace`. De kopieras inte från källobjektet utan initialiseras i :meth:`__post_init__`, om de alls initialiseras. Avsikten är att fält med ``init=False`` ska användas sällan och med omdöme. Om de används kan det vara klokt att ha alternativa klasskonstruktorer eller en egen metod med namnet :func:`!replace` (eller liknande) som hanterar kopiering av instanser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:ad4eecdc6d3f470391c522a34810019b:l:sv",
+    "source": "Dataclass instances are also supported by generic function :func:`copy.replace`.",
+    "previous": "Dataklassinstanser stöds också av den generiska funktionen :func:`copy.replace`.",
+    "proposal": "Dataklassinstanser stöds också av den generiska funktionen :func:`copy.replace`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:bb1ad99cb62fa1c54bf4d55e6a587f74:l:sv",
+    "source": "If you need to know if a class is an instance of a dataclass (and not a dataclass itself), then add a further check for ``not isinstance(obj, type)``::",
+    "previous": "Om du behöver veta om en klass är en instans av en dataklass (och inte en dataklass i sig), lägg då till ytterligare en kontroll för ``not isinstance(obj, type)``::",
+    "proposal": "Om du behöver veta om en klass är en instans av en dataklass (och inte en dataklass i sig), lägg då till ytterligare en kontroll för ``not isinstance(obj, type)``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:0fb6d8600646a2dcd97810bbb2ba2ccf:l:sv",
+    "source": "In this example, the fields ``y`` and ``z`` will be marked as keyword-only fields::",
+    "previous": "I det här exemplet markeras fälten ``y`` och ``z`` som fält med endast nyckelord::",
+    "proposal": "I det här exemplet markeras fälten ``y`` och ``z`` som fält som endast får anges med nyckelordsargument::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:6a8cb05689018f279c59eea3500c31a8:l:sv",
+    "source": "@dataclass\nclass Point:\n    x: float\n    _: KW_ONLY\n    y: float\n    z: float\n\np = Point(0, y=1.5, z=2.0)",
+    "previous": "@dataclass\nclass Point:\n    x: float\n    _: KW_ONLY\n    y: float\n    z: float\n\np = Point(0, y=1.5, z=2.0)",
+    "proposal": "@dataclass\nclass Point:\n    x: float\n    _: KW_ONLY\n    y: float\n    z: float\n\np = Point(0, y=1.5, z=2.0)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:5e973d1f102f892c0b34857b2b8f7c5a:l:sv",
+    "source": "In a single dataclass, it is an error to specify more than one field whose type is :const:`!KW_ONLY`.",
+    "previous": "I en enskild dataklass är det ett fel att ange mer än ett fält vars typ är :const:`!KW_ONLY`.",
+    "proposal": "I en enskild dataklass är det ett fel att ange mer än ett fält vars typ är :const:`!KW_ONLY`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:c11e0bb388f7ed5ee0c352fe7b1ccf8b:l:sv",
+    "source": "Raised when an implicitly defined :meth:`~object.__setattr__` or :meth:`~object.__delattr__` is called on a dataclass which was defined with ``frozen=True``. It is a subclass of :exc:`AttributeError`.",
+    "previous": "Uppstår när en implicit definierad :meth:`~object.__setattr__` eller :meth:`~object.__delattr__` anropas på en dataklass som definierades med ``frozen=True``. Det är en underklass till :exc:`AttributeError`.",
+    "proposal": "Uppstår när en underförstått definierad :meth:`~object.__setattr__` eller :meth:`~object.__delattr__` anropas på en dataklass som definierades med ``frozen=True``. Det är en underklass till :exc:`AttributeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:9f32055377d611d7502424767bfbda07:l:sv",
+    "source": "Post-init processing",
+    "previous": "Behandling efter initiering",
+    "proposal": "Behandling efter initiering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:5bbc8483777b628f82d630c1f8d48238:l:sv",
+    "source": "When defined on the class, it will be called by the generated :meth:`~object.__init__`, normally as :meth:`!self.__post_init__`. However, if any ``InitVar`` fields are defined, they will also be passed to :meth:`!__post_init__` in the order they were defined in the class.  If no :meth:`!__init__` method is generated, then :meth:`!__post_init__` will not automatically be called.",
+    "previous": "När den definieras i klassen kommer den att anropas av den genererade :meth:`~object.__init__`, normalt som :meth:`!self.__post_init__`. Men om några ``InitVar``\\-fält är definierade, kommer de också att skickas till :meth:`!__post_init__` i den ordning de definierades i klassen.  Om ingen :meth:`!__init__`\\-metod genereras kommer :meth:`!__post_init__` inte att anropas automatiskt.",
+    "proposal": "När den definieras i klassen kommer den att anropas av den genererade :meth:`~object.__init__`, normalt som :meth:`!self.__post_init__`. Om några ``InitVar``\\-fält är dock definierade, kommer de också att skickas till :meth:`!__post_init__` i den ordning de definierades i klassen.  Om ingen :meth:`!__init__`\\-metod genereras kommer :meth:`!__post_init__` inte att anropas automatiskt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:522a2270bc335549815323ac2b6fcc4b:l:sv",
+    "source": "Among other uses, this allows for initializing field values that depend on one or more other fields.  For example::",
+    "previous": "Detta gör det bland annat möjligt att initiera fältvärden som är beroende av ett eller flera andra fält.  Till exempel::",
+    "proposal": "Detta gör det bland annat möjligt att initiera fältvärden som är beroende av ett eller flera andra fält.  Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:42c600af12cb26d60aecf59c1038318c:l:sv",
+    "source": "@dataclass\nclass C:\n    a: float\n    b: float\n    c: float = field(init=False)\n\n    def __post_init__(self):\n        self.c = self.a + self.b",
+    "previous": "@dataclass\nclass C:\n    a: float\n    b: float\n    c: float = field(init=False)\n\n    def __post_init__(self):\n        self.c = self.a + self.b",
+    "proposal": "@dataclass\nclass C:\n    a: float\n    b: float\n    c: float = field(init=False)\n\n    def __post_init__(self):\n        self.c = self.a + self.b",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:2834e8101c9d5612788d5dbe8e0cbf3c:l:sv",
+    "source": "class Rectangle:\n    def __init__(self, height, width):\n        self.height = height\n        self.width = width\n\n@dataclass\nclass Square(Rectangle):\n    side: float\n\n    def __post_init__(self):\n        super().__init__(self.side, self.side)",
+    "previous": "class Rectangle:\n    def __init__(self, height, width):\n        self.height = height\n        self.width = width\n\n@dataclass\nclass Square(Rectangle):\n    side: float\n\n    def __post_init__(self):\n        super().__init__(self.side, self.side)",
+    "proposal": "class Rectangle:\n    def __init__(self, height, width):\n        self.height = height\n        self.width = width\n\n@dataclass\nclass Square(Rectangle):\n    side: float\n\n    def __post_init__(self):\n        super().__init__(self.side, self.side)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:9726cc9220206e3da5e5d65a444f5ca3:l:sv",
+    "source": "Note, however, that in general the dataclass-generated :meth:`!__init__` methods don't need to be called, since the derived dataclass will take care of initializing all fields of any base class that is a dataclass itself.",
+    "previous": "Observera dock att de dataklassgenererade :meth:`!__init__` -metoderna i allmänhet inte behöver anropas, eftersom den härledda dataklassen tar hand om initieringen av alla fält i alla basklasser som själva är en dataklass.",
+    "proposal": "Observera dock att de dataklassgenererade :meth:`!__init__` -metoderna i allmänhet inte behöver anropas, eftersom den härledda dataklassen tar hand om initieringen av alla fält i alla basklasser som själva är en dataklass.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:45216eceede38fd864b47506b206246a:l:sv",
+    "source": "See the section below on init-only variables for ways to pass parameters to :meth:`!__post_init__`.  Also see the warning about how :func:`replace` handles ``init=False`` fields.",
+    "previous": "Se avsnittet nedan om init-only variabler för sätt att skicka parametrar till :meth:`!__post_init__`.  Se även varningen om hur :func:`replace` hanterar ``init=False`` fält.",
+    "proposal": "Se avsnittet nedan om variabler som endast används vid initiering för sätt att skicka parametrar till :meth:`!__post_init__`.  Se även varningen om hur :func:`replace` hanterar ``init=False`` fält.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:0a8c09649fc6352387c8b8af1a692da1:l:sv",
+    "source": "Class variables",
+    "previous": "Klassvariabler",
+    "proposal": "Klassvariabler",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:aaaccb1bf30346659f671f52ad1739aa:l:sv",
+    "source": "Init-only variables",
+    "previous": "Init-only-variabler",
+    "proposal": "Variabler som endast används vid initiering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:7d2674f66b8601c06ffce597b7afe7b6:l:sv",
+    "source": "For example, suppose a field will be initialized from a database, if a value is not provided when creating the class::",
+    "previous": "Anta t.ex. att ett fält initieras från en databas om inget värde anges när klassen skapas::",
+    "proposal": "Anta t.ex. att ett fält initieras från en databas om inget värde anges när klassen skapas::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:4747de084a6f4cd43efbc61079131a5c:l:sv",
+    "source": "@dataclass\nclass C:\n    i: int\n    j: int | None = None\n    database: InitVar[DatabaseType | None] = None\n\n    def __post_init__(self, database):\n        if self.j is None and database is not None:\n            self.j = database.lookup('j')\n\nc = C(10, database=my_database)",
+    "previous": "@dataclass\nclass C:\n    i: int\n    j: int | None = None\n    database: InitVar[DatabaseType | None] = None\n\n    def __post_init__(self, database):\n        if self.j is None and database is not None:\n            self.j = database.lookup('j')\n\nc = C(10, database=my_database)",
+    "proposal": "@dataclass\nclass C:\n    i: int\n    j: int | None = None\n    database: InitVar[DatabaseType | None] = None\n\n    def __post_init__(self, database):\n        if self.j is None and database is not None:\n            self.j = database.lookup('j')\n\nc = C(10, database=my_database)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:b5a6aba777b0044697b5cdfd7cdede81:l:sv",
+    "source": "In this case, :func:`fields` will return :class:`Field` objects for :attr:`!i` and :attr:`!j`, but not for :attr:`!database`.",
+    "previous": "I det här fallet kommer :func:`fields` att returnera :class:`Field`\\-objekt för :attr:`!i` och :attr:`!j`, men inte för :attr:`!database`.",
+    "proposal": "I det här fallet kommer :func:`fields` att returnera :class:`Field`\\-objekt för :attr:`!i` och :attr:`!j`, men inte för :attr:`!database`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:a2251032db3302d112bb44d6138a98ae:l:sv",
+    "source": "Frozen instances",
+    "previous": "Frysta instanser",
+    "proposal": "Frysta instanser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:ab557862eb3e8180cb40a8f152d22f06:l:sv",
+    "source": "There is a tiny performance penalty when using ``frozen=True``: :meth:`~object.__init__` cannot use simple assignment to initialize fields, and must use :meth:`!object.__setattr__`.",
+    "previous": "Det finns en liten prestandaförlust när man använder ``frozen=True``: :meth:`~object.__init__` kan inte använda enkel tilldelning för att initiera fält, utan måste använda :meth:`!object.__setattr__`.",
+    "proposal": "Det finns en liten prestandaförlust när man använder ``frozen=True``: :meth:`~object.__init__` kan inte använda enkel tilldelning för att initiera fält, utan måste använda :meth:`!object.__setattr__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:38a4544de715ce5a5d15b47fd12f5c41:l:sv",
+    "source": "Inheritance",
+    "previous": "Ärftlighet",
+    "proposal": "Ärftlighet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
