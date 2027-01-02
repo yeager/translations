@@ -1240,6 +1240,12 @@ msgstr ""
 msgid "The default is to relabel the whole filesystem."
 msgstr "Som standard märks hela filsystemet om."
 
+#. type: =item
+#: common/mlcustomize/customize-options.pod:467
+#: common/mlcustomize/v2v-customize-options.pod:413
+msgid "B<--setxattr> FILE:NAME:VALUE"
+msgstr "B<--setxattr> FILE:NAME:VALUE"
+
 #. type: textblock
 #: common/mlcustomize/customize-options.pod:469
 #: common/mlcustomize/v2v-customize-options.pod:415
@@ -1247,10 +1253,28 @@ msgid "Set an extended attribute on a single file or directory."
 msgstr "Ställ in ett utökat attribut på en enskild fil eller katalog."
 
 #. type: textblock
+#: common/mlcustomize/customize-options.pod:472
+#: common/mlcustomize/v2v-customize-options.pod:418
+msgid "The most common use is to set the SELinux label of a file:"
+msgstr ""
+"Det vanligaste användningsområdet är att ange SELinux-etiketten för en fil:"
+
+#. type: textblock
 #: common/mlcustomize/customize-options.pod:476
 #: common/mlcustomize/v2v-customize-options.pod:422
 msgid "But other attributes can be set too, eg:"
 msgstr "Även andra attribut kan ställas in, till exempel:"
+
+#. type: verbatim
+#: common/mlcustomize/customize-options.pod:478
+#: common/mlcustomize/v2v-customize-options.pod:424
+#, no-wrap
+msgid ""
+" virt-customize --setxattr /home/user/file:user.md5:a1514c9bd...\n"
+"\n"
+msgstr ""
+" virt-customize --setxattr /home/user/file:user.md5:a1514c9bd...\n"
+"\n"
 
 #. type: textblock
 #: common/mlcustomize/customize-options.pod:480
@@ -1263,6 +1287,12 @@ msgstr ""
 "Parametern har tre kolonseparerade fält, filnamnet, namnet på det utökade "
 "attributet och dess värde. Filnamnet och attributnamnet får inte innehålla "
 "C<:>, men det får värdet."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:485
+#: common/mlcustomize/v2v-customize-options.pod:431
+msgid "See also: I<--chown>, I<--upload>."
+msgstr "See also: I<--chown>, I<--upload>."
 
 #. type: =item
 #: common/mlcustomize/customize-options.pod:499
@@ -7758,6 +7788,116 @@ msgid "Tim Wiederhake"
 msgstr "Tim Wiederhake"
 
 #. type: textblock
+#: docs/virt-v2v-release-notes-2.2.pod:3
+msgid "virt-v2v-release-notes - virt-v2v release notes for 2.2"
+msgstr "virt-v2v-release-notes – versionsanteckningar för virt-v2v 2.2"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.2.pod:7
+msgid ""
+"These are the release notes for S<B<virt-v2v 2.2>>.  This describes the "
+"major changes since 2.0."
+msgstr ""
+"Det här är versionsanteckningarna för S<B<virt-v2v 2.2>>. De beskriver de "
+"viktigaste ändringarna sedan 2.0."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.2.pod:10
+msgid "Virt-v2v 2.2.0 was released on S<B<Tuesday 10 January 2023>>."
+msgstr "Virt-v2v 2.2.0 släpptes S<B<tisdagen den 10 januari 2023>>."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.2.pod:22
+msgid ""
+"New L<virt-v2v-inspector(1)> tool.  This tool can be used before conversion "
+"to collect facts about the source guest, such as number of disks, and to "
+"estimate the disk space required after conversion."
+msgstr ""
+"Det nya verktyget L<virt-v2v-inspector(1)> kan användas före konverteringen "
+"för att samla in uppgifter om källgästen, till exempel antalet diskar, och "
+"uppskatta det diskutrymme som behövs efter konverteringen."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.2.pod:26
+msgid ""
+"Add support for NVMe devices and SATA hard disks when importing from VMware "
+"VMX files (Laszlo Ersek)."
+msgstr ""
+"Lägg till stöd för NVMe-enheter och SATA-hårddiskar vid import från VMware "
+"VMX-filer (Laszlo Ersek)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.2.pod:29
+msgid ""
+"Add support for importing to KubeVirt using the new B<experimental> I<-o "
+"kubevirt> mode."
+msgstr ""
+"Lägg till stöd för import till KubeVirt med det nya B<experimentella> läget "
+"I<-o kubevirt>."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.2.pod:32
+msgid "Windows 11 guests are now supported."
+msgstr "Windows 11-gäster stöds nu."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.2.pod:34
+msgid "Rocky Linux guest support has been added (Andrey Drobyshev)."
+msgstr "Stöd för Rocky Linux-gäster har lagts till (Andrey Drobyshev)."
+
+#. type: =head2
+#: docs/virt-v2v-release-notes-2.2.pod:36
+#: docs/virt-v2v-release-notes-2.4.pod:29
+#: docs/virt-v2v-release-notes-2.6.pod:44
+msgid "Feature removed"
+msgstr "Borttagen funktion"
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.2.pod:38
+msgid ""
+"The I<-o json> mode was removed.  It was intended to be used with KubeVirt "
+"but was never actually used there.  Use I<-o kubevirt> instead."
+msgstr ""
+"Läget I<-o json> har tagits bort. Det var tänkt att användas med KubeVirt "
+"men användes aldrig där. Använd I<-o kubevirt> i stället."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.2.pod:44
+msgid ""
+"Fix detection of virtio-socket support in Linux guests (Laszlo Ersek).  In "
+"addition, a semi-random guest CID is chosen in I<-o qemu> mode, avoiding an "
+"error."
+msgstr ""
+"Rätta identifieringen av stöd för virtio-uttag i Linux-gäster (Laszlo "
+"Ersek). Dessutom väljs ett halvt slumpmässigt gäst-CID i läget I<-o qemu>, "
+"vilket undviker ett fel."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.2.pod:48
+msgid ""
+"Allow importing OVAs where the user or group name inside the tarball "
+"contains a space (Jiří Sléžka)."
+msgstr ""
+"Tillåt import av OVA-filer där användar- eller gruppnamnet i tar-arkivet "
+"innehåller ett blanksteg (Jiří Sléžka)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.2.pod:51
+msgid "Reject guests with snapshots when using -i vmx -it ssh (Laszlo Ersek)."
+msgstr ""
+"Avvisa gäster med ögonblicksbilder vid användning av -i vmx -it ssh (Laszlo "
+"Ersek)."
+
+#. type: textblock
+#: docs/virt-v2v-release-notes-2.2.pod:53
+msgid ""
+"Improve documentation for the need to enable PasswordAuthentication on the "
+"server side when importing over SSH (Laszlo Ersek)."
+msgstr ""
+"Förbättra dokumentationen om att PasswordAuthentication behöver aktiveras på"
+" serversidan vid import via SSH (Laszlo Ersek)."
+
+#. type: textblock
 #: docs/virt-v2v-release-notes-2.2.pod:56
 msgid ""
 "Don't use the deprecated qemu I<-balloon> option.  This caused deprecation "
@@ -13787,6 +13927,11 @@ msgstr ""
 "Det här beror på att Debian tog bort stödet för att köra äldre binärfiler "
 "som använde den äldre vsyscall-sidan för anrop till kärnan."
 
+#. type: textblock
+#: docs/virt-v2v.pod:1453
+msgid "For more information, see L<https://bugzilla.redhat.com/1592061>"
+msgstr "For more information, see L<https://bugzilla.redhat.com/1592061>"
+
 #. type: =head2
 #: docs/virt-v2v.pod:1455
 msgid "Windows: System disk on a Dynamic Disk is not supported"
@@ -13804,6 +13949,11 @@ msgstr ""
 "dynamisk disk kan den inte konverteras. Datadiskar, det vill säga diskar som"
 " ingår i gästen men inte innehåller delar av Windows-operativsystemet, får "
 "vara dynamiska diskar."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1462
+msgid "See L<https://bugzilla.redhat.com/2140548>."
+msgstr "See L<https://bugzilla.redhat.com/2140548>."
 
 #. type: =head2
 #: docs/virt-v2v.pod:1464
@@ -13875,10 +14025,30 @@ msgstr ""
 "och B<inte> ide). På kommandoraden för qemu/KVM bör du se något som liknar "
 "detta:"
 
+#. type: verbatim
+#: docs/virt-v2v.pod:1514
+#, no-wrap
+msgid ""
+" ... -drive file=windows-sda,if=virtio ...\n"
+"\n"
+msgstr ""
+" ... -drive file=windows-sda,if=virtio ...\n"
+"\n"
+
 #. type: textblock
 #: docs/virt-v2v.pod:1516
 msgid "In libvirt XML, you should see:"
 msgstr "I libvirt-XML bör du se följande:"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1518
+#, no-wrap
+msgid ""
+" <target dev='vda' bus='virtio'/>\n"
+"\n"
+msgstr ""
+" <target dev='vda' bus='virtio'/>\n"
+"\n"
 
 #. type: =head2
 #: docs/virt-v2v.pod:1538
@@ -13939,6 +14109,15 @@ msgstr ""
 " 7 och Windows Server 2008 R2 saknade stöd för SHA-2-certifikat, vilket gör "
 "att Windows-drivrutinerna för virtio inte installeras korrekt."
 
+#. type: textblock
+#: docs/virt-v2v.pod:1577
+msgid ""
+"For further information see: "
+"L<https://bugzilla.redhat.com/show_bug.cgi?id=1624878>"
+msgstr ""
+"For further information see: "
+"L<https://bugzilla.redhat.com/show_bug.cgi?id=1624878>"
+
 #. type: =head2
 #: docs/virt-v2v.pod:1580
 msgid "After conversion, Windows guest cannot be upgraded"
@@ -13962,6 +14141,16 @@ msgid ""
 msgstr ""
 "Ett annat symtom är att kommandot C<pnputil /enum-drivers> inte kan lista "
 "alla drivrutiner. Några visas och sedan avbryts kommandot med felet:"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1589
+#, no-wrap
+msgid ""
+" Failed to enumerate driver packages: The parameter is incorrect.\n"
+"\n"
+msgstr ""
+" Failed to enumerate driver packages: The parameter is incorrect.\n"
+"\n"
 
 #. type: textblock
 #: docs/virt-v2v.pod:1591
@@ -13987,12 +14176,28 @@ msgid "Then the Windows guest can be booted and used / upgraded as normal."
 msgstr ""
 "Därefter kan Windows-gästen startas, användas och uppgraderas som vanligt."
 
+#. type: textblock
+#: docs/virt-v2v.pod:1613
+msgid ""
+"For further information see: L<https://issues.redhat.com/browse/MTV-2256>"
+msgstr ""
+"For further information see: L<https://issues.redhat.com/browse/MTV-2256>"
+
 #. type: =head2
 #: docs/virt-v2v.pod:1616
 msgid ""
 "Windows: \"Activation of partially decrypted BITLK device is not supported\""
 msgstr ""
 "Windows: ”Activation of partially decrypted BITLK device is not supported”"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1627
+msgid ""
+"For further information see: L<https://issues.redhat.com/browse/RHEL-70840> "
+"and L<https://windowstechpro.com/how-to-enable-bitlocker-on-windows-11/>"
+msgstr ""
+"For further information see: L<https://issues.redhat.com/browse/RHEL-70840> "
+"and L<https://windowstechpro.com/how-to-enable-bitlocker-on-windows-11/>"
 
 #. type: =head2
 #: docs/virt-v2v.pod:1632
@@ -14006,10 +14211,29 @@ msgid ""
 msgstr ""
 "Efter konverteringen kan Windows visa en startskärm med följande text:"
 
+#. type: verbatim
+#: docs/virt-v2v.pod:1636
+#, no-wrap
+msgid ""
+" BitLocker recovery\n"
+" Enter the recovery key for this drive\n"
+" [|___________________]\n"
+"\n"
+msgstr ""
+" BitLocker recovery\n"
+" Enter the recovery key for this drive\n"
+" [|___________________]\n"
+"\n"
+
 #. type: textblock
 #: docs/virt-v2v.pod:1640
 msgid "(See screenshot on L<https://issues.redhat.com/browse/RHEL-103915>)"
 msgstr "(Se skärmbilden på L<https://issues.redhat.com/browse/RHEL-103915>)"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1653
+msgid "For help finding the recovery key: L<https://aka.ms/recoverykeyfaq>"
+msgstr "For help finding the recovery key: L<https://aka.ms/recoverykeyfaq>"
 
 #. type: =head2
 #: docs/virt-v2v.pod:1655
@@ -14034,6 +14258,13 @@ msgstr ""
 " den krypterade disken används på en annan maskin. Efter konverteringen körs"
 " gästen på en ny KVM-värd med en annan vTPM, så den TPM-förseglade nyckeln "
 "är inte längre giltig."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1705
+msgid ""
+"For further information see: L<https://issues.redhat.com/browse/RHEL-85154>"
+msgstr ""
+"For further information see: L<https://issues.redhat.com/browse/RHEL-85154>"
 
 #. type: =head2
 #: docs/virt-v2v.pod:1708
@@ -14075,6 +14306,22 @@ msgstr ""
 "I utdata från I<--print-source> visas ett avsnitt med gästens nätverkskort "
 "(NIC):"
 
+#. type: verbatim
+#: docs/virt-v2v.pod:1724
+#, no-wrap
+msgid ""
+" $ virt-v2v [-i ...] --print-source name\n"
+" [...]\n"
+" NICs:\n"
+"     Network \"default\" mac: 52:54:00:d0:cf:0e\n"
+"\n"
+msgstr ""
+" $ virt-v2v [-i ...] --print-source name\n"
+" [...]\n"
+" NICs:\n"
+"     Network \"default\" mac: 52:54:00:d0:cf:0e\n"
+"\n"
+
 #. type: textblock
 #: docs/virt-v2v.pod:1729
 msgid ""
@@ -14083,6 +14330,22 @@ msgid ""
 msgstr ""
 "Bryggor är en särskild typ av nätverksenheter som är anslutna till ett "
 "namngivet externt nätverk på källhypervisorn, till exempel:"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1732
+#, no-wrap
+msgid ""
+" $ virt-v2v [-i ...] --print-source name\n"
+" [...]\n"
+" NICs:\n"
+"     Bridge \"br0\"\n"
+"\n"
+msgstr ""
+" $ virt-v2v [-i ...] --print-source name\n"
+" [...]\n"
+" NICs:\n"
+"     Bridge \"br0\"\n"
+"\n"
 
 #. type: textblock
 #: docs/virt-v2v.pod:1737
@@ -14093,10 +14356,30 @@ msgstr ""
 "För att koppla en viss källbrygga till ett målnätverk, till exempel C<br0> "
 "på källan till C<ovirtmgmt> på målet, använd:"
 
+#. type: verbatim
+#: docs/virt-v2v.pod:1740
+#, no-wrap
+msgid ""
+" virt-v2v [...] --bridge br0:ovirtmgmt\n"
+"\n"
+msgstr ""
+" virt-v2v [...] --bridge br0:ovirtmgmt\n"
+"\n"
+
 #. type: textblock
 #: docs/virt-v2v.pod:1742
 msgid "To map every bridge to a target network, use:"
 msgstr "För att koppla alla bryggor till ett målnätverk, använd:"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1744
+#, no-wrap
+msgid ""
+" virt-v2v [...] --bridge ovirtmgmt\n"
+"\n"
+msgstr ""
+" virt-v2v [...] --bridge ovirtmgmt\n"
+"\n"
 
 #. type: =head3
 #: docs/virt-v2v.pod:1746
@@ -14129,6 +14412,22 @@ msgstr ""
 "    --mac 52:54:00:d0:cf:0e:network:mgmt \\\n"
 "    --mac 52:54:00:d0:cf:0f:network:clientdata\n"
 "\n"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1757
+msgid ""
+"Note that virt-v2v does not have the ability to change a guest’s MAC "
+"address.  The MAC address is part of the guest metadata and must remain the "
+"same on source and target hypervisors.  Most guests will use the MAC address"
+" to set up persistent associations between NICs and internal names (like "
+"C<eth0>), with firewall settings, or even for other purposes like software "
+"licensing."
+msgstr ""
+"Observera att virt-v2v inte kan ändra gästens MAC-adress. MAC-adressen ingår"
+" i gästens metadata och måste vara densamma på käll- och målhypervisorn. De "
+"flesta gäster använder MAC-adressen för beständiga kopplingar mellan "
+"nätverkskort och interna namn (som C<eth0>), för brandväggsinställningar "
+"eller för andra ändamål som programvarulicenser."
 
 #. type: =head2
 #: docs/virt-v2v.pod:1764
@@ -14484,6 +14783,17 @@ msgstr ""
 "körs direkt efter installationen. (Detta kan bero på distributionen och "
 "leverantörens förval.)"
 
+#. type: textblock
+#: docs/virt-v2v.pod:1906
+msgid "To fix this on systemd-based distributions, do:"
+msgstr ""
+"Gör så här för att rätta problemet på systemd-baserade distributioner:"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1910
+msgid "See also L<https://bugzilla.redhat.com/2182024>."
+msgstr "See also L<https://bugzilla.redhat.com/2182024>."
+
 #. type: =head1
 #: docs/virt-v2v.pod:1912 in-place/virt-v2v-in-place.pod:268
 #: inspector/virt-v2v-inspector.pod:227 open/virt-v2v-open.pod:132
@@ -14601,6 +14911,11 @@ msgstr ""
 "Detta är Windows-binärfilen RHSrvAny, som används för att installera ett "
 "skript för första starten i gästen vid konvertering av Windows-gäster."
 
+#. type: textblock
+#: docs/virt-v2v.pod:1964
+msgid "See also: C<https://github.com/rwmjones/rhsrvany>"
+msgstr "Se även C<https://github.com/rwmjones/rhsrvany>."
+
 #. type: =item
 #: docs/virt-v2v.pod:1966
 msgid "F<pnp_wait.exe>"
@@ -14678,6 +14993,11 @@ msgid "The exploded tree of virtio drivers for Windows."
 msgstr "Katalogträdet med virtio-drivrutiner för Windows."
 
 #. type: textblock
+#: docs/virt-v2v.pod:2003
+msgid "See L</Enabling virtio>."
+msgstr "Se L</Enabling virtio>."
+
+#. type: textblock
 #: docs/virt-v2v.pod:2007
 msgid ""
 "For other environment variables, see L<guestfs(3)/ENVIRONMENT VARIABLES>."
@@ -14705,6 +15025,11 @@ msgstr ""
 "uploader> eller C<rhevm-image-uploader>, låter dig kopiera en gäst från en "
 "oVirt Export Storage Domain till en annan. Det tillåter endast import av en "
 "gäst som tidigare exporterats från en annan oVirt-instans."
+
+#. type: =item
+#: docs/virt-v2v.pod:2020
+msgid "L<import-to-ovirt.pl|http://git.annexia.org/?p=import-to-ovirt.git>"
+msgstr "L<import-to-ovirt.pl|http://git.annexia.org/?p=import-to-ovirt.git>"
 
 #. type: textblock
 #: docs/virt-v2v.pod:2022
@@ -14922,6 +15247,11 @@ msgstr ""
 "Kontrollera också att avslutningskoden är noll innan du använder "
 "diskavbildningen efter en konvertering."
 
+#. type: =item
+#: in-place/virt-v2v-in-place.pod:69
+msgid "B<-i> B<disk>"
+msgstr "B<-i> B<disk>"
+
 #. type: textblock
 #: in-place/virt-v2v-in-place.pod:73
 msgid ""
@@ -14937,11 +15267,36 @@ msgstr ""
 "processorer genom att använda I<-i libvirtxml> i stället. Endast gäster med "
 "en enda disk kan importeras på det här sättet."
 
+#. type: =item
+#: in-place/virt-v2v-in-place.pod:79
+msgid "B<-i> B<libvirt>"
+msgstr "B<-i> B<libvirt>"
+
+#. type: =item
+#: in-place/virt-v2v-in-place.pod:87
+msgid "B<-i> B<libvirtxml>"
+msgstr "B<-i> B<libvirtxml>"
+
+#. type: =item
+#: in-place/virt-v2v-in-place.pod:96
+msgid "B<-i> B<local>"
+msgstr "B<-i> B<local>"
+
 #. type: textblock
 #: in-place/virt-v2v-in-place.pod:105
 msgid "Only local libvirt connections to locally stored disks can be used."
 msgstr ""
 "Endast lokala libvirt-anslutningar till lokalt lagrade diskar kan användas."
+
+#. type: verbatim
+#: in-place/virt-v2v-in-place.pod:118
+#, no-wrap
+msgid ""
+" virt-v2v-in-place -it disk -io \"?\"\n"
+"\n"
+msgstr ""
+" virt-v2v-in-place -it disk -io \"?\"\n"
+"\n"
 
 #. type: =item
 #: in-place/virt-v2v-in-place.pod:128

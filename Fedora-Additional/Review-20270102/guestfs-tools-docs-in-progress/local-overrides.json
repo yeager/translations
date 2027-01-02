@@ -28,5 +28,420 @@
     "source_sha256": "b2ce91fdf8922736e994eb99cd2500cdb0f9c40ff3f98817bf71cc376208044f",
     "draft": "L<hivex(3)>, L<hivexsh(1)>, L<hivexregedit(1)>, L<guestfs(3)>, L<guestfish(1)>, L<virt-cat(1)>, L<virt-tail(1)>, L<Sys::Guestfs(3)>, L<Win::Hivex(3)>, L<Win::Hivex::Regedit(3)>, L<Sys::Virt(3)>, L<http://libguestfs.org/>.",
     "status": "locally_compared"
+  },
+  "44282947": {
+    "source_sha256": "668abceccb6d6e04a466d9bc42e710a9258b99364c96e8452bbb577957b1ad4b",
+    "draft": "virt-alignment-scan – kontrollera justeringen av virtuella maskiners partitioner",
+    "status": "locally_compared"
+  },
+  "44282950": {
+    "source_sha256": "a4b202ed572895f9d1cbc5f3eaa81f61d847df6c0f9136e45d652c9b1e1cc613",
+    "draft": "SYNOPSIS",
+    "status": "locally_compared"
+  },
+  "44282958": {
+    "source_sha256": "9cc358405149db607ff830a16f0b4b21f7366e3c99ec00d52800acebe21b231c",
+    "draft": "BESKRIVNING",
+    "status": "locally_compared"
+  },
+  "44282961": {
+    "source_sha256": "e9c499bf0079331f2362ce3b7a7918dac8c5b47bbe4cab89b48153484d440863",
+    "draft": "När äldre operativsystem installeras placerar partitioneringsverktygen partitionerna vid en sektor som är feljusterad i förhållande till den underliggande lagringen (ofta börjar den första partitionen vid sektor C<63>). Feljusterade partitioner kan leda till att operativsystemet utför fler in- och utmatningsoperationer än nödvändigt.",
+    "status": "locally_compared"
+  },
+  "44282963": {
+    "source_sha256": "08fdafa59c8d54f28a3cef997305fa4bf3cf581a1f64bd29d154d42e9cbae15c",
+    "draft": "Verktyget virt-alignment-scan kontrollerar justeringen av partitioner i virtuella maskiner och diskavbildningar och varnar om det finns justeringsproblem.",
+    "status": "locally_compared"
+  },
+  "44282965": {
+    "source_sha256": "18a1b1d6e65a4c4788047d96ce5a14743a59d502f7e6ab8e0eb1401842feed35",
+    "draft": "Det finns för närvarande inget virt-verktyg för att rätta justeringsproblem. Du kan endast installera om gästens operativsystem. Följande NetApp-dokument sammanfattar problemet och möjliga lösningar: L<http://media.netapp.com/documents/tr-3747.pdf>",
+    "status": "locally_compared"
+  },
+  "44282968": {
+    "source_sha256": "5dbf351336f2e66ee89266f3853594ff717c7c5e05724ad4b0047bd31e78658c",
+    "draft": "UTDATA",
+    "status": "locally_compared"
+  },
+  "44282970": {
+    "source_sha256": "6c6411b9a83d15d8999e52f64b848310503cd031f5745ec9020d408952add7f9",
+    "draft": "Använd alternativet I<-a> för att köra verktyget direkt på en diskavbildning:",
+    "status": "locally_compared"
+  },
+  "44282976": {
+    "source_sha256": "6505a51f04f5727b676a9d5f66a178f19cf56ffbad05696be817d99c9e3f381d",
+    "draft": "Använd alternativet I<-d> och eventuellt I<-c> för att köra verktyget på en gäst som är känd för libvirt:",
+    "status": "locally_compared"
+  },
+  "44282982": {
+    "source_sha256": "e24cfc7e004a3767fb5c82639a44fd07620131f6e77c3d095cfabf11c76c79ae",
+    "draft": "Kör virt-alignment-scan utan alternativen I<-a> och I<-d> för att undersöka alla libvirt-domäner.",
+    "status": "locally_compared"
+  },
+  "44282987": {
+    "source_sha256": "beb165e6d38dd9b5e3d99e93ff2346c8c25562d5de6472f6e57de9597eb4953b",
+    "draft": "Utdata består av minst fyra blankstegsseparerade kolumner. Endast de första fyra är betydelsefulla om du vill tolka dem från ett program. Kolumnerna är följande:",
+    "status": "locally_compared"
+  },
+  "44282989": {
+    "source_sha256": "ee1a7f5374b10da074dc4974bc3d7eb6e35ee2f850d49a72acbb7d08a4c115d9",
+    "draft": "kolumn 1",
+    "status": "locally_compared"
+  },
+  "44282991": {
+    "source_sha256": "bcc8190e853fe5cfb475a0402f54a054d3cfc677e4887cb1c7812bf10d62247a",
+    "draft": "Enhetens och partitionens namn (t.ex. F</dev/sda1>, vilket betyder den första partitionen på den första blockenheten).",
+    "status": "locally_compared"
+  },
+  "44282993": {
+    "source_sha256": "0005c1260747ac9d57c5eee3f559851851be8dcc730acce845ecedc74adaeca0",
+    "draft": "När alla libvirt-domäner listas (utan alternativet I<-a> eller I<-d>) föregås kolumnen av libvirt-namnet eller UUID:t (om I<--uuid> anges). Till exempel C<WinXP:/dev/sda1>",
+    "status": "locally_compared"
+  },
+  "44282995": {
+    "source_sha256": "fbd8ee64cefa2d9b245d6cb16b44ab36079fc767782e39665946f4043dec9579",
+    "draft": "kolumn 2",
+    "status": "locally_compared"
+  },
+  "44282997": {
+    "source_sha256": "634ccc3aefcdf57d9715ee3b24bf7003502438197e23137c90f627161d926811",
+    "draft": "partitionens början i byte",
+    "status": "locally_compared"
+  },
+  "44282999": {
+    "source_sha256": "d64bae0f61881e6f10b99c4f1ce4c846ce93c046f68e63815e0662646c617226",
+    "draft": "kolumn 3",
+    "status": "locally_compared"
+  },
+  "44283001": {
+    "source_sha256": "e4919fd2366f1c5c82a89d9fe5dabaf90491bee1763f0413d3189fecc21e4f4c",
+    "draft": "justeringen i byte eller kilobyte (t.ex. C<512> eller C<4K>)",
+    "status": "locally_compared"
+  },
+  "44283002": {
+    "source_sha256": "d16c56f62e5ea5a031220ca648eec337852ae8e8aaddc3c5f281322dae690fc5",
+    "draft": "kolumn 4",
+    "status": "locally_compared"
+  },
+  "44283004": {
+    "source_sha256": "0b579f982da1000f0f79a2e4b75a83eb62c067e5fff243c27b60b9022b2b9ae3",
+    "draft": "C<ok> om justeringen är bäst för prestandan, eller C<bad> om den kan orsaka prestandaproblem",
+    "status": "locally_compared"
+  },
+  "44283006": {
+    "source_sha256": "cded87673ba8beb9b1f5af480b3ba4fa41955a6bca0ab8731681ad9dc34995fe",
+    "draft": "kolumnerna 5 och framåt",
+    "status": "locally_compared"
+  },
+  "44283008": {
+    "source_sha256": "052aea4c37501f559de554fedd1b29e0e42b0ee659d3bbc0d99e209a26a927bf",
+    "draft": "valfri förklaring i fritext.",
+    "status": "locally_compared"
+  },
+  "44283009": {
+    "source_sha256": "628a6c58463ec2fe38b7cf9f78c964b17ab16313b367be91b48182b86aeee42b",
+    "draft": "Programmets avslutningskod beror på om dåligt justerade partitioner hittades. Se L</EXIT STATUS> nedan.",
+    "status": "locally_compared"
+  },
+  "44283010": {
+    "source_sha256": "ae7c9683ecb6739e7710dfd46cf6b32cb6a4a32a0caa5fbeeede4cfdab44c2c8",
+    "draft": "Använd alternativet I<-q> om du bara vill ha avslutningskoden utan utdata.",
+    "status": "locally_compared"
+  },
+  "44283012": {
+    "source_sha256": "d0b1a869600d21076a3fa8b5f52546e55920588ce73dfb7e56ca9dc08bdcaf3e",
+    "draft": "ALTERNATIV",
+    "status": "locally_compared"
+  },
+  "44283017": {
+    "source_sha256": "379874d85c8a62f857858183088b6987a9f511d0ab8d1232c1cb3d66653eab99",
+    "draft": "Visa kortfattad hjälp.",
+    "status": "locally_compared"
+  },
+  "44283023": {
+    "source_sha256": "8a54dcdb32e94f38e2425316b6fed9cb0645175f3133da02700026c4a9b7d5fc",
+    "draft": "Lägg till I<file>, som ska vara en diskavbildning från en virtuell maskin.",
+    "status": "locally_compared"
+  },
+  "44283025": {
+    "source_sha256": "5e83eaa4a670bb9426825f0278c4dd764b9b629f1506f9cf12f4e4f02f080385",
+    "draft": "Diskavbildningens format identifieras automatiskt. Använd alternativet I<--format=..> för att åsidosätta detta och ange ett visst format.",
+    "status": "locally_compared"
+  },
+  "44283030": {
+    "source_sha256": "7c16cb549931a09bc772c40e7b29d7a311ffcfeba9b8c4e3b4885b11f03a2558",
+    "draft": "Lägg till en fjärrdisk. Se L<guestfish(1)/ADDING REMOTE STORAGE>.",
+    "status": "locally_compared"
+  },
+  "44283036": {
+    "source_sha256": "c20452e0e593aba1c9d89bf920d634c338e96775b77ea288ec02fb45b236f4e0",
+    "draft": "Om libvirt används ansluts verktyget till angiven I<URI>. Om den utelämnas används libvirts standardhypervisor.",
+    "status": "locally_compared"
+  },
+  "44283038": {
+    "source_sha256": "6ea56039f59e02d2631bf2e108dd821f70dff2f56cdd31c395f9bed2a8537ee7",
+    "draft": "Om du anger gästens blockenheter direkt (I<-a>) används libvirt inte alls.",
+    "status": "locally_compared"
+  },
+  "44283042": {
+    "source_sha256": "45d3419e23519983885b7c749f19e3208665fa6bff97b2d081e5a244cb90c5dd",
+    "draft": "Lägg till alla diskar från den namngivna libvirt-gästen. Domänens UUID kan användas i stället för namnet.",
+    "status": "locally_compared"
+  },
+  "44283048": {
+    "source_sha256": "cdb04f0ad4986305b10b9a2046dc56a639ff7502bcfbed2e70e9e7b0637cb452",
+    "draft": "Som standard identifierar alternativet I<-a> diskavbildningens format automatiskt. Med detta alternativ tvingas diskformatet för efterföljande I<-a>-alternativ på kommandoraden. Om I<--format> används utan argument återgår efterföljande I<-a>-alternativ till automatisk identifiering.",
+    "status": "locally_compared"
+  },
+  "44283050": {
+    "source_sha256": "652744a2ab28954bbafd780fd76c15c2bd557594532f907f10ead1989727af95",
+    "draft": "Till exempel:",
+    "status": "locally_compared"
+  },
+  "44283054": {
+    "source_sha256": "1b1957ac3f80fb6887a7333e7869e87d9eacd080114d8ce21d63ffc5d971808e",
+    "draft": "tvingar råformat (utan automatisk identifiering) för F<disk.img>.",
+    "status": "locally_compared"
+  },
+  "44283057": {
+    "source_sha256": "32a306fe01defd77128d248e8cd8bef7446f2c1c708562f1b81b408c49f28497",
+    "draft": "tvingar råformat (utan automatisk identifiering) för F<disk.img> och återgår till automatisk identifiering för F<another.img>.",
+    "status": "locally_compared"
+  },
+  "44283063": {
+    "source_sha256": "4378f45085447c34cc6d253240d6dfa80ac859933095e85d1ae847a2a8a97e1e",
+    "draft": "Sedan libguestfs 1.22 använder virt-alignment-scan flera trådar och undersöker gäster parallellt. Som standard väljs antalet trådar utifrån mängden ledigt minne när virt-alignment-scan startas. Du kan tvinga virt-alignment-scan att använda högst C<nr_threads> med alternativet I<-P>.",
+    "status": "locally_compared"
+  },
+  "44283065": {
+    "source_sha256": "1a7fb86e038130ffd7f72fb0a29af7290fa1e63af25fa99937f37f85e6f6209d",
+    "draft": "Observera att I<-P 0> betyder automatisk identifiering och I<-P 1> betyder att en enda tråd används.",
+    "status": "locally_compared"
+  },
+  "44283071": {
+    "source_sha256": "6ceb30321b407dcc73b255cba9ba55af987f3c32b97dc3551a35dfd812456850",
+    "draft": "Skapa inga utdata. Ange endast avslutningskoden (se L</EXIT STATUS> nedan).",
+    "status": "locally_compared"
+  },
+  "44283075": {
+    "source_sha256": "146e5667041291c41ecf0f4171ad904835b1f876abf3cf6040ed87786ed3544d",
+    "draft": "Skriv ut UUID:n i stället för namn. Det är användbart för att följa en gäst även när den migreras eller byter namn, eller när två gäster råkar ha samma namn.",
+    "status": "locally_compared"
+  },
+  "44283077": {
+    "source_sha256": "1d074d56578cd0d29fee542129ba7eb4c262f7e1ac650f1e4e8265e05b20152e",
+    "draft": "Alternativet gäller endast när alla libvirt-domäner listas (när inga I<-a>- eller I<-d>-alternativ anges).",
+    "status": "locally_compared"
+  },
+  "44283082": {
+    "source_sha256": "8082cc9f9cea1fc5bda767b654abb1f262ba2fae40a7da3034d8fb9ee71d0d58",
+    "draft": "Aktivera utförliga meddelanden för felsökning.",
+    "status": "locally_compared"
+  },
+  "44283088": {
+    "source_sha256": "9c48f8f6c568da2e4767af1d13f40f391b2d68667582de146aef0bb133358b45",
+    "draft": "Visa versionsnumret och avsluta.",
+    "status": "locally_compared"
+  },
+  "44283092": {
+    "source_sha256": "f18cc57c7b75ca993e9582d1a9f19f5706d30a3647438057e711ad24f922d811",
+    "draft": "Aktivera spårning av libguestfs API-anrop.",
+    "status": "locally_compared"
+  },
+  "44283094": {
+    "source_sha256": "7d9ae1729dad30782102691220663ba28f257510d8dcc8ad49eac8907ce13265",
+    "draft": "REKOMMENDERAD JUSTERING",
+    "status": "locally_compared"
+  },
+  "44283096": {
+    "source_sha256": "bf66d9fce4099d8317329a58b3251204848a73ac60a3217c757a74c505bde290",
+    "draft": "Operativsystem äldre än Windows 2008 och Linux från före cirka 2010 placerar den första sektorn i den första partitionen vid sektor 63, med en sektorstorlek på 512 byte. Detta är en historisk tillfällighet. Diskar måste rapportera en cylinder-, huvud- och sektorgeometri (CHS) till BIOS. Geometrin saknar helt betydelse på moderna diskar, men den rapporterade geometrin har alltid 63 sektorer per spår. Operativsystemet placerar därför den första partitionen i början av det andra ”spåret”, vid sektor 63.",
+    "status": "locally_compared"
+  },
+  "44283098": {
+    "source_sha256": "a4bdaa723a0f4452bfeba16a959940a5835af8757e4f6aba5e0e69b3d702b79e",
+    "draft": "När gästoperativsystemet virtualiseras kan värdoperativsystemet och hypervisorn föredra åtkomst som är justerad till något av följande.",
+    "status": "locally_compared"
+  },
+  "44283100": {
+    "source_sha256": "0729a76c2e5b57270bb4e7f174dcdd59052029d224ac6fec4f26033e497c7de7",
+    "draft": "* 512 byte",
+    "status": "locally_compared"
+  },
+  "44283102": {
+    "source_sha256": "4588a00b38ca2ec143aff7890976ad267187152c939630111087ca13e23b35c5",
+    "draft": "Om värdoperativsystemet använder lokal lagring direkt på hårddiskpartitioner och hårddisken har fysiska sektorer på 512 byte.",
+    "status": "locally_compared"
+  },
+  "44283104": {
+    "source_sha256": "4111036e5e0e470772903d968060b5118038db8498a4881baba0a82ae23e147e",
+    "draft": "* 4 kilobyte",
+    "status": "locally_compared"
+  },
+  "44283106": {
+    "source_sha256": "6feaf13769a99d3bc700dabd374a9087c2ed171aa4f25f9de66d6a5de1e49334",
+    "draft": "För lokal lagring på nya hårddiskar med fysiska sektorer på 4 kilobyte, för filbaserad lagring på filsystem med blockstorleken 4 kilobyte eller för vissa typer av nätverksansluten lagring.",
+    "status": "locally_compared"
+  },
+  "44283107": {
+    "source_sha256": "915aaa2ffb71e391aea9f90a4005f432a717f1a3708cc13c9690f48d0a3d3b38",
+    "draft": "* 64 kilobyte",
+    "status": "locally_compared"
+  },
+  "44283109": {
+    "source_sha256": "f4fef3d29ae60cf180dbfa775e234ea605f866204b4e516e484fd4fc2873aeb8",
+    "draft": "För avancerad nätverksansluten lagring. Detta är den optimala blockstorleken för viss NetApp-maskinvara.",
+    "status": "locally_compared"
+  },
+  "44283111": {
+    "source_sha256": "aba5cf5c1faef5bb1038e51ab331e2cbb27f95a3a97a6852cdb7ce275513945f",
+    "draft": "* 1 megabyte",
+    "status": "locally_compared"
+  },
+  "44283113": {
+    "source_sha256": "09d42ba67043a03903e51cc851bd95c13f13cb9ebfb1b037ce55224c63eb0ced",
+    "draft": "Se L</1 MB PARTITION ALIGNMENT> nedan.",
+    "status": "locally_compared"
+  },
+  "44283116": {
+    "source_sha256": "10fbf6dfea96705b00e5f00b4e056ef83f57d6783bab72e50e6a1c20f83cedf2",
+    "draft": "Partitioner som är feljusterade i förhållande till den underliggande lagringen orsakar extra in- och utmatning. Till exempel:",
+    "status": "locally_compared"
+  },
+  "44283120": {
+    "source_sha256": "87b3150c2aa852d4e95a052cf3679daf5224e2dfd9e62c91e714ead4ad4de927",
+    "draft": "I det här exemplet måste två värdblock läsas varje gång ett gästblock på 4 K läses, vilket fördubblar mängden in- och utmatning. När ett gästblock på 4 K skrivs måste två värdblock först läsas, gamla och nya data kombineras och de två blocken skrivas tillbaka (fyra gånger så mycket in- och utmatning).",
+    "status": "locally_compared"
+  },
+  "44283122": {
+    "source_sha256": "e7840e2af33406ea1220b1a592dbdd18257b50c012bd5b8ec0d1f1fcff3af915",
+    "draft": "VÄRDENS BLOCKSTORLEK OCH I/O-STORLEK I LINUX",
+    "status": "locally_compared"
+  },
+  "44283124": {
+    "source_sha256": "61205d0f1c640b59b85cacfaa2c9d1c2b7bcfd3a8bc7b310ef43eb1d964c71e6",
+    "draft": "Nyare versioner av Linux-kärnan visar den fysiska och logiska blockstorleken samt minsta och rekommenderade I/O-storlek.",
+    "status": "locally_compared"
+  },
+  "44283126": {
+    "source_sha256": "c61cd33648ff4f7c71f9df066bbab55e80b62dc6a383f74b22a643a3df94ae83",
+    "draft": "För en vanlig konsumenthårddisk med 512 byte stora sektorer:",
+    "status": "locally_compared"
+  },
+  "44283131": {
+    "source_sha256": "3e9797fdeaa04faa6c99a095a0c203170c85576372bbf6563a9cc8ecea0cb8d5",
+    "draft": "För en ny konsumenthårddisk med 4 kilobyte stora sektorer:",
+    "status": "locally_compared"
+  },
+  "44283134": {
+    "source_sha256": "db96857a724993ef7405f09240f606a0aa81629d0bbf2521a1c71d66ee6c398a",
+    "draft": "För en NetApp-LUN:",
+    "status": "locally_compared"
+  },
+  "44283139": {
+    "source_sha256": "3f5cb7272c84786c093a8fe5a97883ede836f16d4ca84a427bb70c3464ece4c6",
+    "draft": "NetApp tillåter åtkomst på 512 byte (men den blir mycket ineffektiv), föredrar en minsta I/O-storlek på 4 K och har en optimal I/O-storlek på 64 K.",
+    "status": "locally_compared"
+  },
+  "44283141": {
+    "source_sha256": "fb9cb317d7c116faff73aad5bdd96a1a94e3db9e91a4c1deea9dfc8bcfd465f2",
+    "draft": "Detaljerad information om vad siffrorna betyder finns i L<http://docs.redhat.com/docs/en-US/Red_Hat_Enterprise_Linux/6/html/Storage_Administration_Guide/newstorage-iolimits.html>.",
+    "status": "locally_compared"
+  },
+  "44283144": {
+    "source_sha256": "d557359ebb6e791dd8d588a65fd4bc69b5155aecef82b8e4651daae921904c43",
+    "draft": "[Tack till Matt Booth för uppgifter om 4 K-diskar och till Mike Snitzer för NetApp-uppgifter och ytterligare information.]",
+    "status": "locally_compared"
+  },
+  "44283146": {
+    "source_sha256": "df019d7a60d5df165afd8f75e12bb1a92363b1ad373f3e813878f15c188447c6",
+    "draft": "PARTITIONSJUSTERING PÅ 1 MB",
+    "status": "locally_compared"
+  },
+  "44283149": {
+    "source_sha256": "231723a838a4ac6b1cd0d8f691a8e796f880b54eb3a0f76c0227343357964c98",
+    "draft": "Microsoft valde 1 MB som standardjustering för alla partitioner från och med Windows 2008 Server, och Linux har följt efter.",
+    "status": "locally_compared"
+  },
+  "44283151": {
+    "source_sha256": "361752e55fc16223adc7d50b6d29f2074ba44a6bb09008812af4f0cd0ce4427c",
+    "draft": "Om sektorerna i gästen är 512 byte börjar den första partitionen numera vid sektor 2048 och efterföljande partitioner (om några) vid en multipel av 2048 sektorer.",
+    "status": "locally_compared"
+  },
+  "44283152": {
+    "source_sha256": "e9a767436d45bb88f230804b3183f276b3d05ed2a65d341ca9fed3256773c11c",
+    "draft": "Justering på 1 MB är förenlig med alla nuvarande justeringskrav (4 K, 64 K) och ger utrymme för framtida ökningar av fysiska blockstorlekar.",
+    "status": "locally_compared"
+  },
+  "44283154": {
+    "source_sha256": "f1e0a2e2ab9a2f31c04fe55efe5c498eeda01a44ae2432ad2c0bad3a71d2d111",
+    "draft": "STÄLLA IN JUSTERING",
+    "status": "locally_compared"
+  },
+  "44283156": {
+    "source_sha256": "821b09d27dec948fbd06f0eee8df140f770940cd9fe01aab2d4afc2f46933720",
+    "draft": "L<virt-resize(1)> kan ändra justeringen av partitionerna hos vissa gäster. För närvarande kan det justera alla partitioner fullständigt för alla Windows-gäster och rätta starthanteraren vid behov. För Linux-gäster kan det justera den andra och efterföljande partitioner, så att merparten av operativsystemets åtkomst, utom vid start, blir rätt justerad.",
+    "status": "locally_compared"
+  },
+  "44283158": {
+    "source_sha256": "eea4455d1244b875d4273eb1acd43b55f268ef234b68f0526646f393863e3834",
+    "draft": "Ett annat sätt att rätta partitionsjusteringsproblem är att installera om gästoperativsystemen. Om du installerar operativsystem från mallar bör du se till att även dessa har rätt partitionsjustering.",
+    "status": "locally_compared"
+  },
+  "44283161": {
+    "source_sha256": "d28bc4a423f8f95b1090404e9f41bdc97ded3d00475bf8a5a1b2559b9bef450a",
+    "draft": "För äldre Windows-versioner innehåller följande NetApp-dokument användbar information: L<http://media.netapp.com/documents/tr-3747.pdf>",
+    "status": "locally_compared"
+  },
+  "44283164": {
+    "source_sha256": "1e40df061616a97dc25b06a6b3b3581b2b0fc0c740fae983a1d32b49d9625199",
+    "draft": "För Red Hat Enterprise Linux E<le> 5, använd ett Kickstart-skript med en uttrycklig C<%pre>-sektion som skapar justerade partitioner med L<parted(8)>. Använd inte Kickstart-kommandot C<part>. NetApp-dokumentet ovan innehåller ett exempel.",
+    "status": "locally_compared"
+  },
+  "44283166": {
+    "source_sha256": "f515ef617c97748e4b9d6ca00bf915a814f0a047e98968fefabc1047c939de0f",
+    "draft": "AVSLUTNINGSSTATUS",
+    "status": "locally_compared"
+  },
+  "44283167": {
+    "source_sha256": "f1e567a83891387d43916daee769cbf2485903c9d393a42a1b32b8c249630ca6",
+    "draft": "Programmet returnerar:",
+    "status": "locally_compared"
+  },
+  "44283173": {
+    "source_sha256": "9d48ecf3aa3e652d19e03fd890cd0fb65178f520040d722ffd47c203fff65da6",
+    "draft": "lyckad avslutning, alla partitioner är justerade E<ge> 64 K för bästa prestanda",
+    "status": "locally_compared"
+  },
+  "44283177": {
+    "source_sha256": "bf1bbb4de88a508dd973564701afd819413c953acf157a971f59918a8ffab89e",
+    "draft": "ett fel uppstod vid undersökning av diskavbildningen eller gästen",
+    "status": "locally_compared"
+  },
+  "44283181": {
+    "source_sha256": "0b78d18dbad2f82830104d86144ab738511a6b78504df9ec223b205a4671dfa1",
+    "draft": "lyckad avslutning, vissa partitioner har en justering E<lt> 64 K vilket kan ge dålig prestanda på avancerad nätverkslagring",
+    "status": "locally_compared"
+  },
+  "44283186": {
+    "source_sha256": "25bfd6ff4e1c92f8c18ca8e7b133b141c14cf1e2c45eb00d0945512162b1e7cd",
+    "draft": "lyckad avslutning, vissa partitioner har en justering E<lt> 4 K vilket kan ge dålig prestanda på de flesta hypervisorer",
+    "status": "locally_compared"
+  },
+  "44283188": {
+    "source_sha256": "7d16d9b5502969e26dfeab3e9e904bb7c3f63a4937230d5d272afbdb70e1daf1",
+    "draft": "SE ÄVEN",
+    "status": "locally_compared"
+  },
+  "44283192": {
+    "source_sha256": "bb612d263d6024147d34a626776f3b3fa8e1ca279c2af04a9ed3f064f83f669a",
+    "draft": "FÖRFATTARE",
+    "status": "locally_compared"
+  },
+  "44283196": {
+    "source_sha256": "84a6545219ce16450a3936aa75fd020c1a030e1fc596d8b2cacf0507636d5519",
+    "draft": "UPPHOVSRÄTT",
+    "status": "locally_compared"
   }
 }
