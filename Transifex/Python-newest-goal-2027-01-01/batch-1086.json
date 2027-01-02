@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:016f859d13696e8d00de5c571e280dd9:l:sv",
+    "source": "Add the file *name* to the archive. *name* may be any type of file (directory, fifo, symbolic link, etc.). If given, *arcname* specifies an alternative name for the file in the archive. Directories are added recursively by default. This can be avoided by setting *recursive* to :const:`False`. Recursion adds entries in sorted order. If *filter* is given, it should be a function that takes a :class:`TarInfo` object argument and returns the changed :class:`TarInfo` object. If it instead returns :const:`None` the :class:`TarInfo` object will be excluded from the archive. See :ref:`tar-examples` for an example.",
+    "previous": "Lägger till filen *namn* i arkivet. *name* kan vara vilken typ av fil som helst (katalog, fifo, symbolisk länk etc.). Om det anges anger *arcname* ett alternativt namn för filen i arkivet. Kataloger läggs till rekursivt som standard. Detta kan undvikas genom att ställa in *recursive* till :const:`False`. Rekursion lägger till poster i sorterad ordning. Om *filter* anges bör det vara en funktion som tar ett argument i form av ett :class:`TarInfo`-objekt och returnerar det ändrade :class:`TarInfo`-objektet. Om den istället returnerar :const:`None` kommer :class:`TarInfo`-objektet att uteslutas från arkivet. Se :ref:`tar-examples` för ett exempel.",
+    "proposal": "Lägger till filen *name* i arkivet. *name* kan vara vilken typ av fil som helst (katalog, fifo, symbolisk länk etc.). Om det anges anger *arcname* ett alternativt namn för filen i arkivet. Kataloger läggs till rekursivt som standard. Detta kan undvikas genom att ställa in *recursive* till :const:`False`. Rekursion lägger till poster i sorterad ordning. Om *filter* anges bör det vara en funktion som tar ett argument i form av ett :class:`TarInfo`-objekt och returnerar det ändrade :class:`TarInfo`-objektet. Om den istället returnerar :const:`None` kommer :class:`TarInfo`-objektet att uteslutas från arkivet. Se :ref:`tar-examples` för ett exempel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:80a2a2ae675ab6d3cca90fffab3721df:l:sv",
+    "source": "Recursion adds entries in sorted order.",
+    "previous": "Recursion lägger till poster i sorterad ordning.",
+    "proposal": "Rekursion lägger till poster i sorterad ordning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:9bfdc14556a0eb64e0ca152c3a955bd3:l:sv",
+    "source": "Add the :class:`TarInfo` object *tarinfo* to the archive. If *tarinfo* represents a non zero-size regular file, the *fileobj* argument should be a :term:`binary file`, and ``tarinfo.size`` bytes are read from it and added to the archive.  You can create :class:`TarInfo` objects directly, or by using :meth:`gettarinfo`.",
+    "previous": "Lägg till :class:`TarInfo`-objektet *tarinfo* i arkivet. Om *tarinfo* representerar en vanlig fil som inte är nollstor, bör argumentet *fileobj* vara en :term:`binärfil`, och ``tarinfo.size`` bytes läses från den och läggs till i arkivet.  Du kan skapa :class:`TarInfo`-objekt direkt, eller genom att använda :meth:`gettarinfo`.",
+    "proposal": "Lägg till :class:`TarInfo`-objektet *tarinfo* i arkivet. Om *tarinfo* representerar en vanlig fil som inte är storleken noll, bör argumentet *fileobj* vara en :term:`binärfil`, och ``tarinfo.size`` bytes läses från den och läggs till i arkivet.  Du kan skapa :class:`TarInfo`-objekt direkt, eller genom att använda :meth:`gettarinfo`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:a4adf9a41199fe56624cfdd7c6e522fa:l:sv",
+    "source": "*fileobj* must be given for non-zero-sized regular files.",
+    "previous": "*fileobj* måste anges för vanliga filer som inte är nollstorlekar.",
+    "proposal": "*fileobj* måste anges för vanliga filer med en storlek som inte är noll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:7f7cc43c9a924d07902630fe4c2185c1:l:sv",
+    "source": "Create a :class:`TarInfo` object from the result of :func:`os.stat` or equivalent on an existing file.  The file is either named by *name*, or specified as a :term:`file object` *fileobj* with a file descriptor. *name* may be a :term:`path-like object`.  If given, *arcname* specifies an alternative name for the file in the archive, otherwise, the name is taken from *fileobj*’s :attr:`~io.FileIO.name` attribute, or the *name* argument.  The name should be a text string.",
+    "previous": "Skapar ett :class:`TarInfo`-objekt från resultatet av :func:`os.stat` eller motsvarande på en befintlig fil.  Filen är antingen namngiven med *name*, eller specificerad som ett :term:`filobjekt` *fileobj* med en filbeskrivare. *name* kan vara ett :term:`path-liknande objekt`.  Om det anges, anger *arcname* ett alternativt namn för filen i arkivet, annars hämtas namnet från *fileobj*:s :attr:`~io.FileIO.name`-attribut eller argumentet *name*.  Namnet bör vara en textsträng.",
+    "proposal": "Skapar ett :class:`TarInfo`-objekt från resultatet av :func:`os.stat` eller motsvarande på en befintlig fil.  Filen är antingen namngiven med *name*, eller specificerad som ett :term:`filobjekt <file object>` *fileobj* med en filbeskrivare. *name* kan vara ett :term:`sökvägsliknande objekt <path-like object>`.  Om det anges, anger *arcname* ett alternativt namn för filen i arkivet, annars hämtas namnet från *fileobj*:s :attr:`~io.FileIO.name`-attribut eller argumentet *name*.  Namnet bör vara en textsträng.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:18fca9a81330ae2e47a18cc304835cf2:l:sv",
+    "source": "You can modify some of the :class:`TarInfo`’s attributes before you add it using :meth:`addfile`. If the file object is not an ordinary file object positioned at the beginning of the file, attributes such as :attr:`~TarInfo.size` may need modifying.  This is the case for objects such as :class:`~gzip.GzipFile`. The :attr:`~TarInfo.name` may also be modified, in which case *arcname* could be a dummy string.",
+    "previous": "Du kan modifiera några av :class:`TarInfo`:s attribut innan du lägger till det med :meth:`addfile`. Om filobjektet inte är ett vanligt filobjekt som är placerat i början av filen, kan attribut som :attr:`~TarInfo.size` behöva ändras.  Detta är fallet för objekt som :class:`~gzip.GzipFile`. Attributet :attr:`~TarInfo.name` kan också behöva ändras, och i så fall kan *arcname* vara en dummysträng.",
+    "proposal": "Du kan modifiera några av :class:`TarInfo`:s attribut innan du lägger till det med :meth:`addfile`. Om filobjektet inte är ett vanligt filobjekt som är placerat i början av filen, kan attribut som :attr:`~TarInfo.size` behöva ändras.  Detta är fallet för objekt som :class:`~gzip.GzipFile`. Attributet :attr:`~TarInfo.name` kan också behöva ändras, och i så fall kan *arcname* vara en dummysträng.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:8f04cd7ec9f610d618c6d76a8ee6a7a7:l:sv",
+    "source": "Close the :class:`TarFile`. In write mode, two finishing zero blocks are appended to the archive.",
+    "previous": "Stäng :klass:`TarFile`. I skrivläge läggs två avslutande nollblock till i arkivet.",
+    "proposal": "Stäng :klass:`TarFile`. I skrivläge läggs två avslutande nollblock till i arkivet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:3940c35b93b71b98a6eecac69db785f7:l:sv",
+    "source": "A dictionary containing key-value pairs of pax global headers.",
+    "previous": "En ordbok som innehåller nyckel-värde-par av globala pax-huvuden.",
+    "proposal": "En ordbok som innehåller nyckel-värde-par av globala pax-huvuden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:ebec41c2d8976f2d2a478ae1ce982f31:l:sv",
+    "source": "TarInfo Objects",
+    "previous": "TarInfo-objekt",
+    "proposal": "TarInfo-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:6e9537ce69c883bd9e7ad7727f9f5a49:l:sv",
+    "source": "A :class:`TarInfo` object represents one member in a :class:`TarFile`. Aside from storing all required attributes of a file (like file type, size, time, permissions, owner etc.), it provides some useful methods to determine its type. It does *not* contain the file's data itself.",
+    "previous": "Ett :class:`TarInfo`-objekt representerar en medlem i en :class:`TarFile`. Förutom att lagra alla nödvändiga attribut för en fil (som filtyp, storlek, tid, behörigheter, ägare etc.), innehåller den några användbara metoder för att bestämma dess typ. Den innehåller *inte* själva filens data.",
+    "proposal": "Ett :class:`TarInfo`-objekt representerar en medlem i en :class:`TarFile`. Förutom att lagra alla nödvändiga attribut för en fil (som filtyp, storlek, tid, behörigheter, ägare etc.), innehåller den några användbara metoder för att bestämma dess typ. Den innehåller *inte* själva filens data.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:1ff02f1c0838a25e36cc58d2c745ab97:l:sv",
+    "source": ":class:`TarInfo` objects are returned by :class:`TarFile`'s methods :meth:`~TarFile.getmember`, :meth:`~TarFile.getmembers` and :meth:`~TarFile.gettarinfo`.",
+    "previous": ":class:`TarInfo`-objekt returneras av :class:`TarFile`:s metoder :meth:`~TarFile.getmember`, :meth:`~TarFile.getmembers` och :meth:`~TarFile.gettarinfo`.",
+    "proposal": ":class:`TarInfo`-objekt returneras av :class:`TarFile`:s metoder :meth:`~TarFile.getmember`, :meth:`~TarFile.getmembers` och :meth:`~TarFile.gettarinfo`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:01522586aebacd2eeb261968560b277c:l:sv",
+    "source": "Modifying the objects returned by :meth:`~TarFile.getmember` or :meth:`~TarFile.getmembers` will affect all subsequent operations on the archive. For cases where this is unwanted, you can use :mod:`copy.copy() <copy>` or call the :meth:`~TarInfo.replace` method to create a modified copy in one step.",
+    "previous": "Modifiering av de objekt som returneras av :meth:`~TarFile.getmember` eller :meth:`~TarFile.getmembers` kommer att påverka alla efterföljande operationer på arkivet. I fall där detta inte är önskvärt kan du använda :mod:`copy.copy() <copy>` eller anropa metoden :meth:`~TarInfo.replace` för att skapa en modifierad kopia i ett steg.",
+    "proposal": "Modifiering av de objekt som returneras av :meth:`~TarFile.getmember` eller :meth:`~TarFile.getmembers` kommer att påverka alla efterföljande operationer på arkivet. I fall där detta inte är önskvärt kan du använda :mod:`copy.copy() <copy>` eller anropa metoden :meth:`~TarInfo.replace` för att skapa en modifierad kopia i ett steg.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:dc4fd18793ffd797a423b16aa57de7bb:l:sv",
+    "source": "The :meth:`~TarFile.extract` or :meth:`~TarFile.extractall` methods will ignore the corresponding metadata, leaving it set to a default.",
+    "previous": "Metoderna :meth:`~TarFile.extract` eller :meth:`~TarFile.extractall` ignorerar motsvarande metadata och låter dem vara inställda på ett standardvärde.",
+    "proposal": "Metoderna :meth:`~TarFile.extract` eller :meth:`~TarFile.extractall` ignorerar motsvarande metadata och låter dem vara inställda på ett standardvärde.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:c7a43b10d04b335a45ba51d8e3a8f3e4:l:sv",
+    "source": ":meth:`~TarFile.addfile` will fail.",
+    "previous": ":meth:`~TarFile.addfile` kommer att misslyckas.",
+    "proposal": ":meth:`~TarFile.addfile` kommer att misslyckas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:ef4bb534650fdcff7649e095c3a3b3b4:l:sv",
+    "source": ":meth:`~TarFile.list` will print a placeholder string.",
+    "previous": ":meth:`~TarFile.list` skriver ut en platshållarsträng.",
+    "proposal": ":meth:`~TarFile.list` skriver ut en platshållarsträng.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:5c508e7e2610dc2a1f1bbf8cccd38c2e:l:sv",
+    "source": "Create a :class:`TarInfo` object.",
+    "previous": "Skapa ett :class:`TarInfo`-objekt.",
+    "proposal": "En gles fil i GNU tar :attr:`~TarInfo.type`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:19499e955cdfe4a578b89d34bc4f0344:l:sv",
+    "source": "Create and return a :class:`TarInfo` object from string buffer *buf*.",
+    "previous": "Skapa och returnera ett :class:`TarInfo`-objekt från strängbufferten *buf*.",
+    "proposal": "Skapa och returnera ett :class:`TarInfo`-objekt från strängbufferten *buf*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:cf4338e55f14756e3f02e04fe998e076:l:sv",
+    "source": "Raises :exc:`HeaderError` if the buffer is invalid.",
+    "previous": "Utlöser :exc:`HeaderError` om bufferten är ogiltig.",
+    "proposal": "GNU tar-format.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:d65a7ac80ea7ba53a942b15cdfdbe0e6:l:sv",
+    "source": "Read the next member from the :class:`TarFile` object *tarfile* and return it as a :class:`TarInfo` object.",
+    "previous": "Läs nästa medlem från :class:`TarFile`-objektet *tarfile* och returnera den som ett :class:`TarInfo`-objekt.",
+    "proposal": "Läs nästa medlem från :class:`TarFile`-objektet *tarfile* och returnera den som ett :class:`TarInfo`-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:49cfecf057bcd61b0aa99bdbc07f576b:l:sv",
+    "source": "Create a string buffer from a :class:`TarInfo` object. For information on the arguments see the constructor of the :class:`TarFile` class.",
+    "previous": "Skapar en strängbuffert från ett :class:`TarInfo`-objekt. För information om argumenten se konstruktören för klassen :class:`TarFile`.",
+    "proposal": "Skapar en strängbuffert från ett :class:`TarInfo`-objekt. För information om argumenten se konstruktören för klassen :class:`TarFile`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:683fc01d883bbb8a5892bbde5443b9d8:l:sv",
+    "source": "A ``TarInfo`` object has the following public data attributes:",
+    "previous": "Ett ``TarInfo``-objekt har följande offentliga dataattribut:",
+    "proposal": "Ett ``TarInfo``-objekt har följande offentliga dataattribut:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:ff0e4d4ab18433eef8576b82ba0be47d:l:sv",
+    "source": "Name of the archive member.",
+    "previous": "Namn på arkivmedlem.",
+    "proposal": "Namn på arkivmedlem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:8405f845e603a21ae8b886a37e844d42:l:sv",
+    "source": "Size in bytes.",
+    "previous": "Storlek i byte.",
+    "proposal": "Storlek i byte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:f84b3b031626553c3bed40a3e1859c61:l:sv",
+    "source": "Time of last modification in seconds since the :ref:`epoch <epoch>`, as in :attr:`os.stat_result.st_mtime`.",
+    "previous": "Tidpunkt för senaste ändring i sekunder sedan :ref:`epoch <epoch>`, som i :attr:`os.stat_result.st_mtime`.",
+    "proposal": "Tidpunkt för senaste ändring i sekunder sedan :ref:`epoch <epoch>`, som i :attr:`os.stat_result.st_mtime`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:d8bc9152d9d08a346f23944c19fcb5c6:l:sv",
+    "source": "Can be set to ``None`` for :meth:`~TarFile.extract` and :meth:`~TarFile.extractall`, causing extraction to skip applying this attribute.",
+    "previous": "Kan sättas till ``None`` för :meth:`~TarFile.extract` och :meth:`~TarFile.extractall`, vilket gör att extraktionen hoppar över att tillämpa detta attribut.",
+    "proposal": "Kan sättas till ``None`` för :meth:`~TarFile.extract` och :meth:`~TarFile.extractall`, vilket gör att extraktionen hoppar över att tillämpa detta attribut.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:0970dd6baa1bae1ded042bd16f6635f9:l:sv",
+    "source": "Permission bits, as for :func:`os.chmod`.",
+    "previous": "Behörighetsbitar, som för :func:`os.chmod`.",
+    "proposal": "Behörighetsbitar, som för :func:`os.chmod`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:ed03ec6ec195fea0fda2fc4de7e2f8ec:l:sv",
+    "source": "File type.  *type* is usually one of these constants: :const:`REGTYPE`, :const:`AREGTYPE`, :const:`LNKTYPE`, :const:`SYMTYPE`, :const:`DIRTYPE`, :const:`FIFOTYPE`, :const:`CONTTYPE`, :const:`CHRTYPE`, :const:`BLKTYPE`, :const:`GNUTYPE_SPARSE`.  To determine the type of a :class:`TarInfo` object more conveniently, use the ``is*()`` methods below.",
+    "previous": "Filtyp.  *type* är vanligtvis en av dessa konstanter: :const:`REGTYPE`, :const:`AREGTYPE`, :const:`LNKTYPE`, :const:`SYMTYPE`, :const:`DIRTYPE`, :const:`FIFOTYPE`, :const:`CONTTYPE`, :const:`CHRTYPE`, :const:`BLKTYPE`, :const:`GNUTYPE_SPARSE`.  För att bestämma typen av ett :class:`TarInfo`-objekt mer bekvämt, använd ``is*()``-metoderna nedan.",
+    "proposal": "Filtyp.  *type* är vanligtvis en av dessa konstanter: :const:`REGTYPE`, :const:`AREGTYPE`, :const:`LNKTYPE`, :const:`SYMTYPE`, :const:`DIRTYPE`, :const:`FIFOTYPE`, :const:`CONTTYPE`, :const:`CHRTYPE`, :const:`BLKTYPE`, :const:`GNUTYPE_SPARSE`.  För att bestämma typen av ett :class:`TarInfo`-objekt mer bekvämt, använd ``is*()``-metoderna nedan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:96f27944aa2e9b3bbcb1d8837aae6b1e:l:sv",
+    "source": "Name of the target file name, which is only present in :class:`TarInfo` objects of type :const:`LNKTYPE` and :const:`SYMTYPE`.",
+    "previous": "Namnet på målfilens namn, som endast finns i :class:`TarInfo`-objekt av typen :const:`LNKTYPE` och :const:`SYMTYPE`.",
+    "proposal": "Målfilens namn, som endast finns i :class:`TarInfo`-objekt av typen :const:`LNKTYPE` och :const:`SYMTYPE`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:33c85fe85ac9b005370d727d3f827fd7:l:sv",
+    "source": "For symbolic links (``SYMTYPE``), the *linkname* is relative to the directory that contains the link. For hard links (``LNKTYPE``), the *linkname* is relative to the root of the archive.",
+    "previous": "För symboliska länkar (``SYMTYPE``) är *länknamnet* relativt till den katalog som innehåller länken. För hårda länkar (``LNKTYPE``) är *länknamnet* relativt till arkivets rot.",
+    "proposal": "För symboliska länkar (``SYMTYPE``) är *linkname* relativt den katalog som innehåller länken. För hårda länkar (``LNKTYPE``) är *linkname* relativt arkivets rot.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:8e47a89820ce416e508803ce49a6bd92:l:sv",
+    "source": "User ID of the user who originally stored this member.",
+    "previous": "Användar-ID för den användare som ursprungligen lagrade den här medlemmen.",
+    "proposal": "Användar-ID för den användare som ursprungligen lagrade den här medlemmen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:7d699afa24bcd302c051c9e648a26642:l:sv",
+    "source": "Group ID of the user who originally stored this member.",
+    "previous": "Grupp-ID för den användare som ursprungligen lagrade den här medlemmen.",
+    "proposal": "Grupp-ID för den användare som ursprungligen lagrade den här medlemmen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:2d5154c0ecaa46dc9240263bfae5f62f:l:sv",
+    "source": "User name.",
+    "previous": "Användarnamn.",
+    "proposal": "Användarnamn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:6f1439dd943995465d5f01c447fe695f:l:sv",
+    "source": "Group name.",
+    "previous": "Gruppens namn.",
+    "proposal": "Gruppens namn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:aed239b09dd0478beb506cf9773c8ad8:l:sv",
+    "source": "Header checksum.",
+    "previous": "Kontrollsumma för huvud.",
+    "proposal": "Kontrollsumma för huvudet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:330b5686b07d2a277bc58a166c7d816c:l:sv",
+    "source": "Device major number.",
+    "previous": "Enhetens huvudnummer.",
+    "proposal": "Enhetens huvudnummer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:71f3579724e760c1f557f1b3a33fecb0:l:sv",
+    "source": "Device minor number.",
+    "previous": "Enhetens mindre nummer.",
+    "proposal": "Enhetens undernummer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:336a8a22838a36c38acb858c6fdfd6d0:l:sv",
+    "source": "The tar header starts here.",
+    "previous": "Tjärhuvudet börjar här.",
+    "proposal": "Tar-huvudet börjar här.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:efe766d9b794b6959de37b138017701a:l:sv",
+    "source": "The file's data starts here.",
+    "previous": "Filens data börjar här.",
+    "proposal": "Filens data börjar här.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:d1caabcaa24d549adb7ed3ec2201d846:l:sv",
+    "source": "Sparse member information.",
+    "previous": "Gles medlemsinformation.",
+    "proposal": "Information om glesa arkivmedlemmar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:e2bf4209d390c87bff7ec383cdf02218:l:sv",
+    "source": "A dictionary containing key-value pairs of an associated pax extended header.",
+    "previous": "En ordbok som innehåller nyckel-värdepar för en associerad pax extended header.",
+    "proposal": "En ordbok som innehåller nyckel-värdepar för ett tillhörande pax extended header.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
