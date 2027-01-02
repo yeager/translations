@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:85723a33d7458ca4cc7e47b1034246aa:l:sv",
+    "source": "Test discovery supports :term:`namespace package` as start directory again. To avoid scanning directories unrelated to Python, tests are not searched in subdirectories that do not contain ``__init__.py``.",
+    "previous": "Testupptäckt stöder :term:`namespace package` som startkatalog igen. För att undvika att skanna kataloger som inte är relaterade till Python, söks inte tester i underkataloger som inte innehåller ``__init__.py``.",
+    "proposal": "Testupptäckt stöder :term:`namespace package` som startkatalog igen. För att undvika att skanna kataloger som inte är relaterade till Python, söks inte tester i underkataloger som inte innehåller ``__init__.py``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:72af6bb18f0b98af01a82b7b14481da9:l:sv",
+    "source": "Organizing test code",
+    "previous": "Organisering av testkod",
+    "proposal": "Organisering av testkod",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:a6f838946a03b364999b4f5878e77238:l:sv",
+    "source": "The testing code of a :class:`TestCase` instance should be entirely self contained, such that it can be run either in isolation or in arbitrary combination with any number of other test cases.",
+    "previous": "Testkoden för en :class:`TestCase`\\-instans bör vara helt fristående, så att den kan köras antingen isolerat eller i godtycklig kombination med valfritt antal andra testfall.",
+    "proposal": "Testkoden för en :class:`TestCase`\\-instans bör vara helt fristående, så att den kan köras antingen isolerat eller i godtycklig kombination med valfritt antal andra testfall.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:a491ea7e7f6a990fe54e8ec6230f2c94:l:sv",
+    "source": "The simplest :class:`TestCase` subclass will simply implement a test method (i.e. a method whose name starts with ``test``) in order to perform specific testing code::",
+    "previous": "Den enklaste :class:`TestCase`\\-underklassen kommer helt enkelt att implementera en testmetod (dvs. en metod vars namn börjar med ``test``) för att utföra specifik testkod::",
+    "proposal": "Den enklaste :class:`TestCase`\\-underklassen kommer helt enkelt att implementera en testmetod (dvs. en metod vars namn börjar med ``test``) för att utföra specifik testkod::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:bd5f7aed9e1861b5b7d346ba8ce1ac00:l:sv",
+    "source": "import unittest\n\nclass DefaultWidgetSizeTestCase(unittest.TestCase):\n    def test_default_widget_size(self):\n        widget = Widget('The widget')\n        self.assertEqual(widget.size(), (50, 50))",
+    "previous": "import unittest\n\nclass DefaultWidgetSizeTestCase(unittest.TestCase):\n    def test_default_widget_size(self):\n        widget = Widget('The widget')\n        self.assertEqual(widget.size(), (50, 50))",
+    "proposal": "import unittest\n\nclass DefaultWidgetSizeTestCase(unittest.TestCase):\n    def test_default_widget_size(self):\n        widget = Widget('The widget')\n        self.assertEqual(widget.size(), (50, 50))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:fc9944210c21bd8e6801b5fb4e449e75:l:sv",
+    "source": "Tests can be numerous, and their set-up can be repetitive.  Luckily, we can factor out set-up code by implementing a method called :meth:`~TestCase.setUp`, which the testing framework will automatically call for every single test we run::",
+    "previous": "Testerna kan vara många och deras uppbyggnad kan vara repetitiv.  Lyckligtvis kan vi eliminera uppstartskoden genom att implementera en metod som heter :meth:`~TestCase.setUp`, som testramverket automatiskt anropar för varje enskilt test vi kör::",
+    "proposal": "Det kan finnas många tester och deras förberedelser kan vara repetitiva. Vi kan samla förberedelsekoden i en metod som heter :meth:`~TestCase.setUp`, som testramverket automatiskt anropar för varje enskilt test vi kör::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:ffc74ab658f50b388e1a58958b951318:l:sv",
+    "source": "import unittest\n\nclass WidgetTestCase(unittest.TestCase):\n    def setUp(self):\n        self.widget = Widget('The widget')\n\n    def test_default_widget_size(self):\n        self.assertEqual(self.widget.size(), (50,50),\n                         'incorrect default size')\n\n    def test_widget_resize(self):\n        self.widget.resize(100,150)\n        self.assertEqual(self.widget.size(), (100,150),\n                         'wrong size after resize')",
+    "previous": "import unittest\n\nclass WidgetTestCase(unittest.TestCase):\n    def setUp(self):\n        self.widget = Widget('The widget')\n\n    def test_default_widget_size(self):\n        self.assertEqual(self.widget.size(), (50,50),\n                         'incorrect default size')\n\n    def test_widget_resize(self):\n        self.widget.resize(100,150)\n        self.assertEqual(self.widget.size(), (100,150),\n                         'wrong size after resize')",
+    "proposal": "import unittest\n\nclass WidgetTestCase(unittest.TestCase):\n    def setUp(self):\n        self.widget = Widget('The widget')\n\n    def test_default_widget_size(self):\n        self.assertEqual(self.widget.size(), (50,50),\n                         'incorrect default size')\n\n    def test_widget_resize(self):\n        self.widget.resize(100,150)\n        self.assertEqual(self.widget.size(), (100,150),\n                         'wrong size after resize')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:ef3dfac0f626edea7ee4946cf6505b54:l:sv",
+    "source": "The order in which the various tests will be run is determined by sorting the test method names with respect to the built-in ordering for strings.",
+    "previous": "Den ordning i vilken de olika testerna kommer att köras bestäms genom att sortera testmetodernas namn med hänsyn till den inbyggda ordningen för strängar.",
+    "proposal": "Den ordning i vilken de olika testerna kommer att köras bestäms genom att sortera testmetodernas namn med hänsyn till den inbyggda ordningen för strängar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:8a1c04bae063c22d7f802b4ee18f4d29:l:sv",
+    "source": "If the :meth:`~TestCase.setUp` method raises an exception while the test is running, the framework will consider the test to have suffered an error, and the test method will not be executed.",
+    "previous": "Om metoden :meth:`~TestCase.setUp` ger upphov till ett undantag medan testet körs, kommer ramverket att anse att testet har drabbats av ett fel och testmetoden kommer inte att utföras.",
+    "proposal": "Om metoden :meth:`~TestCase.setUp` ger upphov till ett undantag medan testet körs, kommer ramverket att anse att testet har drabbats av ett fel och testmetoden kommer inte att utföras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:e441b6ae64bd28d933c1e23ee794a889:l:sv",
+    "source": "Similarly, we can provide a :meth:`~TestCase.tearDown` method that tidies up after the test method has been run::",
+    "previous": "På samma sätt kan vi tillhandahålla en :meth:`~TestCase.tearDown`\\-metod som städar upp efter att testmetoden har körts::",
+    "proposal": "På samma sätt kan vi tillhandahålla en :meth:`~TestCase.tearDown`\\-metod som städar upp efter att testmetoden har körts::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:0d6e1e49d51cbedc64364c5b11f7292b:l:sv",
+    "source": "import unittest\n\nclass WidgetTestCase(unittest.TestCase):\n    def setUp(self):\n        self.widget = Widget('The widget')\n\n    def tearDown(self):\n        self.widget.dispose()",
+    "previous": "import unittest\n\nclass WidgetTestCase(unittest.TestCase):\n    def setUp(self):\n        self.widget = Widget('The widget')\n\n    def tearDown(self):\n        self.widget.dispose()",
+    "proposal": "import unittest\n\nclass WidgetTestCase(unittest.TestCase):\n    def setUp(self):\n        self.widget = Widget('The widget')\n\n    def tearDown(self):\n        self.widget.dispose()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:7c13c567f50012d2b8cf05d29d33def3:l:sv",
+    "source": "If :meth:`~TestCase.setUp` succeeded, :meth:`~TestCase.tearDown` will be run whether the test method succeeded or not.",
+    "previous": "Om :meth:`~TestCase.setUp` lyckades kommer :meth:`~TestCase.tearDown` att köras oavsett om testmetoden lyckades eller inte.",
+    "proposal": "Om :meth:`~TestCase.setUp` lyckades kommer :meth:`~TestCase.tearDown` att köras oavsett om testmetoden lyckades eller inte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:7d08872e2d9774762d663e3e531c9d3c:l:sv",
+    "source": "However, should you want to customize the building of your test suite, you can do it yourself::",
+    "previous": "Men om du vill anpassa uppbyggnaden av din testsvit kan du göra det själv::",
+    "proposal": "Men om du vill anpassa uppbyggnaden av din testsvit kan du göra det själv::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:15d84f97bc75b9cc754eb77ed5bb99fb:l:sv",
+    "source": "def suite():\n    suite = unittest.TestSuite()\n    suite.addTest(WidgetTestCase('test_default_widget_size'))\n    suite.addTest(WidgetTestCase('test_widget_resize'))\n    return suite\n\nif __name__ == '__main__':\n    runner = unittest.TextTestRunner()\n    runner.run(suite())",
+    "previous": "def suite():\n    suite = unittest.TestSuite()\n    suite.addTest(WidgetTestCase('test_default_widget_size'))\n    suite.addTest(WidgetTestCase('test_widget_resize'))\n    return suite\n\nif __name__ == '__main__':\n    runner = unittest.TextTestRunner()\n    runner.run(suite())",
+    "proposal": "def suite():\n    suite = unittest.TestSuite()\n    suite.addTest(WidgetTestCase('test_default_widget_size'))\n    suite.addTest(WidgetTestCase('test_widget_resize'))\n    return suite\n\nif __name__ == '__main__':\n    runner = unittest.TextTestRunner()\n    runner.run(suite())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:51ed1557a57766256ec0a409ebf73d51:l:sv",
+    "source": "You can place the definitions of test cases and test suites in the same modules as the code they are to test (such as :file:`widget.py`), but there are several advantages to placing the test code in a separate module, such as :file:`test_widget.py`:",
+    "previous": "Du kan placera definitionerna av testfall och testsviter i samma moduler som den kod de ska testa (t.ex. :file:`widget.py`), men det finns flera fördelar med att placera testkoden i en separat modul, t.ex. :file:`test_widget.py`:",
+    "proposal": "Du kan placera definitionerna av testfall och testsviter i samma moduler som den kod de ska testa (t.ex. :file:`widget.py`), men det finns flera fördelar med att placera testkoden i en separat modul, t.ex. :file:`test_widget.py`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:fc41cad1592f0595f1aee4a6f23377f4:l:sv",
+    "source": "The test module can be run standalone from the command line.",
+    "previous": "Testmodulen kan köras fristående från kommandoraden.",
+    "proposal": "Testmodulen kan köras fristående från kommandoraden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:9374b817365a82cc4e3c298eac27c785:l:sv",
+    "source": "The test code can more easily be separated from shipped code.",
+    "previous": "Testkoden kan lättare separeras från den levererade koden.",
+    "proposal": "Testkoden kan lättare separeras från den levererade koden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:eb2768554ed7e2a2dee890bd183dad6d:l:sv",
+    "source": "There is less temptation to change test code to fit the code it tests without a good reason.",
+    "previous": "Det är mindre frestande att utan goda skäl ändra testkoden så att den passar den kod som testas.",
+    "proposal": "Det är mindre frestande att utan goda skäl ändra testkoden så att den passar den kod som testas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:4001e525895ad4e63786e6c57f8f480b:l:sv",
+    "source": "Test code should be modified much less frequently than the code it tests.",
+    "previous": "Testkod bör modifieras mycket mer sällan än den kod som den testar.",
+    "proposal": "Testkod bör modifieras mycket mer sällan än den kod som den testar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:7df15b24fed56ffdd3e1d9ad132b5d9f:l:sv",
+    "source": "Tested code can be refactored more easily.",
+    "previous": "Testad kod kan lättare omarbetas.",
+    "proposal": "Testad kod kan lättare omarbetas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:895169b18f5a1a22c16473d966781f4b:l:sv",
+    "source": "Tests for modules written in C must be in separate modules anyway, so why not be consistent?",
+    "previous": "Tester för moduler som är skrivna i C måste ändå vara i separata moduler, så varför inte vara konsekvent?",
+    "proposal": "Tester för moduler som är skrivna i C måste ändå vara i separata moduler, så varför inte vara konsekvent?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:92f97b295121c23861975fd1253ee6e1:l:sv",
+    "source": "If the testing strategy changes, there is no need to change the source code.",
+    "previous": "Om teststrategin ändras behöver källkoden inte ändras.",
+    "proposal": "Om teststrategin ändras behöver källkoden inte ändras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:db5c1315df74410301c0ab6586e5c44c:l:sv",
+    "source": "Re-using old test code",
+    "previous": "Återanvändning av gammal testkod",
+    "proposal": "Återanvändning av gammal testkod",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:5169d5bfe37018ab2c1ecef3464f0dbe:l:sv",
+    "source": "Given the following test function::",
+    "previous": "Givet följande testfunktion::",
+    "proposal": "Med följande testfunktion::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:5f823b457ba4abc642f9476d5d13011b:l:sv",
+    "source": "def testSomething():\n    something = makeSomething()\n    assert something.name is not None\n    # ...",
+    "previous": "def testSomething():\n    something = makeSomething()\n    assert something.name is not None\n    # ...",
+    "proposal": "def testSomething():\n    something = makeSomething()\n    assert something.name is not None\n    # ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:ed237e9a22290ccf3c02a408829b39b2:l:sv",
+    "source": "one can create an equivalent test case instance as follows, with optional set-up and tear-down methods::",
+    "previous": "kan man skapa en motsvarande testfallsinstans på följande sätt, med valfria metoder för uppbyggnad och nedmontering::",
+    "proposal": "kan man skapa en motsvarande testfallsinstans på följande sätt, med valfria metoder för uppbyggnad och nedmontering::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:d2b69dab86a5cdd3fcaa82f6fa9ad4ef:l:sv",
+    "source": "testcase = unittest.FunctionTestCase(testSomething,\n                                     setUp=makeSomethingDB,\n                                     tearDown=deleteSomethingDB)",
+    "previous": "testcase = unittest.FunctionTestCase(testSomething,\n                                     setUp=makeSomethingDB,\n                                     tearDown=deleteSomethingDB)",
+    "proposal": "testcase = unittest.FunctionTestCase(testSomething,\n                                     setUp=makeSomethingDB,\n                                     tearDown=deleteSomethingDB)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:231181f2e40c7691c83eaa117432d5e0:l:sv",
+    "source": "Skipping tests and expected failures",
+    "previous": "Skippa tester och förväntade misslyckanden",
+    "proposal": "Hoppa över tester och förväntade misslyckanden",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:6f928120260f94b99ce63649bfbe0e5e:l:sv",
+    "source": "Unittest supports skipping individual test methods and even whole classes of tests.  In addition, it supports marking a test as an \"expected failure,\" a test that is broken and will fail, but shouldn't be counted as a failure on a :class:`TestResult`.",
+    "previous": "Unittest har stöd för att hoppa över enskilda testmetoder och till och med hela klasser av tester.  Dessutom finns det stöd för att markera ett test som ett \"förväntat misslyckande\", ett test som är trasigt och kommer att misslyckas, men som inte bör räknas som ett misslyckande i :class:`TestResult`.",
+    "proposal": "Unittest har stöd för att hoppa över enskilda testmetoder och till och med hela klasser av tester.  Dessutom finns det stöd för att markera ett test som ett \"förväntat misslyckande\", ett test som är trasigt och kommer att misslyckas, men som inte bör räknas som ett misslyckande i :class:`TestResult`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:a205a3cf31e3324e13efb170e2b7da82:l:sv",
+    "source": "Basic skipping looks like this::",
+    "previous": "Grundläggande hoppning ser ut så här::",
+    "proposal": "Att hoppa över tester ser i sin enklaste form ut så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:678bb64cb6e3beebb2422d27418b389a:l:sv",
+    "source": "class MyTestCase(unittest.TestCase):\n\n    @unittest.skip(\"demonstrating skipping\")\n    def test_nothing(self):\n        self.fail(\"shouldn't happen\")\n\n    @unittest.skipIf(mylib.__version__ < (1, 3),\n                     \"not supported in this library version\")\n    def test_format(self):\n        # Tests that work for only a certain version of the library.\n        pass\n\n    @unittest.skipUnless(sys.platform.startswith(\"win\"), \"requires Windows\")\n    def test_windows_support(self):\n        # windows specific testing code\n        pass\n\n    def test_maybe_skipped(self):\n        if not external_resource_available():\n            self.skipTest(\"external resource not available\")\n        # test code that depends on the external resource\n        pass",
+    "previous": "class MyTestCase(unittest.TestCase):\n\n    @unittest.skip(\"demonstrating skipping\")\n    def test_nothing(self):\n        self.fail(\"shouldn't happen\")\n\n    @unittest.skipIf(mylib.__version__ < (1, 3),\n                     \"not supported in this library version\")\n    def test_format(self):\n        # Tests that work for only a certain version of the library.\n        pass\n\n    @unittest.skipUnless(sys.platform.startswith(\"win\"), \"requires Windows\")\n    def test_windows_support(self):\n        # windows specific testing code\n        pass\n\n    def test_maybe_skipped(self):\n        if not external_resource_available():\n            self.skipTest(\"external resource not available\")\n        # test code that depends on the external resource\n        pass",
+    "proposal": "class MyTestCase(unittest.TestCase):\n\n    @unittest.skip(\"demonstrating skipping\")\n    def test_nothing(self):\n        self.fail(\"shouldn't happen\")\n\n    @unittest.skipIf(mylib.__version__ < (1, 3),\n                     \"not supported in this library version\")\n    def test_format(self):\n        # Tests that work for only a certain version of the library.\n        pass\n\n    @unittest.skipUnless(sys.platform.startswith(\"win\"), \"requires Windows\")\n    def test_windows_support(self):\n        # windows specific testing code\n        pass\n\n    def test_maybe_skipped(self):\n        if not external_resource_available():\n            self.skipTest(\"external resource not available\")\n        # test code that depends on the external resource\n        pass",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:d35fedeeecea88ec63e0cfbdb39dd464:l:sv",
+    "source": "This is the output of running the example above in verbose mode::",
+    "previous": "Så här ser resultatet ut när du kör exemplet ovan i verbose-läge::",
+    "proposal": "Så här ser resultatet ut när du kör exemplet ovan i verbose-läge::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:ba8ad8beda5ddf8317dfb8cf7398862b:l:sv",
+    "source": "test_format (__main__.MyTestCase.test_format) ... skipped 'not supported in this library version'\ntest_nothing (__main__.MyTestCase.test_nothing) ... skipped 'demonstrating skipping'\ntest_maybe_skipped (__main__.MyTestCase.test_maybe_skipped) ... skipped 'external resource not available'\ntest_windows_support (__main__.MyTestCase.test_windows_support) ... skipped 'requires Windows'\n\n----------------------------------------------------------------------\nRan 4 tests in 0.005s\n\nOK (skipped=4)",
+    "previous": "test_format (__main__.MyTestCase.test_format) ... skipped 'not supported in this library version'\ntest_nothing (__main__.MyTestCase.test_nothing) ... skipped 'demonstrating skipping'\ntest_maybe_skipped (__main__.MyTestCase.test_maybe_skipped) ... skipped 'external resource not available'\ntest_windows_support (__main__.MyTestCase.test_windows_support) ... skipped 'requires Windows'\n\n----------------------------------------------------------------------\nRan 4 tests in 0.005s\n\nOK (skipped=4)",
+    "proposal": "test_format (__main__.MyTestCase.test_format) ... skipped 'not supported in this library version'\ntest_nothing (__main__.MyTestCase.test_nothing) ... skipped 'demonstrating skipping'\ntest_maybe_skipped (__main__.MyTestCase.test_maybe_skipped) ... skipped 'external resource not available'\ntest_windows_support (__main__.MyTestCase.test_windows_support) ... skipped 'requires Windows'\n\n----------------------------------------------------------------------\nRan 4 tests in 0.005s\n\nOK (skipped=4)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:22c4b458d8645ba0c72f1b4a178aa6c6:l:sv",
+    "source": "Classes can be skipped just like methods::",
+    "previous": "Klasser kan hoppas över precis som metoder:",
+    "proposal": "Klasser kan hoppas över precis som metoder::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:6bd520c3f21f6a5dec8040f206492142:l:sv",
+    "source": "@unittest.skip(\"showing class skipping\")\nclass MySkippedTestCase(unittest.TestCase):\n    def test_not_run(self):\n        pass",
+    "previous": "@unittest.skip(\"showing class skipping\")\nclass MySkippedTestCase(unittest.TestCase):\n    def test_not_run(self):\n        pass",
+    "proposal": "@unittest.skip(\"showing class skipping\")\nclass MySkippedTestCase(unittest.TestCase):\n    def test_not_run(self):\n        pass",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:69baae87f1a9c5c0f7bead86cd200911:l:sv",
+    "source": ":meth:`TestCase.setUp` can also skip the test.  This is useful when a resource that needs to be set up is not available.",
+    "previous": ":meth:`TestCase.setUp` kan också hoppa över testet.  Detta är användbart när en resurs som behöver konfigureras inte är tillgänglig.",
+    "proposal": ":meth:`TestCase.setUp` kan också hoppa över testet.  Detta är användbart när en resurs som behöver konfigureras inte är tillgänglig.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:9d24af90748b075c3bc01f5413156719:l:sv",
+    "source": "class ExpectedFailureTestCase(unittest.TestCase):\n    @unittest.expectedFailure\n    def test_fail(self):\n        self.assertEqual(1, 0, \"broken\")",
+    "previous": "class ExpectedFailureTestCase(unittest.TestCase):\n    @unittest.expectedFailure\n    def test_fail(self):\n        self.assertEqual(1, 0, \"broken\")",
+    "proposal": "class ExpectedFailureTestCase(unittest.TestCase):\n    @unittest.expectedFailure\n    def test_fail(self):\n        self.assertEqual(1, 0, \"broken\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:abb57baa2068ede250168a396a4c5640:l:sv",
+    "source": "It's easy to roll your own skipping decorators by making a decorator that calls :func:`skip` on the test when it wants it to be skipped.  This decorator skips the test unless the passed object has a certain attribute::",
+    "previous": "Det är enkelt att skapa egna dekoratorer för att hoppa över tester genom att skapa en dekorator som anropar :func:`skip` på testet när den vill att det ska hoppas över.  Denna dekorator hoppar över testet om inte det passerade objektet har ett visst attribut::",
+    "proposal": "Det är enkelt att skapa egna dekoratorer för att hoppa över tester genom att skapa en dekorator som anropar :func:`skip` på testet när den vill att det ska hoppas över.  Denna dekorator hoppar över testet om inte det passerade objektet har ett visst attribut::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:3c07e8720ff13871c14ee72da3fbd2bf:l:sv",
+    "source": "def skipUnlessHasattr(obj, attr):\n    if hasattr(obj, attr):\n        return lambda func: func\n    return unittest.skip(\"{!r} doesn't have {!r}\".format(obj, attr))",
+    "previous": "def skipUnlessHasattr(obj, attr):\n    if hasattr(obj, attr):\n        return lambda func: func\n    return unittest.skip(\"{!r} har inte {!r}\".format(obj, attr))",
+    "proposal": "def skipUnlessHasattr(obj, attr):\n    if hasattr(obj, attr):\n        return lambda func: func\n    return unittest.skip(\"{!r} doesn't have {!r}\".format(obj, attr))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--unittest:s:0f663d0e8f3e89262928fed7b9aec3ad:l:sv",
+    "source": "The following decorators and exception implement test skipping and expected failures:",
+    "previous": "Följande dekoratorer och undantag implementerar testöverhoppning och förväntade fel:",
+    "proposal": "Följande dekoratorer och undantag används för att hoppa över tester och ange förväntade misslyckanden:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
