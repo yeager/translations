@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:9a8a6004936ccfe5763e132c4f4347ae:l:sv",
+    "source": "Logger Objects",
+    "previous": "Logger-objekt",
+    "proposal": "Loggarobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:95632b4c8a9609e1b05804347a15ccff:l:sv",
+    "source": "Loggers have the following attributes and methods.  Note that Loggers should *NEVER* be instantiated directly, but always through the module-level function ``logging.getLogger(name)``.  Multiple calls to :func:`getLogger` with the same name will always return a reference to the same Logger object.",
+    "previous": "Loggrar har följande attribut och metoder.  Observera att loggar *ALDRIG* ska instansieras direkt, utan alltid genom funktionen ``logging.getLogger(name)`` på modulnivå.  Flera anrop till :func:`getLogger` med samma namn kommer alltid att returnera en referens till samma Logger-objekt.",
+    "proposal": "Loggare har följande attribut och metoder. Observera att loggare *ALDRIG* ska instansieras direkt, utan alltid via funktionen ``logging.getLogger(name)`` på modulnivå. Flera anrop till :func:`getLogger` med samma namn returnerar alltid en referens till samma Logger-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:01895d31fa6c378d46d4b59ac30ab660:l:sv",
+    "source": "The ``name`` is potentially a period-separated hierarchical value, like ``foo.bar.baz`` (though it could also be just plain ``foo``, for example). Loggers that are further down in the hierarchical list are children of loggers higher up in the list.  For example, given a logger with a name of ``foo``, loggers with names of ``foo.bar``, ``foo.bar.baz``, and ``foo.bam`` are all descendants of ``foo``.  In addition, all loggers are descendants of the root logger. The logger name hierarchy is analogous to the Python package hierarchy, and identical to it if you organise your loggers on a per-module basis using the recommended construction ``logging.getLogger(__name__)``.  That's because in a module, ``__name__`` is the module's name in the Python package namespace.",
+    "previous": "Namnet kan vara ett periodseparerat hierarkiskt värde, t.ex. \"foo.bar.baz\" (men det kan också vara bara \"foo\", till exempel). Loggar som ligger längre ner i den hierarkiska listan är barn till loggar högre upp i listan.  Om du till exempel har en logger med namnet ``foo``, är loggrar med namnen ``foo.bar``, ``foo.bar.baz`` och ``foo.bam`` alla ättlingar till ``foo``.  Dessutom är alla loggrar ättlingar till rotloggaren. Loggarnas namnhierarki är analog med Pythons pakethierarki, och identisk med den om du organiserar dina loggar per modul med hjälp av den rekommenderade konstruktionen ``logging.getLogger(__name__)``.  Det beror på att i en modul är ``__name__`` modulens namn i Python-paketets namnrymd.",
+    "proposal": "Namnet kan vara ett hierarkiskt värde med punkter som avskiljare, till exempel ``foo.bar.baz``, men det kan också vara enbart ``foo``. Loggare längre ned i hierarkin är barn till loggare högre upp. Om en loggare heter ``foo`` är till exempel loggarna ``foo.bar``, ``foo.bar.baz`` och ``foo.bam`` alla dess underordnade loggare. Dessutom är alla loggare underordnade rotloggaren. Loggarnas namnhierarki motsvarar Pythons pakethierarki och är identisk med den om du organiserar loggarna per modul med den rekommenderade konstruktionen ``logging.getLogger(__name__)``. Det beror på att ``__name__`` i en modul är modulens namn i Pythons paketnamnrymd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:3173e2343b72713263b33caec77507b2:l:sv",
+    "source": "This is the logger's name, and is the value that was passed to :func:`getLogger` to obtain the logger.",
+    "previous": "Detta är loggarens namn och är det värde som skickades till :func:`getLogger` för att hämta loggern.",
+    "proposal": "Detta är loggarens namn och är det värde som skickades till :func:`getLogger` för att hämta loggern.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:713dcf9113ce2c93cf82cda373e04940:l:sv",
+    "source": "This attribute should be treated as read-only.",
+    "previous": "Detta attribut bör behandlas som skrivskyddat.",
+    "proposal": "Detta attribut bör behandlas som skrivskyddat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:a9e4a2ff74a3df93900e30296678a884:l:sv",
+    "source": "The threshold of this logger, as set by the :meth:`setLevel` method.",
+    "previous": "Tröskelvärdet för denna logger, som anges med metoden :meth:`setLevel`.",
+    "proposal": "Tröskelvärdet för denna logger, som anges med metoden :meth:`setLevel`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:4df8b8684d819a00b4fc6610ec8554b7:l:sv",
+    "source": "Do not set this attribute directly - always use :meth:`setLevel`, which has checks for the level passed to it.",
+    "previous": "Ställ inte in detta attribut direkt - använd alltid :meth:`setLevel`, som kontrollerar den nivå som skickas till den.",
+    "proposal": "Ställ inte in attributet direkt. Använd alltid :meth:`setLevel`, som kontrollerar nivån som skickas till metoden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:c855d89b5a97c1ac8b78a8d30d652af4:l:sv",
+    "source": "The parent logger of this logger. It may change based on later instantiation of loggers which are higher up in the namespace hierarchy.",
+    "previous": "Den här loggarens överordnade logger. Den kan ändras beroende på senare instansiering av loggrar som ligger högre upp i namnrymdshierarkin.",
+    "proposal": "Den här loggarens överordnade logger. Den kan ändras beroende på senare instansiering av loggrar som ligger högre upp i namnrymdshierarkin.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:106bb7777fc14067e1287717831269c4:l:sv",
+    "source": "This value should be treated as read-only.",
+    "previous": "Detta värde bör behandlas som skrivskyddat.",
+    "proposal": "Detta värde bör behandlas som skrivskyddat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:3bbc50831bd5fac47c82c62631c05e8a:l:sv",
+    "source": "If this attribute evaluates to true, events logged to this logger will be passed to the handlers of higher level (ancestor) loggers, in addition to any handlers attached to this logger. Messages are passed directly to the ancestor loggers' handlers - neither the level nor filters of the ancestor loggers in question are considered.",
+    "previous": "Om detta attribut utvärderas till true, kommer händelser som loggas i denna logger att skickas till hanterare av loggrar på högre nivå (förfäder), utöver eventuella hanterare som är kopplade till denna logger. Meddelanden skickas direkt till de överordnade loggarnas hanterare - varken nivån eller filtren för de överordnade loggarna i fråga beaktas.",
+    "proposal": "Om attributet är sant skickas händelser som loggas här även till hanterarna för överordnade loggare. Meddelandena skickas direkt till de överordnade loggarnas hanterare. Varken de överordnade loggarnas nivåer eller deras filter beaktas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:4fee79e514a7eb8ae87e7a2e85a8f825:l:sv",
+    "source": "If this evaluates to false, logging messages are not passed to the handlers of ancestor loggers.",
+    "previous": "Om detta utvärderas till false, skickas inte loggarnas meddelanden till hanterarna av förfädernas loggar.",
+    "proposal": "Om värdet är falskt skickas loggmeddelanden inte till överordnade loggares hanterare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:23587ee6d60bc8710b4c08e7ad7bf75b:l:sv",
+    "source": "Spelling it out with an example: If the propagate attribute of the logger named ``A.B.C`` evaluates to true, any event logged to ``A.B.C`` via a method call such as ``logging.getLogger('A.B.C').error(...)`` will [subject to passing that logger's level and filter settings] be passed in turn to any handlers attached to loggers named ``A.B``, ``A`` and the root logger, after first being passed to any handlers attached to ``A.B.C``. If any logger in the chain ``A.B.C``, ``A.B``, ``A`` has its ``propagate`` attribute set to false, then that is the last logger whose handlers are offered the event to handle, and propagation stops at that point.",
+    "previous": "Stava ut det med ett exempel: Om propagate-attributet för loggern med namnet ``A.B.C`` utvärderas till true, kommer alla händelser som loggas till ``A.B.C`` via ett metodanrop som ``logging.getLogger('A.B.C').error(...)`` [med förbehåll för att loggarens nivå- och filterinställningar passerar] att i sin tur passera till alla hanterare som är kopplade till loggar med namnen ``A.B``, ``A`` och rotloggern, efter att först ha passerat till alla hanterare som är kopplade till ``A.B.C``. Om någon logger i kedjan ``A.B.C``, ``A.B``, ``A`` har sitt ``propagate``\\-attribut satt till false, så är det den sista loggern vars hanterare erbjuds händelsen att hantera, och spridningen stoppas vid den punkten.",
+    "proposal": "Ett exempel förtydligar detta. Om attributet propagate för loggaren ``A.B.C`` är sant skickas varje händelse som loggas till ``A.B.C`` genom exempelvis ``logging.getLogger('A.B.C').error(...)`` först till eventuella hanterare kopplade till ``A.B.C`` och sedan i tur och ordning till hanterarna för ``A.B``, ``A`` och rotloggaren, förutsatt att händelsen passerar loggarens nivå- och filterinställningar. Om någon loggare i kedjan ``A.B.C``, ``A.B``, ``A`` har attributet ``propagate`` satt till falskt blir den den sista loggare vars hanterare får händelsen. Där upphör spridningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:1a1f2a037ee3924247c5e8d004f87ab7:l:sv",
+    "source": "The constructor sets this attribute to ``True``.",
+    "previous": "Konstruktören sätter detta attribut till ``True``.",
+    "proposal": "Konstruktören sätter detta attribut till ``True``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:dfbfbb72ba782b1f5b2baaeb08de861f:l:sv",
+    "source": "If you attach a handler to a logger *and* one or more of its ancestors, it may emit the same record multiple times. In general, you should not need to attach a handler to more than one logger - if you just attach it to the appropriate logger which is highest in the logger hierarchy, then it will see all events logged by all descendant loggers, provided that their propagate setting is left set to ``True``. A common scenario is to attach handlers only to the root logger, and to let propagation take care of the rest.",
+    "previous": "Om du kopplar en hanterare till en logger *och* en eller flera av dess förfäder kan det hända att den skickar ut samma post flera gånger. I allmänhet behöver du inte koppla en hanterare till mer än en logger - om du bara kopplar den till den lämpliga logger som är högst upp i loggerhierarkin kommer den att se alla händelser som loggas av alla loggrar i nedstigande led, förutsatt att deras propagate-inställning är inställd på ``True``. Ett vanligt scenario är att bifoga hanterare endast till rotloggaren och låta spridningen ta hand om resten.",
+    "proposal": "Om du kopplar en hanterare till en loggare *och* en eller flera av dess överordnade loggare kan samma post matas ut flera gånger. I allmänhet behöver du bara koppla hanteraren till den lämpliga loggaren högst upp i hierarkin. Då får den alla händelser som loggas av underordnade loggare, förutsatt att deras propagate-inställning är kvar på ``True``. Ett vanligt sätt är att bara koppla hanterare till rotloggaren och låta spridningen sköta resten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:08ece363d111d935185857e54cfb2aaa:l:sv",
+    "source": "The list of handlers directly attached to this logger instance.",
+    "previous": "Listan över handläggare som är direkt kopplade till denna loggerinstans.",
+    "proposal": "Listan över hanterare som är direkt kopplade till denna loggarinstans.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:5be68d3bba3d56ca3c4cf76bab9e5f73:l:sv",
+    "source": "This attribute should be treated as read-only; it is normally changed via the :meth:`addHandler` and :meth:`removeHandler` methods, which use locks to ensure thread-safe operation.",
+    "previous": "Detta attribut bör behandlas som skrivskyddat; det ändras normalt via metoderna :meth:`addHandler` och :meth:`removeHandler`, som använder lås för att säkerställa trådsäker drift.",
+    "proposal": "Detta attribut bör behandlas som skrivskyddat; det ändras normalt via metoderna :meth:`addHandler` och :meth:`removeHandler`, som använder lås för att säkerställa trådsäker drift.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:9575adde16314217463c3a5778ea0cff:l:sv",
+    "source": "This attribute disables handling of any events. It is set to ``False`` in the initializer, and only changed by logging configuration code.",
+    "previous": "Detta attribut inaktiverar hantering av alla händelser. Det sätts till ``False`` i initialiseraren och ändras endast genom konfigurationskod för loggning.",
+    "proposal": "Detta attribut stänger av hanteringen av alla händelser. Det sätts till ``False`` i initialiseraren och ändras endast av kod som konfigurerar loggningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:cbb9d96304f3425fc87799e3f9bce94b:l:sv",
+    "source": "Sets the threshold for this logger to *level*. Logging messages which are less severe than *level* will be ignored; logging messages which have severity *level* or higher will be emitted by whichever handler or handlers service this logger, unless a handler's level has been set to a higher severity level than *level*.",
+    "previous": "Sätter tröskelvärdet för denna logger till *level*. Loggmeddelanden som är mindre allvarliga än *level* ignoreras; loggmeddelanden som har allvarlighetsgrad *level* eller högre kommer att skickas ut av den eller de hanterare som betjänar denna logger, såvida inte hanterarens nivå har ställts in på en högre allvarlighetsgrad än *level*.",
+    "proposal": "Sätter tröskelvärdet för denna logger till *level*. Loggmeddelanden som är mindre allvarliga än *level* ignoreras; loggmeddelanden som har allvarlighetsgrad *level* eller högre kommer att skickas ut av den eller de hanterare som betjänar denna logger, såvida inte hanterarens nivå har ställts in på en högre allvarlighetsgrad än *level*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:4ff2e9a4e35c9281e124f91ab2c42fbc:l:sv",
+    "source": "When a logger is created, the level is set to :const:`NOTSET` (which causes all messages to be processed when the logger is the root logger, or delegation to the parent when the logger is a non-root logger). Note that the root logger is created with level :const:`WARNING`.",
+    "previous": "När en logger skapas sätts nivån till :const:`NOTSET` (vilket gör att alla meddelanden behandlas när loggern är rotlogger, eller delegeras till föräldern när loggern är en icke-rotlogger). Observera att rotloggaren skapas med nivån :const:`WARNING`.",
+    "proposal": "När en logger skapas sätts nivån till :const:`NOTSET` (vilket gör att alla meddelanden behandlas när loggern är rotlogger, eller delegeras till föräldern när loggern är en icke-rotlogger). Observera att rotloggaren skapas med nivån :const:`WARNING`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:c92d7306093cb34658b4240ae3fd39ec:l:sv",
+    "source": "The term 'delegation to the parent' means that if a logger has a level of NOTSET, its chain of ancestor loggers is traversed until either an ancestor with a level other than NOTSET is found, or the root is reached.",
+    "previous": "Termen \"delegering till överordnad\" innebär att om en logger har nivån NOTSET, genomkorsas dess kedja av överordnade loggrar tills antingen en överordnad med en annan nivå än NOTSET hittas eller roten nås.",
+    "proposal": "Med ”delegering till överordnad” avses att om en loggare har nivån NOTSET genomsöks kedjan av överordnade loggare tills en loggare med en annan nivå än NOTSET hittas eller roten nås.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:88c8273cdbae33fdd35addfd2e349e67:l:sv",
+    "source": "If an ancestor is found with a level other than NOTSET, then that ancestor's level is treated as the effective level of the logger where the ancestor search began, and is used to determine how a logging event is handled.",
+    "previous": "Om en förfader hittas med en annan nivå än NOTSET, behandlas den förfaderns nivå som den effektiva nivån för den logger där förfaderssökningen började och används för att avgöra hur en logghändelse ska hanteras.",
+    "proposal": "Om en överordnad loggare med en annan nivå än NOTSET hittas används dess nivå som effektiv nivå för loggaren där sökningen började. Nivån avgör hur en logghändelse hanteras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:218b8811774bb35ba5c957252eb19703:l:sv",
+    "source": "If the root is reached, and it has a level of NOTSET, then all messages will be processed. Otherwise, the root's level will be used as the effective level.",
+    "previous": "Om roten nås och den har en nivå på NOTSET kommer alla meddelanden att behandlas. I annat fall kommer rotens nivå att användas som effektiv nivå.",
+    "proposal": "Om roten nås och den har en nivå på NOTSET kommer alla meddelanden att behandlas. I annat fall kommer rotens nivå att användas som effektiv nivå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:bf28b759b3b034e2a1221924f7b4b858:l:sv",
+    "source": "See :ref:`levels` for a list of levels.",
+    "previous": "Se :ref:`levels` för en lista över nivåer.",
+    "proposal": "Se :ref:`levels` för en lista över nivåer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:9b99c8d9564b7e8db24e6e8cae0b2158:l:sv",
+    "source": "The *level* parameter now accepts a string representation of the level such as 'INFO' as an alternative to the integer constants such as :const:`INFO`. Note, however, that levels are internally stored as integers, and methods such as e.g. :meth:`getEffectiveLevel` and :meth:`isEnabledFor` will return/expect to be passed integers.",
+    "previous": "Parametern *level* accepterar nu en strängrepresentation av nivån, t.ex. 'INFO', som ett alternativ till heltalskonstanter som :const:`INFO`. Observera dock att nivåer lagras internt som heltal, och metoder som t.ex. :meth:`getEffectiveLevel` och :meth:`isEnabledFor` returnerar/förväntar sig att få heltal skickade till sig.",
+    "proposal": "Parametern *level* accepterar nu en strängrepresentation av nivån, till exempel 'INFO', som alternativ till heltalskonstanter som :const:`INFO`. Observera dock att nivåer lagras internt som heltal och att metoder som :meth:`getEffectiveLevel` och :meth:`isEnabledFor` returnerar respektive förväntar sig heltal.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:81bbc1574457b5e2b56edb9032accac0:l:sv",
+    "source": "Indicates if a message of severity *level* would be processed by this logger. This method checks first the module-level level set by ``logging.disable(level)`` and then the logger's effective level as determined by :meth:`getEffectiveLevel`.",
+    "previous": "Anger om ett meddelande med allvarlighetsgrad *level* skulle behandlas av denna logger. Den här metoden kontrollerar först nivån på modulnivå som anges av ``logging.disable(level)`` och sedan loggarens effektiva nivå som bestäms av :meth:`getEffectiveLevel`.",
+    "proposal": "Anger om ett meddelande med allvarlighetsgrad *level* skulle behandlas av denna logger. Den här metoden kontrollerar först nivån på modulnivå som anges av ``logging.disable(level)`` och sedan loggarens effektiva nivå som bestäms av :meth:`getEffectiveLevel`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:3e4be97327a039185bde62678dc4cc07:l:sv",
+    "source": "Indicates the effective level for this logger. If a value other than :const:`NOTSET` has been set using :meth:`setLevel`, it is returned. Otherwise, the hierarchy is traversed towards the root until a value other than :const:`NOTSET` is found, and that value is returned. The value returned is an integer, typically one of :const:`logging.DEBUG`, :const:`logging.INFO` etc.",
+    "previous": "Anger den effektiva nivån för denna logger. Om ett annat värde än :const:`NOTSET` har angetts med :meth:`setLevel`, returneras det. I annat fall genomkorsas hierarkin mot roten tills ett annat värde än :const:`NOTSET` hittas, och det värdet returneras. Värdet som returneras är ett heltal, vanligtvis ett av :const:`logging.DEBUG`, :const:`logging.INFO` etc.",
+    "proposal": "Anger den effektiva nivån för denna logger. Om ett annat värde än :const:`NOTSET` har angetts med :meth:`setLevel`, returneras det. I annat fall genomkorsas hierarkin mot roten tills ett annat värde än :const:`NOTSET` hittas, och det värdet returneras. Värdet som returneras är ett heltal, vanligtvis ett av :const:`logging.DEBUG`, :const:`logging.INFO` etc.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:d8a6e9d4716e2eca69ee0b4d173a2a49:l:sv",
+    "source": "Returns a logger which is a descendant to this logger, as determined by the suffix. Thus, ``logging.getLogger('abc').getChild('def.ghi')`` would return the same logger as would be returned by ``logging.getLogger('abc.def.ghi')``. This is a convenience method, useful when the parent logger is named using e.g. ``__name__`` rather than a literal string.",
+    "previous": "Returnerar en logger som är en ättling till denna logger, vilket bestäms av suffixet. Således skulle ``logging.getLogger('abc').getChild('def.ghi')`` returnera samma logger som skulle returneras av ``logging.getLogger('abc.def.ghi')``. Detta är en bekvämlighetsmetod som är användbar när den överordnade loggern namnges med t.ex. ``__name__`` i stället för en bokstavlig sträng.",
+    "proposal": "Returnerar en logger som är en ättling till denna logger, vilket bestäms av suffixet. Således skulle ``logging.getLogger('abc').getChild('def.ghi')`` returnera samma logger som skulle returneras av ``logging.getLogger('abc.def.ghi')``. Detta är en bekvämlighetsmetod som är användbar när den överordnade loggern namnges med t.ex. ``__name__`` i stället för en bokstavlig sträng.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:5b7b756bec963b0039a56bfe92298f81:l:sv",
+    "source": "Returns a set of loggers which are immediate children of this logger. So for example ``logging.getLogger().getChildren()`` might return a set containing loggers named ``foo`` and ``bar``, but a logger named ``foo.bar`` wouldn't be included in the set. Likewise, ``logging.getLogger('foo').getChildren()`` might return a set including a logger named ``foo.bar``, but it wouldn't include one named ``foo.bar.baz``.",
+    "previous": "Returnerar en uppsättning loggrar som är omedelbara barn till denna logger. Så till exempel kan ``logging.getLogger().getChildren()`` returnera en uppsättning som innehåller loggrar med namnen ``foo`` och ``bar``, men en logger med namnet ``foo.bar`` skulle inte ingå i uppsättningen. På samma sätt kan ``logging.getLogger('foo').getChildren()`` returnera en uppsättning som innehåller en logger med namnet ``foo.bar``, men den skulle inte innehålla en med namnet ``foo.bar.baz``.",
+    "proposal": "Returnerar en uppsättning loggrar som är omedelbara barn till denna logger. Så till exempel kan ``logging.getLogger().getChildren()`` returnera en uppsättning som innehåller loggrar med namnen ``foo`` och ``bar``, men en logger med namnet ``foo.bar`` skulle inte ingå i uppsättningen. På samma sätt kan ``logging.getLogger('foo').getChildren()`` returnera en uppsättning som innehåller en logger med namnet ``foo.bar``, men den skulle inte innehålla en med namnet ``foo.bar.baz``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:90a2251b8e4a660b34e2ada12d329de0:l:sv",
+    "source": "Logs a message with level :const:`DEBUG` on this logger. The *msg* is the message format string, and the *args* are the arguments which are merged into *msg* using the string formatting operator. (Note that this means that you can use keywords in the format string, together with a single dictionary argument.) No % formatting operation is performed on *msg* when no *args* are supplied.",
+    "previous": "Loggar ett meddelande med nivån :const:`DEBUG` på den här loggern. *msg* är meddelandets formatsträng och *args* är de argument som slås samman till *msg* med hjälp av strängformateringsoperatorn. (Observera att detta innebär att du kan använda nyckelord i formatsträngen tillsammans med ett enda ordboksargument) Ingen % formatering utförs på *msg* när inga *args* anges.",
+    "proposal": "Loggar ett meddelande med nivån :const:`DEBUG` på den här loggaren. *msg* är meddelandets formatsträng och *args* är argumenten som förs in i *msg* med strängformateringsoperatorn. Det innebär att du kan använda nyckelord i formatsträngen tillsammans med ett enda ordboksargument. Ingen %-formatering utförs på *msg* om inga *args* anges.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:3e98f588a5891673596b0b15a13fff9f:l:sv",
+    "source": "There are four keyword arguments in *kwargs* which are inspected: *exc_info*, *stack_info*, *stacklevel* and *extra*.",
+    "previous": "Det finns fyra nyckelordsargument i *kwargs* som inspekteras: *exc_info*, *stack_info*, *stacklevel* och *extra*.",
+    "proposal": "Det finns fyra nyckelordsargument i *kwargs* som inspekteras: *exc_info*, *stack_info*, *stacklevel* och *extra*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:0a5be17a5d8536f3a430fdb2b42abb76:l:sv",
+    "source": "If *exc_info* does not evaluate as false, it causes exception information to be added to the logging message. If an exception tuple (in the format returned by :func:`sys.exc_info`) or an exception instance is provided, it is used; otherwise, :func:`sys.exc_info` is called to get the exception information.",
+    "previous": "Om *exc_info* inte utvärderas som false, läggs information om undantaget till i loggmeddelandet. Om en undantagstupel (i det format som returneras av :func:`sys.exc_info`) eller en undantagsinstans tillhandahålls, används den; annars anropas :func:`sys.exc_info` för att hämta undantagsinformationen.",
+    "proposal": "Om *exc_info* inte utvärderas som false, läggs information om undantaget till i loggmeddelandet. Om en undantagstupel (i det format som returneras av :func:`sys.exc_info`) eller en undantagsinstans tillhandahålls, används den; annars anropas :func:`sys.exc_info` för att hämta undantagsinformationen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:0dc4848d5bc4a4b29630bc47a0e40325:l:sv",
+    "source": "The second optional keyword argument is *stack_info*, which defaults to ``False``. If true, stack information is added to the logging message, including the actual logging call. Note that this is not the same stack information as that displayed through specifying *exc_info*: The former is stack frames from the bottom of the stack up to the logging call in the current thread, whereas the latter is information about stack frames which have been unwound, following an exception, while searching for exception handlers.",
+    "previous": "Det andra valfria nyckelordsargumentet är *stack_info*, som har standardvärdet ``False``. Om det är sant läggs stackinformation till i loggmeddelandet, inklusive det faktiska loggningsanropet. Observera att detta inte är samma stackinformation som den som visas om du anger *exc_info*: Den förstnämnda är stapelramar från botten av stacken fram till loggningsanropet i den aktuella tråden, medan den sistnämnda är information om stapelramar som har rullats upp efter ett undantag när man söker efter undantagshanterare.",
+    "proposal": "Det andra valfria nyckelordsargumentet är *stack_info*, som har standardvärdet ``False``. Om det är sant läggs stackinformation till i loggmeddelandet, inklusive själva loggningsanropet. Detta är inte samma stackinformation som visas när *exc_info* anges. Den förra omfattar stackramarna från stackens botten fram till loggningsanropet i den aktuella tråden. Den senare gäller de stackramar som har avvecklats under sökningen efter undantagshanterare när ett undantag har inträffat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:caa792f95158ab9cde7914a60755f360:l:sv",
+    "source": "You can specify *stack_info* independently of *exc_info*, e.g. to just show how you got to a certain point in your code, even when no exceptions were raised. The stack frames are printed following a header line which says:",
+    "previous": "Du kan ange *stack_info* oberoende av *exc_info*, t.ex. om du bara vill visa hur du kom till en viss punkt i din kod, även om inga undantag uppstod. Stackramarna skrivs ut efter en rubrikrad som säger:",
+    "proposal": "Du kan ange *stack_info* oberoende av *exc_info*, t.ex. om du bara vill visa hur du kom till en viss punkt i din kod, även om inga undantag uppstod. Stackramarna skrivs ut efter en rubrikrad som säger:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:427d5f99405bc66c4cda93f6f62b0832:l:sv",
+    "source": "Stack (most recent call last):",
+    "previous": "Stack (senaste anropet senast):",
+    "proposal": "Stack (most recent call last):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:aa1f3326f8312efa9969b58ff07bc3b0:l:sv",
+    "source": "This mimics the ``Traceback (most recent call last):`` which is used when displaying exception frames.",
+    "previous": "Detta efterliknar ``Traceback (most recent call last):`` som används vid visning av undantagsramar.",
+    "proposal": "Detta efterliknar ``Traceback (most recent call last):`` som används vid visning av undantagsramar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:3f3f60a4a5f819535f4c312e814d44af:l:sv",
+    "source": "The third optional keyword argument is *stacklevel*, which defaults to ``1``. If greater than 1, the corresponding number of stack frames are skipped when computing the line number and function name set in the :class:`LogRecord` created for the logging event. This can be used in logging helpers so that the function name, filename and line number recorded are not the information for the helper function/method, but rather its caller. The name of this parameter mirrors the equivalent one in the :mod:`warnings` module.",
+    "previous": "Det tredje valfria nyckelordsargumentet är *stacklevel*, som har standardvärdet ``1``. Om det är större än 1 hoppas motsvarande antal stack frames över vid beräkning av radnummer och funktionsnamn som anges i :class:`LogRecord` som skapats för loggningshändelsen. Detta kan användas i hjälpfunktioner för loggning så att det funktionsnamn, filnamn och radnummer som registreras inte är information för hjälpfunktionen/metoden, utan för den som anropar den. Namnet på denna parameter speglar motsvarande parameter i modulen :mod:`warnings`.",
+    "proposal": "Det tredje valfria nyckelordsargumentet är *stacklevel*, som har standardvärdet ``1``. Om värdet är större än 1 hoppas motsvarande antal stackramar över när radnumret och funktionsnamnet i :class:`LogRecord` beräknas för logghändelsen. I hjälpfunktioner för loggning kan detta användas så att det registrerade funktionsnamnet, filnamnet och radnumret gäller den som anropar hjälpfunktionen eller metoden. Parameterns namn motsvarar namnet på parametern i modulen :mod:`warnings`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:92bd400f65a781e29ee6a618193bffa2:l:sv",
+    "source": "The fourth keyword argument is *extra* which can be used to pass a dictionary which is used to populate the :attr:`~object.__dict__` of the :class:`LogRecord` created for the logging event with user-defined attributes. These custom attributes can then be used as you like. For example, they could be incorporated into logged messages. For example::",
+    "previous": "Det fjärde nyckelordsargumentet är *extra* som kan användas för att skicka en ordbok som används för att fylla i :attr:`~object.__dict__` i :class:`LogRecord` som skapats för loggningshändelsen med användardefinierade attribut. Dessa anpassade attribut kan sedan användas som du vill. De kan t.ex. införlivas i loggade meddelanden. Till exempel::",
+    "proposal": "Det fjärde nyckelordsargumentet är *extra*. Med det kan du skicka en ordbok vars användardefinierade attribut läggs in i :attr:`~object.__dict__` för den :class:`LogRecord` som skapas för logghändelsen. Dessa attribut kan sedan användas efter behov, till exempel i loggade meddelanden. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:6d8618ac02e1fc5f7da9e62d5c90a025:l:sv",
+    "source": "FORMAT = '%(asctime)s %(clientip)-15s %(user)-8s %(message)s'\nlogging.basicConfig(format=FORMAT)\nd = {'clientip': '192.168.0.1', 'user': 'fbloggs'}\nlogger = logging.getLogger('tcpserver')\nlogger.warning('Protocol problem: %s', 'connection reset', extra=d)",
+    "previous": "FORMAT = '%(asctime)s %(clientip)-15s %(user)-8s %(message)s'\nlogging.basicConfig(format=FORMAT)\nd = {'clientip': '192.168.0.1', 'user': 'fbloggs'}\nlogger = logging.getLogger('tcpserver')\nlogger.warning('Protocol problem: %s', 'connection reset', extra=d)",
+    "proposal": "FORMAT = '%(asctime)s %(clientip)-15s %(user)-8s %(message)s'\nlogging.basicConfig(format=FORMAT)\nd = {'clientip': '192.168.0.1', 'user': 'fbloggs'}\nlogger = logging.getLogger('tcpserver')\nlogger.warning('Protocol problem: %s', 'connection reset', extra=d)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:48fe572e2034404b914e580711c1c3da:l:sv",
+    "source": "would print something like",
+    "previous": "skulle skriva ut något i stil med",
+    "proposal": "skulle skriva ut något i stil med",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging:s:736ce35b1ce9ac99585398bebc7b716a:l:sv",
+    "source": "2006-02-08 22:20:02,165 192.168.0.1 fbloggs  Protocol problem: connection reset",
+    "previous": "2006-02-08 22:20:02,165 192.168.0.1 fbloggs  Protocol problem: connection reset",
+    "proposal": "2006-02-08 22:20:02,165 192.168.0.1 fbloggs  Protocol problem: connection reset",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
