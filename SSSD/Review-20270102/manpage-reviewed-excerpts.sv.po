@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: sssd-docs 2.3.0\n"
 "Report-Msgid-Bugs-To: sssd-devel@redhat.com\n"
 "POT-Creation-Date: 2026-12-21 17:22+0000\n"
-"PO-Revision-Date: 2027-01-02 12:35+0000\n"
+"PO-Revision-Date: 2027-01-02 12:40+0000\n"
 "Last-Translator: Daniel Nylander <po@danielnylander.se>\n"
 "Language-Team: Swedish <https://translate.fedoraproject.org/projects/sssd/sssd-manpage-master/sv/>\n"
 "Language: sv\n"
@@ -826,6 +826,12 @@ msgstr ""
 
 #. type: Content of:
 #. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ad.5.xml:238
+msgid "Enables DNS sites - location based service discovery."
+msgstr "Aktiverar DNS-platser, det vill säga platsbaserad tjänsteupptäckt."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
 #: sssd-ipa.5.xml:264
 msgid ""
 "This option should be False in most IPA deployments as the IPA server "
@@ -906,6 +912,86 @@ msgid ""
 msgstr ""
 "Detta är valfritt om automatisk identifiering är aktiverad. Mer information "
 "om tjänsteupptäckt finns i avsnittet <quote>TJÄNSTEUPPTÄCKT</quote>."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ad.5.xml:226
+msgid ""
+"This field is used to determine the host principal in use in the keytab and "
+"to perform dynamic DNS updates. It must match the hostname for which the "
+"keytab was issued."
+msgstr ""
+"Fältet används för att fastställa det värdprincipal som används i keytab och"
+" för att utföra dynamiska DNS-uppdateringar. Det måste stämma med det "
+"värdnamn som keytab utfärdades för."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ad.5.xml:242
+msgid ""
+"If true and service discovery (see Service Discovery paragraph at the bottom"
+" of the man page)  is enabled, the SSSD will first attempt to discover the "
+"Active Directory server to connect to using the Active Directory Site "
+"Discovery and fall back to the DNS SRV records if no AD site is found. The "
+"DNS SRV configuration, including the discovery domain, is used during site "
+"discovery as well."
+msgstr ""
+"Om true och tjänsteupptäckt (se stycket Tjänsteupptäckt längst ned på "
+"manualsidan) är aktiverade försöker SSSD först identifiera den Active "
+"Directory-server som den ska ansluta till med Active Directory Site "
+"Discovery. Om ingen AD-plats hittas används DNS SRV-posterna i stället. DNS "
+"SRV-konfigurationen, inklusive identifieringsdomänen, används även vid "
+"platsidentifiering."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ad.5.xml:304
+msgid ""
+"The most specific match is always used. For example, if the option specified"
+" filter for a domain the user is a member of and a global filter, the per-"
+"domain filter would be applied.  If there are more matches with the same "
+"specification, the first one is used."
+msgstr ""
+"Den mest specifika matchningen används alltid. Om alternativet exempelvis "
+"anger både ett filter för en domän som användaren tillhör och ett globalt "
+"filter tillämpas det domänspecifika filtret. Om flera matchningar har samma "
+"specifikation används den första."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ad.5.xml:393
+msgid ""
+"Please note that current version of SSSD does not support Active Directory's"
+" built-in groups.  Built-in groups (such as Administrators with SID "
+"S-1-5-32-544) in GPO access control rules will be ignored by SSSD.  See "
+"upstream issue tracker https://github.com/SSSD/sssd/issues/5063 ."
+msgstr ""
+"Observera att den aktuella versionen av SSSD inte stöder Active Directorys "
+"inbyggda grupper. Inbyggda grupper (som Administrators med SID S-1-5-32-544)"
+" i GPO-regler för åtkomststyrning ignoreras av SSSD. Se projektets "
+"ärendehanterare: https://github.com/SSSD/sssd/issues/5063."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para><itemizedlist><listitem><para>
+#: sssd-ad.5.xml:459
+msgid ""
+"disabled: GPO-based access control rules are neither evaluated nor enforced."
+msgstr ""
+"disabled: GPO-baserade regler för åtkomststyrning varken utvärderas eller "
+"tillämpas."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para><itemizedlist><listitem><para>
+#: sssd-ad.5.xml:471
+msgid ""
+"permissive: GPO-based access control rules are evaluated, but not enforced."
+"  Instead, a syslog message will be emitted indicating that the user would "
+"have been denied access if this option's value were set to enforcing."
+msgstr ""
+"permissive: GPO-baserade regler för åtkomststyrning utvärderas, men "
+"tillämpas inte. I stället skrivs ett syslog-meddelande som anger att "
+"användaren skulle ha nekats åtkomst om alternativet vore inställt på "
+"enforcing."
 
 #. type: Content of:
 #. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
