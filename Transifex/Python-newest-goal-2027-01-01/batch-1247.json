@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:4797cd19f8dcf6f9c7640a430251cf37:l:sv",
+    "source": "The name of an existing application archive file, or a :term:`path-like object` referring to such a file, in which case the file is copied to the target (modifying it to reflect the value given for the *interpreter* argument).  The file name should include the ``.pyz`` extension, if required.",
+    "previous": "Namnet på en befintlig applikationsarkivfil eller ett :term:`path-like object` som hänvisar till en sådan fil, varvid filen kopieras till målet (och ändras så att den återspeglar det värde som anges för argumentet *interpreter*).  Filnamnet bör innehålla tillägget ``.pyz``, om så krävs.",
+    "proposal": "Namnet på en befintlig applikationsarkivfil eller ett :term:`path-like object` som hänvisar till en sådan fil, varvid filen kopieras till målet (och ändras så att den återspeglar det värde som anges för argumentet *interpreter*).  Filnamnet bör innehålla tillägget ``.pyz``, om så krävs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:0c9a23efab8896f7882cb3ccad8420cb:l:sv",
+    "source": "A file object open for reading in bytes mode.  The content of the file should be an application archive, and the file object is assumed to be positioned at the start of the archive.",
+    "previous": "Ett filobjekt som är öppet för läsning i bytesläge.  Filens innehåll bör vara ett applikationsarkiv, och filobjektet antas vara placerat i början av arkivet.",
+    "proposal": "Ett filobjekt som är öppet för läsning i bytesläge.  Filens innehåll bör vara ett applikationsarkiv, och filobjektet antas vara placerat i början av arkivet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:5831c5d5f814497dbd07098c4c97147a:l:sv",
+    "source": "The *target* argument determines where the resulting archive will be written:",
+    "previous": "Argumentet *target* bestämmer var det resulterande arkivet ska skrivas:",
+    "proposal": "Argumentet *target* bestämmer var det resulterande arkivet ska skrivas:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:72436420d4774b6773adb63459e0b986:l:sv",
+    "source": "If it is the name of a file, or a :term:`path-like object`, the archive will be written to that file.",
+    "previous": "Om det är namnet på en fil, eller ett :term:`path-like object`, skrivs arkivet till den filen.",
+    "proposal": "Om det är namnet på en fil, eller ett :term:`path-like object`, skrivs arkivet till den filen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:53d8a14cd2ef1400980414714c6d2d89:l:sv",
+    "source": "If it is an open file object, the archive will be written to that file object, which must be open for writing in bytes mode.",
+    "previous": "Om det är ett öppet filobjekt kommer arkivet att skrivas till det filobjektet, som måste vara öppet för skrivning i bytesläge.",
+    "proposal": "Om det är ett öppet filobjekt kommer arkivet att skrivas till det filobjektet, som måste vara öppet för skrivning i bytesläge.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:cfc5dca73f1c0b5b8e0ef28b5a1b6866:l:sv",
+    "source": "If the target is omitted (or ``None``), the source must be a directory and the target will be a file with the same name as the source, with a ``.pyz`` extension added.",
+    "previous": "Om målet utelämnas (eller ``None``) måste källan vara en katalog och målet kommer att vara en fil med samma namn som källan, med tillägget ``.pyz``.",
+    "proposal": "Om målet utelämnas (eller ``None``) måste källan vara en katalog och målet kommer att vara en fil med samma namn som källan, med tillägget ``.pyz``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:9da00d5d8f945b9876c20e3449e1ca66:l:sv",
+    "source": "The *interpreter* argument specifies the name of the Python interpreter with which the archive will be executed.  It is written as a \"shebang\" line at the start of the archive.  On POSIX, this will be interpreted by the OS, and on Windows it will be handled by the Python launcher.  Omitting the *interpreter* results in no shebang line being written.  If an interpreter is specified, and the target is a filename, the executable bit of the target file will be set.",
+    "previous": "Argumentet *interpreter* anger namnet på den Python-tolk som arkivet ska köras med.  Det skrivs som en \"shebang\"-rad i början av arkivet.  På POSIX tolkas detta av operativsystemet, och på Windows hanteras det av Python-startprogrammet.  Om *tolk* utelämnas skrivs ingen shebang-rad.  Om en tolk anges och målet är ett filnamn, kommer den körbara biten i målfilen att sättas.",
+    "proposal": "Argumentet *interpreter* anger namnet på den Python-tolk som arkivet ska köras med.  Det skrivs som en \"shebang\"-rad i början av arkivet.  På POSIX tolkas detta av operativsystemet, och på Windows hanteras det av Python-startprogrammet.  Om *interpreter* utelämnas skrivs ingen shebang-rad.  Om en tolk anges och målet är ett filnamn, kommer målfilens körbarhetsbit att sättas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:8c7b147055edf76c695ccb0388f05144:l:sv",
+    "source": "The *main* argument specifies the name of a callable which will be used as the main program for the archive.  It can only be specified if the source is a directory, and the source does not already contain a ``__main__.py`` file.  The *main* argument should take the form \"pkg.module:callable\" and the archive will be run by importing \"pkg.module\" and executing the given callable with no arguments.  It is an error to omit *main* if the source is a directory and does not contain a ``__main__.py`` file, as otherwise the resulting archive would not be executable.",
+    "previous": "Argumentet *main* anger namnet på en anropbar fil som kommer att användas som huvudprogram för arkivet.  Det kan bara anges om källan är en katalog och om källan inte redan innehåller en fil med namnet ``__main__.py``.  Argumentet *main* bör ha formen \"pkg.module:callable\" och arkivet kommer att köras genom att importera \"pkg.module\" och köra den angivna callable utan argument.  Det är ett fel att utelämna *main* om källan är en katalog och inte innehåller filen ``__main__.py``, eftersom det resulterande arkivet annars inte skulle vara körbart.",
+    "proposal": "Argumentet *main* anger namnet på ett anropbart objekt som kommer att användas som huvudprogram för arkivet.  Det kan bara anges om källan är en katalog och om källan inte redan innehåller en fil med namnet ``__main__.py``.  Argumentet *main* bör ha formen \"pkg.module:callable\" och arkivet kommer att köras genom att importera \"pkg.module\" och köra det angivna anropbara objektet utan argument.  Det är ett fel att utelämna *main* om källan är en katalog och inte innehåller filen ``__main__.py``, eftersom det resulterande arkivet annars inte skulle vara körbart.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:87408bc3eb811c5442fd0b98e7bbcd8a:l:sv",
+    "source": "The optional *filter* argument specifies a callback function that is passed a Path object representing the path to the file being added (relative to the source directory).  It should return ``True`` if the file is to be added.",
+    "previous": "Det valfria argumentet *filter* anger en callback-funktion som får ett Path-objekt som representerar sökvägen till den fil som ska läggas till (i förhållande till källkatalogen).  Den ska returnera ``True`` om filen ska läggas till.",
+    "proposal": "Det valfria argumentet *filter* anger en callback-funktion som får ett Path-objekt som representerar sökvägen till den fil som ska läggas till (i förhållande till källkatalogen).  Den ska returnera ``True`` om filen ska läggas till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:383b42cc7ec19d01bb591a19380d4302:l:sv",
+    "source": "The optional *compressed* argument determines whether files are compressed.  If set to ``True``, files in the archive are compressed with the deflate method; otherwise, files are stored uncompressed. This argument has no effect when copying an existing archive.",
+    "previous": "Det valfria argumentet *compressed* avgör om filerna ska komprimeras.  Om värdet är ``True`` komprimeras filerna i arkivet med deflate-metoden, annars lagras filerna okomprimerade. Detta argument har ingen effekt vid kopiering av ett befintligt arkiv.",
+    "proposal": "Det valfria argumentet *compressed* avgör om filerna ska komprimeras.  Om värdet är ``True`` komprimeras filerna i arkivet med deflate-metoden, annars lagras filerna okomprimerade. Detta argument har ingen effekt vid kopiering av ett befintligt arkiv.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:ef1be54407d3be780ca0d49aa96ce6ba:l:sv",
+    "source": "If a file object is specified for *source* or *target*, it is the caller's responsibility to close it after calling create_archive.",
+    "previous": "Om ett filobjekt anges för *source* eller *target* är det anroparens ansvar att stänga det efter anropet av create_archive.",
+    "proposal": "Om ett filobjekt anges för *source* eller *target* är det anroparens ansvar att stänga det efter anropet av create_archive.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:a0d321a618a8b75bee96c8bc7ed05f05:l:sv",
+    "source": "When copying an existing archive, file objects supplied only need ``read`` and ``readline``, or ``write`` methods.  When creating an archive from a directory, if the target is a file object it will be passed to the ``zipfile.ZipFile`` class, and must supply the methods needed by that class.",
+    "previous": "Vid kopiering av ett befintligt arkiv behöver filobjekt som levereras endast metoderna ``read`` och ``readline`` eller ``write``.  När du skapar ett arkiv från en katalog, om målet är ett filobjekt, kommer det att skickas till klassen ``zipfile.ZipFile``, och måste tillhandahålla de metoder som behövs av den klassen.",
+    "proposal": "Vid kopiering av ett befintligt arkiv behöver de angivna filobjekten bara metoderna ``read`` och ``readline``, eller ``write``. När ett arkiv skapas från en katalog och målet är ett filobjekt skickas det till klassen ``zipfile.ZipFile`` och måste tillhandahålla de metoder som klassen behöver.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:a370a0918d10b5a5e7e3f079c74f7a0c:l:sv",
+    "source": "Added the *filter* and *compressed* parameters.",
+    "previous": "Parametrarna *filter* och *compressed* har lagts till.",
+    "proposal": "Parametrarna *filter* och *compressed* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:5e13c445712fe7893285e059c5eed521:l:sv",
+    "source": "Return the interpreter specified in the ``#!`` line at the start of the archive.  If there is no ``#!`` line, return :const:`None`. The *archive* argument can be a filename or a file-like object open for reading in bytes mode.  It is assumed to be at the start of the archive.",
+    "previous": "Returnera tolken som anges i raden ``#!`` i början av arkivet. Om det inte finns någon rad ``#!``, returnera :const:`None`. Argumentet *archive* kan vara ett filnamn eller ett fil-liknande objekt som är öppet för läsning i byte-läge. Det antas vara i början av arkivet.",
+    "proposal": "Returnera tolken som anges i raden ``#!`` i början av arkivet. Om det inte finns någon rad ``#!``, returnera :const:`None`. Argumentet *archive* kan vara ett filnamn eller ett filliknande objekt som är öppet för läsning i bytesläge. Det antas vara i början av arkivet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:fd05d7f6bfc90e815087880e8e915b43:l:sv",
+    "source": "Examples",
+    "previous": "Exempel",
+    "proposal": "Exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:2829b1c651410f4bd77cb7090f60a95a:l:sv",
+    "source": "Pack up a directory into an archive, and run it.",
+    "previous": "Packa ihop en katalog till ett arkiv och kör det.",
+    "proposal": "Packa ihop en katalog till ett arkiv och kör det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:b4f4c792085e4e602acf969c088d6699:l:sv",
+    "source": "$ python -m zipapp myapp\n$ python myapp.pyz\n<output from myapp>",
+    "previous": "$ python -m zipapp myapp\n$ python myapp.pyz\n<output from myapp>",
+    "proposal": "$ python -m zipapp myapp\n$ python myapp.pyz\n<output from myapp>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:303755892fa3c216afe3ddf632410d8a:l:sv",
+    "source": "The same can be done using the :func:`create_archive` function::",
+    "previous": "Samma sak kan göras med hjälp av funktionen :func:`create_archive`::",
+    "proposal": "Samma sak kan göras med hjälp av funktionen :func:`create_archive`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:97a6f8c780fda3050ea303801d9d0c75:l:sv",
+    "source": "To make the application directly executable on POSIX, specify an interpreter to use.",
+    "previous": "Om du vill att programmet ska kunna köras direkt på POSIX anger du en tolk som ska användas.",
+    "proposal": "Om du vill att programmet ska kunna köras direkt på POSIX anger du en tolk som ska användas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:b1d33871081e7ad7915b7d0f2c2a069d:l:sv",
+    "source": "$ python -m zipapp myapp -p \"/usr/bin/env python\"\n$ ./myapp.pyz\n<output from myapp>",
+    "previous": "$ python -m zipapp myapp -p \"/usr/bin/env python\"\n$ ./myapp.pyz\n<output from myapp>",
+    "proposal": "$ python -m zipapp myapp -p \"/usr/bin/env python\"\n$ ./myapp.pyz\n<output from myapp>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:657a6ae865201ddb44a16eb038feee4b:l:sv",
+    "source": "To replace the shebang line on an existing archive, create a modified archive using the :func:`create_archive` function::",
+    "previous": "För att ersätta shebang-raden i ett befintligt arkiv, skapa ett modifierat arkiv med hjälp av :func:`create_archive`\\-funktionen::",
+    "proposal": "För att ersätta shebang-raden i ett befintligt arkiv skapar du ett modifierat arkiv med hjälp av funktionen :func:`create_archive`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:5d10812cefe44f17a0fbcb9bc6b98d1c:l:sv",
+    "source": "To update the file in place, do the replacement in memory using a :class:`~io.BytesIO` object, and then overwrite the source afterwards.  Note that there is a risk when overwriting a file in place that an error will result in the loss of the original file.  This code does not protect against such errors, but production code should do so.  Also, this method will only work if the archive fits in memory::",
+    "previous": "Om du vill uppdatera filen på plats gör du ersättningen i minnet med hjälp av ett :class:`~io.BytesIO`\\-objekt och skriver sedan över källan efteråt.  Observera att det finns en risk när du skriver över en fil på plats att ett fel leder till att originalfilen går förlorad.  Den här koden skyddar inte mot sådana fel, men produktionskoden bör göra det.  Dessutom fungerar denna metod endast om arkivet ryms i memory::",
+    "proposal": "Om du vill uppdatera filen på plats gör du ersättningen i minnet med hjälp av ett objekt av klassen :class:`~io.BytesIO` och skriver sedan över källan efteråt.  Observera att det finns en risk när du skriver över en fil på plats att ett fel leder till att originalfilen går förlorad.  Den här koden skyddar inte mot sådana fel, men produktionskoden bör göra det.  Dessutom fungerar denna metod endast om arkivet ryms i minnet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:c32adeb1b1c3889c4fe637b55ae83f32:l:sv",
+    "source": "Specifying the Interpreter",
+    "previous": "Specificering av tolkprogrammet",
+    "proposal": "Ange tolken",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:e72862521a0ea89851a04435b5fe7e7c:l:sv",
+    "source": "Note that if you specify an interpreter and then distribute your application archive, you need to ensure that the interpreter used is portable.  The Python launcher for Windows supports most common forms of POSIX ``#!`` line, but there are other issues to consider:",
+    "previous": "Observera att om du anger en tolk och sedan distribuerar ditt programarkiv måste du se till att den tolk som används är portabel.  Python-startprogrammet för Windows stöder de vanligaste formerna av POSIX ``#!``\\-raden, men det finns andra problem att ta hänsyn till:",
+    "proposal": "Observera att om du anger en tolk och sedan distribuerar ditt programarkiv måste du se till att den tolk som används är portabel.  Python-startprogrammet för Windows stöder de vanligaste formerna av POSIX ``#!``-raden, men det finns andra problem att ta hänsyn till:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:3e2069800f9d78abfd3d5dff51daf248:l:sv",
+    "source": "If you use \"/usr/bin/env python\" (or other forms of the \"python\" command, such as \"/usr/bin/python\"), you need to consider that your users may have either Python 2 or Python 3 as their default, and write your code to work under both versions.",
+    "previous": "Om du använder \"/usr/bin/env python\" (eller andra former av kommandot \"python\", till exempel \"/usr/bin/python\") måste du tänka på att dina användare kan ha antingen Python 2 eller Python 3 som standard, och skriva din kod så att den fungerar under båda versionerna.",
+    "proposal": "Om du använder \"/usr/bin/env python\" (eller andra former av kommandot \"python\", till exempel \"/usr/bin/python\") måste du tänka på att dina användare kan ha antingen Python 2 eller Python 3 som standard, och skriva din kod så att den fungerar under båda versionerna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:11fd78c9f09ae9a28d8d104712c6cad1:l:sv",
+    "source": "If you use an explicit version, for example \"/usr/bin/env python3\" your application will not work for users who do not have that version.  (This may be what you want if you have not made your code Python 2 compatible).",
+    "previous": "Om du använder en explicit version, t.ex. \"/usr/bin/env python3\", kommer din applikation inte att fungera för användare som inte har den versionen.  (Detta kan vara vad du vill om du inte har gjort din kod Python 2-kompatibel).",
+    "proposal": "Om du använder en explicit version, t.ex. \"/usr/bin/env python3\", kommer din applikation inte att fungera för användare som inte har den versionen.  (Detta kan vara vad du vill om du inte har gjort din kod Python 2-kompatibel.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:235f81d3c1180567efb8fd6f3c60bf2a:l:sv",
+    "source": "There is no way to say \"python X.Y or later\", so be careful of using an exact version like \"/usr/bin/env python3.4\" as you will need to change your shebang line for users of Python 3.5, for example.",
+    "previous": "Det finns inget sätt att säga \"python X.Y eller senare\", så var försiktig med att använda en exakt version som \"/usr/bin/env python3.4\" eftersom du kommer att behöva ändra din shebang-rad för användare av Python 3.5, till exempel.",
+    "proposal": "Det finns inget sätt att säga \"python X.Y eller senare\", så var försiktig med att använda en exakt version som \"/usr/bin/env python3.4\" eftersom du kommer att behöva ändra din shebang-rad för användare av Python 3.5, till exempel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:74375d8ec275af21869c5b7b89bbe40d:l:sv",
+    "source": "Typically, you should use an \"/usr/bin/env python2\" or \"/usr/bin/env python3\", depending on whether your code is written for Python 2 or 3.",
+    "previous": "Vanligtvis bör du använda en \"/usr/bin/env python2\" eller \"/usr/bin/env python3\", beroende på om din kod är skriven för Python 2 eller 3.",
+    "proposal": "Vanligtvis bör du använda en \"/usr/bin/env python2\" eller \"/usr/bin/env python3\", beroende på om din kod är skriven för Python 2 eller 3.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:6c489f3f1d2c48fa75b8f2025c79b7e9:l:sv",
+    "source": "Creating Standalone Applications with zipapp",
+    "previous": "Skapa fristående program med zipapp",
+    "proposal": "Skapa fristående program med zipapp",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:c3a06e05d65e86922fce86615f2314f2:l:sv",
+    "source": "The steps to create a standalone archive are as follows:",
+    "previous": "Så här går du tillväga för att skapa ett fristående arkiv:",
+    "proposal": "Så här går du tillväga för att skapa ett fristående arkiv:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:fcbb20ca0e24976c96f7bbfd615c2198:l:sv",
+    "source": "Create your application in a directory as normal, so you have a ``myapp`` directory containing a ``__main__.py`` file, and any supporting application code.",
+    "previous": "Skapa din applikation i en katalog som vanligt, så att du har en katalog med namnet ``myapp`` som innehåller en fil med namnet ``__main__.py`` och all stödjande applikationskod.",
+    "proposal": "Skapa din applikation i en katalog som vanligt, så att du har en katalog med namnet ``myapp`` som innehåller en fil med namnet ``__main__.py`` och all tillhörande programkod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:8b3c13d7f8e00f51251498f00f65da17:l:sv",
+    "source": "Install all of your application's dependencies into the ``myapp`` directory, using pip:",
+    "previous": "Installera alla beroenden för din applikation i katalogen ``myapp`` med hjälp av pip:",
+    "proposal": "Installera alla beroenden för din applikation i katalogen ``myapp`` med hjälp av pip:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:e4b343f8dd970205e95a1a4150c6e303:l:sv",
+    "source": "(this assumes you have your project requirements in a ``requirements.txt`` file - if not, you can just list the dependencies manually on the pip command line).",
+    "previous": "(detta förutsätter att du har dina projektkrav i en fil ``requirements.txt`` - om inte, kan du bara lista beroendena manuellt på pip-kommandoraden).",
+    "proposal": "(Detta förutsätter att projektets krav finns i en fil med namnet ``requirements.txt``. Annars kan du ange beroendena manuellt på pips kommandorad.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:2cab02eecbff4a6a7db95045d3a1ab7d:l:sv",
+    "source": "Package the application using:",
+    "previous": "Paketera ansökan med hjälp av:",
+    "proposal": "Paketera programmet med:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:83ff4589a7fab035bd0badf960ef0a50:l:sv",
+    "source": "$ python -m zipapp -p \"interpreter\" myapp",
+    "previous": "$ python -m zipapp -p \"tolk\" myapp",
+    "proposal": "$ python -m zipapp -p \"interpreter\" myapp",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:38c178b32f56100d9b6d2de93406dd21:l:sv",
+    "source": "This will produce a standalone executable, which can be run on any machine with the appropriate interpreter available. See :ref:`zipapp-specifying-the-interpreter` for details. It can be shipped to users as a single file.",
+    "previous": "Detta ger en fristående körbar fil som kan köras på vilken maskin som helst med lämplig tolk tillgänglig. Se :ref:`zipapp-specifying-the-interpreter` för mer information. Den kan skickas till användare som en enda fil.",
+    "proposal": "Detta ger en fristående körbar fil som kan köras på vilken maskin som helst med lämplig tolk tillgänglig. Se :ref:`zipapp-specifying-the-interpreter` för mer information. Den kan skickas till användare som en enda fil.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:d491fe61a74f7dd598e62a38ac1df908:l:sv",
+    "source": "On Unix, the ``myapp.pyz`` file is executable as it stands.  You can rename the file to remove the ``.pyz`` extension if you prefer a \"plain\" command name.  On Windows, the ``myapp.pyz[w]`` file is executable by virtue of the fact that the Python interpreter registers the ``.pyz`` and ``.pyzw`` file extensions when installed.",
+    "previous": "På Unix är filen ``myapp.pyz`` körbar som den är.  Du kan byta namn på filen så att tillägget ``.pyz`` tas bort om du föredrar ett \"vanligt\" kommandonamn.  På Windows är filen ``myapp.pyz[w]`` körbar eftersom Python-tolken registrerar filtilläggen ``.pyz`` och ``.pyzw`` när den installeras.",
+    "proposal": "På Unix är filen ``myapp.pyz`` körbar som den är.  Du kan byta namn på filen så att tillägget ``.pyz`` tas bort om du föredrar ett \"vanligt\" kommandonamn.  På Windows är filen ``myapp.pyz[w]`` körbar eftersom Python-tolken registrerar filtilläggen ``.pyz`` och ``.pyzw`` när den installeras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:08100baaf6abc3722c9e70a872c99fd1:l:sv",
+    "source": "Caveats",
+    "previous": "Förbehåll",
+    "proposal": "Förbehåll",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:1511be17430d3c538670b974266f90e8:l:sv",
+    "source": "If your application depends on a package that includes a C extension, that package cannot be run from a zip file (this is an OS limitation, as executable code must be present in the filesystem for the OS loader to load it). In this case, you can exclude that dependency from the zipfile, and either require your users to have it installed, or ship it alongside your zipfile and add code to your ``__main__.py`` to include the directory containing the unzipped module in ``sys.path``. In this case, you will need to make sure to ship appropriate binaries for your target architecture(s) (and potentially pick the correct version to add to ``sys.path`` at runtime, based on the user's machine).",
+    "previous": "Om ditt program är beroende av ett paket som innehåller ett C-tillägg kan det paketet inte köras från en zip-fil (detta är en OS-begränsning, eftersom körbar kod måste finnas i filsystemet för att OS-laddaren ska kunna ladda den). I det här fallet kan du utesluta det beroendet från zip-filen och antingen kräva att dina användare har det installerat, eller skicka det tillsammans med din zip-fil och lägga till kod i din ``__main__.py`` för att inkludera katalogen som innehåller den uppackade modulen i ``sys.path``. I det här fallet måste du se till att leverera lämpliga binärfiler för din målarkitektur (och eventuellt välja rätt version att lägga till i ``sys.path`` vid körning, baserat på användarens maskin).",
+    "proposal": "Om ditt program är beroende av ett paket som innehåller ett C-tillägg kan det paketet inte köras från en zip-fil (detta är en OS-begränsning, eftersom körbar kod måste finnas i filsystemet för att OS-laddaren ska kunna ladda den). I det här fallet kan du utesluta det beroendet från zip-filen och antingen kräva att dina användare har det installerat, eller leverera det tillsammans med din zip-fil och lägga till kod i din ``__main__.py`` för att inkludera katalogen som innehåller den uppackade modulen i ``sys.path``. I det här fallet måste du se till att leverera lämpliga binärfiler för dina målarkitekturer (och eventuellt välja rätt version att lägga till i ``sys.path`` vid körning, baserat på användarens maskin).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--zipapp:s:fb8b32775edc42849b95cefd28df57da:l:sv",
+    "source": "The Python Zip Application Archive Format",
+    "previous": "Python Zip Application Arkivformat",
+    "proposal": "Formatet för Python-zipapplikationsarkiv",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
