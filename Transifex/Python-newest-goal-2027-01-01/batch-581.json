@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:a139520e69ccbc8e7624ef90258b6a4d:l:sv",
+    "source": "Release the lock.",
+    "previous": "Lossa låset.",
+    "proposal": "Lossa låset.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:a6c3f336a11041fb5df7d478a2e4c63f:l:sv",
+    "source": "When the lock is *locked*, reset it to *unlocked* and return.",
+    "previous": "När låset är *locked*, återställ det till *unlocked* och returnera.",
+    "proposal": "När låset är *låst* återställs det till *upplåst* och metoden återvänder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:8871d34e2738157e9c8503487c3ac7da:l:sv",
+    "source": "If the lock is *unlocked*, a :exc:`RuntimeError` is raised.",
+    "previous": "Om låset är *olåst* uppstår ett :exc:`RuntimeError`.",
+    "proposal": "Om låset är *olåst* uppstår ett :exc:`RuntimeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:eff67895ff42218a9c4c79ee658a9e8a:l:sv",
+    "source": "Return ``True`` if the lock is *locked*.",
+    "previous": "Returnerar ``True`` om låset är *locked*.",
+    "proposal": "Returnerar ``True`` om låset är *locked*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:f97546195f54421897247df0dc599563:l:sv",
+    "source": "Event",
+    "previous": "Event",
+    "proposal": "Event",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:75ae85b53738fb33b4b4787085276032:l:sv",
+    "source": "An event object.  Not thread-safe.",
+    "previous": "Ett händelseobjekt.  Inte tråd-säkert.",
+    "proposal": "Ett händelseobjekt. Inte trådsäkert.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:37305cb1524ea152419aa3d7e73fd07f:l:sv",
+    "source": "An asyncio event can be used to notify multiple asyncio tasks that some event has happened.",
+    "previous": "En asynciohändelse kan användas för att meddela flera asynciouppgifter att en händelse har inträffat.",
+    "proposal": "En asyncio-händelse kan användas för att meddela flera asyncio-uppgifter att något har inträffat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:f28a56921c77fd63b38858b7cc70de1e:l:sv",
+    "source": "An Event object manages an internal flag that can be set to *true* with the :meth:`~Event.set` method and reset to *false* with the :meth:`clear` method.  The :meth:`~Event.wait` method blocks until the flag is set to *true*.  The flag is set to *false* initially.",
+    "previous": "Ett Event-objekt hanterar en intern flagga som kan sättas till *true* med metoden :meth:`~Event.set` och återställas till *false* med metoden :meth:`clear`.  Metoden :meth:`~Event.wait` blockerar tills flaggan är satt till *true*.  Flaggan är initialt satt till *false*.",
+    "proposal": "Ett Event-objekt hanterar en intern flagga som kan sättas till *true* med metoden :meth:`~Event.set` och återställas till *false* med metoden :meth:`clear`. Metoden :meth:`~Event.wait` blockerar tills flaggan sätts till *true*. Från början är flaggan *false*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:8cd6818de3de706493f56e954533e993:l:sv",
+    "source": "Example::",
+    "previous": "Exempel::",
+    "proposal": "Exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:d1e9e3314dbeef146dc9afb45a4a65b7:l:sv",
+    "source": "async def waiter(event):\n    print('waiting for it ...')\n    await event.wait()\n    print('... got it!')\n\nasync def main():\n    # Create an Event object.\n    event = asyncio.Event()\n\n    # Spawn a Task to wait until 'event' is set.\n    waiter_task = asyncio.create_task(waiter(event))\n\n    # Sleep for 1 second and set the event.\n    await asyncio.sleep(1)\n    event.set()\n\n    # Wait until the waiter task is finished.\n    await waiter_task\n\nasyncio.run(main())",
+    "previous": "async def waiter(event):\n    print('waiting for it ...')\n    await event.wait()\n    print('... got it!')\n\nasync def main():\n    # Create an Event object.\n    event = asyncio.Event()\n\n    # Spawn a Task to wait until 'event' is set.\n    waiter_task = asyncio.create_task(waiter(event))\n\n    # Sleep for 1 second and set the event.\n    await asyncio.sleep(1)\n    event.set()\n\n    # Wait until the waiter task is finished.\n    await waiter_task\n\nasyncio.run(main())",
+    "proposal": "async def waiter(event):\n    print('waiting for it ...')\n    await event.wait()\n    print('... got it!')\n\nasync def main():\n    # Create an Event object.\n    event = asyncio.Event()\n\n    # Spawn a Task to wait until 'event' is set.\n    waiter_task = asyncio.create_task(waiter(event))\n\n    # Sleep for 1 second and set the event.\n    await asyncio.sleep(1)\n    event.set()\n\n    # Wait until the waiter task is finished.\n    await waiter_task\n\nasyncio.run(main())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:070eeff3ca59627a5ed3cc177f109a71:l:sv",
+    "source": "Wait until the event is set.",
+    "previous": "Vänta tills händelsen är inställd.",
+    "proposal": "Vänta tills händelsen är inställd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:b01f7d194d061f9487721e82994ba998:l:sv",
+    "source": "If the event is set, return ``True`` immediately. Otherwise block until another task calls :meth:`~Event.set`.",
+    "previous": "Om händelsen är inställd, returnera ``True`` omedelbart. Annars blockeras tills en annan uppgift anropar :meth:`~Event.set`.",
+    "proposal": "Om händelsen är satt returnerar metoden omedelbart ``True``. Annars blockeras den tills en annan uppgift anropar :meth:`~Event.set`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:cc2470eefc0affe13791b2f1346513a1:l:sv",
+    "source": "Set the event.",
+    "previous": "Ställ in händelsen.",
+    "proposal": "Sätt händelsen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:879ead736dd13222f28f67d59493ecfd:l:sv",
+    "source": "All tasks waiting for event to be set will be immediately awakened.",
+    "previous": "Alla uppgifter som väntar på att händelsen ska aktiveras kommer omedelbart att väckas.",
+    "proposal": "Alla uppgifter som väntar på att händelsen ska sättas väcks omedelbart.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:032a25fef6a7cce9a2cf396b303a091e:l:sv",
+    "source": "Clear (unset) the event.",
+    "previous": "Rensa (avmarkera) händelsen.",
+    "proposal": "Rensa (avmarkera) händelsen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:0504399481f144d1dd31fb775d67fbf3:l:sv",
+    "source": "Subsequent tasks awaiting on :meth:`~Event.wait` will now block until the :meth:`~Event.set` method is called again.",
+    "previous": "Efterföljande uppgifter som väntar på :meth:`~Event.wait` kommer nu att blockeras tills metoden :meth:`~Event.set` anropas igen.",
+    "proposal": "Efterföljande uppgifter som väntar på :meth:`~Event.wait` kommer nu att blockeras tills metoden :meth:`~Event.set` anropas igen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:3c8e7ebebeb1ee3cfd910b4687acf97f:l:sv",
+    "source": "Return ``True`` if the event is set.",
+    "previous": "Returnerar ``True`` om händelsen är inställd.",
+    "proposal": "Returnerar ``True`` om händelsen är satt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:ed51222f31afbf17ca5f3b0654db8969:l:sv",
+    "source": "Condition",
+    "previous": "Villkor",
+    "proposal": "Villkor",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:42e79a41500b53931a79b0d11399ec4b:l:sv",
+    "source": "A Condition object.  Not thread-safe.",
+    "previous": "Ett Condition-objekt.  Inte tråd-säkert.",
+    "proposal": "Ett Condition-objekt. Inte trådsäkert.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:ee1a606c09408b9bab7ed395d833d9a1:l:sv",
+    "source": "An asyncio condition primitive can be used by a task to wait for some event to happen and then get exclusive access to a shared resource.",
+    "previous": "En asyncio-villkorsprimitiv kan användas av en uppgift för att vänta på att en händelse ska inträffa och sedan få exklusiv tillgång till en delad resurs.",
+    "proposal": "En asyncio-villkorsprimitiv kan användas av en uppgift för att vänta på att en händelse ska inträffa och sedan få exklusiv tillgång till en delad resurs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:9e95c3cf179934369d995e756d0b3917:l:sv",
+    "source": "In essence, a Condition object combines the functionality of an :class:`Event` and a :class:`Lock`.  It is possible to have multiple Condition objects share one Lock, which allows coordinating exclusive access to a shared resource between different tasks interested in particular states of that shared resource.",
+    "previous": "I huvudsak kombinerar ett Condition-objekt funktionaliteten hos en :class:`Event` och en :class:`Lock`.  Det är möjligt att låta flera Condition-objekt dela ett Lock, vilket gör det möjligt att samordna exklusiv tillgång till en delad resurs mellan olika uppgifter som är intresserade av särskilda tillstånd för den delade resursen.",
+    "proposal": "Ett Condition-objekt kombinerar i huvudsak funktionaliteten hos en :class:`Event` och en :class:`Lock`. Flera Condition-objekt kan dela ett Lock, vilket gör det möjligt att samordna exklusiv tillgång till en delad resurs mellan olika uppgifter som är intresserade av vissa tillstånd hos resursen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:d571bc1717efd9babe1ed66e87943497:l:sv",
+    "source": "The optional *lock* argument must be a :class:`Lock` object or ``None``.  In the latter case a new Lock object is created automatically.",
+    "previous": "Det valfria *lock*-argumentet måste vara ett :class:`Lock`\\-objekt eller ``None``.  I det senare fallet skapas ett nytt Lock-objekt automatiskt.",
+    "proposal": "Det valfria *lock*-argumentet måste vara ett :class:`Lock`\\-objekt eller ``None``.  I det senare fallet skapas ett nytt Lock-objekt automatiskt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:bf0f43543935f73f5178c5b712bedbaf:l:sv",
+    "source": "The preferred way to use a Condition is an :keyword:`async with` statement::",
+    "previous": "Det föredragna sättet att använda ett villkor är en :keyword:`async with`\\-sats::",
+    "proposal": "Det rekommenderade sättet att använda ett Condition-objekt är med en :keyword:`async with`-sats::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:0b6dd0bb8d6afb0caae062bd5338c8d4:l:sv",
+    "source": "cond = asyncio.Condition()\n\n# ... later\nasync with cond:\n    await cond.wait()",
+    "previous": "cond = asyncio.Condition()\n\n# ... later\nasync with cond:\n    await cond.wait()",
+    "proposal": "cond = asyncio.Condition()\n\n# ... later\nasync with cond:\n    await cond.wait()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:b3a96faea013d600eed2a9243230927f:l:sv",
+    "source": "cond = asyncio.Condition()\n\n# ... later\nawait cond.acquire()\ntry:\n    await cond.wait()\nfinally:\n    cond.release()",
+    "previous": "cond = asyncio.Condition()\n\n# ... later\nawait cond.acquire()\ntry:\n    await cond.wait()\nfinally:\n    cond.release()",
+    "proposal": "cond = asyncio.Condition()\n\n# ... later\nawait cond.acquire()\ntry:\n    await cond.wait()\nfinally:\n    cond.release()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:4a3b1e8f66d7b67d6bed38a03447db9e:l:sv",
+    "source": "Acquire the underlying lock.",
+    "previous": "Förvärva det underliggande låset.",
+    "proposal": "Ta det underliggande låset.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:ec933b68c5e28ce31f1eaabc5ef6e2a5:l:sv",
+    "source": "This method waits until the underlying lock is *unlocked*, sets it to *locked* and returns ``True``.",
+    "previous": "Denna metod väntar tills det underliggande låset är *unlocked*, sätter det till *locked* och returnerar ``True``.",
+    "proposal": "Metoden väntar tills det underliggande låset är *upplåst*, låser det och returnerar sedan ``True``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:bdae419678db4917a0fc06d7e225efb7:l:sv",
+    "source": "Wake up *n* tasks (1 by default) waiting on this condition.  If fewer than *n* tasks are waiting they are all awakened.",
+    "previous": "Väck *n* uppgifter (1 som standard) som väntar på detta villkor.  Om färre än *n* uppgifter väntar väcks de alla.",
+    "proposal": "Väck *n* uppgifter (1 som standard) som väntar på detta villkor.  Om färre än *n* uppgifter väntar väcks de alla.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:f393ae1f707de4bf23c3faf539c948f6:l:sv",
+    "source": "The lock must be acquired before this method is called and released shortly after.  If called with an *unlocked* lock a :exc:`RuntimeError` error is raised.",
+    "previous": "Låset måste förvärvas innan denna metod anropas och släppas kort därefter.  Om metoden anropas med ett *olåst* lås kommer ett :exc:`RuntimeError`\\-fel att uppstå.",
+    "proposal": "Låset måste tas innan metoden anropas och släppas kort därefter. Om metoden anropas med ett *upplåst* lås utlöses :exc:`RuntimeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:4993e0d495f9a631ca007fe4c28696be:l:sv",
+    "source": "Return ``True`` if the underlying lock is acquired.",
+    "previous": "Returnerar ``True`` om det underliggande låset är förvärvat.",
+    "proposal": "Returnerar ``True`` om det underliggande låset har tagits.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:9f4e6cb05184c00573ad73ad77c21c4b:l:sv",
+    "source": "Wake up all tasks waiting on this condition.",
+    "previous": "Väck alla uppgifter som väntar på detta villkor.",
+    "proposal": "Väck alla uppgifter som väntar på detta villkor.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:18862349494d0ee164491c58b50b02d8:l:sv",
+    "source": "This method acts like :meth:`notify`, but wakes up all waiting tasks.",
+    "previous": "Den här metoden fungerar som :meth:`notify`, men väcker alla väntande uppgifter.",
+    "proposal": "Den här metoden fungerar som :meth:`notify`, men väcker alla väntande uppgifter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:f6e1fb7e388156e33f69cfc0088dd125:l:sv",
+    "source": "Release the underlying lock.",
+    "previous": "Lossa det underliggande låset.",
+    "proposal": "Lossa det underliggande låset.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:889d37a6143b9b692f76c6ece595b063:l:sv",
+    "source": "When invoked on an unlocked lock, a :exc:`RuntimeError` is raised.",
+    "previous": "När den anropas på ett olåst lås uppstår ett :exc:`RuntimeError`.",
+    "proposal": "När den anropas på ett olåst lås uppstår ett :exc:`RuntimeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:f61f001c56e2e27b73efed41cd039e78:l:sv",
+    "source": "Wait until notified.",
+    "previous": "Vänta tills du får besked.",
+    "proposal": "Vänta tills du får besked.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:5e7951376f585f4e61be4787bda3200b:l:sv",
+    "source": "If the calling task has not acquired the lock when this method is called, a :exc:`RuntimeError` is raised.",
+    "previous": "Om den anropande uppgiften inte har förvärvat låset när denna metod anropas, uppstår ett :exc:`RuntimeError`.",
+    "proposal": "Om den anropande uppgiften inte har tagit låset när metoden anropas utlöses :exc:`RuntimeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:910310e845d6df7a7f19e2e29b88e728:l:sv",
+    "source": "This method releases the underlying lock, and then blocks until it is awakened by a :meth:`notify` or :meth:`notify_all` call. Once awakened, the Condition re-acquires its lock and this method returns ``True``.",
+    "previous": "Den här metoden frigör det underliggande låset och blockerar sedan tills den väcks av ett anrop från :meth:`notify` eller :meth:`notify_all`. När den har väckts återtar Condition sitt lås och denna metod returnerar ``True``.",
+    "proposal": "Metoden släpper det underliggande låset och blockerar sedan tills ett anrop till :meth:`notify` eller :meth:`notify_all` väcker den. När Condition-objektet har väckts tar det låset igen och metoden returnerar ``True``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:baa5b780b079721383a9da094b8cceda:l:sv",
+    "source": "Note that a task *may* return from this call spuriously, which is why the caller should always re-check the state and be prepared to :meth:`~Condition.wait` again. For this reason, you may prefer to use :meth:`~Condition.wait_for` instead.",
+    "previous": "Observera att en uppgift *kan* återvända från detta anrop på ett felaktigt sätt, vilket är anledningen till att anroparen alltid bör kontrollera tillståndet igen och vara beredd att :meth:`~Condition.wait` igen. Av denna anledning kanske du föredrar att använda :meth:`~Condition.wait_for` istället.",
+    "proposal": "Observera att en uppgift *kan* återvända från anropet utan att ha blivit notifierad. Anroparen bör därför alltid kontrollera tillståndet igen och vara beredd att anropa :meth:`~Condition.wait` på nytt. Av det skälet kan det vara bättre att använda :meth:`~Condition.wait_for`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:a46190ae8090fe967285c678b697be85:l:sv",
+    "source": "Wait until a predicate becomes *true*.",
+    "previous": "Vänta tills ett predikat blir *sant*.",
+    "proposal": "Vänta tills ett predikat blir *sant*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:bf40cc20364356d89bac3e6208d115bb:l:sv",
+    "source": "The predicate must be a callable which result will be interpreted as a boolean value.  The method will repeatedly :meth:`~Condition.wait` until the predicate evaluates to *true*. The final value is the return value.",
+    "previous": "Predikatet måste vara en callable vars resultat kommer att tolkas som ett booleskt värde.  Metoden kommer att upprepa :meth:`~Condition.wait` tills predikatet utvärderas till *true*. Det slutliga värdet är returvärdet.",
+    "proposal": "Predikatet måste vara ett anropsbart objekt vars resultat tolkas som ett booleskt värde. Metoden anropar :meth:`~Condition.wait` upprepade gånger tills predikatet utvärderas till *true*. Det sista värdet returneras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

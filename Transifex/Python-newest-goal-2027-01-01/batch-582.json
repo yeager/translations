@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:4bb0a9444932d44789d05dbcb617393b:l:sv",
+    "source": "Semaphore",
+    "previous": "Semafor",
+    "proposal": "Semafor",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:22ad576a2d1045a30e59fd7e3ce63b10:l:sv",
+    "source": "A Semaphore object.  Not thread-safe.",
+    "previous": "Ett semaforobjekt.  Inte tråd-säkert.",
+    "proposal": "Ett Semaphore-objekt. Inte trådsäkert.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:b61498366083df7737b4c9ab9c99d5ab:l:sv",
+    "source": "A semaphore manages an internal counter which is decremented by each :meth:`acquire` call and incremented by each :meth:`release` call. The counter can never go below zero; when :meth:`acquire` finds that it is zero, it blocks, waiting until some task calls :meth:`release`.",
+    "previous": "En semafor hanterar en intern räknare som decimeras vid varje anrop av :meth:`acquire` och ökas vid varje anrop av :meth:`release`. Räknaren kan aldrig gå under noll; när :meth:`acquire` upptäcker att den är noll blockeras den och väntar tills någon uppgift anropar :meth:`release`.",
+    "proposal": "En semafor hanterar en intern räknare som minskas vid varje anrop till :meth:`acquire` och ökas vid varje anrop till :meth:`release`. Räknaren kan aldrig gå under noll. När :meth:`acquire` upptäcker att den är noll blockeras anropet tills någon uppgift anropar :meth:`release`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:7973bc48cb607f989ae6cb8e38942539:l:sv",
+    "source": "The optional *value* argument gives the initial value for the internal counter (``1`` by default). If the given value is less than ``0`` a :exc:`ValueError` is raised.",
+    "previous": "Det valfria argumentet *value* anger det initiala värdet för den interna räknaren (``1`` som standard). Om det angivna värdet är mindre än ``0`` uppstår ett :exc:`ValueError`.",
+    "proposal": "Det valfria argumentet *value* anger det initiala värdet för den interna räknaren (``1`` som standard). Om det angivna värdet är mindre än ``0`` uppstår ett :exc:`ValueError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:eedd956db9ff7894f020ad3f3d8cc9e3:l:sv",
+    "source": "The preferred way to use a Semaphore is an :keyword:`async with` statement::",
+    "previous": "Det föredragna sättet att använda en semafor är en :keyword:`async with`\\-sats::",
+    "proposal": "Det rekommenderade sättet att använda en Semaphore är med en :keyword:`async with`-sats::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:524b2b3dc58e4a162e6df8e2c855af0b:l:sv",
+    "source": "sem = asyncio.Semaphore(10)\n\n# ... later\nasync with sem:\n    # work with shared resource",
+    "previous": "sem = asyncio.Semaphore(10)\n\n# ... later\nasync with sem:\n    # work with shared resource",
+    "proposal": "sem = asyncio.Semaphore(10)\n\n# ... later\nasync with sem:\n    # work with shared resource",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:27fd203e20b0eb49efbdecccc0d712de:l:sv",
+    "source": "sem = asyncio.Semaphore(10)\n\n# ... later\nawait sem.acquire()\ntry:\n    # work with shared resource\nfinally:\n    sem.release()",
+    "previous": "sem = asyncio.Semaphore(10)\n\n# ... later\nawait sem.acquire()\ntry:\n    # work with shared resource\nfinally:\n    sem.release()",
+    "proposal": "sem = asyncio.Semaphore(10)\n\n# ... later\nawait sem.acquire()\ntry:\n    # work with shared resource\nfinally:\n    sem.release()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:7af0b75631503f9a7e22c9595f4fc179:l:sv",
+    "source": "Acquire a semaphore.",
+    "previous": "Förvärva en semafor.",
+    "proposal": "Ta en semafor.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:2c394ed611c53e8afc688d3fa7c0301c:l:sv",
+    "source": "If the internal counter is greater than zero, decrement it by one and return ``True`` immediately.  If it is zero, wait until a :meth:`release` is called and return ``True``.",
+    "previous": "Om den interna räknaren är större än noll, decimera den med ett och returnera ``True`` omedelbart.  Om den är noll, vänta tills en :meth:`release` anropas och returnera ``True``.",
+    "proposal": "Om den interna räknaren är större än noll, decimera den med ett och returnera ``True`` omedelbart.  Om den är noll, vänta tills en :meth:`release` anropas och returnera ``True``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:35df125352123bac54c431bdf291d2ba:l:sv",
+    "source": "Returns ``True`` if semaphore can not be acquired immediately.",
+    "previous": "Returnerar ``True`` om semaforen inte kan förvärvas omedelbart.",
+    "proposal": "Returnerar ``True`` om semaforen inte kan tas omedelbart.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:5fb0cf211177aca4feb54337ff0a7b23:l:sv",
+    "source": "Release a semaphore, incrementing the internal counter by one. Can wake up a task waiting to acquire the semaphore.",
+    "previous": "Frigör en semafor, vilket ökar den interna räknaren med ett steg. Kan väcka en uppgift som väntar på att förvärva semaforen.",
+    "proposal": "Släpp en semafor och öka den interna räknaren med ett steg. Det kan väcka en uppgift som väntar på att ta semaforen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:4820d3bd400b5776de651022fd389e4f:l:sv",
+    "source": "Unlike :class:`BoundedSemaphore`, :class:`Semaphore` allows making more ``release()`` calls than ``acquire()`` calls.",
+    "previous": "Till skillnad från :class:`BoundedSemaphore` tillåter :class:`Semaphore` fler ``release()`` -anrop än ``acquire()`` -anrop.",
+    "proposal": "Till skillnad från :class:`BoundedSemaphore` tillåter :class:`Semaphore` fler anrop till ``release()`` än till ``acquire()``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:93d0df32b193d13603bec4cd6b4614a9:l:sv",
+    "source": "BoundedSemaphore",
+    "previous": "BoundedSemaphore",
+    "proposal": "BoundedSemaphore",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:46d68bf1cfd8355201ff654e278eca88:l:sv",
+    "source": "A bounded semaphore object.  Not thread-safe.",
+    "previous": "Ett avgränsat semaforobjekt.  Inte tråd-säkert.",
+    "proposal": "Ett objekt av typen BoundedSemaphore. Inte trådsäkert.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:d4e6ec0d6104ead9718d9b221a657618:l:sv",
+    "source": "Bounded Semaphore is a version of :class:`Semaphore` that raises a :exc:`ValueError` in :meth:`~Semaphore.release` if it increases the internal counter above the initial *value*.",
+    "previous": "Bounded Semaphore är en version av :class:`Semaphore` som ger upphov till ett :exc:`ValueError` i :meth:`~Semaphore.release` om den ökar den interna räknaren över det ursprungliga *värdet*.",
+    "proposal": "BoundedSemaphore är en version av :class:`Semaphore` som utlöser :exc:`ValueError` i :meth:`~Semaphore.release` om anropet ökar den interna räknaren över det ursprungliga värdet *value*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:1fa3bfc9265bac0d042f8ff2de26985e:l:sv",
+    "source": "Barrier",
+    "previous": "Barrier",
+    "proposal": "Barrier",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:efe0212bb8ac4964485eb49f4222585a:l:sv",
+    "source": "A barrier object.  Not thread-safe.",
+    "previous": "Ett barriärobjekt.  Inte tråd-säkert.",
+    "proposal": "Ett barriärobjekt. Inte trådsäkert.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:5e8a7658e1d83470d8e146489b891727:l:sv",
+    "source": "A barrier is a simple synchronization primitive that allows to block until *parties* number of tasks are waiting on it. Tasks can wait on the :meth:`~Barrier.wait` method and would be blocked until the specified number of tasks end up waiting on :meth:`~Barrier.wait`. At that point all of the waiting tasks would unblock simultaneously.",
+    "previous": "En barriär är en enkel synkroniseringsprimitiv som gör det möjligt att blockera tills *parties* antal uppgifter väntar på den. Uppgifter kan vänta på :meth:`~Barrier.wait`\\-metoden och blockeras tills det angivna antalet uppgifter slutar vänta på :meth:`~Barrier.wait`. Vid den tidpunkten kommer alla väntande uppgifter att avblockeras samtidigt.",
+    "proposal": "En barriär är en enkel synkroniseringsprimitiv som kan blockera tills *parties* uppgifter väntar på den. Uppgifter kan vänta med metoden :meth:`~Barrier.wait` och blockeras tills det angivna antalet uppgifter väntar på :meth:`~Barrier.wait`. Då avblockeras alla väntande uppgifter samtidigt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:4b7c057abd49d44c04731587e436da39:l:sv",
+    "source": ":keyword:`async with` can be used as an alternative to awaiting on :meth:`~Barrier.wait`.",
+    "previous": ":keyword:`async with` kan användas som ett alternativ till att vänta på :meth:`~Barrier.wait`.",
+    "proposal": ":keyword:`async with` kan användas som ett alternativ till att vänta på :meth:`~Barrier.wait`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:48e17a38ea0d0ef4f0550b31f50d2720:l:sv",
+    "source": "The barrier can be reused any number of times.",
+    "previous": "Barriären kan återanvändas ett obegränsat antal gånger.",
+    "proposal": "Barriären kan återanvändas ett obegränsat antal gånger.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:f25d9364c5464814dbc33841a24e2ef8:l:sv",
+    "source": "async def example_barrier():\n   # barrier with 3 parties\n   b = asyncio.Barrier(3)\n\n   # create 2 new waiting tasks\n   asyncio.create_task(b.wait())\n   asyncio.create_task(b.wait())\n\n   await asyncio.sleep(0)\n   print(b)\n\n   # The third .wait() call passes the barrier\n   await b.wait()\n   print(b)\n   print(\"barrier passed\")\n\n   await asyncio.sleep(0)\n   print(b)\n\nasyncio.run(example_barrier())",
+    "previous": "async def example_barrier():\n   # barrier with 3 parties\n   b = asyncio.Barrier(3)\n\n   # create 2 new waiting tasks\n   asyncio.create_task(b.wait())\n   asyncio.create_task(b.wait())\n\n   await asyncio.sleep(0)\n   print(b)\n\n   # The third .wait() call passes the barrier\n   await b.wait()\n   print(b)\n   print(\"barrier passed\")\n\n   await asyncio.sleep(0)\n   print(b)\n\nasyncio.run(example_barrier())",
+    "proposal": "async def example_barrier():\n   # barrier with 3 parties\n   b = asyncio.Barrier(3)\n\n   # create 2 new waiting tasks\n   asyncio.create_task(b.wait())\n   asyncio.create_task(b.wait())\n\n   await asyncio.sleep(0)\n   print(b)\n\n   # The third .wait() call passes the barrier\n   await b.wait()\n   print(b)\n   print(\"barrier passed\")\n\n   await asyncio.sleep(0)\n   print(b)\n\nasyncio.run(example_barrier())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:5f6f0146c8b94db42b690b134a88ede5:l:sv",
+    "source": "Result of this example is::",
+    "previous": "Resultatet av detta exempel är::",
+    "proposal": "Resultatet av detta exempel är::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:51a55d794b369210cd65fcc6f6f45639:l:sv",
+    "source": "<asyncio.locks.Barrier object at 0x... [filling, waiters:2/3]>\n<asyncio.locks.Barrier object at 0x... [draining, waiters:0/3]>\nbarrier passed\n<asyncio.locks.Barrier object at 0x... [filling, waiters:0/3]>",
+    "previous": "<asyncio.locks.Barrier object at 0x... [filling, waiters:2/3]>\n<asyncio.locks.Barrier object at 0x... [draining, waiters:0/3]>\nbarrier passed\n<asyncio.locks.Barrier object at 0x... [filling, waiters:0/3]>",
+    "proposal": "<asyncio.locks.Barrier object at 0x... [filling, waiters:2/3]>\n<asyncio.locks.Barrier object at 0x... [draining, waiters:0/3]>\nbarrier passed\n<asyncio.locks.Barrier object at 0x... [filling, waiters:0/3]>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:3d82b9dd22d148a3e479f64e10f58549:l:sv",
+    "source": "Pass the barrier. When all the tasks party to the barrier have called this function, they are all unblocked simultaneously.",
+    "previous": "Passera spärren. När alla uppgifter som är parter i barriären har anropat denna funktion, avblockeras alla samtidigt.",
+    "proposal": "Passera barriären. När alla uppgifter som deltar i barriären har anropat funktionen avblockeras de samtidigt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:983e1496e09dc4feb53b14eced176dbd:l:sv",
+    "source": "When a waiting or blocked task in the barrier is cancelled, this task exits the barrier which stays in the same state. If the state of the barrier is \"filling\", the number of waiting task decreases by 1.",
+    "previous": "När en väntande eller blockerad uppgift i barriären avbryts, lämnar denna uppgift barriären som förblir i samma tillstånd. Om barriärens tillstånd är \"fyllning\", minskar antalet väntande uppgifter med 1.",
+    "proposal": "När en väntande eller blockerad uppgift i barriären avbryts lämnar uppgiften barriären, som förblir i samma tillstånd. Om barriären är i tillståndet ”filling” minskar antalet väntande uppgifter med 1.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:205bd932145ad4dc31955ddd1b321bb2:l:sv",
+    "source": "The return value is an integer in the range of 0 to ``parties-1``, different for each task. This can be used to select a task to do some special housekeeping, e.g.::",
+    "previous": "Returvärdet är ett heltal i intervallet 0 till ``parties-1``, olika för varje uppgift. Detta kan användas för att välja en uppgift för att göra några speciella hushållsarbeten, t.ex.::",
+    "proposal": "Returvärdet är ett heltal från 0 till och med ``parties-1``, olika för varje uppgift. Det kan användas för att välja en uppgift som ska utföra särskilt underhållsarbete, till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:b9e7e20255485a2f0408dd0b8b23d43d:l:sv",
+    "source": "...\nasync with barrier as position:\n   if position == 0:\n      # Only one task prints this\n      print('End of *draining phase*')",
+    "previous": "...\nasync with barrier as position:\n   if position == 0:\n      # Only one task prints this\n      print('End of *draining phase*')",
+    "proposal": "...\nasync with barrier as position:\n   if position == 0:\n      # Only one task prints this\n      print('End of *draining phase*')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:caad9bc61269894fa8d4ca8e5de85872:l:sv",
+    "source": "This method may raise a :class:`BrokenBarrierError` exception if the barrier is broken or reset while a task is waiting. It could raise a :exc:`CancelledError` if a task is cancelled.",
+    "previous": "Denna metod kan ge upphov till ett :class:`BrokenBarrierError` undantag om barriären bryts eller återställs medan en uppgift väntar. Den kan ge upphov till ett :exc:`CancelledError` om en uppgift avbryts.",
+    "proposal": "Metoden kan utlösa ett undantag av typen :class:`BrokenBarrierError` om barriären bryts eller återställs medan en uppgift väntar. Den kan utlösa :exc:`CancelledError` om en uppgift avbryts.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:8a5d4667d4974acd4c93e85a1002df39:l:sv",
+    "source": "Return the barrier to the default, empty state.  Any tasks waiting on it will receive the :class:`BrokenBarrierError` exception.",
+    "previous": "Återställer barriären till standardtillståndet, tom.  Alla uppgifter som väntar på den kommer att få undantaget :class:`BrokenBarrierError`.",
+    "proposal": "Återställer barriären till standardtillståndet, tom.  Alla uppgifter som väntar på den kommer att få undantaget :class:`BrokenBarrierError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:e790cbcaa71b59344afdc7a3594ece41:l:sv",
+    "source": "If a barrier is broken it may be better to just leave it and create a new one.",
+    "previous": "Om en barriär är bruten kan det vara bättre att bara lämna den och skapa en ny.",
+    "proposal": "Om en barriär har brutits kan det vara bättre att lämna den och skapa en ny.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:ea0adc274a056db88048fbc884142274:l:sv",
+    "source": "Put the barrier into a broken state.  This causes any active or future calls to :meth:`~Barrier.wait` to fail with the :class:`BrokenBarrierError`. Use this for example if one of the tasks needs to abort, to avoid infinite waiting tasks.",
+    "previous": "Sätter barriären i ett trasigt tillstånd.  Detta gör att alla aktiva eller framtida anrop till :meth:`~Barrier.wait` misslyckas med :class:`BrokenBarrierError`. Använd detta till exempel om en av uppgifterna måste avbrytas, för att undvika oändligt väntande uppgifter.",
+    "proposal": "Försätt barriären i ett brutet tillstånd. Det gör att alla pågående eller framtida anrop till :meth:`~Barrier.wait` misslyckas med :class:`BrokenBarrierError`. Använd detta till exempel om en uppgift måste avbrytas, så att andra uppgifter inte väntar för evigt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:7398878fcae73affbb16bee20ca58c4c:l:sv",
+    "source": "The number of tasks required to pass the barrier.",
+    "previous": "Det antal uppgifter som krävs för att passera barriären.",
+    "proposal": "Det antal uppgifter som krävs för att passera barriären.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:1a07c048fdd3166218ded9ebbb591054:l:sv",
+    "source": "The number of tasks currently waiting in the barrier while filling.",
+    "previous": "Antalet uppgifter som för närvarande väntar i barriären medan den fylls på.",
+    "proposal": "Antalet uppgifter som för närvarande väntar i barriären medan den fylls på.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:636e1fb6a5f495133b92923ea44ba591:l:sv",
+    "source": "A boolean that is ``True`` if the barrier is in the broken state.",
+    "previous": "En boolean som är ``True`` om barriären är i ett trasigt tillstånd.",
+    "proposal": "Ett booleskt värde som är ``True`` om barriären är bruten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-sync:s:c6041a7633103492a38ec5a41c2ebaff:l:sv",
+    "source": "This exception, a subclass of :exc:`RuntimeError`, is raised when the :class:`Barrier` object is reset or broken.",
+    "previous": "Detta undantag, en underklass till :exc:`RuntimeError`, uppstår när objektet :class:`Barrier` återställs eller bryts.",
+    "proposal": "Detta undantag, en underklass till :exc:`RuntimeError`, uppstår när objektet :class:`Barrier` återställs eller bryts.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:2f6f4c9ea0a57d6b3ec1c7464b8d1a74:l:sv",
+    "source": "This section outlines high-level asyncio APIs to work with coroutines and Tasks.",
+    "previous": "Detta avsnitt beskriver asyncio-API:er på hög nivå för att arbeta med coroutines och Tasks.",
+    "proposal": "Detta avsnitt beskriver asyncio-API:er på hög nivå för arbete med korutiner och Task-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:89d7b2a63d4acca00146c1caba5d2fe4:l:sv",
+    "source": "Coroutines",
+    "previous": "Coroutines",
+    "proposal": "Korutiner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:8d34b81f5e44bb00ad9e5085c5e6f72b:l:sv",
+    "source": "**Source code:** :source:`Lib/asyncio/coroutines.py`",
+    "previous": "**Källkod:** :source:`Lib/asyncio/coroutines.py`",
+    "proposal": "**Källkod:** :source:`Lib/asyncio/coroutines.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:46545273f4c745cc44dfad2c623d7f34:l:sv",
+    "source": ":term:`Coroutines <coroutine>` declared with the async/await syntax is the preferred way of writing asyncio applications.  For example, the following snippet of code prints \"hello\", waits 1 second, and then prints \"world\"::",
+    "previous": ":term:`Coroutines <coroutine>` deklarerade med async/await-syntaxen är det föredragna sättet att skriva asyncio-applikationer.  Följande kodavsnitt skriver till exempel ut \"hello\", väntar 1 sekund och skriver sedan ut \"world\"::",
+    "proposal": ":term:`Korutiner <coroutine>` som deklareras med async/await-syntaxen är det rekommenderade sättet att skriva asyncio-program. Följande kodavsnitt skriver till exempel ut \"hello\", väntar 1 sekund och skriver sedan ut \"world\"::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:c47570cdda64d259785cb39387829d90:l:sv",
+    "source": ">>> import asyncio\n\n>>> async def main():\n...     print('hello')\n...     await asyncio.sleep(1)\n...     print('world')\n\n>>> asyncio.run(main())\nhello\nworld",
+    "previous": ">>> import asyncio\n\n>>> async def main():\n...     print('hello')\n...     await asyncio.sleep(1)\n...     print('world')\n\n>>> asyncio.run(main())\nhello\nworld",
+    "proposal": ">>> import asyncio\n\n>>> async def main():\n...     print('hello')\n...     await asyncio.sleep(1)\n...     print('world')\n\n>>> asyncio.run(main())\nhello\nworld",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

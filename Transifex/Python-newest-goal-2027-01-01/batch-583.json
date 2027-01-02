@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:e895ded64cbb1ed45e4a3f613b4fa64a:l:sv",
+    "source": "Note that simply calling a coroutine will not schedule it to be executed::",
+    "previous": "Observera att det inte räcker med att anropa en coroutine för att den ska exekveras::",
+    "proposal": "Observera att ett anrop till en korutin i sig inte schemalägger den för körning::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:19004f6876fccf700e26678c66f098ee:l:sv",
+    "source": ">>> main()\n<coroutine object main at 0x1053bb7c8>",
+    "previous": ">>> main()\n<coroutine object main at 0x1053bb7c8>",
+    "proposal": ">>> main()\n<coroutine object main at 0x1053bb7c8>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:ba2a7852563bb9188ba441aadfde267f:l:sv",
+    "source": "To actually run a coroutine, asyncio provides the following mechanisms:",
+    "previous": "För att faktiskt köra en coroutine tillhandahåller asyncio följande mekanismer:",
+    "proposal": "För att faktiskt köra en korutin tillhandahåller asyncio följande mekanismer:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:ca443af24745343022b819720bc5f46d:l:sv",
+    "source": "The :func:`asyncio.run` function to run the top-level entry point \"main()\" function (see the above example.)",
+    "previous": "Funktionen :func:`asyncio.run` för att köra funktionen \"main()\" på den högsta nivån (se exemplet ovan)",
+    "proposal": "Funktionen :func:`asyncio.run` för att köra funktionen \"main()\" som är programmets ingångspunkt (se exemplet ovan).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:9ac1c9cd962c251cb6096f137708bbf0:l:sv",
+    "source": "Awaiting on a coroutine.  The following snippet of code will print \"hello\" after waiting for 1 second, and then print \"world\" after waiting for *another* 2 seconds::",
+    "previous": "Väntar på en coroutine.  Följande kodavsnitt kommer att skriva ut \"hello\" efter att ha väntat i 1 sekund, och sedan skriva ut \"world\" efter att ha väntat i *ytterligare* 2 sekunder::",
+    "proposal": "Väntan på en korutin. Följande kodavsnitt skriver ut \"hello\" efter 1 sekund och sedan \"world\" efter *ytterligare* 2 sekunder::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:50c60243ea9d5c52027a78d9a104c832:l:sv",
+    "source": "import asyncio\nimport time\n\nasync def say_after(delay, what):\n    await asyncio.sleep(delay)\n    print(what)\n\nasync def main():\n    print(f\"started at {time.strftime('%X')}\")\n\n    await say_after(1, 'hello')\n    await say_after(2, 'world')\n\n    print(f\"finished at {time.strftime('%X')}\")\n\nasyncio.run(main())",
+    "previous": "import asyncio\nimport time\n\nasync def say_after(delay, what):\n    await asyncio.sleep(delay)\n    print(what)\n\nasync def main():\n    print(f\"started at {time.strftime('%X')}\")\n\n    await say_after(1, 'hello')\n    await say_after(2, 'world')\n\n    print(f\"finished at {time.strftime('%X')}\")\n\nasyncio.run(main())",
+    "proposal": "import asyncio\nimport time\n\nasync def say_after(delay, what):\n    await asyncio.sleep(delay)\n    print(what)\n\nasync def main():\n    print(f\"started at {time.strftime('%X')}\")\n\n    await say_after(1, 'hello')\n    await say_after(2, 'world')\n\n    print(f\"finished at {time.strftime('%X')}\")\n\nasyncio.run(main())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:f67a56c0cc01624c2b7355e43725e1df:l:sv",
+    "source": "Expected output::",
+    "previous": "Förväntad utgång::",
+    "proposal": "Förväntade utdata::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:85aadd510138db17e27045c6e20c2d58:l:sv",
+    "source": "started at 17:13:52\nhello\nworld\nfinished at 17:13:55",
+    "previous": "började kl 17:13:52\nhej\nvärld\navslutat kl. 17:13:55",
+    "proposal": "started at 17:13:52\nhello\nworld\nfinished at 17:13:55",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:3859e0c1e0153a1c223eae89af9ee0b6:l:sv",
+    "source": "The :func:`asyncio.create_task` function to run coroutines concurrently as asyncio :class:`Tasks <Task>`.",
+    "previous": "Funktionen :func:`asyncio.create_task` för att köra coroutines samtidigt som asyncio :class:`Tasks <Task>`.",
+    "proposal": "Funktionen :func:`asyncio.create_task` för att köra korutiner samtidigt som asyncio-:class:`Tasks <Task>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:eee18db3ec59fd734b99743f38d56578:l:sv",
+    "source": "Let's modify the above example and run two ``say_after`` coroutines *concurrently*::",
+    "previous": "Låt oss modifiera exemplet ovan och köra två ``say_after`` coroutines *samtidigt*::",
+    "proposal": "Ändra exemplet ovan och kör två ``say_after``-korutiner *samtidigt*::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:2f52b7e2ebdcb06301274fc47b059f23:l:sv",
+    "source": "async def main():\n    task1 = asyncio.create_task(\n        say_after(1, 'hello'))\n\n    task2 = asyncio.create_task(\n        say_after(2, 'world'))\n\n    print(f\"started at {time.strftime('%X')}\")\n\n    # Wait until both tasks are completed (should take\n    # around 2 seconds.)\n    await task1\n    await task2\n\n    print(f\"finished at {time.strftime('%X')}\")",
+    "previous": "async def main():\n    uppgift1 = asyncio.create_task(\n        say_after(1, 'hej'))\n\n    uppgift2 = asyncio.create_task(\n        say_after(2, 'värld'))\n\n    print(f\"startade vid {time.strftime('%X')}\")\n\n    # Vänta tills båda uppgifterna är slutförda (bör ta\n    # cirka 2 sekunder.)\n    vänta uppgift1\n    vänta uppgift2\n\n    print(f\"klar vid {time.strftime('%X')}\")",
+    "proposal": "async def main():\n    task1 = asyncio.create_task(\n        say_after(1, 'hello'))\n\n    task2 = asyncio.create_task(\n        say_after(2, 'world'))\n\n    print(f\"started at {time.strftime('%X')}\")\n\n    # Wait until both tasks are completed (should take\n    # around 2 seconds.)\n    await task1\n    await task2\n\n    print(f\"finished at {time.strftime('%X')}\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:8775bfdbbd0696d05a34dd4ce7f34639:l:sv",
+    "source": "Note that expected output now shows that the snippet runs 1 second faster than before::",
+    "previous": "Observera att den förväntade utdata nu visar att utdraget körs 1 sekund snabbare än tidigare::",
+    "proposal": "Observera att de förväntade utdata nu visar att kodavsnittet körs 1 sekund snabbare än tidigare::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:03fc22886b7ea154ae3f5de8127c1248:l:sv",
+    "source": "started at 17:14:32\nhello\nworld\nfinished at 17:14:34",
+    "previous": "började kl 17:14:32\nhej\nvärld\navslutat kl. 17:14:34",
+    "proposal": "started at 17:14:32\nhello\nworld\nfinished at 17:14:34",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:5d62bdf517d3b6bc618bf590dddfda03:l:sv",
+    "source": "The :class:`asyncio.TaskGroup` class provides a more modern alternative to :func:`create_task`. Using this API, the last example becomes::",
+    "previous": "Klassen :class:`asyncio.TaskGroup` ger ett mer modernt alternativ till :func:`create_task`. Med hjälp av detta API blir det sista exemplet::",
+    "proposal": "Klassen :class:`asyncio.TaskGroup` ger ett modernare alternativ till :func:`create_task`. Med detta API blir det senaste exemplet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:89f08caf1322dda14e65c52285300a36:l:sv",
+    "source": "async def main():\n    async with asyncio.TaskGroup() as tg:\n        task1 = tg.create_task(\n            say_after(1, 'hello'))\n\n        task2 = tg.create_task(\n            say_after(2, 'world'))\n\n        print(f\"started at {time.strftime('%X')}\")\n\n    # The await is implicit when the context manager exits.\n\n    print(f\"finished at {time.strftime('%X')}\")",
+    "previous": "async def main():\n    async med asyncio.TaskGroup() som tg:\n        uppgift1 = tg.create_task(\n            say_after(1, 'hej'))\n\n        uppgift2 = tg.create_task(\n            say_after(2, 'värld'))\n\n        print(f\"startade vid {time.strftime('%X')}\")\n\n    # Await är implicit när kontexthanteraren avslutas.\n\n    print(f\"klar vid {time.strftime('%X')}\")",
+    "proposal": "async def main():\n    async with asyncio.TaskGroup() as tg:\n        task1 = tg.create_task(\n            say_after(1, 'hello'))\n\n        task2 = tg.create_task(\n            say_after(2, 'world'))\n\n        print(f\"started at {time.strftime('%X')}\")\n\n    # The await is implicit when the context manager exits.\n\n    print(f\"finished at {time.strftime('%X')}\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:34f4a87b72669d186a7e2b89c6015036:l:sv",
+    "source": "The timing and output should be the same as for the previous version.",
+    "previous": "Tidpunkten och resultatet ska vara detsamma som för den tidigare versionen.",
+    "proposal": "Tidsåtgången och utdata bör vara desamma som i den föregående versionen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:e58eb468107a016fcd535188dd930220:l:sv",
+    "source": "Awaitables",
+    "previous": "Förväntansfulla",
+    "proposal": "Inväntningsbara objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:5838c91ca8279c5ac0cb00ed7cd3541e:l:sv",
+    "source": "We say that an object is an **awaitable** object if it can be used in an :keyword:`await` expression.  Many asyncio APIs are designed to accept awaitables.",
+    "previous": "Vi säger att ett objekt är ett **awaitable**-objekt om det kan användas i ett :keyword:`await`\\-uttryck.  Många asyncio API:er är utformade för att acceptera awaitables.",
+    "proposal": "Vi säger att ett objekt är **inväntningsbart** om det kan användas i ett :keyword:`await`-uttryck. Många asyncio-API:er är utformade för att ta emot inväntningsbara objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:2e15b470772b887d8c83f550fa5ed162:l:sv",
+    "source": "There are three main types of *awaitable* objects: **coroutines**, **Tasks**, and **Futures**.",
+    "previous": "Det finns tre huvudtyper av *awaitable*-objekt: **Koroutiner**, **Uppgifter** och **Futures**.",
+    "proposal": "Det finns tre huvudtyper av *inväntningsbara* objekt, nämligen **korutiner**, **Task-objekt** och **Future-objekt**.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:eaaf442b7aeccaa54c456b12efd676a2:l:sv",
+    "source": "Python coroutines are *awaitables* and therefore can be awaited from other coroutines::",
+    "previous": "Python coroutines är *awaitables* och kan därför väntas från andra coroutines::",
+    "proposal": "Python-korutiner är *inväntningsbara* och kan därför inväntas från andra korutiner::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:651c517d5f4a6860d4651713a10251f6:l:sv",
+    "source": "import asyncio\n\nasync def nested():\n    return 42\n\nasync def main():\n    # Nothing happens if we just call \"nested()\".\n    # A coroutine object is created but not awaited,\n    # so it *won't run at all*.\n    nested()  # will raise a \"RuntimeWarning\".\n\n    # Let's do it differently now and await it:\n    print(await nested())  # will print \"42\".\n\nasyncio.run(main())",
+    "previous": "import asyncio\n\nasync def nested():\n    return 42\n\nasync def main():\n    # Nothing happens if we just call \"nested()\".\n    # A coroutine object is created but not awaited,\n    # so it *won't run at all*.\n    nested()  # will raise a \"RuntimeWarning\".\n\n    # Let's do it differently now and await it:\n    print(await nested())  # will print \"42\".\n\nasyncio.run(main())",
+    "proposal": "import asyncio\n\nasync def nested():\n    return 42\n\nasync def main():\n    # Nothing happens if we just call \"nested()\".\n    # A coroutine object is created but not awaited,\n    # so it *won't run at all*.\n    nested()  # will raise a \"RuntimeWarning\".\n\n    # Let's do it differently now and await it:\n    print(await nested())  # will print \"42\".\n\nasyncio.run(main())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:ddea73de329b2045eddbde43079069e5:l:sv",
+    "source": "In this documentation the term \"coroutine\" can be used for two closely related concepts:",
+    "previous": "I den här dokumentationen kan termen \"coroutine\" användas för två närbesläktade begrepp:",
+    "proposal": "I denna dokumentation kan termen ”korutin” användas för två närbesläktade begrepp.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:419ac829877d6a52888c7d792d3213de:l:sv",
+    "source": "a *coroutine function*: an :keyword:`async def` function;",
+    "previous": "en *coroutine-funktion*: en :keyword:`async def`\\-funktion;",
+    "proposal": "en *korutinfunktion*, en :keyword:`async def`-funktion;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:60246952cb28b2de31d98d3e711a0919:l:sv",
+    "source": "a *coroutine object*: an object returned by calling a *coroutine function*.",
+    "previous": "ett *koroutinobjekt*: ett objekt som returneras genom anrop av en *koroutinfunktion*.",
+    "proposal": "ett *korutinobjekt*, ett objekt som returneras när en *korutinfunktion* anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:48be7288e44642e121e435901bcf351c:l:sv",
+    "source": "Tasks",
+    "previous": "Uppgifter",
+    "proposal": "Task-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:df48b1285b6636e6e579664747716cfb:l:sv",
+    "source": "*Tasks* are used to schedule coroutines *concurrently*.",
+    "previous": "*Tasks* används för att schemalägga coroutines *samtidigt*.",
+    "proposal": "*Task*-objekt används för att schemalägga korutiner *samtidigt*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:885a5d740d0247c09cfce4258c5ab344:l:sv",
+    "source": "When a coroutine is wrapped into a *Task* with functions like :func:`asyncio.create_task` the coroutine is automatically scheduled to run soon::",
+    "previous": "När en coroutine paketeras in i en *Task* med funktioner som :func:`asyncio.create_task` schemaläggs coroutinen automatiskt för att köras snart::",
+    "proposal": "När en korutin omsluts av ett *Task*-objekt med funktioner som :func:`asyncio.create_task` schemaläggs korutinen automatiskt för att köras inom kort::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:d6ce8fd3c263c0143ba8d1199e50c50a:l:sv",
+    "source": "import asyncio\n\nasync def nested():\n    return 42\n\nasync def main():\n    # Schedule nested() to run soon concurrently\n    # with \"main()\".\n    task = asyncio.create_task(nested())\n\n    # \"task\" can now be used to cancel \"nested()\", or\n    # can simply be awaited to wait until it is complete:\n    await task\n\nasyncio.run(main())",
+    "previous": "import asyncio\n\nasync def nested():\n    return 42\n\nasync def main():\n    # Schedule nested() to run soon concurrently\n    # with \"main()\".\n    task = asyncio.create_task(nested())\n\n    # \"task\" can now be used to cancel \"nested()\", or\n    # can simply be awaited to wait until it is complete:\n    await task\n\nasyncio.run(main())",
+    "proposal": "import asyncio\n\nasync def nested():\n    return 42\n\nasync def main():\n    # Schedule nested() to run soon concurrently\n    # with \"main()\".\n    task = asyncio.create_task(nested())\n\n    # \"task\" can now be used to cancel \"nested()\", or\n    # can simply be awaited to wait until it is complete:\n    await task\n\nasyncio.run(main())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:318df06d47f5a832f1676156344dcb38:l:sv",
+    "source": "Futures",
+    "previous": "Terminskontrakt",
+    "proposal": "Future-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:6265ed6d4e66d3569b0a2870652f5624:l:sv",
+    "source": "A :class:`Future` is a special **low-level** awaitable object that represents an **eventual result** of an asynchronous operation.",
+    "previous": "En :class:`Future` är ett speciellt **lågnivå** väntande objekt som representerar ett **eventuellt resultat** av en asynkron operation.",
+    "proposal": "Ett :class:`Future`-objekt är ett särskilt *inväntningsbart* objekt på låg nivå som representerar det **kommande resultatet** av en asynkron operation.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:8f4f96dca4aaf51a6389997a11495e3b:l:sv",
+    "source": "When a Future object is *awaited* it means that the coroutine will wait until the Future is resolved in some other place.",
+    "previous": "När ett Future-objekt är *awaited* betyder det att coroutinen kommer att vänta tills Future-objektet har lösts upp på något annat ställe.",
+    "proposal": "När ett Future-objekt *inväntas* väntar korutinen tills resultatet av objektet har fastställts någon annanstans.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:b1620068fd8fc43a19fc2e1d6222e641:l:sv",
+    "source": "Future objects in asyncio are needed to allow callback-based code to be used with async/await.",
+    "previous": "Framtida objekt i asyncio behövs för att göra det möjligt att använda callback-baserad kod med async/await.",
+    "proposal": "Future-objekt i asyncio behövs för att återanropsbaserad kod ska kunna användas med async/await.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:c1b76fda04a0ec2c1579cb1c781918df:l:sv",
+    "source": "Normally **there is no need** to create Future objects at the application level code.",
+    "previous": "Normalt **finns det inget behov** av att skapa Future-objekt på applikationsnivå.",
+    "proposal": "Normalt **finns det inget behov** av att skapa Future-objekt på applikationsnivå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:d1ead219a680b329c7a1d0b08d93226d:l:sv",
+    "source": "Future objects, sometimes exposed by libraries and some asyncio APIs, can be awaited::",
+    "previous": "Framtida objekt, som ibland exponeras av bibliotek och vissa asyncio API:er, kan inväntas::",
+    "proposal": "Future-objekt, som ibland exponeras av bibliotek och vissa asyncio-API:er, kan inväntas::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:d484e1b8805d98a62c8629fca70c5438:l:sv",
+    "source": "async def main():\n    await function_that_returns_a_future_object()\n\n    # this is also valid:\n    await asyncio.gather(\n        function_that_returns_a_future_object(),\n        some_python_coroutine()\n    )",
+    "previous": "async def main():\n    await function_that_returns_a_future_object()\n\n    # detta är också giltigt:\n    await asyncio.gather(\n        function_that_returns_a_future_object(),\n        någon_python_koroutin()\n    )",
+    "proposal": "async def main():\n    await function_that_returns_a_future_object()\n\n    # this is also valid:\n    await asyncio.gather(\n        function_that_returns_a_future_object(),\n        some_python_coroutine()\n    )",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:2bf7a9ccc203d43ed186355467211061:l:sv",
+    "source": "A good example of a low-level function that returns a Future object is :meth:`loop.run_in_executor`.",
+    "previous": "Ett bra exempel på en lågnivåfunktion som returnerar ett Future-objekt är :meth:`loop.run_in_executor`.",
+    "proposal": "Ett bra exempel på en lågnivåfunktion som returnerar ett Future-objekt är :meth:`loop.run_in_executor`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:7f594b7a1b320c7250f85f5aa8bd73e4:l:sv",
+    "source": "**Source code:** :source:`Lib/asyncio/tasks.py`",
+    "previous": "**Källkod:** :source:`Lib/asyncio/tasks.py`",
+    "proposal": "**Källkod:** :source:`Lib/asyncio/tasks.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:3d8a4f81e7e5b12da38af7295d72bd7f:l:sv",
+    "source": "Wrap the *coro* :ref:`coroutine <coroutine>` into a :class:`Task` and schedule its execution.  Return the Task object.",
+    "previous": "Packa in *coro* :ref:`coroutine <coroutine>` i en :class:`Task` och schemalägg dess exekvering.  Returnera Task-objektet.",
+    "proposal": "Packa in *coro* :ref:`coroutine <coroutine>` i en :class:`Task` och schemalägg dess exekvering.  Returnera Task-objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:4d934dbc656613b34a6b0fdd95a9b2f1:l:sv",
+    "source": "The full function signature is largely the same as that of the :class:`Task` constructor (or factory) - all of the keyword arguments to this function are passed through to that interface.",
+    "previous": "Den fullständiga funktionssignaturen är i stort sett densamma som för :class:`Task`\\-konstruktören (eller fabriken) - alla nyckelordsargument till denna funktion skickas vidare till det gränssnittet.",
+    "proposal": "Den fullständiga funktionssignaturen är i stort sett densamma som för :class:`Task`\\-konstruktören (eller fabriken) - alla nyckelordsargument till denna funktion skickas vidare till det gränssnittet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:db50ca83ff76de9d1d9f43f736290085:l:sv",
+    "source": "An optional keyword-only *context* argument allows specifying a custom :class:`contextvars.Context` for the *coro* to run in. The current context copy is created when no *context* is provided.",
+    "previous": "Ett valfritt argument *context* med endast nyckelord gör det möjligt att ange en anpassad :class:`contextvars.Context` som *coro* ska köras i. Den aktuella kontextkopian skapas när ingen *kontext* anges.",
+    "proposal": "Det valfria argumentet *context*, som endast får anges som nyckelordsargument, gör det möjligt att ange en egen :class:`contextvars.Context` som *coro* ska köras i. Om *context* inte anges skapas en kopia av den aktuella kontexten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
