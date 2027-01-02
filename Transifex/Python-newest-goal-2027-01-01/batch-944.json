@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:a4cf24f78da813a2cb11b6e6ac63086c:l:sv",
+    "source": "Raises :exc:`UnsupportedOperation` on non-Windows platforms. In previous versions, :exc:`NotImplementedError` was raised instead.",
+    "previous": "Utlöser :exc:`UnsupportedOperation` på icke-Windows plattformar. I tidigare versioner gavs istället :exc:`NotImplementedError`.",
+    "proposal": "Kastar :exc:`UnsupportedOperation` på andra plattformar än Windows. I tidigare versioner kastades i stället :exc:`NotImplementedError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:9a749e3c22671ae982165ed714b33c07:l:sv",
+    "source": "You can only instantiate the class flavour that corresponds to your system (allowing system calls on non-compatible path flavours could lead to bugs or failures in your application)::",
+    "previous": "Du kan bara instansiera den klassvariant som motsvarar ditt system (om du tillåter systemanrop på icke-kompatibla klassvarianter kan det leda till buggar eller fel i din applikation)::",
+    "proposal": "Du kan bara instansiera den klassvariant som motsvarar ditt system. Systemanrop på sökvägsvarianter som inte är kompatibla med systemet skulle kunna leda till buggar eller fel i programmet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:64a747818d0859f667f71ef66bd180c1:l:sv",
+    "source": ">>> import os\n>>> os.name\n'posix'\n>>> Path('setup.py')\nPosixPath('setup.py')\n>>> PosixPath('setup.py')\nPosixPath('setup.py')\n>>> WindowsPath('setup.py')\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\n  File \"pathlib.py\", line 798, in __new__\n    % (cls.__name__,))\nUnsupportedOperation: cannot instantiate 'WindowsPath' on your system",
+    "previous": ">>> import os\n>>> os.name\n'posix'\n>>> Path('setup.py')\nPosixPath('setup.py')\n>>> PosixPath('setup.py')\nPosixPath('setup.py')\n>>> WindowsPath('setup.py')\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\n  File \"pathlib.py\", line 798, in __new__\n    % (cls.__name__,))\nUnsupportedOperation: cannot instantiate 'WindowsPath' on your system",
+    "proposal": ">>> import os\n>>> os.name\n'posix'\n>>> Path('setup.py')\nPosixPath('setup.py')\n>>> PosixPath('setup.py')\nPosixPath('setup.py')\n>>> WindowsPath('setup.py')\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\n  File \"pathlib.py\", line 798, in __new__\n    % (cls.__name__,))\nUnsupportedOperation: cannot instantiate 'WindowsPath' on your system",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:a36441c1ac77e892ebf2090bbdb47684:l:sv",
+    "source": "Some concrete path methods can raise an :exc:`OSError` if a system call fails (for example because the path doesn't exist).",
+    "previous": "Vissa konkreta sökvägsmetoder kan ge upphov till ett :exc:`OSError` om ett systemanrop misslyckas (t.ex. för att sökvägen inte finns).",
+    "proposal": "Vissa metoder för konkreta sökvägar kan kasta :exc:`OSError` om ett systemanrop misslyckas, till exempel för att sökvägen inte finns.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:03beb0b9403c7e66a78385f127ec2e2f:l:sv",
+    "source": "Parsing and generating URIs",
+    "previous": "Parsning och generering av URI:er",
+    "proposal": "Parsning och generering av URI:er",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:e11ef80f4261bfe092bd09e20aa531f8:l:sv",
+    "source": "Concrete path objects can be created from, and represented as, 'file' URIs conforming to :rfc:`8089`.",
+    "previous": "Konkreta sökvägsobjekt kan skapas från, och representeras som, 'file' URI:er som överensstämmer med :rfc:`8089`.",
+    "proposal": "Konkreta sökvägsobjekt kan skapas från och representeras som URI:er av typen ”file” som följer :rfc:`8089`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:bb179dc063d85fcdc3018b6093db37c2:l:sv",
+    "source": "File URIs are not portable across machines with different :ref:`filesystem encodings <filesystem-encoding>`.",
+    "previous": "Fil-URI:er är inte portabla mellan maskiner med olika :ref:`filsystemskodningar <filesystem-encoding>`.",
+    "proposal": "Fil-URI:er är inte portabla mellan maskiner med olika :ref:`filsystemskodningar <filesystem-encoding>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:1704f9eea0c828cf93580c21f90845fb:l:sv",
+    "source": "Return a new path object from parsing a 'file' URI. For example::",
+    "previous": "Returnerar ett nytt sökvägsobjekt från parsning av en \"file\"-URI. Till exempel::",
+    "proposal": "Returnerar ett nytt sökvägsobjekt genom att tolka en URI av typen ”file”. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:cdb51693971bfe73c7f1a2e546aa936c:l:sv",
+    "source": ">>> p = Path.from_uri('file:///etc/hosts')\nPosixPath('/etc/hosts')",
+    "previous": ">>> p = Path.from_uri('file:///etc/hosts')\nPosixPath('/etc/hosts')",
+    "proposal": ">>> p = Path.from_uri('file:///etc/hosts')\nPosixPath('/etc/hosts')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:d548cd5a04e7ed6106193ae2b8e22d08:l:sv",
+    "source": "On Windows, DOS device and UNC paths may be parsed from URIs::",
+    "previous": "I Windows kan DOS-enhets- och UNC-sökvägar tolkas från URI:er::",
+    "proposal": "I Windows kan DOS-enhets- och UNC-sökvägar tolkas från URI:er::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:f64701dc044b599a27abc142f07d550d:l:sv",
+    "source": ">>> p = Path.from_uri('file:///c:/windows')\nWindowsPath('c:/windows')\n>>> p = Path.from_uri('file://server/share')\nWindowsPath('//server/share')",
+    "previous": ">>> p = Path.from_uri('file:///c:/windows')\nWindowsPath('c:/windows')\n>>> p = Path.from_uri('file://server/share')\nWindowsPath('//server/share')",
+    "proposal": ">>> p = Path.from_uri('file:///c:/windows')\nWindowsPath('c:/windows')\n>>> p = Path.from_uri('file://server/share')\nWindowsPath('//server/share')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:18cac0f508dbd99337508120aec7832c:l:sv",
+    "source": "Several variant forms are supported::",
+    "previous": "Flera olika varianter stöds::",
+    "proposal": "Flera olika varianter stöds::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:0abbb5b943f151f23e610b96f02bafba:l:sv",
+    "source": ">>> p = Path.from_uri('file:////server/share')\nWindowsPath('//server/share')\n>>> p = Path.from_uri('file://///server/share')\nWindowsPath('//server/share')\n>>> p = Path.from_uri('file:c:/windows')\nWindowsPath('c:/windows')\n>>> p = Path.from_uri('file:/c|/windows')\nWindowsPath('c:/windows')",
+    "previous": ">>> p = Path.from_uri('file:////server/share')\nWindowsPath('//server/share')\n>>> p = Path.from_uri('file://///server/share')\nWindowsPath('//server/share')\n>>> p = Path.from_uri('file:c:/windows')\nWindowsPath('c:/windows')\n>>> p = Path.from_uri('file:/c|/windows')\nWindowsPath('c:/windows')",
+    "proposal": ">>> p = Path.from_uri('file:////server/share')\nWindowsPath('//server/share')\n>>> p = Path.from_uri('file://///server/share')\nWindowsPath('//server/share')\n>>> p = Path.from_uri('file:c:/windows')\nWindowsPath('c:/windows')\n>>> p = Path.from_uri('file:/c|/windows')\nWindowsPath('c:/windows')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:d57ea4472a5d2b6f068caab38ecc2675:l:sv",
+    "source": ":exc:`ValueError` is raised if the URI does not start with ``file:``, or the parsed path isn't absolute.",
+    "previous": ":exc:`ValueError` uppstår om URI:n inte börjar med ``file:``, eller om den tolkade sökvägen inte är absolut.",
+    "proposal": ":exc:`ValueError` uppstår om URI:n inte börjar med ``file:``, eller om den tolkade sökvägen inte är absolut.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:40f892723e88bd59b454c2b52d766ede:l:sv",
+    "source": "The URL authority is discarded if it matches the local hostname. Otherwise, if the authority isn't empty or ``localhost``, then on Windows a UNC path is returned (as before), and on other platforms a :exc:`ValueError` is raised.",
+    "previous": "URL-auktoriteten kasseras om den matchar det lokala värdnamnet. I annat fall, om auktoriteten inte är tom eller ``localhost``, returneras en UNC-sökväg på Windows (som tidigare), och på andra plattformar genereras ett :exc:`ValueError`.",
+    "proposal": "URL:ens auktoritetsdel utelämnas om den matchar det lokala värdnamnet. Om auktoritetsdelen annars varken är tom eller är ``localhost`` returneras en UNC-sökväg i Windows, som tidigare. På andra plattformar kastas :exc:`ValueError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:3924b3654f3d75d3aeaa5b468b6025f3:l:sv",
+    "source": "Represent the path as a 'file' URI.  :exc:`ValueError` is raised if the path isn't absolute.",
+    "previous": "Representera sökvägen som en 'file' URI. :exc:`ValueError` uppstår om sökvägen inte är absolut.",
+    "proposal": "Representera sökvägen som en 'file' URI. :exc:`ValueError` uppstår om sökvägen inte är absolut.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:218ee9e216448ee3bf7cbf56d9995d34:l:sv",
+    "source": "Calling this method from :class:`PurePath` rather than :class:`Path` is possible but deprecated. The method's use of :func:`os.fsencode` makes it strictly impure.",
+    "previous": "Att anropa denna metod från :class:`PurePath` istället för :class:`Path` är möjligt men föråldrat. Metodens användning av :func:`os.fsencode` gör den strikt oren.",
+    "proposal": "Det går att anropa metoden från :class:`PurePath` i stället för :class:`Path`, men det är föråldrat. Eftersom metoden använder :func:`os.fsencode` är den i strikt mening oren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:5e96d3c9cee75d5924a1c551b6df9cf7:l:sv",
+    "source": "Expanding and resolving paths",
+    "previous": "Utvidgning och upplösning av banor",
+    "proposal": "Utvidgning och upplösning av banor",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:38e4cde6abb68dd9bf46c79602a62e79:l:sv",
+    "source": "Return a new path object representing the user's home directory (as returned by :func:`os.path.expanduser` with ``~`` construct). If the home directory can't be resolved, :exc:`RuntimeError` is raised.",
+    "previous": "Returnerar ett nytt sökvägsobjekt som representerar användarens hemkatalog (som returneras av :func:`os.path.expanduser` med ``~``\\-konstruktionen). Om hemkatalogen inte kan lösas ut kommer :exc:`RuntimeError` att visas.",
+    "proposal": "Returnerar ett nytt sökvägsobjekt som representerar användarens hemkatalog, enligt vad :func:`os.path.expanduser` returnerar för konstruktionen ``~``. Om hemkatalogen inte kan lösas upp kastas :exc:`RuntimeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:0d4dd9600906d5f01fdac125b6cac2f9:l:sv",
+    "source": ">>> Path.home()\nPosixPath('/home/antoine')",
+    "previous": ">>> Path.home()\nPosixPath('/home/antoine')",
+    "proposal": ">>> Path.home()\nPosixPath('/home/antoine')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:7b83888f631640eaee570c700666c79b:l:sv",
+    "source": "Return a new path with expanded ``~`` and ``~user`` constructs, as returned by :meth:`os.path.expanduser`. If a home directory can't be resolved, :exc:`RuntimeError` is raised.",
+    "previous": "Returnerar en ny sökväg med utökade ``~`` och ``~user`` konstruktioner, som returneras av :meth:`os.path.expanduser`. Om en hemkatalog inte kan lösas, uppstår :exc:`RuntimeError`.",
+    "proposal": "Returnerar en ny sökväg där konstruktionerna ``~`` och ``~user`` har expanderats enligt :func:`os.path.expanduser`. Om en hemkatalog inte kan lösas upp kastas :exc:`RuntimeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:51aac55cb1357e5bc2bde80059b98f5c:l:sv",
+    "source": ">>> p = PosixPath('~/films/Monty Python')\n>>> p.expanduser()\nPosixPath('/home/eric/films/Monty Python')",
+    "previous": ">>> p = PosixPath('~/films/Monty Python')\n>>> p.expanduser()\nPosixPath('/home/eric/films/Monty Python')",
+    "proposal": ">>> p = PosixPath('~/films/Monty Python')\n>>> p.expanduser()\nPosixPath('/home/eric/films/Monty Python')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:da0efb7ab7e43d6702f9f28f20e63107:l:sv",
+    "source": "Return a new path object representing the current directory (as returned by :func:`os.getcwd`)::",
+    "previous": "Returnerar ett nytt sökvägsobjekt som representerar den aktuella katalogen (som returneras av :func:`os.getcwd`)::",
+    "proposal": "Returnerar ett nytt sökvägsobjekt som representerar den aktuella katalogen (som returneras av :func:`os.getcwd`)::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:de6dc7c6f58a1ff47a42bb8ee7bdedd3:l:sv",
+    "source": ">>> Path.cwd()\nPosixPath('/home/antoine/pathlib')",
+    "previous": ">>> Path.cwd()\nPosixPath('/home/antoine/pathlib')",
+    "proposal": ">>> Path.cwd()\nPosixPath('/home/antoine/pathlib')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:b8a5476a5492dfc986b43c99faa561c7:l:sv",
+    "source": "Make the path absolute, without normalization or resolving symlinks. Returns a new path object::",
+    "previous": "Gör sökvägen absolut, utan normalisering eller lösning av symlänkar. Returnerar ett nytt sökvägsobjekt::",
+    "proposal": "Gör sökvägen absolut utan att normalisera den eller lösa upp symboliska länkar. Returnerar ett nytt sökvägsobjekt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:a387585123ef5ea57a7e0d09b8c3a60a:l:sv",
+    "source": ">>> p = Path('tests')\n>>> p\nPosixPath('tests')\n>>> p.absolute()\nPosixPath('/home/antoine/pathlib/tests')",
+    "previous": ">>> p = Path('tests')\n>>> p\nPosixPath('tests')\n>>> p.absolute()\nPosixPath('/home/antoine/pathlib/tests')",
+    "proposal": ">>> p = Path('tests')\n>>> p\nPosixPath('tests')\n>>> p.absolute()\nPosixPath('/home/antoine/pathlib/tests')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:1542cd707861f5bdc9581e2bf5101fba:l:sv",
+    "source": "Make the path absolute, resolving any symlinks.  A new path object is returned::",
+    "previous": "Gör sökvägen absolut och löser eventuella symlänkar.  Ett nytt sökvägsobjekt returneras::",
+    "proposal": "Gör sökvägen absolut och löser upp eventuella symboliska länkar. Ett nytt sökvägsobjekt returneras::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:bfd7121cef9c92a0444bac720dd7b661:l:sv",
+    "source": ">>> p = Path()\n>>> p\nPosixPath('.')\n>>> p.resolve()\nPosixPath('/home/antoine/pathlib')",
+    "previous": ">>> p = Path()\n>>> p\nPosixPath('.')\n>>> p.resolve()\nPosixPath('/home/antoine/pathlib')",
+    "proposal": ">>> p = Path()\n>>> p\nPosixPath('.')\n>>> p.resolve()\nPosixPath('/home/antoine/pathlib')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:e898e6746d00419e1c8eb85a8c29ed94:l:sv",
+    "source": "\"``..``\" components are also eliminated (this is the only method to do so)::",
+    "previous": "\"``..``\"-komponenter elimineras också (detta är den enda metoden som gör det)::",
+    "proposal": "\"``..``\"-komponenter elimineras också (detta är den enda metoden som gör det)::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:f288a98ae8b5c7c084961c49ca424d7e:l:sv",
+    "source": ">>> p = Path('docs/../setup.py')\n>>> p.resolve()\nPosixPath('/home/antoine/pathlib/setup.py')",
+    "previous": ">>> p = Path('docs/../setup.py')\n>>> p.resolve()\nPosixPath('/home/antoine/pathlib/setup.py')",
+    "proposal": ">>> p = Path('docs/../setup.py')\n>>> p.resolve()\nPosixPath('/home/antoine/pathlib/setup.py')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:20077b8b27f64a2a44c04f5b53d73a78:l:sv",
+    "source": "If a path doesn't exist or a symlink loop is encountered, and *strict* is ``True``, :exc:`OSError` is raised.  If *strict* is ``False``, the path is resolved as far as possible and any remainder is appended without checking whether it exists.",
+    "previous": "Om en sökväg inte finns eller om en symlänkslinga påträffas, och *strict* är ``True``, genereras :exc:`OSError`.  Om *strict* är ``False`` löses sökvägen upp så långt det är möjligt och eventuella rester läggs till utan att kontrollera om den existerar.",
+    "proposal": "Om en sökväg inte finns eller om en symlänkslinga påträffas, och *strict* är ``True``, genereras :exc:`OSError`.  Om *strict* är ``False`` löses sökvägen upp så långt det är möjligt och eventuella rester läggs till utan att kontrollera om den existerar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:3b3e6e0d9c7a8c1b5c06b976a44a17aa:l:sv",
+    "source": "The *strict* parameter was added (pre-3.6 behavior is strict).",
+    "previous": "Parametern *strict* har lagts till (beteendet före 3.6 är strikt).",
+    "proposal": "Parametern *strict* lades till (före version 3.6 var beteendet strikt).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:ec54c69b2cfcf8a4ccf7cf1c1083c110:l:sv",
+    "source": "Symlink loops are treated like other errors: :exc:`OSError` is raised in strict mode, and no exception is raised in non-strict mode. In previous versions, :exc:`RuntimeError` is raised no matter the value of *strict*.",
+    "previous": "Symlink-loopar behandlas som andra fel: :exc:`OSError` aktiveras i strikt läge och inget undantag aktiveras i icke-strikt läge. I tidigare versioner utlöses :exc:`RuntimeError` oavsett värdet på *strict*.",
+    "proposal": "Symlink-loopar behandlas som andra fel: :exc:`OSError` aktiveras i strikt läge och inget undantag aktiveras i icke-strikt läge. I tidigare versioner utlöses :exc:`RuntimeError` oavsett värdet på *strict*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:7823298c75da4d5b8ec8cd42ea387750:l:sv",
+    "source": "Return the path to which the symbolic link points (as returned by :func:`os.readlink`)::",
+    "previous": "Returnera sökvägen som den symboliska länken pekar på (som returneras av :func:`os.readlink`)::",
+    "proposal": "Returnerar sökvägen som den symboliska länken pekar på, enligt vad :func:`os.readlink` returnerar::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:fbd3f314cb2cc096058242ff208eaeea:l:sv",
+    "source": ">>> p = Path('mylink')\n>>> p.symlink_to('setup.py')\n>>> p.readlink()\nPosixPath('setup.py')",
+    "previous": ">>> p = Path('mylink')\n>>> p.symlink_to('setup.py')\n>>> p.readlink()\nPosixPath('setup.py')",
+    "proposal": ">>> p = Path('mylink')\n>>> p.symlink_to('setup.py')\n>>> p.readlink()\nPosixPath('setup.py')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:81240e6bd74040bd0b82aa50df7faad3:l:sv",
+    "source": "Raises :exc:`UnsupportedOperation` if :func:`os.readlink` is not available. In previous versions, :exc:`NotImplementedError` was raised.",
+    "previous": "Utlöser :exc:`UnsupportedOperation` om :func:`os.readlink` inte är tillgänglig. I tidigare versioner gavs :exc:`NotImplementedError`.",
+    "proposal": "Utlöser :exc:`UnsupportedOperation` om :func:`os.readlink` inte är tillgänglig. I tidigare versioner gavs :exc:`NotImplementedError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:8d248163460c3234c990e3963bfd550e:l:sv",
+    "source": "Querying file type and status",
+    "previous": "Förfrågan om filtyp och status",
+    "proposal": "Förfrågan om filtyp och status",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:0c900fa97a57d470c26bdf8225a61e90:l:sv",
+    "source": ":meth:`~Path.exists`, :meth:`~Path.is_dir`, :meth:`~Path.is_file`, :meth:`~Path.is_mount`, :meth:`~Path.is_symlink`, :meth:`~Path.is_block_device`, :meth:`~Path.is_char_device`, :meth:`~Path.is_fifo`, :meth:`~Path.is_socket` now return ``False`` instead of raising an exception for paths that contain characters unrepresentable at the OS level.",
+    "previous": ":meth:`~Path.exists`, :meth:`~Path.is_dir`, :meth:`~Path.is_file`, :meth:`~Path.is_mount`, :meth:`~Path.is_symlink`, :meth:`~Path.is_block_device`, :meth:`~Path.is_char_device`, :meth:`~Path.is_fifo`, :meth:`~Path.is_socket` returnerar nu ``False`` istället för att skapa ett undantag för sökvägar som innehåller tecken som inte kan representeras på OS-nivå.",
+    "proposal": ":meth:`~Path.exists`, :meth:`~Path.is_dir`, :meth:`~Path.is_file`, :meth:`~Path.is_mount`, :meth:`~Path.is_symlink`, :meth:`~Path.is_block_device`, :meth:`~Path.is_char_device`, :meth:`~Path.is_fifo`, :meth:`~Path.is_socket` returnerar nu ``False`` istället för att skapa ett undantag för sökvägar som innehåller tecken som inte kan representeras på OS-nivå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:25d4558390a90be304396dec6fe6f0a5:l:sv",
+    "source": "The methods given above now return ``False`` instead of raising any :exc:`OSError` exception from the operating system. In previous versions, some kinds of :exc:`OSError` exception are raised, and others suppressed. The new behaviour is consistent with :func:`os.path.exists`, :func:`os.path.isdir`, etc. Use :meth:`~Path.stat` to retrieve the file status without suppressing exceptions.",
+    "previous": "Metoderna ovan returnerar nu ``False`` istället för att ge upphov till något :exc:`OSError`\\-undantag från operativsystemet. I tidigare versioner har vissa typer av :exc:`OSError`\\-undantag uppstått, medan andra har undertryckts. Det nya beteendet är förenligt med :func:`os.path.exists`, :func:`os.path.isdir`, etc. Använd :meth:`~Path.stat` för att hämta filstatus utan att undertrycka undantag.",
+    "proposal": "Metoderna ovan returnerar nu ``False`` i stället för att kasta något :exc:`OSError` från operativsystemet. I tidigare versioner kastades vissa typer av :exc:`OSError` medan andra undertrycktes. Det nya beteendet överensstämmer med :func:`os.path.exists`, :func:`os.path.isdir` med flera. Använd :meth:`~Path.stat` för att hämta filstatus utan att undertrycka undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:d46abca0c90fbe7499e0ea094297e8a6:l:sv",
+    "source": "Return an :class:`os.stat_result` object containing information about this path, like :func:`os.stat`. The result is looked up at each call to this method.",
+    "previous": "Returnerar ett :class:`os.stat_result`\\-objekt som innehåller information om den här sökvägen, som :func:`os.stat`. Resultatet söks upp vid varje anrop till denna metod.",
+    "proposal": "Returnerar ett :class:`os.stat_result`\\-objekt som innehåller information om den här sökvägen, som :func:`os.stat`. Resultatet söks upp vid varje anrop till denna metod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
