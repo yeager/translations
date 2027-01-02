@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:2121258c92a8b5199fe8e7c8b3994e06:l:sv",
+    "source": "Return a readable and writable view over the contents of the buffer without copying them.  Also, mutating the view will transparently update the contents of the buffer::",
+    "previous": "Returnerar en läsbar och skrivbar vy över innehållet i bufferten utan att kopiera det.  Om du ändrar vyn kommer du också att uppdatera innehållet i bufferten på ett transparent sätt::",
+    "proposal": "Returnera en läsbar och skrivbar vy över buffertens innehåll utan att kopiera det. Ändringar i vyn uppdaterar också buffertens innehåll automatiskt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:7c12b3ae1f75806a515be1b0738c03bb:l:sv",
+    "source": ">>> b = io.BytesIO(b\"abcdef\")\n>>> view = b.getbuffer()\n>>> view[2:4] = b\"56\"\n>>> b.getvalue()\nb'ab56ef'",
+    "previous": ">>> b = io.BytesIO(b\"abcdef\")\n>>> view = b.getbuffer()\n>>> view[2:4] = b\"56\"\n>>> b.getvalue()\nb'ab56ef'",
+    "proposal": ">>> b = io.BytesIO(b\"abcdef\")\n>>> view = b.getbuffer()\n>>> view[2:4] = b\"56\"\n>>> b.getvalue()\nb'ab56ef'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:ba6be24417aaadca77eaf1efea0c43c6:l:sv",
+    "source": "As long as the view exists, the :class:`BytesIO` object cannot be resized or closed.",
+    "previous": "Så länge vyn finns kan objektet :class:`BytesIO` inte ändras i storlek eller stängas.",
+    "proposal": "Så länge vyn finns kan objektet :class:`BytesIO` inte ändras i storlek eller stängas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:a52f1214d608d76a3b41d8ffe48cb091:l:sv",
+    "source": "Return :class:`bytes` containing the entire contents of the buffer.",
+    "previous": "Returnerar :class:`bytes` som innehåller hela innehållet i bufferten.",
+    "proposal": "Returnera ett :class:`bytes`-objekt som innehåller hela buffertens innehåll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:10c226b0f60e30370e4bf6388cfc074a:l:sv",
+    "source": "In :class:`BytesIO`, this is the same as :meth:`~BufferedIOBase.read`.",
+    "previous": "I :class:`BytesIO` är detta samma sak som :meth:`~BufferedIOBase.read`.",
+    "proposal": "I :class:`BytesIO` är detta samma sak som :meth:`~BufferedIOBase.read`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:93d9ebd782f6db14e21b8a7966db00a2:l:sv",
+    "source": "The *size* argument is now optional.",
+    "previous": "Argumentet *size* är nu valfritt.",
+    "proposal": "Argumentet *size* är nu valfritt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:2d6a50141052ad4cf0929fbf965af778:l:sv",
+    "source": "In :class:`BytesIO`, this is the same as :meth:`~BufferedIOBase.readinto`.",
+    "previous": "I :class:`BytesIO` är detta samma sak som :meth:`~BufferedIOBase.readinto`.",
+    "proposal": "I :class:`BytesIO` är detta samma sak som :meth:`~BufferedIOBase.readinto`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:aac4daffb7c24b1c41d4f98bbcb50961:l:sv",
+    "source": "A buffered binary stream providing higher-level access to a readable, non seekable :class:`RawIOBase` raw binary stream.  It inherits from :class:`BufferedIOBase`.",
+    "previous": "En buffrad binär ström som ger tillgång på högre nivå till en läsbar, icke sökbar :class:`RawIOBase` rå binär ström.  Den ärver från :class:`BufferedIOBase`.",
+    "proposal": "En buffrad binär ström som ger åtkomst på högre nivå till en läsbar, icke sökbar rå binär ström av typen :class:`RawIOBase`. Den ärver från :class:`BufferedIOBase`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:c3ab82b14fe81c0fbec130ed888b0c0a:l:sv",
+    "source": "When reading data from this object, a larger amount of data may be requested from the underlying raw stream, and kept in an internal buffer. The buffered data can then be returned directly on subsequent reads.",
+    "previous": "När data läses från detta objekt kan en större mängd data begäras från den underliggande råströmmen och förvaras i en intern buffert. Den buffrade datan kan sedan returneras direkt vid efterföljande läsningar.",
+    "proposal": "När data läses från detta objekt kan en större mängd data begäras från den underliggande råströmmen och förvaras i en intern buffert. Den buffrade datan kan sedan returneras direkt vid efterföljande läsningar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:ceadc6ed295f60c5060662d1f93551e6:l:sv",
+    "source": "The constructor creates a :class:`BufferedReader` for the given readable *raw* stream and *buffer_size*.  If *buffer_size* is omitted, :data:`DEFAULT_BUFFER_SIZE` is used.",
+    "previous": "Konstruktorn skapar en :class:`BufferedReader` för den givna läsbara *raw*-strömmen och *buffer_size*.  Om *buffer_size* utelämnas används :data:`DEFAULT_BUFFER_SIZE`.",
+    "proposal": "Konstruktorn skapar en :class:`BufferedReader` för den givna läsbara *raw*-strömmen och *buffer_size*.  Om *buffer_size* utelämnas används :data:`DEFAULT_BUFFER_SIZE`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:507433c174bc33f97350871622554403:l:sv",
+    "source": ":class:`BufferedReader` provides or overrides these methods in addition to those from :class:`BufferedIOBase` and :class:`IOBase`:",
+    "previous": ":class:`BufferedReader` tillhandahåller eller åsidosätter dessa metoder utöver dem från :class:`BufferedIOBase` och :class:`IOBase`:",
+    "proposal": ":class:`BufferedReader` tillhandahåller eller åsidosätter dessa metoder utöver dem från :class:`BufferedIOBase` och :class:`IOBase`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:4debae3b2944ba70df1b0c91a96b5431:l:sv",
+    "source": "Return bytes from the stream without advancing the position. The number of bytes returned may be less or more than requested. If the underlying raw stream is non-blocking and the operation would block, returns empty bytes.",
+    "previous": "Returnerar byte från strömmen utan att flytta fram positionen. Antalet bytes som returneras kan vara färre eller fler än vad som begärts. Om den underliggande råströmmen är icke-blockerande och operationen skulle blockera, returneras tomma bytes.",
+    "proposal": "Returnerar byte från strömmen utan att flytta fram positionen. Antalet byte som returneras kan vara mindre eller större än det begärda. Om den underliggande råströmmen är icke-blockerande och operationen skulle blockera returneras ett tomt byteobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:839e33a1d58a608c8d0f232730b67394:l:sv",
+    "source": "In :class:`BufferedReader` this is the same as :meth:`io.BufferedIOBase.read`",
+    "previous": "I :class:`BufferedReader` är detta samma sak som :meth:`io.BufferedIOBase.read`",
+    "proposal": "I :class:`BufferedReader` är detta samma sak som :meth:`io.BufferedIOBase.read`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:b3ba5dc9e94a81ed79e1900733ef0dcb:l:sv",
+    "source": "In :class:`BufferedReader` this is the same as :meth:`io.BufferedIOBase.read1`",
+    "previous": "I :class:`BufferedReader` är detta samma sak som :meth:`io.BufferedIOBase.read1`",
+    "proposal": "I :class:`BufferedReader` är detta samma sak som :meth:`io.BufferedIOBase.read1`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:8160b0be993e8ec31f0e536e69869856:l:sv",
+    "source": "A buffered binary stream providing higher-level access to a writeable, non seekable :class:`RawIOBase` raw binary stream.  It inherits from :class:`BufferedIOBase`.",
+    "previous": "En buffrad binär ström som ger tillgång på högre nivå till en skrivbar, icke sökbar :class:`RawIOBase` rå binär ström.  Den ärver från :class:`BufferedIOBase`.",
+    "proposal": "En buffrad binär ström som ger åtkomst på högre nivå till en skrivbar, icke sökbar rå binär ström av typen :class:`RawIOBase`. Den ärver från :class:`BufferedIOBase`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:60b337d86caa762da49e8f23b289acbb:l:sv",
+    "source": "When writing to this object, data is normally placed into an internal buffer.  The buffer will be written out to the underlying :class:`RawIOBase` object under various conditions, including:",
+    "previous": "När man skriver till detta objekt placeras data normalt i en intern buffert.  Bufferten kommer att skrivas ut till det underliggande :class:`RawIOBase`\\-objektet under olika förhållanden, inklusive:",
+    "proposal": "När man skriver till detta objekt placeras data normalt i en intern buffert.  Bufferten kommer att skrivas ut till det underliggande :class:`RawIOBase`\\-objektet under olika förhållanden, inklusive:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:528bef149c8429a5198af0be83cbdf62:l:sv",
+    "source": "when the buffer gets too small for all pending data;",
+    "previous": "när bufferten blir för liten för alla väntande data;",
+    "proposal": "när bufferten blir för liten för alla väntande data;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:a3f90f7aa399a56ab8276c46791ed419:l:sv",
+    "source": "when :meth:`flush` is called;",
+    "previous": "när :meth:`flush` anropas;",
+    "proposal": "när :meth:`flush` anropas;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:c6889737db7fa518e0cead5cb5b94aef:l:sv",
+    "source": "when a :meth:`~IOBase.seek` is requested (for :class:`BufferedRandom` objects);",
+    "previous": "när en :meth:`~IOBase.seek` begärs (för :class:`BufferedRandom`\\-objekt);",
+    "proposal": "när en :meth:`~IOBase.seek` begärs (för :class:`BufferedRandom`\\-objekt);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:6c2de85800253b0246ffae3622fad579:l:sv",
+    "source": "when the :class:`BufferedWriter` object is closed or destroyed.",
+    "previous": "när :class:`BufferedWriter`\\-objektet stängs eller förstörs.",
+    "proposal": "när :class:`BufferedWriter`\\-objektet stängs eller förstörs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:1970edd5fd9a8f955eb74d9e5e32fd00:l:sv",
+    "source": "The constructor creates a :class:`BufferedWriter` for the given writeable *raw* stream.  If the *buffer_size* is not given, it defaults to :data:`DEFAULT_BUFFER_SIZE`.",
+    "previous": "Konstruktorn skapar en :class:`BufferedWriter` för den givna skrivbara *raw*-strömmen.  Om *buffer_size* inte anges är standardvärdet :data:`DEFAULT_BUFFER_SIZE`.",
+    "proposal": "Konstruktorn skapar en :class:`BufferedWriter` för den angivna skrivbara `raw`-strömmen. Om *buffer_size* inte anges används :data:`DEFAULT_BUFFER_SIZE` som standard.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:f5dfa87cea0c9b749b46111c776a3416:l:sv",
+    "source": ":class:`BufferedWriter` provides or overrides these methods in addition to those from :class:`BufferedIOBase` and :class:`IOBase`:",
+    "previous": ":class:`BufferedWriter` tillhandahåller eller åsidosätter dessa metoder utöver dem från :class:`BufferedIOBase` och :class:`IOBase`:",
+    "proposal": ":class:`BufferedWriter` tillhandahåller eller åsidosätter dessa metoder utöver dem från :class:`BufferedIOBase` och :class:`IOBase`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:690d8c6b1cd2aef5687716f1669daf11:l:sv",
+    "source": "Force bytes held in the buffer into the raw stream.  A :exc:`BlockingIOError` should be raised if the raw stream blocks.",
+    "previous": "Tvingar byte som finns i bufferten in i råströmmen.  Ett :exc:`BlockingIOError` bör uppstå om den råa strömmen blockeras.",
+    "proposal": "Tvingar byte som finns i bufferten in i råströmmen.  Ett :exc:`BlockingIOError` bör uppstå om den råa strömmen blockeras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:8e652ab8089f24596144800b9f7f21dc:l:sv",
+    "source": "Write the :term:`bytes-like object`, *b*, and return the number of bytes written.  When in non-blocking mode, a :exc:`BlockingIOError` with :attr:`BlockingIOError.characters_written` set is raised if the buffer needs to be written out but the raw stream blocks.",
+    "previous": "Skriv det :term:`bytes-like object`, *b*, och returnera antalet skrivna byte.  I icke-blockerande läge uppstår ett :exc:`BlockingIOError` med :attr:`BlockingIOError.characters_written` inställt om bufferten behöver skrivas ut men råströmmen blockerar.",
+    "proposal": "Skriv det :term:`bytes-like object`, *b*, och returnera antalet skrivna byte.  I icke-blockerande läge uppstår ett :exc:`BlockingIOError` med :attr:`BlockingIOError.characters_written` inställt om bufferten behöver skrivas ut men råströmmen blockerar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:2f872f3257e434aff187fe14784a02db:l:sv",
+    "source": "The constructor creates a reader and writer for a seekable raw stream, given in the first argument.  If the *buffer_size* is omitted it defaults to :data:`DEFAULT_BUFFER_SIZE`.",
+    "previous": "Konstruktorn skapar en läsare och skrivare för en sökbar råström, som anges i det första argumentet.  Om *buffer_size* utelämnas är standardvärdet :data:`DEFAULT_BUFFER_SIZE`.",
+    "proposal": "Konstruktorn skapar en läsare och en skrivare för en råström som stöder sökning och anges som första argument. Om *buffer_size* utelämnas används :data:`DEFAULT_BUFFER_SIZE` som standard.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:3eab2107c3de663537f3a1a2eecc2e1e:l:sv",
+    "source": ":class:`BufferedRandom` is capable of anything :class:`BufferedReader` or :class:`BufferedWriter` can do.  In addition, :meth:`~IOBase.seek` and :meth:`~IOBase.tell` are guaranteed to be implemented.",
+    "previous": ":class:`BufferedRandom` kan göra allt som :class:`BufferedReader` eller :class:`BufferedWriter` kan göra.  Dessutom är :meth:`~IOBase.seek` och :meth:`~IOBase.tell` garanterat implementerade.",
+    "proposal": ":class:`BufferedRandom` kan göra allt som :class:`BufferedReader` eller :class:`BufferedWriter` kan göra.  Dessutom är :meth:`~IOBase.seek` och :meth:`~IOBase.tell` garanterat implementerade.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:6fdbe84a0c9f323ba67767e18b9d9d5a:l:sv",
+    "source": "A buffered binary stream providing higher-level access to two non seekable :class:`RawIOBase` raw binary streams---one readable, the other writeable. It inherits from :class:`BufferedIOBase`.",
+    "previous": "En buffrad binär ström som ger tillgång på högre nivå till två icke sökbara :class:`RawIOBase` råa binära strömmar---den ena läsbar, den andra skrivbar. Den ärver från :class:`BufferedIOBase`.",
+    "proposal": "En buffrad binär ström som ger åtkomst på högre nivå till två icke sökbara råa binära strömmar av typen :class:`RawIOBase`, den ena läsbar och den andra skrivbar. Den ärver från :class:`BufferedIOBase`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:d0e6ee75cfcff6f0f7184eb612f2d30e:l:sv",
+    "source": "*reader* and *writer* are :class:`RawIOBase` objects that are readable and writeable respectively.  If the *buffer_size* is omitted it defaults to :data:`DEFAULT_BUFFER_SIZE`.",
+    "previous": "*reader* och *writer* är :class:`RawIOBase`\\-objekt som är läsbara respektive skrivbara.  Om *buffer_size* utelämnas är standardvärdet :data:`DEFAULT_BUFFER_SIZE`.",
+    "proposal": "*reader* och *writer* är :class:`RawIOBase`\\-objekt som är läsbara respektive skrivbara.  Om *buffer_size* utelämnas är standardvärdet :data:`DEFAULT_BUFFER_SIZE`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:8d13297d71137280eeae6e5ea1db3ccb:l:sv",
+    "source": ":class:`BufferedRWPair` implements all of :class:`BufferedIOBase`\\'s methods except for :meth:`~BufferedIOBase.detach`, which raises :exc:`UnsupportedOperation`.",
+    "previous": ":class:`BufferedRWPair` implementerar alla :class:`BufferedIOBase`:s metoder utom :meth:`~BufferedIOBase.detach`, som ger upphov till :exc:`UnsupportedOperation`.",
+    "proposal": ":class:`BufferedRWPair` implementerar alla :class:`BufferedIOBase`:s metoder utom :meth:`~BufferedIOBase.detach`, som ger upphov till :exc:`UnsupportedOperation`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:5303f90dccfff892bf25ebb07e9616a3:l:sv",
+    "source": ":class:`BufferedRWPair` does not attempt to synchronize accesses to its underlying raw streams.  You should not pass it the same object as reader and writer; use :class:`BufferedRandom` instead.",
+    "previous": ":class:`BufferedRWPair` försöker inte synkronisera åtkomst till sina underliggande råströmmar.  Du bör inte skicka samma objekt till den som läsare och skrivare; använd :class:`BufferedRandom` istället.",
+    "proposal": ":class:`BufferedRWPair` försöker inte synkronisera åtkomsten till sina underliggande råströmmar. Skicka inte samma objekt som både läsare och skrivare. Använd i stället :class:`BufferedRandom`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:6df8e927f4767a2528926ae0a78da56a:l:sv",
+    "source": "Base class for text streams.  This class provides a character and line based interface to stream I/O.  It inherits from :class:`IOBase`.",
+    "previous": "Basklass för textströmmar.  Denna klass ger ett tecken- och radbaserat gränssnitt för strömmens I/O.  Den ärver från :class:`IOBase`.",
+    "proposal": "Basklass för textströmmar.  Denna klass ger ett tecken- och radbaserat gränssnitt för strömmens I/O.  Den ärver från :class:`IOBase`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:9eb9e4b273f918287e9f253c84f359ae:l:sv",
+    "source": ":class:`TextIOBase` provides or overrides these data attributes and methods in addition to those from :class:`IOBase`:",
+    "previous": ":class:`TextIOBase` tillhandahåller eller åsidosätter dessa dataattribut och metoder utöver dem från :class:`IOBase`:",
+    "proposal": ":class:`TextIOBase` tillhandahåller eller åsidosätter dessa dataattribut och metoder utöver dem från :class:`IOBase`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:918bea77f18a711c2cd65c1609c4884b:l:sv",
+    "source": "The name of the encoding used to decode the stream's bytes into strings, and to encode strings into bytes.",
+    "previous": "Namnet på den kodning som används för att avkoda strömmens bytes till strängar och för att koda strängar till bytes.",
+    "proposal": "Namnet på den kodning som används för att avkoda strömmens byte till strängar och koda strängar till byte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:1ca728be1f121ee6e7de51fd9bac51b1:l:sv",
+    "source": "The error setting of the decoder or encoder.",
+    "previous": "Felinställningen för avkodaren eller kodaren.",
+    "proposal": "Felinställningen för avkodaren eller kodaren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:5acba6d96006d0d186d04e34a3e6627c:l:sv",
+    "source": "A string, a tuple of strings, or ``None``, indicating the newlines translated so far.  Depending on the implementation and the initial constructor flags, this may not be available.",
+    "previous": "En sträng, en tupel av strängar eller ``None``, som anger de nya linjer som hittills översatts.  Beroende på implementationen och de initiala konstruktörsflaggorna kanske detta inte är tillgängligt.",
+    "proposal": "En sträng, en tupel med strängar eller `None` som anger vilka radslut som hittills har översatts. Beroende på implementationen och de ursprungliga konstruktörsflaggorna kan detta saknas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:37f4ea43639d8d3269bc1ee87c70ca04:l:sv",
+    "source": "The underlying binary buffer (a :class:`BufferedIOBase` or :class:`RawIOBase` instance) that :class:`TextIOBase` deals with. This is not part of the :class:`TextIOBase` API and may not exist in some implementations.",
+    "previous": "Den underliggande binära bufferten (en :class:`BufferedIOBase` eller :class:`RawIOBase` instans) som :class:`TextIOBase` hanterar. Detta är inte en del av :class:`TextIOBase` API och kanske inte finns i vissa implementationer.",
+    "proposal": "Den underliggande binära bufferten (en :class:`BufferedIOBase` eller :class:`RawIOBase` instans) som :class:`TextIOBase` hanterar. Detta är inte en del av :class:`TextIOBase` API och kanske inte finns i vissa implementationer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:5ab1252814a371f25ee4fe860c9ef1a9:l:sv",
+    "source": "Separate the underlying binary buffer from the :class:`TextIOBase` and return it.",
+    "previous": "Separera den underliggande binära bufferten från :class:`TextIOBase` och returnera den.",
+    "proposal": "Separera den underliggande binära bufferten från :class:`TextIOBase` och returnera den.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:c4721b867bfc7f7403d19bd3be7ca7fa:l:sv",
+    "source": "After the underlying buffer has been detached, the :class:`TextIOBase` is in an unusable state.",
+    "previous": "Efter att den underliggande bufferten har tagits bort är :class:`TextIOBase` i ett oanvändbart tillstånd.",
+    "proposal": "Efter att den underliggande bufferten har tagits bort är :class:`TextIOBase` i ett oanvändbart tillstånd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:eaf47c50dd79e9903e688d7bf6054555:l:sv",
+    "source": "Some :class:`TextIOBase` implementations, like :class:`StringIO`, may not have the concept of an underlying buffer and calling this method will raise :exc:`UnsupportedOperation`.",
+    "previous": "Vissa :class:`TextIOBase` implementationer, som :class:`StringIO`, kanske inte har konceptet med en underliggande buffert och att anropa denna metod kommer att ge upphov till :exc:`UnsupportedOperation`.",
+    "proposal": "Vissa implementationer av :class:`TextIOBase`, som :class:`StringIO`, har kanske ingen underliggande buffert. I så fall reses :exc:`UnsupportedOperation` när metoden anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:ed58417a5c47fb601da45cdfb74df886:l:sv",
+    "source": "Read and return at most *size* characters from the stream as a single :class:`str`.  If *size* is negative or ``None``, reads until EOF.",
+    "previous": "Läser och returnerar högst *storlek* tecken från strömmen som en enda :class:`str`.  Om *storlek* är negativ eller ``None``, läses till EOF.",
+    "proposal": "Läs och returnera högst *size* tecken från strömmen som en enda :class:`str`. Om *size* är negativt eller `None` läses allt fram till filslutet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
