@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing_shared_memory:s:55f9a21520cac0e9945fa95aea383b5f:l:sv",
+    "source": "A known issue exists for :class:`bytes` and :class:`str` values. If they end with ``\\x00`` nul bytes or characters, those may be *silently stripped* when fetching them by index from the :class:`!ShareableList`. This ``.rstrip(b'\\x00')`` behavior is considered a bug and may go away in the future. See :gh:`106939`.",
+    "previous": "Ett känt problem finns för :class:`bytes` och :class:`str`\\-värden. Om de slutar med ``\\x00`` nollbytes eller tecken, kan dessa *tyst avlägsnas* när de hämtas med index från :class:`!ShareableList`. Detta ``.rstrip(b'\\x00')``\\-beteende anses vara en bugg och kan försvinna i framtiden. Se :gh:`106939`.",
+    "proposal": "Ett känt problem finns för värden av typen :class:`bytes` och :class:`str`. Om de slutar med nollbyte eller nolltecken (``\\x00``) kan dessa tas bort *utan att det märks* när värdena hämtas via index från :class:`!ShareableList`. Detta beteende hos ``.rstrip(b'\\x00')`` betraktas som ett fel och kan försvinna i framtiden. Se :gh:`106939`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing_shared_memory:s:8dc0f262962fc27755c36e8256553633:l:sv",
+    "source": "For applications where rstripping of trailing nulls is a problem, work around it by always unconditionally appending an extra non-0 byte to the end of such values when storing and unconditionally removing it when fetching:",
+    "previous": "För applikationer där rstripping av efterföljande nollor är ett problem, kan du kringgå det genom att alltid ovillkorligen lägga till en extra icke-0-byte i slutet av sådana värden vid lagring och ovillkorligen ta bort den vid hämtning:",
+    "proposal": "För program där borttagning av avslutande nollor med rstrip är ett problem kan du kringgå det genom att alltid lägga till en extra byte som inte är noll sist i sådana värden när de lagras och alltid ta bort den när de hämtas:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing_shared_memory:s:75f10895f360fdcc85f8d13b16fbed4f:l:sv",
+    "source": ">>> from multiprocessing import shared_memory\n>>> nul_bug_demo = shared_memory.ShareableList(['?\\x00', b'\\x03\\x02\\x01\\x00\\x00\\x00'])\n>>> nul_bug_demo[0]\n'?'\n>>> nul_bug_demo[1]\nb'\\x03\\x02\\x01'\n>>> nul_bug_demo.shm.unlink()\n>>> padded = shared_memory.ShareableList(['?\\x00\\x07', b'\\x03\\x02\\x01\\x00\\x00\\x00\\x07'])\n>>> padded[0][:-1]\n'?\\x00'\n>>> padded[1][:-1]\nb'\\x03\\x02\\x01\\x00\\x00\\x00'\n>>> padded.shm.unlink()",
+    "previous": ">>> from multiprocessing import shared_memory\n>>> nul_bug_demo = shared_memory.ShareableList(['?\\x00', b'\\x03\\x02\\x01\\x00\\x00\\x00'])\n>>> nul_bug_demo[0]\n'?'\n>>> nul_bug_demo[1]\nb'\\x03\\x02\\x01'\n>>> nul_bug_demo.shm.unlink()\n>>> padded = shared_memory.ShareableList(['?\\x00\\x07', b'\\x03\\x02\\x01\\x00\\x00\\x00\\x07'])\n>>> padded[0][:-1]\n'?\\x00'\n>>> padded[1][:-1]\nb'\\x03\\x02\\x01\\x00\\x00\\x00'\n>>> padded.shm.unlink()",
+    "proposal": ">>> from multiprocessing import shared_memory\n>>> nul_bug_demo = shared_memory.ShareableList(['?\\x00', b'\\x03\\x02\\x01\\x00\\x00\\x00'])\n>>> nul_bug_demo[0]\n'?'\n>>> nul_bug_demo[1]\nb'\\x03\\x02\\x01'\n>>> nul_bug_demo.shm.unlink()\n>>> padded = shared_memory.ShareableList(['?\\x00\\x07', b'\\x03\\x02\\x01\\x00\\x00\\x00\\x07'])\n>>> padded[0][:-1]\n'?\\x00'\n>>> padded[1][:-1]\nb'\\x03\\x02\\x01\\x00\\x00\\x00'\n>>> padded.shm.unlink()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing_shared_memory:s:e1c6af8ec4193637c174ca63b097eab1:l:sv",
+    "source": "Return the number of occurrences of *value*.",
+    "previous": "Returnera antalet förekomster av *value*.",
+    "proposal": "Returnera antalet förekomster av *value*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing_shared_memory:s:94872bbb2bda3b4f0e2d0621d3831bed:l:sv",
+    "source": "Return first index position of *value*. Raise :exc:`ValueError` if *value* is not present.",
+    "previous": "Returnerar första indexpositionen för *value*. Utlöser :exc:`ValueError` om *value* inte finns.",
+    "proposal": "Returnera den första indexpositionen för *value*. Kasta :exc:`ValueError` om *value* saknas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing_shared_memory:s:23821d542d606720c3e300701f44cfe5:l:sv",
+    "source": "Read-only attribute containing the :mod:`struct` packing format used by all currently stored values.",
+    "previous": "Skrivskyddat attribut som innehåller förpackningsformatet :mod:`struct` som används av alla aktuella lagrade värden.",
+    "proposal": "Skrivskyddat attribut som innehåller det packningsformat för :mod:`struct` som används för alla nu lagrade värden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing_shared_memory:s:85544d4b3b770ff43b38af359a7b410d:l:sv",
+    "source": "The :class:`SharedMemory` instance where the values are stored.",
+    "previous": "Den :class:`SharedMemory`\\-instans där värdena lagras.",
+    "proposal": "Den :class:`SharedMemory`\\-instans där värdena lagras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing_shared_memory:s:f7e3b346a431afdfbe84f27e0f12a87a:l:sv",
+    "source": "The following example demonstrates basic use of a :class:`ShareableList` instance:",
+    "previous": "Följande exempel visar grundläggande användning av en :class:`ShareableList`\\-instans:",
+    "proposal": "Följande exempel visar grundläggande användning av en :class:`ShareableList`\\-instans:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing_shared_memory:s:5da12674067490eb1f8161e72a8f40c6:l:sv",
+    "source": "The following example depicts how one, two, or many processes may access the same :class:`ShareableList` by supplying the name of the shared memory block behind it:",
+    "previous": "Följande exempel visar hur en, två eller många processer kan komma åt samma :class:`ShareableList` genom att ange namnet på det bakomliggande delade minnesblocket:",
+    "proposal": "Följande exempel visar hur en, två eller många processer kan komma åt samma :class:`ShareableList` genom att ange namnet på det bakomliggande delade minnesblocket:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing_shared_memory:s:04bcb9692b430628a37059a0ecd67ea9:l:sv",
+    "source": "The following examples demonstrates that :class:`ShareableList` (and underlying :class:`SharedMemory`) objects can be pickled and unpickled if needed. Note, that it will still be the same shared object. This happens, because the deserialized object has the same unique name and is just attached to an existing object with the same name (if the object is still alive):",
+    "previous": "Följande exempel visar att :class:`ShareableList` (och underliggande :class:`SharedMemory`) objekt kan picklas och unpicklas vid behov. Notera, att det fortfarande kommer att vara samma delade objekt. Detta händer eftersom det deserialiserade objektet har samma unika namn och bara är kopplat till ett befintligt objekt med samma namn (om objektet fortfarande är vid liv):",
+    "proposal": "Följande exempel visar att objekt av typen :class:`ShareableList` (och underliggande :class:`SharedMemory`) kan serialiseras och deserialiseras med pickle vid behov. Det är fortfarande samma delade objekt. Det beror på att det deserialiserade objektet har samma unika namn och ansluts till ett befintligt objekt med det namnet, om objektet fortfarande finns:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing_shared_memory:s:9f86a892c87bc4e03559075254882a13:l:sv",
+    "source": "Shared Memory",
+    "previous": "Delat minne",
+    "proposal": "Delat minne",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing_shared_memory:s:6c121e216bd4a7c0fc012020afbf27a2:l:sv",
+    "source": "POSIX Shared Memory",
+    "previous": "POSIX delat minne",
+    "proposal": "POSIX delat minne",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing_shared_memory:s:2bbd03b77e47ed97c1d492d8bb303142:l:sv",
+    "source": "Named Shared Memory",
+    "previous": "Namngivet delat minne",
+    "proposal": "Namngivet delat minne",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--netdata:s:5ae2aabfa7715efef856a6704021351e:l:sv",
+    "source": "Internet Data Handling",
+    "previous": "Datahantering på Internet",
+    "proposal": "Datahantering på Internet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--netdata:s:abaaf8891e077bedc9105bb73407590e:l:sv",
+    "source": "This chapter describes modules which support handling data formats commonly used on the internet.",
+    "previous": "I detta kapitel beskrivs moduler som stöder hantering av dataformat som är vanliga på internet.",
+    "proposal": "I detta kapitel beskrivs moduler som stöder hantering av dataformat som är vanliga på internet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--netrc:s:f61c19a178cba950de4ba1b7f927e2de:l:sv",
+    "source": ":mod:`!netrc` --- netrc file processing",
+    "previous": ":mod:`!netrc` --- Bearbetning av netrc-fil",
+    "proposal": ":mod:`!netrc` --- Bearbetning av netrc-fil",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--netrc:s:03cb63173448a7789fd919f32fab2779:l:sv",
+    "source": "**Source code:** :source:`Lib/netrc.py`",
+    "previous": "**Källkod:** :source:`Lib/netrc.py`",
+    "proposal": "**Källkod:** :source:`Lib/netrc.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--netrc:s:ee7f8f469761f6637bbad61f24015786:l:sv",
+    "source": "The :class:`~netrc.netrc` class parses and encapsulates the netrc file format used by the Unix :program:`ftp` program and other FTP clients.",
+    "previous": "Klassen :class:`~netrc.netrc` analyserar och kapslar in filformatet netrc som används av Unix-programmet :program:`ftp` och andra FTP-klienter.",
+    "proposal": "Klassen :class:`~netrc.netrc` analyserar och kapslar in filformatet netrc som används av Unix-programmet :program:`ftp` och andra FTP-klienter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--netrc:s:c14feb4a555543fd309ad55ea2cec67e:l:sv",
+    "source": "A :class:`~netrc.netrc` instance or subclass instance encapsulates data from  a netrc file.  The initialization argument, if present, specifies the file to parse.  If no argument is given, the file :file:`.netrc` in the user's home directory -- as determined by :func:`os.path.expanduser` -- will be read.  Otherwise, a :exc:`FileNotFoundError` exception will be raised. Parse errors will raise :exc:`NetrcParseError` with diagnostic information including the file name, line number, and terminating token.",
+    "previous": "En :class:`~netrc.netrc`\\-instans eller underklass-instans kapslar in data från en netrc-fil.  Initialiseringsargumentet, om det finns, anger vilken fil som skall analyseras.  Om inget argument anges kommer filen :file:`.netrc` i användarens hemkatalog -- som bestäms av :func:`os.path.expanduser` -- att läsas.  Annars kommer ett :exc:`FileNotFoundError` undantag att uppstå. Parse-fel kommer att ge upphov till :exc:`NetrcParseError` med diagnostisk information inklusive filnamn, radnummer och avslutande token.",
+    "proposal": "En instans av :class:`~netrc.netrc` eller av en underklass kapslar in data från en netrc-fil. Om ett initialiseringsargument anges bestämmer det vilken fil som ska analyseras. Om inget argument anges läses filen :file:`.netrc` i användarens hemkatalog, som bestäms av :func:`os.path.expanduser`. I annat fall kastas ett :exc:`FileNotFoundError`-undantag. Analysfel leder till :exc:`NetrcParseError` med diagnostisk information, däribland filnamn, radnummer och avslutande token.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--netrc:s:dea5250d8aefee3e8a4264acae74b724:l:sv",
+    "source": "If no argument is specified on a POSIX system, the presence of passwords in the :file:`.netrc` file will raise a :exc:`NetrcParseError` if the file ownership or permissions are insecure (owned by a user other than the user running the process, or accessible for read or write by any other user). This implements security behavior equivalent to that of ftp and other programs that use :file:`.netrc`. Such security checks are not available on platforms that do not support :func:`os.getuid`.",
+    "previous": "Om inget argument anges på ett POSIX-system kommer förekomsten av lösenord i filen :file:`.netrc` att ge upphov till ett :exc:`NetrcParseError` om filägandet eller behörigheterna är osäkra (ägs av en annan användare än den som kör processen, eller är tillgängliga för läsning eller skrivning av någon annan användare). Detta implementerar ett säkerhetsbeteende som är likvärdigt med det i ftp och andra program som använder :file:`.netrc`. Sådana säkerhetskontroller är inte tillgängliga på plattformar som inte stöder :func:`os.getuid`.",
+    "proposal": "Om inget argument anges på ett POSIX-system leder förekomst av lösenord i filen :file:`.netrc` till :exc:`NetrcParseError` om filägandet eller behörigheterna är osäkra (filen ägs av en annan användare än den som kör processen eller kan läsas eller skrivas av någon annan). Detta ger ett säkerhetsbeteende som motsvarar det hos ftp och andra program som använder :file:`.netrc`. Sådana säkerhetskontroller är inte tillgängliga på plattformar som inte stöder :func:`os.getuid`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--netrc:s:a1b2f670a963443daa105ece6f960ea2:l:sv",
+    "source": "Added the POSIX permission check.",
+    "previous": "Lagt till kontroll av POSIX-behörighet.",
+    "proposal": "Lagt till kontroll av POSIX-behörighet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--netrc:s:81f544a3f0f1e69c3b89ff4572f0bf6a:l:sv",
+    "source": ":func:`os.path.expanduser` is used to find the location of the :file:`.netrc` file when *file* is not passed as argument.",
+    "previous": ":func:`os.path.expanduser` används för att hitta platsen för :file:`.netrc`\\-filen när *file* inte anges som argument.",
+    "proposal": ":func:`os.path.expanduser` används för att hitta platsen för :file:`.netrc`\\-filen när *file* inte anges som argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--netrc:s:0cdedc76d68efbaf0ecd89d8f184c7e7:l:sv",
+    "source": "Exception raised by the :class:`~netrc.netrc` class when syntactical errors are encountered in source text.  Instances of this exception provide three interesting attributes:",
+    "previous": "Undantag som skapas av :class:`~netrc.netrc`\\-klassen när syntaktiska fel påträffas i källtexten.  Instanser av detta undantag ger tre intressanta attribut:",
+    "proposal": "Undantag som klassen :class:`~netrc.netrc` kastar när den stöter på syntaktiska fel i källtexten.  Instanser av detta undantag har tre användbara attribut:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--netrc:s:96180b78979b8f7adaf9fa0afc78f44f:l:sv",
+    "source": "Textual explanation of the error.",
+    "previous": "Textuell förklaring av felet.",
+    "proposal": "Textuell förklaring av felet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--netrc:s:c98e7d90e939a4bf5c4213e02feec800:l:sv",
+    "source": "The name of the source file.",
+    "previous": "Namnet på källfilen.",
+    "proposal": "Namnet på källfilen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--netrc:s:6372bc450ff4224bec35ba701d7c6ad0:l:sv",
+    "source": "The line number on which the error was found.",
+    "previous": "Radnumret där felet upptäcktes.",
+    "proposal": "Radnumret där felet hittades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--netrc:s:8f83b1e1f841af60600607c3702e443c:l:sv",
+    "source": "netrc Objects",
+    "previous": "netrc-objekt",
+    "proposal": "netrc-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--netrc:s:bc82b1ad5b36d129629a4248ea22fbb9:l:sv",
+    "source": "A :class:`~netrc.netrc` instance has the following methods:",
+    "previous": "En instans av :class:`~netrc.netrc` har följande metoder:",
+    "proposal": "En instans av :class:`~netrc.netrc` har följande metoder:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--netrc:s:9856be70faf59fd2562e06092326370c:l:sv",
+    "source": "Return a 3-tuple ``(login, account, password)`` of authenticators for *host*. If the netrc file did not contain an entry for the given host, return the tuple associated with the 'default' entry.  If neither matching host nor default entry is available, return ``None``.",
+    "previous": "Returnerar en 3-tupel ``(inloggning, konto, lösenord)`` av autentiserare för *host*. Om netrc-filen inte innehöll någon post för den angivna värden, returneras den tupel som är associerad med \"default\"-posten.  Om varken matchande värd eller standardpost finns tillgänglig, returneras ``None``.",
+    "proposal": "Returnera en 3-tupel ``(login, account, password)`` med autentiseringsuppgifter för *host*. Om netrc-filen saknar en post för den angivna värden, returnera tupeln som hör till posten 'default'.  Om varken en matchande värd eller en standardpost finns, returnera ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--netrc:s:88a968dc0eb8cdf63db1598cd8a51a4f:l:sv",
+    "source": "Dump the class data as a string in the format of a netrc file. (This discards comments and may reorder the entries.)",
+    "previous": "Dumpar klassdata som en sträng i samma format som en netrc-fil. (Detta tar bort kommentarer och kan ändra ordningen på posterna)",
+    "proposal": "Skriv ut klassens data som en sträng i netrc-filformat. (Kommentarer tas då bort och posternas ordning kan ändras.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--netrc:s:ae44f884103deba04b63f5f18f252803:l:sv",
+    "source": "Instances of :class:`~netrc.netrc` have public instance variables:",
+    "previous": "Instanser av :class:`~netrc.netrc` har offentliga instansvariabler:",
+    "proposal": "Instanser av :class:`~netrc.netrc` har offentliga instansvariabler:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--netrc:s:e7545acb059d5d141b0014fc3c587551:l:sv",
+    "source": "Dictionary mapping host names to ``(login, account, password)`` tuples.  The 'default' entry, if any, is represented as a pseudo-host by that name.",
+    "previous": "Ordbok som mappar värdnamn till ``(login, account, password)``\\-tupler.  Den eventuella \"default\"-posten representeras som en pseudovärd med det namnet.",
+    "proposal": "Ordbok som mappar värdnamn till ``(login, account, password)``\\-tupler.  Den eventuella \"default\"-posten representeras som en pseudovärd med det namnet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--netrc:s:af7dfa7ff87a71d8aa93aff33739860b:l:sv",
+    "source": "Dictionary mapping macro names to string lists.",
+    "previous": "Ordbok som mappar makronamn till stränglistor.",
+    "proposal": "Ordbok som mappar makronamn till stränglistor.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--nis:s:72565c2c942c8f4bc174ae4f0afd5b00:l:sv",
+    "source": ":mod:`!nis` --- Interface to Sun’s NIS (Yellow Pages)",
+    "previous": ":mod:`!nis` --- Gränssnitt till Suns NIS (Yellow Pages)",
+    "proposal": ":mod:`!nis` --- Gränssnitt till Suns NIS (Yellow Pages)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--nis:s:bbe649bbe7fe5e30c71d997f62d2f4de:l:sv",
+    "source": "This module is no longer part of the Python standard library. It was :ref:`removed in Python 3.13 <whatsnew313-pep594>` after being deprecated in Python 3.11.  The removal was decided in :pep:`594`.",
+    "previous": "Denna modul ingår inte längre i Pythons standardbibliotek. Den :ref:`togs bort i Python 3.13 <whatsnew313-pep594>` efter att ha blivit föråldrad i Python 3.11. Beslutet om att ta bort den fattades i :pep:`594`.",
+    "proposal": "Denna modul ingår inte längre i Pythons standardbibliotek. Den :ref:`togs bort i Python 3.13 <whatsnew313-pep594>` efter att ha blivit föråldrad i Python 3.11. Beslutet om att ta bort den fattades i :pep:`594`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--nis:s:f91d503908facde36e79be001183e5e1:l:sv",
+    "source": "The last version of Python that provided the :mod:`!nis` module was `Python 3.12 <https://docs.python.org/3.12/library/nis.html>`_.",
+    "previous": "Den senaste versionen av Python som tillhandahöll modulen :mod:`!nis` var `Python 3.12 <https://docs.python.org/3.12/library/nis.html>`_.",
+    "proposal": "Den senaste versionen av Python som tillhandahöll modulen :mod:`!nis` var `Python 3.12 <https://docs.python.org/3.12/library/nis.html>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--nntplib:s:f852e789a43b525b360c1fdbcf06962c:l:sv",
+    "source": ":mod:`!nntplib` --- NNTP protocol client",
+    "previous": ":mod:`!nntplib` --- NNTP-protokolklient",
+    "proposal": ":mod:`!nntplib` --- NNTP-protokolklient",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--nntplib:s:bbe649bbe7fe5e30c71d997f62d2f4de:l:sv",
+    "source": "This module is no longer part of the Python standard library. It was :ref:`removed in Python 3.13 <whatsnew313-pep594>` after being deprecated in Python 3.11.  The removal was decided in :pep:`594`.",
+    "previous": "Denna modul ingår inte längre i Pythons standardbibliotek. Den :ref:`togs bort i Python 3.13 <whatsnew313-pep594>` efter att ha blivit föråldrad i Python 3.11. Beslutet om att ta bort den fattades i :pep:`594`.",
+    "proposal": "Denna modul ingår inte längre i Pythons standardbibliotek. Den :ref:`togs bort i Python 3.13 <whatsnew313-pep594>` efter att ha blivit föråldrad i Python 3.11. Beslutet om att ta bort den fattades i :pep:`594`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--nntplib:s:9b3c244a5b2f75647f51e8c6dcef2a5d:l:sv",
+    "source": "The last version of Python that provided the :mod:`!nntplib` module was `Python 3.12 <https://docs.python.org/3.12/library/nntplib.html>`_.",
+    "previous": "Den senaste versionen av Python som tillhandahöll modulen :mod:`!nntplib` var `Python 3.12 <https://docs.python.org/3.12/library/nntplib.html>`_.",
+    "proposal": "Den senaste versionen av Python som tillhandahöll modulen :mod:`!nntplib` var `Python 3.12 <https://docs.python.org/3.12/library/nntplib.html>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--numbers:s:de1e752d0d15d553e7bbb34a3399d1f9:l:sv",
+    "source": ":mod:`!numbers` --- Numeric abstract base classes",
+    "previous": ":mod:`!numbers` --- Numeriska abstrakta basklasser",
+    "proposal": ":mod:`!numbers` --- Numeriska abstrakta basklasser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
