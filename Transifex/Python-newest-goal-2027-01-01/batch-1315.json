@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:5e453068b9dab15367821054e6feb004:l:sv",
+    "source": "To selectively prevent the import of some modules from a hook early on the meta path (rather than disabling the standard import system entirely), it is sufficient to raise :exc:`ModuleNotFoundError` directly from :meth:`~importlib.abc.MetaPathFinder.find_spec` instead of returning ``None``. The latter indicates that the meta path search should continue, while raising an exception terminates it immediately.",
+    "previous": "För att selektivt förhindra import av vissa moduler från en krok tidigt i metasökvägen (i stället för att helt inaktivera standardimportsystemet) räcker det att skapa :exc:`ModuleNotFoundError` direkt från :meth:`~importlib.abc.MetaPathFinder.find_spec` i stället för att returnera ``None``. Det senare anger att metasökvägssökningen ska fortsätta, medan ett undantag avslutar den omedelbart.",
+    "proposal": "För att selektivt förhindra import av vissa moduler från en krok tidigt i metasökvägen (i stället för att helt inaktivera standardimportsystemet) räcker det att skapa :exc:`ModuleNotFoundError` direkt från :meth:`~importlib.abc.MetaPathFinder.find_spec` i stället för att returnera ``None``. Det senare anger att metasökvägssökningen ska fortsätta, medan ett undantag avslutar den omedelbart.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:94bfa3fc994cc457f5ce79e965cabcbf:l:sv",
+    "source": "Package Relative Imports",
+    "previous": "Paket Relativ import",
+    "proposal": "Paketrelativa importer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:5f759c1a853a5445b3c85b376e9c39b8:l:sv",
+    "source": "Relative imports use leading dots. A single leading dot indicates a relative import, starting with the current package. Two or more leading dots indicate a relative import to the parent(s) of the current package, one level per dot after the first. For example, given the following package layout::",
+    "previous": "Relativ import använder ledande prickar. En enda ledande punkt anger en relativ import, med början i det aktuella paketet. Två eller fler ledande punkter anger en relativ import till det aktuella paketets överordnade, en nivå per punkt efter den första. Till exempel, med följande paketlayout::",
+    "proposal": "Relativ import använder ledande prickar. En enda ledande punkt anger en relativ import, med början i det aktuella paketet. Två eller fler ledande punkter anger en relativ import till det aktuella paketets överordnade, en nivå per punkt efter den första. Till exempel, med följande paketlayout::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:bec4aa68ee60a1723a9a6d1c07d93ccf:l:sv",
+    "source": "package/\n    __init__.py\n    subpackage1/\n        __init__.py\n        moduleX.py\n        moduleY.py\n    subpackage2/\n        __init__.py\n        moduleZ.py\n    moduleA.py",
+    "previous": "paket/\n    __init__.py\n    underpaket1/\n        __init__.py\n        modulX.py\n        modulY.py\n    underpaket2/\n        __init__.py\n        modulZ.py\n    modulA.py",
+    "proposal": "paket/\n    __init__.py\n    underpaket1/\n        __init__.py\n        modulX.py\n        modulY.py\n    underpaket2/\n        __init__.py\n        modulZ.py\n    modulA.py",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:ae205a763af01da83ee6062e5f096d80:l:sv",
+    "source": "In either ``subpackage1/moduleX.py`` or ``subpackage1/__init__.py``, the following are valid relative imports::",
+    "previous": "I antingen ``subpackage1/moduleX.py`` eller ``subpackage1/__init__.py`` är följande giltig relativ import::",
+    "proposal": "I antingen ``subpackage1/moduleX.py`` eller ``subpackage1/__init__.py`` är följande giltig relativ import::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:7b10e7ff86db5bbbd775b75fcb68522c:l:sv",
+    "source": "from .moduleY import spam\nfrom .moduleY import spam as ham\nfrom . import moduleY\nfrom ..subpackage1 import moduleY\nfrom ..subpackage2.moduleZ import eggs\nfrom ..moduleA import foo",
+    "previous": "från .moduleY importera spam\nfrån .moduleY importera spam som ham\nfrån . importera modulY\nfrån ..subpackage1 import modulY\nfrån ..subpackage2.moduleZ importera ägg\nfrån ..moduleA importera foo",
+    "proposal": "from .moduleY import spam\nfrom .moduleY import spam as ham\nfrom . import moduleY\nfrom ..subpackage1 import moduleY\nfrom ..subpackage2.moduleZ import eggs\nfrom ..moduleA import foo",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:598cb3e0f57787082999c91f636d15ec:l:sv",
+    "source": "Absolute imports may use either the ``import <>`` or ``from <> import <>`` syntax, but relative imports may only use the second form; the reason for this is that::",
+    "previous": "Absolut import kan använda antingen syntaxen ``import <>`` eller ``from <> import <>``, men relativ import kan bara använda den andra formen; anledningen till detta är att::",
+    "proposal": "Absolut import kan använda antingen syntaxen ``import <>`` eller ``from <> import <>``, men relativ import kan bara använda den andra formen; anledningen till detta är att::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:b85acb720d17ed74061b4999a9aafd61:l:sv",
+    "source": "import XXX.YYY.ZZZ",
+    "previous": "import XXX.YYY.ZZZ",
+    "proposal": "import XXX.YYY.ZZZ",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:fada97aa5dd21f8745270ed1f750ae56:l:sv",
+    "source": "should expose ``XXX.YYY.ZZZ`` as a usable expression, but .moduleY is not a valid expression.",
+    "previous": "bör exponera ``XXX.YYY.ZZZ`` som ett användbart uttryck, men .moduleY är inte ett giltigt uttryck.",
+    "proposal": "bör exponera ``XXX.YYY.ZZZ`` som ett användbart uttryck, men .moduleY är inte ett giltigt uttryck.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:e785998c19e5af09bf4feb925ccf4184:l:sv",
+    "source": "Special considerations for __main__",
+    "previous": "Särskilda överväganden för __main__",
+    "proposal": "Särskilda överväganden för __main__",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:830f2c77a67032c161afd30e5f0bfabb:l:sv",
+    "source": "The :mod:`__main__` module is a special case relative to Python's import system.  As noted :ref:`elsewhere <programs>`, the ``__main__`` module is directly initialized at interpreter startup, much like :mod:`sys` and :mod:`builtins`.  However, unlike those two, it doesn't strictly qualify as a built-in module.  This is because the manner in which ``__main__`` is initialized depends on the flags and other options with which the interpreter is invoked.",
+    "previous": "Modulen :mod:`__main__` är ett specialfall i förhållande till Pythons importsystem.  Som nämnts :ref:``annanstans <programs>``, initialiseras ``__main__``-modulen direkt vid tolkens start, ungefär som :mod:`sys` och :mod:`builtins`.  Men till skillnad från dessa två kvalificerar den sig inte riktigt som en inbyggd modul.  Detta beror på att det sätt på vilket ``__main__`` initialiseras beror på de flaggor och andra alternativ som tolken anropas med.",
+    "proposal": "Modulen :mod:`__main__` är ett specialfall i förhållande till Pythons importsystem.  Som nämnts :ref:`annanstans <programs>`, initialiseras ``__main__``-modulen direkt vid tolkens start, ungefär som :mod:`sys` och :mod:`builtins`.  Men till skillnad från dessa två kvalificerar den sig inte riktigt som en inbyggd modul.  Detta beror på att det sätt på vilket ``__main__`` initialiseras beror på de flaggor och andra alternativ som tolken anropas med.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:98106f1d78dc5564a561cb2d82e5555a:l:sv",
+    "source": "__main__.__spec__",
+    "previous": "__main__.__spec__",
+    "proposal": "__main__.__spec__",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:111a0ecfaa927f49f64a90d1789f78e1:l:sv",
+    "source": "Depending on how :mod:`__main__` is initialized, ``__main__.__spec__`` gets set appropriately or to ``None``.",
+    "previous": "Beroende på hur :mod:`__main__` initieras kommer ``__main__.__spec__`` att ställas in på lämpligt sätt eller till ``None``.",
+    "proposal": "Beroende på hur :mod:`__main__` initieras kommer ``__main__.__spec__`` att ställas in på lämpligt sätt eller till ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:d034383c2a7bcf087d8945d3502130f5:l:sv",
+    "source": "When Python is started with the :option:`-m` option, ``__spec__`` is set to the module spec of the corresponding module or package. ``__spec__`` is also populated when the ``__main__`` module is loaded as part of executing a directory, zipfile or other :data:`sys.path` entry.",
+    "previous": "När Python startas med :option:`-m`-alternativet, sätts ``__spec__`` till modulspecifikationen för motsvarande modul eller paket. ``__spec__`` fylls också i när modulen ``__main__`` laddas som en del av exekveringen av en katalog, zipfil eller annan :data:`sys.path`-post.",
+    "proposal": "När Python startas med :option:`-m`-alternativet, sätts ``__spec__`` till modulspecifikationen för motsvarande modul eller paket. ``__spec__`` fylls också i när modulen ``__main__`` laddas som en del av exekveringen av en katalog, zipfil eller annan :data:`sys.path`-post.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:97e383314b516319c4c92ea19d229e96:l:sv",
+    "source": "In :ref:`the remaining cases <using-on-interface-options>` ``__main__.__spec__`` is set to ``None``, as the code used to populate the :mod:`__main__` does not correspond directly with an importable module:",
+    "previous": "I :ref:`de återstående fallen <using-on-interface-options>```__main__.__spec__`` sätts till ``None``, eftersom den kod som används för att fylla i :mod:`__main__` inte direkt motsvarar en importerbar modul:",
+    "proposal": "I :ref:`de återstående fallen <using-on-interface-options> ``__main__.__spec__`` sätts till ``None``, eftersom den kod som används för att fylla i :mod:`__main__` inte direkt motsvarar en importerbar modul:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:d073b9b1e2c194202445bd7fa714864b:l:sv",
+    "source": "interactive prompt",
+    "previous": "interaktiv prompt",
+    "proposal": "interaktiv kommandotolksprompt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:393f0f4cb7617fe639d6d491ab12d76f:l:sv",
+    "source": ":option:`-c` option",
+    "previous": ":option:`-c` option",
+    "proposal": ":option:`-c`-alternativet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:4203cd726c4bb99b32335773b6d47850:l:sv",
+    "source": "running from stdin",
+    "previous": "körs från stdin",
+    "proposal": "körs från stdin",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:e8e5fce8166b33f091d7336d8b67187f:l:sv",
+    "source": "running directly from a source or bytecode file",
+    "previous": "körs direkt från en käll- eller bytecode-fil",
+    "proposal": "körs direkt från en käll- eller bytekodsfil",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:139f32a7a12f8ab62d2520f8f0070fb3:l:sv",
+    "source": "Note that ``__main__.__spec__`` is always ``None`` in the last case, *even if* the file could technically be imported directly as a module instead. Use the :option:`-m` switch if valid module metadata is desired in :mod:`__main__`.",
+    "previous": "Observera att ``__main__.__spec__`` alltid är ``None`` i det sista fallet, *även om* filen tekniskt sett skulle kunna importeras direkt som en modul istället. Använd :option:`-m` om giltiga metadata för moduler önskas i :mod:`__main__`.",
+    "proposal": "Observera att ``__main__.__spec__`` alltid är ``None`` i det sista fallet, *även om* filen tekniskt sett skulle kunna importeras direkt som en modul i stället. Använd :option:`-m` om giltiga metadata för moduler önskas i :mod:`__main__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:d5a2812b4860e97f29df611724f3b5cd:l:sv",
+    "source": "Note also that even when ``__main__`` corresponds with an importable module and ``__main__.__spec__`` is set accordingly, they're still considered *distinct* modules. This is due to the fact that blocks guarded by ``if __name__ == \"__main__\":`` checks only execute when the module is used to populate the ``__main__`` namespace, and not during normal import.",
+    "previous": "Observera också att även när ``__main__`` motsvarar en importerbar modul och ``__main__.__spec__`` är inställd i enlighet med detta, betraktas de fortfarande som *skilda* moduler. Detta beror på att block som skyddas av ``if __name__ == \"__main__\":`` kontroller endast exekveras när modulen används för att fylla på ``main__`` namnrymden, och inte under normal import.",
+    "proposal": "Observera också att även när ``__main__`` motsvarar en importerbar modul och ``__main__.__spec__`` är inställd i enlighet med detta, betraktas de fortfarande som *skilda* moduler. Detta beror på att block som skyddas av ``if __name__ == \"__main__\":`` kontroller endast exekveras när modulen används för att fylla på ``__main__`` namnrymden, och inte under normal import.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:1481aba130fba26eca3019c558d18ab8:l:sv",
+    "source": "References",
+    "previous": "Referenser",
+    "proposal": "Referenser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:dcf5267b7bc554d9067234063b3fdb07:l:sv",
+    "source": "The import machinery has evolved considerably since Python's early days.  The original `specification for packages <https://www.python.org/doc/essays/packages/>`_ is still available to read, although some details have changed since the writing of that document.",
+    "previous": "Importmaskineriet har utvecklats avsevärt sedan Pythons tidiga dagar.  Den ursprungliga `specifikationen för paket <https://www.python.org/doc/essays/packages/>`_ är fortfarande tillgänglig att läsa, även om vissa detaljer har ändrats sedan det dokumentet skrevs.",
+    "proposal": "Importmaskineriet har utvecklats avsevärt sedan Pythons tidiga dagar.  Den ursprungliga `specifikationen för paket <https://www.python.org/doc/essays/packages/>`_ är fortfarande tillgänglig att läsa, även om vissa detaljer har ändrats sedan det dokumentet skrevs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:742bf140866891ea86ae5a3c0b8590e3:l:sv",
+    "source": "The original specification for :data:`sys.meta_path` was :pep:`302`, with subsequent extension in :pep:`420`.",
+    "previous": "Den ursprungliga specifikationen för :data:`sys.meta_path` var :pep:`302`, med senare tillägg i :pep:`420`.",
+    "proposal": "Den ursprungliga specifikationen för :data:`sys.meta_path` var :pep:`302`, med senare tillägg i :pep:`420`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:e0f55af4329a67ce6e2f974afd7b81de:l:sv",
+    "source": ":pep:`420` introduced :term:`namespace packages <namespace package>` for Python 3.3.  :pep:`420` also introduced the :meth:`!find_loader` protocol as an alternative to :meth:`!find_module`.",
+    "previous": ":pep:`420` introducerade :term:`namespace packages <namespace package>` för Python 3.3. :pep:`420` introducerade även protokollet :meth:`!find_loader` som ett alternativ till :meth:`!find_module`.",
+    "proposal": ":pep:`420` introducerade :term:`namnrymdspaket <namespace package>` för Python 3.3. :pep:`420` introducerade även protokollet :meth:`!find_loader` som ett alternativ till :meth:`!find_module`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:cebe36d3356413b8548572fcfa67fad7:l:sv",
+    "source": ":pep:`366` describes the addition of the ``__package__`` attribute for explicit relative imports in main modules.",
+    "previous": ":pep:`366` beskriver tillägget av attributet ``__package__`` för explicit relativ import i huvudmoduler.",
+    "proposal": ":pep:`366` beskriver tillägget av attributet ``__package__`` för explicit relativ import i huvudmoduler.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:1926d554c0639f8600d62c47c9b78518:l:sv",
+    "source": ":pep:`328` introduced absolute and explicit relative imports and initially proposed ``__name__`` for semantics :pep:`366` would eventually specify for ``__package__``.",
+    "previous": ":pep:`328` införde absolut och explicit relativ import och föreslog ursprungligen ``__name__`` för semantiken som :pep:`366` så småningom skulle specificera för ``__package__``.",
+    "proposal": ":pep:`328` införde absolut och explicit relativ import och föreslog ursprungligen ``__name__`` för semantiken som :pep:`366` så småningom skulle specificera för ``__package__``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:9f2a49421eed34165c9f94f843245286:l:sv",
+    "source": ":pep:`338` defines executing modules as scripts.",
+    "previous": ":pep:`338` definierar exekverande moduler som skript.",
+    "proposal": "Exekvering av moduler som skript definieras i :pep:`338`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:d07a6168686a7085a8e65e0fe699f074:l:sv",
+    "source": ":pep:`451` adds the encapsulation of per-module import state in spec objects.  It also off-loads most of the boilerplate responsibilities of loaders back onto the import machinery.  These changes allow the deprecation of several APIs in the import system and also addition of new methods to finders and loaders.",
+    "previous": ":pep:`451` lägger till inkapsling av importstatus per modul i spec-objekt.  Det avlastar också de flesta av de standardiserade ansvarsområdena för laddare tillbaka till importmaskineriet.  Dessa ändringar gör det möjligt att avskaffa flera API:er i importsystemet och även lägga till nya metoder för sökare och laddare.",
+    "proposal": ":pep:`451` lägger till inkapsling av importstatus per modul i spec-objekt.  Det avlastar också de flesta av de standardiserade ansvarsområdena för laddare tillbaka till importmaskineriet.  Dessa ändringar gör det möjligt att avskaffa flera API:er i importsystemet och även lägga till nya metoder för sökare och laddare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:3af7e1ce56b52e3a2d2c7f9034b33769:l:sv",
+    "source": "Footnotes",
+    "previous": "Fotnoter",
+    "proposal": "Fotnoter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:5ce9bdd92c7faaa44754ef1a0194d43a:l:sv",
+    "source": "See :class:`types.ModuleType`.",
+    "previous": "Se :class:`types.ModuleType`.",
+    "proposal": "Se :class:`types.ModuleType`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:d33ef41b0a74dd2fa4d3b1c518aa8f47:l:sv",
+    "source": "The importlib implementation avoids using the return value directly. Instead, it gets the module object by looking the module name up in :data:`sys.modules`.  The indirect effect of this is that an imported module may replace itself in :data:`sys.modules`.  This is implementation-specific behavior that is not guaranteed to work in other Python implementations.",
+    "previous": "Importlib-implementeringen undviker att använda returvärdet direkt. I stället hämtas modulobjektet genom att modulnamnet söks upp i :data:`sys.modules`.  Den indirekta effekten av detta är att en importerad modul kan ersätta sig själv i :data:`sys.modules`.  Detta är ett implementationsspecifikt beteende som inte garanteras fungera i andra Python-implementationer.",
+    "proposal": "Importlib-implementeringen undviker att använda returvärdet direkt. I stället hämtas modulobjektet genom att modulnamnet söks upp i :data:`sys.modules`.  Den indirekta effekten av detta är att en importerad modul kan ersätta sig själv i :data:`sys.modules`.  Detta är ett implementationsspecifikt beteende som inte garanteras fungera i andra Python-implementationer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:8ec336ad26da3dfb7bdc5e3ac127d852:l:sv",
+    "source": "package",
+    "previous": "paket",
+    "proposal": "paket",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:fbc2079332fd91b7b495f2b8f5702530:l:sv",
+    "source": "regular",
+    "previous": "regular",
+    "proposal": "reguljär",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:50908fe6cac4821b26283eabd1d23b7a:l:sv",
+    "source": "namespace",
+    "previous": "namnrymd",
+    "proposal": "namnrymd",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:13a0750b25ef88ad53f009c51f2f991a:l:sv",
+    "source": "portion",
+    "previous": "del",
+    "proposal": "del",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:59babfcaf6dfdfb5a6c45a934340e816:l:sv",
+    "source": "sys.modules",
+    "previous": "sys.modules",
+    "proposal": "sys.modules",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:4f580cc7a4ab0519d5cf0aa855f5c1f4:l:sv",
+    "source": "finder",
+    "previous": "sökare",
+    "proposal": "sökare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:5bf2e45e9fd5f14ce50c34f2bac0c165:l:sv",
+    "source": "loader",
+    "previous": "lastare",
+    "proposal": "laddare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:6db135759bb76ddee6d8a36804434749:l:sv",
+    "source": "module spec",
+    "previous": "modulspecifikation",
+    "proposal": "modulspecifikation",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
