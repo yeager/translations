@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:ee1cc7615219f1cb5ad05b649a89a232:l:sv",
+    "source": "Register :term:`callable` *progress_handler* to be invoked for every *n* instructions of the SQLite virtual machine. This is useful if you want to get called from SQLite during long-running operations, for example to update a GUI.",
+    "previous": "Registrera :term:`callable` *progress_handler* som ska anropas för varje *n* instruktioner i den virtuella SQLite-maskinen. Detta är användbart om du vill bli anropad från SQLite under långvariga operationer, t.ex. för att uppdatera ett GUI.",
+    "proposal": "Registrera :term:`callable` *progress_handler* som ska anropas för varje *n* instruktioner i den virtuella SQLite-maskinen. Detta är användbart om du vill bli anropad från SQLite under långvariga operationer, t.ex. för att uppdatera ett GUI.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:a773d80cb561dae8ba50ac234425cc87:l:sv",
+    "source": "If you want to clear any previously installed progress handler, call the method with ``None`` for *progress_handler*.",
+    "previous": "Om du vill ta bort alla tidigare installerade progress-handläggare anropar du metoden med ``None`` för *progress_handler*.",
+    "proposal": "Anropa metoden med ``None`` som *progress_handler* om du vill ta bort en tidigare installerad förloppshanterare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:b808bea7afe953d2750215f31a6af915:l:sv",
+    "source": "Returning a non-zero value from the handler function will terminate the currently executing query and cause it to raise a :exc:`DatabaseError` exception.",
+    "previous": "Om ett värde som inte är noll returneras från hanterarfunktionen kommer den aktuella frågan att avslutas och ett :exc:`DatabaseError`\\-undantag att skapas.",
+    "proposal": "Om hanterarfunktionen returnerar ett värde som inte är noll avbryts den pågående frågan och ett undantag av typen :exc:`DatabaseError` utlöses.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:a01dd4db4784f3ee4cf298a1ec1a9ecd:l:sv",
+    "source": "The first parameter is now positional-only.",
+    "previous": "Den första parametern är nu endast positionsbestämd.",
+    "proposal": "Den första parametern får nu endast anges positionellt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:cb4579f55b93746dcdf61d60ec78d96b:l:sv",
+    "source": "Register :term:`callable` *trace_callback* to be invoked for each SQL statement that is actually executed by the SQLite backend.",
+    "previous": "Registrera :term:`callable` *trace_callback* som ska anropas för varje SQL-sats som faktiskt körs av SQLite-backend.",
+    "proposal": "Registrera :term:`callable` *trace_callback* som ska anropas för varje SQL-sats som faktiskt körs av SQLite-backend.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:76b6090c4a28ca8643615a3d1bce2974:l:sv",
+    "source": "The only argument passed to the callback is the statement (as :class:`str`) that is being executed. The return value of the callback is ignored. Note that the backend does not only run statements passed to the :meth:`Cursor.execute` methods.  Other sources include the :ref:`transaction management <sqlite3-controlling-transactions>` of the :mod:`!sqlite3` module and the execution of triggers defined in the current database.",
+    "previous": "Det enda argument som skickas till callbacken är det uttalande (som :class:`str`) som körs. Returvärdet för återuppringningen ignoreras. Observera att backend inte bara kör satser som skickas till :meth:`Cursor.execute`\\-metoderna.  Andra källor inkluderar :ref:`transaction management <sqlite3-controlling-transactions>` i :mod:`!sqlite3`\\-modulen och exekveringen av triggers som definieras i den aktuella databasen.",
+    "proposal": "Det enda argument som skickas till återanropsfunktionen är satsen (som :class:`str`) som körs. Funktionens returvärde ignoreras. Observera att bakänden även kör andra satser än dem som skickas till :meth:`Cursor.execute`.  Andra källor är :ref:`transaktionshanteringen <sqlite3-controlling-transactions>` i modulen :mod:`!sqlite3` och körning av utlösare som definierats i den aktuella databasen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:2bbf3c16833bdc443806566859eccc21:l:sv",
+    "source": "Passing ``None`` as *trace_callback* will disable the trace callback.",
+    "previous": "Om du anger ``None`` som *trace_callback* inaktiveras spårningsuppringningen.",
+    "proposal": "Om du anger ``None`` som *trace_callback* inaktiveras spårningsfunktionen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:6d42eeb01156d173c82bbd797bd43ab2:l:sv",
+    "source": "Exceptions raised in the trace callback are not propagated. As a development and debugging aid, use :meth:`~sqlite3.enable_callback_tracebacks` to enable printing tracebacks from exceptions raised in the trace callback.",
+    "previous": "Undantag som uppstår i trace callback sprids inte. Som ett hjälpmedel för utveckling och felsökning kan du använda :meth:`~sqlite3.enable_callback_tracebacks` för att aktivera utskrift av spårningar från undantag som tas upp i trace callback.",
+    "proposal": "Undantag som uppstår i spårningsfunktionen sprids inte vidare. Som hjälp vid utveckling och felsökning kan du använda :meth:`~sqlite3.enable_callback_tracebacks` för att aktivera utskrift av anropsspårningar för undantag som uppstår i spårningsfunktionen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:90e07db15d11cbd757eeb21ffa0ba51d:l:sv",
+    "source": "Enable the SQLite engine to load SQLite extensions from shared libraries if *enabled* is ``True``; else, disallow loading SQLite extensions. SQLite extensions can define new functions, aggregates or whole new virtual table implementations.  One well-known extension is the fulltext-search extension distributed with SQLite.",
+    "previous": "Aktivera SQLite-motorn att ladda SQLite-tillägg från delade bibliotek om *enabled* är ``True``; annars, avaktivera laddning av SQLite-tillägg. SQLite-tillägg kan definiera nya funktioner, aggregat eller helt nya implementeringar av virtuella tabeller.  Ett välkänt tillägg är fulltext-söktillägget som distribueras med SQLite.",
+    "proposal": "Aktivera SQLite-motorn att ladda SQLite-tillägg från delade bibliotek om *enabled* är ``True``; annars, avaktivera laddning av SQLite-tillägg. SQLite-tillägg kan definiera nya funktioner, aggregat eller helt nya implementeringar av virtuella tabeller.  Ett välkänt tillägg är fulltext-söktillägget som distribueras med SQLite.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:2e4c06bfe1b04279c2e45d05b5eaedd2:l:sv",
+    "source": "The :mod:`!sqlite3` module is not built with loadable extension support by default, because some platforms (notably macOS) have SQLite libraries which are compiled without this feature. To get loadable extension support, you must pass the :option:`--enable-loadable-sqlite-extensions` option to :program:`configure`.",
+    "previous": "Modulen :mod:`!sqlite3` är inte byggd med stöd för laddningsbara tillägg som standard, eftersom vissa plattformar (särskilt macOS) har SQLite-bibliotek som är kompilerade utan denna funktion. För att få stöd för laddningsbara tillägg måste du skicka alternativet :option:`\\--enable-loadable-sqlite-extensions` till :program:`configure`.",
+    "proposal": "Modulen :mod:`!sqlite3` byggs som standard utan stöd för laddningsbara tillägg eftersom vissa plattformar (särskilt macOS) har SQLite-bibliotek som kompilerats utan denna funktion. För att få stöd för laddningsbara tillägg måste du ange alternativet :option:`--enable-loadable-sqlite-extensions` till :program:`configure`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:7aed6e249c2f5aa14b7cbc206fa63222:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``sqlite3.enable_load_extension`` with arguments ``connection``, ``enabled``.",
+    "previous": "Utlöser en :ref:`auditing event <auditing>` ``sqlite3.enable_load_extension`` med argumenten ``connection``, ``enabled``.",
+    "proposal": "Utlöser en :ref:`auditing event <auditing>` ``sqlite3.enable_load_extension`` med argumenten ``connection``, ``enabled``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:29719f0f623251b66b2b6348d9d5502b:l:sv",
+    "source": "Added the ``sqlite3.enable_load_extension`` auditing event.",
+    "previous": "Lagt till granskningshändelsen ``sqlite3.enable_load_extension``.",
+    "proposal": "Lagt till granskningshändelsen ``sqlite3.enable_load_extension``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:bb4e7d12b3379f270c413367f6a3f8fd:l:sv",
+    "source": "con.enable_load_extension(True)\n\n# Load the fulltext search extension\ncon.execute(\"select load_extension('./fts3.so')\")\n\n# alternatively you can load the extension using an API call:\n# con.load_extension(\"./fts3.so\")\n\n# disable extension loading again\ncon.enable_load_extension(False)\n\n# example from SQLite wiki\ncon.execute(\"CREATE VIRTUAL TABLE recipe USING fts3(name, ingredients)\")\ncon.executescript(\"\"\"\n    INSERT INTO recipe (name, ingredients) VALUES('broccoli stew', 'broccoli peppers cheese tomatoes');\n    INSERT INTO recipe (name, ingredients) VALUES('pumpkin stew', 'pumpkin onions garlic celery');\n    INSERT INTO recipe (name, ingredients) VALUES('broccoli pie', 'broccoli cheese onions flour');\n    INSERT INTO recipe (name, ingredients) VALUES('pumpkin pie', 'pumpkin sugar flour butter');\n    \"\"\")\nfor row in con.execute(\"SELECT rowid, name, ingredients FROM recipe WHERE name MATCH 'pie'\"):\n    print(row)",
+    "previous": "con.enable_load_extension(True)\n\n# Ladda tillägget för fulltextsökning\ncon.execute(\"select load_extension('./fts3.so')\")\n\n# alternativt kan du ladda tillägget med hjälp av ett API-anrop:\n# con.load_extension(\"./fts3.so\")\n\n# inaktivera laddning av tillägg igen\ncon.enable_load_extension(False)\n\n# exempel från SQLite wiki\ncon.execute(\"CREATE VIRTUAL TABLE recipe USING fts3(namn, ingredienser)\")\ncon.executescript(\"\"\"\"\n    INSERT INTO recipe (namn, ingredienser) VALUES('broccoligryta', 'broccoli paprika ost tomater');\n    INSERT INTO recept (namn, ingredienser) VALUES('pumpagryta', 'pumpa lök vitlök selleri');\n    INSERT INTO recept (namn, ingredienser) VALUES('broccolipaj', 'broccoli ost lök mjöl');\n    INSERT INTO recept (namn, ingredienser) VALUES('pumpapaj', 'pumpa socker mjöl smör');\n    \"\"\")\nfor row in con.execute(\"SELECT rowid, name, ingredients FROM recipe WHERE name MATCH 'pie'\"):\n    print(rad)",
+    "proposal": "con.enable_load_extension(True)\n\n# Ladda tillägget för fulltextsökning\ncon.execute(\"select load_extension('./fts3.so')\")\n\n# alternativt kan du ladda tillägget med ett API-anrop:\n# con.load_extension(\"./fts3.so\")\n\n# inaktivera laddning av tillägg igen\ncon.enable_load_extension(False)\n\n# exempel från SQLite-wikin\ncon.execute(\"CREATE VIRTUAL TABLE recipe USING fts3(name, ingredients)\")\ncon.executescript(\"\"\"\n    INSERT INTO recipe (name, ingredients) VALUES('broccoli stew', 'broccoli peppers cheese tomatoes');\n    INSERT INTO recipe (name, ingredients) VALUES('pumpkin stew', 'pumpkin onions garlic celery');\n    INSERT INTO recipe (name, ingredients) VALUES('broccoli pie', 'broccoli cheese onions flour');\n    INSERT INTO recipe (name, ingredients) VALUES('pumpkin pie', 'pumpkin sugar flour butter');\n    \"\"\")\nfor row in con.execute(\"SELECT rowid, name, ingredients FROM recipe WHERE name MATCH 'pie'\"):\n    print(row)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:baf4c3100f4e4c44e463c02ba1f15cec:l:sv",
+    "source": "Load an SQLite extension from a shared library. Enable extension loading with :meth:`enable_load_extension` before calling this method.",
+    "previous": "Laddar ett SQLite-tillägg från ett delat bibliotek. Aktivera laddning av tillägg med :meth:`enable_load_extension` innan du anropar den här metoden.",
+    "proposal": "Laddar ett SQLite-tillägg från ett delat bibliotek. Aktivera laddning av tillägg med :meth:`enable_load_extension` innan du anropar den här metoden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:bde383d347edf7c500a318e4bccd5195:l:sv",
+    "source": "The path to the SQLite extension.",
+    "previous": "Sökvägen till SQLite-tillägget.",
+    "proposal": "Sökvägen till SQLite-tillägget.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:751e358621dc041702a8febfb13f5ee4:l:sv",
+    "source": "Entry point name. If ``None`` (the default), SQLite will come up with an entry point name of its own; see the SQLite docs `Loading an Extension`_ for details.",
+    "previous": "Namn på ingångspunkten. Om ``None`` (standard) kommer SQLite att hitta på ett eget namn på ingångspunkten; se SQLite-dokumenten `Loading an Extension`_ för mer information.",
+    "proposal": "Namn på ingångspunkten. Om ``None`` (standard) kommer SQLite att hitta på ett eget namn på ingångspunkten; se SQLite-dokumenten `Loading an Extension`_ för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:e72f861bca02f193db3e2879dd71272f:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``sqlite3.load_extension`` with arguments ``connection``, ``path``.",
+    "previous": "Utlöser en :ref:`auditing event <auditing>` ``sqlite3.load_extension`` med argumenten ``connection``, ``path``.",
+    "proposal": "Utlöser en :ref:`auditing event <auditing>` ``sqlite3.load_extension`` med argumenten ``connection``, ``path``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:75a30960c21a4b003b3601ec0c608619:l:sv",
+    "source": "Added the ``sqlite3.load_extension`` auditing event.",
+    "previous": "Lagt till granskningshändelsen ``sqlite3.load_extension``.",
+    "proposal": "Lagt till granskningshändelsen ``sqlite3.load_extension``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:fbf487e9eb862487c12e61ca9180ed56:l:sv",
+    "source": "Added the *entrypoint* parameter.",
+    "previous": "Parametern *entrypoint* har lagts till.",
+    "proposal": "Parametern *entrypoint* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:486ad9f2a7c5d6dc1546556a0abebf42:l:sv",
+    "source": "Return an :term:`iterator` to dump the database as SQL source code. Useful when saving an in-memory database for later restoration. Similar to the ``.dump`` command in the :program:`sqlite3` shell.",
+    "previous": "Returnerar en :term:`iterator` för att dumpa databasen som SQL-källkod. Användbart när du sparar en databas i minnet för senare återställning. Liknar kommandot ``.dump`` i skalet :program:`sqlite3`.",
+    "proposal": "Returnerar en :term:`iterator` för att dumpa databasen som SQL-källkod. Användbart när du sparar en databas i minnet för senare återställning. Liknar kommandot ``.dump`` i skalet :program:`sqlite3`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:dcf009731215012592385a8f275c401e:l:sv",
+    "source": "An optional ``LIKE`` pattern for database objects to dump, e.g. ``prefix_%``. If ``None`` (the default), all database objects will be included.",
+    "previous": "Ett valfritt ``LIKE``\\-mönster för databasobjekt som ska dumpas, t.ex. ``prefix_%``. Om ``None`` (standard) kommer alla databasobjekt att inkluderas.",
+    "proposal": "Ett valfritt ``LIKE``-mönster för databasobjekt som ska exporteras, t.ex. ``prefix_%``. Om värdet är ``None`` (standard) inkluderas alla databasobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:aac981ba759bc588dbb3b0259a269a95:l:sv",
+    "source": "# Convert file example.db to SQL dump file dump.sql\ncon = sqlite3.connect('example.db')\nwith open('dump.sql', 'w') as f:\n    for line in con.iterdump():\n        f.write('%s\\n' % line)\ncon.close()",
+    "previous": "# Konvertera filen example.db till SQL-dumpfilen dump.sql\ncon = sqlite3.connect('exempel.db')\nmed open('dump.sql', 'w') som f:\n    för rad i con.iterdump():\n        f.write('%s\\n' % line)\ncon.close()",
+    "proposal": "# Konvertera filen example.db till SQL-dumpfilen dump.sql\ncon = sqlite3.connect('example.db')\nwith open('dump.sql', 'w') as f:\n    for line in con.iterdump():\n        f.write('%s\\n' % line)\ncon.close()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:e62c66f010cf7bfdb8b7c6cee90f05b4:l:sv",
+    "source": "Added the *filter* parameter.",
+    "previous": "Parametern *filter* har lagts till.",
+    "proposal": "Parametern *filter* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:0106c74fceeb0690b9708ffa30f37bb3:l:sv",
+    "source": "Create a backup of an SQLite database.",
+    "previous": "Skapa en säkerhetskopia av en SQLite-databas.",
+    "proposal": "Skapa en säkerhetskopia av en SQLite-databas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:5e864ea0985049015f7ff58f087cd150:l:sv",
+    "source": "Works even if the database is being accessed by other clients or concurrently by the same connection.",
+    "previous": "Fungerar även om databasen nås av andra klienter eller samtidigt med samma anslutning.",
+    "proposal": "Fungerar även om databasen nås av andra klienter eller samtidigt med samma anslutning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:ef5fb5495fe6bc94ffb793b8cc776457:l:sv",
+    "source": "The database connection to save the backup to.",
+    "previous": "Den databasanslutning som säkerhetskopian ska sparas i.",
+    "proposal": "Den databasanslutning som säkerhetskopian ska sparas i.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:b33ac2009c5e5d0d03a0d47cb50f1ba5:l:sv",
+    "source": "The number of pages to copy at a time. If equal to or less than ``0``, the entire database is copied in a single step. Defaults to ``-1``.",
+    "previous": "Antalet sidor som ska kopieras åt gången. Om det är lika med eller mindre än ``0`` kopieras hela databasen i ett enda steg. Standardvärdet är ``\\-1``.",
+    "proposal": "Antalet sidor som ska kopieras åt gången. Om värdet är mindre än eller lika med ``0`` kopieras hela databasen i ett enda steg. Standardvärdet är ``-1``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:aff0e4247105baddfdaf900b881203ad:l:sv",
+    "source": "If set to a :term:`callable`, it is invoked with three integer arguments for every backup iteration: the *status* of the last iteration, the *remaining* number of pages still to be copied, and the *total* number of pages. Defaults to ``None``.",
+    "previous": "Om den är inställd på en :term:`callable`, anropas den med tre heltalsargument för varje backup-iteration: *status* för den senaste iterationen, det *återstående* antalet sidor som fortfarande ska kopieras och det *totala* antalet sidor. Standardvärdet är ``None``.",
+    "proposal": "Om den är inställd på en :term:`callable` anropas den med tre heltalsargument för varje säkerhetskopieringsiteration: *status* för den senaste iterationen, antalet *återstående* sidor som ska kopieras och det *totala* antalet sidor. Standardvärdet är ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:e8474ccfe4d083594a47df272b648aa0:l:sv",
+    "source": "The name of the database to back up. Either ``\"main\"`` (the default) for the main database, ``\"temp\"`` for the temporary database, or the name of a custom database as attached using the ``ATTACH DATABASE`` SQL statement.",
+    "previous": "Namnet på den databas som ska säkerhetskopieras. Antingen ``\"main\"`` (standard) för huvuddatabasen, ``\"temp\"`` för den tillfälliga databasen eller namnet på en anpassad databas som bifogats med SQL-satsen ``ATTACH DATABASE``.",
+    "proposal": "Namnet på den databas som ska säkerhetskopieras. Antingen ``\"main\"`` (standard) för huvuddatabasen, ``\"temp\"`` för den tillfälliga databasen eller namnet på en egen databas som anslutits med SQL-satsen ``ATTACH DATABASE``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:8ca153d3ad0e5ea23542e478e3a9bbbd:l:sv",
+    "source": "Example 1, copy an existing database into another:",
+    "previous": "Exempel 1, kopiera en befintlig databas till en annan:",
+    "proposal": "Exempel 1, kopiera en befintlig databas till en annan:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:637af7bad4636944d9328c6560780695:l:sv",
+    "source": "Example 2, copy an existing database into a transient copy:",
+    "previous": "Exempel 2, kopiera en befintlig databas till en tillfällig kopia:",
+    "proposal": "Exempel 2, kopiera en befintlig databas till en tillfällig kopia:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:c4b994099399627881c31c91b5fe7776:l:sv",
+    "source": "src = sqlite3.connect('example.db')\ndst = sqlite3.connect(':memory:')\nsrc.backup(dst)\ndst.close()\nsrc.close()",
+    "previous": "src = sqlite3.connect('exempel.db')\ndst = sqlite3.connect(':minne:')\nsrc.backup(dst)\ndst.close()\nsrc.close()",
+    "proposal": "src = sqlite3.connect('example.db')\ndst = sqlite3.connect(':memory:')\nsrc.backup(dst)\ndst.close()\nsrc.close()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:da22c041bf1e26a100cf24c25f0f4c50:l:sv",
+    "source": "Get a connection runtime limit.",
+    "previous": "Få en gräns för anslutningens körtid.",
+    "proposal": "Hämta en gräns för anslutningen vid körning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:3dfd28b10db0312b860978fff5a57d0e:l:sv",
+    "source": "The `SQLite limit category`_ to be queried.",
+    "previous": "Den `SQLite-gränskategori`_ som ska frågas.",
+    "proposal": "Den `SQLite-gränskategori`_ som ska frågas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:747af966b9b7edfa2e75bf521723ae2d:l:sv",
+    "source": "If *category* is not recognised by the underlying SQLite library.",
+    "previous": "Om *category* inte känns igen av det underliggande SQLite-biblioteket.",
+    "proposal": "Om *category* inte känns igen av det underliggande SQLite-biblioteket.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:dbeb8f35cbdea96b9aa491a094ec03b2:l:sv",
+    "source": "Example, query the maximum length of an SQL statement for :class:`Connection` ``con`` (the default is 1000000000):",
+    "previous": "Exempel, fråga om den maximala längden på en SQL-sats för :class:`Connection`` ``con`` (standardvärdet är 1000000000):",
+    "proposal": "Exempel som hämtar den maximala längden på en SQL-sats för :class:`Connection` ``con`` (standardvärdet är 1000000000):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:26729e8bf37fa2803a7450a73f4e0509:l:sv",
+    "source": "Set a connection runtime limit. Attempts to increase a limit above its hard upper bound are silently truncated to the hard upper bound. Regardless of whether or not the limit was changed, the prior value of the limit is returned.",
+    "previous": "Ställ in en gräns för anslutningens körtid. Försök att öka en gräns över dess hårda övre gräns avkortas tyst till den hårda övre gränsen. Oavsett om gränsen har ändrats eller inte, returneras det tidigare värdet för gränsen.",
+    "proposal": "Ställ in en gräns för anslutningen vid körning. Försök att höja en gräns över dess absoluta övre gräns begränsas utan varning till denna övre gräns. Oavsett om gränsen ändrades eller inte returneras dess tidigare värde.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:84f21cf2aca1bc949050879185aa14f7:l:sv",
+    "source": "The `SQLite limit category`_ to be set.",
+    "previous": "Den `SQLite-gränskategori`_ som ska ställas in.",
+    "proposal": "Den `SQLite-gränskategori`_ som ska ställas in.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:60e8aa884f8f74fa111073ad8906aada:l:sv",
+    "source": "The value of the new limit. If negative, the current limit is unchanged.",
+    "previous": "Värdet på den nya gränsen. Om värdet är negativt är den aktuella gränsen oförändrad.",
+    "proposal": "Värdet på den nya gränsen. Om värdet är negativt är den aktuella gränsen oförändrad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:76514509c466f02c47b0722d510a18ef:l:sv",
+    "source": "Example, limit the number of attached databases to 1 for :class:`Connection` ``con`` (the default limit is 10):",
+    "previous": "Exempel: begränsa antalet anslutna databaser till 1 för :class:`Connection` ``con`` (standardgränsen är 10):",
+    "proposal": "Exempel: begränsa antalet anslutna databaser till 1 för :class:`Connection` ``con`` (standardgränsen är 10):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
