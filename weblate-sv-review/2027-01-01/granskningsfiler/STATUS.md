@@ -69,3 +69,12 @@ Del 2 och 3 bygger på respektive chatts sparade statusfiler. De är inte en ny 
 ## Scribus, kompletterande granskning
 
 62 poster har tom källtext i Weblates ögonblicksbild. Kontextnycklarna har granskats separat och förslag finns i scribus-supplement.po och scribus-supplement-audit.json. Källtexterna är härledda och behöver jämföras med uppströmskällan. Komponenten är låst. Filerna är inte avsedda för direktimport.
+
+## Senaste fortsättningen
+
+Denna tabell ersätter äldre status för samma projekt ovan. Antalen gäller respektive sparad ögonblicksbild.
+
+| Projekt | Lokal språkgranskning | Weblate |
+|---|---:|---|
+| muos | 4 518 / 4 518 | Hela mux.json importerades. Weblate rapporterade 169 uppdaterade och 4 349 överhoppade. Samtliga 4 518 måltexter matchade vid återläsning. |
+| lxd | 1 519 / 1 519 | Komplett lxd.po finns i arkivet. Weblate visar att komponenten är automatiskt låst efter misslyckad arkivsammanslagning. 1 518 översättningar väntar på publicering, en matchade redan. |
