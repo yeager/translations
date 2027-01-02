@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:bf31bca26d340aa7f82122cd540d8000:l:sv",
+    "source": "Called when the default attribute access fails with an :exc:`AttributeError` (either :meth:`__getattribute__` raises an :exc:`AttributeError` because *name* is not an instance attribute or an attribute in the class tree for ``self``; or :meth:`__get__` of a *name* property raises :exc:`AttributeError`).  This method should either return the (computed) attribute value or raise an :exc:`AttributeError` exception. The :class:`object` class itself does not provide this method.",
+    "previous": "Anropas när standardattributåtkomsten misslyckas med ett :exc:`AttributeError` (antingen :meth:`__getattribute__` ger upphov till ett :exc:`AttributeError` eftersom *namn* inte är ett instansattribut eller ett attribut i klassträdet för ``self``; eller :meth:`__get__` av en *namn*-egenskap ger upphov till :exc:`AttributeError`).  Denna metod bör antingen returnera det (beräknade) attributvärdet eller ge upphov till ett :exc:`AttributeError` undantag. Klassen :class:`object` tillhandahåller inte själv denna metod.",
+    "proposal": "Anropas när standardattributåtkomsten misslyckas med ett :exc:`AttributeError` (antingen :meth:`__getattribute__` ger upphov till ett :exc:`AttributeError` eftersom *namn* inte är ett instansattribut eller ett attribut i klassträdet för ``self``; eller :meth:`__get__` av en *namn*-egenskap ger upphov till :exc:`AttributeError`).  Denna metod bör antingen returnera det (beräknade) attributvärdet eller ge upphov till ett :exc:`AttributeError`-undantag. Klassen :class:`object` tillhandahåller inte själv denna metod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:eada5ee543cccc1a5d9ee4306c7b0445:l:sv",
+    "source": "Note that if the attribute is found through the normal mechanism, :meth:`__getattr__` is not called.  (This is an intentional asymmetry between :meth:`__getattr__` and :meth:`__setattr__`.) This is done both for efficiency reasons and because otherwise :meth:`__getattr__` would have no way to access other attributes of the instance.  Note that at least for instance variables, you can take total control by not inserting any values in the instance attribute dictionary (but instead inserting them in another object).  See the :meth:`__getattribute__` method below for a way to actually get total control over attribute access.",
+    "previous": "Observera att om attributet hittas genom den normala mekanismen anropas inte :meth:`__getattr__`.  (Detta är en avsiktlig asymmetri mellan :meth:`__getattr__` och :meth:`__setattr__`) Detta görs både av effektivitetsskäl och för att :meth:`__getattr__` annars inte skulle ha något sätt att komma åt andra attribut hos instansen.  Observera att åtminstone för instansvariabler kan du ta total kontroll genom att inte infoga några värden i instansens attributordbok (utan istället infoga dem i ett annat objekt).  Se metoden :meth:`__getattribute__` nedan för ett sätt att faktiskt få total kontroll över attributåtkomst.",
+    "proposal": "Observera att om attributet hittas genom den normala mekanismen anropas inte :meth:`__getattr__`.  (Detta är en avsiktlig asymmetri mellan :meth:`__getattr__` och :meth:`__setattr__`.) Detta görs både av effektivitetsskäl och för att :meth:`__getattr__` annars inte skulle ha något sätt att komma åt andra attribut hos instansen.  Observera att åtminstone för instansvariabler kan du ta total kontroll genom att inte infoga några värden i instansens attributordbok (utan i stället infoga dem i ett annat objekt).  Se metoden :meth:`__getattribute__` nedan för ett sätt att faktiskt få total kontroll över attributåtkomst.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:e39e69de0f8d9976fb172baa4a4ef84c:l:sv",
+    "source": "Called unconditionally to implement attribute accesses for instances of the class. If the class also defines :meth:`__getattr__`, the latter will not be called unless :meth:`__getattribute__` either calls it explicitly or raises an :exc:`AttributeError`. This method should return the (computed) attribute value or raise an :exc:`AttributeError` exception. In order to avoid infinite recursion in this method, its implementation should always call the base class method with the same name to access any attributes it needs, for example, ``object.__getattribute__(self, name)``.",
+    "previous": "Anropas ovillkorligen för att implementera attributåtkomst för instanser av klassen. Om klassen också definierar :meth:`__getattr__`, kommer den senare inte att anropas om inte :meth:`__getattribute__` antingen anropar den explicit eller ger upphov till ett :exc:`AttributeError`. Denna metod bör returnera det (beräknade) attributvärdet eller ge upphov till ett :exc:`AttributeError` undantag. För att undvika oändlig rekursion i denna metod bör dess implementering alltid anropa basklassens metod med samma namn för att komma åt de attribut den behöver, till exempel ``object.__getattribute__(self, name)``.",
+    "proposal": "Anropas ovillkorligen för att implementera attributåtkomst för instanser av klassen. Om klassen också definierar :meth:`__getattr__`, kommer den senare inte att anropas om inte :meth:`__getattribute__` antingen anropar den explicit eller ger upphov till ett :exc:`AttributeError`. Denna metod bör returnera det (beräknade) attributvärdet eller ge upphov till ett :exc:`AttributeError`-undantag. För att undvika oändlig rekursion i denna metod bör dess implementering alltid anropa basklassens metod med samma namn för att komma åt de attribut den behöver, till exempel ``object.__getattribute__(self, name)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:e24fb71ed78b81a27572d54804be3329:l:sv",
+    "source": "This method may still be bypassed when looking up special methods as the result of implicit invocation via language syntax or :ref:`built-in functions <builtin-functions>`. See :ref:`special-lookup`.",
+    "previous": "Denna metod kan fortfarande förbigås när man letar upp specialmetoder som ett resultat av implicit anrop via språksyntax eller :ref:`inbyggda funktioner <builtin-functions>`. Se :ref::ref:`special-lookup`.",
+    "proposal": "Denna metod kan fortfarande förbigås när man letar upp specialmetoder som ett resultat av implicit anrop via språksyntax eller :ref:`inbyggda funktioner <builtin-functions>`. Se :ref:`special-lookup`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:c0d94a2f98bfa323826c62f82a234c21:l:sv",
+    "source": "For certain sensitive attribute accesses, raises an :ref:`auditing event <auditing>` ``object.__getattr__`` with arguments ``obj`` and ``name``.",
+    "previous": "För vissa känsliga attributåtkomster, väcker en :ref:`auditing event <auditing>` ``object.__getattr__`` med argumenten ``obj`` och ``name``.",
+    "proposal": "För vissa känsliga attributåtkomster uppstår en :ref:`granskningshändelse <auditing>` ``object.__getattr__`` med argumenten ``obj`` och ``name``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:39db282a0def536766e71a66071decb1:l:sv",
+    "source": "Called when an attribute assignment is attempted.  This is called instead of the normal mechanism (i.e. store the value in the instance dictionary). *name* is the attribute name, *value* is the value to be assigned to it.",
+    "previous": "Anropas när ett försök till attributtilldelning görs.  Detta anropas i stället för den normala mekanismen (dvs. lagra värdet i instansordboken). *name* är attributets namn, *value* är det värde som ska tilldelas attributet.",
+    "proposal": "Anropas när ett försök till attributtilldelning görs.  Detta anropas i stället för den normala mekanismen (dvs. lagra värdet i instansordboken). *name* är attributets namn, *value* är det värde som ska tilldelas attributet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:70177e7ac5d5c1b633bb6ede013a05e5:l:sv",
+    "source": "If :meth:`__setattr__` wants to assign to an instance attribute, it should call the base class method with the same name, for example, ``object.__setattr__(self, name, value)``.",
+    "previous": "Om :meth:`__setattr__` vill tilldela ett instansattribut ska den anropa basklassens metod med samma namn, t.ex. ``object.__setattr__(self, name, value)``.",
+    "proposal": "Om :meth:`__setattr__` vill tilldela ett instansattribut ska den anropa basklassens metod med samma namn, t.ex. ``object.__setattr__(self, name, value)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:7fe5f38a57d846cfa15852e91547687e:l:sv",
+    "source": "For certain sensitive attribute assignments, raises an :ref:`auditing event <auditing>` ``object.__setattr__`` with arguments ``obj``, ``name``, ``value``.",
+    "previous": "För vissa känsliga attributtilldelningar, väcker en :ref:`auditing event <auditing>` ``object.__setattr__`` med argumenten ``obj``, ``name``, ``value``.",
+    "proposal": "För vissa känsliga attributtilldelningar uppstår en :ref:`granskningshändelse <auditing>` ``object.__setattr__`` med argumenten ``obj``, ``name``, ``value``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:bddd91d369e143f6484753c3fd4b98d7:l:sv",
+    "source": "Like :meth:`__setattr__` but for attribute deletion instead of assignment.  This should only be implemented if ``del obj.name`` is meaningful for the object.",
+    "previous": "Som :meth:`__setattr__` men för borttagning av attribut istället för tilldelning.  Detta bör endast implementeras om ``del obj.name`` är meningsfullt för objektet.",
+    "proposal": "Som :meth:`__setattr__` men för borttagning av attribut i stället för tilldelning.  Detta bör endast implementeras om ``del obj.name`` är meningsfullt för objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:f0f286bfcd0d0abe47e8e70f4d234cb6:l:sv",
+    "source": "For certain sensitive attribute deletions, raises an :ref:`auditing event <auditing>` ``object.__delattr__`` with arguments ``obj`` and ``name``.",
+    "previous": "För vissa känsliga attribut raderingar, väcker en :ref:`auditing event <auditing>` ``object.__delattr__`` med argument ``obj`` och ``name``.",
+    "proposal": "För vissa känsliga borttagningar av attribut uppstår en :ref:`granskningshändelse <auditing>` ``object.__delattr__`` med argument ``obj`` och ``name``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:0bb45940e61638ee1ed697d203dfee49:l:sv",
+    "source": "Called when :func:`dir` is called on the object. An iterable must be returned. :func:`dir` converts the returned iterable to a list and sorts it.",
+    "previous": "Anropas när :func:`dir` anropas på objektet. En iterabel måste returneras. :func:`dir` konverterar den returnerade iterabeln till en lista och sorterar den.",
+    "proposal": "Anropas när :func:`dir` anropas på objektet. En iterabel måste returneras. :func:`dir` konverterar den returnerade iterabeln till en lista och sorterar den.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:42a000a4ad194b0e2e4cc2f2925a3e77:l:sv",
+    "source": "Customizing module attribute access",
+    "previous": "Anpassa åtkomst till modulattribut",
+    "proposal": "Anpassa åtkomst till modulattribut",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:73adeb148a1609416e347e9a70472946:l:sv",
+    "source": "Special names ``__getattr__`` and ``__dir__`` can be also used to customize access to module attributes. The ``__getattr__`` function at the module level should accept one argument which is the name of an attribute and return the computed value or raise an :exc:`AttributeError`. If an attribute is not found on a module object through the normal lookup, i.e. :meth:`object.__getattribute__`, then ``__getattr__`` is searched in the module ``__dict__`` before raising an :exc:`AttributeError`. If found, it is called with the attribute name and the result is returned.",
+    "previous": "Specialnamnen ``__getattr__`` och ``__dir__`` kan också användas för att anpassa åtkomsten till modulattribut. Funktionen ``__getattr__`` på modulnivå bör acceptera ett argument som är namnet på ett attribut och returnera det beräknade värdet eller ge upphov till ett :exc:`AttributeError`. Om ett attribut inte hittas på ett modulobjekt genom den normala sökningen, dvs :meth:`object.__getattribute__`, söks ``__getattr__`` i modulen ``__dict__`` innan ett :exc:`AttributeError`` avges. Om det hittas anropas det med attributnamnet och resultatet returneras.",
+    "proposal": "Specialnamnen ``__getattr__`` och ``__dir__`` kan också användas för att anpassa åtkomsten till modulattribut. Funktionen ``__getattr__`` på modulnivå bör acceptera ett argument som är namnet på ett attribut och returnera det beräknade värdet eller ge upphov till ett :exc:`AttributeError`. Om ett attribut inte hittas på ett modulobjekt genom den normala sökningen, dvs :meth:`object.__getattribute__`, söks ``__getattr__`` i modulen ``__dict__`` innan ett :exc:`AttributeError`` avges. Om det hittas anropas det med attributnamnet och resultatet returneras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:117ea90fe5083e5b3d820957b54ae5b4:l:sv",
+    "source": "The ``__dir__`` function should accept no arguments, and return an iterable of strings that represents the names accessible on module. If present, this function overrides the standard :func:`dir` search on a module.",
+    "previous": "Funktionen ``__dir__`` ska inte acceptera några argument och returnera en iterabel av strängar som representerar de namn som är tillgängliga i modulen. Om den finns, åsidosätter den här funktionen standard :func:`dir`\\-sökningen på en modul.",
+    "proposal": "Funktionen ``__dir__`` ska inte acceptera några argument och returnera en iterabel av strängar som representerar de namn som är tillgängliga i modulen. Om den finns, åsidosätter den här funktionen standardsökningen med :func:`dir` på en modul.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:f509b4eaa2b5c1824e9ffa5b6985af38:l:sv",
+    "source": "For a more fine grained customization of the module behavior (setting attributes, properties, etc.), one can set the ``__class__`` attribute of a module object to a subclass of :class:`types.ModuleType`. For example::",
+    "previous": "För en mer finkornig anpassning av modulens beteende (inställning av attribut, egenskaper etc.) kan man ställa in attributet ``__class__`` för ett modulobjekt till en underklass av :class:`types.ModuleType`. Till exempel::",
+    "proposal": "För en mer detaljerad anpassning av modulens beteende (inställning av attribut, egenskaper etc.) kan man ställa in attributet ``__class__`` för ett modulobjekt till en underklass av :class:`types.ModuleType`. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:11aa04cfd9e2fd1f4a6fb45354ac2336:l:sv",
+    "source": "import sys\nfrom types import ModuleType\n\nclass VerboseModule(ModuleType):\n    def __repr__(self):\n        return f'Verbose {self.__name__}'\n\n    def __setattr__(self, attr, value):\n        print(f'Setting {attr}...')\n        super().__setattr__(attr, value)\n\nsys.modules[__name__].__class__ = VerboseModule",
+    "previous": "import sys\nfrom types import ModuleType\n\nclass VerboseModule(ModuleType):\n    def __repr__(self):\n        return f'Verbose {self.__name__}'\n\n    def __setattr__(self, attr, value):\n        print(f'Setting {attr}...')\n        super().__setattr__(attr, value)\n\nsys.modules[__name__].__class__ = VerboseModule",
+    "proposal": "import sys\nfrom types import ModuleType\n\nclass VerboseModule(ModuleType):\n    def __repr__(self):\n        return f'Verbose {self.__name__}'\n\n    def __setattr__(self, attr, value):\n        print(f'Setting {attr}...')\n        super().__setattr__(attr, value)\n\nsys.modules[__name__].__class__ = VerboseModule",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:2df114c11b73351181f5657edc03d545:l:sv",
+    "source": "Defining module ``__getattr__`` and setting module ``__class__`` only affect lookups made using the attribute access syntax -- directly accessing the module globals (whether by code within the module, or via a reference to the module's globals dictionary) is unaffected.",
+    "previous": "Att definiera modulen ``__getattr__`` och ställa in modulen ``__class__`` påverkar endast uppslagningar som görs med hjälp av syntaxen för attributåtkomst - direkt åtkomst till modulens globaler (oavsett om det sker med kod i modulen eller via en referens till modulens globals-ordbok) påverkas inte.",
+    "proposal": "Att definiera modulens ``__getattr__`` och ställa in modulens ``__class__`` påverkar endast uppslagningar som görs med hjälp av syntaxen för attributåtkomst - direkt åtkomst till modulens globaler (oavsett om det sker med kod i modulen eller via en referens till modulens ordbok med globala namn) påverkas inte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:3a174d555ae31da80b694e36299b1ce0:l:sv",
+    "source": "``__class__`` module attribute is now writable.",
+    "previous": "modulattributet ``__class__`` är nu skrivbart.",
+    "proposal": "Modulattributet ``__class__`` är nu skrivbart.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:62ba85d323efad56acf2e996ae37be85:l:sv",
+    "source": "``__getattr__`` and ``__dir__`` module attributes.",
+    "previous": "modulattributen ``__getattr__`` och ``__dir__``.",
+    "proposal": "Modulattributen ``__getattr__`` och ``__dir__``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:4a563b4c074edd222b19a33f2d34fc70:l:sv",
+    "source": ":pep:`562` - Module __getattr__ and __dir__",
+    "previous": ":pep:`562` - Modulerna __getattr__ och __dir__",
+    "proposal": ":pep:`562` - Modulernas __getattr__ och __dir__",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:ff278c99f0bcdb4cf61dfe4818ab50b4:l:sv",
+    "source": "Describes the ``__getattr__`` and ``__dir__`` functions on modules.",
+    "previous": "Beskriver funktionerna ``__getattr__`` och ``__dir__`` för moduler.",
+    "proposal": "Beskriver funktionerna ``__getattr__`` och ``__dir__`` för moduler.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:3c456cbfdf5ddbf59c69420df4443839:l:sv",
+    "source": "Implementing Descriptors",
+    "previous": "Implementering av deskriptorer",
+    "proposal": "Implementering av deskriptorer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:bd792b01807bd654e4585fa0757cd559:l:sv",
+    "source": "The following methods only apply when an instance of the class containing the method (a so-called *descriptor* class) appears in an *owner* class (the descriptor must be in either the owner's class dictionary or in the class dictionary for one of its parents).  In the examples below, \"the attribute\" refers to the attribute whose name is the key of the property in the owner class' :attr:`~object.__dict__`.  The :class:`object` class itself does not implement any of these protocols.",
+    "previous": "Följande metoder gäller endast när en instans av den klass som innehåller metoden (en så kallad *descriptor*-klass) förekommer i en *owner*-klass (descriptorn måste finnas i antingen ägarens klassordbok eller i klassordboken för en av dess föräldrar).  I exemplen nedan syftar \"attributet\" på det attribut vars namn är nyckeln till egenskapen i ägarklassens :attr:`~object.__dict__`.  Klassen :class:`object` i sig implementerar inte något av dessa protokoll.",
+    "proposal": "Följande metoder gäller endast när en instans av den klass som innehåller metoden (en så kallad *deskriptor*-klass) förekommer i en *ägar*-klass (deskriptorn måste finnas i antingen ägarens klassordbok eller i klassordboken för en av dess föräldrar).  I exemplen nedan syftar \"attributet\" på det attribut vars namn är nyckeln till egenskapen i ägarklassens :attr:`~object.__dict__`.  Klassen :class:`object` i sig implementerar inte något av dessa protokoll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:236331b9c037d5a57b6d126e6cd5b912:l:sv",
+    "source": "Called to get the attribute of the owner class (class attribute access) or of an instance of that class (instance attribute access). The optional *owner* argument is the owner class, while *instance* is the instance that the attribute was accessed through, or ``None`` when the attribute is accessed through the *owner*.",
+    "previous": "Anropas för att hämta attributet för ägarklassen (tillgång till klassattribut) eller för en instans av den klassen (tillgång till instansattribut). Det valfria argumentet *owner* är ägarklassen, medan *instance* är den instans som attributet åtkom genom, eller ``None`` när attributet åtkom genom *owner*.",
+    "proposal": "Anropas för att hämta attributet för ägarklassen (tillgång till klassattribut) eller för en instans av den klassen (tillgång till instansattribut). Det valfria argumentet *owner* är ägarklassen, medan *instance* är den instans som attributet åtkom genom, eller ``None`` när attributet åtkom genom *owner*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:1986f8c204e77e0c0eea7fb64121bdfd:l:sv",
+    "source": "This method should return the computed attribute value or raise an :exc:`AttributeError` exception.",
+    "previous": "Denna metod bör returnera det beräknade attributvärdet eller ge upphov till ett :exc:`AttributeError` undantag.",
+    "proposal": "Denna metod bör returnera det beräknade attributvärdet eller ge upphov till ett :exc:`AttributeError`-undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:fe8f3f8701900f037c688fc27fb054ca:l:sv",
+    "source": ":PEP:`252` specifies that :meth:`__get__` is callable with one or two arguments.  Python's own built-in descriptors support this specification; however, it is likely that some third-party tools have descriptors that require both arguments.  Python's own :meth:`__getattribute__` implementation always passes in both arguments whether they are required or not.",
+    "previous": ":PEP:`252` specificerar att :meth:`__get__` är anropsbar med ett eller två argument.  Pythons egna inbyggda deskriptorer stöder denna specifikation, men det är troligt att vissa tredjepartsverktyg har deskriptorer som kräver båda argumenten.  Pythons egen implementation av :meth:`__getattribute__` skickar alltid in båda argumenten oavsett om de krävs eller inte.",
+    "proposal": ":PEP:`252` specificerar att :meth:`__get__` är anropsbar med ett eller två argument.  Pythons egna inbyggda deskriptorer stöder denna specifikation, men det är troligt att vissa tredjepartsverktyg har deskriptorer som kräver båda argumenten.  Pythons egen implementation av :meth:`__getattribute__` skickar alltid in båda argumenten oavsett om de krävs eller inte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:699ebd46d150b2ef3e3bf9d5138d3292:l:sv",
+    "source": "Called to set the attribute on an instance *instance* of the owner class to a new value, *value*.",
+    "previous": "Anropas för att sätta attributet på en instans *instans* av ägarklassen till ett nytt värde, *värde*.",
+    "proposal": "Anropas för att sätta attributet på en instans *instans* av ägarklassen till ett nytt värde, *värde*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:54d4fdbbfa745f9200e1f5da832b76a6:l:sv",
+    "source": "Note, adding :meth:`__set__` or :meth:`__delete__` changes the kind of descriptor to a \"data descriptor\".  See :ref:`descriptor-invocation` for more details.",
+    "previous": "Observera att om du lägger till :meth:`__set__` eller :meth:`__delete__` ändras typen av deskriptor till en \"data descriptor\".  Se :ref:`descriptor-invocation` för mer information.",
+    "proposal": "Observera att om du lägger till :meth:`__set__` eller :meth:`__delete__` ändras typen av deskriptor till en datadeskriptor.  Se :ref:`descriptor-invocation` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:1af2c50ea985ed6fd61219052e44070e:l:sv",
+    "source": "Called to delete the attribute on an instance *instance* of the owner class.",
+    "previous": "Anropas för att ta bort attributet på en instans *instans* av ägarklassen.",
+    "proposal": "Anropas för att ta bort attributet på en instans *instans* av ägarklassen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:cb6c997756391a69884aa219bfa3e3f7:l:sv",
+    "source": "Instances of descriptors may also have the :attr:`!__objclass__` attribute present:",
+    "previous": "Instanser av deskriptorer kan också ha attributet :attr:`!__objclass__` närvarande:",
+    "proposal": "Instanser av deskriptorer kan också ha attributet :attr:`!__objclass__` närvarande:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:6b898a2ff0f2f16ec88d0542e7ebeb2b:l:sv",
+    "source": "The attribute :attr:`!__objclass__` is interpreted by the :mod:`inspect` module as specifying the class where this object was defined (setting this appropriately can assist in runtime introspection of dynamic class attributes). For callables, it may indicate that an instance of the given type (or a subclass) is expected or required as the first positional argument (for example, CPython sets this attribute for unbound methods that are implemented in C).",
+    "previous": "Attributet :attr:`!__objclass__` tolkas av modulen :mod:`inspect` som att det anger den klass där objektet definierades (om detta anges på rätt sätt kan det underlätta introspektion av dynamiska klassattribut under körning). För anropsbara objekt kan det indikera att en instans av den angivna typen (eller en underklass) förväntas eller krävs som det första positionella argumentet (CPython anger till exempel detta attribut för obundna metoder som implementeras i C).",
+    "proposal": "Attributet :attr:`!__objclass__` tolkas av modulen :mod:`inspect` som att det anger den klass där objektet definierades (om detta anges på rätt sätt kan det underlätta introspektion av dynamiska klassattribut under körning). För anropsbara objekt kan det indikera att en instans av den angivna typen (eller en underklass) förväntas eller krävs som det första positionella argumentet (CPython anger till exempel detta attribut för obundna metoder som implementeras i C).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:69b8ff3aa29745f3ec5b667196f673e6:l:sv",
+    "source": "Invoking Descriptors",
+    "previous": "Anropa beskrivare",
+    "proposal": "Anrop av deskriptorer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:6264d9d5367a86dc6c15af7acca4ce98:l:sv",
+    "source": "In general, a descriptor is an object attribute with \"binding behavior\", one whose attribute access has been overridden by methods in the descriptor protocol:  :meth:`~object.__get__`, :meth:`~object.__set__`, and :meth:`~object.__delete__`. If any of those methods are defined for an object, it is said to be a descriptor.",
+    "previous": "I allmänhet är en descriptor ett objektattribut med \"bindningsbeteende\", ett attribut vars attributåtkomst har åsidosatts av metoder i descriptorprotokollet: :meth:`~object.__get__`, :meth:`~object.__set__` och :meth:`~object.__delete__`. Om någon av dessa metoder är definierade för ett objekt, sägs det vara en deskriptor.",
+    "proposal": "I allmänhet är en deskriptor ett objektattribut med \"bindningsbeteende\", ett attribut vars attributåtkomst har åsidosatts av metoder i deskriptorprotokollet: :meth:`~object.__get__`, :meth:`~object.__set__` och :meth:`~object.__delete__`. Om någon av dessa metoder är definierad för ett objekt, sägs det vara en deskriptor.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:eb79931dd72cc2a3f8a2c687fd8000ab:l:sv",
+    "source": "The default behavior for attribute access is to get, set, or delete the attribute from an object's dictionary. For instance, ``a.x`` has a lookup chain starting with ``a.__dict__['x']``, then ``type(a).__dict__['x']``, and continuing through the base classes of ``type(a)`` excluding metaclasses.",
+    "previous": "Standardbeteendet för attributåtkomst är att hämta, ställa in eller ta bort attributet från ett objekts ordbok. Till exempel har ``a.x`` en uppslagskedja som börjar med ``a.__dict__['x']``, sedan ``type(a).__dict__['x']`` och fortsätter genom basklasserna för ``type(a)`` exklusive metaklasser.",
+    "proposal": "Standardbeteendet för attributåtkomst är att hämta, ställa in eller ta bort attributet från ett objekts ordbok. Till exempel har ``a.x`` en uppslagskedja som börjar med ``a.__dict__['x']``, sedan ``type(a).__dict__['x']`` och fortsätter genom basklasserna för ``type(a)`` exklusive metaklasser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:9aecb779482f75e0f1ebec8f2c3c88ec:l:sv",
+    "source": "However, if the looked-up value is an object defining one of the descriptor methods, then Python may override the default behavior and invoke the descriptor method instead.  Where this occurs in the precedence chain depends on which descriptor methods were defined and how they were called.",
+    "previous": "Men om det sökta värdet är ett objekt som definierar en av deskriptormetoderna, kan Python åsidosätta standardbeteendet och anropa deskriptormetoden istället.  Var detta inträffar i prioriteringskedjan beror på vilka descriptormetoder som definierades och hur de anropades.",
+    "proposal": "Men om det sökta värdet är ett objekt som definierar en av deskriptormetoderna, kan Python åsidosätta standardbeteendet och anropa deskriptormetoden i stället.  Var detta inträffar i prioriteringskedjan beror på vilka deskriptormetoder som definierades och hur de anropades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:f59be5cd5e8aa08d92e5bcc039949532:l:sv",
+    "source": "The starting point for descriptor invocation is a binding, ``a.x``. How the arguments are assembled depends on ``a``:",
+    "previous": "Utgångspunkten för anrop av beskrivare är en bindning, ``a.x``. Hur argumenten sammanställs beror på ``a``:",
+    "proposal": "Utgångspunkten för anrop av deskriptorer är en bindning, ``a.x``. Hur argumenten sammanställs beror på ``a``:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:e04d8f7d12c1eeb11f569b8f5619b28b:l:sv",
+    "source": "Direct Call",
+    "previous": "Direktsamtal",
+    "proposal": "Direktanrop",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:d1de538b287fcd4e208f0193446d63c0:l:sv",
+    "source": "The simplest and least common call is when user code directly invokes a descriptor method:    ``x.__get__(a)``.",
+    "previous": "Det enklaste och minst vanliga anropet är när användarkoden direkt anropar en deskriptormetod: ``x.__get__(a)``.",
+    "proposal": "Det enklaste och minst vanliga anropet är när användarkoden direkt anropar en deskriptormetod: ``x.__get__(a)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:8292df200069649ed9c9747e6849e6ce:l:sv",
+    "source": "Instance Binding",
+    "previous": "Bindning av instans",
+    "proposal": "Bindning av instans",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:dcbeccf599e620f0686269f713271ec4:l:sv",
+    "source": "If binding to an object instance, ``a.x`` is transformed into the call: ``type(a).__dict__['x'].__get__(a, type(a))``.",
+    "previous": "Om bindning sker till en objektinstans omvandlas ``a.x`` till anropet: ``type(a).__dict__['x'].__get__(a, type(a))``.",
+    "proposal": "Om bindning sker till en objektinstans omvandlas ``a.x`` till anropet: ``type(a).__dict__['x'].__get__(a, type(a))``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
