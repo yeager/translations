@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:f2106edc56fd3c9f506206463882706a:l:sv",
+    "source": "Return a set of not yet finished :class:`Task` objects run by the loop.",
+    "previous": "Returnerar en uppsättning ännu inte avslutade :class:`Task`\\-objekt som körs av slingan.",
+    "proposal": "Returnerar en uppsättning ännu inte avslutade :class:`Task`\\-objekt som körs av slingan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:475c910960cd1f964d7ecdeb5e4c15d6:l:sv",
+    "source": "If *loop* is ``None``, :func:`get_running_loop` is used for getting current loop.",
+    "previous": "Om *loop* är ``None``, används :func:`get_running_loop` för att hämta aktuell loop.",
+    "proposal": "Om *loop* är ``None``, används :func:`get_running_loop` för att hämta aktuell loop.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:c299be0a14aa1df0f2973bd58672cc48:l:sv",
+    "source": "Return ``True`` if *obj* is a coroutine object.",
+    "previous": "Returnerar ``True`` om *obj* är ett coroutine-objekt.",
+    "proposal": "Returnerar ``True`` om *obj* är ett korutinobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:2aa8705abf986facb0149f65b89981f2:l:sv",
+    "source": "A :class:`Future-like <Future>` object that runs a Python :ref:`coroutine <coroutine>`.  Not thread-safe.",
+    "previous": "Ett :class:`Future-liknande <Future>`\\-objekt som kör en Python :ref:`coroutine <coroutine>`.  Inte tråd-säkert.",
+    "proposal": "Ett :class:`Future-liknande <Future>`-objekt som kör en Python-:ref:`korutin <coroutine>`. Inte trådsäkert.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:e5464a880261a36800d564cef3e670a2:l:sv",
+    "source": "Tasks are used to run coroutines in event loops. If a coroutine awaits on a Future, the Task suspends the execution of the coroutine and waits for the completion of the Future.  When the Future is *done*, the execution of the wrapped coroutine resumes.",
+    "previous": "Tasks används för att köra coroutines i händelseslingor. Om en coroutine väntar på en Future, avbryter Task exekveringen av coroutinen och väntar på att Future ska slutföras.  När framtiden är *färdig* återupptas exekveringen av den omslutna coroutinen.",
+    "proposal": "Task-objekt används för att köra korutiner i händelseslingor. Om en korutin väntar på ett Future-objekt pausar Task-objektet körningen av korutinen och väntar tills Future-objektet är klart. När det är *klart* återupptas körningen av den omslutna korutinen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:36d44ae937cc46d60f4ed4ea96460b12:l:sv",
+    "source": "Event loops use cooperative scheduling: an event loop runs one Task at a time.  While a Task awaits for the completion of a Future, the event loop runs other Tasks, callbacks, or performs IO operations.",
+    "previous": "Eventloops använder kooperativ schemaläggning: en eventloop kör en Task åt gången.  Medan en Task väntar på att en Future ska slutföras, kör eventloopen andra Tasks, callbacks eller utför IO-operationer.",
+    "proposal": "Händelseslingor använder kooperativ schemaläggning. En händelseslinga kör ett Task-objekt åt gången. Medan ett Task-objekt väntar på att ett Future-objekt ska bli klart kör slingan andra Task-objekt eller återanrop, eller utför I/O-operationer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:c6cbaa5c4e67ad72ceed039b8a9ce755:l:sv",
+    "source": "Use the high-level :func:`asyncio.create_task` function to create Tasks, or the low-level :meth:`loop.create_task` or :func:`ensure_future` functions.  Manual instantiation of Tasks is discouraged.",
+    "previous": "Använd högnivåfunktionen :func:`asyncio.create_task` för att skapa Tasks, eller lågnivåfunktionerna :meth:`loop.create_task` eller :func:`ensure_future`.  Manuell instansiering av Tasks avråds.",
+    "proposal": "Använd högnivåfunktionen :func:`asyncio.create_task` för att skapa Tasks, eller lågnivåfunktionerna :meth:`loop.create_task` eller :func:`ensure_future`.  Manuell instansiering av Tasks avråds.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:ef9cf0274d4e6c59070b2fd8577d4961:l:sv",
+    "source": ":meth:`cancelled` can be used to check if the Task was cancelled. The method returns ``True`` if the wrapped coroutine did not suppress the :exc:`CancelledError` exception and was actually cancelled.",
+    "previous": ":meth:`cancelled` kan användas för att kontrollera om uppgiften avbröts. Metoden returnerar ``True`` om den inlindade coroutinen inte undertryckte :exc:`CancelledError` undantaget och faktiskt avbröts.",
+    "proposal": ":meth:`cancelled` kan användas för att kontrollera om Task-objektet avbröts. Metoden returnerar ``True`` om den omslutna korutinen inte undertryckte undantaget :exc:`CancelledError` och faktiskt avbröts.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:98697bcfa867612f7c59264b8fb6baac:l:sv",
+    "source": ":class:`asyncio.Task` inherits from :class:`Future` all of its APIs except :meth:`Future.set_result` and :meth:`Future.set_exception`.",
+    "previous": ":class:`asyncio.Task` ärver från :class:`Future` alla dess API:er utom :meth:`Future.set_result` och :meth:`Future.set_exception`.",
+    "proposal": ":class:`asyncio.Task` ärver från :class:`Future` alla dess API:er utom :meth:`Future.set_result` och :meth:`Future.set_exception`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:57dc05f4da1bc06ee650818bbcf74f5a:l:sv",
+    "source": "An optional keyword-only *context* argument allows specifying a custom :class:`contextvars.Context` for the *coro* to run in. If no *context* is provided, the Task copies the current context and later runs its coroutine in the copied context.",
+    "previous": "Ett valfritt argument *context* med endast nyckelord gör det möjligt att ange en anpassad :class:`contextvars.Context` som *coro* ska köras i. Om ingen *kontext* anges kopierar uppgiften den aktuella kontexten och kör senare sin coroutine i den kopierade kontexten.",
+    "proposal": "Det valfria argumentet *context*, som endast får anges som nyckelordsargument, gör det möjligt att ange en egen :class:`contextvars.Context` som *coro* ska köras i. Om *context* inte anges kopierar Task-objektet den aktuella kontexten och kör senare sin korutin i den kopierade kontexten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:533157fd0cdef4863c1dbe914cbdde4c:l:sv",
+    "source": "An optional keyword-only *eager_start* argument allows eagerly starting the execution of the :class:`asyncio.Task` at task creation time. If set to ``True`` and the event loop is running, the task will start executing the coroutine immediately, until the first time the coroutine blocks. If the coroutine returns or raises without blocking, the task will be finished eagerly and will skip scheduling to the event loop.",
+    "previous": "Ett valfritt argument *eager_start* som endast innehåller nyckelord gör det möjligt att ivrigt starta exekveringen av :class:`asyncio.Task` när uppgiften skapas. Om värdet är satt till ``True`` och händelseslingan körs, kommer uppgiften att börja exekvera coroutinen omedelbart, tills första gången coroutinen blockerar. Om coroutinen returnerar eller höjs utan att blockera, kommer uppgiften att slutföras ivrigt och hoppa över schemaläggningen till händelseslingan.",
+    "proposal": "Det valfria argumentet *eager_start*, som endast får anges som nyckelordsargument, gör det möjligt att starta körningen av :class:`asyncio.Task` direkt när uppgiften skapas. Om värdet är ``True`` och händelseslingan körs börjar uppgiften köra korutinen omedelbart, tills korutinen blockeras första gången. Om korutinen returnerar eller utlöser ett undantag utan att blockeras slutförs uppgiften direkt utan att schemaläggas i händelseslingan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:b53047b245795c627274a92d17ec634d:l:sv",
+    "source": "Added support for the :mod:`contextvars` module.",
+    "previous": "Lagt till stöd för modulen :mod:`contextvars`.",
+    "proposal": "Lagt till stöd för modulen :mod:`contextvars`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:ccb8b9796b760d158981f599f44e4154:l:sv",
+    "source": "Added the *eager_start* parameter.",
+    "previous": "Parametern *eager_start* har lagts till.",
+    "proposal": "Parametern *eager_start* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:893dd75d3913ee385cc0b23a3f531f04:l:sv",
+    "source": "Return ``True`` if the Task is *done*.",
+    "previous": "Returnerar ``True`` om uppgiften är *done*.",
+    "proposal": "Returnerar ``True`` om uppgiften är *done*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:1fcad77363937785a7d6efbbb5e360a5:l:sv",
+    "source": "A Task is *done* when the wrapped coroutine either returned a value, raised an exception, or the Task was cancelled.",
+    "previous": "En Task är *färdig* när den omslutna coroutinen antingen returnerade ett värde, utlöste ett undantag eller när Task avbröts.",
+    "proposal": "En Task är *färdig* när den omslutna coroutinen antingen returnerade ett värde, utlöste ett undantag eller när Task avbröts.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:287707f075e30c544406b1218a8a9e2f:l:sv",
+    "source": "Return the result of the Task.",
+    "previous": "Returnera resultatet av uppgiften.",
+    "proposal": "Returnera resultatet av uppgiften.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:d1bb9fe42485a2ed759915cce1094d0f:l:sv",
+    "source": "If the Task is *done*, the result of the wrapped coroutine is returned (or if the coroutine raised an exception, that exception is re-raised.)",
+    "previous": "Om uppgiften är *utförd* returneras resultatet av den omslutna coroutinen (eller om coroutinen gav upphov till ett undantag, ges det undantaget upp igen)",
+    "proposal": "Om uppgiften är *utförd* returneras resultatet av den omslutna coroutinen (eller om coroutinen gav upphov till ett undantag, ges det undantaget upp igen)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:da25f45e0c5aab648bbdf6529d3b6cda:l:sv",
+    "source": "If the Task has been *cancelled*, this method raises a :exc:`CancelledError` exception.",
+    "previous": "Om uppgiften har *avbrutits* ger den här metoden upphov till ett :exc:`CancelledError`\\-undantag.",
+    "proposal": "Om uppgiften har *avbrutits* ger den här metoden upphov till ett :exc:`CancelledError`\\-undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:881bc99ad41836684ecacb0a3334becf:l:sv",
+    "source": "If the Task's result isn't yet available, this method raises an :exc:`InvalidStateError` exception.",
+    "previous": "Om uppgiftens resultat ännu inte är tillgängligt ger denna metod upphov till ett :exc:`InvalidStateError`\\-undantag.",
+    "proposal": "Om uppgiftens resultat ännu inte är tillgängligt ger denna metod upphov till ett :exc:`InvalidStateError`\\-undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:eba5587c9daa6bb43564e6ed446c13ea:l:sv",
+    "source": "Return the exception of the Task.",
+    "previous": "Returnera undantaget för uppgiften.",
+    "proposal": "Returnera undantaget för uppgiften.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:135740e3b888d1351cab6d07ffb7c264:l:sv",
+    "source": "If the wrapped coroutine raised an exception that exception is returned.  If the wrapped coroutine returned normally this method returns ``None``.",
+    "previous": "Om den inkapslade coroutinen gav upphov till ett undantag returneras undantaget.  Om den inkapslade coroutinen returnerades normalt returnerar denna metod ``None``.",
+    "proposal": "Om den inkapslade coroutinen gav upphov till ett undantag returneras undantaget.  Om den inkapslade coroutinen returnerades normalt returnerar denna metod ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:58835a2e29295957160a0c4ca3abc1b3:l:sv",
+    "source": "If the Task isn't *done* yet, this method raises an :exc:`InvalidStateError` exception.",
+    "previous": "Om uppgiften inte är *färdig* ännu, ger denna metod upphov till ett :exc:`InvalidStateError`\\-undantag.",
+    "proposal": "Om uppgiften inte är *färdig* ännu, ger denna metod upphov till ett :exc:`InvalidStateError`\\-undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:89cec057841e50cd9ea58ac3d3e4a085:l:sv",
+    "source": "Add a callback to be run when the Task is *done*.",
+    "previous": "Lägg till en återuppringning som ska köras när uppgiften är *klar*.",
+    "proposal": "Lägg till en återuppringning som ska köras när uppgiften är *klar*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:db44c776bbb622c4514a54acca1493a8:l:sv",
+    "source": "This method should only be used in low-level callback-based code.",
+    "previous": "Denna metod bör endast användas i kod som bygger på återuppringning på låg nivå.",
+    "proposal": "Denna metod bör endast användas i kod som bygger på återuppringning på låg nivå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:3437e405d564884fc1e9045a26537ae8:l:sv",
+    "source": "See the documentation of :meth:`Future.add_done_callback` for more details.",
+    "previous": "Se dokumentationen av :meth:`Future.add_done_callback` för mer information.",
+    "proposal": "Se dokumentationen av :meth:`Future.add_done_callback` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:cfb03de571eabd8fdb9ce1868b372dea:l:sv",
+    "source": "Remove *callback* from the callbacks list.",
+    "previous": "Ta bort *callback* från listan över callbacks.",
+    "proposal": "Ta bort *callback* från listan över callbacks.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:fdcfffe73b92e15fb1d065accc988c9d:l:sv",
+    "source": "See the documentation of :meth:`Future.remove_done_callback` for more details.",
+    "previous": "Se dokumentationen av :meth:`Future.remove_done_callback` för mer information.",
+    "proposal": "Se dokumentationen av :meth:`Future.remove_done_callback` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:d579750b6d61c3d03db3e222620e6677:l:sv",
+    "source": "Return the list of stack frames for this Task.",
+    "previous": "Returnera listan med stapelramar för denna Task.",
+    "proposal": "Returnera listan med stapelramar för denna Task.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:f3bade0e003afd80e2118748682b89d6:l:sv",
+    "source": "If the wrapped coroutine is not done, this returns the stack where it is suspended.  If the coroutine has completed successfully or was cancelled, this returns an empty list. If the coroutine was terminated by an exception, this returns the list of traceback frames.",
+    "previous": "Om den inkapslade coroutinen inte är klar returneras den stack där den är avbruten.  Om coroutinen har slutförts framgångsrikt eller avbrutits, returneras en tom lista. Om coroutinen avslutades av ett undantag returneras listan med spårningsramar.",
+    "proposal": "Om den omslutna korutinen inte är klar returneras stacken där den är pausad. Om korutinen har slutförts utan fel eller avbrutits returneras en tom lista. Om korutinen avslutades med ett undantag returneras listan med spårningsramar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:91b66b6e25c7604c0d524ba45733df87:l:sv",
+    "source": "The frames are always ordered from oldest to newest.",
+    "previous": "Ramarna är alltid sorterade från äldst till nyast.",
+    "proposal": "Ramarna är alltid sorterade från äldst till nyast.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:3e4cc5e4ada98313daebc4ed533f19ba:l:sv",
+    "source": "Only one stack frame is returned for a suspended coroutine.",
+    "previous": "Endast en stackram returneras för en avbruten coroutine.",
+    "proposal": "Endast en stackram returneras för en pausad korutin.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:4728d4ea370e3cb44a52b5fac16141a5:l:sv",
+    "source": "The optional *limit* argument sets the maximum number of frames to return; by default all available frames are returned. The ordering of the returned list differs depending on whether a stack or a traceback is returned: the newest frames of a stack are returned, but the oldest frames of a traceback are returned.  (This matches the behavior of the traceback module.)",
+    "previous": "Det valfria argumentet *limit* anger det maximala antalet ramar som ska returneras; som standard returneras alla tillgängliga ramar. Ordningen på listan som returneras skiljer sig åt beroende på om en stack eller en traceback returneras: de nyaste ramarna i en stack returneras, men de äldsta ramarna i en traceback returneras.  (Detta motsvarar beteendet hos traceback-modulen)",
+    "proposal": "Det valfria argumentet *limit* anger det maximala antalet ramar som ska returneras; som standard returneras alla tillgängliga ramar. Ordningen på listan som returneras skiljer sig åt beroende på om en stack eller en traceback returneras: de nyaste ramarna i en stack returneras, men de äldsta ramarna i en traceback returneras.  (Detta motsvarar beteendet hos traceback-modulen)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:497df5d301bda55913245404e2296515:l:sv",
+    "source": "Print the stack or traceback for this Task.",
+    "previous": "Skriv ut stacken eller traceback för den här uppgiften.",
+    "proposal": "Skriv ut stacken eller traceback för den här uppgiften.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:1e756e57c04b3895995557ab754d15fd:l:sv",
+    "source": "This produces output similar to that of the traceback module for the frames retrieved by :meth:`get_stack`.",
+    "previous": "Detta ger liknande utdata som traceback-modulen för de ramar som hämtas av :meth:`get_stack`.",
+    "proposal": "Detta ger liknande utdata som traceback-modulen för de ramar som hämtas av :meth:`get_stack`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:8aea21578d58710caa28ed0dfb73e2b4:l:sv",
+    "source": "The *limit* argument is passed to :meth:`get_stack` directly.",
+    "previous": "Argumentet *limit* skickas direkt till :meth:`get_stack`.",
+    "proposal": "Argumentet *limit* skickas direkt till :meth:`get_stack`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:b00cb44344e21abf19bad44a727e27ed:l:sv",
+    "source": "The *file* argument is an I/O stream to which the output is written; by default output is written to :data:`sys.stdout`.",
+    "previous": "Argumentet *file* är en I/O-ström som utdata skrivs till; som standard skrivs utdata till :data:`sys.stdout`.",
+    "proposal": "Argumentet *file* är en I/O-ström som utdata skrivs till; som standard skrivs utdata till :data:`sys.stdout`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:06b77d9d87578d021d9846aa3de59e81:l:sv",
+    "source": "Return the coroutine object wrapped by the :class:`Task`.",
+    "previous": "Returnerar coroutine-objektet som omsluts av :class:`Task`.",
+    "proposal": "Returnera korutinobjektet som omsluts av :class:`Task`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:18d12dc24b18c6eaeb703663d395f393:l:sv",
+    "source": "This will return ``None`` for Tasks which have already completed eagerly. See the :ref:`Eager Task Factory <eager-task-factory>`.",
+    "previous": "Detta kommer att returnera ``None`` för uppgifter som redan har slutförts ivrigt. Se :ref:`Eager Task Factory <eager-task-factory>`.",
+    "proposal": "Detta returnerar ``None`` för Task-objekt som redan har slutförts direkt. Se :ref:`Fabrik för omedelbar körning av uppgifter <eager-task-factory>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:683b21de20cf27d017a5f6822fe19276:l:sv",
+    "source": "Newly added eager task execution means result may be ``None``.",
+    "previous": "Nyligen tillagd ivrig uppgiftsutförande innebär att resultatet kan vara ``None``.",
+    "proposal": "Den nyligen införda möjligheten att köra uppgifter direkt innebär att resultatet kan vara ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:61b4d1f3a469204239076349ae4803e7:l:sv",
+    "source": "Return the :class:`contextvars.Context` object associated with the task.",
+    "previous": "Returnerar :class:`contextvars.Context`\\-objektet som är associerat med uppgiften.",
+    "proposal": "Returnerar :class:`contextvars.Context`\\-objektet som är associerat med uppgiften.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

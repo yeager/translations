@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:8adb0f5792b9be93f95799627165e28e:l:sv",
+    "source": "Return the name of the Task.",
+    "previous": "Returnera namnet på uppgiften.",
+    "proposal": "Returnera namnet på uppgiften.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:aa0b8060e6cacda5f45626fbd1b564e7:l:sv",
+    "source": "If no name has been explicitly assigned to the Task, the default asyncio Task implementation generates a default name during instantiation.",
+    "previous": "Om inget namn uttryckligen har tilldelats uppgiften genererar standardimplementeringen av asyncio-uppgiften ett standardnamn under instantiering.",
+    "proposal": "Om inget namn uttryckligen har tilldelats Task-objektet genererar standardimplementeringen av asyncio.Task ett standardnamn när objektet instansieras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:726bced6bf3c86c354873b1d550b7b54:l:sv",
+    "source": "Set the name of the Task.",
+    "previous": "Ange namnet på uppgiften.",
+    "proposal": "Ange namnet på uppgiften.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:229f81ba12b2ee215d9750d913ef225c:l:sv",
+    "source": "The *value* argument can be any object, which is then converted to a string.",
+    "previous": "Argumentet *value* kan vara vilket objekt som helst, som sedan konverteras till en sträng.",
+    "proposal": "Argumentet *value* kan vara vilket objekt som helst, som sedan konverteras till en sträng.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:dcaeed0d3ab2bb8c251bcaf55a2788c0:l:sv",
+    "source": "In the default Task implementation, the name will be visible in the :func:`repr` output of a task object.",
+    "previous": "I standardimplementeringen av Task kommer namnet att synas i :func:`repr`\\-utmatningen från ett Task-objekt.",
+    "proposal": "I standardimplementeringen av Task syns namnet i utdata från :func:`repr` för ett Task-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:9bb3b6a893590e36bb0ac6a717111ef6:l:sv",
+    "source": "Request the Task to be cancelled.",
+    "previous": "Begär att uppgiften ska avbrytas.",
+    "proposal": "Begär att uppgiften ska avbrytas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:556dee2043e611db00b397ea3422e0e4:l:sv",
+    "source": "If the Task is already *done* or *cancelled*, return ``False``, otherwise, return ``True``.",
+    "previous": "Om uppgiften redan är *utförd* eller *annullerad*, returneras ``False``, annars returneras ``True``.",
+    "proposal": "Om Task-objektet redan är *klart* eller *avbrutet* returneras ``False``, annars ``True``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:25323c675ed3f108fa99e9d030c187b9:l:sv",
+    "source": "The method arranges for a :exc:`CancelledError` exception to be thrown into the wrapped coroutine on the next cycle of the event loop.",
+    "previous": "Metoden ser till att ett :exc:`CancelledError`\\-undantag kastas in i den omslutna coroutinen vid nästa cykel i händelseslingan.",
+    "proposal": "Metoden ser till att ett :exc:`CancelledError`-undantag kastas in i den omslutna korutinen vid nästa cykel i händelseslingan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:dc7609619cd444bfa353b7e0a914cff4:l:sv",
+    "source": "The coroutine then has a chance to clean up or even deny the request by suppressing the exception with a :keyword:`try` ... ... ``except CancelledError`` ... :keyword:`finally` block. Therefore, unlike :meth:`Future.cancel`, :meth:`Task.cancel` does not guarantee that the Task will be cancelled, although suppressing cancellation completely is not common and is actively discouraged.  Should the coroutine nevertheless decide to suppress the cancellation, it needs to call :meth:`Task.uncancel` in addition to catching the exception.",
+    "previous": "Coroutinen har sedan en chans att städa upp eller till och med neka begäran genom att undertrycka undantaget med ett :keyword:`try` ... ... ... ``except CancelledError`` ... :keyword:`finally` block. Till skillnad från :meth:`Future.cancel` garanterar därför :meth:`Task.cancel` inte att uppgiften kommer att avbrytas, även om det inte är vanligt att helt undertrycka avbrytande och aktivt avråds från detta.  Om coroutinen ändå bestämmer sig för att undertrycka annulleringen måste den anropa :meth:`Task.uncancel` utöver att fånga upp undantaget.",
+    "proposal": "Korutinen får då möjlighet att städa upp eller till och med neka begäran genom att undertrycka undantaget med ett block av formen :keyword:`try` ... ``except CancelledError`` ... :keyword:`finally`. Till skillnad från :meth:`Future.cancel` garanterar därför :meth:`Task.cancel` inte att Task-objektet avbryts. Att helt undertrycka avbrottet är ovanligt och avråds uttryckligen från. Om korutinen ändå undertrycker avbrottet måste den anropa :meth:`Task.uncancel` utöver att fånga undantaget.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:870621f37adfd73bbc037fe67789032b:l:sv",
+    "source": "Added the *msg* parameter.",
+    "previous": "Parametern *msg* har lagts till.",
+    "proposal": "Parametern *msg* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:f383fe8a12ed2e5b4e61d94e7810d30f:l:sv",
+    "source": "The ``msg`` parameter is propagated from cancelled task to its awaiter.",
+    "previous": "Parametern ``msg`` sprids från den avbrutna uppgiften till den som väntar på den.",
+    "proposal": "Parametern ``msg`` sprids från den avbrutna uppgiften till den som väntar på den.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:3c17ea3044284cb5dd47cd65acfdf6af:l:sv",
+    "source": "The following example illustrates how coroutines can intercept the cancellation request::",
+    "previous": "Följande exempel illustrerar hur coroutines kan fånga upp begäran om annullering::",
+    "proposal": "Följande exempel illustrerar hur coroutines kan fånga upp begäran om annullering::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:6485cc681e456c12577dd0acbd6d09c1:l:sv",
+    "source": "async def cancel_me():\n    print('cancel_me(): before sleep')\n\n    try:\n        # Wait for 1 hour\n        await asyncio.sleep(3600)\n    except asyncio.CancelledError:\n        print('cancel_me(): cancel sleep')\n        raise\n    finally:\n        print('cancel_me(): after sleep')\n\nasync def main():\n    # Create a \"cancel_me\" Task\n    task = asyncio.create_task(cancel_me())\n\n    # Wait for 1 second\n    await asyncio.sleep(1)\n\n    task.cancel()\n    try:\n        await task\n    except asyncio.CancelledError:\n        print(\"main(): cancel_me is cancelled now\")\n\nasyncio.run(main())\n\n# Expected output:\n#\n#     cancel_me(): before sleep\n#     cancel_me(): cancel sleep\n#     cancel_me(): after sleep\n#     main(): cancel_me is cancelled now",
+    "previous": "async def cancel_me():\n    print('cancel_me(): före sömn')\n\n    försök:\n        # Vänta i 1 timme\n        await asyncio.sleep(3600)\n    except asyncio.CancelledError:\n        print('cancel_me(): avbryt sömn')\n        höja\n    slutligen:\n        print('cancel_me(): efter sömn')\n\nasync def main():\n    # Skapa en \"cancel_me\"-uppgift\n    uppgift = asyncio.create_task(cancel_me())\n\n    # Vänta i 1 sekund\n    await asyncio.sleep(1)\n\n    uppgift.avbryt()\n    försök:\n        await uppgift\n    except asyncio.CancelledError:\n        print(\"main(): cancel_me är avbruten nu\")\n\nasyncio.run(main())\n\n# Förväntad utgång:\n#\n# cancel_me(): före sömn\n# cancel_me(): avbryta sömn\n# cancel_me(): efter sömn\n# main(): cancel_me är avbruten nu",
+    "proposal": "async def cancel_me():\n    print('cancel_me(): before sleep')\n\n    try:\n        # Wait for 1 hour\n        await asyncio.sleep(3600)\n    except asyncio.CancelledError:\n        print('cancel_me(): cancel sleep')\n        raise\n    finally:\n        print('cancel_me(): after sleep')\n\nasync def main():\n    # Create a \"cancel_me\" Task\n    task = asyncio.create_task(cancel_me())\n\n    # Wait for 1 second\n    await asyncio.sleep(1)\n\n    task.cancel()\n    try:\n        await task\n    except asyncio.CancelledError:\n        print(\"main(): cancel_me is cancelled now\")\n\nasyncio.run(main())\n\n# Expected output:\n#\n#     cancel_me(): before sleep\n#     cancel_me(): cancel sleep\n#     cancel_me(): after sleep\n#     main(): cancel_me is cancelled now",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:0f8f36b43a1677c0ab387bcc248e34cc:l:sv",
+    "source": "Return ``True`` if the Task is *cancelled*.",
+    "previous": "Returnerar ``True`` om uppgiften är *annullerad*.",
+    "proposal": "Returnerar ``True`` om uppgiften är *annullerad*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:714cc7f505c5e42389dd5a38eb9a05d0:l:sv",
+    "source": "The Task is *cancelled* when the cancellation was requested with :meth:`cancel` and the wrapped coroutine propagated the :exc:`CancelledError` exception thrown into it.",
+    "previous": "Uppgiften är *avbruten* när avbrytandet begärdes med :meth:`cancel` och den omslutna coroutinen spred undantaget :exc:`CancelledError` som kastades in i den.",
+    "proposal": "Uppgiften är *avbruten* när avbrytandet begärdes med :meth:`cancel` och den omslutna coroutinen spred undantaget :exc:`CancelledError` som kastades in i den.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:dbebe360e86c19b9f89904c53b9bfbad:l:sv",
+    "source": "Decrement the count of cancellation requests to this Task.",
+    "previous": "Minska antalet avbokningsbegäranden för den här uppgiften.",
+    "proposal": "Minska antalet begäranden om att avbryta detta Task-objekt med ett.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:dae393c8b570bfa8a94f37db721e4244:l:sv",
+    "source": "Returns the remaining number of cancellation requests.",
+    "previous": "Returnerar det återstående antalet avbokningsbegäranden.",
+    "proposal": "Returnerar det återstående antalet begäranden om avbrott.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:135ef95af7f11b9da14249063dd4ab29:l:sv",
+    "source": "Note that once execution of a cancelled task completed, further calls to :meth:`uncancel` are ineffective.",
+    "previous": "Observera att när en avbruten uppgift har utförts är ytterligare anrop till :meth:`uncancel` ineffektiva.",
+    "proposal": "Observera att när en avbruten uppgift har utförts är ytterligare anrop till :meth:`uncancel` ineffektiva.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:e2ed9a84a5d8830d91bf9a097088c298:l:sv",
+    "source": "This method is used by asyncio's internals and isn't expected to be used by end-user code.  In particular, if a Task gets successfully uncancelled, this allows for elements of structured concurrency like :ref:`taskgroups` and :func:`asyncio.timeout` to continue running, isolating cancellation to the respective structured block. For example::",
+    "previous": "Den här metoden används av asyncios interna funktioner och förväntas inte användas av slutanvändarkod.  I synnerhet, om en uppgift framgångsrikt avbokas, gör detta att element av strukturerad samtidighet som :ref:`taskgroups` och :func:`asyncio.timeout` kan fortsätta att köras, vilket isolerar avbokningen till respektive strukturerat block. Till exempel::",
+    "proposal": "Metoden används internt av asyncio och är inte avsedd för slutanvändarens kod. Om en begäran om avbrott av ett Task-objekt framgångsrikt återtas kan komponenter för strukturerad samtidighet som :ref:`taskgroups` och :func:`asyncio.timeout` fortsätta köras och begränsa avbrottet till respektive strukturerat block. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:29b2f2d7a8ee591683501191ee9b6ade:l:sv",
+    "source": "async def make_request_with_timeout():\n    try:\n        async with asyncio.timeout(1):\n            # Structured block affected by the timeout:\n            await make_request()\n            await make_another_request()\n    except TimeoutError:\n        log(\"There was a timeout\")\n    # Outer code not affected by the timeout:\n    await unrelated_code()",
+    "previous": "async def make_request_with_timeout():\n    try:\n        async med asyncio.timeout(1):\n            # Strukturerat block som påverkas av timeouten:\n            await make_request()\n            await make_another_request()\n    except TimeoutError:\n        log(\"Det uppstod en timeout\")\n    # Yttre kod som inte påverkas av timeouten:\n    await orelaterad_kod()",
+    "proposal": "async def make_request_with_timeout():\n    try:\n        async with asyncio.timeout(1):\n            # Structured block affected by the timeout:\n            await make_request()\n            await make_another_request()\n    except TimeoutError:\n        log(\"There was a timeout\")\n    # Outer code not affected by the timeout:\n    await unrelated_code()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:4f92fe6c9b9e93665f4421aade46ec86:l:sv",
+    "source": "While the block with ``make_request()`` and ``make_another_request()`` might get cancelled due to the timeout, ``unrelated_code()`` should continue running even in case of the timeout.  This is implemented with :meth:`uncancel`.  :class:`TaskGroup` context managers use :func:`uncancel` in a similar fashion.",
+    "previous": "Medan blocken med ``make_request()`` och ``make_another_request()`` kan avbrytas på grund av timeout, bör ``unrelated_code()`` fortsätta att köras även om timeout inträffar.  Detta implementeras med :meth:`uncancel`. :class:`TaskGroup` kontexthanterare använder :func:`uncancel` på ett liknande sätt.",
+    "proposal": "Medan blocken med ``make_request()`` och ``make_another_request()`` kan avbrytas på grund av timeout, bör ``unrelated_code()`` fortsätta att köras även om timeout inträffar.  Detta implementeras med :meth:`uncancel`. :class:`TaskGroup` kontexthanterare använder :func:`uncancel` på ett liknande sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:0e691caeeb92520ddf5056a878ce1865:l:sv",
+    "source": "If end-user code is, for some reason, suppressing cancellation by catching :exc:`CancelledError`, it needs to call this method to remove the cancellation state.",
+    "previous": "Om slutanvändarkoden av någon anledning undertrycker annullering genom att fånga :exc:`CancelledError`, måste den anropa denna metod för att ta bort annulleringstillståndet.",
+    "proposal": "Om slutanvändarkoden av någon anledning undertrycker annullering genom att fånga :exc:`CancelledError`, måste den anropa denna metod för att ta bort annulleringstillståndet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:62c466649461f8f2ff98a14871773295:l:sv",
+    "source": "When this method decrements the cancellation count to zero, the method checks if a previous :meth:`cancel` call had arranged for :exc:`CancelledError` to be thrown into the task. If it hasn't been thrown yet, that arrangement will be rescinded (by resetting the internal ``_must_cancel`` flag).",
+    "previous": "När den här metoden minskar antalet avbokningar till noll, kontrollerar metoden om ett tidigare :meth:`cancel`\\-anrop hade ordnat så att :exc:`CancelledError` kunde kastas in i uppgiften. Om det inte har gjorts ännu, kommer det arrangemanget att återkallas (genom att återställa den interna ``_must_cancel`` flaggan).",
+    "proposal": "När metoden minskar antalet begäranden om avbrott till noll kontrollerar den om ett tidigare anrop till :meth:`cancel` hade ordnat så att :exc:`CancelledError` skulle kastas in i uppgiften. Om undantaget ännu inte har kastats återtas begäran genom att den interna flaggan ``_must_cancel`` återställs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:3c412b5e2e700871ef6f1fa0265b8e0c:l:sv",
+    "source": "Changed to rescind pending cancellation requests upon reaching zero.",
+    "previous": "Ändrad för att återkalla pågående annulleringsförfrågningar när de når noll.",
+    "proposal": "Ändrad för att återkalla pågående annulleringsförfrågningar när de når noll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:eb0861e63331319c09236ef5cc24406d:l:sv",
+    "source": "Return the number of pending cancellation requests to this Task, i.e., the number of calls to :meth:`cancel` less the number of :meth:`uncancel` calls.",
+    "previous": "Returnerar antalet väntande avbokningsbegäranden till denna uppgift, dvs. antalet anrop till :meth:`cancel` minus antalet anrop till :meth:`uncancel`.",
+    "proposal": "Returnerar antalet väntande begäranden om avbrott för detta Task-objekt, det vill säga antalet anrop till :meth:`cancel` minus antalet anrop till :meth:`uncancel`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-task:s:8917abfdded759862a6b107f46564e96:l:sv",
+    "source": "Note that if this number is greater than zero but the Task is still executing, :meth:`cancelled` will still return ``False``. This is because this number can be lowered by calling :meth:`uncancel`, which can lead to the task not being cancelled after all if the cancellation requests go down to zero.",
+    "previous": "Observera att om detta antal är större än noll men uppgiften fortfarande körs, kommer :meth:`cancelled` fortfarande att returnera ``False``. Detta beror på att detta antal kan sänkas genom att anropa :meth:`uncancel`, vilket kan leda till att uppgiften inte avbryts trots allt om begäran om avbrytande går ner till noll.",
+    "proposal": "Observera att om detta antal är större än noll men uppgiften fortfarande körs, kommer :meth:`cancelled` fortfarande att returnera ``False``. Detta beror på att detta antal kan sänkas genom att anropa :meth:`uncancel`, vilket kan leda till att uppgiften inte avbryts trots allt om begäran om avbrytande går ner till noll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-tools:s:246987c0c72bf6a8bf8bc3ad82509f74:l:sv",
+    "source": "Command-line options",
+    "previous": "Alternativ för kommandoraden",
+    "proposal": "Alternativ för kommandoraden",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio:s:dfb3762e18941c529dbd943a74ac426e:l:sv",
+    "source": "High-level APIs",
+    "previous": "API:er på hög nivå",
+    "proposal": "API:er på hög nivå",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio:s:684b7b92f8e41eb1af2309289c958e45:l:sv",
+    "source": "Low-level APIs",
+    "previous": "API:er på låg nivå",
+    "proposal": "API:er på låg nivå",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio:s:c92e172d612dd69beaba9013c8bb52e4:l:sv",
+    "source": "Guides and Tutorials",
+    "previous": "Guider och handledning",
+    "proposal": "Guider och handledning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio:s:9496ec8c26f5a68fc2bd08775c4f2fdf:l:sv",
+    "source": ":mod:`!asyncio` --- Asynchronous I/O",
+    "previous": ":mod:`!asyncio` --- Asynkron I/O",
+    "proposal": ":mod:`!asyncio` --- Asynkron I/O",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio:s:d9d5a42807490998584e44fc0f5a6838:l:sv",
+    "source": "Hello World!",
+    "previous": "Hej Världen!",
+    "proposal": "Hej världen!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio:s:c62b6f65d7c4a600e286cf82219705e9:l:sv",
+    "source": "import asyncio\n\nasync def main():\n    print('Hello ...')\n    await asyncio.sleep(1)\n    print('... World!')\n\nasyncio.run(main())",
+    "previous": "import asyncio\n\nasync def main():\n    print('Hello ...')\n    await asyncio.sleep(1)\n    print('... World!')\n\nasyncio.run(main())",
+    "proposal": "import asyncio\n\nasync def main():\n    print('Hello ...')\n    await asyncio.sleep(1)\n    print('... World!')\n\nasyncio.run(main())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio:s:505491fe7559c29aaa395a7c327d735a:l:sv",
+    "source": "asyncio is a library to write **concurrent** code using the **async/await** syntax.",
+    "previous": "asyncio är ett bibliotek för att skriva **samtidig** kod med hjälp av syntaxen **async/await**.",
+    "proposal": "asyncio är ett bibliotek för att skriva **samtidig** kod med syntaxen **async/await**.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio:s:a189ce02afa8cd1762db28ce6adadf22:l:sv",
+    "source": "asyncio is used as a foundation for multiple Python asynchronous frameworks that provide high-performance network and web-servers, database connection libraries, distributed task queues, etc.",
+    "previous": "asyncio används som en grund för flera asynkrona Python-ramverk som ger högpresterande nätverks- och webbservrar, databasanslutningsbibliotek, distribuerade uppgiftsköer etc.",
+    "proposal": "asyncio används som en grund för flera asynkrona Python-ramverk som ger högpresterande nätverks- och webbservrar, databasanslutningsbibliotek, distribuerade uppgiftsköer etc.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio:s:3bf7d05409fa9c69e3a8fc95c4ef213f:l:sv",
+    "source": "asyncio provides a set of **high-level** APIs to:",
+    "previous": "asyncio tillhandahåller en uppsättning **högnivå** API:er för att:",
+    "proposal": "asyncio tillhandahåller en uppsättning API:er på **hög nivå** för att:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio:s:08e6175ccb502f0e568e15904684f689:l:sv",
+    "source": ":ref:`run Python coroutines <coroutine>` concurrently and have full control over their execution;",
+    "previous": ":ref:`Kör Python coroutines <coroutine>` samtidigt och ha full kontroll över deras exekvering;",
+    "proposal": ":ref:`köra Python-korutiner <coroutine>` samtidigt och ha full kontroll över deras körning;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio:s:0199e29e1720791b499f589df19907c4:l:sv",
+    "source": "perform :ref:`network IO and IPC <asyncio-streams>`;",
+    "previous": "utföra :ref:`nätverks-IO och IPC <asyncio-streams>`;",
+    "proposal": "utföra :ref:`nätverks-IO och IPC <asyncio-streams>`;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio:s:466e4c19d57816820949c6eaf381e75e:l:sv",
+    "source": "control :ref:`subprocesses <asyncio-subprocess>`;",
+    "previous": "kontroll :ref:`subprocesser <asyncio-subprocess>`;",
+    "proposal": "styra :ref:`underprocesser <asyncio-subprocess>`;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio:s:c5c1a55136be2351c62eb7fb119f932a:l:sv",
+    "source": "distribute tasks via :ref:`queues <asyncio-queues>`;",
+    "previous": "fördela uppgifter via :ref:`köer <asyncio-queues>`;",
+    "proposal": "fördela uppgifter via :ref:`köer <asyncio-queues>`;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
