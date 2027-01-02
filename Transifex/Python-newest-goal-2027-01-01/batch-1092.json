@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:f4a640bce0ed878dd85f2b6658b2d107:l:sv",
+    "source": "Deprecated functions and variables",
+    "previous": "Föråldrade funktioner och variabler",
+    "proposal": "Föråldrade funktioner och variabler",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:a73088d38d5b422a52f815287a8741d2:l:sv",
+    "source": "A historical way to create temporary files was to first generate a file name with the :func:`mktemp` function and then create a file using this name. Unfortunately this is not secure, because a different process may create a file with this name in the time between the call to :func:`mktemp` and the subsequent attempt to create the file by the first process. The solution is to combine the two steps and create the file immediately. This approach is used by :func:`mkstemp` and the other functions described above.",
+    "previous": "Ett historiskt sätt att skapa temporära filer var att först generera ett filnamn med funktionen :func:`mktemp` och sedan skapa en fil med detta namn. Tyvärr är detta inte säkert, eftersom en annan process kan skapa en fil med detta namn under tiden mellan anropet till :func:`mktemp` och det efterföljande försöket att skapa filen av den första processen. Lösningen är att kombinera de två stegen och skapa filen omedelbart. Detta tillvägagångssätt används av :func:`mkstemp` och de andra funktionerna som beskrivs ovan.",
+    "proposal": "Ett historiskt sätt att skapa temporära filer var att först generera ett filnamn med funktionen :func:`mktemp` och sedan skapa en fil med detta namn. Tyvärr är detta inte säkert, eftersom en annan process kan skapa en fil med detta namn under tiden mellan anropet till :func:`mktemp` och den första processens efterföljande försök att skapa filen. Lösningen är att kombinera de två stegen och skapa filen omedelbart. Detta tillvägagångssätt används av :func:`mkstemp` och de andra funktionerna som beskrivs ovan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:07d831f72f1018e35fa9749c6c2ec6ad:l:sv",
+    "source": "Use :func:`mkstemp` instead.",
+    "previous": "Använd :func:`mkstemp` istället.",
+    "proposal": "Använd :func:`mkstemp` i stället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:42a2d766b379b255ad19fbb5f51f02a8:l:sv",
+    "source": "Return an absolute pathname of a file that did not exist at the time the call is made.  The *prefix*, *suffix*, and *dir* arguments are similar to those of :func:`mkstemp`, except that bytes file names, ``suffix=None`` and ``prefix=None`` are not supported.",
+    "previous": "Returnerar ett absolut sökvägsnamn för en fil som inte fanns när anropet gjordes.  Argumenten *prefix*, *suffix* och *dir* liknar argumenten i :func:`mkstemp`, förutom att filnamn för byte, ``suffix=None`` och ``prefix=None`` inte stöds.",
+    "proposal": "Returnerar ett absolut sökvägsnamn för en fil som inte fanns när anropet gjordes.  Argumenten *prefix*, *suffix* och *dir* liknar argumenten i :func:`mkstemp`, förutom att filnamn för byte, ``suffix=None`` och ``prefix=None`` inte stöds.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:fbec8abed368bdc0bfc3941ae989038f:l:sv",
+    "source": "Use of this function may introduce a security hole in your program.  By the time you get around to doing anything with the file name it returns, someone else may have beaten you to the punch.  :func:`mktemp` usage can be replaced easily with :func:`NamedTemporaryFile`, passing it the ``delete=False`` parameter::",
+    "previous": "Om du använder den här funktionen kan du få ett säkerhetshål i ditt program.  När du väl hinner göra något med filnamnet som returneras, kan någon annan ha hunnit före dig. :func:`mktemp` kan enkelt ersättas med :func:`NamedTemporaryFile`, med parametern ``delete=False``::",
+    "proposal": "Om du använder den här funktionen kan du få ett säkerhetshål i ditt program.  När du väl hinner göra något med filnamnet som returneras, kan någon annan ha hunnit före dig. :func:`mktemp` kan enkelt ersättas med :func:`NamedTemporaryFile`, med parametern ``delete=False``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:3a38aec80398efec78be3a9dae8d66b2:l:sv",
+    "source": ">>> f = NamedTemporaryFile(delete=False)\n>>> f.name\n'/tmp/tmptjujjt'\n>>> f.write(b\"Hello World!\\n\")\n13\n>>> f.close()\n>>> os.unlink(f.name)\n>>> os.path.exists(f.name)\nFalse",
+    "previous": ">>> f = NamedTemporaryFile(delete=False)\n>>> f.namn\n'/tmp/tmptjujjt'\n>>> f.write(b\"Hej världen!\\n\")\n13\n>>> f.close()\n>>> os.unlink(f.namn)\n>>> os.path.exists(f.namn)\nFalsk",
+    "proposal": ">>> f = NamedTemporaryFile(delete=False)\n>>> f.name\n'/tmp/tmptjujjt'\n>>> f.write(b\"Hello World!\\n\")\n13\n>>> f.close()\n>>> os.unlink(f.name)\n>>> os.path.exists(f.name)\nFalse",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:2bb34e2c318c4ad28c89891690697860:l:sv",
+    "source": "temporary",
+    "previous": "tillfällig",
+    "proposal": "tillfällig",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:ace9b9c1fe51aa0acfbd0c3584259405:l:sv",
+    "source": "file name",
+    "previous": "filnamn",
+    "proposal": "filnamn",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tempfile:s:1ec3bfecf409569cee8f7787388bd40c:l:sv",
+    "source": "file",
+    "previous": "fil",
+    "proposal": "fil",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--termios:s:b1028471f32a12c15cc5433140002216:l:sv",
+    "source": ":mod:`!termios` --- POSIX style tty control",
+    "previous": ":mod:`!termios` --- Tty-kontroll i POSIX-stil",
+    "proposal": ":mod:`!termios` --- Tty-kontroll i POSIX-stil",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--termios:s:418532c0d63639fe51fd79bf17508a41:l:sv",
+    "source": "This module provides an interface to the POSIX calls for tty I/O control. For a complete description of these calls, see :manpage:`termios(3)` Unix manual page.  It is only available for those Unix versions that support POSIX *termios* style tty I/O control configured during installation.",
+    "previous": "Denna modul tillhandahåller ett gränssnitt till POSIX-anropen för tty I/O-kontroll. För en fullständig beskrivning av dessa anrop, se :manpage:`termios(3)` Unix-manualsida.  Den är endast tillgänglig för de Unix-versioner som stöder POSIX *termios*-stil tty I/O-kontroll som konfigureras under installationen.",
+    "proposal": "Denna modul tillhandahåller ett gränssnitt till POSIX-anropen för tty I/O-kontroll. För en fullständig beskrivning av dessa anrop, se :manpage:`termios(3)` Unix-manualsida.  Den är endast tillgänglig för de Unix-versioner som stöder POSIX *termios*-stil tty I/O-kontroll som konfigureras under installationen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--termios:s:34fc131bd1ea3f9c1725345e3382975e:l:sv",
+    "source": "All functions in this module take a file descriptor *fd* as their first argument.  This can be an integer file descriptor, such as returned by ``sys.stdin.fileno()``, or a :term:`file object`, such as ``sys.stdin`` itself.",
+    "previous": "Alla funktioner i denna modul tar en filbeskrivare *fd* som sitt första argument.  Detta kan vara en heltalsfilbeskrivning, som den som returneras av ``sys.stdin.fileno()``, eller ett :term:`filobjekt`, som ``sys.stdin`` själv.",
+    "proposal": "Alla funktioner i denna modul tar en filbeskrivare *fd* som sitt första argument.  Detta kan vara en heltalsfilbeskrivning, som den som returneras av ``sys.stdin.fileno()``, eller ett :term:`filobjekt <file object>`, som ``sys.stdin`` själv.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--termios:s:0868b3a44586e209089d50a2da368ff6:l:sv",
+    "source": "This module also defines all the constants needed to work with the functions provided here; these have the same name as their counterparts in C.  Please refer to your system documentation for more information on using these terminal control interfaces.",
+    "previous": "Denna modul definierar också alla konstanter som behövs för att arbeta med de funktioner som tillhandahålls här; dessa har samma namn som sina motsvarigheter i C. Se din systemdokumentation för mer information om hur du använder dessa gränssnitt för terminalstyrning.",
+    "proposal": "Denna modul definierar också alla konstanter som behövs för att arbeta med de funktioner som tillhandahålls här; dessa har samma namn som sina motsvarigheter i C. Se din systemdokumentation för mer information om hur du använder dessa gränssnitt för terminalstyrning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--termios:s:5d22fa5f49d266168409c1632d5b585e:l:sv",
+    "source": "The module defines the following functions:",
+    "previous": "Modulen definierar följande funktioner:",
+    "proposal": "Modulen definierar följande funktioner:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--termios:s:63a7c79ad1aabae42c29ce9c4e52f3bb:l:sv",
+    "source": "Set the tty attributes for file descriptor *fd* from the *attributes*, which is a list like the one returned by :func:`tcgetattr`.  The *when* argument determines when the attributes are changed:",
+    "previous": "Ställ in tty-attributen för filbeskrivaren *fd* från *attributes*, som är en lista liknande den som returneras av :func:`tcgetattr`.  Argumentet *when* bestämmer när attributen ska ändras:",
+    "proposal": "Ställ in tty-attributen för filbeskrivaren *fd* från *attributes*, som är en lista liknande den som returneras av :func:`tcgetattr`.  Argumentet *when* bestämmer när attributen ska ändras:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--termios:s:7cc7c0938ae7e87a364d98b24d1a0af4:l:sv",
+    "source": "Change attributes immediately.",
+    "previous": "Ändra attribut omedelbart.",
+    "proposal": "Ändra attribut omedelbart.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--termios:s:e84f236bba2572b73e191b4a7ecdd2dc:l:sv",
+    "source": "Change attributes after transmitting all queued output.",
+    "previous": "Ändra attribut efter att ha sänt all köad utdata.",
+    "proposal": "Ändra attribut efter att ha sänt all köad utdata.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--termios:s:fe3c63b0358aa412a2471f971b268030:l:sv",
+    "source": "Change attributes after transmitting all queued output and discarding all queued input.",
+    "previous": "Ändra attribut efter att ha sänt all köad utdata och kasserat all köad indata.",
+    "proposal": "Ändra attribut efter att ha sänt all köad utdata och kasserat all köad indata.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--termios:s:202ca88212d694db33e879ccd5d52887:l:sv",
+    "source": "Send a break on file descriptor *fd*.  A zero *duration* sends a break for 0.25--0.5 seconds; a nonzero *duration* has a system dependent meaning.",
+    "previous": "Skicka en paus på filbeskrivaren *fd*.  En noll *duration* skickar en paus i 0,25--0,5 sekunder; en icke-noll *duration* har en systemberoende betydelse.",
+    "proposal": "Skicka en paus på filbeskrivaren *fd*.  Värdet noll för *duration* skickar en paus i 0,25--0,5 sekunder; en icke-noll *duration* har en systemberoende betydelse.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--termios:s:8dea14ab04486a61054015c18714d567:l:sv",
+    "source": "Wait until all output written to file descriptor *fd* has been transmitted.",
+    "previous": "Vänta tills alla utdata som skrivits till filbeskrivaren *fd* har överförts.",
+    "proposal": "Vänta tills alla utdata som skrivits till filbeskrivaren *fd* har överförts.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--termios:s:c1e689f150d87aa96010b29102e1505c:l:sv",
+    "source": "Discard queued data on file descriptor *fd*.  The *queue* selector specifies which queue: :const:`TCIFLUSH` for the input queue, :const:`TCOFLUSH` for the output queue, or :const:`TCIOFLUSH` for both queues.",
+    "previous": "Kassera köade data på filbeskrivaren *fd*.  Väljaren *queue* anger vilken kö: :const:`TCIFLUSH` för ingångskön, :const:`TCOFLUSH` för utgångskön eller :const:`TCIOFLUSH` för båda köerna.",
+    "proposal": "Kassera köade data på filbeskrivaren *fd*.  Väljaren *queue* anger vilken kö: :const:`TCIFLUSH` för ingångskön, :const:`TCOFLUSH` för utgångskön eller :const:`TCIOFLUSH` för båda köerna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--termios:s:68ba785ae873443ea1aeb6d64b7376a8:l:sv",
+    "source": "Suspend or resume input or output on file descriptor *fd*.  The *action* argument can be :const:`TCOOFF` to suspend output, :const:`TCOON` to restart output, :const:`TCIOFF` to suspend input, or :const:`TCION` to restart input.",
+    "previous": "Avbryt eller återuppta inmatning eller utmatning på filbeskrivaren *fd*.  Argumentet *action* kan vara :const:`TCOOFF` för att avbryta utdata, :const:`TCOON` för att starta om utdata, :const:`TCIOFF` för att avbryta inmatning eller :const:`TCION` för att starta om inmatning.",
+    "proposal": "Pausa eller återuppta inmatning eller utmatning på filbeskrivaren *fd*.  Argumentet *action* kan vara :const:`TCOOFF` för att avbryta utdata, :const:`TCOON` för att återuppta utmatning, :const:`TCIOFF` för att avbryta inmatning eller :const:`TCION` för att återuppta inmatning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--termios:s:9d146454acf67cd162eb2791f05d77f8:l:sv",
+    "source": "Return a tuple ``(ws_row, ws_col)`` containing the tty window size for file descriptor *fd*. Requires :const:`termios.TIOCGWINSZ` or :const:`termios.TIOCGSIZE`.",
+    "previous": "Returnerar en tupel ``(ws_row, ws_col)`` som innehåller tty-fönsterstorleken för filbeskrivaren *fd*. Kräver :const:`termios.TIOCGWINSZ` eller :const:`termios.TIOCGSIZE`.",
+    "proposal": "Returnerar en tupel ``(ws_row, ws_col)`` som innehåller terminalfönstrets storlek för filbeskrivaren *fd*. Kräver :const:`termios.TIOCGWINSZ` eller :const:`termios.TIOCGSIZE`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--termios:s:80fe7f7b4b1864e3178974b1b23e6094:l:sv",
+    "source": "Set the tty window size for file descriptor *fd* from *winsize*, which is a two-item tuple ``(ws_row, ws_col)`` like the one returned by :func:`tcgetwinsize`. Requires at least one of the pairs (:const:`termios.TIOCGWINSZ`, :const:`termios.TIOCSWINSZ`); (:const:`termios.TIOCGSIZE`, :const:`termios.TIOCSSIZE`) to be defined.",
+    "previous": "Ställ in tty-fönsterstorleken för filbeskrivaren *fd* från *winsize*, som är en tupel med två punkter ``(ws_row, ws_col)`` som den som returneras av :func:`tcgetwinsize`. Kräver att minst ett av paren (:const:`termios.TIOCGWINSZ`, :const:`termios.TIOCSWINSZ`); (:const:`termios.TIOCGSIZE`, :const:`termios.TIOCSSIZE`) är definierat.",
+    "proposal": "Ställ in tty-fönsterstorleken för filbeskrivaren *fd* från *winsize*, som är en tupel med två punkter ``(ws_row, ws_col)`` som den som returneras av :func:`tcgetwinsize`. Kräver att minst ett av paren (:const:`termios.TIOCGWINSZ`, :const:`termios.TIOCSWINSZ`); (:const:`termios.TIOCGSIZE`, :const:`termios.TIOCSSIZE`) är definierat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--termios:s:05bc4d3a25ed12f5e9f368985a3158b3:l:sv",
+    "source": "Module :mod:`tty`",
+    "previous": "Modul :mod:`tty`",
+    "proposal": "Modul :mod:`tty`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--termios:s:056c88185970591c68ff5abc15ad0c98:l:sv",
+    "source": "Convenience functions for common terminal control operations.",
+    "previous": "Praktiska funktioner för vanliga terminalstyrningsoperationer.",
+    "proposal": "Praktiska funktioner för vanliga terminalstyrningsoperationer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--termios:s:81eeab9506186e2dca8faefa78d54067:l:sv",
+    "source": "Example",
+    "previous": "Exempel",
+    "proposal": "Exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--termios:s:4654f9c16d3a9e8cb1bc8824f18962b6:l:sv",
+    "source": "Here's a function that prompts for a password with echoing turned off.  Note the technique using a separate :func:`tcgetattr` call and a :keyword:`try` ... :keyword:`finally` statement to ensure that the old tty attributes are restored exactly no matter what happens::",
+    "previous": "Här är en funktion som frågar efter ett lösenord med ekot avstängt.  Notera tekniken med ett separat :func:`tcgetattr`-anrop och en :keyword:`try` ... :keyword:`finally`-sats för att säkerställa att de gamla tty-attributen återställs exakt oavsett vad som händer::",
+    "proposal": "Här är en funktion som frågar efter ett lösenord med ekot avstängt.  Notera tekniken med ett separat :func:`tcgetattr`-anrop och en :keyword:`try` ... :keyword:`finally`-sats för att säkerställa att de gamla tty-attributen återställs exakt oavsett vad som händer::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--termios:s:bd43c5ae3c9f1a3cd0aec0e88172fa4b:l:sv",
+    "source": "def getpass(prompt=\"Password: \"):\n    import termios, sys\n    fd = sys.stdin.fileno()\n    old = termios.tcgetattr(fd)\n    new = termios.tcgetattr(fd)\n    new[3] = new[3] & ~termios.ECHO          # lflags\n    try:\n        termios.tcsetattr(fd, termios.TCSADRAIN, new)\n        passwd = input(prompt)\n    finally:\n        termios.tcsetattr(fd, termios.TCSADRAIN, old)\n    return passwd",
+    "previous": "def getpass(prompt=\"Lösenord: \"):\n    import termios, sys\n    fd = sys.stdin.fileno()\n    gammal = termios.tcgetattr(fd)\n    new = termios.tcgetattr(fd)\n    ny[3] = ny[3] & ~termios.ECHO # lflags\n    försök:\n        termios.tcsetattr(fd, termios.TCSADRAIN, ny)\n        passwd = input(prompt)\n    slutligen: termios.tcsetattr(fd)\n        termios.tcsetattr(fd, termios.TCSADRAIN, gammal)\n    returnera passwd",
+    "proposal": "def getpass(prompt=\"Password: \"):\n    import termios, sys\n    fd = sys.stdin.fileno()\n    old = termios.tcgetattr(fd)\n    new = termios.tcgetattr(fd)\n    new[3] = new[3] & ~termios.ECHO          # lflags\n    try:\n        termios.tcsetattr(fd, termios.TCSADRAIN, new)\n        passwd = input(prompt)\n    finally:\n        termios.tcsetattr(fd, termios.TCSADRAIN, old)\n    return passwd",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--termios:s:e4f1e06b18314ef61230a9106c5afe56:l:sv",
+    "source": "POSIX",
+    "previous": "POSIX",
+    "proposal": "POSIX",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--termios:s:84759d705a2aff4e0b5edb5875c02f6f:l:sv",
+    "source": "I/O control",
+    "previous": "I/O-kontroll",
+    "proposal": "I/O-kontroll",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--termios:s:ff35044458a220d9e38ef14404988ee9:l:sv",
+    "source": "tty",
+    "previous": "tty",
+    "proposal": "tty",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--test:s:f848145ad36b449a603260bad083e556:l:sv",
+    "source": ":mod:`!test` --- Regression tests package for Python",
+    "previous": ":mod:`!test` --- Paket med regressionstester för Python",
+    "proposal": ":mod:`!test` --- Paket med regressionstester för Python",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--test:s:d8c216fa607fd789eb077503b9afc58a:l:sv",
+    "source": "Module :mod:`unittest`",
+    "previous": "Modul :mod:`unittest`",
+    "proposal": "Modul :mod:`unittest`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--test:s:a1198a3d6723e96d4ab8cd5e96f22226:l:sv",
+    "source": "Writing PyUnit regression tests.",
+    "previous": "Skriva PyUnit regressionstester.",
+    "proposal": "Skriva PyUnit regressionstester.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--test:s:6b75d76c733df97c27308678c575d29a:l:sv",
+    "source": "Module :mod:`doctest`",
+    "previous": "Modul :mod:`doctest`",
+    "proposal": "Modul :mod:`doctest`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--test:s:ed43142eea29322b33249041d7d973dd:l:sv",
+    "source": "Tests embedded in documentation strings.",
+    "previous": "Tester inbäddade i dokumentationssträngar.",
+    "proposal": "Tester inbäddade i dokumentationssträngar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--test:s:ccb599f77615dfbb58ec2e7a6fd23602:l:sv",
+    "source": "It is preferred that tests that use the :mod:`unittest` module follow a few guidelines. One is to name the test module by starting it with ``test_`` and end it with the name of the module being tested. The test methods in the test module should start with ``test_`` and end with a description of what the method is testing. This is needed so that the methods are recognized by the test driver as test methods. Also, no documentation string for the method should be included. A comment (such as ``# Tests function returns only True or False``) should be used to provide documentation for test methods. This is done because documentation strings get printed out if they exist and thus what test is being run is not stated.",
+    "previous": "Det är önskvärt att tester som använder modulen :mod:`unittest` följer några riktlinjer. En är att namnge testmodulen genom att börja den med ``test_`` och avsluta den med namnet på den modul som testas. Testmetoderna i testmodulen bör börja med ``test_`` och sluta med en beskrivning av vad metoden testar. Detta behövs för att testdrivrutinen ska känna igen metoderna som testmetoder. Dessutom bör ingen dokumentationssträng för metoden inkluderas. En kommentar (t.ex. ``# Testfunktionen returnerar endast True eller False``) bör användas för att tillhandahålla dokumentation för testmetoder. Detta görs för att dokumentationssträngar skrivs ut om de finns och därmed anges inte vilket test som körs.",
+    "proposal": "Det är önskvärt att tester som använder modulen :mod:`unittest` följer några riktlinjer. En är att namnge testmodulen genom att börja den med ``test_`` och avsluta den med namnet på den modul som testas. Testmetoderna i testmodulen bör börja med ``test_`` och sluta med en beskrivning av vad metoden testar. Detta behövs för att testdrivrutinen ska känna igen metoderna som testmetoder. Dessutom bör ingen dokumentationssträng för metoden inkluderas. En kommentar (t.ex. ``# Testfunktionen returnerar endast True eller False``) bör användas för att tillhandahålla dokumentation för testmetoder. Detta görs för att dokumentationssträngar skrivs ut om de finns och därmed anges inte vilket test som körs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--test:s:3fcb5a31bc0d52171b979042f48a6453:l:sv",
+    "source": "A basic boilerplate is often used::",
+    "previous": "En grundläggande boilerplate används ofta::",
+    "proposal": "En enkel grundmall används ofta::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--test:s:8ecdfbfced3ac9d4a273ce5e8cde08f3:l:sv",
+    "source": "import unittest\nfrom test import support\n\nclass MyTestCase1(unittest.TestCase):\n\n    # Only use setUp() and tearDown() if necessary\n\n    def setUp(self):\n        ... code to execute in preparation for tests ...\n\n    def tearDown(self):\n        ... code to execute to clean up after tests ...\n\n    def test_feature_one(self):\n        # Test feature one.\n        ... testing code ...\n\n    def test_feature_two(self):\n        # Test feature two.\n        ... testing code ...\n\n    ... more test methods ...\n\nclass MyTestCase2(unittest.TestCase):\n    ... same structure as MyTestCase1 ...\n\n... more test classes ...\n\nif __name__ == '__main__':\n    unittest.main()",
+    "previous": "import unittest\nfrom test import support\n\nclass MyTestCase1(unittest.TestCase):\n\n    # Only use setUp() and tearDown() if necessary\n\n    def setUp(self):\n        ... code to execute in preparation for tests ...\n\n    def tearDown(self):\n        ... code to execute to clean up after tests ...\n\n    def test_feature_one(self):\n        # Test feature one.\n        ... testing code ...\n\n    def test_feature_two(self):\n        # Test feature two.\n        ... testing code ...\n\n    ... more test methods ...\n\nclass MyTestCase2(unittest.TestCase):\n    ... same structure as MyTestCase1 ...\n\n... more test classes ...\n\nif __name__ == '__main__':\n    unittest.main()",
+    "proposal": "import unittest\nfrom test import support\n\nclass MyTestCase1(unittest.TestCase):\n\n    # Only use setUp() and tearDown() if necessary\n\n    def setUp(self):\n        ... code to execute in preparation for tests ...\n\n    def tearDown(self):\n        ... code to execute to clean up after tests ...\n\n    def test_feature_one(self):\n        # Test feature one.\n        ... testing code ...\n\n    def test_feature_two(self):\n        # Test feature two.\n        ... testing code ...\n\n    ... more test methods ...\n\nclass MyTestCase2(unittest.TestCase):\n    ... same structure as MyTestCase1 ...\n\n... more test classes ...\n\nif __name__ == '__main__':\n    unittest.main()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
