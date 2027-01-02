@@ -1,0 +1,9 @@
+[Unit]
+Description=Route separately reviewed Ubuntu DDTP corrections to local QA
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/yeager/Dokument/ChatGPT/Ubuntu
+ExecStart=/usr/bin/python3 -u /home/yeager/Dokument/ChatGPT/Ubuntu/ddtp_discover_ubuntu_reviewed.py --apply --limit 5
+Nice=10
+TimeoutStartSec=20min
