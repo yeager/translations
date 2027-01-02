@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib2:s:4ace90f41fab83f51b869578b3adabb7:l:sv",
+    "source": "This approach works fine for most applications but occasionally there is a need to track objects only as long as they are being used by something else. Unfortunately, just tracking them creates a reference that makes them permanent. The :mod:`weakref` module provides tools for tracking objects without creating a reference.  When the object is no longer needed, it is automatically removed from a weakref table and a callback is triggered for weakref objects.  Typical applications include caching objects that are expensive to create::",
+    "previous": "Detta tillvägagångssätt fungerar bra för de flesta tillämpningar, men ibland finns det ett behov av att spåra objekt endast så länge de används av något annat. Tyvärr skapar bara spårningen av dem en referens som gör dem permanenta. Modulen :mod:`weakref` ger verktyg för att spåra objekt utan att skapa en referens.  När objektet inte längre behövs tas det automatiskt bort från en weakref-tabell och en återuppringning utlöses för weakref-objekt.  Typiska tillämpningar inkluderar cachelagring av objekt som är dyra att skapa::",
+    "proposal": "Detta tillvägagångssätt fungerar bra för de flesta tillämpningar, men ibland finns det ett behov av att spåra objekt endast så länge de används av något annat. Tyvärr skapar bara spårningen av dem en referens som gör dem permanenta. Modulen :mod:`weakref` ger verktyg för att spåra objekt utan att skapa en referens.  När objektet inte längre behövs tas det automatiskt bort från en weakref-tabell och en återanropsfunktion anropas för weakref-objekt.  Typiska tillämpningar inkluderar cachelagring av objekt som är dyra att skapa::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib2:s:7367ce971c9679ed0a6903818fb2ce22:l:sv",
+    "source": "Tools for working with lists",
+    "previous": "Verktyg för att arbeta med listor",
+    "proposal": "Verktyg för att arbeta med listor",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib2:s:cbd5f8b7528241bb4cb07a31b846049a:l:sv",
+    "source": "Many data structure needs can be met with the built-in list type. However, sometimes there is a need for alternative implementations with different performance trade-offs.",
+    "previous": "Många behov av datastrukturer kan tillgodoses med den inbyggda listtypen. Ibland finns det dock behov av alternativa implementeringar med olika prestandakompromisser.",
+    "proposal": "Många behov av datastrukturer kan tillgodoses med den inbyggda listtypen. Ibland finns det dock behov av alternativa implementeringar med olika prestandakompromisser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib2:s:71a260e060e26e7d4b797c754f1051f2:l:sv",
+    "source": "The :mod:`array` module provides an :class:`~array.array` object that is like a list that stores only homogeneous data and stores it more compactly.  The following example shows an array of numbers stored as two byte unsigned binary numbers (typecode ``\"H\"``) rather than the usual 16 bytes per entry for regular lists of Python int objects::",
+    "previous": "Modulen :mod:`array` tillhandahåller ett :class:`~array.array`-objekt som är som en lista som bara lagrar homogena data och lagrar dem mer kompakt.  Följande exempel visar en matris med tal som lagras som två byte osignerade binära tal (typkod ``\"H\"``) i stället för de vanliga 16 byte per post för vanliga listor med Python int-objekt::",
+    "proposal": "Modulen :mod:`array` tillhandahåller ett :class:`~array.array`-objekt som är som en lista som bara lagrar homogena data och lagrar dem mer kompakt.  Följande exempel visar en array med tal som lagras som två byte stora osignerade binära tal (typkod ``\"H\"``) i stället för de vanliga 16 byte per post för vanliga listor med Python-objekt av typen int::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib2:s:c4293e2347bd8658734c1019c8d2ad0a:l:sv",
+    "source": ">>> from array import array\n>>> a = array('H', [4000, 10, 700, 22222])\n>>> sum(a)\n26932\n>>> a[1:3]\narray('H', [10, 700])",
+    "previous": ">>> från array importera array\n>>> a = matris('H', [4000, 10, 700, 22222])\n>>> sum(a)\n26932\n>>> a[1:3]\nmatris('H', [10, 700])",
+    "proposal": ">>> from array import array\n>>> a = array('H', [4000, 10, 700, 22222])\n>>> sum(a)\n26932\n>>> a[1:3]\narray('H', [10, 700])",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib2:s:ac8b1e737d325970b09db47a81d9bd65:l:sv",
+    "source": "The :mod:`collections` module provides a :class:`~collections.deque` object that is like a list with faster appends and pops from the left side but slower lookups in the middle. These objects are well suited for implementing queues and breadth first tree searches::",
+    "previous": "Modulen :mod:`collections` tillhandahåller ett :class:`~collections.deque`-objekt som är som en lista med snabbare appends och pops från vänster sida men långsammare lookups i mitten. Dessa objekt är väl lämpade för att implementera köer och breda första trädsökningar::",
+    "proposal": "Modulen :mod:`collections` tillhandahåller ett :class:`~collections.deque`-objekt som är som en lista med snabbare tillägg och borttagningar från vänster sida men långsammare uppslagningar i mitten. Dessa objekt är väl lämpade för att implementera köer och bredden-först-sökningar i träd::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib2:s:9c91c8982edf0868002bd6df039ee126:l:sv",
+    "source": ">>> from collections import deque\n>>> d = deque([\"task1\", \"task2\", \"task3\"])\n>>> d.append(\"task4\")\n>>> print(\"Handling\", d.popleft())\nHandling task1",
+    "previous": ">>> from collections import deque\n>>> d = deque([\"uppgift1\", \"uppgift2\", \"uppgift3\"])\n>>> d.append(\"uppgift4\")\n>>> print(\"Hantering\", d.popleft())\nHantering av uppgift1",
+    "proposal": ">>> from collections import deque\n>>> d = deque([\"task1\", \"task2\", \"task3\"])\n>>> d.append(\"task4\")\n>>> print(\"Handling\", d.popleft())\nHandling task1",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib2:s:a03c757b29adac01b88ef8bffa1f991d:l:sv",
+    "source": "In addition to alternative list implementations, the library also offers other tools such as the :mod:`bisect` module with functions for manipulating sorted lists::",
+    "previous": "Förutom alternativa implementeringar av listor erbjuder biblioteket även andra verktyg, t.ex. modulen :mod:`bisect` med funktioner för att manipulera sorterade listor::",
+    "proposal": "Förutom alternativa implementeringar av listor erbjuder biblioteket även andra verktyg, t.ex. modulen :mod:`bisect` med funktioner för att manipulera sorterade listor::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib2:s:607b8e3fc3a71ce035987e4f24595790:l:sv",
+    "source": ">>> import bisect\n>>> scores = [(100, 'perl'), (200, 'tcl'), (400, 'lua'), (500, 'python')]\n>>> bisect.insort(scores, (300, 'ruby'))\n>>> scores\n[(100, 'perl'), (200, 'tcl'), (300, 'ruby'), (400, 'lua'), (500, 'python')]",
+    "previous": ">>> import bisect\n>>> scores = [(100, 'perl'), (200, 'tcl'), (400, 'lua'), (500, 'python')]\n>>> bisect.insort(poäng, (300, 'ruby'))\n>>> poäng\n[(100, 'perl'), (200, 'tcl'), (300, 'ruby'), (400, 'lua'), (500, 'python')]",
+    "proposal": ">>> import bisect\n>>> scores = [(100, 'perl'), (200, 'tcl'), (400, 'lua'), (500, 'python')]\n>>> bisect.insort(scores, (300, 'ruby'))\n>>> scores\n[(100, 'perl'), (200, 'tcl'), (300, 'ruby'), (400, 'lua'), (500, 'python')]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib2:s:749dff03b9ab271c37c4d0ed2e3bd697:l:sv",
+    "source": "The :mod:`heapq` module provides functions for implementing heaps based on regular lists.  The lowest valued entry is always kept at position zero.  This is useful for applications which repeatedly access the smallest element but do not want to run a full list sort::",
+    "previous": "Modulen :mod:`heapq` tillhandahåller funktioner för att implementera högar baserade på vanliga listor.  Den lägst värderade posten hålls alltid på position noll.  Detta är användbart för applikationer som upprepade gånger vill komma åt det minsta elementet men inte vill köra en fullständig list sortering::",
+    "proposal": "Modulen :mod:`heapq` tillhandahåller funktioner för att implementera högar baserade på vanliga listor.  Den lägst värderade posten hålls alltid på position noll.  Detta är användbart för applikationer som upprepade gånger vill komma åt det minsta elementet men inte vill köra en fullständig listsortering::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib2:s:ae07b18a77ef5f739502e56cbd06a7d5:l:sv",
+    "source": ">>> from heapq import heapify, heappop, heappush\n>>> data = [1, 3, 5, 7, 9, 2, 4, 6, 8, 0]\n>>> heapify(data)                      # rearrange the list into heap order\n>>> heappush(data, -5)                 # add a new entry\n>>> [heappop(data) for i in range(3)]  # fetch the three smallest entries\n[-5, 0, 1]",
+    "previous": ">>> från heapq importera heapify, heappop, heappush\n>>> data = [1, 3, 5, 7, 9, 2, 4, 6, 8, 0]\n>>> heapify(data) # ordna om listan till heap-ordning\n>>> heappush(data, -5) # lägg till en ny post\n>>> [heappop(data) for i in range(3)] # hämta de tre minsta posterna\n[-5, 0, 1]",
+    "proposal": ">>> from heapq import heapify, heappop, heappush\n>>> data = [1, 3, 5, 7, 9, 2, 4, 6, 8, 0]\n>>> heapify(data)                      # rearrange the list into heap order\n>>> heappush(data, -5)                 # add a new entry\n>>> [heappop(data) for i in range(3)]  # fetch the three smallest entries\n[-5, 0, 1]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib2:s:8992c99c4dce5b9f0ada095c9b7e741a:l:sv",
+    "source": "Decimal floating-point arithmetic",
+    "previous": "Aritmetik med decimala flyttal",
+    "proposal": "Aritmetik med decimala flyttal",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib2:s:031c8dc1cd8093101c85d602cafc1a85:l:sv",
+    "source": "The :mod:`decimal` module offers a :class:`~decimal.Decimal` datatype for decimal floating-point arithmetic.  Compared to the built-in :class:`float` implementation of binary floating point, the class is especially helpful for",
+    "previous": "Modulen :mod:`decimal` erbjuder en :class:`~decimal.Decimal`-datatyp för decimal aritmetik med flyttal.  Jämfört med den inbyggda :class:`float`-implementeringen av binär flyttalsaritmetik är klassen särskilt användbar för",
+    "proposal": "Modulen :mod:`decimal` erbjuder en :class:`~decimal.Decimal`-datatyp för decimal flyttalsaritmetik med flyttal.  Jämfört med den inbyggda :class:`float`-implementeringen av binär flyttalsaritmetik är klassen särskilt användbar för",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib2:s:be1aa80ceeaa930af4e599f4a7ec5c93:l:sv",
+    "source": "financial applications and other uses which require exact decimal representation,",
+    "previous": "finansiella applikationer och andra användningsområden som kräver exakt decimal representation,",
+    "proposal": "finansiella applikationer och andra användningsområden som kräver exakt decimalrepresentation,",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib2:s:ddb57569dfaa010b2ef409bcf97f3818:l:sv",
+    "source": "control over precision,",
+    "previous": "kontroll över precision,",
+    "proposal": "kontroll över precision,",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib2:s:0b60fb5d78d3e512101ef0a2230140d9:l:sv",
+    "source": "control over rounding to meet legal or regulatory requirements,",
+    "previous": "kontroll över avrundningar för att uppfylla lagstadgade eller regulatoriska krav,",
+    "proposal": "kontroll över avrundningar för att uppfylla lagstadgade eller regulatoriska krav,",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib2:s:db58b99fb27c6b4e6e847585f3246325:l:sv",
+    "source": "tracking of significant decimal places, or",
+    "previous": "spårning av signifikanta decimaler, eller",
+    "proposal": "spårning av signifikanta decimalplatser eller",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib2:s:baa83ceaed7385a639811582d9fd4622:l:sv",
+    "source": "applications where the user expects the results to match calculations done by hand.",
+    "previous": "applikationer där användaren förväntar sig att resultaten ska matcha beräkningar som gjorts för hand.",
+    "proposal": "applikationer där användaren förväntar sig att resultaten ska matcha beräkningar som gjorts för hand.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib2:s:509c79efa02f6d696b1cd281ffb94f02:l:sv",
+    "source": "For example, calculating a 5% tax on a 70 cent phone charge gives different results in decimal floating point and binary floating point. The difference becomes significant if the results are rounded to the nearest cent::",
+    "previous": "Om man t.ex. beräknar 5% tax för en telefonavgift på 70 cent får man olika resultat med decimalt flyttal och binärt flyttal. Skillnaden blir betydande om resultaten avrundas till närmaste cent:",
+    "proposal": "Om man t.ex. beräknar 5 % skatt för en telefonavgift på 70 cent får man olika resultat med decimala och binära flyttal. Skillnaden blir betydande om resultaten avrundas till närmaste cent:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib2:s:40522b69b739eef07a85b934745407d5:l:sv",
+    "source": ">>> from decimal import *\n>>> round(Decimal('0.70') * Decimal('1.05'), 2)\nDecimal('0.74')\n>>> round(.70 * 1.05, 2)\n0.73",
+    "previous": ">>> från decimal import *\n>>> round(Decimal('0,70') * Decimal('1,05'), 2)\nDecimal('0,74')\n>>> runda(.70 * 1.05, 2)\n0.73",
+    "proposal": ">>> from decimal import *\n>>> round(Decimal('0.70') * Decimal('1.05'), 2)\nDecimal('0.74')\n>>> round(.70 * 1.05, 2)\n0.73",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib2:s:922056bb138b13ee41fc5b76519c6f7a:l:sv",
+    "source": "The :class:`~decimal.Decimal` result keeps a trailing zero, automatically inferring four place significance from multiplicands with two place significance.  Decimal reproduces mathematics as done by hand and avoids issues that can arise when binary floating point cannot exactly represent decimal quantities.",
+    "previous": "Resultatet av :class:`~decimal.Decimal` behåller en efterföljande nolla och härleder automatiskt fyrställig signifikans från multiplikander med tvåställig signifikans.  Decimal återger matematiken som den görs för hand och undviker problem som kan uppstå när binär flyttal inte exakt kan representera decimala kvantiteter.",
+    "proposal": "Resultatet av :class:`~decimal.Decimal` behåller en efterföljande nolla och härleder automatiskt fyra decimalers precision från faktorer med två decimalers precision.  Decimal återger matematiken som den görs för hand och undviker problem som kan uppstå när binära flyttal inte exakt kan representera decimala kvantiteter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib2:s:f5d9b9aee98319db0a38f0ba7eb622bf:l:sv",
+    "source": "Exact representation enables the :class:`~decimal.Decimal` class to perform modulo calculations and equality tests that are unsuitable for binary floating point::",
+    "previous": "Exakt representation gör det möjligt för klassen :class:`~decimal.Decimal` att utföra modulo-beräkningar och likhetstester som är olämpliga för binär flyttal::",
+    "proposal": "Exakt representation gör det möjligt för klassen :class:`~decimal.Decimal` att utföra modulo-beräkningar och likhetstester som är olämpliga för binära flyttal::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib2:s:2785525d89b3858d725019895ef4d19f:l:sv",
+    "source": ">>> Decimal('1.00') % Decimal('.10')\nDecimal('0.00')\n>>> 1.00 % 0.10\n0.09999999999999995\n\n>>> sum([Decimal('0.1')]*10) == Decimal('1.0')\nTrue\n>>> 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 == 1.0\nFalse",
+    "previous": ">>> Decimal('1.00') % Decimal('.10')\nDecimal('0,00')\n>>> 1.00 % 0.10\n0.09999999999999995\n\n>>> sum([Decimal('0,1')]*10) == Decimal('1,0')\nSant\n>>> 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 == 1.0\nFalskt",
+    "proposal": ">>> Decimal('1.00') % Decimal('.10')\nDecimal('0.00')\n>>> 1.00 % 0.10\n0.09999999999999995\n\n>>> sum([Decimal('0.1')]*10) == Decimal('1.0')\nTrue\n>>> 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 + 0.1 == 1.0\nFalse",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib2:s:40e6873581f2aa116df897be547292e0:l:sv",
+    "source": "The :mod:`decimal` module provides arithmetic with as much precision as needed::",
+    "previous": "Modulen :mod:`decimal` ger aritmetik med så stor precision som behövs::",
+    "proposal": "Modulen :mod:`decimal` ger aritmetik med så stor precision som behövs::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--stdlib2:s:8726d8a6c7f72097d8d1191e1bc94729:l:sv",
+    "source": ">>> getcontext().prec = 36\n>>> Decimal(1) / Decimal(7)\nDecimal('0.142857142857142857142857142857142857')",
+    "previous": ">>> getcontext().prec = 36\n>>> Decimal(1) / Decimal(7)\nDecimal('0.142857142857142857142857142857142857')",
+    "proposal": ">>> getcontext().prec = 36\n>>> Decimal(1) / Decimal(7)\nDecimal('0.142857142857142857142857142857142857')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--venv:s:c2536fc8d26e18cc5b59c5c1beab3202:l:sv",
+    "source": "Virtual Environments and Packages",
+    "previous": "Virtuella miljöer och paket",
+    "proposal": "Virtuella miljöer och paket",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--venv:s:98b74440fab1e5968a4cf4748dee6524:l:sv",
+    "source": "Introduction",
+    "previous": "Introduktion",
+    "proposal": "Introduktion",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--venv:s:64c845df57e869e81c224be23b09a525:l:sv",
+    "source": "Python applications will often use packages and modules that don't come as part of the standard library.  Applications will sometimes need a specific version of a library, because the application may require that a particular bug has been fixed or the application may be written using an obsolete version of the library's interface.",
+    "previous": "Python-applikationer använder ofta paket och moduler som inte ingår i standardbiblioteket.  Applikationer behöver ibland en specifik version av ett bibliotek, eftersom applikationen kan kräva att en viss bugg har åtgärdats eller applikationen kan vara skriven med en föråldrad version av bibliotekets gränssnitt.",
+    "proposal": "Python-applikationer använder ofta paket och moduler som inte ingår i standardbiblioteket.  Applikationer behöver ibland en specifik version av ett bibliotek, eftersom applikationen kan kräva att en viss bugg har åtgärdats eller applikationen kan vara skriven med en föråldrad version av bibliotekets gränssnitt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--venv:s:d0082e1ad37ef12e6af8271a5cf991d6:l:sv",
+    "source": "This means it may not be possible for one Python installation to meet the requirements of every application.  If application A needs version 1.0 of a particular module but application B needs version 2.0, then the requirements are in conflict and installing either version 1.0 or 2.0 will leave one application unable to run.",
+    "previous": "Detta innebär att det kanske inte är möjligt för en Python-installation att uppfylla kraven för alla applikationer.  Om program A behöver version 1.0 av en viss modul men program B behöver version 2.0, så står kraven i konflikt med varandra och om man installerar antingen version 1.0 eller 2.0 kommer ett program inte att kunna köras.",
+    "proposal": "Detta innebär att det kanske inte är möjligt för en Python-installation att uppfylla kraven för alla applikationer.  Om program A behöver version 1.0 av en viss modul men program B behöver version 2.0, så står kraven i konflikt med varandra och om man installerar antingen version 1.0 eller 2.0 kommer ett program inte att kunna köras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--venv:s:27910b0ae5a8e59230e46e78dd701777:l:sv",
+    "source": "The solution for this problem is to create a :term:`virtual environment`, a self-contained directory tree that contains a Python installation for a particular version of Python, plus a number of additional packages.",
+    "previous": "Lösningen på det här problemet är att skapa en :term:`virtuell miljö`, ett fristående katalogträd som innehåller en Python-installation för en viss version av Python, plus ett antal ytterligare paket.",
+    "proposal": "Lösningen på det här problemet är att skapa en :term:`virtuell miljö <virtual environment>`, ett fristående katalogträd med en Python-installation för en viss version av Python och ett antal ytterligare paket.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--venv:s:d16d1b12f8a3b220c3776702d583ab4c:l:sv",
+    "source": "Different applications can then use different virtual environments. To resolve the earlier example of conflicting requirements, application A can have its own virtual environment with version 1.0 installed while application B has another virtual environment with version 2.0. If application B requires a library be upgraded to version 3.0, this will not affect application A's environment.",
+    "previous": "Olika applikationer kan då använda olika virtuella miljöer. För att lösa det tidigare exemplet med motstridiga krav kan applikation A ha en egen virtuell miljö med version 1.0 installerad medan applikation B har en annan virtuell miljö med version 2.0. Om applikation B kräver att ett bibliotek ska uppgraderas till version 3.0 påverkar detta inte applikation A:s miljö.",
+    "proposal": "Olika applikationer kan då använda olika virtuella miljöer. För att lösa det tidigare exemplet med motstridiga krav kan applikation A ha en egen virtuell miljö med version 1.0 installerad medan applikation B har en annan virtuell miljö med version 2.0. Om applikation B kräver att ett bibliotek ska uppgraderas till version 3.0 påverkar detta inte applikation A:s miljö.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--venv:s:19ddbeac8f664a9d0bbff37cd51ee263:l:sv",
+    "source": "Creating Virtual Environments",
+    "previous": "Skapa virtuella miljöer",
+    "proposal": "Skapa virtuella miljöer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--venv:s:529f48f42ac661ed2e762707aa869cdf:l:sv",
+    "source": "The module used to create and manage virtual environments is called :mod:`venv`.  :mod:`venv` will install the Python version from which the command was run (as reported by the :option:`--version` option). For instance, executing the command with ``python3.12`` will install version 3.12.",
+    "previous": "Modulen som används för att skapa och hantera virtuella miljöer heter :mod:`venv`. :mod:`venv` installerar den Python-version som kommandot kördes från (vilket rapporteras av alternativet :option:`--version`). Om du till exempel kör kommandot med ``python3.12`` installeras version 3.12.",
+    "proposal": "Modulen som används för att skapa och hantera virtuella miljöer heter :mod:`venv`. :mod:`venv` installerar den Python-version som används för att köra kommandot (vilket rapporteras av alternativet :option:`--version`). Om du till exempel kör kommandot med ``python3.12`` installeras version 3.12.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--venv:s:6e16cb9e1cb54b3fa1a979d150bcabf1:l:sv",
+    "source": "To create a virtual environment, decide upon a directory where you want to place it, and run the :mod:`venv` module as a script with the directory path::",
+    "previous": "För att skapa en virtuell miljö bestämmer du en katalog där du vill placera den och kör modulen :mod:`venv` som ett skript med katalogsökvägen::",
+    "proposal": "För att skapa en virtuell miljö bestämmer du en katalog där du vill placera den och kör modulen :mod:`venv` som ett skript med katalogsökvägen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--venv:s:378a775f719bd8627e2b4f32cc323a0b:l:sv",
+    "source": "python -m venv tutorial-env",
+    "previous": "python -m venv tutorial-env",
+    "proposal": "python -m venv tutorial-env",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--venv:s:ed45aa2e15fc9002786aca4a5aa9311a:l:sv",
+    "source": "This will create the ``tutorial-env`` directory if it doesn't exist, and also create directories inside it containing a copy of the Python interpreter and various supporting files.",
+    "previous": "Detta skapar katalogen ``tutorial-env`` om den inte redan finns, och skapar även kataloger i den som innehåller en kopia av Python-tolken och olika stödfiler.",
+    "proposal": "Detta skapar katalogen ``tutorial-env`` om den inte redan finns, och skapar även kataloger i den som innehåller en kopia av Python-tolken och olika stödfiler.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--venv:s:b592f352491f77962b26627cd30cfe32:l:sv",
+    "source": "A common directory location for a virtual environment is ``.venv``. This name keeps the directory typically hidden in your shell and thus out of the way while giving it a name that explains why the directory exists. It also prevents clashing with ``.env`` environment variable definition files that some tooling supports.",
+    "previous": "En vanlig katalogplats för en virtuell miljö är ``.venv``. Det här namnet gör att katalogen vanligtvis är dold i ditt skal och därmed inte är i vägen samtidigt som den får ett namn som förklarar varför katalogen finns. Det förhindrar också krockar med ``.env`` definitionsfiler för miljövariabler som vissa verktyg stöder.",
+    "proposal": "En vanlig katalogplats för en virtuell miljö är ``.venv``. Det här namnet gör att katalogen vanligtvis är dold i ditt skal och därmed inte är i vägen samtidigt som den får ett namn som förklarar varför katalogen finns. Det förhindrar också krockar med definitionsfiler för miljövariabler med namnet ``.env`` som vissa verktyg stöder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--venv:s:d277fd4625988c6f2215e21c41117e45:l:sv",
+    "source": "Once you've created a virtual environment, you may activate it.",
+    "previous": "När du har skapat en virtuell miljö kan du aktivera den.",
+    "proposal": "När du har skapat en virtuell miljö kan du aktivera den.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--venv:s:2db28fb0b21a92076f857fa205aa8465:l:sv",
+    "source": "On Windows, run::",
+    "previous": "I Windows kör du::",
+    "proposal": "I Windows kör du::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--venv:s:aac92e435be38b9380f789088f1a4e3f:l:sv",
+    "source": "tutorial-env\\Scripts\\activate",
+    "previous": "tutorial-env\\Scripts\\activate",
+    "proposal": "tutorial-env\\Scripts\\activate",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
