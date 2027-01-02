@@ -1,0 +1,3 @@
+# Archive public readback after ordered review
+
+The scheduler now treats a complete exact ordered account chain as a new readback obligation even when a previous public check was verified. It also reads the ordered review journal for intermediate review timestamps. The exact description ID and candidate hash must match. This fixes stale pre-review verified checks for python3-reportbug (ID 57385) and libvirt-daemon-lock (ID 315266): a read-only recalculation selected both at the front of the 25-item window. Eight focused tests pass. No DDTSS write; public verification remains pending until the normal readback service runs.
