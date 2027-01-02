@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:e82d0cdae3d550404de78efff8f97d04:l:sv",
+    "source": "The record is formatted, and then sent to the syslog server. If exception information is present, it is *not* sent to the server.",
+    "previous": "Posten formateras och skickas sedan till syslog-servern. Om det finns information om undantag skickas den *inte* till servern.",
+    "proposal": "Posten formateras och skickas sedan till syslog-servern. Om det finns undantagsinformation skickas den *inte* till servern.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:fabc2c75a5281a7177d270d48568c4b1:l:sv",
+    "source": "(See: :issue:`12168`.) In earlier versions, the message sent to the syslog daemons was always terminated with a NUL byte, because early versions of these daemons expected a NUL terminated message - even though it's not in the relevant specification (:rfc:`5424`). More recent versions of these daemons don't expect the NUL byte but strip it off if it's there, and even more recent daemons (which adhere more closely to RFC 5424) pass the NUL byte on as part of the message.",
+    "previous": "(Se: :issue:`12168`.) I tidigare versioner avslutades meddelandet som skickades till syslog-daemonerna alltid med en NUL-byte, eftersom tidiga versioner av dessa daemoner förväntade sig ett NUL-avslutat meddelande - trots att det inte finns med i den relevanta specifikationen (:rfc:`5424`). Nyare versioner av dessa daemoner förväntar sig inte NUL-byten utan tar bort den om den finns där, och ännu nyare daemoner (som följer RFC 5424 mer noggrant) skickar NUL-byten vidare som en del av meddelandet.",
+    "proposal": "(Se :issue:`12168`.) I tidigare versioner avslutades meddelandet till syslog-demonerna alltid med en NUL-byte eftersom tidiga versioner av dessa demoner förväntade sig ett NUL-avslutat meddelande, trots att det inte anges i den relevanta specifikationen (:rfc:`5424`). Nyare versioner förväntar sig ingen NUL-byte men tar bort den om den finns. Ännu nyare demoner, som följer RFC 5424 närmare, skickar den vidare som en del av meddelandet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:fdd4a6700daef69f42ef09a3f739786e:l:sv",
+    "source": "To enable easier handling of syslog messages in the face of all these differing daemon behaviours, the appending of the NUL byte has been made configurable, through the use of a class-level attribute, ``append_nul``. This defaults to ``True`` (preserving the existing behaviour) but can be set to ``False`` on a ``SysLogHandler`` instance in order for that instance to *not* append the NUL terminator.",
+    "previous": "För att göra det lättare att hantera syslog-meddelanden trots alla dessa olika daemonbeteenden har tillägget av NUL-byte gjorts konfigurerbart genom att använda ett attribut på klassnivå, ``append_nul``. Detta är som standard inställt på ``True`` (bevarar det befintliga beteendet) men kan sättas till ``False`` på en ``SysLogHandler``\\-instans för att den instansen *inte* ska lägga till NUL-terminatorn.",
+    "proposal": "För att underlätta hanteringen av syslog-meddelanden med dessa olika demonbeteenden kan tillägget av NUL-byten nu styras med klassattributet ``append_nul``. Standardvärdet är ``True``, vilket bevarar det befintliga beteendet. På en ``SysLogHandler``-instans kan du sätta det till ``False`` så att instansen *inte* lägger till NUL-tecknet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:c2efe7b2b7ae4f5b7353b6951fb90318:l:sv",
+    "source": "(See: :issue:`12419`.) In earlier versions, there was no facility for an \"ident\" or \"tag\" prefix to identify the source of the message. This can now be specified using a class-level attribute, defaulting to ``\"\"`` to preserve existing behaviour, but which can be overridden on a ``SysLogHandler`` instance in order for that instance to prepend the ident to every message handled. Note that the provided ident must be text, not bytes, and is prepended to the message exactly as is.",
+    "previous": "(Se: :issue:`12419`.) I tidigare versioner fanns det ingen möjlighet att använda prefixet \"ident\" eller \"tag\" för att identifiera källan till meddelandet. Detta kan nu specificeras med hjälp av ett attribut på klassnivå, med ``\"\"`` som standard för att bevara befintligt beteende, men som kan åsidosättas för en ``SysLogHandler``\\-instans så att den instansen lägger till ident till varje meddelande som hanteras. Observera att den angivna identen måste vara text, inte bytes, och läggs till meddelandet precis som det är.",
+    "proposal": "(Se :issue:`12419`.) I tidigare versioner gick det inte att ange ett prefix av typen ”ident” eller ”tag” för att identifiera meddelandets källa. Nu kan det anges med ett klassattribut som har standardvärdet ``\"\"`` för att bevara befintligt beteende. På en ``SysLogHandler``-instans kan värdet åsidosättas så att instansen lägger ident-värdet framför varje meddelande den hanterar. Värdet måste vara text, inte byte, och läggs till oförändrat framför meddelandet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:9d6a7fb9186a45386ddcdd2dde916d2c:l:sv",
+    "source": "Encodes the facility and priority into an integer. You can pass in strings or integers - if strings are passed, internal mapping dictionaries are used to convert them to integers.",
+    "previous": "Kodar faciliteten och prioriteten till ett heltal. Du kan skicka in strängar eller heltal - om strängar skickas in används interna mappningsordböcker för att konvertera dem till heltal.",
+    "proposal": "Kodningen av facility och prioritet till ett heltal görs här. Du kan ange strängar eller heltal. Strängar konverteras till heltal med interna mappningsordböcker.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:738c0dafe65dcb19e1f6d386d8b0dc14:l:sv",
+    "source": "The symbolic ``LOG_`` values are defined in :class:`SysLogHandler` and mirror the values defined in the ``sys/syslog.h`` header file.",
+    "previous": "De symboliska ``LOG_``\\-värdena definieras i :class:`SysLogHandler` och speglar de värden som definieras i header-filen ``sys/syslog.h``.",
+    "proposal": "De symboliska ``LOG_``-värdena definieras i :class:`SysLogHandler` och motsvarar värdena i huvudfilen ``sys/syslog.h``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:26265b04a9d08b6828cddab8ef4a37da:l:sv",
+    "source": "**Priorities**",
+    "previous": "**Prioriteringar**",
+    "proposal": "**Prioriteringar**",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:b4f7dfb6538c28947f885d16c3251db1:l:sv",
+    "source": "Name (string)",
+    "previous": "Namn (sträng)",
+    "proposal": "Namn (sträng)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:8172eb8be93a3a5a45dfa6aa7a8e031a:l:sv",
+    "source": "Symbolic value",
+    "previous": "Symboliskt värde",
+    "proposal": "Symboliskt värde",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:031e1f174ea2955c829f7b33cfe9a04b:l:sv",
+    "source": "LOG_ALERT",
+    "previous": "LOG_ALERT",
+    "proposal": "LOG_ALERT",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:c327380eff8c27558f61bbd90ddb3dd0:l:sv",
+    "source": "``crit`` or ``critical``",
+    "previous": "``crit`` eller ``critical``",
+    "proposal": "``crit`` eller ``critical``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:926795281ebac53c1d80afaef3bf47e3:l:sv",
+    "source": "LOG_CRIT",
+    "previous": "LOG_CRIT",
+    "proposal": "LOG_CRIT",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:31c5e99a68adb681cca772c62be912d3:l:sv",
+    "source": "LOG_DEBUG",
+    "previous": "LOG_DEBUG",
+    "proposal": "LOG_DEBUG",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:a53313c199c3eb30c9d7c941df5be981:l:sv",
+    "source": "``emerg`` or ``panic``",
+    "previous": "``emerg`` eller ``panic``",
+    "proposal": "``emerg`` eller ``panic``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:92a94c25a143632980650fc7a6b729e3:l:sv",
+    "source": "LOG_EMERG",
+    "previous": "LOG_EMERG",
+    "proposal": "LOG_EMERG",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:d5a1a7dcc9e217973b35bd4b3203f836:l:sv",
+    "source": "``err`` or ``error``",
+    "previous": "``err`` eller ``error``",
+    "proposal": "``err`` eller ``error``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:bd924d55ace6dfac85823b9741cba403:l:sv",
+    "source": "LOG_ERR",
+    "previous": "LOG_ERR",
+    "proposal": "LOG_ERR",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:6d730b92dfe2aa19a4b24476f4543146:l:sv",
+    "source": "LOG_INFO",
+    "previous": "LOG_INFO",
+    "proposal": "LOG_INFO",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:6ddfcb211691a7922f6d315373fcc965:l:sv",
+    "source": "LOG_NOTICE",
+    "previous": "LOG_NOTICE",
+    "proposal": "LOG_NOTICE",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:13efc7cb65174e5934e4225618fea86c:l:sv",
+    "source": "``warn`` or ``warning``",
+    "previous": "``warn`` eller ``warning``",
+    "proposal": "``warn`` eller ``warning``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:67dfec42ac5032318c89b5ee2219f611:l:sv",
+    "source": "LOG_WARNING",
+    "previous": "LOG_WARNING",
+    "proposal": "LOG_WARNING",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:d41dacf4cae7e3d68991991491883594:l:sv",
+    "source": "**Facilities**",
+    "previous": "**Faciliteter**",
+    "proposal": "**Faciliteter**",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:a6e7cfa8a2a4bdde6c745a8ebbb520f3:l:sv",
+    "source": "LOG_AUTH",
+    "previous": "LOG_AUTH",
+    "proposal": "LOG_AUTH",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:ed42711af8bd4b146dfca0a17cf42ed8:l:sv",
+    "source": "LOG_AUTHPRIV",
+    "previous": "LOG_AUTHPRIV",
+    "proposal": "LOG_AUTHPRIV",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:768330a72a0fa4bee665cbf410e76967:l:sv",
+    "source": "LOG_CRON",
+    "previous": "LOG_CRON",
+    "proposal": "LOG_CRON",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:1ef1102060db01e0c145c651a7e517dd:l:sv",
+    "source": "LOG_DAEMON",
+    "previous": "LOG_DAEMON",
+    "proposal": "LOG_DAEMON",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:8c4b5b168cb0e1e3b40f6161b0966312:l:sv",
+    "source": "LOG_FTP",
+    "previous": "LOG_FTP",
+    "proposal": "LOG_FTP",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:37e18dd352715302c4246cdf0cec7d68:l:sv",
+    "source": "LOG_KERN",
+    "previous": "LOG_KERN",
+    "proposal": "LOG_KERN",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:c4c23844f5f44c1b3c49f68b9f0105ec:l:sv",
+    "source": "LOG_LPR",
+    "previous": "LOG_LPR",
+    "proposal": "LOG_LPR",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:7356f706f9b0dde29fad13ee17bd0a3d:l:sv",
+    "source": "LOG_MAIL",
+    "previous": "LOG_MAIL",
+    "proposal": "LOG_MAIL",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:2b64d6221894f1d927459c666429b1cb:l:sv",
+    "source": "LOG_NEWS",
+    "previous": "LOG_NEWS",
+    "proposal": "LOG_NEWS",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:9fd25605d8affedf858e260ad139dbd2:l:sv",
+    "source": "LOG_SYSLOG",
+    "previous": "LOG_SYSLOG",
+    "proposal": "LOG_SYSLOG",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:2e8093bafaf10ac5cef9ee65231e40bc:l:sv",
+    "source": "LOG_USER",
+    "previous": "LOG_USER",
+    "proposal": "LOG_USER",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:1bca5fd3dacce42bc080da009b688990:l:sv",
+    "source": "LOG_UUCP",
+    "previous": "LOG_UUCP",
+    "proposal": "LOG_UUCP",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:f7fda28bfa4d56676221607b18c3c880:l:sv",
+    "source": "LOG_LOCAL0",
+    "previous": "LOG_LOCAL0",
+    "proposal": "LOG_LOCAL0",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:a042a47010097d7607bc1dd02eed49c5:l:sv",
+    "source": "LOG_LOCAL1",
+    "previous": "LOG_LOCAL1",
+    "proposal": "LOG_LOCAL1",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:fbfe3545edf17729a4c2115ace0f045d:l:sv",
+    "source": "LOG_LOCAL2",
+    "previous": "LOG_LOCAL2",
+    "proposal": "LOG_LOCAL2",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:004a2d63935d925be2367579163a82fd:l:sv",
+    "source": "LOG_LOCAL3",
+    "previous": "LOG_LOCAL3",
+    "proposal": "LOG_LOCAL3",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:af3bdbffaa9d7d7abff01eec92dc73da:l:sv",
+    "source": "LOG_LOCAL4",
+    "previous": "LOG_LOCAL4",
+    "proposal": "LOG_LOCAL4",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:171b56c8f045d72117d0539d5a9aa5ec:l:sv",
+    "source": "LOG_LOCAL5",
+    "previous": "LOG_LOCAL5",
+    "proposal": "LOG_LOCAL5",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
