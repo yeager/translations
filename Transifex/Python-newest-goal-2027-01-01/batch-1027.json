@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:30274a93118f70ac7f2aadf5e47bb0e2:l:sv",
+    "source": "Use the :class:`Blob` as a :term:`context manager` to ensure that the blob handle is closed after use.",
+    "previous": "Använd :class:`Blob` som en :term:`context manager` för att säkerställa att blob-handtaget stängs efter användning.",
+    "proposal": "Använd :class:`Blob` som :term:`kontexthanterare <context manager>` för att säkerställa att BLOB-handtaget stängs efter användning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:4ba99ca06dcdfa57d2bee24d833070cf:l:sv",
+    "source": "con = sqlite3.connect(\":memory:\")\ncon.execute(\"CREATE TABLE test(blob_col blob)\")\ncon.execute(\"INSERT INTO test(blob_col) VALUES(zeroblob(13))\")\n\n# Write to our blob, using two write operations:\nwith con.blobopen(\"test\", \"blob_col\", 1) as blob:\n    blob.write(b\"hello, \")\n    blob.write(b\"world.\")\n    # Modify the first and last bytes of our blob\n    blob[0] = ord(\"H\")\n    blob[-1] = ord(\"!\")\n\n# Read the contents of our blob\nwith con.blobopen(\"test\", \"blob_col\", 1) as blob:\n    greeting = blob.read()\n\nprint(greeting)  # outputs \"b'Hello, world!'\"\ncon.close()",
+    "previous": "con = sqlite3.connect(\":minne:\")\ncon.execute(\"CREATE TABLE test(blob_col blob)\")\ncon.execute(\"INSERT INTO test(blob_col) VALUES(zeroblob(13))\")\n\n# Skriv till vår blob med hjälp av två skrivoperationer:\nmed con.blobopen(\"test\", \"blob_col\", 1) som blob:\n    blob.write(b\"hej, \")\n    blob.write(b\"värld.\")\n    # Ändra den första och sista byten i vår blob\n    blob[0] = ord(\"H\")\n    blob[-1] = ord(\"!\")\n\n# Läs innehållet i vår blob\nmed con.blobopen(\"test\", \"blob_col\", 1) som blob:\n    hälsning = blob.read()\n\nprint(hälsning) # utdata \"b'Hello, world!'\"\ncon.close()",
+    "proposal": "con = sqlite3.connect(\":memory:\")\ncon.execute(\"CREATE TABLE test(blob_col blob)\")\ncon.execute(\"INSERT INTO test(blob_col) VALUES(zeroblob(13))\")\n\n# Skriv till BLOB-objektet med två skrivoperationer:\nwith con.blobopen(\"test\", \"blob_col\", 1) as blob:\n    blob.write(b\"hello, \")\n    blob.write(b\"world.\")\n    # Ändra första och sista byten i BLOB-objektet\n    blob[0] = ord(\"H\")\n    blob[-1] = ord(\"!\")\n\n# Läs innehållet i BLOB-objektet\nwith con.blobopen(\"test\", \"blob_col\", 1) as blob:\n    greeting = blob.read()\n\nprint(greeting)  # skriver ut \"b'Hello, world!'\"\ncon.close()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:c57f2618edd7777bba31e15d6138cc55:l:sv",
+    "source": "Close the blob.",
+    "previous": "Stäng blobben.",
+    "proposal": "Stäng BLOB-objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:16ab9b2ae2d281295fe27e0aa13c229f:l:sv",
+    "source": "The blob will be unusable from this point onward.  An :class:`~sqlite3.Error` (or subclass) exception will be raised if any further operation is attempted with the blob.",
+    "previous": "Blobben kommer att vara oanvändbar från denna punkt och framåt.  Ett :class:`~sqlite3.Error` (eller underklass) undantag kommer att utlösas om någon ytterligare operation försöker utföras med blobben.",
+    "proposal": "BLOB-objektet kan inte användas därefter. Ett undantag av typen :class:`~sqlite3.Error` (eller en underklass) utlöses vid försök till ytterligare operationer på objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:5854dbdf9c23e7bc9fc4755e2ce8e85e:l:sv",
+    "source": "Read *length* bytes of data from the blob at the current offset position. If the end of the blob is reached, the data up to :abbr:`EOF (End of File)` will be returned.  When *length* is not specified, or is negative, :meth:`~Blob.read` will read until the end of the blob.",
+    "previous": "Läser *längd* byte data från blobben vid aktuell offsetposition. Om slutet av blobben nås, kommer data upp till :abbr:`EOF (End of File)` att returneras.  Om *längd* inte specificeras eller är negativ, kommer :meth:`~Blob.read` att läsa till slutet av blobben.",
+    "proposal": "Läs *length* byte data från BLOB-objektet vid aktuell position. Om slutet av objektet nås returneras data fram till :abbr:`EOF (End of File)`. Om *length* inte anges eller är negativ läser :meth:`~Blob.read` till slutet av objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:e553ed432868a6aa56069daf61aaccd5:l:sv",
+    "source": "Write *data* to the blob at the current offset.  This function cannot change the blob length.  Writing beyond the end of the blob will raise :exc:`ValueError`.",
+    "previous": "Skriv *data* till blobben vid aktuell offset.  Denna funktion kan inte ändra blobbens längd.  Skrivning bortom slutet av blobben kommer att ge upphov till :exc:`ValueError`.",
+    "proposal": "Skriv *data* till BLOB-objektet vid aktuell position. Funktionen kan inte ändra objektets längd. Skrivning förbi slutet av objektet utlöser :exc:`ValueError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:57482e0352e2a7a98ca6569b6db082bb:l:sv",
+    "source": "Return the current access position of the blob.",
+    "previous": "Returnerar den aktuella accesspositionen för blobben.",
+    "proposal": "Returnerar BLOB-objektets aktuella position.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:b57493bcb211fd7d70e3e10b82e739a3:l:sv",
+    "source": "Set the current access position of the blob to *offset*.  The *origin* argument defaults to :const:`os.SEEK_SET` (absolute blob positioning). Other values for *origin* are :const:`os.SEEK_CUR` (seek relative to the current position) and :const:`os.SEEK_END` (seek relative to the blob’s end).",
+    "previous": "Ställ in blobbens aktuella accessposition till *offset*.  Argumentet *origin* är som standard :const:`os.SEEK_SET` (absolut positionering av blobben). Andra värden för *origin* är :const:`os.SEEK_CUR` (sökning relativt den aktuella positionen) och :const:`os.SEEK_END` (sökning relativt blobbens slut).",
+    "proposal": "Ställ in BLOB-objektets aktuella position till *offset*. Argumentet *origin* är som standard :const:`os.SEEK_SET` (absolut positionering). Andra värden för *origin* är :const:`os.SEEK_CUR` (sökning relativt aktuell position) och :const:`os.SEEK_END` (sökning relativt objektets slut).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:0c45a876e8425c0806e06102a8c5aaa1:l:sv",
+    "source": "PrepareProtocol objects",
+    "previous": "PrepareProtocol-objekt",
+    "proposal": "PrepareProtocol-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:3a9c711230e8b18db5e3fb546835e5d7:l:sv",
+    "source": "The PrepareProtocol type's single purpose is to act as a :pep:`246` style adaption protocol for objects that can :ref:`adapt themselves <sqlite3-conform>` to :ref:`native SQLite types <sqlite3-types>`.",
+    "previous": "PrepareProtocol-typens enda syfte är att fungera som ett :pep:`246`\\-stilanpassningsprotokoll för objekt som kan :ref:`anpassa sig <sqlite3-conform>` till :ref:`nativa SQLite-typer <sqlite3-types>`.",
+    "proposal": "PrepareProtocol-typens enda syfte är att fungera som ett :pep:`246`\\-stilanpassningsprotokoll för objekt som kan :ref:`anpassa sig <sqlite3-conform>` till :ref:`nativa SQLite-typer <sqlite3-types>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:38f9b7a0259983b2ee4ba0bced82774b:l:sv",
+    "source": "Exceptions",
+    "previous": "Undantag",
+    "proposal": "Undantag",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:9b988d3807e8634672fec40b59df1d5c:l:sv",
+    "source": "The exception hierarchy is defined by the DB-API 2.0 (:pep:`249`).",
+    "previous": "Undantagshierarkin definieras av DB-API 2.0 (:pep:`249`).",
+    "proposal": "Undantagshierarkin definieras av DB-API 2.0 (:pep:`249`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:6b42d4b1eaed735238ccc1cdc866a0da:l:sv",
+    "source": "This exception is not currently raised by the :mod:`!sqlite3` module, but may be raised by applications using :mod:`!sqlite3`, for example if a user-defined function truncates data while inserting. ``Warning`` is a subclass of :exc:`Exception`.",
+    "previous": "Detta undantag görs för närvarande inte av modulen :mod:`!sqlite3`, men kan göras av program som använder :mod:`!sqlite3`, t.ex. om en användardefinierad funktion trunkerar data vid inmatning. ``Warning`` är en underklass till :exc:`Exception`.",
+    "proposal": "Detta undantag utlöses för närvarande inte av modulen :mod:`!sqlite3`, men kan utlösas av program som använder :mod:`!sqlite3`, till exempel om en användardefinierad funktion trunkerar data vid insättning. ``Warning`` är en underklass till :exc:`Exception`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:e2ee9eb262ce718e49d88c414d7349f9:l:sv",
+    "source": "The base class of the other exceptions in this module. Use this to catch all errors with one single :keyword:`except` statement. ``Error`` is a subclass of :exc:`Exception`.",
+    "previous": "Basklassen för de andra undantagen i den här modulen. Använd denna för att fånga upp alla fel med en enda :keyword:`except`\\-sats. ``Error`` är en underklass till :exc:`Exception`.",
+    "proposal": "Basklassen för de andra undantagen i den här modulen. Använd denna för att fånga upp alla fel med en enda :keyword:`except`\\-sats. ``Error`` är en underklass till :exc:`Exception`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:a2aa404fd193d5061fe34ad7bbaa2ecb:l:sv",
+    "source": "If the exception originated from within the SQLite library, the following two attributes are added to the exception:",
+    "previous": "Om undantaget uppstod inom SQLite-biblioteket läggs följande två attribut till undantaget:",
+    "proposal": "Om undantaget uppstod inom SQLite-biblioteket läggs följande två attribut till undantaget:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:538b343f24d353a07bd0fb36244c1cc9:l:sv",
+    "source": "The numeric error code from the `SQLite API <https://sqlite.org/rescode.html>`_",
+    "previous": "Den numeriska felkoden från `SQLite API <https://sqlite.org/rescode.html>`_",
+    "proposal": "Den numeriska felkoden från `SQLite API <https://sqlite.org/rescode.html>`_",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:2845c41cfd6e3fda2f402372124edc5b:l:sv",
+    "source": "The symbolic name of the numeric error code from the `SQLite API <https://sqlite.org/rescode.html>`_",
+    "previous": "Det symboliska namnet på den numeriska felkoden från `SQLite API <https://sqlite.org/rescode.html>`_",
+    "proposal": "Det symboliska namnet på den numeriska felkoden från `SQLite API <https://sqlite.org/rescode.html>`_",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:27859b86018983f48c3e03f7053f5235:l:sv",
+    "source": "Exception raised for misuse of the low-level SQLite C API. In other words, if this exception is raised, it probably indicates a bug in the :mod:`!sqlite3` module. ``InterfaceError`` is a subclass of :exc:`Error`.",
+    "previous": "Undantag för missbruk av SQLite C API på låg nivå. Med andra ord, om detta undantag tas upp, indikerar det förmodligen en bugg i modulen :mod:`!sqlite3`. ``InterfaceError`` är en underklass till :exc:`Error`.",
+    "proposal": "Undantag som utlöses vid felaktig användning av SQLite C-API på låg nivå. Om detta undantag utlöses tyder det sannolikt på ett fel i modulen :mod:`!sqlite3`. ``InterfaceError`` är en underklass till :exc:`Error`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:0513dfd696d3e51687cbb3f38c4a95db:l:sv",
+    "source": "Exception raised for errors that are related to the database. This serves as the base exception for several types of database errors. It is only raised implicitly through the specialised subclasses. ``DatabaseError`` is a subclass of :exc:`Error`.",
+    "previous": "Undantag för fel som är relaterade till databasen. Detta fungerar som basundantag för flera typer av databasfel. Det kan bara skapas implicit genom de specialiserade underklasserna. ``DatabaseError`` är en underklass till :exc:`Error`.",
+    "proposal": "Undantag som utlöses för fel som rör databasen. Det fungerar som basklass för flera typer av databasfel och utlöses endast implicit genom sina specialiserade underklasser. ``DatabaseError`` är en underklass till :exc:`Error`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:40c676321169d4633a58635a3e775981:l:sv",
+    "source": "Exception raised for errors caused by problems with the processed data, like numeric values out of range, and strings which are too long. ``DataError`` is a subclass of :exc:`DatabaseError`.",
+    "previous": "Undantag för fel som orsakas av problem med bearbetade data, t.ex. numeriska värden utanför intervallet och för långa strängar. ``DataError`` är en underklass till :exc:`DatabaseError`.",
+    "proposal": "Undantag för fel som orsakas av problem med bearbetade data, t.ex. numeriska värden utanför intervallet och för långa strängar. ``DataError`` är en underklass till :exc:`DatabaseError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:5d1a2fcfe257cb7be77fbf1d37ddd2d4:l:sv",
+    "source": "Exception raised for errors that are related to the database's operation, and not necessarily under the control of the programmer. For example, the database path is not found, or a transaction could not be processed. ``OperationalError`` is a subclass of :exc:`DatabaseError`.",
+    "previous": "Undantag för fel som är relaterade till databasens funktion och inte nödvändigtvis under programmerarens kontroll. Till exempel, databassökvägen hittades inte, eller en transaktion kunde inte behandlas. ``OperationalError`` är en underklass till :exc:`DatabaseError`.",
+    "proposal": "Undantag som utlöses för fel som rör databasens drift och som inte nödvändigtvis ligger inom programmerarens kontroll. Databassökvägen kanske inte hittas eller en transaktion kanske inte kan behandlas. ``OperationalError`` är en underklass till :exc:`DatabaseError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:7dcf710dcd7d981e85789ea8ed7243f7:l:sv",
+    "source": "Exception raised when the relational integrity of the database is affected, e.g. a foreign key check fails.  It is a subclass of :exc:`DatabaseError`.",
+    "previous": "Undantag som uppstår när databasens relationsintegritet påverkas, t.ex. när en kontroll av en främmande nyckel misslyckas.  Det är en underklass till :exc:`DatabaseError`.",
+    "proposal": "Undantag som uppstår när databasens relationsintegritet påverkas, t.ex. när en kontroll av en främmande nyckel misslyckas.  Det är en underklass till :exc:`DatabaseError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:180f900f82ec5f4e05a97d7184f0804a:l:sv",
+    "source": "Exception raised when SQLite encounters an internal error. If this is raised, it may indicate that there is a problem with the runtime SQLite library. ``InternalError`` is a subclass of :exc:`DatabaseError`.",
+    "previous": "Undantag som uppstår när SQLite stöter på ett internt fel. Om det uppstår kan det tyda på att det finns ett problem med SQLite-biblioteket under körning. ``InternalError`` är en underklass till :exc:`DatabaseError`.",
+    "proposal": "Undantag som uppstår när SQLite stöter på ett internt fel. Om det uppstår kan det tyda på att det finns ett problem med SQLite-biblioteket under körning. ``InternalError`` är en underklass till :exc:`DatabaseError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:23155f2d0f31d19466f04e109c0179fb:l:sv",
+    "source": "Exception raised for :mod:`!sqlite3` API programming errors, for example supplying the wrong number of bindings to a query, or trying to operate on a closed :class:`Connection`. ``ProgrammingError`` is a subclass of :exc:`DatabaseError`.",
+    "previous": "Undantag för programmeringsfel i :mod:`!sqlite3` API, t.ex. fel antal bindningar till en fråga eller försök att använda en stängd :class:`Connection`. ``ProgrammingError`` är en underklass till :exc:`DatabaseError`.",
+    "proposal": "Undantag som utlöses för programmeringsfel i API:et för :mod:`!sqlite3`, till exempel om fel antal bindningar anges för en fråga eller om en operation på en stängd :class:`Connection` försöks. ``ProgrammingError`` är en underklass till :exc:`DatabaseError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:6b1e28515eb3f8ed07e88433d334447e:l:sv",
+    "source": "Exception raised in case a method or database API is not supported by the underlying SQLite library. For example, setting *deterministic* to ``True`` in :meth:`~Connection.create_function`, if the underlying SQLite library does not support deterministic functions. ``NotSupportedError`` is a subclass of :exc:`DatabaseError`.",
+    "previous": "Undantag som uppstår om en metod eller databas-API inte stöds av det underliggande SQLite-biblioteket. Till exempel kan *deterministic* sättas till ``True`` i :meth:`~Connection.create_function`, om det underliggande SQLite-biblioteket inte stöder deterministiska funktioner. ``NotSupportedError`` är en underklass till :exc:`DatabaseError`.",
+    "proposal": "Undantag som utlöses om det underliggande SQLite-biblioteket inte stöder en metod eller ett databas-API. Detta kan till exempel inträffa om *deterministic* sätts till ``True`` i :meth:`~Connection.create_function` och biblioteket inte stöder deterministiska funktioner. ``NotSupportedError`` är en underklass till :exc:`DatabaseError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:7fec0d89a4e86de00e423e35f97a0366:l:sv",
+    "source": "SQLite and Python types",
+    "previous": "SQLite- och Python-typer",
+    "proposal": "SQLite- och Python-typer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:d0e79e902a54840e9218af2ef9b6fbaa:l:sv",
+    "source": "SQLite natively supports the following types: ``NULL``, ``INTEGER``, ``REAL``, ``TEXT``, ``BLOB``.",
+    "previous": "SQLite har inbyggt stöd för följande typer: ``NULL``, ``INTEGER``, ``REAL``, ``TEXT``, ``BLOB``.",
+    "proposal": "SQLite har inbyggt stöd för följande typer: ``NULL``, ``INTEGER``, ``REAL``, ``TEXT``, ``BLOB``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:2499f95bf4815826d3ff6df688c32113:l:sv",
+    "source": "The following Python types can thus be sent to SQLite without any problem:",
+    "previous": "Följande Python-typer kan alltså skickas till SQLite utan problem:",
+    "proposal": "Följande Python-typer kan alltså skickas till SQLite utan problem:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:d11760c9d23433f798b0de0e4e659620:l:sv",
+    "source": "Python type",
+    "previous": "Python-typ",
+    "proposal": "Python-typ",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:f5d8a1d7acdc7ec2bb198ce8bac41a0c:l:sv",
+    "source": "SQLite type",
+    "previous": "SQLite-typ",
+    "proposal": "SQLite-typ",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:a603f50abb361b48d7f2807a7c8ffd5b:l:sv",
+    "source": "``None``",
+    "previous": "``Ingen``",
+    "proposal": "``None``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:67d1f7f71585a05b8f271464aa599f36:l:sv",
+    "source": "This is how SQLite types are converted to Python types by default:",
+    "previous": "Detta är hur SQLite-typer konverteras till Python-typer som standard:",
+    "proposal": "Detta är hur SQLite-typer konverteras till Python-typer som standard:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:d22cf404f3505f2590069ab2f7342f77:l:sv",
+    "source": "depends on :attr:`~Connection.text_factory`, :class:`str` by default",
+    "previous": "beror på :attr:`~Connection.text_factory`, :class:`str` som standard",
+    "proposal": "beror på :attr:`~Connection.text_factory`, :class:`str` som standard",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:4e0b57ea233d6e711e9381754f52303f:l:sv",
+    "source": "The type system of the :mod:`!sqlite3` module is extensible in two ways: you can store additional Python types in an SQLite database via :ref:`object adapters <sqlite3-adapters>`, and you can let the :mod:`!sqlite3` module convert SQLite types to Python types via :ref:`converters <sqlite3-converters>`.",
+    "previous": "Typsystemet i modulen :mod:`!sqlite3` är utbyggbart på två sätt: du kan lagra ytterligare Python-typer i en SQLite-databas via :ref:`object adapters <sqlite3-adapters>`, och du kan låta modulen :mod:`!sqlite3` konvertera SQLite-typer till Python-typer via :ref:`converters <sqlite3-converters>`.",
+    "proposal": "Typsystemet i modulen :mod:`!sqlite3` är utbyggbart på två sätt: du kan lagra ytterligare Python-typer i en SQLite-databas via :ref:`objektadaptrar <sqlite3-adapters>`, och du kan låta modulen :mod:`!sqlite3` konvertera SQLite-typer till Python-typer via :ref:`omvandlare <sqlite3-converters>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:7e006e5b3dd6aa8f0601aa26ee77d70c:l:sv",
+    "source": "Default adapters and converters (deprecated)",
+    "previous": "Standardadaptrar och -omvandlare (föråldrad)",
+    "proposal": "Standardadaptrar och standardomvandlare (föråldrade)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:905ee989bf653f5eb1d740a398e28d8e:l:sv",
+    "source": "The default adapters and converters are deprecated as of Python 3.12. Instead, use the :ref:`sqlite3-adapter-converter-recipes` and tailor them to your needs.",
+    "previous": "Standardadaptrarna och -omvandlarna är föråldrade från och med Python 3.12. Använd istället :ref:`sqlite3-adapter-converter-recipes` och skräddarsy dem efter dina behov.",
+    "proposal": "Standardadaptrarna och standardomvandlarna är föråldrade sedan Python 3.12. Använd i stället :ref:`sqlite3-adapter-converter-recipes` och anpassa dem efter dina behov.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:0b8d324ba7e868fd4b47a06d60fb2fcd:l:sv",
+    "source": "The deprecated default adapters and converters consist of:",
+    "previous": "De föråldrade standardadaptrarna och -konverterarna består av:",
+    "proposal": "De föråldrade standardadaptrarna och -konverterarna består av:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:fe6eb053b1115f800d7f862604cf1901:l:sv",
+    "source": "An adapter for :class:`datetime.date` objects to :class:`strings <str>` in `ISO 8601`_ format.",
+    "previous": "En adapter för :class:`datetime.date`\\-objekt till :class:`strings <str>` i `ISO 8601`_-format.",
+    "proposal": "En adapter för :class:`datetime.date`\\-objekt till :class:`strings <str>` i `ISO 8601`_-format.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:4644c8f8123922577b27d123040adc7d:l:sv",
+    "source": "An adapter for :class:`datetime.datetime` objects to strings in ISO 8601 format.",
+    "previous": "En adapter för :class:`datetime.datetime`\\-objekt till strängar i ISO 8601-format.",
+    "proposal": "En adapter för :class:`datetime.datetime`\\-objekt till strängar i ISO 8601-format.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--sqlite3:s:98ce08d518f5ab1005b703e9b90fa174:l:sv",
+    "source": "A converter for :ref:`declared <sqlite3-converters>` \"date\" types to :class:`datetime.date` objects.",
+    "previous": "En omvandlare för :ref:`declared <sqlite3-converters>` \"date\"-typer till :class:`datetime.date`\\-objekt.",
+    "proposal": "En omvandlare för :ref:`deklarerade <sqlite3-converters>` \"date\"-typer till :class:`datetime.date`-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
