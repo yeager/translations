@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:63a611a38906d662c978fd1817c861e4:l:sv",
+    "source": ">>> class Int(Structure):\n...     _fields_ = [(\"first_16\", c_int, 16),\n...                 (\"second_16\", c_int, 16)]\n...\n>>> print(Int.first_16)\n<ctypes.CField 'first_16' type=c_int, ofs=0, bit_size=16, bit_offset=0>\n>>> print(Int.second_16)\n<ctypes.CField 'second_16' type=c_int, ofs=0, bit_size=16, bit_offset=16>",
+    "previous": ">>> klass Int(Struktur):\n...     _fields_ = [(\"first_16\", c_int, 16),\n... (\"second_16\", c_int, 16)]\n...\n>>> print(Int.första_16)\n<ctypes.CField 'first_16' type=c_int, ofs=0, bit_size=16, bit_offset=0>\n>>> print(Int.andra_16)\n<ctypes.CField 'second_16' type=c_int, ofs=0, bit_size=16, bit_offset=16>",
+    "proposal": ">>> class Int(Structure):\n...     _fields_ = [(\"first_16\", c_int, 16),\n...                 (\"second_16\", c_int, 16)]\n...\n>>> print(Int.first_16)\n<ctypes.CField 'first_16' type=c_int, ofs=0, bit_size=16, bit_offset=0>\n>>> print(Int.second_16)\n<ctypes.CField 'second_16' type=c_int, ofs=0, bit_size=16, bit_offset=16>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:7adf604ff49fc2834010300adf42626a:l:sv",
+    "source": "It is important to note that bit field allocation and layout in memory are not defined as a C standard; their implementation is compiler-specific. By default, Python will attempt to match the behavior of a \"native\" compiler for the current platform. See the :attr:`~Structure._layout_` attribute for details on the default behavior and how to change it.",
+    "previous": "Det är viktigt att notera att allokering av bitfält och layout i minnet inte definieras som en C-standard; implementeringen av dem är kompilatorspecifik. Som standard kommer Python att försöka matcha beteendet hos en \"native\"-kompilator för den aktuella plattformen. Se attributet :attr:`~Structure._layout_` för detaljer om standardbeteendet och hur man ändrar det.",
+    "proposal": "Det är viktigt att notera att allokering av bitfält och layout i minnet inte definieras som en C-standard; implementeringen av dem är kompilatorspecifik. Som standard kommer Python att försöka matcha beteendet hos en \"native\"-kompilator för den aktuella plattformen. Se attributet :attr:`~Structure._layout_` för detaljer om standardbeteendet och hur man ändrar det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:19e8145743af4788c00e5c839948662e:l:sv",
+    "source": "Arrays",
+    "previous": "Arrayer",
+    "proposal": "Arrayer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:7814fef6579f072afb6913c49cf413cd:l:sv",
+    "source": "Arrays are sequences, containing a fixed number of instances of the same type.",
+    "previous": "Arrayer är sekvenser som innehåller ett fast antal instanser av samma typ.",
+    "proposal": "Arrayer är sekvenser som innehåller ett fast antal instanser av samma typ.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:830d7f7dd6bb6afca907396cedaf85ed:l:sv",
+    "source": "The recommended way to create array types is by multiplying a data type with a positive integer::",
+    "previous": "Det rekommenderade sättet att skapa array-typer är genom att multiplicera en datatyp med ett positivt heltal::",
+    "proposal": "Det rekommenderade sättet att skapa array-typer är genom att multiplicera en datatyp med ett positivt heltal::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:0a10ee4519dab8647ed3c97c4efc03ec:l:sv",
+    "source": "TenPointsArrayType = POINT * 10",
+    "previous": "TenPointsArrayType = PUNKT * 10",
+    "proposal": "TenPointsArrayType = POINT * 10",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:81028b2a46109544ffb6be59a30d929b:l:sv",
+    "source": "Here is an example of a somewhat artificial data type, a structure containing 4 POINTs among other stuff::",
+    "previous": "Här är ett exempel på en något artificiell datatyp, en struktur som bland annat innehåller 4 POINTs::",
+    "proposal": "Här är ett exempel på en något artificiell datatyp, en struktur som bland annat innehåller 4 POINTs::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:fd47b4b1a9e3d8ae88f32ff70c596ab4:l:sv",
+    "source": ">>> from ctypes import *\n>>> class POINT(Structure):\n...     _fields_ = (\"x\", c_int), (\"y\", c_int)\n...\n>>> class MyStruct(Structure):\n...     _fields_ = [(\"a\", c_int),\n...                 (\"b\", c_float),\n...                 (\"point_array\", POINT * 4)]\n>>>\n>>> print(len(MyStruct().point_array))\n4\n>>>",
+    "previous": ">>> från ctypes importera *\n>>> klass POINT(Struktur):\n...     _fields_ = (\"x\", c_int), (\"y\", c_int)\n...\n>>> klass MyStruct(Struktur):\n...     _fields_ = [(\"a\", c_int),\n... (\"b\", c_float),\n... (\"point_array\", POINT * 4)]\n>>>\n>>> print(len(MyStruct().point_array))\n4\n>>>",
+    "proposal": ">>> from ctypes import *\n>>> class POINT(Structure):\n...     _fields_ = (\"x\", c_int), (\"y\", c_int)\n...\n>>> class MyStruct(Structure):\n...     _fields_ = [(\"a\", c_int),\n...                 (\"b\", c_float),\n...                 (\"point_array\", POINT * 4)]\n>>>\n>>> print(len(MyStruct().point_array))\n4\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:84d0284b8f6ff77a7695c87505903671:l:sv",
+    "source": "Instances are created in the usual way, by calling the class::",
+    "previous": "Instanser skapas på vanligt sätt, genom att anropa class::",
+    "proposal": "Instanser skapas på vanligt sätt, genom att anropa class::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:b5d68dc00b76201e3813d9b8996aa8e6:l:sv",
+    "source": "The above code print a series of ``0 0`` lines, because the array contents is initialized to zeros.",
+    "previous": "Ovanstående kod skriver ut en serie ``0 0`` rader, eftersom matrisens innehåll är initialiserat till nollor.",
+    "proposal": "Ovanstående kod skriver ut en serie ``0 0`` rader, eftersom matrisens innehåll är initialiserat till nollor.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:205a76d24bd154b094636e0ad9ef3275:l:sv",
+    "source": "Initializers of the correct type can also be specified::",
+    "previous": "Initialiserare av rätt typ kan också anges::",
+    "proposal": "Initialiserare av rätt typ kan också anges::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:e1780d5f55fcfa6b69ce9fe25ecf3b13:l:sv",
+    "source": ">>> from ctypes import *\n>>> TenIntegers = c_int * 10\n>>> ii = TenIntegers(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)\n>>> print(ii)\n<c_long_Array_10 object at 0x...>\n>>> for i in ii: print(i, end=\" \")\n...\n1 2 3 4 5 6 7 8 9 10\n>>>",
+    "previous": ">>> från ctypes import *\n>>> TenIntegers = c_int * 10\n>>> ii = TenIntegers(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)\n>>> print(ii)\n<c_long_Array_10-objekt vid 0x...> >>> för i i ii\n>>> for i in ii: print(i, end=\" \")\n...\n1 2 3 4 5 6 7 8 9 10\n>>>",
+    "proposal": ">>> from ctypes import *\n>>> TenIntegers = c_int * 10\n>>> ii = TenIntegers(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)\n>>> print(ii)\n<c_long_Array_10 object at 0x...>\n>>> for i in ii: print(i, end=\" \")\n...\n1 2 3 4 5 6 7 8 9 10\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:45ed8be7a06c6e80a6c58d5b6f332e38:l:sv",
+    "source": "Pointers",
+    "previous": "Pekare",
+    "proposal": "Pekare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:ceb650af7c9a9e409823940845b4195a:l:sv",
+    "source": ">>> from ctypes import *\n>>> i = c_int(42)\n>>> pi = pointer(i)\n>>>",
+    "previous": ">>> från ctypes import *\n>>> i = c_int(42)\n>>> pi = pekare(i)\n>>>",
+    "proposal": ">>> from ctypes import *\n>>> i = c_int(42)\n>>> pi = pointer(i)\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:eed6b6e22300db87f5e589311821f068:l:sv",
+    "source": "Pointer instances have a :attr:`~_Pointer.contents` attribute which returns the object to which the pointer points, the ``i`` object above::",
+    "previous": "Pekarinstanser har ett :attr:`~_Pointer.contents`-attribut som returnerar det objekt som pekaren pekar på, ``i``-objektet ovan::",
+    "proposal": "Pekarinstanser har ett :attr:`~_Pointer.contents`-attribut som returnerar det objekt som pekaren pekar på, ``i``-objektet ovan::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:3af4aefed385d9d3916d32f398c783ea:l:sv",
+    "source": ">>> pi.contents\nc_long(42)\n>>>",
+    "previous": ">>> pi.innehåll\nc_long(42)\n>>>",
+    "proposal": ">>> pi.contents\nc_long(42)\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:dccb7c93d1dbe26901d5662efc4b8b36:l:sv",
+    "source": ">>> pi.contents is i\nFalse\n>>> pi.contents is pi.contents\nFalse\n>>>",
+    "previous": ">>> pi.innehåll är i\nFalskt\n>>> pi.innehåll är pi.innehåll\nFalskt\n>>>",
+    "proposal": ">>> pi.contents is i\nFalse\n>>> pi.contents is pi.contents\nFalse\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:126ed1bb763f40ac8e664d420cbf950d:l:sv",
+    "source": "Assigning another :class:`c_int` instance to the pointer's contents attribute would cause the pointer to point to the memory location where this is stored::",
+    "previous": "Om du tilldelar en annan :class:`c_int`-instans till pekarens innehållsattribut skulle pekaren peka på den minnesplats där detta är lagrat::",
+    "proposal": "Om du tilldelar en annan :class:`c_int`-instans till pekarens innehållsattribut skulle pekaren peka på den minnesplats där detta är lagrat::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:1383cf6c58c23dc414867603262491e1:l:sv",
+    "source": ">>> i = c_int(99)\n>>> pi.contents = i\n>>> pi.contents\nc_long(99)\n>>>",
+    "previous": ">>> i = c_int(99)\n>>> pi.innehåll = i\n>>> pi.innehåll\nc_long(99)\n>>>",
+    "proposal": ">>> i = c_int(99)\n>>> pi.contents = i\n>>> pi.contents\nc_long(99)\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:31e685e33bc671b38c06e02bce642248:l:sv",
+    "source": "Pointer instances can also be indexed with integers::",
+    "previous": "Pekarinstanser kan också indexeras med heltal::",
+    "proposal": "Pekarinstanser kan också indexeras med heltal::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:728ff4e83d9c7919eaa8e8c80cf3f332:l:sv",
+    "source": "Assigning to an integer index changes the pointed to value::",
+    "previous": "Genom att tilldela ett heltalsindex ändras det pekade till värdet::",
+    "proposal": "Genom att tilldela ett heltalsindex ändras det pekade till värdet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:98624325ce156eb1e7943d3ea19d5736:l:sv",
+    "source": ">>> print(i)\nc_long(99)\n>>> pi[0] = 22\n>>> print(i)\nc_long(22)\n>>>",
+    "previous": ">>> skriv ut(i)\nc_long(99)\n>>> pi[0] = 22\n>>> skriv ut(i)\nc_long(22)\n>>>",
+    "proposal": ">>> print(i)\nc_long(99)\n>>> pi[0] = 22\n>>> print(i)\nc_long(22)\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:f5e305030e30d7d5cec1dffcf240e35d:l:sv",
+    "source": "It is also possible to use indexes different from 0, but you must know what you're doing, just as in C: You can access or change arbitrary memory locations. Generally you only use this feature if you receive a pointer from a C function, and you *know* that the pointer actually points to an array instead of a single item.",
+    "previous": "Det är också möjligt att använda index som skiljer sig från 0, men du måste veta vad du gör, precis som i C: Du kan komma åt eller ändra godtyckliga minnesplatser. I allmänhet använder du bara den här funktionen om du får en pekare från en C-funktion och du *vet* att pekaren faktiskt pekar på en array i stället för på ett enda objekt.",
+    "proposal": "Det är också möjligt att använda index som skiljer sig från 0, men du måste veta vad du gör, precis som i C: Du kan komma åt eller ändra godtyckliga minnesplatser. I allmänhet använder du bara den här funktionen om du får en pekare från en C-funktion och du *vet* att pekaren faktiskt pekar på en array i stället för på ett enda objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:9782da97d7a153d064ae7df5c756bf1c:l:sv",
+    "source": ">>> PI = POINTER(c_int)\n>>> PI\n<class 'ctypes.LP_c_long'>\n>>> PI(42)\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nTypeError: expected c_long instead of int\n>>> PI(c_int(42))\n<ctypes.LP_c_long object at 0x...>\n>>>",
+    "previous": "&gt;&gt;&gt; PI = POINTER(c_int)\n&gt;&gt;&gt; PI\n<class 'ctypes.LP_c_long'>\n&gt;&gt;&gt; PI(42)\nTraceback (senaste anropet senast):\n  Fil \"<stdin>\", rad 1, i <module>\nTypeError: förväntade c_long istället för int\n&gt;&gt;&gt; PI(c_int(42))\n<ctypes.LP_c_long object at 0x...>\n&gt;&gt;&gt",
+    "proposal": ">>> PI = POINTER(c_int)\n>>> PI\n<class 'ctypes.LP_c_long'>\n>>> PI(42)\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nTypeError: expected c_long instead of int\n>>> PI(c_int(42))\n<ctypes.LP_c_long object at 0x...>\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:48947db4fb6ba3159354c8025f788ac5:l:sv",
+    "source": "Calling the pointer type without an argument creates a ``NULL`` pointer. ``NULL`` pointers have a ``False`` boolean value::",
+    "previous": "Anrop av pekartypen utan ett argument skapar en ``NULL``-pekare. ``NULL`` pekare har ett ``False`` boolean värde::",
+    "proposal": "Anrop av pekartypen utan ett argument skapar en ``NULL``-pekare. ``NULL`` pekare har ett ``False`` boolean värde::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:c202949f5c183e66d2467477d8e41e4c:l:sv",
+    "source": ">>> null_ptr = POINTER(c_int)()\n>>> print(bool(null_ptr))\nFalse\n>>>",
+    "previous": ">>> null_ptr = POINTER(c_int)()\n>>> print(bool(null_ptr))\nFalsk\n>>>",
+    "proposal": ">>> null_ptr = POINTER(c_int)()\n>>> print(bool(null_ptr))\nFalse\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:5ece43286754d048f62e40facc7c4ccc:l:sv",
+    "source": ">>> null_ptr[0]\nTraceback (most recent call last):\n    ....\nValueError: NULL pointer access\n>>>\n\n>>> null_ptr[0] = 1234\nTraceback (most recent call last):\n    ....\nValueError: NULL pointer access\n>>>",
+    "previous": ">>> null_ptr[0]\nTraceback (senaste anropet senast):\n    ....\nVärdefel: Tillgång till NULL-pekare\n>>>\n\n>>> null_ptr[0] = 1234\nTraceback (senaste anropet senast):\n    ....\nVärdefel (ValueError): Tillgång till NULL-pekare\n>>>",
+    "proposal": ">>> null_ptr[0]\nTraceback (most recent call last):\n    ....\nValueError: NULL pointer access\n>>>\n\n>>> null_ptr[0] = 1234\nTraceback (most recent call last):\n    ....\nValueError: NULL pointer access\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:306306faa0b3d4afdb97c40e66972185:l:sv",
+    "source": "Thread safety without the GIL",
+    "previous": "Trådsäkerhet utan GIL",
+    "proposal": "Trådsäkerhet utan GIL",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:8471ee575315df65c5f1a1b494383f96:l:sv",
+    "source": ">>> number = c_int(42)\n>>> pointer_a = pointer(number)\n>>> pointer_b = pointer(number)",
+    "previous": ">>> nummer = c_int(42)\n>>> pekare_a = pekare(nummer)\n>>> pekare_b = pekare(nummer)",
+    "proposal": ">>> number = c_int(42)\n>>> pointer_a = pointer(number)\n>>> pointer_b = pointer(number)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:d25de4ddbe08abc02f181d6e7de20d0d:l:sv",
+    "source": "In the above, it's only safe for one object to read and write to the address at once if the GIL is disabled. So, ``pointer_a`` can be shared and written to across multiple threads, but only if ``pointer_b`` is not also attempting to do the same. If this is an issue, consider using a :class:`threading.Lock` to synchronize access to memory:",
+    "previous": "I ovanstående exempel är det bara säkert för ett objekt att läsa och skriva till adressen samtidigt om GIL är inaktiverat. Så, ``pointer_a`` kan delas och skrivas till över flera trådar, men bara om ``pointer_b`` inte också försöker göra detsamma. Om detta är ett problem kan du överväga att använda en :class:`threading.Lock` för att synkronisera åtkomst till minnet:",
+    "proposal": "I ovanstående exempel är det bara säkert för ett objekt att läsa och skriva till adressen samtidigt om GIL är inaktiverat. Så, ``pointer_a`` kan delas och skrivas till över flera trådar, men bara om ``pointer_b`` inte också försöker göra detsamma. Om detta är ett problem kan du överväga att använda en :class:`threading.Lock` för att synkronisera åtkomst till minnet:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:c8e80a9022593e7ce05090a7d8757e0e:l:sv",
+    "source": "Type conversions",
+    "previous": "Typkonverteringar",
+    "proposal": "Typkonverteringar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:bacdff20092cdd66d116ae9bb7cf2887:l:sv",
+    "source": "Usually, ctypes does strict type checking.  This means, if you have ``POINTER(c_int)`` in the :attr:`~_CFuncPtr.argtypes` list of a function or as the type of a member field in a structure definition, only instances of exactly the same type are accepted.  There are some exceptions to this rule, where ctypes accepts other objects.  For example, you can pass compatible array instances instead of pointer types.  So, for ``POINTER(c_int)``, ctypes accepts an array of c_int::",
+    "previous": "Vanligtvis gör ctypes en strikt typkontroll.  Detta innebär att om du har ``POINTER(c_int)`` i :attr:`~_CFuncPtr.argtypes`-listan för en funktion eller som typ för ett medlemsfält i en strukturdefinition, accepteras endast instanser av exakt samma typ.  Det finns några undantag från denna regel, där ctypes accepterar andra objekt.  Du kan t.ex. skicka kompatibla array-instanser i stället för pekartyper.  Så för ``POINTER(c_int)`` accepterar ctypes en array av c_int::",
+    "proposal": "Vanligtvis gör ctypes en strikt typkontroll.  Detta innebär att om du har ``POINTER(c_int)`` i :attr:`~_CFuncPtr.argtypes`-listan för en funktion eller som typ för ett medlemsfält i en strukturdefinition, accepteras endast instanser av exakt samma typ.  Det finns några undantag från denna regel, där ctypes accepterar andra objekt.  Du kan t.ex. skicka kompatibla array-instanser i stället för pekartyper.  Så för ``POINTER(c_int)`` accepterar ctypes en array av c_int::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:9a02ba17eabf04bb74e7d55b15d8bcee:l:sv",
+    "source": ">>> class Bar(Structure):\n...     _fields_ = [(\"count\", c_int), (\"values\", POINTER(c_int))]\n...\n>>> bar = Bar()\n>>> bar.values = (c_int * 3)(1, 2, 3)\n>>> bar.count = 3\n>>> for i in range(bar.count):\n...     print(bar.values[i])\n...\n1\n2\n3\n>>>",
+    "previous": ">>> klass Bar(Struktur):\n...     _fields_ = [(\"count\", c_int), (\"values\", POINTER(c_int))]\n...\n>>> bar = Bar()\n>>> bar.värden = (c_int * 3)(1, 2, 3)\n>>> bar.count = 3\n>>> for i in range(bar.count):\n... print(bar.värden[i])\n...\n1\n2\n3\n>>>",
+    "proposal": ">>> class Bar(Structure):\n...     _fields_ = [(\"count\", c_int), (\"values\", POINTER(c_int))]\n...\n>>> bar = Bar()\n>>> bar.values = (c_int * 3)(1, 2, 3)\n>>> bar.count = 3\n>>> for i in range(bar.count):\n...     print(bar.values[i])\n...\n1\n2\n3\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:2fbba95c1c2513d064ea531a6a2e5db6:l:sv",
+    "source": "In addition, if a function argument is explicitly declared to be a pointer type (such as ``POINTER(c_int)``) in :attr:`~_CFuncPtr.argtypes`, an object of the pointed type (``c_int`` in this case) can be passed to the function.  ctypes will apply the required :func:`byref` conversion in this case automatically.",
+    "previous": "Dessutom, om ett funktionsargument uttryckligen deklareras vara en pekartyp (t.ex. ``POINTER(c_int)``) i :attr:`~_CFuncPtr.argtypes`, kan ett objekt av pekartypen (``c_int`` i detta fall) skickas till funktionen. ctypes kommer att tillämpa den nödvändiga :func:`byref`-konverteringen i detta fall automatiskt.",
+    "proposal": "Dessutom, om ett funktionsargument uttryckligen deklareras vara en pekartyp (t.ex. ``POINTER(c_int)``) i :attr:`~_CFuncPtr.argtypes`, kan ett objekt av pekartypen (``c_int`` i detta fall) skickas till funktionen. ctypes kommer att tillämpa den nödvändiga :func:`byref`-konverteringen i detta fall automatiskt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:d00504b40d74551fb55957c68c4ccef1:l:sv",
+    "source": "To set a POINTER type field to ``NULL``, you can assign ``None``::",
+    "previous": "För att ställa in ett fält av typen POINTER till ``NULL`` kan du tilldela ``None``::",
+    "proposal": "För att ställa in ett fält av typen POINTER till ``NULL`` kan du tilldela ``None``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:e6d47137a7c50d2290261fdf9820923a:l:sv",
+    "source": ">>> bar.values = None\n>>>",
+    "previous": ">>> bar.värden = Ingen\n>>>",
+    "proposal": ">>> bar.values = None\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:431fea46e4ecc1a5bb488662b6771f77:l:sv",
+    "source": ">>> bar.values = (c_byte * 4)()\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nTypeError: incompatible types, c_byte_Array_4 instance instead of LP_c_long instance\n>>>",
+    "previous": "&gt;&gt;&gt; bar.värden = (c_byte * 4)()\nTraceback (senaste anropet senast):\n  Fil \"<stdin>\", rad 1, i <module>\nTypeError: inkompatibla typer, c_byte_Array_4-instans istället för LP_c_long-instans\n&gt;&gt;&gt",
+    "proposal": ">>> bar.values = (c_byte * 4)()\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nTypeError: incompatible types, c_byte_Array_4 instance instead of LP_c_long instance\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:fac2d59ea242cdba2b899596d4ad2db1:l:sv",
+    "source": "For these cases, the :func:`cast` function is handy.",
+    "previous": "I dessa fall är funktionen :func:`cast` praktisk.",
+    "proposal": "I dessa fall är funktionen :func:`cast` praktisk.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:2166d272a73fbb29f0f1a9c61132d961:l:sv",
+    "source": "The :func:`cast` function can be used to cast a ctypes instance into a pointer to a different ctypes data type.  :func:`cast` takes two parameters, a ctypes object that is or can be converted to a pointer of some kind, and a ctypes pointer type.  It returns an instance of the second argument, which references the same memory block as the first argument::",
+    "previous": "Funktionen :func:`cast` kan användas för att casta en ctypes-instans till en pekare på en annan ctypes-datatyp. :func:`cast` tar två parametrar, ett ctypes-objekt som är eller kan konverteras till en pekare av något slag och en ctypes-pekartyp.  Den returnerar en instans av det andra argumentet, som refererar till samma minnesblock som det första argumentet::",
+    "proposal": "Funktionen :func:`cast` kan användas för att casta en ctypes-instans till en pekare på en annan ctypes-datatyp. :func:`cast` tar två parametrar, ett ctypes-objekt som är eller kan konverteras till en pekare av något slag och en ctypes-pekartyp.  Den returnerar en instans av det andra argumentet, som refererar till samma minnesblock som det första argumentet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ctypes:s:72ebd4439bd1659d8a55f97f7378dee2:l:sv",
+    "source": ">>> a = (c_byte * 4)()\n>>> cast(a, POINTER(c_int))\n<ctypes.LP_c_long object at ...>\n>>>",
+    "previous": ">>> a = (c_byte * 4)()\n>>> cast(a, POINTER(c_int))\n<ctypes.LP_c_long-objekt vid ...>\n>>>",
+    "proposal": ">>> a = (c_byte * 4)()\n>>> cast(a, POINTER(c_int))\n<ctypes.LP_c_long object at ...>\n>>>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
