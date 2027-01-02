@@ -43342,7 +43342,7 @@ msgid ""
 msgstr ""
 "En modern Android-telefon är beroende av en rad tjänster, från appbutiker "
 "och kalendrar till meddelanden och pushnotiser. De flesta har öppna "
-"alternativ, men hittills har den enda möjligheten för pushnotiser varit "
+"alternativ, men hittills har det enda alternativet för pushnotiser varit "
 "Googles egenutvecklade tjänst *Firebase Cloud Messaging* (FCM). "
 "**UnifiedPush är ett nytt alternativ som gör att du kan få pushnotiser utan "
 "att vara bunden till ett enda företag**."
@@ -43359,13 +43359,12 @@ msgid ""
 "it is common to see FOSS applications adopt a persistent direct connection "
 "between the application and the server as an alternative."
 msgstr ""
-"Pushnotiser är viktiga för användningen av moderna mobiler eftersom de låter"
-" appar kommunicera med användarna i realtid även när apparna inte används "
-"aktivt. Beroendet av Googles pushnotiser väcker frågor om personlig "
-"integritet och oberoende. Det proprietära FCM-biblioteket kan inte ingå i "
-"F-Droids appar och kräver Googles tjänster. Därför använder appar med fri "
-"och öppen källkod ofta en beständig direktanslutning mellan appen och "
-"servern som alternativ."
+"Pushnotiser är viktiga för moderna mobiler eftersom de låter appar "
+"kommunicera med användarna i realtid även när apparna inte används aktivt. "
+"Beroendet av Googles pushnotiser väcker frågor om personlig integritet och "
+"oberoende. Det proprietära FCM-biblioteket kan inte ingå i F-Droids appar "
+"och kräver Googles tjänster. Därför använder appar med fri och öppen källkod"
+" ofta en ständig direktanslutning mellan appen och servern som alternativ."
 
 #. type: Title ##
 #: _posts/2022-12-18-unifiedpush.md
@@ -43430,9 +43429,9 @@ msgid ""
 "applications and go to sleep, saving resources and reducing battery "
 "consumption."
 msgstr ""
-"Genom att ge en särskild app möjlighet att upprätta prioriterade "
-"anslutningar minskar man dessa problem. Operativsystemet kan då effektivt "
-"pausa andra appar och gå i vila, vilket sparar resurser och batteri."
+"Genom att ge en särskild app möjlighet att upprätta anslutningar med hög "
+"prioritet minskar man dessa problem. Operativsystemet kan då effektivt pausa"
+" andra appar och gå i vila, vilket sparar resurser och batteri."
 
 #. type: Bullet: '* '
 #: _posts/2022-12-18-unifiedpush.md
@@ -43520,7 +43519,7 @@ msgid ""
 "it](https://unifiedpush.org/users/apps/) is to:"
 msgstr ""
 "Det enklaste sättet att konfigurera UnifiedPush med en [app som stöder "
-"det](https://unifiedpush.org/users/apps/) är att göra så här"
+"det](https://unifiedpush.org/users/apps/) är följande:"
 
 #. type: Bullet: '1. '
 #: _posts/2022-12-18-unifiedpush.md
@@ -43608,7 +43607,7 @@ msgstr ""
 "På mobilsidan måste appen kontrollera vilka distributörer som finns "
 "installerade på användarens enhet när användaren aktiverar UnifiedPush. "
 "Appen bör sedan be användaren välja vilken distributör som ska användas. "
-"Därefter kan du registrera appen hos den."
+"Därefter kan appen registrera sig hos distributören."
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43636,8 +43635,8 @@ msgid ""
 "register it."
 msgstr ""
 "Det är viktigt att registrera appen hos den valda distributören varje gång "
-"appen startar, ifall de har kommit ur synk. Om appen får samma slutpunkt "
-"igen behöver den inte registrera den på nytt."
+"appen startar, ifall appen och distributören har kommit ur synk. Om appen "
+"får samma slutpunkt igen behöver den inte registrera den på nytt."
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43687,7 +43686,7 @@ msgstr "Hur fungerar UnifiedPush rent tekniskt?"
 msgid ""
 "At its core, UnifiedPush is a specification. That specification is split "
 "into two halves:"
-msgstr "I grunden är UnifiedPush en specifikation som består av två delar."
+msgstr "I grunden är UnifiedPush en specifikation som består av två delar:"
 
 #. type: Bullet: '* '
 #: _posts/2022-12-18-unifiedpush.md
@@ -43711,7 +43710,7 @@ msgid ""
 "(ntfy server, Nextcloud server, etc.)."
 msgstr ""
 "På serversidan beskriver gränssnittet hur **appservern** (en Matrix-"
-"hemserver, en Mastodon-instans med mera) skickar meddelanden till "
+"hemserver, en Mastodon-instans eller liknande) skickar meddelanden till "
 "**pushservern** (en ntfy-server, Nextcloud-server med mera)."
 
 #. type: Plain text
@@ -43735,8 +43734,8 @@ msgid ""
 " server. This endpoint URL is then transmitted by the application client to "
 "the application server."
 msgstr ""
-"För att få en UnifiedPush-slutpunkt (en kapacitetsbaserad webbadress att "
-"skicka notiser till) registrerar sig slutanvändarappen hos UnifiedPush-"
+"För att få en UnifiedPush-slutpunkt (en webbadress som ger rätt att skicka "
+"notiser till slutpunkten) registrerar sig slutanvändarappen hos UnifiedPush-"
 "distributören, som har en ständig anslutning till pushservern. Vid "
 "registreringen ger distributören appen en unik webbadress som pekar på "
 "pushservern. Appklienten skickar sedan slutpunktens adress till appservern."
@@ -43802,8 +43801,8 @@ msgstr ""
 "interprocesskommunikation, till exempel Broadcast Intents på Android eller "
 "D-Bus på Linux, för att väcka appen och låta den hantera pushmeddelandet. "
 "Appen kan sedan behandla data och avgöra om en notis ska visas utifrån "
-"innehållet. Det är viktigt att komma ihåg att UnifiedPush inte visar "
-"användarsynliga notiser, utan bara levererar data till appen. Appar kan "
+"innehållet. Det är viktigt att komma ihåg att UnifiedPush inte visar notiser"
+" som visas för användaren, utan bara levererar data till appen. Appar kan "
 "därför erbjuda notisfunktioner på olika plattformar utan att UnifiedPush "
 "eller servern behöver vara inblandade."
 
@@ -43852,9 +43851,9 @@ msgid ""
 "WebPush is the open standard that browsers use for their push notifications."
 " And the good news is that UnifiedPush is WebPush compatible ... mostly."
 msgstr ""
-"Nu kanske du undrar över den uppenbara frågan om WebPush (RFC 8030). WebPush"
-" är den öppna standard som webbläsare använder för sina pushnotiser. De goda"
-" nyheterna är att UnifiedPush är kompatibelt med WebPush … för det mesta."
+"Nu kanske du undrar över en sak: WebPush (RFC 8030). WebPush är den öppna "
+"standard som webbläsare använder för sina pushnotiser. De goda nyheterna är "
+"att UnifiedPush är kompatibelt med WebPush … för det mesta."
 
 #. type: Plain text
 #: _posts/2022-12-18-unifiedpush.md
@@ -43868,7 +43867,7 @@ msgid ""
 msgstr ""
 "I princip bör appservrar som stöder WebPush men *inte behöver dess "
 "avancerade funktioner* och *inte begränsar pushmeddelanden till enbart "
-"vanliga WebPush-servrar* (de från webbläsartillverkarna) fungera "
+"välkända WebPush-servrar* (de från webbläsartillverkarna) fungera "
 "problemfritt med UnifiedPush-leverantörer. Vi arbetar med lösningar för "
 "bättre och stabilare stöd för WebPush."
 
@@ -43913,7 +43912,8 @@ msgid ""
 msgstr ""
 "Hur vore det med inbyggda distributörer i anpassade Android-ROM:ar som "
 "Lineage OS eller /e/OS (murena)? Deras stöd skulle kunna påskynda införandet"
-" av UnifiedPush betydligt i gemenskapen som använder Android utan Google."
+" av UnifiedPush betydligt i gemenskapen som använder Android utan Googles "
+"tjänster."
 
 #. type: Bullet: '* '
 #: _posts/2022-12-18-unifiedpush.md
@@ -43925,7 +43925,7 @@ msgid ""
 msgstr ""
 "Linux-plattformar kan också dra nytta av UnifiedPush. En förbättrad Linux-"
 "specifikation och bredare användning kan ge längre batteritid och snabbare "
-"reaktioner."
+"svarstider."
 
 #. type: Bullet: '* '
 #: _posts/2022-12-18-unifiedpush.md
