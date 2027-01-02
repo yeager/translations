@@ -355,6 +355,12 @@ msgstr ""
 " virt-customize --chown '0:0:/var/log/audit.log'\n"
 "\n"
 
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:88
+#: common/mlcustomize/v2v-customize-options.pod:88
+msgid "See also: I<--setxattr>, I<--upload>."
+msgstr "Se även I<--setxattr>, I<--upload>."
+
 #. type: =item
 #: common/mlcustomize/customize-options.pod:90
 #: common/mlcustomize/v2v-customize-options.pod:90
@@ -1233,6 +1239,30 @@ msgstr ""
 #: common/mlcustomize/v2v-customize-options.pod:411
 msgid "The default is to relabel the whole filesystem."
 msgstr "Som standard märks hela filsystemet om."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:469
+#: common/mlcustomize/v2v-customize-options.pod:415
+msgid "Set an extended attribute on a single file or directory."
+msgstr "Ställ in ett utökat attribut på en enskild fil eller katalog."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:476
+#: common/mlcustomize/v2v-customize-options.pod:422
+msgid "But other attributes can be set too, eg:"
+msgstr "Även andra attribut kan ställas in, till exempel:"
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:480
+#: common/mlcustomize/v2v-customize-options.pod:426
+msgid ""
+"Note that the parameter has three colon-separated fields, the filename, the "
+"extended attribute name, and the extended attribute value.  The filename and"
+" attribute name cannot contain C<:> but the value can."
+msgstr ""
+"Parametern har tre kolonseparerade fält, filnamnet, namnet på det utökade "
+"attributet och dess värde. Filnamnet och attributnamnet får inte innehålla "
+"C<:>, men det får värdet."
 
 #. type: =item
 #: common/mlcustomize/customize-options.pod:499
@@ -12501,21 +12531,127 @@ msgstr "Visa versionsnumret och avsluta."
 msgid "B<--wrap>"
 msgstr "B<--wrap>"
 
+#. type: textblock
+#: docs/virt-v2v.pod:922
+msgid ""
+"Wrap error, warning, and informative messages.  This is the default when the"
+" output is a tty.  If the output of the program is redirected to a file, "
+"wrapping is disabled unless you use this option."
+msgstr ""
+"Radbryt felmeddelanden, varningar och informationsmeddelanden. Det här är "
+"standard när utdata går till en tty. Om programmets utdata omdirigeras till "
+"en fil inaktiveras radbrytningen om du inte använder alternativet."
+
 #. type: =item
 #: docs/virt-v2v.pod:926 in-place/virt-v2v-in-place.pod:148
 #: inspector/virt-v2v-inspector.pod:158 open/virt-v2v-open.pod:89
 msgid "B<-x>"
 msgstr "B<-x>"
 
+#. type: textblock
+#: docs/virt-v2v.pod:928 in-place/virt-v2v-in-place.pod:150
+#: inspector/virt-v2v-inspector.pod:160 open/virt-v2v-open.pod:91
+msgid "Enable tracing of libguestfs API calls."
+msgstr "Aktivera spårning av libguestfs API-anrop."
+
+#. type: =head2
+#: docs/virt-v2v.pod:932
+msgid "Customization options"
+msgstr "Anpassningsalternativ"
+
+#. type: textblock
+#: docs/virt-v2v.pod:934
+msgid "__CUSTOMIZE_OPTIONS__"
+msgstr "__CUSTOMIZE_OPTIONS__"
+
+#. type: =head1
+#: docs/virt-v2v.pod:936
+msgid "RESOURCE REQUIREMENTS"
+msgstr "RESURSKRAV"
+
+#. type: =head2
+#: docs/virt-v2v.pod:938
+msgid "Network"
+msgstr "Nätverk"
+
+#. type: textblock
+#: docs/virt-v2v.pod:940
+msgid ""
+"The most important resource for virt-v2v appears to be network bandwidth.  "
+"Virt-v2v should be able to copy guest data at gigabit ethernet speeds or "
+"greater."
+msgstr ""
+"Den viktigaste resursen för virt-v2v verkar vara nätverkets bandbredd. "
+"Virt-v2v bör kunna kopiera gästdata med gigabithastighet eller högre."
+
+#. type: textblock
+#: docs/virt-v2v.pod:944
+msgid ""
+"Ensure that the network connections between servers (conversion server, NFS "
+"server, vCenter, etc.) are as fast and as low latency as possible."
+msgstr ""
+"Se till att nätverksanslutningarna mellan servrarna, till exempel "
+"konverteringsservern, NFS-servern och vCenter, är så snabba som möjligt och "
+"har så låg fördröjning som möjligt."
+
+#. type: =head2
+#: docs/virt-v2v.pod:948
+msgid "Disk space"
+msgstr "Diskutrymme"
+
+#. type: textblock
+#: docs/virt-v2v.pod:950
+msgid ""
+"Virt-v2v places potentially large temporary files in C<$VIRT_V2V_TMPDIR> "
+"(usually F</var/tmp>, see also L</ENVIRONMENT VARIABLES> below).  Using "
+"tmpfs is a bad idea."
+msgstr ""
+"Virt-v2v placerar potentiellt stora temporära filer i C<$VIRT_V2V_TMPDIR>, "
+"vanligtvis F</var/tmp>, se även L</ENVIRONMENT VARIABLES> nedan. Det är "
+"olämpligt att använda tmpfs."
+
+#. type: textblock
+#: docs/virt-v2v.pod:954
+msgid ""
+"For each guest disk, an overlay is stored temporarily.  This stores the "
+"changes made during conversion, and is used as a cache.  The overlays are "
+"not particularly large - tens or low hundreds of megabytes per disk is "
+"typical.  In addition to the overlay(s), input and output methods may use "
+"disk space, as outlined in the table below."
+msgstr ""
+"För varje gästdisk lagras tillfälligt ett överlägg som innehåller "
+"ändringarna under konverteringen och används som cache. Överläggen är inte "
+"särskilt stora, vanligtvis några tiotal eller ett par hundra megabyte per "
+"disk. Utöver överläggen kan indata- och utdatametoder använda diskutrymme "
+"enligt tabellen nedan."
+
 #. type: =item
 #: docs/virt-v2v.pod:962
 msgid "I<-i ova>"
 msgstr "I<-i ova>"
 
+#. type: textblock
+#: docs/virt-v2v.pod:964
+msgid ""
+"This temporarily places a full copy of the uncompressed source disks in "
+"C<$VIRT_V2V_TMPDIR> (or F</var/tmp>)."
+msgstr ""
+"Det här placerar tillfälligt en fullständig kopia av de okomprimerade "
+"källdiskarna i C<$VIRT_V2V_TMPDIR> eller F</var/tmp>."
+
 #. type: =item
 #: docs/virt-v2v.pod:969
 msgid "I<-o glance>"
 msgstr "I<-o glance>"
+
+#. type: textblock
+#: docs/virt-v2v.pod:971
+msgid ""
+"This temporarily places a full copy of the output disks in "
+"C<$VIRT_V2V_TMPDIR> (or F</var/tmp>).  ')"
+msgstr ""
+"Det här placerar tillfälligt en fullständig kopia av utdatadiskarna i "
+"C<$VIRT_V2V_TMPDIR> eller F</var/tmp>.  ')"
 
 #. type: =item
 #: docs/virt-v2v.pod:975
@@ -12528,14 +12664,1856 @@ msgid "I<-o qemu>"
 msgstr "I<-o qemu>"
 
 #. type: textblock
+#: docs/virt-v2v.pod:979
+msgid ""
+"You must ensure there is sufficient space in the output directory for the "
+"converted guest."
+msgstr ""
+"Du måste se till att det finns tillräckligt med utrymme i utdatakatalogen "
+"för den konverterade gästen."
+
+#. type: textblock
+#: docs/virt-v2v.pod:984
+msgid "See also L</Minimum free space check in the host> below."
+msgstr "Se även L</Minimum free space check in the host> nedan."
+
+#. type: =head2
+#: docs/virt-v2v.pod:986
+msgid "VMware vCenter resources"
+msgstr "VMware vCenter-resurser"
+
+#. type: textblock
+#: docs/virt-v2v.pod:988
+msgid ""
+"Copying from VMware vCenter is currently quite slow, but we believe this to "
+"be an issue with VMware.  Ensuring the VMware ESXi hypervisor and vCenter "
+"are running on fast hardware with plenty of memory should alleviate this."
+msgstr ""
+"Kopiering från VMware vCenter går för närvarande ganska långsamt, men vi "
+"tror att det är ett problem hos VMware. Det bör hjälpa om VMware ESXi-"
+"hypervisorn och vCenter körs på snabb maskinvara med gott om minne."
+
+#. type: =head2
+#: docs/virt-v2v.pod:993
+msgid "Compute power and RAM"
+msgstr "Beräkningskraft och RAM"
+
+#. type: textblock
+#: docs/virt-v2v.pod:995
+msgid ""
+"Virt-v2v can be run in a virtual machine, but may run faster on bare metal."
+msgstr ""
+"Virt-v2v kan köras i en virtuell maskin men kan gå snabbare direkt på "
+"maskinvaran."
+
+#. type: textblock
+#: docs/virt-v2v.pod:998
+msgid ""
+"Virt-v2v is not especially compute or RAM intensive.  If you are running "
+"many parallel conversions, then you may consider allocating one CPU core and"
+" 2 GB of RAM per running instance.  (You may adjust the amount of memory "
+"used by conversion, see the next heading.)"
+msgstr ""
+"Virt-v2v kräver inte särskilt mycket beräkningskraft eller RAM. Om du kör "
+"många konverteringar parallellt kan du överväga att tilldela en CPU-kärna "
+"och 2 GB RAM per instans. Du kan justera minnesmängden som används vid "
+"konverteringen, se nästa rubrik."
+
+#. type: =head2
+#: docs/virt-v2v.pod:1003
+msgid "Adjusting memory available for conversion"
+msgstr "Justera minnesmängden för konvertering"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1005
+msgid ""
+"Virt-v2v I<--memsize=N> can be used to increase the amount of memory "
+"available to do conversion.  This rarely needs to be adjusted, but can help "
+"to workaround some conversion problems."
+msgstr ""
+"Med virt-v2v-alternativet I<--memsize=N> kan du öka mängden minne som är "
+"tillgängligt för konverteringen. Det behöver sällan justeras men kan hjälpa "
+"vid vissa konverteringsproblem."
+
+#. type: =head3
+#: docs/virt-v2v.pod:1009
+msgid "Linux: setfiles runs out of memory when relabelling"
+msgstr "Linux: setfiles får slut på minne vid ommärkning"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1011
+msgid ""
+"For Linux guests that use SELinux, setfiles can run out of memory if a "
+"single directory contains millions of files.  As there is no simple way for "
+"virt-v2v to detect this problem in advance, you may have to use "
+"I<--memsize=4000> (or larger) to convert such guests.  For details see "
+"L<https://issues.redhat.com/browse/RHEL-125116>"
+msgstr ""
+"För Linux-gäster som använder SELinux kan setfiles få slut på minne om en "
+"enda katalog innehåller miljontals filer. Eftersom virt-v2v inte enkelt kan "
+"upptäcka problemet i förväg kan du behöva använda I<--memsize=4000> eller "
+"ett högre värde för att konvertera sådana gäster. Se "
+"L<https://issues.redhat.com/browse/RHEL-125116> för detaljer."
+
+#. type: =head2
+#: docs/virt-v2v.pod:1017
+msgid "Trimming"
+msgstr "Trimning"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1019
+msgid ""
+"Virt-v2v attempts to optimize the speed of conversion by ignoring guest "
+"filesystem data which is not used.  This would include unused filesystem "
+"blocks, blocks containing zeroes, and deleted files."
+msgstr ""
+"Virt-v2v försöker snabba upp konverteringen genom att ignorera oanvända data"
+" i gästens filsystem, bland annat oanvända filsystemsblock, block med nollor"
+" och raderade filer."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1023
+msgid ""
+"To do this, virt-v2v issues a non-destructive L<fstrim(8)> operation.  As "
+"this happens to an overlay placed over the guest data, it does B<not> affect"
+" the source in any way."
+msgstr ""
+"För att göra detta utför virt-v2v en icke-destruktiv L<fstrim(8)>-åtgärd. "
+"Eftersom den sker på ett överlägg ovanpå gästens data påverkar den B<inte> "
+"källan på något sätt."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1027
+msgid ""
+"If this fstrim operation fails, you will see a warning, but virt-v2v will "
+"continue anyway.  It may run more slowly (in some cases much more slowly), "
+"because it is copying the unused parts of the disk."
+msgstr ""
+"Om fstrim-åtgärden misslyckas visas en varning, men virt-v2v fortsätter "
+"ändå. Det kan gå långsammare, ibland mycket långsammare, eftersom oanvända "
+"delar av disken kopieras."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1031
+msgid ""
+"Unfortunately support for fstrim is not universal, and it also depends on "
+"specific details of the filesystem, partition alignment, and backing "
+"storage.  As an example, NTFS filesystems cannot be fstrimmed if they occupy"
+" a partition which is not aligned to the underlying storage.  That was the "
+"default on Windows before Vista.  As another example, VFAT filesystems (used"
+" by UEFI guests) cannot be trimmed at all."
+msgstr ""
+"Stödet för fstrim är tyvärr inte universellt. Det beror också på detaljer i "
+"filsystemet, partitionens justering och den underliggande lagringen. NTFS-"
+"filsystem kan till exempel inte trimmas om partitionen inte är justerad mot "
+"den underliggande lagringen. Så var standardinställningen i Windows före "
+"Vista. VFAT-filsystem, som används av UEFI-gäster, kan å andra sidan inte "
+"trimmas alls."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1039
+msgid ""
+"fstrim support in the Linux kernel is improving gradually, so over time some"
+" of these restrictions will be lifted and virt-v2v will work faster."
+msgstr ""
+"Stödet för fstrim i Linux-kärnan förbättras gradvis. Med tiden kommer därför"
+" vissa begränsningar att försvinna och virt-v2v att gå snabbare."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1043
+msgid "Use I<--no-fstrim> to disable trimming."
+msgstr "Använd I<--no-fstrim> för att inaktivera trimning."
+
+#. type: =head2
+#: docs/virt-v2v.pod:1045
+msgid "Free space for conversion"
+msgstr "Ledigt utrymme för konvertering"
+
+#. type: =head3
+#: docs/virt-v2v.pod:1047
+msgid "Free space in the guest"
+msgstr "Ledigt utrymme i gästen"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1049
+msgid ""
+"Virt-v2v checks there is sufficient free space in the guest filesystem to "
+"perform the conversion.  Currently it checks:"
+msgstr ""
+"Virt-v2v kontrollerar att det finns tillräckligt med ledigt utrymme i "
+"gästens filsystem för konverteringen. För närvarande kontrolleras följande:"
+
+#. type: =item
+#: docs/virt-v2v.pod:1054
+msgid "Linux root filesystem"
+msgstr "Linux-rotfilsystem"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1056 docs/virt-v2v.pod:1067
+msgid "Minimum free space: 100 MB"
+msgstr "Minsta lediga utrymme 100 MB"
+
+#. type: =item
+#: docs/virt-v2v.pod:1058
+msgid "Linux F</boot>"
+msgstr "Linux F</boot>"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1060
+msgid "Minimum free space: 50 MB"
+msgstr "Minsta lediga utrymme 50 MB"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1062
+msgid ""
+"This is because we need to build a new initramfs for some Enterprise Linux "
+"conversions."
+msgstr ""
+"Det beror på att vi behöver bygga en ny initramfs för vissa Enterprise "
+"Linux-konverteringar."
+
+#. type: =item
+#: docs/virt-v2v.pod:1065
+msgid "Windows C<C:> drive"
+msgstr "Windows-enheten C<C:>"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1069
+msgid "We may have to copy in many virtio drivers and guest agents."
+msgstr "Vi kan behöva kopiera in många virtio-drivrutiner och gästagenter."
+
+#. type: =item
+#: docs/virt-v2v.pod:1071
+msgid "Any other mountable filesystem"
+msgstr "Alla andra monterbara filsystem"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1073
+msgid "Minimum free space: 10 MB"
+msgstr "Minsta lediga utrymme 10 MB"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1077
+msgid ""
+"In addition to the actual free space, each filesystem is required to have at"
+" least 100 available inodes."
+msgstr ""
+"Utöver det faktiska lediga utrymmet måste varje filsystem ha minst 100 "
+"tillgängliga inoder."
+
+#. type: =head3
+#: docs/virt-v2v.pod:1080
+msgid "Minimum free space check in the host"
+msgstr "Kontroll av minsta lediga utrymme på värden"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1082
+msgid ""
+"You must have sufficient free space in the host directory used to store "
+"large temporary overlays.  To find out which directory this is, use:"
+msgstr ""
+"Du måste ha tillräckligt med ledigt utrymme i värdkatalogen som används för "
+"stora temporära överlägg. För att ta reda på vilken katalog det är använder "
+"du:"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1085
+#, no-wrap
+msgid ""
+" $ df -h \"$(guestfish get-cachedir)\"\n"
+" Filesystem        Size  Used Avail Use% Mounted on\n"
+" /dev/mapper/root   50G   40G  6.8G  86% /\n"
+"\n"
+msgstr ""
+" $ df -h \"$(guestfish get-cachedir)\"\n"
+" Filesystem        Size  Used Avail Use% Mounted on\n"
+" /dev/mapper/root   50G   40G  6.8G  86% /\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1089
+msgid ""
+"and look under the C<Avail> column.  Virt-v2v will refuse to do the "
+"conversion at all unless at least 1GB is available there.  You can change "
+"the directory that virt-v2v uses by setting C<$VIRT_V2V_TMPDIR>."
+msgstr ""
+"och tittar under kolumnen C<Avail>. Virt-v2v vägrar att konvertera om det "
+"inte finns minst 1 GB tillgängligt där. Du kan ändra katalogen som virt-v2v "
+"använder genom att ange C<$VIRT_V2V_TMPDIR>."
+
+#. type: =head2
+#: docs/virt-v2v.pod:1094
+msgid "Running virt-v2v as root or non-root"
+msgstr "Köra virt-v2v som root eller vanlig användare"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1096
+msgid ""
+"Nothing in virt-v2v inherently needs root access, and it will run just fine "
+"as a non-root user.  However, certain external features may require either "
+"root or a special user:"
+msgstr ""
+"Ingenting i virt-v2v kräver i sig root-åtkomst och programmet fungerar bra "
+"som vanlig användare. Vissa externa funktioner kan dock kräva root eller en "
+"särskild användare."
+
+#. type: =item
+#: docs/virt-v2v.pod:1104
+msgid "Mounting the Export Storage Domain"
+msgstr "Montera Export Storage Domain"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1106
+msgid ""
+"When using I<-o ovirt -os server:/esd> virt-v2v has to have sufficient "
+"privileges to NFS mount the Export Storage Domain from C<server>."
+msgstr ""
+"När du använder I<-o ovirt -os server:/esd> måste virt-v2v ha tillräckliga "
+"behörigheter för att NFS-montera Export Storage Domain från C<server>."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1109
+msgid ""
+"You can avoid needing root here by mounting it yourself before running "
+"virt-v2v, and passing I<-os /mountpoint> instead, but first of all read the "
+"next S<section ...>"
+msgstr ""
+"Du kan undvika att behöva root här genom att själv montera den innan du kör "
+"virt-v2v och i stället ange I<-os /mountpoint>. Läs dock först nästa "
+"S<avsnitt ...>"
+
+#. type: =item
+#: docs/virt-v2v.pod:1113
+msgid "Writing to the Export Storage Domain as 36:36"
+msgstr "Skriva till Export Storage Domain som 36:36"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1115
+msgid ""
+"oVirt cannot read files and directories from the Export Storage Domain "
+"unless they have UID:GID 36:36.  You will see VM import problems if the "
+"UID:GID is not correct."
+msgstr ""
+"oVirt kan inte läsa filer och kataloger från Export Storage Domain om de "
+"inte har UID:GID 36:36. Om UID:GID är fel uppstår problem vid VM-import."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1119
+msgid ""
+"When you run virt-v2v I<-o ovirt> as root, virt-v2v attempts to create files"
+" and directories with the correct ownership.  If you run virt-v2v as non-"
+"root, it will probably still work, but you will need to manually change "
+"ownership after virt-v2v has finished.  ')"
+msgstr ""
+"När du kör virt-v2v I<-o ovirt> som root försöker virt-v2v skapa filer och "
+"kataloger med rätt ägare. Det fungerar troligen även som vanlig användare, "
+"men då måste du ändra ägare manuellt när virt-v2v är klart.  ')"
+
+#. type: =item
+#: docs/virt-v2v.pod:1125
+msgid "Writing to libvirt"
+msgstr "Skriva till libvirt"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1127
+msgid ""
+"When using I<-o libvirt>, you may need to run virt-v2v as root so that it "
+"can write to the libvirt system instance (ie. C<qemu:///system>)  and to the"
+" default location for disk images (usually F</var/lib/libvirt/images>)."
+msgstr ""
+"När du använder I<-o libvirt> kan du behöva köra virt-v2v som root för att "
+"det ska kunna skriva till systemets libvirt-instans, alltså "
+"C<qemu:///system>, och till standardplatsen för diskavbildningar, vanligtvis"
+" F</var/lib/libvirt/images>."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1132
+msgid ""
+"You can avoid this by setting up libvirt connection authentication, see "
+"L<http://libvirt.org/auth.html>.  Alternatively, use I<-oc qemu:///session>,"
+" which will write to your per-user libvirt instance."
+msgstr ""
+"Du kan undvika detta genom att konfigurera autentisering för libvirt-"
+"anslutningen, se L<http://libvirt.org/auth.html>. Du kan också använda I<-oc"
+" qemu:///session> för att skriva till din användarspecifika libvirt-instans."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1137
+msgid "See also L</Starting the libvirt system instance>."
+msgstr "Se även L</Starting the libvirt system instance>."
+
+#. type: =item
+#: docs/virt-v2v.pod:1139
+msgid "Writing to Openstack"
+msgstr "Skriva till OpenStack"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1141
+msgid ""
+"Because of how Cinder volumes are presented as F</dev> block devices, using "
+"I<-o openstack> normally requires that virt-v2v is run as root."
+msgstr ""
+"Eftersom Cinder-volymer visas som F</dev>-blockenheter kräver I<-o "
+"openstack> normalt att virt-v2v körs som root."
+
+#. type: =item
+#: docs/virt-v2v.pod:1146
+msgid "Writing to Glance"
+msgstr "Skriva till Glance"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1148
+msgid ""
+"This does I<not> need root (in fact it probably won’t work), but may require"
+" either a special user and/or for you to source a script that sets "
+"authentication environment variables.  Consult the Glance documentation.  ')"
+msgstr ""
+"Det här behöver I<inte> root, vilket förmodligen inte heller skulle fungera,"
+" men det kan kräva en särskild användare eller att du läser in ett skript "
+"som anger miljövariabler för autentisering, eller båda. Se Glance-"
+"dokumentationen.  ')"
+
+#. type: =head2
+#: docs/virt-v2v.pod:1154 docs/virt-v2v.pod:1160
+msgid "Writing to block devices"
+msgstr "Skriva till blockenheter"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1156
+msgid "This normally requires root.  See the next section."
+msgstr "Det här kräver normalt root. Se nästa avsnitt."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1162
+msgid ""
+"Some output modes write to local files.  In general these modes also let you"
+" write to block devices, but before you run virt-v2v you may have to arrange"
+" for symbolic links to the desired block devices in the output directory."
+msgstr ""
+"Vissa utdatalägen skriver till lokala filer. I allmänhet kan de också skriva"
+" till blockenheter, men innan du kör virt-v2v kan du behöva ordna symboliska"
+" länkar till de önskade blockenheterna i utdatakatalogen."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1167
+msgid ""
+"For example if using I<-o local -os /dir> then virt-v2v would normally "
+"create files called:"
+msgstr ""
+"Om du använder I<-o local -os /dir> skulle virt-v2v till exempel normalt "
+"skapa filer med följande namn:"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1170
+#, no-wrap
+msgid ""
+" /dir/name-sda     # first disk\n"
+" /dir/name-sdb     # second disk\n"
+" ...\n"
+" /dir/name.xml     # metadata\n"
+"\n"
+msgstr ""
+" /dir/name-sda     # första disken\n"
+" /dir/name-sdb     # andra disken\n"
+" ...\n"
+" /dir/name.xml     # metadata\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1175
+msgid ""
+"If you wish the disks to be written to block devices then you would need to "
+"create F</dir/I<name>-sda> (etc) as symlinks to the block devices:"
+msgstr ""
+"Om du vill skriva diskarna till blockenheter behöver du skapa "
+"F</dir/I<name>-sda> och så vidare som symboliska länkar till blockenheterna:"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1179
+#, no-wrap
+msgid ""
+" # lvcreate -L 10G -n VolumeForDiskA VG\n"
+" # lvcreate -L 6G -n VolumeForDiskB VG\n"
+" # ln -sf /dev/VG/VolumeForDiskA /dir/name-sda\n"
+" # ln -sf /dev/VG/VolumeForDiskB /dir/name-sdb\n"
+"\n"
+msgstr ""
+" # lvcreate -L 10G -n VolumeForDiskA VG\n"
+" # lvcreate -L 6G -n VolumeForDiskB VG\n"
+" # ln -sf /dev/VG/VolumeForDiskA /dir/name-sda\n"
+" # ln -sf /dev/VG/VolumeForDiskB /dir/name-sdb\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1184
+msgid ""
+"Note that you must precreate the correct number of block devices of the "
+"correct size.  Typically I<-of raw> has to be used too, but other formats "
+"such as qcow2 can be useful occasionally so virt-v2v does not force you to "
+"use raw on block devices."
+msgstr ""
+"Observera att du i förväg måste skapa rätt antal blockenheter med rätt "
+"storlek. Vanligtvis måste du också använda I<-of raw>, men andra format som "
+"qcow2 kan ibland vara användbara och därför tvingar virt-v2v dig inte att "
+"använda raw för blockenheter."
+
+#. type: =head2
+#: docs/virt-v2v.pod:1218
+msgid "The guest should not be running"
+msgstr "Gästen får inte köras"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1220
+msgid ""
+"The guest must be cleanly shut down before conversion begins, and must not "
+"be restarted on the source except if conversion fails.  If the guest is "
+"running or starts running during conversion then you will end up with "
+"filesystem corruption in the converted guest."
+msgstr ""
+"Gästen måste vara ordentligt avstängd innan konverteringen börjar och får "
+"inte startas om på källan annat än om konverteringen misslyckas. Om gästen "
+"körs eller startas under konverteringen skadas filsystemet i den "
+"konverterade gästen."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1225
+msgid ""
+"Virt-v2v tries to ensure the guest is shut down before conversion when it "
+"can, but sometimes that is not possible.  It is also not possible to prevent"
+" a guest from being started while conversion is going on, or after a "
+"successful conversion.  That must be done by some higher layer management "
+"tool instead."
+msgstr ""
+"Virt-v2v försöker när det går kontrollera att gästen är avstängd före "
+"konverteringen, men ibland är det inte möjligt. Det går inte heller att "
+"hindra att gästen startas under konverteringen eller efter en lyckad "
+"konvertering. Det måste i stället göras av ett överordnat hanteringsverktyg."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1231
+msgid ""
+"It is possible to convert from a snapshot, but this should only be done to "
+"test if a conversion would succeed (with the result being thrown away), and "
+"you should fully understand what you are doing."
+msgstr ""
+"Det går att konvertera från en ögonblicksbild, men det bör bara göras för "
+"att testa om en konvertering skulle lyckas, med resultatet bortkastat. Du "
+"behöver förstå vad du gör."
+
+#. type: =head1
+#: docs/virt-v2v.pod:1235
+msgid "POST-CONVERSION TASKS"
+msgstr "ÅTGÄRDER EFTER KONVERTERING"
+
+#. type: =head2
+#: docs/virt-v2v.pod:1237
+msgid "Guest network configuration"
+msgstr "Gästens nätverkskonfiguration"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1239
+msgid ""
+"Virt-v2v cannot currently reconfigure a guest’s network configuration.  If "
+"the converted guest is not connected to the same subnet as the source, its "
+"network configuration may have to be updated.  See also L<virt-"
+"customize(1)>."
+msgstr ""
+"Virt-v2v kan för närvarande inte ändra gästens nätverkskonfiguration. Om den"
+" konverterade gästen inte är ansluten till samma undernät som källan kan "
+"nätverkskonfigurationen behöva uppdateras. Se även L<virt-customize(1)>."
+
+#. type: =head2
+#: docs/virt-v2v.pod:1244
+msgid "Converting a Windows guest"
+msgstr "Konvertera en Windows-gäst"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1246
+msgid ""
+"When converting a Windows guests, the conversion process is split into two "
+"stages:"
+msgstr ""
+"Vid konvertering av en Windows-gäst delas konverteringsprocessen upp i två "
+"steg:"
+
+#. type: =item
+#: docs/virt-v2v.pod:1251
+msgid "1"
+msgstr "1"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1253
+msgid "Offline conversion."
+msgstr "Offlinekonvertering."
+
+#. type: =item
+#: docs/virt-v2v.pod:1255
+msgid "2"
+msgstr "2"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1257
+msgid "First boot."
+msgstr "Första uppstarten."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1261
+msgid ""
+"The guest will be bootable after the offline conversion stage, but will not "
+"yet have all necessary drivers installed to work correctly.  These will be "
+"installed automatically the first time the guest boots."
+msgstr ""
+"Gästen går att starta efter offlinekonverteringen men saknar ännu vissa "
+"drivrutiner som behövs för att den ska fungera korrekt. De installeras "
+"automatiskt när gästen startas första gången."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1265
+msgid ""
+"B<N.B.> Windows may reboot 4 or more times the first time after conversion."
+"  This is required to install the required drivers, guest agents, remove "
+"VMware Tools, and configure the network.  Take care not to interrupt the "
+"automatic driver installation process when logging in to the guest for the "
+"first time, as this may prevent the guest from subsequently booting "
+"correctly."
+msgstr ""
+"B<OBS> Windows kan startas om fyra gånger eller fler vid den första "
+"uppstarten efter konverteringen. Det krävs för att installera drivrutiner "
+"och gästagenter, ta bort VMware Tools och konfigurera nätverket. Avbryt inte"
+" den automatiska drivrutinsinstallationen när du loggar in första gången, "
+"eftersom det kan hindra gästen från att starta korrekt senare."
+
+#. type: =head2
+#: docs/virt-v2v.pod:1272
+msgid "Removing VMware Tools from Windows guests"
+msgstr "Ta bort VMware Tools från Windows-gäster"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1274
+msgid ""
+"Virt-v2v attempts to remove VMware Tools.  For Windows guests this is "
+"supposed to happen during the first boot after conversion."
+msgstr ""
+"Virt-v2v försöker ta bort VMware Tools. För Windows-gäster är det meningen "
+"att det ska ske vid första uppstarten efter konverteringen."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1277
+msgid ""
+"We use VMware's recommended uninstallation method as that is the safest "
+"choice.  Unfortunately this method is known not to work in most cases (it "
+"makes the assumption that it is running on top of VMware, and fails with "
+"error 1603).  So VMware Tools must be manually removed by some other method."
+msgstr ""
+"Vi använder VMwares rekommenderade avinstallationsmetod eftersom den är "
+"säkrast. Tyvärr är det känt att metoden inte fungerar i de flesta fall. Den "
+"förutsätter att den körs på VMware och misslyckas med fel 1603. VMware Tools"
+" måste därför tas bort manuellt med någon annan metod."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1283
+msgid ""
+"VMware's officially documented method for manually removing VMware Tools is "
+"here: L<https://knowledge.broadcom.com/external/article/315629/clean-"
+"uninstallation-of-vmware-tools-in.html>"
+msgstr ""
+"VMwares officiellt dokumenterade metod för att ta bort VMware Tools manuellt"
+" finns här: L<https://knowledge.broadcom.com/external/article/315629/clean-"
+"uninstallation-of-vmware-tools-in.html>"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1294
+msgid "ifelse(ENABLE_XEN, yes, `"
+msgstr "ifelse(ENABLE_XEN, yes, `"
+
+#. type: =head2
+#: docs/virt-v2v.pod:1296
+msgid "Xen paravirtualized guests"
+msgstr "Xen-paravirtualiserade gäster"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1298
+msgid ""
+"Older versions of virt-v2v could turn a Xen paravirtualized (PV) guest into "
+"a KVM guest by installing a new kernel.  This version of virt-v2v does "
+"I<not> attempt to install any new kernels.  Instead it will give you an "
+"error if there are I<only> Xen PV kernels available."
+msgstr ""
+"Äldre versioner av virt-v2v kunde omvandla en Xen-paravirtualiserad (PV) "
+"gäst till en KVM-gäst genom att installera en ny kärna. Den här versionen av"
+" virt-v2v försöker I<inte> installera några nya kärnor. I stället visas ett "
+"fel om det I<bara> finns Xen PV-kärnor tillgängliga."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1303
+msgid ""
+"Therefore before conversion you should check that a regular kernel is "
+"installed.  For some older Linux distributions, this means installing a "
+"kernel from the table below:"
+msgstr ""
+"Kontrollera därför före konverteringen att en vanlig kärna är installerad. "
+"För vissa äldre Linux-distributioner innebär det att du behöver installera "
+"en kärna från tabellen nedan:"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1307
+#, no-wrap
+msgid ""
+" RHEL 4         i686 with > 10GB of RAM: install \"kernel-hugemem\"\n"
+"                i686 SMP: install \"kernel-smp\"\n"
+"                other i686: install \"kernel\"\n"
+"                x86-64 SMP with > 8 CPUs: install \"kernel-largesmp\"\n"
+"                x86-64 SMP: install \"kernel-smp\"\n"
+"                other x86-64: install \"kernel\"\n"
+" \n"
+msgstr ""
+" RHEL 4         i686 med > 10GB RAM: installera \"kernel-hugemem\"\n"
+"                i686 SMP: installera \"kernel-smp\"\n"
+"                övriga i686: installera \"kernel\"\n"
+"                x86-64 SMP med > 8 CPUs: installera \"kernel-largesmp\"\n"
+"                x86-64 SMP: installera \"kernel-smp\"\n"
+"                övriga x86-64: installera \"kernel\"\n"
+" \n"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1314
+#, no-wrap
+msgid ""
+" RHEL 5         i686: install \"kernel-PAE\"\n"
+"                x86-64: install \"kernel\"\n"
+" \n"
+msgstr ""
+" RHEL 5         i686: installera \"kernel-PAE\"\n"
+"                x86-64: installera \"kernel\"\n"
+" \n"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1317
+#, no-wrap
+msgid ""
+" SLES 10        i586 with > 10GB of RAM: install \"kernel-bigsmp\"\n"
+"                i586 SMP: install \"kernel-smp\"\n"
+"                other i586: install \"kernel-default\"\n"
+"                x86-64 SMP: install \"kernel-smp\"\n"
+"                other x86-64: install \"kernel-default\"\n"
+" \n"
+msgstr ""
+" SLES 10        i586 med > 10GB RAM: installera \"kernel-bigsmp\"\n"
+"                i586 SMP: installera \"kernel-smp\"\n"
+"                övriga i586: installera \"kernel-default\"\n"
+"                x86-64 SMP: installera \"kernel-smp\"\n"
+"                övriga x86-64: installera \"kernel-default\"\n"
+" \n"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1323
+#, no-wrap
+msgid ""
+" SLES 11+       i586: install \"kernel-pae\"\n"
+"                x86-64: install \"kernel-default\"\n"
+"\n"
+msgstr ""
+" SLES 11+       i586: installera \"kernel-pae\"\n"
+"                x86-64: installera \"kernel-default\"\n"
+"\n"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1326
+#, no-wrap
+msgid ""
+" Windows        (Does not apply, as there is no Xen PV Windows kernel)\n"
+"')\n"
+"\n"
+msgstr ""
+" Windows        (Gäller inte eftersom det inte finns någon Xen PV-kärna för Windows)\n"
+"\n"
+
+#. type: =head2
+#: docs/virt-v2v.pod:1329
+msgid "Enabling virtio"
+msgstr "Aktivera virtio"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1331
+msgid ""
+"\"Virtio\" is the name for a set of drivers which make disk (block device), "
+"network and other guest operations work much faster on KVM."
+msgstr ""
+"”Virtio” är namnet på en uppsättning drivrutiner som gör disk-, nätverks- "
+"och andra gästoperationer mycket snabbare på KVM."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1334
+msgid ""
+"Older versions of virt-v2v could install these drivers for certain Linux "
+"guests.  This version of virt-v2v does I<not> attempt to install new Linux "
+"kernels or drivers, but will warn you if they are not installed already."
+msgstr ""
+"Äldre versioner av virt-v2v kunde installera drivrutinerna för vissa Linux-"
+"gäster. Den här versionen försöker I<inte> installera nya Linux-kärnor eller"
+" drivrutiner, men varnar om de inte redan är installerade."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1339
+msgid ""
+"In order to enable virtio, and hence improve performance of the guest after "
+"conversion, you should ensure that the B<minimum> versions of packages are "
+"installed I<before> conversion, by consulting the table below."
+msgstr ""
+"För att aktivera virtio och därmed förbättra gästens prestanda efter "
+"konverteringen bör du se till att B<minst> de paketversioner som anges i "
+"tabellen nedan är installerade I<före> konverteringen."
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1344
+#, no-wrap
+msgid ""
+" RHEL 4         kernel >= 2.5.9-89.EL\n"
+"                lvm2 >= 2.02.42-5.el4\n"
+"                device-mapper >= 1.02.28-2.el4\n"
+"                selinux-policy-targeted >= 1.17.30-2.152.el4\n"
+"                policycoreutils >= 1.18.1-4.13\n"
+" \n"
+msgstr ""
+" RHEL 4         kernel >= 2.5.9-89.EL\n"
+"                lvm2 >= 2.02.42-5.el4\n"
+"                device-mapper >= 1.02.28-2.el4\n"
+"                selinux-policy-targeted >= 1.17.30-2.152.el4\n"
+"                policycoreutils >= 1.18.1-4.13\n"
+" \n"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1350
+#, no-wrap
+msgid ""
+" RHEL 5         kernel >= 2.6.18-128.el5\n"
+"                lvm2 >= 2.02.40-6.el5\n"
+"                selinux-policy-targeted >= 2.4.6-203.el5\n"
+" \n"
+msgstr ""
+" RHEL 5         kernel >= 2.6.18-128.el5\n"
+"                lvm2 >= 2.02.40-6.el5\n"
+"                selinux-policy-targeted >= 2.4.6-203.el5\n"
+" \n"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1354
+#, no-wrap
+msgid ""
+" RHEL 6+        All versions support virtio\n"
+" \n"
+msgstr ""
+" RHEL 6+        Alla versioner stöder virtio\n"
+" \n"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1356
+#, no-wrap
+msgid ""
+" Fedora         All versions support virtio\n"
+" \n"
+msgstr ""
+" Fedora         Alla versioner stöder virtio\n"
+" \n"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1358
+#, no-wrap
+msgid ""
+" SLES 11+       All versions support virtio\n"
+" \n"
+msgstr ""
+" SLES 11+       Alla versioner stöder virtio\n"
+" \n"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1360
+#, no-wrap
+msgid ""
+" SLES 10        kernel >= 2.6.16.60-0.85.1\n"
+" \n"
+msgstr ""
+" SLES 10        kernel >= 2.6.16.60-0.85.1\n"
+" \n"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1362
+#, no-wrap
+msgid ""
+" OpenSUSE 11+   All versions support virtio\n"
+" \n"
+msgstr ""
+" OpenSUSE 11+   Alla versioner stöder virtio\n"
+" \n"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1364
+#, no-wrap
+msgid ""
+" OpenSUSE 10    kernel >= 2.6.25.5-1.1\n"
+"\n"
+msgstr ""
+" OpenSUSE 10    kernel >= 2.6.25.5-1.1\n"
+"\n"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1366
+#, no-wrap
+msgid ""
+" Debian 6+      All versions support virtio\n"
+"\n"
+msgstr ""
+" Debian 6+      Alla versioner stöder virtio\n"
+"\n"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1368
+#, no-wrap
+msgid ""
+" Ubuntu 10.04+  All versions support virtio\n"
+"\n"
+msgstr ""
+" Ubuntu 10.04+  Alla versioner stöder virtio\n"
+"\n"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1370
+#, no-wrap
+msgid ""
+" Windows        Drivers are installed from the ISO or directory pointed\n"
+"                to by the \"VIRTIO_WIN\" environment variable if present.\n"
+"                If the \"VIRTIO_WIN\" environment variable is absent\n"
+"                (which is the recommended setting), then drivers are\n"
+"                searched for in /usr/share/virtio-win, as installed\n"
+"                by the virtio-win RPM.\n"
+"\n"
+msgstr ""
+" Windows        Drivrutiner installeras från den ISO-fil eller katalog som\n"
+"                miljövariabeln ”VIRTIO_WIN” pekar på, om den finns.\n"
+"                Om miljövariabeln ”VIRTIO_WIN” saknas, vilket rekommenderas,\n"
+"                söks drivrutinerna i /usr/share/virtio-win där de installeras\n"
+"                av virtio-win-RPM-paketet.\n"
+"\n"
+
+#. type: =head2
+#: docs/virt-v2v.pod:1378
+msgid "RHEL 4: SELinux relabel appears to hang forever"
+msgstr "RHEL 4: SELinux-ommärkningen verkar hänga sig"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1380
+msgid ""
+"In RHEL E<le> 4.7 there was a bug which causes SELinux relabelling to appear"
+" to hang forever at:"
+msgstr ""
+"I RHEL E<le> 4.7 fanns ett fel som gjorde att SELinux-ommärkningen verkade "
+"hänga sig vid"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1383
+#, no-wrap
+msgid ""
+" *** Warning -- SELinux relabel is required. ***\n"
+" *** Disabling security enforcement.         ***\n"
+" *** Relabeling could take a very long time, ***\n"
+" *** depending on file system size.          ***\n"
+"\n"
+msgstr ""
+" *** Warning -- SELinux relabel is required. ***\n"
+" *** Disabling security enforcement.         ***\n"
+" *** Relabeling could take a very long time, ***\n"
+" *** depending on file system size.          ***\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1388
+msgid ""
+"In reality it is waiting for you to press a key (but there is no visual "
+"indication of this).  You can either hit the C<[Return]> key, at which point"
+" the guest will finish relabelling and reboot, or you can install "
+"policycoreutils E<ge> 1.18.1-4.13 before starting the v2v conversion.  See "
+"also L<https://bugzilla.redhat.com/show_bug.cgi?id=244636>"
+msgstr ""
+"I själva verket väntar den på att du ska trycka på en tangent, men det syns "
+"inte. Du kan trycka på C<[Return]>, varpå gästen slutför ommärkningen och "
+"startar om. Du kan också installera policycoreutils E<ge> 1.18.1-4.13 innan "
+"v2v-konverteringen startas. Se även "
+"L<https://bugzilla.redhat.com/show_bug.cgi?id=244636>"
+
+#. type: =head2
+#: docs/virt-v2v.pod:1395
+msgid "RHEL 8: dracut network-legacy error"
+msgstr "RHEL 8: fel för dracut-modulen network-legacy"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1397
+msgid "In RHEL 8, a conversion fails with:"
+msgstr "I RHEL 8 misslyckas en konvertering med följande fel:"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1399
+#, no-wrap
+msgid ""
+" dracut: dracut module 'network-legacy' cannot be found or installed\n"
+"\n"
+msgstr ""
+" dracut: dracut module 'network-legacy' cannot be found or installed\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1401
+msgid ""
+"This is caused by an issue with a dracut update during the RHEL 8 lifecycle."
+"  You can fix it by either installing the C<dhclient> package, or by "
+"removing the file F</etc/dracut.conf.d/50-network-legacy.conf>.  Either "
+"operation should be done inside the guest before conversion.  For more "
+"information, see:"
+msgstr ""
+"Det här orsakas av ett problem med en dracut-uppdatering under RHEL 8:s "
+"livscykel. Du kan rätta det genom att antingen installera paketet "
+"C<dhclient> eller ta bort filen F</etc/dracut.conf.d/50-network-"
+"legacy.conf>. Gör något av detta i gästen före konverteringen. Se följande "
+"för mer information:"
+
+#. type: textblock
 #: docs/virt-v2v.pod:1407
 msgid "L<https://access.redhat.com/articles/7112814>"
 msgstr "L<https://access.redhat.com/articles/7112814>"
+
+#. type: =head2
+#: docs/virt-v2v.pod:1409
+msgid "Linux: \"rename: /sysroot/etc/resolv.conf\" failure"
+msgstr "Linux: ”rename: /sysroot/etc/resolv.conf” misslyckas"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1411
+msgid ""
+"(This issue is fixed in libguestfs E<ge> 1.60, the following documentation "
+"is for historical versions.)"
+msgstr ""
+"(Problemet är rättat i libguestfs E<ge> 1.60. Följande dokumentation gäller "
+"äldre versioner.)"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1414
+msgid "In a Linux guest, you see an error such as this:"
+msgstr "I en Linux-gäst visas ett fel som liknar detta:"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1416
+#, no-wrap
+msgid ""
+" virt-v2v: error: libguestfs error: command lines: rename: /sysroot/etc/resolv.conf to /sysroot/etc/lwdhuh36: Operation not permitted\n"
+"\n"
+msgstr ""
+" virt-v2v: error: libguestfs error: command lines: rename: /sysroot/etc/resolv.conf to /sysroot/etc/lwdhuh36: Operation not permitted\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1418
+msgid ""
+"This can be caused because the file F</etc/resolv.conf> in the guest has the"
+" L<immutable bit|https://en.wikipedia.org/wiki/Chattr> set.  You can use the"
+" L<chattr(1)> command before converting the guest:"
+msgstr ""
+"Det här kan bero på att filen F</etc/resolv.conf> i gästen har "
+"L<oföränderlighetsflaggan|https://en.wikipedia.org/wiki/Chattr> inställd. Du"
+" kan använda kommandot L<chattr(1)> före konverteringen av gästen:"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1424
+msgid "and then restore it (I<+i>) after conversion."
+msgstr "och sedan återställa den (I<+i>) efter konverteringen."
+
+#. type: =head2
+#: docs/virt-v2v.pod:1426
+msgid ""
+"Debian/Ubuntu: \"warning: could not determine a way to update the "
+"configuration of Grub2\""
+msgstr ""
+"Debian/Ubuntu: ”warning: could not determine a way to update the "
+"configuration of Grub2”"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1428
+msgid ""
+"Currently, virt-v2v has no way to set the default kernel in Debian and "
+"Ubuntu guests using GRUB 2 as bootloader.  This means that virt-v2v will not"
+" change the default kernel used for booting, even in case it is not the best"
+" kernel available on the guest.  A recommended procedure is, before using "
+"virt-v2v, to check that the boot kernel is the best kernel available in the "
+"guest (for example by making sure the guest is up-to-date)."
+msgstr ""
+"Virt-v2v kan för närvarande inte ange standardkärnan i Debian- och Ubuntu-"
+"gäster som använder GRUB 2 som startladdare. Det ändrar därför inte kärnan "
+"som används vid uppstart, även om den inte är den bästa som finns i gästen. "
+"Kontrollera helst före körningen av virt-v2v att startkärnan är den bästa "
+"tillgängliga, till exempel genom att se till att gästen är uppdaterad."
+
+#. type: =head2
+#: docs/virt-v2v.pod:1436
+msgid "Debian: \"vsyscall attempted with vsyscall=none\""
+msgstr "Debian: ”vsyscall attempted with vsyscall=none”"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1438
+msgid ""
+"When run on a recent Debian host virt-v2v may fail to convert guests which "
+"were created before 2013.  In the debugging output you will see a crash "
+"message similar to:"
+msgstr ""
+"På en nyare Debian-värd kan virt-v2v misslyckas med att konvertera gäster "
+"som skapades före 2013. I felsökningsutdata visas ett kraschmeddelande som "
+"liknar detta:"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1442
+#, no-wrap
+msgid ""
+" vsyscall attempted with vsyscall=none ip:...\n"
+" segfault at ...\n"
+"\n"
+msgstr ""
+" vsyscall attempted with vsyscall=none ip:...\n"
+" segfault at ...\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1445
+msgid ""
+"This is caused because Debian removed support for running old binaries which"
+" used the legacy vsyscall page to call into the kernel."
+msgstr ""
+"Det här beror på att Debian tog bort stödet för att köra äldre binärfiler "
+"som använde den äldre vsyscall-sidan för anrop till kärnan."
+
+#. type: =head2
+#: docs/virt-v2v.pod:1455
+msgid "Windows: System disk on a Dynamic Disk is not supported"
+msgstr "Windows-systemdisk på en dynamisk disk stöds inte"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1457
+msgid ""
+"If the Windows system disk (the drive containing C<\\windows>) is located on"
+" a Dynamic Disk then it cannot be converted.  Data disks — that is, disks "
+"which are part of the guest but do not contain parts of the Windows "
+"operating system — may be Dynamic Disks."
+msgstr ""
+"Om Windows-systemdisken (enheten som innehåller C<\\windows>) finns på en "
+"dynamisk disk kan den inte konverteras. Datadiskar, det vill säga diskar som"
+" ingår i gästen men inte innehåller delar av Windows-operativsystemet, får "
+"vara dynamiska diskar."
+
+#. type: =head2
+#: docs/virt-v2v.pod:1464
+msgid "Windows E<ge> 8 Fast Startup is incompatible with virt-v2v"
+msgstr "Snabb start i Windows E<ge> 8 är oförenlig med virt-v2v"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1466
+msgid ""
+"Guests which use the Windows E<ge> 8 \"Fast Startup\" feature (or guests "
+"which are hibernated) cannot be converted with virt-v2v.  You will see an "
+"error:"
+msgstr ""
+"Gäster som använder funktionen ”Snabb start” i Windows E<ge> 8 (eller som är"
+" försatta i viloläge) kan inte konverteras med virt-v2v. Följande fel visas:"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1481
+msgid ""
+"For more information, see: L<guestfs(3)/WINDOWS HIBERNATION AND WINDOWS 8 "
+"FAST STARTUP>."
+msgstr ""
+"Mer information finns i L<guestfs(3)/WINDOWS HIBERNATION AND WINDOWS 8 FAST "
+"STARTUP>."
+
+#. type: =head2
+#: docs/virt-v2v.pod:1484
+msgid "Windows: Boot failure: 0x0000007B"
+msgstr "Windows: Startfel: 0x0000007B"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1486
+msgid ""
+"This boot failure is caused by Windows being unable to find or load the "
+"right disk driver (eg. F<viostor.sys>).  If you experience this error, here "
+"are some things to check:"
+msgstr ""
+"Det här startfelet uppstår när Windows inte kan hitta eller läsa in rätt "
+"diskläsardrivrutin (t.ex. F<viostor.sys>). Om felet uppstår finns det några "
+"saker att kontrollera:"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1494
+msgid ""
+"First ensure that the guest boots on the source hypervisor before "
+"conversion."
+msgstr ""
+"Kontrollera först att gästen startar på källhypervisorn före konverteringen."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1499
+msgid ""
+"Check you have the Windows virtio drivers available in F</usr/share/virtio-"
+"win>, and that virt-v2v did not print any warning about not being able to "
+"install virtio drivers."
+msgstr ""
+"Kontrollera att Windows-drivrutinerna för virtio finns i "
+"F</usr/share/virtio-win> och att virt-v2v inte skrev ut någon varning om att"
+" virtio-drivrutiner inte kunde installeras."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1510
+msgid ""
+"Check that you are presenting a virtio-blk interface (B<not> virtio-scsi and"
+" B<not> ide) to the guest.  On the qemu/KVM command line you should see "
+"something similar to this:"
+msgstr ""
+"Kontrollera att gästen får ett virtio-blk-gränssnitt (B<inte> virtio-scsi "
+"och B<inte> ide). På kommandoraden för qemu/KVM bör du se något som liknar "
+"detta:"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1516
+msgid "In libvirt XML, you should see:"
+msgstr "I libvirt-XML bör du se följande:"
+
+#. type: =head2
+#: docs/virt-v2v.pod:1538
+msgid "OpenStack and Windows reactivation"
+msgstr "OpenStack och återaktivering av Windows"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1540
+msgid ""
+"OpenStack does not offer stable device / PCI addresses to guests.  Every "
+"time it creates or starts a guest, it regenerates the libvirt XML for that "
+"guest from scratch.  The libvirt XML will have no E<lt>addressE<gt> fields."
+"  Libvirt will then assign addresses to devices, in a predictable manner.  "
+"Addresses may change if any of the following are true:"
+msgstr ""
+"OpenStack erbjuder inte stabila enhets- eller PCI-adresser för gäster. Varje"
+" gång en gäst skapas eller startas genereras dess libvirt-XML på nytt. "
+"Libvirt-XML saknar fält av typen E<lt>addressE<gt>. Libvirt tilldelar sedan "
+"enheterna adresser på ett förutsägbart sätt. Adresserna kan ändras om något "
+"av följande gäller:"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1551
+msgid "A new disk or network device has been added or removed from the guest."
+msgstr ""
+"En ny disk eller nätverksenhet har lagts till i eller tagits bort från "
+"gästen."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1555
+msgid "The version of OpenStack or (possibly) libvirt has changed."
+msgstr "Versionen av OpenStack eller (möjligen) libvirt har ändrats."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1559
+msgid ""
+"Because Windows does not like \"hardware\" changes of this kind, it may "
+"trigger Windows reactivation."
+msgstr ""
+"Eftersom Windows inte gillar sådana ”maskinvaruändringar” kan det leda till "
+"att Windows måste återaktiveras."
+
+#. type: =head2
+#: docs/virt-v2v.pod:1566
+msgid "Support for SHA-2 certificates in Windows 7 and Windows Server 2008 R2"
+msgstr "Stöd för SHA-2-certifikat i Windows 7 och Windows Server 2008 R2"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1568
+msgid ""
+"Later versions of the Windows virtio drivers are signed using SHA-2 "
+"certificates (instead of SHA-1).  The original shipping Windows 7 and "
+"Windows Server 2008 R2 did not understand SHA-2 certificates and so the "
+"Windows virtio drivers will not install properly."
+msgstr ""
+"Senare versioner av Windows-drivrutinerna för virtio signeras med "
+"SHA-2-certifikat (i stället för SHA-1). De ursprungliga utgåvorna av Windows"
+" 7 och Windows Server 2008 R2 saknade stöd för SHA-2-certifikat, vilket gör "
+"att Windows-drivrutinerna för virtio inte installeras korrekt."
+
+#. type: =head2
+#: docs/virt-v2v.pod:1580
+msgid "After conversion, Windows guest cannot be upgraded"
+msgstr "Windows-gästen kan inte uppgraderas efter konverteringen"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1582
+msgid ""
+"After successful conversion, the Windows guest cannot be upgraded to a later"
+" release of Windows (eg. from Windows Server 2016 to 2019)."
+msgstr ""
+"Efter en lyckad konvertering kan Windows-gästen inte uppgraderas till en "
+"senare Windows-utgåva (t.ex. från Windows Server 2016 till 2019)."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1585
+msgid ""
+"Another symptom is that the C<pnputil /enum-drivers> command cannot list all"
+" drivers.  A few drivers are shown and then the command crashes with the "
+"error:"
+msgstr ""
+"Ett annat symtom är att kommandot C<pnputil /enum-drivers> inte kan lista "
+"alla drivrutiner. Några visas och sedan avbryts kommandot med felet:"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1591
+msgid ""
+"This is caused by the C<guestor_tmp> temporary driver that we preinstall "
+"during conversion so that Windows can see the boot device.  Because only "
+"minimal changes are made to the Registry to make this work, Windows later "
+"gets confused when it sees these partial Registry entries."
+msgstr ""
+"Detta orsakas av den tillfälliga drivrutinen C<guestor_tmp> som vi "
+"förinstallerar vid konverteringen så att Windows kan se startenheten. "
+"Eftersom endast små ändringar görs i registret för att få detta att fungera "
+"blir Windows senare förvirrat av de ofullständiga registerposterna."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1601
+msgid "The Windows guest should be shut down."
+msgstr "Windows-gästen bör vara avstängd."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1608
+msgid "Then the Windows guest can be booted and used / upgraded as normal."
+msgstr ""
+"Därefter kan Windows-gästen startas, användas och uppgraderas som vanligt."
+
+#. type: =head2
+#: docs/virt-v2v.pod:1616
+msgid ""
+"Windows: \"Activation of partially decrypted BITLK device is not supported\""
+msgstr ""
+"Windows: ”Activation of partially decrypted BITLK device is not supported”"
+
+#. type: =head2
+#: docs/virt-v2v.pod:1632
+msgid "Windows: \"Enter the recovery key for this drive\""
+msgstr "Windows: ”Enter the recovery key for this drive”"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1634
+msgid ""
+"After conversion, you may be presented with a Windows boot screen showing:"
+msgstr ""
+"Efter konverteringen kan Windows visa en startskärm med följande text:"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1640
+msgid "(See screenshot on L<https://issues.redhat.com/browse/RHEL-103915>)"
+msgstr "(Se skärmbilden på L<https://issues.redhat.com/browse/RHEL-103915>)"
+
+#. type: =head2
+#: docs/virt-v2v.pod:1655
+msgid ""
+"Linux: Guests with LUKS encryption and TPM fail to boot after conversion"
+msgstr ""
+"Linux: Gäster med LUKS-kryptering och TPM startar inte efter konvertering"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1657
+msgid ""
+"Linux guests (such as Ubuntu) that use LUKS-encrypted disks with keys sealed"
+" to a Trusted Platform Module (TPM) will fail to boot after virt-v2v "
+"conversion.  This is because the TPM is working I<exactly as designed>: it "
+"prevents the encrypted disk from being used on a different machine.  After "
+"conversion, the guest runs on a new KVM host with a different vTPM, so the "
+"TPM-sealed key is no longer valid."
+msgstr ""
+"Linux-gäster (t.ex. Ubuntu) som använder LUKS-krypterade diskar med nycklar "
+"förseglade till en betrodd plattformsmodul (TPM) startar inte efter "
+"konvertering med virt-v2v. TPM fungerar då precis som avsett och hindrar att"
+" den krypterade disken används på en annan maskin. Efter konverteringen körs"
+" gästen på en ny KVM-värd med en annan vTPM, så den TPM-förseglade nyckeln "
+"är inte längre giltig."
+
+#. type: =head2
+#: docs/virt-v2v.pod:1708
+msgid "Networks and bridges"
+msgstr "Nätverk och bryggor"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1710
+msgid ""
+"Guests are usually connected to one or more networks, and when converted to "
+"the target hypervisor you usually want to reconnect those networks at the "
+"destination.  The options I<--network>, I<--bridge> and I<--mac> allow you "
+"to do that."
+msgstr ""
+"Gäster är vanligtvis anslutna till ett eller flera nätverk. Vid konvertering"
+" till en målhypervisor vill du oftast återansluta nätverken på målet. "
+"Alternativen I<--network>, I<--bridge> och I<--mac> gör det möjligt."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1715
+msgid ""
+"If you are unsure of what networks and bridges are in use on the source "
+"hypervisor, then you can examine the source metadata (libvirt XML, vCenter "
+"information, etc.).  Or you can run virt-v2v with the I<--print-source> "
+"option which causes virt-v2v to print out the information it has about the "
+"guest on the source and then exit."
+msgstr ""
+"Om du är osäker på vilka nätverk och bryggor som används på källhypervisorn "
+"kan du undersöka källans metadata (libvirt-XML, vCenter-information osv.). "
+"Du kan också köra virt-v2v med alternativet I<--print-source>, vilket "
+"skriver ut informationen om gästen på källan och sedan avslutar."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1721
+msgid ""
+"In the I<--print-source> output you will see a section showing the guest’s "
+"Network Interface Cards (NICs):"
+msgstr ""
+"I utdata från I<--print-source> visas ett avsnitt med gästens nätverkskort "
+"(NIC):"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1729
+msgid ""
+"Bridges are special classes of network devices which are attached to a named"
+" external network on the source hypervisor, for example:"
+msgstr ""
+"Bryggor är en särskild typ av nätverksenheter som är anslutna till ett "
+"namngivet externt nätverk på källhypervisorn, till exempel:"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1737
+msgid ""
+"To map a specific source bridge to a target network, for example C<br0> on "
+"the source to C<ovirtmgmt> on the target, use:"
+msgstr ""
+"För att koppla en viss källbrygga till ett målnätverk, till exempel C<br0> "
+"på källan till C<ovirtmgmt> på målet, använd:"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1742
+msgid "To map every bridge to a target network, use:"
+msgstr "För att koppla alla bryggor till ett målnätverk, använd:"
+
+#. type: =head3
+#: docs/virt-v2v.pod:1746
+msgid "Fine-grained mapping of guest NICs"
+msgstr "Detaljerad mappning av gästens nätverkskort"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1748
+msgid ""
+"The I<--mac> option gives you more control over the mapping, letting you map"
+" single NICs to either networks or bridges on the target.  For example a "
+"source guest with two NICs could map them individually to two networks "
+"called C<mgmt> and C<clientdata> like this:"
+msgstr ""
+"Alternativet I<--mac> ger större kontroll över mappningen och låter dig "
+"koppla enskilda nätverkskort till nätverk eller bryggor på målet. För en "
+"källgäst med två nätverkskort kan du till exempel mappa dem var för sig till"
+" två nätverk med namnen C<mgmt> och C<clientdata> så här:"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1753
+#, no-wrap
+msgid ""
+" $ virt-v2v [...] \\\n"
+"    --mac 52:54:00:d0:cf:0e:network:mgmt \\\n"
+"    --mac 52:54:00:d0:cf:0f:network:clientdata\n"
+"\n"
+msgstr ""
+" $ virt-v2v [...] \\\n"
+"    --mac 52:54:00:d0:cf:0e:network:mgmt \\\n"
+"    --mac 52:54:00:d0:cf:0f:network:clientdata\n"
+"\n"
+
+#. type: =head2
+#: docs/virt-v2v.pod:1764
+msgid "Collecting files for later diagnostics"
+msgstr "Insamling av filer för senare diagnostik"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1766
+msgid ""
+"The virt-v2v I<--collect> and I<--collect-output> options are used to "
+"collect files and directories from inside the guest, before conversion, for "
+"later diagnosis in case the conversion goes wrong, especially if driver "
+"installation at firstboot fails."
+msgstr ""
+"Alternativen I<--collect> och I<--collect-output> för virt-v2v används för "
+"att samla in filer och kataloger från gästen före konverteringen, för senare"
+" diagnostik om konverteringen misslyckas, särskilt om installationen av "
+"drivrutiner vid första starten misslyckas."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1771
+msgid "Typical usage is:"
+msgstr "Vanlig användning ser ut så här:"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1773
+#, no-wrap
+msgid ""
+" virt-v2v [...] \\\n"
+"     --collect /windows/system32/config/ \\\n"
+"     --collect /windows/system32/winevt/logs/ \\\n"
+"     --collect /etc/ \\\n"
+"     --collect-output output.tar.xz\n"
+"\n"
+msgstr ""
+" virt-v2v [...] \\\n"
+"     --collect /windows/system32/config/ \\\n"
+"     --collect /windows/system32/winevt/logs/ \\\n"
+"     --collect /etc/ \\\n"
+"     --collect-output output.tar.xz\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1779
+msgid ""
+"which would save the Windows registry, Windows event logs, and Linux F</etc>"
+" directory to F<output.tar.xz>."
+msgstr ""
+"Detta skulle spara Windows-registret, Windows händelseloggar och Linux-"
+"katalogen F</etc> i F<output.tar.xz>."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1782
+msgid ""
+"Guest files/directories which do not exist are ignored.  The information "
+"collected may include sensitive data like passwords.  The output could be "
+"arbitrarily large since it copies everything specified from the guest."
+msgstr ""
+"Gästfiler och kataloger som saknas ignoreras. Den insamlade informationen "
+"kan innehålla känsliga uppgifter. Utdata kan bli mycket stora eftersom allt "
+"som anges kopieras från gästen."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1787
+msgid ""
+"You can rename directories in the output tarball by adding C<:dir> suffix to"
+" the I<--collect> option, eg:"
+msgstr ""
+"Du kan byta namn på kataloger i tar-arkivet genom att lägga till suffixet "
+"C<:dir> till alternativet I<--collect>, till exempel:"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1790
+#, no-wrap
+msgid ""
+" virt-v2v [...] \\\n"
+"     --collect /windows/system32/config/:registry\n"
+"\n"
+msgstr ""
+" virt-v2v [...] \\\n"
+"     --collect /windows/system32/config/:registry\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1793
+msgid "which would create a F<registry/> directory in the tarball."
+msgstr "Detta skulle skapa katalogen F<registry/> i tar-arkivet."
+
+#. type: =head2
+#: docs/virt-v2v.pod:1795 in-place/virt-v2v-in-place.pod:209
+msgid "Minimal XML for -i libvirtxml option"
+msgstr "Minimal XML för alternativet -i libvirtxml"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1797 in-place/virt-v2v-in-place.pod:211
+msgid ""
+"When using the I<-i libvirtxml> option, you have to supply some libvirt XML."
+"  Writing this from scratch is hard, so the template below is helpful."
+msgstr ""
+"När du använder alternativet I<-i libvirtxml> måste du ange libvirt-XML. Det"
+" är svårt att skriva den från grunden, så mallen nedan kan vara till hjälp."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1801 in-place/virt-v2v-in-place.pod:215
+msgid ""
+"B<Note this should only be used for testing and/or where you know what "
+"you're doing!> If you have libvirt metadata for the guest, always use that "
+"instead."
+msgstr ""
+"B<Obs! Använd detta endast för testning eller när du vet vad du gör!> Om du "
+"har libvirt-metadata för gästen ska du alltid använda dem i stället."
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1805 in-place/virt-v2v-in-place.pod:219
+#, no-wrap
+msgid ""
+" <domain type='kvm'>\n"
+"   <name> NAME </name>\n"
+"   <memory>1048576</memory>\n"
+"   <vcpu>2</vcpu>\n"
+"   <os>\n"
+"     <type>hvm</type>\n"
+"     <boot dev='hd'/>\n"
+"   </os>\n"
+"   <features>\n"
+"     <acpi/>\n"
+"     <apic/>\n"
+"     <pae/>\n"
+"   </features>\n"
+"   <devices>\n"
+"     <disk type='file' device='disk'>\n"
+"       <driver name='qemu' type='raw'/>\n"
+"       <source file='/path/to/disk/image'/>\n"
+"       <target dev='hda' bus='ide'/>\n"
+"       <checksum method='sha256' fail='error'>123123...</checksum>\n"
+"     </disk>\n"
+"     <interface type='network'>\n"
+"       <mac address='52:54:00:01:02:03'/>\n"
+"       <source network='default'/>\n"
+"       <model type='rtl8139'/>\n"
+"     </interface>\n"
+"   </devices>\n"
+" </domain>\n"
+"\n"
+msgstr ""
+" <domain type='kvm'>\n"
+"   <name> NAME </name>\n"
+"   <memory>1048576</memory>\n"
+"   <vcpu>2</vcpu>\n"
+"   <os>\n"
+"     <type>hvm</type>\n"
+"     <boot dev='hd'/>\n"
+"   </os>\n"
+"   <features>\n"
+"     <acpi/>\n"
+"     <apic/>\n"
+"     <pae/>\n"
+"   </features>\n"
+"   <devices>\n"
+"     <disk type='file' device='disk'>\n"
+"       <driver name='qemu' type='raw'/>\n"
+"       <source file='/path/to/disk/image'/>\n"
+"       <target dev='hda' bus='ide'/>\n"
+"       <checksum method='sha256' fail='error'>123123...</checksum>\n"
+"     </disk>\n"
+"     <interface type='network'>\n"
+"       <mac address='52:54:00:01:02:03'/>\n"
+"       <source network='default'/>\n"
+"       <model type='rtl8139'/>\n"
+"     </interface>\n"
+"   </devices>\n"
+" </domain>\n"
+"\n"
+
+#. type: =head2
+#: docs/virt-v2v.pod:1833
+msgid "Machine readable output"
+msgstr "Maskinläsbara utdata"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1835
+msgid ""
+"The I<--machine-readable> option can be used to make the output more machine"
+" friendly, which is useful when calling virt-v2v from other programs, GUIs "
+"etc."
+msgstr ""
+"Alternativet I<--machine-readable> kan göra utdata mer maskinläsbara, vilket"
+" är användbart när virt-v2v anropas från andra program, grafiska gränssnitt "
+"osv."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1839
+msgid "There are two ways to use this option."
+msgstr "Det finns två sätt att använda alternativet."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1841
+msgid ""
+"Firstly use the option on its own to query the capabilities of the virt-v2v "
+"binary.  Typical output looks like this:"
+msgstr ""
+"Använd först alternativet ensamt för att fråga efter funktionerna i "
+"virt-v2v-binärfilen. Vanliga utdata ser ut så här:"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1844
+#, no-wrap
+msgid ""
+" $ virt-v2v --machine-readable\n"
+" virt-v2v\n"
+" libguestfs-rewrite\n"
+" colours-option\n"
+" input:disk\n"
+" [...]\n"
+" output:local\n"
+" [...]\n"
+" convert:linux\n"
+" convert:windows\n"
+"\n"
+msgstr ""
+" $ virt-v2v --machine-readable\n"
+" virt-v2v\n"
+" libguestfs-rewrite\n"
+" colours-option\n"
+" input:disk\n"
+" [...]\n"
+" output:local\n"
+" [...]\n"
+" convert:linux\n"
+" convert:windows\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1855
+msgid ""
+"A list of features is printed, one per line, and the program exits with "
+"status 0."
+msgstr ""
+"En lista över funktioner skrivs ut, en per rad, och programmet avslutas med "
+"status 0."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1858
+msgid ""
+"The C<input:> and C<output:> features refer to I<-i> and I<-o> (input and "
+"output mode) options supported by this binary.  The C<convert:> features "
+"refer to guest types that this binary knows how to convert."
+msgstr ""
+"Funktionerna C<input:> och C<output:> avser de alternativ för I<-i> och "
+"I<-o> (indata- och utdataläge) som binärfilen stöder. Funktionerna "
+"C<convert:> avser de gästtyper som binärfilen kan konvertera."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1862
+msgid ""
+"Secondly use the option in conjunction with other options to make the "
+"regular program output more machine friendly."
+msgstr ""
+"Använd sedan alternativet tillsammans med andra alternativ för att göra "
+"programmets vanliga utdata mer maskinläsbara."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1865
+msgid "At the moment this means:"
+msgstr "För närvarande innebär detta följande."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1871
+msgid ""
+"Progress bar messages can be parsed from stdout by looking for this regular "
+"expression:"
+msgstr ""
+"Förloppsmeddelanden kan tolkas från standardutdata med följande reguljära "
+"uttryck:"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1874
+#, no-wrap
+msgid ""
+" ^[0-9]+/[0-9]+$\n"
+"\n"
+msgstr ""
+" ^[0-9]+/[0-9]+$\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1878
+msgid ""
+"The calling program should treat messages sent to stdout (except for "
+"progress bar messages) as status messages.  They can be logged and/or "
+"displayed to the user."
+msgstr ""
+"Det anropande programmet bör behandla meddelanden till standardutdata, utom "
+"förloppsmeddelanden, som statusmeddelanden. De kan loggas eller visas för "
+"användaren, eller båda delarna."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1884
+msgid ""
+"The calling program should treat messages sent to stderr as error messages."
+"  In addition, virt-v2v exits with a non-zero status code if there was a "
+"fatal error."
+msgstr ""
+"Det anropande programmet bör behandla meddelanden till standardfel som "
+"felmeddelanden. Dessutom avslutas virt-v2v med en statuskod som inte är noll"
+" om ett allvarligt fel inträffar."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1890
+msgid ""
+"Virt-v2v E<le> 0.9.1 did not support the I<--machine-readable> option at "
+"all.  The option was added when virt-v2v was rewritten in 2014."
+msgstr ""
+"Virt-v2v E<le> 0.9.1 hade inget stöd för alternativet I<--machine-readable>."
+" Alternativet lades till när virt-v2v skrevs om 2014."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1893
+msgid ""
+"It is possible to specify a format string for controlling the output; see "
+"L<guestfs(3)/ADVANCED MACHINE READABLE OUTPUT>."
+msgstr ""
+"Det går att ange en formatsträng för att styra utdata. Se "
+"L<guestfs(3)/ADVANCED MACHINE READABLE OUTPUT>."
+
+#. type: =head2
+#: docs/virt-v2v.pod:1896
+msgid "Starting the libvirt system instance"
+msgstr "Starta libvirts systeminstans"
+
+#. type: verbatim
+#: docs/virt-v2v.pod:1898
+#, no-wrap
+msgid ""
+" Failed to connect socket to '/var/run/libvirt/virtqemud-sock': No such file or directory\n"
+" Failed to connect socket to '/var/run/libvirt/virtqemud-sock-ro': Connection refused\n"
+"\n"
+msgstr ""
+" Failed to connect socket to '/var/run/libvirt/virtqemud-sock': No such file or directory\n"
+" Failed to connect socket to '/var/run/libvirt/virtqemud-sock-ro': Connection refused\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1901
+msgid ""
+"If you have just installed libvirt and virt-v2v, then you may see the errors"
+" above.  This is caused by libvirt daemons that provide various services not"
+" running straight after installation.  (This may depend on your distribution"
+" and vendor presets)."
+msgstr ""
+"Om du just har installerat libvirt och virt-v2v kan felen ovan visas. De "
+"orsakas av att libvirt-demonerna som tillhandahåller olika tjänster inte "
+"körs direkt efter installationen. (Detta kan bero på distributionen och "
+"leverantörens förval.)"
+
+#. type: =head1
+#: docs/virt-v2v.pod:1912 in-place/virt-v2v-in-place.pod:268
+#: inspector/virt-v2v-inspector.pod:227 open/virt-v2v-open.pod:132
+msgid "FILES"
+msgstr "FILER"
 
 #. type: =item
 #: docs/virt-v2v.pod:1916 docs/virt-v2v.pod:1997
 msgid "F</usr/share/virtio-win>"
 msgstr "F</usr/share/virtio-win>"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1918
+msgid "(Optional)"
+msgstr "(Valfritt)"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1920
+msgid ""
+"If this directory is present, then virtio drivers for Windows guests will be"
+" found from this directory and installed in the guest during conversion."
+msgstr ""
+"Om katalogen finns hämtas virtio-drivrutiner för Windows-gäster därifrån och"
+" installeras i gästen under konverteringen."
+
+#. type: =head1
+#: docs/virt-v2v.pod:1926 in-place/virt-v2v-in-place.pod:272
+#: inspector/virt-v2v-inspector.pod:231 open/virt-v2v-open.pod:136
+msgid "ENVIRONMENT VARIABLES"
+msgstr "MILJÖVARIABLER"
 
 #. type: =item
 #: docs/virt-v2v.pod:1930
@@ -12547,40 +14525,196 @@ msgstr "C<VIRT_V2V_TMPDIR>"
 msgid "C<LIBGUESTFS_CACHEDIR>"
 msgstr "C<LIBGUESTFS_CACHEDIR>"
 
+#. type: textblock
+#: docs/virt-v2v.pod:1934
+msgid ""
+"Location of the temporary directory used for the potentially large temporary"
+" overlay file.  If neither environment variable is set then F</var/tmp> is "
+"used."
+msgstr ""
+"Sökväg till den tillfälliga katalog som används för den potentiellt stora "
+"tillfälliga överlagringsfilen. Om ingen av miljövariablerna är inställd "
+"används F</var/tmp>."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1938
+msgid ""
+"To reliably ensure large temporary files are cleaned up (for example in case"
+" virt-v2v crashes) you should create a randomly named directory under "
+"F</var/tmp>, set C<VIRT_V2V_TMPDIR> to point to this directory, then when "
+"virt-v2v exits remove the directory."
+msgstr ""
+"För att säkert städa bort stora tillfälliga filer, till exempel om virt-v2v "
+"kraschar, bör du skapa en katalog med slumpmässigt namn under F</var/tmp>, "
+"låta C<VIRT_V2V_TMPDIR> peka på den och sedan ta bort katalogen när virt-v2v"
+" avslutas."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1943
+msgid "See the L</Disk space> section above."
+msgstr "Se avsnittet L</Disk space> ovan."
+
 #. type: =item
 #: docs/virt-v2v.pod:1945
 msgid "C<VIRT_TOOLS_DATA_DIR>"
 msgstr "C<VIRT_TOOLS_DATA_DIR>"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1947
+msgid ""
+"This can point to the directory containing data files used for Windows "
+"conversion."
+msgstr ""
+"Den här variabeln kan peka på katalogen med datafiler som används vid "
+"Windows-konvertering."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1950
+msgid ""
+"Normally you do not need to set this.  If not set, a compiled-in default "
+"will be used (something like F</usr/share/virt-tools>)."
+msgstr ""
+"Normalt behöver du inte ställa in den. Om den inte är inställd används ett "
+"inbyggt standardvärde, ungefär F</usr/share/virt-tools>."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1953
+msgid "This directory may contain the following files:"
+msgstr "Katalogen kan innehålla följande filer:"
 
 #. type: =item
 #: docs/virt-v2v.pod:1957
 msgid "F<rhsrvany.exe>"
 msgstr "F<rhsrvany.exe>"
 
+#. type: textblock
+#: docs/virt-v2v.pod:1959
+msgid "(Required when doing conversions of Windows guests)"
+msgstr "(Krävs vid konvertering av Windows-gäster)"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1961
+msgid ""
+"This is the RHSrvAny Windows binary, used to install a \"firstboot\" script "
+"in the guest during conversion of Windows guests."
+msgstr ""
+"Detta är Windows-binärfilen RHSrvAny, som används för att installera ett "
+"skript för första starten i gästen vid konvertering av Windows-gäster."
+
 #. type: =item
 #: docs/virt-v2v.pod:1966
 msgid "F<pnp_wait.exe>"
 msgstr "F<pnp_wait.exe>"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1968
+msgid "(Recommended when doing conversions of Windows guests)"
+msgstr "(Rekommenderas vid konvertering av Windows-gäster)"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1970
+msgid ""
+"This tool waits for newly installed Windows devices to become available "
+"before trying to configure them, for example to set network configuration.  "
+"It is part of the RHSrvAny project."
+msgstr ""
+"Verktyget väntar tills nyinstallerade Windows-enheter är tillgängliga innan "
+"det försöker konfigurera dem, till exempel för att ställa in nätverket. Det "
+"ingår i projektet RHSrvAny."
 
 #. type: =item
 #: docs/virt-v2v.pod:1974
 msgid "F<pvvxsvc.exe>"
 msgstr "F<pvvxsvc.exe>"
 
+#. type: textblock
+#: docs/virt-v2v.pod:1976
+msgid ""
+"This is a Windows binary shipped with SUSE VMDP, used to install a "
+"\"firstboot\" script in Windows guests.  It is an alternative to RHSrvAny."
+msgstr ""
+"Detta är en Windows-binärfil som levereras med SUSE VMDP och används för att"
+" installera ett skript för första starten i Windows-gäster. Den är ett "
+"alternativ till RHSrvAny."
+
 #. type: =item
 #: docs/virt-v2v.pod:1982
 msgid "C<VIRTIO_WIN>"
 msgstr "C<VIRTIO_WIN>"
+
+#. type: textblock
+#: docs/virt-v2v.pod:1984
+msgid ""
+"This is an override for where virtio drivers for Windows are searched for.  "
+"It can be a directory I<or> point to F<virtio-win.iso> (CD ROM image "
+"containing drivers)."
+msgstr ""
+"Anger en annan plats där virtio-drivrutiner för Windows söks. Det kan vara "
+"en katalog I<eller> en sökväg till F<virtio-win.iso> (en cd-avbildning med "
+"drivrutiner)."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1988
+msgid ""
+"If unset, then we look for drivers via whichever of these methods succeeds "
+"first:"
+msgstr ""
+"Om värdet saknas söker vi efter drivrutiner med den första av följande "
+"metoder som lyckas:"
 
 #. type: =item
 #: docs/virt-v2v.pod:1993
 msgid "F</usr/share/virtio-win/virtio-win.iso>"
 msgstr "F</usr/share/virtio-win/virtio-win.iso>"
 
+#. type: textblock
+#: docs/virt-v2v.pod:1995
+msgid "The ISO containing virtio drivers for Windows."
+msgstr "ISO-avbildningen med virtio-drivrutiner för Windows."
+
+#. type: textblock
+#: docs/virt-v2v.pod:1999
+msgid "The exploded tree of virtio drivers for Windows."
+msgstr "Katalogträdet med virtio-drivrutiner för Windows."
+
+#. type: textblock
+#: docs/virt-v2v.pod:2007
+msgid ""
+"For other environment variables, see L<guestfs(3)/ENVIRONMENT VARIABLES>."
+msgstr "För andra miljövariabler, se L<guestfs(3)/ENVIRONMENT VARIABLES>."
+
+#. type: =head1
+#: docs/virt-v2v.pod:2009
+msgid "OTHER TOOLS"
+msgstr "ANDRA VERKTYG"
+
 #. type: =item
 #: docs/virt-v2v.pod:2013
 msgid "L<engine-image-uploader(8)>"
 msgstr "L<engine-image-uploader(8)>"
+
+#. type: textblock
+#: docs/virt-v2v.pod:2015
+msgid ""
+"Variously called C<engine-image-uploader>, C<ovirt-image-uploader> or "
+"C<rhevm-image-uploader>, this tool allows you to copy a guest from one oVirt"
+" Export Storage Domain to another.  It only permits importing a guest that "
+"was previously exported from another oVirt instance."
+msgstr ""
+"Det här verktyget, som kallas C<engine-image-uploader>, C<ovirt-image-"
+"uploader> eller C<rhevm-image-uploader>, låter dig kopiera en gäst från en "
+"oVirt Export Storage Domain till en annan. Det tillåter endast import av en "
+"gäst som tidigare exporterats från en annan oVirt-instans."
+
+#. type: textblock
+#: docs/virt-v2v.pod:2022
+msgid ""
+"This script can be used to import guests that already run on KVM to oVirt.  "
+"For more information, see this blog posting by the author of virt-v2v:"
+msgstr ""
+"Det här skriptet kan användas för att importera gäster som redan körs på KVM"
+" till oVirt. Mer information finns i detta blogginlägg av virt-v2v:s "
+"författare:"
 
 #. type: textblock
 #: docs/virt-v2v.pod:2026
@@ -12610,10 +14744,225 @@ msgstr ""
 "ovirt.pl|http://git.annexia.org/?p=import-to-ovirt.git>, L<nbdkit(1)>, "
 "L<nbdkit-vddk-plugin(1)>, L<http://libguestfs.org/>."
 
+#. type: textblock
+#: docs/virt-v2v.pod:2054 in-place/virt-v2v-in-place.pod:289
+#: inspector/virt-v2v-inspector.pod:249 open/virt-v2v-open.pod:155
+msgid "Matthew Booth"
+msgstr "Matthew Booth"
+
+#. type: textblock
+#: docs/virt-v2v.pod:2056 in-place/virt-v2v-in-place.pod:291
+#: inspector/virt-v2v-inspector.pod:251 open/virt-v2v-open.pod:157
+msgid "Cédric Bosdonnat"
+msgstr "Cédric Bosdonnat"
+
+#. type: textblock
+#: docs/virt-v2v.pod:2062 in-place/virt-v2v-in-place.pod:297
+#: inspector/virt-v2v-inspector.pod:257 open/virt-v2v-open.pod:163
+msgid "Shahar Havivi"
+msgstr "Shahar Havivi"
+
+#. type: textblock
+#: docs/virt-v2v.pod:2074 in-place/virt-v2v-in-place.pod:309
+#: inspector/virt-v2v-inspector.pod:269 open/virt-v2v-open.pod:175
+msgid "Xiaodai Wang"
+msgstr "Xiaodai Wang"
+
+#. type: textblock
+#: docs/virt-v2v.pod:2078 in-place/virt-v2v-in-place.pod:313
+#: inspector/virt-v2v-inspector.pod:273 open/virt-v2v-open.pod:179
+msgid "Tingting Zheng"
+msgstr "Tingting Zheng"
+
+#. type: textblock
+#: in-place/virt-v2v-in-place.pod:3
+msgid "virt-v2v-in-place - Convert a guest to use KVM in-place"
+msgstr "virt-v2v-in-place – konvertera en gäst på plats för körning med KVM"
+
+#. type: verbatim
+#: in-place/virt-v2v-in-place.pod:7
+#, no-wrap
+msgid ""
+" virt-v2v-in-place -i disk [other -i* options]\n"
+"                   [virt-customize options]\n"
+"                   filename\n"
+"                   [-O output.xml]\n"
+"\n"
+msgstr ""
+" virt-v2v-in-place -i disk [other -i* options]\n"
+"                   [virt-customize options]\n"
+"                   filename\n"
+"                   [-O output.xml]\n"
+"\n"
+
+#. type: verbatim
+#: in-place/virt-v2v-in-place.pod:12
+#, no-wrap
+msgid ""
+" virt-v2v-in-place -i libvirt|libvirtxml [other -i* options]\n"
+"                   [virt-customize options]\n"
+"                   guest\n"
+"                   [-O output.xml]\n"
+"\n"
+msgstr ""
+" virt-v2v-in-place -i libvirt|libvirtxml [other -i* options]\n"
+"                   [virt-customize options]\n"
+"                   guest\n"
+"                   [-O output.xml]\n"
+"\n"
+
+#. type: textblock
+#: in-place/virt-v2v-in-place.pod:19
+msgid ""
+"Virt-v2v-in-place converts a single guest from a foreign hypervisor to run "
+"on KVM.  It does this conversion in place, modifying the original disk."
+msgstr ""
+"Virt-v2v-in-place konverterar en enskild gäst från en annan hypervisor för "
+"körning med KVM. Konverteringen sker på plats och ändrar originaldisken."
+
+#. type: textblock
+#: in-place/virt-v2v-in-place.pod:23
+msgid ""
+"This manual page only documents the differences between this tool and "
+"virt-v2v.  You should read L<virt-v2v(1)> first."
+msgstr ""
+"Den här manualsidan beskriver endast skillnaderna mellan verktyget och "
+"virt-v2v. Läs först L<virt-v2v(1)>."
+
+#. type: =head2
+#: in-place/virt-v2v-in-place.pod:26
+msgid "Selecting the input disk"
+msgstr "Val av indatadisk"
+
+#. type: textblock
+#: in-place/virt-v2v-in-place.pod:28
+msgid ""
+"You normally run virt-v2v with one or more I<-i*> options controlling the "
+"input mode.  Virt-v2v-in-place can only convert guests stored in local "
+"files."
+msgstr ""
+"Normalt kör du virt-v2v med ett eller flera I<-i*>-alternativ som styr "
+"indataläget. Virt-v2v-in-place kan endast konvertera gäster som lagras i "
+"lokala filer."
+
+#. type: textblock
+#: in-place/virt-v2v-in-place.pod:32
+msgid "This command will do an in-place conversion of F<filename.img>:"
+msgstr "Det här kommandot konverterar F<filename.img> på plats:"
+
+#. type: verbatim
+#: in-place/virt-v2v-in-place.pod:34
+#, no-wrap
+msgid ""
+" virt-v2v-in-place -i disk filename.img\n"
+"\n"
+msgstr ""
+" virt-v2v-in-place -i disk filename.img\n"
+"\n"
+
+#. type: textblock
+#: in-place/virt-v2v-in-place.pod:36
+msgid "If the guest has been copied to local libvirt then:"
+msgstr "Om gästen har kopierats till lokal libvirt:"
+
+#. type: verbatim
+#: in-place/virt-v2v-in-place.pod:38
+#, no-wrap
+msgid ""
+" virt-v2v-in-place -i libvirt guest\n"
+"\n"
+msgstr ""
+" virt-v2v-in-place -i libvirt guest\n"
+"\n"
+
+#. type: =head2
+#: in-place/virt-v2v-in-place.pod:40
+msgid "Output XML"
+msgstr "XML-utdata"
+
+#. type: textblock
+#: in-place/virt-v2v-in-place.pod:42
+msgid ""
+"Optionally use the I<-O> option to write post-conversion metadata about the "
+"guest to an XML file.  This is in the same format as "
+"L<virt-v2v-inspector(1)>.  This can be used, for example, to find out what "
+"operating system and firmware was found inside the guest during conversion."
+msgstr ""
+"Använd vid behov alternativet I<-O> för att skriva metadata om gästen efter "
+"konverteringen till en XML-fil. Formatet är detsamma som för "
+"L<virt-v2v-inspector(1)>. Detta kan till exempel användas för att ta reda på"
+" vilket operativsystem och vilken fast programvara som hittades i gästen "
+"under konverteringen."
+
+#. type: =head2
+#: in-place/virt-v2v-in-place.pod:48
+msgid "Exit code"
+msgstr "Avslutningskod"
+
+#. type: textblock
+#: in-place/virt-v2v-in-place.pod:50
+msgid ""
+"If virt-v2v-in-place fails it will return a non-zero (error) exit code.  In "
+"this case, the disk image will be in an B<unknown, possibly corrupted "
+"state>."
+msgstr ""
+"Om virt-v2v-in-place misslyckas returneras en avslutningskod som inte är "
+"noll (fel). I så fall är diskavbildningen i ett B<okänt, möjligen skadat "
+"tillstånd>."
+
+#. type: textblock
+#: in-place/virt-v2v-in-place.pod:54
+msgid ""
+"If the image contains important information you should ensure you have a "
+"backup before trying a virt-v2v-in-place conversion.  And you should check "
+"the exit code is zero before using the disk image after a conversion."
+msgstr ""
+"Om avbildningen innehåller viktig information bör du se till att ha en "
+"säkerhetskopia innan du försöker konvertera den med virt-v2v-in-place. "
+"Kontrollera också att avslutningskoden är noll innan du använder "
+"diskavbildningen efter en konvertering."
+
+#. type: textblock
+#: in-place/virt-v2v-in-place.pod:73
+msgid ""
+"In this mode you can read a virtual machine disk image with no metadata.  "
+"virt-v2v tries to guess the best default metadata.  This is usually adequate"
+" but you can get finer control (eg. of memory and vCPUs) by using I<-i "
+"libvirtxml> instead.  Only guests that use a single disk can be imported "
+"this way."
+msgstr ""
+"I det här läget kan du läsa en virtuell maskins diskavbildning utan "
+"metadata. Virt-v2v försöker gissa lämpliga standardmetadata. Det räcker "
+"oftast, men du kan få bättre kontroll över exempelvis minne och virtuella "
+"processorer genom att använda I<-i libvirtxml> i stället. Endast gäster med "
+"en enda disk kan importeras på det här sättet."
+
+#. type: textblock
+#: in-place/virt-v2v-in-place.pod:105
+msgid "Only local libvirt connections to locally stored disks can be used."
+msgstr ""
+"Endast lokala libvirt-anslutningar till lokalt lagrade diskar kan användas."
+
+#. type: =item
+#: in-place/virt-v2v-in-place.pod:128
+msgid "B<-O> output.xml"
+msgstr "B<-O> output.xml"
+
 #. type: =item
 #: in-place/virt-v2v-in-place.pod:130 inspector/virt-v2v-inspector.pod:141
 msgid "B<-O ->"
 msgstr "B<-O ->"
+
+#. type: textblock
+#: in-place/virt-v2v-in-place.pod:132
+msgid ""
+"If this option is present, write post-conversion metadata about the guest to"
+" the named XML file, or to stdout if I<-O -> is used.  This is in the same "
+"format as L<virt-v2v-inspector(1)>."
+msgstr ""
+"Om alternativet anges skrivs metadata om gästen efter konverteringen till "
+"den angivna XML-filen, eller till standardutdata om I<-O -> används. "
+"Formatet är detsamma som för L<virt-v2v-inspector(1)>."
 
 #. type: =item
 #: in-place/virt-v2v-in-place.pod:161 inspector/virt-v2v-inspector.pod:181
@@ -12651,6 +15000,87 @@ msgid "B<--root> ..."
 msgstr "B<--root> ..."
 
 #. type: textblock
+#: in-place/virt-v2v-in-place.pod:205 inspector/virt-v2v-inspector.pod:223
+#: open/virt-v2v-open.pod:122
+msgid "These options work in the same way as the equivalent virt-v2v options."
+msgstr ""
+"Dessa alternativ fungerar på samma sätt som motsvarande alternativ för "
+"virt-v2v."
+
+#. type: =head2
+#: in-place/virt-v2v-in-place.pod:247
+msgid "Disk checksum"
+msgstr "Diskens kontrollsumma"
+
+#. type: textblock
+#: in-place/virt-v2v-in-place.pod:249
+msgid ""
+"The optional E<lt>checksumE<gt> field specifies the expected hash of the "
+"corresponding disk.  It can be specified by management tools in order to do "
+"end-to-end data integrity checks."
+msgstr ""
+"Det valfria fältet E<lt>checksumE<gt> anger den förväntade kontrollsumman "
+"för motsvarande disk. Hanteringsverktyg kan ange det för att kontrollera "
+"dataintegriteten från början till slut."
+
+#. type: textblock
+#: in-place/virt-v2v-in-place.pod:253
+msgid ""
+"Note this is the checksum of the raw format content of the disk.  If the "
+"disk is in a container format (eg. qcow2) it is the checksum of the content,"
+" I<not> of the container."
+msgstr ""
+"Observera att detta är kontrollsumman för diskens innehåll i råformat. Om "
+"disken har ett behållarformat (t.ex. qcow2) gäller kontrollsumman "
+"innehållet, I<inte> behållaren."
+
+#. type: textblock
+#: in-place/virt-v2v-in-place.pod:257
+msgid "The checksum method attribute can be C<md5>, C<sha256> or C<sha512>."
+msgstr ""
+"Attributet för kontrollsummans metod kan vara C<md5>, C<sha256> eller "
+"C<sha512>."
+
+#. type: textblock
+#: in-place/virt-v2v-in-place.pod:259
+msgid ""
+"The fail attribute can be C<error> to fail the conversion if the checksum "
+"does not match; C<warn> to print a warning but continue; C<ignore> to ignore"
+" the checksum and not even compute it; or C<print> to print the actual "
+"checksum and continue.  The default is C<fail=warn>."
+msgstr ""
+"Attributet fail kan vara C<error> för att avbryta konverteringen om "
+"kontrollsumman inte stämmer, C<warn> för att varna och fortsätta, C<ignore> "
+"för att ignorera kontrollsumman utan att ens beräkna den eller C<print> för "
+"att skriva ut den faktiska kontrollsumman och fortsätta. Standardvärdet är "
+"C<fail=warn>."
+
+#. type: textblock
+#: in-place/virt-v2v-in-place.pod:265
+msgid ""
+"Computing the checksum of a remote (eg HTTP) source can be slow and "
+"expensive."
+msgstr ""
+"Att beräkna kontrollsumman för en fjärrkälla (t.ex. HTTP) kan vara långsamt "
+"och kostsamt."
+
+#. type: textblock
+#: in-place/virt-v2v-in-place.pod:270 inspector/virt-v2v-inspector.pod:229
+#: open/virt-v2v-open.pod:134
+msgid "Files used are the same as for virt-v2v.  See L<virt-v2v(1)/FILES>."
+msgstr "Samma filer används som för virt-v2v. Se L<virt-v2v(1)/FILES>."
+
+#. type: textblock
+#: in-place/virt-v2v-in-place.pod:274 inspector/virt-v2v-inspector.pod:233
+#: open/virt-v2v-open.pod:138
+msgid ""
+"Environment variables used are the same as for virt-v2v.  See "
+"L<virt-v2v(1)/ENVIRONMENT VARIABLES>."
+msgstr ""
+"Samma miljövariabler används som för virt-v2v. Se L<virt-v2v(1)/ENVIRONMENT "
+"VARIABLES>."
+
+#. type: textblock
 #: in-place/virt-v2v-in-place.pod:279
 msgid ""
 "L<virt-v2v(1)>, L<virt-p2v(1)>, L<guestfs(3)>, L<guestfish(1)>, L<qemu-"
@@ -12658,6 +15088,45 @@ msgid ""
 msgstr ""
 "L<virt-v2v(1)>, L<virt-p2v(1)>, L<guestfs(3)>, L<guestfish(1)>, L<qemu-"
 "img(1)>, L<nbdkit(1)>, L<http://libguestfs.org/>."
+
+#. type: textblock
+#: inspector/virt-v2v-inspector.pod:3
+msgid ""
+"virt-v2v-inspector - Estimate disk space needed before virt-v2v conversion"
+msgstr ""
+"virt-v2v-inspector – uppskatta diskutrymmet som behövs före konvertering med"
+" virt-v2v"
+
+#. type: verbatim
+#: inspector/virt-v2v-inspector.pod:7
+#, no-wrap
+msgid ""
+" virt-v2v-inspector [-i* options]\n"
+"                    [virt-customize options]\n"
+"                    guest\n"
+"                    [-O output.xml]\n"
+"\n"
+msgstr ""
+" virt-v2v-inspector [-i* options]\n"
+"                    [virt-customize options]\n"
+"                    guest\n"
+"                    [-O output.xml]\n"
+"\n"
+
+#. type: textblock
+#: inspector/virt-v2v-inspector.pod:14
+msgid ""
+"Virt-v2v-inspector is a companion tool for L<virt-v2v(1)> which can be used "
+"before conversion to estimate the number of output disks and disk space that"
+" will be required to complete the virt-v2v conversion.  The common use for "
+"this is to preallocate target disks on management systems that need this "
+"(like Kubevirt)."
+msgstr ""
+"Virt-v2v-inspector är ett verktyg som hör till L<virt-v2v(1)> och kan "
+"användas före konverteringen för att uppskatta antalet utdatadiskar och det "
+"diskutrymme som behövs för att slutföra konverteringen. Det används ofta för"
+" att förallokera måldiskar på hanteringssystem som kräver det, till exempel "
+"Kubevirt."
 
 #. type: textblock
 #: inspector/virt-v2v-inspector.pod:20
@@ -12670,10 +15139,264 @@ msgstr ""
 "alternativen för I<-i*> som är desamma som i virt-v2v. Läs först "
 "L<virt-v2v(1)>."
 
+#. type: =head2
+#: inspector/virt-v2v-inspector.pod:24 open/virt-v2v-open.pod:46
+msgid "Selecting the input guest"
+msgstr "Val av indatagäst"
+
+#. type: textblock
+#: inspector/virt-v2v-inspector.pod:26
+msgid ""
+"You can run virt-v2v-inspector with the same I<-i*> options as virt-v2v.  "
+"(Don't use any I<-o*> options).  This will select the guest that you want to"
+" estimate."
+msgstr ""
+"Du kan köra virt-v2v-inspector med samma I<-i*>-alternativ som virt-v2v. "
+"(Använd inga I<-o*>-alternativ.) Detta väljer den gäst du vill göra en "
+"uppskattning för."
+
+#. type: textblock
+#: inspector/virt-v2v-inspector.pod:30
+msgid ""
+"For example to estimate the space required for a guest in a stored local "
+"disk called F<filename.img> you could do:"
+msgstr ""
+"För att uppskatta utrymmet för en gäst som finns på den lokala disken "
+"F<filename.img> kan du till exempel köra:"
+
+#. type: verbatim
+#: inspector/virt-v2v-inspector.pod:33
+#, no-wrap
+msgid ""
+" virt-v2v-inspector -i disk filename.img\n"
+"\n"
+msgstr ""
+" virt-v2v-inspector -i disk filename.img\n"
+"\n"
+
+#. type: =head2
+#: inspector/virt-v2v-inspector.pod:35
+msgid "Output"
+msgstr "Utdata"
+
+#. type: textblock
+#: inspector/virt-v2v-inspector.pod:37
+msgid "The output from this tool is an XML document."
+msgstr "Utdata från verktyget är ett XML-dokument."
+
+#. type: textblock
+#: inspector/virt-v2v-inspector.pod:43
+msgid ""
+"Fields which are annotated with an C<estimated='true'> attribute are "
+"estimated.  Virt-v2v cannot always know exactly the final size of some "
+"things, such as the exact real size of the output disk, since there might be"
+" small perturbations between runs.  Estimates are usually very close to the "
+"final values."
+msgstr ""
+"Fält med attributet C<estimated='true'> är uppskattningar. Virt-v2v kan inte"
+" alltid veta den exakta slutliga storleken på allt, till exempel "
+"utdatasdiskens faktiska storlek, eftersom små variationer kan förekomma "
+"mellan körningar. Uppskattningarna ligger vanligtvis mycket nära "
+"slutvärdena."
+
+#. type: textblock
+#: inspector/virt-v2v-inspector.pod:51
+msgid "Numbers representing sizes are always given in bytes."
+msgstr "Storlekar anges alltid i byte."
+
+#. type: textblock
+#: inspector/virt-v2v-inspector.pod:55
+msgid ""
+"By default the output is written to stdout.  This is useful when using the "
+"program interactively.  However if you want to use this tool from another "
+"program it is better to send the output to a specific file using I<-O "
+"output.xml>"
+msgstr ""
+"Som standard skrivs utdata till standardutdata. Det är användbart när "
+"programmet körs interaktivt. Om du vill använda verktyget från ett annat "
+"program är det dock bättre att skriva till en viss fil med I<-O output.xml>."
+
+#. type: verbatim
+#: inspector/virt-v2v-inspector.pod:62
+#, no-wrap
+msgid ""
+" <?xml version='1.0' encoding='utf-8'?>\n"
+" <v2v-inspection>\n"
+"   <program>virt-v2v-inspector</program>\n"
+"   <package>virt-v2v</package>\n"
+"   <version>2.1.9</version>\n"
+"\n"
+msgstr ""
+" <?xml version='1.0' encoding='utf-8'?>\n"
+" <v2v-inspection>\n"
+"   <program>virt-v2v-inspector</program>\n"
+"   <package>virt-v2v</package>\n"
+"   <version>2.1.9</version>\n"
+"\n"
+
+#. type: textblock
+#: inspector/virt-v2v-inspector.pod:68
+msgid ""
+"The E<lt>programE<gt>, E<lt>packageE<gt> and E<lt>versionE<gt> elements "
+"refer to the current version of virt-v2v-inspector and are useful for "
+"debugging.  Make sure you use the same version of virt-v2v-inspector and "
+"virt-v2v."
+msgstr ""
+"Elementen E<lt>programE<gt>, E<lt>packageE<gt> och E<lt>versionE<gt> avser "
+"den aktuella versionen av virt-v2v-inspector och är användbara vid "
+"felsökning. Se till att använda samma version av virt-v2v-inspector och "
+"virt-v2v."
+
+#. type: verbatim
+#: inspector/virt-v2v-inspector.pod:73
+#, no-wrap
+msgid ""
+"   <disks>\n"
+"     <disk index='0'>\n"
+"       <virtual-size>6442450944</virtual-size>\n"
+"       <allocated estimated='true'>1400897536</allocated>\n"
+"     </disk>\n"
+"     <disk index='1'>\n"
+"       <virtual-size>6442450944</virtual-size>\n"
+"       <allocated estimated='true'>45131520</allocated>\n"
+"     </disk>\n"
+"   </disks>\n"
+"\n"
+msgstr ""
+"   <disks>\n"
+"     <disk index='0'>\n"
+"       <virtual-size>6442450944</virtual-size>\n"
+"       <allocated estimated='true'>1400897536</allocated>\n"
+"     </disk>\n"
+"     <disk index='1'>\n"
+"       <virtual-size>6442450944</virtual-size>\n"
+"       <allocated estimated='true'>45131520</allocated>\n"
+"     </disk>\n"
+"   </disks>\n"
+"\n"
+
+#. type: textblock
+#: inspector/virt-v2v-inspector.pod:84
+msgid ""
+"The E<lt>disksE<gt> element lists information about each guest disk.  The "
+"example virtual machine above has two disks.  E<lt>virtual-sizeE<gt> "
+"describes the size of the disk as seen from inside the guest, while "
+"E<lt>allocatedE<gt> is an estimate of how much storage will be needed on the"
+" host after conversion.  This is assuming you use S<I<-oa sparse>> - see the"
+" notes below."
+msgstr ""
+"Elementet E<lt>disksE<gt> listar information om varje gästdisk. Den "
+"virtuella maskinen ovan har två diskar. E<lt>virtual-sizeE<gt> beskriver "
+"diskens storlek inifrån gästen, medan E<lt>allocatedE<gt> är en uppskattning"
+" av hur mycket lagringsutrymme som behövs på värden efter konverteringen. "
+"Detta förutsätter att du använder S<I<-oa sparse>>. Se anmärkningarna nedan."
+
+#. type: verbatim
+#: inspector/virt-v2v-inspector.pod:91
+#, no-wrap
+msgid ""
+"   <operatingsystem>\n"
+"     <name>linux</name>\n"
+"     <distro>fedora</distro>\n"
+"     <osinfo>fedora32</osinfo>\n"
+"     <arch>x86_64</arch>\n"
+"     [...]\n"
+"   </operatingsystem>\n"
+"\n"
+msgstr ""
+"   <operatingsystem>\n"
+"     <name>linux</name>\n"
+"     <distro>fedora</distro>\n"
+"     <osinfo>fedora32</osinfo>\n"
+"     <arch>x86_64</arch>\n"
+"     [...]\n"
+"   </operatingsystem>\n"
+"\n"
+
+#. type: textblock
+#: inspector/virt-v2v-inspector.pod:99
+msgid ""
+"The E<lt>operatingsystemE<gt> element lists information about the guest "
+"operating system gleaned during conversion, in a manner similar to the "
+"L<virt-inspector(1)> tool from guestfs-tools."
+msgstr ""
+"Elementet E<lt>operatingsystemE<gt> listar information om gästens "
+"operativsystem som hämtats under konverteringen, på ett sätt som liknar "
+"verktyget L<virt-inspector(1)> från guestfs-tools."
+
+#. type: =head2
+#: inspector/virt-v2v-inspector.pod:103
+msgid "Output allocation mode and output format"
+msgstr "Allokeringsläge och format för utdata"
+
+#. type: textblock
+#: inspector/virt-v2v-inspector.pod:105
+msgid ""
+"Virt-v2v supports selecting the output allocation mode (I<-oa> option)  and "
+"output format (I<-of> option, eg. S<I<-of qcow2>>).  Since it is difficult "
+"to predict the effect of these options on the actual space occupied by the "
+"final image this tool does not account for them."
+msgstr ""
+"Virt-v2v stöder val av allokeringsläge (alternativet I<-oa>) och "
+"utdataformat (alternativet I<-of>, t.ex. S<I<-of qcow2>>). Eftersom det är "
+"svårt att förutsäga hur dessa alternativ påverkar det faktiska utrymme som "
+"den slutliga avbildningen tar upp tar verktyget inte hänsyn till dem."
+
+#. type: textblock
+#: inspector/virt-v2v-inspector.pod:110
+msgid "As a rule of thumb:"
+msgstr "Som tumregel gäller följande."
+
+#. type: =item
+#: inspector/virt-v2v-inspector.pod:114
+msgid "S<virt-v2v -oa preallocated>"
+msgstr "S<virt-v2v -oa preallocated>"
+
+#. type: textblock
+#: inspector/virt-v2v-inspector.pod:116
+msgid ""
+"causes the disk images on the target to consume their full virtual size "
+"(excluding the effect of zero allocations will depends so much on the "
+"underlying storage that it is often hard even for experts to predict)."
+msgstr ""
+"gör att diskavbildningarna på målet tar upp hela sin virtuella storlek. "
+"Effekten av nollallokeringar beror så mycket på den underliggande lagringen "
+"att den ofta är svår även för experter att förutsäga."
+
+#. type: =item
+#: inspector/virt-v2v-inspector.pod:121
+msgid "S<virt-v2v -of qcow2>"
+msgstr "S<virt-v2v -of qcow2>"
+
+#. type: textblock
+#: inspector/virt-v2v-inspector.pod:123
+msgid ""
+"uses the QCOW2 format where supported which means that the apparent size of "
+"the file will be equal to its sparse size, but otherwise should not affect "
+"estimates very much."
+msgstr ""
+"använder QCOW2-formatet där det stöds, vilket innebär att filens skenbara "
+"storlek motsvarar dess glesa storlek, men bör i övrigt inte påverka "
+"uppskattningarna särskilt mycket."
+
 #. type: =item
 #: inspector/virt-v2v-inspector.pod:137
 msgid "B<-O> F<output.xml>"
 msgstr "B<-O> F<output.xml>"
+
+#. type: textblock
+#: inspector/virt-v2v-inspector.pod:139
+msgid "Write the output to a file called F<output.xml>."
+msgstr "Skriv utdata till en fil med namnet F<output.xml>."
+
+#. type: textblock
+#: inspector/virt-v2v-inspector.pod:143
+msgid ""
+"Write the output to stdout.  This is also the default if the I<-O> option is"
+" omitted."
+msgstr ""
+"Skriv utdata till standardutdata. Detta är också standard om alternativet "
+"I<-O> utelämnas."
 
 #. type: =item
 #: inspector/virt-v2v-inspector.pod:162 open/virt-v2v-open.pod:93
@@ -12706,6 +15429,15 @@ msgid "B<-it> ..."
 msgstr "B<-it> ..."
 
 #. type: textblock
+#: inspector/virt-v2v-inspector.pod:174
+msgid ""
+"All of the I<-i*> options supported by virt-v2v and also supported by "
+"virt-v2v-inspector."
+msgstr ""
+"Alla I<-i*>-alternativ som stöds av virt-v2v stöds också av "
+"virt-v2v-inspector."
+
+#. type: textblock
 #: inspector/virt-v2v-inspector.pod:238
 msgid ""
 "L<virt-v2v(1)>, L<virt-p2v(1)>, L<virt-inspector(1)>, L<guestfs(3)>, "
@@ -12715,6 +15447,97 @@ msgstr ""
 "L<guestfish(1)>, L<qemu-img(1)>, L<nbdkit(1)>, L<http://libguestfs.org/>."
 
 #. type: textblock
+#: open/virt-v2v-open.pod:3
+msgid "virt-v2v-open - Open the virt-v2v input and run a program on it"
+msgstr "virt-v2v-open – öppna virt-v2v:s indata och kör ett program på dem"
+
+#. type: verbatim
+#: open/virt-v2v-open.pod:7
+#, no-wrap
+msgid ""
+" virt-v2v-open [-i* options] guest --run 'program [--options] @@'\n"
+"\n"
+msgstr ""
+" virt-v2v-open [-i* options] guest --run 'program [--options] @@'\n"
+"\n"
+
+#. type: verbatim
+#: open/virt-v2v-open.pod:9
+#, no-wrap
+msgid ""
+" virt-v2v-open -i disk guest.img --run 'virt-inspector --format=raw @@'\n"
+"\n"
+msgstr ""
+" virt-v2v-open -i disk guest.img --run 'virt-inspector --format=raw @@'\n"
+"\n"
+
+#. type: verbatim
+#: open/virt-v2v-open.pod:11
+#, no-wrap
+msgid ""
+" virt-v2v-open -i disk guest.img --run 'guestfish --ro --format=raw @@ -i'\n"
+"\n"
+msgstr ""
+" virt-v2v-open -i disk guest.img --run 'guestfish --ro --format=raw @@ -i'\n"
+"\n"
+
+#. type: textblock
+#: open/virt-v2v-open.pod:15
+msgid ""
+"Virt-v2v-open is a companion tool for L<virt-v2v(1)> and "
+"L<virt-v2v-inspector(1)> which can be used before conversion to open the "
+"input side of virt-v2v and run a program."
+msgstr ""
+"Virt-v2v-open är ett verktyg som hör till L<virt-v2v(1)> och "
+"L<virt-v2v-inspector(1)> och kan användas före konverteringen för att öppna "
+"virt-v2v:s indatasida och köra ett program."
+
+#. type: textblock
+#: open/virt-v2v-open.pod:19
+msgid ""
+"Some uses for this include running L<virt-inspector(1)> directly on the "
+"source guest to find source operating systems (to use with the virt-v2v "
+"I<--root> option).  Or running guestfish to take a look inside the source "
+"guest before conversion.  You can follow that by running "
+"L<virt-v2v-inspector(1)> to estimate how much space would be needed to "
+"convert that guest, and if conversion of the guest is possible."
+msgstr ""
+"Du kan till exempel köra L<virt-inspector(1)> direkt på källgästen för att "
+"hitta källans operativsystem (för användning med alternativet I<--root> i "
+"virt-v2v). Du kan också köra guestfish för att undersöka källgästen före "
+"konverteringen. Kör sedan L<virt-v2v-inspector(1)> för att uppskatta hur "
+"mycket utrymme som behövs för att konvertera gästen och om den går att "
+"konvertera."
+
+#. type: textblock
+#: open/virt-v2v-open.pod:27
+msgid ""
+"This manual page only documents the program options, not all of the I<-i*> "
+"options which are the same as virt-v2v.  You should read L<virt-v2v(1)> "
+"first."
+msgstr ""
+"Den här manualsidan beskriver endast programalternativen. Alla "
+"I<-i*>-alternativ är desamma som för virt-v2v. Läs först L<virt-v2v(1)>."
+
+#. type: textblock
+#: open/virt-v2v-open.pod:31
+msgid "Notes:"
+msgstr "Anmärkningar"
+
+#. type: textblock
+#: open/virt-v2v-open.pod:37
+msgid ""
+"The source guest is always opened read-only.  You will not be able to make "
+"persistent changes."
+msgstr ""
+"Källgästen öppnas alltid skrivskyddat. Du kan inte göra bestående ändringar."
+
+#. type: textblock
+#: open/virt-v2v-open.pod:42
+msgid "L<virt-inspector(1)> can be used directly on local disk images."
+msgstr "L<virt-inspector(1)> kan användas direkt på lokala diskavbildningar."
+
+#. type: textblock
 #: open/virt-v2v-open.pod:48
 msgid ""
 "You can run virt-v2v-open with the same I<-i*> options as virt-v2v.  (Don't "
@@ -12722,6 +15545,85 @@ msgid ""
 msgstr ""
 "Du kan köra virt-v2v-open med samma I<-i*>-alternativ som virt-v2v. (Använd "
 "inga I<-o*>-alternativ.) Det väljer gästen som du vill öppna."
+
+#. type: =head2
+#: open/virt-v2v-open.pod:52
+msgid "Running the program"
+msgstr "Körning av programmet"
+
+#. type: textblock
+#: open/virt-v2v-open.pod:54
+msgid ""
+"On the command line, put the program that you want to run on the source "
+"guest and any other parameters that program needs into the I<--run> "
+"parameter.  C<@@> in the parameter is substituted with I<-a DISK ...> for "
+"each source disk, in a way which is compatible with L<virt-inspector(1)> and"
+" L<guestfish(1)>."
+msgstr ""
+"Ange programmet du vill köra på källgästen och dess övriga parametrar i "
+"parametern I<--run> på kommandoraden. C<@@> i parametern ersätts med I<-a "
+"DISK ...> för varje källdisk på ett sätt som är kompatibelt med L<virt-"
+"inspector(1)> och L<guestfish(1)>."
+
+#. type: verbatim
+#: open/virt-v2v-open.pod:60
+#, no-wrap
+msgid ""
+" virt-v2v-open [-i ...] guest \\\n"
+"               --run 'virt-inspector --format=raw @@ > output.xml'\n"
+"\n"
+msgstr ""
+" virt-v2v-open [-i ...] guest \\\n"
+"               --run 'virt-inspector --format=raw @@ > output.xml'\n"
+"\n"
+
+#. type: verbatim
+#: open/virt-v2v-open.pod:63
+#, no-wrap
+msgid ""
+" virt-v2v-open [-i ...] guest \\\n"
+"               --run 'guestfish --ro --format=raw @@ -i'\n"
+"\n"
+msgstr ""
+" virt-v2v-open [-i ...] guest \\\n"
+"               --run 'guestfish --ro --format=raw @@ -i'\n"
+"\n"
+
+#. type: verbatim
+#: open/virt-v2v-open.pod:66
+#, no-wrap
+msgid ""
+" virt-v2v-open [-i ...] guest \\\n"
+"               --run 'guestfish --ro --format=raw @@ run : list-filesystems'\n"
+"\n"
+msgstr ""
+" virt-v2v-open [-i ...] guest \\\n"
+"               --run 'guestfish --ro --format=raw @@ run : list-filesystems'\n"
+"\n"
+
+#. type: textblock
+#: open/virt-v2v-open.pod:105
+msgid ""
+"All of the I<-i*> options supported by virt-v2v are also supported by "
+"virt-v2v-open."
+msgstr ""
+"Alla I<-i*>-alternativ som stöds av virt-v2v stöds också av virt-v2v-open."
+
+#. type: =item
+#: open/virt-v2v-open.pod:124
+msgid "B<--run> COMMAND"
+msgstr "B<--run> KOMMANDO"
+
+#. type: textblock
+#: open/virt-v2v-open.pod:126
+msgid ""
+"The command that you want to run on the source guest.  C<@@> in the command "
+"is substituted with a list of I<-a DISK> options that is compatible with "
+"virt-inspector and guestfish."
+msgstr ""
+"Kommandot som du vill köra på källgästen. C<@@> i kommandot ersätts med en "
+"lista över I<-a DISK>-alternativ som är kompatibel med virt-inspector och "
+"guestfish."
 
 #. type: textblock
 #: open/virt-v2v-open.pod:143
