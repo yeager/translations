@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:e96f7da167346a907445151573bbaea1:l:sv",
+    "source": "Parsing XML with Namespaces",
+    "previous": "Parsning av XML med namnrymder",
+    "proposal": "Parsning av XML med namnrymder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:64cf571b37991f1f8dc36ed0627d14fd:l:sv",
+    "source": "If the XML input has `namespaces <https://en.wikipedia.org/wiki/XML_namespace>`__, tags and attributes with prefixes in the form ``prefix:sometag`` get expanded to ``{uri}sometag`` where the *prefix* is replaced by the full *URI*. Also, if there is a `default namespace <https://www.w3.org/TR/xml-names/#defaulting>`__, that full URI gets prepended to all of the non-prefixed tags.",
+    "previous": "Om XML-inmatningen har `namnrymder <https://en.wikipedia.org/wiki/XML_namespace>`__ expanderas taggar och attribut med prefix i formen ``prefix:sometag`` till ``{uri}sometag`` där *prefixet* ersätts av hela *URI*. Om det finns ett `default namespace <https://www.w3.org/TR/xml-names/#defaulting>`__ blir dessutom den fullständiga URI:n prefixad till alla icke-prefixerade taggar.",
+    "proposal": "Om XML-inmatningen har `namnrymder <https://en.wikipedia.org/wiki/XML_namespace>`__ expanderas taggar och attribut med prefix i formen ``prefix:sometag`` till ``{uri}sometag`` där *prefixet* ersätts av hela *URI*. Om det finns ett `default namespace <https://www.w3.org/TR/xml-names/#defaulting>`__ blir dessutom den fullständiga URI:n prefixad till alla icke-prefixerade taggar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:339f5db834aa52fb2821fe613526a4f6:l:sv",
+    "source": "Here is an XML example that incorporates two namespaces, one with the prefix \"fictional\" and the other serving as the default namespace:",
+    "previous": "Här är ett XML-exempel som innehåller två namnrymder, en med prefixet \"fictional\" och en som fungerar som standardnamnrymd:",
+    "proposal": "Här är ett XML-exempel som innehåller två namnrymder, en med prefixet \"fictional\" och en som fungerar som standardnamnrymd:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:42c7003c17562b14f3eaec4ef595c4ec:l:sv",
+    "source": "<?xml version=\"1.0\"?>\n<actors xmlns:fictional=\"http://characters.example.com\"\n        xmlns=\"http://people.example.com\">\n    <actor>\n        <name>John Cleese</name>\n        <fictional:character>Lancelot</fictional:character>\n        <fictional:character>Archie Leach</fictional:character>\n    </actor>\n    <actor>\n        <name>Eric Idle</name>\n        <fictional:character>Sir Robin</fictional:character>\n        <fictional:character>Gunther</fictional:character>\n        <fictional:character>Commander Clement</fictional:character>\n    </actor>\n</actors>",
+    "previous": "<?xml version=\"1.0\"?>\n<actors xmlns:fictional=\"http://characters.example.com\"\n        xmlns=\"http://people.example.com\">\n    <actor>\n        <name>John Cleese</name>\n        <fictional:character>Lancelot</fictional:character>\n        <fictional:character>Archie Leach</fictional:character>\n    </actor>\n    <actor>\n        <name>Eric Idle</name>\n        <fictional:character>Sir Robin</fictional:character>\n        <fictional:character>Gunther</fictional:character>\n        <fictional:character>Kommendörkapten Clement</fictional:character>\n    </actor>\n</actors>",
+    "proposal": "<?xml version=\"1.0\"?>\n<actors xmlns:fictional=\"http://characters.example.com\"\n        xmlns=\"http://people.example.com\">\n    <actor>\n        <name>John Cleese</name>\n        <fictional:character>Lancelot</fictional:character>\n        <fictional:character>Archie Leach</fictional:character>\n    </actor>\n    <actor>\n        <name>Eric Idle</name>\n        <fictional:character>Sir Robin</fictional:character>\n        <fictional:character>Gunther</fictional:character>\n        <fictional:character>Commander Clement</fictional:character>\n    </actor>\n</actors>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:9445e72b5055a1407c3c1beec771b95b:l:sv",
+    "source": "One way to search and explore this XML example is to manually add the URI to every tag or attribute in the xpath of a :meth:`~Element.find` or :meth:`~Element.findall`::",
+    "previous": "Ett sätt att söka och utforska detta XML-exempel är att manuellt lägga till URI:n till varje tagg eller attribut i xpath för en :meth:`~Element.find` eller :meth:`~Element.findall`::",
+    "proposal": "Ett sätt att söka och utforska detta XML-exempel är att manuellt lägga till URI:n till varje tagg eller attribut i xpath för en :meth:`~Element.find` eller :meth:`~Element.findall`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:51d3b4c58242118d5d04e5fff6e76541:l:sv",
+    "source": "A better way to search the namespaced XML example is to create a dictionary with your own prefixes and use those in the search functions::",
+    "previous": "Ett bättre sätt att söka i namespaced XML-exemplet är att skapa en ordbok med dina egna prefix och använda dem i sökfunktionerna::",
+    "proposal": "Ett bättre sätt att söka i XML-exemplet med namnrymder är att skapa en ordbok med dina egna prefix och använda dem i sökfunktionerna::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:906aa0744b366b912cda277364bd091f:l:sv",
+    "source": "These two approaches both output::",
+    "previous": "Dessa två metoder ger båda ut::",
+    "proposal": "Båda dessa metoder ger följande utdata::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:65f651a53a8f5b070c171bb795ae51fe:l:sv",
+    "source": "John Cleese\n |--> Lancelot\n |--> Archie Leach\nEric Idle\n |--> Sir Robin\n |--> Gunther\n |--> Commander Clement",
+    "previous": "John Cleese\n |--> Lancelot\n |--> Archie Leach\nEric Idle\n |--> Sir Robin\n |--> Gunther\n |--> Commander Clement",
+    "proposal": "John Cleese\n |--> Lancelot\n |--> Archie Leach\nEric Idle\n |--> Sir Robin\n |--> Gunther\n |--> Commander Clement",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:1130e58dcd1760bd19edaa1d38569544:l:sv",
+    "source": "XPath support",
+    "previous": "Stöd för XPath",
+    "proposal": "Stöd för XPath",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:1453388caed59d9370f52ffead43587a:l:sv",
+    "source": "This module provides limited support for `XPath expressions <https://www.w3.org/TR/xpath>`_ for locating elements in a tree.  The goal is to support a small subset of the abbreviated syntax; a full XPath engine is outside the scope of the module.",
+    "previous": "Den här modulen ger begränsat stöd för `XPath-uttryck <https://www.w3.org/TR/xpath>`_ för att hitta element i ett träd.  Målet är att stödja en liten delmängd av den förkortade syntaxen; en fullständig XPath-motor ligger utanför modulens omfattning.",
+    "proposal": "Den här modulen ger begränsat stöd för `XPath-uttryck <https://www.w3.org/TR/xpath>`_ för att hitta element i ett träd.  Målet är att stödja en liten delmängd av den förkortade syntaxen; en fullständig XPath-motor ligger utanför modulens omfattning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:81eeab9506186e2dca8faefa78d54067:l:sv",
+    "source": "Example",
+    "previous": "Exempel",
+    "proposal": "Exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:cb5b38e069f91cc61d1f3723e1578272:l:sv",
+    "source": "Here's an example that demonstrates some of the XPath capabilities of the module.  We'll be using the ``countrydata`` XML document from the :ref:`Parsing XML <elementtree-parsing-xml>` section::",
+    "previous": "Här är ett exempel som demonstrerar några av XPath-funktionerna i modulen.  Vi kommer att använda XML-dokumentet ``countrydata`` från :ref:`Parsing XML <elementtree-parsing-xml>` avsnittet::",
+    "proposal": "Här är ett exempel som demonstrerar några av XPath-funktionerna i modulen.  Vi kommer att använda XML-dokumentet ``countrydata`` från :ref:`Parsing XML <elementtree-parsing-xml>` -avsnittet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:777df93646c1f96d0f94fcbda7966ae3:l:sv",
+    "source": "import xml.etree.ElementTree as ET\n\nroot = ET.fromstring(countrydata)\n\n# Top-level elements\nroot.findall(\".\")\n\n# All 'neighbor' grand-children of 'country' children of the top-level\n# elements\nroot.findall(\"./country/neighbor\")\n\n# Nodes with name='Singapore' that have a 'year' child\nroot.findall(\".//year/..[@name='Singapore']\")\n\n# 'year' nodes that are children of nodes with name='Singapore'\nroot.findall(\".//*[@name='Singapore']/year\")\n\n# All 'neighbor' nodes that are the second child of their parent\nroot.findall(\".//neighbor[2]\")",
+    "previous": "import xml.etree.ElementTree as ET\n\nroot = ET.fromstring(countrydata)\n\n# Top-level elements\nroot.findall(\".\")\n\n# All 'neighbor' grand-children of 'country' children of the top-level\n# elements\nroot.findall(\"./country/neighbor\")\n\n# Nodes with name='Singapore' that have a 'year' child\nroot.findall(\".//year/..[@name='Singapore']\")\n\n# 'year' nodes that are children of nodes with name='Singapore'\nroot.findall(\".//*[@name='Singapore']/year\")\n\n# All 'neighbor' nodes that are the second child of their parent\nroot.findall(\".//neighbor[2]\")",
+    "proposal": "import xml.etree.ElementTree as ET\n\nroot = ET.fromstring(countrydata)\n\n# Top-level elements\nroot.findall(\".\")\n\n# All 'neighbor' grand-children of 'country' children of the top-level\n# elements\nroot.findall(\"./country/neighbor\")\n\n# Nodes with name='Singapore' that have a 'year' child\nroot.findall(\".//year/..[@name='Singapore']\")\n\n# 'year' nodes that are children of nodes with name='Singapore'\nroot.findall(\".//*[@name='Singapore']/year\")\n\n# All 'neighbor' nodes that are the second child of their parent\nroot.findall(\".//neighbor[2]\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:5f0bde361044a7a2a8598ee2ac3193a6:l:sv",
+    "source": "For XML with namespaces, use the usual qualified ``{namespace}tag`` notation::",
+    "previous": "För XML med namnrymder används den vanliga kvalificerade ``{namespace}tag``\\-notationen::",
+    "proposal": "För XML med namnrymder används den vanliga kvalificerade ``{namespace}tag``\\-notationen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:07a18573302a1c0bf18167d79f2b50f8:l:sv",
+    "source": "# All dublin-core \"title\" tags in the document\nroot.findall(\".//{http://purl.org/dc/elements/1.1/}title\")",
+    "previous": "# Alla dublin-core \"title\"-taggar i dokumentet\nroot.findall(\".//{http://purl.org/dc/elements/1.1/}title\")",
+    "proposal": "# Alla dublin-core \"title\"-taggar i dokumentet\nroot.findall(\".//{http://purl.org/dc/elements/1.1/}title\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:a4679e890b7287e68032a113cb23ed0f:l:sv",
+    "source": "Supported XPath syntax",
+    "previous": "XPath-syntax som stöds",
+    "proposal": "XPath-syntax som stöds",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:0a9eb00f90d0aaeefb2db060705c5c44:l:sv",
+    "source": "Syntax",
+    "previous": "Syntax",
+    "proposal": "Syntax",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:1820140b00401cc864fbf436d472811c:l:sv",
+    "source": "Meaning",
+    "previous": "Betydelse",
+    "proposal": "Betydelse",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:d2594f111cd0c3fb8501159e492c2e91:l:sv",
+    "source": "Selects all child elements with the given tag. For example, ``spam`` selects all child elements named ``spam``, and ``spam/egg`` selects all grandchildren named ``egg`` in all children named ``spam``.  ``{namespace}*`` selects all tags in the given namespace, ``{*}spam`` selects tags named ``spam`` in any (or no) namespace, and ``{}*`` only selects tags that are not in a namespace.",
+    "previous": "Väljer alla underordnade element med den angivna taggen. Exempelvis väljer ``spam`` alla underordnade element med namnet ``spam``, och ``spam/egg`` väljer alla barnbarn med namnet ``egg`` i alla underordnade element med namnet ``spam``.  ``{namespace}*`` väljer alla taggar i den angivna namnrymden, ``{*}spam`` väljer taggar med namnet ``spam`` i vilken (eller ingen) namnrymd som helst och ``{}*`` väljer bara taggar som inte finns i någon namnrymd.",
+    "proposal": "Väljer alla underordnade element med den angivna taggen. Exempelvis väljer ``spam`` alla underordnade element med namnet ``spam``, och ``spam/egg`` väljer alla barnbarn med namnet ``egg`` i alla underordnade element med namnet ``spam``.  ``{namespace}*`` väljer alla taggar i den angivna namnrymden, ``{*}spam`` väljer taggar med namnet ``spam`` i vilken (eller ingen) namnrymd som helst och ``{}*`` väljer bara taggar som inte finns i någon namnrymd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:4f6895d1bcf2185257d12f6d679ff33d:l:sv",
+    "source": "Support for star-wildcards was added.",
+    "previous": "Stöd för stjärn-wildcards har lagts till.",
+    "proposal": "Stöd för jokertecknet * har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:10a498d426e8096d1612e79293bc10a8:l:sv",
+    "source": "Selects all child elements, including comments and processing instructions.  For example, ``*/egg`` selects all grandchildren named ``egg``.",
+    "previous": "Väljer alla underordnade element, inklusive kommentarer och bearbetningsinstruktioner.  Exempel: ``*/egg`` väljer alla barnbarn med namnet ``egg``.",
+    "proposal": "Väljer alla underordnade element, inklusive kommentarer och bearbetningsinstruktioner.  Exempel: ``*/egg`` väljer alla barnbarn med namnet ``egg``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:ca0a1f283d9e9bdfa13f2723c9666db6:l:sv",
+    "source": "Selects the current node.  This is mostly useful at the beginning of the path, to indicate that it's a relative path.",
+    "previous": "Väljer den aktuella noden.  Detta är mest användbart i början av sökvägen för att ange att det är en relativ sökväg.",
+    "proposal": "Väljer den aktuella noden.  Detta är mest användbart i början av sökvägen för att ange att det är en relativ sökväg.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:14a87998d5bdee032a6ee7bda08fc990:l:sv",
+    "source": "Selects all subelements, on all levels beneath the current  element.  For example, ``.//egg`` selects all ``egg`` elements in the entire tree.",
+    "previous": "Väljer alla underelement på alla nivåer under det aktuella elementet.  Till exempel väljer ``.//egg`` alla ``egg``\\-element i hela trädet.",
+    "proposal": "Väljer alla underelement på alla nivåer under det aktuella elementet.  Till exempel väljer ``.//egg`` alla ``egg``\\-element i hela trädet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:4b482e94c91bd46854be8d797926839e:l:sv",
+    "source": "Selects the parent element.  Returns ``None`` if the path attempts to reach the ancestors of the start element (the element ``find`` was called on).",
+    "previous": "Väljer det överordnade elementet.  Returnerar ``None`` om sökvägen försöker nå förfäderna till startelementet (det element som ``find`` anropades på).",
+    "proposal": "Väljer det överordnade elementet.  Returnerar ``None`` om sökvägen försöker nå förfäderna till startelementet (det element som ``find`` anropades på).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:a49f079602b86bd6accedda0a867a539:l:sv",
+    "source": "Selects all elements that have the given attribute.",
+    "previous": "Väljer alla element som har det angivna attributet.",
+    "proposal": "Väljer alla element som har det angivna attributet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:91f351839a600a4a10aa0b3204b0fcbf:l:sv",
+    "source": "``[@attrib='value']``",
+    "previous": "``[@attrib='värde']``",
+    "proposal": "``[@attrib='value']``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:a15cb332789a37b31411773ca3e22932:l:sv",
+    "source": "Selects all elements for which the given attribute has the given value.  The value cannot contain quotes.",
+    "previous": "Väljer alla element för vilka det angivna attributet har det angivna värdet.  Värdet kan inte innehålla citattecken.",
+    "proposal": "Väljer alla element för vilka det angivna attributet har det angivna värdet.  Värdet kan inte innehålla citattecken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:98ba156d019de0f581bb39537e07b6be:l:sv",
+    "source": "``[@attrib!='value']``",
+    "previous": "``[@attrib!='värde']``",
+    "proposal": "``[@attrib!='value']``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:be6bd0aa790e7117250905c3e6ddb92e:l:sv",
+    "source": "Selects all elements for which the given attribute does not have the given value. The value cannot contain quotes.",
+    "previous": "Markerar alla element för vilka det angivna attributet inte har det angivna värdet. Värdet får inte innehålla citattecken.",
+    "proposal": "Väljer alla element för vilka det angivna attributet inte har det angivna värdet. Värdet får inte innehålla citattecken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:eb345fb66c280236e1ce6c703f4d542f:l:sv",
+    "source": "Selects all elements that have a child named ``tag``.  Only immediate children are supported.",
+    "previous": "Väljer alla element som har ett barn med namnet ``tag``.  Endast omedelbara barn stöds.",
+    "proposal": "Väljer alla element som har ett barn med namnet ``tag``.  Endast omedelbara barn stöds.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:e2ee8273b058053247ce47abd1faa63b:l:sv",
+    "source": "Selects all elements whose complete text content, including descendants, equals the given ``text``.",
+    "previous": "Väljer alla element vars fullständiga textinnehåll, inklusive ättlingar, är lika med den angivna ``texten``.",
+    "proposal": "Väljer alla element vars fullständiga textinnehåll, inklusive ättlingar, är lika med den angivna ``text``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:c42fc9d0016ca9d9bec7c428844c26d4:l:sv",
+    "source": "Selects all elements whose complete text content, including descendants, does not equal the given ``text``.",
+    "previous": "Väljer alla element vars fullständiga textinnehåll, inklusive ättlingar, inte är lika med den angivna ``texten``.",
+    "proposal": "Väljer alla element vars fullständiga textinnehåll, inklusive ättlingar, inte är lika med den angivna ``text``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:f0cd714b18de475e9e426ba19b6e33d3:l:sv",
+    "source": "Selects all elements that have a child named ``tag`` whose complete text content, including descendants, equals the given ``text``.",
+    "previous": "Väljer alla element som har ett barn med namnet ``tag`` vars fullständiga textinnehåll, inklusive ättlingar, är lika med den angivna ``texten``.",
+    "proposal": "Väljer alla element som har ett barn med namnet ``tag`` vars fullständiga textinnehåll, inklusive ättlingar, är lika med den angivna ``text``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:5d65cb80d90d4ecdace4ed55231b3ca0:l:sv",
+    "source": "Selects all elements that have a child named ``tag`` whose complete text content, including descendants, does not equal the given ``text``.",
+    "previous": "Väljer alla element som har ett barn med namnet ``tag`` vars fullständiga textinnehåll, inklusive ättlingar, inte motsvarar den angivna ``texten``.",
+    "proposal": "Väljer alla element som har ett barn med namnet ``tag`` vars fullständiga textinnehåll, inklusive ättlingar, inte motsvarar den angivna ``text``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:3a929489000814bb95ffbda6afdff406:l:sv",
+    "source": "Selects all elements that are located at the given position.  The position can be either an integer (1 is the first position), the expression ``last()`` (for the last position), or a position relative to the last position (e.g. ``last()-1``).",
+    "previous": "Väljer alla element som befinner sig på den angivna positionen.  Positionen kan vara antingen ett heltal (1 är den första positionen), uttrycket ``last()`` (för den sista positionen) eller en position relativt den sista positionen (t.ex. ``last()-1``).",
+    "proposal": "Väljer alla element som befinner sig på den angivna positionen.  Positionen kan vara antingen ett heltal (1 är den första positionen), uttrycket ``last()`` (för den sista positionen) eller en position relativt den sista positionen (t.ex. ``last()-1``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:fa37eee3087a3de38857bfbe7d47121e:l:sv",
+    "source": "Predicates (expressions within square brackets) must be preceded by a tag name, an asterisk, or another predicate.  ``position`` predicates must be preceded by a tag name.",
+    "previous": "Predikat (uttryck inom hakparentes) måste föregås av ett taggnamn, en asterisk eller ett annat predikat.  ``position``\\-predikaten måste föregås av ett taggnamn.",
+    "proposal": "Predikat (uttryck inom hakparentes) måste föregås av ett taggnamn, en asterisk eller ett annat predikat.  ``position``\\-predikaten måste föregås av ett taggnamn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:3dd42bfc8345e82c43b4a40a3426ec49:l:sv",
+    "source": "Reference",
+    "previous": "Referens",
+    "proposal": "Referens",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:8dfd532734d85658304ca3650119aa04:l:sv",
+    "source": "Functions",
+    "previous": "Funktioner",
+    "proposal": "Funktioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:f8b6eece8d3aa21c50bfd8578fbaf20b:l:sv",
+    "source": "`C14N 2.0 <https://www.w3.org/TR/xml-c14n2/>`_ transformation function.",
+    "previous": "`C14N 2.0 <https://www.w3.org/TR/xml-c14n2/>`_ transformationsfunktion.",
+    "proposal": "`C14N 2.0 <https://www.w3.org/TR/xml-c14n2/>`_ transformationsfunktion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:8aed1ec178fcb08440b735f9fc3d18fa:l:sv",
+    "source": "Canonicalization is a way to normalise XML output in a way that allows byte-by-byte comparisons and digital signatures.  It reduces the freedom that XML serializers have and instead generates a more constrained XML representation.  The main restrictions regard the placement of namespace declarations, the ordering of attributes, and ignorable whitespace.",
+    "previous": "Kanonisering är ett sätt att normalisera XML-utdata på ett sätt som möjliggör byte-för-byte-jämförelser och digitala signaturer.  Det minskar den frihet som XML-serialisatorer har och genererar i stället en mer begränsad XML-representation.  De viktigaste begränsningarna gäller placeringen av namnrymdsdeklarationer, ordningsföljden för attribut och obetydliga blanksteg.",
+    "proposal": "Kanonisering är ett sätt att normalisera XML-utdata på ett sätt som möjliggör byte-för-byte-jämförelser och digitala signaturer.  Det minskar den frihet som XML-serialisatorer har och genererar i stället en mer begränsad XML-representation.  De viktigaste begränsningarna gäller placeringen av namnrymdsdeklarationer, ordningsföljden för attribut och blanktecken som får ignoreras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
