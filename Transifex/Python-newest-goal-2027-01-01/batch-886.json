@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:7a8488be2780e648cbd5143f01075140:l:sv",
+    "source": "For an explanation of why the ``if __name__ == '__main__'`` part is necessary, see :ref:`multiprocessing-programming`.",
+    "previous": "För en förklaring till varför ``if __name__ == '__main__'``-delen är nödvändig, se :ref:`multiprocessing-programming`.",
+    "proposal": "För en förklaring till varför ``if __name__ == '__main__'``-delen är nödvändig, se :ref:`multiprocessing-programming`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:d90e510e13ed87f54a42898f670adce0:l:sv",
+    "source": "Contexts and start methods",
+    "previous": "Sammanhang och startmetoder",
+    "proposal": "Kontexter och startmetoder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:e22144a76f4b1e9f2824ae1d5a716902:l:sv",
+    "source": "*spawn*",
+    "previous": "*spawn*",
+    "proposal": "*spawn*",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:a5b6a214a5553c43a8ff56781266a626:l:sv",
+    "source": "The parent process starts a fresh Python interpreter process.  The child process will only inherit those resources necessary to run the process object's :meth:`~Process.run` method.  In particular, unnecessary file descriptors and handles from the parent process will not be inherited.  Starting a process using this method is rather slow compared to using *fork* or *forkserver*.",
+    "previous": "Den överordnade processen startar en ny Python-tolkprocess.  Barnprocessen kommer endast att ärva de resurser som krävs för att köra processobjektets :meth:`~Process.run`-metod.  I synnerhet kommer onödiga filbeskrivare och handtag från den överordnade processen inte att ärvas.  Att starta en process med den här metoden är ganska långsamt jämfört med att använda *fork* eller *forkserver*.",
+    "proposal": "Den överordnade processen startar en ny Python-tolkprocess.  Barnprocessen kommer endast att ärva de resurser som krävs för att köra processobjektets :meth:`~Process.run`-metod.  I synnerhet kommer onödiga filbeskrivare och handtag från den överordnade processen inte att ärvas.  Att starta en process med den här metoden är ganska långsamt jämfört med att använda *fork* eller *forkserver*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:1173b1b3628de52016ed0287096db791:l:sv",
+    "source": "Available on POSIX and Windows platforms.  The default on Windows and macOS.",
+    "previous": "Finns på POSIX- och Windows-plattformar.  Standard på Windows och macOS.",
+    "proposal": "Finns på POSIX- och Windows-plattformar.  Standard på Windows och macOS.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:5633264100b2649d5ae166439740f77c:l:sv",
+    "source": "*fork*",
+    "previous": "*gaffel*",
+    "proposal": "*fork*",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:f1a1187c5581b244afb053af57c84d70:l:sv",
+    "source": "The parent process uses :func:`os.fork` to fork the Python interpreter.  The child process, when it begins, is effectively identical to the parent process.  All resources of the parent are inherited by the child process.  Note that safely forking a multithreaded process is problematic.",
+    "previous": "Den överordnade processen använder :func:`os.fork` för att förgrena Python-tolken.  När barnprocessen startar är den i praktiken identisk med den överordnade processen.  Alla resurser från den överordnade processen ärvs av barnprocessen.  Observera att det är problematiskt att på ett säkert sätt forka en flertrådad process.",
+    "proposal": "Den överordnade processen använder :func:`os.fork` för att förgrena Python-tolken.  När barnprocessen startar är den i praktiken identisk med den överordnade processen.  Alla resurser från den överordnade processen ärvs av barnprocessen.  Observera att det är problematiskt att på ett säkert sätt forka en flertrådad process.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:ed951ddf508d97484c7e41f53692da57:l:sv",
+    "source": "Available on POSIX systems.",
+    "previous": "Tillgänglig på POSIX-system.",
+    "proposal": "Tillgänglig på POSIX-system.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:f9e7686cbef7df10a362c8f2dc235e0a:l:sv",
+    "source": "This is no longer the default start method on any platform. Code that requires *fork* must explicitly specify that via :func:`get_context` or :func:`set_start_method`.",
+    "previous": "Detta är inte längre standardstartmetoden på någon plattform. Kod som kräver *fork* måste uttryckligen ange det via :func:`get_context` eller :func:`set_start_method`.",
+    "proposal": "Detta är inte längre standardstartmetoden på någon plattform. Kod som kräver *fork* måste uttryckligen ange det via :func:`get_context` eller :func:`set_start_method`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:e5ffea2802d22090591defee4fc7f7ec:l:sv",
+    "source": "If Python is able to detect that your process has multiple threads, the :func:`os.fork` function that this start method calls internally will raise a :exc:`DeprecationWarning`. Use a different start method. See the :func:`os.fork` documentation for further explanation.",
+    "previous": "Om Python kan upptäcka att din process har flera trådar, kommer funktionen :func:`os.fork` som denna startmetod anropar internt att ge upphov till en :exc:`DeprecationWarning`. Använd en annan startmetod. Se dokumentationen för :func:`os.fork` för ytterligare förklaringar.",
+    "proposal": "Om Python kan upptäcka att din process har flera trådar, kommer funktionen :func:`os.fork` som denna startmetod anropar internt att ge upphov till en :exc:`DeprecationWarning`. Använd en annan startmetod. Se dokumentationen för :func:`os.fork` för ytterligare förklaringar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:66f03dbee5c4befed3700b080306ce75:l:sv",
+    "source": "*forkserver*",
+    "previous": "*forkserver*",
+    "proposal": "*forkserver*",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:342fd4215007a34360bb6bb28aaf78d4:l:sv",
+    "source": "When the program starts and selects the *forkserver* start method, a server process is spawned.  From then on, whenever a new process is needed, the parent process connects to the server and requests that it fork a new process.  The fork server process is single threaded unless system libraries or preloaded imports spawn threads as a side-effect so it is generally safe for it to use :func:`os.fork`. No unnecessary resources are inherited.",
+    "previous": "När programmet startas och startmetoden *forkserver* väljs, skapas en serverprocess.  Från och med då, när en ny process behövs, ansluter den överordnade processen till servern och begär att den forkar en ny process.  Fork-serverprocessen är enkeltrådad om inte systembibliotek eller förinstallerade importer skapar trådar som en bieffekt, så det är i allmänhet säkert för den att använda :func:`os.fork`. Inga onödiga resurser ärvs.",
+    "proposal": "När programmet startas och startmetoden *forkserver* väljs skapas en serverprocess. När en ny process behövs ansluter den överordnade processen till servern och begär att den förgrenar en ny process. Fork-serverprocessen är enkeltrådad om inte systembibliotek eller förinlästa moduler skapar trådar som en bieffekt. Därför är det i allmänhet säkert för den att använda :func:`os.fork`. Inga onödiga resurser ärvs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:e14fa94371ce688aae94f86fd5e09d07:l:sv",
+    "source": "This became the default start method on POSIX platforms.",
+    "previous": "Detta blev standardstartmetoden på POSIX-plattformar.",
+    "proposal": "Detta blev standardstartmetoden på POSIX-plattformar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:badfb9006b02ba43b1680b18fe4dbfb2:l:sv",
+    "source": "*spawn* added on all POSIX platforms, and *forkserver* added for some POSIX platforms. Child processes no longer inherit all of the parents inheritable handles on Windows.",
+    "previous": "*spawn* har lagts till på alla POSIX-plattformar och *forkserver* har lagts till på vissa POSIX-plattformar. Barnprocesser ärver inte längre alla föräldrarnas ärftliga handtag i Windows.",
+    "proposal": "*spawn* har lagts till på alla POSIX-plattformar och *forkserver* på vissa POSIX-plattformar. Barnprocesser ärver inte längre alla ärvbara handtag från föräldraprocesserna i Windows.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:4da8234d042ef6af6f2f90b41dc31bd5:l:sv",
+    "source": "On macOS, the *spawn* start method is now the default.  The *fork* start method should be considered unsafe as it can lead to crashes of the subprocess as macOS system libraries may start threads. See :issue:`33725`.",
+    "previous": "På macOS är startmetoden *spawn* nu standard.  Startmetoden *fork* bör betraktas som osäker eftersom den kan leda till att underprocessen kraschar eftersom systembiblioteken i macOS kan starta trådar. Se :issue:`33725`.",
+    "proposal": "På macOS är startmetoden *spawn* nu standard.  Startmetoden *fork* bör betraktas som osäker eftersom den kan leda till att underprocessen kraschar eftersom systembiblioteken i macOS kan starta trådar. Se :issue:`33725`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:b7d6431ae1283a84b7d0cd58e1ce47ee:l:sv",
+    "source": "On POSIX platforms the default start method was changed from *fork* to *forkserver* to retain the performance but avoid common multithreaded process incompatibilities. See :gh:`84559`.",
+    "previous": "På POSIX-plattformar ändrades standardstartmetoden från *fork* till *forkserver* för att bibehålla prestandan men undvika vanliga inkompatibiliteter med flertrådade processer. Se :gh:`84559`.",
+    "proposal": "På POSIX-plattformar ändrades standardstartmetoden från *fork* till *forkserver* för att bibehålla prestandan men undvika vanliga inkompatibiliteter med flertrådade processer. Se :gh:`84559`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:b7b3dc496bc6ded5c20887072bff7810:l:sv",
+    "source": "On POSIX using the *spawn* or *forkserver* start methods will also start a *resource tracker* process which tracks the unlinked named system resources (such as named semaphores or :class:`~multiprocessing.shared_memory.SharedMemory` objects) created by processes of the program.  When all processes have exited the resource tracker unlinks any remaining tracked object. Usually there should be none, but if a process was killed by a signal there may be some \"leaked\" resources.  (Neither leaked semaphores nor shared memory segments will be automatically unlinked until the next reboot. This is problematic for both objects because the system allows only a limited number of named semaphores, and shared memory segments occupy some space in the main memory.)",
+    "previous": "På POSIX startar startmetoderna *spawn* eller *forkserver* även en *resource tracker*-process som spårar de olänkade namngivna systemresurser (t.ex. namngivna semaforer eller :class:`~multiprocessing.shared_memory.SharedMemory`-objekt) som skapas av processer i programmet.  När alla processer har avslutats kopplar resursspåraren bort eventuella kvarvarande spårningsobjekt. Vanligtvis bör det inte finnas några, men om en process dödades av en signal kan det finnas några \"läckta\" resurser.  (Varken läckta semaforer eller delade minnessegment kommer automatiskt att avlänkas förrän vid nästa omstart. Detta är problematiskt för båda objekten eftersom systemet endast tillåter ett begränsat antal namngivna semaforer, och delade minnessegment upptar en del utrymme i huvudminnet)",
+    "proposal": "På POSIX startar metoderna *spawn* och *forkserver* också en *resource tracker*-process som spårar namngivna systemresurser som skapats av programmets processer och ännu inte avlänkats, till exempel namngivna semaforer eller :class:`~multiprocessing.shared_memory.SharedMemory`-objekt. När alla processer har avslutats avlänkar resursspåraren eventuella kvarvarande spårade objekt. Vanligtvis finns inga kvar, men om en process dödats av en signal kan vissa resurser ha ”läckt”. (Varken läckta semaforer eller delade minnessegment avlänkas automatiskt förrän vid nästa omstart. Detta är problematiskt eftersom systemet bara tillåter ett begränsat antal namngivna semaforer och delade minnessegment upptar utrymme i huvudminnet.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:c9a75dad0e99ffe9871276654e034376:l:sv",
+    "source": "To select a start method you use the :func:`set_start_method` in the ``if __name__ == '__main__'`` clause of the main module.  For example::",
+    "previous": "För att välja en startmetod använder du :func:`set_start_method` i ``if __name__ == '__main__'`` i huvudmodulens klausul.  Till exempel::",
+    "proposal": "För att välja en startmetod använder du :func:`set_start_method` i satsen ``if __name__ == '__main__'`` i huvudmodulen. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:79a3e16e31a5ca91dbf22a7ecb99986b:l:sv",
+    "source": ":func:`set_start_method` should not be used more than once in the program.",
+    "previous": ":func:`set_start_method` bör inte användas mer än en gång i programmet.",
+    "proposal": ":func:`set_start_method` bör inte användas mer än en gång i programmet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:e2f34baff0ce47311baa5e56b70afba6:l:sv",
+    "source": "Alternatively, you can use :func:`get_context` to obtain a context object.  Context objects have the same API as the multiprocessing module, and allow one to use multiple start methods in the same program. ::",
+    "previous": "Alternativt kan du använda :func:`get_context` för att hämta ett kontextobjekt.  Context-objekt har samma API som multiprocessing-modulen och gör att man kan använda flera startmetoder i samma program. ::",
+    "proposal": "Alternativt kan du använda :func:`get_context` för att hämta ett kontextobjekt. Kontextobjekt har samma API som multiprocessing-modulen och gör det möjligt att använda flera startmetoder i samma program. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:382c0f8e2850817f604ff5f8ec30b2bb:l:sv",
+    "source": "Note that objects related to one context may not be compatible with processes for a different context.  In particular, locks created using the *fork* context cannot be passed to processes started using the *spawn* or *forkserver* start methods.",
+    "previous": "Observera att objekt som är relaterade till en kontext kanske inte är kompatibla med processer för en annan kontext.  I synnerhet kan lås som skapats med kontexten *fork* inte skickas till processer som startats med startmetoderna *spawn* eller *forkserver*.",
+    "proposal": "Observera att objekt som är relaterade till en kontext kanske inte är kompatibla med processer för en annan kontext.  I synnerhet kan lås som skapats med kontexten *fork* inte skickas till processer som startats med startmetoderna *spawn* eller *forkserver*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:ce4ca641073b2ba3f26e407131931cde:l:sv",
+    "source": "The ``'spawn'`` and ``'forkserver'`` start methods generally cannot be used with \"frozen\" executables (i.e., binaries produced by packages like **PyInstaller** and **cx_Freeze**) on POSIX systems. The ``'fork'`` start method may work if code does not use threads.",
+    "previous": "Startmetoderna ``'spawn'`` och ``'forkserver'`` kan i allmänhet inte användas med \"frysta\" körbara filer (dvs. binära filer som produceras av paket som **PyInstaller** och **cx_Freeze**) på POSIX-system. Startmetoden ``'fork'`` kan fungera om koden inte använder trådar.",
+    "proposal": "Startmetoderna ``'spawn'`` och ``'forkserver'`` kan i allmänhet inte användas med \"frysta\" körbara filer (dvs. binära filer som produceras av paket som **PyInstaller** och **cx_Freeze**) på POSIX-system. Startmetoden ``'fork'`` kan fungera om koden inte använder trådar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:6ac8e412523522d2c6dee01b2ee186e9:l:sv",
+    "source": "Exchanging objects between processes",
+    "previous": "Utbyte av objekt mellan processer",
+    "proposal": "Utbyte av objekt mellan processer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:ad23afde5c1c36e80bf4f0688a5dbd88:l:sv",
+    "source": "**Queues**",
+    "previous": "**Köer**",
+    "proposal": "**Köer**",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:bf38454c68421a44e8e1aa692f20b703:l:sv",
+    "source": "The :class:`Queue` class is a near clone of :class:`queue.Queue`.  For example::",
+    "previous": "Klassen :class:`Queue` är en nära klon av :class:`queue.Queue`.  Till exempel::",
+    "proposal": "Klassen :class:`Queue` är en nära klon av :class:`queue.Queue`.  Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:ce58875cbf82f6cc3428c4630aca21d0:l:sv",
+    "source": "from multiprocessing import Process, Queue\n\ndef f(q):\n    q.put([42, None, 'hello'])\n\nif __name__ == '__main__':\n    q = Queue()\n    p = Process(target=f, args=(q,))\n    p.start()\n    print(q.get())    # prints \"[42, None, 'hello']\"\n    p.join()",
+    "previous": "från multiprocessing import Process, Kö\n\ndef f(q):\n    q.put([42, None, 'hallå'])\n\nif __name__ == '__main__':\n    q = kö()\n    p = Process(mål=f, args=(q,))\n    p.start()\n    print(q.get()) # skriver ut \"[42, None, 'hello']\"\n    p.join()",
+    "proposal": "from multiprocessing import Process, Queue\n\ndef f(q):\n    q.put([42, None, 'hello'])\n\nif __name__ == '__main__':\n    q = Queue()\n    p = Process(target=f, args=(q,))\n    p.start()\n    print(q.get())    # prints \"[42, None, 'hello']\"\n    p.join()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:c42a9e244d535c2e49c9709fad6fbc92:l:sv",
+    "source": "**Pipes**",
+    "previous": "**Pipor**",
+    "proposal": "**Pipor**",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:af16228f1a12de9f297c91c38e87e974:l:sv",
+    "source": "The :func:`Pipe` function returns a pair of connection objects connected by a pipe which by default is duplex (two-way).  For example::",
+    "previous": "Funktionen :func:`Pipe` returnerar ett par anslutningsobjekt som är anslutna med en pipe som standard är duplex (tvåvägs).  Till exempel::",
+    "proposal": "Funktionen :func:`Pipe` returnerar ett par anslutningsobjekt som är anslutna med en pipe som standard är duplex (tvåvägs).  Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:7b15b2507daecdc06bebf61d2f5cc95c:l:sv",
+    "source": "from multiprocessing import Process, Pipe\n\ndef f(conn):\n    conn.send([42, None, 'hello'])\n    conn.close()\n\nif __name__ == '__main__':\n    parent_conn, child_conn = Pipe()\n    p = Process(target=f, args=(child_conn,))\n    p.start()\n    print(parent_conn.recv())   # prints \"[42, None, 'hello']\"\n    p.join()",
+    "previous": "från multiprocessing import Process, Rör\n\ndef f(conn):\n    conn.send([42, None, 'hallå'])\n    conn.close()\n\nif __name__ == '__main__':\n    parent_conn, child_conn = Pipe()\n    p = Process(mål=f, args=(barn_conn,))\n    p.start()\n    print(parent_conn.recv()) # skriver ut \"[42, None, 'hello']\"\n    p.join()",
+    "proposal": "from multiprocessing import Process, Pipe\n\ndef f(conn):\n    conn.send([42, None, 'hello'])\n    conn.close()\n\nif __name__ == '__main__':\n    parent_conn, child_conn = Pipe()\n    p = Process(target=f, args=(child_conn,))\n    p.start()\n    print(parent_conn.recv())   # prints \"[42, None, 'hello']\"\n    p.join()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:c0dbaea0e31bc57ad346882deb8203e9:l:sv",
+    "source": "Synchronization between processes",
+    "previous": "Synkronisering mellan processer",
+    "proposal": "Synkronisering mellan processer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:1e5021d516956e2dc13231853b538a76:l:sv",
+    "source": "Without using the lock output from the different processes is liable to get all mixed up.",
+    "previous": "Om man inte använder låset kan utdata från de olika processerna blandas ihop.",
+    "proposal": "Om man inte använder låset kan utdata från de olika processerna blandas ihop.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:70ec8f25f82d237bb516b31d16d2fdeb:l:sv",
+    "source": "Sharing state between processes",
+    "previous": "Delning av tillstånd mellan processer",
+    "proposal": "Delning av tillstånd mellan processer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:ad2e41e982fa88aa11be6944fe947640:l:sv",
+    "source": "As mentioned above, when doing concurrent programming it is usually best to avoid using shared state as far as possible.  This is particularly true when using multiple processes.",
+    "previous": "Som nämnts ovan är det vid samtidig programmering oftast bäst att undvika att använda delat tillstånd så långt det är möjligt.  Detta gäller särskilt när man använder flera processer.",
+    "proposal": "Som nämnts ovan är det vid samtidig programmering oftast bäst att undvika att använda delat tillstånd så långt det är möjligt.  Detta gäller särskilt när man använder flera processer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:d29143bf53b1b08d7b79338cdd3cde5f:l:sv",
+    "source": "**Shared memory**",
+    "previous": "**Gemensamt minne**",
+    "proposal": "**Gemensamt minne**",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:aac641ae4a0c0414c9b6f251fc946f59:l:sv",
+    "source": "Data can be stored in a shared memory map using :class:`Value` or :class:`Array`.  For example, the following code ::",
+    "previous": "Data kan lagras i en delad minneskarta med hjälp av :class:`Value` eller :class:`Array`.  Till exempel följande kod ::",
+    "proposal": "Data kan lagras i en delad minnesmappning med hjälp av :class:`Value` eller :class:`Array`. Till exempel följande kod ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:873157f6ba1f32cca2c12ace080dd091:l:sv",
+    "source": "will print ::",
+    "previous": "kommer att skriva ut ::",
+    "proposal": "kommer att skriva ut ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:74dd9b36f7eae59ba9359da0d2ba350a:l:sv",
+    "source": "The ``'d'`` and ``'i'`` arguments used when creating ``num`` and ``arr`` are typecodes of the kind used by the :mod:`array` module: ``'d'`` indicates a double precision float and ``'i'`` indicates a signed integer.  These shared objects will be process and thread-safe.",
+    "previous": "Argumenten ``'d'`` och ``'i'`` som används när ``num`` och ``arr`` skapas är typkoder av den typ som används av modulen :mod:`array`: ``'d'`` anger en flottör med dubbel precision och ``'i'`` anger ett signerat heltal.  Dessa delade objekt kommer att vara process- och trådsäkra.",
+    "proposal": "Argumenten ``'d'`` och ``'i'`` som används när ``num`` och ``arr`` skapas är typkoder av den typ som används av modulen :mod:`array`. ``'d'`` anger ett flyttal med dubbel precision och ``'i'`` anger ett heltal med tecken. Dessa delade objekt är process- och trådsäkra.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:88f85ab7bf38406d7c4004ee88b0a8a9:l:sv",
+    "source": "For more flexibility in using shared memory one can use the :mod:`multiprocessing.sharedctypes` module which supports the creation of arbitrary ctypes objects allocated from shared memory.",
+    "previous": "För mer flexibilitet vid användning av delat minne kan man använda modulen :mod:`multiprocessing.sharedctypes` som stöder skapandet av godtyckliga ctypes-objekt som allokeras från delat minne.",
+    "proposal": "För mer flexibilitet vid användning av delat minne kan man använda modulen :mod:`multiprocessing.sharedctypes` som stöder skapandet av godtyckliga ctypes-objekt som allokeras från delat minne.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:5a834c1f75e357ef96298933ecc08a9f:l:sv",
+    "source": "**Server process**",
+    "previous": "**Serverprocess**",
+    "proposal": "**Serverprocess**",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:cfcf2baaf7788e26ef125e36f0c091f3:l:sv",
+    "source": "A manager object returned by :func:`Manager` controls a server process which holds Python objects and allows other processes to manipulate them using proxies.",
+    "previous": "Ett manager-objekt som returneras av :func:`Manager` styr en serverprocess som håller Python-objekt och tillåter andra processer att manipulera dem med hjälp av proxies.",
+    "proposal": "Ett hanterarobjekt som returneras av :func:`Manager` styr en serverprocess som lagrar Python-objekt och låter andra processer manipulera dem med hjälp av proxyobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
