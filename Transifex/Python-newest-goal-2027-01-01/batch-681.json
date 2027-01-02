@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:9f304df2f4a0f8067e02f01920b745e7:l:sv",
+    "source": "``-999999999 <= days <= 999999999``",
+    "previous": "``-999999999 <= dagar <= 999999999```",
+    "proposal": "``-999999999 <= days <= 999999999``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:b9aef692e0b37683ad6ee32b7c9ed5b4:l:sv",
+    "source": "The following example illustrates how any arguments besides *days*, *seconds* and *microseconds* are \"merged\" and normalized into those three resulting attributes::",
+    "previous": "Följande exempel illustrerar hur alla argument utöver *dagar*, *sekunder* och *mikrosekunder* \"slås samman\" och normaliseras till dessa tre resulterande attribut::",
+    "proposal": "Följande exempel illustrerar hur alla argument utöver *days*, *seconds* och *microseconds* \"slås samman\" och normaliseras till dessa tre resulterande attribut::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:aba00065fe3e57294098538322f6ca75:l:sv",
+    "source": "If any argument is a float and there are fractional microseconds, the fractional microseconds left over from all arguments are combined and their sum is rounded to the nearest microsecond using round-half-to-even tiebreaker. If no argument is a float, the conversion and normalization processes are exact (no information is lost).",
+    "previous": "Om något argument är en float och det finns bråkdelar av mikrosekunder, kombineras de bråkdelar av mikrosekunder som återstår från alla argument och summan avrundas till närmaste mikrosekund med hjälp av tiebreakermetoden \"round-half-to-even\". Om inget argument är en float är omvandlings- och normaliseringsprocesserna exakta (ingen information går förlorad).",
+    "proposal": "Om något argument är en float och det finns bråkdelar av mikrosekunder, kombineras de bråkdelar av mikrosekunder som återstår från alla argument och summan avrundas till närmaste mikrosekund med hjälp av tiebreakermetoden \"round-half-to-even\". Om inget argument är en float är omvandlings- och normaliseringsprocesserna exakta (ingen information går förlorad).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:974dca4378e003bb774cc783db451247:l:sv",
+    "source": "If the normalized value of days lies outside the indicated range, :exc:`OverflowError` is raised.",
+    "previous": "Om det normaliserade värdet av dagar ligger utanför det angivna intervallet, :exc:`OverflowError`.",
+    "proposal": "Om det normaliserade värdet för days ligger utanför det angivna intervallet utlöses :exc:`OverflowError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:93499f9447d075a1e600186883000f4e:l:sv",
+    "source": "Note that normalization of negative values may be surprising at first. For example::",
+    "previous": "Observera att normalisering av negativa värden kan vara överraskande till en början. Till exempel::",
+    "proposal": "Observera att normalisering av negativa värden kan vara överraskande till en början. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:ecbea4ff2acb596e6540893ba5ac3f26:l:sv",
+    "source": "Since the string representation of :class:`!timedelta` objects can be confusing, use the following recipe to produce a more readable format:",
+    "previous": "Eftersom strängrepresentationen av :class:`!timedelta`-objekt kan vara förvirrande, kan du använda följande recept för att producera ett mer läsbart format:",
+    "proposal": "Eftersom strängrepresentationen av :class:`!timedelta`-objekt kan vara förvirrande, kan du använda följande recept för att producera ett mer läsbart format:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:b1df2d96f80370b4e917cd088b8b250a:l:sv",
+    "source": ">>> def pretty_timedelta(td):\n...     if td.days >= 0:\n...         return str(td)\n...     return f'-({-td!s})'\n...\n>>> d = timedelta(hours=-1)\n>>> str(d)  # not human-friendly\n'-1 day, 23:00:00'\n>>> pretty_timedelta(d)\n'-(1:00:00)'",
+    "previous": ">>> def pretty_timedelta(td):\n... if td.days >= 0:\n... return str(td)\n... return f'-({-td!s})'\n...\n>>> d = timedelta(timmar=-1)\n>>> str(d) # inte människovänligt\n\"-1 dag, 23:00:00\n>>> pretty_timedelta(d)\n'-(1:00:00)'",
+    "proposal": ">>> def pretty_timedelta(td):\n...     if td.days >= 0:\n...         return str(td)\n...     return f'-({-td!s})'\n...\n>>> d = timedelta(hours=-1)\n>>> str(d)  # not human-friendly\n'-1 day, 23:00:00'\n>>> pretty_timedelta(d)\n'-(1:00:00)'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:79a5c8dda794accdd38daba9f20c6c03:l:sv",
+    "source": "Class attributes:",
+    "previous": "Klassens attribut:",
+    "proposal": "Klassens attribut:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:21317e2330049b3af9b2076cebd44243:l:sv",
+    "source": "The most negative :class:`timedelta` object, ``timedelta(-999999999)``.",
+    "previous": "Det mest negativa :class:`timedelta`-objektet, ``timedelta(-999999999)``.",
+    "proposal": "Det mest negativa :class:`timedelta`-objektet, ``timedelta(-999999999)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:a2b1dfabb05363c4abd4f0582d7d77a7:l:sv",
+    "source": "The most positive :class:`timedelta` object, ``timedelta(days=999999999, hours=23, minutes=59, seconds=59, microseconds=999999)``.",
+    "previous": "Det mest positiva :class:`timedelta`-objektet, ``timedelta(days=999999999, hours=23, minutes=59, seconds=59, microseconds=999999)``.",
+    "proposal": "Det mest positiva :class:`timedelta`-objektet, ``timedelta(days=999999999, hours=23, minutes=59, seconds=59, microseconds=999999)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:711ee087802030bb1431069bdac744cf:l:sv",
+    "source": "The smallest possible difference between non-equal :class:`timedelta` objects, ``timedelta(microseconds=1)``.",
+    "previous": "Den minsta möjliga skillnaden mellan icke jämlika :class:`timedelta`-objekt, ``timedelta(microseconds=1)``.",
+    "proposal": "Den minsta möjliga skillnaden mellan icke jämlika :class:`timedelta`-objekt, ``timedelta(microseconds=1)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:f3a043488e96f6ebf12f94c296c6e6a1:l:sv",
+    "source": "Note that, because of normalization, ``timedelta.max`` is greater than ``-timedelta.min``. ``-timedelta.max`` is not representable as a :class:`timedelta` object.",
+    "previous": "Observera att på grund av normaliseringen är ``timedelta.max`` större än ``-timedelta.min``. ``-timedelta.max`` är inte representerbar som ett :class:`timedelta`-objekt.",
+    "proposal": "Observera att på grund av normaliseringen är ``timedelta.max`` större än ``-timedelta.min``. ``-timedelta.max`` är inte representerbar som ett :class:`timedelta`-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:5cb582edef30582bc120e643bf71d5a2:l:sv",
+    "source": "Instance attributes (read-only):",
+    "previous": "Instansattribut (skrivskyddad):",
+    "proposal": "Instansattribut (skrivskyddade):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:3bc886e91156e561cc06c2e53d9a8747:l:sv",
+    "source": "Between -999,999,999 and 999,999,999 inclusive.",
+    "previous": "Mellan -999,999,999 och 999,999,999 inklusive.",
+    "proposal": "Mellan -999,999,999 och 999,999,999 inklusive.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:1ba5f1aae10cd3572eec2b97f785632e:l:sv",
+    "source": "Between 0 and 86,399 inclusive.",
+    "previous": "Mellan 0 och 86.399 inklusive.",
+    "proposal": "Mellan 0 och 86 399 inklusive.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:a9e31c392e7abbef65674e32d3015b8b:l:sv",
+    "source": "It is a somewhat common bug for code to unintentionally use this attribute when it is actually intended to get a :meth:`~timedelta.total_seconds` value instead:",
+    "previous": "Det är ett ganska vanligt fel att kod oavsiktligt använder detta attribut när det egentligen är avsett att få ett :meth:`~timedelta.total_seconds`-värde istället:",
+    "proposal": "Det är ett ganska vanligt fel att kod oavsiktligt använder detta attribut när det egentligen är avsett att få ett :meth:`~timedelta.total_seconds`-värde istället:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:118b7f8acc17214b98ef577aa63769fb:l:sv",
+    "source": "Between 0 and 999,999 inclusive.",
+    "previous": "Mellan 0 och 999.999 inklusive.",
+    "proposal": "Mellan 0 och 999 999 inklusive.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:53b16463cd8abd4482a1747aa7ea27c3:l:sv",
+    "source": "Supported operations:",
+    "previous": "Operationer som stöds:",
+    "proposal": "Operationer som stöds:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:a731a00f31dc139218aeb1c0ba629908:l:sv",
+    "source": "Operation",
+    "previous": "Operation",
+    "proposal": "Operation",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:5aac38deec604d81565722cc5a2a6be1:l:sv",
+    "source": "Result",
+    "previous": "Resultat",
+    "proposal": "Resultat",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:daa0a3b1f7a3d6208c097d4147922ce8:l:sv",
+    "source": "``t1 = t2 + t3``",
+    "previous": "``t1 = t2 + t3``",
+    "proposal": "``t1 = t2 + t3``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:91f7e1a9a1cc6602258ef295daf808c0:l:sv",
+    "source": "Sum of ``t2`` and ``t3``. Afterwards ``t1 - t2 == t3`` and ``t1 - t3 == t2`` are true. (1)",
+    "previous": "Summan av ``t2`` och ``t3``. Efteråt är ``t1 - t2 == t3`` och ``t1 - t3 == t2`` sanna. (1)",
+    "proposal": "Summan av ``t2`` och ``t3``. Efteråt är ``t1 - t2 == t3`` och ``t1 - t3 == t2`` sanna. (1)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:e3e54058509065c70cb034a885b9f788:l:sv",
+    "source": "``t1 = t2 - t3``",
+    "previous": "``t1 = t2 - t3``",
+    "proposal": "``t1 = t2 - t3``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:5258720015b85732f8b58cf2596bec2b:l:sv",
+    "source": "Difference of ``t2``  and ``t3``. Afterwards ``t1 == t2 - t3`` and ``t2 == t1 + t3`` are true. (1)(6)",
+    "previous": "Skillnad mellan ``t2`` och ``t3``. Efteråt är ``t1 == t2 - t3`` och ``t2 == t1 + t3`` sanna. (1)(6)",
+    "proposal": "Skillnad mellan ``t2`` och ``t3``. Efteråt är ``t1 == t2 - t3`` och ``t2 == t1 + t3`` sanna. (1)(6)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:caf667a2fff467de6fb0667f9c5fc451:l:sv",
+    "source": "``t1 = t2 * i or t1 = i * t2``",
+    "previous": "``t1 = t2 * i eller t1 = i * t2``",
+    "proposal": "``t1 = t2 * i or t1 = i * t2``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:02f74a2f1f428caa35eeaa21315ef2c3:l:sv",
+    "source": "Delta multiplied by an integer. Afterwards ``t1 // i == t2`` is true, provided ``i != 0``.",
+    "previous": "Delta multiplicerat med ett heltal. Efteråt är ``t1 // i == t2`` sant, förutsatt att ``i != 0``.",
+    "proposal": "Delta multiplicerat med ett heltal. Efteråt är ``t1 // i == t2`` sant, förutsatt att ``i != 0``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:a3e8ea336357563e21ce13afdd98a911:l:sv",
+    "source": "In general, ``t1  * i == t1 * (i-1) + t1`` is true. (1)",
+    "previous": "I allmänhet är ``t1 * i == t1 * (i-1) + t1`` sant. (1)",
+    "proposal": "I allmänhet är ``t1 * i == t1 * (i-1) + t1`` sant. (1)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:08d94bb6b4d359c2a233bd8663823920:l:sv",
+    "source": "``t1 = t2 * f or t1 = f * t2``",
+    "previous": "``t1 = t2 * f eller t1 = f * t2``",
+    "proposal": "``t1 = t2 * f or t1 = f * t2``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:a07d4b9bb28c92f25da37e89d30285c5:l:sv",
+    "source": "Delta multiplied by a float. The result is rounded to the nearest multiple of timedelta.resolution using round-half-to-even.",
+    "previous": "Delta multiplicerat med ett flyttal. Resultatet avrundas till närmaste multipel av timedelta.resolution med hjälp av round-half-to-even.",
+    "proposal": "Delta multiplicerat med ett flyttal. Resultatet avrundas till närmaste multipel av timedelta.resolution med hjälp av round-half-to-even.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:bee545a0ad64eea5674eb74683cb07a8:l:sv",
+    "source": "``f = t2 / t3``",
+    "previous": "``f = t2 / t3``",
+    "proposal": "``f = t2 / t3``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:dfae6011bee28f81dc8728a55672234f:l:sv",
+    "source": "Division (3) of overall duration ``t2`` by interval unit ``t3``. Returns a :class:`float` object.",
+    "previous": "Division (3) av total varaktighet ``t2`` med intervallenhet ``t3``. Returnerar ett :class:`float`-objekt.",
+    "proposal": "Division (3) av total varaktighet ``t2`` med intervallenhet ``t3``. Returnerar ett :class:`float`-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:a8f3435c36ad7f8738b2be37e638bf76:l:sv",
+    "source": "``t1 = t2 / f or t1 = t2 / i``",
+    "previous": "``t1 = t2 / f eller t1 = t2 / i``",
+    "proposal": "``t1 = t2 / f or t1 = t2 / i``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:8e27c8970b9ab5afddd4fb0c398c2280:l:sv",
+    "source": "Delta divided by a float or an int. The result is rounded to the nearest multiple of timedelta.resolution using round-half-to-even.",
+    "previous": "Delta dividerat med en float eller en int. Resultatet avrundas till närmaste multipel av timedelta.resolution med hjälp av round-half-to-even.",
+    "proposal": "Delta dividerat med ett flyttal eller ett heltal. Resultatet avrundas till närmaste multipel av timedelta.resolution med hjälp av round-half-to-even.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:0357bcb4613b7ceb569452d0f007c80d:l:sv",
+    "source": "``t1 = t2 // i`` or ``t1 = t2 // t3``",
+    "previous": "``t1 = t2 // i`` eller ``t1 = t2 // t3``",
+    "proposal": "``t1 = t2 // i`` eller ``t1 = t2 // t3``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:8e435347ca6eb8b0dc3c022574a7e80e:l:sv",
+    "source": "The floor is computed and the remainder (if any) is thrown away. In the second case, an integer is returned. (3)",
+    "previous": "Golvet beräknas och återstoden (om någon) kastas bort. I det andra fallet returneras ett heltal. (3)",
+    "proposal": "Kvoten avrundas nedåt och eventuell rest kastas bort. I det andra fallet returneras ett heltal. (3)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:a4b73cc007680472a5ddafd184e90359:l:sv",
+    "source": "``t1 = t2 % t3``",
+    "previous": "``t1 = t2 % t3``",
+    "proposal": "``t1 = t2 % t3``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:4cf0fc095c469af4c5b15f71e13e8bad:l:sv",
+    "source": "The remainder is computed as a :class:`timedelta` object. (3)",
+    "previous": "Återstoden beräknas som ett :class:`timedelta`-objekt. (3)",
+    "proposal": "Återstoden beräknas som ett :class:`timedelta`-objekt. (3)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:09144cb3f8ec23ae4b179ef65ecd4fb8:l:sv",
+    "source": "``q, r = divmod(t1, t2)``",
+    "previous": "``q, r = divmod(t1, t2)``",
+    "proposal": "``q, r = divmod(t1, t2)``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:defb6e099fab227f7aaa7c25329cd3ad:l:sv",
+    "source": "Computes the quotient and the remainder: ``q = t1 // t2`` (3) and ``r = t1 % t2``. ``q`` is an integer and ``r`` is a :class:`timedelta` object.",
+    "previous": "Beräknar kvoten och resten: ``q = t1 // t2`` (3) och ``r = t1 % t2``. ``q`` är ett heltal och ``r`` är ett :class:`timedelta`-objekt.",
+    "proposal": "Beräknar kvoten och resten: ``q = t1 // t2`` (3) och ``r = t1 % t2``. ``q`` är ett heltal och ``r`` är ett :class:`timedelta`-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:a14a0697acfcdeb42e247269f9464243:l:sv",
+    "source": "Returns a :class:`timedelta` object with the same value. (2)",
+    "previous": "Returnerar ett :class:`timedelta`-objekt med samma värde. (2)",
+    "proposal": "Returnerar ett :class:`timedelta`-objekt med samma värde. (2)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
