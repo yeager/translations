@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--fcntl:s:c5a18be16670769d669bd3f5ba673132:l:sv",
+    "source": "An example::",
+    "previous": "Ett exempel::",
+    "proposal": "Ett exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--fcntl:s:a51804a8e2fd77c6920720f393aedaef:l:sv",
+    "source": ">>> import array, fcntl, struct, termios, os\n>>> os.getpgrp()\n13341\n>>> struct.unpack('h', fcntl.ioctl(0, termios.TIOCGPGRP, \"  \"))[0]\n13341\n>>> buf = array.array('h', [0])\n>>> fcntl.ioctl(0, termios.TIOCGPGRP, buf, 1)\n0\n>>> buf\narray('h', [13341])",
+    "previous": ">>> import array, fcntl, struct, termios, os\n>>> os.getpgrp()\n13341\n>>> struct.unpack('h', fcntl.ioctl(0, termios.TIOCGPGRP, \"  \"))[0]\n13341\n>>> buf = array.array('h', [0])\n>>> fcntl.ioctl(0, termios.TIOCGPGRP, buf, 1)\n0\n>>> buf\narray('h', [13341])",
+    "proposal": ">>> import array, fcntl, struct, termios, os\n>>> os.getpgrp()\n13341\n>>> struct.unpack('h', fcntl.ioctl(0, termios.TIOCGPGRP, \"  \"))[0]\n13341\n>>> buf = array.array('h', [0])\n>>> fcntl.ioctl(0, termios.TIOCGPGRP, buf, 1)\n0\n>>> buf\narray('h', [13341])",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--fcntl:s:218d1e18f119e2230e090d60f5aab077:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``fcntl.ioctl`` with arguments ``fd``, ``request``, ``arg``.",
+    "previous": "Utlöser en :ref:`auditing event <auditing>` ``fcntl.ioctl`` med argumenten ``fd``, ``request``, ``arg``.",
+    "proposal": "Utlöser en :ref:`auditing event <auditing>` ``fcntl.ioctl`` med argumenten ``fd``, ``request``, ``arg``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--fcntl:s:f5a802091cbcfab96c2872d2346a34f0:l:sv",
+    "source": "The GIL is always released during a system call. System calls failing with EINTR are automatically retried.",
+    "previous": "GIL frigörs alltid under ett systemanrop. Systemanrop som misslyckas med EINTR försöker automatiskt på nytt.",
+    "proposal": "GIL släpps alltid under ett systemanrop. Systemanrop som misslyckas med EINTR görs automatiskt om.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--fcntl:s:46ed561efb6218ea100cad8445919d75:l:sv",
+    "source": "Perform the lock operation *operation* on file descriptor *fd* (file objects providing a :meth:`~io.IOBase.fileno` method are accepted as well). See the Unix manual :manpage:`flock(2)` for details.  (On some systems, this function is emulated using :c:func:`fcntl`.)",
+    "previous": "Utför låsoperationen *operation* på filbeskrivaren *fd* (filobjekt som tillhandahåller en :meth:`~io.IOBase.fileno`\\-metod accepteras också). Se Unix-manualen :manpage:`flock(2)` för mer information.  (På vissa system emuleras denna funktion med hjälp av :c:func:`fcntl`)",
+    "proposal": "Utför låsoperationen *operation* på filbeskrivaren *fd* (även filobjekt med en :meth:`~io.IOBase.fileno`-metod godtas). Se Unix-manualen :manpage:`flock(2)` för mer information. (På vissa system emuleras funktionen med :c:func:`fcntl`.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--fcntl:s:41b12452f399cbdbb6f96d22eb8ac021:l:sv",
+    "source": "If the :c:func:`flock` call fails, an :exc:`OSError` exception is raised.",
+    "previous": "Om anropet av :c:func:`flock` misslyckas, uppstår ett undantag av typen :exc:`OSError`.",
+    "proposal": "Om anropet av :c:func:`flock` misslyckas, uppstår ett undantag av typen :exc:`OSError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--fcntl:s:6e8b7b6f5c2f753bb27b60a4d65af53f:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``fcntl.flock`` with arguments ``fd``, ``operation``.",
+    "previous": "Utlöser en :ref:`auditing event <auditing>` ``fcntl.flock`` med argumenten ``fd``, ``operation``.",
+    "proposal": "Utlöser en :ref:`auditing event <auditing>` ``fcntl.flock`` med argumenten ``fd``, ``operation``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--fcntl:s:1b985a2e009596252d17cfbf3c0029d6:l:sv",
+    "source": "This is essentially a wrapper around the :func:`~fcntl.fcntl` locking calls. *fd* is the file descriptor (file objects providing a :meth:`~io.IOBase.fileno` method are accepted as well) of the file to lock or unlock, and *cmd* is one of the following values:",
+    "previous": "Detta är i huvudsak ett omslag runt :func:`~fcntl.fcntl` låsningsanrop. *fd* är filbeskrivaren (filobjekt som tillhandahåller en :meth:`~io.IOBase.fileno`\\-metod accepteras också) för den fil som ska låsas eller låsas upp, och *cmd* är ett av följande värden:",
+    "proposal": "Detta är i huvudsak ett omslag kring låsanropen till :func:`~fcntl.fcntl`. *fd* är filbeskrivaren för filen som ska låsas eller låsas upp (även filobjekt med en :meth:`~io.IOBase.fileno`-metod godtas), och *cmd* är ett av följande värden:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--fcntl:s:7d965f495e497580e0a3467a441d301c:l:sv",
+    "source": "Release an existing lock.",
+    "previous": "Frigör ett befintligt lås.",
+    "proposal": "Frigör ett befintligt lås.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--fcntl:s:ead8e6618d0fdeb71edb8e92334ae2ac:l:sv",
+    "source": "Acquire a shared lock.",
+    "previous": "Förvärva ett delat lås.",
+    "proposal": "Ta ett delat lås.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--fcntl:s:2046a9a546d7adfbc68442a342271f33:l:sv",
+    "source": "Acquire an exclusive lock.",
+    "previous": "Förvärva ett exklusivt lås.",
+    "proposal": "Ta ett exklusivt lås.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--fcntl:s:0d9973949b2648da6b04df66bbde4b06:l:sv",
+    "source": "Bitwise OR with any of the other three ``LOCK_*`` constants to make the request non-blocking.",
+    "previous": "Bitvis OR med någon av de andra tre ``LOCK_*``\\-konstanterna för att göra begäran icke-blockerande.",
+    "proposal": "Kombinera med någon av de andra tre ``LOCK_*``-konstanterna med bitvis OR för att göra begäran icke-blockerande.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--fcntl:s:0bb3e651dc465d4e3cfb10abd8cf6794:l:sv",
+    "source": "If :const:`!LOCK_NB` is used and the lock cannot be acquired, an :exc:`OSError` will be raised and the exception will have an *errno* attribute set to :const:`~errno.EACCES` or :const:`~errno.EAGAIN` (depending on the operating system; for portability, check for both values).  On at least some systems, :const:`!LOCK_EX` can only be used if the file descriptor refers to a file opened for writing.",
+    "previous": "Om :const:`!LOCK_NB` används och låset inte kan förvärvas, kommer ett :exc:`OSError` att uppstå och undantaget kommer att ha ett *errno*-attribut satt till :const:`~errno.EACCES` eller :const:`~errno.EAGAIN` (beroende på operativsystem; för portabilitet, kontrollera båda värdena).  På åtminstone vissa system kan :const:`!LOCK_EX` endast användas om filbeskrivaren hänvisar till en fil som är öppen för skrivning.",
+    "proposal": "Om :const:`!LOCK_NB` används och låset inte kan tas utlöses ett :exc:`OSError` med attributet *errno* satt till :const:`~errno.EACCES` eller :const:`~errno.EAGAIN` beroende på operativsystemet. Kontrollera båda värdena för portabilitet. På åtminstone vissa system kan :const:`!LOCK_EX` bara användas om filbeskrivaren avser en fil som är öppen för skrivning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--fcntl:s:8fce396ea040cc05030cd192478cff05:l:sv",
+    "source": "*len* is the number of bytes to lock, *start* is the byte offset at which the lock starts, relative to *whence*, and *whence* is as with :func:`io.IOBase.seek`, specifically:",
+    "previous": "*len* är antalet byte som ska låsas, *start* är den byteoffset som låset startar vid, relativt *whence*, och *whence* är som med :func:`io.IOBase.seek`, specifikt:",
+    "proposal": "*len* är antalet byte som ska låsas, *start* är byteförskjutningen där låset börjar relativt *whence*, och *whence* fungerar som i :func:`io.IOBase.seek`. Närmare bestämt gäller följande:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--fcntl:s:d0ecff1135e14b20a29e2217f6b6c514:l:sv",
+    "source": "``0`` -- relative to the start of the file (:const:`os.SEEK_SET`)",
+    "previous": "``0`` -- relativt till början av filen (:const:`os.SEEK_SET`)",
+    "proposal": "``0`` -- relativt till början av filen (:const:`os.SEEK_SET`)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--fcntl:s:48a061ac1bc50e449551ddb5d68b54f2:l:sv",
+    "source": "``1`` -- relative to the current buffer position (:const:`os.SEEK_CUR`)",
+    "previous": "``1`` -- relativt den aktuella buffertpositionen (:const:`os.SEEK_CUR`)",
+    "proposal": "``1`` -- relativt den aktuella buffertpositionen (:const:`os.SEEK_CUR`)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--fcntl:s:5839d0a130f4a9a1f195812f2ebe3053:l:sv",
+    "source": "``2`` -- relative to the end of the file (:const:`os.SEEK_END`)",
+    "previous": "``2`` -- i förhållande till slutet av filen (:const:`os.SEEK_END`)",
+    "proposal": "``2`` -- i förhållande till slutet av filen (:const:`os.SEEK_END`)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--fcntl:s:d1db3e89e0d10ff3a551c3d3fed67bef:l:sv",
+    "source": "The default for *start* is 0, which means to start at the beginning of the file. The default for *len* is 0 which means to lock to the end of the file.  The default for *whence* is also 0.",
+    "previous": "Standardvärdet för *start* är 0, vilket innebär att man börjar i början av filen. Standardvärdet för *len* är 0, vilket innebär att man låser till slutet av filen.  Standardvärdet för *whence* är också 0.",
+    "proposal": "Standardvärdet för *start* är 0, vilket innebär att man börjar i början av filen. Standardvärdet för *len* är 0, vilket innebär att man låser till slutet av filen.  Standardvärdet för *whence* är också 0.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--fcntl:s:d11badba2f4258569de5d7e42374fbe9:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``fcntl.lockf`` with arguments ``fd``, ``cmd``, ``len``, ``start``, ``whence``.",
+    "previous": "Utlöser en :ref:`auditing event <auditing>` ``fcntl.lockf`` med argumenten ``fd``, ``cmd``, ``len``, ``start``, ``whence``.",
+    "proposal": "Utlöser en :ref:`auditing event <auditing>` ``fcntl.lockf`` med argumenten ``fd``, ``cmd``, ``len``, ``start``, ``whence``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--fcntl:s:42529e9fd0ad8a22e656143d8d067e5f:l:sv",
+    "source": "Examples (all on a SVR4 compliant system)::",
+    "previous": "Exempel (alla på ett SVR4-kompatibelt system)::",
+    "proposal": "Exempel (alla på ett SVR4-kompatibelt system)::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--fcntl:s:439f55a912ad6582634eff4b41f12b88:l:sv",
+    "source": "import struct, fcntl, os\n\nf = open(...)\nrv = fcntl.fcntl(f, fcntl.F_SETFL, os.O_NDELAY)\n\nlockdata = struct.pack('hhllhh', fcntl.F_WRLCK, 0, 0, 0, 0, 0)\nrv = fcntl.fcntl(f, fcntl.F_SETLKW, lockdata)",
+    "previous": "import struct, fcntl, os\n\nf = open(...)\nrv = fcntl.fcntl(f, fcntl.F_SETFL, os.O_NDELAY)\n\nlockdata = struct.pack('hhllhh', fcntl.F_WRLCK, 0, 0, 0, 0, 0)\nrv = fcntl.fcntl(f, fcntl.F_SETLKW, lockdata)",
+    "proposal": "import struct, fcntl, os\n\nf = open(...)\nrv = fcntl.fcntl(f, fcntl.F_SETFL, os.O_NDELAY)\n\nlockdata = struct.pack('hhllhh', fcntl.F_WRLCK, 0, 0, 0, 0, 0)\nrv = fcntl.fcntl(f, fcntl.F_SETLKW, lockdata)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--fcntl:s:0a66934adb7c1994a6994d07886304d5:l:sv",
+    "source": "Note that in the first example the return value variable *rv* will hold an integer value; in the second example it will hold a :class:`bytes` object.  The structure lay-out for the *lockdata* variable is system dependent --- therefore using the :func:`flock` call may be better.",
+    "previous": "Observera att i det första exemplet kommer returvärdevariabeln *rv* att innehålla ett heltalsvärde; i det andra exemplet kommer den att innehålla ett :class:`bytes`\\-objekt.  Strukturlayouten för variabeln *lockdata* är systemberoende --- därför kan det vara bättre att använda :func:`flock`\\-anropet.",
+    "proposal": "Observera att variabeln *rv* i det första exemplet innehåller ett heltalsvärde och i det andra ett :class:`bytes`-objekt. Strukturlayouten för variabeln *lockdata* är systemberoende. Därför kan det vara bättre att använda anropet till :func:`flock`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--fcntl:s:c8fa692acd47bf597355b4df3eba43b9:l:sv",
+    "source": "Module :mod:`os`",
+    "previous": "Modul :mod:`os`",
+    "proposal": "Modul :mod:`os`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--fcntl:s:71bf73052e7404594cf5ceff0f2b17eb:l:sv",
+    "source": "If the locking flags :const:`~os.O_SHLOCK` and :const:`~os.O_EXLOCK` are present in the :mod:`os` module (on BSD only), the :func:`os.open` function provides an alternative to the :func:`lockf` and :func:`flock` functions.",
+    "previous": "Om låsningsflaggorna :const:`~os.O_SHLOCK` och :const:`~os.O_EXLOCK` finns i modulen :mod:`os` (endast på BSD), är funktionen :func:`os.open` ett alternativ till funktionerna :func:`lockf` och :func:`flock`.",
+    "proposal": "Om låsningsflaggorna :const:`~os.O_SHLOCK` och :const:`~os.O_EXLOCK` finns i modulen :mod:`os` (endast på BSD), är funktionen :func:`os.open` ett alternativ till funktionerna :func:`lockf` och :func:`flock`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--fcntl:s:f026046b1c578719bae0b41442bbd4ee:l:sv",
+    "source": "UNIX",
+    "previous": "UNIX",
+    "proposal": "UNIX",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--fcntl:s:9ff35bfb249d8be512572a3ffc20a6e2:l:sv",
+    "source": "file control",
+    "previous": "filkontroll",
+    "proposal": "filkontroll",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--fcntl:s:84759d705a2aff4e0b5edb5875c02f6f:l:sv",
+    "source": "I/O control",
+    "previous": "I/O-kontroll",
+    "proposal": "I/O-kontroll",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--filecmp:s:eca61ed400152be3098ab3e6aeaa754f:l:sv",
+    "source": ":mod:`!filecmp` --- File and Directory Comparisons",
+    "previous": ":mod:`!filecmp` --- Jämförelser av filer och kataloger",
+    "proposal": ":mod:`!filecmp` --- Jämförelser av filer och kataloger",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--filecmp:s:ae73db8d015081fc952c5405de6404af:l:sv",
+    "source": "**Source code:** :source:`Lib/filecmp.py`",
+    "previous": "**Källkod:** :source:`Lib/filecmp.py`",
+    "proposal": "**Källkod:** :source:`Lib/filecmp.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--filecmp:s:625bdf21516f880c7c10cbb68568ded9:l:sv",
+    "source": "Compare the files named *f1* and *f2*, returning ``True`` if they seem equal, ``False`` otherwise.",
+    "previous": "Jämför filerna med namnen *f1* och *f2* och returnerar ``True`` om de verkar vara lika, annars ``False``.",
+    "proposal": "Jämför filerna med namnen *f1* och *f2* och returnerar ``True`` om de verkar vara lika, annars ``False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--filecmp:s:a6ffc67b9926dae43d8289db3e4fc782:l:sv",
+    "source": "If *shallow* is true and the :func:`os.stat` signatures (file type, size, and modification time) of both files are identical, the files are taken to be equal.",
+    "previous": "Om *shallow* är sant och :func:`os.stat`\\-signaturerna (filtyp, storlek och ändringstid) för båda filerna är identiska, anses filerna vara lika.",
+    "proposal": "Om *shallow* är sant och :func:`os.stat`\\-signaturerna (filtyp, storlek och ändringstid) för båda filerna är identiska, anses filerna vara lika.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--filecmp:s:da6ea9074a0fcaa3f2134f2191890622:l:sv",
+    "source": "Otherwise, the files are treated as different if their sizes or contents differ.",
+    "previous": "I annat fall behandlas filerna som olika om deras storlek eller innehåll skiljer sig åt.",
+    "proposal": "I annat fall behandlas filerna som olika om deras storlek eller innehåll skiljer sig åt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--filecmp:s:97b197b9c3ebe8ca4ecc07fba534e55f:l:sv",
+    "source": "Note that no external programs are called from this function, giving it portability and efficiency.",
+    "previous": "Observera att inga externa program anropas från denna funktion, vilket gör den portabel och effektiv.",
+    "proposal": "Observera att inga externa program anropas från denna funktion, vilket gör den portabel och effektiv.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--filecmp:s:0779cbca26a5d4a923d38ed9d9e2f9cc:l:sv",
+    "source": "This function uses a cache for past comparisons and the results, with cache entries invalidated if the :func:`os.stat` information for the file changes.  The entire cache may be cleared using :func:`clear_cache`.",
+    "previous": "Den här funktionen använder en cache för tidigare jämförelser och resultat, med cacheposter som ogiltigförklaras om :func:`os.stat`\\-informationen för filen ändras.  Hela cacheminnet kan rensas med :func:`clear_cache`.",
+    "proposal": "Den här funktionen använder en cache för tidigare jämförelser och resultat, med cacheposter som ogiltigförklaras om :func:`os.stat`\\-informationen för filen ändras.  Hela cacheminnet kan rensas med :func:`clear_cache`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--filecmp:s:c84eda86be4672c9f90d92932a2532bb:l:sv",
+    "source": "Returns three lists of file names: *match*, *mismatch*, *errors*.  *match* contains the list of files that match, *mismatch* contains the names of those that don't, and *errors* lists the names of files which could not be compared.  Files are listed in *errors* if they don't exist in one of the directories, the user lacks permission to read them or if the comparison could not be done for some other reason.",
+    "previous": "Returnerar tre listor med filnamn: *match*, *mismatch*, *errors*.  *match* innehåller listan över filer som matchar, *mismatch* innehåller namnen på de filer som inte matchar och *errors* innehåller namnen på de filer som inte kunde jämföras.  Filer listas i *errors* om de inte finns i någon av katalogerna, om användaren saknar behörighet att läsa dem eller om jämförelsen inte kunde göras av någon annan anledning.",
+    "proposal": "Returnerar tre listor med filnamn: *match*, *mismatch*, *errors*.  *match* innehåller listan över filer som matchar, *mismatch* innehåller namnen på de filer som inte matchar och *errors* innehåller namnen på de filer som inte kunde jämföras.  Filer listas i *errors* om de inte finns i någon av katalogerna, om användaren saknar behörighet att läsa dem eller om jämförelsen inte kunde göras av någon annan anledning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--filecmp:s:4c765cbe57503042ed30b2901511923c:l:sv",
+    "source": "The *shallow* parameter has the same meaning and default value as for :func:`filecmp.cmp`.",
+    "previous": "Parametern *shallow* har samma betydelse och standardvärde som för :func:`filecmp.cmp`.",
+    "proposal": "Parametern *shallow* har samma betydelse och standardvärde som för :func:`filecmp.cmp`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--filecmp:s:86c11aff5918ba951ad2f648cda7e078:l:sv",
+    "source": "For example, ``cmpfiles('a', 'b', ['c', 'd/e'])`` will compare ``a/c`` with ``b/c`` and ``a/d/e`` with ``b/d/e``.  ``'c'`` and ``'d/e'`` will each be in one of the three returned lists.",
+    "previous": "Till exempel kommer ``cmpfiles('a', 'b', ['c', 'd/e'])`` att jämföra ``a/c`` med ``b/c`` och ``a/d/e`` med ``b/d/e``.  ``'c'`` och ``'d/e'`` kommer var och en att finnas i en av de tre returnerade listorna.",
+    "proposal": "Till exempel kommer ``cmpfiles('a', 'b', ['c', 'd/e'])`` att jämföra ``a/c`` med ``b/c`` och ``a/d/e`` med ``b/d/e``.  ``'c'`` och ``'d/e'`` kommer var och en att finnas i en av de tre returnerade listorna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--filecmp:s:3f38bba4cf7b61890420e40ace503bdc:l:sv",
+    "source": "Clear the filecmp cache. This may be useful if a file is compared so quickly after it is modified that it is within the mtime resolution of the underlying filesystem.",
+    "previous": "Rensa filecmp-cachen. Detta kan vara användbart om en fil jämförs så snabbt efter att den har ändrats att det ligger inom det underliggande filsystemets mtime-upplösning.",
+    "proposal": "Rensa filecmp-cachen. Det kan vara användbart om en fil jämförs så snart efter en ändring att ändringen ligger inom upplösningen för mtime i det underliggande filsystemet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--filecmp:s:5752305a91716ade4f6a43d70f7ffc89:l:sv",
+    "source": "The :class:`dircmp` class",
+    "previous": "Klassen :class:`dircmp`",
+    "proposal": "Klassen :class:`dircmp`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--filecmp:s:73d81e97703eaf730bee469101771eb1:l:sv",
+    "source": "Construct a new directory comparison object, to compare the directories *a* and *b*.  *ignore* is a list of names to ignore, and defaults to :const:`filecmp.DEFAULT_IGNORES`.  *hide* is a list of names to hide, and defaults to ``[os.curdir, os.pardir]``.",
+    "previous": "Konstruerar ett nytt katalogjämförelseobjekt för att jämföra katalogerna *a* och *b*.  *ignore* är en lista med namn som ska ignoreras, och standardvärdet är :const:`filecmp.DEFAULT_IGNORES`.  *hide* är en lista med namn som ska döljas, och standardvärdet är ``[os.curdir, os.pardir]``.",
+    "proposal": "Konstruerar ett nytt katalogjämförelseobjekt för att jämföra katalogerna *a* och *b*.  *ignore* är en lista med namn som ska ignoreras, och standardvärdet är :const:`filecmp.DEFAULT_IGNORES`.  *hide* är en lista med namn som ska döljas, och standardvärdet är ``[os.curdir, os.pardir]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
