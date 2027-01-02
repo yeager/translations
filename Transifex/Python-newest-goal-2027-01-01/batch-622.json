@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:fc944618bf2f9fb87498c304a6619d0a:l:sv",
+    "source": "In addition to the above, deques support iteration, pickling, ``len(d)``, ``reversed(d)``, ``copy.copy(d)``, ``copy.deepcopy(d)``, membership testing with the :keyword:`in` operator, and subscript references such as ``d[0]`` to access the first element.  Indexed access is *O*\\ (1) at both ends but slows to *O*\\ (*n*) in the middle.  For fast random access, use lists instead.",
+    "previous": "Förutom ovanstående stöder deques iteration, pickling, ``len(d)``, ``reversed(d)``, ``copy.copy(d)``, ``copy.deepcopy(d)``, medlemskapstestning med operatorn :keyword:`in` och subskriptreferenser som ``d[0]`` för åtkomst till det första elementet.  Indexerad åtkomst är *O*\\ (1) i båda ändar men saktar ner till *O*\\ (*n*) i mitten.  För snabb slumpmässig åtkomst, använd listor istället.",
+    "proposal": "Utöver ovanstående stöder deques iteration, serialisering med pickle, ``len(d)``, ``reversed(d)``, ``copy.copy(d)``, ``copy.deepcopy(d)``, medlemskapstest med operatorn :keyword:`in` och indexering som ``d[0]`` för åtkomst till det första elementet.  Indexerad åtkomst är *O*\\ (1) i båda ändar men blir långsammare till *O*\\ (*n*) i mitten. Använd listor i stället för snabb slumpmässig åtkomst.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:e2475bae4b182275e8922ee481a1f90f:l:sv",
+    "source": "Starting in version 3.5, deques support ``__add__()``, ``__mul__()``, and ``__imul__()``.",
+    "previous": "Från och med version 3.5 har deques stöd för ``__add__()``, ``__mul__()`` och ``__imul__()``.",
+    "proposal": "Från och med version 3.5 har deques stöd för ``__add__()``, ``__mul__()`` och ``__imul__()``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:03f9e4c691cd0f8d7c84f0704a9f8a03:l:sv",
+    "source": "Example:",
+    "previous": "Exempel:",
+    "proposal": "Exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:21e98cfd43011c1b335f99ccec9467c1:l:sv",
+    "source": ">>> from collections import deque\n>>> d = deque('ghi')                 # make a new deque with three items\n>>> for elem in d:                   # iterate over the deque's elements\n...     print(elem.upper())\nG\nH\nI\n\n>>> d.append('j')                    # add a new entry to the right side\n>>> d.appendleft('f')                # add a new entry to the left side\n>>> d                                # show the representation of the deque\ndeque(['f', 'g', 'h', 'i', 'j'])\n\n>>> d.pop()                          # return and remove the rightmost item\n'j'\n>>> d.popleft()                      # return and remove the leftmost item\n'f'\n>>> list(d)                          # list the contents of the deque\n['g', 'h', 'i']\n>>> d[0]                             # peek at leftmost item\n'g'\n>>> d[-1]                            # peek at rightmost item\n'i'\n\n>>> list(reversed(d))                # list the contents of a deque in reverse\n['i', 'h', 'g']\n>>> 'h' in d                         # search the deque\nTrue\n>>> d.extend('jkl')                  # add multiple elements at once\n>>> d\ndeque(['g', 'h', 'i', 'j', 'k', 'l'])\n>>> d.rotate(1)                      # right rotation\n>>> d\ndeque(['l', 'g', 'h', 'i', 'j', 'k'])\n>>> d.rotate(-1)                     # left rotation\n>>> d\ndeque(['g', 'h', 'i', 'j', 'k', 'l'])\n\n>>> deque(reversed(d))               # make a new deque in reverse order\ndeque(['l', 'k', 'j', 'i', 'h', 'g'])\n>>> d.clear()                        # empty the deque\n>>> d.pop()                          # cannot pop from an empty deque\nTraceback (most recent call last):\n    File \"<pyshell#6>\", line 1, in -toplevel-\n        d.pop()\nIndexError: pop from an empty deque\n\n>>> d.extendleft('abc')              # extendleft() reverses the input order\n>>> d\ndeque(['c', 'b', 'a'])",
+    "previous": ">>> from collections import deque\n>>> d = deque('ghi')                 # make a new deque with three items\n>>> for elem in d:                   # iterate over the deque's elements\n...     print(elem.upper())\nG\nH\nI\n\n>>> d.append('j')                    # add a new entry to the right side\n>>> d.appendleft('f')                # add a new entry to the left side\n>>> d                                # show the representation of the deque\ndeque(['f', 'g', 'h', 'i', 'j'])\n\n>>> d.pop()                          # return and remove the rightmost item\n'j'\n>>> d.popleft()                      # return and remove the leftmost item\n'f'\n>>> list(d)                          # list the contents of the deque\n['g', 'h', 'i']\n>>> d[0]                             # peek at leftmost item\n'g'\n>>> d[-1]                            # peek at rightmost item\n'i'\n\n>>> list(reversed(d))                # list the contents of a deque in reverse\n['i', 'h', 'g']\n>>> 'h' in d                         # search the deque\nTrue\n>>> d.extend('jkl')                  # add multiple elements at once\n>>> d\ndeque(['g', 'h', 'i', 'j', 'k', 'l'])\n>>> d.rotate(1)                      # right rotation\n>>> d\ndeque(['l', 'g', 'h', 'i', 'j', 'k'])\n>>> d.rotate(-1)                     # left rotation\n>>> d\ndeque(['g', 'h', 'i', 'j', 'k', 'l'])\n\n>>> deque(reversed(d))               # make a new deque in reverse order\ndeque(['l', 'k', 'j', 'i', 'h', 'g'])\n>>> d.clear()                        # empty the deque\n>>> d.pop()                          # cannot pop from an empty deque\nTraceback (most recent call last):\n    File \"<pyshell#6>\", line 1, in -toplevel-\n        d.pop()\nIndexError: pop from an empty deque\n\n>>> d.extendleft('abc')              # extendleft() reverses the input order\n>>> d\ndeque(['c', 'b', 'a'])",
+    "proposal": ">>> from collections import deque\n>>> d = deque('ghi')                 # make a new deque with three items\n>>> for elem in d:                   # iterate over the deque's elements\n...     print(elem.upper())\nG\nH\nI\n\n>>> d.append('j')                    # add a new entry to the right side\n>>> d.appendleft('f')                # add a new entry to the left side\n>>> d                                # show the representation of the deque\ndeque(['f', 'g', 'h', 'i', 'j'])\n\n>>> d.pop()                          # return and remove the rightmost item\n'j'\n>>> d.popleft()                      # return and remove the leftmost item\n'f'\n>>> list(d)                          # list the contents of the deque\n['g', 'h', 'i']\n>>> d[0]                             # peek at leftmost item\n'g'\n>>> d[-1]                            # peek at rightmost item\n'i'\n\n>>> list(reversed(d))                # list the contents of a deque in reverse\n['i', 'h', 'g']\n>>> 'h' in d                         # search the deque\nTrue\n>>> d.extend('jkl')                  # add multiple elements at once\n>>> d\ndeque(['g', 'h', 'i', 'j', 'k', 'l'])\n>>> d.rotate(1)                      # right rotation\n>>> d\ndeque(['l', 'g', 'h', 'i', 'j', 'k'])\n>>> d.rotate(-1)                     # left rotation\n>>> d\ndeque(['g', 'h', 'i', 'j', 'k', 'l'])\n\n>>> deque(reversed(d))               # make a new deque in reverse order\ndeque(['l', 'k', 'j', 'i', 'h', 'g'])\n>>> d.clear()                        # empty the deque\n>>> d.pop()                          # cannot pop from an empty deque\nTraceback (most recent call last):\n    File \"<pyshell#6>\", line 1, in -toplevel-\n        d.pop()\nIndexError: pop from an empty deque\n\n>>> d.extendleft('abc')              # extendleft() reverses the input order\n>>> d\ndeque(['c', 'b', 'a'])",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:bd878602788451cd16d732c11a65afb9:l:sv",
+    "source": ":class:`deque` Recipes",
+    "previous": ":class:`deque` Recept",
+    "proposal": ":class:`deque` Recept",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:5464dc431f1a381ba712a60fa53e8351:l:sv",
+    "source": "This section shows various approaches to working with deques.",
+    "previous": "I detta avsnitt visas olika sätt att arbeta med deques.",
+    "proposal": "I detta avsnitt visas olika sätt att arbeta med deques.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:a7bab688eeeaa9d629fa116c2a945559:l:sv",
+    "source": "Bounded length deques provide functionality similar to the ``tail`` filter in Unix::",
+    "previous": "Deques med begränsad längd ger funktionalitet som liknar filtret ``tail`` i Unix::",
+    "proposal": "Deques med begränsad längd ger funktionalitet som liknar filtret ``tail`` i Unix::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:7c511e70ab12402ed18929c5a2533d56:l:sv",
+    "source": "def tail(filename, n=10):\n    'Return the last n lines of a file'\n    with open(filename) as f:\n        return deque(f, n)",
+    "previous": "def tail(filnamn, n=10):\n    'Returnera de sista n raderna i en fil'\n    med open(filnamn) som f:\n        returnera deque(f, n)",
+    "proposal": "def tail(filename, n=10):\n    'Return the last n lines of a file'\n    with open(filename) as f:\n        return deque(f, n)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:993c5395484ae4753d45827d9094b4ea:l:sv",
+    "source": "Another approach to using deques is to maintain a sequence of recently added elements by appending to the right and popping to the left::",
+    "previous": "Ett annat sätt att använda deques är att upprätthålla en sekvens av nyligen tillagda element genom att appendiera till höger och poppa till vänster::",
+    "proposal": "Ett annat sätt att använda deques är att upprätthålla en sekvens av nyligen tillagda element genom att appendiera till höger och poppa till vänster::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:7fcee650155117046afbe48cd6926281:l:sv",
+    "source": "def moving_average(iterable, n=3):\n    # moving_average([40, 30, 50, 46, 39, 44]) --> 40.0 42.0 45.0 43.0\n    # https://en.wikipedia.org/wiki/Moving_average\n    it = iter(iterable)\n    d = deque(itertools.islice(it, n-1))\n    d.appendleft(0)\n    s = sum(d)\n    for elem in it:\n        s += elem - d.popleft()\n        d.append(elem)\n        yield s / n",
+    "previous": "def glidande_medelvärde(iterabel, n=3):\n    # moving_average([40, 30, 50, 46, 39, 44]) --> 40,0 42,0 45,0 43,0\n    # https://en.wikipedia.org/wiki/Moving_average\n    it = iter(iterabel)\n    d = deque(itertools.islice(it, n-1))\n    d.appendleft(0)\n    s = summa(d)\n    för elem i it:\n        s += elem - d.popleft()\n        d.append(elem)\n        ger s / n",
+    "proposal": "def moving_average(iterable, n=3):\n    # moving_average([40, 30, 50, 46, 39, 44]) --> 40.0 42.0 45.0 43.0\n    # https://en.wikipedia.org/wiki/Moving_average\n    it = iter(iterable)\n    d = deque(itertools.islice(it, n-1))\n    d.appendleft(0)\n    s = sum(d)\n    for elem in it:\n        s += elem - d.popleft()\n        d.append(elem)\n        yield s / n",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:f23c4f535cf8e46b33e7e48829517623:l:sv",
+    "source": "def roundrobin(*iterables):\n    \"roundrobin('ABC', 'D', 'EF') --> A D E B F C\"\n    iterators = deque(map(iter, iterables))\n    while iterators:\n        try:\n            while True:\n                yield next(iterators[0])\n                iterators.rotate(-1)\n        except StopIteration:\n            # Remove an exhausted iterator.\n            iterators.popleft()",
+    "previous": "def roundrobin(*iterables):\n    \"roundrobin('ABC', 'D', 'EF') --> A D E B F C\"\n    iteratorer = deque(map(iter, iterables))\n    while iterators:\n        försök:\n            while True:\n                yield next(iteratorer[0])\n                iteratorer.rotera(-1)\n        except StopIteration:\n            # Ta bort en uttömd iterator.\n            iteratorer.popleft()",
+    "proposal": "def roundrobin(*iterables):\n    \"roundrobin('ABC', 'D', 'EF') --> A D E B F C\"\n    iterators = deque(map(iter, iterables))\n    while iterators:\n        try:\n            while True:\n                yield next(iterators[0])\n                iterators.rotate(-1)\n        except StopIteration:\n            # Remove an exhausted iterator.\n            iterators.popleft()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:d37f72f5997be6647b71753f715e79ee:l:sv",
+    "source": "The :meth:`~deque.rotate` method provides a way to implement :class:`deque` slicing and deletion.  For example, a pure Python implementation of ``del d[n]`` relies on the ``rotate()`` method to position elements to be popped::",
+    "previous": "Metoden :meth:`~deque.rotate` ger ett sätt att implementera :class:`deque` skivning och borttagning.  Till exempel, en ren Python-implementering av ``del d[n]`` förlitar sig på ``rotate()``\\-metoden för att positionera element som ska poppas::",
+    "proposal": "Metoden :meth:`~deque.rotate` ger ett sätt att implementera skivning och borttagning i deque. En ren Python-implementering av ``del d[n]`` använder till exempel metoden ``rotate()`` för att placera de element som ska tas bort::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:09a2374578ce19f60938d342c2592141:l:sv",
+    "source": "def delete_nth(d, n):\n    d.rotate(-n)\n    d.popleft()\n    d.rotate(n)",
+    "previous": "def delete_nth(d, n):\n    d.rotera(-n)\n    d.popleft()\n    d.rotera(n)",
+    "proposal": "def delete_nth(d, n):\n    d.rotate(-n)\n    d.popleft()\n    d.rotate(n)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:a74625e2a0f5212e7ef396b66a8b2b8a:l:sv",
+    "source": "To implement :class:`deque` slicing, use a similar approach applying :meth:`~deque.rotate` to bring a target element to the left side of the deque. Remove old entries with :meth:`~deque.popleft`, add new entries with :meth:`~deque.extend`, and then reverse the rotation. With minor variations on that approach, it is easy to implement Forth style stack manipulations such as ``dup``, ``drop``, ``swap``, ``over``, ``pick``, ``rot``, and ``roll``.",
+    "previous": "För att implementera :class:`deque` slicing, använd ett liknande tillvägagångssätt med :meth:`~deque.rotate` för att föra ett målelement till vänster sida av deque. Ta bort gamla poster med :meth:`~deque.popleft`, lägg till nya poster med :meth:`~deque.extend`, och vänd sedan rotationen. Med mindre variationer på detta tillvägagångssätt är det lätt att implementera stackmanipulationer i Forth-stil som ``dup``, ``drop``, ``wap``, ``over``, ``pick``, ``rot`` och ``roll``.",
+    "proposal": "För att implementera skivning av :class:`deque` kan du använda :meth:`~deque.rotate` för att föra ett målelement till vänster sida av deque. Ta bort gamla poster med :meth:`~deque.popleft`, lägg till nya med :meth:`~deque.extend` och vänd sedan rotationen. Med mindre variationer av detta tillvägagångssätt är det lätt att implementera stackmanipulationer i Forth-stil som ``dup``, ``drop``, ``swap``, ``over``, ``pick``, ``rot`` och ``roll``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:f4e1771a0caf7f965d29399d3931f9ae:l:sv",
+    "source": ":class:`defaultdict` objects",
+    "previous": ":class:`defaultdict`\\-objekt",
+    "proposal": ":class:`defaultdict`\\-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:5450b2bc7fd708282aa8ff42f558c44e:l:sv",
+    "source": "Return a new dictionary-like object.  :class:`defaultdict` is a subclass of the built-in :class:`dict` class.  It overrides one method and adds one writable instance variable.  The remaining functionality is the same as for the :class:`dict` class and is not documented here.",
+    "previous": "Returnerar ett nytt ordboksliknande objekt. :class:`defaultdict` är en subklass av den inbyggda :class:`dict`\\-klassen.  Den åsidosätter en metod och lägger till en skrivbar instansvariabel.  Resterande funktionalitet är densamma som för klassen :class:`dict` och dokumenteras inte här.",
+    "proposal": "Returnerar ett nytt ordboksliknande objekt. :class:`defaultdict` är en subklass av den inbyggda :class:`dict`\\-klassen.  Den åsidosätter en metod och lägger till en skrivbar instansvariabel.  Resterande funktionalitet är densamma som för klassen :class:`dict` och dokumenteras inte här.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:01d440404e5850854c4893c3aedf5dc5:l:sv",
+    "source": "The first argument provides the initial value for the :attr:`default_factory` attribute; it defaults to ``None``. All remaining arguments are treated the same as if they were passed to the :class:`dict` constructor, including keyword arguments.",
+    "previous": "Det första argumentet anger det initiala värdet för attributet :attr:`default_factory`; standardvärdet är ``None``. Alla återstående argument behandlas på samma sätt som om de skickades till :class:`dict`\\-konstruktören, inklusive nyckelordsargument.",
+    "proposal": "Det första argumentet anger det initiala värdet för attributet :attr:`default_factory`; standardvärdet är ``None``. Alla återstående argument behandlas på samma sätt som om de skickades till :class:`dict`\\-konstruktören, inklusive nyckelordsargument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:ea3b8b130390ec720da89118eac16696:l:sv",
+    "source": ":class:`defaultdict` objects support the following method in addition to the standard :class:`dict` operations:",
+    "previous": ":class:`defaultdict`\\-objekt stöder följande metod utöver de vanliga :class:`dict`\\-operationerna:",
+    "proposal": ":class:`defaultdict`\\-objekt stöder följande metod utöver de vanliga :class:`dict`\\-operationerna:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:a23ad8f4c07bc142603a101c7d499391:l:sv",
+    "source": "If the :attr:`default_factory` attribute is ``None``, this raises a :exc:`KeyError` exception with the *key* as argument.",
+    "previous": "Om attributet :attr:`default_factory` är ``None``, utlöses ett :exc:`KeyError` undantag med *key* som argument.",
+    "proposal": "Om attributet :attr:`default_factory` är ``None``, utlöses ett :exc:`KeyError` undantag med *key* som argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:5751156546878f52f1bb54e56ae1f046:l:sv",
+    "source": "If :attr:`default_factory` is not ``None``, it is called without arguments to provide a default value for the given *key*, this value is inserted in the dictionary for the *key*, and returned.",
+    "previous": "Om :attr:`default_factory` inte är ``None`` anropas den utan argument för att ange ett standardvärde för den angivna *key*, detta värde infogas i ordlistan för *key* och returneras.",
+    "proposal": "Om :attr:`default_factory` inte är ``None`` anropas den utan argument för att ge ett standardvärde för den angivna *key*. Värdet infogas i ordboken för *key* och returneras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:55bb8b8bcae17b2699811b52d08fba6e:l:sv",
+    "source": "If calling :attr:`default_factory` raises an exception this exception is propagated unchanged.",
+    "previous": "Om anrop av :attr:`default_factory` ger upphov till ett undantag, sprids detta undantag oförändrat.",
+    "proposal": "Om anrop av :attr:`default_factory` ger upphov till ett undantag, sprids detta undantag oförändrat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:d3f3bd1bae01a7b008a692058ebf706c:l:sv",
+    "source": "This method is called by the :meth:`~object.__getitem__` method of the :class:`dict` class when the requested key is not found; whatever it returns or raises is then returned or raised by :meth:`~object.__getitem__`.",
+    "previous": "Denna metod anropas av :meth:`~object.__getitem__`\\-metoden i :class:`dict`\\-klassen när den begärda nyckeln inte hittas; vad den returnerar eller väcker returneras eller väcks sedan av :meth:`~object.__getitem__`.",
+    "proposal": "Denna metod anropas av :meth:`~object.__getitem__`\\-metoden i :class:`dict`\\-klassen när den begärda nyckeln inte hittas; vad den returnerar eller väcker returneras eller väcks sedan av :meth:`~object.__getitem__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:d8617a84be2bf439bae471f8e4265e53:l:sv",
+    "source": "Note that :meth:`__missing__` is *not* called for any operations besides :meth:`~object.__getitem__`. This means that :meth:`~dict.get` will, like normal dictionaries, return ``None`` as a default rather than using :attr:`default_factory`.",
+    "previous": "Observera att :meth:`__missing__` *inte* anropas för några andra operationer än :meth:`~object.__getitem__`. Detta innebär att :meth:`~dict.get` kommer, precis som vanliga ordböcker, att returnera ``None`` som standard istället för att använda :attr:`default_factory`.",
+    "proposal": "Observera att :meth:`__missing__` *inte* anropas för några andra operationer än :meth:`~object.__getitem__`. Detta innebär att :meth:`~dict.get` kommer, precis som vanliga ordböcker, att returnera ``None`` som standard istället för att använda :attr:`default_factory`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:e1e72959219c9e4f6178f259ca564ca2:l:sv",
+    "source": ":class:`defaultdict` objects support the following instance variable:",
+    "previous": ":class:`defaultdict`\\-objekt har stöd för följande instansvariabel:",
+    "proposal": ":class:`defaultdict`\\-objekt har stöd för följande instansvariabel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:0353c06cedcf67e5353887e142cc02e7:l:sv",
+    "source": "Added merge (``|``) and update (``|=``) operators, specified in :pep:`584`.",
+    "previous": "Lagt till operatorer för sammanslagning (``|``) och uppdatering (``|=``), specificerade i :pep:`584`.",
+    "proposal": "Lagt till operatorer för sammanslagning (``|``) och uppdatering (``|=``), specificerade i :pep:`584`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:176dc79fefcc98dfa88a658f6279e186:l:sv",
+    "source": ":class:`defaultdict` Examples",
+    "previous": ":class:`defaultdict` Exempel",
+    "proposal": ":class:`defaultdict` Exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:a963e237c8c1216a7fb6d6d946c37dff:l:sv",
+    "source": "Using :class:`list` as the :attr:`~defaultdict.default_factory`, it is easy to group a sequence of key-value pairs into a dictionary of lists:",
+    "previous": "Med :class:`list` som :attr:`~defaultdict.default_factory` är det enkelt att gruppera en sekvens av nyckel-värde-par till en ordbok med listor:",
+    "proposal": "Med :class:`list` som :attr:`~defaultdict.default_factory` är det enkelt att gruppera en sekvens av nyckel-värde-par till en ordbok med listor:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:e41f4b7d4271874ef49989c47b12f5d4:l:sv",
+    "source": "Setting the :attr:`~defaultdict.default_factory` to :class:`int` makes the :class:`defaultdict` useful for counting (like a bag or multiset in other languages):",
+    "previous": "Om du ställer in :attr:`~defaultdict.default_factory` till :class:`int` blir :class:`defaultdict` användbar för räkning (som en påse eller multiset på andra språk):",
+    "proposal": "Om du ställer in :attr:`~defaultdict.default_factory` till :class:`int` blir :class:`defaultdict` användbar för räkning (som en påse eller multiset på andra språk):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:71e5c06692e1648b373452fe5ebfb84c:l:sv",
+    "source": "When a letter is first encountered, it is missing from the mapping, so the :attr:`~defaultdict.default_factory` function calls :func:`int` to supply a default count of zero.  The increment operation then builds up the count for each letter.",
+    "previous": "När en bokstav först påträffas saknas den i mappningen, så funktionen :attr:`~defaultdict.default_factory` anropar :func:`int` för att ange ett standardantal på noll.  Inkrementoperationen bygger sedan upp räkningen för varje bokstav.",
+    "proposal": "När en bokstav först påträffas saknas den i mappningen, så funktionen :attr:`~defaultdict.default_factory` anropar :func:`int` för att ge ett standardantal på noll. Inkrementoperationen bygger sedan upp antalet för varje bokstav.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:24bfd459bc653618f03aa5c9bf50fbab:l:sv",
+    "source": "The function :func:`int` which always returns zero is just a special case of constant functions.  A faster and more flexible way to create constant functions is to use a lambda function which can supply any constant value (not just zero):",
+    "previous": "Funktionen :func:`int` som alltid returnerar noll är bara ett specialfall av konstantfunktioner.  Ett snabbare och mer flexibelt sätt att skapa konstantfunktioner är att använda en lambda-funktion som kan ge vilket konstant värde som helst (inte bara noll):",
+    "proposal": "Funktionen :func:`int` som alltid returnerar noll är bara ett specialfall av konstantfunktioner.  Ett snabbare och mer flexibelt sätt att skapa konstantfunktioner är att använda en lambda-funktion som kan ge vilket konstant värde som helst (inte bara noll):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:d450bcee9ac47b7fdf6f5df921f420c2:l:sv",
+    "source": "Setting the :attr:`~defaultdict.default_factory` to :class:`set` makes the :class:`defaultdict` useful for building a dictionary of sets:",
+    "previous": "Om du ställer in :attr:`~defaultdict.default_factory` på :class:`set` blir :class:`defaultdict` användbar för att bygga en ordbok med set:",
+    "proposal": "Om du ställer in :attr:`~defaultdict.default_factory` på :class:`set` blir :class:`defaultdict` användbar för att bygga en ordbok med set:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:462df2ae9a67800aa5af0254a5634d71:l:sv",
+    "source": ":func:`namedtuple` Factory Function for Tuples with Named Fields",
+    "previous": ":func:`namedtuple` Fabriksfunktion för tupler med namngivna fält",
+    "proposal": ":func:`namedtuple` Fabriksfunktion för tupler med namngivna fält",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:b296b44b13d8f175f31c6c236db33bb9:l:sv",
+    "source": "Named tuples assign meaning to each position in a tuple and allow for more readable, self-documenting code.  They can be used wherever regular tuples are used, and they add the ability to access fields by name instead of position index.",
+    "previous": "Namngivna tupler tilldelar varje position i en tupel en betydelse och möjliggör mer läsbar och självdokumenterande kod.  De kan användas överallt där vanliga tuplar används, och de ger möjlighet att komma åt fält med namn i stället för positionsindex.",
+    "proposal": "Namngivna tupler tilldelar varje position i en tupel en betydelse och möjliggör mer läsbar och självdokumenterande kod.  De kan användas överallt där vanliga tuplar används, och de ger möjlighet att komma åt fält med namn i stället för positionsindex.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:daf2687bd3bd7e3b16715b0a8e584dd8:l:sv",
+    "source": "Returns a new tuple subclass named *typename*.  The new subclass is used to create tuple-like objects that have fields accessible by attribute lookup as well as being indexable and iterable.  Instances of the subclass also have a helpful docstring (with *typename* and *field_names*) and a helpful :meth:`~object.__repr__` method which lists the tuple contents in a ``name=value`` format.",
+    "previous": "Returnerar en ny tuple-subklass med namnet *typename*.  Den nya underklassen används för att skapa tuple-liknande objekt som har fält som är tillgängliga genom attributuppslagning samt indexerbara och itererbara.  Instanser av subklassen har också en användbar docstring (med *typename* och *field_names*) och en användbar :meth:`~object.__repr__` -metod som listar tuple-innehållet i ett ``name=value`` -format.",
+    "proposal": "Returnerar en ny underklass till tuple med namnet *typename*. Den nya underklassen används för att skapa tuple-liknande objekt med fält som är tillgängliga genom attributuppslagning och som också kan indexeras och itereras över. Instanserna har även en användbar dokumentationssträng (med *typename* och *field_names*) och en användbar :meth:`~object.__repr__`-metod som listar tupelns innehåll i formatet ``name=value``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:ce1e405a6bc14a2831ddf4b9d11fd18b:l:sv",
+    "source": "The *field_names* are a sequence of strings such as ``['x', 'y']``. Alternatively, *field_names* can be a single string with each fieldname separated by whitespace and/or commas, for example ``'x y'`` or ``'x, y'``.",
+    "previous": "*field_names* är en sekvens av strängar, t.ex. ``['x', 'y']``. Alternativt kan *field_names* vara en enda sträng där varje fältnamn separeras med blanksteg och/eller kommatecken, t.ex. ``'x y'`` eller ``'x, y'``.",
+    "proposal": "*field_names* är en sekvens av strängar, t.ex. ``['x', 'y']``. Alternativt kan *field_names* vara en enda sträng där varje fältnamn separeras med blanksteg och/eller kommatecken, t.ex. ``'x y'`` eller ``'x, y'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:2d750a4b8ac3c5e53153c59e96c35963:l:sv",
+    "source": "If *rename* is true, invalid fieldnames are automatically replaced with positional names.  For example, ``['abc', 'def', 'ghi', 'abc']`` is converted to ``['abc', '_1', 'ghi', '_3']``, eliminating the keyword ``def`` and the duplicate fieldname ``abc``.",
+    "previous": "Om *rename* är true ersätts ogiltiga fältnamn automatiskt med positionsnamn.  Till exempel konverteras ``['abc', 'def', 'ghi', 'abc']`` till ``['abc', '_1', 'ghi', '_3']``, vilket eliminerar nyckelordet ``def`` och det dubbla fältnamnet ``abc``.",
+    "proposal": "Om *rename* är sant ersätts ogiltiga fältnamn automatiskt med positionsnamn. Till exempel konverteras ``['abc', 'def', 'ghi', 'abc']`` till ``['abc', '_1', 'ghi', '_3']``, vilket eliminerar nyckelordet ``def`` och det dubbla fältnamnet ``abc``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:475aafabe2216ec1377fd9722b79ed11:l:sv",
+    "source": "*defaults* can be ``None`` or an :term:`iterable` of default values. Since fields with a default value must come after any fields without a default, the *defaults* are applied to the rightmost parameters.  For example, if the fieldnames are ``['x', 'y', 'z']`` and the defaults are ``(1, 2)``, then ``x`` will be a required argument, ``y`` will default to ``1``, and ``z`` will default to ``2``.",
+    "previous": "*defaults* kan vara ``None`` eller en :term:`iterable` av standardvärden. Eftersom fält med ett standardvärde måste komma efter fält utan ett standardvärde, tillämpas *defaults* på parametrarna längst till höger.  Om fältnamnen till exempel är ``['x', 'y', 'z']`` och standardvärdena är ``(1, 2)``, kommer ``x`` att vara ett obligatoriskt argument, ``y`` kommer att vara standardvärdet ``1`` och ``z`` kommer att vara standardvärdet ``2``.",
+    "proposal": "*defaults* kan vara ``None`` eller en :term:`iterable` med standardvärden. Eftersom fält med standardvärde måste komma efter fält utan standardvärde tillämpas *defaults* på parametrarna längst till höger. Om fältnamnen är ``['x', 'y', 'z']`` och standardvärdena är ``(1, 2)``, blir ``x`` ett obligatoriskt argument, medan ``y`` får standardvärdet ``1`` och ``z`` får standardvärdet ``2``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:9e0e5c85ab68df9ab940e00c0a04b316:l:sv",
+    "source": "If *module* is defined, the :attr:`~type.__module__` attribute of the named tuple is set to that value.",
+    "previous": "Om *module* definieras sätts attributet :attr:`~type.__module__` i den namngivna tupeln till det värdet.",
+    "proposal": "Om *module* definieras sätts attributet :attr:`~type.__module__` i den namngivna tupeln till det värdet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:3b343c5d710248761888f871c7bded7a:l:sv",
+    "source": "Named tuple instances do not have per-instance dictionaries, so they are lightweight and require no more memory than regular tuples.",
+    "previous": "Namngivna tuple-instanser har inga ordböcker per instans, så de är lätta och kräver inte mer minne än vanliga tupler.",
+    "proposal": "Namngivna tuple-instanser har inga ordböcker per instans, så de är lätta och kräver inte mer minne än vanliga tupler.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:f9c1b34d8d98aa278a72850d1e115cf3:l:sv",
+    "source": "To support pickling, the named tuple class should be assigned to a variable that matches *typename*.",
+    "previous": "För att stödja pickling bör den namngivna tuple-klassen tilldelas en variabel som matchar *typename*.",
+    "proposal": "För att stödja pickling bör den namngivna tuple-klassen tilldelas en variabel som matchar *typename*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
