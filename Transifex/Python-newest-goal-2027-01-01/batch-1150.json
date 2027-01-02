@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:1690586033bdc4cf5d3fb32051a6967b:l:sv",
+    "source": "# 'output' is of type 'int', not 'UserId'\noutput = UserId(23413) + UserId(54341)",
+    "previous": "# 'output' is of type 'int', not 'UserId'\noutput = UserId(23413) + UserId(54341)",
+    "proposal": "# 'output' is of type 'int', not 'UserId'\noutput = UserId(23413) + UserId(54341)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:d477a1b9b14011bcaf7d47b8bdefa8c3:l:sv",
+    "source": "Note that these checks are enforced only by the static type checker. At runtime, the statement ``Derived = NewType('Derived', Base)`` will make ``Derived`` a callable that immediately returns whatever parameter you pass it. That means the expression ``Derived(some_value)`` does not create a new class or introduce much overhead beyond that of a regular function call.",
+    "previous": "Observera att dessa kontroller endast verkställs av den statiska typkontrollen. Vid körning kommer uttalandet ``Derived = NewType('Derived', Base)`` att göra ``Derived`` till en callable som omedelbart returnerar vilken parameter du än ger den. Det betyder att uttrycket ``Derived(some_value)`` inte skapar en ny klass eller introducerar mycket overhead utöver det som ett vanligt funktionsanrop gör.",
+    "proposal": "Observera att dessa kontroller endast verkställs av den statiska typkontrollen. Vid körning kommer satsen ``Derived = NewType('Derived', Base)`` att göra ``Derived`` till ett anropbart objekt som omedelbart returnerar vilken parameter du än ger den. Det betyder att uttrycket ``Derived(some_value)`` inte skapar en ny klass eller introducerar mycket omkostnad utöver det som ett vanligt funktionsanrop gör.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:51f2492853d6c52ba970332fa483c906:l:sv",
+    "source": "More precisely, the expression ``some_value is Derived(some_value)`` is always true at runtime.",
+    "previous": "Mer exakt är uttrycket ``något_värde är Derived(något_värde)`` alltid sant vid körning.",
+    "proposal": "Mer exakt är uttrycket ``some_value is Derived(some_value)`` alltid sant vid körning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:99336a707293f7655300f4ab567770b4:l:sv",
+    "source": "It is invalid to create a subtype of ``Derived``::",
+    "previous": "Det är ogiltigt att skapa en subtyp av ``Derived``::",
+    "proposal": "Det är ogiltigt att skapa en subtyp av ``Derived``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:902544d96b284336614f014014582ffb:l:sv",
+    "source": "from typing import NewType\n\nUserId = NewType('UserId', int)\n\n# Fails at runtime and does not pass type checking\nclass AdminUserId(UserId): pass",
+    "previous": "from typing import NewType\n\nUserId = NewType('UserId', int)\n\n# Fails at runtime and does not pass type checking\nclass AdminUserId(UserId): pass",
+    "proposal": "from typing import NewType\n\nUserId = NewType('UserId', int)\n\n# Fails at runtime and does not pass type checking\nclass AdminUserId(UserId): pass",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:c19fc9c0f53375e752c2155d3ab0d117:l:sv",
+    "source": "However, it is possible to create a :class:`NewType` based on a 'derived' ``NewType``::",
+    "previous": "Det är dock möjligt att skapa en :class:`NewType` baserad på en 'härledd' ``NewType``::",
+    "proposal": "Det är dock möjligt att skapa en :class:`NewType` baserad på en 'härledd' ``NewType``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:c737318eeb5cbaba82aba5a6c1bd9836:l:sv",
+    "source": "from typing import NewType\n\nUserId = NewType('UserId', int)\n\nProUserId = NewType('ProUserId', UserId)",
+    "previous": "from typing import NewType\n\nUserId = NewType('UserId', int)\n\nProUserId = NewType('ProUserId', UserId)",
+    "proposal": "from typing import NewType\n\nUserId = NewType('UserId', int)\n\nProUserId = NewType('ProUserId', UserId)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:0b6f8245847a6c546e1a9da4ef6d45a8:l:sv",
+    "source": "and typechecking for ``ProUserId`` will work as expected.",
+    "previous": "och typkontroll för ``ProUserId`` kommer att fungera som förväntat.",
+    "proposal": "och typkontroll för ``ProUserId`` kommer att fungera som förväntat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:09dfd5ffaf0f2ee977c2b995616e5be3:l:sv",
+    "source": "See :pep:`484` for more details.",
+    "previous": "Se :pep:`484` för mer information.",
+    "proposal": "Se :pep:`484` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:e86813e1479127943e865084e802abd3:l:sv",
+    "source": "Recall that the use of a type alias declares two types to be *equivalent* to one another. Doing ``type Alias = Original`` will make the static type checker treat ``Alias`` as being *exactly equivalent* to ``Original`` in all cases. This is useful when you want to simplify complex type signatures.",
+    "previous": "Kom ihåg att användningen av ett typalias förklarar att två typer är *ekvivalenta* med varandra. Genom att göra ``typ Alias = Original`` kommer den statiska typkontrollen att behandla ``Alias`` som *exakt likvärdig* med ``Original`` i alla fall. Detta är användbart när du vill förenkla komplexa typsignaturer.",
+    "proposal": "Kom ihåg att användningen av ett typalias förklarar att två typer är *ekvivalenta* med varandra. Genom att göra ``type Alias = Original`` kommer den statiska typkontrollen att behandla ``Alias`` som *exakt likvärdig* med ``Original`` i alla fall. Detta är användbart när du vill förenkla komplexa typsignaturer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:f985c28aa34daccb94a380687924bed2:l:sv",
+    "source": "In contrast, ``NewType`` declares one type to be a *subtype* of another. Doing ``Derived = NewType('Derived', Original)`` will make the static type checker treat ``Derived`` as a *subclass* of ``Original``, which means a value of type ``Original`` cannot be used in places where a value of type ``Derived`` is expected. This is useful when you want to prevent logic errors with minimal runtime cost.",
+    "previous": "Däremot förklarar ``NewType`` att en typ är en *subtyp* av en annan. Om du gör ``Derived = NewType('Derived', Original)`` kommer den statiska typkontrollen att behandla ``Derived`` som en *subklass* av ``Original``, vilket innebär att ett värde av typen ``Original`` inte kan användas på platser där ett värde av typen ``Derived`` förväntas. Detta är användbart när du vill förhindra logiska fel med minimal körtidskostnad.",
+    "proposal": "Däremot förklarar ``NewType`` att en typ är en *subtyp* av en annan. Om du gör ``Derived = NewType('Derived', Original)`` kommer den statiska typkontrolleraren att behandla ``Derived`` som en *subklass* av ``Original``, vilket innebär att ett värde av typen ``Original`` inte kan användas på platser där ett värde av typen ``Derived`` förväntas. Detta är användbart när du vill förhindra logiska fel med minimal körtidskostnad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:f076d4ffab344ed37e9b2fd0e594fa59:l:sv",
+    "source": "``NewType`` is now a class rather than a function.  As a result, there is some additional runtime cost when calling ``NewType`` over a regular function.",
+    "previous": "``NewType`` är nu en klass snarare än en funktion.  Som ett resultat av detta finns det en viss extra körtidskostnad när man anropar ``NewType`` över en vanlig funktion.",
+    "proposal": "``NewType`` är nu en klass snarare än en funktion.  Som ett resultat av detta finns det en viss extra körtidskostnad när man anropar ``NewType`` över en vanlig funktion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:66b19f2ece63f7c9c345bc9335543780:l:sv",
+    "source": "The performance of calling ``NewType`` has been restored to its level in Python 3.9.",
+    "previous": "Prestandan för att anropa ``NewType`` har återställts till samma nivå som i Python 3.9.",
+    "proposal": "Prestandan för att anropa ``NewType`` har återställts till samma nivå som i Python 3.9.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:7370b3dfaf91437bff4897487dda5cad:l:sv",
+    "source": "Annotating callable objects",
+    "previous": "Annotering av anropsbara objekt",
+    "proposal": "Annotering av anropsbara objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:d6632eb0f3d2d27fa9c1ad386f0f41e7:l:sv",
+    "source": "Functions -- or other :term:`callable` objects -- can be annotated using :class:`collections.abc.Callable` or deprecated :data:`typing.Callable`. ``Callable[[int], str]`` signifies a function that takes a single parameter of type :class:`int` and returns a :class:`str`.",
+    "previous": "Funktioner -- eller andra :term:`callable`\\-objekt -- kan annoteras med :class:`collections.abc.Callable` eller den föråldrade :data:`typing.Callable`. ``Callable[[int], str]`` betecknar en funktion som tar en enda parameter av typen :class:`int` och returnerar en :class:`str`.",
+    "proposal": "Funktioner -- eller andra :term:`callable`\\-objekt -- kan annoteras med :class:`collections.abc.Callable` eller den föråldrade :data:`typing.Callable`. ``Callable[[int], str]`` betecknar en funktion som tar en enda parameter av typen :class:`int` och returnerar en :class:`str`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:96411acad42c0a3119d1cbe4f97706b2:l:sv",
+    "source": "For example:",
+    "previous": "Till exempel:",
+    "proposal": "Till exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:939c5976b2613ae21fe5c76ed235e83d:l:sv",
+    "source": "from collections.abc import Callable, Awaitable\n\ndef feeder(get_next_item: Callable[[], str]) -> None:\n    ...  # Body\n\ndef async_query(on_success: Callable[[int], None],\n                on_error: Callable[[int, Exception], None]) -> None:\n    ...  # Body\n\nasync def on_update(value: str) -> None:\n    ...  # Body\n\ncallback: Callable[[str], Awaitable[None]] = on_update",
+    "previous": "from collections.abc import Callable, Awaitable\n\ndef feeder(get_next_item: Callable[[], str]) -> None:\n    ...  # Body\n\ndef async_query(on_success: Callable[[int], None],\n                on_error: Callable[[int, Exception], None]) -> None:\n    ...  # Body\n\nasync def on_update(value: str) -> None:\n    ...  # Body\n\ncallback: Callable[[str], Awaitable[None]] = on_update",
+    "proposal": "from collections.abc import Callable, Awaitable\n\ndef feeder(get_next_item: Callable[[], str]) -> None:\n    ...  # Body\n\ndef async_query(on_success: Callable[[int], None],\n                on_error: Callable[[int, Exception], None]) -> None:\n    ...  # Body\n\nasync def on_update(value: str) -> None:\n    ...  # Body\n\ncallback: Callable[[str], Awaitable[None]] = on_update",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:89d28d94d138495fe510a92632c188d7:l:sv",
+    "source": "If a literal ellipsis ``...`` is given as the argument list, it indicates that a callable with any arbitrary parameter list would be acceptable:",
+    "previous": "Om en bokstavlig ellips ``...`` anges som argumentlista, indikerar det att en callable med godtycklig parameterlista skulle vara acceptabel:",
+    "proposal": "Om en bokstavlig ellips ``...`` anges som argumentlista, indikerar det att ett anropbart objekt med godtycklig parameterlista skulle vara acceptabel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:95137ce95cde59e21cbd9ba8729be3f4:l:sv",
+    "source": "def concat(x: str, y: str) -> str:\n    return x + y\n\nx: Callable[..., str]\nx = str     # OK\nx = concat  # Also OK",
+    "previous": "def concat(x: str, y: str) -> str:\n    return x + y\n\nx: Callable[..., str]\nx = str     # OK\nx = concat  # Also OK",
+    "proposal": "def concat(x: str, y: str) -> str:\n    return x + y\n\nx: Callable[..., str]\nx = str     # OK\nx = concat  # Also OK",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:41fa2c49b3aaedbfebf6c9d15fde1cfe:l:sv",
+    "source": "``Callable`` cannot express complex signatures such as functions that take a variadic number of arguments, :ref:`overloaded functions <overload>`, or functions that have keyword-only parameters. However, these signatures can be expressed by defining a :class:`Protocol` class with a :meth:`~object.__call__` method:",
+    "previous": "``Callable`` kan inte uttrycka komplexa signaturer som funktioner som tar ett variabelt antal argument, :ref:`overloaded functions <overload>`,  eller funktioner som har parametrar som endast innehåller nyckelord. Dessa signaturer kan dock uttryckas genom att definiera en :class:`Protocol` -klass med en :meth:`~object.__call__`\\-metod:",
+    "proposal": "``Callable`` kan inte uttrycka komplexa signaturer som funktioner som tar ett variabelt antal argument, :ref:`overloaded functions <overload>`,  eller funktioner som har parametrar som endast innehåller nyckelord. Dessa signaturer kan dock uttryckas genom att definiera en :class:`Protocol` -klass med en :meth:`~object.__call__`\\-metod:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:0dcd38785f0996b84f25a136861da275:l:sv",
+    "source": "from collections.abc import Iterable\nfrom typing import Protocol\n\nclass Combiner(Protocol):\n    def __call__(self, *vals: bytes, maxlen: int | None = None) -> list[bytes]: ...\n\ndef batch_proc(data: Iterable[bytes], cb_results: Combiner) -> bytes:\n    for item in data:\n        ...\n\ndef good_cb(*vals: bytes, maxlen: int | None = None) -> list[bytes]:\n    ...\ndef bad_cb(*vals: bytes, maxitems: int | None) -> list[bytes]:\n    ...\n\nbatch_proc([], good_cb)  # OK\nbatch_proc([], bad_cb)   # Error! Argument 2 has incompatible type because of\n                         # different name and kind in the callback",
+    "previous": "from collections.abc import Iterable\nfrom typing import Protocol\n\nclass Combiner(Protocol):\n    def __call__(self, *vals: bytes, maxlen: int | None = None) -> list[bytes]: ...\n\ndef batch_proc(data: Iterable[bytes], cb_results: Combiner) -> bytes:\n    for item in data:\n        ...\n\ndef good_cb(*vals: bytes, maxlen: int | None = None) -> list[bytes]:\n    ...\ndef bad_cb(*vals: bytes, maxitems: int | None) -> list[bytes]:\n    ...\n\nbatch_proc([], good_cb)  # OK\nbatch_proc([], bad_cb)   # Error! Argument 2 has incompatible type because of\n                         # different name and kind in the callback",
+    "proposal": "from collections.abc import Iterable\nfrom typing import Protocol\n\nclass Combiner(Protocol):\n    def __call__(self, *vals: bytes, maxlen: int | None = None) -> list[bytes]: ...\n\ndef batch_proc(data: Iterable[bytes], cb_results: Combiner) -> bytes:\n    for item in data:\n        ...\n\ndef good_cb(*vals: bytes, maxlen: int | None = None) -> list[bytes]:\n    ...\ndef bad_cb(*vals: bytes, maxitems: int | None) -> list[bytes]:\n    ...\n\nbatch_proc([], good_cb)  # OK\nbatch_proc([], bad_cb)   # Error! Argument 2 has incompatible type because of\n                         # different name and kind in the callback",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:7a2be5f35a1a31a4012467ad80a80b55:l:sv",
+    "source": "Callables which take other callables as arguments may indicate that their parameter types are dependent on each other using :class:`ParamSpec`. Additionally, if that callable adds or removes arguments from other callables, the :data:`Concatenate` operator may be used.  They take the form ``Callable[ParamSpecVariable, ReturnType]`` and ``Callable[Concatenate[Arg1Type, Arg2Type, ..., ParamSpecVariable], ReturnType]`` respectively.",
+    "previous": "Anropsbara filer som tar andra anropsbara filer som argument kan ange att deras parametertyper är beroende av varandra med hjälp av :class:`ParamSpec`. Dessutom, om denna anropsbarhet lägger till eller tar bort argument från andra anropsbara objekt, kan operatorn :data:`Concatenate` användas.  De har formen ``Callable[ParamSpecVariable, ReturnType]`` respektive ``Callable[Concatenate[Arg1Type, Arg2Type, ..., ParamSpecVariable], ReturnType]``.",
+    "proposal": "Anropbara objekt som tar andra anropbara objekt som argument kan ange att deras parametertyper är beroende av varandra med hjälp av :class:`ParamSpec`. Om det anropbara objektet lägger till eller tar bort argument från andra anropbara objekt kan operatorn :data:`Concatenate` användas. Former är ``Callable[ParamSpecVariable, ReturnType]`` respektive ``Callable[Concatenate[Arg1Type, Arg2Type, ..., ParamSpecVariable], ReturnType]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:cf645c5cf12e6611475ff4c0cac19661:l:sv",
+    "source": "``Callable`` now supports :class:`ParamSpec` and :data:`Concatenate`. See :pep:`612` for more details.",
+    "previous": "``Callable`` stöder nu :class:`ParamSpec` och :data:`Concatenate`. Se :pep:`612` för mer information.",
+    "proposal": "``Callable`` stöder nu :class:`ParamSpec` och :data:`Concatenate`. Se :pep:`612` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:26a06bcf75b3b6add8f5663d19e1adc2:l:sv",
+    "source": "The documentation for :class:`ParamSpec` and :class:`Concatenate` provides examples of usage in ``Callable``.",
+    "previous": "Dokumentationen för :class:`ParamSpec` och :class:`Concatenate` ger exempel på användning i ``Callable``.",
+    "proposal": "Dokumentationen för :class:`ParamSpec` och :class:`Concatenate` ger exempel på användning i ``Callable``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:fd1b240a0d225ab5175c5bfd7e4e8f2c:l:sv",
+    "source": "Generics",
+    "previous": "Generiska läkemedel",
+    "proposal": "Generiska typer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:f6f692b95f59618cc1a685a61c8a32af:l:sv",
+    "source": "Since type information about objects kept in containers cannot be statically inferred in a generic way, many container classes in the standard library support subscription to denote the expected types of container elements.",
+    "previous": "Eftersom typinformation om objekt som förvaras i containrar inte kan härledas statiskt på ett generiskt sätt, stöder många containerklasser i standardbiblioteket subscription för att ange de förväntade typerna av containerelement.",
+    "proposal": "Eftersom typinformation om objekt som förvaras i containrar inte kan härledas statiskt på ett generiskt sätt, stöder många containerklasser i standardbiblioteket indexering med typargument för att ange de förväntade typerna av containrarnas element.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:8d94bd74d01d49334f53674e1285bd7e:l:sv",
+    "source": "from collections.abc import Mapping, Sequence\n\nclass Employee: ...\n\n# Sequence[Employee] indicates that all elements in the sequence\n# must be instances of \"Employee\".\n# Mapping[str, str] indicates that all keys and all values in the mapping\n# must be strings.\ndef notify_by_email(employees: Sequence[Employee],\n                    overrides: Mapping[str, str]) -> None: ...",
+    "previous": "from collections.abc import Mapping, Sequence\n\nclass Employee: ...\n\n# Sequence[Employee] indicates that all elements in the sequence\n# must be instances of \"Employee\".\n# Mapping[str, str] indicates that all keys and all values in the mapping\n# must be strings.\ndef notify_by_email(employees: Sequence[Employee],\n                    overrides: Mapping[str, str]) -> None: ...",
+    "proposal": "from collections.abc import Mapping, Sequence\n\nclass Employee: ...\n\n# Sequence[Employee] indicates that all elements in the sequence\n# must be instances of \"Employee\".\n# Mapping[str, str] indicates that all keys and all values in the mapping\n# must be strings.\ndef notify_by_email(employees: Sequence[Employee],\n                    overrides: Mapping[str, str]) -> None: ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:d4ef4f8ce7dc895b3d1bdb04b3234d4e:l:sv",
+    "source": "Generic functions and classes can be parameterized by using :ref:`type parameter syntax <type-params>`::",
+    "previous": "Generiska funktioner och klasser kan parametriseras med hjälp av :ref:`type parameter syntax <type-params>`::",
+    "proposal": "Generiska funktioner och klasser kan parametriseras med hjälp av :ref:`type parameter syntax <type-params>`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:750232080441081d23dc7c217fbff017:l:sv",
+    "source": "from collections.abc import Sequence\n\ndef first[T](l: Sequence[T]) -> T:  # Function is generic over the TypeVar \"T\"\n    return l[0]",
+    "previous": "from collections.abc import Sequence\n\ndef first[T](l: Sequence[T]) -> T:  # Function is generic over the TypeVar \"T\"\n    return l[0]",
+    "proposal": "from collections.abc import Sequence\n\ndef first[T](l: Sequence[T]) -> T:  # Function is generic over the TypeVar \"T\"\n    return l[0]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:7272f1be788c1b284932f73821c798d7:l:sv",
+    "source": "Or by using the :class:`TypeVar` factory directly::",
+    "previous": "Eller genom att använda :class:`TypeVar`\\-fabriken direkt::",
+    "proposal": "Eller genom att använda :class:`TypeVar`\\-fabriken direkt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:2c07512b826df1f210fea4331854a75c:l:sv",
+    "source": "from collections.abc import Sequence\nfrom typing import TypeVar\n\nU = TypeVar('U')                  # Declare type variable \"U\"\n\ndef second(l: Sequence[U]) -> U:  # Function is generic over the TypeVar \"U\"\n    return l[1]",
+    "previous": "from collections.abc import Sequence\nfrom typing import TypeVar\n\nU = TypeVar('U')                  # Declare type variable \"U\"\n\ndef second(l: Sequence[U]) -> U:  # Function is generic over the TypeVar \"U\"\n    return l[1]",
+    "proposal": "from collections.abc import Sequence\nfrom typing import TypeVar\n\nU = TypeVar('U')                  # Declare type variable \"U\"\n\ndef second(l: Sequence[U]) -> U:  # Function is generic over the TypeVar \"U\"\n    return l[1]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:2be5131907427ce06519669b18b05202:l:sv",
+    "source": "Syntactic support for generics is new in Python 3.12.",
+    "previous": "Syntaktiskt stöd för generics är nytt i Python 3.12.",
+    "proposal": "Syntaktiskt stöd för generiska typer är nytt i Python 3.12.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:20a5de40bcf59bbc62cf3be9ec206f45:l:sv",
+    "source": "Annotating tuples",
+    "previous": "Annotering av tuples",
+    "proposal": "Annotering av tupler",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:fab2c0e322bb955f8b7e0cdf3d0dc7aa:l:sv",
+    "source": "For most containers in Python, the typing system assumes that all elements in the container will be of the same type. For example::",
+    "previous": "För de flesta behållare i Python förutsätter typningssystemet att alla element i behållaren är av samma typ. Till exempel::",
+    "proposal": "För de flesta behållare i Python förutsätter typningssystemet att alla element i behållaren är av samma typ. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:7ed516658a9c1767741e43f12969b758:l:sv",
+    "source": "from collections.abc import Mapping\n\n# Type checker will infer that all elements in ``x`` are meant to be ints\nx: list[int] = []\n\n# Type checker error: ``list`` only accepts a single type argument:\ny: list[int, str] = [1, 'foo']\n\n# Type checker will infer that all keys in ``z`` are meant to be strings,\n# and that all values in ``z`` are meant to be either strings or ints\nz: Mapping[str, str | int] = {}",
+    "previous": "from collections.abc import Mapping\n\n# Type checker will infer that all elements in ``x`` are meant to be ints\nx: list[int] = []\n\n# Type checker error: ``list`` only accepts a single type argument:\ny: list[int, str] = [1, 'foo']\n\n# Type checker will infer that all keys in ``z`` are meant to be strings,\n# and that all values in ``z`` are meant to be either strings or ints\nz: Mapping[str, str | int] = {}",
+    "proposal": "from collections.abc import Mapping\n\n# Type checker will infer that all elements in ``x`` are meant to be ints\nx: list[int] = []\n\n# Type checker error: ``list`` only accepts a single type argument:\ny: list[int, str] = [1, 'foo']\n\n# Type checker will infer that all keys in ``z`` are meant to be strings,\n# and that all values in ``z`` are meant to be either strings or ints\nz: Mapping[str, str | int] = {}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:a368f39ac886e9dd97746ca0cf75559b:l:sv",
+    "source": ":class:`list` only accepts one type argument, so a type checker would emit an error on the ``y`` assignment above. Similarly, :class:`~collections.abc.Mapping` only accepts two type arguments: the first indicates the type of the keys, and the second indicates the type of the values.",
+    "previous": ":class:`list` accepterar bara ett typargument, så en typkontroll skulle ge ett felmeddelande om ``y``\\-tilldelningen ovan. På samma sätt accepterar :class:`~collections.abc.Mapping` bara två typargument: det första anger typen av nycklar och det andra anger typen av värden.",
+    "proposal": ":class:`list` accepterar bara ett typargument, så en typkontroll skulle ge ett felmeddelande om ``y``\\-tilldelningen ovan. På samma sätt accepterar :class:`~collections.abc.Mapping` bara två typargument: det första anger typen av nycklar och det andra anger typen av värden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:a17693c632bb40a0e2fd4899f5bc4a17:l:sv",
+    "source": "Unlike most other Python containers, however, it is common in idiomatic Python code for tuples to have elements which are not all of the same type. For this reason, tuples are special-cased in Python's typing system. :class:`tuple` accepts *any number* of type arguments::",
+    "previous": "Till skillnad från de flesta andra Python-containrar är det dock vanligt i idiomatisk Python-kod att tupler har element som inte alla är av samma typ. Av denna anledning är tupler specialklassade i Pythons typsystem. :class:`tuple` accepterar *valfritt antal* typargument::",
+    "proposal": "Till skillnad från de flesta andra Python-containrar är det dock vanligt i idiomatisk Python-kod att tupler har element som inte alla är av samma typ. Av denna anledning är tupler specialklassade i Pythons typsystem. :class:`tuple` accepterar *valfritt antal* typargument::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:3092179804d3289a81b2b7cb31b8e409:l:sv",
+    "source": "# OK: ``x`` is assigned to a tuple of length 1 where the sole element is an int\nx: tuple[int] = (5,)\n\n# OK: ``y`` is assigned to a tuple of length 2;\n# element 1 is an int, element 2 is a str\ny: tuple[int, str] = (5, \"foo\")\n\n# Error: the type annotation indicates a tuple of length 1,\n# but ``z`` has been assigned to a tuple of length 3\nz: tuple[int] = (1, 2, 3)",
+    "previous": "# OK: ``x`` is assigned to a tuple of length 1 where the sole element is an int\nx: tuple[int] = (5,)\n\n# OK: ``y`` is assigned to a tuple of length 2;\n# element 1 is an int, element 2 is a str\ny: tuple[int, str] = (5, \"foo\")\n\n# Error: the type annotation indicates a tuple of length 1,\n# but ``z`` has been assigned to a tuple of length 3\nz: tuple[int] = (1, 2, 3)",
+    "proposal": "# OK: ``x`` is assigned to a tuple of length 1 where the sole element is an int\nx: tuple[int] = (5,)\n\n# OK: ``y`` is assigned to a tuple of length 2;\n# element 1 is an int, element 2 is a str\ny: tuple[int, str] = (5, \"foo\")\n\n# Error: the type annotation indicates a tuple of length 1,\n# but ``z`` has been assigned to a tuple of length 3\nz: tuple[int] = (1, 2, 3)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:03b59d84725a28e4892ed4b6aad26403:l:sv",
+    "source": "x: tuple[int, ...] = (1, 2)\n# These reassignments are OK: ``tuple[int, ...]`` indicates x can be of any length\nx = (1, 2, 3)\nx = ()\n# This reassignment is an error: all elements in ``x`` must be ints\nx = (\"foo\", \"bar\")\n\n# ``y`` can only ever be assigned to an empty tuple\ny: tuple[()] = ()\n\nz: tuple = (\"foo\", \"bar\")\n# These reassignments are OK: plain ``tuple`` is equivalent to ``tuple[Any, ...]``\nz = (1, 2, 3)\nz = ()",
+    "previous": "x: tuple[int, ...] = (1, 2)\n# These reassignments are OK: ``tuple[int, ...]`` indicates x can be of any length\nx = (1, 2, 3)\nx = ()\n# This reassignment is an error: all elements in ``x`` must be ints\nx = (\"foo\", \"bar\")\n\n# ``y`` can only ever be assigned to an empty tuple\ny: tuple[()] = ()\n\nz: tuple = (\"foo\", \"bar\")\n# These reassignments are OK: plain ``tuple`` is equivalent to ``tuple[Any, ...]``\nz = (1, 2, 3)\nz = ()",
+    "proposal": "x: tuple[int, ...] = (1, 2)\n# These reassignments are OK: ``tuple[int, ...]`` indicates x can be of any length\nx = (1, 2, 3)\nx = ()\n# This reassignment is an error: all elements in ``x`` must be ints\nx = (\"foo\", \"bar\")\n\n# ``y`` can only ever be assigned to an empty tuple\ny: tuple[()] = ()\n\nz: tuple = (\"foo\", \"bar\")\n# These reassignments are OK: plain ``tuple`` is equivalent to ``tuple[Any, ...]``\nz = (1, 2, 3)\nz = ()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:097592ac85880044b8992ac1917b4a2a:l:sv",
+    "source": "The type of class objects",
+    "previous": "Typ av klassobjekt",
+    "proposal": "Typ av klassobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
