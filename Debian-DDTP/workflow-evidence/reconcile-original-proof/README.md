@@ -1,0 +1,1 @@
+Changed original proof fingerprints are revalidated through the existing guarded release. Receipt updates use compare-and-swap. Advanced jobs remain untouched. One held php-di revision released locally. Twelve tests passed.
