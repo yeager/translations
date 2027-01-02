@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:87578873db976eb82ac13f3b962e8155:l:sv",
+    "source": "from multiprocessing.connection import Client\nfrom array import array\n\naddress = ('localhost', 6000)\n\nwith Client(address, authkey=b'secret password') as conn:\n    print(conn.recv())                  # => [2.25, None, 'junk', float]\n\n    print(conn.recv_bytes())            # => 'hello'\n\n    arr = array('i', [0, 0, 0, 0, 0])\n    print(conn.recv_bytes_into(arr))    # => 8\n    print(arr)                          # => array('i', [42, 1729, 0, 0, 0])",
+    "previous": "from multiprocessing.connection import Klient\nfrån array importera array\n\nadress = ('localhost', 6000)\n\nmed Client(address, authkey=b'secret password') som conn:\n    print(conn.recv()) # => [2.25, None, 'junk', float]\n\n    print(conn.recv_bytes()) # => 'hello'\n\n    arr = array('i', [0, 0, 0, 0, 0, 0])\n    print(conn.recv_bytes_into(arr))    # => 8\n    print(arr) # => array('i', [42, 1729, 0, 0, 0])",
+    "proposal": "from multiprocessing.connection import Client\nfrom array import array\n\naddress = ('localhost', 6000)\n\nwith Client(address, authkey=b'secret password') as conn:\n    print(conn.recv())                  # => [2.25, None, 'junk', float]\n\n    print(conn.recv_bytes())            # => 'hello'\n\n    arr = array('i', [0, 0, 0, 0, 0])\n    print(conn.recv_bytes_into(arr))    # => 8\n    print(arr)                          # => array('i', [42, 1729, 0, 0, 0])",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:6527dfeaa305b496f73675247f490064:l:sv",
+    "source": "The following code uses :func:`~multiprocessing.connection.wait` to wait for messages from multiple processes at once::",
+    "previous": "Följande kod använder :func:`~multiprocessing.connection.wait` för att vänta på meddelanden från flera processer samtidigt::",
+    "proposal": "Följande kod använder :func:`~multiprocessing.connection.wait` för att vänta på meddelanden från flera processer samtidigt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:dd685fcb33eae6cd675b578d1ab53a12:l:sv",
+    "source": "from multiprocessing import Process, Pipe, current_process\nfrom multiprocessing.connection import wait\n\ndef foo(w):\n    for i in range(10):\n        w.send((i, current_process().name))\n    w.close()\n\nif __name__ == '__main__':\n    readers = []\n\n    for i in range(4):\n        r, w = Pipe(duplex=False)\n        readers.append(r)\n        p = Process(target=foo, args=(w,))\n        p.start()\n        # We close the writable end of the pipe now to be sure that\n        # p is the only process which owns a handle for it.  This\n        # ensures that when p closes its handle for the writable end,\n        # wait() will promptly report the readable end as being ready.\n        w.close()\n\n    while readers:\n        for r in wait(readers):\n            try:\n                msg = r.recv()\n            except EOFError:\n                readers.remove(r)\n            else:\n                print(msg)",
+    "previous": "från multiprocessing import Process, Pipe, current_process\nfrån multiprocessing.connection import wait\n\ndef foo(w):\n    för i i intervall(10):\n        w.send((i, current_process().name))\n    w.close()\n\nif __name__ == '__main__':\n    läsare = []\n\n    för i i intervall(4):\n        r, w = Pipe(duplex=False)\n        readers.append(r)\n        p = Process(mål=foo, args=(w,))\n        p.start()\n        # Vi stänger den skrivbara änden av röret nu för att vara säkra på att\n        # p är den enda process som äger ett handtag för den.  Detta\n        # säkerställer att när p stänger sitt handtag för den skrivbara änden\n        # kommer wait() omedelbart att rapportera att den läsbara änden är klar.\n        w.close()\n\n    medan läsare:\n        for r in wait(readers):\n            försök:\n                msg = r.recv()\n            utom EOFError:\n                readers.remove(r)\n            else:\n                print(msg)",
+    "proposal": "from multiprocessing import Process, Pipe, current_process\nfrom multiprocessing.connection import wait\n\ndef foo(w):\n    for i in range(10):\n        w.send((i, current_process().name))\n    w.close()\n\nif __name__ == '__main__':\n    readers = []\n\n    for i in range(4):\n        r, w = Pipe(duplex=False)\n        readers.append(r)\n        p = Process(target=foo, args=(w,))\n        p.start()\n        # We close the writable end of the pipe now to be sure that\n        # p is the only process which owns a handle for it.  This\n        # ensures that when p closes its handle for the writable end,\n        # wait() will promptly report the readable end as being ready.\n        w.close()\n\n    while readers:\n        for r in wait(readers):\n            try:\n                msg = r.recv()\n            except EOFError:\n                readers.remove(r)\n            else:\n                print(msg)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:cb7dd0e6baa4e4b5828ae64463071c05:l:sv",
+    "source": "Address Formats",
+    "previous": "Adressformat",
+    "proposal": "Adressformat",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:2b33dd5b2e9778201601c57cb4f2a137:l:sv",
+    "source": "An ``'AF_INET'`` address is a tuple of the form ``(hostname, port)`` where *hostname* is a string and *port* is an integer.",
+    "previous": "En ``'AF_INET'``-adress är en tupel av formen ``(hostname, port)`` där *hostname* är en sträng och *port* är ett heltal.",
+    "proposal": "En ``'AF_INET'``-adress är en tupel av formen ``(hostname, port)`` där *hostname* är en sträng och *port* är ett heltal.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:0392988c240a475dfdd28917aded7e43:l:sv",
+    "source": "An ``'AF_UNIX'`` address is a string representing a filename on the filesystem.",
+    "previous": "En ``'AF_UNIX'``-adress är en sträng som representerar ett filnamn i filsystemet.",
+    "proposal": "En ``'AF_UNIX'``-adress är en sträng som representerar ett filnamn i filsystemet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:66d33179405950eb0bc02f79bea0dfb0:l:sv",
+    "source": "An ``'AF_PIPE'`` address is a string of the form :samp:`r'\\\\\\\\\\\\.\\\\pipe\\\\\\\\{PipeName}'`.  To use :func:`Client` to connect to a named pipe on a remote computer called *ServerName* one should use an address of the form :samp:`r'\\\\\\\\\\\\\\\\{ServerName}\\\\pipe\\\\\\\\{PipeName}'` instead.",
+    "previous": "En ``'AF_PIPE'``-adress är en sträng av formen :samp:`r'\\\\\\\\\\\\.\\\\pipe\\\\\\\\{PipeName}'`.  Om du vill använda :func:`Client` för att ansluta till en namngiven pipe på en fjärrdator som heter *ServerName* bör du använda en adress av formen :samp:`r'\\\\\\\\\\\\\\\\{ServerName}\\\\pipe\\\\\\\\{PipeName}'` istället.",
+    "proposal": "En ``'AF_PIPE'``-adress är en sträng av formen :samp:`r'\\\\\\\\\\\\.\\\\pipe\\\\\\\\{PipeName}'`.  Om du vill använda :func:`Client` för att ansluta till en namngiven pipe på en fjärrdator som heter *ServerName* bör du använda en adress av formen :samp:`r'\\\\\\\\\\\\\\\\{ServerName}\\\\pipe\\\\\\\\{PipeName}'` istället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:870442c6ef388ea2749e4f5593c117c6:l:sv",
+    "source": "Note that any string beginning with two backslashes is assumed by default to be an ``'AF_PIPE'`` address rather than an ``'AF_UNIX'`` address.",
+    "previous": "Observera att alla strängar som börjar med två backslash antas som standard vara en ``'AF_PIPE'``-adress i stället för en ``'AF_UNIX'``-adress.",
+    "proposal": "Observera att alla strängar som börjar med två backslash antas som standard vara en ``'AF_PIPE'``-adress i stället för en ``'AF_UNIX'``-adress.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:8e662bb6c95ca7db93ffa3da9f144f19:l:sv",
+    "source": "Authentication keys",
+    "previous": "Autentiseringsnycklar",
+    "proposal": "Autentiseringsnycklar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:8771718d3f94a7fb0fb03697de8031fb:l:sv",
+    "source": "When one uses :meth:`Connection.recv <Connection.recv>`, the data received is automatically unpickled. Unfortunately unpickling data from an untrusted source is a security risk. Therefore :class:`Listener` and :func:`Client` use the :mod:`hmac` module to provide digest authentication.",
+    "previous": "När man använder :meth:`Connection.recv <Connection.recv>`, avplockas automatiskt de data som tas emot. Tyvärr är det en säkerhetsrisk att avpickla data från en icke betrodd källa. Därför använder :class:`Listener` och :func:`Client` modulen :mod:`hmac` för att tillhandahålla digest-autentisering.",
+    "proposal": "När man använder :meth:`Connection.recv <Connection.recv>` deserialiseras mottagna data automatiskt med pickle. Att deserialisera data från en källa man inte litar på är en säkerhetsrisk. Därför använder :class:`Listener` och :func:`Client` modulen :mod:`hmac` för autentisering med meddelandesammandrag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:385ec44ca795d1bcc1aa67dc1974de28:l:sv",
+    "source": "An authentication key is a byte string which can be thought of as a password: once a connection is established both ends will demand proof that the other knows the authentication key.  (Demonstrating that both ends are using the same key does **not** involve sending the key over the connection.)",
+    "previous": "En autentiseringsnyckel är en byte-sträng som kan betraktas som ett lösenord: när en anslutning har upprättats kommer båda ändarna att kräva bevis för att den andra känner till autentiseringsnyckeln.  (Att visa att båda ändarna använder samma nyckel innebär **inte** att nyckeln skickas över anslutningen)",
+    "proposal": "En autentiseringsnyckel är en bytesträng som kan betraktas som ett lösenord. När en anslutning har upprättats kräver båda ändarna bevis för att den andra känner till autentiseringsnyckeln. Att visa att båda ändarna använder samma nyckel innebär **inte** att nyckeln skickas över anslutningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:3c646bff9a04585810e5aa1968590763:l:sv",
+    "source": "If authentication is requested but no authentication key is specified then the return value of ``current_process().authkey`` is used (see :class:`~multiprocessing.Process`).  This value will be automatically inherited by any :class:`~multiprocessing.Process` object that the current process creates. This means that (by default) all processes of a multi-process program will share a single authentication key which can be used when setting up connections between themselves.",
+    "previous": "Om autentisering begärs men ingen autentiseringsnyckel anges används returvärdet för ``current_process().authkey`` (se :class:`~multiprocessing.Process`).  Detta värde kommer automatiskt att ärvas av alla :class:`~multiprocessing.Process`-objekt som den aktuella processen skapar. Detta innebär att (som standard) alla processer i ett multiprocessprogram kommer att dela en enda autentiseringsnyckel som kan användas när de upprättar anslutningar sinsemellan.",
+    "proposal": "Om autentisering begärs men ingen autentiseringsnyckel anges används returvärdet för ``current_process().authkey`` (se :class:`~multiprocessing.Process`).  Detta värde kommer automatiskt att ärvas av alla :class:`~multiprocessing.Process`-objekt som den aktuella processen skapar. Detta innebär att (som standard) alla processer i ett multiprocessprogram kommer att dela en enda autentiseringsnyckel som kan användas när de upprättar anslutningar sinsemellan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:54042345fcaf9b1c434aa30e27d6e612:l:sv",
+    "source": "Suitable authentication keys can also be generated by using :func:`os.urandom`.",
+    "previous": "Lämpliga autentiseringsnycklar kan också genereras med hjälp av :func:`os.urandom`.",
+    "proposal": "Lämpliga autentiseringsnycklar kan också genereras med hjälp av :func:`os.urandom`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:792be8cefb438ba01620fe13b3d96d77:l:sv",
+    "source": "Logging",
+    "previous": "Loggning",
+    "proposal": "Loggning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:ba0fac585a07dc1cd82dfb5c8b6b5c86:l:sv",
+    "source": "Some support for logging is available.  Note, however, that the :mod:`logging` package does not use process shared locks so it is possible (depending on the handler type) for messages from different processes to get mixed up.",
+    "previous": "Visst stöd för loggning finns tillgängligt.  Observera dock att paketet :mod:`logging` inte använder processdelade lås så det är möjligt (beroende på typ av hanterare) att meddelanden från olika processer blandas ihop.",
+    "proposal": "Visst stöd för loggning finns tillgängligt.  Observera dock att paketet :mod:`logging` inte använder processdelade lås så det är möjligt (beroende på typ av hanterare) att meddelanden från olika processer blandas ihop.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:d6361253d0e14ae02dd2ebb0bd40e970:l:sv",
+    "source": "When first created the logger has level :const:`logging.NOTSET` and no default handler. Messages sent to this logger will not by default propagate to the root logger.",
+    "previous": "När loggern skapas första gången har den nivån :const:`logging.NOTSET` och ingen standardhanterare. Meddelanden som skickas till denna logger kommer som standard inte att spridas till rotloggaren.",
+    "proposal": "När loggaren skapas har den nivån :const:`logging.NOTSET` och ingen standardhanterare. Meddelanden som skickas till den här loggaren sprids som standard inte till rotloggaren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:8ba3d08cc45eb7d0bfaa4e3c15943bd1:l:sv",
+    "source": "Note that on Windows child processes will only inherit the level of the parent process's logger -- any other customization of the logger will not be inherited.",
+    "previous": "Observera att i Windows ärver barnprocesser endast nivån på den överordnade processens logger - alla andra anpassningar av loggern ärvs inte.",
+    "proposal": "Observera att i Windows ärver barnprocesser endast nivån på den överordnade processens logger - alla andra anpassningar av loggern ärvs inte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:d22a75b99dec49025a46047a1915ac02:l:sv",
+    "source": "This function performs a call to :func:`get_logger` but in addition to returning the logger created by get_logger, it adds a handler which sends output to :data:`sys.stderr` using format ``'[%(levelname)s/%(processName)s] %(message)s'``. You can modify ``levelname`` of the logger by passing a ``level`` argument.",
+    "previous": "Denna funktion utför ett anrop till :func:`get_logger` men förutom att returnera den logger som skapats av get_logger lägger den till en hanterare som skickar utdata till :data:`sys.stderr` med formatet ``'[%(levelname)s/%(processName)s] %(message)s'``. Du kan ändra ``levelname`` för loggern genom att skicka ett ``level``-argument.",
+    "proposal": "Funktionen anropar :func:`get_logger` och returnerar loggaren som skapats. Den lägger också till en hanterare som skickar utdata till :data:`sys.stderr` med formatet ``'[%(levelname)s/%(processName)s] %(message)s'``. Du kan ändra loggarens ``levelname`` genom att ange argumentet ``level``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:07c1c339fbf9c20b4937b1db49fd09f1:l:sv",
+    "source": "Below is an example session with logging turned on::",
+    "previous": "Nedan visas ett exempel på en session med loggning aktiverad::",
+    "proposal": "Nedan visas ett exempel på en session med loggning aktiverad::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:83d91f41bcd89c2d712a1005c024d74c:l:sv",
+    "source": ">>> import multiprocessing, logging\n>>> logger = multiprocessing.log_to_stderr()\n>>> logger.setLevel(logging.INFO)\n>>> logger.warning('doomed')\n[WARNING/MainProcess] doomed\n>>> m = multiprocessing.Manager()\n[INFO/SyncManager-...] child process calling self.run()\n[INFO/SyncManager-...] created temp directory /.../pymp-...\n[INFO/SyncManager-...] manager serving at '/.../listener-...'\n>>> del m\n[INFO/MainProcess] sending shutdown message to manager\n[INFO/SyncManager-...] manager exiting with exitcode 0",
+    "previous": ">>> import multiprocessing, loggning\n>>> logger = multiprocessing.log_to_stderr()\n>>> logger.setLevel(logging.INFO)\n>>> logger.warning('dödsdömd')\n[VARNING/MainProcess] dödsdömd\n>>> m = multiprocessing.Manager()\n[INFO/SyncManager-...] barnprocessen anropar self.run()\n[INFO/SyncManager-...] skapade temporär katalog /.../pymp-...\n[INFO/SyncManager-...] manager serveras på '/.../listener-...'\n>>> del m\n[INFO/MainProcess] skickar avstängningsmeddelande till manager\n[INFO/SyncManager-...] chefen avslutas med exitcode 0",
+    "proposal": ">>> import multiprocessing, logging\n>>> logger = multiprocessing.log_to_stderr()\n>>> logger.setLevel(logging.INFO)\n>>> logger.warning('doomed')\n[WARNING/MainProcess] doomed\n>>> m = multiprocessing.Manager()\n[INFO/SyncManager-...] child process calling self.run()\n[INFO/SyncManager-...] created temp directory /.../pymp-...\n[INFO/SyncManager-...] manager serving at '/.../listener-...'\n>>> del m\n[INFO/MainProcess] sending shutdown message to manager\n[INFO/SyncManager-...] manager exiting with exitcode 0",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:ed699b19f479d64535d78afc7fb7ec4b:l:sv",
+    "source": "For a full table of logging levels, see the :mod:`logging` module.",
+    "previous": "En fullständig tabell över loggningsnivåer finns i modulen :mod:`logging`.",
+    "proposal": "En fullständig tabell över loggningsnivåer finns i modulen :mod:`logging`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:ed2403fd575fe3670650ae1f0e54751e:l:sv",
+    "source": "A thread pool object which controls a pool of worker threads to which jobs can be submitted.  :class:`ThreadPool` instances are fully interface compatible with :class:`Pool` instances, and their resources must also be properly managed, either by using the pool as a context manager or by calling :meth:`~multiprocessing.pool.Pool.close` and :meth:`~multiprocessing.pool.Pool.terminate` manually.",
+    "previous": "Ett trådpoolsobjekt som styr en pool av arbetstrådar som jobb kan skickas till. :class:`ThreadPool`-instanser är helt gränssnittskompatibla med :class:`Pool`-instanser och deras resurser måste också hanteras korrekt, antingen genom att använda poolen som en kontexthanterare eller genom att anropa :meth:`~multiprocessing.pool.Pool.close` och :meth:`~multiprocessing.pool.Pool.terminate` manuellt.",
+    "proposal": "Ett trådpoolsobjekt som styr en pool av arbetstrådar som jobb kan skickas till. :class:`ThreadPool`-instanser är helt gränssnittskompatibla med :class:`Pool`-instanser och deras resurser måste också hanteras korrekt, antingen genom att använda poolen som en kontexthanterare eller genom att anropa :meth:`~multiprocessing.pool.Pool.close` och :meth:`~multiprocessing.pool.Pool.terminate` manuellt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:318dacd70d15d1898bb5f23fae9b73fd:l:sv",
+    "source": "*processes* is the number of worker threads to use.  If *processes* is ``None`` then the number returned by :func:`os.process_cpu_count` is used.",
+    "previous": "*processes* är antalet arbetstrådar som ska användas.  Om *processes* är ``None`` används det antal som returneras av :func:`os.process_cpu_count`.",
+    "proposal": "*processes* är antalet arbetstrådar som ska användas.  Om *processes* är ``None`` används det antal som returneras av :func:`os.process_cpu_count`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:b5abcb98d28fc0093a8d517bcbd5e049:l:sv",
+    "source": "Unlike :class:`Pool`, *maxtasksperchild* and *context* cannot be provided.",
+    "previous": "Till skillnad från :class:`Pool` kan *maxtasksperchild* och *context* inte anges.",
+    "proposal": "Till skillnad från :class:`Pool` kan *maxtasksperchild* och *context* inte anges.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:f8918c20a1faaa06df313533f37f44e5:l:sv",
+    "source": "A :class:`ThreadPool` shares the same interface as :class:`Pool`, which is designed around a pool of processes and predates the introduction of the :class:`concurrent.futures` module.  As such, it inherits some operations that don't make sense for a pool backed by threads, and it has its own type for representing the status of asynchronous jobs, :class:`AsyncResult`, that is not understood by any other libraries.",
+    "previous": "En :class:`ThreadPool` delar samma gränssnitt som :class:`Pool`, som är utformad kring en pool av processer och föregår introduktionen av :class:`concurrent.futures`-modulen.  Som sådan ärver den vissa operationer som inte är meningsfulla för en pool som backas upp av trådar, och den har en egen typ för att representera statusen för asynkrona jobb, :class:`AsyncResult`, som inte förstås av några andra bibliotek.",
+    "proposal": "En :class:`ThreadPool` har samma gränssnitt som :class:`Pool`, som är utformat för en pool av processer och fanns innan modulen :class:`concurrent.futures` infördes. Den ärver därför vissa operationer som saknar mening för en trådbaserad pool. Den har också en egen typ, :class:`AsyncResult`, för att representera statusen för asynkrona jobb, som andra bibliotek inte kan tolka.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:5ad2020f051271c2f7d4b334ead83ca2:l:sv",
+    "source": "Users should generally prefer to use :class:`concurrent.futures.ThreadPoolExecutor`, which has a simpler interface that was designed around threads from the start, and which returns :class:`concurrent.futures.Future` instances that are compatible with many other libraries, including :mod:`asyncio`.",
+    "previous": "Användare bör i allmänhet föredra att använda :class:`concurrent.futures.ThreadPoolExecutor`, som har ett enklare gränssnitt som utformades kring trådar från början och som returnerar :class:`concurrent.futures.Future`-instanser som är kompatibla med många andra bibliotek, inklusive :mod:`asyncio`.",
+    "proposal": "Användare bör i allmänhet föredra att använda :class:`concurrent.futures.ThreadPoolExecutor`, som har ett enklare gränssnitt som utformades kring trådar från början och som returnerar :class:`concurrent.futures.Future`-instanser som är kompatibla med många andra bibliotek, inklusive :mod:`asyncio`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:36b2a86e9e71e3528ba2134acc308cb5:l:sv",
+    "source": "Programming guidelines",
+    "previous": "Riktlinjer för programmering",
+    "proposal": "Riktlinjer för programmering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:0a24495b754b65b7d765ab141c465127:l:sv",
+    "source": "All start methods",
+    "previous": "Alla startmetoder",
+    "proposal": "Alla startmetoder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:65501d7c2a75a7ddb9561a3cf87ab8a6:l:sv",
+    "source": "The following applies to all start methods.",
+    "previous": "Följande gäller för alla startmetoder.",
+    "proposal": "Följande gäller för alla startmetoder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:d219bdabaf50490cca3dae74dc54f116:l:sv",
+    "source": "Avoid shared state",
+    "previous": "Undvik delat tillstånd",
+    "proposal": "Undvik delat tillstånd",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:d690560d2287d6e9af0757f53ea49ae2:l:sv",
+    "source": "As far as possible one should try to avoid shifting large amounts of data between processes.",
+    "previous": "Så långt det är möjligt bör man försöka undvika att flytta stora mängder data mellan processer.",
+    "proposal": "Så långt det är möjligt bör man försöka undvika att flytta stora mängder data mellan processer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:e20027c703ddea9ce8b18744d6af03d4:l:sv",
+    "source": "It is probably best to stick to using queues or pipes for communication between processes rather than using the lower level synchronization primitives.",
+    "previous": "Det är förmodligen bäst att hålla sig till att använda köer eller pipes för kommunikation mellan processer snarare än att använda synkroniseringsprimitiven på lägre nivå.",
+    "proposal": "Det är troligen bäst att använda köer eller rör för kommunikation mellan processer i stället för synkroniseringsprimitiver på lägre nivå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:17908e4c97bd5afe3007240bd33d6290:l:sv",
+    "source": "Picklability",
+    "previous": "Inläggning",
+    "proposal": "Möjlighet till serialisering med pickle",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:dac9f8650deb5623c9c5e6e44305d672:l:sv",
+    "source": "Ensure that the arguments to the methods of proxies are picklable.",
+    "previous": "Säkerställ att argumenten till metoderna för proxies är picklbara.",
+    "proposal": "Se till att argumenten till proxyobjektens metoder kan serialiseras med pickle.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:d3d5f94e143f889514e5fee07a188ea1:l:sv",
+    "source": "Thread safety of proxies",
+    "previous": "Trådsäkerhet för proxyer",
+    "proposal": "Trådsäkerhet för proxyer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:692ba309a5db8736b943017c05cfe5fc:l:sv",
+    "source": "Do not use a proxy object from more than one thread unless you protect it with a lock.",
+    "previous": "Använd inte ett proxyobjekt från mer än en tråd om du inte skyddar det med ett lås.",
+    "proposal": "Använd inte ett proxyobjekt från mer än en tråd om du inte skyddar det med ett lås.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:b814e2004fa6fb5848a63211646715d4:l:sv",
+    "source": "(There is never a problem with different processes using the *same* proxy.)",
+    "previous": "(Det är aldrig något problem att olika processer använder *samma* proxy)",
+    "proposal": "(Det är aldrig något problem att olika processer använder *samma* proxy)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:e82637e8955650100d4f1fc3d7ac06f1:l:sv",
+    "source": "Joining zombie processes",
+    "previous": "Ansluta sig till zombieprocesser",
+    "proposal": "Inväntning av zombieprocesser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:7ddc40623c6624b56dc1fdb2a4eae856:l:sv",
+    "source": "On POSIX when a process finishes but has not been joined it becomes a zombie. There should never be very many because each time a new process starts (or :func:`~multiprocessing.active_children` is called) all completed processes which have not yet been joined will be joined.  Also calling a finished process's :meth:`Process.is_alive <multiprocessing.Process.is_alive>` will join the process.  Even so it is probably good practice to explicitly join all the processes that you start.",
+    "previous": "På POSIX blir en process en zombie när den är klar men inte har blivit joinad. Det bör aldrig finnas särskilt många eftersom varje gång en ny process startar (eller :func:`~multiprocessing.active_children` anropas) kommer alla avslutade processer som ännu inte har förenats att förenas.  Även anrop av en avslutad process :meth:`Process.is_alive <multiprocessing.Process.is_alive>` kommer att ansluta processen.  Trots detta är det förmodligen god praxis att uttryckligen joina alla processer som du startar.",
+    "proposal": "På POSIX blir en process en zombie när den avslutas men ännu inte har inväntats. Det brukar inte finnas särskilt många zombieprocesser, eftersom alla avslutade processer som ännu inte inväntats inväntas varje gång en ny process startas eller :func:`~multiprocessing.active_children` anropas. Ett anrop till :meth:`Process.is_alive <multiprocessing.Process.is_alive>` för en avslutad process inväntar också processen. Det är ändå god praxis att uttryckligen invänta alla processer som man startar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:06527e9347f5cc35381f41afc9f0cc34:l:sv",
+    "source": "Better to inherit than pickle/unpickle",
+    "previous": "Bättre att ärva än att plocka/ta bort",
+    "proposal": "Bättre att ärva än att serialisera och deserialisera med pickle",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
