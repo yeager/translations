@@ -1,0 +1,90 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import ddtp_intake_followup_equivalent as intake
+
+
+class FollowupIntakeTests(unittest.TestCase):
+    def test_exact_review_filters_incorrect_and_held(self):
+        rows = [r['package'] for path in intake.REVIEWS for r, *_ in intake.verified_rows(path)]
+        self.assertEqual(set(rows), {
+            'python3-galaxy-tool-util', 'python3-iow', 'python3-versioneer',
+            'tlf', 'tuxguitar-fluidsynth', 'librust-clap-derive-dev',
+            'libocct-foundation-dev', 'python3-pypeg2', 'python3-geneimpacts',
+            'r-cran-ddrtree', 'r-cran-oaqc', 'r-cran-rcppgsl',
+            'r-bioc-wrench', 'r-cran-distr', 'r-cran-seuratobject',
+            'r-cran-tokenizers', 'rdmacm-utils', 'rotix', 'rsyncrypto',
+            'ruby-bio', 'ruby-gssapi', 'ruby-jekyll-feed', 'ruby-numerizer',
+            'ruby-pathname2', 'ruby-prism', 'ruby-redis', 'ruby-threach',
+            'scala-asm', 'skksearch', 'sludge-engine', 'snixembed', 'socket',
+            'sqitch', 'srcpd', 'srg', 'ssh', 'ruby-systemu',
+            'ruby-turbolinks-source'})
+        self.assertEqual(len(rows), 38)
+
+    def test_corrected_report_excludes_prior_incorrect_rows(self):
+        path = intake.REVIEWS[5]
+        rows = [r['package'] for r, *_ in intake.verified_rows(path)]
+        self.assertEqual(set(rows), {'r-bioc-wrench', 'r-cran-distr',
+                                     'r-cran-seuratobject', 'r-cran-tokenizers'})
+
+    def test_stale_predecessor_chain_rejected(self):
+        prior = json.loads(intake.REVIEWS[5].read_text())
+        prior['rows'][1]['candidate_sha256'] = '0' * 64
+        real = Path.read_text
+        with patch.object(intake.Path, 'read_text', autospec=True) as read:
+            def contents(path, *args, **kwargs):
+                if path == intake.REVIEWS[5]:
+                    return json.dumps(prior)
+                return real(path, *args, **kwargs)
+            read.side_effect = contents
+            with self.assertRaisesRegex(ValueError, 'Stale predecessor row'):
+                list(intake.verified_rows(intake.REVIEWS[4]))
+
+    def test_stale_review_hash_rejected(self):
+        report = json.loads(intake.REVIEWS[0].read_text())
+        report['batch_sha256'] = '0' * 64
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'stale.json'
+            path.write_text(json.dumps(report))
+            with self.assertRaisesRegex(ValueError, 'Stale or incomplete'):
+                list(intake.verified_rows(path))
+
+    def test_existing_reviewed_revision_with_competitor_is_blocked(self):
+        import sqlite3
+        row, report, path, batch, qa = next(
+            item for item in intake.verified_rows(intake.REVIEWS[4])
+            if item[0]['package'] == 'r-cran-rcppgsl')
+        db = sqlite3.connect(':memory:')
+        db.execute('CREATE TABLE jobs(package TEXT,source TEXT,candidate TEXT,status TEXT)')
+        db.executemany('INSERT INTO jobs VALUES(?,?,?,?)', [
+            (row['package'], row['source_sha256'], intake.candidate_sha(row), 'qa_pending'),
+            (row['package'], row['source_sha256'], 'other', 'qa_pending')])
+        signed = {(row['package'], row['description_md5'],
+                   row['original_short'], row['original_long'])}
+        with patch.object(intake, 'signed_keys', return_value=signed), \
+             patch.object(intake, 'descriptions', return_value=[]), \
+             patch.object(intake, 'verified_rows', return_value=[(row, report, path, batch, qa)]):
+            actions = intake.plan(db, reviews=(intake.REVIEWS[4],))
+        self.assertEqual(actions[0]['action'], 'blocked_competing_revision')
+        db.close()
+
+    def test_new_hold_blocks_apply_before_queue_mutation(self):
+        import sqlite3
+        db = sqlite3.connect(':memory:')
+        db.execute('CREATE TABLE jobs(package TEXT,source TEXT,candidate TEXT,status TEXT)')
+        row = {'package': 'sample', 'source_sha256': 'source',
+               'candidate_short': 'short', 'candidate_long': ' long'}
+        action = {'action': 'insert', 'row': row, 'source': 'source',
+                  'candidate': 'candidate', 'review': Path('proof.json')}
+        with patch.object(intake, 'source_held', return_value=True):
+            with self.assertRaisesRegex(RuntimeError, 'became held'):
+                intake.apply_actions(db, [action])
+        self.assertEqual(db.execute('SELECT COUNT(*) FROM jobs').fetchone()[0], 0)
+        db.close()
+
+
+if __name__ == '__main__':
+    unittest.main()
