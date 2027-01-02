@@ -22,7 +22,7 @@ Status bygger på lokala ögonblicksbilder och dokumenterade återläsningar. We
 | pikaos | 3 359 / 3 359 | 3 359 måltexter matchar vid återläsning, inklusive 74 rättelser. Weblates filimport blockerades av pågående import, rättelser skickades via API. 24 komponenter saknar svensk översättning. Se pikaos-reviewed.tar.gz. |
 | limusic | 4 610 / 4 610 | 4 589 måltexter matchar vid återläsning. 21 skrivskyddade poster har lokala förslag. Helfiler skickade via webbläsaren, återstående rättelser via API. Se limusic-reviewed.tar.gz. |
 | rethink-dns-firewall | 2 362 / 2 362 | 1 557 måltexter matchar vid återläsning. 805 skrivskyddade poster har lokala förslag. Helfil skickad via webbläsaren, tre markup-strängar återställda via API. Se rethink--dns--firewall-reviewed.tar.gz. |
-| rust-coreutils | pågående, 2 205 aktuella rader | Alla fem verktyg körda. 12 rättelser verifierade via API efter försök med helfiler i webbläsaren. 7 rättelser i join, env och stat blockerade av Weblates underhållslås. Ytterligare semantisk kontroll av långa hjälpsidor återstår. En äldre källrad har försvunnit. Se rust-coreutils-review.tar.gz. |
+| rust-coreutils | 2 205 / 2 205 | Alla fem verktyg körda. 2 154 matchade vid kontrollen. Av 50 ytterligare rättelser verifierades 30 och 20 avvisades med HTTP 403. En post ändrades externt. Se rust-coreutils-reviewed.tar.gz. |
 | speakthat | 2 108 / 2 108 | Alla komponentrader språkgranskade. 2 077 matchar Weblate, 31 skrivskyddade med lokala översättningar. Hela strings-filen importerad, 95 uppdateringar enligt Weblate. Se speakthat-reviewed.tar.gz. |
 | stashix | 1 237 / 1 237 | Alla komponentrader språkgranskade. 1 237 matchar Weblate efter import av hela default- och error-filerna via webbläsaren. Se stashix-reviewed.tar.gz. |
 | tinymediamanager | 3413 / 3413 | 3 413 rader språkgranskade och verktygskontrollerade. 105 rättelser verifierade via API efter helfilsförsök i webbläsaren, 49 redan på plats. Alla 3 413 måltexter matchar vid ny återläsning. Se tinymediamanager-review.tar.gz. |
@@ -36,7 +36,7 @@ Ingen fullständig radgranskning är dokumenterad för dessa projekt i del 2. Pu
 | Projekt | Ögonblicksbild | Verifierade / redan på plats / låsta förslag |
 |---|---:|---|
 | freeyourgadget | 6843 | 5588 / 2 / 0 |
-| gameplane | 4685 | 4684 / 1 / 0 |
+| gameplane | 4 685 / 4 685 | Alla rader språkgranskade. 4 552 matchade vid kontrollen och 133 rättelser verifierades via API efter att helfilsuppladdningen gav HTTP 503. Se gameplane-reviewed.tar.gz. |
 | kicad | 37688 | 219 / 0 / 0 |
 | opensudokuce | 907 / 907 | Fortsatt radgranskning. 894 matchar Weblate, 13 skrivskyddade. Två kompletta komponentfiler skickade via webbläsaren. Se opensudokuce-reviewed.tar.gz. |
 | openwrt | 14148 | 24 / 1 / 0 |
