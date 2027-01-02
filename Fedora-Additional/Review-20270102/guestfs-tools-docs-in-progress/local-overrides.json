@@ -443,5 +443,1820 @@
     "source_sha256": "84a6545219ce16450a3936aa75fd020c1a030e1fc596d8b2cacf0507636d5519",
     "draft": "UPPHOVSRÄTT",
     "status": "locally_compared"
+  },
+  "44283205": {
+    "source_sha256": "b64b7a2ebc296c61af81139f1f6ab89a2a7e5e8baacc23cff4e044bb90ac0053",
+    "draft": "virt-builder-repository – bygg enkelt ett källförråd för virt-builder",
+    "status": "locally_compared"
+  },
+  "44283210": {
+    "source_sha256": "1095dfd5f0d6ca92995405897da2ace1282d342f2ab693d7ba83508305fc228f",
+    "draft": "Virt-builder är ett verktyg för att snabbt bygga nya virtuella maskiner. Det kan konfigureras att använda mallförråd. Att skapa och underhålla ett förråd innebär dock många uppgifter som kan automatiseras. Virt-builder-repository hjälper till att hantera dessa förråd.",
+    "status": "locally_compared"
+  },
+  "44283212": {
+    "source_sha256": "d0eb2163a245cf2b1567cd12499198cacf932261a8ca332880be0ec2d77fd645",
+    "draft": "Virt-builder-repository går igenom filerna i katalogen som anges som argument, komprimerar filer vars namn slutar på C<qcow2>, C<raw> eller C<img>, eller saknar filändelse, hämtar data från dem och skapar eller uppdaterar filen C<index>.",
+    "status": "locally_compared"
+  },
+  "44283214": {
+    "source_sha256": "f2149428351c48c2664fb1d248f0a3ffb18eee1713845114b6477b301e8bbb2b",
+    "draft": "Vissa uppgifter om avbildningen som behövs för indexfilen kan inte beräknas från avbildningsfilen. Virt-builder-repository försöker först hitta dem i den befintliga indexfilen. Om uppgifter fortfarande saknas efterfrågas de i interaktivt läge, annars uppstår ett fel.",
+    "status": "locally_compared"
+  },
+  "44283216": {
+    "source_sha256": "ec80d0e2687d51b46c05238ed9b7b4a4c0b1a9c95f2ca56737ad5a1470d464f7",
+    "draft": "Om C<KEYID> anges signeras den genererade indexfilen med denna GPG-nyckel.",
+    "status": "locally_compared"
+  },
+  "44283219": {
+    "source_sha256": "04a81e6b4883fbf2553a5e9baf9a84b4502b1c1f67eedc4fb20e8f2458b663d4",
+    "draft": "EXEMPEL",
+    "status": "locally_compared"
+  },
+  "44283221": {
+    "source_sha256": "f1dd1b82a0ba7fde06d2ccb233a623afdf4a90eaecd0d22d839e0d6776e819d3",
+    "draft": "Skapa det första förrådet",
+    "status": "locally_compared"
+  },
+  "44283223": {
+    "source_sha256": "d6b1ccd6bfd6d5416fb8ec2188360a43e1316ae4839e7a4c018d04dec43b31d5",
+    "draft": "Skapa en katalog och kopiera mallfilerna för diskavbildningar till den. Kör sedan ett kommando som följande:",
+    "status": "locally_compared"
+  },
+  "44283227": {
+    "source_sha256": "786535c6428d0c6d074ae211d6523d7c7032b90a5a8e495eb1306e2f7b05620c",
+    "draft": "Observera att exempelkommandot körs i interaktivt läge. För automatiserat läge måste en minimal indexfil med avsnitt som detta skapas innan kommandot körs:",
+    "status": "locally_compared"
+  },
+  "44283230": {
+    "source_sha256": "b67757c35ee8db055267e9369cb606a0d552601dc83d68e324a04efc6c932480",
+    "draft": "Filvärdet måste motsvara avbildningens namn med suffixet C<.xz> om parametern I<--no-compression> inte anges, annars avbildningens namn utan suffixet. Andra valfria data kan fyllas i på förhand. Standardvärden beräknas genom att undersöka diskavbildningen. Mer information finns i L<virt-builder(1)/Creating and signing the index file>.",
+    "status": "locally_compared"
+  },
+  "44283232": {
+    "source_sha256": "f1bc2ae90c35031fb19550b8df0861aa2aa45d4f58aea08ddcf3ea99fa44d0b8",
+    "draft": "Uppdatera avbildningar i ett befintligt förråd",
+    "status": "locally_compared"
+  },
+  "44283234": {
+    "source_sha256": "4694083024dc46cc51ba0a08cff0cf68c72813a429f5cfa24f9a71703abcc852",
+    "draft": "I det här fallet behöver en ny avbildning eller en ny revision av en befintlig avbildning läggas till i förrådet. Placera motsvarande mallfiler i förrådskatalogen.",
+    "status": "locally_compared"
+  },
+  "44283236": {
+    "source_sha256": "2c7bbcdf738be920afdb32ad48d09bde282ce14a50594cb401f00f2b5c1c245b",
+    "draft": "För att uppdatera en avbildnings revision måste filen ha samma namn som den befintliga filen (utan filändelsen C<xz>).",
+    "status": "locally_compared"
+  },
+  "44283239": {
+    "source_sha256": "7382cf6c394970f66cd52b6cc1a382d66cd294150cf1e5042dffbc0d95b5375b",
+    "draft": "Precis som när förrådet skapas kan ett minimalt fragment läggas till i indexfilen för automatiserat läge. Detta kan göras i det signerade indexet även om det låter märkligt. Verktyget signerar indexet på nytt.",
+    "status": "locally_compared"
+  },
+  "44283241": {
+    "source_sha256": "ed2119cb266ce88ff5b76d4e883273782762b8cb4b1080b7efdb8210f2613d0e",
+    "draft": "För att ta bort en avbildning från förrådet tar du bara bort motsvarande avbildningsfil innan virt-builder-repository körs.",
+    "status": "locally_compared"
+  },
+  "44283243": {
+    "source_sha256": "b28cfc4fee27ff926a1974dc2659debfe4729293b17831b85a345b27c3c0b07c",
+    "draft": "När följande kommando körs färdigställs och uppdateras indexfilen:",
+    "status": "locally_compared"
+  },
+  "44283245": {
+    "source_sha256": "63f4fa537f1625a63a89706b6cc2d8aa6d268bf31a6c25da0986eb362d8f79f7",
+    "draft": "Virt-builder-repository arbetar i en tillfällig katalog inuti förrådskatalogen. Om något går fel när verktyget körs lämnas förrådet orört.",
+    "status": "locally_compared"
+  },
+  "44283247": {
+    "source_sha256": "df6e6e993c8b6c81605ccd79a1f5fb1523df228be4dad33ab933a0449fb95e79",
+    "draft": "Visa hjälp.",
+    "status": "locally_compared"
+  },
+  "44283250": {
+    "source_sha256": "ba45a0ed42df151dec00d624256e349ec612e3094b70f4706af3b11ace63f718",
+    "draft": "Ange en annan binärfil för L<gpg(1)> (GNU Privacy Guard). Du kan också använda detta för att lägga till gpg-parametrar, till exempel för att ange en annan hemkatalog:",
+    "status": "locally_compared"
+  },
+  "44283254": {
+    "source_sha256": "c53ec278f6973db93951c19b33cbed723b0b323879f6edf33a7f1b27d8d94832",
+    "draft": "Detta kan också användas för att undvika att gpg frågar efter nyckelns lösenfras:",
+    "status": "locally_compared"
+  },
+  "44283263": {
+    "source_sha256": "de0f7dbaf029656ed4f10d0ad3172adb1d07baa8eefececc9af50c8547bccfb0",
+    "draft": "Ange den GPG-nyckel som ska användas för att signera förrådets indexfil. Om den utelämnas förblir indexet osignerat. C<KEYID> identifierar GPG-nyckeln som ska användas. Värdet skickas till gpg:s alternativ I<--default-key> och kan därför vara en e-postadress eller ett fingeravtryck.",
+    "status": "locally_compared"
+  },
+  "44283265": {
+    "source_sha256": "788980c7f7d719f958e0e999c7c43dfa31dbe2eb9b1c905b5ee8280bdc34acb1",
+    "draft": "B<OBS>: som standard söker virt-builder-repository efter nyckeln i användarens GPG-nyckelring.",
+    "status": "locally_compared"
+  },
+  "44283271": {
+    "source_sha256": "38e8422eb0a4fda0f38771a49a5f83f0ba74fe88d3c434bbfd1b8715fb5f1402",
+    "draft": "Fråga efter uppgifter som saknas. Standardvärden beräknas från diskavbildningen.",
+    "status": "locally_compared"
+  },
+  "44283274": {
+    "source_sha256": "4a1bdf93c108fce567fa018cb12d6ad2e8a11848d0d952353d979614fdb76fac",
+    "draft": "När uppgifter efterfrågas innebär C<-> att värdet lämnas tomt. Detta kan användas för att undvika att ange det beräknade standardvärdet.",
+    "status": "locally_compared"
+  },
+  "44283277": {
+    "source_sha256": "02c6f9f053c38e37703e43f302e809787c8c2b33131f4d0dcdf2e14b32bedc02",
+    "draft": "Komprimera inte mallavbildningarna.",
+    "status": "locally_compared"
+  },
+  "44283284": {
+    "source_sha256": "8c420857c5f8da563eca591f8c0f0ed893e37fb345f56f8bb1983420d99348e7",
+    "draft": "Det här alternativet gör utdata lättare för andra program att tolka. Se L</MACHINE READABLE OUTPUT> nedan.",
+    "status": "locally_compared"
+  },
+  "44283291": {
+    "source_sha256": "9a5a69955405a5f8ed7a055af2e071f24a71cffe23e989275e7b5f1c02a00b82",
+    "draft": "Använd ANSI-färgsekvenser för att färglägga meddelanden. Detta är standard när utdata går till en terminal. Om programmets utdata omdirigeras till en fil inaktiveras ANSI-färgsekvenser om du inte använder detta alternativ.",
+    "status": "locally_compared"
+  },
+  "44283292": {
+    "source_sha256": "aa1f5d64040d1e8e7785dfa415b8f1d3c1137b603dc2a4ace837e64f25d5fbce",
+    "draft": "Skriv inte ut vanliga förloppsmeddelanden.",
+    "status": "locally_compared"
+  },
+  "44283294": {
+    "source_sha256": "9507f9d34b585253e9e8da57a953b00828d9d23ba8c4ea382003fb01b846dd0e",
+    "draft": "Aktivera felsökningsmeddelanden eller skriv ut utförliga utdata, eller båda.",
+    "status": "locally_compared"
+  },
+  "44283297": {
+    "source_sha256": "1c3df1425dad825da73bf7bfdf9aa360d74f98776672d4c8ffbda0d20e4d06ac",
+    "draft": "Använd det här alternativet när du rapporterar fel och bifoga alla utdata till felrapporten.",
+    "status": "locally_compared"
+  },
+  "44283301": {
+    "source_sha256": "b0ca7b5eafb3527a13d366ccbb62356f3f0bef5336461de3f691661ef92df383",
+    "draft": "Radbryt felmeddelanden, varningar och informationsmeddelanden. Detta är standard när utdata går till en terminal. Om programmets utdata omdirigeras till en fil inaktiveras radbrytning om du inte använder detta alternativ.",
+    "status": "locally_compared"
+  },
+  "44283303": {
+    "source_sha256": "4560ae798f5602f27735ba1300ec84645c98660dc2fecfca354db4cbb50f1bd0",
+    "draft": "MASKINLÄSBARA UTDATA",
+    "status": "locally_compared"
+  },
+  "44283305": {
+    "source_sha256": "10e4d44e226c857b7567904388eec60ba28687efb28cbf7a630140284192f788",
+    "draft": "Alternativet I<--machine-readable> kan göra utdata mer maskinläsbara, vilket är användbart när virt-builder-repository anropas från andra program, grafiska gränssnitt osv.",
+    "status": "locally_compared"
+  },
+  "44283307": {
+    "source_sha256": "7f59fbc09d9e3091dc62da1f7a8849932147d29582dea26486a128730f28cae6",
+    "draft": "Använd alternativet ensamt för att fråga efter funktionerna i virt-builder-repository-binärfilen. Vanliga utdata ser ut så här:",
+    "status": "locally_compared"
+  },
+  "44283311": {
+    "source_sha256": "6c1aa4c73feaf7897c328d1236b9fdc1ed18ef38e1cb79cad30bfb44c5ac40e2",
+    "draft": "En lista över funktioner skrivs ut, en per rad, och programmet avslutas med status 0.",
+    "status": "locally_compared"
+  },
+  "44283313": {
+    "source_sha256": "b1b2e05bd90b1a73f52ef8a7f07d7bc6f5318c66c1afee4830638f13092b35a5",
+    "draft": "Det går att ange en formatsträng för att styra utdata. Se L<guestfs(3)/ADVANCED MACHINE READABLE OUTPUT>.",
+    "status": "locally_compared"
+  },
+  "44283315": {
+    "source_sha256": "c40d46a31ded3dca4132744627883b14f63f7716eedc716516dbff563abd3ff9",
+    "draft": "Programmet returnerar 0 om det lyckas och ett annat värde om ett fel inträffar.",
+    "status": "locally_compared"
+  },
+  "44283322": {
+    "source_sha256": "cbfa96f1ad60c90d00ed7bce6dc0a16400b5b32d617feddffa3b3e138e0d0d0a",
+    "draft": "virt-builder – bygg snabbt avbildningar av virtuella maskiner",
+    "status": "locally_compared"
+  },
+  "44283339": {
+    "source_sha256": "9499eb10df0ae6d64bb800bf68704ee3fc3441efb2853ffaf4681207c3c8f761",
+    "draft": "Virt-builder är ett verktyg för att snabbt bygga nya virtuella maskiner. Du kan bygga flera slags virtuella maskiner för lokal användning eller molnanvändning, vanligtvis på några minuter eller mindre. Virt-builder har också många sätt att anpassa maskinerna. Allt körs från kommandoraden och inget kräver root-behörighet, vilket gör automatisering och skriptkörning enkelt.",
+    "status": "locally_compared"
+  },
+  "44283341": {
+    "source_sha256": "0c1ce8919cd721b25063313e4ea2b45984412831c242a527e039df2810b42d61",
+    "draft": "Observera att virt-builder inte installerar gäster från grunden. Det använder rena, digitalt signerade operativsystemsmallar och anpassar dem. Det går mycket snabbare, men om du behöver göra nya installationer kan du titta på L<virt-install(1)> och L<oz-install(1)>.",
+    "status": "locally_compared"
+  },
+  "44283343": {
+    "source_sha256": "55e9a891c1e5353ddfd084ae3dde6aa516dac36c0451069b4eb1ea1296a5a228",
+    "draft": "Det enklaste sättet att komma igång är att titta på exemplen i nästa avsnitt.",
+    "status": "locally_compared"
+  },
+  "44283345": {
+    "source_sha256": "96f15ca529bc5954e6635349068b98d2e64c6a5b7670b563941f5b405236d7cf",
+    "draft": "Lista tillgängliga virtuella maskiner",
+    "status": "locally_compared"
+  },
+  "44283349": {
+    "source_sha256": "364d5a320a00fc93beaa5fff3b0c432c5585837be1673cb1318c2d3319290156",
+    "draft": "listar de operativsystem som går att installera. Som standard finns ett urval av operativsystem som får spridas fritt. Du kan också lägga till egna (se nedan).",
+    "status": "locally_compared"
+  },
+  "44283351": {
+    "source_sha256": "e22b2bcea799588afafdd8a776954646ee42c5719e12d76e84f37f9a974f8284",
+    "draft": "När du har valt en gäst från listan kan du vilja se om det finns några installationsanteckningar:",
+    "status": "locally_compared"
+  },
+  "44283355": {
+    "source_sha256": "9168ee2d5e2df938b9bb804fe5a557b26c6e5e5c65d9fa22a37f79188c03a91f",
+    "draft": "Bygg en virtuell maskin",
+    "status": "locally_compared"
+  },
+  "44283359": {
+    "source_sha256": "24c3a002e82594ec31808dc830208cd716d88f60236cab641981b1a66a2a733f",
+    "draft": "bygger en Fedora 41-avbildning för samma arkitektur som virt-builder. Om du kör det från en i686-installation försöker det alltså bygga en i686-avbildning, om en sådan finns. Den får standardinställningarna, med minsta storlek, inga användarkonton, ett slumpmässigt root-lösenord och endast det allra nödvändigaste av programvaran.",
+    "status": "locally_compared"
+  },
+  "44283361": {
+    "source_sha256": "e3f6ee1c9f2644251d1d6015ae9dd78b72d74b677dc905b9924160bfbeac8cb3",
+    "draft": "Du behöver I<inte> köra det här kommandot som root.",
+    "status": "locally_compared"
+  },
+  "44283363": {
+    "source_sha256": "74718a8eeef367f5a614b43937e4297cdf6085dc8062051dd8c0e7c81f1d2883",
+    "draft": "Första gången kommandot körs måste mallen hämtas via nätverket, men den sparas i cacheminnet (se L</CACHING>).",
+    "status": "locally_compared"
+  },
+  "44283366": {
+    "source_sha256": "5ae7a8b03b52fc6792151dfb6565d40646d0034b6d28b28542d959347af3d9c3",
+    "draft": "Utdatafilens namn härleds från mallens namn, så i exemplet blir det F<fedora-41.img>. Du kan ändra utdatafilens namn med alternativet I<-o>:",
+    "status": "locally_compared"
+  },
+  "44283370": {
+    "source_sha256": "17fd205c2ae99bacdb29da5f609850adc27c9ae235b27fb66a283a91ea04a620",
+    "draft": "Du kan också använda alternativet I<-o> för att skriva till befintliga enheter eller logiska volymer.",
+    "status": "locally_compared"
+  },
+  "44283374": {
+    "source_sha256": "592c7801b276d3430a49cabd0cb435d504484330ad166e445f311046ddd4150a",
+    "draft": "Som ovan, men skriv utdata i qcow2-format till F<fedora-41.qcow2>.",
+    "status": "locally_compared"
+  },
+  "44283379": {
+    "source_sha256": "6718f40aeaf8ed185cd46117a5f855be557ebe848bd58f25de2e7bb6030f10ab",
+    "draft": "Som ovan, men utdatas storlek blir 20 GB. Gästens operativsystem ändrar storlek när det kopieras till utdatafilen, automatiskt med hjälp av L<virt-resize(1)>.",
+    "status": "locally_compared"
+  },
+  "44283383": {
+    "source_sha256": "0be1c323a2b874f48614724b0eaadea2464b9c91c3311e174ca88d55ccf439b0",
+    "draft": "Som ovan, men med en i686-mall om en sådan finns.",
+    "status": "locally_compared"
+  },
+  "44283385": {
+    "source_sha256": "f9294f559f915208c07211b206990dc8f9d6af9b737bec33694cc2a2f1779adf",
+    "draft": "Ställ in root-lösenordet",
+    "status": "locally_compared"
+  },
+  "44283389": {
+    "source_sha256": "52f0a4c4573f58efd1feb5383c3b80044133b1ca32b8f8c624578a42a8a1d44a",
+    "draft": "Skapa en Fedora 41-avbildning. Root-lösenordet hämtas från filen F</tmp/rootpw>.",
+    "status": "locally_compared"
+  },
+  "44283391": {
+    "source_sha256": "4d92c7bd912bea12d05246e6798cbee6769faf46fdb5a85e4d51cf2ae4cf9d62",
+    "draft": "Observera att om du I<inte> anger I<--root-password> får gästen ett I<slumpmässigt> root-lösenord som skrivs ut till standardutdata.",
+    "status": "locally_compared"
+  },
+  "44283393": {
+    "source_sha256": "fe26b81baf95e088333da49f0fb0180b1b36dc2261177a079b91271dcc9b87b5",
+    "draft": "Du kan också skapa användarkonton. Se L</USERS AND PASSWORDS> nedan.",
+    "status": "locally_compared"
+  },
+  "44283395": {
+    "source_sha256": "adefdc7f7b9498b94ecb69c0e9166817efb067ac8de81c1461bb500537284a3d",
+    "draft": "Ställ in värdnamnet",
+    "status": "locally_compared"
+  },
+  "44283398": {
+    "source_sha256": "a476cc6b18fcb36959352096834783ced73acc8a62d1c11b09136da14e4359b4",
+    "draft": "Ställ in värdnamnet på C<virt.example.com>.",
+    "status": "locally_compared"
+  },
+  "44283400": {
+    "source_sha256": "e267e1bd92b6bf59164df4089c581f573d5f626594b6773b1c15cba5586a47b9",
+    "draft": "Installera programvara",
+    "status": "locally_compared"
+  },
+  "44283402": {
+    "source_sha256": "ed584883253e620cf1907f1acfd8e7ec944c3816a930788b20b3a3934ee4beb5",
+    "draft": "För att installera paket från gästens vanliga programvaruförråd (t.ex. dnf eller apt):",
+    "status": "locally_compared"
+  },
+  "44283405": {
+    "source_sha256": "e8aa4efd69269b83cecb29ed212a313eb0406482a161e3ae2111fe5c93d7a1a8",
+    "draft": "(I Fedora används C<@> för att installera paketgrupper. I Debian skulle du installera ett metapaket i stället.)",
+    "status": "locally_compared"
+  },
+  "44283406": {
+    "source_sha256": "3a83805dbb18a786545e2f4516c8f5b377c6bb81cd175be8b33dc46afe4c028d",
+    "draft": "För att uppdatera de installerade paketen till senaste versionen:",
+    "status": "locally_compared"
+  },
+  "44283410": {
+    "source_sha256": "b25a82c188f54d7e775698ad4e3d989cb436e45ed5713631a303f1ee75216c21",
+    "draft": "Anpassa installationen",
+    "status": "locally_compared"
+  },
+  "44283417": {
+    "source_sha256": "cff6bf432b969af53294d71f1f2d343803aa675253211d896cebd6b8a03a2737",
+    "draft": "eller helt enkelt:",
+    "status": "locally_compared"
+  },
+  "44283420": {
+    "source_sha256": "3f56c598bdd1510201958de865d7c69b30e3a0a273f603dd16a5950b53ad7609",
+    "draft": "vilket gör att kommandot C<update> i L<dnf(8)> körs en gång när gästen startas första gången.",
+    "status": "locally_compared"
+  },
+  "44283422": {
+    "source_sha256": "304d31e4fd1575bd64a065b0047695c567c0bb72c668cbe79bb64945ffed1132",
+    "draft": "Eller:",
+    "status": "locally_compared"
+  },
+  "44283425": {
+    "source_sha256": "ac7d2d3d50b268de0312f913821201652b36042802587e0b5016757183194b7a",
+    "draft": "vilket redigerar F</etc/dnf/dnf.conf> i diskavbildningen när den skapas, långt före uppstarten.",
+    "status": "locally_compared"
+  },
+  "44283427": {
+    "source_sha256": "43fd802aa1e7c6ef0ef0da750e4cf77172bcb549951092cd5b2c5f249a9b5e39",
+    "draft": "Du kan kombinera dessa alternativ och ange flera alternativ av alla typer.",
+    "status": "locally_compared"
+  },
+  "44283431": {
+    "source_sha256": "5a9ad829f3d1bcc52dc81933e96476b524e18f108829c12fee394c983021f885",
+    "draft": "Använd den angivna arkitekturen för utdataavbildningen. Det innebär att det måste finnas källor som tillhandahåller den begärda mallen för den arkitekturen.",
+    "status": "locally_compared"
+  },
+  "44283433": {
+    "source_sha256": "1f19c45b9de5748f83dc456500568d41f587a5f2b5b7036bcafdeea289042601",
+    "draft": "Se även L</ARCHITECTURE>.",
+    "status": "locally_compared"
+  },
+  "44283437": {
+    "source_sha256": "3a6586ace23bfac01ca54ae2e87cc8f596f0a9b91d8c323717898f7953f9a383",
+    "draft": "Under anpassningen ansluts den angivna disken till libguestfs-apparaten. Den används för att tillhandahålla extra programvaruförråd eller andra data för anpassningen.",
+    "status": "locally_compared"
+  },
+  "44283439": {
+    "source_sha256": "b2aab16273d774c80d9b6ead56193c83f6df57fb906a7c419c831920e654ff63",
+    "draft": "Du bör se till att volymerna eller filsystemen på de anslutna diskarna har etiketter (eller använda ett ISO-volymnamn), så att du kan montera dem efter etikett i dina körskript:",
+    "status": "locally_compared"
+  },
+  "44283443": {
+    "source_sha256": "6c3a9c32333136ebc272b9b735c464fce3c58f1b1011648479a2442027fd30db",
+    "draft": "Du kan ange flera I<--attach>-alternativ och formatet kan vara valfritt diskformat, inte bara ISO.",
+    "status": "locally_compared"
+  },
+  "44283445": {
+    "source_sha256": "42b8dea3a770d52a2b531ca7fba3c0906f71124623c665690ca5be51c4fcb3c4",
+    "draft": "Se även I<--run>, L</Installing packages at build time from a side repository>, L<genisoimage(1)>, L<virt-make-fs(1)>.",
+    "status": "locally_compared"
+  },
+  "44283450": {
+    "source_sha256": "65cc53f08d107c4451ce6b28d8a3cb5f343ba528128d0e485ea0b40ad74b6f5f",
+    "draft": "Ange diskformatet för nästa I<--attach>-alternativ. C<FORMAT> är vanligtvis C<raw> eller C<qcow2>. Använd C<raw> för ISO-filer.",
+    "status": "locally_compared"
+  },
+  "44283455": {
+    "source_sha256": "985d079e7596d9bbf1574ccfe73e1687763cba7f5b8d0b48aa1a3762ff2ea9f5",
+    "draft": "I<--cache> DIR anger katalogen för lagrade mallfiler. Om den inte anges används antingen F<$XDG_CACHE_HOME/virt-builder/> eller F<$HOME/.cache/virt-builder/> som standard.",
+    "status": "locally_compared"
+  },
+  "44283458": {
+    "source_sha256": "0cd0c5dcfe88e068a3b9278be1cde1eacbff40955d5b5f892e50ea2de9e88453",
+    "draft": "I<--no-cache> inaktiverar cachelagring av mallar.",
+    "status": "locally_compared"
+  },
+  "44283462": {
+    "source_sha256": "8880eaf2502ec0f8e50c2f069ac8c7e6f2ab715dfd91b757bc48134732bfda50",
+    "draft": "Hämta alla mallar till cacheminnet och avsluta. Se L</CACHING>.",
+    "status": "locally_compared"
+  },
+  "44283464": {
+    "source_sha256": "4153c61e22f7dde23230a1684d43b8034d0f9a4e447c4e1f8db0330fa1b559fc",
+    "draft": "Observera att detta inte cachelagrar allt. Fler mallar kan laddas upp. Det cachelagrar inte heller paket (alternativen I<--install> och I<--update>).",
+    "status": "locally_compared"
+  },
+  "44283471": {
+    "source_sha256": "f330c4a92ba0b97691a447080b93ab9aa294a19081a4e8abd2eff5e331e83927",
+    "draft": "Kontrollera eller kontrollera inte mallens digitala signatur. Som standard kontrolleras signaturen och programmet avslutas om den är felaktig. I<--no-check-signature> hoppar över kontrollen.",
+    "status": "locally_compared"
+  },
+  "44283474": {
+    "source_sha256": "b78721620169cef034e6267cfca0c383ab54142401bbc014cfcc23368e452d22",
+    "draft": "Se även I<--fingerprint>.",
+    "status": "locally_compared"
+  },
+  "44283483": {
+    "source_sha256": "7dbacde2188b7ddc1ed136b888966382cf2bab2e7a8c5f28148413ffcf551775",
+    "draft": "Ta bort mallarnas cacheminne. Se L</CACHING>.",
+    "status": "locally_compared"
+  },
+  "44283488": {
+    "source_sha256": "e62a88a1032fefd3028db918f68c3145d655b8a47cbb82bd2986b7e1f09c5c1c",
+    "draft": "Ta inte bort utdatafilen om bygget misslyckas. Det kan användas för att felsöka skript som misslyckas. Se L</DEBUGGING BUILDS> för sätt att felsöka avbildningar.",
+    "status": "locally_compared"
+  },
+  "44283490": {
+    "source_sha256": "460f14cb524d4b89aed4bf6dae711e7a1d746fe95d37ab56eda0d8786e5b21d6",
+    "draft": "Som standard tas utdatafilen bort om virt-builder misslyckas (eller om till exempel ett skript som det kör misslyckas).",
+    "status": "locally_compared"
+  },
+  "44283494": {
+    "source_sha256": "ed545daeed2ae0cc12563300b54c2e70c9188f8ddcb8455125c426cc03899cb6",
+    "draft": "Kontrollera att indexet och mallarna är signerade med nyckeln med det angivna fingeravtrycket. Fingeravtrycket är en lång sträng som vanligtvis skrivs som 10 grupper med 4 hexadecimala siffror.",
+    "status": "locally_compared"
+  },
+  "44283497": {
+    "source_sha256": "540b1443f0bf0a21d7b39b82ac2d2bcaebed01a966f3fb0950ea51e80ec94e76",
+    "draft": "Du kan ange alternativet flera gånger. Om du har flera käll-URL:er kan du ange inga, ett eller flera fingeravtryck. Om du anger flera måste varje fingeravtryck motsvara exakt en käll-URL.",
+    "status": "locally_compared"
+  },
+  "44283503": {
+    "source_sha256": "48dabaf4b154b2cec1b057fddfb2ae6b0ecd2499db4a58ca91c6452a23b06a9e",
+    "draft": "För vanliga byggen väljer detta utdataformatet. Standardvärdet är I<raw>.",
+    "status": "locally_compared"
+  },
+  "44283505": {
+    "source_sha256": "ea1e4093c12c1fdc227a4bdad748410582d05518880d06f6e69492c88e71b67f",
+    "draft": "Med I<--get-kernel> anger detta indataformatet.",
+    "status": "locally_compared"
+  },
+  "44283506": {
+    "source_sha256": "20b8bf04b8730e45faaa7c91917db19fd2674397475945e37905d01eb92e067d",
+    "draft": "För att skapa en qcow2-fil av äldre typ (för kompatibilitet med RHEL 6 eller mycket gamla qemu E<lt> 1.1), använd följande kommando efter att virt-builder körts:",
+    "status": "locally_compared"
+  },
+  "44283513": {
+    "source_sha256": "25723602280c583628361466fc7896ff9989f5bdac6622ed20ade4a177f2c0c9",
+    "draft": "Det här alternativet extraherar kärnan och initramfs från en tidigare byggd diskavbildning med namnet C<IMAGE>. Det fungerar faktiskt för alla virtuella maskiners diskavbildningar, inte bara dem som byggts med virt-builder.",
+    "status": "locally_compared"
+  },
+  "44283516": {
+    "source_sha256": "91ba8e1869c1c4a7c4e6a0ac8f53c44b0b7a6e857798153e1781df70efd3bc94",
+    "draft": "Den här metoden är B<föråldrad>. Det finns ett separat verktyg för detta, L<virt-get-kernel(1)>, som har fler alternativ för extraheringen.",
+    "status": "locally_compared"
+  },
+  "44283519": {
+    "source_sha256": "098b9648b071b1cd5acec5538c37ece9651dc2688b9a073a9e64c9c509efb70a",
+    "draft": "Kärnan och initramfs skrivs till den aktuella katalogen, om du inte också anger katalognamnet C<outputdir> med I<--output>.",
+    "status": "locally_compared"
+  },
+  "44283521": {
+    "source_sha256": "12d468864eb5afed61cecf22afe295f1d13316a2f2ea6db04ac2e2cd98a6b4b5",
+    "draft": "Diskavbildningens format identifieras automatiskt om du inte anger det med alternativet I<--format>.",
+    "status": "locally_compared"
+  },
+  "44283524": {
+    "source_sha256": "4ef01f8cc043f3d4a1bed2f3c361c268fc181d936bcd89ecb5f5438f8359888c",
+    "draft": "Om gästen innehåller flera kärnor väljs den med högst versionsnummer. För att extrahera valfria kärnor från diskavbildningen, se L<guestfish(1)>. För att extrahera hela gästens F</boot>-katalog, se L<virt-copy-out(1)>.",
+    "status": "locally_compared"
+  },
+  "44283525": {
+    "source_sha256": "695c32b5d06c5719e7df0a42f3f79ef7b33c550336702a59089da90c4716299e",
+    "draft": "Ange en annan binärfil för L<gpg(1)> (GNU Privacy Guard). Som standard söker virt-builder efter C<gpg2> eller C<gpg> i C<$PATH>.",
+    "status": "locally_compared"
+  },
+  "44283527": {
+    "source_sha256": "ffe3f50456684001886a3e9b2b342816767dddc05cbbb684f78064d56c28a865",
+    "draft": "Du kan också använda detta för att lägga till gpg-parametrar, till exempel för att ange en annan hemkatalog:",
+    "status": "locally_compared"
+  },
+  "44283539": {
+    "source_sha256": "11be41d4901e03471e2472858d93619fcf4fa509599b67e87ab05878d5dc00ea",
+    "draft": "Lista alla tillgängliga mallar om ingen gäst anges, annars bara den angivna.",
+    "status": "locally_compared"
+  },
+  "44283541": {
+    "source_sha256": "e5604fde174c142a9824cd30399ce6600b20799ae0887794c26e2331563ad444",
+    "draft": "Med I<--list-format> kan du välja utdataformat för mallistan.",
+    "status": "locally_compared"
+  },
+  "44283545": {
+    "source_sha256": "bd4c863fb6434f9f141d5f80fc7b3b437fa0e85e86ed4c72f2d08ec9be9bd965",
+    "draft": "Standardformatet skriver endast ut mallens identifierare och dess korta beskrivning bredvid den.",
+    "status": "locally_compared"
+  },
+  "44283550": {
+    "source_sha256": "33df81247145be7d91316e03986348f1ab03f834334304f5542c5e9b8de87701",
+    "draft": "Skriver ut en textlista med information om tillgängliga källor, följd av information om tillgängliga mallar.",
+    "status": "locally_compared"
+  },
+  "44283555": {
+    "source_sha256": "8f7d2824b2d4737c99782d891f653cebd75ad11cb19cccca69f966a2cbd31472",
+    "draft": "Skriver ut ett JSON-objekt med information om tillgängliga källor och mallar.",
+    "status": "locally_compared"
+  },
+  "44283558": {
+    "source_sha256": "48132ad82b8a01ff3ec8625832180281cc842f42f5f50927deccbccf384776b0",
+    "draft": "Nyckeln C<version> i huvudobjektet anger ”kompatibilitetsversionen” och höjs varje gång den resulterande JSON-utdatans format är oförenligt med tidigare versioner, till exempel om strukturen har ändrats eller obligatoriska nycklar har försvunnit.",
+    "status": "locally_compared"
+  },
+  "44283560": {
+    "source_sha256": "73b17862e39a28d2b74d46f7ee3757456272221630b2b05b1704b0d1aae436a5",
+    "draft": "I<--long> är en förkortning för formatet C<long>.",
+    "status": "locally_compared"
+  },
+  "44283563": {
+    "source_sha256": "d418caf33832fb0874997b27ee95628799a051ee904e082e636b5b45bd3ce08c",
+    "draft": "Se även I<--source>, I<--notes>, L</SOURCES OF TEMPLATES>.",
+    "status": "locally_compared"
+  },
+  "44283569": {
+    "source_sha256": "3bbfa8b88a083189e08a7ea29fa629af2b635124d7e70c12916c771bff7b1be7",
+    "draft": "Ändra mängden minne som tilldelas I<--run>-skript. Öka den om I<--run>-skript eller alternativet I<--install> får slut på minne.",
+    "status": "locally_compared"
+  },
+  "44283571": {
+    "source_sha256": "351232b4d5b42ec3e0c02242ece019eb29a5fb07296c9c77fb8295eec48f333c",
+    "draft": "Standardvärdet kan hämtas med det här kommandot:",
+    "status": "locally_compared"
+  },
+  "44283578": {
+    "source_sha256": "28c787f586a2b704280fc4dd64e17c4a0afc46de6d37e63b443ee3e2fe3458c3",
+    "draft": "Aktivera eller inaktivera nätverksåtkomst från gästen under installationen.",
+    "status": "locally_compared"
+  },
+  "44283580": {
+    "source_sha256": "52185fac1635888cdbbc5714cf00c2b655ddb6670826eb4757458ef88fe6edaa",
+    "draft": "Åtkomst är aktiverad som standard. Använd I<--no-network> för att inaktivera den.",
+    "status": "locally_compared"
+  },
+  "44283582": {
+    "source_sha256": "7c8c71c86d7bd91f61fa9f910092bab521c475c4996ac2d5677dd35447ca7dfa",
+    "draft": "Nätverket tillåter endast utgående anslutningar och har några mindre begränsningar. Se L<virt-rescue(1)/NETWORK>.",
+    "status": "locally_compared"
+  },
+  "44283585": {
+    "source_sha256": "8a6af6cf4844bb3778d8e41bb629bbab03045e8aa0610c49b572b38638d688b0",
+    "draft": "Om du använder I<--no-network> fungerar vissa andra alternativ, som I<--install>, inte.",
+    "status": "locally_compared"
+  },
+  "44283587": {
+    "source_sha256": "30fac52123c0ee94d23f795883aebea91575effd14029aea97fd044f891159fa",
+    "draft": "Detta påverkar inte om gästen kan nå nätverket efter att den har startats. Det styrs av hypervisorn eller molnmiljön och har inget med virt-builder att göra.",
+    "status": "locally_compared"
+  },
+  "44283589": {
+    "source_sha256": "8d13165254d3119536fcac3365231bd8e965235550ee021b9d348ab31012c258",
+    "draft": "I allmänhet bör du I<inte> använda I<--no-network>. Här är dock några skäl till att du kan vilja göra det.",
+    "status": "locally_compared"
+  },
+  "44283594": {
+    "source_sha256": "8d49d1473f082ce241e9ec25e2e982ecadf2c17a8dae4b113bbb757c07f6b44f",
+    "draft": "Den libguestfs-bakände du använder stöder inte nätverket. (Se L<guestfs(3)/BACKEND>.)",
+    "status": "locally_compared"
+  },
+  "44283598": {
+    "source_sha256": "5c549dacc8a096f6ce026b0d201eaa5872a736d8eb53a3078f596d839fa16114",
+    "draft": "All programvara du behöver installera finns på en ansluten ISO-fil, så du behöver inget nätverk.",
+    "status": "locally_compared"
+  },
+  "44283603": {
+    "source_sha256": "ac42bab7ee398969be46c9bb23bf3d402dabf640b98dd786c74e15579553e130",
+    "draft": "Du vill inte att opålitlig gästkod försöker nå värdens nätverk när virt-builder körs. Detta är särskilt relevant när du inte litar på källan till operativsystemsmallarna. (Se L</SECURITY> nedan.)",
+    "status": "locally_compared"
+  },
+  "44283608": {
+    "source_sha256": "a732086c5aa8de93e255d283d3f3476a5b666318871e9ccdb4aba8afa91d9644",
+    "draft": "Du saknar ett värdnätverk (t.ex. i en säker eller begränsad miljö).",
+    "status": "locally_compared"
+  },
+  "44283613": {
+    "source_sha256": "3d8cf5e5a0340d4bb137dc2d58734ca0d76e90ff055a362d4da0d02adb00b3d4",
+    "draft": "Synkronisera inte utdatafilen vid avslutning.",
+    "status": "locally_compared"
+  },
+  "44283615": {
+    "source_sha256": "7ed07de7735dcb56364f7f338ae1f0d7d1dcf2e4f6f4c2873a2f97ba9852234a",
+    "draft": "Virt-builder kör C<fsync> på utdatafilen eller diskavbildningen när det avslutas.",
+    "status": "locally_compared"
+  },
+  "44283617": {
+    "source_sha256": "ea6019ea410cb6860ffa731c416c7c75c4c39eca8700581496cf1ec84300f1f8",
+    "draft": "Orsaken är att qemu/KVM:s standardläge för cachelagring är C<none> eller C<directsync>, som båda förbigår värdens sidcache. De skulle därför inte fungera korrekt om du startade gästen direkt efter att virt-builder körts, eftersom de inte skulle se hela utdatafilen. (Dessa cachelägen bör inte användas eftersom de har grundläggande brister av detta och andra skäl.)",
+    "status": "locally_compared"
+  },
+  "44283620": {
+    "source_sha256": "e4a38f688f6428d160af4dc9786fab28cd8d0d2d249c4c4c37e20f8027d889d3",
+    "draft": "Om du inte använder dessa bristfälliga cachelägen kan du använda I<--no-sync> för att undvika onödig synkronisering och förbättra prestandan avsevärt.",
+    "status": "locally_compared"
+  },
+  "44283624": {
+    "source_sha256": "f36e3a2efcdc691559a4641e30eb1547d40f68bdf0f162923266d4d030543444",
+    "draft": "Lista eventuella anteckningar för gästen och avsluta. Ingen installation utförs.",
+    "status": "locally_compared"
+  },
+  "44283631": {
+    "source_sha256": "5af8b73ebdc2423828b806a9f264ed0ae59f1c421ea2f6cc33fa366db27865a4",
+    "draft": "Skriv utdata till F<filename>. Om du inte anger alternativet skapas utdatafilens namn av strängen C<os-version> med C<.img> (råformat) eller C<.qcow2> (qcow2-format) tillagt.",
+    "status": "locally_compared"
+  },
+  "44283633": {
+    "source_sha256": "1090b2a76b902b73bc941fd69456399894d6defd1f4f37cf603d236d0bc8b99e",
+    "draft": "Observera att utdatafilnamnet kan vara en enhet, partition eller logisk volym.",
+    "status": "locally_compared"
+  },
+  "44283635": {
+    "source_sha256": "c8e36e77c4bd22816d11747a6d2d3d5c71073ea7f7c61da1383aa11a092cab84",
+    "draft": "Med I<--get-kernel> anger alternativet utdatakatalogen.",
+    "status": "locally_compared"
+  },
+  "44283640": {
+    "source_sha256": "150d0b3c5e638718adb9b3dc0e1474be7153190c08e7c7ddaf942d490be889be",
+    "draft": "Skriv ut information om mallarnas cacheminne. Se L</CACHING>.",
+    "status": "locally_compared"
+  },
+  "44283644": {
+    "source_sha256": "4fe8657e377a314d29703d43436a3aabb393b4a07a53adb180cf329ee9ede863",
+    "draft": "Välj storleken på utdatadisken. Storleken kan anges med vanliga beteckningar som C<32G> (32 gigabyte).",
+    "status": "locally_compared"
+  },
+  "44283645": {
+    "source_sha256": "1852b876866d1df6d54f2d213140e9ce2be5417c64c80339f00e4ece362bd37f",
+    "draft": "Virt-builder ändrar automatiskt storleken på filsystemen i diskavbildningen.",
+    "status": "locally_compared"
+  },
+  "44283647": {
+    "source_sha256": "276af42a14c093391c0f188a0ea4302a5d595876cbdafe23c9bd68939dc60711",
+    "draft": "Om storleken inte anges händer något av följande. Om utdata är en fil blir storleken densamma som mallens. Om utdata är en enhet, partition osv. används den enhetens storlek.",
+    "status": "locally_compared"
+  },
+  "44283649": {
+    "source_sha256": "1e0b40834a58018e50efcedb6e1de551ef017b3386bd4ef6fce35e1b4723c888",
+    "draft": "För att ange storleken i byte måste talet följas av den lilla bokstaven I<b>, till exempel S<C<--size 10737418240b>>.",
+    "status": "locally_compared"
+  },
+  "44283652": {
+    "source_sha256": "9b7ea26b00e14643ba9bfa90a256542aecc8fca315af88eb29254fea0115658c",
+    "draft": "Aktivera N E<ge> 2 virtuella processorer för I<--run>-skript att använda.",
+    "status": "locally_compared"
+  },
+  "44283656": {
+    "source_sha256": "f2d8c6ae44b201d52615f1b72501a5ced7904a5fa0e59c04ed00cd81f90f1bc4",
+    "draft": "Ange källans URL där index ska sökas.",
+    "status": "locally_compared"
+  },
+  "44283658": {
+    "source_sha256": "1f4d20185c77f0b70e60f706cc6f43eb2c25c978d62730b1d0229736e0150cb7",
+    "draft": "Du kan ange alternativet flera gånger för att ange flera källor.",
+    "status": "locally_compared"
+  },
+  "44283660": {
+    "source_sha256": "9526bd0ca8b161fce7498a8cdda9249d2f18b8583539658d42b7f561673b4a1e",
+    "draft": "Se även L</SOURCES OF TEMPLATES> nedan.",
+    "status": "locally_compared"
+  },
+  "44283663": {
+    "source_sha256": "fbb4cf7dead502b9fa9b68311988b12517810fb667b3f1e9bbcdbeca1fa01c7c",
+    "draft": "Observera att I<--source> inte bör peka på källor du inte litar på, om inte källan är signerad av någon du litar på. Se även alternativet I<--no-network>.",
+    "status": "locally_compared"
+  },
+  "44283667": {
+    "source_sha256": "3dc26d5db67811f4871e2ea5f190504203d443160a4e83cefdbfa8f335bf592b",
+    "draft": "Visa ingen varning om utdataenheten är en partition. Varningen förhindrar ett vanligt användarfel vid skrivning till ett USB-minne eller en extern disk. Normalt bör du skriva till hela enheten (S<I<--output /dev/sdX>>), inte till en partition på den (S<I<--output /dev/sdX1>>). Använd alternativet för att I<undertrycka> varningen.",
+    "status": "locally_compared"
+  },
+  "44283669": {
+    "source_sha256": "b5c82f4efbdc2b136398ff8500e6057a953ed463ad03c5893341de48b22a95b5",
+    "draft": "Anpassningsalternativ",
+    "status": "locally_compared"
+  },
+  "44283673": {
+    "source_sha256": "ae679b833e58538ea397c5848b3336417e38777b02e837865e5dbff67c86a045",
+    "draft": "REFERENS",
+    "status": "locally_compared"
+  },
+  "44283675": {
+    "source_sha256": "671a19c024ffd5f4ea958308db8f91315758aba7ba60a3da92514b31b115592a",
+    "draft": "INSTALLERA PAKET",
+    "status": "locally_compared"
+  },
+  "44283676": {
+    "source_sha256": "3293b29254571fe9c52951ece2b1c932321dfbc88f2fdae2031676b14807f730",
+    "draft": "Det finns flera sätt att installera paket eller program i gästen, med olika för- och nackdelar.",
+    "status": "locally_compared"
+  },
+  "44283678": {
+    "source_sha256": "67e8ec02b10ff7a32b5231b43e5af7d3e7ebc75c6701fba876bc392349badbf1",
+    "draft": "Installera paket vid bygge",
+    "status": "locally_compared"
+  },
+  "44283680": {
+    "source_sha256": "550385a88b0a4f4e1d8970c7dd9a7fb771ff1b963d2aa3d8aacd2e9cdf3d6c25",
+    "draft": "Om gästens operativsystem liknar värdens (t.ex. om båda är Linux) och libguestfs stöder nätverksanslutningar kan du använda I<--install> för att installera paket så här:",
+    "status": "locally_compared"
+  },
+  "44283684": {
+    "source_sha256": "373e0a05803ec3e67d258ca82354b4b6da0be3b76919aa907e05f47203215d02",
+    "draft": "Detta använder gästens pakethanterare och värdens nätverksanslutning.",
+    "status": "locally_compared"
+  },
+  "44283686": {
+    "source_sha256": "e4c773e047ae40626d5dbaa5c9f4d5f2dba78362590baebb720d69fdc636ae21",
+    "draft": "Uppdatera paket vid bygge",
+    "status": "locally_compared"
+  },
+  "44283688": {
+    "source_sha256": "f4ef2eaf6b4ca681f0c875d25c2e72f118046391fad091d5465f2429f5c9de13",
+    "draft": "För att uppdatera de installerade paketen i mallen vid bygget:",
+    "status": "locally_compared"
+  },
+  "44283692": {
+    "source_sha256": "fc1a2757a83bede7f0428fc3b479eb2f00c153f4e526fc67a773d43eb82011ac",
+    "draft": "De flesta mallar som levereras med virt-builder har ett mycket litet urval paket (ett så kallat ”JEOS” eller ”Just Enough Operating System”). Paketen är aktuella när mallen skapas men kan vara inaktuella när du installerar ett operativsystem från den. Alternativet uppdaterar dessa mallpaket.",
+    "status": "locally_compared"
+  },
+  "44283694": {
+    "source_sha256": "80493bbe03807ca9584b62f5528f3d9a056f65a03e6f1a717da0d204bff5b53f",
+    "draft": "Installera paket vid första starten",
+    "status": "locally_compared"
+  },
+  "44283697": {
+    "source_sha256": "6c5682737136bf496546e15da31e8b4ec8dbb68ba3af6ce040abedbe1c3a8142",
+    "draft": "Ett annat alternativ är att installera paketen när gästen startas första gången:",
+    "status": "locally_compared"
+  },
+  "44283702": {
+    "source_sha256": "e6fadbd5a64b49bda87fca4f30fda3559ab62a36bec9b8e7d4825852a5b0d013",
+    "draft": "Detta använder gästens pakethanterare och gästens nätverksanslutning.",
+    "status": "locally_compared"
+  },
+  "44283703": {
+    "source_sha256": "257a397fca6ae630e2b643cba3393bef4aa89cd7bdad231e30e32e2d7a86ffae",
+    "draft": "Nackdelarna är att den första starten tar mycket längre tid och att det inte finns mycket du kan göra om paketinstallationen misslyckas, till exempel om ett nätverksproblem hindrar gästen från att nå paketförråden.",
+    "status": "locally_compared"
+  },
+  "44283706": {
+    "source_sha256": "c5cbab1d0c2c4e14c7f1e5c9a7192de1520e115eb3bb5d77aed57f244e9a81b9",
+    "draft": "Installera paket vid bygge från ett sidoförråd",
+    "status": "locally_compared"
+  },
+  "44283708": {
+    "source_sha256": "b6b7b68b7195215912789bc36a4fb8d72ad81ee45949c6665d259ac231e1be61",
+    "draft": "Om programvaran du vill installera inte finns i gästens huvudsakliga paketförråd kan du lägga till ett sidoförråd. Vanligtvis tillhandahålls det som en ISO-fil (en cd-avbildning) med extra paket.",
+    "status": "locally_compared"
+  },
+  "44283710": {
+    "source_sha256": "92597824a25c3de339d053f29eea9bb07bbdf753ea678b025c197ee61031cced",
+    "draft": "Du kan skapa diskavbildningen med antingen L<genisoimage(1)> eller L<virt-make-fs(1)>. För genisoimage kan du använda ett kommando som detta:",
+    "status": "locally_compared"
+  },
+  "44283714": {
+    "source_sha256": "91ee42be61ccda46e0cd8eb4e4535b613e0c13bed5ae09d3699f33f7c02e31c5",
+    "draft": "Skapa ett skript som monterar ISO-filen och ställer in förrådet. För dnf, skapa /tmp/install.sh med följande innehåll:",
+    "status": "locally_compared"
+  },
+  "44283721": {
+    "source_sha256": "5d6372139ea067bb8364ed7145eb5a507c6a75c64bcd1ac5017e8994ab31763c",
+    "draft": "För apt, skapa /tmp/install.sh med följande innehåll:",
+    "status": "locally_compared"
+  },
+  "44283726": {
+    "source_sha256": "098b5a18fd4150203816c8f885f9b97611f47c0e3795c2b912146d27ac7a9cbf",
+    "draft": "Använd alternativet I<--attach> för att ansluta cd-/diskavbildningen och I<--run> för att köra skriptet:",
+    "status": "locally_compared"
+  },
+  "44283730": {
+    "source_sha256": "da896e5ce9dfbf65ab5402fe29dcb32b096bca9c2beecf792e3facc397767dc2",
+    "draft": "ANVÄNDARE OCH LÖSENORD",
+    "status": "locally_compared"
+  },
+  "44283732": {
+    "source_sha256": "9d3b8acff45a6c2c77ee52795e8f894603b529d2cf066e0543fbcfae35c69446",
+    "draft": "Alternativet I<--root-password> används för att ändra root-lösenordet (annars används ett slumpmässigt lösenord). Alternativet tar en lösenordsväljare C<SELECTOR> i något av följande format:",
+    "status": "locally_compared"
+  },
+  "44283736": {
+    "source_sha256": "016894022a0a08288135ea8e28f630e7f74367bd52813a755c4dfdb695c50c68",
+    "draft": "Läs root-lösenordet från C<FILENAME>. Hela den första raden i filen är det nya lösenordet. Övriga rader ignoreras. Skapa filen med rättigheterna 0600 så att ingen annan kan läsa den.",
+    "status": "locally_compared"
+  },
+  "44283740": {
+    "source_sha256": "2482a6b668f3f0446c2a4ee9778c04e2d5522e166b7eb270776e85fb46517335",
+    "draft": "Ange root-lösenordet till den bokstavliga strängen C<PASSWORD>.",
+    "status": "locally_compared"
+  },
+  "44283741": {
+    "source_sha256": "dc9a3b42d5b062cb5ffb8d22f0147edc4242f0c13ac58b0a6c8426c1ec38b85e",
+    "draft": "B<Observera att detta är osäkert> eftersom alla användare på samma maskin kan se lösenordet i klartext med L<ps(1)>.",
+    "status": "locally_compared"
+  },
+  "44283745": {
+    "source_sha256": "9c47bac65d3d9978d1ef093e7f76c99607252078fced0a7e698f5c7e1e980227",
+    "draft": "Välj ett slumpmässigt lösenord som skrivs ut till standardutdata. Lösenordet har ungefär 120 bitars slumpmässighet.",
+    "status": "locally_compared"
+  },
+  "44283747": {
+    "source_sha256": "eef5474fd4c584fe115de3e1e26ac2c2b92a314071a762db026076d4bddb0997",
+    "draft": "Detta är standardvärdet.",
+    "status": "locally_compared"
+  },
+  "44283751": {
+    "source_sha256": "b59ec27db347c6315202b32cce94ec179cb8212600e8c6fe8d09120c4bcf9f79",
+    "draft": "Root-kontots lösenord är inaktiverat. Det motsvarar att placera C<*> i lösenordsfältet.",
+    "status": "locally_compared"
+  },
+  "44283761": {
+    "source_sha256": "6adc1763b6735ae459862323f07729edd22b955d4ec39f54b5eb23b8aa8aa347",
+    "draft": "Root-kontot är låst, men ett lösenord anges för kontot. Om det först låses upp (med C<passwd -u>) används det angivna lösenordet vid inloggning.",
+    "status": "locally_compared"
+  },
+  "44283766": {
+    "source_sha256": "4c056f16a64320fe0124ed51bba30faae144a391e9968a7901bf02053e3d54ae",
+    "draft": "Root-kontot är låst I<och> lösenordet är inaktiverat.",
+    "status": "locally_compared"
+  },
+  "44283768": {
+    "source_sha256": "be17ebe6a38ebfa5fb5f22f9d41bc8f73e937229d82acba9c3f97eed48d1c09e",
+    "draft": "Skapa användarkonton",
+    "status": "locally_compared"
+  },
+  "44283771": {
+    "source_sha256": "36b6c7769d9f16b48108f8c42cff28a5085278172e168ad779b83c3c908794fe",
+    "draft": "För att skapa användarkonton, använd kommandot L<useradd(8)> med L<--firstboot-command> så här:",
+    "status": "locally_compared"
+  },
+  "44283775": {
+    "source_sha256": "01ae24485db56b66b7e783bbbba00a1fa7ff3c7b18e0fc58a53a5f2c4309e3f9",
+    "draft": "Kommandot ovan skapar kontot C<rjones> utan lösenord och tvingar användaren att ange ett lösenord vid första inloggningen. Det finns andra sätt att hantera lösenord, se L<useradd(8)> för mer information.",
+    "status": "locally_compared"
+  },
+  "44283777": {
+    "source_sha256": "3a975a5ab7597c1c97a8a1787e986abc2e99eb780de2fc1e5df7d6735fd15b9f",
+    "draft": "TANGENTBORDSLAYOUT",
+    "status": "locally_compared"
+  },
+  "44283779": {
+    "source_sha256": "6f0ee8454b9d689fed1b155906e355b44da3cdde0f79f9ec15081e1b3a81c2bc",
+    "draft": "Eftersom det finns så många olika sätt att ställa in tangentbordslayouten i Linux-distributioner har virt-builder ännu inget enkelt kommandoradsalternativ för det. Det här avsnittet beskriver hur tangentbordet ställs in för några vanliga Linux-distributioner.",
+    "status": "locally_compared"
+  },
+  "44283780": {
+    "source_sha256": "558e5dc9d9f93bd593404df6cf95cfbcf6646261e22ced8548323ac35c0b7343",
+    "draft": "Tangentbordslayout med systemd",
+    "status": "locally_compared"
+  },
+  "44283782": {
+    "source_sha256": "be08e9f224670e6a5885c382d8f2d9d59402d48ea2a9404304a9e8915cebbff1",
+    "draft": "För distributioner som använder systemds C<localectl>, använd ett kommando som detta:",
+    "status": "locally_compared"
+  },
+  "44283786": {
+    "source_sha256": "72258f94bbaab431ab6dbe2b685d0df1bfbf416813b3f0a248a51a4c6bcc111f",
+    "draft": "Se L<localectl(1)> och L<https://www.happyassassin.net/2013/11/23/keyboard-layouts-in-fedora-20-and-previously/> för mer information.",
+    "status": "locally_compared"
+  },
+  "44283788": {
+    "source_sha256": "14db0adf2d9cb8185a9bbc2e4a240ba8d418e477a37706b69b28b252fa634722",
+    "draft": "Tangentbordslayout med F</etc/sysconfig/keyboard>",
+    "status": "locally_compared"
+  },
+  "44283791": {
+    "source_sha256": "be54af3575345100c12399c6358a7452bbae09037457161052035335a4f94d32",
+    "draft": "För RHEL E<le> 6, Fedora E<le> 18 och liknande, ladda upp eller ändra tangentbordets konfigurationsfil med alternativen I<--upload>, I<--write> eller I<--edit>. Till exempel:",
+    "status": "locally_compared"
+  },
+  "44283796": {
+    "source_sha256": "81d32f92153d11f3870662e4e5adff2640e515051c62850d76b09d92df17dd6a",
+    "draft": "Filformatet finns dokumenterat på många ställen på nätet.",
+    "status": "locally_compared"
+  },
+  "44283797": {
+    "source_sha256": "4a6d692f1fecaec8cb44c23ae6d2fcfe1cb9e9011f1c12dd9e113be887ba4e8e",
+    "draft": "Tangentbordslayout i Debian-baserade distributioner",
+    "status": "locally_compared"
+  },
+  "44283800": {
+    "source_sha256": "522cc4747f007275a394bc86292bc13171906e09323c4e723b18d3e6604eec69",
+    "draft": "För Debian-baserade distributioner som använder F</etc/default/keyboard>, ladda upp eller ändra tangentbordsfilen med alternativen I<--upload>, I<--write> eller I<--edit>. Till exempel:",
+    "status": "locally_compared"
+  },
+  "44283803": {
+    "source_sha256": "265ca3fa474fa5ee6b6efd38daf64200a56a51f0ff46adc0a8a54504a1b32e99",
+    "draft": "Se L<https://wiki.debian.org/Keyboard>.",
+    "status": "locally_compared"
+  },
+  "44283805": {
+    "source_sha256": "1287750a09b1318a49ce204ca46f7d260a091f850197193c5e9caa07a1f80fee",
+    "draft": "SPRÅK",
+    "status": "locally_compared"
+  },
+  "44283808": {
+    "source_sha256": "a27fe1835730d015a0eb086f77036a8c5bbe89d5123a596731083dab6784af79",
+    "draft": "De flesta Linux-distributioner stöder flera språkmiljöer så att gästmeddelanden kan skrivas på ett annat språk, till exempel ryska.",
+    "status": "locally_compared"
+  },
+  "44283810": {
+    "source_sha256": "cf257bdba30a18e3398ca2a280b64ff7d05333c94cad05a084d93189904a73e9",
+    "draft": "Det finns dock ingen enskild inställning för detta, eftersom extra paket kan behöva installeras för konsol- och X-typsnitt samt inmatningsmetoder för tangentbordet. Paketen och deras konfiguration är starkt distributionsberoende och ligger utanför virt-builders område.",
+    "status": "locally_compared"
+  },
+  "44283812": {
+    "source_sha256": "9c08e070aa4ca4828a7815757f80610996e586f212f7dd707bdfae44742efbfa",
+    "draft": "Det här avsnittet innehåller exempel för några vanliga Linux-distributioner.",
+    "status": "locally_compared"
+  },
+  "44283814": {
+    "source_sha256": "7c1bcee31ad275cff4256fa4d796dd033c88ce7d8cab6d9c512d3c63a960a8eb",
+    "draft": "Ställa in japanska i Fedora 41",
+    "status": "locally_compared"
+  },
+  "44283817": {
+    "source_sha256": "f5d98f1d918e43a7121cad9a2d3540893eb97169ad2bab99fea9a85b763bb558",
+    "draft": "Ställa in japanska i Debian 8 (Jessie)",
+    "status": "locally_compared"
+  },
+  "44283819": {
+    "source_sha256": "9c06debdf2a6155ba955706f457aeb33e64c353834fd5115a7c115ac9b4595d4",
+    "draft": "Observera att även om detta aktiverar japanska också i textkonsolen är det osannolikt att japanskan återges korrekt där. I X-program och terminaler återges japanskan däremot korrekt.",
+    "status": "locally_compared"
+  },
+  "44283825": {
+    "source_sha256": "062ef590596cc24f8be5d007a52892cfddcf7a19c45ef8abf56eac821925c232",
+    "draft": "LOGGFIL",
+    "status": "locally_compared"
+  },
+  "44283831": {
+    "source_sha256": "ca78ccc6e48a2cc787398d9531b51fa78260ba77cd3d502d18836207084bbb19",
+    "draft": "På Linux, BSD och andra gäster utom Windows.",
+    "status": "locally_compared"
+  },
+  "44283836": {
+    "source_sha256": "7913b59336c9da0fd1d2791af8187c0fc153cef4f4c17b6a7f57b7d5f6987f48",
+    "draft": "På Windows- och DOS-gäster.",
+    "status": "locally_compared"
+  },
+  "44283840": {
+    "source_sha256": "9e2a0ff1aab83f248aeb89fd82cf247dde9fa1510d24ffdeeac46bb4a59c073f",
+    "draft": "Om F</tmp> eller F<C:\\Temp> saknas.",
+    "status": "locally_compared"
+  },
+  "44283843": {
+    "source_sha256": "94d26b0f8b4cd9cd450da4a60773de3b34cd977924661f0329cab5226134d485",
+    "draft": "Om du inte vill att loggfilen ska finnas i den slutliga avbildningen använder du kommandoradsalternativet I<--no-logfile>.",
+    "status": "locally_compared"
+  },
+  "44283845": {
+    "source_sha256": "8c3e1e8476eedd620af925209660e28526a4f0c344415b329939731aef9a2e99",
+    "draft": "SSH-NYCKLAR",
+    "status": "locally_compared"
+  },
+  "44283851": {
+    "source_sha256": "21b3e66517bd79c56e4e3866b85318960a030c6a5ea0f3e5e326ba7f92a0c747",
+    "draft": "Om C<SELECTOR> anges kan det ha något av följande format:",
+    "status": "locally_compared"
+  },
+  "44283988": {
+    "source_sha256": "fb75f7e61c34d5c9e1547f4fd850e4942b38c5d6920394453b6b9e3d46cc6821",
+    "draft": "Varje I<.conf>-fil i dessa sökvägar har ett enkelt textformat som följande:",
+    "status": "locally_compared"
+  },
+  "44283992": {
+    "source_sha256": "0e04f507ade63ec628fb31fb805d7e4bfe7fe9b79dba8e5a0ff035b250218e65",
+    "draft": "Delen inom hakparenteser är förrådets identifierare, som används som unik identifierare.",
+    "status": "locally_compared"
+  },
+  "44283995": {
+    "source_sha256": "6d8d812a71ff55b32918cbccb322975da48f8c5265395de17dbf941cc90f80d9",
+    "draft": "Följande fält kan förekomma:",
+    "status": "locally_compared"
+  },
+  "44283999": {
+    "source_sha256": "415a80caf539ba0b7d35a8e5d6e49cc053801bf62441bbdc9798137b494a09dd",
+    "draft": "URI:n till indexfilen som förrådet hänvisar till.",
+    "status": "locally_compared"
+  },
+  "44284001": {
+    "source_sha256": "68cadcee19d24b1aeae71d92cd2a2098fc183e74b604d3a06b1e655c9887d660",
+    "draft": "Det här fältet krävs.",
+    "status": "locally_compared"
+  },
+  "44284005": {
+    "source_sha256": "beec1fb6289dfada0b86b585fc01fd3f23f7a7c440d6d71abfb1a155f984b0e9",
+    "draft": "Det här valfria fältet anger URI:n för nyckeln som används för att signera indexfilen. Endast I<file://>-URI:er accepteras. Om fältet saknas är indexfilen som anges av I<uri=..> inte signerad.",
+    "status": "locally_compared"
+  },
+  "44284009": {
+    "source_sha256": "cb7a657012b400383b7541ed9098f877547570176bdd97ba89bba1e7ddd90eed",
+    "draft": "Det här valfria fältet anger proxyläget som används när förrådets indexfil hämtas. Möjliga värden är:",
+    "status": "locally_compared"
+  },
+  "44284013": {
+    "source_sha256": "268e9a390d02abc40ec3e6208e990258570e3880d12bbe210b175ea957634154",
+    "draft": "Ingen proxy används alls, även om systemet har en proxy inställd.",
+    "status": "locally_compared"
+  },
+  "44284017": {
+    "source_sha256": "264daba5210044875e8c546600746d8163385dc9ba4f663f6969d4760f6883a2",
+    "draft": "Systemets proxy används.",
+    "status": "locally_compared"
+  },
+  "44284020": {
+    "source_sha256": "a8ad934a96de057aef63de2f5cc917afb3bb676df0efd742d07b07257bd18df0",
+    "draft": "I<något annat>",
+    "status": "locally_compared"
+  },
+  "44284022": {
+    "source_sha256": "ecc178f5f15b0f2228788b4f93a43276570dc9d4713e8234be0a8246820e41ea",
+    "draft": "Anger den faktiska proxykonfiguration som ska användas och åsidosätter systemets konfiguration.",
+    "status": "locally_compared"
+  },
+  "44284024": {
+    "source_sha256": "596e7cbe11ff5e38f30b93228944977a2ae9bf48fd5c86b6497db073a07296b7",
+    "draft": "Om fältet saknas används systemets proxyinställningar, som om B<system> hade angetts.",
+    "status": "locally_compared"
+  },
+  "44284028": {
+    "source_sha256": "51d13500db1fa0e8f2b54231b65ef645c1f8647871e82102273b474752bf631c",
+    "draft": "Det här valfria fältet anger förrådets format. Möjliga värden är:",
+    "status": "locally_compared"
+  },
+  "44284032": {
+    "source_sha256": "6ae16f8472f00adb203013e4cda9bf92693c68545c1d7197426a32f0a1c78a9f",
+    "draft": "Det inbyggda formatet för C<virt-builder>-förrådet. Se även L</Creating and signing the index file> nedan.",
+    "status": "locally_compared"
+  },
+  "44284036": {
+    "source_sha256": "56b6f167af81bac1b4ae19b3f930272995be64439a63fdf0fe9a3a9e88bafaf5",
+    "draft": "URI:n anger roten till ett träd med Simple Streams v1.0-metadata.",
+    "status": "locally_compared"
+  },
+  "44284038": {
+    "source_sha256": "9a1783cea12a11b3ce4eb7589644ec5969d1ff2f03a31a3f4215dc3a6a079c33",
+    "draft": "Mer information om Simple Streams finns också på L<https://launchpad.net/simplestreams>.",
+    "status": "locally_compared"
+  },
+  "44284040": {
+    "source_sha256": "93485420cf3bf398d2ece30bbf249558082d44658a77e42b2ac767513decd5df",
+    "draft": "Om fältet saknas antas värdet vara C<native>.",
+    "status": "locally_compared"
+  },
+  "44284042": {
+    "source_sha256": "35dfa4f68eea15542ae60ccbb5367b660fee4e96aa5b0101e5766867353d64c1",
+    "draft": "För mer omfattande användning av virt-builder kan du vilja skapa ett eget mallförråd.",
+    "status": "locally_compared"
+  },
+  "44284044": {
+    "source_sha256": "56fe0aefd584227952eef891bcaf2d9b47ba2d1738816c5851ba54f6b547be35",
+    "draft": "Förrådet på libguestfs.org",
+    "status": "locally_compared"
+  },
+  "44284046": {
+    "source_sha256": "207f038ba39aeee10b9165b1f76bc8ca5d9c8e1eb9224aed47366b9488c693e0",
+    "draft": "Som standard hämtar virt-builder filen L<http://libguestfs.org/download/builder/index.asc>, som är ett index över tillgängliga mallar med information om var och en, inneslutet i en digital signatur. Kommandot C<virt-builder --list> listar informationen i indexfilen.",
+    "status": "locally_compared"
+  },
+  "44284048": {
+    "source_sha256": "4031766e4877029d901ffeaf100ec4566bd838d65aa286533e1c57cf0bca9246",
+    "draft": "Mallarna på libguestfs.org skapades med skalskript, kickstart-filer och preseed-filer som finns i libguestfs källträd, i C<builder/templates>.",
+    "status": "locally_compared"
+  },
+  "44284050": {
+    "source_sha256": "57a9a90dbcaab0083ad9b3ca5d5618414bd0f82a61a270ad187eada8a883e778",
+    "draft": "Konfigurera förrådet",
+    "status": "locally_compared"
+  },
+  "44284052": {
+    "source_sha256": "1cf4849877744e94d0eb7cc1d2f019b673afa35b5892839038608de088b874aa",
+    "draft": "Du kan skapa en egen webbplats med en indexfil och några mallar och sedan låta virt-builder använda webbplatsen genom att skapa en I<.conf>-fil som pekar på den.",
+    "status": "locally_compared"
+  },
+  "44284055": {
+    "source_sha256": "b888331ccc9335b28668ce25f2c9d8d5d5394992897ac46a578a2a2ff9a1f36d",
+    "draft": "Observera att om indexet är signerat måste du fylla i I<gpgkey=..> korrekt i din I<.conf>-fil och se till att även GPG-nyckelfilen distribueras.",
+    "status": "locally_compared"
+  },
+  "44284060": {
+    "source_sha256": "872993a33dd689021e1cace3e2cbbbb0c84f5b52c6eaa1e2fbd601609180f69f",
+    "draft": "Du kan lagra detta på valfri webb- eller FTP-server eller på ett lokalt eller nätverksanslutet filsystem.",
+    "status": "locally_compared"
+  },
+  "44284063": {
+    "source_sha256": "08d5db377adb3b72e740a378eb75b02935328d22b21b5fe978df73b7bea43dca",
+    "draft": "Skapa en GPG-nyckel",
+    "status": "locally_compared"
+  },
+  "44284065": {
+    "source_sha256": "67407399cbcd53e171ad736f1a7030b2c4fc6ce75e0e9821a0677da64db329ca",
+    "draft": "Om du inte har en GnuPG-nyckel behöver du skapa en. Det är egentligen valfritt, men om indexet och mallfilerna inte är signerade måste användarna ange I<--no-check-signature> varje gång de använder virt-builder.",
+    "status": "locally_compared"
+  },
+  "44284067": {
+    "source_sha256": "53d84a594fedadc52328211238e4a16cfc6ec28fcb2b5ca0ffac7396e46c5b91",
+    "draft": "För att skapa en nyckel, se GPG-manualen L<http://www.gnupg.org/gph/en/manual.html>.",
+    "status": "locally_compared"
+  },
+  "44284070": {
+    "source_sha256": "ab10e4cf56ba8db3a6d9ab259d4ffb4da44e184010e7ceb53981d1a627d74299",
+    "draft": "Exportera din offentliga GPG-nyckel:",
+    "status": "locally_compared"
+  },
+  "44284074": {
+    "source_sha256": "e8af110c7529772097840f0f721877cec70dca6b2589d8c51d6e4e9132328d3d",
+    "draft": "Skapa mallarna",
+    "status": "locally_compared"
+  },
+  "44284076": {
+    "source_sha256": "7b2c4dd03cd2a7ce43e66d8c083b0c69bdc4071a36d30166c68cbf8374965dcf",
+    "draft": "Det finns många sätt att skapa mallarna. Du kan till exempel klona befintliga gäster (se L<virt-sysprep(1)>) eller installera en gäst för hand (L<virt-install(1)>). För att se hur mallarna för virt-builder skapades kan du titta på skripten i C<builder/templates>.",
+    "status": "locally_compared"
+  },
+  "44284078": {
+    "source_sha256": "a98c56f4335b627a35fd61dad916b80d84902b6c8dac1450622a203e33af0fa1",
+    "draft": "Virt-builder stöder alla avbildningsformat (t.ex. raw och qcow2) som mallar, både som de är och komprimerade med XZ. På så sätt kan befintliga avbildningar, till exempel sådana som rensats med L<virt-sysprep(1)>, användas som mallar.",
+    "status": "locally_compared"
+  },
+  "44284080": {
+    "source_sha256": "854f42a9beff6163ea788e13837677809f1e3f99001e00b6aef3c40026aa8c04",
+    "draft": "För bästa resultat vid komprimering av mallarna, använd följande xz-alternativ (se L<nbdkit-xz-plugin(1)> för en närmare förklaring):",
+    "status": "locally_compared"
+  },
+  "44284084": {
+    "source_sha256": "2e5816e6c0ab806cf04f34d3f84d6cc552a08c02e744d0eabf4d475bf6fe470b",
+    "draft": "Skapa och signera indexfilen",
+    "status": "locally_compared"
+  },
+  "44284086": {
+    "source_sha256": "1f2c98b472d378467feea1fd4b32ce182b3b6dbbc494a0a80bdab7b8c50d8c55",
+    "draft": "Indexfilen har ett enkelt textformat (här visat utan den digitala signaturen):",
+    "status": "locally_compared"
+  },
+  "44284092": {
+    "source_sha256": "080320ac0d4845e03148927e2c1584d9eeb2fb1169de30f1219f37288348af0f",
+    "draft": "Delen inom hakparenteser är C<os-version>, samma sträng som används på virt-builders kommandorad för att bygga det operativsystemet.",
+    "status": "locally_compared"
+  },
+  "44284094": {
+    "source_sha256": "ede2e2e1327b92601499c59a528b7ab0fee158e061b9adc46933e472125d0da3",
+    "draft": "Radbrytningar i indexfilen har ingen betydelse. Tomma rader mellan avsnitt är valfria och finns bara för läsbarheten. Du kan använda valfritt antal tomma rader, även inga alls, för att skilja avsnitten åt.",
+    "status": "locally_compared"
+  },
+  "44284096": {
+    "source_sha256": "275c9e3518f730dfc08e254846329894dd349c0bf201779db7d1d70645157723",
+    "draft": "Det går att förenkla skapandet och signeringen av indexfilen med verktyget L<virt-builder-repository(1)>.",
+    "status": "locally_compared"
+  },
+  "44284098": {
+    "source_sha256": "a3e447180ede278acfba6a40768637e72bd9327e93071a49635ca857679e49df",
+    "draft": "När filen C<index> har rätt format, klartextsignera den med följande kommando:",
+    "status": "locally_compared"
+  },
+  "44284103": {
+    "source_sha256": "c2a245cc14476ddf435c0cbce962dc5d8a0d21355f567848bcf6871f254f3126",
+    "draft": "Detta skapar den slutliga filen F<index.asc>, som kan laddas upp till servern och utgör URL:en I<uri=..>. Som nämnts är det valfritt men rekommenderat att signera indexfilen.",
+    "status": "locally_compared"
+  },
+  "44284108": {
+    "source_sha256": "52612ebed0e3f61032b2e841aba14c38d9a4c0823c475289d99e67420ea55dd0",
+    "draft": "Mallens läsbara namn. Det visas i utdata från I<--list> men har annars ingen betydelse.",
+    "status": "locally_compared"
+  },
+  "44284111": {
+    "source_sha256": "cb86985c2446d2909423fa0e00798745e9183d9c239c1e0168e9482cf54a39e5",
+    "draft": "Det här valfria fältet kopplar operativsystemet till motsvarande libosinfo-ID. Virt-builder använder det ännu inte.",
+    "status": "locally_compared"
+  },
+  "44284115": {
+    "source_sha256": "9b2acffb835347bb4025be3164685480b42efd67e53d715cd1471be1c2c35372",
+    "draft": "Arkitekturen för operativsystemet som installerats i mallen. Det här fältet krävs.",
+    "status": "locally_compared"
+  },
+  "44284119": {
+    "source_sha256": "92e87e842c3d71198b5615271500a04a08fb4cc6ed140b0bbee83449b000896a",
+    "draft": "Sökvägen till den xz-komprimerade mallen, relativt indexet.",
+    "status": "locally_compared"
+  },
+  "44284121": {
+    "source_sha256": "edb0c2f3e8352470326125dd25042e1e2a602fd95a64690dcd29fc96db298af3",
+    "draft": "Observera att absoluta sökvägar eller URI:er B<inte> är tillåtna här. Virt-builder kräver att mallarna kommer från samma ursprung och därför inte från andra servrar.",
+    "status": "locally_compared"
+  },
+  "44284125": {
+    "source_sha256": "7c306db8d8d1f2b2c63795a43f12750869cb852288fc616d3bc90059fc3b9285",
+    "draft": "B<Det här alternativet är föråldrat>. Använd kontrollsummefältet i stället.",
+    "status": "locally_compared"
+  },
+  "44284126": {
+    "source_sha256": "0de345d29714a464c2febecb867fb561b2bd2ebdcc03d961889dda2595db1f67",
+    "draft": "Sökvägen till den fristående GPG-signaturen för xz-filen, relativt indexet.",
+    "status": "locally_compared"
+  },
+  "44284128": {
+    "source_sha256": "68853788a1e6ed67ae5e45138450fcbe3008987afb7ceafa1f1d86849ae94923",
+    "draft": "Filen kan skapas så här:",
+    "status": "locally_compared"
+  },
+  "44284134": {
+    "source_sha256": "4d42e0356ea69cd8b588681cf34dfa56e2f451cd1b92961bba618df172e2ee6e",
+    "draft": "SHA-512-kontrollsumman för filen som anges i I<file=..> kontrolleras efter hämtningen. Beräkna den så här:",
+    "status": "locally_compared"
+  },
+  "44284138": {
+    "source_sha256": "5680eb3fbf1eb695bc32c9b62c72a40426e30031ae7cb574c5d81c087fefe3c2",
+    "draft": "Observera att om du använder detta behöver du inte signera filen, det vill säga använd inte C<sig>. Det här alternativet åsidosätter C<sig>.",
+    "status": "locally_compared"
+  },
+  "44284141": {
+    "source_sha256": "e99252cc73633e6b516adfa6bf67193f2e0362ca3192c5a27e0cfb81c96be1e7",
+    "draft": "C<checksum> är ett alias för C<checksum[sha512]>.",
+    "status": "locally_compared"
+  },
+  "44284143": {
+    "source_sha256": "a412ff6350d14d9779ea3f3d71a0877414982671b9d26300ac909e7102d5bb4d",
+    "draft": "Om du behöver vara kompatibel med virt-builder = 1.24.0 måste du använda C<checksum>, eftersom den versionen skulle ge ett tolkningsfel med hakparenteser och siffror i ett fälts nyckel. Detta rättades i virt-builder E<ge> 1.24.1.",
+    "status": "locally_compared"
+  },
+  "44284148": {
+    "source_sha256": "89d186bd1714eb260518666ba709d8a0ab3322484abf511d02bc9a348b88f8eb",
+    "draft": "Revisionen är ett heltal som styr mallarnas cacheminne. Om revisionsnumret höjs hämtar klienterna mallen på nytt även om de har en kopia i cacheminnet.",
+    "status": "locally_compared"
+  },
+  "44284150": {
+    "source_sha256": "fd32529be8736e6cbfaac7a001f4f5863f6093d7fd138f5db32555e1e9a2fa8b",
+    "draft": "Revisionsnumret är valfritt. Om det utelämnas är standardvärdet C<1>.",
+    "status": "locally_compared"
+  },
+  "44284156": {
+    "source_sha256": "f6d3520723521e9fec23fb8c5f4b3a7d6570b87b5d8dd803c349cd6d7131dcda",
+    "draft": "Ange diskavbildningens format. Om den är komprimerad avses formatet före komprimeringen. Om det inte anges identifieras formatet automatiskt, men i allmänhet är det bättre att ange avsett format uttryckligen.",
+    "status": "locally_compared"
+  },
+  "44284158": {
+    "source_sha256": "be60a809fc69620af1d6433035b84376cad1d404cae0454cbc583a6e8eb2dba6",
+    "draft": "Observera att detta är källformatet och skiljer sig från alternativet I<--format> (begärt utdataformat). Virt-builder konverterar löpande från källformatet till det begärda utdataformatet.",
+    "status": "locally_compared"
+  },
+  "44284162": {
+    "source_sha256": "829941eebd48defc427446eb0718a222ffb34fe12380a5f8b2c8d8b7555cb59c",
+    "draft": "Avbildningens virtuella storlek i byte. Detta är storleken när avbildningen är okomprimerad. Om ett annat format än raw används, till exempel qcow2, avses den virtuella diskstorleken och inte qcow2-filens storlek.",
+    "status": "locally_compared"
+  },
+  "44284164": {
+    "source_sha256": "ef40a347c489631bd63209312ad689a8620159e9e028ccd1cf9c6ec2667700cf",
+    "draft": "Virt-builder använder detta också som minsta storlek som kan begäras med I<--size>, eller som standardstorlek om alternativet I<--size> saknas.",
+    "status": "locally_compared"
+  },
+  "44284168": {
+    "source_sha256": "a7ea9f29517edbd9b5b4f7068ea31ac92b5b2a15835e9dac8e5967100ebf7903",
+    "draft": "Diskavbildningens faktiska storlek i byte, alltså den som angavs i I<file=..>. Den används endast som information vid formaten C<long> och C<json> för I<--list>.",
+    "status": "locally_compared"
+  },
+  "44284172": {
+    "source_sha256": "669004d714dbb180bfdcec895ce0120bba5e022306ffbc6f6704c5268a513b78",
+    "draft": "När avbildningen utökas till sin slutliga storlek instrueras L<virt-resize(1)> att utöka den angivna partitionen i gästfilen så att den fyller allt tillgängligt utrymme. Det fungerar som alternativet I<--expand> i virt-resize.",
+    "status": "locally_compared"
+  },
+  "44284174": {
+    "source_sha256": "330d152c6a647b6ab0d198d399f4af6ffcffc46eee189436d102b9aa83ebc5bb",
+    "draft": "Här bör du vanligtvis ange enhetsnamnet för gästens rotfilsystem.",
+    "status": "locally_compared"
+  },
+  "44284176": {
+    "source_sha256": "61fe074cb5d4826d367021105ddaab5bb67c94b2cd3df531f92fe7e7af296bd7",
+    "draft": "Det är en bra idé att använda detta, men det krävs inte. Om fältet utelämnas skapar virt-resize en extra partition sist på disken för att täcka det lediga utrymmet, vilket är betydligt mindre användarvänligt.",
+    "status": "locally_compared"
+  },
+  "44284180": {
+    "source_sha256": "26909ae90015bb8dc13b620b5843d8c1506ffe6c5387148a65ecb897a5ef58c8",
+    "draft": "När avbildningen utökas till sin slutliga storlek instrueras L<virt-resize(1)> att utöka den angivna logiska volymen i gästfilen så att den fyller allt tillgängligt utrymme. Det fungerar som alternativet I<--lv-expand> i virt-resize.",
+    "status": "locally_compared"
+  },
+  "44284182": {
+    "source_sha256": "ab16356b8f3990c54eb1efcf5ebd9b37ae0615505df7abdfb8f77b460c5144f2",
+    "draft": "Om gästen använder LVM2 bör du vanligtvis ange den logiska volymen för gästens rotfilsystem här. Använd inte alternativet om gästen saknar LVM2 eller om rotfilsystemet inte finns på en logisk volym.",
+    "status": "locally_compared"
+  },
+  "44284186": {
+    "source_sha256": "7d9a339efb05c0e9326b05aafa140210b5e0edd7445b081f009fd7851564b44f",
+    "draft": "Eventuella anteckningar som hör till avbildningen, särskilt vilka paket den innehåller, hur den förbereddes och licensinformation.",
+    "status": "locally_compared"
+  },
+  "44284188": {
+    "source_sha256": "65c65f0e7d013b35ef48e2d354304c9dd45c937694305f449a3b26844c99957c",
+    "draft": "Informationen visas i lägena I<--notes> och I<--list> I<--long>.",
+    "status": "locally_compared"
+  },
+  "44284190": {
+    "source_sha256": "04604d12b3a3dbf875f8c9269a4a93c9a1ecc163db18a6b85b2c38fa4838f9f0",
+    "draft": "Du kan använda flerradiga anteckningar här genom att dra in varje ny rad med minst ett blanktecken, även tomma rader:",
+    "status": "locally_compared"
+  },
+  "44284196": {
+    "source_sha256": "dccf09ee860c0eb6e7fc2cac04e2705b5883756baf401ac82a14ee16cff013c3",
+    "draft": "Med flaggan hidden förhindras att mallen visas av alternativet I<--list>, men den går fortfarande att installera. Detta används för testavbildningar.",
+    "status": "locally_compared"
+  },
+  "44284199": {
+    "source_sha256": "acd15e19fb4e3dc3d223eec3fe0c9a18db8089371ea66646555fe5be2611db1f",
+    "draft": "Det här valfria fältet anger en blankstegsseparerad lista med alias för avbildningen. Ett alias kan till exempel alltid peka på den senaste versionen av en viss avbildning, medan äldre versioner finns kvar i indexet i stället för att samma avbildning uppdateras (se fältet C<revision>).",
+    "status": "locally_compared"
+  },
+  "44284201": {
+    "source_sha256": "ea346028650b4480d36750266995c038acacbfec2626c911d8eb1ac02a01e27c",
+    "draft": "Köra virt-builder med flera källor",
+    "status": "locally_compared"
+  },
+  "44284203": {
+    "source_sha256": "f889b0789bd8499c10aff788b6cd312717b4903649f064fa796caa2428635e72",
+    "draft": "Det går att använda flera källor med virt-builder. Det rekommenderade sättet är att distribuera I<.conf>-filer som pekar på indexfilerna. Ett annat sätt är att ange källorna med flera I<--source>- och/eller I<--fingerprint>-alternativ:",
+    "status": "locally_compared"
+  },
+  "44284206": {
+    "source_sha256": "42b5c415ed3dc7747c5ae6c0e18521a749b2f00c75a8ba910d6a139c80e6cf99",
+    "draft": "Du kan ange N eller ett fingeravtryck. Om du anger N fingeravtryck är N antalet källor och varje källa motsvarar exakt ett fingeravtryck:",
+    "status": "locally_compared"
+  },
+  "44284210": {
+    "source_sha256": "ec0a2b6206ccbd14a048d137e0dea5a285a62ed8215cb60a88ca848d1f4e7e33",
+    "draft": "Om du anger ett fingeravtryck används samma för alla källor.",
+    "status": "locally_compared"
+  },
+  "44284212": {
+    "source_sha256": "bde44fb531aa2ec789cd7de7be86af81b1d33c947394eb1cd4ff9609690c251d",
+    "draft": "Du C<måste> ange minst ett fingeravtryck.",
+    "status": "locally_compared"
+  },
+  "44284214": {
+    "source_sha256": "8afccd40e2557b6a5bc671fd7eb4721e2ad5ffc92ac80d2b97f51aab3fc993fe",
+    "draft": "Licensiering av mallar",
+    "status": "locally_compared"
+  },
+  "44284216": {
+    "source_sha256": "e40eebeb70b304db0eaba15633024adfb0968c165b581a28470ebe0b343b7c3e",
+    "draft": "Var medveten om licensvillkoren för avbildningar som du distribuerar. För gäster med öppen källkod ska du ange en länk till källkoden i fältet C<notes> och följa övriga krav, till exempel varumärkeskrav.",
+    "status": "locally_compared"
+  },
+  "44284218": {
+    "source_sha256": "bcfb6257a2cbefaf5a9192a6c90b8309383d7b44fc8cac57af0c328765d2d97c",
+    "draft": "Formell specifikation av indexfilen",
+    "status": "locally_compared"
+  },
+  "44284220": {
+    "source_sha256": "7498196d4de1329074904a3f13f047cb2991ef72aa7f5ec6a40199f5eb3539df",
+    "draft": "Indexfilens format har en formell specifikation som definieras av flex-skannern och bison-tolken som används för att tolka filen. Den finns i följande filer i libguestfs källträd:",
+    "status": "locally_compared"
+  },
+  "44284225": {
+    "source_sha256": "e32b151ec7cc770dc9d26171d65d98845ca04ae9e4960a743db678bd85c77971",
+    "draft": "Verktyget L<virt-index-validate(1)> kan användas för att kontrollera att indexfilen är korrekt.",
+    "status": "locally_compared"
+  },
+  "44284227": {
+    "source_sha256": "dbec0ba9058152a12ab10a9d53a81c0cc37d6f194719c84e19e6c1633b8181a4",
+    "draft": "Observera att tolken och verktyget fungerar med både signerade och osignerade indexfiler, alltså F<index> eller F<index.asc>.",
+    "status": "locally_compared"
+  },
+  "44284229": {
+    "source_sha256": "484377149a931e33f848125e5bad4f6fca5463bd21a1c2b4c95c758f54714f91",
+    "draft": "Indexet är alltid kodat i UTF-8.",
+    "status": "locally_compared"
+  },
+  "44284231": {
+    "source_sha256": "bd4e50f710e008564c2c21a717738e4d23e0e8d3d985c888e5c4ae26f431e640",
+    "draft": "CACHELAGRING",
+    "status": "locally_compared"
+  },
+  "44284233": {
+    "source_sha256": "de093ca6e545b7d61f941b30a6b21e57fa4ccc2c61a6086dff83824a673f78b0",
+    "draft": "Cachelagring av mallar",
+    "status": "locally_compared"
+  },
+  "44284235": {
+    "source_sha256": "d7dcaf5339c1df5cae8c03fc64af2a9e0202fb852bba3a241260bd6d8072f225",
+    "draft": "Eftersom mallarna vanligtvis är mycket stora sparas hämtade mallar i användarens hemkatalog.",
+    "status": "locally_compared"
+  },
+  "44284237": {
+    "source_sha256": "16ae12393931d611c39c7758b4fb00475b53a7685d3abac46ec24860699c0675",
+    "draft": "Cacheminnet finns i F<$XDG_CACHE_HOME/virt-builder/> eller F<$HOME/.cache/virt-builder>.",
+    "status": "locally_compared"
+  },
+  "44284239": {
+    "source_sha256": "858ffd4fcd9c00206eec705d228b74dad5d84e98d10b7dd473daaeedc065e206",
+    "draft": "Du kan skriva ut information om cachekatalogen, inklusive vilka gäster som för närvarande finns i cacheminnet, så här:",
+    "status": "locally_compared"
+  },
+  "44284241": {
+    "source_sha256": "a3e7b27d6cf43155b7b52e0a6728503fe45d9e3637e67adced4a7d096395a701",
+    "draft": "Du kan ta bort cacheminnet för att spara utrymme så här:",
+    "status": "locally_compared"
+  },
+  "44284243": {
+    "source_sha256": "e43e93b50d0f12d0d44bf4d87603db5d026a02f39c2b8388e1a2bae61edb59a1",
+    "draft": "Du kan hämta alla aktuella mallar till det lokala cacheminnet så här:",
+    "status": "locally_compared"
+  },
+  "44284245": {
+    "source_sha256": "6d4d0710447f7c893e15507328a6e4841bf9e53374b9ad072834b9ec72e29bbf",
+    "draft": "Använd I<--no-cache> för att inaktivera mallarnas cacheminne.",
+    "status": "locally_compared"
+  },
+  "44284247": {
+    "source_sha256": "9a13a7ebd1428f098d04472b5013cff84827ab020a1af9b1f9ed0e869c5f57c7",
+    "draft": "Endast mallar cachelagras. Indexet och de fristående digitala signaturerna cachelagras inte.",
+    "status": "locally_compared"
+  },
+  "44284249": {
+    "source_sha256": "4f39063c31fcdf625200bfbabf0a56d8e878086fbf4ec57acbbd6e33c854bda5",
+    "draft": "Cachelagring av paket",
+    "status": "locally_compared"
+  },
+  "44284251": {
+    "source_sha256": "332ef4af8ee745e240a5e74fe4669f4fbe438b5325cea1c5389a197d4b6fc3f8",
+    "draft": "Virt-builder använder L<curl(1)> för att hämta filer och använder också aktuella C<http_proxy>-inställningar (osv.) när paket installeras (I<--install>, I<--update>).",
+    "status": "locally_compared"
+  },
+  "44284253": {
+    "source_sha256": "e7f013c8de82a999dfcd8d95d60721310f3fdc50e52f4d8d9add001888a20920",
+    "draft": "Du kan därför vilja ställa in dessa miljövariabler för att maximera den lokala cachelagringen. Se L</ENVIRONMENT VARIABLES> och L<curl(1)>.",
+    "status": "locally_compared"
+  },
+  "44284255": {
+    "source_sha256": "d037deec66bdfccaa693d6ba68bd63e4f114062bc87e2feb62fc989b1f412d48",
+    "draft": "Lokala speglar",
+    "status": "locally_compared"
+  },
+  "44284257": {
+    "source_sha256": "fe6e67b3eb44e9a856137b404de5284abc92b1cea70228f9c68e2a0c3bdde885",
+    "draft": "För att öka både hastigheten och tillförlitligheten vid paketinstallation kan du skapa en lokal spegel av målutgåvan och låta gästens pakethanterare använda den.",
+    "status": "locally_compared"
+  },
+  "44284259": {
+    "source_sha256": "815717226941c3cce20ba343f4af17a1c53c98509313ecef513706e0213febf4",
+    "draft": "Använda en lokal spegel med Fedora",
+    "status": "locally_compared"
+  },
+  "44284261": {
+    "source_sha256": "1eeb386f533517430bc96fdbf43f10d15b2785498bc394dd10eaa3962cc63771",
+    "draft": "För att installera en Fedora-gäst med en lokal spegel:",
+    "status": "locally_compared"
+  },
+  "44284265": {
+    "source_sha256": "f1973180734d324d93be362d27798b84cb246b3b6b0cf38185ab5256390183ee",
+    "draft": "Använda en lokal spegel med Debian",
+    "status": "locally_compared"
+  },
+  "44284267": {
+    "source_sha256": "d1c52f1d47516a593e965ae1db840f1098908c34d7848016962215101bc6139a",
+    "draft": "Om du använder C<apt-proxy> för att spegla förrådet bör du skapa en ny F<sources.list>-fil som pekar på din proxy (se L<https://help.ubuntu.com/community/AptProxy>) och sedan göra följande:",
+    "status": "locally_compared"
+  },
+  "44284272": {
+    "source_sha256": "5df15d6807bda40831403d7476209ebc6ccaf6daef5a4956269ddf626f15c34e",
+    "draft": "DIGITALA SIGNATURER",
+    "status": "locally_compared"
+  },
+  "44284274": {
+    "source_sha256": "fcb80181fab2f9825ddd0199405a77b6d116fcdfde0e68a1229760d054ac4f92",
+    "draft": "Virt-builder använder GNU Privacy Guard (GnuPG eller gpg) för att verifiera att indexet och mallarna inte har manipulerats.",
+    "status": "locally_compared"
+  },
+  "44284276": {
+    "source_sha256": "e1cdebc797cb9ec3ad4e8b544b3b52065dda25e1506533e894336c78a02a5d46",
+    "draft": "Källan pekar på en indexfil som kan vara signerad.",
+    "status": "locally_compared"
+  },
+  "44284278": {
+    "source_sha256": "515db1928f94285e885ea14347bccde43cc41f65dd45a0ee9b12a5e1bc0a1899",
+    "draft": "Virt-builder hämtar indexet och kontrollerar att signaturen är giltig och att signerarens fingeravtryck motsvarar det angivna fingeravtrycket, i första hand det som anges i I<gpgkey=..> i I<.conf>, därefter det som anges med I<--fingerprint>.",
+    "status": "locally_compared"
+  },
+  "44284280": {
+    "source_sha256": "3475d0a6c2ee0c54b04972b6d70adf19cc5b90f3a2d098c6e6391e4b787fb498",
+    "draft": "För kontroll mot den inbyggda offentliga nyckeln eller dess fingeravtryck måste den offentliga nyckeln importeras till användarens lokala gpg-nyckelring. Så fungerar gpg.",
+    "status": "locally_compared"
+  },
+  "44284282": {
+    "source_sha256": "194aa8d5bd2416fdadc8d841ee38ded7b10122cb69e043b3162a8224c6428c10",
+    "draft": "När en mall hämtas kontrolleras dess signatur på samma sätt.",
+    "status": "locally_compared"
+  },
+  "44284283": {
+    "source_sha256": "b6a9e3c841631e0004e4726312d2bf761a04f3f7e34b797e6b825858baf928f2",
+    "draft": "Även om signaturerna är valfria måste virt-builder-användare ange I<--no-check-signature> på kommandoraden om de saknas. Detta hindrar att en angripare ersätter den signerade indexfilen med en osignerad och får virt-builder att arbeta utan signaturkontroll utan att säga till. Det rekommenderas starkt att alltid skapa signerade index och mallar.",
+    "status": "locally_compared"
+  },
+  "44284285": {
+    "source_sha256": "5ce41bc339da446ef1cfb8cce63f4f8ca64964ce1c16a7e1e6eee5198413cced",
+    "draft": "ARKITEKTUR",
+    "status": "locally_compared"
+  },
+  "44284287": {
+    "source_sha256": "fb144c3762bad17aacddf5d88851dc4e4d8a1dcc9f44e9d01d848da6bb6c9bec",
+    "draft": "Virt-builder kan bygga en gäst för valfri arkitektur oavsett värdens arkitektur, till exempel en x86-64-gäst på en ARM-värd.",
+    "status": "locally_compared"
+  },
+  "44284289": {
+    "source_sha256": "9a7ad2ff8c1b0bdb3c59d1396b9aca6615bf2d381a86a8583066fb27525cd494",
+    "draft": "Vissa alternativ kanske dock inte fungerar, särskilt de som kräver att kommandon körs i gästen under bygget, I<--install>, I<--update>, I<--run> och I<--run-command>. Du kan behöva ersätta dem med motsvarande alternativ för första starten.",
+    "status": "locally_compared"
+  },
+  "44284291": {
+    "source_sha256": "67a0360eb7c3590f936c37d131c4623a40a2efffcf8718c4ce8e16bce4a357f1",
+    "draft": "En x86-64-värd bör kunna bygga 32-bitars i686-gäster utan särskilda åtgärder.",
+    "status": "locally_compared"
+  },
+  "44284293": {
+    "source_sha256": "c3a409ae6f7ebfb40817925a51de04278ebbb00c0ee492b0265091914d6af9d3",
+    "draft": "SÄKERHET",
+    "status": "locally_compared"
+  },
+  "44284295": {
+    "source_sha256": "59a95e4fd1ea535e52472c84f28fbd3ab29a6a8de7a898d280892ebe8de6bcfc",
+    "draft": "Virt-builder behöver inte köras som root och bör heller inte göra det. Det använder inte setuid, C<sudo> eller någon liknande mekanism.",
+    "status": "locally_compared"
+  },
+  "44284297": {
+    "source_sha256": "10454d5a43c93ab4a57c5837a3073bf2258fbe9f15ff9a6f4736c674d8fdb84d",
+    "draft": "I<--install>, I<--update>, I<--run> och I<--run-command> genomförs med en apparat, en liten virtuell maskin, så dessa kommandon körs inte på värden. Om du använder libguestfs libvirt-bakände och har SELinux aktiverat isoleras den virtuella maskinen dessutom i en SELinux-behållare (sVirt).",
+    "status": "locally_compared"
+  },
+  "44284299": {
+    "source_sha256": "6f481a1c87ca0cec223c1ec0385052921d052df9964f71be968c6f1d17f76b53",
+    "draft": "Dessa alternativ får dock åtkomst till värdens nätverk. Eftersom mallen kan innehålla opålitlig kod kan den försöka nå värdens nätverksresurser som den inte borde nå. Du kan använda I<--no-network> för att förhindra det.",
+    "status": "locally_compared"
+  },
+  "44284302": {
+    "source_sha256": "92787559bb33d007c8f8d85d08d65289ddea024e3959c93cb37ec0baf59f4b5b",
+    "draft": "Kommandon för första starten körs i gästens sammanhang när den startas. Säkerheten i hypervisorn eller molnmiljön bör därför beaktas.",
+    "status": "locally_compared"
+  },
+  "44284303": {
+    "source_sha256": "27611c3cc07db97404ada10a4d6f13ecc7c31cd95822ec53d58205b0909616a2",
+    "draft": "Virt-builder lägger in ett slumpfrö i varje gäst som det bygger. Det bidrar till att TCP-sekvensnummer, UUID:n, SSH-värdnycklar osv. verkligen blir slumpmässiga när gästen startar.",
+    "status": "locally_compared"
+  },
+  "44284306": {
+    "source_sha256": "92b1e8bee3f61aa968624fcb14071df1e9203c1fb913e56dd52b5e8ec515747d",
+    "draft": "Du bör kontrollera digitala signaturer och inte ignorera signeringsfel.",
+    "status": "locally_compared"
+  },
+  "44284308": {
+    "source_sha256": "dfa6a4ecbd944033228efa45f02ac09d5d1573f325fcad44a15a13ced0f47bde",
+    "draft": "KLONER",
+    "status": "locally_compared"
+  },
+  "44284309": {
+    "source_sha256": "07fd0d73c23a9bb7089edfae1ec6fca994acf9e8eea9f20813aa6171fbd04979",
+    "draft": "Om du vill skapa många nya gäster av samma typ kan det vara frestande att köra virt-builder en gång och sedan kopiera utdatafilen. Det bör du B<inte> göra. Kör virt-builder en gång för varje ny gäst du behöver.",
+    "status": "locally_compared"
+  },
+  "44284311": {
+    "source_sha256": "8681164eab8227e047d5eb9d1df52b71506f66fab7a1e134a08b83a5594b3d35",
+    "draft": "Orsaken är att varje klon behöver åtminstone ett eget slumpfrö och möjligen andra unika egenskaper, såsom filsystems-UUID:n i framtida versioner av virt-builder.",
+    "status": "locally_compared"
+  },
+  "44284314": {
+    "source_sha256": "09c3e56c938c2c884a937c0d74dbeecb05cd80612283b3fefadc73b218cd4559",
+    "draft": "En annan sak du I<inte> bör göra är att starta gästen och sedan klona den startade diskavbildningen. Vissa gäster skapar unika maskin-ID:n, SSH-värdnycklar med mera vid första starten, och klonerna bör inte få dubbla identiteter.",
+    "status": "locally_compared"
+  },
+  "44284318": {
+    "source_sha256": "d5e2b3962e0b2fa505eeb6b7b954b7867ff7c13a6210a5a2690ca7373cb38612",
+    "draft": "PRESTANDA",
+    "status": "locally_compared"
+  },
+  "44284320": {
+    "source_sha256": "e10f18cfd62c65cea1861303d17a0da87d0c84176f426f2ba5c32e3017dec298",
+    "draft": "Cachelagring är viktigast för god prestanda. Mallar hämtas till cacheminnet första gången de används eller om du använder I<--cache-all-templates>. Se L</CACHING> ovan.",
+    "status": "locally_compared"
+  },
+  "44284322": {
+    "source_sha256": "486b19494455223b7786f77dce3fd10394c4f5b1a9914229e0c1a27d706adcb1",
+    "draft": "Paket som krävs för I<--install> och I<--update> hämtas via värdens nätverksanslutning. Genom att låta miljövariablerna C<http_proxy>, C<https_proxy> och C<ftp_proxy> peka på ett lokalt webbcacheminne kan paketen behöva hämtas endast en gång. Du kan också prova ett lokalt paketförråd, men det kan vara komplicerat att konfigurera och varierar med Linux-distributionen som ska installeras.",
+    "status": "locally_compared"
+  },
+  "44284324": {
+    "source_sha256": "ab614c6b3bb1b868568c433a25a424e910b25160846cb4df1d657a12b7abf765",
+    "draft": "Använda I<--no-sync>",
+    "status": "locally_compared"
+  },
+  "44284326": {
+    "source_sha256": "f228dfece0cfae938bc9553e3a427a205787f4ee46d0fee906528c66a2f29459",
+    "draft": "Använd I<--no-sync>. Läs dock förbehållen i avsnittet L</OPTIONS> ovan, eftersom felaktig användning kan skada disken.",
+    "status": "locally_compared"
+  },
+  "44284328": {
+    "source_sha256": "0c022db8bade18c7bc1b090ae5b22302a99b09161fdc1aa8c6cfc8b4af66e626",
+    "draft": "Hoppa över virt-resize",
+    "status": "locally_compared"
+  },
+  "44284330": {
+    "source_sha256": "3c4ee0eb90b1e22c73dcf94cdce3803748b78ac08c25712a5e9d653ec0b7121f",
+    "draft": "Virt-builder kan hoppa över steget med virt-resize under vissa förhållanden. Det gör virt-builder mycket snabbare. Villkoren är:",
+    "status": "locally_compared"
+  },
+  "44284332": {
+    "source_sha256": "9bc923cc165002a5a758a803f2d9962ea8b9e6f830142e15e0ec030063fe0db1",
+    "draft": "utdata måste vara en vanlig fil (inte en blockenhet), B<och>",
+    "status": "locally_compared"
+  },
+  "44284334": {
+    "source_sha256": "ea01fa90e96f6bc6377bd6f8806e491777943dcf2775d8588080beaea0133475",
+    "draft": "användaren använde B<inte> alternativet I<--size>, B<och>",
+    "status": "locally_compared"
+  },
+  "44284336": {
+    "source_sha256": "d2bc1cc0f1f40ddba77401e3e2a51a3a5111ca8dfc893f5723be656273271e66",
+    "draft": "utdataformatet är detsamma som mallformatet (vanligtvis raw).",
+    "status": "locally_compared"
+  },
+  "44284338": {
+    "source_sha256": "f78fe17b1c3c69f262e8e49f372e9ef561838e5db11e6d8c88ce30a69d642434",
+    "draft": "pxzcat",
+    "status": "locally_compared"
+  },
+  "44284340": {
+    "source_sha256": "f08f7f731cf4c9561615901f50ebcdba9de7053a7c6635c6d145ca481f874f05",
+    "draft": "Virt-builder använder en intern implementation av pxzcat (parallell xzcat) om liblzma hittades vid bygget. Annars används vanlig C<xzcat>, som körs i en enda tråd.",
+    "status": "locally_compared"
+  },
+  "44284342": {
+    "source_sha256": "c3d7f2fff0a2418f35e470fe67e565cf3b30bd280d377d1d6d48ddb743c316b9",
+    "draft": "SELINUX",
+    "status": "locally_compared"
+  },
+  "44284345": {
+    "source_sha256": "7f8bdcafe5765ec50486e81322b9c27297036844f16a937a3ca370cb030c1824",
+    "draft": "Gäster som använder SELinux, till exempel Fedora och Red Hat Enterprise Linux, kräver att varje fil har rätt SELinux-etikett.",
+    "status": "locally_compared"
+  },
+  "44284347": {
+    "source_sha256": "c7e7ae4557b9891e4cd052b81bd44c34144295c5fd5039c61d7a13a675b6b43e",
+    "draft": "Virt-builder vet inte hur nya filer ska etiketteras, så det finns två möjliga strategier för att säkerställa rätt etikettering:",
+    "status": "locally_compared"
+  },
+  "44284351": {
+    "source_sha256": "6c8a3863eb344a226f80919f5bbef73899b0d63cee907c6466bd2a3731a72875",
+    "draft": "Detta kör L<setfiles(8)> precis innan gästen färdigställs och ställer in SELinux-etiketterna korrekt i diskavbildningen.",
+    "status": "locally_compared"
+  },
+  "44284353": {
+    "source_sha256": "61d9e354b79193db025b26f42d0a0336486e5d736d4c8014866395b4857fe7b9",
+    "draft": "Det här är den rekommenderade metoden.",
+    "status": "locally_compared"
+  },
+  "44284357": {
+    "source_sha256": "737435cdbc272dbb4bc5ad8afa53c9fa323e51ed8801110c00484f34fe1a7ec7",
+    "draft": "Gästmallar kan redan innehålla en fil med namnet F</.autorelabel>, eller så kan du skapa den med touch.",
+    "status": "locally_compared"
+  },
+  "44284359": {
+    "source_sha256": "06f5e7e7721a4dfc77df1a66a54dd96a8e73c8067eff2d40b43637812cb2844c",
+    "draft": "För gäster som använder SELinux gör detta att L<restorecon(8)> körs vid första starten. Gästerna startar om sig en gång första gången du använder dem, vilket är normalt och ofarligt.",
+    "status": "locally_compared"
+  },
+  "44284361": {
+    "source_sha256": "c90291a3b3becbaf486fa6bdb4f2cc97979de68562ac9b18df600150c89626cb",
+    "draft": "FÖRÅLDRADE ALTERNATIV",
+    "status": "locally_compared"
+  },
+  "44284362": {
+    "source_sha256": "17b06f9a659672c04a8b76975f3687a5eb68e03d999fc47f7383fbbc70967650",
+    "draft": "I version 1.56 togs alternativen för subscription-manager bort.",
+    "status": "locally_compared"
+  },
+  "44284385": {
+    "source_sha256": "1ddccfc3cf53b634758d69f63bfe4b48d66948b0467fd56504104a032a70f3c9",
+    "draft": "Alternativet I<--machine-readable> kan göra utdata mer maskinläsbara, vilket är användbart när virt-builder anropas från andra program, grafiska gränssnitt osv.",
+    "status": "locally_compared"
+  },
+  "44284387": {
+    "source_sha256": "e15516a1b231ccdc821cde58a036381df3695f110a87aa41229160052eccd025",
+    "draft": "Använd alternativet ensamt för att fråga efter funktionerna i virt-builder-binärfilen. Vanliga utdata ser ut så här:",
+    "status": "locally_compared"
+  },
+  "44284392": {
+    "source_sha256": "49dc8f6ff2cc34bebde84d0d5fabf59836003d93f1a8b012226f2d772b4ed4c0",
+    "draft": "MILJÖVARIABLER",
+    "status": "locally_compared"
+  },
+  "44284394": {
+    "source_sha256": "8a6c11779a70aa4119b08fc0e0f076c43b0bf747dfa66630f1a0c416641fad53",
+    "draft": "För andra miljövariabler som påverkar alla libguestfs-program, se L<guestfs(3)/ENVIRONMENT VARIABLES>.",
+    "status": "locally_compared"
+  },
+  "44284408": {
+    "source_sha256": "b1e2462c9bb5aa02dbf0b768ec20786fe19917e8af4dc08c36bdadf753d01b76",
+    "draft": "Ange proxy för hämtningar. Dessa miljövariabler och andra tolkas i själva verket av L<curl(1)>, inte av virt-builder.",
+    "status": "locally_compared"
+  },
+  "44284412": {
+    "source_sha256": "c1072e9453ab664803ab001f39d04898ed604fd65f911794c87d344c82e344b7",
+    "draft": "Används för att bestämma var mallarnas cacheminne och användarens källor finns. Se L</CACHING> och L</SOURCES OF TEMPLATES>.",
+    "status": "locally_compared"
+  },
+  "44284416": {
+    "source_sha256": "8df0467c6ab68765eb6ba009e2fa34fe5308c472527e98992171c3f83bea7c4b",
+    "draft": "Detta kan peka på katalogen med datafiler som används vid installation vid första starten i Windows.",
+    "status": "locally_compared"
+  },
+  "44284419": {
+    "source_sha256": "cf1bd33236dc6915c30162df2da1b7d01cbd4bac6f4f51db5df4362f67b53d5b",
+    "draft": "Normalt behöver du inte ställa in detta. Om det inte anges används ett inbyggt standardvärde, ungefär F</usr/share/virt-tools>.",
+    "status": "locally_compared"
+  },
+  "44284421": {
+    "source_sha256": "7d122996ac6d738efa3f3655149b6722d291ee47979d2bcbec8ac0b78bf4b4be",
+    "draft": "Katalogen kan innehålla följande filer:",
+    "status": "locally_compared"
+  },
+  "44284426": {
+    "source_sha256": "ee58c01e7c7f49dd4f5251e1ccd3e49c5f5a9870fa4064a1dc2062916e87389f",
+    "draft": "Detta är Windows-binärfilen RHSrvAny, som används för att installera ett skript för första starten i Windows-gäster. Den krävs om du tänker använda I<--firstboot> eller I<--firstboot-command> med Windows-gäster.",
+    "status": "locally_compared"
+  },
+  "44284429": {
+    "source_sha256": "75f65145d8a535381b3d511ff58009848a3985255007551e02d44049b9cc778b",
+    "draft": "Se även C<https://github.com/rwmjones/rhsrvany>.",
+    "status": "locally_compared"
+  },
+  "44284434": {
+    "source_sha256": "607ebf332197307b3d2d4aee0f8ff8ec5ce7ad2665c04ddb500eeeb94f8a3083",
+    "draft": "Detta är en Windows-binärfil som levereras med SUSE VMDP och används för att installera ett skript för första starten i Windows-gäster. Den krävs om du tänker använda I<--firstboot> eller I<--firstboot-command> med Windows-gäster.",
+    "status": "locally_compared"
+  },
+  "44284440": {
+    "source_sha256": "e9923e5800b60ee8d699d63ecf4e63eb0e7d368115ff165088e2c78a26162036",
+    "draft": "Används för att bestämma var mallarnas cacheminne finns. Se L</CACHING>.",
+    "status": "locally_compared"
+  },
+  "44284445": {
+    "source_sha256": "99063b5f8dfca85eefed3f2f579df736fb9496a21b496531fa394897234dafb2",
+    "draft": "Används för att bestämma var användarens källor finns. Se L</SOURCES OF TEMPLATES>.",
+    "status": "locally_compared"
+  },
+  "44284450": {
+    "source_sha256": "8e9e215fb69a751c25e17081d8fc84edba60d62ee7d05dd688222860d53053bf",
+    "draft": "Används för att bestämma var systemets källor finns. Se L</SOURCES OF TEMPLATES>.",
+    "status": "locally_compared"
+  },
+  "44284456": {
+    "source_sha256": "7cf062ca478f53a2995edb4c458ee68ba9c1ab62f291a6f7067e7757f8c97e6a",
+    "draft": "virt-index-validate – validera virt-builders indexfil",
+    "status": "locally_compared"
+  },
+  "44284459": {
+    "source_sha256": "455a91fb060fde0c6799b380552246c9a4e9cdccd195fec66fdbd3442640d86f",
+    "draft": "L<virt-builder(1)> använder en indexfil för att lagra metadata om mallar som det kan använda. Indexfilen har ett särskilt format som virt-index-validate kan validera.",
+    "status": "locally_compared"
+  },
+  "44284461": {
+    "source_sha256": "65e2f707c0681aae6053b57b39346b9c0dc08d2cb5d9e584a72740b03bd1a4b9",
+    "draft": "Observera att virt-index-validate kan validera både den signerade och den osignerade indexfilen, alltså F<index> eller F<index.asc>. Det kan endast validera en lokal fil, inte en URL.",
+    "status": "locally_compared"
+  },
+  "44284464": {
+    "source_sha256": "8c2e40b8cd4d56941a56ad0411d52dcd92b316f99ab6b0eeb3d78caa6333506c",
+    "draft": "Kontrollera kompatibiliteten med virt-builder 1.24.0. Alternativet förutsätter I<--compat-1.24.1>, så du behöver inte använda båda.",
+    "status": "locally_compared"
+  },
+  "44284466": {
+    "source_sha256": "b16c6b47b3564595b1dda947ef52d570a748b3d95208318c1a641d135f506e6e",
+    "draft": "Närmare bestämt följande:",
+    "status": "locally_compared"
+  },
+  "44284468": {
+    "source_sha256": "f6135be7a73fec309c005cc68633da06971e9ff31a8251e9cd69b0d09497673d",
+    "draft": "Den här versionen av virt-builder kunde inte hantera C<[...]> (hakparenteser) i fältnamn, till exempel C<checksum[sha512]=...>.",
+    "status": "locally_compared"
+  },
+  "44284470": {
+    "source_sha256": "2682f983a87b8ca47f1946cb45863f6057cfb46400dff12b790f7ee937ea41c8",
+    "draft": "Den krävde fristående signaturer (C<sig=...>).",
+    "status": "locally_compared"
+  },
+  "44284473": {
+    "source_sha256": "b4ed102cc4563405505707fb38f4464acc6d446d1d5e145964ac3f718a96cbdb",
+    "draft": "Kontrollera kompatibiliteten med virt-builder E<ge> 1.24.1.",
+    "status": "locally_compared"
+  },
+  "44284475": {
+    "source_sha256": "64325eadfb2865f26a70167e27004a07bf5a1a0b14703773445ca95bc75851b6",
+    "draft": "Den här versionen av virt-builder kunde inte hantera C<.> (punkt) i fältnamn eller C<,> (komma) i underfältsnamn.",
+    "status": "locally_compared"
+  },
+  "44284477": {
+    "source_sha256": "0353167f015ed8353dbe22f6544a0909c3756a6fde8e7c2c1912bc25250b8112",
+    "draft": "Den kunde inte hantera kommentarer i filen.",
+    "status": "locally_compared"
+  },
+  "44284479": {
+    "source_sha256": "d1807c092aa0bb99a6b2f850bf387676dbd91dee457c9957be85cc0ced025169",
+    "draft": "Programmet returnerar 0 om indexfilen valideras, annars ett annat värde om ett fel inträffade.",
+    "status": "locally_compared"
+  },
+  "44284483": {
+    "source_sha256": "826d95efb40845bf907b2c271411b9182a48b1398422a88bc1bbcae909013869",
+    "draft": "virt-cat – visa filer i en virtuell maskin",
+    "status": "locally_compared"
   }
 }
