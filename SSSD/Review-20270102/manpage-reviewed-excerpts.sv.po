@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: sssd-docs 2.3.0\n"
 "Report-Msgid-Bugs-To: sssd-devel@redhat.com\n"
 "POT-Creation-Date: 2026-12-21 17:22+0000\n"
-"PO-Revision-Date: 2027-01-02 13:17+0000\n"
+"PO-Revision-Date: 2027-01-02 13:22+0000\n"
 "Last-Translator: Daniel Nylander <po@danielnylander.se>\n"
 "Language-Team: Swedish <https://translate.fedoraproject.org/projects/sssd/sssd-manpage-master/sv/>\n"
 "Language: sv\n"
@@ -1448,6 +1448,265 @@ msgstr ""
 "kallas <quote>KCM-server</quote>. Klienten och servern kommunicerar via en "
 "UNIX-socket."
 
+#. type: Content of:
+#. <reference><refentry><refsect1><para><itemizedlist><listitem><para>
+#: sssd-kcm.8.xml:56
+msgid ""
+"unlike the kernel keyring-based cache, which is shared between all "
+"containers, the KCM server is a separate process whose entry point is a UNIX"
+" socket"
+msgstr ""
+"till skillnad mot kärnans nyckelringsbaserade cache, som delas mellan alla "
+"behållare, är KCM-servern en separat process vars ingångspunkt är en UNIX-"
+"socket"
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><itemizedlist><listitem><para>
+#: sssd-kcm.8.xml:61
+msgid ""
+"the SSSD implementation stores the ccaches in a database, typically located "
+"at <replaceable>/var/lib/sss/secrets</replaceable> allowing the ccaches to "
+"survive KCM server restarts or machine reboots."
+msgstr ""
+"SSSD-implementeringen lagrar cacheminnen i en databas, som vanligen finns på"
+" <replaceable>/var/lib/sss/secrets</replaceable>. Därmed överlever "
+"cacheminnenna om KCM-servern eller maskinen startas om."
+
+#. type: Content of: <reference><refentry><refsect1><para>
+#: sssd-kcm.8.xml:67
+msgid ""
+"This allows the system to use a collection-aware credential cache, yet share"
+" the credential cache between some or no containers by bind-mounting the "
+"socket."
+msgstr ""
+"Detta gör att systemet kan använda en cache för autentiseringsuppgifter med "
+"stöd för samlingar och ändå dela den mellan vissa eller inga behållare genom"
+" att bindmontera socketen."
+
+#. type: Content of: <reference><refentry><refsect1><para>
+#: sssd-kcm.8.xml:93
+msgid ""
+"Next, make sure the Kerberos client libraries and the KCM server must agree "
+"on the UNIX socket path. By default, both use the same path "
+"<replaceable>/var/run/.heim_org.h5l.kcm-socket</replaceable>. To configure "
+"the Kerberos library, change its <quote>kcm_socket</quote> option which is "
+"described in the <citerefentry> "
+"<refentrytitle>krb5.conf</refentrytitle><manvolnum>5</manvolnum> "
+"</citerefentry> manual page."
+msgstr ""
+"Se därefter till att Kerberos-klientbiblioteken och KCM-servern är överens "
+"om sökvägen till UNIX-socketen.  Som standard använder båda samma sökväg "
+"<replaceable>/var/run/.heim_org.h5l.kcm-socket</replaceable>.  Ändra "
+"alternativet <quote>kcm_socket</quote> för att konfigurera Kerberos-"
+"biblioteket. Alternativet beskrivs på manualsidan <citerefentry> "
+"<refentrytitle>krb5.conf</refentrytitle><manvolnum>5</manvolnum> "
+"</citerefentry>."
+
+#. type: Content of: <reference><refentry><refsect1><title>
+#: sssd-kcm.8.xml:133
+msgid "OBTAINING DEBUG LOGS"
+msgstr "HÄMTA FELSÖKNINGSLOGGAR"
+
+#. type: Content of: <reference><refentry><refsect1><para>
+#: sssd-kcm.8.xml:222
+msgid ""
+"The generic SSSD service options such as <quote>debug_level</quote> or "
+"<quote>fd_limit</quote> are accepted by the kcm service.  Please refer to "
+"the <citerefentry> <refentrytitle>sssd.conf</refentrytitle> "
+"<manvolnum>5</manvolnum> </citerefentry> manual page for a complete list. In"
+" addition, there are some KCM-specific options as well."
+msgstr ""
+"De allmänna alternativen för tjänsten SSSD såsom <quote>debug_level</quote> "
+"eller <quote>fd_limit</quote> accepteras av tjänsten kcm.  Se manualsidan "
+"<citerefentry> <refentrytitle>sssd.conf</refentrytitle> "
+"<manvolnum>5</manvolnum> </citerefentry> för en fullständig lista.  Det "
+"finns också några KCM-specifika alternativ."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><variablelist><varlistentry><listitem><para>
+#: sssd-kcm.8.xml:266
+msgid ""
+"How many credential caches does the KCM database allow per UID. This is "
+"equivalent to <quote>with how many principals you can kinit</quote>."
+msgstr ""
+"Antalet cachar för autentiseringsuppgifter som KCM-databasen tillåter per "
+"UID. Detta motsvarar <quote>hur många principaler du kan använda med "
+"kinit</quote>."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><refsect2><para><variablelist><varlistentry><listitem><para>
+#: sssd-systemtap.5.xml:87
+msgid ""
+"Start of a sysdb transaction, probes the sysdb_transaction_start() function."
+msgstr ""
+"Start av en sysdb-transaktion, övervakar funktionen "
+"sysdb_transaction_start()."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><refsect2><para><variablelist><varlistentry><listitem><para>
+#: sssd-systemtap.5.xml:100
+msgid ""
+"Cancellation of a sysdb transaction, probes the sysdb_transaction_cancel()  "
+"function."
+msgstr ""
+"Annullering av en sysdb-transaktion, övervakar funktionen "
+"sysdb_transaction_cancel()."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><refsect2><para><variablelist><varlistentry><listitem><para>
+#: sssd-systemtap.5.xml:114
+msgid "Probes the sysdb_transaction_commit_before()  function."
+msgstr "Övervakar funktionen sysdb_transaction_commit_before()."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><refsect2><para><variablelist><varlistentry><listitem><para>
+#: sssd-systemtap.5.xml:127
+msgid "Probes the sysdb_transaction_commit_after()  function."
+msgstr "Övervakar funktionen sysdb_transaction_commit_after()."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><refsect2><para><variablelist><varlistentry><listitem><para>
+#: sssd-systemtap.5.xml:148
+msgid "Probes the sdap_get_generic_ext_send()  function."
+msgstr "Övervakar funktionen sdap_get_generic_ext_send()."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><refsect2><para><variablelist><varlistentry><listitem><para>
+#: sssd-systemtap.5.xml:164
+msgid "Probes the sdap_get_generic_ext_recv()  function."
+msgstr "Övervakar funktionen sdap_get_generic_ext_recv()."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><refsect2><para><variablelist><varlistentry><listitem><para>
+#: sssd-systemtap.5.xml:179
+msgid ""
+"Probes the sdap_parse_entry()  function. It is called repeatedly with every "
+"received attribute."
+msgstr ""
+"Övervakar funktionen sdap_parse_entry(). Den anropas upprepade gånger för "
+"varje mottaget attribut."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><refsect2><para><variablelist><varlistentry><listitem><para>
+#: sssd-systemtap.5.xml:193
+msgid ""
+"Probes the sdap_parse_entry()  function. It is called when parsing of "
+"received object is finished."
+msgstr ""
+"Övervakar funktionen sdap_parse_entry(). Den anropas när tolkningen av det "
+"mottagna objektet är klar."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><refsect2><para><variablelist><varlistentry><listitem><para>
+#: sssd-systemtap.5.xml:204
+msgid "Probes the sdap_deref_search_send()  function."
+msgstr "Övervakar funktionen sdap_deref_search_send()."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><refsect2><para><variablelist><varlistentry><listitem><para>
+#: sssd-systemtap.5.xml:218
+msgid "Probes the sdap_deref_search_recv()  function."
+msgstr "Övervakar funktionen sdap_deref_search_recv()."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><refsect2><para><variablelist><varlistentry><listitem><para>
+#: sssd-systemtap.5.xml:241
+msgid "Probes the sdap_acct_req_send()  function."
+msgstr "Övervakar funktionen sdap_acct_req_send()."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><refsect2><para><variablelist><varlistentry><listitem><para>
+#: sssd-systemtap.5.xml:256
+msgid "Probes the sdap_acct_req_recv()  function."
+msgstr "Övervakar funktionen sdap_acct_req_recv()."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><refsect2><para><variablelist><varlistentry><listitem><para>
+#: sssd-systemtap.5.xml:279
+msgid "Probes the sdap_search_user_send()  function."
+msgstr "Övervakar funktionen sdap_search_user_send()."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><refsect2><para><variablelist><varlistentry><listitem><para>
+#: sssd-systemtap.5.xml:291
+msgid "Probes the sdap_search_user_recv()  function."
+msgstr "Övervakar funktionen sdap_search_user_recv()."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><refsect2><para><variablelist><varlistentry><listitem><para>
+#: sssd-systemtap.5.xml:303
+msgid "Probes the sdap_search_user_save_begin()  function."
+msgstr "Övervakar funktionen sdap_search_user_save_begin()."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><refsect2><para><variablelist><varlistentry><listitem><para>
+#: sssd-systemtap.5.xml:315
+msgid "Probes the sdap_search_user_save_end()  function."
+msgstr "Övervakar funktionen sdap_search_user_save_end()."
+
+#. type: Content of: <reference><refentry><refsect1><title>
+#: sssd-systemtap.5.xml:410
+msgid "SAMPLE SYSTEMTAP SCRIPTS"
+msgstr "EXEMPEL PÅ SYSTEMTAP-SKRIPT"
+
+#. type: Content of: <reference><refentry><refsect1><para>
+#: sssd-ldap-attributes.5.xml:23
+msgid ""
+"This manual page describes the mapping attributes of SSSD LDAP provider "
+"<citerefentry> <refentrytitle>sssd-ldap</refentrytitle> "
+"<manvolnum>5</manvolnum> </citerefentry>. Refer to the <citerefentry> "
+"<refentrytitle>sssd-ldap</refentrytitle> <manvolnum>5</manvolnum> "
+"</citerefentry> manual page for full details about SSSD LDAP provider "
+"configuration options."
+msgstr ""
+"Denna manualsida beskriver mappningsattributen för SSSD LDAP-leverantören "
+"<citerefentry> <refentrytitle>sssd-ldap</refentrytitle> "
+"<manvolnum>5</manvolnum> </citerefentry>. Fullständig information om "
+"konfigurationsalternativen för SSSD LDAP-leverantören finns på manualsidan "
+"<citerefentry> <refentrytitle>sssd-ldap</refentrytitle> "
+"<manvolnum>5</manvolnum> </citerefentry>."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap-attributes.5.xml:103
+msgid "Default: unset (LDAP), primaryGroupID (AD)"
+msgstr "Standard: inte angivet (LDAP), primaryGroupID (AD)"
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap-attributes.5.xml:155 sssd-ldap-attributes.5.xml:726
+msgid ""
+"Default: not set in the general case, objectGUID for AD and ipaUniqueID for "
+"IPA"
+msgstr ""
+"Standard: inte angivet i det allmänna fallet, objectGUID för AD och "
+"ipaUniqueID för IPA"
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap-attributes.5.xml:193
+msgid ""
+"When using ldap_pwd_policy=shadow, this parameter contains the name of an "
+"LDAP attribute corresponding to its <citerefentry> "
+"<refentrytitle>shadow</refentrytitle> <manvolnum>5</manvolnum> "
+"</citerefentry> counterpart (date of the last password change)."
+msgstr ""
+"När ldap_pwd_policy=shadow används innehåller denna parameter namnet på ett "
+"LDAP-attribut som utgör dess motsvarighet i <citerefentry> "
+"<refentrytitle>shadow</refentrytitle> <manvolnum>5</manvolnum> "
+"</citerefentry> (datum för den senaste lösenordsändringen)."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap-attributes.5.xml:320
+msgid ""
+"When using ldap_pwd_policy=mit_kerberos, this parameter contains the name of"
+" an LDAP attribute storing the date and time when current password expires."
+msgstr ""
+"När ldap_pwd_policy=mit_kerberos används innehåller denna parameter namnet "
+"på ett LDAP-attribut som lagrar datum och tid när det nuvarande lösenordet "
+"går ut."
+
 #. type: Content of: <refsect1><refsect2><para>
 #: include/failover.xml:16
 msgid ""
@@ -2239,6 +2498,27 @@ msgstr ""
 "Attributet måste begäras via <quote>$select</quote> i Graphs userinfo-"
 "slutpunkt och fylls bara i för användare som synkroniserats från Active "
 "Directory med objectGUID som sourceAnchor."
+
+#. type: Content of: <reference><refentry><refsect1><para>
+#: sssd-kcm.8.xml:215
+msgid ""
+"For a detailed syntax reference, refer to the <quote>FILE FORMAT</quote> "
+"section of the <citerefentry> <refentrytitle>sssd.conf</refentrytitle> "
+"<manvolnum>5</manvolnum> </citerefentry> manual page."
+msgstr ""
+"En detaljerad syntaxreferens finns i avsnittet <quote>FILE FORMAT</quote> på"
+" manualsidan <citerefentry> <refentrytitle>sssd.conf</refentrytitle> "
+"<manvolnum>5</manvolnum> </citerefentry>."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><variablelist><varlistentry><listitem><para>
+#: sssd-kcm.8.xml:279
+msgid ""
+"How big a credential cache be per ccache. Each service ticket counts toward "
+"this quota."
+msgstr ""
+"Anger hur stor varje cache för autentiseringsuppgifter får vara. Varje "
+"tjänstebiljett räknas in i denna kvot."
 
 #. type: Content of: <reference><refentry><refsect1><para>
 #: sssd_krb5_localauth_plugin.8.xml:79
