@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:851a59541e60a70c2495503f4267fccf:l:sv",
+    "source": "By default, pickles created with :const:`pickle.DEFAULT_PROTOCOL` are used to serialize values.  The version of the pickle protocol can be specified with the *protocol* parameter.",
+    "previous": "Som standard används pickles som skapats med :const:`pickle.DEFAULT_PROTOCOL` för att serialisera värden.  Versionen av pickle-protokollet kan anges med parametern *protocol*.",
+    "proposal": "Som standard används pickles som skapats med :const:`pickle.DEFAULT_PROTOCOL` för att serialisera värden.  Versionen av pickle-protokollet kan anges med parametern *protocol*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:6ad08d747a28e3e9a6aa1d6c7788f6d0:l:sv",
+    "source": "Because of Python semantics, a shelf cannot know when a mutable persistent-dictionary entry is modified.  By default modified objects are written *only* when assigned to the shelf (see :ref:`shelve-example`).  If the optional *writeback* parameter is set to ``True``, all entries accessed are also cached in memory, and written back on :meth:`~Shelf.sync` and :meth:`~Shelf.close`; this can make it handier to mutate mutable entries in the persistent dictionary, but, if many entries are accessed, it can consume vast amounts of memory for the cache, and it can make the close operation very slow since all accessed entries are written back (there is no way to determine which accessed entries are mutable, nor which ones were actually mutated).",
+    "previous": "På grund av Pythons semantik kan en hylla inte veta när en mutabel persistent-dictionary-post ändras.  Som standard skrivs modifierade objekt *endast* när de tilldelas hyllan (se :ref:`shelve-example`).  Om den valfria parametern *writeback* är inställd på ``True``, kommer alla poster som nås också att cachas i minnet och skrivas tillbaka vid :meth:`~Shelf.sync` och :meth:`~Shelf.close`; detta kan göra det enklare att mutera muterbara poster i den beständiga ordboken, men om många poster öppnas kan det förbruka stora mängder minne för cacheminnet, och det kan göra stängningsoperationen mycket långsam eftersom alla öppnade poster skrivs tillbaka (det finns inget sätt att avgöra vilka öppnade poster som är muterbara, eller vilka som faktiskt muterades).",
+    "proposal": "På grund av Pythons semantik kan ett shelf-objekt inte veta när en ändringsbar post i den beständiga ordboken ändras. Som standard skrivs ändrade objekt *endast* när de tilldelas shelf-objektet (se :ref:`shelve-example`). Om den valfria parametern *writeback* sätts till ``True`` cachas också alla poster som hämtas i minnet och skrivs tillbaka vid :meth:`~Shelf.sync` och :meth:`~Shelf.close`. Detta gör det enklare att ändra ändringsbara poster i den beständiga ordboken, men om många poster hämtas kan cachen förbruka mycket minne och stängningen bli mycket långsam eftersom alla hämtade poster skrivs tillbaka. Det går inte att avgöra vilka av de hämtade posterna som är ändringsbara eller vilka som faktiskt har ändrats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:5486d5cfab9795cb68e66b079dd8debd:l:sv",
+    "source": ":const:`pickle.DEFAULT_PROTOCOL` is now used as the default pickle protocol.",
+    "previous": ":const:`pickle.DEFAULT_PROTOCOL` används nu som standardprotokoll för pickle.",
+    "proposal": ":const:`pickle.DEFAULT_PROTOCOL` används nu som standardprotokoll för pickle.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:043b67054be06c26f0b5677c1044bcb6:l:sv",
+    "source": "Accepts :term:`path-like object` for filename.",
+    "previous": "Accepterar :term:`path-like object` för filnamn.",
+    "proposal": "Accepterar :term:`sökvägsliknande objekt <path-like object>` som filnamn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:e25c0dbbf198c881322c712d4ddf5a34:l:sv",
+    "source": "Do not rely on the shelf being closed automatically; always call :meth:`~Shelf.close` explicitly when you don't need it any more, or use :func:`shelve.open` as a context manager::",
+    "previous": "Lita inte på att hyllan stängs automatiskt; anropa alltid :meth:`~Shelf.close` explicit när du inte behöver det längre, eller använd :func:`shelve.open` som en kontexthanterare:",
+    "proposal": "Förlita dig inte på att shelf-objektet stängs automatiskt. Anropa alltid :meth:`~Shelf.close` uttryckligen när du inte längre behöver objektet, eller använd :func:`shelve.open` som kontexthanterare::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:5d9581d34c92019cea8a4efb03d4f618:l:sv",
+    "source": "with shelve.open('spam') as db:\n    db['eggs'] = 'eggs'",
+    "previous": "with shelve.open('spam') as db:\n    db['eggs'] = 'eggs'",
+    "proposal": "with shelve.open('spam') as db:\n    db['eggs'] = 'eggs'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:3fb1081e9a2472d1cb6c978f7e9986c7:l:sv",
+    "source": "Two additional methods are supported:",
+    "previous": "Ytterligare två metoder stöds:",
+    "proposal": "Ytterligare två metoder stöds:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:b73ac579fe29890aa4ddbfc65ba1bb59:l:sv",
+    "source": "Synchronize and close the persistent *dict* object.  Operations on a closed shelf will fail with a :exc:`ValueError`.",
+    "previous": "Synkroniserar och stänger det beständiga *dict*-objektet.  Åtgärder på en stängd hylla kommer att misslyckas med ett :exc:`ValueError`.",
+    "proposal": "Synkroniserar och stänger det beständiga *dict*-objektet. Åtgärder på ett stängt shelf-objekt ger upphov till ett :exc:`ValueError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:f03385aea913cec9a887df594655ad78:l:sv",
+    "source": "`Persistent dictionary recipe <https://code.activestate.com/recipes/576642-persistent-dict-with-multiple-standard-file-format/>`_ with widely supported storage formats and having the speed of native dictionaries.",
+    "previous": "`Persistent ordboksrecept <https://code.activestate.com/recipes/576642-persistent-dict-with-multiple-standard-file-format/>`_ med lagringsformat som stöds i stor utsträckning och med samma hastighet som inbyggda ordböcker.",
+    "proposal": "`Beständigt ordboksrecept <https://code.activestate.com/recipes/576642-persistent-dict-with-multiple-standard-file-format/>`_ med lagringsformat som stöds i stor utsträckning och med samma hastighet som inbyggda ordböcker.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:28f8d7ffee7174901eefd5f643fab045:l:sv",
+    "source": "Restrictions",
+    "previous": "Begränsningar",
+    "proposal": "Begränsningar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:16a45dac5bd99dca7922e74a81bf8878:l:sv",
+    "source": "The choice of which database package will be used (such as :mod:`dbm.ndbm` or :mod:`dbm.gnu`) depends on which interface is available.  Therefore it is not safe to open the database directly using :mod:`dbm`.  The database is also (unfortunately) subject to the limitations of :mod:`dbm`, if it is used --- this means that (the pickled representation of) the objects stored in the database should be fairly small, and in rare cases key collisions may cause the database to refuse updates.",
+    "previous": "Valet av vilket databaspaket som ska användas (t.ex. :mod:`dbm.ndbm` eller :mod:`dbm.gnu`) beror på vilket gränssnitt som är tillgängligt.  Därför är det inte säkert att öppna databasen direkt med :mod:`dbm`.  Databasen är också (tyvärr) föremål för begränsningarna i :mod:`dbm`, om den används --- detta innebär att (den inlagda representationen av) de objekt som lagras i databasen bör vara ganska små, och i sällsynta fall kan nyckelkollisioner leda till att databasen vägrar uppdateringar.",
+    "proposal": "Vilket databaspaket som används (t.ex. :mod:`dbm.ndbm` eller :mod:`dbm.gnu`) beror på vilket gränssnitt som finns tillgängligt. Därför är det inte säkert att öppna databasen direkt med :mod:`dbm`. Om :mod:`dbm` används omfattas databasen tyvärr också av dess begränsningar. Det innebär att de lagrade objekten (i serialiserad form) bör vara ganska små och att nyckelkollisioner i sällsynta fall kan få databasen att vägra uppdateringar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:8dc0b8e9357156fd93afde5081418104:l:sv",
+    "source": "On macOS :mod:`dbm.ndbm` can silently corrupt the database file on updates, which can cause hard crashes when trying to read from the database.",
+    "previous": "På macOS kan :mod:`dbm.ndbm` i tysthet korrumpera databasfilen vid uppdateringar, vilket kan orsaka hårda krascher när man försöker läsa från databasen.",
+    "proposal": "På macOS kan :mod:`dbm.ndbm` utan att rapportera något fel skada databasfilen vid uppdateringar, vilket kan leda till att programmet kraschar när det försöker läsa från databasen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:91c2d2174d3e638ed8b39a155de52147:l:sv",
+    "source": "A subclass of :class:`collections.abc.MutableMapping` which stores pickled values in the *dict* object.",
+    "previous": "En underklass till :class:`collections.abc.MutableMapping` som lagrar inlagda värden i *dict*-objektet.",
+    "proposal": "En underklass till :class:`collections.abc.MutableMapping` som lagrar inlagda värden i *dict*-objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:c02569cb980c21dad723ee4c843f7c98:l:sv",
+    "source": "By default, pickles created with :const:`pickle.DEFAULT_PROTOCOL` are used to serialize values.  The version of the pickle protocol can be specified with the *protocol* parameter.  See the :mod:`pickle` documentation for a discussion of the pickle protocols.",
+    "previous": "Som standard används pickles som skapats med :const:`pickle.DEFAULT_PROTOCOL` för att serialisera värden.  Versionen av pickle-protokollet kan specificeras med parametern *protocol*.  Se :mod:`pickle`\\-dokumentationen för en diskussion om pickle-protokollen.",
+    "proposal": "Som standard används pickles som skapats med :const:`pickle.DEFAULT_PROTOCOL` för att serialisera värden.  Versionen av pickle-protokollet kan specificeras med parametern *protocol*.  Se :mod:`pickle`\\-dokumentationen för en diskussion om pickle-protokollen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:b7a05b8fb5693e2eda2884dc714cb638:l:sv",
+    "source": "If the *writeback* parameter is ``True``, the object will hold a cache of all entries accessed and write them back to the *dict* at sync and close times. This allows natural operations on mutable entries, but can consume much more memory and make sync and close take a long time.",
+    "previous": "Om parametern *writeback* är ``True``, kommer objektet att hålla en cache av alla poster som nås och skriva tillbaka dem till *dict* vid synkroniserings- och stängningstider. Detta möjliggör naturliga operationer på föränderliga poster, men kan förbruka mycket mer minne och göra att synkronisering och stängning tar lång tid.",
+    "proposal": "Om parametern *writeback* är ``True`` håller objektet en cache med alla poster som hämtas och skriver tillbaka dem till *dict* vid synkronisering och stängning. Det gör det möjligt att ändra ändringsbara poster direkt, men kan förbruka mycket mer minne och göra synkronisering och stängning långsamma.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:5c354f520d911f37db6464864a1f13fb:l:sv",
+    "source": "The *keyencoding* parameter is the encoding used to encode keys before they are used with the underlying dict.",
+    "previous": "Parametern *keyencoding* är den kodning som används för att koda nycklar innan de används med den underliggande dict.",
+    "proposal": "Parametern *keyencoding* anger den kodning som används för att koda nycklar innan de används med den underliggande ordboken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:c3fbea554f5578b0a339810bb6e2f344:l:sv",
+    "source": "A :class:`Shelf` object can also be used as a context manager, in which case it will be automatically closed when the :keyword:`with` block ends.",
+    "previous": "Ett :class:`Shelf`\\-objekt kan också användas som en kontexthanterare, i vilket fall det automatiskt kommer att stängas när :keyword:`with`\\-blocket avslutas.",
+    "proposal": "Ett :class:`Shelf`\\-objekt kan också användas som en kontexthanterare, i vilket fall det automatiskt kommer att stängas när :keyword:`with`\\-blocket avslutas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:60e8cbce2fcc763fc681fb1e2dc0fc87:l:sv",
+    "source": "Added the *keyencoding* parameter; previously, keys were always encoded in UTF-8.",
+    "previous": "Parametern *keyencoding* har lagts till; tidigare var nycklar alltid kodade i UTF-8.",
+    "proposal": "Parametern *keyencoding* har lagts till; tidigare var nycklar alltid kodade i UTF-8.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:748fb43d2e02361479375d782fecb337:l:sv",
+    "source": "Added context manager support.",
+    "previous": "Stöd för kontexthanterare har lagts till.",
+    "proposal": "Stöd för kontexthanterare har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:81eeab9506186e2dca8faefa78d54067:l:sv",
+    "source": "Example",
+    "previous": "Exempel",
+    "proposal": "Exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:99af2ea17273e26d89235975b501f8af:l:sv",
+    "source": "To summarize the interface (``key`` is a string, ``data`` is an arbitrary object)::",
+    "previous": "För att sammanfatta gränssnittet (``key`` är en sträng, ``data`` är ett godtyckligt objekt)::",
+    "proposal": "För att sammanfatta gränssnittet (``key`` är en sträng, ``data`` är ett godtyckligt objekt)::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:1132b643fe39fa3d208feff22b0b4a92:l:sv",
+    "source": "import shelve\n\nd = shelve.open(filename)  # open -- file may get suffix added by low-level\n                           # library\n\nd[key] = data              # store data at key (overwrites old data if\n                           # using an existing key)\ndata = d[key]              # retrieve a COPY of data at key (raise KeyError\n                           # if no such key)\ndel d[key]                 # delete data stored at key (raises KeyError\n                           # if no such key)\n\nflag = key in d            # true if the key exists\nklist = list(d.keys())     # a list of all existing keys (slow!)\n\n# as d was opened WITHOUT writeback=True, beware:\nd['xx'] = [0, 1, 2]        # this works as expected, but...\nd['xx'].append(3)          # *this doesn't!* -- d['xx'] is STILL [0, 1, 2]!\n\n# having opened d without writeback=True, you need to code carefully:\ntemp = d['xx']             # extracts the copy\ntemp.append(5)             # mutates the copy\nd['xx'] = temp             # stores the copy right back, to persist it\n\n# or, d=shelve.open(filename,writeback=True) would let you just code\n# d['xx'].append(5) and have it work as expected, BUT it would also\n# consume more memory and make the d.close() operation slower.\n\nd.close()                  # close it",
+    "previous": "import shelve\n\nd = shelve.open(filename)  # open -- file may get suffix added by low-level\n                           # library\n\nd[key] = data              # store data at key (overwrites old data if\n                           # using an existing key)\ndata = d[key]              # retrieve a COPY of data at key (raise KeyError\n                           # if no such key)\ndel d[key]                 # delete data stored at key (raises KeyError\n                           # if no such key)\n\nflag = key in d            # true if the key exists\nklist = list(d.keys())     # a list of all existing keys (slow!)\n\n# as d was opened WITHOUT writeback=True, beware:\nd['xx'] = [0, 1, 2]        # this works as expected, but...\nd['xx'].append(3)          # *this doesn't!* -- d['xx'] is STILL [0, 1, 2]!\n\n# having opened d without writeback=True, you need to code carefully:\ntemp = d['xx']             # extracts the copy\ntemp.append(5)             # mutates the copy\nd['xx'] = temp             # stores the copy right back, to persist it\n\n# or, d=shelve.open(filename,writeback=True) would let you just code\n# d['xx'].append(5) and have it work as expected, BUT it would also\n# consume more memory and make the d.close() operation slower.\n\nd.close()                  # close it",
+    "proposal": "import shelve\n\nd = shelve.open(filename)  # open -- file may get suffix added by low-level\n                           # library\n\nd[key] = data              # store data at key (overwrites old data if\n                           # using an existing key)\ndata = d[key]              # retrieve a COPY of data at key (raise KeyError\n                           # if no such key)\ndel d[key]                 # delete data stored at key (raises KeyError\n                           # if no such key)\n\nflag = key in d            # true if the key exists\nklist = list(d.keys())     # a list of all existing keys (slow!)\n\n# as d was opened WITHOUT writeback=True, beware:\nd['xx'] = [0, 1, 2]        # this works as expected, but...\nd['xx'].append(3)          # *this doesn't!* -- d['xx'] is STILL [0, 1, 2]!\n\n# having opened d without writeback=True, you need to code carefully:\ntemp = d['xx']             # extracts the copy\ntemp.append(5)             # mutates the copy\nd['xx'] = temp             # stores the copy right back, to persist it\n\n# or, d=shelve.open(filename,writeback=True) would let you just code\n# d['xx'].append(5) and have it work as expected, BUT it would also\n# consume more memory and make the d.close() operation slower.\n\nd.close()                  # close it",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:38f9b7a0259983b2ee4ba0bced82774b:l:sv",
+    "source": "Exceptions",
+    "previous": "Undantag",
+    "proposal": "Undantag",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:533d2bef402238657609daaaa868ca58:l:sv",
+    "source": "Module :mod:`dbm`",
+    "previous": "Modul :mod:`dbm`",
+    "proposal": "Modul :mod:`dbm`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:d83b6c87287de2532d4c31d7431d131a:l:sv",
+    "source": "Generic interface to ``dbm``-style databases.",
+    "previous": "Generiskt gränssnitt för databaser av typen ``dbm``.",
+    "proposal": "Generiskt gränssnitt för databaser av typen ``dbm``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:632d9bc15e3901a966731c9c3ed671c2:l:sv",
+    "source": "Module :mod:`pickle`",
+    "previous": "Modul :mod:`pickle`",
+    "proposal": "Modul :mod:`pickle`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:de9aaf3e8231034a063d2a3bbce1003a:l:sv",
+    "source": "module",
+    "previous": "module",
+    "proposal": "module",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:37dc14de85bac326f571ed341e2efdf8:l:sv",
+    "source": "pickle",
+    "previous": "pickle",
+    "proposal": "pickle",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:527c15a9f470de358f5ac7cb0d4b7fab:l:sv",
+    "source": "dbm.ndbm",
+    "previous": "dbm.ndbm",
+    "proposal": "dbm.ndbm",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shelve:s:4f8fbebcc29ef802af6f57026b2dbf90:l:sv",
+    "source": "dbm.gnu",
+    "previous": "dbm.gnu",
+    "proposal": "dbm.gnu",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:2ba0134c346a82f80d3d882c488eda1f:l:sv",
+    "source": ":mod:`!shlex` --- Simple lexical analysis",
+    "previous": ":mod:`!shlex` --- Enkel lexikal analys",
+    "proposal": ":mod:`!shlex` --- Enkel lexikal analys",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:cd9c6b05f7612787f0147c8abc6ad635:l:sv",
+    "source": "**Source code:** :source:`Lib/shlex.py`",
+    "previous": "**Källkod:** :source:`Lib/shlex.py`",
+    "proposal": "**Källkod:** :source:`Lib/shlex.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:f2b155fa3a10b938cc86c28c5652b632:l:sv",
+    "source": "The :class:`~shlex.shlex` class makes it easy to write lexical analyzers for simple syntaxes resembling that of the Unix shell.  This will often be useful for writing minilanguages, (for example, in run control files for Python applications) or for parsing quoted strings.",
+    "previous": "Klassen :class:`~shlex.shlex` gör det enkelt att skriva lexikala analysatorer för enkla syntaxer som liknar den i Unix-skalet.  Detta är ofta användbart för att skriva minilanguages (till exempel i körkontrollfiler för Python-program) eller för att analysera citerade strängar.",
+    "proposal": "Klassen :class:`~shlex.shlex` gör det enkelt att skriva lexikala analysatorer för enkla syntaxer som liknar den i Unix-skalet. Det är ofta användbart för att skriva små språk (till exempel i konfigurationsfiler för Python-program) eller för att tolka citerade strängar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:1e6c1316a65b6e989a9014f5f462964d:l:sv",
+    "source": "Split the string *s* using shell-like syntax. If *comments* is :const:`False` (the default), the parsing of comments in the given string will be disabled (setting the :attr:`~shlex.commenters` attribute of the :class:`~shlex.shlex` instance to the empty string).  This function operates in POSIX mode by default, but uses non-POSIX mode if the *posix* argument is false.",
+    "previous": "Dela upp strängen *s* med shell-liknande syntax. Om *comments* är :const:`False` (standard), inaktiveras tolkningen av kommentarer i den angivna strängen (attributet :attr:`~shlex.commenters` i :class:`~shlex.shlex`\\-instansen sätts till den tomma strängen).  Denna funktion arbetar i POSIX-läge som standard, men använder icke-POSIX-läge om argumentet *posix* är falskt.",
+    "proposal": "Dela upp strängen *s* med skalliknande syntax. Om *comments* är :const:`False` (standardvärdet) inaktiveras tolkningen av kommentarer i strängen genom att attributet :attr:`~shlex.commenters` i instansen av :class:`~shlex.shlex` sätts till den tomma strängen. Funktionen använder som standard POSIX-läge, men använder icke-POSIX-läge om argumentet *posix* är falskt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:ba093656a40f1ad1d0423cb03f50f5e9:l:sv",
+    "source": "Passing ``None`` for *s* argument now raises an exception, rather than reading :data:`sys.stdin`.",
+    "previous": "Att ange ``None`` för *s*-argumentet ger nu upphov till ett undantag, istället för att läsa :data:`sys.stdin`.",
+    "proposal": "Att ange ``None`` för *s*-argumentet ger nu upphov till ett undantag, istället för att läsa :data:`sys.stdin`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:4e4a08710e1227dabe3a07fc6bf472be:l:sv",
+    "source": "Concatenate the tokens of the list *split_command* and return a string. This function is the inverse of :func:`split`.",
+    "previous": "Sammanfoga symbolerna i listan *split_command* och returnera en sträng. Denna funktion är inversen av :func:`split`.",
+    "proposal": "Sammanfoga de lexikala enheterna i listan *split_command* och returnera en sträng. Funktionen är inversen av :func:`split`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:3e524badaed60fcb2dcc7480a9c7fdb6:l:sv",
+    "source": "The returned value is shell-escaped to protect against injection vulnerabilities (see :func:`quote`).",
+    "previous": "Det returnerade värdet är shell-escaped för att skydda mot injektionssårbarheter (se :func:`quote`).",
+    "proposal": "Det returnerade värdet är escapekodat för skalet för att skydda mot injektionssårbarheter (se :func:`quote`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:7b67c05bcf716c6f59725091780f4279:l:sv",
+    "source": "Return a shell-escaped version of the string *s*.  The returned value is a string that can safely be used as one token in a shell command line, for cases where you cannot use a list.",
+    "previous": "Returnerar en shell-escaped version av strängen *s*.  Det returnerade värdet är en sträng som säkert kan användas som en token i en kommandorad i ett skal, i de fall där du inte kan använda en lista.",
+    "proposal": "Returnerar en version av strängen *s* som är escapekodad för skalet. Det returnerade värdet är en sträng som säkert kan användas som en enda token i en skalkommandorad när du inte kan använda en lista.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:2fb7f19485f91464c79fc6419e2f09d0:l:sv",
+    "source": "The ``shlex`` module is **only designed for Unix shells**.",
+    "previous": "Modulen ``shlex`` är **endast avsedd för Unix-skal**.",
+    "proposal": "Modulen ``shlex`` är **endast avsedd för Unix-skal**.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:257eecfaef8773fa5673d48b4efc0ce2:l:sv",
+    "source": "The :func:`quote` function is not guaranteed to be correct on non-POSIX compliant shells or shells from other operating systems such as Windows. Executing commands quoted by this module on such shells can open up the possibility of a command injection vulnerability.",
+    "previous": "Funktionen :func:`quote` garanteras inte vara korrekt i skal som inte är kompatibla med POSIX eller i skal från andra operativsystem, t.ex. Windows. Om kommandon som citeras av den här modulen körs i sådana skal kan det leda till en sårbarhet genom kommandoinjektion.",
+    "proposal": "Funktionen :func:`quote` garanteras inte vara korrekt i skal som inte är kompatibla med POSIX eller i skal från andra operativsystem, t.ex. Windows. Om kommandon som citeras av den här modulen körs i sådana skal kan det leda till en sårbarhet genom kommandoinjektion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
