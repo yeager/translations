@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:c8bd1ceb2e0f46511268601d9a000217:l:sv",
+    "source": "Get a list of loaded \"certification authority\" (CA) certificates. If the ``binary_form`` parameter is :const:`False` each list entry is a dict like the output of :meth:`SSLSocket.getpeercert`. Otherwise the method returns a list of DER-encoded certificates. The returned list does not contain certificates from *capath* unless a certificate was requested and loaded by a SSL connection.",
+    "previous": "Hämta en lista med laddade certifikat från certifikatutfärdare (CA). Om parametern ``binary_form`` är :const:`False`` är varje post i listan en dikt som utdata från :meth:`SSLSocket.getpeercert`. Annars returnerar metoden en lista med DER-kodade certifikat. Den returnerade listan innehåller inte certifikat från *capath* om inte ett certifikat begärdes och laddades av en SSL-anslutning.",
+    "proposal": "Hämta en lista med laddade certifikat från certifikatutfärdare (CA). Om parametern ``binary_form`` är :const:`False` är varje post i listan en dict som motsvarar utdata från :meth:`SSLSocket.getpeercert`. Annars returnerar metoden en lista med DER-kodade certifikat. Den returnerade listan innehåller inte certifikat från *capath* om inte ett certifikat begärdes och laddades av en SSL-anslutning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:0ae208e48b73c35d76dc0b93e13e2413:l:sv",
+    "source": "Certificates in a capath directory aren't loaded unless they have been used at least once.",
+    "previous": "Certifikat i en capath-katalog läses inte in om de inte har använts minst en gång.",
+    "proposal": "Certifikat i en capath-katalog läses inte in om de inte har använts minst en gång.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:25eb4afb6dd89a50d7a1520d87282a86:l:sv",
+    "source": "Get a list of enabled ciphers. The list is in order of cipher priority. See :meth:`SSLContext.set_ciphers`.",
+    "previous": "Hämta en lista över aktiverade chiffer. Listan är i ordning efter chifferprioritet. Se :meth:`SSLContext.set_ciphers`.",
+    "proposal": "Hämta en lista över aktiverade chiffer. Listan är i ordning efter chifferprioritet. Se :meth:`SSLContext.set_ciphers`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:a669155b33fbd8e5f410be3f30765aed:l:sv",
+    "source": "Load a set of default \"certification authority\" (CA) certificates from a filesystem path defined when building the OpenSSL library.  Unfortunately, there's no easy way to know whether this method succeeds: no error is returned if no certificates are to be found.  When the OpenSSL library is provided as part of the operating system, though, it is likely to be configured properly.",
+    "previous": "Ladda en uppsättning standardcertifikat från en certifikatutfärdare (CA) från en filsystemssökväg som definieras när OpenSSL-biblioteket byggs.  Tyvärr finns det inget enkelt sätt att veta om den här metoden lyckas: inget fel returneras om inga certifikat hittas.  När OpenSSL-biblioteket tillhandahålls som en del av operativsystemet är det dock troligt att det är korrekt konfigurerat.",
+    "proposal": "Ladda en uppsättning standardcertifikat från en certifikatutfärdare (CA) från en filsystemssökväg som definieras när OpenSSL-biblioteket byggs.  Tyvärr finns det inget enkelt sätt att veta om den här metoden lyckas: inget fel returneras om inga certifikat hittas.  När OpenSSL-biblioteket tillhandahålls som en del av operativsystemet är det dock troligt att det är korrekt konfigurerat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:661ef26b4b6058a2c3be2ca1b9cdb33c:l:sv",
+    "source": "Specify which protocols the socket should advertise during the SSL/TLS handshake. It should be a list of ASCII strings, like ``['http/1.1', 'spdy/2']``, ordered by preference. The selection of a protocol will happen during the handshake, and will play out according to :rfc:`7301`. After a successful handshake, the :meth:`SSLSocket.selected_alpn_protocol` method will return the agreed-upon protocol.",
+    "previous": "Ange vilka protokoll som uttaget ska annonsera under SSL/TLS-handskakningen. Det bör vara en lista med ASCII-strängar, som ``['http/1.1', 'spdy/2']``, ordnade efter preferens. Valet av protokoll kommer att ske under handskakningen, och kommer att ske enligt :rfc:`7301`. Efter en lyckad handskakning kommer metoden :meth:`SSLSocket.selected_alpn_protocol` att returnera det överenskomna protokollet.",
+    "proposal": "Ange vilka protokoll som socketen ska annonsera under SSL/TLS-handskakningen. Det bör vara en lista med ASCII-strängar, som ``['http/1.1', 'spdy/2']``, ordnade efter prioritet. Protokollet väljs under handskakningen enligt :rfc:`7301`. Efter en lyckad handskakning kommer metoden :meth:`SSLSocket.selected_alpn_protocol` att returnera det överenskomna protokollet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:3047a629df4931e7e98dc4d010308cf1:l:sv",
+    "source": "This method will raise :exc:`NotImplementedError` if :data:`HAS_ALPN` is ``False``.",
+    "previous": "Denna metod ger upphov till :exc:`NotImplementedError` om :data:`HAS_ALPN` är ``False``.",
+    "proposal": "Denna metod ger upphov till :exc:`NotImplementedError` om :data:`HAS_ALPN` är ``False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:f4092fb516ac851f3bc2ffebcc76bf66:l:sv",
+    "source": "Specify which protocols the socket should advertise during the SSL/TLS handshake. It should be a list of strings, like ``['http/1.1', 'spdy/2']``, ordered by preference. The selection of a protocol will happen during the handshake, and will play out according to the `Application Layer Protocol Negotiation <https://en.wikipedia.org/wiki/Application-Layer_Protocol_Negotiation>`_. After a successful handshake, the :meth:`SSLSocket.selected_npn_protocol` method will return the agreed-upon protocol.",
+    "previous": "Ange vilka protokoll som uttaget ska annonsera under SSL/TLS-handskakningen. Det bör vara en lista med strängar, till exempel ``['http/1.1', 'spdy/2']``, ordnade efter preferens. Valet av protokoll kommer att ske under handskakningen och kommer att ske i enlighet med `Application Layer Protocol Negotiation <https://en.wikipedia.org/wiki/Application-Layer_Protocol_Negotiation>`_. Efter en lyckad handskakning kommer metoden :meth:`SSLSocket.selected_npn_protocol` att returnera det överenskomna protokollet.",
+    "proposal": "Ange vilka protokoll som socketen ska annonsera under SSL/TLS-handskakningen. Det bör vara en lista med strängar, till exempel ``['http/1.1', 'spdy/2']``, ordnade efter prioritet. Valet av protokoll kommer att ske under handskakningen och kommer att ske i enlighet med `Application Layer Protocol Negotiation <https://en.wikipedia.org/wiki/Application-Layer_Protocol_Negotiation>`_. Efter en lyckad handskakning kommer metoden :meth:`SSLSocket.selected_npn_protocol` att returnera det överenskomna protokollet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:fe2399f795ff22762ecef921168ce6d1:l:sv",
+    "source": "This method will raise :exc:`NotImplementedError` if :data:`HAS_NPN` is ``False``.",
+    "previous": "Denna metod ger upphov till :exc:`NotImplementedError` om :data:`HAS_NPN` är ``False``.",
+    "proposal": "Denna metod ger upphov till :exc:`NotImplementedError` om :data:`HAS_NPN` är ``False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:da510b7c81f095df7a7d807d2e525e5d:l:sv",
+    "source": "Register a callback function that will be called after the TLS Client Hello handshake message has been received by the SSL/TLS server when the TLS client specifies a server name indication. The server name indication mechanism is specified in :rfc:`6066` section 3 - Server Name Indication.",
+    "previous": "Registrera en återuppringningsfunktion som kommer att anropas efter att handskakningsmeddelandet TLS Client Hello har mottagits av SSL/TLS-servern när TLS-klienten anger en servernamnindikation. Mekanismen för indikering av servernamn specificeras i :rfc:`6066` avsnitt 3 - Server Name Indication.",
+    "proposal": "Registrera en återanropsfunktion som kommer att anropas efter att handskakningsmeddelandet TLS Client Hello har mottagits av SSL/TLS-servern när TLS-klienten anger en angivelse av servernamn. Mekanismen för indikering av servernamn specificeras i :rfc:`6066` avsnitt 3 - Server Name Indication.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:081395ff09302ad7ac26c3b60b3e621f:l:sv",
+    "source": "Only one callback can be set per ``SSLContext``.  If *sni_callback* is set to ``None`` then the callback is disabled. Calling this function a subsequent time will disable the previously registered callback.",
+    "previous": "Endast en återuppringning kan ställas in per ``SSLContext``.  Om *sni_callback* är inställd på ``None`` inaktiveras återuppringningen. Anrop av denna funktion en senare gång inaktiverar den tidigare registrerade återuppringningen.",
+    "proposal": "Endast en återanropsfunktion kan ställas in per ``SSLContext``.  Om *sni_callback* är inställd på ``None`` inaktiveras återanropsfunktionen. Anrop av denna funktion en senare gång inaktiverar den tidigare registrerade återanropsfunktionen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:3c0f840aa5490c53d47889117d45eecb:l:sv",
+    "source": "The callback function will be called with three arguments; the first being the :class:`ssl.SSLSocket`, the second is a string that represents the server name that the client is intending to communicate (or :const:`None` if the TLS Client Hello does not contain a server name) and the third argument is the original :class:`SSLContext`. The server name argument is text. For internationalized domain name, the server name is an IDN A-label (``\"xn--pythn-mua.org\"``).",
+    "previous": "Callback-funktionen anropas med tre argument; det första är :class:`ssl.SSLSocket`, det andra är en sträng som representerar det servernamn som klienten avser att kommunicera med (eller :const:`None` om TLS Client Hello inte innehåller något servernamn) och det tredje argumentet är det ursprungliga :class:`SSLContext`. Argumentet för servernamnet är text. För internationaliserade domännamn är servernamnet en IDN A-label (``\"xn--pythn-mua.org\"``).",
+    "proposal": "Återanropsfunktionen anropas med tre argument; det första är :class:`ssl.SSLSocket`, det andra är en sträng som anger namnet på den server som klienten avser att kommunicera med (eller :const:`None` om TLS Client Hello inte innehåller något servernamn) och det tredje argumentet är det ursprungliga :class:`SSLContext`. Argumentet för servernamnet är text. För internationaliserade domännamn är servernamnet en IDN A-label (``\"xn--pythn-mua.org\"``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:f59caaea11e42afdc40274ec3a9e93da:l:sv",
+    "source": "A typical use of this callback is to change the :class:`ssl.SSLSocket`'s :attr:`SSLSocket.context` attribute to a new object of type :class:`SSLContext` representing a certificate chain that matches the server name.",
+    "previous": "En typisk användning av denna callback är att ändra :class:`ssl.SSLSocket`:attr:`SSLSocket.context`\\-attributet till ett nytt objekt av typen :class:`SSLContext` som representerar en certifikatkedja som matchar servernamnet.",
+    "proposal": "En typisk användning av detta återanrop är att ändra :class:`ssl.SSLSocket`:attr:`SSLSocket.context`\\-attributet till ett nytt objekt av typen :class:`SSLContext` som representerar en certifikatkedja som matchar servernamnet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:30b29ce7f3458f718008164557cb7b6e:l:sv",
+    "source": "Due to the early negotiation phase of the TLS connection, only limited methods and attributes are usable like :meth:`SSLSocket.selected_alpn_protocol` and :attr:`SSLSocket.context`. The :meth:`SSLSocket.getpeercert`, :meth:`SSLSocket.get_verified_chain`, :meth:`SSLSocket.get_unverified_chain` :meth:`SSLSocket.cipher` and :meth:`SSLSocket.compression` methods require that the TLS connection has progressed beyond the TLS Client Hello and therefore will not return meaningful values nor can they be called safely.",
+    "previous": "På grund av den tidiga förhandlingsfasen i TLS-anslutningen är endast begränsade metoder och attribut användbara, t.ex. :meth:`SSLSocket.selected_alpn_protocol` och :attr:`SSLSocket.context`. Metoderna :meth:`SSLSocket.getpeercert`, :meth:`SSLSocket.get_verified_chain`, :meth:`SSLSocket.get_unverified_chain` :meth:`SSLSocket.cipher` och :meth:`SSLSocket.compression` kräver att TLS-anslutningen har kommit längre än TLS Client Hello och returnerar därför inte meningsfulla värden och kan inte anropas på ett säkert sätt.",
+    "proposal": "På grund av den tidiga förhandlingsfasen i TLS-anslutningen är endast begränsade metoder och attribut användbara, t.ex. :meth:`SSLSocket.selected_alpn_protocol` och :attr:`SSLSocket.context`. Metoderna :meth:`SSLSocket.getpeercert`, :meth:`SSLSocket.get_verified_chain`, :meth:`SSLSocket.get_unverified_chain` :meth:`SSLSocket.cipher` och :meth:`SSLSocket.compression` kräver att TLS-anslutningen har kommit längre än TLS Client Hello och returnerar därför inte meningsfulla värden och kan inte anropas på ett säkert sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:838ce5ddd94a3a2b6c92dcfb93c73195:l:sv",
+    "source": "The *sni_callback* function must return ``None`` to allow the TLS negotiation to continue.  If a TLS failure is required, a constant :const:`ALERT_DESCRIPTION_* <ALERT_DESCRIPTION_INTERNAL_ERROR>` can be returned.  Other return values will result in a TLS fatal error with :const:`ALERT_DESCRIPTION_INTERNAL_ERROR`.",
+    "previous": "Funktionen *sni_callback* måste returnera ``None`` för att TLS-förhandlingen ska kunna fortsätta.  Om ett TLS-fel krävs kan en konstant :const:`ALERT_DESCRIPTION_* <ALERT_DESCRIPTION_INTERNAL_ERROR>` returneras.  Andra returvärden kommer att resultera i ett TLS-fatal error med :const:`ALERT_DESCRIPTION_INTERNAL_ERROR`.",
+    "proposal": "Funktionen *sni_callback* måste returnera ``None`` för att TLS-förhandlingen ska kunna fortsätta.  Om ett TLS-fel krävs kan en konstant :const:`ALERT_DESCRIPTION_* <ALERT_DESCRIPTION_INTERNAL_ERROR>` returneras.  Andra returvärden kommer att resultera i ett ödesdigert TLS-fel med :const:`ALERT_DESCRIPTION_INTERNAL_ERROR`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:b733582a77dba4b948b0bfc679f0f041:l:sv",
+    "source": "If an exception is raised from the *sni_callback* function the TLS connection will terminate with a fatal TLS alert message :const:`ALERT_DESCRIPTION_HANDSHAKE_FAILURE`.",
+    "previous": "Om ett undantag uppstår från funktionen *sni_callback* kommer TLS-anslutningen att avslutas med ett TLS-varningsmeddelande :const:`ALERT_DESCRIPTION_HANDSHAKE_FAILURE`.",
+    "proposal": "Om ett undantag uppstår från funktionen *sni_callback* kommer TLS-anslutningen att avslutas med ett fatalt TLS-varningsmeddelande :const:`ALERT_DESCRIPTION_HANDSHAKE_FAILURE`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:4b6e4c801551dc584cc0a5fcabd0878c:l:sv",
+    "source": "This method will raise :exc:`NotImplementedError` if the OpenSSL library had OPENSSL_NO_TLSEXT defined when it was built.",
+    "previous": "Denna metod kommer att ge upphov till :exc:`NotImplementedError` om OpenSSL-biblioteket hade OPENSSL_NO_TLSEXT definierat när det byggdes.",
+    "proposal": "Denna metod kommer att ge upphov till :exc:`NotImplementedError` om OpenSSL-biblioteket hade OPENSSL_NO_TLSEXT definierat när det byggdes.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:cdac76f232511a3140252e016cd30f25:l:sv",
+    "source": "This is a legacy API retained for backwards compatibility. When possible, you should use :attr:`sni_callback` instead. The given *server_name_callback* is similar to *sni_callback*, except that when the server hostname is an IDN-encoded internationalized domain name, the *server_name_callback* receives a decoded U-label (``\"pythön.org\"``).",
+    "previous": "Detta är ett äldre API som behålls för bakåtkompatibilitet. När det är möjligt bör du använda :attr:`sni_callback` istället. Den givna *server_name_callback* liknar *sni_callback*, förutom att när serverns värdnamn är ett IDN-kodat internationaliserat domännamn, får *server_name_callback* en avkodad U-etikett (``\"pythön.org\"``).",
+    "proposal": "Detta är ett äldre API som behålls för bakåtkompatibilitet. När det är möjligt bör du använda :attr:`sni_callback` i stället. Den givna *server_name_callback* liknar *sni_callback*, förutom att när serverns värdnamn är ett IDN-kodat internationaliserat domännamn, får *server_name_callback* en avkodad U-etikett (``\"pythön.org\"``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:113ad15360efd19c0fda3f18238bdb0b:l:sv",
+    "source": "If there is a decoding error on the server name, the TLS connection will terminate with an :const:`ALERT_DESCRIPTION_INTERNAL_ERROR` fatal TLS alert message to the client.",
+    "previous": "Om det finns ett avkodningsfel på servernamnet kommer TLS-anslutningen att avslutas med ett :const:`ALERT_DESCRIPTION_INTERNAL_ERROR` fatalt TLS-varningsmeddelande till klienten.",
+    "proposal": "Om det finns ett avkodningsfel på servernamnet kommer TLS-anslutningen att avslutas med ett :const:`ALERT_DESCRIPTION_INTERNAL_ERROR` fatalt TLS-varningsmeddelande till klienten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:7952146ba3712f2ed7b504fb5644907c:l:sv",
+    "source": "Load the key generation parameters for Diffie-Hellman (DH) key exchange. Using DH key exchange improves forward secrecy at the expense of computational resources (both on the server and on the client). The *dhfile* parameter should be the path to a file containing DH parameters in PEM format.",
+    "previous": "Ladda parametrarna för nyckelgenerering för Diffie-Hellman (DH)-nyckelutbyte. Genom att använda DH-nyckelutbyte förbättras forward secrecy på bekostnad av beräkningsresurser (både på servern och på klienten). Parametern *dhfile* ska vara sökvägen till en fil som innehåller DH-parametrar i PEM-format.",
+    "proposal": "Ladda parametrarna för nyckelgenerering för Diffie-Hellman (DH)-nyckelutbyte. Genom att använda DH-nyckelutbyte förbättras framåtsekretessen på bekostnad av beräkningsresurser (både på servern och på klienten). Parametern *dhfile* ska vara sökvägen till en fil som innehåller DH-parametrar i PEM-format.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:b78db8f56429d244ebcb50f8b9451502:l:sv",
+    "source": "This setting doesn't apply to client sockets.  You can also use the :data:`OP_SINGLE_DH_USE` option to further improve security.",
+    "previous": "Den här inställningen gäller inte för klientsocklar.  Du kan också använda alternativet :data:`OP_SINGLE_DH_USE` för att ytterligare förbättra säkerheten.",
+    "proposal": "Den här inställningen gäller inte för klientsocketar.  Du kan också använda alternativet :data:`OP_SINGLE_DH_USE` för att ytterligare förbättra säkerheten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:099f5f1a84abc01490ab5f52abd84c99:l:sv",
+    "source": "Set the curve name for Elliptic Curve-based Diffie-Hellman (ECDH) key exchange.  ECDH is significantly faster than regular DH while arguably as secure.  The *curve_name* parameter should be a string describing a well-known elliptic curve, for example ``prime256v1`` for a widely supported curve.",
+    "previous": "Ange kurvans namn för ECDH-nyckelutbyte (Elliptic Curve-based Diffie-Hellman).  ECDH är betydligt snabbare än vanlig DH, men förmodligen lika säkert.  Parametern *curve_name* ska vara en sträng som beskriver en välkänd elliptisk kurva, t.ex. ``prime256v1`` för en kurva med brett stöd.",
+    "proposal": "Ange kurvans namn för ECDH-nyckelutbyte (Elliptic Curve-based Diffie-Hellman).  ECDH är betydligt snabbare än vanlig DH, men förmodligen lika säkert.  Parametern *curve_name* ska vara en sträng som beskriver en välkänd elliptisk kurva, t.ex. ``prime256v1`` för en kurva med brett stöd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:f7bd6636254388eb574e6afefa9f7498:l:sv",
+    "source": "This setting doesn't apply to client sockets.  You can also use the :data:`OP_SINGLE_ECDH_USE` option to further improve security.",
+    "previous": "Den här inställningen gäller inte för klientsocklar.  Du kan också använda alternativet :data:`OP_SINGLE_ECDH_USE` för att ytterligare förbättra säkerheten.",
+    "proposal": "Den här inställningen gäller inte för klientsocketar.  Du kan också använda alternativet :data:`OP_SINGLE_ECDH_USE` för att ytterligare förbättra säkerheten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:3bd37a7e68749d76d9b04c037e0887ba:l:sv",
+    "source": "This method is not available if :data:`HAS_ECDH` is ``False``.",
+    "previous": "Denna metod är inte tillgänglig om :data:`HAS_ECDH` är ``False``.",
+    "proposal": "Denna metod är inte tillgänglig om :data:`HAS_ECDH` är ``False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:d3f55fa55581057044fee8c548b0ed27:l:sv",
+    "source": "`SSL/TLS & Perfect Forward Secrecy <https://vincent.bernat.ch/en/blog/2011-ssl-perfect-forward-secrecy>`_",
+    "previous": "`SSL/TLS & Perfect Forward Secrecy <https://vincent.bernat.ch/en/blog/2011-ssl-perfect-forward-secrecy>`_",
+    "proposal": "`SSL/TLS & Perfect Forward Secrecy <https://vincent.bernat.ch/en/blog/2011-ssl-perfect-forward-secrecy>`_",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:7c700fc124976ad352adaad75d1f1f29:l:sv",
+    "source": "Vincent Bernat.",
+    "previous": "Vincent Bernat.",
+    "proposal": "Vincent Bernat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:e3fe08f8ef9b26ce7dc638bc8282ca16:l:sv",
+    "source": "Wrap an existing Python socket *sock* and return an instance of :attr:`SSLContext.sslsocket_class` (default :class:`SSLSocket`). The returned SSL socket is tied to the context, its settings and certificates. *sock* must be a :const:`~socket.SOCK_STREAM` socket; other socket types are unsupported.",
+    "previous": "Omfattar en befintlig Python-socket *sock* och returnerar en instans av :attr:`SSLContext.sslsocket_class` (standard :class:`SSLSocket`). Det returnerade SSL-uttaget är knutet till kontexten, dess inställningar och certifikat. *sock* måste vara ett :const:`~socket.SOCK_STREAM`\\-uttag; andra uttagstyper stöds inte.",
+    "proposal": "Omsluter en befintlig Python-socket *sock* och returnerar en instans av :attr:`SSLContext.sslsocket_class` (standard :class:`SSLSocket`). Det returnerade SSL-socketen är knutet till kontexten, dess inställningar och certifikat. *sock* måste vara ett :const:`~socket.SOCK_STREAM`\\-socket; andra sockettyper stöds inte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:695a159d2c2f9f2d0d9a300ff05bbf53:l:sv",
+    "source": "The parameter ``server_side`` is a boolean which identifies whether server-side or client-side behavior is desired from this socket.",
+    "previous": "Parametern ``server_side`` är en boolean som anger om det är server- eller klientsidans beteende som önskas från detta uttag.",
+    "proposal": "Parametern ``server_side`` är en boolean som anger om det är server- eller klientsidans beteende som önskas från detta uttag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:aa564fd5387ce321dd60476cb08c575d:l:sv",
+    "source": "On client connections, the optional parameter *server_hostname* specifies the hostname of the service which we are connecting to.  This allows a single server to host multiple SSL-based services with distinct certificates, quite similarly to HTTP virtual hosts. Specifying *server_hostname* will raise a :exc:`ValueError` if *server_side* is true.",
+    "previous": "Vid klientanslutningar anger den valfria parametern *server_hostname* värdnamnet på den tjänst som vi ansluter till.  Detta gör att en enda server kan vara värd för flera SSL-baserade tjänster med olika certifikat, på liknande sätt som virtuella HTTP-värdar. Om *server_hostname* anges kommer ett :exc:`ValueError` att uppstå om *server_side* är true.",
+    "proposal": "Vid klientanslutningar anger den valfria parametern *server_hostname* värdnamnet på den tjänst som vi ansluter till.  Detta gör att en enda server kan vara värd för flera SSL-baserade tjänster med olika certifikat, på liknande sätt som virtuella HTTP-värdar. Om *server_hostname* anges kommer ett :exc:`ValueError` att uppstå om *server_side* är true.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:2fd428d0f1476bda02d5a3232e86be7a:l:sv",
+    "source": "The parameter ``do_handshake_on_connect`` specifies whether to do the SSL handshake automatically after doing a :meth:`socket.connect`, or whether the application program will call it explicitly, by invoking the :meth:`SSLSocket.do_handshake` method.  Calling :meth:`SSLSocket.do_handshake` explicitly gives the program control over the blocking behavior of the socket I/O involved in the handshake.",
+    "previous": "Parametern ``do_handshake_on_connect`` anger om SSL-handskakningen ska göras automatiskt efter en :meth:`socket.connect`, eller om applikationsprogrammet ska göra det explicit genom att anropa metoden :meth:`SSLSocket.do_handshake`.  Genom att anropa :meth:`SSLSocket.do_handshake` explicit får programmet kontroll över blockeringsbeteendet för socket I/O som är involverat i handskakningen.",
+    "proposal": "Parametern ``do_handshake_on_connect`` anger om SSL-handskakningen ska göras automatiskt efter en :meth:`socket.connect`, eller om applikationsprogrammet ska göra det explicit genom att anropa metoden :meth:`SSLSocket.do_handshake`.  Genom att anropa :meth:`SSLSocket.do_handshake` explicit får programmet kontroll över blockeringsbeteendet för socket I/O som är involverat i handskakningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:14b1ac54d1ec7e9e6af4d6619defcd6e:l:sv",
+    "source": "The parameter ``suppress_ragged_eofs`` specifies how the :meth:`SSLSocket.recv` method should signal unexpected EOF from the other end of the connection.  If specified as :const:`True` (the default), it returns a normal EOF (an empty bytes object) in response to unexpected EOF errors raised from the underlying socket; if :const:`False`, it will raise the exceptions back to the caller.",
+    "previous": "Parametern ``suppress_ragged_eofs`` anger hur metoden :meth:`SSLSocket.recv` ska signalera oväntade EOF från den andra änden av anslutningen.  Om den anges som :const:`True` (standard) returnerar den en normal EOF (ett tomt bytesobjekt) som svar på oväntade EOF-fel från den underliggande sockeln; om den anges som :const:`False` returneras undantagen tillbaka till anroparen.",
+    "proposal": "Parametern ``suppress_ragged_eofs`` anger hur metoden :meth:`SSLSocket.recv` ska signalera oväntade EOF från den andra änden av anslutningen.  Om den anges som :const:`True` (standard) returnerar den en normal EOF (ett tomt bytesobjekt) som svar på oväntade EOF-fel från den underliggande socketen; om den anges som :const:`False` utlöses undantagen på nytt till anroparen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:99e88a5d75200679b02a5dd2d4519e79:l:sv",
+    "source": "*session*, see :attr:`~SSLSocket.session`.",
+    "previous": "*session*, se :attr:`~SSLSocket.session`.",
+    "proposal": "*session*, se :attr:`~SSLSocket.session`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:84438d731e485af857eaa999d5bd09b7:l:sv",
+    "source": "To wrap an :class:`SSLSocket` in another :class:`SSLSocket`, use :meth:`SSLContext.wrap_bio`.",
+    "previous": "För att linda in en :class:`SSLSocket` i en annan :class:`SSLSocket`, använd :meth:`SSLContext.wrap_bio`.",
+    "proposal": "För att omsluta en :class:`SSLSocket` i en annan :class:`SSLSocket`, använd :meth:`SSLContext.wrap_bio`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:ad38f864502fd66dd3a66a5af10efdc7:l:sv",
+    "source": "Always allow a server_hostname to be passed, even if OpenSSL does not have SNI.",
+    "previous": "Tillåt alltid att ett server_hostname skickas med, även om OpenSSL inte har SNI.",
+    "proposal": "Tillåt alltid att ett server_hostname skickas med, även om OpenSSL inte har SNI.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:aa97b9edc3c474891048e65b74d18fd2:l:sv",
+    "source": "*session* argument was added.",
+    "previous": "*session*-argumentet har lagts till.",
+    "proposal": "*session*-argumentet har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:8ecd62c9996097e3ce7380a44a632cdb:l:sv",
+    "source": "The method returns an instance of :attr:`SSLContext.sslsocket_class` instead of hard-coded :class:`SSLSocket`.",
+    "previous": "Metoden returnerar en instans av :attr:`SSLContext.sslsocket_class` istället för hårdkodad :class:`SSLSocket`.",
+    "proposal": "Metoden returnerar en instans av :attr:`SSLContext.sslsocket_class` i stället för den hårdkodade :class:`SSLSocket`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:c0667126f10b2f95ce34ffccaf4b0391:l:sv",
+    "source": "Wrap the BIO objects *incoming* and *outgoing* and return an instance of :attr:`SSLContext.sslobject_class` (default :class:`SSLObject`). The SSL routines will read input data from the incoming BIO and write data to the outgoing BIO.",
+    "previous": "Packa in BIO-objekten *incoming* och *outgoing* och returnera en instans av :attr:`SSLContext.sslobject_class` (standard :class:`SSLObject`). SSL-rutinerna läser inmatningsdata från det inkommande BIO-objektet och skriver data till det utgående BIO-objektet.",
+    "proposal": "Packa in BIO-objekten *incoming* och *outgoing* och returnera en instans av :attr:`SSLContext.sslobject_class` (standard :class:`SSLObject`). SSL-rutinerna läser inmatningsdata från det inkommande BIO-objektet och skriver data till det utgående BIO-objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:6ca989f5d4d124a1c93d05e450bb442b:l:sv",
+    "source": "The method returns an instance of :attr:`SSLContext.sslobject_class` instead of hard-coded :class:`SSLObject`.",
+    "previous": "Metoden returnerar en instans av :attr:`SSLContext.sslobject_class` istället för hårdkodad :class:`SSLObject`.",
+    "proposal": "Metoden returnerar en instans av :attr:`SSLContext.sslobject_class` i stället för den hårdkodade :class:`SSLObject`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:75a7eb0861e3cebad6e31deff27e8292:l:sv",
+    "source": "The return type of :meth:`SSLContext.wrap_bio`, defaults to :class:`SSLObject`. The attribute can be overridden on instance of class in order to return a custom subclass of :class:`SSLObject`.",
+    "previous": "Returtyp för :meth:`SSLContext.wrap_bio`, standard är :class:`SSLObject`. Attributet kan åsidosättas på en instans av class för att returnera en anpassad underklass av :class:`SSLObject`.",
+    "proposal": "Returtyp för :meth:`SSLContext.wrap_bio`, standard är :class:`SSLObject`. Attributet kan åsidosättas på en instans av klassen för att returnera en anpassad underklass av :class:`SSLObject`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:d34188dbc3368c5113002825c7742361:l:sv",
+    "source": "Get statistics about the SSL sessions created or managed by this context. A dictionary is returned which maps the names of each `piece of information <https://docs.openssl.org/1.1.1/man3/SSL_CTX_sess_number/>`_ to their numeric values.  For example, here is the total number of hits and misses in the session cache since the context was created::",
+    "previous": "Hämta statistik om de SSL-sessioner som skapats eller hanterats av detta sammanhang. En ordbok returneras som mappar namnen på varje `informationsdel <https://docs.openssl.org/1.1.1/man3/SSL_CTX_sess_number/>`_ till deras numeriska värden.  Här visas t.ex. det totala antalet träffar och missar i sessionscachen sedan kontexten skapades::",
+    "proposal": "Hämta statistik om de SSL-sessioner som skapats eller hanterats av den här kontexten. En ordbok returneras som mappar namnen på varje `informationsdel <https://docs.openssl.org/1.1.1/man3/SSL_CTX_sess_number/>`_ till deras numeriska värden.  Här visas t.ex. det totala antalet träffar och missar i sessionscachen sedan kontexten skapades::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:4dc03820866b0533df91a0b15ae3dec9:l:sv",
+    "source": "Whether to match the peer cert's hostname in :meth:`SSLSocket.do_handshake`. The context's :attr:`~SSLContext.verify_mode` must be set to :data:`CERT_OPTIONAL` or :data:`CERT_REQUIRED`, and you must pass *server_hostname* to :meth:`~SSLContext.wrap_socket` in order to match the hostname.  Enabling hostname checking automatically sets :attr:`~SSLContext.verify_mode` from :data:`CERT_NONE` to :data:`CERT_REQUIRED`.  It cannot be set back to :data:`CERT_NONE` as long as hostname checking is enabled. The :data:`PROTOCOL_TLS_CLIENT` protocol enables hostname checking by default. With other protocols, hostname checking must be enabled explicitly.",
+    "previous": "Huruvida peer-certifikatets värdnamn ska matchas i :meth:`SSLSocket.do_handshake`. Kontextens :attr:`~SSLContext.verify_mode` måste vara inställd på :data:`CERT_OPTIONAL` eller :data:`CERT_REQUIRED`, och du måste skicka *server_hostname* till :meth:`~SSLContext.wrap_socket` för att matcha värdnamnet.  Om du aktiverar kontroll av värdnamn ställs :attr:`~SSLContext.verify_mode` automatiskt in från :data:`CERT_NONE` till :data:`CERT_REQUIRED`.  Det kan inte sättas tillbaka till :data:`CERT_NONE` så länge värdnamnskontrollen är aktiverad. Protokollet :data:`PROTOCOL_TLS_CLIENT` aktiverar värdnamnskontroll som standard. Med andra protokoll måste värdnamnskontroll aktiveras uttryckligen.",
+    "proposal": "Huruvida motpartens certifikats värdnamn ska matchas i :meth:`SSLSocket.do_handshake`. Kontextens :attr:`~SSLContext.verify_mode` måste vara inställd på :data:`CERT_OPTIONAL` eller :data:`CERT_REQUIRED`, och du måste skicka *server_hostname* till :meth:`~SSLContext.wrap_socket` för att matcha värdnamnet.  Om du aktiverar kontroll av värdnamn ställs :attr:`~SSLContext.verify_mode` automatiskt från :data:`CERT_NONE` till :data:`CERT_REQUIRED`.  Värdet kan inte sättas tillbaka till :data:`CERT_NONE` så länge värdnamnskontrollen är aktiverad. Protokollet :data:`PROTOCOL_TLS_CLIENT` aktiverar värdnamnskontroll som standard. Med andra protokoll måste värdnamnskontroll aktiveras uttryckligen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
