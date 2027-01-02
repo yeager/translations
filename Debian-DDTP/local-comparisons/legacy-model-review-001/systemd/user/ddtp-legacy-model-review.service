@@ -1,0 +1,16 @@
+[Unit]
+Description=Checkpoint exact local model reviews of legacy DDTP drafts
+Wants=qwen-local-malin.service
+After=qwen-local-malin.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/yeager/Dokument/ChatGPT/Ubuntu
+Environment=DDTP_MODEL_URL=http://127.0.0.1:8081/v1/chat/completions
+Environment=DDTP_MODEL_LOCK=/home/yeager/Dokument/ChatGPT/Ubuntu/.ddtp-model-malin-inference.lock
+Environment=DDTP_MODEL_PRIORITY=background
+ExecStartPre=/usr/bin/curl --fail --silent --show-error --retry 30 --retry-connrefused --retry-delay 2 --retry-max-time 180 --max-time 5 http://127.0.0.1:8081/health
+ExecStart=/usr/bin/python3 -u /home/yeager/Dokument/ChatGPT/Ubuntu/ddtp_legacy_model_review_worker.py
+Nice=15
+CPUWeight=30
+TimeoutStartSec=45min
