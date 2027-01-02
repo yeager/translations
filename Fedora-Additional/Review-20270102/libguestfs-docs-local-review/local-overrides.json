@@ -4861,7 +4861,7 @@
   },
   "44271016": {
     "source_sha256": "e55688cabd195c5aaeeb7b519d36af534243117299f4bd57366547e55d06cf1c",
-    "draft": "Ett vanligt missförstånd är att hjälpsystemet ”är” den virtuella maskinen. Diskavbilden som du ansluter till kan också användas av någon virtuell maskin, men libguestfs känner inte till det och bryr sig inte om det. (Däremot spelar det roll för dig om både libguestfs qemu-process och din virtuella maskin försöker uppdatera diskavbilden samtidigt, eftersom det vanligtvis orsakar omfattande diskkorruption).",
+    "draft": "Ett vanligt missförstånd är att hjälpsystemet ”är” den virtuella maskinen. Diskavbilden som du ansluter till kan också användas av någon virtuell maskin, men libguestfs känner inte till det och bryr sig inte om det (det spelar däremot roll för dig om både libguestfs qemu-process och din virtuella maskin försöker uppdatera diskavbilden samtidigt, eftersom det vanligtvis orsakar omfattande diskkorruption).",
     "status": "locally_compared"
   },
   "44271017": {
@@ -5027,6 +5027,256 @@
   "44271040": {
     "source_sha256": "938841f1f2acbdfa94e8fb30dfad0ccf2189a314e52789cf40947e61ba2fb43a",
     "draft": " supermin: ext2 mini initrd starting up\n supermin: mounting /sys\n supermin: internal insmod libcrc32c.ko\n supermin: internal insmod crc32c-intel.ko\n\n",
+    "status": "locally_compared"
+  },
+  "44271041": {
+    "source_sha256": "dc40662de73a87767299bac0e5bf980ec458c9e436e9d30cf90623bc7e8e8fa5",
+    "draft": "Hitta och montera hjälpsystemets enhet",
+    "status": "locally_compared"
+  },
+  "44271042": {
+    "source_sha256": "7f6882cb87a1178c932317256fddf945295699895834eeb1a7189c5952eae5c3",
+    "draft": "Hjälpsystemet är en gles fil som innehåller ett ext2-filsystem med ett välbekant, om än mindre, Linuxoperativsystem. Det brukar heta F</var/tmp/.guestfs-E<lt>UIDE<gt>/appliance.d/root>.",
+    "status": "locally_compared"
+  },
+  "44271043": {
+    "source_sha256": "305ccc37b392cad7c705480e7735e1166b3a316a4e62d8863b2e0725c153cde1",
+    "draft": "De vanliga diskar som libguestfs inspekterar är de första enheterna som qemu visar, till exempel som F</dev/vda>.",
+    "status": "locally_compared"
+  },
+  "44271044": {
+    "source_sha256": "d0ddff2a5361d2b539f153f558695176ec564edbb0a62de284925dbcb763c486",
+    "draft": "Den sista disken som läggs till i qemu är själva hjälpsystemet, till exempel F</dev/vdb> om det bara fanns en vanlig disk.",
+    "status": "locally_compared"
+  },
+  "44271045": {
+    "source_sha256": "51236e672a2373f5f6004808b73f91fad0f30b82557b618f4702d5e04cc53860",
+    "draft": "Initrds sista uppgift är alltså att hitta hjälpsystemets disk, montera den, byta rot till hjälpsystemet och köra F</init> därifrån.",
+    "status": "locally_compared"
+  },
+  "44271046": {
+    "source_sha256": "0f5c4e890ae3ab153b22e0b810be4d0679f6d36ca1050e75a8fd33ef671cb38c",
+    "draft": "Om detta lyckas ser du meddelanden som följande:",
+    "status": "locally_compared"
+  },
+  "44271048": {
+    "source_sha256": "9cd53f5389b17b0f618a9b65da51246a1ebfe6667a66b643c4d7065f8c2676e1",
+    "draft": "Observera att C<Starting /init script ...> betyder att hjälpsystemets init-skript nu körs.",
+    "status": "locally_compared"
+  },
+  "44271049": {
+    "source_sha256": "0a57e3c4bb90d4ed308136d274a56d789bb3aff3504c0703123767ede7f486af",
+    "draft": "Initiera hjälpsystemet",
+    "status": "locally_compared"
+  },
+  "44271050": {
+    "source_sha256": "33a7a245cc1a17ee7bdab7a4e9505957ffe2386603392f16ef3cd24614505ae4",
+    "draft": "Nu initierar hjälpsystemet sig självt. Det innebär att vissa processer, till exempel C<udev>, startas, att viss felsökningsinformation eventuellt skrivs ut och slutligen att demonen (C<guestfsd>) körs.",
+    "status": "locally_compared"
+  },
+  "44271051": {
+    "source_sha256": "0d554ff3183ed063885f53fc2f125bff6f0649152390be1bcaf565fc12eb8def",
+    "draft": "Demonen",
+    "status": "locally_compared"
+  },
+  "44271052": {
+    "source_sha256": "c7a77098af053e7df9ac4a2452554b49f5cbdff98cad7e1496176e90a910f7e8",
+    "draft": "Slutligen körs demonen (C<guestfsd>) inuti hjälpsystemet. Om den körs bör du se:",
+    "status": "locally_compared"
+  },
+  "44271054": {
+    "source_sha256": "03f40ea7691e449577f5995aec1d9644e53bcc32cb883ca31dae7302060219d4",
+    "draft": "Demonen väntar sig en namngiven virtio-serial-port som qemu visar och som i andra änden är ansluten till biblioteket.",
+    "status": "locally_compared"
+  },
+  "44271055": {
+    "source_sha256": "f21dd8f83dbd8058d8ca6dc1d83323098abb9ebf0fc0cce0d3c96a6e9bf0ee0a",
+    "draft": "Demonen ansluter till porten (och därmed till biblioteket) och skickar ett fyra byte långt meddelande, C<GUESTFS_LAUNCH_FLAG>, som inleder kommunikationsprotokollet (se nedan).",
+    "status": "locally_compared"
+  },
+  "44271056": {
+    "source_sha256": "f7f646c1964585d7a47bf83dd02cb49c603d5af80d4ccce4bec8e015f504047d",
+    "draft": "KOMMUNIKATIONSPROTOKOLL",
+    "status": "locally_compared"
+  },
+  "44271057": {
+    "source_sha256": "02db66826ba855239c8bddf76f263b982bc919a6289c3772c5dcf561feca1529",
+    "draft": "Förlita dig inte på att använda protokollet direkt. Det här avsnittet beskriver hur det fungerar för närvarande, men det kan ändras när som helst.",
+    "status": "locally_compared"
+  },
+  "44271058": {
+    "source_sha256": "cc5a1054f44e09e50c4507a0a103eed9407dcc7e15ee14ad9fefaa7da14cce35",
+    "draft": "Protokollet för kommunikationen mellan biblioteket och demonen som körs inuti qemus virtuella maskin är en enkel RPC-mekanism byggd ovanpå XDR (RFC 1014, RFC 1832, RFC 4506).",
+    "status": "locally_compared"
+  },
+  "44271059": {
+    "source_sha256": "72e6dfe8a68d988151245e4f8806b04ad9ebac5bb2bd549a1044609bc6778d33",
+    "draft": "Det detaljerade formatet för strukturerna finns här: F<common/protocol/guestfs_protocol.x> (observera att filen genereras automatiskt).",
+    "status": "locally_compared"
+  },
+  "44271060": {
+    "source_sha256": "8bf35e48a9f9458a76ec7f13eff4379520f4ad2bb8e08fb1f1390aaef926d4b4",
+    "draft": "Det finns två huvudfall. Vanliga funktioner utan parametrarna C<FileIn> och C<FileOut> hanteras med mycket enkla begäran och svar. Funktioner som har någon av parametrarna C<FileIn> eller C<FileOut> använder samma meddelanden för begäran och svar, men dessa kan också följas av filer som skickas i delar.",
+    "status": "locally_compared"
+  },
+  "44271061": {
+    "source_sha256": "bdb2951bdc87b8221200cbce7f7bb6841c0c046ac67cbd69e145447e30e8f9e6",
+    "draft": "VANLIGA FUNKTIONER (UTAN FILEIN-/FILEOUT-PARAMETRAR)",
+    "status": "locally_compared"
+  },
+  "44271062": {
+    "source_sha256": "32aedca053b4731831f2ecb489e7461ce2f4b4e30abbdf91b47a3c0d406b3b4b",
+    "draft": "För vanliga funktioner ser meddelandet med begäran ut så här:",
+    "status": "locally_compared"
+  },
+  "44271064": {
+    "source_sha256": "8a284d0c5d61e39928bbf30ad0c2136aed26a40931a40f487e10910bbb8b1eb6",
+    "draft": "Fältet för total längd låter demonen allokera en buffert med fast storlek dit resten av meddelandet läses. Därför är den totala längden begränsad till C<GUESTFS_MESSAGE_MAX> byte (för närvarande 4 MB), vilket innebär att den effektiva storleken på varje begäran måste vara något mindre.",
+    "status": "locally_compared"
+  },
+  "44271065": {
+    "source_sha256": "d3eaec3ae08e485e072630b27ed87730acd405e18c6a4a347477e2131d94d832",
+    "draft": "Observera också att många funktioner inte tar några argument. I så fall utelämnas C<guestfs_I<foo>_args> helt.",
+    "status": "locally_compared"
+  },
+  "44271066": {
+    "source_sha256": "c9b167ecc171b63e020cffdd29afcfee0b3a75c5e3965a95db2a648545852235",
+    "draft": "Huvudet innehåller procedurnumret (C<guestfs_proc>), vilket gör att mottagaren vet vilken typ av argumentstruktur som väntas, eller att ingen alls väntas.",
+    "status": "locally_compared"
+  },
+  "44271067": {
+    "source_sha256": "804b6526516dff8fa9b4aff5afb73ed4741db4d9d5045723fbfa6be209f5b46e",
+    "draft": "För funktioner som tar valfria argument kodas de i strukturen C<guestfs_I<foo>_args> på samma sätt som vanliga argument. En bitmask i huvudet anger vilka valfria argument som är meningsfulla. Bitmasken kontrolleras också för att se om den har bitar satta som demonen inte känner till, till exempel om fler valfria argument lagts till i en senare biblioteksversion. Då avvisas anropet.",
+    "status": "locally_compared"
+  },
+  "44271068": {
+    "source_sha256": "731416b6e3464a4312633720391673dc18f1114f307aec2eff4abf1cc9ad2e67",
+    "draft": "Svarsmeddelandet för vanliga funktioner ser ut så här:",
+    "status": "locally_compared"
+  },
+  "44271070": {
+    "source_sha256": "dd0f66c058f6af637e95376a0760501ed6e6f0818a5399cf2583adce07f17583",
+    "draft": "Som ovan kan strukturen C<guestfs_I<foo>_ret> utelämnas helt för funktioner som inte returnerar några formella returvärden.",
+    "status": "locally_compared"
+  },
+  "44271071": {
+    "source_sha256": "0f660f236fe6c93d3c747f1d9a65c666529f5b8d6c7d9a2bdb991316efca1deb",
+    "draft": "Som ovan är svarets totala längd begränsad till C<GUESTFS_MESSAGE_MAX>.",
+    "status": "locally_compared"
+  },
+  "44271072": {
+    "source_sha256": "e79e7ccc7ff08ac0518315d9ea173a60a4a48315b2804ffdb9db1f13d1ab32cd",
+    "draft": "Vid ett fel sätts en flagga i huvudet och svarsmeddelandet ändras något:",
+    "status": "locally_compared"
+  },
+  "44271074": {
+    "source_sha256": "47202b30047acf9b4186310bb9a647f95074b51fa4bcd1540a613ed73cf65be4",
+    "draft": "Strukturen C<guestfs_message_error> innehåller felmeddelandet som en sträng.",
+    "status": "locally_compared"
+  },
+  "44271075": {
+    "source_sha256": "c49fdadf357e7733a8f110f949e086d59db3e85b3a2df48f98e49c14d62637c9",
+    "draft": "FUNKTIONER MED FILEIN-PARAMETRAR",
+    "status": "locally_compared"
+  },
+  "44271076": {
+    "source_sha256": "2480bf96584b65212c2f8cda64f3eabdc7ff0ccf478c8e2851f8c2639c99a6fa",
+    "draft": "En parameter av typen C<FileIn> anger att vi överför en fil I<till> gästen. Det vanliga meddelandet med begäran skickas (se ovan). Det följs dock av en följd av fildelar.",
+    "status": "locally_compared"
+  },
+  "44271078": {
+    "source_sha256": "faefab969875c1d725bc5b21495208c62f0994967d9495cb3d22a51632630c11",
+    "draft": "Följden av delar ser ut så här:",
+    "status": "locally_compared"
+  },
+  "44271080": {
+    "source_sha256": "1583a250f55b1cf9427eeae7a0c8fe0e6188f7bd245c11a5306dfad2e20bcb9c",
+    "draft": "I den sista delen är fältet C<data_len> satt till noll. Dessutom sätts en flagga i den sista delen för att ange om överföringen slutfördes eller avbröts i förtid.",
+    "status": "locally_compared"
+  },
+  "44271081": {
+    "source_sha256": "9bc05b7aca249b35b20903211ef6ff00eedd70b03d03bbd38c113ea7844de74b",
+    "draft": "När detta skrivs finns inga funktioner med mer än en FileIn-parameter. Det stöds dock teoretiskt genom att följden av delar för varje FileIn-parameter skickas efter varandra (från vänster till höger).",
+    "status": "locally_compared"
+  },
+  "44271082": {
+    "source_sha256": "a2bd979f592f0aa075a20d1a4c9da14b1633e3aedfeef392744ae9e809563b1d",
+    "draft": "Både biblioteket (avsändaren) I<och> demonen (mottagaren) kan avbryta överföringen. Biblioteket gör det genom att skicka en del med en särskild flagga som anger avbrott. När demonen ser detta avbryter den hela RPC-anropet, skickar I<inte> något svar och återgår till att läsa nästa begäran.",
+    "status": "locally_compared"
+  },
+  "44271083": {
+    "source_sha256": "f9bf8c4070891cfc350f69cbe75b7ca4724f6cfce952633079d4f95b3657c4a5",
+    "draft": "Demonen kan också avbryta. Den gör det genom att skriva ett särskilt ord, C<GUESTFS_CANCEL_FLAG>, till uttaget. Biblioteket lyssnar efter detta under överföringen och avbryter den om ordet tas emot (det skickar en avbrottsdel). Ordet är valt så att avbrottsflaggan inte förväxlas med svarsmeddelandet även om avbrottet sker precis i slutet av överföringen, efter att biblioteket har skrivit färdigt och börjat lyssna efter svaret.",
+    "status": "locally_compared"
+  },
+  "44271084": {
+    "source_sha256": "8c3d285047f6026166a8cccb72db96d52b3bb6f5a9af5909136963167184ac74",
+    "draft": "Protokollet tillåter överföring av filer av godtycklig storlek (ingen 32-bitarsgräns), även filer vars storlek inte är känd i förväg, till exempel från rör eller uttag. Delarna är dock ganska små (C<GUESTFS_MAX_CHUNK_SIZE>), så varken biblioteket eller demonen behöver lagra mycket i minnet.",
+    "status": "locally_compared"
+  },
+  "44271085": {
+    "source_sha256": "896c5a6c36e15e839fcb40189a251d3eefaf029d7bb7b2574edcacd3b9b2d052",
+    "draft": "FUNKTIONER MED FILEOUT-PARAMETRAR",
+    "status": "locally_compared"
+  },
+  "44271086": {
+    "source_sha256": "ebd610a1eee83dbb697683a06caea4e5bbb04f3bdae2d02c5257068d7946f4f7",
+    "draft": "Protokollet för FileOut-parametrar är precis detsamma som för FileIn-parametrar, men med ombytta roller för demonen och biblioteket.",
+    "status": "locally_compared"
+  },
+  "44271088": {
+    "source_sha256": "1214e64c067a8a4dffcd6622a6ee52cd5b70d7cffbb6583d0d49d88b35f3ce88",
+    "draft": "FÖRSTA MEDDELANDET",
+    "status": "locally_compared"
+  },
+  "44271089": {
+    "source_sha256": "861207837d2f186360b34350c4e6be7b76885d29e08eaf7596be5db7f1f3ce3b",
+    "draft": "När demonen startar skickar den ett första ord (C<GUESTFS_LAUNCH_FLAG>) som anger att gästen och demonen är igång. Det är detta som L<guestfs(3)/guestfs_launch> väntar på.",
+    "status": "locally_compared"
+  },
+  "44271090": {
+    "source_sha256": "a3157b7daca47b5853620de87ce1c731b113061ccbada25629d591a89f2a5a98",
+    "draft": "MEDDELANDEN OM FÖRLOPP",
+    "status": "locally_compared"
+  },
+  "44271047": {
+    "source_sha256": "f3afdafe69092441eda7df6476515d08624d6b37b1ad509c0681dc9801a778a0",
+    "draft": " supermin: picked /sys/block/vdb/dev as root device\n supermin: creating /dev/root as block special 252:16\n supermin: mounting new root on /root\n supermin: chroot\n Starting /init script ...\n\n",
+    "status": "locally_compared"
+  },
+  "44271053": {
+    "source_sha256": "42720ab5668dd848dc54bdfff678118387e5f74419ecabd2025a0bcd40b51349",
+    "draft": " verbose daemon enabled\n\n",
+    "status": "locally_compared"
+  },
+  "44271063": {
+    "source_sha256": "2459d574c711dbdcfb0d0e4b911e44e06bc1b6aaf65ed352ab3246a3d6446fc4",
+    "draft": " total length (header + arguments,\n      but not including the length word itself)\n struct guestfs_message_header (encoded as XDR)\n struct guestfs_<foo>_args (encoded as XDR)\n\n",
+    "status": "locally_compared"
+  },
+  "44271069": {
+    "source_sha256": "bc743264b048be8972a2b62a11aa7e2b4059084e1bfc664a110234fc25f049df",
+    "draft": " total length (header + ret,\n      but not including the length word itself)\n struct guestfs_message_header (encoded as XDR)\n struct guestfs_<foo>_ret (encoded as XDR)\n\n",
+    "status": "locally_compared"
+  },
+  "44271073": {
+    "source_sha256": "6fb697df7e00056e88e8ba47c5f9db7b8322b3f6d46ebf896d1e80f450469fa4",
+    "draft": " total length (header + error,\n      but not including the length word itself)\n struct guestfs_message_header (encoded as XDR)\n struct guestfs_message_error (encoded as XDR)\n\n",
+    "status": "locally_compared"
+  },
+  "44271077": {
+    "source_sha256": "a1e42bf27d626a2b9450f2752e5f015c8f9664f5d94e43dd4e5b5a5e6dac5c13",
+    "draft": " total length (header + arguments,\n      but not including the length word itself,\n      and not including the chunks)\n struct guestfs_message_header (encoded as XDR)\n struct guestfs_<foo>_args (encoded as XDR)\n sequence of chunks for FileIn param #0\n sequence of chunks for FileIn param #1 etc.\n\n",
+    "status": "locally_compared"
+  },
+  "44271079": {
+    "source_sha256": "4505de73ed206819560759cf16cb44c63629f19d0536a079ea30ed9fafa1771e",
+    "draft": " length of chunk (not including length word itself)\n struct guestfs_chunk (encoded as XDR)\n length of chunk\n struct guestfs_chunk (encoded as XDR)\n   ...\n length of chunk\n struct guestfs_chunk (with data.data_len == 0)\n\n",
+    "status": "locally_compared"
+  },
+  "44271087": {
+    "source_sha256": "eeec6b47f25fcec1f34ada04e927ab270ee4ca5285a982cae212b6dfcbea32f7",
+    "draft": " total length (header + ret,\n      but not including the length word itself,\n      and not including the chunks)\n struct guestfs_message_header (encoded as XDR)\n struct guestfs_<foo>_ret (encoded as XDR)\n sequence of chunks for FileOut param #0\n sequence of chunks for FileOut param #1 etc.\n\n",
     "status": "locally_compared"
   }
 }

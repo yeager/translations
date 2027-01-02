@@ -8799,8 +8799,8 @@ msgid ""
 msgstr ""
 "Ett vanligt missförstånd är att hjälpsystemet ”är” den virtuella maskinen. "
 "Diskavbilden som du ansluter till kan också användas av någon virtuell "
-"maskin, men libguestfs känner inte till det och bryr sig inte om det. "
-"(Däremot spelar det roll för dig om både libguestfs qemu-process och din "
+"maskin, men libguestfs känner inte till det och bryr sig inte om det (det "
+"spelar däremot roll för dig om både libguestfs qemu-process och din "
 "virtuella maskin försöker uppdatera diskavbilden samtidigt, eftersom det "
 "vanligtvis orsakar omfattande diskkorruption)."
 
@@ -9030,6 +9030,570 @@ msgstr ""
 " supermin: internal insmod libcrc32c.ko\n"
 " supermin: internal insmod crc32c-intel.ko\n"
 "\n"
+
+#. type: =item
+#: docs/guestfs-internals.pod:153
+#, fuzzy
+msgid "Find and mount the appliance device"
+msgstr "Hitta och montera hjälpsystemets enhet"
+
+#. type: textblock
+#: docs/guestfs-internals.pod:155
+#, fuzzy
+msgid ""
+"The appliance is a sparse file containing an ext2 filesystem which contains "
+"a familiar (although reduced in size) Linux operating system.  It would "
+"normally be called F</var/tmp/.guestfs-E<lt>UIDE<gt>/appliance.d/root>."
+msgstr ""
+"Hjälpsystemet är en gles fil som innehåller ett ext2-filsystem med ett "
+"välbekant, om än mindre, Linuxoperativsystem. Det brukar heta "
+"F</var/tmp/.guestfs-E<lt>UIDE<gt>/appliance.d/root>."
+
+#. type: textblock
+#: docs/guestfs-internals.pod:160
+#, fuzzy
+msgid ""
+"The regular disks being inspected by libguestfs are the first devices "
+"exposed by qemu (eg. as F</dev/vda>)."
+msgstr ""
+"De vanliga diskar som libguestfs inspekterar är de första enheterna som qemu"
+" visar, till exempel som F</dev/vda>."
+
+#. type: textblock
+#: docs/guestfs-internals.pod:163
+#, fuzzy
+msgid ""
+"The last disk added to qemu is the appliance itself (eg. F</dev/vdb> if "
+"there was only one regular disk)."
+msgstr ""
+"Den sista disken som läggs till i qemu är själva hjälpsystemet, till exempel"
+" F</dev/vdb> om det bara fanns en vanlig disk."
+
+#. type: textblock
+#: docs/guestfs-internals.pod:166
+#, fuzzy
+msgid ""
+"Thus the final job of the initrd is to locate the appliance disk, mount it, "
+"and switch root into the appliance, and run F</init> from the appliance."
+msgstr ""
+"Initrds sista uppgift är alltså att hitta hjälpsystemets disk, montera den, "
+"byta rot till hjälpsystemet och köra F</init> därifrån."
+
+#. type: textblock
+#: docs/guestfs-internals.pod:170
+#, fuzzy
+msgid "If this works successfully you will see messages such as:"
+msgstr "Om detta lyckas ser du meddelanden som följande:"
+
+#. type: verbatim
+#: docs/guestfs-internals.pod:172
+#, no-wrap, fuzzy
+msgid ""
+" supermin: picked /sys/block/vdb/dev as root device\n"
+" supermin: creating /dev/root as block special 252:16\n"
+" supermin: mounting new root on /root\n"
+" supermin: chroot\n"
+" Starting /init script ...\n"
+"\n"
+msgstr ""
+" supermin: picked /sys/block/vdb/dev as root device\n"
+" supermin: creating /dev/root as block special 252:16\n"
+" supermin: mounting new root on /root\n"
+" supermin: chroot\n"
+" Starting /init script ...\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-internals.pod:178
+#, fuzzy
+msgid ""
+"Note that C<Starting /init script ...> indicates that the appliance's init "
+"script is now running."
+msgstr ""
+"Observera att C<Starting /init script ...> betyder att hjälpsystemets init-"
+"skript nu körs."
+
+#. type: =item
+#: docs/guestfs-internals.pod:181
+#, fuzzy
+msgid "Initialize the appliance"
+msgstr "Initiera hjälpsystemet"
+
+#. type: textblock
+#: docs/guestfs-internals.pod:183
+#, fuzzy
+msgid ""
+"The appliance itself now initializes itself.  This involves starting certain"
+" processes like C<udev>, possibly printing some debug information, and "
+"finally running the daemon (C<guestfsd>)."
+msgstr ""
+"Nu initierar hjälpsystemet sig självt. Det innebär att vissa processer, till"
+" exempel C<udev>, startas, att viss felsökningsinformation eventuellt skrivs"
+" ut och slutligen att demonen (C<guestfsd>) körs."
+
+#. type: =item
+#: docs/guestfs-internals.pod:187
+#, fuzzy
+msgid "The daemon"
+msgstr "Demonen"
+
+#. type: textblock
+#: docs/guestfs-internals.pod:189
+#, fuzzy
+msgid ""
+"Finally the daemon (C<guestfsd>) runs inside the appliance.  If it runs you "
+"should see:"
+msgstr ""
+"Slutligen körs demonen (C<guestfsd>) inuti hjälpsystemet. Om den körs bör du"
+" se:"
+
+#. type: verbatim
+#: docs/guestfs-internals.pod:192
+#, no-wrap, fuzzy
+msgid ""
+" verbose daemon enabled\n"
+"\n"
+msgstr ""
+" verbose daemon enabled\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-internals.pod:194
+#, fuzzy
+msgid ""
+"The daemon expects to see a named virtio-serial port exposed by qemu and "
+"connected on the other end to the library."
+msgstr ""
+"Demonen väntar sig en namngiven virtio-serial-port som qemu visar och som i "
+"andra änden är ansluten till biblioteket."
+
+#. type: textblock
+#: docs/guestfs-internals.pod:197
+#, fuzzy
+msgid ""
+"The daemon connects to this port (and hence to the library) and sends a four"
+" byte message C<GUESTFS_LAUNCH_FLAG>, which initiates the communication "
+"protocol (see below)."
+msgstr ""
+"Demonen ansluter till porten (och därmed till biblioteket) och skickar ett "
+"fyra byte långt meddelande, C<GUESTFS_LAUNCH_FLAG>, som inleder "
+"kommunikationsprotokollet (se nedan)."
+
+#. type: =head2
+#: docs/guestfs-internals.pod:203
+#, fuzzy
+msgid "COMMUNICATION PROTOCOL"
+msgstr "KOMMUNIKATIONSPROTOKOLL"
+
+#. type: textblock
+#: docs/guestfs-internals.pod:205
+#, fuzzy
+msgid ""
+"Don’t rely on using this protocol directly.  This section documents how it "
+"currently works, but it may change at any time."
+msgstr ""
+"Förlita dig inte på att använda protokollet direkt. Det här avsnittet "
+"beskriver hur det fungerar för närvarande, men det kan ändras när som helst."
+
+#. type: textblock
+#: docs/guestfs-internals.pod:208
+#, fuzzy
+msgid ""
+"The protocol used to talk between the library and the daemon running inside "
+"the qemu virtual machine is a simple RPC mechanism built on top of XDR (RFC "
+"1014, RFC 1832, RFC 4506)."
+msgstr ""
+"Protokollet för kommunikationen mellan biblioteket och demonen som körs "
+"inuti qemus virtuella maskin är en enkel RPC-mekanism byggd ovanpå XDR (RFC "
+"1014, RFC 1832, RFC 4506)."
+
+#. type: textblock
+#: docs/guestfs-internals.pod:212
+#, fuzzy
+msgid ""
+"The detailed format of structures is in "
+"F<common/protocol/guestfs_protocol.x> (note: this file is automatically "
+"generated)."
+msgstr ""
+"Det detaljerade formatet för strukturerna finns här: "
+"F<common/protocol/guestfs_protocol.x> (observera att filen genereras "
+"automatiskt)."
+
+#. type: textblock
+#: docs/guestfs-internals.pod:215
+#, fuzzy
+msgid ""
+"There are two broad cases, ordinary functions that don’t have any C<FileIn> "
+"and C<FileOut> parameters, which are handled with very simple request/reply "
+"messages.  Then there are functions that have any C<FileIn> or C<FileOut> "
+"parameters, which use the same request and reply messages, but they may also"
+" be followed by files sent using a chunked encoding."
+msgstr ""
+"Det finns två huvudfall. Vanliga funktioner utan parametrarna C<FileIn> och "
+"C<FileOut> hanteras med mycket enkla begäran och svar. Funktioner som har "
+"någon av parametrarna C<FileIn> eller C<FileOut> använder samma meddelanden "
+"för begäran och svar, men dessa kan också följas av filer som skickas i "
+"delar."
+
+#. type: =head3
+#: docs/guestfs-internals.pod:222
+#, fuzzy
+msgid "ORDINARY FUNCTIONS (NO FILEIN/FILEOUT PARAMS)"
+msgstr "VANLIGA FUNKTIONER (UTAN FILEIN-/FILEOUT-PARAMETRAR)"
+
+#. type: textblock
+#: docs/guestfs-internals.pod:224
+#, fuzzy
+msgid "For ordinary functions, the request message is:"
+msgstr "För vanliga funktioner ser meddelandet med begäran ut så här:"
+
+#. type: verbatim
+#: docs/guestfs-internals.pod:226
+#, no-wrap, fuzzy
+msgid ""
+" total length (header + arguments,\n"
+"      but not including the length word itself)\n"
+" struct guestfs_message_header (encoded as XDR)\n"
+" struct guestfs_<foo>_args (encoded as XDR)\n"
+"\n"
+msgstr ""
+" total length (header + arguments,\n"
+"      but not including the length word itself)\n"
+" struct guestfs_message_header (encoded as XDR)\n"
+" struct guestfs_<foo>_args (encoded as XDR)\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-internals.pod:231
+#, fuzzy
+msgid ""
+"The total length field allows the daemon to allocate a fixed size buffer "
+"into which it slurps the rest of the message.  As a result, the total length"
+" is limited to C<GUESTFS_MESSAGE_MAX> bytes (currently 4MB), which means the"
+" effective size of any request is limited to somewhere under this size."
+msgstr ""
+"Fältet för total längd låter demonen allokera en buffert med fast storlek "
+"dit resten av meddelandet läses. Därför är den totala längden begränsad till"
+" C<GUESTFS_MESSAGE_MAX> byte (för närvarande 4 MB), vilket innebär att den "
+"effektiva storleken på varje begäran måste vara något mindre."
+
+#. type: textblock
+#: docs/guestfs-internals.pod:237
+#, fuzzy
+msgid ""
+"Note also that many functions don’t take any arguments, in which case the "
+"C<guestfs_I<foo>_args> is completely omitted."
+msgstr ""
+"Observera också att många funktioner inte tar några argument. I så fall "
+"utelämnas C<guestfs_I<foo>_args> helt."
+
+#. type: textblock
+#: docs/guestfs-internals.pod:240
+#, fuzzy
+msgid ""
+"The header contains the procedure number (C<guestfs_proc>) which is how the "
+"receiver knows what type of args structure to expect, or none at all."
+msgstr ""
+"Huvudet innehåller procedurnumret (C<guestfs_proc>), vilket gör att "
+"mottagaren vet vilken typ av argumentstruktur som väntas, eller att ingen "
+"alls väntas."
+
+#. type: textblock
+#: docs/guestfs-internals.pod:244
+#, fuzzy
+msgid ""
+"For functions that take optional arguments, the optional arguments are "
+"encoded in the C<guestfs_I<foo>_args> structure in the same way as ordinary "
+"arguments.  A bitmask in the header indicates which optional arguments are "
+"meaningful.  The bitmask is also checked to see if it contains bits set "
+"which the daemon does not know about (eg. if more optional arguments were "
+"added in a later version of the library), and this causes the call to be "
+"rejected."
+msgstr ""
+"För funktioner som tar valfria argument kodas de i strukturen "
+"C<guestfs_I<foo>_args> på samma sätt som vanliga argument. En bitmask i "
+"huvudet anger vilka valfria argument som är meningsfulla. Bitmasken "
+"kontrolleras också för att se om den har bitar satta som demonen inte känner"
+" till, till exempel om fler valfria argument lagts till i en senare "
+"biblioteksversion. Då avvisas anropet."
+
+#. type: textblock
+#: docs/guestfs-internals.pod:252
+#, fuzzy
+msgid "The reply message for ordinary functions is:"
+msgstr "Svarsmeddelandet för vanliga funktioner ser ut så här:"
+
+#. type: verbatim
+#: docs/guestfs-internals.pod:254
+#, no-wrap, fuzzy
+msgid ""
+" total length (header + ret,\n"
+"      but not including the length word itself)\n"
+" struct guestfs_message_header (encoded as XDR)\n"
+" struct guestfs_<foo>_ret (encoded as XDR)\n"
+"\n"
+msgstr ""
+" total length (header + ret,\n"
+"      but not including the length word itself)\n"
+" struct guestfs_message_header (encoded as XDR)\n"
+" struct guestfs_<foo>_ret (encoded as XDR)\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-internals.pod:259
+#, fuzzy
+msgid ""
+"As above the C<guestfs_I<foo>_ret> structure may be completely omitted for "
+"functions that return no formal return values."
+msgstr ""
+"Som ovan kan strukturen C<guestfs_I<foo>_ret> utelämnas helt för funktioner "
+"som inte returnerar några formella returvärden."
+
+#. type: textblock
+#: docs/guestfs-internals.pod:262
+#, fuzzy
+msgid ""
+"As above the total length of the reply is limited to C<GUESTFS_MESSAGE_MAX>."
+msgstr ""
+"Som ovan är svarets totala längd begränsad till C<GUESTFS_MESSAGE_MAX>."
+
+#. type: textblock
+#: docs/guestfs-internals.pod:265
+#, fuzzy
+msgid ""
+"In the case of an error, a flag is set in the header, and the reply message "
+"is slightly changed:"
+msgstr ""
+"Vid ett fel sätts en flagga i huvudet och svarsmeddelandet ändras något:"
+
+#. type: verbatim
+#: docs/guestfs-internals.pod:268
+#, no-wrap, fuzzy
+msgid ""
+" total length (header + error,\n"
+"      but not including the length word itself)\n"
+" struct guestfs_message_header (encoded as XDR)\n"
+" struct guestfs_message_error (encoded as XDR)\n"
+"\n"
+msgstr ""
+" total length (header + error,\n"
+"      but not including the length word itself)\n"
+" struct guestfs_message_header (encoded as XDR)\n"
+" struct guestfs_message_error (encoded as XDR)\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-internals.pod:273
+#, fuzzy
+msgid ""
+"The C<guestfs_message_error> structure contains the error message as a "
+"string."
+msgstr ""
+"Strukturen C<guestfs_message_error> innehåller felmeddelandet som en sträng."
+
+#. type: =head3
+#: docs/guestfs-internals.pod:276
+#, fuzzy
+msgid "FUNCTIONS THAT HAVE FILEIN PARAMETERS"
+msgstr "FUNKTIONER MED FILEIN-PARAMETRAR"
+
+#. type: textblock
+#: docs/guestfs-internals.pod:278
+#, fuzzy
+msgid ""
+"A C<FileIn> parameter indicates that we transfer a file I<into> the guest.  "
+"The normal request message is sent (see above).  However this is followed by"
+" a sequence of file chunks."
+msgstr ""
+"En parameter av typen C<FileIn> anger att vi överför en fil I<till> gästen. "
+"Det vanliga meddelandet med begäran skickas (se ovan). Det följs dock av en "
+"följd av fildelar."
+
+#. type: verbatim
+#: docs/guestfs-internals.pod:282
+#, no-wrap, fuzzy
+msgid ""
+" total length (header + arguments,\n"
+"      but not including the length word itself,\n"
+"      and not including the chunks)\n"
+" struct guestfs_message_header (encoded as XDR)\n"
+" struct guestfs_<foo>_args (encoded as XDR)\n"
+" sequence of chunks for FileIn param #0\n"
+" sequence of chunks for FileIn param #1 etc.\n"
+"\n"
+msgstr ""
+" total length (header + arguments,\n"
+"      but not including the length word itself,\n"
+"      and not including the chunks)\n"
+" struct guestfs_message_header (encoded as XDR)\n"
+" struct guestfs_<foo>_args (encoded as XDR)\n"
+" sequence of chunks for FileIn param #0\n"
+" sequence of chunks for FileIn param #1 etc.\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-internals.pod:290
+#, fuzzy
+msgid "The \"sequence of chunks\" is:"
+msgstr "Följden av delar ser ut så här:"
+
+#. type: verbatim
+#: docs/guestfs-internals.pod:292
+#, no-wrap, fuzzy
+msgid ""
+" length of chunk (not including length word itself)\n"
+" struct guestfs_chunk (encoded as XDR)\n"
+" length of chunk\n"
+" struct guestfs_chunk (encoded as XDR)\n"
+"   ...\n"
+" length of chunk\n"
+" struct guestfs_chunk (with data.data_len == 0)\n"
+"\n"
+msgstr ""
+" length of chunk (not including length word itself)\n"
+" struct guestfs_chunk (encoded as XDR)\n"
+" length of chunk\n"
+" struct guestfs_chunk (encoded as XDR)\n"
+"   ...\n"
+" length of chunk\n"
+" struct guestfs_chunk (with data.data_len == 0)\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-internals.pod:300
+#, fuzzy
+msgid ""
+"The final chunk has the C<data_len> field set to zero.  Additionally a flag "
+"is set in the final chunk to indicate either successful completion or early "
+"cancellation."
+msgstr ""
+"I den sista delen är fältet C<data_len> satt till noll. Dessutom sätts en "
+"flagga i den sista delen för att ange om överföringen slutfördes eller "
+"avbröts i förtid."
+
+#. type: textblock
+#: docs/guestfs-internals.pod:304
+#, fuzzy
+msgid ""
+"At time of writing there are no functions that have more than one FileIn "
+"parameter.  However this is (theoretically) supported, by sending the "
+"sequence of chunks for each FileIn parameter one after another (from left to"
+" right)."
+msgstr ""
+"När detta skrivs finns inga funktioner med mer än en FileIn-parameter. Det "
+"stöds dock teoretiskt genom att följden av delar för varje FileIn-parameter "
+"skickas efter varandra (från vänster till höger)."
+
+#. type: textblock
+#: docs/guestfs-internals.pod:309
+#, fuzzy
+msgid ""
+"Both the library (sender) I<and> the daemon (receiver) may cancel the "
+"transfer.  The library does this by sending a chunk with a special flag set "
+"to indicate cancellation.  When the daemon sees this, it cancels the whole "
+"RPC, does I<not> send any reply, and goes back to reading the next request."
+msgstr ""
+"Både biblioteket (avsändaren) I<och> demonen (mottagaren) kan avbryta "
+"överföringen. Biblioteket gör det genom att skicka en del med en särskild "
+"flagga som anger avbrott. När demonen ser detta avbryter den hela RPC-"
+"anropet, skickar I<inte> något svar och återgår till att läsa nästa begäran."
+
+#. type: textblock
+#: docs/guestfs-internals.pod:315
+#, fuzzy
+msgid ""
+"The daemon may also cancel.  It does this by writing a special word "
+"C<GUESTFS_CANCEL_FLAG> to the socket.  The library listens for this during "
+"the transfer, and if it gets it, it will cancel the transfer (it sends a "
+"cancel chunk).  The special word is chosen so that even if cancellation "
+"happens right at the end of the transfer (after the library has finished "
+"writing and has started listening for the reply), the \"spurious\" cancel "
+"flag will not be confused with the reply message."
+msgstr ""
+"Demonen kan också avbryta. Den gör det genom att skriva ett särskilt ord, "
+"C<GUESTFS_CANCEL_FLAG>, till uttaget. Biblioteket lyssnar efter detta under "
+"överföringen och avbryter den om ordet tas emot (det skickar en "
+"avbrottsdel). Ordet är valt så att avbrottsflaggan inte förväxlas med "
+"svarsmeddelandet även om avbrottet sker precis i slutet av överföringen, "
+"efter att biblioteket har skrivit färdigt och börjat lyssna efter svaret."
+
+#. type: textblock
+#: docs/guestfs-internals.pod:324
+#, fuzzy
+msgid ""
+"This protocol allows the transfer of arbitrary sized files (no 32 bit "
+"limit), and also files where the size is not known in advance (eg. from "
+"pipes or sockets).  However the chunks are rather small "
+"(C<GUESTFS_MAX_CHUNK_SIZE>), so that neither the library nor the daemon need"
+" to keep much in memory."
+msgstr ""
+"Protokollet tillåter överföring av filer av godtycklig storlek (ingen "
+"32-bitarsgräns), även filer vars storlek inte är känd i förväg, till exempel"
+" från rör eller uttag. Delarna är dock ganska små "
+"(C<GUESTFS_MAX_CHUNK_SIZE>), så varken biblioteket eller demonen behöver "
+"lagra mycket i minnet."
+
+#. type: =head3
+#: docs/guestfs-internals.pod:330
+#, fuzzy
+msgid "FUNCTIONS THAT HAVE FILEOUT PARAMETERS"
+msgstr "FUNKTIONER MED FILEOUT-PARAMETRAR"
+
+#. type: textblock
+#: docs/guestfs-internals.pod:332
+#, fuzzy
+msgid ""
+"The protocol for FileOut parameters is exactly the same as for FileIn "
+"parameters, but with the roles of daemon and library reversed."
+msgstr ""
+"Protokollet för FileOut-parametrar är precis detsamma som för FileIn-"
+"parametrar, men med ombytta roller för demonen och biblioteket."
+
+#. type: verbatim
+#: docs/guestfs-internals.pod:335
+#, no-wrap, fuzzy
+msgid ""
+" total length (header + ret,\n"
+"      but not including the length word itself,\n"
+"      and not including the chunks)\n"
+" struct guestfs_message_header (encoded as XDR)\n"
+" struct guestfs_<foo>_ret (encoded as XDR)\n"
+" sequence of chunks for FileOut param #0\n"
+" sequence of chunks for FileOut param #1 etc.\n"
+"\n"
+msgstr ""
+" total length (header + ret,\n"
+"      but not including the length word itself,\n"
+"      and not including the chunks)\n"
+" struct guestfs_message_header (encoded as XDR)\n"
+" struct guestfs_<foo>_ret (encoded as XDR)\n"
+" sequence of chunks for FileOut param #0\n"
+" sequence of chunks for FileOut param #1 etc.\n"
+"\n"
+
+#. type: =head3
+#: docs/guestfs-internals.pod:343
+#, fuzzy
+msgid "INITIAL MESSAGE"
+msgstr "FÖRSTA MEDDELANDET"
+
+#. type: textblock
+#: docs/guestfs-internals.pod:345
+#, fuzzy
+msgid ""
+"When the daemon launches it sends an initial word (C<GUESTFS_LAUNCH_FLAG>) "
+"which indicates that the guest and daemon is alive.  This is what "
+"L<guestfs(3)/guestfs_launch> waits for."
+msgstr ""
+"När demonen startar skickar den ett första ord (C<GUESTFS_LAUNCH_FLAG>) som "
+"anger att gästen och demonen är igång. Det är detta som "
+"L<guestfs(3)/guestfs_launch> väntar på."
+
+#. type: =head3
+#: docs/guestfs-internals.pod:349
+#, fuzzy
+msgid "PROGRESS NOTIFICATION MESSAGES"
+msgstr "MEDDELANDEN OM FÖRLOPP"
 
 #. type: textblock
 #: docs/guestfs-release-notes-1.34.pod:353
