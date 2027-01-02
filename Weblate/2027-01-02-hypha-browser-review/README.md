@@ -17,3 +17,7 @@ Compared 61 longer privacy, permission and account-related strings with the Engl
 ## Interface pass
 
 Compared all 225 entries with English source lengths from 65 to 125 characters. Made six wording or formatting corrections, including the other-session logout message, YubiKey code instructions and the acting-on-behalf indicator. The changes are recorded in interface-corrections.json. Full-file validation was rerun and still reports zero lint errors and 42 warnings. Shorter entries remain to be reviewed.
+
+## Short interface pass
+
+Compared 448 entries with source lengths of 25–44 characters and made 12 corrections. Source inspection clarified the reviewer filter, project-form approval, SOW, and account impersonation messages. Changes are recorded in short-interface-corrections.json. Full-file checks were rerun with zero lint errors and 42 warnings. The 1,272 shorter entries and nine plural entries remain to be reviewed.
