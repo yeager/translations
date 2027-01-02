@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:5bed145b1bfa94593e4c596599fb135f:l:sv",
+    "source": "if hasattr(tarfile, 'data_filter'):\n    my_tarfile.extractall(filter='data')\nelse:\n    # remove this when no longer needed\n    warn_the_user('Extracting may be unsafe; consider updating Python')\n    my_tarfile.extractall()",
+    "previous": "if hasattr(tarfile, 'data_filter'):\n    my_tarfile.extractall(filter='data')\nelse:\n    # ta bort detta när det inte längre behövs\n    warn_the_user('Extrahering kan vara osäkert; överväg att uppdatera Python')\n    my_tarfile.extractall()",
+    "proposal": "if hasattr(tarfile, 'data_filter'):\n    my_tarfile.extractall(filter='data')\nelse:\n    # remove this when no longer needed\n    warn_the_user('Extracting may be unsafe; consider updating Python')\n    my_tarfile.extractall()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:78b055c31f13812f7c532e7ecd1d4931:l:sv",
+    "source": "Stateful extraction filter example",
+    "previous": "Exempel på filter för statlig extraktion",
+    "proposal": "Exempel på tillståndsberoende extraktionsfilter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:198687606858b9f328766d42d4e21bab:l:sv",
+    "source": "While *tarfile*'s extraction methods take a simple *filter* callable, custom filters may be more complex objects with an internal state. It may be useful to write these as context managers, to be used like this::",
+    "previous": "Medan *tarfile*:s extraktionsmetoder tar en enkel *filter* callable, kan anpassade filter vara mer komplexa objekt med ett internt tillstånd. Det kan vara användbart att skriva dessa som kontexthanterare, som kan användas så här::",
+    "proposal": "Medan *tarfile*:s extraktionsmetoder tar en enkelt anropsbart *filter*-objekt, kan anpassade filter vara mer komplexa objekt med ett internt tillstånd. Det kan vara användbart att skriva dessa som kontexthanterare, som kan användas så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:0696ab60adc387a0ee1c5eda187d931e:l:sv",
+    "source": "with StatefulFilter() as filter_func:\n    tar.extractall(path, filter=filter_func)",
+    "previous": "med StatefulFilter() som filter_func:\n    tar.extractall(sökväg, filter=filter_func)",
+    "proposal": "with StatefulFilter() as filter_func:\n    tar.extractall(path, filter=filter_func)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:c9dd7c65fe3a5315d4e80d5ce0837db9:l:sv",
+    "source": "Such a filter can be written as, for example::",
+    "previous": "Ett sådant filter kan till exempel skrivas som::",
+    "proposal": "Ett sådant filter kan till exempel skrivas som::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:7a1010f9e0b7f925006f35dc3388cc92:l:sv",
+    "source": "Command-Line Interface",
+    "previous": "Kommandoradsgränssnitt",
+    "proposal": "Kommandoradsgränssnitt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:99f4ae5a79e9629a0282a7bd5f260c3a:l:sv",
+    "source": "If you want to create a new tar archive, specify its name after the :option:`-c` option and then list the filename(s) that should be included:",
+    "previous": "Om du vill skapa ett nytt tar-arkiv anger du dess namn efter alternativet :option:`-c` och listar sedan filnamnen som ska inkluderas:",
+    "proposal": "Om du vill skapa ett nytt tar-arkiv anger du dess namn efter alternativet :option:`-c` och listar sedan filnamnen som ska inkluderas:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:2720cef12eb99284bd1671c81ebe59e2:l:sv",
+    "source": "$ python -m tarfile -c monty.tar  spam.txt eggs.txt",
+    "previous": "$ python -m tarfile -c monty.tar spam.txt eggs.txt",
+    "proposal": "$ python -m tarfile -c monty.tar  spam.txt eggs.txt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:e49b11cc37d8a05a655a6ed45a796537:l:sv",
+    "source": "Passing a directory is also acceptable:",
+    "previous": "Att skicka en katalog är också acceptabelt:",
+    "proposal": "Att skicka en katalog är också acceptabelt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:a50dc5e072214f75457f68070f36ae83:l:sv",
+    "source": "$ python -m tarfile -c monty.tar life-of-brian_1979/",
+    "previous": "$ python -m tarfile -c monty.tar life-of-brian_1979/",
+    "proposal": "$ python -m tarfile -c monty.tar life-of-brian_1979/",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:4b01fcdb2be7c5dca6a16c45665e60e9:l:sv",
+    "source": "If you want to extract a tar archive into the current directory, use the :option:`-e` option:",
+    "previous": "Om du vill extrahera ett tar-arkiv till den aktuella katalogen använder du alternativet :option:`-e`:",
+    "proposal": "Om du vill extrahera ett tar-arkiv till den aktuella katalogen använder du alternativet :option:`-e`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:cf2f935bdceaf9d6ae5208f84c7f19bf:l:sv",
+    "source": "$ python -m tarfile -e monty.tar",
+    "previous": "$ python -m tarfile -e monty.tar",
+    "proposal": "$ python -m tarfile -e monty.tar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:2634e02513bb3ccb0772ba06aef65db1:l:sv",
+    "source": "You can also extract a tar archive into a different directory by passing the directory's name:",
+    "previous": "Du kan också extrahera ett tar-arkiv till en annan katalog genom att ange katalogens namn:",
+    "proposal": "Du kan också extrahera ett tar-arkiv till en annan katalog genom att ange katalogens namn:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:71e0c5f10f0ec4fc45c7da0a714878f2:l:sv",
+    "source": "$ python -m tarfile -e monty.tar  other-dir/",
+    "previous": "$ python -m tarfile -e monty.tar annan-dir/",
+    "proposal": "$ python -m tarfile -e monty.tar  other-dir/",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:921eb97ad68fd19d717c28da67ebca3c:l:sv",
+    "source": "For a list of the files in a tar archive, use the :option:`-l` option:",
+    "previous": "Om du vill ha en lista över filerna i ett tar-arkiv använder du alternativet :option:`-l`:",
+    "proposal": "Om du vill ha en lista över filerna i ett tar-arkiv använder du alternativet :option:`-l`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:354b4010c569e97e6a74d75ed7e476b0:l:sv",
+    "source": "$ python -m tarfile -l monty.tar",
+    "previous": "$ python -m tarfile -l monty.tar",
+    "proposal": "$ python -m tarfile -l monty.tar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:246987c0c72bf6a8bf8bc3ad82509f74:l:sv",
+    "source": "Command-line options",
+    "previous": "Alternativ för kommandoraden",
+    "proposal": "Alternativ för kommandoraden",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:7b70d192a0352528c81bc13b7e050ed7:l:sv",
+    "source": "List files in a tarfile.",
+    "previous": "Lista filer i en tarfile.",
+    "proposal": "Lista filer i en tarfile.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:17195fa8b60adf7b0572869192f05689:l:sv",
+    "source": "Create tarfile from source files.",
+    "previous": "Skapa tarfile från källfilerna.",
+    "proposal": "Skapa en tar-fil från källfiler.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:cb70f665bac228ce29f8d2cfc29adf72:l:sv",
+    "source": "Extract tarfile into the current directory if *output_dir* is not specified.",
+    "previous": "Extrahera tarfilen till den aktuella katalogen om *output_dir* inte har angetts.",
+    "proposal": "Extrahera tarfilen till den aktuella katalogen om *output_dir* inte har angetts.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:e40b25b5341a1a6408e8e37efe314faa:l:sv",
+    "source": "Test whether the tarfile is valid or not.",
+    "previous": "Testa om tarfilen är giltig eller inte.",
+    "proposal": "Testa om tarfilen är giltig eller inte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:63f16d424ae52f95769ca4b6f78e316c:l:sv",
+    "source": "Verbose output.",
+    "previous": "Verbose-utdata.",
+    "proposal": "Utförliga utdata.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:3f1bd35ee65277c50b752c44d9bb187c:l:sv",
+    "source": "Specifies the *filter* for ``--extract``. See :ref:`tarfile-extraction-filter` for details. Only string names are accepted (that is, ``fully_trusted``, ``tar``, and ``data``).",
+    "previous": "Anger *filter* för ``--extract``. Se :ref:`tarfile-extraction-filter` för detaljer. Endast strängnamn accepteras (det vill säga ``fully_trusted``, ``tar`` och ``data``).",
+    "proposal": "Anger *filter* för ``--extract``. Se :ref:`tarfile-extraction-filter` för detaljer. Endast strängnamn accepteras (det vill säga ``fully_trusted``, ``tar`` och ``data``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:fd05d7f6bfc90e815087880e8e915b43:l:sv",
+    "source": "Examples",
+    "previous": "Exempel",
+    "proposal": "Exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:0aaa2b1b2f6e614df35f88113dff6556:l:sv",
+    "source": "Reading examples",
+    "previous": "Exempel på läsning",
+    "proposal": "Exempel på läsning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:888d6f4f3324300642b85d0295e5b50d:l:sv",
+    "source": "How to extract an entire tar archive to the current working directory::",
+    "previous": "Så här extraherar du ett helt tar-arkiv till den aktuella arbetskatalogen::",
+    "proposal": "Så här extraherar du ett helt tar-arkiv till den aktuella arbetskatalogen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:859235f46603bb5bd002b98475fecc35:l:sv",
+    "source": "import tarfile\ntar = tarfile.open(\"sample.tar.gz\")\ntar.extractall(filter='data')\ntar.close()",
+    "previous": "import tarfile\ntar = tarfile.open(\"sample.tar.gz\")\ntar.extractall(filter='data')\ntar.close()",
+    "proposal": "import tarfile\ntar = tarfile.open(\"sample.tar.gz\")\ntar.extractall(filter='data')\ntar.close()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:b5227b378cb1b24a790c5eeba69d389b:l:sv",
+    "source": "How to extract a subset of a tar archive with :meth:`TarFile.extractall` using a generator function instead of a list::",
+    "previous": "Hur man extraherar en delmängd av ett tararkiv med :meth:`TarFile.extractall` med hjälp av en generatorfunktion istället för en lista::",
+    "proposal": "Hur man extraherar en delmängd av ett tararkiv med :meth:`TarFile.extractall` med hjälp av en generatorfunktion istället för en lista::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:cdcfafde68862c1f2969dfb7285befa5:l:sv",
+    "source": "How to read a gzip compressed tar archive and display some member information::",
+    "previous": "Så här läser du ett gzip-komprimerat tar-arkiv och visar viss medlemsinformation::",
+    "proposal": "Så här läser du ett gzip-komprimerat tar-arkiv och visar viss medlemsinformation::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:ae6d323a0434a8251dd743ab6d79c003:l:sv",
+    "source": "Writing examples",
+    "previous": "Exempel på skrivande",
+    "proposal": "Exempel på skrivande",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:3abe173cf7914ba57c1173d5a8d81f12:l:sv",
+    "source": "How to create an uncompressed tar archive from a list of filenames::",
+    "previous": "Hur man skapar ett okomprimerat tar-arkiv från en lista med filnamn::",
+    "proposal": "Hur man skapar ett okomprimerat tar-arkiv från en lista med filnamn::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:14fccd8160303057baff663ab651c056:l:sv",
+    "source": "The same example using the :keyword:`with` statement::",
+    "previous": "Samma exempel med :keyword:`with`-satsen::",
+    "proposal": "Samma exempel med :keyword:`with`-satsen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:0bbe9f61dd461736a36b702985b233f2:l:sv",
+    "source": "How to create an archive and reset the user information using the *filter* parameter in :meth:`TarFile.add`::",
+    "previous": "Så här skapar du ett arkiv och återställer användarinformationen med parametern *filter* i :meth:`TarFile.add`::",
+    "proposal": "Så här skapar du ett arkiv och återställer användarinformationen med parametern *filter* i :meth:`TarFile.add`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:ef1b4359439a3d91545529536027bdf8:l:sv",
+    "source": "Supported tar formats",
+    "previous": "Tar-format som stöds",
+    "proposal": "Tar-format som stöds",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:d535992d7210998c115708facdffe9ad:l:sv",
+    "source": "The POSIX.1-1988 ustar format (:const:`USTAR_FORMAT`). It supports filenames up to a length of at best 256 characters and linknames up to 100 characters. The maximum file size is 8 GiB. This is an old and limited but widely supported format.",
+    "previous": "POSIX.1-1988 ustar-format (:const:`USTAR_FORMAT`). Det stöder filnamn upp till en längd av 256 tecken och länknamn upp till 100 tecken. Den maximala filstorleken är 8 GiB. Det här är ett gammalt och begränsat format som dock har brett stöd.",
+    "proposal": "POSIX.1-1988 ustar-format (:const:`USTAR_FORMAT`). Det stöder filnamn på högst 256 tecken och länknamn upp till 100 tecken. Den maximala filstorleken är 8 GiB. Det här är ett gammalt och begränsat format som dock har brett stöd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:15e52e97ef2c578650e6d05ff79b1b8d:l:sv",
+    "source": "The POSIX.1-2001 pax format (:const:`PAX_FORMAT`). It is the most flexible format with virtually no limits. It supports long filenames and linknames, large files and stores pathnames in a portable way. Modern tar implementations, including GNU tar, bsdtar/libarchive and star, fully support extended *pax* features; some old or unmaintained libraries may not, but should treat *pax* archives as if they were in the universally supported *ustar* format. It is the current default format for new archives.",
+    "previous": "POSIX.1-2001 pax-formatet (:const:`PAX_FORMAT`). Det är det mest flexibla formatet med praktiskt taget inga begränsningar. Det stöder långa filnamn och länknamn, stora filer och lagrar sökvägsnamn på ett portabelt sätt. Moderna tar-implementeringar, inklusive GNU tar, bsdtar/libarchive och star, har fullt stöd för utökade *pax*-funktioner; vissa gamla eller ounderhållna bibliotek kanske inte har det, men bör behandla *pax*-arkiv som om de vore i det allmänt stödda *ustar*-formatet. Det är det nuvarande standardformatet för nya arkiv.",
+    "proposal": "POSIX.1-2001 pax-formatet (:const:`PAX_FORMAT`). Det är det mest flexibla formatet med praktiskt taget inga begränsningar. Det stöder långa filnamn och länknamn, stora filer och lagrar sökvägsnamn på ett portabelt sätt. Moderna tar-implementeringar, inklusive GNU tar, bsdtar/libarchive och star, har fullt stöd för utökade *pax*-funktioner; vissa gamla eller ounderhållna bibliotek kanske inte har det, men bör behandla *pax*-arkiv som om de vore i det allmänt stödda *ustar*-formatet. Det är det nuvarande standardformatet för nya arkiv.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:0ab0c006bd002ee8359787b01d1a9d2d:l:sv",
+    "source": "It extends the existing *ustar* format with extra headers for information that cannot be stored otherwise. There are two flavours of pax headers: Extended headers only affect the subsequent file header, global headers are valid for the complete archive and affect all following files. All the data in a pax header is encoded in *UTF-8* for portability reasons.",
+    "previous": "Det utökar det befintliga *ustar*-formatet med extra rubriker för information som inte kan lagras på annat sätt. Det finns två varianter av pax-rubriker: Extended headers påverkar endast efterföljande filhuvud, global headers gäller för hela arkivet och påverkar alla efterföljande filer. Alla data i en pax-header är kodade i *UTF-8* av portabilitetsskäl.",
+    "proposal": "Det utökar det befintliga *ustar*-formatet med extra rubriker för information som inte kan lagras på annat sätt. Det finns två varianter av pax-rubriker: Utökade huvuden påverkar endast efterföljande filhuvud, globala huvuden gäller för hela arkivet och påverkar alla efterföljande filer. Alla data i en pax-huvud är kodade i *UTF-8* av portabilitetsskäl.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:ae0059224b49079f8b9d59cf72a39275:l:sv",
+    "source": "There are some more variants of the tar format which can be read, but not created:",
+    "previous": "Det finns ytterligare några varianter av tar-formatet som kan läsas, men inte skapas:",
+    "proposal": "Det finns ytterligare några varianter av tar-formatet som kan läsas, men inte skapas:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:c17361dca853d11c8f2e0f6eba2dccc6:l:sv",
+    "source": "The ancient V7 format. This is the first tar format from Unix Seventh Edition, storing only regular files and directories. Names must not be longer than 100 characters, there is no user/group name information. Some archives have miscalculated header checksums in case of fields with non-ASCII characters.",
+    "previous": "Det gamla V7-formatet. Detta är det första tar-formatet från Unix Seventh Edition, som endast lagrar vanliga filer och kataloger. Namnen får inte vara längre än 100 tecken, det finns ingen information om användar-/gruppnamn. Vissa arkiv har felberäknat kontrollsummor för rubriker i fält med icke-ASCII-tecken.",
+    "proposal": "Det gamla V7-formatet. Detta är det första tar-formatet från Unix Seventh Edition, som endast lagrar vanliga filer och kataloger. Namnen får inte vara längre än 100 tecken, det finns ingen information om användar-/gruppnamn. Vissa arkiv har felberäknade kontrollsummor för huvuden i fält med icke-ASCII-tecken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--tarfile:s:ce74a3ffd1142c4cba99a566fc37e979:l:sv",
+    "source": "The SunOS tar extended format. This format is a variant of the POSIX.1-2001 pax format, but is not compatible.",
+    "previous": "Det utökade SunOS tar-formatet. Detta format är en variant av POSIX.1-2001 pax-formatet, men är inte kompatibelt.",
+    "proposal": "Det utökade SunOS tar-formatet. Detta format är en variant av POSIX.1-2001 pax-formatet, men är inte kompatibelt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
