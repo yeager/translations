@@ -1,0 +1,13 @@
+[Unit]
+Description=Local Qwen inference for active DDTP Malin reviews
+After=network.target
+StopWhenUnneeded=yes
+
+[Service]
+Type=simple
+Environment=LD_LIBRARY_PATH=%h/.local/share/qwen-local/lib
+ExecStart=%h/.local/share/qwen-local/llama-server -m %h/.local/share/qwen-local/qwen3-4b-instruct-q4_k_m.gguf --alias qwen3-local --host 127.0.0.1 --port 8081 -t 8 -c 4096 -np 1 -b 256 -ub 128 --cache-ram 256
+MemoryHigh=5G
+MemoryMax=6G
+Restart=on-failure
+RestartSec=5
