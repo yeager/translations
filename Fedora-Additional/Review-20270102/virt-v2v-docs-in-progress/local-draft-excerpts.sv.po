@@ -2863,6 +2863,489 @@ msgid "C<user@>"
 msgstr "C<user@>"
 
 #. type: textblock
+#: docs/virt-v2v-input-vmware.pod:486
+msgid "is the (optional, but recommended) user to connect as."
+msgstr "är användaren att ansluta som (valfritt men rekommenderat)."
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:488
+msgid ""
+"If the username contains a backslash (eg. C<DOMAIN\\USER>) then you will "
+"need to URI-escape that character using C<%5c>: C<DOMAIN%5cUSER> (5c is the "
+"hexadecimal ASCII code for backslash.)  Other punctuation may also have to "
+"be escaped."
+msgstr ""
+"Om användarnamnet innehåller ett omvänt snedstreck (till exempel "
+"C<DOMAIN\\USER>) måste du URI-koda tecknet med C<%5c>: C<DOMAIN%5cUSER> (5c "
+"är den hexadecimala ASCII-koden för omvänt snedstreck). Även andra "
+"skiljetecken kan behöva kodas."
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:493
+msgid ""
+"The user's password must be supplied in a local file using the separate "
+"I<-ip> parameter."
+msgstr ""
+"Användarens lösenord måste anges i en lokal fil med det separata "
+"alternativet I<-ip>."
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:498
+msgid "is the vCenter Server (I<not> hypervisor)."
+msgstr "är vCenter-servern (I<inte> hypervisorn)."
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:502
+msgid "is the name of the datacenter."
+msgstr "är datacentrets namn."
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:504
+msgid ""
+"If the name contains a space, replace it with the URI-escape code C<%20>."
+msgstr ""
+"Om namnet innehåller ett blanksteg ersätter du det med URI-koden C<%20>."
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:509
+msgid "is the name of the ESXi hypervisor running the guest."
+msgstr "är namnet på ESXi-hypervisorn som kör gästen."
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:513
+msgid ""
+"If the VMware deployment is using folders, then these may need to be added "
+"to the URI, eg:"
+msgstr ""
+"Om VMware-miljön använder mappar kan du behöva lägga till dem i URI:n, till "
+"exempel:"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:518
+msgid ""
+"For full details of libvirt URIs, see: L<http://libvirt.org/drvesx.html>"
+msgstr ""
+"Fullständig information om libvirt-URI:er finns på "
+"L<http://libvirt.org/drvesx.html>."
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:520
+msgid "Typical errors from libvirt / virsh when the URI is wrong include:"
+msgstr "Vanliga fel från libvirt/virsh när URI:n är felaktig är"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:526
+msgid "Could not find datacenter specified in [...]"
+msgstr "Kunde inte hitta det angivna datacentret [...]"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:530
+msgid "Could not find compute resource specified in [...]"
+msgstr "Kunde inte hitta den angivna beräkningsresursen i [...]"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:534
+msgid "Path [...] does not specify a compute resource"
+msgstr "Sökvägen [...] anger ingen beräkningsresurs"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:538
+msgid "Path [...] does not specify a host system"
+msgstr "Sökvägen [...] anger inget värdsystem"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:542
+msgid "Could not find host system specified in [...]"
+msgstr "Kunde inte hitta det angivna värdsystemet i [...]"
+
+#. type: =head2
+#: docs/virt-v2v-input-vmware.pod:546
+msgid "vCenter: Test libvirt connection to vCenter"
+msgstr "vCenter: Testa libvirt-anslutningen till vCenter"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:548
+msgid ""
+"Use the L<virsh(1)> command to list the guests on the vCenter Server like "
+"this:"
+msgstr ""
+"Använd kommandot L<virsh(1)> för att lista gästerna på vCenter-servern så "
+"här:"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:575
+msgid ""
+"B<If the above commands do not work, then virt-v2v is not going to work "
+"either>.  Fix your libvirt configuration and/or your VMware vCenter Server "
+"before continuing."
+msgstr ""
+"B<Om kommandona ovan inte fungerar kommer virt-v2v inte heller att fungera>."
+" Rätta libvirt-konfigurationen eller VMware vCenter-servern, eller båda, "
+"innan du fortsätter."
+
+#. type: =head2
+#: docs/virt-v2v-input-vmware.pod:579
+msgid "vCenter: Supplying the password"
+msgstr "vCenter: Ange lösenordet"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:581
+msgid ""
+"The vCenter password (usually for the root account, or the account specified"
+" by C<user@> in the vpx URL) has to be written to a local file, and the name"
+" of that file specified on the virt-v2v command line using I<-ip "
+"passwordfile>."
+msgstr ""
+"vCenter-lösenordet (vanligtvis för root-kontot eller det konto som anges med"
+" C<user@> i vpx-URL:en) måste skrivas till en lokal fil. Ange filnamnet på "
+"virt-v2v-kommandoraden med I<-ip passwordfile>."
+
+#. type: =head2
+#: docs/virt-v2v-input-vmware.pod:586
+msgid "vCenter: Importing a guest"
+msgstr "vCenter: Importera en gäst"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:588
+msgid "To import a particular guest from vCenter Server, do:"
+msgstr "Kör följande för att importera en viss gäst från vCenter-servern:"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:595
+msgid ""
+"where C<Windows 2003> is the name of the guest (which must be shut down)."
+msgstr "där C<Windows 2003> är namnet på gästen (som måste vara avstängd)."
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:598 docs/virt-v2v-input-xen.pod:115
+msgid ""
+"In this case the output flags are set to write the converted guest to a "
+"temporary directory as this is just an example, but you can also write to "
+"libvirt or any other supported target."
+msgstr ""
+"I det här fallet anger utdataalternativen att den konverterade gästen ska "
+"skrivas till en tillfällig katalog, eftersom det bara är ett exempel. Du kan"
+" också skriva till libvirt eller något annat mål som stöds."
+
+#. type: =head2
+#: docs/virt-v2v-input-vmware.pod:602
+msgid "vCenter: Non-administrator role"
+msgstr "vCenter: Roll utan administratörsbehörighet"
+
+#. type: verbatim
+#: docs/virt-v2v-input-vmware.pod:624
+#, no-wrap
+msgid ""
+" Sessions:\n"
+"  - Validate session\n"
+" \n"
+msgstr ""
+" Sessions:\n"
+"  - Validate session\n"
+" \n"
+
+#. type: =head2
+#: docs/virt-v2v-input-vmware.pod:641
+msgid "vCenter: Firewall and proxy settings"
+msgstr "vCenter: Brandväggs- och proxyinställningar"
+
+#. type: =head3
+#: docs/virt-v2v-input-vmware.pod:643
+msgid "vCenter: Ports"
+msgstr "vCenter: Portar"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:645
+msgid ""
+"If there is a firewall between the virt-v2v conversion server and the "
+"vCenter server, then you will need to open port 443 (https) and port 5480."
+msgstr ""
+"Om det finns en brandvägg mellan virt-v2v-konverteringsservern och vCenter-"
+"servern behöver du öppna port 443 (https) och port 5480."
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:649
+msgid ""
+"Port 443 is used to copy the guest disk image(s).  Port 5480 is used to "
+"query vCenter for guest metadata."
+msgstr ""
+"Port 443 används för att kopiera gästens diskavbildningar. Port 5480 används"
+" för att fråga vCenter efter gästmetadata."
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:652
+msgid ""
+"These port numbers are only the defaults.  It is possible to reconfigure "
+"vCenter to use other port numbers.  In that case you would need to specify "
+"those ports in the C<vpx://> URI.  See L</vCenter: URI> above."
+msgstr ""
+"Dessa portnummer är bara standardvärden. Du kan konfigurera vCenter så att "
+"andra portnummer används. Då behöver du ange portarna i C<vpx://>-URI:n. Se "
+"L</vCenter: URI> ovan."
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:657
+msgid ""
+"These ports only apply to virt-v2v conversions.  You may have to open other "
+"ports for other vCenter functionality, for example the web user interface.  "
+"VMware documents the required ports for vCenter in their online "
+"documentation."
+msgstr ""
+"Dessa portar gäller bara virt-v2v-konverteringar. För andra vCenter-"
+"funktioner, till exempel webbgränssnittet, kan du behöva öppna andra portar."
+" VMware beskriver vilka portar som krävs för vCenter i sin nätdokumentation."
+
+#. type: verbatim
+#: docs/virt-v2v-input-vmware.pod:662
+#, no-wrap
+msgid ""
+" ┌────────────┐   port 443 ┌────────────┐        ┌────────────┐\n"
+" │ virt-v2v   │────────────▶ vCenter    │────────▶ ESXi       │\n"
+" │ conversion │────────────▶ server     │        │ hypervisor │\n"
+" │ server     │  port 5480 │            │        │   ┌─────┐  │\n"
+" └────────────┘            └────────────┘        │   │guest│  │\n"
+"                                                 └───┴─────┴──┘\n"
+"\n"
+msgstr ""
+" ┌────────────┐   port 443 ┌────────────┐        ┌────────────┐\n"
+" │ virt-v2v   │────────────▶ vCenter    │────────▶ ESXi       │\n"
+" │ konverter. │────────────▶ server     │        │ hypervisor │\n"
+" │ server     │  port 5480 │            │        │   ┌─────┐  │\n"
+" └────────────┘            └────────────┘        │   │gäst │  │\n"
+"                                                 └───┴─────┴──┘\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:669
+msgid ""
+"(In the diagram above the arrows show the direction in which the TCP "
+"connection is initiated, I<not> necessarily the direction of data transfer.)"
+msgstr ""
+"(I diagrammet ovan visar pilarna i vilken riktning TCP-anslutningen "
+"initieras, I<inte> nödvändigtvis riktningen för dataöverföringen.)"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:673
+msgid ""
+"Virt-v2v itself does not connect directly to the ESXi hypervisor containing "
+"the guest.  However vCenter connects to the hypervisor and forwards the "
+"information, so if you have a firewall between vCenter and its hypervisors "
+"you may need to open additional ports (consult VMware documentation)."
+msgstr ""
+"Virt-v2v ansluter inte självt direkt till ESXi-hypervisorn där gästen finns."
+" vCenter ansluter däremot till hypervisorn och vidarebefordrar "
+"informationen. Om du har en brandvägg mellan vCenter och dess hypervisorer "
+"kan du behöva öppna ytterligare portar. Se VMware:s dokumentation."
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:679
+msgid ""
+"The proxy environment variables (C<https_proxy>, C<all_proxy>, C<no_proxy>, "
+"C<HTTPS_PROXY>, C<ALL_PROXY> and C<NO_PROXY>) are B<ignored> when doing "
+"vCenter conversions."
+msgstr ""
+"Proxyvariablerna i miljön (C<https_proxy>, C<all_proxy>, C<no_proxy>, "
+"C<HTTPS_PROXY>, C<ALL_PROXY> och C<NO_PROXY>) B<ignoreras> vid vCenter-"
+"konverteringar."
+
+#. type: =head2
+#: docs/virt-v2v-input-vmware.pod:683
+msgid "vCenter: SSL/TLS certificate problems"
+msgstr "vCenter: Problem med SSL/TLS-certifikat"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:685
+msgid "You may see this error:"
+msgstr "Du kan se det här felet:"
+
+#. type: verbatim
+#: docs/virt-v2v-input-vmware.pod:687
+#, no-wrap
+msgid ""
+"  CURL: Error opening file: SSL: no alternative certificate subject\n"
+"  name matches target host name\n"
+"\n"
+msgstr ""
+"  CURL: Error opening file: SSL: no alternative certificate subject\n"
+"  name matches target host name\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:690
+msgid ""
+"(You may need to enable debugging with ‘virt-v2v -v -x’ to see this "
+"message)."
+msgstr ""
+"(Du kan behöva aktivera felsökning med ”virt-v2v -v -x” för att se "
+"meddelandet.)"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:693
+msgid ""
+"This can be caused by using an IP address instead of the fully-qualified DNS"
+" domain name of the vCenter server, ie.  use "
+"C<vpx://vcenter.example.com/...> instead of C<vpx://11.22.33.44/...>"
+msgstr ""
+"Det här kan bero på att du använder en IP-adress i stället för vCenter-"
+"serverns fullständigt kvalificerade DNS-domännamn. Använd till exempel "
+"C<vpx://vcenter.example.com/...> i stället för C<vpx://11.22.33.44/...>"
+
+#. type: =head2
+#: docs/virt-v2v-input-vmware.pod:705
+msgid "vCenter: \"Out of HTTP sessions: Limited to ...\""
+msgstr "vCenter: ”Out of HTTP sessions: Limited to ...”"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:707
+msgid ""
+"VMware vCenter appears to limit HTTP sessions and in some circumstances "
+"virt-v2v may exceed this number.  You can adjust or remove the limit by "
+"editing F</etc/vmware-vpx/vpxd.cfg> on the vCenter server.  Increase the "
+"C<E<lt>maxSessionCountE<gt>> field, or set it to C<0> which makes it "
+"unlimited:"
+msgstr ""
+"VMware vCenter verkar begränsa antalet HTTP-sessioner och under vissa "
+"omständigheter kan virt-v2v överskrida gränsen. Du kan justera eller ta bort"
+" gränsen genom att redigera F</etc/vmware-vpx/vpxd.cfg> på vCenter-servern. "
+"Höj värdet i fältet C<E<lt>maxSessionCountE<gt>> eller sätt det till C<0> "
+"för att ta bort gränsen:"
+
+#. type: verbatim
+#: docs/virt-v2v-input-vmware.pod:713
+#, no-wrap
+msgid ""
+" <soap>\n"
+"   <maxSessionCount>0</maxSessionCount>\n"
+" </soap>\n"
+"\n"
+msgstr ""
+" <soap>\n"
+"   <maxSessionCount>0</maxSessionCount>\n"
+" </soap>\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:719 docs/virt-v2v-input-xen.pod:146
+#: docs/virt-v2v-output-local.pod:145 docs/virt-v2v-output-ovirt.pod:223
+#: docs/virt-v2v-release-notes-1.42.pod:213
+#: docs/virt-v2v-release-notes-2.10.pod:272
+#: docs/virt-v2v-release-notes-2.12.pod:211
+#: docs/virt-v2v-release-notes-2.4.pod:155
+#: docs/virt-v2v-release-notes-2.6.pod:182
+#: docs/virt-v2v-release-notes-2.8.pod:317
+msgid "L<virt-v2v(1)>."
+msgstr "L<virt-v2v(1)>."
+
+#. type: =head1
+#: docs/virt-v2v-input-vmware.pod:721 docs/virt-v2v-input-xen.pod:148
+#: docs/virt-v2v-output-local.pod:147 docs/virt-v2v-output-openstack.pod:233
+#: docs/virt-v2v-output-ovirt.pod:225 docs/virt-v2v-support.pod:142
+msgid "AUTHOR"
+msgstr "UPPHOVSPERSON"
+
+#. type: textblock
+#: docs/virt-v2v-input-xen.pod:3
+msgid "virt-v2v-input-xen - Using virt-v2v to convert guests from Xen"
+msgstr ""
+"virt-v2v-input-xen – Använda virt-v2v för att konvertera gäster från Xen"
+
+#. type: textblock
+#: docs/virt-v2v-input-xen.pod:13
+msgid ""
+"This page documents how to use L<virt-v2v(1)> to convert guests from RHEL 5 "
+"Xen, or SLES and OpenSUSE Xen hosts."
+msgstr ""
+"Den här sidan beskriver hur L<virt-v2v(1)> används för att konvertera gäster"
+" från RHEL 5 Xen eller Xen-värdar med SLES och openSUSE."
+
+#. type: =head1
+#: docs/virt-v2v-input-xen.pod:16
+msgid "INPUT FROM XEN"
+msgstr "INDATA FRÅN XEN"
+
+#. type: =head2
+#: docs/virt-v2v-input-xen.pod:18
+msgid "SSH authentication"
+msgstr "SSH-autentisering"
+
+#. type: textblock
+#: docs/virt-v2v-input-xen.pod:20
+msgid ""
+"You can use SSH password authentication, by supplying the name of a file "
+"containing the password to the I<-ip> option (note this option does I<not> "
+"take the password directly).  You may need to adjust F</etc/ssh/sshd_config>"
+" on the Xen server to set C<PasswordAuthentication yes>."
+msgstr ""
+"Du kan använda SSH-autentisering med lösenord genom att ange namnet på en "
+"fil med lösenordet till alternativet I<-ip>. Observera att alternativet "
+"I<inte> tar emot lösenordet direkt. Du kan behöva ändra "
+"F</etc/ssh/sshd_config> på Xen-servern så att C<PasswordAuthentication yes> "
+"anges."
+
+#. type: textblock
+#: docs/virt-v2v-input-xen.pod:73
+msgid ""
+"Note that the C<OPENSSL_CONF> environment variable will only take effect if "
+"the libvirt client library used by virt-v2v is at least version 8.6.0."
+msgstr ""
+"Observera att miljövariabeln C<OPENSSL_CONF> bara får effekt om libvirt-"
+"klientbiblioteket som virt-v2v använder har minst version 8.6.0."
+
+#. type: =head2
+#: docs/virt-v2v-input-xen.pod:77
+msgid "Test libvirt connection to remote Xen host"
+msgstr "Testa libvirt-anslutningen till en fjärransluten Xen-värd"
+
+#. type: textblock
+#: docs/virt-v2v-input-xen.pod:79
+msgid "Use the L<virsh(1)> command to list the guests on the remote Xen host:"
+msgstr ""
+"Använd kommandot L<virsh(1)> för att lista gästerna på den fjärranslutna "
+"Xen-värden:"
+
+#. type: textblock
+#: docs/virt-v2v-input-xen.pod:96
+msgid ""
+"B<If the above commands do not work, then virt-v2v is not going to work "
+"either>.  Fix your libvirt configuration or the remote server before "
+"continuing."
+msgstr ""
+"B<Om kommandona ovan inte fungerar kommer virt-v2v inte heller att fungera>."
+" Rätta libvirt-konfigurationen eller fjärrservern innan du fortsätter."
+
+#. type: =head2
+#: docs/virt-v2v-input-xen.pod:104
+msgid "Importing a guest"
+msgstr "Importera en gäst"
+
+#. type: textblock
+#: docs/virt-v2v-input-xen.pod:106
+msgid "To import a particular guest from a Xen server, do:"
+msgstr "Kör följande för att importera en viss gäst från en Xen-server:"
+
+#. type: textblock
+#: docs/virt-v2v-input-xen.pod:112
+msgid ""
+"where C<rhel49-x86_64-pv> is the name of the guest (which must be shut "
+"down)."
+msgstr ""
+"där C<rhel49-x86_64-pv> är namnet på gästen (som måste vara avstängd)."
+
+#. type: =head2
+#: docs/virt-v2v-input-xen.pod:119
+msgid "Xen or ssh conversions from block devices"
+msgstr "Xen- eller SSH-konverteringar från blockenheter"
+
+#. type: textblock
+#: docs/virt-v2v-input-xen.pod:121
+msgid ""
+"Currently virt-v2v cannot directly access a Xen guest (or any guest located "
+"remotely over ssh) if that guest’s disks are located on host block devices."
+msgstr ""
+"För närvarande kan virt-v2v inte komma åt en Xen-gäst direkt, eller någon "
+"annan gäst via SSH, om gästens diskar finns på blockenheter på värden."
+
+#. type: textblock
 #: docs/virt-v2v-output-openstack.pod:115
 msgid ""
 "If you need to copy F<overcloudrc> to another machine, check if it "
