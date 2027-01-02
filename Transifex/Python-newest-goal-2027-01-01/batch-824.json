@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:b8faccb660bb43762b3df18d3375b4e9:l:sv",
+    "source": "Raw I/O (also called *unbuffered I/O*) is generally used as a low-level building-block for binary and text streams; it is rarely useful to directly manipulate a raw stream from user code.  Nevertheless, you can create a raw stream by opening a file in binary mode with buffering disabled::",
+    "previous": "Raw I/O (även kallat *obuffrad I/O*) används i allmänhet som en lågnivåbyggsten för binära strömmar och textströmmar; det är sällan användbart att direkt manipulera en raw stream från användarkod.  Du kan dock skapa en rå ström genom att öppna en fil i binärt läge med buffring inaktiverad::",
+    "proposal": "Rå I/O (även kallad *obuffrad I/O*) används vanligen som en byggsten på låg nivå för binära strömmar och textströmmar. Det är sällan användbart att hantera en rå ström direkt från användarkod. Du kan ändå skapa en rå ström genom att öppna en fil i binärt läge med buffring avstängd::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:c36515a8df569c6dda4c8f9e0b85fd95:l:sv",
+    "source": "f = open(\"myfile.jpg\", \"rb\", buffering=0)",
+    "previous": "f = open(\"myfile.jpg\", \"rb\", buffring=0)",
+    "proposal": "f = open(\"myfile.jpg\", \"rb\", buffering=0)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:503cf877504350977f3bcb4b0bfbd80e:l:sv",
+    "source": "The raw stream API is described in detail in the docs of :class:`RawIOBase`.",
+    "previous": "API:et för råa strömmar beskrivs i detalj i dokumentationen för :class:`RawIOBase`.",
+    "proposal": "API:et för råa strömmar beskrivs i detalj i dokumentationen för :class:`RawIOBase`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:daf456c67d1f461321543d8f17c25094:l:sv",
+    "source": ":ref:`utf8-mode`",
+    "previous": ":ref:`utf8-mode`",
+    "proposal": ":ref:`utf8-mode`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:9ef593c8fb7143c5d8430e8d19cafc08:l:sv",
+    "source": "Opt-in EncodingWarning",
+    "previous": "Opt-in-kodningVarning",
+    "proposal": "EncodingWarning på begäran",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:df92794a2019f68e4bd06aa2cc575ba7:l:sv",
+    "source": "See :pep:`597` for more details.",
+    "previous": "Se :pep:`597` för mer information.",
+    "proposal": "Se :pep:`597` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:f0ef17ddec6fbb78ef2a8a30faf7fc6c:l:sv",
+    "source": "If you are providing an API that uses :func:`open` or :class:`TextIOWrapper` and passes ``encoding=None`` as a parameter, you can use :func:`text_encoding` so that callers of the API will emit an :exc:`EncodingWarning` if they don't pass an ``encoding``. However, please consider using UTF-8 by default (i.e. ``encoding=\"utf-8\"``) for new APIs.",
+    "previous": "Om du tillhandahåller ett API som använder :func:`open` eller :class:`TextIOWrapper` och skickar ``encoding=None`` som en parameter, kan du använda :func:`text_encoding` så att anropare av API:et skickar en :exc:`EncodingWarning` om de inte skickar en ``encoding``. Överväg dock att använda UTF-8 som standard (d.v.s. ``encoding=\"utf-8\"``) för nya API:er.",
+    "proposal": "Om du tillhandahåller ett API som använder :func:`open` eller :class:`TextIOWrapper` och skickar `encoding=None` som parameter kan du använda :func:`text_encoding` så att den som anropar API:et får en :exc:`EncodingWarning` om ingen `encoding` anges. Överväg dock att använda UTF-8 som standard (dvs. `encoding=\"utf-8\"`) för nya API:er.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:c54a4a58159a7dc65eef7cf22ee5ccdc:l:sv",
+    "source": "An int containing the default buffer size used by the module's buffered I/O classes.  :func:`open` uses the file's blksize (as obtained by :func:`os.stat`) if possible.",
+    "previous": "Ett int som innehåller den standardbuffertstorlek som används av modulens buffrade I/O-klasser. :func:`open` använder filens blksize (som erhålls av :func:`os.stat`) om möjligt.",
+    "proposal": "Ett heltal som anger standardstorleken på bufferten för modulens buffrade I/O-klasser. :func:`open` använder om möjligt filens blksize (som hämtas med :func:`os.stat`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:0294d09abdad21757e3f109a5601bb89:l:sv",
+    "source": "This is an alias for the builtin :func:`open` function.",
+    "previous": "Detta är ett alias för den inbyggda funktionen :func:`open`.",
+    "proposal": "Detta är ett alias för den inbyggda funktionen :func:`open`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:ee93bd5e042b27a89ea459a4dc765f39:l:sv",
+    "source": "This function raises an :ref:`auditing event <auditing>` ``open`` with arguments *path*, *mode* and *flags*. The *mode* and *flags* arguments may have been modified or inferred from the original call.",
+    "previous": "Denna funktion genererar en :ref:`auditing event <auditing>` ``open`` med argumenten *path*, *mode* och *flags*. Argumenten *mode* och *flags* kan ha modifierats eller härleds från det ursprungliga anropet.",
+    "proposal": "Denna funktion ger upphov till en :ref:`auditing event <auditing>` `open` med argumenten *path*, *mode* och *flags*. Argumenten *mode* och *flags* kan ha ändrats eller härletts från det ursprungliga anropet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:fadcb34281df0a69a498b6b6c95a44ba:l:sv",
+    "source": "Opens the provided file with mode ``'rb'``. This function should be used when the intent is to treat the contents as executable code.",
+    "previous": "Öppnar den angivna filen med läget ``'rb'``. Denna funktion bör användas när avsikten är att behandla innehållet som körbar kod.",
+    "proposal": "Öppnar den angivna filen med läget ``'rb'``. Denna funktion bör användas när avsikten är att behandla innehållet som körbar kod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:b48d5a33f965a152a549b0e9725d2c27:l:sv",
+    "source": "*path* should be a :class:`str` and an absolute path.",
+    "previous": "*path* ska vara en :class:`str` och en absolut sökväg.",
+    "proposal": "*path* ska vara en :class:`str` och en absolut sökväg.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:8696a95b36f4471c75c568c0f7fcdcd9:l:sv",
+    "source": "The behavior of this function may be overridden by an earlier call to the :c:func:`PyFile_SetOpenCodeHook`. However, assuming that *path* is a :class:`str` and an absolute path, ``open_code(path)`` should always behave the same as ``open(path, 'rb')``. Overriding the behavior is intended for additional validation or preprocessing of the file.",
+    "previous": "Den här funktionens beteende kan åsidosättas av ett tidigare anrop till :c:func:`PyFile_SetOpenCodeHook`. Men om man antar att *path* är en :class:`str` och en absolut sökväg, bör ``open_code(path)`` alltid bete sig på samma sätt som ``open(path, 'rb')``. Åsidosättande av beteendet är avsett för ytterligare validering eller förbehandling av filen.",
+    "proposal": "Den här funktionens beteende kan åsidosättas av ett tidigare anrop till :c:func:`PyFile_SetOpenCodeHook`. Men om man antar att *path* är en :class:`str` och en absolut sökväg, bör ``open_code(path)`` alltid bete sig på samma sätt som ``open(path, 'rb')``. Åsidosättande av beteendet är avsett för ytterligare validering eller förbehandling av filen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:784bba305101cb29a8d29f8a3294450c:l:sv",
+    "source": "This is a helper function for callables that use :func:`open` or :class:`TextIOWrapper` and have an ``encoding=None`` parameter.",
+    "previous": "Detta är en hjälpfunktion för anropsbara filer som använder :func:`open` eller :class:`TextIOWrapper` och som har en ``encoding=None`` parameter.",
+    "proposal": "Detta är en hjälpfunktion för anropsbara objekt som använder :func:`open` eller :class:`TextIOWrapper` och har en `encoding=None`-parameter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:95a753eb314ea12a4552662ef8db9c8f:l:sv",
+    "source": "This function returns *encoding* if it is not ``None``. Otherwise, it returns ``\"locale\"`` or ``\"utf-8\"`` depending on :ref:`UTF-8 Mode <utf8-mode>`.",
+    "previous": "Denna funktion returnerar *encoding* om den inte är ``None``. Annars returnerar den ``\"locale\"`` eller ``\"utf-8\"`` beroende på :ref:`UTF-8 Mode <utf8-mode>`.",
+    "proposal": "Denna funktion returnerar *encoding* om den inte är ``None``. Annars returnerar den ``\"locale\"`` eller ``\"utf-8\"`` beroende på :ref:`UTF-8 Mode <utf8-mode>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:20f9e51ab7ce9795d95be6e6a06df064:l:sv",
+    "source": "This function emits an :class:`EncodingWarning` if :data:`sys.flags.warn_default_encoding <sys.flags>` is true and *encoding* is ``None``. *stacklevel* specifies where the warning is emitted. For example::",
+    "previous": "Denna funktion skickar ut en :class:`EncodingWarning` om :data:`sys.flags.warn_default_encoding <sys.flags>` är true och *encoding* är ``None``. *stacklevel* anger varifrån varningen skickas. Till exempel::",
+    "proposal": "Denna funktion skickar ut en :class:`EncodingWarning` om :data:`sys.flags.warn_default_encoding <sys.flags>` är true och *encoding* är ``None``. *stacklevel* anger varifrån varningen skickas. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:117cb94212b8f78e916639c0a583b1cf:l:sv",
+    "source": "In this example, an :class:`EncodingWarning` is emitted for the caller of ``read_text()``.",
+    "previous": "I det här exemplet skickas en :class:`EncodingWarning` ut till den som anropar ``read_text()``.",
+    "proposal": "I det här exemplet skickas en :class:`EncodingWarning` ut till den som anropar ``read_text()``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:5b9bf2fff21935e38b42b6e9ad44c89a:l:sv",
+    "source": "See :ref:`io-text-encoding` for more information.",
+    "previous": "Se :ref:`io-text-encoding` för mer information.",
+    "proposal": "Se :ref:`io-text-encoding` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:5a1f9cd6c00cff98aea46a120980c327:l:sv",
+    "source": ":func:`text_encoding` returns \"utf-8\" when UTF-8 mode is enabled and *encoding* is ``None``.",
+    "previous": ":func:`text_encoding` returnerar \"utf-8\" när UTF-8-läget är aktiverat och *encoding* är ``None``.",
+    "proposal": ":func:`text_encoding` returnerar \"utf-8\" när UTF-8-läget är aktiverat och *encoding* är ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:cc54c59739fa5ff72b21032b50291927:l:sv",
+    "source": "This is a compatibility alias for the builtin :exc:`BlockingIOError` exception.",
+    "previous": "Detta är ett kompatibilitetsalias för det inbyggda undantaget :exc:`BlockingIOError`.",
+    "proposal": "Detta är ett kompatibilitetsalias för det inbyggda undantaget :exc:`BlockingIOError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:54e3693c5fb053ad14c79edb8c3cf33d:l:sv",
+    "source": "An exception inheriting :exc:`OSError` and :exc:`ValueError` that is raised when an unsupported operation is called on a stream.",
+    "previous": "Ett undantag som ärver :exc:`OSError` och :exc:`ValueError` och som uppstår när en operation som inte stöds anropas på en stream.",
+    "proposal": "Ett undantag som ärver från :exc:`OSError` och :exc:`ValueError` och reses när en operation som inte stöds anropas på en ström.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:a6fd1bde755cb77ec5f99b588db4b781:l:sv",
+    "source": "contains the standard IO streams: :data:`sys.stdin`, :data:`sys.stdout`, and :data:`sys.stderr`.",
+    "previous": "innehåller de vanliga IO-strömmarna: :data:`sys.stdin`, :data:`sys.stdout` och :data:`sys.stderr`.",
+    "proposal": "innehåller de vanliga IO-strömmarna: :data:`sys.stdin`, :data:`sys.stdout` och :data:`sys.stderr`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:970bce3bb610b0a183a478dca6758de5:l:sv",
+    "source": "Class hierarchy",
+    "previous": "Klasshierarki",
+    "proposal": "Klasshierarki",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:933d4b45a793b716ffc7b3d25e087cdf:l:sv",
+    "source": "The implementation of I/O streams is organized as a hierarchy of classes.  First :term:`abstract base classes <abstract base class>` (ABCs), which are used to specify the various categories of streams, then concrete classes providing the standard stream implementations.",
+    "previous": "Implementeringen av I/O-strömmar är organiserad som en hierarki av klasser.  Först :term:`abstrakta basklasser <abstract base class>` (ABC), som används för att specificera de olika kategorierna av strömmar, sedan konkreta klasser som tillhandahåller standardimplementeringarna av strömmar.",
+    "proposal": "Implementeringen av I/O-strömmar är organiserad som en hierarki av klasser.  Först :term:`abstrakta basklasser <abstract base class>` (ABC), som används för att specificera de olika kategorierna av strömmar, sedan konkreta klasser som tillhandahåller standardimplementeringarna av strömmar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:db3460a5d750b4af8c83ca1f9b4215ff:l:sv",
+    "source": "The abstract base classes also provide default implementations of some methods in order to help implementation of concrete stream classes.  For example, :class:`BufferedIOBase` provides unoptimized implementations of :meth:`!readinto` and :meth:`!readline`.",
+    "previous": "De abstrakta basklasserna tillhandahåller också standardimplementeringar av vissa metoder för att underlätta implementeringen av konkreta strömklasser.  Till exempel ger :class:`BufferedIOBase` ooptimerade implementationer av :meth:`!readinto` och :meth:`!readline`.",
+    "proposal": "De abstrakta basklasserna tillhandahåller också standardimplementeringar av vissa metoder för att underlätta implementeringen av konkreta strömklasser.  Till exempel ger :class:`BufferedIOBase` ooptimerade implementationer av :meth:`!readinto` och :meth:`!readline`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:7f36f030d766c64ddf0ddf1119ab0282:l:sv",
+    "source": "At the top of the I/O hierarchy is the abstract base class :class:`IOBase`.  It defines the basic interface to a stream.  Note, however, that there is no separation between reading and writing to streams; implementations are allowed to raise :exc:`UnsupportedOperation` if they do not support a given operation.",
+    "previous": "Överst i I/O-hierarkin finns den abstrakta basklassen :class:`IOBase`.  Den definierar det grundläggande gränssnittet till en stream.  Observera dock att det inte finns någon åtskillnad mellan att läsa och skriva till strömmar; implementationer får höja :exc:`UnsupportedOperation` om de inte stöder en viss operation.",
+    "proposal": "Överst i I/O-hierarkin finns den abstrakta basklassen :class:`IOBase`. Den definierar det grundläggande gränssnittet för en ström. Observera dock att ingen åtskillnad görs mellan läsning från och skrivning till strömmar. Implementationer får resa :exc:`UnsupportedOperation` om de inte stöder en viss operation.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:10b241d5b88d0b3444736081f8981692:l:sv",
+    "source": "The :class:`RawIOBase` ABC extends :class:`IOBase`.  It deals with the reading and writing of bytes to a stream.  :class:`FileIO` subclasses :class:`RawIOBase` to provide an interface to files in the machine's file system.",
+    "previous": "ABC:n :class:`RawIOBase` utökar :class:`IOBase`.  Den hanterar läsning och skrivning av bytes till en ström. :class:`FileIO` subklassar :class:`RawIOBase` för att tillhandahålla ett gränssnitt till filer i maskinens filsystem.",
+    "proposal": "ABC:n :class:`RawIOBase` utökar :class:`IOBase`. Den hanterar läsning och skrivning av byte till en ström. :class:`FileIO` ärver från :class:`RawIOBase` för att tillhandahålla ett gränssnitt till filer i maskinens filsystem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:4d5cca354a86ee8870bb52566d72251e:l:sv",
+    "source": "The :class:`BufferedIOBase` ABC extends :class:`IOBase`.  It deals with buffering on a raw binary stream (:class:`RawIOBase`).  Its subclasses, :class:`BufferedWriter`, :class:`BufferedReader`, and :class:`BufferedRWPair` buffer raw binary streams that are writable, readable, and both readable and writable, respectively. :class:`BufferedRandom` provides a buffered interface to seekable streams. Another :class:`BufferedIOBase` subclass, :class:`BytesIO`, is a stream of in-memory bytes.",
+    "previous": "ABC för :class:`BufferedIOBase` utökar :class:`IOBase`.  Den hanterar buffring på en rå binär ström (:class:`RawIOBase`).  Dess underklasser :class:`BufferedWriter`, :class:`BufferedReader` och :class:`BufferedRWPair` buffrar råa binära strömmar som är skrivbara, läsbara respektive både läsbara och skrivbara. :class:`BufferedRandom` ger ett buffrat gränssnitt till sökbara strömmar. En annan underklass till :class:`BufferedIOBase`, :class:`BytesIO`, är en ström av bytes i minnet.",
+    "proposal": "ABC:n :class:`BufferedIOBase` utökar :class:`IOBase`. Den hanterar buffring av en rå binär ström (:class:`RawIOBase`). Dess underklasser :class:`BufferedWriter`, :class:`BufferedReader` och :class:`BufferedRWPair` buffrar råa binära strömmar som är skrivbara, läsbara respektive både läsbara och skrivbara. :class:`BufferedRandom` ger ett buffrat gränssnitt till strömmar som stöder sökning. En annan underklass till :class:`BufferedIOBase`, :class:`BytesIO`, är en ström av byte i minnet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:c9017ddf3512f1e6f868557515451747:l:sv",
+    "source": "The :class:`TextIOBase` ABC extends :class:`IOBase`.  It deals with streams whose bytes represent text, and handles encoding and decoding to and from strings.  :class:`TextIOWrapper`, which extends :class:`TextIOBase`, is a buffered text interface to a buffered raw stream (:class:`BufferedIOBase`).  Finally, :class:`StringIO` is an in-memory stream for text.",
+    "previous": "ABC:s :class:`TextIOBase` utökar :class:`IOBase`.  Den hanterar strömmar vars bytes representerar text och hanterar kodning och avkodning till och från strängar. :class:`TextIOWrapper`, som utökar :class:`TextIOBase`, är ett buffrat textgränssnitt till en buffrad råström (:class:`BufferedIOBase`).  Slutligen är :class:`StringIO` en minnesbaserad ström för text.",
+    "proposal": "ABC:n :class:`TextIOBase` utökar :class:`IOBase`. Den hanterar strömmar vars byte representerar text och sköter kodning och avkodning till och från strängar. :class:`TextIOWrapper`, som utökar :class:`TextIOBase`, är ett buffrat textgränssnitt till en buffrad råström (:class:`BufferedIOBase`). Slutligen är :class:`StringIO` en textström i minnet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:7cc9852a181860baba10807789bf8b32:l:sv",
+    "source": "Argument names are not part of the specification, and only the arguments of :func:`open` are intended to be used as keyword arguments.",
+    "previous": "Argumentnamn är inte en del av specifikationen, och endast argumenten i :func:`open` är avsedda att användas som nyckelordsargument.",
+    "proposal": "Argumentnamn är inte en del av specifikationen, och endast argumenten i :func:`open` är avsedda att användas som nyckelordsargument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:2a2cf9584c16f71762469bd32f5fce2a:l:sv",
+    "source": "ABC",
+    "previous": "ABC",
+    "proposal": "ABC",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:5bff6c7c2bdee93416cfa11a5c837fe9:l:sv",
+    "source": "Inherits",
+    "previous": "Ärver",
+    "proposal": "Ärver",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:692fc74c6c15356eef6ea4e4eb579146:l:sv",
+    "source": "Stub Methods",
+    "previous": "Stubbmetoder",
+    "proposal": "Stubbmetoder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:4bcd7e0b8a87f48a450c972798f69c0b:l:sv",
+    "source": "Mixin Methods and Properties",
+    "previous": "Mixin-metoder och -egenskaper",
+    "proposal": "Mixin-metoder och -egenskaper",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:5c84dc8940eec80b8090cb9361a7126b:l:sv",
+    "source": "``fileno``, ``seek``, and ``truncate``",
+    "previous": "``fileno``, ``seek`` och ``truncate``",
+    "proposal": "``fileno``, ``seek`` och ``truncate``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:bc6cdfbb7648469ff1ab71e85ca69a08:l:sv",
+    "source": "``close``, ``closed``, ``__enter__``, ``__exit__``, ``flush``, ``isatty``, ``__iter__``, ``__next__``, ``readable``, ``readline``, ``readlines``, ``seekable``, ``tell``, ``writable``, and ``writelines``",
+    "previous": "``close``, ``closed``, ``__enter__``, ``__exit__``, ``flush``, ``isatty``, ``__iter__``, ``__next__``, ``readable``, ``readline``, ``readlines``, ``seekable``, ``tell``, ``writable`` och ``writelines``",
+    "proposal": "``close``, ``closed``, ``__enter__``, ``__exit__``, ``flush``, ``isatty``, ``__iter__``, ``__next__``, ``readable``, ``readline``, ``readlines``, ``seekable``, ``tell``, ``writable`` och ``writelines``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:a38f5a5fde5a14e6b8a4efba491b73a3:l:sv",
+    "source": "``readinto`` and ``write``",
+    "previous": "\"läsa in i\" och \"skriva in i",
+    "proposal": "``readinto`` and ``write``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:3e3812d055d874e7210c3f8d0c49ca90:l:sv",
+    "source": "Inherited :class:`IOBase` methods, ``read``, and ``readall``",
+    "previous": "Ärvde :class:`IOBase`\\-metoder, ``read`` och ``readall``",
+    "proposal": "Ärvda :class:`IOBase`-metoder, `read` och `readall`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:88e4fd3efd3415a99a9b47d7fb9473f2:l:sv",
+    "source": "``detach``, ``read``, ``read1``, and ``write``",
+    "previous": "``detach``, ``read``, ``read1`` och ``write``",
+    "proposal": "``detach``, ``read``, ``read1`` och ``write``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:e5ff59b817f4971747c8b25c5235a89e:l:sv",
+    "source": "Inherited :class:`IOBase` methods, ``readinto``, and ``readinto1``",
+    "previous": "Ärvda :class:`IOBase`\\-metoder, ``readinto`` och ``readinto1``",
+    "proposal": "Ärvda :class:`IOBase`\\-metoder, ``readinto`` och ``readinto1``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
