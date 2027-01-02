@@ -1,0 +1,1 @@
+Contextual review of 2700–2749. Three translation entries clarified. Commands and links preserved. Automated checks cover changed entries; full catalog passes msgfmt with header warnings. Weblate submission pending.
