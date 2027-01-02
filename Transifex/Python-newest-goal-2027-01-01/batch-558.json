@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:6322e678224641857338b5a883488a79:l:sv",
+    "source": "The *executor* argument should be an :class:`concurrent.futures.Executor` instance. The default executor is used if *executor* is ``None``. The default executor can be set by :meth:`loop.set_default_executor`, otherwise, a :class:`concurrent.futures.ThreadPoolExecutor` will be lazy-initialized and used by :func:`run_in_executor` if needed.",
+    "previous": "Argumentet *executor* bör vara en instans av :class:`concurrent.futures.Executor`. Standardutföraren används om *executor* är ``None``. Standardutföraren kan ställas in med :meth:`loop.set_default_executor`, annars kommer en :class:`concurrent.futures.ThreadPoolExecutor` att initieras latent och användas av :func:`run_in_executor` vid behov.",
+    "proposal": "Argumentet *executor* bör vara en instans av :class:`concurrent.futures.Executor`. Standardexekveraren används om *executor* är ``None``. Den kan anges med :meth:`loop.set_default_executor`. Annars skapas en :class:`concurrent.futures.ThreadPoolExecutor` vid behov och används av :func:`run_in_executor`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:50bbb9585057a5ea0bdbc0948690c833:l:sv",
+    "source": "import asyncio\nimport concurrent.futures\n\ndef blocking_io():\n    # File operations (such as logging) can block the\n    # event loop: run them in a thread pool.\n    with open('/dev/urandom', 'rb') as f:\n        return f.read(100)\n\ndef cpu_bound():\n    # CPU-bound operations will block the event loop:\n    # in general it is preferable to run them in a\n    # process pool.\n    return sum(i * i for i in range(10 ** 7))\n\nasync def main():\n    loop = asyncio.get_running_loop()\n\n    ## Options:\n\n    # 1. Run in the default loop's executor:\n    result = await loop.run_in_executor(\n        None, blocking_io)\n    print('default thread pool', result)\n\n    # 2. Run in a custom thread pool:\n    with concurrent.futures.ThreadPoolExecutor() as pool:\n        result = await loop.run_in_executor(\n            pool, blocking_io)\n        print('custom thread pool', result)\n\n    # 3. Run in a custom process pool:\n    with concurrent.futures.ProcessPoolExecutor() as pool:\n        result = await loop.run_in_executor(\n            pool, cpu_bound)\n        print('custom process pool', result)\n\n    # 4. Run in a custom interpreter pool:\n    with concurrent.futures.InterpreterPoolExecutor() as pool:\n        result = await loop.run_in_executor(\n            pool, cpu_bound)\n        print('custom interpreter pool', result)\n\nif __name__ == '__main__':\n    asyncio.run(main())",
+    "previous": "import asyncio\nimport concurrent.futures\n\ndef blocking_io():\n    # File operations (such as logging) can block the\n    # event loop: run them in a thread pool.\n    with open('/dev/urandom', 'rb') as f:\n        return f.read(100)\n\ndef cpu_bound():\n    # CPU-bound operations will block the event loop:\n    # in general it is preferable to run them in a\n    # process pool.\n    return sum(i * i for i in range(10 ** 7))\n\nasync def main():\n    loop = asyncio.get_running_loop()\n\n    ## Options:\n\n    # 1. Run in the default loop's executor:\n    result = await loop.run_in_executor(\n        None, blocking_io)\n    print('default thread pool', result)\n\n    # 2. Run in a custom thread pool:\n    with concurrent.futures.ThreadPoolExecutor() as pool:\n        result = await loop.run_in_executor(\n            pool, blocking_io)\n        print('custom thread pool', result)\n\n    # 3. Run in a custom process pool:\n    with concurrent.futures.ProcessPoolExecutor() as pool:\n        result = await loop.run_in_executor(\n            pool, cpu_bound)\n        print('custom process pool', result)\n\n    # 4. Run in a custom interpreter pool:\n    with concurrent.futures.InterpreterPoolExecutor() as pool:\n        result = await loop.run_in_executor(\n            pool, cpu_bound)\n        print('custom interpreter pool', result)\n\nif __name__ == '__main__':\n    asyncio.run(main())",
+    "proposal": "import asyncio\nimport concurrent.futures\n\ndef blocking_io():\n    # File operations (such as logging) can block the\n    # event loop: run them in a thread pool.\n    with open('/dev/urandom', 'rb') as f:\n        return f.read(100)\n\ndef cpu_bound():\n    # CPU-bound operations will block the event loop:\n    # in general it is preferable to run them in a\n    # process pool.\n    return sum(i * i for i in range(10 ** 7))\n\nasync def main():\n    loop = asyncio.get_running_loop()\n\n    ## Options:\n\n    # 1. Run in the default loop's executor:\n    result = await loop.run_in_executor(\n        None, blocking_io)\n    print('default thread pool', result)\n\n    # 2. Run in a custom thread pool:\n    with concurrent.futures.ThreadPoolExecutor() as pool:\n        result = await loop.run_in_executor(\n            pool, blocking_io)\n        print('custom thread pool', result)\n\n    # 3. Run in a custom process pool:\n    with concurrent.futures.ProcessPoolExecutor() as pool:\n        result = await loop.run_in_executor(\n            pool, cpu_bound)\n        print('custom process pool', result)\n\n    # 4. Run in a custom interpreter pool:\n    with concurrent.futures.InterpreterPoolExecutor() as pool:\n        result = await loop.run_in_executor(\n            pool, cpu_bound)\n        print('custom interpreter pool', result)\n\nif __name__ == '__main__':\n    asyncio.run(main())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:2eedbaff350e603f2621b3d38c15d39f:l:sv",
+    "source": "Note that the entry point guard (``if __name__ == '__main__'``) is required for option 3 due to the peculiarities of :mod:`multiprocessing`, which is used by :class:`~concurrent.futures.ProcessPoolExecutor`. See :ref:`Safe importing of main module <multiprocessing-safe-main-import>`.",
+    "previous": "Observera att startpunktsskyddet (``if __name__ == '__main__'``) krävs för alternativ 3 på grund av de speciella egenskaperna hos :mod:`multiprocessing`, som används av :class:`~concurrent.futures.ProcessPoolExecutor`. Se :ref:`Säker import av huvudmodulen <multiprocessing-safe-main-import>`.",
+    "proposal": "Observera att startpunktsskyddet (``if __name__ == '__main__'``) krävs för alternativ 3 på grund av de speciella egenskaperna hos :mod:`multiprocessing`, som används av :class:`~concurrent.futures.ProcessPoolExecutor`. Se :ref:`Säker import av huvudmodulen <multiprocessing-safe-main-import>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:664a351604813bf1906a1f28a66f5f79:l:sv",
+    "source": "This method returns a :class:`asyncio.Future` object.",
+    "previous": "Denna metod returnerar ett :class:`asyncio.Future`\\-objekt.",
+    "proposal": "Denna metod returnerar ett :class:`asyncio.Future`\\-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:8714910f9d8b79f0fd4faadc557f146e:l:sv",
+    "source": "Use :func:`functools.partial` :ref:`to pass keyword arguments <asyncio-pass-keywords>` to *func*.",
+    "previous": "Använd :func:`functools.partial` :ref:`för att skicka nyckelordsargument <asyncio-pass-keywords>` till *func*.",
+    "proposal": "Använd :func:`functools.partial` :ref:`för att skicka nyckelordsargument <asyncio-pass-keywords>` till *func*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:dd6e233a1e52985fdfc7def2a78ac4c6:l:sv",
+    "source": ":meth:`loop.run_in_executor` no longer configures the ``max_workers`` of the thread pool executor it creates, instead leaving it up to the thread pool executor (:class:`~concurrent.futures.ThreadPoolExecutor`) to set the default.",
+    "previous": ":meth:`loop.run_in_executor` konfigurerar inte längre ``max_workers`` för den trådpoolsexekutor som den skapar, utan överlåter det till trådpoolsexekutorn (:class:`~concurrent.futures.ThreadPoolExecutor`) att ange standardvärdet.",
+    "proposal": ":meth:`loop.run_in_executor` konfigurerar inte längre ``max_workers`` för den trådpoolsexekutor som den skapar, utan överlåter det till trådpoolsexekutorn (:class:`~concurrent.futures.ThreadPoolExecutor`) att ange standardvärdet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:c49c42f167600762a337cf5b7e6f48ce:l:sv",
+    "source": "*executor* must be an instance of :class:`~concurrent.futures.ThreadPoolExecutor`.",
+    "previous": "*executor* måste vara en instans av :class:`~concurrent.futures.ThreadPoolExecutor`.",
+    "proposal": "*executor* måste vara en instans av :class:`~concurrent.futures.ThreadPoolExecutor`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:c8a0a7a0a71a043af041a84e71e4230f:l:sv",
+    "source": "Allows customizing how exceptions are handled in the event loop.",
+    "previous": "Gör det möjligt att anpassa hur undantag hanteras i händelseslingan.",
+    "proposal": "Gör det möjligt att anpassa hur undantag hanteras i händelseslingan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:0ee526ce3ad3fa0083793b0cef384309:l:sv",
+    "source": "Set *handler* as the new event loop exception handler.",
+    "previous": "Ange *handler* som den nya undantagshanteraren för händelseslingan.",
+    "proposal": "Ange *handler* som den nya undantagshanteraren för händelseslingan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:aeda2ce845e4f25f28bf1a9e3cf963a2:l:sv",
+    "source": "If *handler* is ``None``, the default exception handler will be set.  Otherwise, *handler* must be a callable with the signature matching ``(loop, context)``, where ``loop`` is a reference to the active event loop, and ``context`` is a ``dict`` object containing the details of the exception (see :meth:`call_exception_handler` documentation for details about context).",
+    "previous": "Om *handler* är ``None`` kommer standardhanteraren för undantag att användas.  Annars måste *handler* vara en callable med en signatur som matchar ``(loop, context)``, där ``loop`` är en referens till den aktiva händelseslingan och ``context`` är ett ``dict``\\ -objekt som innehåller detaljer om undantaget (se :meth:`call_exception_handler`\\-dokumentationen för detaljer om context).",
+    "proposal": "Om *handler* är ``None`` används standardhanteraren för undantag. Annars måste *handler* vara ett anropbart objekt med signaturen ``(loop, context)``, där ``loop`` är en referens till den aktiva händelseslingan och ``context`` är ett ``dict``-objekt med information om undantaget. Se dokumentationen för :meth:`call_exception_handler` för mer om context.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:94cf1f428ccd3b3eadc85c2e013b3d32:l:sv",
+    "source": "If the handler is called on behalf of a :class:`~asyncio.Task` or :class:`~asyncio.Handle`, it is run in the :class:`contextvars.Context` of that task or callback handle.",
+    "previous": "Om hanteraren anropas på uppdrag av en :class:`~asyncio.Task` eller :class:`~asyncio.Handle`, körs den i :class:`contextvars.Context` för den uppgiften eller callback-handtaget.",
+    "proposal": "Om hanteraren anropas på uppdrag av en :class:`~asyncio.Task` eller :class:`~asyncio.Handle` körs den i den uppgiftens eller det återanropets :class:`contextvars.Context`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:f2e0884217cfe57d944397329b0dbf10:l:sv",
+    "source": "The handler may be called in the :class:`~contextvars.Context` of the task or handle where the exception originated.",
+    "previous": "Hanteraren kan anropas i :class:`~contextvars.Context` för den uppgift eller det handtag där undantaget uppstod.",
+    "proposal": "Hanteraren kan anropas i den uppgifts eller det handtags :class:`~contextvars.Context` där undantaget uppstod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:35f184825d1f2bdb6f0f90008b8100d4:l:sv",
+    "source": "Return the current exception handler, or ``None`` if no custom exception handler was set.",
+    "previous": "Returnerar den aktuella undantagshanteraren, eller ``None`` om ingen egen undantagshanterare har angetts.",
+    "proposal": "Returnerar den aktuella undantagshanteraren, eller ``None`` om ingen egen undantagshanterare har angetts.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:0615cb6fb5e9c2f9ec991eccd55c5e5b:l:sv",
+    "source": "Default exception handler.",
+    "previous": "Standardhantering av undantag.",
+    "proposal": "Standardhantering av undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:5b25a9e13de12adb5d11877435b43506:l:sv",
+    "source": "This is called when an exception occurs and no exception handler is set. This can be called by a custom exception handler that wants to defer to the default handler behavior.",
+    "previous": "Detta anropas när ett undantag inträffar och ingen undantagshanterare är inställd. Detta kan anropas av en anpassad undantagshanterare som vill använda standardhanterarens beteende.",
+    "proposal": "Detta anropas när ett undantag inträffar och ingen undantagshanterare är inställd. Detta kan anropas av en anpassad undantagshanterare som vill använda standardhanterarens beteende.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:9eed988685b172a5ef9ff92511efdeee:l:sv",
+    "source": "*context* parameter has the same meaning as in :meth:`call_exception_handler`.",
+    "previous": "*context*-parametern har samma betydelse som i :meth:`call_exception_handler`.",
+    "proposal": "*context*-parametern har samma betydelse som i :meth:`call_exception_handler`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:cdc5ed79809eac0f94c2e8c41d8051da:l:sv",
+    "source": "Call the current event loop exception handler.",
+    "previous": "Anropa den aktuella undantagshanteraren för händelseslingan.",
+    "proposal": "Anropa den aktuella undantagshanteraren för händelseslingan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:8190fd3ac2f61b78bf3c592a214b65e2:l:sv",
+    "source": "*context* is a ``dict`` object containing the following keys (new keys may be introduced in future Python versions):",
+    "previous": "*context* är ett ``dict``\\ -objekt som innehåller följande nycklar (nya nycklar kan komma att införas i framtida Python-versioner):",
+    "proposal": "*context* är ett ``dict``\\ -objekt som innehåller följande nycklar (nya nycklar kan komma att införas i framtida Python-versioner):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:ee28eb8384a7f033de2c0de9a4e02bd0:l:sv",
+    "source": "'message': Error message;",
+    "previous": "\"meddelande\": Felmeddelande;",
+    "proposal": "'message': Felmeddelande;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:6e4fc226d6ba2b4565ed830439538d53:l:sv",
+    "source": "'exception' (optional): Exception object;",
+    "previous": "\"undantag\" (valfritt): Objekt för undantag;",
+    "proposal": "'exception' (valfritt): Undantagsobjekt;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:f2ef1c17948106839f78e9c1e169a66b:l:sv",
+    "source": "'future' (optional): :class:`asyncio.Future` instance;",
+    "previous": "\"future\" (valfritt): :class:`asyncio.Future` instans;",
+    "proposal": "'future' (valfritt): instans av :class:`asyncio.Future`;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:2617ae72b64bae20ed2b3ae6d43583fb:l:sv",
+    "source": "'task' (optional): :class:`asyncio.Task` instance;",
+    "previous": "'task' (valfritt): :class:`asyncio.Task` instans;",
+    "proposal": "'task' (valfritt): instans av :class:`asyncio.Task`;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:8ab55f1bf37034d2983a8394e3866200:l:sv",
+    "source": "'handle' (optional): :class:`asyncio.Handle` instance;",
+    "previous": "'handle' (valfritt): :class:`asyncio.Handle` instans;",
+    "proposal": "'handle' (valfritt): instans av :class:`asyncio.Handle`;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:cef735b77625a53bff68e34e073422ae:l:sv",
+    "source": "'protocol' (optional): :ref:`Protocol <asyncio-protocol>` instance;",
+    "previous": "\"protocol\" (valfritt): :ref:`Protocol <asyncio-protocol>` instance;",
+    "proposal": "'protocol' (valfritt): instans av :ref:`Protocol <asyncio-protocol>`;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:7b29ad600be4758fcc9f17a4b5d7bc41:l:sv",
+    "source": "'transport' (optional): :ref:`Transport <asyncio-transport>` instance;",
+    "previous": "\"transport\" (valfritt): :ref:`Transport <asyncio-transport>` instance;",
+    "proposal": "'transport' (valfritt): instans av :ref:`Transport <asyncio-transport>`;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:16f330f3e0e55a61144f8d8e385d2ef6:l:sv",
+    "source": "'socket' (optional): :class:`socket.socket` instance;",
+    "previous": "'socket' (valfritt): :class:`socket.socket` instans;",
+    "proposal": "'socket' (valfritt): :class:`socket.socket` instans;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:a6071d1e362c28f753c58f3df68f7814:l:sv",
+    "source": "'source_traceback' (optional): Traceback of the source;",
+    "previous": "\"source_traceback\" (valfritt): Traceback för källan;",
+    "proposal": "'source_traceback' (valfritt): Källans stackspårning;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:191accee9aafddb55cd0de6a2de6e021:l:sv",
+    "source": "'handle_traceback' (optional): Traceback of the handle;",
+    "previous": "\"handle_traceback\" (valfritt): Traceback för handtaget;",
+    "proposal": "'handle_traceback' (valfritt): Handtagets stackspårning;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:12cab5566c3a5f295d8751e8bb3302d6:l:sv",
+    "source": "This method should not be overloaded in subclassed event loops.  For custom exception handling, use the :meth:`set_exception_handler` method.",
+    "previous": "Denna metod bör inte överbelastas i underklassade händelseslingor.  För anpassad undantagshantering, använd metoden :meth:`set_exception_handler`.",
+    "proposal": "Denna metod bör inte åsidosättas i underklasser av händelseslingor. Använd metoden :meth:`set_exception_handler` för anpassad undantagshantering.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:0ea9f71af2f5d0d7d116ce1abe30f0d6:l:sv",
+    "source": "Enabling debug mode",
+    "previous": "Aktivering av felsökningsläge",
+    "proposal": "Aktivering av felsökningsläge",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:0dfbf22401a6e6c4cfdb07040a4285b3:l:sv",
+    "source": "Get the debug mode (:class:`bool`) of the event loop.",
+    "previous": "Hämta felsökningsläget (:class:`bool`) för händelseslingan.",
+    "proposal": "Hämta felsökningsläget (:class:`bool`) för händelseslingan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:4bcc58828dea3858bc0dc86bd450c381:l:sv",
+    "source": "The default value is ``True`` if the environment variable :envvar:`PYTHONASYNCIODEBUG` is set to a non-empty string, ``False`` otherwise.",
+    "previous": "Standardvärdet är ``True`` om miljövariabeln :envvar:`PYTHONASYNCIODEBUG` är inställd på en icke-tom sträng, annars ``False``.",
+    "proposal": "Standardvärdet är ``True`` om miljövariabeln :envvar:`PYTHONASYNCIODEBUG` är inställd på en icke-tom sträng, annars ``False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:bcde013b0e159b0abe0bad9fa233bba7:l:sv",
+    "source": "Set the debug mode of the event loop.",
+    "previous": "Ställ in felsökningsläget för händelseslingan.",
+    "proposal": "Ställ in felsökningsläget för händelseslingan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:575c9a3c3890048dda8a1417e53b6bf3:l:sv",
+    "source": "The new :ref:`Python Development Mode <devmode>` can now also be used to enable the debug mode.",
+    "previous": "Den nya :ref:`Python Development Mode <devmode>` kan nu också användas för att aktivera felsökningsläget.",
+    "proposal": "Den nya :ref:`Python Development Mode <devmode>` kan nu också användas för att aktivera felsökningsläget.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:b936e73ee258ff6b0e8f75be6ab38f69:l:sv",
+    "source": "This attribute can be used to set the minimum execution duration in seconds that is considered \"slow\". When debug mode is enabled, \"slow\" callbacks are logged.",
+    "previous": "Detta attribut kan användas för att ange den minsta exekveringstid i sekunder som anses vara \"långsam\". När felsökningsläget är aktiverat loggas \"långsamma\" callbacks.",
+    "proposal": "Attributet kan användas för att ange den minsta exekveringstid i sekunder som räknas som ”långsam”. När felsökningsläget är aktiverat loggas ”långsamma” återanrop.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:47e399bc601ef50ac75dbc32964dad33:l:sv",
+    "source": "Default value is 100 milliseconds.",
+    "previous": "Standardvärdet är 100 millisekunder.",
+    "proposal": "Standardvärdet är 100 millisekunder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:6bf94b6f086a18af0f1caeebd165d190:l:sv",
+    "source": "The :ref:`debug mode of asyncio <asyncio-debug-mode>`.",
+    "previous": ":ref:`debuggläge för asyncio <asyncio-debug-mode>`.",
+    "proposal": ":ref:`debuggläge för asyncio <asyncio-debug-mode>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:daa74c80ace1a58e65c7db07d968618d:l:sv",
+    "source": "Methods described in this subsections are low-level.  In regular async/await code consider using the high-level :func:`asyncio.create_subprocess_shell` and :func:`asyncio.create_subprocess_exec` convenience functions instead.",
+    "previous": "Metoder som beskrivs i detta underavsnitt är på låg nivå.  I vanlig async/await-kod bör du överväga att använda bekvämlighetsfunktionerna på hög nivå :func:`asyncio.create_subprocess_shell` och :func:`asyncio.create_subprocess_exec` istället.",
+    "proposal": "Metoderna som beskrivs i detta underavsnitt är på låg nivå. I vanlig async/await-kod bör du överväga att i stället använda bekvämlighetsfunktionerna på hög nivå :func:`asyncio.create_subprocess_shell` och :func:`asyncio.create_subprocess_exec`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:ec1c97cf5402603f7533e8a36f3028e6:l:sv",
+    "source": "On Windows, the default event loop :class:`ProactorEventLoop` supports subprocesses, whereas :class:`SelectorEventLoop` does not. See :ref:`Subprocess Support on Windows <asyncio-windows-subprocess>` for details.",
+    "previous": "I Windows har standardhändelseslingan :class:`ProactorEventLoop` stöd för underprocesser, medan :class:`SelectorEventLoop` inte har det. Se :ref:`Subprocessstöd på Windows <asyncio-windows-subprocess>` för mer information.",
+    "proposal": "I Windows har standardhändelseslingan :class:`ProactorEventLoop` stöd för underprocesser, medan :class:`SelectorEventLoop` inte har det. Se :ref:`Subprocessstöd på Windows <asyncio-windows-subprocess>` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:aea45f66004883d850ca44354ec0b4d5:l:sv",
+    "source": "Create a subprocess from one or more string arguments specified by *args*.",
+    "previous": "Skapa en subprocess från ett eller flera strängargument som anges av *args*.",
+    "proposal": "Skapa en delprocess från ett eller flera strängargument som anges av *args*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
