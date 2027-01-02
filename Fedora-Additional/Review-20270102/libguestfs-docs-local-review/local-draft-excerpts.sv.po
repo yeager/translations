@@ -1,0 +1,3085 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: libguestfs 1.61.6\n"
+"Report-Msgid-Bugs-To: guestfs@lists.libguestfs.org\n"
+"POT-Creation-Date: 2026-12-01 12:21+0000\n"
+"PO-Revision-Date: 2026-11-30 16:39+0000\n"
+"Last-Translator: Daniel Nylander <po@danielnylander.se>\n"
+"Language-Team: Swedish <https://translate.fedoraproject.org/projects/libguestfs/libguestfs-docs-master/sv/>\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. type: =head1
+#: appliance/libguestfs-make-fixed-appliance.pod:1 daemon/guestfsd.pod:1
+#: docs/guestfs-building.pod:1 docs/guestfs-faq.pod:1
+#: docs/guestfs-hacking.pod:1 docs/guestfs-internals.pod:1
+#: docs/guestfs-performance.pod:1 docs/guestfs-recipes.pod:8
+#: docs/guestfs-release-notes-1.10.pod:1 docs/guestfs-release-notes-1.12.pod:1
+#: docs/guestfs-release-notes-1.14.pod:1 docs/guestfs-release-notes-1.16.pod:1
+#: docs/guestfs-release-notes-1.18.pod:1 docs/guestfs-release-notes-1.20.pod:1
+#: docs/guestfs-release-notes-1.22.pod:1 docs/guestfs-release-notes-1.24.pod:1
+#: docs/guestfs-release-notes-1.26.pod:1 docs/guestfs-release-notes-1.28.pod:1
+#: docs/guestfs-release-notes-1.30.pod:1 docs/guestfs-release-notes-1.32.pod:1
+#: docs/guestfs-release-notes-1.34.pod:1 docs/guestfs-release-notes-1.36.pod:1
+#: docs/guestfs-release-notes-1.38.pod:1 docs/guestfs-release-notes-1.4.pod:1
+#: docs/guestfs-release-notes-1.40.pod:1 docs/guestfs-release-notes-1.42.pod:1
+#: docs/guestfs-release-notes-1.44.pod:1 docs/guestfs-release-notes-1.46.pod:1
+#: docs/guestfs-release-notes-1.48.pod:1 docs/guestfs-release-notes-1.50.pod:1
+#: docs/guestfs-release-notes-1.52.pod:1 docs/guestfs-release-notes-1.54.pod:1
+#: docs/guestfs-release-notes-1.56.pod:1 docs/guestfs-release-notes-1.58.pod:1
+#: docs/guestfs-release-notes-1.6.pod:1 docs/guestfs-release-notes-1.60.pod:1
+#: docs/guestfs-release-notes-1.8.pod:1 docs/guestfs-release-notes.pod:1
+#: docs/guestfs-security.pod:1 docs/guestfs-testing.pod:1
+#: erlang/examples/guestfs-erlang.pod:1 examples/guestfs-examples.pod:1
+#: fish/guestfish.pod:1 fish/libguestfs-tools.conf.pod:1
+#: fish/virt-copy-in.pod:1 fish/virt-copy-out.pod:1 fish/virt-tar-in.pod:1
+#: fish/virt-tar-out.pod:1 fuse/guestmount.pod:1 fuse/guestunmount.pod:1
+#: golang/examples/guestfs-golang.pod:1 java/examples/guestfs-java.pod:1
+#: lib/guestfs.pod:1 lua/examples/guestfs-lua.pod:1
+#: ocaml/examples/guestfs-ocaml.pod:1 perl/examples/guestfs-perl.pod:1
+#: python/examples/guestfs-python.pod:1 rescue/virt-rescue.pod:1
+#: ruby/examples/guestfs-ruby.pod:1 test-tool/libguestfs-test-tool.pod:1
+#, fuzzy
+msgid "NAME"
+msgstr "NAMN"
+
+#. type: textblock
+#: appliance/libguestfs-make-fixed-appliance.pod:3
+#, fuzzy
+msgid ""
+"libguestfs-make-fixed-appliance - Make a \"fixed appliance\" for libguestfs"
+msgstr ""
+"libguestfs-make-fixed-appliance – skapa en ”fast avbildning” för libguestfs"
+
+#. type: =head1
+#: appliance/libguestfs-make-fixed-appliance.pod:5 daemon/guestfsd.pod:5
+#: erlang/examples/guestfs-erlang.pod:5 examples/guestfs-examples.pod:5
+#: fish/guestfish.pod:5 fish/libguestfs-tools.conf.pod:5
+#: fish/virt-copy-in.pod:5 fish/virt-copy-out.pod:5 fish/virt-tar-in.pod:5
+#: fish/virt-tar-out.pod:5 fuse/guestmount.pod:5 fuse/guestunmount.pod:5
+#: golang/examples/guestfs-golang.pod:5 java/examples/guestfs-java.pod:5
+#: lib/guestfs.pod:5 lua/examples/guestfs-lua.pod:5
+#: ocaml/examples/guestfs-ocaml.pod:5 perl/examples/guestfs-perl.pod:5
+#: python/examples/guestfs-python.pod:5 rescue/virt-rescue.pod:5
+#: ruby/examples/guestfs-ruby.pod:5 test-tool/libguestfs-test-tool.pod:5
+#, fuzzy
+msgid "SYNOPSIS"
+msgstr "SYNOPSIS"
+
+#. type: =head1
+#: appliance/libguestfs-make-fixed-appliance.pod:11 daemon/guestfsd.pod:9
+#: docs/guestfs-building.pod:5 docs/guestfs-hacking.pod:5
+#: docs/guestfs-internals.pod:5 docs/guestfs-performance.pod:5
+#: docs/guestfs-recipes.pod:12 docs/guestfs-security.pod:5
+#: docs/guestfs-testing.pod:5 erlang/examples/guestfs-erlang.pod:14
+#: examples/guestfs-examples.pod:17 fish/guestfish.pod:21
+#: fish/libguestfs-tools.conf.pod:15 fish/virt-copy-in.pod:11
+#: fish/virt-copy-out.pod:11 fish/virt-tar-in.pod:13 fish/virt-tar-out.pod:13
+#: fuse/guestmount.pod:13 fuse/guestunmount.pod:11
+#: golang/examples/guestfs-golang.pod:24 java/examples/guestfs-java.pod:19
+#: lib/guestfs.pod:22 lua/examples/guestfs-lua.pod:14
+#: ocaml/examples/guestfs-ocaml.pod:23 perl/examples/guestfs-perl.pod:17
+#: python/examples/guestfs-python.pod:12 rescue/virt-rescue.pod:17
+#: ruby/examples/guestfs-ruby.pod:13 test-tool/libguestfs-test-tool.pod:9
+#, fuzzy
+msgid "DESCRIPTION"
+msgstr "BESKRIVNING"
+
+#. type: textblock
+#: appliance/libguestfs-make-fixed-appliance.pod:13
+#, fuzzy
+msgid ""
+"libguestfs-make-fixed-appliance lets you make a pre-built binary appliance "
+"for libguestfs."
+msgstr ""
+"libguestfs-make-fixed-appliance låter dig skapa en förbyggd binär avbildning"
+" för libguestfs."
+
+#. type: textblock
+#: appliance/libguestfs-make-fixed-appliance.pod:16
+#, fuzzy
+msgid "B<Note that ordinary users should not need to run this tool>."
+msgstr ""
+"B<Observera att vanliga användare inte bör behöva köra detta verktyg>."
+
+#. type: textblock
+#: appliance/libguestfs-make-fixed-appliance.pod:18
+#, fuzzy
+msgid "Some reasons why you I<might> want to use this include:"
+msgstr "Några skäl till att du I<kan> vilja använda det här är följande:"
+
+#. type: textblock
+#: appliance/libguestfs-make-fixed-appliance.pod:24
+#, fuzzy
+msgid ""
+"You want to make a self-contained libguestfs appliance that can be copied to"
+" another machine or platform that doesn't support L<supermin(1)>."
+msgstr ""
+"Du vill skapa en fristående libguestfs-avbildning som kan kopieras till en "
+"annan maskin eller plattform som inte stöder L<supermin(1)>."
+
+#. type: textblock
+#: appliance/libguestfs-make-fixed-appliance.pod:30
+#, fuzzy
+msgid ""
+"You have multiple users on the same machine and want to avoid the storage "
+"duplication and start-up overhead of having multiple cached copies of the "
+"appliance."
+msgstr ""
+"Du har flera användare på samma maskin och vill undvika dubblerad lagring "
+"och startkostnaden för flera cachade kopior av avbildningen."
+
+#. type: textblock
+#: appliance/libguestfs-make-fixed-appliance.pod:36
+#, fuzzy
+msgid ""
+"You want to have very predictable performance from libguestfs (see "
+"L<guestfs-performance(1)>)."
+msgstr ""
+"Du vill ha mycket förutsägbara prestanda från libguestfs (se L<guestfs-"
+"performance(1)>)."
+
+#. type: textblock
+#: appliance/libguestfs-make-fixed-appliance.pod:41
+#, fuzzy
+msgid ""
+"For deeper understanding of why you might need this tool, read L<guestfs-"
+"internals(1)/FIXED APPLIANCE>."
+msgstr ""
+"För att bättre förstå varför du kan behöva verktyget, läs L<guestfs-"
+"internals(1)/FIXED APPLIANCE>."
+
+#. type: textblock
+#: appliance/libguestfs-make-fixed-appliance.pod:44
+#, fuzzy
+msgid ""
+"Instead of running this tool, you can download fixed appliances from "
+"L<http://libguestfs.org/download/binaries/appliance/>.  These appliances "
+"were made using this tool."
+msgstr ""
+"I stället för att köra verktyget kan du hämta fasta avbildningar från "
+"L<http://libguestfs.org/download/binaries/appliance/>.  Dessa avbildningar "
+"skapades med verktyget."
+
+#. type: textblock
+#: appliance/libguestfs-make-fixed-appliance.pod:48
+#, fuzzy
+msgid "There are two ways to use this tool."
+msgstr "Det finns två sätt att använda verktyget."
+
+#. type: textblock
+#: appliance/libguestfs-make-fixed-appliance.pod:54
+#, fuzzy
+msgid "Specify an output directory, for example:"
+msgstr "Ange en utdatakatalog, till exempel:"
+
+#. type: textblock
+#: appliance/libguestfs-make-fixed-appliance.pod:58
+#, fuzzy
+msgid ""
+"The output directory is created if it does not exist.  Four files are "
+"created in this directory:"
+msgstr ""
+"Utdatakatalogen skapas om den inte finns.  Fyra filer skapas i katalogen:"
+
+#. type: textblock
+#: appliance/libguestfs-make-fixed-appliance.pod:66
+#, fuzzy
+msgid ""
+"Note that C<I<OUTPUTDIR>/root> is a sparse file, so take care when copying "
+"it."
+msgstr ""
+"Observera att C<I<OUTPUTDIR>/root> är en gles fil, så var försiktig när du "
+"kopierar den."
+
+#. type: textblock
+#: appliance/libguestfs-make-fixed-appliance.pod:69
+#, fuzzy
+msgid ""
+"You can then run libguestfs (possibly after copying this directory to "
+"another machine) by setting the environment variable LIBGUESTFS_PATH to "
+"C<OUTPUTDIR>."
+msgstr ""
+"Du kan sedan köra libguestfs (eventuellt efter att ha kopierat katalogen "
+"till en annan maskin) genom att sätta miljövariabeln LIBGUESTFS_PATH till "
+"C<OUTPUTDIR>."
+
+#. type: textblock
+#: appliance/libguestfs-make-fixed-appliance.pod:75
+#, fuzzy
+msgid ""
+"The alternative method is to use the I<--xz> option to create a compressed "
+"tarball:"
+msgstr ""
+"Den alternativa metoden är att använda alternativet I<--xz> för att skapa "
+"ett komprimerat tar-arkiv:"
+
+#. type: textblock
+#: appliance/libguestfs-make-fixed-appliance.pod:80
+#, fuzzy
+msgid "This creates a tarball in the I<current> directory called:"
+msgstr "Detta skapar ett tar-arkiv i den I<aktuella> katalogen med namnet:"
+
+#. type: textblock
+#: appliance/libguestfs-make-fixed-appliance.pod:84
+#, fuzzy
+msgid ""
+"(where C<VERSION> is the version of libguestfs).  The tarball contains the "
+"four files:"
+msgstr ""
+"(där C<VERSION> är versionen av libguestfs).  Tar-arkivet innehåller de fyra"
+" filerna:"
+
+#. type: textblock
+#: appliance/libguestfs-make-fixed-appliance.pod:92
+#, fuzzy
+msgid ""
+"Note that C<appliance/root> is a sparse file, so take care when copying it."
+msgstr ""
+"Observera att C<appliance/root> är en gles fil, så var försiktig när du "
+"kopierar den."
+
+#. type: =head1
+#: appliance/libguestfs-make-fixed-appliance.pod:97 daemon/guestfsd.pod:43
+#: fish/guestfish.pod:145 fish/virt-copy-in.pod:37 fish/virt-copy-out.pod:32
+#: fish/virt-tar-in.pod:34 fish/virt-tar-out.pod:34 fuse/guestmount.pod:156
+#: fuse/guestunmount.pod:70 rescue/virt-rescue.pod:86
+#: test-tool/libguestfs-test-tool.pod:34
+#, fuzzy
+msgid "OPTIONS"
+msgstr "FLAGGOR"
+
+#. type: textblock
+#: appliance/libguestfs-make-fixed-appliance.pod:103
+#: test-tool/libguestfs-test-tool.pod:40
+#, fuzzy
+msgid "Display short usage information and exit."
+msgstr "Visa kort användningsinformation och avsluta."
+
+#. type: textblock
+#: appliance/libguestfs-make-fixed-appliance.pod:109
+#, fuzzy
+msgid "Display the version number and exit."
+msgstr "Visa versionsnumret och avsluta."
+
+#. type: textblock
+#: appliance/libguestfs-make-fixed-appliance.pod:113
+#, fuzzy
+msgid ""
+"Instead of creating the appliance in an output directory, create a "
+"compressed tarball of the appliance in the current directory called "
+"F<appliance-I<VERSION>.tar.xz> where C<VERSION> is the version of "
+"libguestfs."
+msgstr ""
+"Skapa ett komprimerat tar-arkiv av avbildningen i den aktuella katalogen med"
+" namnet F<appliance-I<VERSION>.tar.xz>, där C<VERSION> är versionen av "
+"libguestfs, i stället för att skapa avbildningen i en utdatakatalog."
+
+#. type: textblock
+#: appliance/libguestfs-make-fixed-appliance.pod:118
+#, fuzzy
+msgid ""
+"Using I<--xz> can take some time.  If working normally, the tool is "
+"completely silent when it is running."
+msgstr ""
+"Att använda I<--xz> kan ta en stund. Om verktyget fungerar normalt ger det "
+"inga utskrifter medan det körs."
+
+#. type: =head1
+#: appliance/libguestfs-make-fixed-appliance.pod:123
+#, fuzzy
+msgid "LICENSING"
+msgstr "LICENSIERING"
+
+#. type: textblock
+#: appliance/libguestfs-make-fixed-appliance.pod:125
+#, fuzzy
+msgid ""
+"The fixed appliance is a complete Linux binary distro.  If you distribute "
+"it, you may need to distribute corresponding source files to remain in legal"
+" compliance with the licenses of the software in the appliance (such as the "
+"GNU General Public License)."
+msgstr ""
+"Den fasta avbildningen är en komplett binär Linux-distribution. Om du "
+"distribuerar den kan du behöva distribuera motsvarande källfiler för att "
+"följa licenserna för programvaran i avbildningen (till exempel GNU General "
+"Public License)."
+
+#. type: =head1
+#: appliance/libguestfs-make-fixed-appliance.pod:130 daemon/guestfsd.pod:99
+#: fish/guestfish.pod:1373 fuse/guestmount.pod:417 fuse/guestunmount.pod:124
+#: test-tool/libguestfs-test-tool.pod:168
+#, fuzzy
+msgid "EXIT STATUS"
+msgstr "SLUTSTATUS"
+
+#. type: textblock
+#: appliance/libguestfs-make-fixed-appliance.pod:132
+#, fuzzy
+msgid ""
+"libguestfs-make-fixed-appliance returns I<0> if the appliance was built "
+"without errors."
+msgstr ""
+"libguestfs-make-fixed-appliance returnerar I<0> om avbildningen byggdes utan"
+" fel."
+
+#. type: =head1
+#: appliance/libguestfs-make-fixed-appliance.pod:135 fish/guestfish.pod:1378
+#: fuse/guestunmount.pod:113 lib/guestfs.pod:3101 rescue/virt-rescue.pod:472
+#: test-tool/libguestfs-test-tool.pod:173
+#, fuzzy
+msgid "ENVIRONMENT VARIABLES"
+msgstr "MILJÖVARIABLER"
+
+#. type: textblock
+#: appliance/libguestfs-make-fixed-appliance.pod:137
+#: test-tool/libguestfs-test-tool.pod:175
+#, fuzzy
+msgid ""
+"For the full list of environment variables which may affect libguestfs, "
+"please see the L<guestfs(3)> manual page."
+msgstr ""
+"En fullständig lista över miljövariabler som kan påverka libguestfs finns på"
+" manualsidan L<guestfs(3)>."
+
+#. type: =head1
+#: appliance/libguestfs-make-fixed-appliance.pod:140 daemon/guestfsd.pod:143
+#: docs/guestfs-building.pod:718 docs/guestfs-faq.pod:1410
+#: docs/guestfs-hacking.pod:1015 docs/guestfs-internals.pod:400
+#: docs/guestfs-performance.pod:500 docs/guestfs-recipes.pod:717
+#: docs/guestfs-release-notes-1.10.pod:145
+#: docs/guestfs-release-notes-1.12.pod:136
+#: docs/guestfs-release-notes-1.14.pod:172
+#: docs/guestfs-release-notes-1.16.pod:143
+#: docs/guestfs-release-notes-1.18.pod:241
+#: docs/guestfs-release-notes-1.20.pod:595
+#: docs/guestfs-release-notes-1.22.pod:360
+#: docs/guestfs-release-notes-1.24.pod:315
+#: docs/guestfs-release-notes-1.26.pod:375
+#: docs/guestfs-release-notes-1.28.pod:498
+#: docs/guestfs-release-notes-1.30.pod:826
+#: docs/guestfs-release-notes-1.32.pod:490
+#: docs/guestfs-release-notes-1.34.pod:715
+#: docs/guestfs-release-notes-1.36.pod:544
+#: docs/guestfs-release-notes-1.38.pod:598
+#: docs/guestfs-release-notes-1.4.pod:199
+#: docs/guestfs-release-notes-1.40.pod:389
+#: docs/guestfs-release-notes-1.42.pod:272
+#: docs/guestfs-release-notes-1.44.pod:89
+#: docs/guestfs-release-notes-1.46.pod:207
+#: docs/guestfs-release-notes-1.48.pod:157
+#: docs/guestfs-release-notes-1.50.pod:182
+#: docs/guestfs-release-notes-1.52.pod:121
+#: docs/guestfs-release-notes-1.54.pod:128
+#: docs/guestfs-release-notes-1.56.pod:196
+#: docs/guestfs-release-notes-1.58.pod:252
+#: docs/guestfs-release-notes-1.6.pod:170
+#: docs/guestfs-release-notes-1.60.pod:189
+#: docs/guestfs-release-notes-1.8.pod:145 docs/guestfs-release-notes.pod:153
+#: docs/guestfs-security.pod:437 docs/guestfs-testing.pod:395
+#: erlang/examples/guestfs-erlang.pod:95 examples/guestfs-examples.pod:55
+#: fish/guestfish.pod:1599 fish/libguestfs-tools.conf.pod:88
+#: fish/virt-copy-in.pod:42 fish/virt-copy-out.pod:37 fish/virt-tar-in.pod:39
+#: fish/virt-tar-out.pod:39 fuse/guestmount.pod:422 fuse/guestunmount.pod:147
+#: golang/examples/guestfs-golang.pod:76 java/examples/guestfs-java.pod:159
+#: lib/guestfs.pod:3214 lua/examples/guestfs-lua.pod:136
+#: ocaml/examples/guestfs-ocaml.pod:80 perl/examples/guestfs-perl.pod:38
+#: python/examples/guestfs-python.pod:63 rescue/virt-rescue.pod:496
+#: ruby/examples/guestfs-ruby.pod:34 test-tool/libguestfs-test-tool.pod:178
+#, fuzzy
+msgid "SEE ALSO"
+msgstr "SE ÄVEN"
+
+#. type: =head1
+#: appliance/libguestfs-make-fixed-appliance.pod:148
+#: docs/guestfs-building.pod:731 docs/guestfs-faq.pod:1416
+#: docs/guestfs-hacking.pod:1028 docs/guestfs-internals.pod:409
+#: docs/guestfs-performance.pod:513 docs/guestfs-recipes.pod:732
+#: docs/guestfs-release-notes-1.42.pod:283
+#: docs/guestfs-release-notes-1.44.pod:100
+#: docs/guestfs-release-notes-1.46.pod:218
+#: docs/guestfs-release-notes-1.48.pod:168
+#: docs/guestfs-release-notes-1.50.pod:193
+#: docs/guestfs-release-notes-1.52.pod:132
+#: docs/guestfs-release-notes-1.54.pod:139
+#: docs/guestfs-release-notes-1.56.pod:207
+#: docs/guestfs-release-notes-1.58.pod:263
+#: docs/guestfs-release-notes-1.60.pod:200 docs/guestfs-security.pod:445
+#: docs/guestfs-testing.pod:402 erlang/examples/guestfs-erlang.pod:110
+#: examples/guestfs-examples.pod:69 fish/guestfish.pod:1636
+#: fish/libguestfs-tools.conf.pod:96 fish/virt-copy-in.pod:52
+#: fish/virt-copy-out.pod:47 fish/virt-tar-in.pod:50 fish/virt-tar-out.pod:49
+#: fuse/guestmount.pod:436 fuse/guestunmount.pod:156
+#: golang/examples/guestfs-golang.pod:91 java/examples/guestfs-java.pod:174
+#: lib/guestfs.pod:3291 lua/examples/guestfs-lua.pod:151
+#: ocaml/examples/guestfs-ocaml.pod:95 perl/examples/guestfs-perl.pod:53
+#: python/examples/guestfs-python.pod:77 ruby/examples/guestfs-ruby.pod:48
+#: test-tool/libguestfs-test-tool.pod:184
+#, fuzzy
+msgid "AUTHORS"
+msgstr "UPPHOVSPERSONER"
+
+#. type: textblock
+#: appliance/libguestfs-make-fixed-appliance.pod:150
+#: docs/guestfs-building.pod:733 docs/guestfs-faq.pod:1418
+#: docs/guestfs-hacking.pod:1030 docs/guestfs-internals.pod:411
+#: docs/guestfs-performance.pod:515 docs/guestfs-recipes.pod:734
+#: docs/guestfs-security.pod:447 docs/guestfs-testing.pod:404
+#: erlang/examples/guestfs-erlang.pod:112 examples/guestfs-examples.pod:71
+#: fish/guestfish.pod:1638 fish/libguestfs-tools.conf.pod:98
+#: fish/virt-copy-in.pod:54 fish/virt-copy-out.pod:49 fish/virt-tar-in.pod:52
+#: fish/virt-tar-out.pod:51 fuse/guestmount.pod:438 fuse/guestunmount.pod:158
+#: golang/examples/guestfs-golang.pod:93 java/examples/guestfs-java.pod:176
+#: lib/guestfs.pod:3293 lua/examples/guestfs-lua.pod:153
+#: ocaml/examples/guestfs-ocaml.pod:97 perl/examples/guestfs-perl.pod:55
+#: python/examples/guestfs-python.pod:79 ruby/examples/guestfs-ruby.pod:50
+#: test-tool/libguestfs-test-tool.pod:186
+#, fuzzy
+msgid "Richard W.M. Jones (C<rjones at redhat dot com>)"
+msgstr "Richard W.M. Jones (C<rjones at redhat dot com>)"
+
+#. type: =head1
+#: appliance/libguestfs-make-fixed-appliance.pod:152 daemon/guestfsd.pod:152
+#: docs/guestfs-building.pod:735 docs/guestfs-faq.pod:1420
+#: docs/guestfs-hacking.pod:1032 docs/guestfs-internals.pod:413
+#: docs/guestfs-performance.pod:517 docs/guestfs-recipes.pod:736
+#: docs/guestfs-release-notes-1.10.pod:160
+#: docs/guestfs-release-notes-1.12.pod:151
+#: docs/guestfs-release-notes-1.14.pod:187
+#: docs/guestfs-release-notes-1.16.pod:158
+#: docs/guestfs-release-notes-1.18.pod:256
+#: docs/guestfs-release-notes-1.20.pod:610
+#: docs/guestfs-release-notes-1.22.pod:375
+#: docs/guestfs-release-notes-1.24.pod:330
+#: docs/guestfs-release-notes-1.26.pod:390
+#: docs/guestfs-release-notes-1.28.pod:513
+#: docs/guestfs-release-notes-1.30.pod:841
+#: docs/guestfs-release-notes-1.32.pod:505
+#: docs/guestfs-release-notes-1.34.pod:730
+#: docs/guestfs-release-notes-1.36.pod:559
+#: docs/guestfs-release-notes-1.38.pod:613
+#: docs/guestfs-release-notes-1.4.pod:214
+#: docs/guestfs-release-notes-1.40.pod:404
+#: docs/guestfs-release-notes-1.42.pod:307
+#: docs/guestfs-release-notes-1.44.pod:146
+#: docs/guestfs-release-notes-1.46.pod:248
+#: docs/guestfs-release-notes-1.48.pod:186
+#: docs/guestfs-release-notes-1.50.pod:243
+#: docs/guestfs-release-notes-1.52.pod:172
+#: docs/guestfs-release-notes-1.54.pod:177
+#: docs/guestfs-release-notes-1.56.pod:241
+#: docs/guestfs-release-notes-1.58.pod:291
+#: docs/guestfs-release-notes-1.6.pod:185
+#: docs/guestfs-release-notes-1.60.pod:272
+#: docs/guestfs-release-notes-1.8.pod:160 docs/guestfs-release-notes.pod:168
+#: docs/guestfs-security.pod:449 docs/guestfs-testing.pod:406
+#: erlang/examples/guestfs-erlang.pod:114 examples/guestfs-examples.pod:73
+#: fish/guestfish.pod:1640 fish/libguestfs-tools.conf.pod:100
+#: fish/virt-copy-in.pod:56 fish/virt-copy-out.pod:51 fish/virt-tar-in.pod:54
+#: fish/virt-tar-out.pod:53 fuse/guestmount.pod:440 fuse/guestunmount.pod:160
+#: golang/examples/guestfs-golang.pod:95 java/examples/guestfs-java.pod:178
+#: lib/guestfs.pod:3295 lua/examples/guestfs-lua.pod:155
+#: ocaml/examples/guestfs-ocaml.pod:99 perl/examples/guestfs-perl.pod:57
+#: python/examples/guestfs-python.pod:81 rescue/virt-rescue.pod:510
+#: ruby/examples/guestfs-ruby.pod:52 test-tool/libguestfs-test-tool.pod:188
+#, fuzzy
+msgid "COPYRIGHT"
+msgstr "UPPHOVSRÄTT"
+
+#. type: textblock
+#: appliance/libguestfs-make-fixed-appliance.pod:154 daemon/guestfsd.pod:154
+#: docs/guestfs-building.pod:737 docs/guestfs-hacking.pod:1034
+#: docs/guestfs-internals.pod:415 docs/guestfs-recipes.pod:738
+#: docs/guestfs-release-notes-1.10.pod:162
+#: docs/guestfs-release-notes-1.12.pod:153
+#: docs/guestfs-release-notes-1.14.pod:189
+#: docs/guestfs-release-notes-1.16.pod:160
+#: docs/guestfs-release-notes-1.18.pod:258
+#: docs/guestfs-release-notes-1.20.pod:612
+#: docs/guestfs-release-notes-1.22.pod:377
+#: docs/guestfs-release-notes-1.24.pod:332
+#: docs/guestfs-release-notes-1.26.pod:392
+#: docs/guestfs-release-notes-1.28.pod:515
+#: docs/guestfs-release-notes-1.30.pod:843
+#: docs/guestfs-release-notes-1.32.pod:507
+#: docs/guestfs-release-notes-1.34.pod:732
+#: docs/guestfs-release-notes-1.36.pod:561
+#: docs/guestfs-release-notes-1.38.pod:615
+#: docs/guestfs-release-notes-1.4.pod:216
+#: docs/guestfs-release-notes-1.40.pod:406
+#: docs/guestfs-release-notes-1.42.pod:309
+#: docs/guestfs-release-notes-1.44.pod:148
+#: docs/guestfs-release-notes-1.46.pod:250
+#: docs/guestfs-release-notes-1.48.pod:188
+#: docs/guestfs-release-notes-1.50.pod:245
+#: docs/guestfs-release-notes-1.52.pod:174
+#: docs/guestfs-release-notes-1.54.pod:179
+#: docs/guestfs-release-notes-1.56.pod:243
+#: docs/guestfs-release-notes-1.6.pod:187
+#: docs/guestfs-release-notes-1.8.pod:162 docs/guestfs-release-notes.pod:170
+#: docs/guestfs-security.pod:451 fish/guestfish.pod:1642
+#: fuse/guestmount.pod:442 lib/guestfs.pod:3297 rescue/virt-rescue.pod:512
+#: test-tool/libguestfs-test-tool.pod:190
+#, fuzzy
+msgid "Copyright (C) 2009-2025 Red Hat Inc."
+msgstr "Copyright (C) 2009-2025 Red Hat Inc."
+
+#. type: =end
+#: common/mlcustomize/customize-options.pod:1
+#: common/mlcustomize/customize-options.pod:25
+#: common/mlcustomize/v2v-customize-options.pod:1
+#: common/mlcustomize/v2v-customize-options.pod:25 docs/guestfs-recipes.pod:1
+#: docs/guestfs-recipes.pod:6 docs/guestfs-release-notes-1.20.pod:425
+#: docs/guestfs-release-notes-1.20.pod:429
+#: docs/guestfs-release-notes-1.22.pod:226
+#: docs/guestfs-release-notes-1.22.pod:230
+#: docs/guestfs-release-notes-1.24.pod:189
+#: docs/guestfs-release-notes-1.24.pod:193
+#: docs/guestfs-release-notes-1.26.pod:257
+#: docs/guestfs-release-notes-1.26.pod:261
+#: docs/guestfs-release-notes-1.28.pod:208
+#: docs/guestfs-release-notes-1.28.pod:212
+#: docs/guestfs-release-notes-1.30.pod:472
+#: docs/guestfs-release-notes-1.30.pod:476
+#: docs/guestfs-release-notes-1.32.pod:296
+#: docs/guestfs-release-notes-1.32.pod:300
+#: docs/guestfs-release-notes-1.34.pod:465
+#: docs/guestfs-release-notes-1.34.pod:469
+#: docs/guestfs-release-notes-1.36.pod:366
+#: docs/guestfs-release-notes-1.36.pod:370
+#: docs/guestfs-release-notes-1.38.pod:352
+#: docs/guestfs-release-notes-1.38.pod:356
+#: docs/guestfs-release-notes-1.40.pod:206
+#: docs/guestfs-release-notes-1.40.pod:210
+#: docs/guestfs-release-notes-1.42.pod:194
+#: docs/guestfs-release-notes-1.42.pod:198
+#: docs/guestfs-release-notes-1.44.pod:71
+#: docs/guestfs-release-notes-1.44.pod:75
+#: docs/guestfs-release-notes-1.46.pod:141
+#: docs/guestfs-release-notes-1.46.pod:145
+#: docs/guestfs-release-notes-1.46.pod:220
+#: docs/guestfs-release-notes-1.46.pod:224
+#: docs/guestfs-release-notes-1.48.pod:119
+#: docs/guestfs-release-notes-1.48.pod:123
+#: docs/guestfs-release-notes-1.48.pod:170
+#: docs/guestfs-release-notes-1.48.pod:174
+#: docs/guestfs-release-notes-1.50.pod:132
+#: docs/guestfs-release-notes-1.50.pod:136
+#: docs/guestfs-release-notes-1.50.pod:195
+#: docs/guestfs-release-notes-1.50.pod:199
+#: docs/guestfs-release-notes-1.52.pod:94
+#: docs/guestfs-release-notes-1.52.pod:98
+#: docs/guestfs-release-notes-1.52.pod:134
+#: docs/guestfs-release-notes-1.52.pod:138
+#: docs/guestfs-release-notes-1.54.pod:12
+#: docs/guestfs-release-notes-1.54.pod:16
+#: docs/guestfs-release-notes-1.54.pod:57
+#: docs/guestfs-release-notes-1.54.pod:61
+#: docs/guestfs-release-notes-1.54.pod:93
+#: docs/guestfs-release-notes-1.54.pod:97
+#: docs/guestfs-release-notes-1.54.pod:141
+#: docs/guestfs-release-notes-1.54.pod:145
+#: docs/guestfs-release-notes-1.56.pod:46
+#: docs/guestfs-release-notes-1.56.pod:50
+#: docs/guestfs-release-notes-1.56.pod:120
+#: docs/guestfs-release-notes-1.56.pod:124
+#: docs/guestfs-release-notes-1.56.pod:209
+#: docs/guestfs-release-notes-1.56.pod:213
+#: docs/guestfs-release-notes-1.58.pod:60
+#: docs/guestfs-release-notes-1.58.pod:64
+#: docs/guestfs-release-notes-1.58.pod:181
+#: docs/guestfs-release-notes-1.58.pod:185
+#: docs/guestfs-release-notes-1.58.pod:265
+#: docs/guestfs-release-notes-1.58.pod:269
+#: docs/guestfs-release-notes-1.60.pod:123
+#: docs/guestfs-release-notes-1.60.pod:127
+#: docs/guestfs-release-notes-1.60.pod:202
+#: docs/guestfs-release-notes-1.60.pod:206 fish/guestfish-actions.pod:1
+#: fish/guestfish-actions.pod:25 fish/guestfish-commands.pod:1
+#: fish/guestfish-commands.pod:25 fish/guestfish-prepopts.pod:1
+#: fish/guestfish-prepopts.pod:25 lib/guestfs-actions.pod:1
+#: lib/guestfs-actions.pod:25 lib/guestfs-availability.pod:1
+#: lib/guestfs-availability.pod:25 lib/guestfs-structs.pod:1
+#: lib/guestfs-structs.pod:25
+#, fuzzy
+msgid "comment"
+msgstr "kommentar"
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:31
+#: common/mlcustomize/v2v-customize-options.pod:31
+#, fuzzy
+msgid ""
+"Append a single line of text to the C<FILE>.  If the file does not already "
+"end with a newline, then one is added before the appended line.  Also a "
+"newline is added to the end of the C<LINE> string automatically."
+msgstr ""
+"Lägg till en enda textrad i C<FILE>. Om filen inte redan slutar med en "
+"radbrytning läggs en sådan till före den tillagda raden. En radbrytning "
+"läggs också automatiskt till sist i strängen C<LINE>."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:36
+#: common/mlcustomize/v2v-customize-options.pod:36
+#, fuzzy
+msgid "For example (assuming ordinary shell quoting) this command:"
+msgstr "Till exempel ger det här kommandot (med vanlig citering i skalet):"
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:49
+#: common/mlcustomize/v2v-customize-options.pod:49
+#, fuzzy
+msgid "To insert several lines, use the same option several times:"
+msgstr "Använd samma alternativ flera gånger för att infoga flera rader:"
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:54
+#: common/mlcustomize/v2v-customize-options.pod:54
+#, fuzzy
+msgid "To insert a blank line before the appended line, do:"
+msgstr "Gör så här för att infoga en tom rad före den tillagda raden:"
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:61
+#: common/mlcustomize/v2v-customize-options.pod:61
+#, fuzzy
+msgid "Change the permissions of C<FILE> to C<PERMISSIONS>."
+msgstr "Ändra behörigheterna för C<FILE> till C<PERMISSIONS>."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:63
+#: common/mlcustomize/v2v-customize-options.pod:63
+#, fuzzy
+msgid ""
+"I<Note>: C<PERMISSIONS> by default would be decimal, unless you prefix it "
+"with C<0> to get octal, ie. use C<0700> not C<700>."
+msgstr ""
+"I<Obs>: C<PERMISSIONS> är som standard decimalt, om du inte lägger till "
+"prefixet C<0> för att ange oktal form, det vill säga använd C<0700> och inte"
+" C<700>."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:68
+#: common/mlcustomize/v2v-customize-options.pod:68
+#, fuzzy
+msgid ""
+"Change the owner user and group ID of a file or directory in the guest.  "
+"Note:"
+msgstr ""
+"Ändra ägarens användar- och grupp-ID för en fil eller katalog i gästen.  "
+"Observera:"
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:75
+#: common/mlcustomize/v2v-customize-options.pod:75
+#, fuzzy
+msgid ""
+"Only numeric UIDs and GIDs will work, and these may not be the same inside "
+"the guest as on the host."
+msgstr ""
+"Endast numeriska UID och GID fungerar, och dessa kan skilja sig mellan "
+"gästen och värden."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:80
+#: common/mlcustomize/v2v-customize-options.pod:80
+#, fuzzy
+msgid "This will not work with Windows guests."
+msgstr "Detta fungerar inte med Windows-gäster."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:92
+#: common/mlcustomize/v2v-customize-options.pod:92
+#, fuzzy
+msgid ""
+"Read the customize commands from a file, one (and its arguments)  each line."
+msgstr ""
+"Läs anpassningskommandona från en fil, ett kommando (och dess argument) per "
+"rad."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:95
+#: common/mlcustomize/v2v-customize-options.pod:95
+#, fuzzy
+msgid ""
+"Each line contains a single customization command and its arguments, for "
+"example:"
+msgstr ""
+"Varje rad innehåller ett anpassningskommando och dess argument, till "
+"exempel:"
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:102
+#: common/mlcustomize/v2v-customize-options.pod:102
+#, fuzzy
+msgid ""
+"Empty lines are ignored, and lines starting with C<#> are comments and are "
+"ignored as well.  Furthermore, arguments can be spread across multiple "
+"lines, by adding a C<\\> (continuation character) at the of a line, for "
+"example"
+msgstr ""
+"Tomma rader ignoreras, och rader som börjar med C<#> är kommentarer och "
+"ignoreras också. Argument kan dessutom spridas över flera rader genom att "
+"lägga till C<\\> (fortsättningstecken) sist på en rad, till exempel"
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:116
+#: common/mlcustomize/v2v-customize-options.pod:116
+#, fuzzy
+msgid "Copy files or directories recursively inside the guest."
+msgstr "Kopiera filer eller kataloger rekursivt i gästen."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:118
+#: common/mlcustomize/customize-options.pod:125
+#: common/mlcustomize/customize-options.pod:271
+#: common/mlcustomize/v2v-customize-options.pod:118
+#: common/mlcustomize/v2v-customize-options.pod:125
+#: common/mlcustomize/v2v-customize-options.pod:217
+#: lib/guestfs-actions.pod:3383 lib/guestfs-actions.pod:3404
+#, fuzzy
+msgid "Wildcards cannot be used."
+msgstr "Jokertecken kan inte användas."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:122
+#: common/mlcustomize/v2v-customize-options.pod:122
+#, fuzzy
+msgid ""
+"Copy local files or directories recursively into the disk image, placing "
+"them in the directory C<REMOTEDIR> (which must exist)."
+msgstr ""
+"Kopiera lokala filer eller kataloger rekursivt till diskavbildningen och "
+"placera dem i katalogen C<REMOTEDIR> (som måste finnas)."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:132
+#: common/mlcustomize/v2v-customize-options.pod:132
+#, fuzzy
+msgid ""
+"You can use shell glob characters in the specified path.  Be careful to "
+"escape glob characters from the host shell, if that is required.  For "
+"example:"
+msgstr ""
+"Du kan använda skalets jokertecken i den angivna sökvägen. Var noga med att "
+"maskera jokertecknen från värdens skal om det behövs. Till exempel:"
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:138
+#: common/mlcustomize/v2v-customize-options.pod:138
+#, fuzzy
+msgid "See also: I<--upload>, I<--scrub>."
+msgstr "Se även: I<--upload>, I<--scrub>."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:142
+#: common/mlcustomize/v2v-customize-options.pod:142
+#, fuzzy
+msgid "Edit C<FILE> using the Perl expression C<EXPR>."
+msgstr "Redigera C<FILE> med Perl-uttrycket C<EXPR>."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:144
+#: common/mlcustomize/v2v-customize-options.pod:144
+#, fuzzy
+msgid ""
+"Be careful to properly quote the expression to prevent it from being altered"
+" by the shell."
+msgstr "Se till att citera uttrycket korrekt så att skalet inte ändrar det."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:147
+#: common/mlcustomize/v2v-customize-options.pod:147
+#, fuzzy
+msgid "Note that this option is only available when Perl 5 is installed."
+msgstr ""
+"Observera att alternativet bara är tillgängligt när Perl 5 är installerat."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:149
+#: common/mlcustomize/v2v-customize-options.pod:149
+#, fuzzy
+msgid "See L<virt-edit(1)/NON-INTERACTIVE EDITING>."
+msgstr "Se L<virt-edit(1)/NON-INTERACTIVE EDITING>."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:178
+#: common/mlcustomize/v2v-customize-options.pod:178
+#, fuzzy
+msgid ""
+"Install the named packages (a comma-separated list).  These are installed "
+"when the guest first boots using the guest’s package manager (eg. apt, yum, "
+"etc.) and the guest’s network connection."
+msgstr ""
+"Installera de angivna paketen (en kommaseparerad lista). De installeras när "
+"gästen startar för första gången med hjälp av gästens pakethanterare (till "
+"exempel apt eller yum) och nätverksanslutning."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:182
+#: common/mlcustomize/customize-options.pod:250
+#: common/mlcustomize/v2v-customize-options.pod:182
+#: common/mlcustomize/v2v-customize-options.pod:196
+#, fuzzy
+msgid ""
+"For an overview on the different ways to install packages, see L<virt-"
+"builder(1)/INSTALLING PACKAGES>."
+msgstr ""
+"En översikt över olika sätt att installera paket finns i L<virt-"
+"builder(1)/INSTALLING PACKAGES>."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:187
+#: common/mlcustomize/v2v-customize-options.pod:187
+#, fuzzy
+msgid ""
+"Set the hostname of the guest to C<HOSTNAME>.  You can use a dotted "
+"hostname.domainname (FQDN) if you want."
+msgstr ""
+"Sätt gästens värdnamn till C<HOSTNAME>. Du kan använda ett punktseparerat "
+"hostname.domainname (FQDN) om du vill."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:192
+#, fuzzy
+msgid ""
+"Inject the Balloon Server (F<blnsvr.exe>) into a Windows guest.  This "
+"operation also injects a firstboot script so that the Balloon Server is "
+"installed when the guest boots."
+msgstr ""
+"För in Balloon Server (F<blnsvr.exe>) i en Windows-gäst.  Åtgärden lägger "
+"också till ett skript för första starten så att Balloon Server installeras "
+"när gästen startar."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:196
+#: common/mlcustomize/customize-options.pod:210
+#, fuzzy
+msgid ""
+"The parameter is the same as used by the I<--inject-virtio-win> operation."
+msgstr "Parametern är densamma som för åtgärden I<--inject-virtio-win>."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:198
+#: common/mlcustomize/customize-options.pod:212
+#: common/mlcustomize/customize-options.pod:240
+#, fuzzy
+msgid ""
+"Note that to do a full conversion of a Windows guest from a foreign "
+"hypervisor like VMware (which involves many other operations)  you should "
+"use the L<virt-v2v(1)> tool instead of this."
+msgstr ""
+"Observera att du bör använda verktyget L<virt-v2v(1)> för att konvertera en "
+"Windows-gäst fullständigt från en annan hypervisor, som VMware. Det "
+"innefattar många andra åtgärder."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:204
+#, fuzzy
+msgid ""
+"Inject the QEMU Guest Agent into a Windows guest.  The guest agent "
+"communicates with qemu through a socket in order to provide enhanced "
+"features (see L<qemu-ga(8)>).  This operation also injects a firstboot "
+"script so that the Guest Agent is installed when the guest boots."
+msgstr ""
+"För in QEMU Guest Agent i en Windows-gäst.  Gästagenten kommunicerar med "
+"qemu via en socket för att tillhandahålla utökade funktioner (se L<qemu-"
+"ga(8)>).  Åtgärden lägger också till ett skript för första starten så att "
+"gästagenten installeras när gästen startar."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:218
+#, fuzzy
+msgid ""
+"Inject virtio-win drivers into a Windows guest.  These drivers add virtio "
+"accelerated drivers suitable when running on top of a hypervisor that "
+"supports virtio (such as qemu/KVM).  The operation also adjusts the Windows "
+"Registry so that the drivers are installed when the guest boots."
+msgstr ""
+"För in virtio-win-drivrutiner i en Windows-gäst. Dessa drivrutiner ger "
+"virtio-acceleration när gästen körs på en hypervisor som stöder virtio (som "
+"qemu/KVM). Åtgärden justerar också Windows-registret så att drivrutinerna "
+"installeras när gästen startar."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:224
+#, fuzzy
+msgid "The parameter can be one of:"
+msgstr "Parametern kan vara någon av följande:"
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:230
+#, fuzzy
+msgid ""
+"The path to the ISO image containing the virtio-win drivers (eg. "
+"F</usr/share/virtio-win/virtio-win.iso>)."
+msgstr ""
+"Sökvägen till ISO-avbildningen som innehåller virtio-win-drivrutinerna (till"
+" exempel F</usr/share/virtio-win/virtio-win.iso>)."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:235
+#, fuzzy
+msgid ""
+"The directory containing the unpacked virtio-win drivers (eg. "
+"F</usr/share/virtio-win>)."
+msgstr ""
+"Katalogen som innehåller de uppackade virtio-win-drivrutinerna (till exempel"
+" F</usr/share/virtio-win>)."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:246
+#: common/mlcustomize/v2v-customize-options.pod:192
+#, fuzzy
+msgid ""
+"Install the named packages (a comma-separated list).  These are installed "
+"during the image build using the guest’s package manager (eg. apt, yum, "
+"etc.) and the host’s network connection."
+msgstr ""
+"Installera de angivna paketen (en kommaseparerad lista). De installeras när "
+"avbildningen byggs med hjälp av gästens pakethanterare (till exempel apt "
+"eller yum) och värdens nätverksanslutning."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:253
+#: common/mlcustomize/v2v-customize-options.pod:199
+#, fuzzy
+msgid "See also I<--update>, I<--uninstall>."
+msgstr "Se även I<--update>, I<--uninstall>."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:257
+#: common/mlcustomize/v2v-customize-options.pod:203
+#, fuzzy
+msgid ""
+"Create symbolic link(s) in the guest, starting at C<LINK> and pointing at "
+"C<TARGET>."
+msgstr ""
+"Skapa symboliska länkar i gästen med början vid C<LINK> och med hänvisning "
+"till C<TARGET>."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:262
+#: common/mlcustomize/v2v-customize-options.pod:208
+#, fuzzy
+msgid "Create a directory in the guest."
+msgstr "Skapa en katalog i gästen."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:264
+#: common/mlcustomize/v2v-customize-options.pod:210
+#, fuzzy
+msgid ""
+"This uses S<C<mkdir -p>> so any intermediate directories are created, and it"
+" also works if the directory already exists."
+msgstr ""
+"Detta använder S<C<mkdir -p>> så att alla mellanliggande kataloger skapas. "
+"Det fungerar också om katalogen redan finns."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:269
+#: common/mlcustomize/v2v-customize-options.pod:215
+#, fuzzy
+msgid "Move files or directories inside the guest."
+msgstr "Flytta filer eller kataloger inuti gästen."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:279
+#: common/mlcustomize/v2v-customize-options.pod:225
+#, fuzzy
+msgid "See also: L</LOG FILE>."
+msgstr "Se även: L</LOG FILE>."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:292
+#: common/mlcustomize/v2v-customize-options.pod:238
+#, fuzzy
+msgid "The option is a no-op for guests that do not support SELinux."
+msgstr "Alternativet gör ingenting för gäster som inte stöder SELinux."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:299
+#: common/mlcustomize/customize-options.pod:328
+#: common/mlcustomize/v2v-customize-options.pod:245
+#: common/mlcustomize/v2v-customize-options.pod:274
+#, fuzzy
+msgid ""
+"See L<virt-builder(1)/USERS AND PASSWORDS> for the format of the C<SELECTOR>"
+" field, and also how to set up user accounts."
+msgstr ""
+"Se L<virt-builder(1)/USERS AND PASSWORDS> för formatet på fältet C<SELECTOR>"
+" och för information om hur du skapar användarkonton."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:387
+#: common/mlcustomize/v2v-customize-options.pod:333
+#, fuzzy
+msgid "This is a compatibility option that does nothing."
+msgstr "Detta är ett kompatibilitetsalternativ som inte gör något."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:395
+#: common/mlcustomize/v2v-customize-options.pod:341
+#, fuzzy
+msgid ""
+"The advantage of doing this is that conversion is quicker and uses less "
+"memory."
+msgstr ""
+"Fördelen med detta är att konverteringen går snabbare och använder mindre "
+"minne."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:412
+#: common/mlcustomize/v2v-customize-options.pod:358
+#, fuzzy
+msgid ""
+"The guest will take I<much> longer to boot up and become ready the first "
+"time it boots."
+msgstr ""
+"Det tar I<mycket> längre tid för gästen att starta och bli klar första "
+"gången den startas."
+
+#. type: =item
+#: daemon/guestfsd.pod:57
+#, fuzzy
+msgid "B<--channel> fd:N"
+msgstr "B<--channel> fd:N"
+
+#. type: textblock
+#: docs/guestfs-building.pod:3
+#, fuzzy
+msgid "guestfs-building - How to build libguestfs from source"
+msgstr "guestfs-building - Bygg libguestfs från källkod"
+
+#. type: textblock
+#: docs/guestfs-building.pod:7
+#, fuzzy
+msgid "This manual page describes how to build libguestfs from source."
+msgstr "Den här manualsidan beskriver hur du bygger libguestfs från källkod."
+
+#. type: textblock
+#: docs/guestfs-building.pod:9
+#, fuzzy
+msgid "The main steps are:"
+msgstr "Huvudstegen är följande:"
+
+#. type: textblock
+#: docs/guestfs-building.pod:15
+#, fuzzy
+msgid "Install the requirements."
+msgstr "Installera de paket som krävs."
+
+#. type: textblock
+#: docs/guestfs-building.pod:19
+#, fuzzy
+msgid "Build, either from the git repository or from a tarball."
+msgstr "Bygg från git-arkivet eller från ett tar-arkiv med källkod."
+
+#. type: textblock
+#: docs/guestfs-building.pod:23
+#, fuzzy
+msgid "Run the tests."
+msgstr "Kör testerna."
+
+#. type: textblock
+#: docs/guestfs-building.pod:27
+#, fuzzy
+msgid "Run the tools from the source directory, or install."
+msgstr "Kör verktygen från källkodskatalogen eller installera dem."
+
+#. type: =head1
+#: docs/guestfs-building.pod:31
+#, fuzzy
+msgid "REQUIREMENTS"
+msgstr "KRAV"
+
+#. type: =head2
+#: docs/guestfs-building.pod:33
+#, fuzzy
+msgid "Short cut for Fedora or Red Hat Enterprise Linux (RHEL) users"
+msgstr "Genväg för användare av Fedora eller Red Hat Enterprise Linux (RHEL)"
+
+#. type: textblock
+#: docs/guestfs-building.pod:35
+#, fuzzy
+msgid "On Fedora, use L<dnf(8)> to install all the requirements:"
+msgstr "På Fedora använder du L<dnf(8)> för att installera allt som krävs:"
+
+#. type: verbatim
+#: docs/guestfs-building.pod:37
+#, no-wrap, fuzzy
+msgid ""
+" dnf builddep libguestfs\n"
+" dnf install autoconf automake libtool gettext-devel\n"
+"\n"
+msgstr ""
+" dnf builddep libguestfs\n"
+" dnf install autoconf automake libtool gettext-devel\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-building.pod:40
+#, fuzzy
+msgid "On systems still using L<yum(8)>, do:"
+msgstr "På system som fortfarande använder L<yum(8)> kör du följande:"
+
+#. type: verbatim
+#: docs/guestfs-building.pod:42
+#, no-wrap, fuzzy
+msgid ""
+" yum-builddep libguestfs\n"
+" yum install autoconf automake libtool gettext-devel\n"
+"\n"
+msgstr ""
+" yum-builddep libguestfs\n"
+" yum install autoconf automake libtool gettext-devel\n"
+"\n"
+
+#. type: =head2
+#: docs/guestfs-building.pod:45
+#, fuzzy
+msgid "Short cut for Debian or Ubuntu users"
+msgstr "Genväg för Debian- eller Ubuntu-användare"
+
+#. type: textblock
+#: docs/guestfs-building.pod:47
+#, fuzzy
+msgid "Use APT to install all the requirements:"
+msgstr "Använd APT för att installera allt som krävs:"
+
+#. type: verbatim
+#: docs/guestfs-building.pod:49
+#, no-wrap, fuzzy
+msgid ""
+" apt-get build-dep libguestfs\n"
+" apt-get install autoconf automake libtool-bin gettext\n"
+"\n"
+msgstr ""
+" apt-get build-dep libguestfs\n"
+" apt-get install autoconf automake libtool-bin gettext\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-building.pod:52
+#, fuzzy
+msgid ""
+"If that command doesn't work, take a look at the Debian source package "
+"L<http://packages.debian.org/source/libguestfs>, at the list of C<build-"
+"depends> and C<build-depends-indep>, and install everything listed there."
+msgstr ""
+"Om kommandot inte fungerar kan du titta i Debians källkodspaket "
+"L<http://packages.debian.org/source/libguestfs> på listan över C<build-"
+"depends> och C<build-depends-indep> och installera allt som anges där."
+
+#. type: =head2
+#: docs/guestfs-building.pod:57
+#, fuzzy
+msgid "Full list of requirements"
+msgstr "Fullständig lista över krav"
+
+#. type: =item
+#: docs/guestfs-building.pod:61
+#, fuzzy
+msgid "F<appliance/packagelist.in>"
+msgstr "F<appliance/packagelist.in>"
+
+#. type: textblock
+#: docs/guestfs-building.pod:63
+#, fuzzy
+msgid ""
+"Install as many package names found in this file as possible.  (It is not "
+"strictly required to install all of them)."
+msgstr ""
+"Installera så många som möjligt av paketen som anges i filen. Det är inte "
+"absolut nödvändigt att installera alla."
+
+#. type: textblock
+#: docs/guestfs-building.pod:66
+#, fuzzy
+msgid ""
+"I<Note>: If you build libguestfs followed by installing appliance packages, "
+"the build will not pick them up automatically, even if you do S<C<make "
+"clean>>.  You have to do this command to clean the old supermin appliance "
+"and force a new one to be prepared:"
+msgstr ""
+"I<Obs>: Om du bygger libguestfs och därefter installerar paket för "
+"hjälpsystemet tas de inte med automatiskt i bygget, inte ens om du kör "
+"S<C<make clean>>. Du måste köra det här kommandot för att rensa det gamla "
+"supermin-hjälpsystemet och framtvinga ett nytt:"
+
+#. type: verbatim
+#: docs/guestfs-building.pod:71
+#, no-wrap, fuzzy
+msgid ""
+" make -C appliance clean-supermin-appliance\n"
+"\n"
+msgstr ""
+" make -C appliance clean-supermin-appliance\n"
+"\n"
+
+#. type: =item
+#: docs/guestfs-building.pod:73
+#, fuzzy
+msgid "qemu E<ge> 7.2.0"
+msgstr "qemu E<ge> 7.2.0"
+
+#. type: textblock
+#: docs/guestfs-building.pod:75 docs/guestfs-building.pod:79
+#: docs/guestfs-building.pod:121 docs/guestfs-building.pod:134
+#: docs/guestfs-building.pod:138 docs/guestfs-building.pod:142
+#: docs/guestfs-building.pod:146 docs/guestfs-building.pod:154
+#: docs/guestfs-building.pod:158 docs/guestfs-building.pod:162
+#: docs/guestfs-building.pod:171 docs/guestfs-building.pod:175
+#: docs/guestfs-building.pod:179
+#, fuzzy
+msgid "I<Required>."
+msgstr "I<Krävs>."
+
+#. type: =item
+#: docs/guestfs-building.pod:77
+#, fuzzy
+msgid "qemu-img E<ge> 7.2.0"
+msgstr "qemu-img E<ge> 7.2.0"
+
+#. type: =item
+#: docs/guestfs-building.pod:81
+#, fuzzy
+msgid "kernel E<ge> 2.6.34"
+msgstr "kernel E<ge> 2.6.34"
+
+#. type: textblock
+#: docs/guestfs-building.pod:83
+#, fuzzy
+msgid ""
+"I<Required>.  The following features must be enabled: C<virtio-pci>, "
+"C<virtio-serial>, C<virtio-block>, C<virtio-net>."
+msgstr ""
+"I<Krävs>. Följande funktioner måste vara aktiverade: C<virtio-pci>, "
+"C<virtio-serial>, C<virtio-block>, C<virtio-net>."
+
+#. type: =item
+#: docs/guestfs-building.pod:86
+#, fuzzy
+msgid "supermin E<ge> 5.1.18"
+msgstr "supermin E<ge> 5.1.18"
+
+#. type: textblock
+#: docs/guestfs-building.pod:88
+#, fuzzy
+msgid ""
+"I<Required>.  For alternatives, see L</USING A PREBUILT BINARY APPLIANCE> "
+"below."
+msgstr ""
+"I<Krävs>. Se L</ANVÄNDA ETT FÖRBYGGT BINÄRT HJÄLPSYSTEM> nedan för "
+"alternativ."
+
+#. type: =item
+#: docs/guestfs-building.pod:91
+#, fuzzy
+msgid "XDR (tirpc, glibc or other)"
+msgstr "XDR (tirpc, glibc eller annat bibliotek)"
+
+#. type: textblock
+#: docs/guestfs-building.pod:93
+#, fuzzy
+msgid ""
+"I<Required>.  We use the XDR implementation from C<E<lt>rpc/xdr.hE<gt>>, "
+"which may come from glibc, tirpc or another library."
+msgstr ""
+"I<Krävs>. Vi använder XDR-implementationen från C<E<lt>rpc/xdr.hE<gt>>, som "
+"kan komma från glibc, tirpc eller ett annat bibliotek."
+
+#. type: textblock
+#: docs/guestfs-building.pod:97
+#, fuzzy
+msgid ""
+"The C<rpcgen> tool is optional, except if you want to compile from git "
+"and/or patch libguestfs with new APIs."
+msgstr ""
+"Verktyget C<rpcgen> är valfritt, utom om du vill kompilera från git eller "
+"ändra libguestfs för att lägga till nya API:er."
+
+#. type: =item
+#: docs/guestfs-building.pod:100
+#, fuzzy
+msgid "Gcc or Clang"
+msgstr "GCC eller Clang"
+
+#. type: textblock
+#: docs/guestfs-building.pod:102
+#, fuzzy
+msgid ""
+"I<Required>.  We use C<__attribute__((cleanup))> which is a GCC extension "
+"also supported by Clang."
+msgstr ""
+"I<Krävs>. Vi använder C<__attribute__((cleanup))>, som är ett GCC-tillägg "
+"som även Clang stöder."
+
+#. type: =item
+#: docs/guestfs-building.pod:105
+#, fuzzy
+msgid "Perl"
+msgstr "Perl"
+
+#. type: textblock
+#: docs/guestfs-building.pod:107
+#, fuzzy
+msgid ""
+"I<Required>.  Various build steps and tests are written in Perl.  Perl is "
+"not needed at runtime except if you need to run a small number of virt tools"
+" which are still written in Perl."
+msgstr ""
+"I<Krävs>. Flera byggsteg och tester är skrivna i Perl. Perl behövs bara vid "
+"körning om du behöver använda ett fåtal virt-verktyg som fortfarande är "
+"skrivna i Perl."
+
+#. type: =item
+#: docs/guestfs-building.pod:111
+#, fuzzy
+msgid "Perl C<Pod::Man>"
+msgstr "Perl C<Pod::Man>"
+
+#. type: =item
+#: docs/guestfs-building.pod:113
+#, fuzzy
+msgid "Perl C<Pod::Simple>"
+msgstr "Perl C<Pod::Simple>"
+
+#. type: textblock
+#: docs/guestfs-building.pod:115
+#, fuzzy
+msgid "I<Required>.  Part of Perl core."
+msgstr "I<Krävs>. Ingår i Perls kärna."
+
+#. type: =item
+#: docs/guestfs-building.pod:117
+#, fuzzy
+msgid "OCaml E<ge> 4.08"
+msgstr "OCaml E<ge> 4.08"
+
+#. type: =item
+#: docs/guestfs-building.pod:119
+#, fuzzy
+msgid "OCaml findlib"
+msgstr "OCaml findlib"
+
+#. type: =item
+#: docs/guestfs-building.pod:123
+#, fuzzy
+msgid "autoconf"
+msgstr "autoconf"
+
+#. type: =item
+#: docs/guestfs-building.pod:125
+#, fuzzy
+msgid "automake"
+msgstr "automake"
+
+#. type: =item
+#: docs/guestfs-building.pod:127
+#, fuzzy
+msgid "gettext"
+msgstr "gettext"
+
+#. type: textblock
+#: docs/guestfs-building.pod:129 docs/guestfs-building.pod:183
+#, fuzzy
+msgid ""
+"I<Required> if compiling from git.  Optional if compiling from tarball."
+msgstr ""
+"I<Krävs> om du kompilerar från git. Valfritt om du kompilerar från en "
+"tarboll."
+
+#. type: =item
+#: docs/guestfs-building.pod:132
+#, fuzzy
+msgid "cpio"
+msgstr "cpio"
+
+#. type: =item
+#: docs/guestfs-building.pod:136
+#, fuzzy
+msgid "gperf"
+msgstr "gperf"
+
+#. type: =head2
+#: docs/guestfs-building.pod:140 fish/guestfish-actions.pod:7999
+#, fuzzy
+msgid "realpath"
+msgstr "realpath"
+
+#. type: =item
+#: docs/guestfs-building.pod:144
+#, fuzzy
+msgid "Perl-compatible Regular Expressions (PCRE2) library"
+msgstr "Biblioteket för Perl-kompatibla reguljära uttryck (PCRE2)"
+
+#. type: =item
+#: docs/guestfs-building.pod:148
+#, fuzzy
+msgid "xorriso, genisoimage or mkisofs"
+msgstr "xorriso, genisoimage eller mkisofs"
+
+#. type: textblock
+#: docs/guestfs-building.pod:150
+#, fuzzy
+msgid "One of these is I<Required>."
+msgstr "Ett av dessa är I<nödvändigt>."
+
+#. type: =item
+#: docs/guestfs-building.pod:152
+#, fuzzy
+msgid "libxml2"
+msgstr "libxml2"
+
+#. type: =item
+#: docs/guestfs-building.pod:156
+#, fuzzy
+msgid "ncurses"
+msgstr "ncurses"
+
+#. type: =item
+#: docs/guestfs-building.pod:160
+#, fuzzy
+msgid "augeas E<ge> 1.2.0"
+msgstr "augeas E<ge> 1.2.0"
+
+#. type: =item
+#: docs/guestfs-building.pod:164
+#, fuzzy
+msgid "ocaml-augeas"
+msgstr "ocaml-augeas"
+
+#. type: textblock
+#: docs/guestfs-building.pod:166
+#, fuzzy
+msgid ""
+"I<Required>.  These are the OCaml bindings for Augeas, found at: "
+"L<http://people.redhat.com/~rjones/augeas/>"
+msgstr ""
+"I<Krävs>. Här finns OCaml-bindningarna för Augeas: "
+"L<http://people.redhat.com/~rjones/augeas/>"
+
+#. type: =item
+#: docs/guestfs-building.pod:169 docs/guestfs-release-notes-1.24.pod:143
+#: docs/guestfs-release-notes-1.26.pod:193
+#, fuzzy
+msgid "xz"
+msgstr "xz"
+
+#. type: =item
+#: docs/guestfs-building.pod:173
+#, fuzzy
+msgid "zstd"
+msgstr "zstd"
+
+#. type: =item
+#: docs/guestfs-building.pod:177
+#, fuzzy
+msgid "json-c E<ge> 0.14"
+msgstr "json-c E<ge> 0.14"
+
+#. type: =item
+#: docs/guestfs-building.pod:181
+#, fuzzy
+msgid "po4a"
+msgstr "po4a"
+
+#. type: =item
+#: docs/guestfs-building.pod:186
+#, fuzzy
+msgid "hivex E<ge> 1.2.7"
+msgstr "hivex E<ge> 1.2.7"
+
+#. type: =item
+#: docs/guestfs-building.pod:188
+#, fuzzy
+msgid "ocaml-hivex"
+msgstr "ocaml-hivex"
+
+#. type: textblock
+#: docs/guestfs-building.pod:190
+#, fuzzy
+msgid ""
+"I<Required>.  ocaml-hivex is the OCaml binding for hivex, which is required "
+"when building the daemon."
+msgstr ""
+"I<Krävs>. ocaml-hivex är OCaml-bindningen för hivex, som krävs när demonen "
+"byggs."
+
+#. type: =item
+#: docs/guestfs-building.pod:193
+#, fuzzy
+msgid "libvirt E<ge> 11.10.0"
+msgstr "libvirt E<ge> 11.10.0"
+
+#. type: textblock
+#: docs/guestfs-building.pod:195
+#, fuzzy
+msgid "Optional.  Always use the latest possible version of libvirt."
+msgstr "Valfritt. Använd alltid den senaste möjliga versionen av libvirt."
+
+#. type: =item
+#: docs/guestfs-building.pod:197
+#, fuzzy
+msgid "xmllint"
+msgstr "xmllint"
+
+#. type: textblock
+#: docs/guestfs-building.pod:199
+#, fuzzy
+msgid "Optional.  Used only for tests."
+msgstr "Valfritt. Används bara för tester."
+
+#. type: =item
+#: docs/guestfs-building.pod:201
+#, fuzzy
+msgid "libconfig"
+msgstr "libconfig"
+
+#. type: textblock
+#: docs/guestfs-building.pod:203
+#, fuzzy
+msgid ""
+"Optional.  Used to parse libguestfs’s own config files, eg. "
+"F</etc/libguestfs-tools.conf>."
+msgstr ""
+"Valfritt. Används för att tolka libguestfs egna konfigurationsfiler, till "
+"exempel F</etc/libguestfs-tools.conf>."
+
+#. type: =item
+#: docs/guestfs-building.pod:206
+#, fuzzy
+msgid "libselinux"
+msgstr "libselinux"
+
+#. type: textblock
+#: docs/guestfs-building.pod:208
+#, fuzzy
+msgid ""
+"Optional.  Used by the L<libvirt backend|guestfs(3)/BACKEND> to securely "
+"confine the appliance (sVirt)."
+msgstr ""
+"Valfritt. Används av L<libvirt-backänden|guestfs(3)/BACKEND> för att säkert "
+"isolera hjälpsystemet (sVirt)."
+
+#. type: =item
+#: docs/guestfs-building.pod:211
+#, fuzzy
+msgid "readline"
+msgstr "readline"
+
+#. type: textblock
+#: docs/guestfs-building.pod:213
+#, fuzzy
+msgid "Optional.  For nicer command line editing in L<guestfish(1)>."
+msgstr ""
+"Valfritt. Ger smidigare redigering på kommandoraden i L<guestfish(1)>."
+
+#. type: =item
+#: docs/guestfs-building.pod:215
+#, fuzzy
+msgid "acl"
+msgstr "acl"
+
+#. type: textblock
+#: docs/guestfs-building.pod:217
+#, fuzzy
+msgid "Optional.  Library and programs for handling POSIX ACLs."
+msgstr "Valfritt. Bibliotek och program för hantering av POSIX-ACL:er."
+
+#. type: =item
+#: docs/guestfs-building.pod:219
+#, fuzzy
+msgid "libcap"
+msgstr "libcap"
+
+#. type: textblock
+#: docs/guestfs-building.pod:221
+#, fuzzy
+msgid "Optional.  Library and programs for handling Linux capabilities."
+msgstr "Valfritt. Bibliotek och program för hantering av Linux-kapabiliteter."
+
+#. type: =item
+#: docs/guestfs-building.pod:223
+#, fuzzy
+msgid "libldm"
+msgstr "libldm"
+
+#. type: textblock
+#: docs/guestfs-building.pod:225
+#, fuzzy
+msgid ""
+"Optional.  Library and L<ldmtool(1)> for handling Windows Dynamic Disks."
+msgstr ""
+"Valfritt. Biblioteket och L<ldmtool(1)> används för att hantera dynamiska "
+"Windows-diskar."
+
+#. type: =item
+#: docs/guestfs-building.pod:228 docs/guestfs-release-notes-1.24.pod:131
+#, fuzzy
+msgid "sd-journal"
+msgstr "sd-journal"
+
+#. type: textblock
+#: docs/guestfs-building.pod:230
+#, fuzzy
+msgid "Optional.  Library for accessing systemd journals."
+msgstr "Valfritt. Bibliotek för åtkomst till systemd-journaler."
+
+#. type: =item
+#: docs/guestfs-building.pod:232
+#, fuzzy
+msgid "gdisk"
+msgstr "gdisk"
+
+#. type: textblock
+#: docs/guestfs-building.pod:234
+#, fuzzy
+msgid "Optional.  GPT disk support."
+msgstr "Valfritt. Stöd för GPT-diskar."
+
+#. type: =item
+#: docs/guestfs-building.pod:236
+#, fuzzy
+msgid "netpbm"
+msgstr "netpbm"
+
+#. type: textblock
+#: docs/guestfs-building.pod:238
+#, fuzzy
+msgid "Optional.  Render icons from guests."
+msgstr "Valfritt. Återger ikoner från gästsystem."
+
+#. type: =item
+#: docs/guestfs-building.pod:240
+#, fuzzy
+msgid "icoutils"
+msgstr "icoutils"
+
+#. type: textblock
+#: docs/guestfs-building.pod:242
+#, fuzzy
+msgid "Optional.  Render icons from Windows guests."
+msgstr "Valfritt. Återger ikoner från Windows-gästsystem."
+
+#. type: =item
+#: docs/guestfs-building.pod:244
+#, fuzzy
+msgid "librpm"
+msgstr "librpm"
+
+#. type: textblock
+#: docs/guestfs-building.pod:246
+#, fuzzy
+msgid "Optional.  To parse the list of applications from RPM-based guests."
+msgstr "Valfritt. Tolkar applistan från RPM-baserade gästsystem."
+
+#. type: =item
+#: docs/guestfs-building.pod:248
+#, fuzzy
+msgid "Perl C<Expect>"
+msgstr "Perl C<Expect>"
+
+#. type: textblock
+#: docs/guestfs-building.pod:250
+#, fuzzy
+msgid "Optional.  Perl module used to test L<virt-rescue(1)>."
+msgstr "Valfritt. Perl-modul som används för att testa L<virt-rescue(1)>."
+
+#. type: =item
+#: docs/guestfs-building.pod:252
+#, fuzzy
+msgid "FUSE"
+msgstr "FUSE"
+
+#. type: textblock
+#: docs/guestfs-building.pod:254
+#, fuzzy
+msgid ""
+"Optional.  L<fusermount(1)>, libfuse and kernel module are all needed if you"
+" want L<guestmount(1)> and/or L<mount-local|guestfs(3)/MOUNT LOCAL> support."
+msgstr ""
+"Valfritt. L<fusermount(1)>, libfuse och kärnmodulen behövs om du vill ha "
+"stöd för L<guestmount(1)> och/eller L<mount-local|guestfs(3)/MOUNT LOCAL>."
+
+#. type: =item
+#: docs/guestfs-building.pod:258
+#, fuzzy
+msgid "static glibc"
+msgstr "static glibc"
+
+#. type: textblock
+#: docs/guestfs-building.pod:260
+#, fuzzy
+msgid "Optional.  Used only for testing."
+msgstr "Valfritt. Används bara för tester."
+
+#. type: =item
+#: docs/guestfs-building.pod:262
+#, fuzzy
+msgid "qemu-nbd"
+msgstr "qemu-nbd"
+
+#. type: textblock
+#: docs/guestfs-building.pod:264
+#, fuzzy
+msgid "Optional.  qemu-nbd is used for testing."
+msgstr "Valfritt. qemu-nbd används för tester."
+
+#. type: =item
+#: docs/guestfs-building.pod:266
+#, fuzzy
+msgid "Perl C<Module::Build> E<ge> 0.19"
+msgstr "Perl C<Module::Build> E<ge> 0.19"
+
+#. type: =item
+#: docs/guestfs-building.pod:268
+#, fuzzy
+msgid "Perl C<Test::More>"
+msgstr "Perl C<Test::More>"
+
+#. type: textblock
+#: docs/guestfs-building.pod:270
+#, fuzzy
+msgid "Optional.  Used to build and test the Perl bindings."
+msgstr "Valfritt. Används för att bygga och testa Perl-bindningarna."
+
+#. type: =item
+#: docs/guestfs-building.pod:272
+#, fuzzy
+msgid "Python E<ge> 3.6"
+msgstr "Python E<ge> 3.6"
+
+#. type: textblock
+#: docs/guestfs-building.pod:274
+#, fuzzy
+msgid ""
+"Optional.  Used to build the Python bindings.  S<Python 2> support was "
+"removed in S<libguestfs 1.42.1>."
+msgstr ""
+"Valfritt. Används för att bygga Python-bindningarna. Stödet för S<Python 2> "
+"togs bort i S<libguestfs 1.42.1>."
+
+#. type: =item
+#: docs/guestfs-building.pod:277
+#, fuzzy
+msgid "Python C<unittest>"
+msgstr "Python C<unittest>"
+
+#. type: textblock
+#: docs/guestfs-building.pod:279
+#, fuzzy
+msgid "Optional.  Used to run the Python testsuite."
+msgstr "Valfritt. Används för att köra Pythons testsvit."
+
+#. type: =item
+#: docs/guestfs-building.pod:281
+#, fuzzy
+msgid "Ruby"
+msgstr "Ruby"
+
+#. type: =item
+#: docs/guestfs-building.pod:283
+#, fuzzy
+msgid "rake"
+msgstr "rake"
+
+#. type: =item
+#: docs/guestfs-building.pod:285
+#, fuzzy
+msgid "rubygem-minitest"
+msgstr "rubygem-minitest"
+
+#. type: =item
+#: docs/guestfs-building.pod:287
+#, fuzzy
+msgid "rubygem-rdoc"
+msgstr "rubygem-rdoc"
+
+#. type: textblock
+#: docs/guestfs-building.pod:289
+#, fuzzy
+msgid "Optional.  Used to build the Ruby bindings."
+msgstr "Valfritt. Används för att bygga Ruby-bindningarna."
+
+#. type: =item
+#: docs/guestfs-building.pod:291
+#, fuzzy
+msgid "Java E<ge> 1.6"
+msgstr "Java E<ge> 1.6"
+
+#. type: textblock
+#: docs/guestfs-building.pod:293
+#, fuzzy
+msgid ""
+"Optional.  Java, JNI and jpackage-utils are needed for building Java "
+"bindings."
+msgstr ""
+"Valfritt. Java, JNI och jpackage-utils behövs för att bygga Java-"
+"bindningarna."
+
+#. type: =item
+#: docs/guestfs-building.pod:296
+#, fuzzy
+msgid "GHC"
+msgstr "GHC"
+
+#. type: textblock
+#: docs/guestfs-building.pod:298
+#, fuzzy
+msgid "Optional.  Used to build the Haskell bindings."
+msgstr "Valfritt. Används för att bygga Haskell-bindningarna."
+
+#. type: =item
+#: docs/guestfs-building.pod:300
+#, fuzzy
+msgid "PHP"
+msgstr "PHP"
+
+#. type: =item
+#: docs/guestfs-building.pod:302
+#, fuzzy
+msgid "phpize"
+msgstr "phpize"
+
+#. type: textblock
+#: docs/guestfs-building.pod:304
+#, fuzzy
+msgid "Optional.  Used to build the PHP bindings."
+msgstr "Valfritt. Används för att bygga PHP-bindningarna."
+
+#. type: =item
+#: docs/guestfs-building.pod:306
+#, fuzzy
+msgid "LUA"
+msgstr "LUA"
+
+#. type: textblock
+#: docs/guestfs-building.pod:308
+#, fuzzy
+msgid "Optional.  Used to build the LUA bindings."
+msgstr "Valfritt. Används för att bygga Lua-bindningarna."
+
+#. type: =item
+#: docs/guestfs-building.pod:310
+#, fuzzy
+msgid "Erlang E<ge> 23"
+msgstr "Erlang E<ge> 23"
+
+#. type: =item
+#: docs/guestfs-building.pod:312
+#, fuzzy
+msgid "ei"
+msgstr "ei"
+
+#. type: textblock
+#: docs/guestfs-building.pod:314
+#, fuzzy
+msgid ""
+"Optional.  Used to build the Erlang bindings.  Note that Erlang E<le> 22 "
+"will not work unless you use libguestfs E<le> 1.42."
+msgstr ""
+"Valfritt. Används för att bygga Erlang-bindningarna. Observera att Erlang "
+"E<le> 22 inte fungerar om du inte använder libguestfs E<le> 1.42."
+
+#. type: =item
+#: docs/guestfs-building.pod:317 docs/guestfs-release-notes-1.24.pod:147
+#, fuzzy
+msgid "golang E<ge> 1.1.1"
+msgstr "golang E<ge> 1.1.1"
+
+#. type: textblock
+#: docs/guestfs-building.pod:319
+#, fuzzy
+msgid "Optional.  Used to build the Go bindings."
+msgstr "Valfritt. Används för att bygga Go-bindningarna."
+
+#. type: =item
+#: docs/guestfs-building.pod:321
+#, fuzzy
+msgid "valgrind"
+msgstr "valgrind"
+
+#. type: textblock
+#: docs/guestfs-building.pod:323
+#, fuzzy
+msgid "Optional.  For testing memory problems."
+msgstr "Valfritt. För att testa minnesproblem."
+
+#. type: =item
+#: docs/guestfs-building.pod:325
+#, fuzzy
+msgid "libvirt-python"
+msgstr "libvirt-python"
+
+#. type: textblock
+#: docs/guestfs-building.pod:327
+#, fuzzy
+msgid "Optional.  For testing Python libvirt/libguestfs interactions."
+msgstr ""
+"Valfritt. För att testa samspelet mellan Python libvirt och libguestfs."
+
+#. type: =item
+#: docs/guestfs-building.pod:329
+#, fuzzy
+msgid "Perl C<libintl>"
+msgstr "Perl C<libintl>"
+
+#. type: textblock
+#: docs/guestfs-building.pod:331
+#, fuzzy
+msgid "Optional."
+msgstr "Valfritt."
+
+#. type: =item
+#: docs/guestfs-building.pod:333
+#, fuzzy
+msgid "bash-completion"
+msgstr "bash-completion"
+
+#. type: textblock
+#: docs/guestfs-building.pod:335
+#, fuzzy
+msgid "Optional.  For tab-completion of commands in bash."
+msgstr "Valfritt. För tabbkomplettering av kommandon i bash."
+
+#. type: =item
+#: docs/guestfs-building.pod:337
+#, fuzzy
+msgid "libtsk"
+msgstr "libtsk"
+
+#. type: textblock
+#: docs/guestfs-building.pod:339
+#, fuzzy
+msgid "Optional.  Library for filesystem forensics analysis."
+msgstr "Valfritt. Bibliotek för forensisk analys av filsystem."
+
+#. type: =item
+#: docs/guestfs-building.pod:341
+#, fuzzy
+msgid "yara E<ge> 4.0.0"
+msgstr "yara E<ge> 4.0.0"
+
+#. type: textblock
+#: docs/guestfs-building.pod:343
+#, fuzzy
+msgid "Optional.  Tool for categorizing files based on their content."
+msgstr "Valfritt. Verktyg som kategoriserar filer utifrån deras innehåll."
+
+#. type: =head1
+#: docs/guestfs-building.pod:347
+#, fuzzy
+msgid "BUILDING FROM GIT"
+msgstr "BYGGA FRÅN GIT"
+
+#. type: textblock
+#: docs/guestfs-building.pod:349
+#, fuzzy
+msgid ""
+"You will need to install additional dependencies C<autoconf>, C<automake>, "
+"C<gettext>, OCaml findlib and po4a when building from git."
+msgstr ""
+"När du bygger från git behöver du installera ytterligare beroenden "
+"C<autoconf>, C<automake>, C<gettext>, OCaml findlib och po4a."
+
+#. type: =head1
+#: docs/guestfs-building.pod:360
+#, fuzzy
+msgid "BUILDING FROM TARBALLS"
+msgstr "BYGGA FRÅN TAR-ARKIV"
+
+#. type: textblock
+#: docs/guestfs-building.pod:368
+#, fuzzy
+msgid "Download and unpack the tarball."
+msgstr "Hämta och packa upp tar-arkivet."
+
+#. type: =head1
+#: docs/guestfs-building.pod:374
+#, fuzzy
+msgid "RUNNING THE TESTS"
+msgstr "KÖRA TESTERNA"
+
+#. type: textblock
+#: docs/guestfs-building.pod:376
+#, fuzzy
+msgid ""
+"B<DO NOT run the tests as root!> Libguestfs can be built and tested as non-"
+"root.  Running the tests as root could even be dangerous, don't do it."
+msgstr ""
+"B<KÖR INTE testerna som root!> Libguestfs kan byggas och testas utan root-"
+"behörighet. Att köra testerna som root kan till och med vara farligt. Gör "
+"det inte."
+
+#. type: textblock
+#: docs/guestfs-building.pod:380
+#, fuzzy
+msgid "To sanity check that the build worked, do:"
+msgstr "Kontrollera att bygget fungerade genom att köra:"
+
+#. type: textblock
+#: docs/guestfs-building.pod:384
+#, fuzzy
+msgid "To run the basic tests, do:"
+msgstr "Kör grundtesterna med:"
+
+#. type: textblock
+#: docs/guestfs-building.pod:388
+#, fuzzy
+msgid ""
+"There are many more tests you can run.  See L<guestfs-hacking(1)> for "
+"details."
+msgstr ""
+"Det finns många fler tester du kan köra. Mer information finns i L<guestfs-"
+"hacking(1)>."
+
+#. type: =head1
+#: docs/guestfs-building.pod:391
+#, fuzzy
+msgid "INSTALLING"
+msgstr "INSTALLATION"
+
+#. type: textblock
+#: docs/guestfs-building.pod:393
+#, fuzzy
+msgid ""
+"B<DO NOT use C<make install>!> You'll end up with conflicting versions of "
+"libguestfs installed, and this causes constant headaches for users.  See the"
+" next section for how to use the F<./run> script instead."
+msgstr ""
+"B<Använd INTE C<make install>!> Då kan du få motstridiga versioner av "
+"libguestfs installerade, vilket ständigt orsakar problem för användarna. Se "
+"nästa avsnitt om hur du i stället använder skriptet F<./run>."
+
+#. type: textblock
+#: docs/guestfs-building.pod:397
+#, fuzzy
+msgid "Distro packagers can use:"
+msgstr "Distributionspaketerare kan använda:"
+
+#. type: =head1
+#: docs/guestfs-building.pod:401
+#, fuzzy
+msgid "THE ./run SCRIPT"
+msgstr "SKRIPTET ./run"
+
+#. type: textblock
+#: docs/guestfs-building.pod:403
+#, fuzzy
+msgid ""
+"You can run L<guestfish(1)>, L<guestmount(1)> and the virt tools without "
+"needing to install them by using the F<./run> script in the top directory.  "
+"This script works by setting several environment variables."
+msgstr ""
+"Du kan köra L<guestfish(1)>, L<guestmount(1)> och virt-verktygen utan att "
+"installera dem genom att använda skriptet F<./run> i toppkatalogen. Skriptet"
+" fungerar genom att ställa in flera miljövariabler."
+
+#. type: textblock
+#: docs/guestfs-building.pod:414
+#, fuzzy
+msgid ""
+"The F<./run> script adds every libguestfs binary to the C<$PATH>, so the "
+"above examples run guestfish and virt-inspector from the build directory "
+"(not the globally installed guestfish if there is one)."
+msgstr ""
+"Skriptet F<./run> lägger till alla libguestfs-program i C<$PATH>, så "
+"exemplen ovan kör guestfish och virt-inspector från byggkatalogen, även om "
+"guestfish också är installerat globalt."
+
+#. type: textblock
+#: docs/guestfs-building.pod:418
+#, fuzzy
+msgid ""
+"You can use the script from any directory.  If you wanted to run your own "
+"libguestfs-using program, then the following command will also work:"
+msgstr ""
+"Du kan använda skriptet från valfri katalog. Om du vill köra ditt eget "
+"program som använder libguestfs fungerar även följande kommando:"
+
+#. type: textblock
+#: docs/guestfs-building.pod:424
+#, fuzzy
+msgid "You can also run the C programs under valgrind like this:"
+msgstr "Du kan också köra C-programmen under valgrind så här:"
+
+#. type: textblock
+#: docs/guestfs-building.pod:428
+#, fuzzy
+msgid "or under gdb:"
+msgstr "eller under gdb:"
+
+#. type: textblock
+#: docs/guestfs-building.pod:432
+#, fuzzy
+msgid ""
+"This also works with sudo (eg. if you need root access for libvirt or to "
+"access a block device):"
+msgstr ""
+"Det fungerar också med sudo, till exempel om du behöver root-behörighet för "
+"libvirt eller åtkomst till en blockenhet:"
+
+#. type: textblock
+#: docs/guestfs-building.pod:437
+#, fuzzy
+msgid "To set environment variables, you can either do:"
+msgstr "Du kan ställa in miljövariabler på något av följande sätt:"
+
+#. type: textblock
+#: docs/guestfs-building.pod:441 docs/guestfs-hacking.pod:491
+#: docs/guestfs-testing.pod:76 docs/guestfs-testing.pod:138
+#: docs/guestfs-testing.pod:245 docs/guestfs-testing.pod:258
+#: docs/guestfs-testing.pod:322 fish/guestfish.pod:863 fish/guestfish.pod:1057
+#: lua/examples/guestfs-lua.pod:64
+#, fuzzy
+msgid "or:"
+msgstr "eller:"
+
+#. type: =head1
+#: docs/guestfs-building.pod:445
+#, fuzzy
+msgid "F<local*> FILES"
+msgstr "F<local*>-FILER"
+
+#. type: textblock
+#: docs/guestfs-building.pod:447
+#, fuzzy
+msgid ""
+"Files in the top source directory that begin with the prefix F<local*> are "
+"ignored by git.  These files can contain local configuration or scripts that"
+" you need to build libguestfs."
+msgstr ""
+"Git ignorerar filer i källkodens toppkatalog som börjar med prefixet "
+"F<local*>. De kan innehålla lokal konfiguration eller skript som behövs för "
+"att bygga libguestfs."
+
+#. type: textblock
+#: docs/guestfs-building.pod:451
+#, fuzzy
+msgid ""
+"I have a file called F<localconfigure> which is a simple wrapper around "
+"F<configure> containing local configure customizations that I need.  It "
+"looks like this:"
+msgstr ""
+"Jag har en fil som heter F<localconfigure>. Det är ett enkelt omslagsskript "
+"för F<configure> med de lokala anpassningar jag behöver. Det ser ut så här:"
+
+#. type: textblock
+#: docs/guestfs-building.pod:461
+#, fuzzy
+msgid "So I can use this to build libguestfs:"
+msgstr "Då kan jag bygga libguestfs så här:"
+
+#. type: textblock
+#: docs/guestfs-building.pod:465
+#, fuzzy
+msgid ""
+"If there is a file in the top build directory called F<localenv>, then it "
+"will be sourced by C<make>.  This file can contain any local environment "
+"variables needed, eg. for skipping tests:"
+msgstr ""
+"Om det finns en fil som heter F<localenv> i byggkatalogens toppnivå läses "
+"den in av C<make>. Filen kan innehålla lokala miljövariabler som behövs, "
+"till exempel för att hoppa över tester:"
+
+#. type: textblock
+#: docs/guestfs-building.pod:472
+#, fuzzy
+msgid ""
+"Note that F<localenv> is included by the top Makefile (so it’s a Makefile "
+"fragment).  But if it is also sourced by your F<localconfigure> script then "
+"it is used as a shell script."
+msgstr ""
+"Observera att F<localenv> inkluderas av den översta Makefile-filen och "
+"därmed är ett Makefile-fragment. Om skriptet F<localconfigure> också läser "
+"in filen används den som ett skalskript."
+
+#. type: =head1
+#: docs/guestfs-building.pod:476
+#, fuzzy
+msgid "SELECTED ./configure SETTINGS"
+msgstr "UTVALDA ./configure-INSTÄLLNINGAR"
+
+#. type: textblock
+#: docs/guestfs-building.pod:478
+#, fuzzy
+msgid "There are many C<./configure> options.  Use:"
+msgstr "Det finns många alternativ för C<./configure>. Använd:"
+
+#. type: textblock
+#: docs/guestfs-building.pod:482
+#, fuzzy
+msgid ""
+"to list them all.  This section covers some of the more important ones."
+msgstr ""
+"för att lista dem alla. Det här avsnittet tar upp några av de viktigare."
+
+#. type: textblock
+#: docs/guestfs-building.pod:489
+#, fuzzy
+msgid "See L</USING A PREBUILT BINARY APPLIANCE> below."
+msgstr "Se L</ANVÄNDA ETT FÖRBYGGT BINÄRT HJÄLPSYSTEM> nedan."
+
+#. type: textblock
+#: docs/guestfs-building.pod:509
+#, fuzzy
+msgid ""
+"Disable specific language bindings, even if C<./configure> finds all the "
+"necessary libraries are installed so that they could be compiled."
+msgstr ""
+"Inaktivera vissa språkbindningar även om C<./configure> hittar alla "
+"bibliotek som behövs för att kompilera dem."
+
+#. type: textblock
+#: docs/guestfs-building.pod:512
+#, fuzzy
+msgid ""
+"Note that disabling OCaml (bindings) or Perl will have the knock-on effect "
+"of disabling parts of the test suite and some tools."
+msgstr ""
+"Observera att om du inaktiverar OCaml-bindningarna eller Perl inaktiveras "
+"även delar av testsviten och vissa verktyg."
+
+#. type: textblock
+#: docs/guestfs-building.pod:515
+#, fuzzy
+msgid ""
+"OCaml is required to build libguestfs and this requirement cannot be "
+"removed.  Using I<--disable-ocaml> only disables the bindings."
+msgstr ""
+"OCaml krävs för att bygga libguestfs och det kravet kan inte tas bort. "
+"Alternativet I<--disable-ocaml> inaktiverar bara bindningarna."
+
+#. type: textblock
+#: docs/guestfs-building.pod:520
+#, fuzzy
+msgid "Disable FUSE support in the API and the L<guestmount(1)> tool."
+msgstr "Inaktivera FUSE-stöd i API:et och verktyget L<guestmount(1)>."
+
+#. type: textblock
+#: docs/guestfs-building.pod:524
+#, fuzzy
+msgid "Don’t build a static linked version of the libguestfs library."
+msgstr "Bygg inte en statiskt länkad version av libguestfs-biblioteket."
+
+#. type: textblock
+#: docs/guestfs-building.pod:528
+#, fuzzy
+msgid ""
+"Normally L<guestfsd(8)> is not installed by C<make install>, since that "
+"wouldn't be useful (instead it is \"installed\" inside the supermin "
+"appliance).  However if packagers are building \"libguestfs live\" then they"
+" should use this option."
+msgstr ""
+"Normalt installeras inte L<guestfsd(8)> av C<make install>, eftersom det "
+"inte vore användbart. I stället ”installeras” det i supermin-hjälpsystemet. "
+"Om paketerare bygger ”libguestfs live” bör de dock använda det här "
+"alternativet."
+
+#. type: textblock
+#: docs/guestfs-building.pod:535
+#, fuzzy
+msgid ""
+"This turns compiler warnings into errors (ie. C<-Werror>).  Use this for "
+"development, especially when submitting patches.  It should generally I<not>"
+" be used for production or distro builds."
+msgstr ""
+"Det här gör kompilatorvarningar till fel, det vill säga C<-Werror>. Använd "
+"det vid utveckling, särskilt när du skickar ändringsförslag. Det bör i "
+"allmänhet I<inte> användas för produktionsbyggen eller distributionsbyggen."
+
+#. type: textblock
+#: docs/guestfs-building.pod:541
+#, fuzzy
+msgid ""
+"This controls the default method that libguestfs uses to run qemu (see "
+"L<guestfs(3)/BACKEND>).  If not specified, the default backend is C<direct>,"
+" which means libguestfs runs qemu directly."
+msgstr ""
+"Det här styr vilken metod libguestfs använder som standard för att köra "
+"qemu, se L<guestfs(3)/BACKEND>. Om inget anges är standardbakänden "
+"C<direct>, vilket innebär att libguestfs kör qemu direkt."
+
+#. type: textblock
+#: docs/guestfs-building.pod:545
+#, fuzzy
+msgid ""
+"Fedora and Red Hat Enterprise Linux (RHEL) E<ge> 7 use this flag to change "
+"the default backend to C<libvirt>, because (especially in RHEL)  the policy "
+"is not to allow any program to run qemu except via libvirt."
+msgstr ""
+"Fedora och Red Hat Enterprise Linux (RHEL) E<ge> 7 använder flaggan för att "
+"ändra standardbakänden till C<libvirt>. Särskilt i RHEL är principen att "
+"program bara får köra qemu via libvirt."
+
+#. type: textblock
+#: docs/guestfs-building.pod:549
+#, fuzzy
+msgid ""
+"Note that despite this setting, all backends are built into libguestfs, and "
+"you can override the backend at runtime by setting the "
+"C<$LIBGUESTFS_BACKEND> environment variable (or using API methods)."
+msgstr ""
+"Observera att alla bakändar byggs in i libguestfs trots den här "
+"inställningen. Du kan åsidosätta bakänden vid körning genom att ange "
+"miljövariabeln C<$LIBGUESTFS_BACKEND> eller använda API-metoder."
+
+#. type: textblock
+#: docs/guestfs-building.pod:555
+#, fuzzy
+msgid ""
+"Libguestfs needs to know which Linux distro is in use so it can choose "
+"package names for the appliance correctly (see for example "
+"F<appliance/packagelist.in>).  It normally does this automatically."
+msgstr ""
+"Libguestfs behöver veta vilken Linux-distribution som används för att kunna "
+"välja rätt paketnamn för hjälpsystemet, se till exempel "
+"F<appliance/packagelist.in>. Det här sker normalt automatiskt."
+
+#. type: textblock
+#: docs/guestfs-building.pod:559
+#, fuzzy
+msgid ""
+"However if you can building or packaging libguestfs on a new distro then you"
+" can use I<--with-distro> to specify that the distro is similar to an "
+"existing one (eg. I<--with-distro=REDHAT> if the distro is a new Red Hat or "
+"CentOS derivative)."
+msgstr ""
+"Om du bygger eller paketerar libguestfs för en ny distribution kan du dock "
+"använda I<--with-distro> för att ange att distributionen liknar en "
+"befintlig, till exempel I<--with-distro=REDHAT> för en ny avledning av Red "
+"Hat eller CentOS."
+
+#. type: textblock
+#: docs/guestfs-building.pod:564
+#, fuzzy
+msgid ""
+"Note that if your distro is completely new then it may still require "
+"upstream modifications."
+msgstr ""
+"Observera att en helt ny distribution ändå kan kräva ändringar i "
+"ursprungsprojektet."
+
+#. type: =item
+#: docs/guestfs-building.pod:567
+#, fuzzy
+msgid "B<--with-extra=\">I<distroname>=I<version>,libvirt,...B<\">"
+msgstr "B<--with-extra=\">I<distroname>=I<version>,libvirt,...B<\">"
+
+#. type: =item
+#: docs/guestfs-building.pod:569
+#, fuzzy
+msgid "B<--with-extra=\"local\">"
+msgstr "B<--with-extra=\"local\">"
+
+#. type: textblock
+#: docs/guestfs-building.pod:571
+#, fuzzy
+msgid ""
+"This option controls the \"extra\" field returned by "
+"L<guestfs(3)/guestfs_version> and also printed by virt tools' I<--version> "
+"option.  It is a free text field, but a good idea is to encode a comma-"
+"separated list of facts such as the distro name and version, whether libvirt"
+" is the default backend, and anything else that may help with debugging "
+"problems raised by users."
+msgstr ""
+"Det här alternativet styr fältet ”extra” som L<guestfs(3)/guestfs_version> "
+"returnerar och som virt-verktygen också skriver ut med alternativet "
+"I<--version>. Fältet är fritext, men det är lämpligt att ange en "
+"kommaseparerad lista med uppgifter, till exempel distributionens namn och "
+"version, om libvirt är standardbakände och annat som kan hjälpa vid "
+"felsökning av problem som användarna rapporterar."
+
+#. type: textblock
+#: docs/guestfs-building.pod:578
+#, fuzzy
+msgid ""
+"For custom and/or local builds, this can be set to C<local> to indicate this"
+" is I<not> a distro build."
+msgstr ""
+"För egna eller lokala byggen kan detta sättas till C<local> för att ange att"
+" det I<inte> är ett distributionsbygge."
+
+#. type: =item
+#: docs/guestfs-building.pod:581
+#, fuzzy
+msgid "B<--without-libvirt>"
+msgstr "B<--without-libvirt>"
+
+#. type: textblock
+#: docs/guestfs-building.pod:583
+#, fuzzy
+msgid ""
+"Compile libguestfs without libvirt support, even if libvirt development "
+"libraries are installed."
+msgstr ""
+"Kompilera libguestfs utan libvirt-stöd, även om libvirts "
+"utvecklingsbibliotek är installerade."
+
+#. type: =item
+#: docs/guestfs-building.pod:586
+#, fuzzy
+msgid "B<--with-qemu=\">bin1 bin2 ...B<\">"
+msgstr "B<--with-qemu=\">bin1 bin2 ...B<\">"
+
+#. type: textblock
+#: docs/guestfs-building.pod:588
+#, fuzzy
+msgid ""
+"Provide an alternate qemu binary (or list of binaries).  This can be "
+"overridden at runtime by setting the C<LIBGUESTFS_HV> environment variable."
+msgstr ""
+"Ange en alternativ qemu-binär eller en lista över binärfiler. Detta kan "
+"åsidosättas vid körning genom att ange miljövariabeln C<LIBGUESTFS_HV>."
+
+#. type: =item
+#: docs/guestfs-building.pod:592
+#, fuzzy
+msgid "B<--with-supermin-packager-config=>I<yum.conf>"
+msgstr "B<--with-supermin-packager-config=>I<yum.conf>"
+
+#. type: textblock
+#: docs/guestfs-building.pod:594
+#, fuzzy
+msgid "This passes the I<--packager-config> option to L<supermin(1)>."
+msgstr ""
+"Det här skickar alternativet I<--packager-config> till L<supermin(1)>."
+
+#. type: textblock
+#: docs/guestfs-building.pod:596
+#, fuzzy
+msgid ""
+"The most common use for this is to build the appliance using an alternate "
+"repository (instead of using the installed yum/dnf/apt/etc configuration to "
+"find and download packages).  You might need to use this if you want to "
+"build libguestfs without having a network connection.  Examples of using "
+"this can be found in the Fedora C<libguestfs.spec> file (see L</BUILDING A "
+"PACKAGE FOR FEDORA> below for resources)."
+msgstr ""
+"Det vanligaste användningsområdet är att bygga hjälpsystemet med ett "
+"alternativt paketarkiv. Då används det arkivet i stället för den "
+"installerade konfigurationen som yum/dnf/apt/etc använder för pakethämtning."
+" Det kan behövas om du vill bygga libguestfs utan nätverksanslutning. "
+"Exempel finns i Fedoras C<libguestfs.spec>-fil, se avsnittet L</BYGGA ETT "
+"PAKET FÖR FEDORA> nedan för resurser."
+
+#. type: =item
+#: docs/guestfs-building.pod:604
+#, fuzzy
+msgid "B<--with-supermin-extra-options=\">--opt1 --opt2 ...B<\">"
+msgstr "B<--with-supermin-extra-options=\">--opt1 --opt2 ...B<\">"
+
+#. type: textblock
+#: docs/guestfs-building.pod:606
+#, fuzzy
+msgid ""
+"Pass additional options to L<supermin(1)>.  See F<appliance/make.sh.in> to "
+"understand precisely what this does."
+msgstr ""
+"Skicka ytterligare alternativ till L<supermin(1)>. Se "
+"F<appliance/make.sh.in> för att förstå exakt vad detta gör."
+
+#. type: =item
+#: docs/guestfs-building.pod:609
+#, fuzzy
+msgid "B<PYTHON>"
+msgstr "B<PYTHON>"
+
+#. type: textblock
+#: docs/guestfs-building.pod:611
+#, fuzzy
+msgid ""
+"This environment variable may be set to point to a python binary (eg. "
+"C<python3>).  When C<./configure> runs, it inspects this python binary to "
+"find the version of Python, the location of Python libraries and so on."
+msgstr ""
+"Den här miljövariabeln kan ange sökvägen till en Python-binärfil, till "
+"exempel C<python3>. När C<./configure> körs undersöker det binärfilen för "
+"att hitta Python-versionen, Python-bibliotekens placering och så vidare."
+
+#. type: =item
+#: docs/guestfs-building.pod:616
+#, fuzzy
+msgid "B<SUPERMIN>"
+msgstr "B<SUPERMIN>"
+
+#. type: textblock
+#: docs/guestfs-building.pod:618
+#, fuzzy
+msgid ""
+"This environment variable can be set to choose an alternative L<supermin(1)>"
+" binary.  This might be used, for example, if you want to use a newer "
+"upstream version of supermin than is packaged for your distro, or if "
+"supermin is not packaged at all.  On RHEL 7, you must set "
+"C<SUPERMIN=/usr/bin/supermin5> when compiling libguestfs."
+msgstr ""
+"Den här miljövariabeln kan ange en alternativ L<supermin(1)>-binärfil. Det "
+"kan till exempel vara användbart om du vill använda en nyare version från "
+"ursprungsprojektet än den som paketerats för din distribution, eller om "
+"supermin inte är paketerat alls. På RHEL 7 måste du ange "
+"C<SUPERMIN=/usr/bin/supermin5> när du kompilerar libguestfs."
+
+#. type: =head1
+#: docs/guestfs-building.pod:626
+#, fuzzy
+msgid "NOTES ABOUT QEMU AND KVM"
+msgstr "ANMÄRKNINGAR OM QEMU OCH KVM"
+
+#. type: textblock
+#: docs/guestfs-building.pod:628
+#, fuzzy
+msgid "A common problem is with broken or incompatible qemu releases."
+msgstr "Ett vanligt problem är trasiga eller inkompatibla qemu-versioner."
+
+#. type: textblock
+#: docs/guestfs-building.pod:630
+#, fuzzy
+msgid ""
+"Different versions of qemu have problems booting the appliance for different"
+" reasons.  This varies between versions of qemu, and Linux distributions "
+"which add their own patches."
+msgstr ""
+"Olika versioner av qemu kan få problem med att starta hjälpsystemet av olika"
+" skäl. Problemen varierar mellan qemu-versioner och mellan Linux-"
+"distributioner som lägger till egna korrigeringar."
+
+#. type: textblock
+#: docs/guestfs-building.pod:634
+#, fuzzy
+msgid ""
+"If you find a problem, you could try using your own qemu built from source "
+"(qemu is very easy to build from source), with a \"qemu wrapper\".  See "
+"L<guestfs(3)/QEMU WRAPPERS>."
+msgstr ""
+"Om du hittar ett problem kan du försöka använda en egen qemu byggd från "
+"källkod, vilket är enkelt, tillsammans med ett ”qemu-omslagsskript”. Se "
+"L<guestfs(3)/QEMU WRAPPERS>."
+
+#. type: textblock
+#: docs/guestfs-building.pod:638
+#, fuzzy
+msgid ""
+"By default the configure script will look for qemu-kvm (KVM support).  KVM "
+"is much faster than using plain qemu."
+msgstr ""
+"Som standard letar konfigurationsskriptet efter qemu-kvm för KVM-stöd. KVM "
+"är mycket snabbare än att bara använda qemu."
+
+#. type: =head1
+#: docs/guestfs-building.pod:652
+#, fuzzy
+msgid "USING CLANG (LLVM) INSTEAD OF GCC"
+msgstr "ANVÄNDA CLANG (LLVM) I STÄLLET FÖR GCC"
+
+#. type: =head1
+#: docs/guestfs-building.pod:658
+#, fuzzy
+msgid "USING A PREBUILT BINARY APPLIANCE"
+msgstr "ANVÄNDA ETT FÖRBYGGT BINÄRT HJÄLPSYSTEM"
+
+#. type: textblock
+#: docs/guestfs-building.pod:660
+#, fuzzy
+msgid ""
+"To understand what the libguestfs appliance means, see L<guestfs-"
+"internals(1)>."
+msgstr ""
+"För en förklaring av vad libguestfs hjälpsystem innebär, se L<guestfs-"
+"internals(1)>."
+
+#. type: textblock
+#: docs/guestfs-building.pod:663
+#, fuzzy
+msgid ""
+"If you are using non-Linux, or a Linux distribution that does not have "
+"L<supermin(1)> support, or simply if you don't want to build your own "
+"libguestfs appliance, then you can use one of the prebuilt binary appliances"
+" that we supply: L<http://libguestfs.org/download/binaries/appliance>"
+msgstr ""
+"Om du använder något annat än Linux, en Linux-distribution utan stöd för "
+"L<supermin(1)> eller helt enkelt inte vill bygga ett eget libguestfs-"
+"hjälpsystem kan du använda något av de förbyggda binära hjälpsystem vi "
+"tillhandahåller. Se L<http://libguestfs.org/download/binaries/appliance>"
+
+#. type: textblock
+#: docs/guestfs-building.pod:669
+#, fuzzy
+msgid "Build libguestfs like this:"
+msgstr "Bygg libguestfs så här:"
+
+#. type: textblock
+#: docs/guestfs-building.pod:674
+#, fuzzy
+msgid ""
+"Set C<$LIBGUESTFS_PATH> to the path where you unpacked the appliance "
+"tarball, eg:"
+msgstr ""
+"Sätt C<$LIBGUESTFS_PATH> till sökvägen där du packade upp hjälpsystemets "
+"tar-arkiv, till exempel:"
+
+#. type: textblock
+#: docs/guestfs-building.pod:679
+#, fuzzy
+msgid ""
+"and run the libguestfs programs and virt tools in the normal way, eg. using "
+"the F<./run> script (see above)."
+msgstr ""
+"och kör libguestfs-programmen och virt-verktygen på vanligt sätt, till "
+"exempel med skriptet F<./run> (se ovan)."
+
+#. type: =head1
+#: docs/guestfs-building.pod:682
+#, fuzzy
+msgid "BUILDING A PACKAGE FOR FEDORA"
+msgstr "BYGGA ETT PAKET FÖR FEDORA"
+
+#. type: textblock
+#: docs/guestfs-building.pod:684
+#, fuzzy
+msgid ""
+"The Fedora spec file is stored under: "
+"L<http://pkgs.fedoraproject.org/cgit/rpms/libguestfs.git/>"
+msgstr ""
+"Fedoras spec-fil finns här: "
+"L<http://pkgs.fedoraproject.org/cgit/rpms/libguestfs.git/>"
+
+#. type: textblock
+#: docs/guestfs-building.pod:687
+#, fuzzy
+msgid ""
+"Libguestfs is built in Fedora using the ordinary Fedora build system (Koji)."
+msgstr "Libguestfs byggs i Fedora med Fedoras vanliga byggsystem (Koji)."
+
+#. type: =head1
+#: docs/guestfs-building.pod:690
+#, fuzzy
+msgid "BUILDING A PACKAGE FOR RED HAT ENTERPRISE LINUX"
+msgstr "BYGGA ETT PAKET FÖR RED HAT ENTERPRISE LINUX"
+
+#. type: textblock
+#: docs/guestfs-building.pod:692
+#, fuzzy
+msgid ""
+"Red Hat Enterprise Linux (RHEL) builds of libguestfs are heavily patched.  "
+"There are broadly two types of patches we apply:"
+msgstr ""
+"Byggen av libguestfs för Red Hat Enterprise Linux (RHEL) har många "
+"korrigeringar. Vi tillämpar i stora drag två typer av korrigeringar:"
+
+#. type: textblock
+#: docs/guestfs-building.pod:699
+#, fuzzy
+msgid ""
+"We disable many features that we do not wish to support for RHEL customers."
+"  For example, the \"libguestfs live\" feature is disabled."
+msgstr ""
+"Vi inaktiverar många funktioner som vi inte vill stödja för RHEL-kunder. "
+"Till exempel är funktionen ”libguestfs live” inaktiverad."
+
+#. type: textblock
+#: docs/guestfs-building.pod:704
+#, fuzzy
+msgid "We backport upstream features."
+msgstr "Vi bakåtporterar funktioner från ursprungsprojektet."
+
+#. type: textblock
+#: docs/guestfs-building.pod:708
+#, fuzzy
+msgid ""
+"The patches we apply to RHEL releases are available publicly in the upstream"
+" git repository, in a branch called C<rhel-x.y>"
+msgstr ""
+"Korrigeringarna för RHEL-utgåvorna finns offentligt i ursprungsprojektets "
+"git-arkiv, i en gren som heter C<rhel-x.y>"
+
+#. type: textblock
+#: docs/guestfs-building.pod:711
+#, fuzzy
+msgid ""
+"For example, the RHEL 7.3 patches are available here: "
+"L<https://github.com/libguestfs/libguestfs/commits/rhel-7.3>"
+msgstr ""
+"Korrigeringarna för RHEL 7.3 finns till exempel här. "
+"L<https://github.com/libguestfs/libguestfs/commits/rhel-7.3>"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:3
+#, fuzzy
+msgid "guestfs-faq - libguestfs Frequently Asked Questions (FAQ)"
+msgstr "guestfs-faq - Vanliga frågor om libguestfs (FAQ)"
+
+#. type: =head1
+#: docs/guestfs-faq.pod:5
+#, fuzzy
+msgid "ABOUT LIBGUESTFS"
+msgstr "OM LIBGUESTFS"
+
+#. type: =head2
+#: docs/guestfs-faq.pod:7
+#, fuzzy
+msgid "What is libguestfs?"
+msgstr "Vad är libguestfs?"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:9
+#, fuzzy
+msgid ""
+"libguestfs is a way to create, access and modify disk images.  You can look "
+"inside disk images, modify the files they contain, create them from scratch,"
+" resize them, and much more.  It’s especially useful from scripts and "
+"programs and from the command line."
+msgstr ""
+"Med libguestfs kan du skapa, komma åt och ändra diskavbilder. Du kan titta "
+"in i diskavbilder, ändra filerna de innehåller, skapa dem från grunden, "
+"ändra deras storlek och mycket mer. Det är särskilt användbart från skript, "
+"program och kommandoraden."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:14
+#, fuzzy
+msgid ""
+"libguestfs is a C library (hence \"lib-\"), and a set of tools built on this"
+" library, and bindings for many common programming languages."
+msgstr ""
+"libguestfs är ett C-bibliotek (därav ”lib-”), med en uppsättning verktyg "
+"byggda på biblioteket och bindningar för många vanliga programmeringsspråk."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:17
+#, fuzzy
+msgid ""
+"For more information about what libguestfs can do read the introduction on "
+"the home page (L<http://libguestfs.org>)."
+msgstr ""
+"Mer information om vad libguestfs kan göra finns i introduktionen på "
+"webbplatsen (L<http://libguestfs.org>)."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:20
+#, fuzzy
+msgid "What are the virt tools?"
+msgstr "Vad är virt-verktygen?"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:22
+#, fuzzy
+msgid ""
+"Virt tools (website: L<http://virt-tools.org>) are a whole set of "
+"virtualization management tools aimed at system administrators.  Some of "
+"them come from libguestfs, some from libvirt and many others from other open"
+" source projects.  So virt tools is a superset of libguestfs.  However "
+"libguestfs comes with many important tools.  See L<http://libguestfs.org> "
+"for a full list."
+msgstr ""
+"Virt-verktygen (webbplats L<http://virt-tools.org>) är en uppsättning "
+"verktyg för virtualiseringshantering som riktar sig till "
+"systemadministratörer. Några kommer från libguestfs, andra från libvirt och "
+"många från andra projekt med öppen källkod. Virt-verktygen omfattar alltså "
+"mer än libguestfs. libguestfs innehåller dock många viktiga verktyg. Se "
+"L<http://libguestfs.org> för en fullständig lista."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:29
+#, fuzzy
+msgid "Does libguestfs need { libvirt / KVM / Red Hat / Fedora }?"
+msgstr "Kräver libguestfs { libvirt / KVM / Red Hat / Fedora }?"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:31
+#, fuzzy
+msgid "No!"
+msgstr "Nej!"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:33
+#, fuzzy
+msgid "libvirt is not a requirement for libguestfs."
+msgstr "libvirt är inget krav för libguestfs."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:35
+#, fuzzy
+msgid ""
+"libguestfs works with any disk image, including ones created in VMware, KVM,"
+" qemu, VirtualBox, Xen, and many other hypervisors, and ones which you have "
+"created from scratch."
+msgstr ""
+"libguestfs fungerar med alla diskavbilder, även sådana som skapats i VMware,"
+" KVM, qemu, VirtualBox, Xen och många andra hypervisorer, samt sådana som du"
+" har skapat från grunden."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:39
+#, fuzzy
+msgid ""
+"S<Red Hat> sponsors (ie. pays for) development of libguestfs and a huge "
+"number of other open source projects.  But you can run libguestfs and the "
+"virt tools on many different Linux distros and Mac OS X.  We try our best to"
+" support all Linux distros as first-class citizens.  Some virt tools have "
+"been ported to Windows."
+msgstr ""
+"S<Red Hat> sponsrar (det vill säga betalar för) utvecklingen av libguestfs "
+"och ett stort antal andra projekt med öppen källkod. Men du kan köra "
+"libguestfs och virt-verktygen på många olika Linuxdistributioner och Mac OS "
+"X. Vi gör vårt bästa för att ge alla Linuxdistributioner fullvärdigt stöd. "
+"Vissa virt-verktyg har porterats till Windows."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:45
+#, fuzzy
+msgid "How does libguestfs compare to other tools?"
+msgstr "Hur står sig libguestfs jämfört med andra verktyg?"
+
+#. type: =item
+#: docs/guestfs-faq.pod:49
+#, fuzzy
+msgid "I<vs. kpartx>"
+msgstr "I<jämfört med kpartx>"
+
+#. type: =item
+#: docs/guestfs-faq.pod:59
+#, fuzzy
+msgid "I<vs. vdfuse>"
+msgstr "I<jämfört med vdfuse>"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:61
+#, fuzzy
+msgid ""
+"vdfuse is like kpartx but for VirtualBox images.  See the kpartx comparison "
+"above.  You can use libguestfs on the partition files exposed by vdfuse, "
+"although it’s not necessary since libguestfs can access VirtualBox images "
+"directly."
+msgstr ""
+"vdfuse liknar kpartx men är avsett för VirtualBox-avbilder. Se jämförelsen "
+"med kpartx ovan. Du kan använda libguestfs på partitionsfilerna som vdfuse "
+"visar, även om det inte behövs eftersom libguestfs kan komma åt VirtualBox-"
+"avbilder direkt."
+
+#. type: =item
+#: docs/guestfs-faq.pod:66
+#, fuzzy
+msgid "I<vs. qemu-nbd>"
+msgstr "I<jämfört med qemu-nbd>"
+
+#. type: =item
+#: docs/guestfs-faq.pod:74
+#, fuzzy
+msgid "I<vs. mounting filesystems in the host>"
+msgstr "I<jämfört med att montera filsystem på värden>"
+
+#. type: =item
+#: docs/guestfs-faq.pod:81
+#, fuzzy
+msgid "I<vs. parted>"
+msgstr "I<jämfört med parted>"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:83
+#, fuzzy
+msgid ""
+"Libguestfs supports LVM.  Libguestfs uses parted and provides most parted "
+"features through the libguestfs API."
+msgstr ""
+"Libguestfs stöder LVM. Libguestfs använder parted och tillhandahåller de "
+"flesta av parteds funktioner via libguestfs API."
+
+#. type: =head1
+#: docs/guestfs-faq.pod:88
+#, fuzzy
+msgid "GETTING HELP AND REPORTING BUGS"
+msgstr "FÅ HJÄLP OCH RAPPORTERA FEL"
+
+#. type: =head2
+#: docs/guestfs-faq.pod:90
+#, fuzzy
+msgid "How do I know what version I'm using?"
+msgstr "Hur vet jag vilken version jag använder?"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:92
+#, fuzzy
+msgid "The simplest method is:"
+msgstr "Det enklaste sättet är att köra följande:"
+
+#. type: verbatim
+#: docs/guestfs-faq.pod:94
+#, no-wrap, fuzzy
+msgid ""
+" guestfish --version\n"
+"\n"
+msgstr ""
+" guestfish --version\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:96
+#, fuzzy
+msgid ""
+"Libguestfs development happens along an unstable branch and we periodically "
+"create a stable branch which we backport stable patches to.  To find out "
+"more, read L<guestfs(3)/LIBGUESTFS VERSION NUMBERS>."
+msgstr ""
+"Libguestfs utvecklas i en instabil gren och med jämna mellanrum skapar vi en"
+" stabil gren dit vi bakåtporterar stabila ändringar. Mer information finns i"
+" L<guestfs(3)/LIBGUESTFS VERSION NUMBERS>."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:100
+#, fuzzy
+msgid "How can I get help?"
+msgstr "Hur kan jag få hjälp?"
+
+#. type: =head2
+#: docs/guestfs-faq.pod:102
+#, fuzzy
+msgid "What mailing lists or chat rooms are available?"
+msgstr "Vilka e-postlistor eller chattrum finns?"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:104
+#, fuzzy
+msgid ""
+"If you are a S<Red Hat> customer using Red Hat Enterprise Linux, please "
+"contact S<Red Hat Support>: L<http://redhat.com/support>"
+msgstr ""
+"Om du är kund hos S<Red Hat> och använder Red Hat Enterprise Linux, kontakta"
+" S<Red Hat Support>: L<http://redhat.com/support>"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:107
+#, fuzzy
+msgid ""
+"There is a mailing list, mainly for development, but users are also welcome "
+"to ask questions about libguestfs and the virt tools: "
+"L<https://lists.libguestfs.org>"
+msgstr ""
+"Det finns en e-postlista, främst för utveckling, men även användare är "
+"välkomna att ställa frågor om libguestfs och virt-verktygen på "
+"L<https://lists.libguestfs.org>"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:111
+#, fuzzy
+msgid ""
+"You can also talk to us on IRC channel C<#guestfs> on Libera Chat.  We're "
+"not always around, so please stay in the channel after asking your question "
+"and someone will get back to you."
+msgstr ""
+"Du kan också prata med oss på IRC-kanalen C<#guestfs> på Libera Chat. Vi är "
+"inte alltid på plats, så stanna gärna kvar i kanalen efter att du har ställt"
+" din fråga så återkommer någon till dig."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:115
+#, fuzzy
+msgid ""
+"For other virt tools (not ones supplied with libguestfs) there is a general "
+"virt tools mailing list: L<https://www.redhat.com/mailman/listinfo/virt-"
+"tools-list>"
+msgstr ""
+"För andra virt-verktyg (sådana som inte levereras med libguestfs) finns en "
+"allmän e-postlista för virt-verktyg på "
+"L<https://www.redhat.com/mailman/listinfo/virt-tools-list>"
+
+#. type: =head2
+#: docs/guestfs-faq.pod:119
+#, fuzzy
+msgid "How do I report bugs?"
+msgstr "Hur rapporterar jag fel?"
+
+#. type: textblock
+#: docs/guestfs-release-notes-1.34.pod:353
+#, fuzzy
+msgid ""
+"There are a variety of new rules for running virt-p2v from the source "
+"directory: C<make -C p2v run-virt-p2v-directly> | C<run-virt-p2v-in-a-vm> | "
+"C<run-virt-p2v-non-gui-conversion>.  These are documented further in "
+"L<guestfs-hacking(1)>."
+msgstr ""
+"Det finns flera nya regler för att köra virt-p2v från källkatalogen: C<make "
+"-C p2v run-virt-p2v-directly>, C<run-virt-p2v-in-a-vm> och C<run-"
+"virt-p2v-non-gui-conversion>. De beskrivs närmare i L<guestfs-hacking(1)>."
+
+#. type: textblock
+#: lib/guestfs-availability.pod:48
+#, fuzzy
+msgid ""
+"The following functions: L</guestfs_btrfs_balance_cancel> "
+"L</guestfs_btrfs_balance_pause> L</guestfs_btrfs_balance_resume> "
+"L</guestfs_btrfs_balance_status> L</guestfs_btrfs_device_add> "
+"L</guestfs_btrfs_device_delete> L</guestfs_btrfs_filesystem_balance> "
+"L</guestfs_btrfs_filesystem_defragment> L</guestfs_btrfs_filesystem_resize> "
+"L</guestfs_btrfs_filesystem_show> L</guestfs_btrfs_filesystem_sync> "
+"L</guestfs_btrfs_fsck> L</guestfs_btrfs_image> "
+"L</guestfs_btrfs_qgroup_assign> L</guestfs_btrfs_qgroup_create> "
+"L</guestfs_btrfs_qgroup_destroy> L</guestfs_btrfs_qgroup_limit> "
+"L</guestfs_btrfs_qgroup_remove> L</guestfs_btrfs_qgroup_show> "
+"L</guestfs_btrfs_quota_enable> L</guestfs_btrfs_quota_rescan> "
+"L</guestfs_btrfs_replace> L</guestfs_btrfs_rescue_chunk_recover> "
+"L</guestfs_btrfs_rescue_super_recover> L</guestfs_btrfs_scrub_cancel> "
+"L</guestfs_btrfs_scrub_full> L</guestfs_btrfs_scrub_resume> "
+"L</guestfs_btrfs_scrub_start> L</guestfs_btrfs_scrub_status> "
+"L</guestfs_btrfs_set_seeding> L</guestfs_btrfs_subvolume_create> "
+"L</guestfs_btrfs_subvolume_delete> L</guestfs_btrfs_subvolume_get_default> "
+"L</guestfs_btrfs_subvolume_list> L</guestfs_btrfs_subvolume_set_default> "
+"L</guestfs_btrfs_subvolume_show> L</guestfs_btrfs_subvolume_snapshot> "
+"L</guestfs_btrfstune_enable_extended_inode_refs> "
+"L</guestfs_btrfstune_enable_skinny_metadata_extent_refs> "
+"L</guestfs_btrfstune_seeding> L</guestfs_mkfs_btrfs>"
+msgstr ""
+"Följande funktioner: L</guestfs_btrfs_balance_cancel> "
+"L</guestfs_btrfs_balance_pause> L</guestfs_btrfs_balance_resume> "
+"L</guestfs_btrfs_balance_status> L</guestfs_btrfs_device_add> "
+"L</guestfs_btrfs_device_delete> L</guestfs_btrfs_filesystem_balance> "
+"L</guestfs_btrfs_filesystem_defragment> L</guestfs_btrfs_filesystem_resize> "
+"L</guestfs_btrfs_filesystem_show> L</guestfs_btrfs_filesystem_sync> "
+"L</guestfs_btrfs_fsck> L</guestfs_btrfs_image> "
+"L</guestfs_btrfs_qgroup_assign> L</guestfs_btrfs_qgroup_create> "
+"L</guestfs_btrfs_qgroup_destroy> L</guestfs_btrfs_qgroup_limit> "
+"L</guestfs_btrfs_qgroup_remove> L</guestfs_btrfs_qgroup_show> "
+"L</guestfs_btrfs_quota_enable> L</guestfs_btrfs_quota_rescan> "
+"L</guestfs_btrfs_replace> L</guestfs_btrfs_rescue_chunk_recover> "
+"L</guestfs_btrfs_rescue_super_recover> L</guestfs_btrfs_scrub_cancel> "
+"L</guestfs_btrfs_scrub_full> L</guestfs_btrfs_scrub_resume> "
+"L</guestfs_btrfs_scrub_start> L</guestfs_btrfs_scrub_status> "
+"L</guestfs_btrfs_set_seeding> L</guestfs_btrfs_subvolume_create> "
+"L</guestfs_btrfs_subvolume_delete> L</guestfs_btrfs_subvolume_get_default> "
+"L</guestfs_btrfs_subvolume_list> L</guestfs_btrfs_subvolume_set_default> "
+"L</guestfs_btrfs_subvolume_show> L</guestfs_btrfs_subvolume_snapshot> "
+"L</guestfs_btrfstune_enable_extended_inode_refs> "
+"L</guestfs_btrfstune_enable_skinny_metadata_extent_refs> "
+"L</guestfs_btrfstune_seeding> L</guestfs_mkfs_btrfs>"
+
+#. type: textblock
+#: lib/guestfs-availability.pod:243
+#, fuzzy
+msgid ""
+"The following functions: L</guestfs_lvcreate> L</guestfs_lvcreate_free> "
+"L</guestfs_lvm_remove_all> L</guestfs_lvm_set_filter> L</guestfs_lvremove> "
+"L</guestfs_lvresize> L</guestfs_lvresize_free> L</guestfs_lvs> "
+"L</guestfs_lvs_full> L</guestfs_pvchange_uuid> L</guestfs_pvchange_uuid_all>"
+" L</guestfs_pvcreate> L</guestfs_pvremove> L</guestfs_pvresize> "
+"L</guestfs_pvresize_size> L</guestfs_pvs> L</guestfs_pvs_full> "
+"L</guestfs_vg_activate> L</guestfs_vg_activate_all> "
+"L</guestfs_vgchange_uuid> L</guestfs_vgchange_uuid_all> L</guestfs_vgcreate>"
+" L</guestfs_vgmeta> L</guestfs_vgremove> L</guestfs_vgs> "
+"L</guestfs_vgs_full>"
+msgstr ""
+"Följande funktioner: L</guestfs_lvcreate> L</guestfs_lvcreate_free> "
+"L</guestfs_lvm_remove_all> L</guestfs_lvm_set_filter> L</guestfs_lvremove> "
+"L</guestfs_lvresize> L</guestfs_lvresize_free> L</guestfs_lvs> "
+"L</guestfs_lvs_full> L</guestfs_pvchange_uuid> L</guestfs_pvchange_uuid_all>"
+" L</guestfs_pvcreate> L</guestfs_pvremove> L</guestfs_pvresize> "
+"L</guestfs_pvresize_size> L</guestfs_pvs> L</guestfs_pvs_full> "
+"L</guestfs_vg_activate> L</guestfs_vg_activate_all> "
+"L</guestfs_vgchange_uuid> L</guestfs_vgchange_uuid_all> L</guestfs_vgcreate>"
+" L</guestfs_vgmeta> L</guestfs_vgremove> L</guestfs_vgs> "
+"L</guestfs_vgs_full>"
