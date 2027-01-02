@@ -1,0 +1,1 @@
+Local author and independent review checkpoints. Missing independent proofs remain pending. The Axel comparison batch setting applies to the next service invocation and does not change write pacing. No public approval is asserted.
