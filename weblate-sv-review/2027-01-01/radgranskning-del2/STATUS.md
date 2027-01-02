@@ -9,7 +9,7 @@ Antal avser inventerade rader och dokumenterade radloggar. Radloggens täckning 
 | kicad | 154 / 37688 | 6 |
 | limusic | 4557 / 4610 | 21 |
 | opensudokuce | 907 / 907 | 13 |
-| openwrt | 1742 / 14148 | 0 |
+| openwrt | 4256 / 14148 | 0 |
 | pikaos | 0 / 17934 | 0 |
 | rethink-dns-firewall | 2354 / 2362 | 805 |
 | rpgworldapp | 2494 / 8075 | 0 |
@@ -22,7 +22,7 @@ Antal avser inventerade rader och dokumenterade radloggar. Radloggens täckning 
 | lazylibrarian | 2746 / 2746 | 0 |
 | trilium | 1908 / 6983 | 0 |
 | homecanvas | 3329 / 6659 | 3330 |
-| madewithcc | 299 / 1307 | 1 |
+| madewithcc | 354 / 1307 | 1 |
 | scripty-bot | 328 / 328 | 0 |
 
 Verktygsrapporter är maskinella granskningssignaler. Filer med ofullständig radlogg är arbetskopior. Skrivskyddade poster kan sakna svensk måltext.
