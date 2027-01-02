@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:cd46a73a712025c5f3449d8455907550:l:sv",
+    "source": "``parser.items()`` is compatible with the mapping protocol (returns a list of *section_name*, *section_proxy* pairs including the DEFAULTSECT).  However, this method can also be invoked with arguments: ``parser.items(section, raw, vars)``.  The latter call returns a list of *option*, *value* pairs for a specified ``section``, with all interpolations expanded (unless ``raw=True`` is provided).",
+    "previous": "``parser.items()`` är kompatibel med mappningsprotokollet (returnerar en lista med paren *section_name*, *section_proxy* inklusive DEFAULTSECT).  Den här metoden kan dock också anropas med argument: ``parser.items(section, raw, vars)``.  Det senare anropet returnerar en lista med paren *option*, *value* för en angiven ``section``, med alla interpoleringar expanderade (om inte ``raw=True`` anges).",
+    "proposal": "``parser.items()`` är kompatibel med mappningsprotokollet och returnerar en lista med par av *section_name* och *section_proxy*, inklusive DEFAULTSECT. Metoden kan dock också anropas med argument: ``parser.items(section, raw, vars)``. Det senare anropet returnerar en lista med par av *option* och *value* för en angiven ``section``, med alla interpoleringar utvidgade om inte ``raw=True`` anges.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:c0ef625e5948da01a82ac1e714991f1d:l:sv",
+    "source": "The mapping protocol is implemented on top of the existing legacy API so that subclasses overriding the original interface still should have mappings working as expected.",
+    "previous": "Mappningsprotokollet implementeras ovanpå det befintliga äldre API:et så att subklasser som åsidosätter det ursprungliga gränssnittet fortfarande bör ha mappningar som fungerar som förväntat.",
+    "proposal": "Mappningsprotokollet implementeras ovanpå det befintliga äldre API:et så att subklasser som åsidosätter det ursprungliga gränssnittet fortfarande bör ha mappningar som fungerar som förväntat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:189b5a42cb994e8f957c6986a4f1208d:l:sv",
+    "source": "Customizing Parser Behaviour",
+    "previous": "Anpassa parserns beteende",
+    "proposal": "Anpassa parserns beteende",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:b8d26f5d1a280cac0ae15fb18435c445:l:sv",
+    "source": "The most common way to change the way a specific config parser works is to use the :meth:`!__init__` options:",
+    "previous": "Det vanligaste sättet att ändra hur en specifik konfigurationsparser fungerar är att använda :meth:`!__init__`\\-alternativen:",
+    "proposal": "Det vanligaste sättet att ändra hur en specifik konfigurationsparser fungerar är att använda :meth:`!__init__`\\-alternativen:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:2f464d06415c199779501b002a347559:l:sv",
+    "source": "*defaults*, default value: ``None``",
+    "previous": "*defaults*, standardvärde: ``None``",
+    "proposal": "*defaults*, standardvärde: ``None``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:90196f35186db3fbfe4d637d5b3d642d:l:sv",
+    "source": "This option accepts a dictionary of key-value pairs which will be initially put in the ``DEFAULT`` section.  This makes for an elegant way to support concise configuration files that don't specify values which are the same as the documented default.",
+    "previous": "Detta alternativ accepterar en ordlista med nyckel-värdepar som initialt kommer att placeras i avsnittet ``DEFAULT``.  Detta är ett elegant sätt att stödja kortfattade konfigurationsfiler som inte anger värden som är desamma som den dokumenterade standardinställningen.",
+    "proposal": "Detta alternativ accepterar en ordlista med nyckel-värdepar som initialt kommer att placeras i avsnittet ``DEFAULT``.  Detta är ett elegant sätt att stödja kortfattade konfigurationsfiler som inte anger värden som är desamma som den dokumenterade standardinställningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:08f58ca1e5561cbf729c46433a509c3d:l:sv",
+    "source": "Hint: if you want to specify default values for a specific section, use :meth:`~ConfigParser.read_dict` before you read the actual file.",
+    "previous": "Tips: Om du vill ange standardvärden för ett visst avsnitt använder du :meth:`~ConfigParser.read_dict` innan du läser den faktiska filen.",
+    "proposal": "Tips: Om du vill ange standardvärden för ett visst avsnitt använder du :meth:`~ConfigParser.read_dict` innan du läser den faktiska filen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:c9440a8b19503c876a125ea3312fb7ef:l:sv",
+    "source": "*dict_type*, default value: :class:`dict`",
+    "previous": "*dict_type*, standardvärde: :class:`dict`",
+    "proposal": "*dict_type*, standardvärde: :class:`dict`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:ce49bbdd6694aea69d38821744b7afc1:l:sv",
+    "source": "This option has a major impact on how the mapping protocol will behave and how the written configuration files look.  With the standard dictionary, every section is stored in the order they were added to the parser.  Same goes for options within sections.",
+    "previous": "Detta alternativ har stor inverkan på hur mappningsprotokollet kommer att bete sig och hur de skrivna konfigurationsfilerna ser ut.  Med standardordboken lagras varje avsnitt i den ordning som de lades till i parsern.  Detsamma gäller för alternativ inom avsnitt.",
+    "proposal": "Detta alternativ har stor inverkan på hur mappningsprotokollet kommer att bete sig och hur de skrivna konfigurationsfilerna ser ut.  Med standardordboken lagras varje avsnitt i den ordning som de lades till i parsern.  Detsamma gäller för alternativ inom avsnitt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:29fef45586513b29e449d028fad35707:l:sv",
+    "source": "An alternative dictionary type can be used for example to sort sections and options on write-back.",
+    "previous": "En alternativ ordbokstyp kan t.ex. användas för att sortera sektioner och alternativ på write-back.",
+    "proposal": "En alternativ ordbokstyp kan till exempel användas för att sortera sektioner och alternativ när de skrivs tillbaka.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:a9dd85215281f1aa92b75f286ff93625:l:sv",
+    "source": "Please note: there are ways to add a set of key-value pairs in a single operation.  When you use a regular dictionary in those operations, the order of the keys will be ordered.  For example:",
+    "previous": "Observera: Det finns sätt att lägga till en uppsättning nyckel-värdepar i en enda operation.  När du använder en vanlig ordbok i dessa operationer kommer ordningen på nycklarna att vara ordnad.  Till exempel:",
+    "proposal": "Observera att det finns sätt att lägga till en uppsättning nyckel-värdepar i en enda operation. När du använder en vanlig ordbok i dessa operationer bevaras nycklarnas ordning. Till exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:f1235a85e4c7ce4dd55dfbe31bc23a28:l:sv",
+    "source": "*allow_no_value*, default value: ``False``",
+    "previous": "*allow_no_value*, standardvärde: ``False``",
+    "proposal": "*allow_no_value*, standardvärde: ``False``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:b0ead8abcb2a86c5ef990d69912a3e7d:l:sv",
+    "source": "*delimiters*, default value: ``('=', ':')``",
+    "previous": "*avgränsningstecken*, standardvärde: ``('=', ':')``",
+    "proposal": "*delimiters*, standardvärde: ``('=', ':')``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:22de03523d57f567e9dbfebed21f1fe6:l:sv",
+    "source": "Delimiters are substrings that delimit keys from values within a section. The first occurrence of a delimiting substring on a line is considered a delimiter.  This means values (but not keys) can contain the delimiters.",
+    "previous": "Avgränsare är substrängar som avgränsar nycklar från värden inom ett avsnitt. Den första förekomsten av en avgränsande substräng på en rad betraktas som en avgränsare.  Detta innebär att värden (men inte nycklar) kan innehålla avgränsare.",
+    "proposal": "Avgränsare är substrängar som avgränsar nycklar från värden inom ett avsnitt. Den första förekomsten av en avgränsande substräng på en rad betraktas som en avgränsare.  Detta innebär att värden (men inte nycklar) kan innehålla avgränsare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:7bae08635a277fbb071dd24f013483d0:l:sv",
+    "source": "See also the *space_around_delimiters* argument to :meth:`ConfigParser.write`.",
+    "previous": "Se även argumentet *space_around_delimiters* till :meth:`ConfigParser.write`.",
+    "proposal": "Se även argumentet *space_around_delimiters* till :meth:`ConfigParser.write`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:1d8eb4b64170b0738d50b93ff2adc251:l:sv",
+    "source": "*comment_prefixes*, default value: ``('#', ';')``",
+    "previous": "*comment_prefixes*, standardvärde: ``('#', ';')``",
+    "proposal": "*comment_prefixes*, standardvärde: ``('#', ';')``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:61893e6eabb58c6482ff5ccfc9cd5f31:l:sv",
+    "source": "*inline_comment_prefixes*, default value: ``None``",
+    "previous": "*inline_comment_prefixes*, standardvärde: ``None``",
+    "proposal": "*inline_comment_prefixes*, standardvärde: ``None``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:f58f74255f4a9eb77ff191e4f138de92:l:sv",
+    "source": "Comment prefixes are strings that indicate the start of a valid comment within a config file. *comment_prefixes* are used only on otherwise empty lines (optionally indented) whereas *inline_comment_prefixes* can be used after every valid value (e.g. section names, options and empty lines as well).  By default inline comments are disabled and ``'#'`` and ``';'`` are used as prefixes for whole line comments.",
+    "previous": "Comment prefixes är strängar som anger början på en giltig kommentar i en konfigurationsfil. *comment_prefixes* används endast på annars tomma rader (eventuellt indragna) medan *inline_comment_prefixes* kan användas efter varje giltigt värde (t.ex. sektionsnamn, alternativ och även tomma rader).  Som standard är inline-kommentarer inaktiverade och ``'#'`` och ``';'`` används som prefix för kommentarer på hela rader.",
+    "proposal": "Kommentarprefix är strängar som anger början på en giltig kommentar i en konfigurationsfil. *comment_prefixes* används endast på i övrigt tomma rader, eventuellt indragna, medan *inline_comment_prefixes* kan användas efter varje giltigt värde, till exempel sektionsnamn och alternativ, samt på tomma rader. Som standard är radslutskommentarer inaktiverade och ``'#'`` och ``';'`` används som prefix för kommentarer på egna rader.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:916c00df9d82b15a20f45b312afdf73a:l:sv",
+    "source": "Please note that config parsers don't support escaping of comment prefixes so using *inline_comment_prefixes* may prevent users from specifying option values with characters used as comment prefixes.  When in doubt, avoid setting *inline_comment_prefixes*.  In any circumstances, the only way of storing comment prefix characters at the beginning of a line in multiline values is to interpolate the prefix, for example::",
+    "previous": "Observera att konfigurationsanalysatorer inte stöder escaping av kommentarprefix, så om du använder *inline_comment_prefixes* kan det hindra användare från att ange alternativvärden med tecken som används som kommentarprefix.  Undvik att ange *inline_comment_prefixes* när du är osäker.  Under alla omständigheter är det enda sättet att lagra prefixtecken för kommentarer i början av en rad i flerradiga värden att interpolera prefixet, t.ex.::",
+    "proposal": "Observera att konfigurationsparsern inte stöder maskering av kommentarprefix. *inline_comment_prefixes* kan därför hindra användare från att ange alternativvärden med tecken som används som kommentarprefix. Undvik att ange *inline_comment_prefixes* om du är osäker. Det enda sättet att lagra kommentarprefix i början av en rad i flerradiga värden är att interpolera prefixet, till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:8b9a7ac875d66d9b7f3484cfd1ab146f:l:sv",
+    "source": ">>> from configparser import ConfigParser, ExtendedInterpolation\n>>> parser = ConfigParser(interpolation=ExtendedInterpolation())\n>>> # the default BasicInterpolation could be used as well\n>>> parser.read_string(\"\"\"\n... [DEFAULT]\n... hash = #\n...\n... [hashes]\n... shebang =\n...   ${hash}!/usr/bin/env python\n...   ${hash} -*- coding: utf-8 -*-\n...\n... extensions =\n...   enabled_extension\n...   another_extension\n...   #disabled_by_comment\n...   yet_another_extension\n...\n... interpolation not necessary = if # is not at line start\n... even in multiline values = line #1\n...   line #2\n...   line #3\n... \"\"\")\n>>> print(parser['hashes']['shebang'])\n\n#!/usr/bin/env python\n# -*- coding: utf-8 -*-\n>>> print(parser['hashes']['extensions'])\n\nenabled_extension\nanother_extension\nyet_another_extension\n>>> print(parser['hashes']['interpolation not necessary'])\nif # is not at line start\n>>> print(parser['hashes']['even in multiline values'])\nline #1\nline #2\nline #3",
+    "previous": ">>> from configparser import ConfigParser, ExtendedInterpolation\n>>> parser = ConfigParser(interpolation=ExtendedInterpolation())\n>>> # the default BasicInterpolation could be used as well\n>>> parser.read_string(\"\"\"\n... [DEFAULT]\n... hash = #\n...\n... [hashes]\n... shebang =\n...   ${hash}!/usr/bin/env python\n...   ${hash} -*- coding: utf-8 -*-\n...\n... extensions =\n...   enabled_extension\n...   another_extension\n...   #disabled_by_comment\n...   yet_another_extension\n...\n... interpolation not necessary = if # is not at line start\n... even in multiline values = line #1\n...   line #2\n...   line #3\n... \"\"\")\n>>> print(parser['hashes']['shebang'])\n\n#!/usr/bin/env python\n# -*- coding: utf-8 -*-\n>>> print(parser['hashes']['extensions'])\n\nenabled_extension\nanother_extension\nyet_another_extension\n>>> print(parser['hashes']['interpolation not necessary'])\nif # is not at line start\n>>> print(parser['hashes']['even in multiline values'])\nline #1\nline #2\nline #3",
+    "proposal": ">>> from configparser import ConfigParser, ExtendedInterpolation\n>>> parser = ConfigParser(interpolation=ExtendedInterpolation())\n>>> # the default BasicInterpolation could be used as well\n>>> parser.read_string(\"\"\"\n... [DEFAULT]\n... hash = #\n...\n... [hashes]\n... shebang =\n...   ${hash}!/usr/bin/env python\n...   ${hash} -*- coding: utf-8 -*-\n...\n... extensions =\n...   enabled_extension\n...   another_extension\n...   #disabled_by_comment\n...   yet_another_extension\n...\n... interpolation not necessary = if # is not at line start\n... even in multiline values = line #1\n...   line #2\n...   line #3\n... \"\"\")\n>>> print(parser['hashes']['shebang'])\n\n#!/usr/bin/env python\n# -*- coding: utf-8 -*-\n>>> print(parser['hashes']['extensions'])\n\nenabled_extension\nanother_extension\nyet_another_extension\n>>> print(parser['hashes']['interpolation not necessary'])\nif # is not at line start\n>>> print(parser['hashes']['even in multiline values'])\nline #1\nline #2\nline #3",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:7233ece385f4ef3d6e06b9ec939dcce4:l:sv",
+    "source": "*strict*, default value: ``True``",
+    "previous": "*strict*, standardvärde: ``True``",
+    "proposal": "*strict*, standardvärde: ``True``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:0979379991ca9dfe43d0ba0754c1712f:l:sv",
+    "source": "When set to ``True``, the parser will not allow for any section or option duplicates while reading from a single source (using :meth:`~ConfigParser.read_file`, :meth:`~ConfigParser.read_string` or :meth:`~ConfigParser.read_dict`).  It is recommended to use strict parsers in new applications.",
+    "previous": "När inställningen är ``True`` tillåter inte parsern att avsnitt eller alternativ dupliceras när den läser från en enda källa (med :meth:`~ConfigParser.read_file`, :meth:`~ConfigParser.read_string` eller :meth:`~ConfigParser.read_dict`).  Det rekommenderas att använda strikta parsers i nya applikationer.",
+    "proposal": "När inställningen är ``True`` tillåter inte parsern att avsnitt eller alternativ dupliceras när den läser från en enda källa (med :meth:`~ConfigParser.read_file`, :meth:`~ConfigParser.read_string` eller :meth:`~ConfigParser.read_dict`).  Det rekommenderas att använda strikta parsers i nya applikationer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:862f4ac9b2dfb026c5996ec05eaa0a38:l:sv",
+    "source": "*empty_lines_in_values*, default value: ``True``",
+    "previous": "*empty_lines_in_values*, standardvärde: ``True``",
+    "proposal": "*empty_lines_in_values*, standardvärde: ``True``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:3d168c728a5ee3ef5fabe859d69f296a:l:sv",
+    "source": "In config parsers, values can span multiple lines as long as they are indented more than the key that holds them.  By default parsers also let empty lines to be parts of values.  At the same time, keys can be arbitrarily indented themselves to improve readability.  In consequence, when configuration files get big and complex, it is easy for the user to lose track of the file structure.  Take for instance:",
+    "previous": "I config-parsers kan värden sträcka sig över flera rader så länge de är indragna mer än den nyckel som innehåller dem.  Som standard låter parsers även tomma rader vara delar av värden.  Samtidigt kan nycklarna själva vara godtyckligt indragna för att förbättra läsbarheten.  När konfigurationsfiler blir stora och komplexa är det därför lätt för användaren att tappa bort filstrukturen.  Ta till exempel:",
+    "proposal": "I konfigurationsparsern kan värden sträcka sig över flera rader så länge de är indragna mer än nyckeln som innehåller dem. Som standard får tomma rader också ingå i värden. Samtidigt kan nycklarna själva ha godtyckliga indrag för att förbättra läsbarheten. När konfigurationsfiler blir stora och komplexa är det därför lätt att tappa överblicken över filstrukturen. Ta till exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:49a7b3db64c0ce625bcd8c1a9c65acb9:l:sv",
+    "source": "[Section]\nkey = multiline\n  value with a gotcha\n\n this = is still a part of the multiline value of 'key'",
+    "previous": "[Sektion]\nnyckel = multilinje\n  värde med en gotcha\n\n detta = är fortfarande en del av det flerledade värdet av 'nyckel'",
+    "proposal": "[Sektion]\nnyckel = multilinje\n  värde med en gotcha\n\n detta = är fortfarande en del av det flerledade värdet av 'nyckel'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:01b696e057fd16a8d0292c45ebbe68ed:l:sv",
+    "source": "This can be especially problematic for the user to see if she's using a proportional font to edit the file.  That is why when your application does not need values with empty lines, you should consider disallowing them.  This will make empty lines split keys every time.  In the example above, it would produce two keys, ``key`` and ``this``.",
+    "previous": "Detta kan vara särskilt problematiskt för användaren att se om hon använder ett proportionellt teckensnitt för att redigera filen.  Det är därför du bör överväga att inte tillåta värden med tomma rader när din applikation inte behöver dem.  Detta kommer att göra att tomma rader delar tangenter varje gång.  I exemplet ovan skulle det ge två nycklar, ``key`` och ``this``.",
+    "proposal": "Det kan vara särskilt svårt för användaren att se detta vid redigering med ett proportionellt teckensnitt. Om programmet inte behöver värden med tomma rader bör du därför överväga att förbjuda dem. Då avslutar tomma rader alltid föregående värde. I exemplet ovan skulle det ge två nycklar, ``key`` och ``this``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:65ba7b2b39d4de7858b5661241f2a219:l:sv",
+    "source": "*default_section*, default value: ``configparser.DEFAULTSECT`` (that is: ``\"DEFAULT\"``)",
+    "previous": "*default_section*, standardvärde: ``configparser.DEFAULTSECT`` (det vill säga: ``\"DEFAULT\"``)",
+    "proposal": "*default_section*, standardvärde: ``configparser.DEFAULTSECT`` (det vill säga: ``\"DEFAULT\"``)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:1284cbecfd9c5dcefe8c00435f140f29:l:sv",
+    "source": "The convention of allowing a special section of default values for other sections or interpolation purposes is a powerful concept of this library, letting users create complex declarative configurations.  This section is normally called ``\"DEFAULT\"`` but this can be customized to point to any other valid section name.  Some typical values include: ``\"general\"`` or ``\"common\"``.  The name provided is used for recognizing default sections when reading from any source and is used when writing configuration back to a file.  Its current value can be retrieved using the ``parser_instance.default_section`` attribute and may be modified at runtime (i.e. to convert files from one format to another).",
+    "previous": "Konventionen att tillåta ett speciellt avsnitt med standardvärden för andra avsnitt eller interpoleringsändamål är ett kraftfullt koncept i detta bibliotek, vilket gör det möjligt för användare att skapa komplexa deklarativa konfigurationer.  Detta avsnitt kallas normalt ``\"DEFAULT\"`` men det kan anpassas så att det pekar på vilket annat giltigt avsnittsnamn som helst.  Några typiska värden är t.ex: ``\"general\"`` eller ``\"common\"``.  Det angivna namnet används för att känna igen standardavsnitt när man läser från en källa och används när man skriver tillbaka konfigurationen till en fil.  Dess aktuella värde kan hämtas med hjälp av attributet ``parser_instance.default_section`` och kan ändras under körning (t.ex. för att konvertera filer från ett format till ett annat).",
+    "proposal": "Konventionen att tillåta ett speciellt avsnitt med standardvärden för andra avsnitt eller interpoleringsändamål är ett kraftfullt koncept i detta bibliotek, vilket gör det möjligt för användare att skapa komplexa deklarativa konfigurationer.  Detta avsnitt kallas normalt ``\"DEFAULT\"`` men det kan anpassas så att det pekar på vilket annat giltigt avsnittsnamn som helst.  Några typiska värden är t.ex: ``\"general\"`` eller ``\"common\"``.  Det angivna namnet används för att känna igen standardavsnitt när man läser från en källa och används när man skriver tillbaka konfigurationen till en fil.  Dess aktuella värde kan hämtas med hjälp av attributet ``parser_instance.default_section`` och kan ändras under körning (t.ex. för att konvertera filer från ett format till ett annat).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:396b532002bc58e48da8a2f6d2e9c0a0:l:sv",
+    "source": "*interpolation*, default value: ``configparser.BasicInterpolation``",
+    "previous": "*interpolation*, standardvärde: ``configparser.BasicInterpolation``",
+    "proposal": "*interpolation*, standardvärde: ``configparser.BasicInterpolation``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:83f5669e4ddd6c5bc7ac5d85d961f0f8:l:sv",
+    "source": "Interpolation behaviour may be customized by providing a custom handler through the *interpolation* argument. ``None`` can be used to turn off interpolation completely, ``ExtendedInterpolation()`` provides a more advanced variant inspired by ``zc.buildout``.  More on the subject in the `dedicated documentation section <#interpolation-of-values>`_. :class:`RawConfigParser` has a default value of ``None``.",
+    "previous": "Interpolationsbeteendet kan anpassas genom att tillhandahålla en anpassad hanterare via argumentet *interpolation*. ``None`` kan användas för att stänga av interpolering helt, ``ExtendedInterpolation()`` ger en mer avancerad variant inspirerad av ``zc.buildout``.  Mer om ämnet i det `dedikerade dokumentationsavsnittet <#interpolation-av-värden>`_. :class:`RawConfigParser` har ett standardvärde på ``None``.",
+    "proposal": "Interpolationsbeteendet kan anpassas med en egen hanterare via argumentet *interpolation*. ``None`` stänger av interpolering helt och ``ExtendedInterpolation()`` ger en mer avancerad variant inspirerad av ``zc.buildout``. Läs mer i det `särskilda avsnittet <#interpolation-of-values>`_. :class:`RawConfigParser` har standardvärdet ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:e16cd8e77585143687125756301fa878:l:sv",
+    "source": "*converters*, default value: not set",
+    "previous": "*omvandlare*, standardvärde: inte inställt",
+    "proposal": "*omvandlare*, standardvärde: inte inställt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:fcb0cecbb390b6ed00baed424f4d214f:l:sv",
+    "source": "Config parsers provide option value getters that perform type conversion.  By default :meth:`~ConfigParser.getint`, :meth:`~ConfigParser.getfloat`, and :meth:`~ConfigParser.getboolean` are implemented.  Should other getters be desirable, users may define them in a subclass or pass a dictionary where each key is a name of the converter and each value is a callable implementing said conversion.  For instance, passing ``{'decimal': decimal.Decimal}`` would add :meth:`!getdecimal` on both the parser object and all section proxies.  In other words, it will be possible to write both ``parser_instance.getdecimal('section', 'key', fallback=0)`` and ``parser_instance['section'].getdecimal('key', 0)``.",
+    "previous": "Config-parsers tillhandahåller getters för alternativvärden som utför typkonvertering.  Som standard implementeras :meth:`~ConfigParser.getint`, :meth:`~ConfigParser.getfloat` och :meth:`~ConfigParser.getboolean`.  Om andra getters är önskvärda kan användare definiera dem i en subklass eller skicka en dictionary där varje nyckel är ett namn på omvandlaren och varje värde är en anropsbar som implementerar omvandlingen.  Till exempel, om man skickar ``{'decimal': decimal.Decimal}`` skulle man lägga till :meth:`!getdecimal` på både parserobjektet och alla sektionsproxies.  Med andra ord kommer det att vara möjligt att skriva både ``parser_instance.getdecimal('section', 'key', fallback=0)`` och ``parser_instance['section'].getdecimal('key', 0)``.",
+    "proposal": "Config-parsers tillhandahåller getters för alternativvärden som utför typkonvertering.  Som standard implementeras :meth:`~ConfigParser.getint`, :meth:`~ConfigParser.getfloat` och :meth:`~ConfigParser.getboolean`.  Om andra getters är önskvärda kan användare definiera dem i en subklass eller skicka en dictionary där varje nyckel är ett namn på omvandlaren och varje värde är en anropsbar som implementerar omvandlingen.  Till exempel, om man skickar ``{'decimal': decimal.Decimal}`` skulle man lägga till :meth:`!getdecimal` på både parserobjektet och alla sektionsproxies.  Med andra ord kommer det att vara möjligt att skriva både ``parser_instance.getdecimal('section', 'key', fallback=0)`` och ``parser_instance['section'].getdecimal('key', 0)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:e038541187d77dfaeef6528f32a17e14:l:sv",
+    "source": "If the converter needs to access the state of the parser, it can be implemented as a method on a config parser subclass.  If the name of this method starts with ``get``, it will be available on all section proxies, in the dict-compatible form (see the ``getdecimal()`` example above).",
+    "previous": "Om omvandlaren behöver komma åt parserns tillstånd kan det implementeras som en metod i en config parser-underklass.  Om namnet på denna metod börjar med ``get`` kommer den att vara tillgänglig på alla sektionsproxyer, i den dict-kompatibla formen (se exemplet ``getdecimal()`` ovan).",
+    "proposal": "Om omvandlaren behöver komma åt parserns tillstånd kan det implementeras som en metod i en config parser-underklass.  Om namnet på denna metod börjar med ``get`` kommer den att vara tillgänglig på alla sektionsproxyer, i den dict-kompatibla formen (se exemplet ``getdecimal()`` ovan).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:ad5e3f179e94b1e5f2f88afd5f3dce61:l:sv",
+    "source": "More advanced customization may be achieved by overriding default values of these parser attributes.  The defaults are defined on the classes, so they may be overridden by subclasses or by attribute assignment.",
+    "previous": "Mer avancerad anpassning kan uppnås genom att åsidosätta standardvärdena för dessa parserattribut.  Standardvärdena definieras för klasserna, så de kan åsidosättas av subklasser eller genom attributtilldelning.",
+    "proposal": "Mer avancerad anpassning kan uppnås genom att åsidosätta standardvärdena för dessa parserattribut.  Standardvärdena definieras för klasserna, så de kan åsidosättas av subklasser eller genom attributtilldelning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:63fa1c42d6ad30952d109fc1cdf7fbbf:l:sv",
+    "source": "By default when using :meth:`~ConfigParser.getboolean`, config parsers consider the following values ``True``: ``'1'``, ``'yes'``, ``'true'``, ``'on'`` and the following values ``False``: ``'0'``, ``'no'``, ``'false'``, ``'off'``.  You can override this by specifying a custom dictionary of strings and their Boolean outcomes. For example:",
+    "previous": "Som standard när :meth:`~ConfigParser.getboolean` används, beaktar config-parser följande värden ``True``: ``'1'``, ``'yes'``, ``'true'``, ``'on'`` och följande värden ``False``: ``'0'``, ``'no'``, ``'false'``, ``'off'``.  Du kan åsidosätta detta genom att ange en anpassad ordlista med strängar och deras booleska resultat. Till exempel:",
+    "proposal": "Som standard när :meth:`~ConfigParser.getboolean` används, beaktar config-parser följande värden ``True``: ``'1'``, ``'yes'``, ``'true'``, ``'on'`` och följande värden ``False``: ``'0'``, ``'no'``, ``'false'``, ``'off'``.  Du kan åsidosätta detta genom att ange en anpassad ordlista med strängar och deras booleska resultat. Till exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:860457ad9593437b6687f0d4db1259ce:l:sv",
+    "source": "Other typical Boolean pairs include ``accept``/``reject`` or ``enabled``/``disabled``.",
+    "previous": "Andra typiska booleska par är ``accept``/``reject`` eller ``enabled``/``disabled``.",
+    "proposal": "Andra typiska booleska par är ``accept``/``reject`` eller ``enabled``/``disabled``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:d25baac9885f1700a79ded930f2f6c80:l:sv",
+    "source": "This method transforms option names on every read, get, or set operation.  The default converts the name to lowercase.  This also means that when a configuration file gets written, all keys will be lowercase.  Override this method if that's unsuitable. For example:",
+    "previous": "Denna metod omvandlar optionsnamn vid varje read-, get- eller set-operation.  Som standard konverteras namnet till gemener.  Detta innebär också att när en konfigurationsfil skrivs kommer alla nycklar att vara gemener.  Åsidosätt denna metod om det är olämpligt. Till exempel:",
+    "proposal": "Denna metod omvandlar optionsnamn vid varje read-, get- eller set-operation.  Som standard konverteras namnet till gemener.  Detta innebär också att när en konfigurationsfil skrivs kommer alla nycklar att vara gemener.  Åsidosätt denna metod om det är olämpligt. Till exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:b611d017a03178d5454f70946e2529e0:l:sv",
+    "source": "The optionxform function transforms option names to a canonical form. This should be an idempotent function: if the name is already in canonical form, it should be returned unchanged.",
+    "previous": "Funktionen optionxform omvandlar optionsnamn till en kanonisk form. Detta bör vara en idempotent funktion: om namnet redan är i kanonisk form bör det returneras oförändrat.",
+    "proposal": "Funktionen optionxform omvandlar optionsnamn till en kanonisk form. Detta bör vara en idempotent funktion: om namnet redan är i kanonisk form bör det returneras oförändrat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:d9ac0aaab5401f41cb485f75507f6994:l:sv",
+    "source": "A compiled regular expression used to parse section headers.  The default matches ``[section]`` to the name ``\"section\"``.  Whitespace is considered part of the section name, thus ``[  larch  ]`` will be read as a section of name ``\"  larch  \"``.  Override this attribute if that's unsuitable.  For example:",
+    "previous": "Ett kompilerat reguljärt uttryck som används för att analysera sektionsrubriker.  Standardvärdet matchar ``[section]`` till namnet ``\"section\"``.  Whitespace anses vara en del av sektionsnamnet, så ``[ larch ]`` kommer att läsas som en sektion med namnet ``\" larch\"``.  Åsidosätt detta attribut om det är olämpligt.  Exempelvis:",
+    "proposal": "Ett kompilerat reguljärt uttryck som används för att tolka sektionsrubriker. Standarduttrycket matchar ``[section]`` mot namnet ``\"section\"``. Blanksteg räknas som en del av sektionsnamnet, så ``[  larch  ]`` läses som en sektion med namnet ``\"  larch  \"``. Åsidosätt attributet om det är olämpligt. Till exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:7b64edf1d62a82994128aaf38045792d:l:sv",
+    "source": "While ConfigParser objects also use an ``OPTCRE`` attribute for recognizing option lines, it's not recommended to override it because that would interfere with constructor options *allow_no_value* and *delimiters*.",
+    "previous": "Även om ConfigParser-objekt också använder ett ``OPTCRE``\\-attribut för att känna igen optionsrader rekommenderas det inte att åsidosätta det eftersom det skulle störa konstruktoralternativen *allow_no_value* och *delimiters*.",
+    "proposal": "Även om ConfigParser-objekt också använder ett ``OPTCRE``\\-attribut för att känna igen optionsrader rekommenderas det inte att åsidosätta det eftersom det skulle störa konstruktoralternativen *allow_no_value* och *delimiters*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:7dd2b98c36c24bb3b25c9a5de7640e62:l:sv",
+    "source": "This behaviour is equivalent to a :meth:`ConfigParser.read` call with several files passed to the *filenames* parameter.",
+    "previous": "Detta beteende motsvarar ett anrop av :meth:`ConfigParser.read` med flera filer som skickas till parametern *filnamn*.",
+    "proposal": "Detta beteende motsvarar ett anrop av :meth:`ConfigParser.read` där flera filer skickas till parametern *filenames*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:0067496ddb24e25427fca94f7713a9d3:l:sv",
+    "source": "Supported Datatypes",
+    "previous": "Datatyper som stöds",
+    "proposal": "Datatyper som stöds",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:fdba85bea67b89fddb4c844131cfc1d3:l:sv",
+    "source": "Config parsers do not guess datatypes of values in configuration files, always storing them internally as strings.  This means that if you need other datatypes, you should convert on your own:",
+    "previous": "Config-parsers gissar inte datatyperna för värden i konfigurationsfiler, utan lagrar dem alltid internt som strängar.  Detta innebär att om du behöver andra datatyper bör du konvertera på egen hand:",
+    "proposal": "Konfigurationsparsern gissar inte datatyperna för värden i konfigurationsfiler utan lagrar dem alltid internt som strängar. Om du behöver andra datatyper måste du därför själv konvertera värdena:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:5ab17b9067387ee56806c968de67598a:l:sv",
+    "source": "Since this task is so common, config parsers provide a range of handy getter methods to handle integers, floats and booleans.  The last one is the most interesting because simply passing the value to ``bool()`` would do no good since ``bool('False')`` is still ``True``.  This is why config parsers also provide :meth:`~ConfigParser.getboolean`.  This method is case-insensitive and recognizes Boolean values from ``'yes'``/``'no'``, ``'on'``/``'off'``, ``'true'``/``'false'`` and ``'1'``/``'0'`` [1]_.  For example:",
+    "previous": "Eftersom den här uppgiften är så vanlig tillhandahåller config-parsers en rad praktiska getter-metoder för att hantera heltal, flottörer och booleaner.  Den sista är den mest intressanta eftersom det inte skulle vara bra att bara skicka värdet till ``bool()`` eftersom ``bool('False')`` fortfarande är ``True``.  Det är därför som config-parsers också tillhandahåller :meth:`~ConfigParser.getboolean`.  Denna metod är skiftlägesokänslig och känner igen booleska värden från ``'yes'``/``'no'``, ``'on'``/``'off'``, ``'true'``/``'false'`` och ``'1'``/``'0'`` [1]_.  Till exempel:",
+    "proposal": "Eftersom den här uppgiften är så vanlig tillhandahåller config-parsers en rad praktiska getter-metoder för att hantera heltal, flottörer och booleaner.  Den sista är den mest intressanta eftersom det inte skulle vara bra att bara skicka värdet till ``bool()`` eftersom ``bool('False')`` fortfarande är ``True``.  Det är därför som config-parsers också tillhandahåller :meth:`~ConfigParser.getboolean`.  Denna metod är skiftlägesokänslig och känner igen booleska värden från ``'yes'``/``'no'``, ``'on'``/``'off'``, ``'true'``/``'false'`` och ``'1'``/``'0'`` [1]_.  Till exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:649e7fc693e5fbc6a7949009c68e8614:l:sv",
+    "source": "Apart from :meth:`~ConfigParser.getboolean`, config parsers also provide equivalent :meth:`~ConfigParser.getint` and :meth:`~ConfigParser.getfloat` methods.  You can register your own converters and customize the provided ones. [1]_",
+    "previous": "Förutom :meth:`~ConfigParser.getboolean` tillhandahåller config-parser också motsvarande metoder :meth:`~ConfigParser.getint` och :meth:`~ConfigParser.getfloat`.  Du kan registrera dina egna omvandlare och anpassa de som tillhandahålls. [1]_",
+    "proposal": "Förutom :meth:`~ConfigParser.getboolean` tillhandahåller config-parser också motsvarande metoder :meth:`~ConfigParser.getint` och :meth:`~ConfigParser.getfloat`.  Du kan registrera dina egna omvandlare och anpassa de som tillhandahålls. [1]_",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:4b75837ec29a44d78745f400a2e52084:l:sv",
+    "source": "Fallback Values",
+    "previous": "Reservvärden",
+    "proposal": "Reservvärden",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:902b377703733231869c5a4754a1238e:l:sv",
+    "source": "As with a dictionary, you can use a section's :meth:`~ConfigParser.get` method to provide fallback values:",
+    "previous": "Precis som med en ordbok kan du använda en sektions :meth:`~ConfigParser.get`\\-metod för att tillhandahålla reservvärden:",
+    "proposal": "Precis som med en ordbok kan du använda en sektions :meth:`~ConfigParser.get`\\-metod för att tillhandahålla reservvärden:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:7c578d0398de556ca3b7c1c2493510e3:l:sv",
+    "source": "Please note that default values have precedence over fallback values. For instance, in our example the ``'CompressionLevel'`` key was specified only in the ``'DEFAULT'`` section.  If we try to get it from the section ``'topsecret.server.example'``, we will always get the default, even if we specify a fallback:",
+    "previous": "Observera att standardvärden har företräde framför reservvärden. I vårt exempel har nyckeln ``'CompressionLevel'`` endast angetts i avsnittet ``'DEFAULT'``.  Om vi försöker hämta den från avsnittet ``'topsecret.server.example'`` får vi alltid standardvärdet, även om vi anger ett reservvärde:",
+    "proposal": "Observera att standardvärden har företräde framför reservvärden. I vårt exempel har nyckeln ``'CompressionLevel'`` endast angetts i avsnittet ``'DEFAULT'``.  Om vi försöker hämta den från avsnittet ``'topsecret.server.example'`` får vi alltid standardvärdet, även om vi anger ett reservvärde:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:2ff2b149c9d33373a9269ecbba0399f9:l:sv",
+    "source": "One more thing to be aware of is that the parser-level :meth:`~ConfigParser.get` method provides a custom, more complex interface, maintained for backwards compatibility.  When using this method, a fallback value can be provided via the ``fallback`` keyword-only argument:",
+    "previous": "Ytterligare en sak att vara medveten om är att metoden :meth:`~ConfigParser.get` på parser-nivå ger ett anpassat, mer komplext gränssnitt, som bibehålls för bakåtkompatibilitet.  När du använder den här metoden kan ett reservvärde anges via det enda nyckelordsargumentet ``fallback``:",
+    "proposal": "Metoden :meth:`~ConfigParser.get` på parsernivå tillhandahåller ett anpassat, mer komplext gränssnitt som behålls för bakåtkompatibilitet. När du använder metoden kan du ange ett reservvärde via argumentet, som endast får anges med namn, ``fallback``:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:66a3b44679e48fa31317657e08dd5660:l:sv",
+    "source": "The same ``fallback`` argument can be used with the :meth:`~ConfigParser.getint`, :meth:`~ConfigParser.getfloat` and :meth:`~ConfigParser.getboolean` methods, for example:",
+    "previous": "Samma ``fallback``\\-argument kan t.ex. användas med metoderna :meth:`~ConfigParser.getint`, :meth:`~ConfigParser.getfloat` och :meth:`~ConfigParser.getboolean`:",
+    "proposal": "Samma ``fallback``\\-argument kan t.ex. användas med metoderna :meth:`~ConfigParser.getint`, :meth:`~ConfigParser.getfloat` och :meth:`~ConfigParser.getboolean`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:eaa79fd29364b76e7115adf47575d77b:l:sv",
+    "source": "Supported INI File Structure",
+    "previous": "INI-filstruktur som stöds",
+    "proposal": "INI-filstruktur som stöds",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:22855f2734d56eacd1c48b12e6a8e89b:l:sv",
+    "source": "A configuration file consists of sections, each led by a ``[section]`` header, followed by key/value entries separated by a specific string (``=`` or ``:`` by default [1]_).  By default, section names are case sensitive but keys are not [1]_.  Leading and trailing whitespace is removed from keys and values. Values can be omitted if the parser is configured to allow it [1]_, in which case the key/value delimiter may also be left out.  Values can also span multiple lines, as long as they are indented deeper than the first line of the value.  Depending on the parser's mode, blank lines may be treated as parts of multiline values or ignored.",
+    "previous": "En konfigurationsfil består av sektioner, var och en inledd med en rubrik ``[section]``, följt av nyckel-/värdeposter åtskilda av en specifik sträng (``=`` eller ``:`` som standard [1]_).  Som standard är avsnittsnamn skiftlägeskänsliga, men nycklar är det inte [1]_.  Ledande och efterföljande blanksteg tas bort från nycklar och värden. Värden kan utelämnas om parsern är konfigurerad att tillåta det [1]_, i vilket fall avgränsaren för nyckel/värde också kan utelämnas.  Värden kan också sträcka sig över flera rader, så länge de är indragna djupare än den första raden i värdet.  Beroende på parserns läge kan tomma rader behandlas som delar av värden på flera rader eller ignoreras.",
+    "proposal": "En konfigurationsfil består av sektioner, var och en inledd med en rubrik ``[section]``, följt av nyckel-/värdeposter åtskilda av en specifik sträng (``=`` eller ``:`` som standard [1]_).  Som standard är avsnittsnamn skiftlägeskänsliga, men nycklar är det inte [1]_.  Ledande och efterföljande blanksteg tas bort från nycklar och värden. Värden kan utelämnas om parsern är konfigurerad att tillåta det [1]_, i vilket fall avgränsaren för nyckel/värde också kan utelämnas.  Värden kan också sträcka sig över flera rader, så länge de är indragna djupare än den första raden i värdet.  Beroende på parserns läge kan tomma rader behandlas som delar av värden på flera rader eller ignoreras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:4e36da15fe95710f85aafc324e2d6000:l:sv",
+    "source": "By default, a valid section name can be any string that does not contain '\\\\n'. To change this, see :attr:`ConfigParser.SECTCRE`.",
+    "previous": "Som standard kan ett giltigt sektionsnamn vara en sträng som inte innehåller \"\\\\n\". För att ändra detta, se :attr:`ConfigParser.SECTCRE`.",
+    "proposal": "Som standard kan ett giltigt sektionsnamn vara en sträng som inte innehåller \"\\\\n\". För att ändra detta, se :attr:`ConfigParser.SECTCRE`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:6f727e332c216c40359fcc2cd20d5c59:l:sv",
+    "source": "The first section name may be omitted if the parser is configured to allow an unnamed top level section with ``allow_unnamed_section=True``. In this case, the keys/values may be retrieved by :const:`UNNAMED_SECTION` as in ``config[UNNAMED_SECTION]``.",
+    "previous": "Det första sektionsnamnet kan utelämnas om parsern är konfigurerad att tillåta en icke namngiven sektion på högsta nivån med ``allow_unnamed_section=True``. I detta fall kan nycklarna/värdena hämtas med :const:`UNNAMED_SECTION` som i ``config[UNNAMED_SECTION]``.",
+    "proposal": "Det första sektionsnamnet kan utelämnas om parsern är konfigurerad att tillåta en icke namngiven sektion på högsta nivån med ``allow_unnamed_section=True``. I detta fall kan nycklarna/värdena hämtas med :const:`UNNAMED_SECTION` som i ``config[UNNAMED_SECTION]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:7419d476fb8f9ee95acb24872fdb53c2:l:sv",
+    "source": "Configuration files may include comments, prefixed by specific characters (``#`` and ``;`` by default [1]_).  Comments may appear on their own on an otherwise empty line, possibly indented. [1]_",
+    "previous": "Konfigurationsfiler kan innehålla kommentarer, som inleds med specifika tecken (``#`` och ``;`` som standard [1]_).  Kommentarer kan visas separat på en i övrigt tom rad, eventuellt indragna. [1]_",
+    "proposal": "Konfigurationsfiler kan innehålla kommentarer, som inleds med specifika tecken (``#`` och ``;`` som standard [1]_).  Kommentarer kan visas separat på en i övrigt tom rad, eventuellt indragna. [1]_",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:96411acad42c0a3119d1cbe4f97706b2:l:sv",
+    "source": "For example:",
+    "previous": "Till exempel:",
+    "proposal": "Till exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:6c33057fe6f3f1145d414d12e68f5da3:l:sv",
+    "source": "[Simple Values]\nkey=value\nspaces in keys=allowed\nspaces in values=allowed as well\nspaces around the delimiter = obviously\nyou can also use : to delimit keys from values\n\n[All Values Are Strings]\nvalues like this: 1000000\nor this: 3.14159265359\nare they treated as numbers? : no\nintegers, floats and booleans are held as: strings\ncan use the API to get converted values directly: true\n\n[Multiline Values]\nchorus: I'm a lumberjack, and I'm okay\n    I sleep all night and I work all day\n\n[No Values]\nkey_without_value\nempty string value here =\n\n[You can use comments]\n# like this\n; or this\n\n# By default only in an empty line.\n# Inline comments can be harmful because they prevent users\n# from using the delimiting characters as parts of values.\n# That being said, this can be customized.\n\n    [Sections Can Be Indented]\n        can_values_be_as_well = True\n        does_that_mean_anything_special = False\n        purpose = formatting for readability\n        multiline_values = are\n            handled just fine as\n            long as they are indented\n            deeper than the first line\n            of a value\n        # Did I mention we can indent comments, too?",
+    "previous": "[Simple Values]\nkey=value\nspaces in keys=allowed\nspaces in values=allowed as well\nspaces around the delimiter = obviously\nyou can also use : to delimit keys from values\n\n[All Values Are Strings]\nvalues like this: 1000000\nor this: 3.14159265359\nare they treated as numbers? : no\nintegers, floats and booleans are held as: strings\ncan use the API to get converted values directly: true\n\n[Multiline Values]\nchorus: I'm a lumberjack, and I'm okay\n    I sleep all night and I work all day\n\n[No Values]\nkey_without_value\nempty string value here =\n\n[You can use comments]\n# like this\n; or this\n\n# By default only in an empty line.\n# Inline comments can be harmful because they prevent users\n# from using the delimiting characters as parts of values.\n# That being said, this can be customized.\n\n    [Sections Can Be Indented]\n        can_values_be_as_well = True\n        does_that_mean_anything_special = False\n        purpose = formatting for readability\n        multiline_values = are\n            handled just fine as\n            long as they are indented\n            deeper than the first line\n            of a value\n        # Did I mention we can indent comments, too?",
+    "proposal": "[Simple Values]\nkey=value\nspaces in keys=allowed\nspaces in values=allowed as well\nspaces around the delimiter = obviously\nyou can also use : to delimit keys from values\n\n[All Values Are Strings]\nvalues like this: 1000000\nor this: 3.14159265359\nare they treated as numbers? : no\nintegers, floats and booleans are held as: strings\ncan use the API to get converted values directly: true\n\n[Multiline Values]\nchorus: I'm a lumberjack, and I'm okay\n    I sleep all night and I work all day\n\n[No Values]\nkey_without_value\nempty string value here =\n\n[You can use comments]\n# like this\n; or this\n\n# By default only in an empty line.\n# Inline comments can be harmful because they prevent users\n# from using the delimiting characters as parts of values.\n# That being said, this can be customized.\n\n    [Sections Can Be Indented]\n        can_values_be_as_well = True\n        does_that_mean_anything_special = False\n        purpose = formatting for readability\n        multiline_values = are\n            handled just fine as\n            long as they are indented\n            deeper than the first line\n            of a value\n        # Did I mention we can indent comments, too?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:d0ed559e0ab0b5b5addb2e002898a6a7:l:sv",
+    "source": "Unnamed Sections",
+    "previous": "Icke namngivna sektioner",
+    "proposal": "Icke namngivna sektioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:47931eb9a4f5706ccbba62b28df036c5:l:sv",
+    "source": "The name of the first section (or unique) may be omitted and values retrieved by the :const:`UNNAMED_SECTION` attribute.",
+    "previous": "Namnet på den första (eller unika) sektionen kan utelämnas och värden hämtas med attributet :const:`UNNAMED_SECTION`.",
+    "proposal": "Namnet på den första (eller unika) sektionen kan utelämnas och värden hämtas med attributet :const:`UNNAMED_SECTION`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:3f349f3c348b103b1d3a89bede50adf3:l:sv",
+    "source": "Interpolation of values",
+    "previous": "Interpolering av värden",
+    "proposal": "Interpolering av värden",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:837e8877f3cc2266a68d208074f55610:l:sv",
+    "source": "On top of the core functionality, :class:`ConfigParser` supports interpolation.  This means values can be preprocessed before returning them from ``get()`` calls.",
+    "previous": "Utöver kärnfunktionaliteten har :class:`ConfigParser` stöd för interpolering.  Detta innebär att värden kan förbehandlas innan de returneras från ``get()``\\-anrop.",
+    "proposal": "Utöver kärnfunktionaliteten har :class:`ConfigParser` stöd för interpolering.  Detta innebär att värden kan förbehandlas innan de returneras från ``get()``\\-anrop.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:65075fa25f41dd77da75d2da509654e9:l:sv",
+    "source": "The default implementation used by :class:`ConfigParser`.  It enables values to contain format strings which refer to other values in the same section, or values in the special default section [1]_.  Additional default values can be provided on initialization.",
+    "previous": "Standardimplementationen som används av :class:`ConfigParser`.  Den gör det möjligt för värden att innehålla formatsträngar som hänvisar till andra värden i samma avsnitt, eller värden i det speciella standardavsnittet [1]_.  Ytterligare standardvärden kan anges vid initiering.",
+    "proposal": "Standardimplementationen som används av :class:`ConfigParser`.  Den gör det möjligt för värden att innehålla formatsträngar som hänvisar till andra värden i samma avsnitt, eller värden i det speciella standardavsnittet [1]_.  Ytterligare standardvärden kan anges vid initiering.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:a55899f835597086d711c66783d88b89:l:sv",
+    "source": "[Paths]\nhome_dir: /Users\nmy_dir: %(home_dir)s/lumberjack\nmy_pictures: %(my_dir)s/Pictures\n\n[Escape]\n# use a %% to escape the % sign (% is the only character that needs to be escaped):\ngain: 80%%",
+    "previous": "[Sökvägar]\nhem_dir: /Användare\nmin_dir: %(home_dir)s/lumberjack\nmy_pictures: %(my_dir)s/Bilder\n\n[Escape]\n# använd en %% för att undkomma % sign (% i är det enda tecken som behöver undkommas):\nvinst: 80%%",
+    "proposal": "[Paths]\nhome_dir: /Users\nmy_dir: %(home_dir)s/lumberjack\nmy_pictures: %(my_dir)s/Pictures\n\n[Escape]\n# use a %% to escape the % sign (% is the only character that needs to be escaped):\ngain: 80%%",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:0560e32f409425b570aba7a4036f94c3:l:sv",
+    "source": "In the example above, :class:`ConfigParser` with *interpolation* set to ``BasicInterpolation()`` would resolve ``%(home_dir)s`` to the value of ``home_dir`` (``/Users`` in this case).  ``%(my_dir)s`` in effect would resolve to ``/Users/lumberjack``.  All interpolations are done on demand so keys used in the chain of references do not have to be specified in any specific order in the configuration file.",
+    "previous": "I exemplet ovan skulle :class:`ConfigParser` med *interpolation* inställd på ``BasicInterpolation()`` lösa ``%(home_dir)s`` till värdet av ``home_dir`` (``/Users`` i det här fallet).  ``%(my_dir)s`` skulle i praktiken motsvara ``/Users/lumberjack``.  Alla interpoleringar görs på begäran så nycklar som används i kedjan av referenser behöver inte anges i någon specifik ordning i konfigurationsfilen.",
+    "proposal": "I exemplet ovan skulle :class:`ConfigParser` med *interpolation* inställd på ``BasicInterpolation()`` lösa ``%(home_dir)s`` till värdet av ``home_dir`` (``/Users`` i det här fallet).  ``%(my_dir)s`` skulle i praktiken motsvara ``/Users/lumberjack``.  Alla interpoleringar görs på begäran så nycklar som används i kedjan av referenser behöver inte anges i någon specifik ordning i konfigurationsfilen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:e7128e13d6df08415442101ce3241906:l:sv",
+    "source": "With ``interpolation`` set to ``None``, the parser would simply return ``%(my_dir)s/Pictures`` as the value of ``my_pictures`` and ``%(home_dir)s/lumberjack`` as the value of ``my_dir``.",
+    "previous": "Med ``interpolation`` inställd på ``None`` skulle parsern helt enkelt returnera ``%(my_dir)s/Pictures`` som värdet på ``my_pictures`` och ``%(home_dir)s/lumberjack`` som värdet på ``my_dir``.",
+    "proposal": "Med ``interpolation`` inställd på ``None`` skulle parsern helt enkelt returnera ``%(my_dir)s/Pictures`` som värdet på ``my_pictures`` och ``%(home_dir)s/lumberjack`` som värdet på ``my_dir``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:18973768ad1ca663422b2ad1a04687ac:l:sv",
+    "source": "An alternative handler for interpolation which implements a more advanced syntax, used for instance in ``zc.buildout``.  Extended interpolation is using ``${section:option}`` to denote a value from a foreign section. Interpolation can span multiple levels.  For convenience, if the ``section:`` part is omitted, interpolation defaults to the current section (and possibly the default values from the special section).",
+    "previous": "En alternativ hanterare för interpolering som implementerar en mer avancerad syntax, som t.ex. används i ``zc.buildout``.  Utökad interpolering är att använda ``${section:option}`` för att beteckna ett värde från en utländsk sektion. Interpolering kan sträcka sig över flera nivåer.  För enkelhetens skull, om ``section:`` utelämnas, blir standardvärdet för interpolering det aktuella avsnittet (och eventuellt standardvärdena från specialavsnittet).",
+    "proposal": "En alternativ hanterare för interpolering som implementerar en mer avancerad syntax, som exempelvis används i ``zc.buildout``. Utökad interpolering använder ``${section:option}`` för att beteckna ett värde från en annan sektion. Interpolering kan sträcka sig över flera nivåer. För enkelhets skull används den aktuella sektionen, och eventuellt standardvärdena från den särskilda sektionen, om delen ``section:`` utelämnas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:2c2df63ad3ecf457a91d931ee00a02c3:l:sv",
+    "source": "For example, the configuration specified above with basic interpolation, would look like this with extended interpolation:",
+    "previous": "Den konfiguration som anges ovan med grundläggande interpolering skulle t.ex. se ut så här med utökad interpolering:",
+    "proposal": "Den konfiguration som anges ovan med grundläggande interpolering skulle t.ex. se ut så här med utökad interpolering:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:606979b104ca4cf0ab800b7c6693e28f:l:sv",
+    "source": "[Paths]\nhome_dir: /Users\nmy_dir: ${home_dir}/lumberjack\nmy_pictures: ${my_dir}/Pictures\n\n[Escape]\n# use a $$ to escape the $ sign ($ is the only character that needs to be escaped):\ncost: $$80",
+    "previous": "[Sökvägar]\nhem_dir: /Användare\nmin_dir: ${home_dir}/lumberjack\nmy_pictures: ${my_dir}/Bilder\n\n[Escape]\n# använd en $$ för att undkomma tecknet $ ($ är det enda tecken som behöver undkommas):\nkostnad: $$80",
+    "proposal": "[Paths]\nhome_dir: /Users\nmy_dir: ${home_dir}/lumberjack\nmy_pictures: ${my_dir}/Pictures\n\n[Escape]\n# use a $$ to escape the $ sign ($ is the only character that needs to be escaped):\ncost: $$80",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:06c0531d3530c4c0e6a841dcbc77fa4b:l:sv",
+    "source": "Values from other sections can be fetched as well:",
+    "previous": "Värden från andra sektioner kan också hämtas:",
+    "proposal": "Värden från andra sektioner kan också hämtas:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:1e9ed540e7f862b9b3549c73c5c53e5e:l:sv",
+    "source": "[Common]\nhome_dir: /Users\nlibrary_dir: /Library\nsystem_dir: /System\nmacports_dir: /opt/local\n\n[Frameworks]\nPython: 3.2\npath: ${Common:system_dir}/Library/Frameworks/\n\n[Arthur]\nnickname: Two Sheds\nlast_name: Jackson\nmy_dir: ${Common:home_dir}/twosheds\nmy_pictures: ${my_dir}/Pictures\npython_dir: ${Frameworks:path}/Python/Versions/${Frameworks:Python}",
+    "previous": "[Vanlig]\nhem_dir: /Användare\nbibliotek_dir: /Bibliotek\nsystem_dir: /System\nmacports_dir: /opt/lokal\n\n[Ramverk]\nPython: 3.2\nsökväg: ${Common:system_dir}/Bibliotek/Framverk/\n\n[Arthur]\nsmeknamn: Two Sheds\nefternamn: Jackson\nmin_dir: ${Common:home_dir}/twosheds\nmina_bilder: ${my_dir}/Bilder\npython_dir: ${Frameworks:path}/Python/Versioner/${Frameworks:Python}",
+    "proposal": "[Common]\nhome_dir: /Users\nlibrary_dir: /Library\nsystem_dir: /System\nmacports_dir: /opt/local\n\n[Frameworks]\nPython: 3.2\npath: ${Common:system_dir}/Library/Frameworks/\n\n[Arthur]\nnickname: Two Sheds\nlast_name: Jackson\nmy_dir: ${Common:home_dir}/twosheds\nmy_pictures: ${my_dir}/Pictures\npython_dir: ${Frameworks:path}/Python/Versions/${Frameworks:Python}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:c3aa41f51e7686602cea4bd783ebb135:l:sv",
+    "source": "Mapping Protocol Access",
+    "previous": "Mappning Protokoll Åtkomst",
+    "proposal": "Åtkomst via mappningsprotokollet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:8100e605259eb05126c1023a85b9154f:l:sv",
+    "source": "``parser['section']`` in particular returns a proxy for the section's data in the parser.  This means that the values are not copied but they are taken from the original parser on demand.  What's even more important is that when values are changed on a section proxy, they are actually mutated in the original parser.",
+    "previous": "``parser['section']`` returnerar i synnerhet en proxy för sektionens data i parsern.  Detta innebär att värdena inte kopieras utan hämtas från den ursprungliga parsern på begäran.  Vad som är ännu viktigare är att när värden ändras på en sektionsproxy, så ändras de faktiskt i den ursprungliga parsern.",
+    "proposal": "``parser['section']`` returnerar i synnerhet en proxy för sektionens data i parsern.  Detta innebär att värdena inte kopieras utan hämtas från den ursprungliga parsern på begäran.  Vad som är ännu viktigare är att när värden ändras på en sektionsproxy, så ändras de faktiskt i den ursprungliga parsern.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:f09aecbc71b5eb09e80f38b0ec79d233:l:sv",
+    "source": "By default, all keys in sections are accessible in a case-insensitive manner [1]_.  E.g. ``for option in parser[\"section\"]`` yields only ``optionxform``'ed option key names.  This means lowercased keys by default.  At the same time, for a section that holds the key ``'a'``, both expressions return ``True``::",
+    "previous": "Som standard är alla nycklar i sektioner tillgängliga på ett skiftlägesokänsligt sätt [1]_.  T.ex. ``for option in parser[\"section\"]`` ger endast ``optionxform``'ed alternativnyckelnamn.  Detta innebär att nycklarna som standard har gemener.  Samtidigt, för ett avsnitt som innehåller nyckeln ``'a'``, returnerar båda uttrycken ``True``::",
+    "proposal": "Som standard är alla nycklar i sektioner tillgängliga på ett skiftlägesokänsligt sätt [1]_. Till exempel ger ``for option in parser[\"section\"]`` endast alternativnamn som bearbetats med ``optionxform``. Det innebär som standard nycklar med gemener. För en sektion som innehåller nyckeln ``'a'`` returnerar dock båda uttrycken ``True``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:362f9999ade2cbb0fe271afe7d9f3a18:l:sv",
+    "source": "\"a\" in parser[\"section\"]\n\"A\" in parser[\"section\"]",
+    "previous": "\"a\" i parser[\"section\"]\n\"A\" i parser[\"section\"]",
+    "proposal": "\"a\" in parser[\"section\"]\n\"A\" in parser[\"section\"]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:bdd5e2217075391997c8ef3188c04153:l:sv",
+    "source": "All sections include ``DEFAULTSECT`` values as well which means that ``.clear()`` on a section may not leave the section visibly empty.  This is because default values cannot be deleted from the section (because technically they are not there).  If they are overridden in the section, deleting causes the default value to be visible again.  Trying to delete a default value causes a :exc:`KeyError`.",
+    "previous": "Alla sektioner innehåller även ``DEFAULTSECT`` -värden, vilket innebär att ``.clear()`` på en sektion inte nödvändigtvis gör sektionen synligt tom. Detta beror på att standardvärden inte kan raderas från sektionen (eftersom de tekniskt sett inte finns där). Om de åsidosätts i sektionen blir standardvärdet synligt igen när de raderas. Om du försöker radera ett standardvärde uppstår ett :exc:`KeyError`.",
+    "proposal": "Alla sektioner innehåller även ``DEFAULTSECT`` -värden, vilket innebär att ``.clear()`` på en sektion inte nödvändigtvis gör sektionen synligt tom. Detta beror på att standardvärden inte kan raderas från sektionen (eftersom de tekniskt sett inte finns där). Om de åsidosätts i sektionen blir standardvärdet synligt igen när de raderas. Om du försöker radera ett standardvärde uppstår ett :exc:`KeyError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:fb2e7f9a1a2649a348fd4fc6299a3828:l:sv",
+    "source": "``DEFAULTSECT`` cannot be removed from the parser:",
+    "previous": "``DEFAULTSECT`` kan inte tas bort från parsern:",
+    "proposal": "``DEFAULTSECT`` kan inte tas bort från parsern:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:4bbcf60259d0a7290bb98b602fdb38db:l:sv",
+    "source": "trying to delete it raises :exc:`ValueError`,",
+    "previous": "försök att ta bort det ger :exc:`ValueError`,",
+    "proposal": "försök att ta bort det ger :exc:`ValueError`,",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:98159e2e671f1d5899cd615e211af08e:l:sv",
+    "source": "``parser.clear()`` leaves it intact,",
+    "previous": "``parser.clear()`` lämnar den intakt,",
+    "proposal": "``parser.clear()`` lämnar den intakt,",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:fd77dd6118c035444277db4004fcecc4:l:sv",
+    "source": "``parser.popitem()`` never returns it.",
+    "previous": "``parser.popitem()`` returnerar den aldrig.",
+    "proposal": "``parser.popitem()`` returnerar den aldrig.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--configparser:s:f862a4dfedcd7df7f7237c4eee209578:l:sv",
+    "source": "``parser.get(section, option, **kwargs)`` - the second argument is **not** a fallback value.  Note however that the section-level ``get()`` methods are compatible both with the mapping protocol and the classic configparser API.",
+    "previous": "``parser.get(section, option, **kwargs)`` - det andra argumentet är **inte** ett fallback-värde.  Observera dock att metoderna ``get()`` på sektionsnivå är kompatibla både med mappningsprotokollet och det klassiska configparser-API:et.",
+    "proposal": "``parser.get(section, option, **kwargs)`` - det andra argumentet är **inte** ett fallback-värde.  Observera dock att metoderna ``get()`` på sektionsnivå är kompatibla både med mappningsprotokollet och det klassiska configparser-API:et.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
