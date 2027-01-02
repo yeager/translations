@@ -49,7 +49,7 @@ Del 3 har följande dokumenterade genomgångar. Återstående rader och publicer
 |---|---:|---|
 | lxd | ej fastställt | 1 382 blockerade, 136 förslag enligt exportloggen |
 | muos | ej fastställt | 3 828 verifierade enligt exportloggen |
-| open-web-calendar | ej fastställt | 408 verifierade, 8 redan på plats, 4 skrivskyddade |
+| open-web-calendar | 575 / 575 | Alla rader språkgranskade i fortsatt genomgång. 542 matchar Weblate, 33 skrivskyddade. 13 kompletta komponentfiler skickade via webbläsaren. Se open-web-calendar-reviewed.tar.gz. |
 | openatv | 350 / 9 101 | 1 185 verifierade enligt exportloggen |
 | pokemon-studio | 2 108 / 2 108 | 18 verifierade, 9 redan på plats |
 | rebel-toolbox | 854 / 30 525 | 4 109 verifierade, 2 redan på plats, 1 förslag |

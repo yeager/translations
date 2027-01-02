@@ -20,3 +20,5 @@ Hela svenska PO-filer skickades till respektive komponent via uppladdningsformul
 Låsta komponenter och komponenter med ofullständig granskning skickades inte som färdiga. För detaljer se STATUS.md. Status gäller observationerna vid importtillfället.
 
 NanoKVM/web: 4 119 behandlade, 4 108 överhoppade, 0 okända, 10 uppdaterade.
+
+Open Web Calendar: 13 komponentfiler skickade. Weblate rapporterade 59 uppdaterade strängar. Efter återläsning matchar 542 av 575 granskade rader, 33 är skrivskyddade.
