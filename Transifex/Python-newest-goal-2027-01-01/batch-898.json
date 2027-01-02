@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:48b655115055e492ebc69a55f00ff041:l:sv",
+    "source": "Avoid terminating processes",
+    "previous": "Undvik att avsluta processer",
+    "proposal": "Undvik att avsluta processer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:fbf7c2b23b4088ee82d978f717b24869:l:sv",
+    "source": "Using the :meth:`Process.terminate <multiprocessing.Process.terminate>` method to stop a process is liable to cause any shared resources (such as locks, semaphores, pipes and queues) currently being used by the process to become broken or unavailable to other processes.",
+    "previous": "Om du använder metoden :meth:`Process.terminate <multiprocessing.Process.terminate>` för att stoppa en process kan det leda till att delade resurser (t.ex. lås, semaforer, rör och köer) som för närvarande används av processen blir trasiga eller otillgängliga för andra processer.",
+    "proposal": "Om du använder metoden :meth:`Process.terminate <multiprocessing.Process.terminate>` för att stoppa en process kan det leda till att delade resurser (t.ex. lås, semaforer, rör och köer) som för närvarande används av processen blir trasiga eller otillgängliga för andra processer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:773dc4e3b827a3b013d59840f5e647b4:l:sv",
+    "source": "Therefore it is probably best to only consider using :meth:`Process.terminate <multiprocessing.Process.terminate>` on processes which never use any shared resources.",
+    "previous": "Därför är det förmodligen bäst att bara överväga att använda :meth:`Process.terminate <multiprocessing.Process.terminate>` på processer som aldrig använder några delade resurser.",
+    "proposal": "Därför är det förmodligen bäst att bara överväga att använda :meth:`Process.terminate <multiprocessing.Process.terminate>` på processer som aldrig använder några delade resurser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:374f046632f1139071f0b035f587ac70:l:sv",
+    "source": "Joining processes that use queues",
+    "previous": "Ansluta sig till processer som använder köer",
+    "proposal": "Vänta på processer som använder köer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:20bbda7ed64c5013be52dd02ddaa2759:l:sv",
+    "source": "Bear in mind that a process that has put items in a queue will wait before terminating until all the buffered items are fed by the \"feeder\" thread to the underlying pipe.  (The child process can call the :meth:`Queue.cancel_join_thread <multiprocessing.Queue.cancel_join_thread>` method of the queue to avoid this behaviour.)",
+    "previous": "Tänk på att en process som har lagt objekt i en kö kommer att vänta innan den avslutas tills alla buffrade objekt har matats av \"feeder\"-tråden till den underliggande pipen.  (Barnprocessen kan anropa :meth:`Queue.cancel_join_thread <multiprocessing.Queue.cancel_join_thread>`-metoden för kön för att undvika detta beteende)",
+    "proposal": "Tänk på att en process som har lagt objekt i en kö kommer att vänta innan den avslutas tills alla buffrade objekt har matats av \"feeder\"-tråden till den underliggande pipen.  (Barnprocessen kan anropa :meth:`Queue.cancel_join_thread <multiprocessing.Queue.cancel_join_thread>`-metoden för kön för att undvika detta beteende)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:8e86bc8b18ede1fd351b04c1a7abac8b:l:sv",
+    "source": "This means that whenever you use a queue you need to make sure that all items which have been put on the queue will eventually be removed before the process is joined.  Otherwise you cannot be sure that processes which have put items on the queue will terminate.  Remember also that non-daemonic processes will be joined automatically.",
+    "previous": "Detta innebär att när du använder en kö måste du se till att alla objekt som har lagts i kön så småningom kommer att tas bort innan processen ansluts.  Annars kan du inte vara säker på att processer som har lagt objekt i kön kommer att avslutas.  Kom också ihåg att icke-daemoniska processer kommer att anslutas automatiskt.",
+    "proposal": "Det innebär att du alltid måste se till att alla objekt som har lagts i en kö till slut hämtas ut innan du väntar på att processen ska avslutas. Annars kan du inte vara säker på att processer som har lagt objekt i kön avslutas. Kom också ihåg att man automatiskt väntar på att processer som inte är daemonprocesser ska avslutas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:f55c7a9a88b698ed7381dc1672261741:l:sv",
+    "source": "An example which will deadlock is the following::",
+    "previous": "Ett exempel som kommer att låsa sig är följande::",
+    "proposal": "Följande exempel leder till ett dödläge::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:c06d06c2dce240842e1c30532e2d39f9:l:sv",
+    "source": "from multiprocessing import Process, Queue\n\ndef f(q):\n    q.put('X' * 1000000)\n\nif __name__ == '__main__':\n    queue = Queue()\n    p = Process(target=f, args=(queue,))\n    p.start()\n    p.join()                    # this deadlocks\n    obj = queue.get()",
+    "previous": "från multiprocessing import Process, Kö\n\ndef f(q):\n    q.put('X' * 1000000)\n\nif __name__ == '__main__':\n    queue = Queue()\n    p = Process(mål=f, args=(kö,))\n    p.start()\n    p.join() # detta leder till dödläge\n    obj = kö.get()",
+    "proposal": "from multiprocessing import Process, Queue\n\ndef f(q):\n    q.put('X' * 1000000)\n\nif __name__ == '__main__':\n    queue = Queue()\n    p = Process(target=f, args=(queue,))\n    p.start()\n    p.join()                    # this deadlocks\n    obj = queue.get()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:c6569d0653cefa8370f6f6e03eeb77aa:l:sv",
+    "source": "A fix here would be to swap the last two lines (or simply remove the ``p.join()`` line).",
+    "previous": "En lösning här skulle vara att byta ut de två sista raderna (eller helt enkelt ta bort raden ``p.join()``)).",
+    "proposal": "En lösning här är att byta plats på de två sista raderna (eller helt enkelt ta bort raden med ``p.join()``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:83629c971f3b1beaea96f22e5939a861:l:sv",
+    "source": "Explicitly pass resources to child processes",
+    "previous": "Explicit skicka resurser till underordnade processer",
+    "proposal": "Skicka uttryckligen resurser till underordnade processer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:1f5ecdf20f9c4b51d01f4b9fded6a3f8:l:sv",
+    "source": "On POSIX using the *fork* start method, a child process can make use of a shared resource created in a parent process using a global resource.  However, it is better to pass the object as an argument to the constructor for the child process.",
+    "previous": "På POSIX med startmetoden *fork* kan en underordnad process använda en delad resurs som skapats i en överordnad process med hjälp av en global resurs.  Det är dock bättre att skicka objektet som ett argument till konstruktören för barnprocessen.",
+    "proposal": "På POSIX med startmetoden *fork* kan en underordnad process använda en delad resurs som skapats i en överordnad process med hjälp av en global resurs.  Det är dock bättre att skicka objektet som ett argument till konstruktören för barnprocessen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:f0a2a2fed2d9737c72394fa04f5e00c9:l:sv",
+    "source": "Apart from making the code (potentially) compatible with Windows and the other start methods this also ensures that as long as the child process is still alive the object will not be garbage collected in the parent process.  This might be important if some resource is freed when the object is garbage collected in the parent process.",
+    "previous": "Förutom att göra koden (potentiellt) kompatibel med Windows och de andra startmetoderna säkerställer detta också att så länge barnprocessen fortfarande är vid liv kommer objektet inte att samlas in i den överordnade processen.  Detta kan vara viktigt om någon resurs frigörs när objektet garbage collectas i den överordnade processen.",
+    "proposal": "Förutom att göra koden potentiellt kompatibel med Windows och de andra startmetoderna säkerställer detta att objektet inte skräpsamlas i den överordnade processen så länge den underordnade processen lever. Det kan vara viktigt om en resurs frigörs när objektet skräpsamlas i den överordnade processen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:8ff494752422d4487332551545311c88:l:sv",
+    "source": "So for instance ::",
+    "previous": "Så till exempel ::",
+    "proposal": "Så till exempel ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:bf7c4685c860f830409a59a73873d699:l:sv",
+    "source": "from multiprocessing import Process, Lock\n\ndef f():\n    ... do something using \"lock\" ...\n\nif __name__ == '__main__':\n    lock = Lock()\n    for i in range(10):\n        Process(target=f).start()",
+    "previous": "från multiprocessing import Process, Lås\n\ndef f():\n    ... gör något med hjälp av \"lock\" ...\n\nif __name__ == '__main__':\n    lock = Lock()\n    för i i intervall(10):\n        Process(mål=f).start()",
+    "proposal": "from multiprocessing import Process, Lock\n\ndef f():\n    ... do something using \"lock\" ...\n\nif __name__ == '__main__':\n    lock = Lock()\n    for i in range(10):\n        Process(target=f).start()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:8e70f5d3ee4c64fb08d94e0c27fbd54a:l:sv",
+    "source": "should be rewritten as ::",
+    "previous": "bör skrivas om till ::",
+    "proposal": "bör skrivas om till ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:524993610fb649c96fba813c7d28e767:l:sv",
+    "source": "from multiprocessing import Process, Lock\n\ndef f(l):\n    ... do something using \"l\" ...\n\nif __name__ == '__main__':\n    lock = Lock()\n    for i in range(10):\n        Process(target=f, args=(lock,)).start()",
+    "previous": "från multiprocessing import Process, Lås\n\ndef f(l):\n    ... gör något med hjälp av \"l\" ...\n\nif __name__ == '__main__':\n    lock = Lock()\n    för i i intervall(10):\n        Process(mål=f, args=(lock,)).start()",
+    "proposal": "from multiprocessing import Process, Lock\n\ndef f(l):\n    ... do something using \"l\" ...\n\nif __name__ == '__main__':\n    lock = Lock()\n    for i in range(10):\n        Process(target=f, args=(lock,)).start()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:7fb4bd8b0b39aead1754f0cf2a08b53e:l:sv",
+    "source": "Beware of replacing :data:`sys.stdin` with a \"file like object\"",
+    "previous": "Se upp så att du inte ersätter :data:`sys.stdin` med ett \"filliknande objekt\"",
+    "proposal": "Se upp så att du inte ersätter :data:`sys.stdin` med ett \"filliknande objekt\"",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:8374bf1a61da8ad58f39bbb23b651515:l:sv",
+    "source": "os.close(sys.stdin.fileno())",
+    "previous": "os.close(sys.stdin.fileno())",
+    "proposal": "os.close(sys.stdin.fileno())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:22c2e0c9b1c3d3300b988e4a622bcff0:l:sv",
+    "source": "sys.stdin.close()\nsys.stdin = open(os.open(os.devnull, os.O_RDONLY), closefd=False)",
+    "previous": "sys.stdin.close()\nsys.stdin = open(os.open(os.devnull, os.O_RDONLY), closefd=False)",
+    "proposal": "sys.stdin.close()\nsys.stdin = open(os.open(os.devnull, os.O_RDONLY), closefd=False)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:bc9ae579c63a3a42faa3d68e788d7e47:l:sv",
+    "source": "Which solves the fundamental issue of processes colliding with each other resulting in a bad file descriptor error, but introduces a potential danger to applications which replace :func:`sys.stdin` with a \"file-like object\" with output buffering.  This danger is that if multiple processes call :meth:`~io.IOBase.close` on this file-like object, it could result in the same data being flushed to the object multiple times, resulting in corruption.",
+    "previous": "Detta löser det grundläggande problemet med processer som kolliderar med varandra och resulterar i ett fel med dålig filbeskrivare, men introducerar en potentiell fara för applikationer som ersätter :func:`sys.stdin` med ett \"filliknande objekt\" med buffring av utdata.  Denna fara är att om flera processer anropar :meth:`~io.IOBase.close` på detta filliknande objekt, kan det resultera i att samma data spolas till objektet flera gånger, vilket resulterar i korruption.",
+    "proposal": "Det löser grundproblemet med att processer kolliderar med varandra och orsakar ett fel med en ogiltig filbeskrivare, men innebär en potentiell risk för program som ersätter :func:`sys.stdin` med ett filliknande objekt med utdatabuffring. Om flera processer anropar :meth:`~io.IOBase.close` på detta objekt kan samma data tömmas till objektet flera gånger och därmed skadas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:d09242981bf1f1b71e72d824f4f533aa:l:sv",
+    "source": "If you write a file-like object and implement your own caching, you can make it fork-safe by storing the pid whenever you append to the cache, and discarding the cache when the pid changes. For example::",
+    "previous": "Om du skriver ett filliknande objekt och implementerar din egen cachelagring kan du göra den gaffelsäker genom att lagra pid när du lägger till något i cachen och kassera cachen när pid ändras. Till exempel::",
+    "proposal": "Om du skriver ett filliknande objekt och implementerar egen cachelagring kan du göra det säkert att använda efter `fork` genom att lagra process-ID:t (pid) varje gång du lägger till något i cachen och tömma cachen när pid ändras. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:20486c521e858086780d5a618fec7ecb:l:sv",
+    "source": "For more information, see :issue:`5155`, :issue:`5313` and :issue:`5331`",
+    "previous": "För mer information, se :issue:`5155`, :issue:`5313` och :issue:`5331`",
+    "proposal": "För mer information, se :issue:`5155`, :issue:`5313` och :issue:`5331`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:179a2ba8c88f2edf5731e1fcc9812f65:l:sv",
+    "source": "The *spawn* and *forkserver* start methods",
+    "previous": "Startmetoderna *spawn* och *forkserver*",
+    "proposal": "Startmetoderna *spawn* och *forkserver*",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:9157fd7346b51c552a78a71da30dbbb3:l:sv",
+    "source": "There are a few extra restrictions which don't apply to the *fork* start method.",
+    "previous": "Det finns några extra begränsningar som inte gäller för startmetoden *fork*.",
+    "proposal": "Det finns några extra begränsningar som inte gäller för startmetoden *fork*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:239f4ab0700dfc7baf059d1490414331:l:sv",
+    "source": "More picklability",
+    "previous": "Mer betningsbarhet",
+    "proposal": "Fler krav på serialiserbarhet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:efc500710ff009750ba72ca986ac7fe5:l:sv",
+    "source": "Ensure that all arguments to :class:`~multiprocessing.Process` are picklable.  Also, if you subclass ``Process.__init__``, you must make sure that instances will be picklable when the :meth:`Process.start <multiprocessing.Process.start>` method is called.",
+    "previous": "Se till att alla argument till :class:`~multiprocessing.Process` är betningsbara.  Om du subklassar ``Process.__init__`` måste du också se till att instanser kommer att vara betningsbara när metoden :meth:`Process.start <multiprocessing.Process.start>` anropas.",
+    "proposal": "Se till att alla argument till :class:`~multiprocessing.Process` kan serialiseras med pickle. Om du skapar en underklass av ``Process.__init__`` måste du också se till att instanserna kan serialiseras när metoden :meth:`Process.start <multiprocessing.Process.start>` anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:1c39cfba5f78c5c73e9a8fbae209f536:l:sv",
+    "source": "Global variables",
+    "previous": "Globala variabler",
+    "proposal": "Globala variabler",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:225499f534152a8bc04396c0860f3783:l:sv",
+    "source": "Bear in mind that if code run in a child process tries to access a global variable, then the value it sees (if any) may not be the same as the value in the parent process at the time that :meth:`Process.start <multiprocessing.Process.start>` was called.",
+    "previous": "Tänk på att om kod som körs i en underordnad process försöker komma åt en global variabel, så kanske det värde som visas (om det finns något) inte är detsamma som värdet i den överordnade processen vid den tidpunkt då :meth:`Process.start <multiprocessing.Process.start>` anropades.",
+    "proposal": "Tänk på att om kod som körs i en underordnad process försöker komma åt en global variabel, så kanske det värde som visas (om det finns något) inte är detsamma som värdet i den överordnade processen vid den tidpunkt då :meth:`Process.start <multiprocessing.Process.start>` anropades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:c60caab79f9cf33e09cfd60d6bdc6d5e:l:sv",
+    "source": "However, global variables which are just module level constants cause no problems.",
+    "previous": "Globala variabler som bara är konstanter på modulnivå orsakar dock inga problem.",
+    "proposal": "Globala variabler som bara är konstanter på modulnivå orsakar dock inga problem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:9df748aa281400cc3c7c629e8051d7f7:l:sv",
+    "source": "Safe importing of main module",
+    "previous": "Säker import av huvudmodul",
+    "proposal": "Säker import av huvudmodulen",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:6db9f25638d04d58c4f9357462197953:l:sv",
+    "source": "Make sure that the main module can be safely imported by a new Python interpreter without causing unintended side effects (such as starting a new process).",
+    "previous": "Se till att huvudmodulen kan importeras på ett säkert sätt av en ny Python-tolk utan att orsaka oavsiktliga bieffekter (t.ex. att starta en ny process).",
+    "proposal": "Se till att huvudmodulen kan importeras på ett säkert sätt av en ny Python-tolk utan att orsaka oavsiktliga bieffekter (t.ex. att starta en ny process).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:6f6482fc2d0f534b5e0de318e84fb254:l:sv",
+    "source": "For example, using the *spawn* or *forkserver* start method running the following module would fail with a :exc:`RuntimeError`::",
+    "previous": "Om du till exempel använder startmetoden *spawn* eller *forkserver* och kör följande modul skulle det misslyckas med :exc:`RuntimeError`::",
+    "proposal": "Om du till exempel kör följande modul med startmetoden *spawn* eller *forkserver* uppstår ett :exc:`RuntimeError`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:e59907092ed62aff00a664c0cb2cb9b1:l:sv",
+    "source": "Instead one should protect the \"entry point\" of the program by using ``if __name__ == '__main__':`` as follows::",
+    "previous": "Istället bör man skydda programmets \"ingångspunkt\" genom att använda ``if __name__ == '__main__':`` på följande sätt::",
+    "proposal": "Istället bör man skydda programmets \"ingångspunkt\" genom att använda ``if __name__ == '__main__':`` på följande sätt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:9d68f568cc761ea0ed600d628a22ffbc:l:sv",
+    "source": "from multiprocessing import Process, freeze_support, set_start_method\n\ndef foo():\n    print('hello')\n\nif __name__ == '__main__':\n    freeze_support()\n    set_start_method('spawn')\n    p = Process(target=foo)\n    p.start()",
+    "previous": "from multiprocessing import Process, freeze_support, set_start_method\n\ndef foo():\n    print('hello')\n\nif __name__ == '__main__':\n    freeze_support()\n    set_start_method('spawn')\n    p = Process(mål=foo)\n    p.start()",
+    "proposal": "from multiprocessing import Process, freeze_support, set_start_method\n\ndef foo():\n    print('hello')\n\nif __name__ == '__main__':\n    freeze_support()\n    set_start_method('spawn')\n    p = Process(target=foo)\n    p.start()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:c8dc3cc42733d61f66e33999a02c5720:l:sv",
+    "source": "(The ``freeze_support()`` line can be omitted if the program will be run normally instead of frozen.)",
+    "previous": "(Raden ``freeze_support()`` kan utelämnas om programmet ska köras normalt istället för att frysas)",
+    "proposal": "(Raden med ``freeze_support()`` kan utelämnas om programmet ska köras normalt och inte som en fryst körbar fil.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:b5e86c016ad99c904289936f1b7a8513:l:sv",
+    "source": "This allows the newly spawned Python interpreter to safely import the module and then run the module's ``foo()`` function.",
+    "previous": "Detta gör att den nystartade Python-tolken kan importera modulen på ett säkert sätt och sedan köra modulens funktion ``foo()``.",
+    "proposal": "Detta gör att den nystartade Python-tolken kan importera modulen på ett säkert sätt och sedan köra modulens funktion ``foo()``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:be11661ee8b817da00440e9a23c6194a:l:sv",
+    "source": "Similar restrictions apply if a pool or manager is created in the main module.",
+    "previous": "Liknande begränsningar gäller om en pool eller manager skapas i huvudmodulen.",
+    "proposal": "Liknande begränsningar gäller om en pool eller manager skapas i huvudmodulen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:fd05d7f6bfc90e815087880e8e915b43:l:sv",
+    "source": "Examples",
+    "previous": "Exempel",
+    "proposal": "Exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:c3f5d200a96c38151d62f4d1ac1a264e:l:sv",
+    "source": "Demonstration of how to create and use customized managers and proxies:",
+    "previous": "Demonstration av hur man skapar och använder anpassade hanterare och fullmakter:",
+    "proposal": "Exempel på hur man skapar och använder anpassade hanterare och proxyobjekt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:265f4b2091f39802e39fb1fb475116f9:l:sv",
+    "source": "from multiprocessing import freeze_support\nfrom multiprocessing.managers import BaseManager, BaseProxy\nimport operator\n\n##\n\nclass Foo:\n    def f(self):\n        print('you called Foo.f()')\n    def g(self):\n        print('you called Foo.g()')\n    def _h(self):\n        print('you called Foo._h()')\n\n# A simple generator function\ndef baz():\n    for i in range(10):\n        yield i*i\n\n# Proxy type for generator objects\nclass GeneratorProxy(BaseProxy):\n    _exposed_ = ['__next__']\n    def __iter__(self):\n        return self\n    def __next__(self):\n        return self._callmethod('__next__')\n\n# Function to return the operator module\ndef get_operator_module():\n    return operator\n\n##\n\nclass MyManager(BaseManager):\n    pass\n\n# register the Foo class; make `f()` and `g()` accessible via proxy\nMyManager.register('Foo1', Foo)\n\n# register the Foo class; make `g()` and `_h()` accessible via proxy\nMyManager.register('Foo2', Foo, exposed=('g', '_h'))\n\n# register the generator function baz; use `GeneratorProxy` to make proxies\nMyManager.register('baz', baz, proxytype=GeneratorProxy)\n\n# register get_operator_module(); make public functions accessible via proxy\nMyManager.register('operator', get_operator_module)\n\n##\n\ndef test():\n    manager = MyManager()\n    manager.start()\n\n    print('-' * 20)\n\n    f1 = manager.Foo1()\n    f1.f()\n    f1.g()\n    assert not hasattr(f1, '_h')\n    assert sorted(f1._exposed_) == sorted(['f', 'g'])\n\n    print('-' * 20)\n\n    f2 = manager.Foo2()\n    f2.g()\n    f2._h()\n    assert not hasattr(f2, 'f')\n    assert sorted(f2._exposed_) == sorted(['g', '_h'])\n\n    print('-' * 20)\n\n    it = manager.baz()\n    for i in it:\n        print('<%d>' % i, end=' ')\n    print()\n\n    print('-' * 20)\n\n    op = manager.operator()\n    print('op.add(23, 45) =', op.add(23, 45))\n    print('op.pow(2, 94) =', op.pow(2, 94))\n    print('op._exposed_ =', op._exposed_)\n\n##\n\nif __name__ == '__main__':\n    freeze_support()\n    test()\n",
+    "previous": "från multiprocessing import freeze_support\nfrån multiprocessing.managers importera BaseManager, BaseProxy\nimportera operator\n\n##\n\nklass Foo:\n    def f(self):\n        print('du kallade Foo.f()')\n    def g(self):\n        print('du anropade Foo.g()')\n    def _h(self):\n        print('du anropade Foo._h()')\n\n# En enkel generatorfunktion\ndef baz():\n    för i i intervall(10):\n        avkastning i*i\n\n# Proxytyp för generatorobjekt\nklass GeneratorProxy(BaseProxy):\n    _exposed_ = ['__next__']\n    def __iter__(self):\n        return self\n    def __next__(self):\n        return self._callmethod('__next__')\n\n# Funktion för att returnera operatörsmodulen\ndef get_operator_module():\n    returnera operatör\n\n##\n\nklass MyManager(BaseManager):\n    pass\n\n# registrera Foo-klassen; gör `f()` och `g()` tillgängliga via proxy\nMyManager.register('Foo1', Foo)\n\n# registrera Foo-klassen; gör `g()` och `_h()` tillgängliga via proxy\nMyManager.register('Foo2', Foo, exposed=('g', '_h'))\n\n# registrera generatorfunktionen baz; använd `GeneratorProxy` för att göra proxyer\nMyManager.register('baz', baz, proxytyp=GeneratorProxy)\n\n# registrera get_operator_module(); gör offentliga funktioner tillgängliga via proxy\nMyManager.register('operator', get_operator_module)\n\n##\n\ndef test():\n    manager = MyManager()\n    manager.start()\n\n    print('-' * 20)\n\n    f1 = manager.Foo1()\n    f1.f()\n    f1.g()\n    assert not hasattr(f1, '_h')\n    assert sorted(f1._exposed_) == sorted(['f', 'g'])\n\n    print('-' * 20)\n\n    f2 = manager.Foo2()\n    f2.g()\n    f2._h()\n    assert not hasattr(f2, 'f')\n    assert sorted(f2._exposed_) == sorted(['g', '_h'])\n\n    print('-' * 20)\n\n    det = manager.baz()\n    för i i it:\n        print('<%d>' % i, end=' ')\n    print()\n\n    print('-' * 20)\n\n    op = manager.operator()\n    print('op.add(23, 45) =', op.add(23, 45))\n    print('op.pow(2, 94) =', op.pow(2, 94))\n    print('op._exposed_ =', op._exposed_)\n\n##\n\nif __name__ == '__main__':\n    freeze_support()\n    test()\n",
+    "proposal": "from multiprocessing import freeze_support\nfrom multiprocessing.managers import BaseManager, BaseProxy\nimport operator\n\n##\n\nclass Foo:\n    def f(self):\n        print('you called Foo.f()')\n    def g(self):\n        print('you called Foo.g()')\n    def _h(self):\n        print('you called Foo._h()')\n\n# A simple generator function\ndef baz():\n    for i in range(10):\n        yield i*i\n\n# Proxy type for generator objects\nclass GeneratorProxy(BaseProxy):\n    _exposed_ = ['__next__']\n    def __iter__(self):\n        return self\n    def __next__(self):\n        return self._callmethod('__next__')\n\n# Function to return the operator module\ndef get_operator_module():\n    return operator\n\n##\n\nclass MyManager(BaseManager):\n    pass\n\n# register the Foo class; make `f()` and `g()` accessible via proxy\nMyManager.register('Foo1', Foo)\n\n# register the Foo class; make `g()` and `_h()` accessible via proxy\nMyManager.register('Foo2', Foo, exposed=('g', '_h'))\n\n# register the generator function baz; use `GeneratorProxy` to make proxies\nMyManager.register('baz', baz, proxytype=GeneratorProxy)\n\n# register get_operator_module(); make public functions accessible via proxy\nMyManager.register('operator', get_operator_module)\n\n##\n\ndef test():\n    manager = MyManager()\n    manager.start()\n\n    print('-' * 20)\n\n    f1 = manager.Foo1()\n    f1.f()\n    f1.g()\n    assert not hasattr(f1, '_h')\n    assert sorted(f1._exposed_) == sorted(['f', 'g'])\n\n    print('-' * 20)\n\n    f2 = manager.Foo2()\n    f2.g()\n    f2._h()\n    assert not hasattr(f2, 'f')\n    assert sorted(f2._exposed_) == sorted(['g', '_h'])\n\n    print('-' * 20)\n\n    it = manager.baz()\n    for i in it:\n        print('<%d>' % i, end=' ')\n    print()\n\n    print('-' * 20)\n\n    op = manager.operator()\n    print('op.add(23, 45) =', op.add(23, 45))\n    print('op.pow(2, 94) =', op.pow(2, 94))\n    print('op._exposed_ =', op._exposed_)\n\n##\n\nif __name__ == '__main__':\n    freeze_support()\n    test()\n",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
