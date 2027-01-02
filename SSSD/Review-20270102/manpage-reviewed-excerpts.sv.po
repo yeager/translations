@@ -347,6 +347,25 @@ msgstr ""
 
 #. type: Content of:
 #. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap.5.xml:559
+msgid ""
+"Specifies the timeout (in seconds) after which the <citerefentry> "
+"<refentrytitle>poll</refentrytitle> <manvolnum>2</manvolnum> "
+"</citerefentry>/<citerefentry> <refentrytitle>select</refentrytitle> "
+"<manvolnum>2</manvolnum> </citerefentry> following a <citerefentry> "
+"<refentrytitle>connect</refentrytitle> <manvolnum>2</manvolnum> "
+"</citerefentry> returns in case of no activity."
+msgstr ""
+"Anger efter hur många sekunder <citerefentry> "
+"<refentrytitle>poll</refentrytitle><manvolnum>2</manvolnum> "
+"</citerefentry>/<citerefentry> "
+"<refentrytitle>select</refentrytitle><manvolnum>2</manvolnum> "
+"</citerefentry> efter ett <citerefentry> "
+"<refentrytitle>connect</refentrytitle><manvolnum>2</manvolnum> "
+"</citerefentry> returnerar om ingen aktivitet sker."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
 #: sssd-ldap.5.xml:613
 msgid ""
 "Specifies a timeout (in seconds) that a connection to an LDAP server will be"
@@ -413,6 +432,115 @@ msgid ""
 msgstr ""
 "Ange SASL-mekanismen att använda.  För närvarande testas och stöds endast "
 "GSSAPI och GSS-SPNEGO."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap.5.xml:1231
+msgid ""
+"Specifies the lifetime in seconds of the TGT if GSSAPI or GSS-SPNEGO is "
+"used."
+msgstr "Anger TGT:ns livslängd i sekunder om GSSAPI eller GSS-SPNEGO används."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap.5.xml:1291
+msgid ""
+"Specifies if the host principal should be canonicalized when connecting to "
+"LDAP server. This feature is available with MIT Kerberos >= 1.7"
+msgstr ""
+"Anger om värdprincipalen ska kanoniseras vid anslutning till en LDAP-server."
+" Funktionen är tillgänglig med MIT Kerberos >= 1.7."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap.5.xml:1376
+msgid ""
+"Please note that sssd only supports referral chasing when it is compiled "
+"with OpenLDAP version 2.4.13 or higher."
+msgstr ""
+"Observera att SSSD endast stöder uppföljning av referenser när det har "
+"kompilerats med OpenLDAP version 2.4.13 eller senare."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap.5.xml:1416
+msgid ""
+"Specifies the service name to use to find an LDAP server which allows "
+"password changes when service discovery is enabled."
+msgstr ""
+"Anger vilket tjänstenamn som ska användas för att hitta en LDAP-server som "
+"tillåter lösenordsändringar när tjänsteupptäckt är aktiverat."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap.5.xml:1485
+msgid ""
+"Offline caching for this feature is limited to determining whether the "
+"user's last online login was granted access permission. If they were granted"
+" access during their last login, they will continue to be granted access "
+"while offline and vice versa."
+msgstr ""
+"När funktionen används i frånkopplat läge begränsas cachelagringen till att "
+"avgöra om användaren beviljades åtkomst vid sin senaste onlineinloggning. Om"
+" användaren då beviljades åtkomst beviljas den även i frånkopplat läge, och "
+"omvänt."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap.5.xml:1542
+msgid ""
+"Please note that the ldap_access_order configuration option "
+"<emphasis>must</emphasis> include <quote>expire</quote> in order for the "
+"ldap_account_expire_policy option to work."
+msgstr ""
+"Observera att konfigurationsalternativet ldap_access_order "
+"<emphasis>måste</emphasis> innehålla <quote>expire</quote> för att "
+"alternativet ldap_account_expire_policy ska fungera."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap.5.xml:1565
+msgid ""
+"<emphasis>lockout</emphasis>: use account locking.  If set, this option "
+"denies access in case that ldap attribute 'pwdAccountLockedTime' is present "
+"and has value of '000001010000Z'. Please see the option ldap_pwdlockout_dn."
+"  Please note that 'access_provider = ldap' must be set for this feature to "
+"work."
+msgstr ""
+"<emphasis>lockout</emphasis>: använd kontolåsning. Om alternativet är "
+"angivet nekas åtkomst om LDAP-attributet 'pwdAccountLockedTime' finns och "
+"har värdet '000001010000Z'. Se alternativet ldap_pwdlockout_dn. Observera "
+"att 'access_provider = ldap' måste anges för att funktionen ska fungera."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap.5.xml:1734
+msgid ""
+"In some environments where the RFC2307 schema is used, local users are made "
+"members of LDAP groups by adding their names to the memberUid attribute.  "
+"The self-consistency of the domain is compromised when this is done, so SSSD"
+" would normally remove the \"missing\" users from the cached group "
+"memberships as soon as nsswitch tries to fetch information about the user "
+"via getpw*() or initgroups() calls."
+msgstr ""
+"I vissa miljöer där RFC2307-schemat används görs lokala användare till "
+"medlemmar i LDAP-grupper genom att deras namn läggs till i attributet "
+"memberUid. Domänens interna samstämmighet äventyras då, så SSSD tar normalt "
+"bort de \"saknade\" användarna från de cachelagrade gruppmedlemskapen så "
+"snart nsswitch försöker hämta information om användaren via anrop till "
+"getpw*() eller initgroups()."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap.5.xml:1745
+msgid ""
+"This option falls back to checking if local users are referenced, and caches"
+" them so that later initgroups() calls will augment the local users with the"
+" additional LDAP groups."
+msgstr ""
+"Som reserv kontrollerar detta alternativ om lokala användare refereras och "
+"cachelagrar dem, så att senare anrop till initgroups() kan lägga till de "
+"ytterligare LDAP-grupperna för de lokala användarna."
 
 #. type: Content of:
 #. <reference><refentry><refsect1><variablelist><varlistentry><listitem><para>
@@ -727,6 +855,18 @@ msgstr ""
 "condition=\"with_pac_responder\">, pac</phrase>"
 
 #. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap.5.xml:1638
+msgid ""
+"Please note that 'access_provider = ldap' must be set for this feature to "
+"work. Also 'ldap_pwd_policy' must be set to shadow or mit_kerberos, these "
+"options do not work with server-side password policies."
+msgstr ""
+"Observera att 'access_provider = ldap' måste anges för att funktionen ska "
+"fungera. 'ldap_pwd_policy' måste också anges som shadow eller mit_kerberos. "
+"Dessa alternativ fungerar inte med lösenordspolicyer på serversidan."
+
+#. type: Content of:
 #. <reference><refentry><refsect1><refsect2><para><variablelist><varlistentry><listitem><para>
 #: sssd.conf.5.xml:434
 msgid ""
@@ -849,6 +989,18 @@ msgstr ""
 " AD-specifik intervallförlängning. När detta alternativ är aktiverat "
 "förhindrar det SSSD från att analysera intervallförlängningen. Som ett "
 "resultat kommer stora grupper att visas som om de saknar medlemmar."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap.5.xml:749
+msgid ""
+"By default, SSSD performs additional queries to obtain subsequent ranges and"
+" to complete information.  The maximum number of queries is controlled by "
+"the <emphasis>ldap_range_retrieval_max_steps</emphasis> parameter."
+msgstr ""
+"Som standard utför SSSD ytterligare frågor för att hämta efterföljande "
+"intervall och komplettera informationen. Det maximala antalet frågor styrs "
+"av parametern <emphasis>ldap_range_retrieval_max_steps</emphasis>."
 
 #. type: Content of:
 #. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
