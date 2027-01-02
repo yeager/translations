@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:ecbec65c62e5f126f770b43c5347e8aa:l:sv",
+    "source": "By default, ``@dataclass`` will not implicitly add a :meth:`~object.__hash__` method unless it is safe to do so.  Neither will it add or change an existing explicitly defined :meth:`!__hash__` method.  Setting the class attribute ``__hash__ = None`` has a specific meaning to Python, as described in the :meth:`!__hash__` documentation.",
+    "previous": "Som standard kommer ``@dataclass`` inte att implicit lägga till en :meth:`~object.__hash__`\\-metod om det inte är säkert att göra det.  Inte heller kommer den att lägga till eller ändra en befintlig explicit definierad :meth:`!__hash__`\\-metod.  Att ställa in klassattributet ``__hash__ = None`` har en specifik betydelse för Python, som beskrivs i :meth:`!__hash__`\\-dokumentationen.",
+    "proposal": "Som standard kommer ``@dataclass`` inte att implicit lägga till en :meth:`~object.__hash__`\\-metod om det inte är säkert att göra det.  Inte heller kommer den att lägga till eller ändra en befintlig explicit definierad :meth:`!__hash__`\\-metod.  Att ställa in klassattributet ``__hash__ = None`` har en specifik betydelse för Python, som beskrivs i :meth:`!__hash__`\\-dokumentationen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:6430fef1d14dd01920954e5a733c2590:l:sv",
+    "source": "If :meth:`!__hash__` is not explicitly defined, or if it is set to ``None``, then ``@dataclass`` *may* add an implicit :meth:`!__hash__` method. Although not recommended, you can force ``@dataclass`` to create a :meth:`!__hash__` method with ``unsafe_hash=True``. This might be the case if your class is logically immutable but can still be mutated. This is a specialized use case and should be considered carefully.",
+    "previous": "Om :meth:`!__hash__` inte är explicit definierad, eller om den är satt till ``None``, så *kan* ``@dataclass`` lägga till en implicit :meth:`!__hash__`\\-metod. Även om det inte rekommenderas kan du tvinga ``@dataklass`` att skapa en :meth:`!__hash__`` metod med ``unsafe_hash=True``. Detta kan vara fallet om din klass är logiskt oföränderlig men fortfarande kan muteras. Detta är ett specialiserat användningsfall och bör övervägas noggrant.",
+    "proposal": "Om :meth:`!__hash__` inte är uttryckligen definierad, eller om den är satt till ``None``, så *kan* ``@dataclass`` lägga till en implicit :meth:`!__hash__`\\-metod. Även om det inte rekommenderas kan du tvinga ``@dataklass`` att skapa en :meth:`!__hash__`` metod med ``unsafe_hash=True``. Detta kan vara fallet om din klass är logiskt oföränderlig men fortfarande kan muteras. Detta är ett specialiserat användningsfall och bör övervägas noggrant.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:775f68d97e23438d2f27b6a80b471224:l:sv",
+    "source": "Here are the rules governing implicit creation of a :meth:`!__hash__` method.  Note that you cannot both have an explicit :meth:`!__hash__` method in your dataclass and set ``unsafe_hash=True``; this will result in a :exc:`TypeError`.",
+    "previous": "Här är reglerna för implicit skapande av en :meth:`!__hash__`\\-metod.  Observera att du inte både kan ha en explicit :meth:`!__hash__`\\-metod i din dataklass och sätta ``unsafe_hash=True``; detta kommer att resultera i ett :exc:`TypeError`.",
+    "proposal": "Här är reglerna för implicit skapande av en :meth:`!__hash__`\\-metod.  Observera att du inte både kan ha en explicit :meth:`!__hash__`\\-metod i din dataklass och sätta ``unsafe_hash=True``; detta kommer att resultera i ett :exc:`TypeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:af63e4ec94e9b0409807d8d57e47aa8d:l:sv",
+    "source": "If *eq* and *frozen* are both true, by default ``@dataclass`` will generate a :meth:`!__hash__` method for you.  If *eq* is true and *frozen* is false, :meth:`!__hash__` will be set to ``None``, marking it unhashable (which it is, since it is mutable).  If *eq* is false, :meth:`!__hash__` will be left untouched meaning the :meth:`!__hash__` method of the superclass will be used (if the superclass is :class:`object`, this means it will fall back to id-based hashing).",
+    "previous": "Om *eq* och *frozen* båda är true, kommer ``@dataclass`` som standard att generera en :meth:`!__hash__`\\-metod åt dig.  Om *eq* är sant och *frozen* är falskt, kommer :meth:`!__hash__` att sättas till ``None``, vilket markerar att den inte är hashbar (vilket den är, eftersom den är mutabel).  Om *eq* är false, kommer :meth:`!__hash__` att lämnas orörd vilket innebär att :meth:`!__hash__` metoden i superklassen kommer att användas (om superklassen är :class:`object`, innebär detta att den kommer att falla tillbaka till id-baserad hashing).",
+    "proposal": "Om *eq* och *frozen* båda är sanna, kommer ``@dataclass`` som standard att generera en :meth:`!__hash__`\\-metod åt dig.  Om *eq* är sant och *frozen* är falskt, kommer :meth:`!__hash__` att sättas till ``None``, vilket markerar att den inte är hashbar (vilket den är, eftersom den är föränderlig).  Om *eq* är falskt, kommer :meth:`!__hash__` att lämnas orörd vilket innebär att :meth:`!__hash__` metoden i superklassen kommer att användas (om superklassen är :class:`object`, innebär detta att den kommer att falla tillbaka till id-baserad hashing).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:cf76e7b40fad2738730d60da236d14cd:l:sv",
+    "source": "*frozen*: If true (the default is ``False``), assigning to fields will generate an exception.  This emulates read-only frozen instances. See the :ref:`discussion <dataclasses-frozen>` below.",
+    "previous": "*frozen*: Om true (standard är ``False``), kommer tilldelning till fält att generera ett undantag.  Detta emulerar skrivskyddade frysta instanser. Se :ref:`diskussion <dataclasses-frozen>` nedan.",
+    "proposal": "*frozen*: Om true (standard är ``False``), kommer tilldelning till fält att generera ett undantag.  Detta emulerar skrivskyddade frysta instanser. Se :ref:`diskussion <dataclasses-frozen>` nedan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:652ec602ee7fb373f04578906782e2f8:l:sv",
+    "source": "If :meth:`~object.__setattr__` or :meth:`~object.__delattr__` is defined in the class and *frozen* is true, then :exc:`TypeError` is raised.",
+    "previous": "Om :meth:`~object.__setattr__` eller :meth:`~object.__delattr__` är definierad i klassen och *frozen* är true, så uppstår :exc:`TypeError`.",
+    "proposal": "Om :meth:`~object.__setattr__` eller :meth:`~object.__delattr__` är definierad i klassen och *frozen* är true, så uppstår :exc:`TypeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:bfc7c00e3494165338baed025b1b8c8d:l:sv",
+    "source": "*match_args*: If true (the default is ``True``), the :attr:`~object.__match_args__` tuple will be created from the list of non keyword-only parameters to the generated :meth:`~object.__init__` method (even if :meth:`!__init__` is not generated, see above).  If false, or if :attr:`!__match_args__` is already defined in the class, then :attr:`!__match_args__` will not be generated.",
+    "previous": "*match_args*: Om true (standardvärdet är ``True``) skapas tupeln :attr:`~object.__match_args__` från listan över parametrar som inte innehåller nyckelord till den genererade metoden :meth:`~object.__init__` (även om :meth:`!__init__` inte genereras, se ovan).  Om false, eller om :attr:`!__match_args__` redan är definierad i klassen, kommer :attr:`!__match_args__` inte att genereras.",
+    "proposal": "*match_args*: Om värdet är sant (standardvärdet är `True`) skapas tupeln :attr:`~object.__match_args__` från listan över parametrar som inte är begränsade till nyckelordsargument i den genererade metoden :meth:`~object.__init__` (även om :meth:`!__init__` inte genereras, se ovan). Om värdet är falskt, eller om :attr:`!__match_args__` redan är definierat i klassen, genereras inte :attr:`!__match_args__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:055d75a353035a667102c62883e8ce1a:l:sv",
+    "source": "*kw_only*: If true (the default value is ``False``), then all fields will be marked as keyword-only.  If a field is marked as keyword-only, then the only effect is that the :meth:`~object.__init__` parameter generated from a keyword-only field must be specified with a keyword when :meth:`!__init__` is called. See the :term:`parameter` glossary entry for details.  Also see the :const:`KW_ONLY` section.",
+    "previous": "*kw_only*: Om true anges (standardvärdet är ``False``) kommer alla fält att markeras som keyword-only.  Om ett fält markeras som endast nyckelord är den enda effekten att parametern :meth:`~object.__init__` som genereras från ett fält med endast nyckelord måste anges med ett nyckelord när :meth:`!__init__` anropas. Se ordlistan :term:`parameter` för mer information.  Se även avsnittet :const:`KW_ONLY`.",
+    "proposal": "*kw_only*: Om värdet är sant (standardvärdet är ``False``) kommer alla fält att markeras som endast för nyckelordsargument.  Om ett fält markeras som endast nyckelord är den enda effekten att parametern :meth:`~object.__init__` som genereras från ett fält som endast får anges med nyckelordsargument måste anges med ett nyckelord när :meth:`!__init__` anropas. Se ordlistan :term:`parameter` för mer information.  Se även avsnittet :const:`KW_ONLY`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:bc2f5b26c8ac1329a897fd649507151c:l:sv",
+    "source": "Keyword-only fields are not included in :attr:`!__match_args__`.",
+    "previous": "Fält som endast innehåller nyckelord ingår inte i :attr:`!__match_args__`.",
+    "proposal": "Fält som endast innehåller nyckelord ingår inte i :attr:`!__match_args__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:b2e928da0f2a130aa930a2919dae73f9:l:sv",
+    "source": "*slots*: If true (the default is ``False``), :attr:`~object.__slots__` attribute will be generated and new class will be returned instead of the original one. If :attr:`!__slots__` is already defined in the class, then :exc:`TypeError` is raised.",
+    "previous": "*slots*: Om true (default är ``False``), kommer attributet :attr:`~object.__slots__` att genereras och en ny klass kommer att returneras istället för den ursprungliga. Om :attr:`!__slots__` redan är definierat i klassen, kommer :exc:`TypeError` att returneras.",
+    "proposal": "*slots*: Om värdet är sant (standardvärdet är ``False``), kommer attributet :attr:`~object.__slots__` att genereras och en ny klass kommer att returneras istället för den ursprungliga. Om :attr:`!__slots__` redan är definierat i klassen, kommer :exc:`TypeError` att utlösas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:acdc7ae60210d6215935fb52a7749302:l:sv",
+    "source": "Passing parameters to a base class :meth:`~object.__init_subclass__` when using ``slots=True`` will result in a :exc:`TypeError`. Either use ``__init_subclass__`` with no parameters or use default values as a workaround. See :gh:`91126` for full details.",
+    "previous": "Att skicka parametrar till en basklass :meth:`~object.__init_subclass__` när man använder ``slots=True`` kommer att resultera i ett :exc:`TypeError`. Använd antingen ``__init_subclass__`` utan parametrar eller använd standardvärden som en lösning. Se :gh:`91126` för fullständig information.",
+    "proposal": "Att skicka parametrar till en basklass :meth:`~object.__init_subclass__` när man använder ``slots=True`` kommer att resultera i ett :exc:`TypeError`. Använd antingen ``__init_subclass__`` utan parametrar eller använd standardvärden som en lösning. Se :gh:`91126` för fullständig information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:16ed4fda61032fdb2d96d63755ef1db4:l:sv",
+    "source": "If a field name is already included in the :attr:`!__slots__` of a base class, it will not be included in the generated :attr:`!__slots__` to prevent :ref:`overriding them <datamodel-note-slots>`. Therefore, do not use :attr:`!__slots__` to retrieve the field names of a dataclass. Use :func:`fields` instead. To be able to determine inherited slots, base class :attr:`!__slots__` may be any iterable, but *not* an iterator.",
+    "previous": "Om ett fältnamn redan ingår i :attr:`!__slots__` för en basklass kommer det inte att ingå i den genererade :attr:`!__slots__` för att förhindra att :ref:`överskriver dem <datamodel-note-slots>`. Använd därför inte :attr:`!__slots__` för att hämta fältnamnen i en dataklass. Använd :func:`fields` istället. För att kunna bestämma ärvda slots kan basklassen :attr:`!__slots__` vara vilken iterabel som helst, men *inte* en iterator.",
+    "proposal": "Om ett fältnamn redan ingår i :attr:`!__slots__` för en basklass kommer det inte att ingå i det genererade :attr:`!__slots__` för att förhindra att :ref:`överskriver dem <datamodel-note-slots>`. Använd därför inte :attr:`!__slots__` för att hämta fältnamnen i en dataklass. Använd :func:`fields` istället. För att kunna bestämma ärvda slots kan basklassen :attr:`!__slots__` vara vilken iterabel som helst, men *inte* en iterator.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:f78be57ddcc999634c570915a45f3123:l:sv",
+    "source": "*weakref_slot*: If true (the default is ``False``), add a slot named \"__weakref__\", which is required to make an instance :func:`weakref-able <weakref.ref>`. It is an error to specify ``weakref_slot=True`` without also specifying ``slots=True``.",
+    "previous": "*weakref_slot*: Om true (standard är ``False``), lägg till en slot med namnet \"__weakref__\", som krävs för att göra en instans :func:`weakref-able <weakref.ref>`. Det är ett fel att ange ``weakref_slot=True`` utan att också ange ``slots=True``.",
+    "proposal": "*weakref_slot*: Om true (standard är ``False``), lägg till en slot med namnet \"__weakref__\", som krävs för att göra en instans :func:`weakref-able <weakref.ref>`. Det är ett fel att ange ``weakref_slot=True`` utan att också ange ``slots=True``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:7d0be184f7c719508396134449420253:l:sv",
+    "source": "``field``\\s may optionally specify a default value, using normal Python syntax::",
+    "previous": "``field`` kan valfritt ange ett standardvärde, med normal Python-syntax::",
+    "proposal": "``field`` kan valfritt ange ett standardvärde, med normal Python-syntax::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:4600aa71d724690414a540d010a52905:l:sv",
+    "source": "@dataclass\nclass C:\n    a: int       # 'a' has no default value\n    b: int = 0   # assign a default value for 'b'",
+    "previous": "@dataclass\nclass C:\n    a: int       # 'a' has no default value\n    b: int = 0   # assign a default value for 'b'",
+    "proposal": "@dataclass\nclass C:\n    a: int       # 'a' has no default value\n    b: int = 0   # assign a default value for 'b'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:b7f3e2aac4bc9633d865c0cf4c67a2c9:l:sv",
+    "source": "In this example, both :attr:`!a` and :attr:`!b` will be included in the added :meth:`~object.__init__` method, which will be defined as::",
+    "previous": "I detta exempel kommer både :attr:`!a` och :attr:`!b` att inkluderas i den tillagda :meth:`~object.__init__`\\-metoden, som kommer att definieras som::",
+    "proposal": "I detta exempel kommer både :attr:`!a` och :attr:`!b` att inkluderas i den tillagda :meth:`~object.__init__`\\-metoden, som kommer att definieras som::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:1637e07415cf0447f36928cebb03d9d7:l:sv",
+    "source": "def __init__(self, a: int, b: int = 0):",
+    "previous": "def __init__(self, a: int, b: int = 0):",
+    "proposal": "def __init__(self, a: int, b: int = 0):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:64dedd866a2bf17e564b8700eb75dbb6:l:sv",
+    "source": ":exc:`TypeError` will be raised if a field without a default value follows a field with a default value.  This is true whether this occurs in a single class, or as a result of class inheritance.",
+    "previous": ":exc:`TypeError` kommer att uppstå om ett fält utan ett standardvärde följer ett fält med ett standardvärde.  Detta gäller oavsett om det sker i en enda klass eller som ett resultat av klassarv.",
+    "proposal": ":exc:`TypeError` kommer att uppstå om ett fält utan ett standardvärde följer ett fält med ett standardvärde.  Detta gäller oavsett om det sker i en enda klass eller som ett resultat av klassarv.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:24dccf43ba0c5d21b2ab0731fc1e50ae:l:sv",
+    "source": "For common and simple use cases, no other functionality is required.  There are, however, some dataclass features that require additional per-field information.  To satisfy this need for additional information, you can replace the default field value with a call to the provided :func:`!field` function.  For example::",
+    "previous": "För vanliga och enkla användningsfall krävs ingen annan funktionalitet.  Det finns dock vissa dataklassfunktioner som kräver ytterligare information per fält.  För att tillgodose detta behov av ytterligare information kan du ersätta standardvärdet för fältet med ett anrop till den medföljande funktionen :func:`!field`.  Till exempel::",
+    "proposal": "För vanliga och enkla användningsfall krävs ingen annan funktionalitet.  Det finns dock vissa dataklassfunktioner som kräver ytterligare information per fält.  För att tillgodose detta behov av ytterligare information kan du ersätta standardvärdet för fältet med ett anrop till den medföljande funktionen :func:`!field`.  Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:8f9f0e563d32c06faac6c7f1719a132c:l:sv",
+    "source": "@dataclass\nclass C:\n    mylist: list[int] = field(default_factory=list)\n\nc = C()\nc.mylist += [1, 2, 3]",
+    "previous": "@dataclass\nclass C:\n    mylist: list[int] = field(default_factory=list)\n\nc = C()\nc.mylist += [1, 2, 3]",
+    "proposal": "@dataclass\nclass C:\n    mylist: list[int] = field(default_factory=list)\n\nc = C()\nc.mylist += [1, 2, 3]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:1dd585b0aac4b77763a9dd55e792611f:l:sv",
+    "source": "The parameters to :func:`!field` are:",
+    "previous": "Parametrarna till :func:`!field` är:",
+    "proposal": "Parametrarna till :func:`!field` är:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:5e5e84bf94f5dd5b30dd19f8cc60d18e:l:sv",
+    "source": "*default*: If provided, this will be the default value for this field.  This is needed because the :func:`!field` call itself replaces the normal position of the default value.",
+    "previous": "*default*: Om det anges kommer detta att vara standardvärdet för fältet.  Detta behövs eftersom :func:`!field`\\-anropet i sig ersätter den normala positionen för standardvärdet.",
+    "proposal": "*default*: Om det anges kommer detta att vara standardvärdet för fältet.  Detta behövs eftersom :func:`!field`\\-anropet i sig ersätter den normala positionen för standardvärdet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:a480cab4fbda93a17dc82aadac4d0bc0:l:sv",
+    "source": "*default_factory*: If provided, it must be a zero-argument callable that will be called when a default value is needed for this field.  Among other purposes, this can be used to specify fields with mutable default values, as discussed below.  It is an error to specify both *default* and *default_factory*.",
+    "previous": "*default_factory*: Om det anges måste det vara en nollargumentskallelse som anropas när ett standardvärde behövs för detta fält.  Detta kan bland annat användas för att ange fält med föränderliga standardvärden, vilket diskuteras nedan.  Det är ett fel att ange både *default* och *default_factory*.",
+    "proposal": "*default_factory*: Om det anges måste det vara ett anropsbart objekt utan argument som anropas när ett standardvärde behövs för detta fält.  Detta kan bland annat användas för att ange fält med föränderliga standardvärden, vilket diskuteras nedan.  Det är ett fel att ange både *default* och *default_factory*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:7423ce312511f8f26b30cc67604fa5dd:l:sv",
+    "source": "*init*: If true (the default), this field is included as a parameter to the generated :meth:`~object.__init__` method.",
+    "previous": "*init*: Om true (standard) inkluderas detta fält som en parameter i den genererade :meth:`~object.__init__`\\-metoden.",
+    "proposal": "*init*: Om värdet är sant (standard) inkluderas detta fält som en parameter i den genererade :meth:`~object.__init__`\\-metoden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:ec87740b9bdac2f725965ce2c81f1dec:l:sv",
+    "source": "*repr*: If true (the default), this field is included in the string returned by the generated :meth:`~object.__repr__` method.",
+    "previous": "*repr*: Om true (standard) inkluderas detta fält i den sträng som returneras av den genererade metoden :meth:`~object.__repr__`.",
+    "proposal": "*repr*: Om värdet är sant (standard) inkluderas detta fält i den sträng som returneras av den genererade metoden :meth:`~object.__repr__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:310c51390780320826d6c7ed657e4fbc:l:sv",
+    "source": "*hash*: This can be a bool or ``None``.  If true, this field is included in the generated :meth:`~object.__hash__` method.  If false, this field is excluded from the generated :meth:`~object.__hash__`. If ``None`` (the default), use the value of *compare*: this would normally be the expected behavior, since a field should be included in the hash if it's used for comparisons.  Setting this value to anything other than ``None`` is discouraged.",
+    "previous": "*hash*: Detta kan vara en bool eller ``None``.  Om true, inkluderas detta fält i den genererade metoden :meth:`~object.__hash__`.  Om false, exkluderas detta fält från den genererade :meth:`~object.__hash__`. Om ``None`` (standard), använd värdet för *compare*: detta skulle normalt vara det förväntade beteendet, eftersom ett fält bör ingå i hashen om det används för jämförelser.  Att ställa in detta värde till något annat än ``None`` avråds.",
+    "proposal": "*hash*: Detta kan vara en bool eller ``None``.  Om värdet är sant, inkluderas detta fält i den genererade metoden :meth:`~object.__hash__`.  Om false, exkluderas detta fält från den genererade :meth:`~object.__hash__`. Om ``None`` (standard), använd värdet för *compare*: detta skulle normalt vara det förväntade beteendet, eftersom ett fält bör ingå i hashen om det används för jämförelser.  Att ställa in detta värde till något annat än ``None`` avråds.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:6259681f649e73528f79fb549524b93f:l:sv",
+    "source": "One possible reason to set ``hash=False`` but ``compare=True`` would be if a field is expensive to compute a hash value for, that field is needed for equality testing, and there are other fields that contribute to the type's hash value.  Even if a field is excluded from the hash, it will still be used for comparisons.",
+    "previous": "En möjlig anledning till att ställa in ``hash=False`` men ``compare=True`` skulle vara om ett fält är dyrt att beräkna ett hashvärde för, det fältet behövs för likhetstestning och det finns andra fält som bidrar till typens hashvärde.  Även om ett fält utesluts från hashvärdet kommer det ändå att användas för jämförelser.",
+    "proposal": "En möjlig anledning att ställa in ``hash=False`` men ``compare=True`` är att det är kostsamt att beräkna hashvärdet för ett fält som behövs för likhetstestning, samtidigt som andra fält bidrar till typens hashvärde. Även om ett fält utesluts från hashvärdet används det fortfarande vid jämförelser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:19774d3655e42816b83a17c21ea67a6b:l:sv",
+    "source": "*compare*: If true (the default), this field is included in the generated equality and comparison methods (:meth:`~object.__eq__`, :meth:`~object.__gt__`, et al.).",
+    "previous": "*compare*: Om true (standard) inkluderas detta fält i de genererade metoderna för likhet och jämförelse (:meth:`~object.__eq__`, :meth:`~object.__gt__`, etc.).",
+    "proposal": "*compare*: Om värdet är sant (standard) inkluderas detta fält i de genererade metoderna för likhet och jämförelse (:meth:`~object.__eq__`, :meth:`~object.__gt__`, etc.).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:2b6be332eab67d1bfd5415db69cf4255:l:sv",
+    "source": "*metadata*: This can be a mapping or ``None``. ``None`` is treated as an empty dict.  This value is wrapped in :func:`~types.MappingProxyType` to make it read-only, and exposed on the :class:`Field` object. It is not used at all by Data Classes, and is provided as a third-party extension mechanism. Multiple third-parties can each have their own key, to use as a namespace in the metadata.",
+    "previous": "*metadata*: Detta kan vara en mappning eller ``None``. ``None`` behandlas som en tom dict.  Detta värde är inkapslat i :func:`~types.MappingProxyType` för att göra det skrivskyddat och exponeras på :class:`Field`\\-objektet. Det används inte alls av dataklasser, utan tillhandahålls som en tilläggsmekanism från tredje part. Flera tredje parter kan var och en ha sin egen nyckel, för att användas som ett namnrymd i metadata.",
+    "proposal": "*metadata*: Detta kan vara en mappning eller ``None``. ``None`` behandlas som en tom ordbok.  Detta värde är inkapslat i :func:`~types.MappingProxyType` för att göra det skrivskyddat och exponeras på :class:`Field`\\-objektet. Det används inte alls av dataklasser, utan tillhandahålls som en tilläggsmekanism från tredje part. Flera tredje parter kan var och en ha sin egen nyckel, för att användas som en namnrymd i metadata.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:db181838a643ce9c2e2378dec2fcaaef:l:sv",
+    "source": "*kw_only*: If true, this field will be marked as keyword-only. This is used when the generated :meth:`~object.__init__` method's parameters are computed.",
+    "previous": "*kw_only*: Om true, markeras detta fält som keyword-only. Detta används när parametrarna för den genererade :meth:`~object.__init__`\\-metoden beräknas.",
+    "proposal": "*kw_only*: Om värdet är sant, markeras detta fält som endast för nyckelordsargument. Detta används när parametrarna för den genererade :meth:`~object.__init__`\\-metoden beräknas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:bd9f1d9e5a2d74e59eaaf1fdfb0bb3bc:l:sv",
+    "source": "Keyword-only fields are also not included in :attr:`!__match_args__`.",
+    "previous": "Fält som endast innehåller nyckelord ingår inte heller i :attr:`!__match_args__`.",
+    "proposal": "Fält som endast får anges med nyckelordsargument ingår inte heller i :attr:`!__match_args__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:978c8f659506f46f86a557e71248985c:l:sv",
+    "source": "*doc*: optional docstring for this field.",
+    "previous": "*doc*: valfri docstring för detta fält.",
+    "proposal": "*doc*: valfri docstring för detta fält.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:559cd3c4f811d7eebe550527dc30dda0:l:sv",
+    "source": "@dataclass\nclass C:\n    x: int\n    y: int = field(repr=False)\n    z: int = field(repr=False, default=10)\n    t: int = 20",
+    "previous": "@dataclass\nclass C:\n    x: int\n    y: int = field(repr=False)\n    z: int = field(repr=False, default=10)\n    t: int = 20",
+    "proposal": "@dataclass\nclass C:\n    x: int\n    y: int = field(repr=False)\n    z: int = field(repr=False, default=10)\n    t: int = 20",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:ee97158756e16e4c4fe9fe6192ee8aea:l:sv",
+    "source": "The class attribute :attr:`!C.z` will be ``10``, the class attribute :attr:`!C.t` will be ``20``, and the class attributes :attr:`!C.x` and :attr:`!C.y` will not be set.",
+    "previous": "Klassattributet :attr:`!C.z` kommer att vara ``10``, klassattributet :attr:`!C.t` kommer att vara ``20`` och klassattributen :attr:`!C.x` och :attr:`!C.y` kommer inte att anges.",
+    "proposal": "Klassattributet :attr:`!C.z` kommer att vara ``10``, klassattributet :attr:`!C.t` kommer att vara ``20`` och klassattributen :attr:`!C.x` och :attr:`!C.y` kommer inte att anges.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:4db64a19bd66e68ba196b9624c8e288c:l:sv",
+    "source": ":class:`!Field` objects describe each defined field. These objects are created internally, and are returned by the :func:`fields` module-level method (see below).  Users should never instantiate a :class:`!Field` object directly.  Its documented attributes are:",
+    "previous": ":class:`!Field`\\-objekt beskriver varje definierat fält. Dessa objekt skapas internt och returneras av metoden :func:`fields` på modulnivå (se nedan).  Användare bör aldrig instansiera ett :class:`!Field`\\-objekt direkt.  Dess dokumenterade attribut är:",
+    "proposal": ":class:`!Field`\\-objekt beskriver varje definierat fält. Dessa objekt skapas internt och returneras av metoden :func:`fields` på modulnivå (se nedan).  Användare bör aldrig instansiera ett :class:`!Field`\\-objekt direkt.  Dess dokumenterade attribut är:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:7db013651be47657b21ce7520d43210a:l:sv",
+    "source": ":attr:`!name`: The name of the field.",
+    "previous": ":attr:`!name`: Namnet på fältet.",
+    "proposal": ":attr:`!name`: Namnet på fältet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:e8ed6829edab5c2f68be8920227c8374:l:sv",
+    "source": ":attr:`!default`, :attr:`!default_factory`, :attr:`!init`, :attr:`!repr`, :attr:`!hash`, :attr:`!compare`, :attr:`!metadata`, and :attr:`!kw_only` have the identical meaning and values as they do in the :func:`field` function.",
+    "previous": ":attr:`!default`, :attr:`!default_factory`, :attr:`!init`, :attr:`!repr`, :attr:`!hash`, :attr:`!compare`, :attr:`!metadata` och :attr:`!kw_only` har samma betydelse och värden som de har i funktionen :func:`field`.",
+    "proposal": ":attr:`!default`, :attr:`!default_factory`, :attr:`!init`, :attr:`!repr`, :attr:`!hash`, :attr:`!compare`, :attr:`!metadata` och :attr:`!kw_only` har samma betydelse och värden som de har i funktionen :func:`field`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:8658dc175604f30d38c2f724a1528ac7:l:sv",
+    "source": "Other attributes may exist, but they are private and must not be inspected or relied on.",
+    "previous": "Andra attribut kan finnas, men de är privata och får inte inspekteras eller åberopas.",
+    "proposal": "Andra attribut kan finnas, men de är privata och får inte inspekteras eller åberopas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:321119ccfe96cebfee2783e59f784bf7:l:sv",
+    "source": "``InitVar[T]`` type annotations describe variables that are :ref:`init-only <dataclasses-init-only-variables>`. Fields annotated with :class:`!InitVar` are considered pseudo-fields, and thus are neither returned by the :func:`fields` function nor used in any way except adding them as parameters to :meth:`~object.__init__` and an optional :meth:`__post_init__`.",
+    "previous": "typannoteringarna ``InitVar[T]`` beskriver variabler som är :ref:`init-only <dataclasses-init-only-variables>`. Fält annoterade med :class:`!InitVar` betraktas som pseudofält och returneras därför varken av funktionen :func:`fields` eller används på något annat sätt än att de läggs till som parametrar i :meth:`~object.__init__` och en valfri :meth:`__post_init__`.",
+    "proposal": "Typannoteringarna ``InitVar[T]`` beskriver variabler som är :ref:`init-only <dataclasses-init-only-variables>`. Fält annoterade med :class:`!InitVar` betraktas som pseudofält och returneras därför varken av funktionen :func:`fields` eller används på något annat sätt än att de läggs till som parametrar i :meth:`~object.__init__` och en valfri :meth:`__post_init__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--dataclasses:s:2e37c582c03c813a645053f565b9f696:l:sv",
+    "source": "Returns a tuple of :class:`Field` objects that define the fields for this dataclass.  Accepts either a dataclass, or an instance of a dataclass. Raises :exc:`TypeError` if not passed a dataclass or instance of one. Does not return pseudo-fields which are ``ClassVar`` or ``InitVar``.",
+    "previous": "Returnerar en tupel av :class:`Field`\\-objekt som definierar fälten för denna dataklass.  Accepterar antingen en dataklass eller en instans av en dataklass. Utlöser :exc:`TypeError` om ingen dataklass eller instans av en dataklass skickas. Returnerar inte pseudofält som är ``ClassVar`` eller ``InitVar``.",
+    "proposal": "Returnerar en tupel av :class:`Field`\\-objekt som definierar fälten för denna dataklass.  Accepterar antingen en dataklass eller en instans av en dataklass. Utlöser :exc:`TypeError` om ingen dataklass eller instans av en dataklass skickas. Returnerar inte pseudofält som är ``ClassVar`` eller ``InitVar``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
