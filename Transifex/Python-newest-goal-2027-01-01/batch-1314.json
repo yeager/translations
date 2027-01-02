@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:dfdc957cbb3ae1f4beb67fbaed948e53:l:sv",
+    "source": "If the module has a ``__file__`` attribute, this is used as part of the module's repr.",
+    "previous": "Om modulen har ett ``__file__``-attribut används detta som en del av modulens repr.",
+    "proposal": "Om modulen har ett ``__file__``-attribut används detta som en del av modulens repr.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:86aacd804992403d5672ad15440b1f41:l:sv",
+    "source": "If the module has no ``__file__`` but does have a ``__loader__`` that is not ``None``, then the loader's repr is used as part of the module's repr.",
+    "previous": "Om modulen inte har någon ``__file__`` men har en ``__loader__`` som inte är ``None``, så används laddarens repr som en del av modulens repr.",
+    "proposal": "Om modulen inte har någon ``__file__`` men har en ``__loader__`` som inte är ``None``, så används laddarens repr som en del av modulens repr.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:40e0dddff40f937b92c9e60eb4e38dd6:l:sv",
+    "source": "Otherwise, just use the module's ``__name__`` in the repr.",
+    "previous": "Annars använder du bara modulens ``__name__`` i repr.",
+    "proposal": "Annars använder du bara modulens ``__name__`` i repr.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:8f8b67499878d88ca5552d864b534c05:l:sv",
+    "source": "Use of :meth:`!module_repr`, having been deprecated since Python 3.4, was removed in Python 3.12 and is no longer called during the resolution of a module's repr.",
+    "previous": "Användning av :meth:`!module_repr`, som har varit föråldrad sedan Python 3.4, togs bort i Python 3.12 och anropas inte längre under upplösningen av en moduls repr.",
+    "proposal": "Användning av :meth:`!module_repr`, som har varit föråldrad sedan Python 3.4, togs bort i Python 3.12 och anropas inte längre under upplösningen av en moduls repr.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:01f2884eeab2e7b4142596e26b768b8a:l:sv",
+    "source": "Cached bytecode invalidation",
+    "previous": "Inaktivering av cachad bytekod",
+    "proposal": "Inaktivering av cachad bytekod",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:0c715a20213cf51bbe9ca3843d8e9077:l:sv",
+    "source": "Before Python loads cached bytecode from a ``.pyc`` file, it checks whether the cache is up-to-date with the source ``.py`` file. By default, Python does this by storing the source's last-modified timestamp and size in the cache file when writing it. At runtime, the import system then validates the cache file by checking the stored metadata in the cache file against the source's metadata.",
+    "previous": "Innan Python läser in cachad bytekod från en ``.pyc``-fil, kontrollerar den om cacheminnet är uppdaterat med källfilen ``.py``. Som standard gör Python detta genom att lagra källans senast ändrade tidsstämpel och storlek i cachefilen när den skrivs. Vid körning validerar importsystemet sedan cachefilen genom att kontrollera de lagrade metadata i cachefilen mot källans metadata.",
+    "proposal": "Innan Python läser in cachad bytekod från en ``.pyc``-fil, kontrollerar den om cacheminnet är uppdaterat med källfilen ``.py``. Som standard gör Python detta genom att lagra källans senast ändrade tidsstämpel och storlek i cachefilen när den skrivs. Vid körning validerar importsystemet sedan cachefilen genom att kontrollera de lagrade metadata i cachefilen mot källans metadata.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:4f6c1faa1955d2ad35e2027d425f65cb:l:sv",
+    "source": "Python also supports \"hash-based\" cache files, which store a hash of the source file's contents rather than its metadata. There are two variants of hash-based ``.pyc`` files: checked and unchecked. For checked hash-based ``.pyc`` files, Python validates the cache file by hashing the source file and comparing the resulting hash with the hash in the cache file. If a checked hash-based cache file is found to be invalid, Python regenerates it and writes a new checked hash-based cache file. For unchecked hash-based ``.pyc`` files, Python simply assumes the cache file is valid if it exists. Hash-based ``.pyc`` files validation behavior may be overridden with the :option:`--check-hash-based-pycs` flag.",
+    "previous": "Python stöder också \"hash-baserade\" cachefiler, som lagrar en hash av källfilens innehåll snarare än dess metadata. Det finns två varianter av hash-baserade ``.pyc``-filer: kontrollerade och okontrollerade. För kontrollerade hash-baserade ``.pyc``-filer validerar Python cachefilen genom att hasha källfilen och jämföra den resulterande hashen med hashen i cachefilen. Om en kontrollerad hashbaserad cachefil visar sig vara ogiltig, regenererar Python den och skriver en ny kontrollerad hashbaserad cachefil. För okontrollerade hash-baserade ``.pyc``-filer antar Python helt enkelt att cache-filen är giltig om den finns. Valideringsbeteendet för hashbaserade ``.pyc``-filer kan åsidosättas med flaggan :option:`--check-hash-based-pycs`.",
+    "proposal": "Python stöder också \"hash-baserade\" cachefiler, som lagrar en hash av källfilens innehåll snarare än dess metadata. Det finns två varianter av hash-baserade ``.pyc``-filer: kontrollerade och okontrollerade. För kontrollerade hash-baserade ``.pyc``-filer validerar Python cachefilen genom att hasha källfilen och jämföra den resulterande hashen med hashen i cachefilen. Om en kontrollerad hashbaserad cachefil visar sig vara ogiltig, regenererar Python den och skriver en ny kontrollerad hashbaserad cachefil. För okontrollerade hash-baserade ``.pyc``-filer antar Python helt enkelt att cache-filen är giltig om den finns. Valideringsbeteendet för hashbaserade ``.pyc``-filer kan åsidosättas med flaggan :option:`--check-hash-based-pycs`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:14e0542dbd9271b607de878c6e1db6d2:l:sv",
+    "source": "Added hash-based ``.pyc`` files. Previously, Python only supported timestamp-based invalidation of bytecode caches.",
+    "previous": "Lagt till hash-baserade ``.pyc``-filer. Tidigare stödde Python endast tidsstämpelbaserad ogiltigförklaring av bytecode-cacher.",
+    "proposal": "Stöd för hash-baserade ``.pyc``-filer har lagts till. Tidigare stödde Python endast tidsstämpelbaserad ogiltigförklaring av bytecode-cacher.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:7044f896e1a4ee830866d7690fa1a09f:l:sv",
+    "source": "The Path Based Finder",
+    "previous": "Den sökvägsbaserade sökaren",
+    "proposal": "Den sökvägsbaserade sökaren",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:d68c174aaa2247e33510f1e1cddab2ce:l:sv",
+    "source": "As mentioned previously, Python comes with several default meta path finders. One of these, called the :term:`path based finder` (:class:`~importlib.machinery.PathFinder`), searches an :term:`import path`, which contains a list of :term:`path entries <path entry>`.  Each path entry names a location to search for modules.",
+    "previous": "Som tidigare nämnts kommer Python med flera standard metasökvägssökare. En av dessa, som kallas :term:`path based finder` (:class:`~importlib.machinery.PathFinder`), söker i en :term:`import path`, som innehåller en lista med :term:`path entries <path entry>`.  Varje sökvägspost namnger en plats att söka efter moduler på.",
+    "proposal": "Som tidigare nämnts kommer Python med flera standard metasökvägssökare. En av dessa, som kallas :term:`sökvägsbaserade sökaren <path based finder>` (:class:`~importlib.machinery.PathFinder`), söker i en :term:`importsökväg <import path>`, som innehåller en lista med :term:`sökvägsposter <path entry>`.  Varje sökvägspost namnger en plats att söka efter moduler på.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:6180df22ea5894f5c903dd15d9be936b:l:sv",
+    "source": "The path based finder itself doesn't know how to import anything. Instead, it traverses the individual path entries, associating each of them with a path entry finder that knows how to handle that particular kind of path.",
+    "previous": "Den sökvägsbaserade sökfunktionen vet inte själv hur den ska importera någonting. Istället går den igenom de enskilda sökvägsposterna och associerar var och en av dem med en sökvägspostsökare som vet hur den ska hantera just den typen av sökväg.",
+    "proposal": "Den sökvägsbaserade sökaren vet inte själv hur den ska importera någonting. I stället går den igenom de enskilda sökvägsposterna och associerar var och en av dem med en sökvägspostsökare som vet hur den ska hantera just den typen av sökväg.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:89d5f087df8cf99eaa4eea4344a99714:l:sv",
+    "source": "The default set of path entry finders implement all the semantics for finding modules on the file system, handling special file types such as Python source code (``.py`` files), Python byte code (``.pyc`` files) and shared libraries (e.g. ``.so`` files). When supported by the :mod:`zipimport` module in the standard library, the default path entry finders also handle loading all of these file types (other than shared libraries) from zipfiles.",
+    "previous": "Standarduppsättningen av sökvägssökare implementerar all semantik för att hitta moduler i filsystemet och hanterar speciella filtyper som Python-källkod (``.py``-filer), Python-bytekod (``.pyc``-filer) och delade bibliotek (t.ex. ``.so``-filer). När modulen :mod:`zipimport` i standardbiblioteket stöder detta, kan standardsökvägarna också hantera inläsning av alla dessa filtyper (utom delade bibliotek) från zip-filer.",
+    "proposal": "Standarduppsättningen av sökvägssökare implementerar all semantik för att hitta moduler i filsystemet och hanterar speciella filtyper som Python-källkod (``.py``-filer), Python-bytekod (``.pyc``-filer) och delade bibliotek (t.ex. ``.so``-filer). När modulen :mod:`zipimport` i standardbiblioteket stöder detta, kan standardsökarna också hantera inläsning av alla dessa filtyper (utom delade bibliotek) från zip-filer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:5e93b6d6c9d678372caa428966d606c4:l:sv",
+    "source": "Path entries need not be limited to file system locations.  They can refer to URLs, database queries, or any other location that can be specified as a string.",
+    "previous": "Sökvägsposter behöver inte vara begränsade till filsystemets platser.  De kan hänvisa till webbadresser, databasfrågor eller andra platser som kan anges som en sträng.",
+    "proposal": "Sökvägsposter behöver inte vara begränsade till filsystemets platser.  De kan hänvisa till webbadresser, databasfrågor eller andra platser som kan anges som en sträng.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:5ef5807ad4d15a8d1cb8ad9824dbaf88:l:sv",
+    "source": "The path based finder provides additional hooks and protocols so that you can extend and customize the types of searchable path entries.  For example, if you wanted to support path entries as network URLs, you could write a hook that implements HTTP semantics to find modules on the web.  This hook (a callable) would return a :term:`path entry finder` supporting the protocol described below, which was then used to get a loader for the module from the web.",
+    "previous": "Den sökvägsbaserade sökfunktionen tillhandahåller ytterligare krokar och protokoll så att du kan utöka och anpassa typerna av sökbara sökvägsposter.  Om du t.ex. vill stödja sökvägsposter som nätverks-URL:er kan du skriva en krok som implementerar HTTP-semantik för att hitta moduler på webben.  Denna krok (en anropsbar) skulle returnera en :term:`path entry finder` som stöder det protokoll som beskrivs nedan, som sedan används för att hämta en laddare för modulen från webben.",
+    "proposal": "Den sökvägsbaserade sökfunktionen tillhandahåller ytterligare krokar och protokoll så att du kan utöka och anpassa typerna av sökbara sökvägsposter.  Om du t.ex. vill stödja sökvägsposter som nätverks-URL:er kan du skriva en krok som implementerar HTTP-semantik för att hitta moduler på webben.  Denna krok (ett anropsbart objekt) skulle returnera en :term:`sökvägspostsökare <path entry finder>` som stöder det protokoll som beskrivs nedan, som sedan används för att hämta en laddare för modulen från webben.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:c4d5894a34804d37c7fd1f76c9863134:l:sv",
+    "source": "A word of warning: this section and the previous both use the term *finder*, distinguishing between them by using the terms :term:`meta path finder` and :term:`path entry finder`.  These two types of finders are very similar, support similar protocols, and function in similar ways during the import process, but it's important to keep in mind that they are subtly different. In particular, meta path finders operate at the beginning of the import process, as keyed off the :data:`sys.meta_path` traversal.",
+    "previous": "Ett varningens ord: både i det här avsnittet och i det föregående används termen *sökare*, och man skiljer mellan dem genom att använda termerna :term:`meta path finder` och :term:`path entry finder`.  Dessa två typer av sökare är mycket lika, stöder liknande protokoll och fungerar på liknande sätt under importprocessen, men det är viktigt att komma ihåg att de är subtilt olika. I synnerhet fungerar metasökvägssökare i början av importprocessen, vilket framgår av :data:`sys.meta_path`-traversieringen.",
+    "proposal": "Ett varningens ord: både i det här avsnittet och i det föregående används termen *sökare*, och man skiljer mellan dem genom att använda termerna :term:`metasökvägssökare <meta path finder>` och :term:`sökvägspostsökare <path entry finder>`.  Dessa två typer av sökare är mycket lika, stöder liknande protokoll och fungerar på liknande sätt under importprocessen, men det är viktigt att komma ihåg att de är något olika. I synnerhet fungerar metasökvägssökare i början av importprocessen, vilket framgår av :data:`sys.meta_path`-traversieringen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:7503e44b99e9876bf9d0d2fa8684068b:l:sv",
+    "source": "By contrast, path entry finders are in a sense an implementation detail of the path based finder, and in fact, if the path based finder were to be removed from :data:`sys.meta_path`, none of the path entry finder semantics would be invoked.",
+    "previous": "Däremot är sökvägssökare på sätt och vis en implementeringsdetalj av den sökvägsbaserade sökaren, och om den sökvägsbaserade sökaren skulle tas bort från :data:`sys.meta_path` skulle faktiskt ingen av sökvägssökarens semantik åberopas.",
+    "proposal": "Däremot är sökvägssökare på sätt och vis en implementeringsdetalj av den sökvägsbaserade sökaren, och om den sökvägsbaserade sökaren skulle tas bort från :data:`sys.meta_path` skulle faktiskt ingen av sökvägssökarens semantik åberopas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:6a004e07a0aca44e49dacf59507c609d:l:sv",
+    "source": "Path entry finders",
+    "previous": "Sökare för banans ingång",
+    "proposal": "Sökare för banans ingång",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:8d145b37382ab660489f763fcb12b013:l:sv",
+    "source": "The :term:`path based finder` is responsible for finding and loading Python modules and packages whose location is specified with a string :term:`path entry`.  Most path entries name locations in the file system, but they need not be limited to this.",
+    "previous": ":term:`path based finder` ansvarar för att hitta och ladda Python-moduler och -paket vars plats anges med en sträng :term:`path entry`.  De flesta sökvägsposter namnger platser i filsystemet, men de behöver inte vara begränsade till detta.",
+    "proposal": ":term:`Den sökvägsbaserade sökaren <path based finder>` ansvarar för att hitta och ladda Python-moduler och -paket vars plats anges med en sträng :term:`sökvägspost <path entry>`.  De flesta sökvägsposter namnger platser i filsystemet, men de behöver inte vara begränsade till detta.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:7e9fe6c6295d542df9c62d936c3dd372:l:sv",
+    "source": "As a meta path finder, the :term:`path based finder` implements the :meth:`~importlib.abc.MetaPathFinder.find_spec` protocol previously described, however it exposes additional hooks that can be used to customize how modules are found and loaded from the :term:`import path`.",
+    "previous": "Som en metasökvägssökare implementerar :term:`path based finder` protokollet :meth:`~importlib.abc.MetaPathFinder.find_spec` som beskrivits tidigare, men den exponerar ytterligare krokar som kan användas för att anpassa hur moduler hittas och laddas från :term:`import path`.",
+    "proposal": "Som en metasökvägssökare implementerar :term:`den sökvägsbaserade sökaren <path based finder>` protokollet :meth:`~importlib.abc.MetaPathFinder.find_spec` som beskrivits tidigare, men den exponerar ytterligare krokar som kan användas för att anpassa hur moduler hittas och laddas från :term:`importsökvägen <import path>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:08f73204c9204d20cefa04bfc5c84f54:l:sv",
+    "source": "Three variables are used by the :term:`path based finder`, :data:`sys.path`, :data:`sys.path_hooks` and :data:`sys.path_importer_cache`.  The ``__path__`` attributes on package objects are also used.  These provide additional ways that the import machinery can be customized.",
+    "previous": "Tre variabler används av :term:`path based finder`, :data:`sys.path`, :data:`sys.path_hooks` och :data:`sys.path_importer_cache`.  Attributen ``__path__`` på paketobjekt används också.  Dessa ger ytterligare sätt att anpassa importmaskineriet.",
+    "proposal": "Tre variabler används av :term:`den sökvägsbaserade sökaren <path based finder>`, :data:`sys.path`, :data:`sys.path_hooks` och :data:`sys.path_importer_cache`.  Attributen ``__path__`` på paketobjekt används också.  Dessa ger ytterligare sätt att anpassa importmaskineriet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:6e41a4907dc667f7d6b3d3af12d02d44:l:sv",
+    "source": ":data:`sys.path` contains a list of strings providing search locations for modules and packages.  It is initialized from the :envvar:`PYTHONPATH` environment variable and various other installation- and implementation-specific defaults.  Entries in :data:`sys.path` can name directories on the file system, zip files, and potentially other \"locations\" (see the :mod:`site` module) that should be searched for modules, such as URLs, or database queries.  Only strings should be present on :data:`sys.path`; all other data types are ignored.",
+    "previous": ":data:`sys.path` innehåller en lista med strängar som anger sökplatser för moduler och paket.  Den initieras från miljövariabeln :envvar:`PYTHONPATH` och olika andra installations- och implementationsspecifika standardvärden.  Posterna i :data:`sys.path` kan namnge kataloger i filsystemet, zip-filer och eventuellt andra \"platser\" (se modulen :mod:`site`) som ska sökas efter moduler, till exempel webbadresser eller databasfrågor.  Endast strängar bör finnas i :data:`sys.path`; alla andra datatyper ignoreras.",
+    "proposal": ":data:`sys.path` innehåller en lista med strängar som anger sökplatser för moduler och paket.  Den initieras från miljövariabeln :envvar:`PYTHONPATH` och olika andra installations- och implementationsspecifika standardvärden.  Posterna i :data:`sys.path` kan namnge kataloger i filsystemet, zip-filer och eventuellt andra \"platser\" (se modulen :mod:`site`) som ska sökas efter moduler, till exempel webbadresser eller databasfrågor.  Endast strängar bör finnas i :data:`sys.path`; alla andra datatyper ignoreras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:0883a4e33e42e9feef23f793b58376c5:l:sv",
+    "source": "The :term:`path based finder` is a :term:`meta path finder`, so the import machinery begins the :term:`import path` search by calling the path based finder's :meth:`~importlib.machinery.PathFinder.find_spec` method as described previously.  When the ``path`` argument to :meth:`~importlib.machinery.PathFinder.find_spec` is given, it will be a list of string paths to traverse - typically a package's ``__path__`` attribute for an import within that package.  If the ``path`` argument is ``None``, this indicates a top level import and :data:`sys.path` is used.",
+    "previous": ":term:`path based finder` är en :term:`meta path finder`, så importmaskineriet börjar sökningen efter :term:`import path` genom att anropa den sökvägsbaserade sökarens :meth:`~importlib.machinery.PathFinder.find_spec`-metod enligt beskrivningen ovan.  När argumentet ``path`` till :meth:`~importlib.machinery.PathFinder.find_spec` ges, kommer det att vara en lista med strängsökvägar att korsa - vanligtvis ett pakets ``__path__``-attribut för en import inom det paketet.  Om argumentet ``path`` är ``None``, indikerar detta en import på toppnivå och :data:`sys.path` används.",
+    "proposal": ":term:`path based finder` är en :term:`meta path finder`, så importmaskineriet börjar sökningen efter :term:`import path` genom att anropa den sökvägsbaserade sökarens :meth:`~importlib.machinery.PathFinder.find_spec`-metod enligt beskrivningen ovan.  När argumentet ``path`` till :meth:`~importlib.machinery.PathFinder.find_spec` ges, kommer det att vara en lista med strängsökvägar att korsa - vanligtvis ett pakets ``__path__``-attribut för en import inom det paketet.  Om argumentet ``path`` är ``None``, indikerar detta en import på toppnivå och :data:`sys.path` används.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:582f7324077f234a49adbd87a83be65b:l:sv",
+    "source": "The path based finder iterates over every entry in the search path, and for each of these, looks for an appropriate :term:`path entry finder` (:class:`~importlib.abc.PathEntryFinder`) for the path entry.  Because this can be an expensive operation (e.g. there may be ``stat()`` call overheads for this search), the path based finder maintains a cache mapping path entries to path entry finders.  This cache is maintained in :data:`sys.path_importer_cache` (despite the name, this cache actually stores finder objects rather than being limited to :term:`importer` objects). In this way, the expensive search for a particular :term:`path entry` location's :term:`path entry finder` need only be done once.  User code is free to remove cache entries from :data:`sys.path_importer_cache` forcing the path based finder to perform the path entry search again.",
+    "previous": "Den sökvägsbaserade sökaren itererar över varje post i sökvägen och letar för var och en av dessa efter en lämplig :term:`sökvägspostsökare` (:class:`~importlib.abc.PathEntryFinder`) för sökvägsposten.  Eftersom detta kan vara en dyr operation (t.ex. kan det finnas ``stat()``-anropskostnader för denna sökning), upprätthåller den sökvägsbaserade sökaren en cache som mappar sökvägsposter till sökvägspostsökare.  Den här cachen finns i :data:`sys.path_importer_cache` (trots namnet lagrar den här cachen faktiskt sökobjekt i stället för att vara begränsad till :term:`importer`-objekt). På detta sätt behöver den dyra sökningen efter en viss :term:`path entry`-plats :term:`path entry finder` bara göras en gång.  Det står användarkoden fritt att ta bort cacheposter från :data:`sys.path_importer_cache`, vilket tvingar den sökvägsbaserade sökaren att utföra sökningen efter sökvägsposter igen.",
+    "proposal": "Den sökvägsbaserade sökaren itererar över varje post i sökvägen och letar för var och en av dessa efter en lämplig :term:`sökvägspostsökare` (:class:`~importlib.abc.PathEntryFinder`) för sökvägsposten.  Eftersom detta kan vara en dyr operation (t.ex. kan det finnas ``stat()``-anropskostnader för denna sökning), upprätthåller den sökvägsbaserade sökaren en cache som mappar sökvägsposter till sökvägspostsökare.  Den här cachen finns i :data:`sys.path_importer_cache` (trots namnet lagrar den här cachen faktiskt sökobjekt i stället för att vara begränsad till :term:`importer`-objekt). På detta sätt behöver den dyra sökningen efter en viss :term:`sökvägspost <path entry>`-plats :term:`sökvägspostsökare <path entry finder>` bara göras en gång.  Det står användarkoden fritt att ta bort cacheposter från :data:`sys.path_importer_cache`, vilket tvingar den sökvägsbaserade sökaren att utföra sökningen efter sökvägsposter igen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:07d3c845815e0a0fbf0b551badbd61f9:l:sv",
+    "source": "If the path entry is not present in the cache, the path based finder iterates over every callable in :data:`sys.path_hooks`.  Each of the :term:`path entry hooks <path entry hook>` in this list is called with a single argument, the path entry to be searched.  This callable may either return a :term:`path entry finder` that can handle the path entry, or it may raise :exc:`ImportError`.  An :exc:`ImportError` is used by the path based finder to signal that the hook cannot find a :term:`path entry finder` for that :term:`path entry`.  The exception is ignored and :term:`import path` iteration continues.  The hook should expect either a string or bytes object; the encoding of bytes objects is up to the hook (e.g. it may be a file system encoding, UTF-8, or something else), and if the hook cannot decode the argument, it should raise :exc:`ImportError`.",
+    "previous": "Om sökvägsposten inte finns i cacheminnet itererar den sökvägsbaserade sökaren över alla anropbara filer i :data:`sys.path_hooks`.  Var och en av :term:``path entry hooks <path entry hook>`` i denna lista anropas med ett enda argument, sökvägsposten som ska sökas.  Denna anropsbarhet kan antingen returnera en :term:`path entry finder` som kan hantera sökvägsposten, eller så kan den ge upphov till :exc:`ImportError`.  En :exc:`ImportError` används av den sökvägsbaserade sökaren för att signalera att kroken inte kan hitta en :term:`path entry finder` för den :term:`path entry`.  Undantaget ignoreras och :term:`import path` iterationen fortsätter.  Kroken bör förvänta sig antingen en sträng eller ett bytesobjekt; kodningen av bytesobjekt är upp till kroken (t.ex. kan det vara en filsystemkodning, UTF-8 eller något annat), och om kroken inte kan avkoda argumentet bör den höja :exc:`ImportError`.",
+    "proposal": "Om sökvägsposten inte finns i cachen går den sökvägsbaserade sökaren igenom varje anropsbart objekt i :data:`sys.path_hooks`. Var och en av dessa :term:`sökvägspostkrokar <path entry hook>` anropas med ett enda argument, sökvägsposten som ska sökas igenom. Objektet kan antingen returnera en :term:`sökvägspostsökare <path entry finder>` som kan hantera posten eller utlösa :exc:`ImportError`. Den sökvägsbaserade sökaren tolkar :exc:`ImportError` som att kroken inte hittar någon :term:`sökvägspostsökare <path entry finder>` för denna :term:`sökvägspost <path entry>`. Undantaget ignoreras och sökningen längs :term:`importsökvägen <import path>` fortsätter. Kroken bör förvänta sig en sträng eller ett bytesobjekt. Kodningen av bytesobjekt avgörs av kroken, till exempel kan det vara en filsystemskodning, UTF-8 eller något annat. Om kroken inte kan avkoda argumentet bör den utlösa :exc:`ImportError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:e0d533fd65cca0b6fb5140cd0cfcff5a:l:sv",
+    "source": "If :data:`sys.path_hooks` iteration ends with no :term:`path entry finder` being returned, then the path based finder's :meth:`~importlib.machinery.PathFinder.find_spec` method will store ``None`` in :data:`sys.path_importer_cache` (to indicate that there is no finder for this path entry) and return ``None``, indicating that this :term:`meta path finder` could not find the module.",
+    "previous": "Om :data:`sys.path_hooks` iteration slutar med att ingen :term:`path entry finder` returneras, kommer den sökvägsbaserade sökarens :meth:`~importlib.machinery.PathFinder.find_spec` metod att lagra ``None`` i :data:`sys.path_importer_cache` (för att ange att det inte finns någon sökare för denna sökvägspost) och returnera ``None``, vilket anger att denna :term:`meta path finder` inte kunde hitta modulen.",
+    "proposal": "Om :data:`sys.path_hooks` iteration slutar med att ingen :term:`path entry finder` returneras, kommer den sökvägsbaserade sökarens :meth:`~importlib.machinery.PathFinder.find_spec` metod att lagra ``None`` i :data:`sys.path_importer_cache` (för att ange att det inte finns någon sökare för denna sökvägspost) och returnera ``None``, vilket anger att denna :term:`meta path finder` inte kunde hitta modulen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:6e3e20e4101e22eb86b23f46295ec44c:l:sv",
+    "source": "If a :term:`path entry finder` *is* returned by one of the :term:`path entry hook` callables on :data:`sys.path_hooks`, then the following protocol is used to ask the finder for a module spec, which is then used when loading the module.",
+    "previous": "Om en :term:`path entry finder` *returneras* av en av :term:`path entry hook`-anropsobjekten på :data:`sys.path_hooks`, används följande protokoll för att be sökaren om en modulspecifikation, som sedan används när modulen laddas.",
+    "proposal": "Om en :term:`path entry finder` *returneras* av en av :term:`path entry hook`-anropsobjekten på :data:`sys.path_hooks`, används följande protokoll för att be sökaren om en modulspecifikation, som sedan används när modulen laddas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:e390d9f37ac958cd3dac7f4e607e77ad:l:sv",
+    "source": "The current working directory -- denoted by an empty string -- is handled slightly differently from other entries on :data:`sys.path`. First, if the current working directory cannot be determined or is found not to exist, no value is stored in :data:`sys.path_importer_cache`. Second, the value for the current working directory is looked up fresh for each module lookup. Third, the path used for :data:`sys.path_importer_cache` and returned by :meth:`importlib.machinery.PathFinder.find_spec` will be the actual current working directory and not the empty string.",
+    "previous": "Den aktuella arbetskatalogen - som anges med en tom sträng - hanteras på ett något annorlunda sätt än andra poster i :data:`sys.path`. För det första, om den aktuella arbetskatalogen inte kan bestämmas eller inte existerar, lagras inget värde i :data:`sys.path_importer_cache`. För det andra söks värdet för den aktuella arbetskatalogen upp på nytt för varje moduluppslagning. För det tredje kommer den sökväg som används för :data:`sys.path_importer_cache` och som returneras av :meth:`importlib.machinery.PathFinder.find_spec` att vara den aktuella arbetskatalogen och inte den tomma strängen.",
+    "proposal": "Den aktuella arbetskatalogen - som anges med en tom sträng - hanteras på ett något annorlunda sätt än andra poster i :data:`sys.path`. För det första, om den aktuella arbetskatalogen inte kan bestämmas eller inte existerar, lagras inget värde i :data:`sys.path_importer_cache`. För det andra söks värdet för den aktuella arbetskatalogen upp på nytt för varje moduluppslagning. För det tredje kommer den sökväg som används för :data:`sys.path_importer_cache` och som returneras av :meth:`importlib.machinery.PathFinder.find_spec` att vara den aktuella arbetskatalogen och inte den tomma strängen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:5d152a1be6288b30dcc513be4ffd413f:l:sv",
+    "source": "Path entry finder protocol",
+    "previous": "Protokoll för sökning av sökväg",
+    "proposal": "Protokoll för sökning av sökväg",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:1766c70f3ddcac840a138a9cc47e2ee6:l:sv",
+    "source": "In order to support imports of modules and initialized packages and also to contribute portions to namespace packages, path entry finders must implement the :meth:`~importlib.abc.PathEntryFinder.find_spec` method.",
+    "previous": "För att stödja import av moduler och initialiserade paket och även för att bidra med delar till namnrymdspaket måste sökvägssökare implementera metoden :meth:`~importlib.abc.PathEntryFinder.find_spec`.",
+    "proposal": "För att stödja import av moduler och initialiserade paket och även för att bidra med delar till namnrymdspaket måste sökvägssökare implementera metoden :meth:`~importlib.abc.PathEntryFinder.find_spec`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:a92e4a6021e6d85f170d739bc0ec43e0:l:sv",
+    "source": ":meth:`~importlib.abc.PathEntryFinder.find_spec` takes two arguments: the fully qualified name of the module being imported, and the (optional) target module.  ``find_spec()`` returns a fully populated spec for the module. This spec will always have \"loader\" set (with one exception).",
+    "previous": ":meth:`~importlib.abc.PathEntryFinder.find_spec` tar två argument: det fullständigt kvalificerade namnet på den modul som importeras och (valfritt) målmodulen.  ``find_spec()`` returnerar en fullständigt ifylld specifikation för modulen. Denna specifikation kommer alltid att ha \"loader\" inställd (med ett undantag).",
+    "proposal": ":meth:`~importlib.abc.PathEntryFinder.find_spec` tar två argument: det fullständigt kvalificerade namnet på den modul som importeras och (valfritt) målmodulen.  ``find_spec()`` returnerar en fullständigt ifylld specifikation för modulen. Denna specifikation kommer alltid att ha \"loader\" inställd (med ett undantag).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:b70ef02f05dd0d48cee01b3525f4afce:l:sv",
+    "source": "To indicate to the import machinery that the spec represents a namespace :term:`portion`, the path entry finder sets ``submodule_search_locations`` to a list containing the portion.",
+    "previous": "För att ange för importmaskinen att specifikationen representerar en namnrymd :term:`portion`, sätter sökvägssökaren ``submodule_search_locations`` till en lista som innehåller portionen.",
+    "proposal": "För att ange för importsystemet att specifikationen representerar en namnrymd :term:`del <portion>`, sätter sökvägssökaren ``submodule_search_locations`` till en lista som innehåller portionen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:d86320e36b884ad675d51bcf4cff3400:l:sv",
+    "source": ":meth:`~importlib.abc.PathEntryFinder.find_spec` replaced :meth:`!find_loader` and :meth:`!find_module`, both of which are now deprecated, but will be used if ``find_spec()`` is not defined.",
+    "previous": ":meth:`~importlib.abc.PathEntryFinder.find_spec` ersatte :meth:`!find_loader` och :meth:`!find_module`, som båda nu är föråldrade, men som kommer att användas om ``find_spec()`` inte är definierad.",
+    "proposal": ":meth:`~importlib.abc.PathEntryFinder.find_spec` ersatte :meth:`!find_loader` och :meth:`!find_module`, som båda nu är föråldrade, men som kommer att användas om ``find_spec()`` inte är definierad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:a4c4f2514aaec4a6122fe96cc614983c:l:sv",
+    "source": "Older path entry finders may implement one of these two deprecated methods instead of ``find_spec()``.  The methods are still respected for the sake of backward compatibility.  However, if ``find_spec()`` is implemented on the path entry finder, the legacy methods are ignored.",
+    "previous": "Äldre sökare för sökvägsposter kan implementera en av dessa två föråldrade metoder istället för ``find_spec()``.  Metoderna respekteras fortfarande för bakåtkompatibilitetens skull.  Men om ``find_spec()`` implementeras på sökvägssökaren ignoreras de äldre metoderna.",
+    "proposal": "Äldre sökare för sökvägsposter kan implementera en av dessa två föråldrade metoder istället för ``find_spec()``.  Metoderna respekteras fortfarande för bakåtkompatibilitetens skull.  Men om ``find_spec()`` implementeras på sökvägssökaren ignoreras de äldre metoderna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:03ccc85421acf134dcaa04ce090e07b5:l:sv",
+    "source": ":meth:`!find_loader` takes one argument, the fully qualified name of the module being imported.  ``find_loader()`` returns a 2-tuple where the first item is the loader and the second item is a namespace :term:`portion`.",
+    "previous": ":meth:`!find_loader` tar ett argument, det fullständigt kvalificerade namnet på den modul som importeras.  ``find_loader()`` returnerar en 2-tupel där det första objektet är laddaren och det andra objektet är en namnrymd :term:`portion`.",
+    "proposal": ":meth:`!find_loader` tar ett argument, det fullständigt kvalificerade namnet på den modul som importeras.  ``find_loader()`` returnerar en 2-tupel där det första objektet är laddaren och det andra objektet är en namnrymd :term:`portion`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:1d596ce4a472c48409eada70d72c665c:l:sv",
+    "source": "For backwards compatibility with other implementations of the import protocol, many path entry finders also support the same, traditional ``find_module()`` method that meta path finders support. However path entry finder ``find_module()`` methods are never called with a ``path`` argument (they are expected to record the appropriate path information from the initial call to the path hook).",
+    "previous": "För bakåtkompatibilitet med andra implementationer av importprotokollet stöder många sökvägssökare också samma traditionella ``find_module()``-metod som metasökvägssökare stöder. Metoderna ``find_module()`` för sökvägssökare anropas dock aldrig med ett ``path``-argument (de förväntas registrera lämplig sökvägsinformation från det första anropet till sökvägskroken).",
+    "proposal": "För bakåtkompatibilitet med andra implementationer av importprotokollet stöder många sökvägssökare också samma traditionella ``find_module()``-metod som metasökvägssökare stöder. Metoderna ``find_module()`` för sökvägssökare anropas dock aldrig med ett ``path``-argument (de förväntas registrera lämplig sökvägsinformation från det första anropet till sökvägskroken).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:a825d68bc5b4ee3029be8b4dbe2c21fe:l:sv",
+    "source": "The ``find_module()`` method on path entry finders is deprecated, as it does not allow the path entry finder to contribute portions to namespace packages.  If both ``find_loader()`` and ``find_module()`` exist on a path entry finder, the import system will always call ``find_loader()`` in preference to ``find_module()``.",
+    "previous": "Metoden ``find_module()`` på sökvägssökare är avskriven, eftersom den inte tillåter sökvägssökaren att bidra med delar till namnrymdspaket.  Om både ``find_loader()`` och ``find_module()`` finns på en sökvägssökare, kommer importsystemet alltid att anropa ``find_loader()`` i stället för ``find_module()``.",
+    "proposal": "Metoden ``find_module()`` på sökvägssökare är föråldrad, eftersom den inte tillåter sökvägssökaren att bidra med delar till namnrymdspaket.  Om både ``find_loader()`` och ``find_module()`` finns på en sökvägssökare, kommer importsystemet alltid att anropa ``find_loader()`` i stället för ``find_module()``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:8f2e256cf8d80a126c9510b115d136e5:l:sv",
+    "source": "Calls to :meth:`!find_module` and :meth:`!find_loader` by the import system will raise :exc:`ImportWarning`.",
+    "previous": "Anrop till :meth:`!find_module` och :meth:`!find_loader` av importsystemet kommer att ge upphov till :exc:`ImportWarning`.",
+    "proposal": "Anrop till :meth:`!find_module` och :meth:`!find_loader` av importsystemet kommer att ge upphov till :exc:`ImportWarning`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:3cd70bace9646b9732d822ef42092b14:l:sv",
+    "source": "``find_module()`` and ``find_loader()`` have been removed.",
+    "previous": "``find_module()`` och ``find_loader()`` har tagits bort.",
+    "proposal": "``find_module()`` och ``find_loader()`` har tagits bort.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:5aee1d94c0fcaa8fc40ad2f635986fc1:l:sv",
+    "source": "Replacing the standard import system",
+    "previous": "Ersättande av standardimportsystemet",
+    "proposal": "Ersättande av standardimportsystemet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--import:s:50f3e329924818353ce68a833a8b4dc2:l:sv",
+    "source": "The most reliable mechanism for replacing the entire import system is to delete the default contents of :data:`sys.meta_path`, replacing them entirely with a custom meta path hook.",
+    "previous": "Den mest tillförlitliga mekanismen för att ersätta hela importsystemet är att ta bort standardinnehållet i :data:`sys.meta_path` och ersätta det helt med en anpassad metasökvägskrok.",
+    "proposal": "Den mest tillförlitliga mekanismen för att ersätta hela importsystemet är att ta bort standardinnehållet i :data:`sys.meta_path` och ersätta det helt med en anpassad metasökvägskrok.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
