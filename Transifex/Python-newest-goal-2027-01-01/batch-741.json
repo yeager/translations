@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_mime:s:92a23c6248b254f33ea0f02c01352c15:l:sv",
+    "source": "A subclass of :class:`~email.mime.nonmultipart.MIMENonMultipart`, the :class:`MIMEMessage` class is used to create MIME objects of main type :mimetype:`message`. *_msg* is used as the payload, and must be an instance of class :class:`~email.message.Message` (or a subclass thereof), otherwise a :exc:`TypeError` is raised.",
+    "previous": "Klassen :class:`MIMEMessage` är en underklass till :class:`~email.mime.nonmultipart.MIMENonMultipart` och används för att skapa MIME-objekt av huvudtypen :mimetype:`message`. *_msg* används som nyttolast och måste vara en instans av klassen :class:`~email.message.Message` (eller en underklass av denna), annars uppstår ett :exc:`TypeError`.",
+    "proposal": "Klassen :class:`MIMEMessage` är en underklass till :class:`~email.mime.nonmultipart.MIMENonMultipart` och används för att skapa MIME-objekt av huvudtypen :mimetype:`message`. *_msg* används som nyttolast och måste vara en instans av klassen :class:`~email.message.Message` (eller en underklass av denna), annars uppstår ett :exc:`TypeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_mime:s:b5209a895c4ddcabd523eb454a63ce2c:l:sv",
+    "source": "Optional *_subtype* sets the subtype of the message; it defaults to :mimetype:`rfc822`.",
+    "previous": "Valfri *_subtype* anger meddelandets subtyp; standardvärdet är :mimetype:`rfc822`.",
+    "proposal": "Valfri *_subtype* anger meddelandets subtyp; standardvärdet är :mimetype:`rfc822`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_mime:s:a9df6eb8d352d7277a6bebc9cb42c526:l:sv",
+    "source": "Module: :mod:`email.mime.text`",
+    "previous": "Modul: :mod:`email.mime.text`",
+    "proposal": "Modul: :mod:`email.mime.text`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_mime:s:33d00f59d5bd6f2d3a07c32e1af2f12d:l:sv",
+    "source": "A subclass of :class:`~email.mime.nonmultipart.MIMENonMultipart`, the :class:`MIMEText` class is used to create MIME objects of major type :mimetype:`text`. *_text* is the string for the payload.  *_subtype* is the minor type and defaults to :mimetype:`plain`.  *_charset* is the character set of the text and is passed as an argument to the :class:`~email.mime.nonmultipart.MIMENonMultipart` constructor; it defaults to ``us-ascii`` if the string contains only ``ascii`` code points, and ``utf-8`` otherwise.  The *_charset* parameter accepts either a string or a :class:`~email.charset.Charset` instance.",
+    "previous": "Klassen :class:`MIMEText` är en underklass till :class:`~email.mime.nonmultipart.MIMENonMultipart` och används för att skapa MIME-objekt av huvudtypen :mimetype:`text`. *_text* är strängen för nyttolasten.  *_subtype* är den mindre typen och standardvärdet är :mimetype:`plain`.  *_charset* är textens teckenuppsättning och skickas som ett argument till :class:`~email.mime.nonmultipart.MIMENonMultipart`\\-konstruktören; standardvärdet är ``us-ascii`` om strängen endast innehåller ``ascii``\\-kodpunkter och annars ``utf-8``.  Parametern *_charset* accepterar antingen en sträng eller en instans av :class:`~email.charset.Charset`.",
+    "proposal": "Klassen :class:`MIMEText` är en underklass till :class:`~email.mime.nonmultipart.MIMENonMultipart` och används för att skapa MIME-objekt av huvudtypen :mimetype:`text`. *_text* är strängen för nyttolasten. *_subtype* är undertypen och är som standard :mimetype:`plain`. *_charset* är textens teckenuppsättning och skickas till :class:`~email.mime.nonmultipart.MIMENonMultipart`-konstruktören. Standardvärdet är ``us-ascii`` om strängen bara innehåller ``ascii``-kodpunkter, annars ``utf-8``. Parametern *_charset* tar antingen en sträng eller en :class:`~email.charset.Charset`-instans.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_mime:s:8dcd5ee44f7aacd057c65dca25b73380:l:sv",
+    "source": "Unless the *_charset* argument is explicitly set to ``None``, the MIMEText object created will have both a :mailheader:`Content-Type` header with a ``charset`` parameter, and a :mailheader:`Content-Transfer-Encoding` header.  This means that a subsequent ``set_payload`` call will not result in an encoded payload, even if a charset is passed in the ``set_payload`` command.  You can \"reset\" this behavior by deleting the ``Content-Transfer-Encoding`` header, after which a ``set_payload`` call will automatically encode the new payload (and add a new :mailheader:`Content-Transfer-Encoding` header).",
+    "previous": "Om inte argumentet *_charset* uttryckligen sätts till ``None``, kommer det MIMEText-objekt som skapas att ha både en :mailheader:`Content-Type` header med en ``charset`` parameter och en :mailheader:`Content-Transfer-Encoding` header.  Detta innebär att ett efterföljande anrop av ``set_payload`` inte kommer att resultera i en kodad nyttolast, även om en teckenuppsättning anges i kommandot ``set_payload``.  Du kan \"återställa\" detta beteende genom att ta bort rubriken ``Content-Transfer-Encoding``, varefter ett anrop av ``set_payload`` automatiskt kodar den nya nyttolasten (och lägger till en ny rubrik :mailheader:`Content-Transfer-Encoding``).",
+    "proposal": "Om *_charset* inte uttryckligen sätts till ``None`` får det skapade MIMEText-objektet både ett :mailheader:`Content-Type`-huvud med en ``charset``-parameter och ett :mailheader:`Content-Transfer-Encoding`-huvud. Ett senare anrop till ``set_payload`` ger därför ingen kodad nyttolast, även om en teckenuppsättning anges i anropet. Du kan återställa beteendet genom att ta bort huvudet ``Content-Transfer-Encoding``. Därefter kodar ett anrop till ``set_payload`` automatiskt den nya nyttolasten och lägger till ett nytt :mailheader:`Content-Transfer-Encoding`-huvud.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_mime:s:6b135280f206eda79feb82d8c562fbb3:l:sv",
+    "source": "*_charset* also accepts :class:`~email.charset.Charset` instances.",
+    "previous": "*_charset* accepterar även :class:`~email.charset.Charset`\\-instanser.",
+    "proposal": "*_charset* accepterar även :class:`~email.charset.Charset`\\-instanser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:2b6f85bb28273361af5329549f1f4afc:l:sv",
+    "source": ":mod:`!email.parser`: Parsing email messages",
+    "previous": ":mod:`!email.parser`: Parsning av e-postmeddelanden",
+    "proposal": ":mod:`!email.parser`: Parsning av e-postmeddelanden",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:75f84c5a3f8380e16d2ac18320f9e3a7:l:sv",
+    "source": "**Source code:** :source:`Lib/email/parser.py`",
+    "previous": "**Källkod:** :source:`Lib/email/parser.py`",
+    "proposal": "**Källkod:** :source:`Lib/email/parser.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:3a5f040c20211f622e21f8e3f3d99c46:l:sv",
+    "source": "Message object structures can be created in one of two ways: they can be created from whole cloth by creating an :class:`~email.message.EmailMessage` object, adding headers using the dictionary interface, and adding payload(s) using :meth:`~email.message.EmailMessage.set_content` and related methods, or they can be created by parsing a serialized representation of the email message.",
+    "previous": "Objektstrukturer för meddelanden kan skapas på två sätt: de kan skapas helt från början genom att skapa ett :class:`~email.message.EmailMessage`-objekt, lägga till rubriker med hjälp av dictionary-gränssnittet och lägga till nyttolast(er) med hjälp av :meth:`~email.message.EmailMessage.set_content` och relaterade metoder, eller så kan de skapas genom att parsa en serialiserad representation av e-postmeddelandet.",
+    "proposal": "Objektstrukturer för meddelanden kan skapas på två sätt: de kan skapas helt från början genom att skapa ett :class:`~email.message.EmailMessage`-objekt, lägga till rubriker med hjälp av dictionary-gränssnittet och lägga till nyttolast(er) med hjälp av :meth:`~email.message.EmailMessage.set_content` och relaterade metoder, eller så kan de skapas genom att parsa en serialiserad representation av e-postmeddelandet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:adceded3a38269d7cb0eeb1a1b23c528:l:sv",
+    "source": "The :mod:`email` package provides a standard parser that understands most email document structures, including MIME documents.  You can pass the parser a bytes, string or file object, and the parser will return to you the root :class:`~email.message.EmailMessage` instance of the object structure.  For simple, non-MIME messages the payload of this root object will likely be a string containing the text of the message.  For MIME messages, the root object will return ``True`` from its :meth:`~email.message.EmailMessage.is_multipart` method, and the subparts can be accessed via the payload manipulation methods, such as :meth:`~email.message.EmailMessage.get_body`, :meth:`~email.message.EmailMessage.iter_parts`, and :meth:`~email.message.EmailMessage.walk`.",
+    "previous": "Paketet :mod:`email` tillhandahåller en standardparser som förstår de flesta e-postdokumentstrukturer, inklusive MIME-dokument.  Du kan skicka ett bytes-, sträng- eller filobjekt till parsern, som returnerar rotobjektet :class:`~email.message.EmailMessage` i objektstrukturen.  För enkla icke-MIME-meddelanden kommer nyttolasten för detta rotobjekt sannolikt att vara en sträng som innehåller texten i meddelandet.  För MIME-meddelanden returnerar rotobjektet ``True`` från sin metod :meth:`~email.message.EmailMessage.is_multipart`, och underdelarna kan nås via metoderna för manipulering av nyttolasten, t.ex. :meth:`~email.message.EmailMessage.get_body`, :meth:`~email.message.EmailMessage.iter_parts` och :meth:`~email.message.EmailMessage.walk`.",
+    "proposal": "Paketet :mod:`email` tillhandahåller en standardparser som förstår de flesta e-postdokumentstrukturer, inklusive MIME-dokument.  Du kan skicka ett bytes-, sträng- eller filobjekt till parsern, som returnerar rotobjektet :class:`~email.message.EmailMessage` i objektstrukturen.  För enkla icke-MIME-meddelanden kommer nyttolasten för detta rotobjekt sannolikt att vara en sträng som innehåller texten i meddelandet.  För MIME-meddelanden returnerar rotobjektet ``True`` från sin metod :meth:`~email.message.EmailMessage.is_multipart`, och underdelarna kan nås via metoderna för manipulering av nyttolasten, t.ex. :meth:`~email.message.EmailMessage.get_body`, :meth:`~email.message.EmailMessage.iter_parts` och :meth:`~email.message.EmailMessage.walk`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:bb103640ce95effa6665acc19d77a3da:l:sv",
+    "source": "There are actually two parser interfaces available for use, the :class:`Parser` API and the incremental :class:`FeedParser` API.  The :class:`Parser` API is most useful if you have the entire text of the message in memory, or if the entire message lives in a file on the file system.  :class:`FeedParser` is more appropriate when you are reading the message from a stream which might block waiting for more input (such as reading an email message from a socket).  The :class:`FeedParser` can consume and parse the message incrementally, and only returns the root object when you close the parser.",
+    "previous": "Det finns faktiskt två parsergränssnitt tillgängliga för användning, :class:`Parser` API och det inkrementella :class:`FeedParser` API.  API:et :class:`Parser` är mest användbart om du har hela texten i meddelandet i minnet, eller om hela meddelandet finns i en fil i filsystemet. API:et :class:`FeedParser` är mer lämpligt när du läser meddelandet från en ström som kan blockeras i väntan på mer indata (t.ex. när du läser ett e-postmeddelande från en socket).  :class:`FeedParser` kan konsumera och analysera meddelandet stegvis och returnerar rotobjektet först när du stänger parsern.",
+    "proposal": "Det finns faktiskt två parsergränssnitt tillgängliga för användning, :class:`Parser` API och det inkrementella :class:`FeedParser` API.  API:et :class:`Parser` är mest användbart om du har hela texten i meddelandet i minnet, eller om hela meddelandet finns i en fil i filsystemet. API:et :class:`FeedParser` är mer lämpligt när du läser meddelandet från en ström som kan blockeras i väntan på mer indata (t.ex. när du läser ett e-postmeddelande från en socket).  :class:`FeedParser` kan konsumera och analysera meddelandet stegvis och returnerar rotobjektet först när du stänger parsern.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:1c1c2fd3fdaee564ce6ef09f243e5e09:l:sv",
+    "source": "Note that the parser can be extended in limited ways, and of course you can implement your own parser completely from scratch.  All of the logic that connects the :mod:`email` package's bundled parser and the :class:`~email.message.EmailMessage` class is embodied in the :class:`~email.policy.Policy` class, so a custom parser can create message object trees any way it finds necessary by implementing custom versions of the appropriate :class:`!Policy` methods.",
+    "previous": "Observera att parsern kan utökas på begränsade sätt, och naturligtvis kan du implementera din egen parser helt från grunden.  All logik som kopplar samman :mod:`email`-paketets medföljande parser och :class:`~email.message.EmailMessage`-klassen finns i :class:`~email.policy.Policy`-klassen, så en anpassad parser kan skapa träd av meddelandeobjekt på det sätt som den finner nödvändigt genom att implementera anpassade versioner av lämpliga :class:`!Policy`-metoder.",
+    "proposal": "Observera att parsern kan utökas på begränsade sätt, och naturligtvis kan du implementera din egen parser helt från grunden.  All logik som kopplar samman :mod:`email`-paketets medföljande parser och :class:`~email.message.EmailMessage`-klassen finns i :class:`~email.policy.Policy`-klassen, så en anpassad parser kan skapa träd av meddelandeobjekt på det sätt som den finner nödvändigt genom att implementera anpassade versioner av lämpliga :class:`!Policy`-metoder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:ffc4dd3547d3131e709b8980c06d4736:l:sv",
+    "source": "FeedParser API",
+    "previous": "FeedParser API",
+    "proposal": "API för FeedParser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:bc2933ce6d939a918ef680c0105885d4:l:sv",
+    "source": "The :class:`BytesFeedParser`'s API is simple; you create an instance, feed it a bunch of bytes until there's no more to feed it, then close the parser to retrieve the root message object.  The :class:`BytesFeedParser` is extremely accurate when parsing standards-compliant messages, and it does a very good job of parsing non-compliant messages, providing information about how a message was deemed broken.  It will populate a message object's :attr:`~email.message.EmailMessage.defects` attribute with a list of any problems it found in a message.  See the :mod:`email.errors` module for the list of defects that it can find.",
+    "previous": "API:et för :class:`BytesFeedParser` är enkelt; du skapar en instans, matar den med en massa bytes tills det inte finns mer att mata den med och stänger sedan parsern för att hämta rotmeddelandeobjektet.  :class:`BytesFeedParser` är extremt exakt när den analyserar meddelanden som följer standarder, och den gör ett mycket bra jobb med att analysera meddelanden som inte följer standarder, och ger information om hur ett meddelande ansågs vara trasigt.  Den kommer att fylla ett meddelandeobjekts :attr:`~email.message.EmailMessage.defects`-attribut med en lista över alla problem som den hittade i ett meddelande.  Se modulen :mod:`email.errors` för en lista över defekter som den kan hitta.",
+    "proposal": "API:et för :class:`BytesFeedParser` är enkelt. Skapa en instans, mata den med byte tills inga fler finns och stäng sedan parsern för att hämta rotmeddelandeobjektet. :class:`BytesFeedParser` tolkar standardenliga meddelanden mycket exakt och hanterar även meddelanden som avviker från standarderna väl, med information om varför ett meddelande ansågs felaktigt. Den fyller attributet :attr:`~email.message.EmailMessage.defects` med en lista över problemen som hittades. Se modulen :mod:`email.errors` för en lista över fel som kan upptäckas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:f154314aebdde157d8244417ce1b65ac:l:sv",
+    "source": "Here is the API for the :class:`BytesFeedParser`:",
+    "previous": "Här är API:et för :class:`BytesFeedParser`:",
+    "proposal": "Här är API:et för :class:`BytesFeedParser`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:306233260ba762c42b9c7bd7a2c98754:l:sv",
+    "source": "Create a :class:`BytesFeedParser` instance.  Optional *_factory* is a no-argument callable; if not specified use the :attr:`~email.policy.Policy.message_factory` from the *policy*.  Call *_factory* whenever a new message object is needed.",
+    "previous": "Skapa en instans av :class:`BytesFeedParser`.  Valfri *_factory* är en anropsbar utan argument; om den inte anges används :attr:`~email.policy.Policy.message_factory` från *policy*.  Anropa *_factory* när ett nytt meddelandeobjekt behövs.",
+    "proposal": "Skapa en instans av :class:`BytesFeedParser`.  Valfri *_factory* är en anropsbar utan argument; om den inte anges används :attr:`~email.policy.Policy.message_factory` från *policy*.  Anropa *_factory* när ett nytt meddelandeobjekt behövs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:fdf3df286ebe46fa0326ea5afb5e982e:l:sv",
+    "source": "If *policy* is specified use the rules it specifies to update the representation of the message.  If *policy* is not set, use the :class:`compat32 <email.policy.Compat32>` policy, which maintains backward compatibility with the Python 3.2 version of the email package and provides :class:`~email.message.Message` as the default factory.  All other policies provide :class:`~email.message.EmailMessage` as the default *_factory*. For more information on what else *policy* controls, see the :mod:`~email.policy` documentation.",
+    "previous": "Om *policy* anges används de regler som anges för att uppdatera representationen av meddelandet.  Om *policy* inte anges, använd policyn :class:`compat32 <email.policy.Compat32>`, som upprätthåller bakåtkompatibilitet med Python 3.2-versionen av e-postpaketet och tillhandahåller :class:`~email.message.Message` som standardfabrik.  Alla andra policyer tillhandahåller :class:`~email.message.EmailMessage` som standard *_factory*. Mer information om vad mer *policy* kontrollerar finns i dokumentationen för :mod:`~email.policy`.",
+    "proposal": "Om *policy* anges används de regler som anges för att uppdatera representationen av meddelandet.  Om *policy* inte anges, använd policyn :class:`compat32 <email.policy.Compat32>`, som upprätthåller bakåtkompatibilitet med Python 3.2-versionen av e-postpaketet och tillhandahåller :class:`~email.message.Message` som standardfabrik.  Alla andra policyer tillhandahåller :class:`~email.message.EmailMessage` som standard *_factory*. Mer information om vad mer *policy* kontrollerar finns i dokumentationen för :mod:`~email.policy`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:d411344279b02a02e627ee5d9bc80a8e:l:sv",
+    "source": "Added the *policy* keyword.",
+    "previous": "Nyckelordet *policy* har lagts till.",
+    "proposal": "Nyckelordet *policy* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:1b57959cde894d887efa3576e0dca8b0:l:sv",
+    "source": "*_factory* defaults to the policy ``message_factory``.",
+    "previous": "*_factory* Standardvärdet är policyn ``message_factory``.",
+    "proposal": "*_factory* har som standard värdet av policyns ``message_factory``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:8bd76b1a0ec4826d9a43b14922c1bd7d:l:sv",
+    "source": "Feed the parser some more data.  *data* should be a :term:`bytes-like object` containing one or more lines.  The lines can be partial and the parser will stitch such partial lines together properly.  The lines can have any of the three common line endings: carriage return, newline, or carriage return and newline (they can even be mixed).",
+    "previous": "Mata parsern med mer data.  *data* bör vara ett :term:`bytesliknande objekt` som innehåller en eller flera rader.  Raderna kan vara partiella och parsern kommer att sy ihop sådana partiella rader på rätt sätt.  Raderna kan ha någon av de tre vanliga radavslutningarna: vagnsretur, ny rad eller vagnsretur och ny rad (de kan även blandas).",
+    "proposal": "Mata parsern med mer data. *data* bör vara ett :term:`bytes-like object` med en eller flera rader. Raderna kan vara ofullständiga och parsern fogar då ihop dem korrekt. De kan ha något av de tre vanliga radsluten, vagnsretur, radbrytning eller vagnsretur följd av radbrytning. De kan även blandas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:5a2d0fb85a93b5a1678b2cd1ab53ce44:l:sv",
+    "source": "Complete the parsing of all previously fed data and return the root message object.  It is undefined what happens if :meth:`~feed` is called after this method has been called.",
+    "previous": "Slutför parsningen av all tidigare matad data och returnerar rotmeddelandeobjektet.  Det är odefinierat vad som händer om :meth:`~feed` anropas efter att denna metod har anropats.",
+    "proposal": "Slutför parsningen av all tidigare matad data och returnerar rotmeddelandeobjektet.  Det är odefinierat vad som händer om :meth:`~feed` anropas efter att denna metod har anropats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:6b1148b010fb2e847fceb1255d7b3998:l:sv",
+    "source": "Works like :class:`BytesFeedParser` except that the input to the :meth:`~BytesFeedParser.feed` method must be a string.  This is of limited utility, since the only way for such a message to be valid is for it to contain only ASCII text or, if :attr:`~email.policy.EmailPolicy.utf8` is ``True``, no binary attachments.",
+    "previous": "Fungerar som :class:`BytesFeedParser` förutom att indata till :meth:`~BytesFeedParser.feed`-metoden måste vara en sträng.  Detta är av begränsad nytta, eftersom det enda sättet för ett sådant meddelande att vara giltigt är att det endast innehåller ASCII-text eller, om :attr:`~email.policy.EmailPolicy.utf8` är ``True``, inga binära bilagor.",
+    "proposal": "Fungerar som :class:`BytesFeedParser` förutom att indata till :meth:`~BytesFeedParser.feed`-metoden måste vara en sträng.  Detta är av begränsad nytta, eftersom det enda sättet för ett sådant meddelande att vara giltigt är att det endast innehåller ASCII-text eller, om :attr:`~email.policy.EmailPolicy.utf8` är ``True``, inga binära bilagor.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:be15f63afbbdf886475632a7f5837b27:l:sv",
+    "source": "Parser API",
+    "previous": "Parser API",
+    "proposal": "API för Parser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:e2964d3b4ed5960e60e4ce10c916b738:l:sv",
+    "source": "Create a :class:`BytesParser` instance.  The *_class* and *policy* arguments have the same meaning and semantics as the *_factory* and *policy* arguments of :class:`BytesFeedParser`.",
+    "previous": "Skapa en instans av :class:`BytesParser`.  Argumenten *_class* och *policy* har samma betydelse och semantik som argumenten *_factory* och *policy* i :class:`BytesFeedParser`.",
+    "proposal": "Skapa en instans av :class:`BytesParser`.  Argumenten *_class* och *policy* har samma betydelse och semantik som argumenten *_factory* och *policy* i :class:`BytesFeedParser`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:69dd62aae81ded3f6f10d2ccb7975720:l:sv",
+    "source": "Removed the *strict* argument that was deprecated in 2.4.  Added the *policy* keyword.",
+    "previous": "Tog bort argumentet *strict* som inte längre användes i 2.4.  Nyckelordet *policy* har lagts till.",
+    "proposal": "Argumentet *strict*, som hade föråldrats i version 2.4, har tagits bort. Nyckelordet *policy* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:64e2cfbad2186f50f4c242bc99b08fca:l:sv",
+    "source": "*_class* defaults to the policy ``message_factory``.",
+    "previous": "*_class* Standardvärdet är policyn ``message_factory``.",
+    "proposal": "*_class* har som standard värdet av policyns ``message_factory``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:c642bc762b0abf7638a30db70a02bee4:l:sv",
+    "source": "The bytes contained in *fp* must be formatted as a block of :rfc:`5322` (or, if :attr:`~email.policy.EmailPolicy.utf8` is ``True``, :rfc:`6532`) style headers and header continuation lines, optionally preceded by an envelope header.  The header block is terminated either by the end of the data or by a blank line.  Following the header block is the body of the message (which may contain MIME-encoded subparts, including subparts with a :mailheader:`Content-Transfer-Encoding` of ``8bit``).",
+    "previous": "Bytesen i *fp* måste formateras som ett block med rubriker och fortsättningsrader av typen :rfc:`5322` (eller, om :attr:`~email.policy.EmailPolicy.utf8` är ``True``, :rfc:`6532`), eventuellt föregånget av ett kuverthuvud.  Huvudblocket avslutas antingen med slutet av datan eller med en blank rad.  Efter huvudblocket följer meddelandetexten (som kan innehålla MIME-kodade underdelar, inklusive underdelar med en :mailheader:`Content-Transfer-Encoding` på ``8bit``).",
+    "proposal": "Byten i *fp* måste vara formaterade som ett block med huvuden och fortsättningsrader enligt :rfc:`5322` (eller :rfc:`6532` om :attr:`~email.policy.EmailPolicy.utf8` är ``True``), eventuellt föregånget av ett kuverthuvud. Huvudblocket avslutas när data tar slut eller vid en tom rad. Därefter följer meddelandets brödtext, som kan innehålla MIME-kodade underdelar, även sådana med :mailheader:`Content-Transfer-Encoding` på ``8bit``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:2587a81a6e31cccaa3f395b412b5c3eb:l:sv",
+    "source": "Optional *headersonly* is a flag specifying whether to stop parsing after reading the headers or not.  The default is ``False``, meaning it parses the entire contents of the file.",
+    "previous": "Valfritt *headersonly* är en flagga som anger om parsningen ska avbrytas efter att rubrikerna har lästs eller inte.  Standardvärdet är ``False``, vilket innebär att hela filens innehåll analyseras.",
+    "proposal": "Valfritt *headersonly* är en flagga som anger om parsningen ska avbrytas efter att rubrikerna har lästs eller inte.  Standardvärdet är ``False``, vilket innebär att hela filens innehåll analyseras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:18675e436365863fc36647e6d8b98efe:l:sv",
+    "source": "Similar to the :meth:`parse` method, except it takes a :term:`bytes-like object` instead of a file-like object.  Calling this method on a :term:`bytes-like object` is equivalent to wrapping *bytes* in a :class:`~io.BytesIO` instance first and calling :meth:`parse`.",
+    "previous": "Liknar metoden :meth:`parse`, förutom att den tar ett :term:`bytesliknande objekt` istället för ett filliknande objekt.  Att anropa denna metod på ett :term:`bytesliknande objekt` är likvärdigt med att först packa in *bytes* i en :class:`~io.BytesIO`-instans och sedan anropa :meth:`parse`.",
+    "proposal": "Liknar metoden :meth:`parse`, förutom att den tar ett :term:`bytesliknande objekt` istället för ett filliknande objekt.  Att anropa denna metod på ett :term:`bytesliknande objekt` är likvärdigt med att först packa in *bytes* i en :class:`~io.BytesIO`-instans och sedan anropa :meth:`parse`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:c405960618c1fe48765281d465f4e918:l:sv",
+    "source": "Optional *headersonly* is as with the :meth:`parse` method.",
+    "previous": "Valfritt *headersonly* är som med metoden :meth:`parse`.",
+    "proposal": "Valfritt *headersonly* är som med metoden :meth:`parse`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:464bfdfaf6f6e8b40886dbe5cf85ef8c:l:sv",
+    "source": "Exactly like :class:`BytesParser`, except that *headersonly* defaults to ``True``.",
+    "previous": "Exakt som :class:`BytesParser`, förutom att *headersonly* som standard är ``True``.",
+    "proposal": "Exakt som :class:`BytesParser`, förutom att *headersonly* som standard är ``True``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:78ab166d17de67410b148fad96344882:l:sv",
+    "source": "This class is parallel to :class:`BytesParser`, but handles string input.",
+    "previous": "Denna klass är parallell med :class:`BytesParser`, men hanterar stränginmatning.",
+    "proposal": "Denna klass motsvarar :class:`BytesParser` men hanterar strängindata.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:89f6f48b2687b4d10dec1e263fc1eff7:l:sv",
+    "source": "Removed the *strict* argument.  Added the *policy* keyword.",
+    "previous": "Argumentet *strict* har tagits bort.  Nyckelordet *policy* har lagts till.",
+    "proposal": "Argumentet *strict* har tagits bort.  Nyckelordet *policy* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:b390142e1e9116368525ebff1ad8aa4d:l:sv",
+    "source": "Read all the data from the text-mode file-like object *fp*, parse the resulting text, and return the root message object.  *fp* must support both the :meth:`~io.TextIOBase.readline` and the :meth:`~io.TextIOBase.read` methods on file-like objects.",
+    "previous": "Läser alla data från det filliknande objektet *fp* i textläge, tolkar den resulterande texten och returnerar rotmeddelandeobjektet.  *fp* måste stödja både metoderna :meth:`~io.TextIOBase.readline` och :meth:`~io.TextIOBase.read` för filliknande objekt.",
+    "proposal": "Läser alla data från det filliknande objektet *fp* i textläge, tolkar den resulterande texten och returnerar rotmeddelandeobjektet.  *fp* måste stödja både metoderna :meth:`~io.TextIOBase.readline` och :meth:`~io.TextIOBase.read` för filliknande objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:891e0c329c23c411bb7e17e0fe715dba:l:sv",
+    "source": "Other than the text mode requirement, this method operates like :meth:`BytesParser.parse`.",
+    "previous": "Bortsett från kravet på textläge fungerar den här metoden som :meth:`BytesParser.parse`.",
+    "proposal": "Bortsett från kravet på textläge fungerar den här metoden som :meth:`BytesParser.parse`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:c0fd1704b01ed6eb8981d117cbbbaab7:l:sv",
+    "source": "Similar to the :meth:`parse` method, except it takes a string object instead of a file-like object.  Calling this method on a string is equivalent to wrapping *text* in a :class:`~io.StringIO` instance first and calling :meth:`parse`.",
+    "previous": "Liknar metoden :meth:`parse`, förutom att den tar ett strängobjekt istället för ett filliknande objekt.  Att anropa denna metod på en sträng motsvarar att först packa in *text* i en :class:`~io.StringIO`-instans och sedan anropa :meth:`parse`.",
+    "proposal": "Liknar metoden :meth:`parse`, förutom att den tar ett strängobjekt istället för ett filliknande objekt.  Att anropa denna metod på en sträng motsvarar att först packa in *text* i en :class:`~io.StringIO`-instans och sedan anropa :meth:`parse`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:b4c1d4859edbd6b113002f220031788f:l:sv",
+    "source": "Exactly like :class:`Parser`, except that *headersonly* defaults to ``True``.",
+    "previous": "Exakt som :class:`Parser`, förutom att *headersonly* har standardvärdet ``True``.",
+    "proposal": "Exakt som :class:`Parser`, förutom att *headersonly* har standardvärdet ``True``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:22c4a42da3693266734da4198f4c6fa3:l:sv",
+    "source": "Since creating a message object structure from a string or a file object is such a common task, four functions are provided as a convenience.  They are available in the top-level :mod:`email` package namespace.",
+    "previous": "Eftersom det är en vanlig uppgift att skapa en meddelandeobjektstruktur från en sträng eller ett filobjekt, finns det fyra funktioner som en bekvämlighet.  De är tillgängliga i toppnivån :mod:`email` package namespace.",
+    "proposal": "Eftersom det är vanligt att skapa en meddelandeobjektstruktur från en sträng eller ett filobjekt finns fyra hjälpfunktioner. De är tillgängliga i namnrymden för paketet :mod:`email` på toppnivå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:dcd2de4fc18cbf432a22ce002ef21522:l:sv",
+    "source": "Return a message object structure from a :term:`bytes-like object`.  This is equivalent to ``BytesParser().parsebytes(s)``.  Optional *_class* and *policy* are interpreted as with the :class:`~email.parser.BytesParser` class constructor.",
+    "previous": "Returnerar en meddelandeobjektstruktur från ett :term:`bytesliknande objekt`.  Detta är likvärdigt med ``BytesParser().parsebytes(s)``.  Valfria *_class* och *policy* tolkas som med :class:`~email.parser.BytesParser` klasskonstruktören.",
+    "proposal": "Returnera en meddelandeobjektstruktur från ett :term:`bytes-like object`. Detta motsvarar ``BytesParser().parsebytes(s)``. De valfria argumenten *_class* och *policy* tolkas som i konstruktören för :class:`~email.parser.BytesParser`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:8c34b98be87a4a0c4832e92a143a809a:l:sv",
+    "source": "Return a message object structure tree from an open binary :term:`file object`.  This is equivalent to ``BytesParser().parse(fp)``.  *_class* and *policy* are interpreted as with the :class:`~email.parser.BytesParser` class constructor.",
+    "previous": "Returnerar ett strukturträd för meddelandeobjekt från ett öppet binärt :term:`filobjekt`.  Detta är likvärdigt med ``BytesParser().parse(fp)``.  *_class* och *policy* tolkas som med :class:`~email.parser.BytesParser` klasskonstruktören.",
+    "proposal": "Returnera ett träd av meddelandeobjekt från ett öppet binärt :term:`file object`. Detta motsvarar ``BytesParser().parse(fp)``. *_class* och *policy* tolkas som i konstruktören för :class:`~email.parser.BytesParser`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
