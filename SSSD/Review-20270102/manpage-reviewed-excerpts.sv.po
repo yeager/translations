@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: sssd-docs 2.3.0\n"
 "Report-Msgid-Bugs-To: sssd-devel@redhat.com\n"
 "POT-Creation-Date: 2026-12-21 17:22+0000\n"
-"PO-Revision-Date: 2027-01-02 11:19+0000\n"
+"PO-Revision-Date: 2027-01-02 11:26+0000\n"
 "Last-Translator: Daniel Nylander <po@danielnylander.se>\n"
 "Language-Team: Swedish <https://translate.fedoraproject.org/projects/sssd/sssd-manpage-master/sv/>\n"
 "Language: sv\n"
@@ -543,6 +543,96 @@ msgstr ""
 "ytterligare LDAP-grupperna för de lokala användarna."
 
 #. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap.5.xml:1847
+msgid ""
+"How many seconds SSSD will wait between executing a full refresh of sudo "
+"rules (which downloads all rules that are stored on the server)."
+msgstr ""
+"Anger hur många sekunder SSSD väntar mellan fullständiga uppdateringar av "
+"sudo-reglerna, då alla regler som lagras på servern hämtas."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap.5.xml:1881
+msgid ""
+"<emphasis>Note:</emphasis> the highest USN value can be updated by three "
+"tasks: 1) By sudo full and smart refresh (if updated rules are found), 2) by"
+" enumeration of users and groups (if enabled and updated users or groups are"
+" found) and 3) by reconnecting to the server (by default every 15 minutes, "
+"see <emphasis>ldap_connection_expire_timeout</emphasis>)."
+msgstr ""
+"<emphasis>Obs:</emphasis> Det högsta USN-värdet kan uppdateras av tre "
+"åtgärder: 1) genom fullständig och smart sudo-uppdatering (om uppdaterade "
+"regler hittas), 2) genom uppräkning av användare och grupper (om funktionen "
+"är aktiverad och uppdaterade användare eller grupper hittas) och 3) genom "
+"återanslutning till servern (som standard var 15:e minut; se "
+"<emphasis>ldap_connection_expire_timeout</emphasis>)."
+
+#. type: Content of: <reference><refentry><refsect1><para>
+#: sssd-ldap.5.xml:2141
+msgid ""
+"The following example assumes that SSSD is correctly configured and to use "
+"the ldap_access_order=lockout."
+msgstr ""
+"Följande exempel förutsätter att SSSD är korrekt konfigurerat och använder "
+"ldap_access_order=lockout."
+
+#. type: Content of: <reference><refentry><refsect1><para>
+#: sssd-ldap.5.xml:2163
+msgid ""
+"The descriptions of some of the configuration options in this manual page "
+"are based on the <citerefentry> <refentrytitle>ldap.conf</refentrytitle> "
+"<manvolnum>5</manvolnum> </citerefentry> manual page from the OpenLDAP 2.4 "
+"distribution."
+msgstr ""
+"Beskrivningarna av några av konfigurationsalternativen på den här "
+"manualsidan bygger på manualsidan <citerefentry> "
+"<refentrytitle>ldap.conf</refentrytitle> <manvolnum>5</manvolnum> "
+"</citerefentry> i OpenLDAP 2.4-distributionen."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><variablelist><varlistentry><listitem><para>
+#: pam_sss.8.xml:98
+msgid ""
+"The argument use_first_pass forces the module to use a previous stacked "
+"modules password and will never prompt the user - if no password is "
+"available or the password is not appropriate, the user will be denied "
+"access."
+msgstr ""
+"Argumentet use_first_pass tvingar modulen att använda lösenordet från en "
+"tidigare modul i stacken utan att fråga användaren. Om inget lösenord finns "
+"tillgängligt eller om lösenordet är olämpligt nekas användaren åtkomst."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><variablelist><varlistentry><listitem><para>
+#: pam_sss.8.xml:109
+msgid ""
+"When password changing enforce the module to set the new password to the one"
+" provided by a previously stacked password module."
+msgstr ""
+"Vid en lösenordsändring måste modulen använda det nya lösenord som en "
+"tidigare lösenordsmodul i stacken har tillhandahållit."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><variablelist><varlistentry><listitem><para>
+#: pam_sss.8.xml:185
+msgid ""
+"The current use case are login managers which can monitor a Smartcard reader"
+" for card events. In case a Smartcard is inserted the login manager will "
+"call a PAM stack which includes a line like <placeholder "
+"type=\"programlisting\" id=\"0\"/> In this case SSSD will try to determine "
+"the user name based on the content of the Smartcard, returns it to pam_sss "
+"which will finally put it on the PAM stack."
+msgstr ""
+"Det huvudsakliga användningsfallet är inloggningshanterare som kan övervaka "
+"händelser i en smartkortsläsare. När ett smartkort sätts in anropar "
+"inloggningshanteraren en PAM-stack som innehåller en rad som <placeholder "
+"type=\"programlisting\" id=\"0\"/> I det här fallet försöker SSSD fastställa"
+" användarnamnet utifrån smartkortets innehåll och returnerar det till "
+"pam_sss, som lägger det på PAM-stacken."
+
+#. type: Content of:
 #. <reference><refentry><refsect1><variablelist><varlistentry><listitem><para>
 #: pam_sss.8.xml:300
 msgid ""
@@ -705,6 +795,17 @@ msgstr ""
 "behöver du ställa in det på både klienten och SSSD på servern."
 
 #. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap.5.xml:1777
+msgid ""
+"Switches on libldap debugging with the given level.  The libldap debug "
+"messages will be written independent of the general debug_level."
+msgstr ""
+"Aktiverar felsökning av libldap på den angivna nivån. "
+"Felsökningsmeddelandena från libldap skrivs oberoende av den allmänna "
+"inställningen debug_level."
+
+#. type: Content of:
 #. <reference><refentry><refsect1><variablelist><varlistentry><listitem><para>
 #: pam_sss_gss.8.xml:122
 msgid ""
@@ -832,6 +933,18 @@ msgstr ""
 
 #. type: Content of:
 #. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap.5.xml:1796
+msgid ""
+"Turns on requesting and relying on the server-side password policy controls."
+" Disabling this allows interacting with services which send back invalid "
+"ppolicy extension."
+msgstr ""
+"Aktiverar begäran om och användning av lösenordspolicykontroller på "
+"serversidan. Om alternativet inaktiveras går det att kommunicera med "
+"tjänster som returnerar ett ogiltigt ppolicy-tillägg."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
 #: sssd.conf.5.xml:2762
 msgid ""
 "Feature is only supported for domains with id_provider = ldap or id_provider"
@@ -903,6 +1016,26 @@ msgstr ""
 "om det inte finns några återstående inloggningar under fristen.  Beroende på"
 " typen och konfigurationen av LDAP-servern kan lösenordsändringen misslyckas"
 " eftersom en autentiserad bindning inte är möjlig."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><variablelist><varlistentry><listitem><para>
+#: pam_sss.8.xml:261
+msgid ""
+"By default the chauthtok PAM action will short-circuit to returning "
+"PAM_SUCCESS when pam_sss.so is invoked by root user."
+msgstr ""
+"Som standard returnerar PAM-åtgärden chauthtok omedelbart PAM_SUCCESS när "
+"pam_sss.so anropas av root."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><variablelist><varlistentry><listitem><para>
+#: pam_sss.8.xml:266
+msgid ""
+"This option disables this behavior allowing to change auth tokens when "
+"running as root."
+msgstr ""
+"Det här alternativet inaktiverar detta beteende och gör det möjligt att "
+"ändra autentiseringstoken när processen körs som root."
 
 #. type: Content of: <reference><refentry><refsect1><title>
 #: sssd.conf.5.xml:108
