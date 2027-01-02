@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:ce8d73d83e87e0a5f11b51e2feefbb37:l:sv",
+    "source": "A manager returned by :func:`Manager` will support types :class:`list`, :class:`dict`, :class:`set`, :class:`~managers.Namespace`, :class:`Lock`, :class:`RLock`, :class:`Semaphore`, :class:`BoundedSemaphore`, :class:`Condition`, :class:`Event`, :class:`Barrier`, :class:`Queue`, :class:`Value` and :class:`Array`.  For example, ::",
+    "previous": "En manager som returneras av :func:`Manager` kommer att stödja typerna :class:`list`, :class:`dict`, :class:`set`, :class:`~managers.Namespace`, :class:`Lock`, :class:`RLock`, :class:`Semaphore`, :class:`BoundedSemaphore`, :class:`Condition`, :class:`Event`, :class:`Barrier`, :class:`Queue`, :class:`Value` och :class:`Array`.  Till exempel ::",
+    "proposal": "En manager som returneras av :func:`Manager` kommer att stödja typerna :class:`list`, :class:`dict`, :class:`set`, :class:`~managers.Namespace`, :class:`Lock`, :class:`RLock`, :class:`Semaphore`, :class:`BoundedSemaphore`, :class:`Condition`, :class:`Event`, :class:`Barrier`, :class:`Queue`, :class:`Value` och :class:`Array`.  Till exempel ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:b4628038a04e8ced5cf54828f20f6bfa:l:sv",
+    "source": "Server process managers are more flexible than using shared memory objects because they can be made to support arbitrary object types.  Also, a single manager can be shared by processes on different computers over a network. They are, however, slower than using shared memory.",
+    "previous": "Serverprocesshanterare är mer flexibla än delade minnesobjekt eftersom de kan göras så att de stöder godtyckliga objekttyper.  Dessutom kan en enda hanterare delas av processer på olika datorer över ett nätverk. De är dock långsammare än om man använder delat minne.",
+    "proposal": "Hanterare för serverprocesser är mer flexibla än delade minnesobjekt eftersom de kan få stöd för godtyckliga objekttyper. Dessutom kan processer på olika datorer dela en och samma hanterare över ett nätverk. De är dock långsammare än delat minne.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:c438c963796354b42ac7cd67b2d9e850:l:sv",
+    "source": "Using a pool of workers",
+    "previous": "Använda en pool av arbetstagare",
+    "proposal": "Använda en pool av arbetsprocesser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:ae6373021fe3ff599094a8e5801171a9:l:sv",
+    "source": "The :class:`~multiprocessing.pool.Pool` class represents a pool of worker processes.  It has methods which allows tasks to be offloaded to the worker processes in a few different ways.",
+    "previous": "Klassen :class:`~multiprocessing.pool.Pool` representerar en pool av arbetsprocesser.  Den har metoder som gör det möjligt att avlasta uppgifter till arbetsprocesserna på några olika sätt.",
+    "proposal": "Klassen :class:`~multiprocessing.pool.Pool` representerar en pool av arbetsprocesser. Dess metoder gör det möjligt att fördela uppgifter till arbetsprocesserna på flera olika sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:8c292bd00957271ecc1d292ce9b01647:l:sv",
+    "source": "For example::",
+    "previous": "Till exempel::",
+    "proposal": "Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:aceb5ac61f8c98c9ad2fe00a51b8f212:l:sv",
+    "source": "from multiprocessing import Pool, TimeoutError\nimport time\nimport os\n\ndef f(x):\n    return x*x\n\nif __name__ == '__main__':\n    # start 4 worker processes\n    with Pool(processes=4) as pool:\n\n        # print \"[0, 1, 4,..., 81]\"\n        print(pool.map(f, range(10)))\n\n        # print same numbers in arbitrary order\n        for i in pool.imap_unordered(f, range(10)):\n            print(i)\n\n        # evaluate \"f(20)\" asynchronously\n        res = pool.apply_async(f, (20,))      # runs in *only* one process\n        print(res.get(timeout=1))             # prints \"400\"\n\n        # evaluate \"os.getpid()\" asynchronously\n        res = pool.apply_async(os.getpid, ()) # runs in *only* one process\n        print(res.get(timeout=1))             # prints the PID of that process\n\n        # launching multiple evaluations asynchronously *may* use more processes\n        multiple_results = [pool.apply_async(os.getpid, ()) for i in range(4)]\n        print([res.get(timeout=1) for res in multiple_results])\n\n        # make a single worker sleep for 10 seconds\n        res = pool.apply_async(time.sleep, (10,))\n        try:\n            print(res.get(timeout=1))\n        except TimeoutError:\n            print(\"We lacked patience and got a multiprocessing.TimeoutError\")\n\n        print(\"For the moment, the pool remains available for more work\")\n\n    # exiting the 'with'-block has stopped the pool\n    print(\"Now the pool is closed and no longer available\")",
+    "previous": "from multiprocessing import Pool, TimeoutError\nimportera tid\nimportera os\n\ndef f(x):\n    returnerar x*x\n\nif __name__ == '__main__':\n    # starta 4 arbetsprocesser\n    med Pool(processer=4) som pool:\n\n        # print \"[0, 1, 4,..., 81]\"\n        print(pool.map(f, range(10))))\n\n        # skriva ut samma nummer i godtycklig ordning\n        for i in pool.imap_unordered(f, range(10)):\n            print(i)\n\n        # utvärdera \"f(20)\" asynkront\n        res = pool.apply_async(f, (20,))      # körs i *endast* en process\n        print(res.get(timeout=1))             # skriver ut \"400\"\n\n        # utvärdera \"os.getpid()\" asynkront\n        res = pool.apply_async(os.getpid, ()) # körs i *enbart* en process\n        print(res.get(timeout=1))             # skriver ut PID för den processen\n\n        # att starta flera utvärderingar asynkront *kan* använda fler processer\n        multiple_results = [pool.apply_async(os.getpid, ()) for i in range(4)]\n        print([res.get(timeout=1) for res in multiple_results])\n\n        # låt en enda arbetare sova i 10 sekunder\n        res = pool.apply_async(time.sleep, (10,))\n        försök:\n            print(res.get(timeout=1))\n        except TimeoutError:\n            print(\"Vi saknade tålamod och fick ett multiprocessing.TimeoutError\")\n\n        print(\"För tillfället är poolen fortfarande tillgänglig för mer arbete\")\n\n    # när du lämnar 'with'-blocket har poolen stoppats\n    print(\"Nu är poolen stängd och inte längre tillgänglig\")",
+    "proposal": "from multiprocessing import Pool, TimeoutError\nimport time\nimport os\n\ndef f(x):\n    return x*x\n\nif __name__ == '__main__':\n    # start 4 worker processes\n    with Pool(processes=4) as pool:\n\n        # print \"[0, 1, 4,..., 81]\"\n        print(pool.map(f, range(10)))\n\n        # print same numbers in arbitrary order\n        for i in pool.imap_unordered(f, range(10)):\n            print(i)\n\n        # evaluate \"f(20)\" asynchronously\n        res = pool.apply_async(f, (20,))      # runs in *only* one process\n        print(res.get(timeout=1))             # prints \"400\"\n\n        # evaluate \"os.getpid()\" asynchronously\n        res = pool.apply_async(os.getpid, ()) # runs in *only* one process\n        print(res.get(timeout=1))             # prints the PID of that process\n\n        # launching multiple evaluations asynchronously *may* use more processes\n        multiple_results = [pool.apply_async(os.getpid, ()) for i in range(4)]\n        print([res.get(timeout=1) for res in multiple_results])\n\n        # make a single worker sleep for 10 seconds\n        res = pool.apply_async(time.sleep, (10,))\n        try:\n            print(res.get(timeout=1))\n        except TimeoutError:\n            print(\"We lacked patience and got a multiprocessing.TimeoutError\")\n\n        print(\"For the moment, the pool remains available for more work\")\n\n    # exiting the 'with'-block has stopped the pool\n    print(\"Now the pool is closed and no longer available\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:8cff3658ba573dcca21af335950f3ba7:l:sv",
+    "source": "Note that the methods of a pool should only ever be used by the process which created it.",
+    "previous": "Observera att metoderna i en pool endast ska användas av den process som skapade den.",
+    "proposal": "Observera att metoderna i en pool endast ska användas av den process som skapade den.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:3aef1290611931ef6980a5c663aafc60:l:sv",
+    "source": "Functionality within this package requires that the ``__main__`` module be importable by the children. This is covered in :ref:`multiprocessing-programming` however it is worth pointing out here. This means that some examples, such as the :class:`multiprocessing.pool.Pool` examples will not work in the interactive interpreter. For example::",
+    "previous": "Funktionalitet inom detta paket kräver att modulen ``__main__`` kan importeras av underordnade program. Detta behandlas i :ref:`multiprocessing-programming` men det är värt att påpeka här. Detta innebär att vissa exempel, såsom :class:`multiprocessing.pool.Pool` exemplen inte kommer att fungera i den interaktiva tolken. Till exempel::",
+    "proposal": "Funktioner i det här paketet kräver att barnprocesserna kan importera modulen ``__main__``. Detta behandlas i :ref:`multiprocessing-programming`, men det är värt att påpeka här. Det innebär att vissa exempel, till exempel exemplen för :class:`multiprocessing.pool.Pool`, inte fungerar i den interaktiva tolken. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:f8699ff80ab05973e295eede7ccce460:l:sv",
+    "source": ">>> from multiprocessing import Pool\n>>> p = Pool(5)\n>>> def f(x):\n...     return x*x\n...\n>>> with p:\n...     p.map(f, [1,2,3])\nProcess PoolWorker-1:\nProcess PoolWorker-2:\nProcess PoolWorker-3:\nTraceback (most recent call last):\nTraceback (most recent call last):\nTraceback (most recent call last):\nAttributeError: Can't get attribute 'f' on <module '__main__' (<class '_frozen_importlib.BuiltinImporter'>)>\nAttributeError: Can't get attribute 'f' on <module '__main__' (<class '_frozen_importlib.BuiltinImporter'>)>\nAttributeError: Can't get attribute 'f' on <module '__main__' (<class '_frozen_importlib.BuiltinImporter'>)>",
+    "previous": ">>> from multiprocessing import Pool\n>>> p = Pool(5)\n>>> def f(x):\n... returnera x*x\n...\n>>> med p:\n... p.map(f, [1,2,3])\nProcess PoolWorker-1:\nProcess PoolWorker-2:\nProcess PoolWorker-3:\nTraceback (senaste anropet senast):\nTraceback (senaste anropet senast):\nTraceback (senaste anropet senast):\nAttributeError: Kan inte hämta attributet 'f' på <modulen '__main__' (<klassen '_frozen_importlib.BuiltinImporter'>)>\nAttributFel: Kan inte få attributet 'f' på <modul '__main__' (<klass '_frozen_importlib.BuiltinImporter'>)>\nAttributFel: Kan inte hämta attributet 'f' på <modul '__main__' (<klass '_frozen_importlib.BuiltinImporter'>)>",
+    "proposal": ">>> from multiprocessing import Pool\n>>> p = Pool(5)\n>>> def f(x):\n...     return x*x\n...\n>>> with p:\n...     p.map(f, [1,2,3])\nProcess PoolWorker-1:\nProcess PoolWorker-2:\nProcess PoolWorker-3:\nTraceback (most recent call last):\nTraceback (most recent call last):\nTraceback (most recent call last):\nAttributeError: Can't get attribute 'f' on <module '__main__' (<class '_frozen_importlib.BuiltinImporter'>)>\nAttributeError: Can't get attribute 'f' on <module '__main__' (<class '_frozen_importlib.BuiltinImporter'>)>\nAttributeError: Can't get attribute 'f' on <module '__main__' (<class '_frozen_importlib.BuiltinImporter'>)>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:ad833afb4b1f2fb32a7c085be1c829e5:l:sv",
+    "source": "(If you try this it will actually output three full tracebacks interleaved in a semi-random fashion, and then you may have to stop the parent process somehow.)",
+    "previous": "(Om du försöker detta kommer det faktiskt att matas ut tre fullständiga spårningar som är sammanflätade på ett halvt slumpmässigt sätt, och då kanske du måste stoppa den överordnade processen på något sätt)",
+    "proposal": "(Om du försöker detta kommer det faktiskt att matas ut tre fullständiga spårningar som är sammanflätade på ett halvt slumpmässigt sätt, och då kanske du måste stoppa den överordnade processen på något sätt)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:3dd42bfc8345e82c43b4a40a3426ec49:l:sv",
+    "source": "Reference",
+    "previous": "Referens",
+    "proposal": "Referens",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:009264fea642fa83e483c67e0cfdad11:l:sv",
+    "source": ":class:`Process` and exceptions",
+    "previous": ":klass:`Process` och undantag",
+    "proposal": ":class:`Process` och undantag",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:8842f758af276f033dcc36b4e8c1cb2f:l:sv",
+    "source": "Process objects represent activity that is run in a separate process. The :class:`Process` class has equivalents of all the methods of :class:`threading.Thread`.",
+    "previous": "Processobjekt representerar aktivitet som körs i en separat process. Klassen :class:`Process` har motsvarigheter till alla metoder i :class:`threading.Thread`.",
+    "proposal": "Processobjekt representerar aktivitet som körs i en separat process. Klassen :class:`Process` har motsvarigheter till alla metoder i :class:`threading.Thread`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:70379df2bafff88c9fe9fe04fc08c3bc:l:sv",
+    "source": "The constructor should always be called with keyword arguments. *group* should always be ``None``; it exists solely for compatibility with :class:`threading.Thread`.  *target* is the callable object to be invoked by the :meth:`run` method.  It defaults to ``None``, meaning nothing is called. *name* is the process name (see :attr:`name` for more details). *args* is the argument tuple for the target invocation.  *kwargs* is a dictionary of keyword arguments for the target invocation.  If provided, the keyword-only *daemon* argument sets the process :attr:`daemon` flag to ``True`` or ``False``.  If ``None`` (the default), this flag will be inherited from the creating process.",
+    "previous": "Konstruktorn ska alltid anropas med nyckelordsargument. *group* bör alltid vara ``None``; den existerar enbart för kompatibilitet med :class:`threading.Thread`.  *target* är det anropsbara objekt som skall anropas av :meth:`run`-metoden.  Standardvärdet är ``None``, vilket betyder att ingenting anropas. *name* är processnamnet (se :attr:`name` för mer information). *args* är argumenttupeln för målinkallningen.  *kwargs* är en ordbok med nyckelordsargument för målanropet.  Om det tillhandahålls sätter det enda nyckelordsargumentet *daemon* processens flagga :attr:`daemon` till ``True`` eller ``False``.  Om ``None`` (standard), kommer denna flagga att ärvas från den skapande processen.",
+    "proposal": "Konstruktorn ska alltid anropas med nyckelordsargument. *group* ska alltid vara ``None``. Det finns enbart för kompatibilitet med :class:`threading.Thread`. *target* är det anropsbara objekt som metoden :meth:`run` ska anropa. Standardvärdet är ``None``, vilket innebär att inget anropas. *name* är processens namn (se :attr:`name` för mer information). *args* är argumenttupeln för anropet av målfunktionen. *kwargs* är en ordbok med nyckelordsargument för anropet. Om det anges sätter nyckelordsargumentet *daemon* processens :attr:`daemon`-flagga till ``True`` eller ``False``. Om värdet är ``None`` (standard) ärvs flaggan från processen som skapar den.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:17e8032fa5c5ede2dc70af246b4d49ec:l:sv",
+    "source": "By default, no arguments are passed to *target*. The *args* argument, which defaults to ``()``, can be used to specify a list or tuple of the arguments to pass to *target*.",
+    "previous": "Som standard skickas inga argument till *target*. Argumentet *args*, som som standard är ``()``, kan användas för att ange en lista eller tupel av de argument som ska skickas till *target*.",
+    "proposal": "Som standard skickas inga argument till *target*. Argumentet *args*, som som standard är ``()``, kan användas för att ange en lista eller tupel av de argument som ska skickas till *target*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:87bdf435a1c9c8bb1317cd3ff54eb8bc:l:sv",
+    "source": "If a subclass overrides the constructor, it must make sure it invokes the base class constructor (``super().__init__()``) before doing anything else to the process.",
+    "previous": "Om en subklass åsidosätter konstruktorn måste den se till att den anropar basklassens konstruktor (``super().__init__()``) innan den gör något annat med processen.",
+    "proposal": "Om en subklass åsidosätter konstruktorn måste den se till att den anropar basklassens konstruktor (``super().__init__()``) innan den gör något annat med processen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:74bece6588a4817c70fa9d5b40fdcdfd:l:sv",
+    "source": "In general, all arguments to :class:`Process` must be picklable.  This is frequently observed when trying to create a :class:`Process` or use a :class:`concurrent.futures.ProcessPoolExecutor` from a REPL with a locally defined *target* function.",
+    "previous": "I allmänhet måste alla argument till :class:`Process` vara plockbara.  Detta observeras ofta när man försöker skapa en :class:`Process` eller använda en :class:`concurrent.futures.ProcessPoolExecutor` från en REPL med en lokalt definierad *target*-funktion.",
+    "proposal": "I allmänhet måste alla argument till :class:`Process` kunna serialiseras med :mod:`pickle`. Detta märks ofta när man försöker skapa en :class:`Process` eller använda en :class:`concurrent.futures.ProcessPoolExecutor` från en REPL med en lokalt definierad *target*-funktion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:67e81ffb6226e6625474baa0d1aad39f:l:sv",
+    "source": "Passing a callable object defined in the current REPL session causes the child process to die via an uncaught :exc:`AttributeError` exception when starting as *target* must have been defined within an importable module in order to be loaded during unpickling.",
+    "previous": "Att skicka ett anropsbart objekt som definierats i den aktuella REPL-sessionen gör att barnprocessen dör via ett icke fångat :exc:`AttributeError`-undantag när den startas eftersom *target* måste ha definierats i en importerbar modul för att kunna laddas under unpickling.",
+    "proposal": "Om ett anropsbart objekt som definierats i den aktuella REPL-sessionen skickas som *target* avslutas barnprocessen vid start med ett ohanterat :exc:`AttributeError`-undantag. Objektet måste ha definierats i en importerbar modul för att kunna läsas in vid deserialisering.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:3de4594cda07dcff6c27eb69b2f876a8:l:sv",
+    "source": "Example of this uncatchable error from the child::",
+    "previous": "Exempel på detta oavhjälpliga fel från barnet::",
+    "proposal": "Exempel på detta ohanterbara fel i barnprocessen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:8141e0f56f0fed733a63aa5803d52a27:l:sv",
+    "source": ">>> import multiprocessing as mp\n>>> def knigit():\n...     print(\"Ni!\")\n...\n>>> process = mp.Process(target=knigit)\n>>> process.start()\n>>> Traceback (most recent call last):\n  File \".../multiprocessing/spawn.py\", line ..., in spawn_main\n  File \".../multiprocessing/spawn.py\", line ..., in _main\nAttributeError: module '__main__' has no attribute 'knigit'\n>>> process\n<SpawnProcess name='SpawnProcess-1' pid=379473 parent=378707 stopped exitcode=1>",
+    "previous": ">>> importera multiprocessing som mp\n>>> def knigit():\n... print(\"Ni!\")\n...\n>>> process = mp.process(mål=knigit)\n>>> process.start()\n>>> Traceback (senaste anropet senast):\n  Fil \".../multiprocessing/spawn.py\", rad ..., i spawn_main\n  Fil \".../multiprocessing/spawn.py\", rad ..., i _main\nAttributeError: modulen '__main__' har inget attribut 'knigit'\n>>> process\n<SpawnProcess name='SpawnProcess-1' pid=379473 parent=378707 stopped exitcode=1>",
+    "proposal": ">>> import multiprocessing as mp\n>>> def knigit():\n...     print(\"Ni!\")\n...\n>>> process = mp.Process(target=knigit)\n>>> process.start()\n>>> Traceback (most recent call last):\n  File \".../multiprocessing/spawn.py\", line ..., in spawn_main\n  File \".../multiprocessing/spawn.py\", line ..., in _main\nAttributeError: module '__main__' has no attribute 'knigit'\n>>> process\n<SpawnProcess name='SpawnProcess-1' pid=379473 parent=378707 stopped exitcode=1>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:e05650bd06020295f9348ee321ff9859:l:sv",
+    "source": "See :ref:`multiprocessing-programming-spawn`.  While this restriction is not true if using the ``\"fork\"`` start method, as of Python ``3.14`` that is no longer the default on any platform.  See :ref:`multiprocessing-start-methods`. See also :gh:`132898`.",
+    "previous": "Se :ref:`multiprocessing-programming-spawn`.  Även om denna begränsning inte är sann om man använder startmetoden ``\"fork\"``, så är den inte längre standard på någon plattform från och med Python ``3.14``.  Se :ref:``multiprocessing-start-methods``. Se även :gh:`132898`.",
+    "proposal": "Se :ref:`multiprocessing-programming-spawn`. Begränsningen gäller inte om startmetoden ``\"fork\"`` används, men från och med Python ``3.14`` är den inte längre standard på någon plattform. Se :ref:`multiprocessing-start-methods`. Se även :gh:`132898`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:8af25c527e3aa9cfde76fa269952323c:l:sv",
+    "source": "Added the *daemon* parameter.",
+    "previous": "Parametern *daemon* har lagts till.",
+    "proposal": "Parametern *daemon* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:d955db5b357f4f3df2c04245e85f19fe:l:sv",
+    "source": "Method representing the process's activity.",
+    "previous": "Metod som representerar processens aktivitet.",
+    "proposal": "Metod som representerar processens aktivitet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:adae32fd4c110c9ab80a0bf39b574660:l:sv",
+    "source": "You may override this method in a subclass.  The standard :meth:`run` method invokes the callable object passed to the object's constructor as the target argument, if any, with sequential and keyword arguments taken from the *args* and *kwargs* arguments, respectively.",
+    "previous": "Du kan åsidosätta denna metod i en subklass.  Standardmetoden :meth:`run` anropar det anropsbara objekt som skickats till objektets konstruktör som målargument, om något, med sekventiella argument och nyckelordsargument som hämtas från argumenten *args* respektive *kwargs*.",
+    "proposal": "Du kan åsidosätta denna metod i en subklass.  Standardmetoden :meth:`run` anropar det anropsbara objekt som skickats till objektets konstruktör som målargument, om något, med sekventiella argument och nyckelordsargument som hämtas från argumenten *args* respektive *kwargs*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:aafe469b6138a1d4e698ee1dab129d86:l:sv",
+    "source": "Using a list or tuple as the *args* argument passed to :class:`Process` achieves the same effect.",
+    "previous": "Samma effekt uppnås genom att använda en lista eller tupel som *args*-argument i :class:`Process`.",
+    "proposal": "Samma effekt uppnås genom att använda en lista eller tupel som *args*-argument i :class:`Process`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:8cd6818de3de706493f56e954533e993:l:sv",
+    "source": "Example::",
+    "previous": "Exempel::",
+    "proposal": "Exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:8c6477c00bf054bd6b6556d62e71ca17:l:sv",
+    "source": ">>> from multiprocessing import Process\n>>> p = Process(target=print, args=[1])\n>>> p.run()\n1\n>>> p = Process(target=print, args=(1,))\n>>> p.run()\n1",
+    "previous": ">>> från multiprocessing import Process\n>>> p = Process(mål=utskrift, args=[1])\n>>> p.run()\n1\n>>> p = Process(mål=utskrift, args=(1,))\n>>> p.run()\n1",
+    "proposal": ">>> from multiprocessing import Process\n>>> p = Process(target=print, args=[1])\n>>> p.run()\n1\n>>> p = Process(target=print, args=(1,))\n>>> p.run()\n1",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:7d8628b1e14084528c63e04acb8e0b98:l:sv",
+    "source": "Start the process's activity.",
+    "previous": "Starta processens aktivitet.",
+    "proposal": "Starta processens aktivitet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:3a4f44bb088d3083a9308305ea5d9469:l:sv",
+    "source": "This must be called at most once per process object.  It arranges for the object's :meth:`run` method to be invoked in a separate process.",
+    "previous": "Detta måste anropas högst en gång per processobjekt.  Det ordnar så att objektets :meth:`run`-metod anropas i en separat process.",
+    "proposal": "Detta måste anropas högst en gång per processobjekt.  Det ordnar så att objektets :meth:`run`-metod anropas i en separat process.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:e8594dd05fab40971f75dffd6eaf674b:l:sv",
+    "source": "If the optional argument *timeout* is ``None`` (the default), the method blocks until the process whose :meth:`join` method is called terminates. If *timeout* is a positive number, it blocks at most *timeout* seconds. Note that the method returns ``None`` if its process terminates or if the method times out.  Check the process's :attr:`exitcode` to determine if it terminated.",
+    "previous": "Om det valfria argumentet *timeout* är ``None`` (standard) blockeras metoden tills den process vars :meth:`join`-metod anropas avslutas. Om *timeout* är ett positivt tal blockeras den i högst *timeout* sekunder. Observera att metoden returnerar ``None`` om dess process avslutas eller om metoden tidsbegränsas.  Kontrollera processens :attr:`exitcode` för att avgöra om den avslutades.",
+    "proposal": "Om det valfria argumentet *timeout* är ``None`` (standard) blockeras metoden tills den process vars :meth:`join`-metod anropas avslutas. Om *timeout* är ett positivt tal blockeras den i högst *timeout* sekunder. Observera att metoden returnerar ``None`` om dess process avslutas eller om metoden tidsbegränsas.  Kontrollera processens :attr:`exitcode` för att avgöra om den avslutades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:abcdedcce80c864061fa7812d9d9ec83:l:sv",
+    "source": "A process can be joined many times.",
+    "previous": "En process kan anslutas flera gånger.",
+    "proposal": "Man kan anropa join för en process flera gånger.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:d5700930cee4192f1b35acb4dc1b24d5:l:sv",
+    "source": "A process cannot join itself because this would cause a deadlock.  It is an error to attempt to join a process before it has been started.",
+    "previous": "En process kan inte ansluta sig till sig själv eftersom detta skulle orsaka ett dödläge.  Det är ett fel att försöka ansluta sig till en process innan den har startats.",
+    "proposal": "En process kan inte anropa join på sig själv eftersom det skulle orsaka ett dödläge. Det är ett fel att försöka anropa join på en process innan den har startats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:b551672c0dde34e57475c8827ace9df5:l:sv",
+    "source": "The process's name.  The name is a string used for identification purposes only.  It has no semantics.  Multiple processes may be given the same name.",
+    "previous": "Processens namn.  Namnet är en sträng som endast används i identifieringssyfte.  Det har ingen semantik.  Flera processer kan ges samma namn.",
+    "proposal": "Processens namn.  Namnet är en sträng som endast används i identifieringssyfte.  Det har ingen semantik.  Flera processer kan ges samma namn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:72fbc446ddd09ac71a8a06601a2cd492:l:sv",
+    "source": "The initial name is set by the constructor.  If no explicit name is provided to the constructor, a name of the form 'Process-N\\ :sub:`1`:N\\ :sub:`2`:...:N\\ :sub:`k`' is constructed, where each N\\ :sub:`k` is the N-th child of its parent.",
+    "previous": "Det initiala namnet sätts av konstruktören.  Om inget explicit namn anges till konstruktören, konstrueras ett namn av formen \"Process-N\\ :sub:`1`:N\\ :sub:`2`:...:N\\ :sub:`k`\", där varje N\\ :sub:`k` är det N:te barnet till sin förälder.",
+    "proposal": "Det initiala namnet sätts av konstruktören.  Om inget explicit namn anges till konstruktören, konstrueras ett namn av formen \"Process-N\\ :sub:`1`:N\\ :sub:`2`:...:N\\ :sub:`k`\", där varje N\\ :sub:`k` är det N:te barnet till sin förälder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:56aeaadd8723858eda19d71e946ad623:l:sv",
+    "source": "Return whether the process is alive.",
+    "previous": "Returnerar om processen är vid liv.",
+    "proposal": "Returnerar om processen är vid liv.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:691e4b08f5fac4bda94b675f4aecdf71:l:sv",
+    "source": "Roughly, a process object is alive from the moment the :meth:`start` method returns until the child process terminates.",
+    "previous": "Ett processobjekt är i princip vid liv från det ögonblick då metoden :meth:`start` returneras till dess att barnprocessen avslutas.",
+    "proposal": "Ett processobjekt är i princip vid liv från det ögonblick då metoden :meth:`start` returneras till dess att barnprocessen avslutas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:cb014f4b9d0b8b1c4c21510ca7228af4:l:sv",
+    "source": "The process's daemon flag, a Boolean value.  This must be set before :meth:`start` is called.",
+    "previous": "Processens daemonflagga, ett booleanskt värde.  Detta måste anges innan :meth:`start` anropas.",
+    "proposal": "Processens daemonflagga, ett booleanskt värde.  Detta måste anges innan :meth:`start` anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:a52413aa533e2ee49257af2849810a18:l:sv",
+    "source": "The initial value is inherited from the creating process.",
+    "previous": "Det initiala värdet ärvs från skapandeprocessen.",
+    "proposal": "Det initiala värdet ärvs från skapandeprocessen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:395e2d225b83fa2f51fbbaa72ee35088:l:sv",
+    "source": "When a process exits, it attempts to terminate all of its daemonic child processes.",
+    "previous": "När en process avslutas försöker den avsluta alla sina daemoniska underordnade processer.",
+    "proposal": "När en process avslutas försöker den avsluta alla sina daemoniska underordnade processer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:ed5afe6dc5eab65e70283814c68066b3:l:sv",
+    "source": "Note that a daemonic process is not allowed to create child processes. Otherwise a daemonic process would leave its children orphaned if it gets terminated when its parent process exits. Additionally, these are **not** Unix daemons or services, they are normal processes that will be terminated (and not joined) if non-daemonic processes have exited.",
+    "previous": "Observera att en daemonisk process inte får skapa underordnade processer. I annat fall skulle en daemonisk process lämna sina barn föräldralösa om den avslutas när dess föräldraprocess avslutas. Dessutom är detta **inte** Unix daemons eller tjänster, det är normala processer som kommer att avslutas (och inte anslutas) om icke-daemoniska processer har avslutats.",
+    "proposal": "Ett hanterarobjekt som returneras av :func:`Manager` styr en serverprocess som lagrar Python-objekt och låter andra processer manipulera dem med hjälp av proxyobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
