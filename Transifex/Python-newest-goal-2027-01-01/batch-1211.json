@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:b8907d82d5a9ee9b89ef7408daae253c:l:sv",
+    "source": "User code can define additional warning categories by subclassing one of the standard warning categories.  A warning category must always be a subclass of the :exc:`Warning` class.",
+    "previous": "Användarkod kan definiera ytterligare varningskategorier genom att subklassa en av standardvarningskategorierna.  En varningskategori måste alltid vara en subklass av klassen :exc:`Warning`.",
+    "proposal": "Användarkod kan definiera ytterligare varningskategorier genom att skapa en underklass till en av standardvarningskategorierna.  En varningskategori måste alltid vara en subklass av klassen :exc:`Warning`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:99cc1271ea65434f727b51352aee4e6c:l:sv",
+    "source": "The following warnings category classes are currently defined:",
+    "previous": "Följande klasser av varningskategorier är för närvarande definierade:",
+    "proposal": "Följande klasser av varningskategorier är för närvarande definierade:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:6788f67ae68b5aa5ad08d8129399bf81:l:sv",
+    "source": "Class",
+    "previous": "Klass",
+    "proposal": "Klass",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:d0042a700e9bdf79689d63ee6846dc0e:l:sv",
+    "source": "Description",
+    "previous": "Beskrivning",
+    "proposal": "Beskrivning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:b4fe2c265bc35fe4a72b9e5f7b545cb3:l:sv",
+    "source": "Base class for warnings about dubious runtime behavior.",
+    "previous": "Basklass för varningar om tvivelaktigt beteende under körtid.",
+    "proposal": "Basklass för varningar om tvivelaktigt beteende under körtid.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:13fb7316cab5c761bffbca02f3342571:l:sv",
+    "source": "Base class for warnings about deprecated features when those warnings are intended for end users of applications that are written in Python.",
+    "previous": "Basklass för varningar om föråldrade funktioner när dessa varningar är avsedda för slutanvändare av program som är skrivna i Python.",
+    "proposal": "Basklass för varningar om föråldrade funktioner när dessa varningar är avsedda för slutanvändare av program som är skrivna i Python.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:4ad377c2af829adfe75da68e4272a548:l:sv",
+    "source": "Base class for warnings related to Unicode.",
+    "previous": "Basklass för varningar relaterade till Unicode.",
+    "proposal": "Basklass för varningar relaterade till Unicode.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:bc9d2e658ea91ba67cef04574753253a:l:sv",
+    "source": "Base class for warnings related to :class:`bytes` and :class:`bytearray`.",
+    "previous": "Basklass för varningar relaterade till :class:`bytes` och :class:`bytearray`.",
+    "proposal": "Basklass för varningar relaterade till :class:`bytes` och :class:`bytearray`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:0d882e7d2597715f8c492c025b4964d5:l:sv",
+    "source": "Previously :exc:`DeprecationWarning` and :exc:`FutureWarning` were distinguished based on whether a feature was being removed entirely or changing its behaviour. They are now distinguished based on their intended audience and the way they're handled by the default warnings filters.",
+    "previous": "Tidigare skilde sig :exc:`DeprecationWarning` och :exc:`FutureWarning` åt baserat på om en funktion togs bort helt eller ändrade sitt beteende. De skiljer sig nu åt baserat på deras avsedda målgrupp och hur de hanteras av standardfiltren för varningar.",
+    "proposal": "Tidigare skilde sig :exc:`DeprecationWarning` och :exc:`FutureWarning` åt baserat på om en funktion togs bort helt eller ändrade sitt beteende. De skiljer sig nu åt baserat på deras avsedda målgrupp och hur de hanteras av standardfiltren för varningar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:18087f493f169f672896d7670f380f4b:l:sv",
+    "source": "The Warnings Filter",
+    "previous": "Filtret för varningar",
+    "proposal": "Filtret för varningar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:08df0924e5a6a567414f6a1b1ddc0c69:l:sv",
+    "source": "The warnings filter controls whether warnings are ignored, displayed, or turned into errors (raising an exception).",
+    "previous": "Filtret för varningar styr om varningar ska ignoreras, visas eller omvandlas till fel (skapa ett undantag).",
+    "proposal": "Filtret för varningar styr om varningar ska ignoreras, visas eller omvandlas till fel (ett undantag utlöses).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:3e6b72b4ed88e75c45e67f89efc30388:l:sv",
+    "source": "Conceptually, the warnings filter maintains an ordered list of filter specifications; any specific warning is matched against each filter specification in the list in turn until a match is found; the filter determines the disposition of the match.  Each entry is a tuple of the form (*action*, *message*, *category*, *module*, *lineno*), where:",
+    "previous": "Begreppsmässigt upprätthåller varningsfiltret en ordnad lista med filterspecifikationer; en specifik varning matchas mot varje filterspecifikation i listan i tur och ordning tills en matchning hittas; filtret avgör hur matchningen ska hanteras.  Varje post är en tupel av formen (*action*, *message*, *category*, *module*, *lineno*), där:",
+    "proposal": "Begreppsmässigt upprätthåller varningsfiltret en ordnad lista med filterspecifikationer; en specifik varning matchas mot varje filterspecifikation i listan i tur och ordning tills en matchning hittas; filtret avgör hur matchningen ska hanteras.  Varje post är en tupel av formen (*action*, *message*, *category*, *module*, *lineno*), där:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:2a47488f0b0c2c1e08db6b163582ec0f:l:sv",
+    "source": "*action* is one of the following strings:",
+    "previous": "*action* är en av följande strängar:",
+    "proposal": "*action* är en av följande strängar:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:acdb802bfc2b99b15d1782570285c427:l:sv",
+    "source": "Value",
+    "previous": "Värde",
+    "proposal": "Värde",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:4b0e3a93249710f6941a92864ee18e46:l:sv",
+    "source": "Disposition",
+    "previous": "Disposition",
+    "proposal": "Disposition",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:1777d5aea45de37cbc90a1776c443040:l:sv",
+    "source": "``\"default\"``",
+    "previous": "``\"standard\"``",
+    "proposal": "``\"default\"``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:467a93b11ab3c5a44d4b8bbc43698f36:l:sv",
+    "source": "print the first occurrence of matching warnings for each location (module + line number) where the warning is issued",
+    "previous": "skriva ut den första förekomsten av matchande varningar för varje plats (modul + radnummer) där varningen utfärdas",
+    "proposal": "skriva ut den första förekomsten av matchande varningar för varje plats (modul + radnummer) där varningen utfärdas",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:b746af60e1d6d70bd4bfa4c754c922e1:l:sv",
+    "source": "``\"error\"``",
+    "previous": "``\"fel\"``",
+    "proposal": "``\"error\"``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:b34e6aaa91ca5c3ba18649f7c80be1e5:l:sv",
+    "source": "turn matching warnings into exceptions",
+    "previous": "omvandla matchande varningar till undantag",
+    "proposal": "omvandla matchande varningar till undantag",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:290adb90b583e69f6c37c7d643948685:l:sv",
+    "source": "``\"ignore\"``",
+    "previous": "``\"ignorera\"``",
+    "proposal": "``\"ignore\"``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:f2cd049025d14e68570787ac519685c9:l:sv",
+    "source": "never print matching warnings",
+    "previous": "skriv aldrig ut matchande varningar",
+    "proposal": "skriv aldrig ut matchande varningar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:02635640fe8b90c48a273dff1a9c8352:l:sv",
+    "source": "``\"always\"``",
+    "previous": "``\"alltid\"``",
+    "proposal": "``\"always\"``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:5e574a1efec84e07c30f07f8af9fc306:l:sv",
+    "source": "always print matching warnings",
+    "previous": "alltid skriva ut matchande varningar",
+    "proposal": "alltid skriva ut matchande varningar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:9ecffee94a9d08c31798f9ae171d903f:l:sv",
+    "source": "``\"all\"``",
+    "previous": "``\"alla\"``",
+    "proposal": "``\"all\"``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:5d64201431b65fcc5ab71a1bde1d9d70:l:sv",
+    "source": "alias to \"always\"",
+    "previous": "alias till \"alltid\"",
+    "proposal": "alias för \"always\"",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:9ac6c841a189494da26dd65a30bdb43f:l:sv",
+    "source": "``\"module\"``",
+    "previous": "``\"modul\"``",
+    "proposal": "``\"module\"``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:cd081ad86f67de65aa5107facf5ec12c:l:sv",
+    "source": "print the first occurrence of matching warnings for each module where the warning is issued (regardless of line number)",
+    "previous": "skriva ut den första förekomsten av matchande varningar för varje modul där varningen utfärdas (oavsett radnummer)",
+    "proposal": "skriva ut den första förekomsten av matchande varningar för varje modul där varningen utfärdas (oavsett radnummer)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:b587fcb712aa015ac5ecfc5b274f972a:l:sv",
+    "source": "``\"once\"``",
+    "previous": "\"en gång\"",
+    "proposal": "``\"once\"``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:490e4d036048173edae01257e5441aa3:l:sv",
+    "source": "print only the first occurrence of matching warnings, regardless of location",
+    "previous": "skriv bara ut den första förekomsten av matchande varningar, oavsett plats",
+    "proposal": "skriv bara ut den första förekomsten av matchande varningar, oavsett plats",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:e1acf7042274ff55635e60d31da566d1:l:sv",
+    "source": "*category* is a class (a subclass of :exc:`Warning`) of which the warning category must be a subclass in order to match.",
+    "previous": "*category* är en klass (en subklass av :exc:`Warning`) som varningskategorin måste vara en subklass av för att matcha.",
+    "proposal": "*category* är en klass (en subklass av :exc:`Warning`) som varningskategorin måste vara en subklass av för att matcha.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:a3d0b021fcd358e6fba9d0e2d9407d32:l:sv",
+    "source": "*lineno* is an integer that the line number where the warning occurred must match, or ``0`` to match all line numbers.",
+    "previous": "*lineno* är ett heltal som det radnummer där varningen inträffade måste matcha, eller ``0`` för att matcha alla radnummer.",
+    "proposal": "*lineno* är ett heltal som det radnummer där varningen inträffade måste matcha, eller ``0`` för att matcha alla radnummer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:e1019450dd5682ae478f91f056ef20a9:l:sv",
+    "source": "Since the :exc:`Warning` class is derived from the built-in :exc:`Exception` class, to turn a warning into an error we simply raise ``category(message)``.",
+    "previous": "Eftersom klassen :exc:`Warning` är härledd från den inbyggda klassen :exc:`Exception` kan vi helt enkelt höja ``category(message)`` för att omvandla en varning till ett fel.",
+    "proposal": "Eftersom klassen :exc:`Warning` är härledd från den inbyggda klassen :exc:`Exception` kan vi helt enkelt utlösa ett undantag med ``category(message)`` för att omvandla en varning till ett fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:ed9d94c0a4a729ccc08760a8c3280811:l:sv",
+    "source": "If a warning is reported and doesn't match any registered filter then the \"default\" action is applied (hence its name).",
+    "previous": "Om en varning rapporteras och inte matchar något registrerat filter tillämpas \"standard\"-åtgärden (därav namnet).",
+    "proposal": "Om en varning rapporteras och inte matchar något registrerat filter tillämpas \"default\"-åtgärden (därav namnet).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:c240f9f49555107cc7672fe5f41f6701:l:sv",
+    "source": "Repeated Warning Suppression Criteria",
+    "previous": "Kriterier för undertryckande av upprepad varning",
+    "proposal": "Kriterier för undertryckande av upprepad varning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:5629f3578dba187d2eb67e3540543018:l:sv",
+    "source": "The filters that suppress repeated warnings apply the following criteria to determine if a warning is considered a repeat:",
+    "previous": "De filter som undertrycker upprepade varningar tillämpar följande kriterier för att avgöra om en varning anses vara upprepad:",
+    "proposal": "De filter som undertrycker upprepade varningar tillämpar följande kriterier för att avgöra om en varning anses vara upprepad:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:857ae0d26ce0906a2657574b398ff889:l:sv",
+    "source": "``\"default\"``: A warning is considered a repeat only if the (*message*, *category*, *module*, *lineno*) are all the same.",
+    "previous": "``\"standard\"``: En varning betraktas som en upprepning endast om (*message*, *category*, *module*, *lineno*) är identiska.",
+    "proposal": "``\"default\"``: En varning betraktas som en upprepning endast om (*message*, *category*, *module*, *lineno*) är identiska.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:ea66f7a9d2f86afbebfaadd3126c3544:l:sv",
+    "source": "``\"module\"``: A warning is considered a repeat if the (*message*, *category*, *module*) are the same, ignoring the line number.",
+    "previous": "``\"modul\"``: En varning betraktas som en upprepning om (*message*, *category*, *module*) är desamma, utan hänsyn till radnummer.",
+    "proposal": "``\"module\"``: En varning betraktas som en upprepning om (*message*, *category*, *module*) är desamma, utan hänsyn till radnummer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:277ceb974443b9047fac98fa9cd1b41f:l:sv",
+    "source": "``\"once\"``: A warning is considered a repeat if the (*message*, *category*) are the same, ignoring the module and line number.",
+    "previous": "``\"en gång\"``: En varning betraktas som en upprepning om (*meddelande*, *kategori*) är desamma, utan hänsyn till modul- och radnummer.",
+    "proposal": "``\"once\"``: En varning betraktas som en upprepning om (*message*, *category*) är desamma, utan hänsyn till modul- och radnummer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:5639758ec5e645fd7a7ba9aeb940bc7d:l:sv",
+    "source": "Describing Warning Filters",
+    "previous": "Beskrivning av varningsfilter",
+    "proposal": "Beskrivning av varningsfilter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--warnings:s:36fe6e1cd06e2d4ce828441fe3518800:l:sv",
+    "source": "Individual warnings filters are specified as a sequence of fields separated by colons::",
+    "previous": "Enskilda varningsfilter anges som en sekvens av fält åtskilda med kolon::",
+    "proposal": "Enskilda varningsfilter anges som en sekvens av fält åtskilda med kolon::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
