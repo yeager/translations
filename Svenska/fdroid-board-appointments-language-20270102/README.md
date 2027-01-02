@@ -1,7 +1,7 @@
 # F-Droid board appointments
 
-Reviewed all 22 entries in the 25 May 2025 announcement, including names, roles, dates and quoted statements. Five entries were revised for Swedish phrasing and punctuation.
+Reviewed all 23 entries against the English article. Revised six strings, including grammar, board terminology and quotation punctuation. Names and Markdown quotation markers are preserved.
 
-Full-catalog msgfmt and focused l10n-lint passed. Svlang, Hunspell, Swedish FOSS terminology and Swedish TM ran. Proper names and project terms flagged by Hunspell were retained.
+Full PO passes msgfmt. Focused PO passes l10n-lint after corrections. Hunspell, svlang, terminology and translation-memory results are included. Automated matches need human assessment.
 
-The updated full draft is website-posts.sv.po. Swedish website activation remains pending on Weblate.
+The full draft is in fdroid-weblate-po-upload-20270101. Swedish Weblate activation and upload remain pending.
