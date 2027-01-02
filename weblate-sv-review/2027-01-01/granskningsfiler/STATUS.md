@@ -94,3 +94,5 @@ Denna tabell ersätter äldre status för samma projekt ovan. Antalen gäller re
 23 792 av 23 792 poster i ögonblicksbilden genomgångna lokalt. Alla fem verktyg körda. 2 441 måltexter ändrades. Kompletta nativefiler finns för sju komponenter. För application, javascript och documentation finns rekonstruerade PO-filer som behöver jämföras med originalformatet. Filhämtning för dessa gav HTTP 423 efter väntan.
 
 Webbplatsfilen och legal köades i webbläsaren. Språkfilen avvisades med meddelandet att en uppladdning redan pågick. Vid kontroll före återstående import matchade hosted 75/80, languages 719/799, legal 229/251, website-crm 436/446 och website 1 028/1 029. En avvikelse utanför avsedda ändringar i website behöver undersökas. Publicering är ännu inte verifierad i sin helhet. Se weblate-review-checkpoint.tar.gz.
+
+RPGWorldApp fortsättning på saknade måltexter pågår. 115 av 3 969 unika saknade källtexter har gåtts igenom i ordning. Arbetsförslag finns i rpgworldapp-review-progress.tar.gz och är ännu inte publicerade som helfil.
