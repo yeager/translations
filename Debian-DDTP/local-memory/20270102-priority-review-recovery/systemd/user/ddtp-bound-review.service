@@ -1,0 +1,11 @@
+[Unit]
+Description=Compare hash-bound locally reviewed Swedish DDTP drafts separately
+[Service]
+Type=oneshot
+WorkingDirectory=/home/yeager/Dokument/ChatGPT/Ubuntu
+Environment=DDTP_MODEL_PRIORITY=background
+ExecStartPre=-/usr/bin/python3 -u /home/yeager/Dokument/ChatGPT/Ubuntu/ddtp_bind_followup_author_evidence.py
+ExecStartPre=-/usr/bin/python3 -u /home/yeager/Dokument/ChatGPT/Ubuntu/ddtp_bind_offline_direct_selected.py --apply
+ExecStart=/usr/bin/python3 -u /home/yeager/Dokument/ChatGPT/Ubuntu/ddtp_offline_review.py --mode compared
+Nice=10
+TimeoutStartSec=90min

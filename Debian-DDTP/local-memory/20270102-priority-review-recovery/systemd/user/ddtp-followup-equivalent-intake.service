@@ -1,0 +1,10 @@
+[Unit]
+Description=Queue independently reviewed DDTP follow-up drafts
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Dokument/ChatGPT/Ubuntu
+ExecStart=/usr/bin/python3 -u %h/Dokument/ChatGPT/Ubuntu/ddtp_intake_followup_equivalent.py --apply
+ExecStartPost=-/usr/bin/python3 -u %h/Dokument/ChatGPT/Ubuntu/ddtp_intake_direct_corrections.py --apply
+Nice=10
+TimeoutStartSec=20min

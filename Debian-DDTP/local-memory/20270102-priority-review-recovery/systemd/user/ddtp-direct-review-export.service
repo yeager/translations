@@ -1,0 +1,9 @@
+[Unit]
+Description=Prepare signed-source DDTP packets for separate local review
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Dokument/ChatGPT/Ubuntu
+ExecStart=/usr/bin/python3 -u %h/Dokument/ChatGPT/Ubuntu/ddtp_export_next_direct_review.py
+Nice=10
+TimeoutStartSec=20min
