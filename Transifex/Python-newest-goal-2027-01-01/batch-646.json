@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:f5ae71a1da83c4db859ba7a910f8a078:l:sv",
+    "source": "Reusable context managers",
+    "previous": "Återanvändbara kontexthanterare",
+    "proposal": "Återanvändbara kontexthanterare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:d2d83345fb194335f70484185e1d52f3:l:sv",
+    "source": "Distinct from both single use and reentrant context managers are \"reusable\" context managers (or, to be completely explicit, \"reusable, but not reentrant\" context managers, since reentrant context managers are also reusable). These context managers support being used multiple times, but will fail (or otherwise not work correctly) if the specific context manager instance has already been used in a containing with statement.",
+    "previous": "Till skillnad från både engångs- och återcentrerande kontexthanterare finns det \"återanvändbara\" kontexthanterare (eller, för att vara helt tydlig, \"återanvändbara, men inte återcentrerande\" kontexthanterare, eftersom återcentrerande kontexthanterare också är återanvändbara). Dessa kontexthanterare kan användas flera gånger, men kommer att misslyckas (eller på annat sätt inte fungera korrekt) om den specifika kontexthanteraren redan har använts i en containing with-sats.",
+    "proposal": "Utöver kontexthanterare för engångsbruk och reentranta kontexthanterare finns ”återanvändbara” kontexthanterare, eller mer uttryckligen ”återanvändbara men inte reentranta”. Reentranta kontexthanterare är också återanvändbara. Dessa kontexthanterare kan användas flera gånger men fungerar inte korrekt om samma instans redan används i en omslutande with-sats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:eee8c3ba1ffd79c8e00bda53331e37f8:l:sv",
+    "source": ":class:`threading.Lock` is an example of a reusable, but not reentrant, context manager (for a reentrant lock, it is necessary to use :class:`threading.RLock` instead).",
+    "previous": ":class:`threading.Lock` är ett exempel på en återanvändbar, men inte reentrant, kontexthanterare (för ett reentrant lås är det nödvändigt att använda :class:`threading.RLock` istället).",
+    "proposal": ":class:`threading.Lock` är ett exempel på en återanvändbar, men inte reentrant, kontexthanterare (för ett reentrant lås är det nödvändigt att använda :class:`threading.RLock` istället).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:e90e6288a3a8f70689239d498e90281c:l:sv",
+    "source": "Another example of a reusable, but not reentrant, context manager is :class:`ExitStack`, as it invokes *all* currently registered callbacks when leaving any with statement, regardless of where those callbacks were added::",
+    "previous": "Ett annat exempel på en återanvändbar, men inte reentrant, kontexthanterare är :class:`ExitStack`, eftersom den anropar *alla* för närvarande registrerade anrop när man lämnar en with-sats, oavsett var dessa anrop lades till::",
+    "proposal": "Ett annat exempel på en återanvändbar, men inte reentrant, kontexthanterare är :class:`ExitStack`, eftersom den anropar *alla* för närvarande registrerade anrop när man lämnar en with-sats, oavsett var dessa anrop lades till::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:a1405b7acfa7aa35628fd410bca58c16:l:sv",
+    "source": ">>> from contextlib import ExitStack\n>>> stack = ExitStack()\n>>> with stack:\n...     stack.callback(print, \"Callback: from first context\")\n...     print(\"Leaving first context\")\n...\nLeaving first context\nCallback: from first context\n>>> with stack:\n...     stack.callback(print, \"Callback: from second context\")\n...     print(\"Leaving second context\")\n...\nLeaving second context\nCallback: from second context\n>>> with stack:\n...     stack.callback(print, \"Callback: from outer context\")\n...     with stack:\n...         stack.callback(print, \"Callback: from inner context\")\n...         print(\"Leaving inner context\")\n...     print(\"Leaving outer context\")\n...\nLeaving inner context\nCallback: from inner context\nCallback: from outer context\nLeaving outer context",
+    "previous": ">>> from contextlib import ExitStack\n>>> stack = ExitStack()\n>>> with stack:\n...     stack.callback(print, \"Callback: from first context\")\n...     print(\"Leaving first context\")\n...\nLeaving first context\nCallback: from first context\n>>> with stack:\n...     stack.callback(print, \"Callback: from second context\")\n...     print(\"Leaving second context\")\n...\nLeaving second context\nCallback: from second context\n>>> with stack:\n...     stack.callback(print, \"Callback: from outer context\")\n...     with stack:\n...         stack.callback(print, \"Callback: from inner context\")\n...         print(\"Leaving inner context\")\n...     print(\"Leaving outer context\")\n...\nLeaving inner context\nCallback: from inner context\nCallback: from outer context\nLeaving outer context",
+    "proposal": ">>> from contextlib import ExitStack\n>>> stack = ExitStack()\n>>> with stack:\n...     stack.callback(print, \"Callback: from first context\")\n...     print(\"Leaving first context\")\n...\nLeaving first context\nCallback: from first context\n>>> with stack:\n...     stack.callback(print, \"Callback: from second context\")\n...     print(\"Leaving second context\")\n...\nLeaving second context\nCallback: from second context\n>>> with stack:\n...     stack.callback(print, \"Callback: from outer context\")\n...     with stack:\n...         stack.callback(print, \"Callback: from inner context\")\n...         print(\"Leaving inner context\")\n...     print(\"Leaving outer context\")\n...\nLeaving inner context\nCallback: from inner context\nCallback: from outer context\nLeaving outer context",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:313c8904f2a9b007ce8d8c6c875f6335:l:sv",
+    "source": "As the output from the example shows, reusing a single stack object across multiple with statements works correctly, but attempting to nest them will cause the stack to be cleared at the end of the innermost with statement, which is unlikely to be desirable behaviour.",
+    "previous": "Som framgår av exemplet fungerar det korrekt att återanvända ett enda stackobjekt i flera with-satser, men om man försöker nesta dem kommer stacken att rensas i slutet av den innersta with-satsen, vilket sannolikt inte är ett önskvärt beteende.",
+    "proposal": "Som utdata från exemplet visar fungerar det att återanvända ett enda stackobjekt i flera with-satser. Om satserna däremot nästlas töms stacken i slutet av den innersta with-satsen, vilket sannolikt inte är önskvärt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:d9132efe80f3bdf7b38f1012cedcca51:l:sv",
+    "source": "Using separate :class:`ExitStack` instances instead of reusing a single instance avoids that problem::",
+    "previous": "Genom att använda separata :class:`ExitStack`\\-instanser istället för att återanvända en enda instans undviker man det problemet::",
+    "proposal": "Genom att använda separata :class:`ExitStack`\\-instanser istället för att återanvända en enda instans undviker man det problemet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextlib:s:88984da52779a355eed28bec9b9a5e40:l:sv",
+    "source": ">>> from contextlib import ExitStack\n>>> with ExitStack() as outer_stack:\n...     outer_stack.callback(print, \"Callback: from outer context\")\n...     with ExitStack() as inner_stack:\n...         inner_stack.callback(print, \"Callback: from inner context\")\n...         print(\"Leaving inner context\")\n...     print(\"Leaving outer context\")\n...\nLeaving inner context\nCallback: from inner context\nLeaving outer context\nCallback: from outer context",
+    "previous": ">>> from contextlib import ExitStack\n>>> with ExitStack() as outer_stack:\n...     outer_stack.callback(print, \"Callback: from outer context\")\n...     with ExitStack() as inner_stack:\n...         inner_stack.callback(print, \"Callback: from inner context\")\n...         print(\"Leaving inner context\")\n...     print(\"Leaving outer context\")\n...\nLeaving inner context\nCallback: from inner context\nLeaving outer context\nCallback: from outer context",
+    "proposal": ">>> from contextlib import ExitStack\n>>> with ExitStack() as outer_stack:\n...     outer_stack.callback(print, \"Callback: from outer context\")\n...     with ExitStack() as inner_stack:\n...         inner_stack.callback(print, \"Callback: from inner context\")\n...         print(\"Leaving inner context\")\n...     print(\"Leaving outer context\")\n...\nLeaving inner context\nCallback: from inner context\nLeaving outer context\nCallback: from outer context",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:0128a50c8d7f25bf3d3da24d5f9b1ebb:l:sv",
+    "source": ":mod:`!contextvars` --- Context Variables",
+    "previous": ":mod:`!contextvars` --- Kontextvariabler",
+    "proposal": ":mod:`!contextvars` --- Kontextvariabler",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:e7bb55ba14e034b571cee9202258e003:l:sv",
+    "source": "This module provides APIs to manage, store, and access context-local state.  The :class:`~contextvars.ContextVar` class is used to declare and work with *Context Variables*.  The :func:`~contextvars.copy_context` function and the :class:`~contextvars.Context` class should be used to manage the current context in asynchronous frameworks.",
+    "previous": "Denna modul tillhandahåller API:er för att hantera, lagra och komma åt kontextlokalt tillstånd.  Klassen :class:`~contextvars.ContextVar` används för att deklarera och arbeta med *kontextvariabler*.  Funktionen :func:`~contextvars.copy_context` och klassen :class:`~contextvars.Context` bör användas för att hantera den aktuella kontexten i asynkrona ramverk.",
+    "proposal": "Denna modul tillhandahåller API:er för att hantera, lagra och komma åt kontextlokalt tillstånd.  Klassen :class:`~contextvars.ContextVar` används för att deklarera och arbeta med *kontextvariabler*.  Funktionen :func:`~contextvars.copy_context` och klassen :class:`~contextvars.Context` bör användas för att hantera den aktuella kontexten i asynkrona ramverk.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:661202c1ea6799277f85fbeef9799b6e:l:sv",
+    "source": "Context managers that have state should use Context Variables instead of :func:`threading.local` to prevent their state from bleeding to other code unexpectedly, when used in concurrent code.",
+    "previous": "Kontexthanterare som har tillstånd bör använda kontextvariabler istället för :func:`threading.local` för att förhindra att deras tillstånd oväntat sprids till annan kod när de används i samtidig kod.",
+    "proposal": "Kontexthanterare som har tillstånd bör använda kontextvariabler istället för :func:`threading.local` för att förhindra att deras tillstånd oväntat sprids till annan kod när de används i samtidig kod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:f354f15427ffd3f49941ab35a0c2047c:l:sv",
+    "source": "See also :pep:`567` for additional details.",
+    "previous": "Se även :pep:`567` för ytterligare information.",
+    "proposal": "Se även :pep:`567` för ytterligare information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:7d5cc082eb5f821095f494a2692741b1:l:sv",
+    "source": "Context Variables",
+    "previous": "Variabler för kontext",
+    "proposal": "Variabler för kontext",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:af406906a703eac15f4b2c629a5d9a43:l:sv",
+    "source": "This class is used to declare a new Context Variable, e.g.::",
+    "previous": "Denna klass används för att deklarera en ny kontextvariabel, t.ex.::",
+    "proposal": "Denna klass används för att deklarera en ny kontextvariabel, t.ex.::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:e01832f918631016ca1dce09dffeee44:l:sv",
+    "source": "var: ContextVar[int] = ContextVar('var', default=42)",
+    "previous": "var: ContextVar[int] = ContextVar('var', default=42)",
+    "proposal": "var: ContextVar[int] = ContextVar('var', default=42)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:6780aca758b3ab388664c721e9e3d554:l:sv",
+    "source": "The required *name* parameter is used for introspection and debug purposes.",
+    "previous": "Den obligatoriska parametern *name* används för introspektion och felsökning.",
+    "proposal": "Den obligatoriska parametern *name* används för introspektion och felsökning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:1c70e013c4df08a4fe7af0cd3ed8ede9:l:sv",
+    "source": "The optional keyword-only *default* parameter is returned by :meth:`ContextVar.get` when no value for the variable is found in the current context.",
+    "previous": "Den valfria parametern *default*, som endast innehåller nyckelord, returneras av :meth:`ContextVar.get` när inget värde för variabeln hittas i den aktuella kontexten.",
+    "proposal": "Den valfria parametern *default*, som endast innehåller nyckelord, returneras av :meth:`ContextVar.get` när inget värde för variabeln hittas i den aktuella kontexten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:ec6b3feaaa3334b8fd80a5eb2838edad:l:sv",
+    "source": "**Important:** Context Variables should be created at the top module level and never in closures.  :class:`Context` objects hold strong references to context variables which prevents context variables from being properly garbage collected.",
+    "previous": "**Viktigt:** Kontextvariabler ska skapas på den översta modulnivån och aldrig i avslutningar. :class:`Context`\\-objekt innehåller starka referenser till kontextvariabler vilket förhindrar att kontextvariablerna samlas in på rätt sätt.",
+    "proposal": "**Viktigt:** Kontextvariabler ska skapas på modulens toppnivå och aldrig i closures. :class:`Context`-objekt håller starka referenser till kontextvariabler, vilket hindrar skräpsamlaren från att återvinna dem korrekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:668fd054897b69a13992d700393c61d3:l:sv",
+    "source": "The name of the variable.  This is a read-only property.",
+    "previous": "Namnet på variabeln.  Detta är en skrivskyddad egenskap.",
+    "proposal": "Namnet på variabeln.  Detta är en skrivskyddad egenskap.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:18f3395aa0e23c41814043d595f0ef07:l:sv",
+    "source": "Return a value for the context variable for the current context.",
+    "previous": "Returnerar ett värde för kontextvariabeln för den aktuella kontexten.",
+    "proposal": "Returnerar ett värde för kontextvariabeln för den aktuella kontexten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:be8113c7530af6e6440b4c43a4b7c8cc:l:sv",
+    "source": "If there is no value for the variable in the current context, the method will:",
+    "previous": "Om det inte finns något värde för variabeln i det aktuella sammanhanget kommer metoden att göra det:",
+    "proposal": "Om det inte finns något värde för variabeln i den aktuella kontexten kommer metoden att göra följande:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:d23c58fbf8558c8dd2d03eb9c44b549b:l:sv",
+    "source": "return the value of the *default* argument of the method, if provided; or",
+    "previous": "returnera värdet för metodens *standard*-argument, om ett sådant har angetts; eller",
+    "proposal": "returnera värdet för metodens *default*-argument, om det anges, eller",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:2927917cec78265595aaf587a54068ea:l:sv",
+    "source": "return the default value for the context variable, if it was created with one; or",
+    "previous": "returnera standardvärdet för kontextvariabeln, om den skapades med ett sådant; eller",
+    "proposal": "returnera standardvärdet för kontextvariabeln, om den skapades med ett sådant; eller",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:c8aefa9d3f91bdf5759b89ff87ccf8a1:l:sv",
+    "source": "raise a :exc:`LookupError`.",
+    "previous": "skapa ett :exc:`LookupError`.",
+    "proposal": "göra :exc:`LookupError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:02303cc46e4b52881f4a86290f631e21:l:sv",
+    "source": "Call to set a new value for the context variable in the current context.",
+    "previous": "Anrop för att ange ett nytt värde för kontextvariabeln i den aktuella kontexten.",
+    "proposal": "Anrop för att ange ett nytt värde för kontextvariabeln i den aktuella kontexten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:3ed8b482676616688c8e0face16c2ab2:l:sv",
+    "source": "The required *value* argument is the new value for the context variable.",
+    "previous": "Det obligatoriska argumentet *value* är det nya värdet för kontextvariabeln.",
+    "proposal": "Det obligatoriska argumentet *value* är det nya värdet för kontextvariabeln.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:bf710fc10e02d56fc0e7fac784780aac:l:sv",
+    "source": "Returns a :class:`~contextvars.Token` object that can be used to restore the variable to its previous value via the :meth:`ContextVar.reset` method.",
+    "previous": "Returnerar ett :class:`~contextvars.Token`\\-objekt som kan användas för att återställa variabeln till dess tidigare värde via metoden :meth:`ContextVar.reset`.",
+    "proposal": "Returnerar ett :class:`~contextvars.Token`\\-objekt som kan användas för att återställa variabeln till dess tidigare värde via metoden :meth:`ContextVar.reset`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:567cbf09606ef9ef753c0ed759e2ff81:l:sv",
+    "source": "var = ContextVar('var', default='default value')\n\nwith var.set('new value'):\n    assert var.get() == 'new value'\n\nassert var.get() == 'default value'",
+    "previous": "var = ContextVar('var', default='default value')\n\nwith var.set('new value'):\n    assert var.get() == 'new value'\n\nassert var.get() == 'default value'",
+    "proposal": "var = ContextVar('var', default='default value')\n\nwith var.set('new value'):\n    assert var.get() == 'new value'\n\nassert var.get() == 'default value'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:376ebc767fa432b921eb1aee9229ae4b:l:sv",
+    "source": "Reset the context variable to the value it had before the :meth:`ContextVar.set` that created the *token* was used.",
+    "previous": "Återställer kontextvariabeln till det värde den hade innan :meth:`ContextVar.set` som skapade *token* användes.",
+    "proposal": "Återställer kontextvariabeln till det värde den hade innan :meth:`ContextVar.set` som skapade *token* användes.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:8c292bd00957271ecc1d292ce9b01647:l:sv",
+    "source": "For example::",
+    "previous": "Till exempel::",
+    "proposal": "Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:6ee32faccb81290d2cf2dd4be8468e9b:l:sv",
+    "source": "var = ContextVar('var')\n\ntoken = var.set('new value')\n# code that uses 'var'; var.get() returns 'new value'.\nvar.reset(token)\n\n# After the reset call the var has no value again, so\n# var.get() would raise a LookupError.",
+    "previous": "var = ContextVar('var')\n\ntoken = var.set('new value')\n# code that uses 'var'; var.get() returns 'new value'.\nvar.reset(token)\n\n# After the reset call the var has no value again, so\n# var.get() would raise a LookupError.",
+    "proposal": "var = ContextVar('var')\n\ntoken = var.set('new value')\n# code that uses 'var'; var.get() returns 'new value'.\nvar.reset(token)\n\n# After the reset call the var has no value again, so\n# var.get() would raise a LookupError.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:ff0e72344744a286bffd2cdbc138b6f8:l:sv",
+    "source": "Added support for usage as a context manager.",
+    "previous": "Stöd för användning som kontexthanterare har lagts till.",
+    "proposal": "Stöd för användning som kontexthanterare har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:5588b816606487bbf786a511603caf3c:l:sv",
+    "source": "A read-only property.  Points to the :class:`ContextVar` object that created the token.",
+    "previous": "En skrivskyddad egenskap.  Pekar på det :class:`ContextVar`\\-objekt som skapade token.",
+    "proposal": "En skrivskyddad egenskap. Pekar på det :class:`ContextVar`-objekt som skapade token.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:4a709a3f813d5a50d3c581a8f51078ff:l:sv",
+    "source": "A read-only property.  Set to the value the variable had before the :meth:`ContextVar.set` method call that created the token. It points to :attr:`Token.MISSING` if the variable was not set before the call.",
+    "previous": "En skrivskyddad egenskap.  Ställs in till det värde variabeln hade före metodanropet :meth:`ContextVar.set` som skapade token. Den pekar på :attr:`Token.MISSING` om variabeln inte var inställd före anropet.",
+    "proposal": "En skrivskyddad egenskap.  Ställs in till det värde variabeln hade före metodanropet :meth:`ContextVar.set` som skapade token. Den pekar på :attr:`Token.MISSING` om variabeln inte var inställd före anropet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:4dca9cb6b057981566a0acb2be20468b:l:sv",
+    "source": "A marker object used by :attr:`Token.old_value`.",
+    "previous": "Ett markörobjekt som används av :attr:`Token.old_value`.",
+    "proposal": "Ett markörobjekt som används av :attr:`Token.old_value`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:3add0d6bf3547e98d311b386ea14b2e2:l:sv",
+    "source": "Manual Context Management",
+    "previous": "Manuell kontexthantering",
+    "proposal": "Manuell kontexthantering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:9c9cfe92e1b5f09f58daf6b80e20fdf4:l:sv",
+    "source": "Returns a copy of the current :class:`~contextvars.Context` object.",
+    "previous": "Returnerar en kopia av det aktuella :class:`~contextvars.Context`\\-objektet.",
+    "proposal": "Returnerar en kopia av det aktuella :class:`~contextvars.Context`\\-objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:a7f3951a22194ccf194df79f6a99c945:l:sv",
+    "source": "The following snippet gets a copy of the current context and prints all variables and their values that are set in it::",
+    "previous": "Följande utdrag hämtar en kopia av den aktuella kontexten och skriver ut alla variabler och deras värden som har angetts i den::",
+    "proposal": "Följande utdrag hämtar en kopia av den aktuella kontexten och skriver ut alla variabler och deras värden som har angetts i den::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:b30b28745ef6f1e10a2a56e0ccda6408:l:sv",
+    "source": "ctx: Context = copy_context()\nprint(list(ctx.items()))",
+    "previous": "ctx: Context = copy_context()\nprint(list(ctx.items()))",
+    "proposal": "ctx: Context = copy_context()\nprint(list(ctx.items()))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:57e7ccbd37e353ba8d984784076b1ff7:l:sv",
+    "source": "The function has an *O*\\ (1) complexity, i.e. works equally fast for contexts with a few context variables and for contexts that have a lot of them.",
+    "previous": "Funktionen har en *O*\\ (1) komplexitet, dvs. den arbetar lika snabbt för kontexter med ett fåtal kontextvariabler som för kontexter med många.",
+    "proposal": "Funktionen har komplexiteten *O*\\ (1), det vill säga den arbetar lika snabbt för kontexter med ett fåtal kontextvariabler som för kontexter med många.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

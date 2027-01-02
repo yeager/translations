@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:a2311674571fa57e04d0725b89b12d31:l:sv",
+    "source": "A mapping of :class:`ContextVars <ContextVar>` to their values.",
+    "previous": "En mappning av :class:`ContextVars <ContextVar>` till deras värden.",
+    "proposal": "En mappning av :class:`ContextVars <ContextVar>` till deras värden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:5640f1c72ad2d522eb58a12dc01bb548:l:sv",
+    "source": "``Context()`` creates an empty context with no values in it. To get a copy of the current context use the :func:`~contextvars.copy_context` function.",
+    "previous": "``Context()`` skapar en tom kontext utan några värden i den. För att få en kopia av den aktuella kontexten används funktionen :func:`~contextvars.copy_context`.",
+    "proposal": "``Context()`` skapar en tom kontext utan några värden i den. För att få en kopia av den aktuella kontexten används funktionen :func:`~contextvars.copy_context`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:91e3f86b0747606137caa6d723be8c1a:l:sv",
+    "source": "Each thread has its own effective stack of :class:`!Context` objects.  The :term:`current context` is the :class:`!Context` object at the top of the current thread's stack.  All :class:`!Context` objects in the stacks are considered to be *entered*.",
+    "previous": "Varje tråd har sin egen effektiva stack av :class:`!Context`\\-objekt.  Den :term:`current context` är det :class:`!Context`\\-objekt som ligger överst i den aktuella trådens stack.  Alla :class:`!Context`\\-objekt i staplarna anses vara *inmatade*.",
+    "proposal": "Varje tråd har sin egen stack av :class:`!Context`-objekt. Den :term:`aktuella kontexten <current context>` är det :class:`!Context`-objekt som ligger överst i den aktuella trådens stack. Alla :class:`!Context`-objekt i stackarna anses vara *aktiverade*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:0f31c74ff9512d67547ecf11ae20734c:l:sv",
+    "source": "*Entering* a context, which can be done by calling its :meth:`~Context.run` method, makes the context the current context by pushing it onto the top of the current thread's context stack.",
+    "previous": "*När man går in i* en kontext, vilket kan göras genom att anropa dess :meth:`~Context.run`\\-metod, blir kontexten den aktuella kontexten genom att den läggs överst i den aktuella trådens kontextstapel.",
+    "proposal": "När man *går in i* en kontext, vilket kan göras genom att anropa dess :meth:`~Context.run`-metod, blir den den aktuella kontexten genom att läggas överst på den aktuella trådens kontextstack.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:f214950b91f9a40ee537ca7aeebb930b:l:sv",
+    "source": "*Exiting* from the current context, which can be done by returning from the callback passed to the :meth:`~Context.run` method, restores the current context to what it was before the context was entered by popping the context off the top of the context stack.",
+    "previous": "*När du lämnar* den aktuella kontexten, vilket kan göras genom att återvända från den återuppringning som skickades till metoden :meth:`~Context.run`, återställs den aktuella kontexten till vad den var innan kontexten angavs genom att kontexten flyttas från toppen av kontextstapeln.",
+    "proposal": "När man *lämnar* den aktuella kontexten, vilket kan ske genom att återanropsfunktionen som skickats till :meth:`~Context.run` återvänder, tas kontexten bort från toppen av stacken. Då återställs den tidigare aktuella kontexten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:d4c93a749b11b7e78801584b761c743c:l:sv",
+    "source": "Since each thread has its own context stack, :class:`ContextVar` objects behave in a similar fashion to :func:`threading.local` when values are assigned in different threads.",
+    "previous": "Eftersom varje tråd har sin egen kontextstack, beter sig :class:`ContextVar`\\-objekt på ett liknande sätt som :func:`threading.local` när värden tilldelas i olika trådar.",
+    "proposal": "Eftersom varje tråd har sin egen kontextstack, beter sig :class:`ContextVar`\\-objekt på ett liknande sätt som :func:`threading.local` när värden tilldelas i olika trådar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:e3f4eb35584916c3dc3d7ae8d326333f:l:sv",
+    "source": "Attempting to enter an already entered context, including contexts entered in other threads, raises a :exc:`RuntimeError`.",
+    "previous": "Försök att ange en redan angiven kontext, inklusive kontexter som angetts i andra trådar, ger upphov till ett :exc:`RuntimeError`.",
+    "proposal": "När man har lämnat en kontext kan man senare gå in i den igen, från vilken tråd som helst.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:4943e5f72afec2892126170ad9443036:l:sv",
+    "source": "After exiting a context, it can later be re-entered (from any thread).",
+    "previous": "När du har lämnat ett sammanhang kan du senare gå in i det igen (från vilken tråd som helst).",
+    "proposal": "När du har lämnat ett sammanhang kan du senare gå in i det igen (från vilken tråd som helst).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:134b1f15b542f7e26a259e8ddf60c1b9:l:sv",
+    "source": "Any changes to :class:`ContextVar` values via the :meth:`ContextVar.set` method are recorded in the current context.  The :meth:`ContextVar.get` method returns the value associated with the current context.  Exiting a context effectively reverts any changes made to context variables while the context was entered (if needed, the values can be restored by re-entering the context).",
+    "previous": "Alla ändringar av :class:`ContextVar`\\-värden via metoden :meth:`ContextVar.set` registreras i den aktuella kontexten.  Metoden :meth:`ContextVar.get` returnerar det värde som är associerat med den aktuella kontexten.  När en kontext avslutas återställs alla ändringar som gjorts i kontextvariablerna när kontexten öppnades (vid behov kan värdena återställas genom att kontexten öppnas på nytt).",
+    "proposal": "Alla ändringar av :class:`ContextVar`-värden via :meth:`ContextVar.set` registreras i den aktuella kontexten. :meth:`ContextVar.get` returnerar värdet som hör till den aktuella kontexten. När man lämnar en kontext återställs i praktiken de ändringar som gjordes i kontextvariablerna medan man befann sig i den. Vid behov kan värdena återfås genom att gå in i kontexten igen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:199090594932eaf748176f37456a47ac:l:sv",
+    "source": "Context implements the :class:`collections.abc.Mapping` interface.",
+    "previous": "Kontexten implementerar gränssnittet :class:`collections.abc.Mapping`.",
+    "proposal": "Kontexten implementerar gränssnittet :class:`collections.abc.Mapping`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:cc1928cd4d9f86d0a4d5f0eb3e644dbc:l:sv",
+    "source": "Enters the Context, executes ``callable(*args, **kwargs)``, then exits the Context.  Returns *callable*'s return value, or propagates an exception if one occurred.",
+    "previous": "Går in i kontexten, utför ``callable(*args, **kwargs)`` och går sedan ut ur kontexten.  Returnerar *callable*:s returvärde, eller sprider ett undantag om ett sådant inträffat.",
+    "proposal": "Går in i kontexten, utför ``callable(*args, **kwargs)`` och går sedan ut ur kontexten.  Returnerar *callable*:s returvärde, eller sprider ett undantag om ett sådant inträffat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:03f9e4c691cd0f8d7c84f0704a9f8a03:l:sv",
+    "source": "Example:",
+    "previous": "Exempel:",
+    "proposal": "Exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:58503a3824bc0a478a1629fdf67d4b72:l:sv",
+    "source": "import contextvars\n\nvar = contextvars.ContextVar('var')\nvar.set('spam')\nprint(var.get())  # 'spam'\n\nctx = contextvars.copy_context()\n\ndef main():\n    # 'var' was set to 'spam' before\n    # calling 'copy_context()' and 'ctx.run(main)', so:\n    print(var.get())  # 'spam'\n    print(ctx[var])  # 'spam'\n\n    var.set('ham')\n\n    # Now, after setting 'var' to 'ham':\n    print(var.get())  # 'ham'\n    print(ctx[var])  # 'ham'\n\n# Any changes that the 'main' function makes to 'var'\n# will be contained in 'ctx'.\nctx.run(main)\n\n# The 'main()' function was run in the 'ctx' context,\n# so changes to 'var' are contained in it:\nprint(ctx[var])  # 'ham'\n\n# However, outside of 'ctx', 'var' is still set to 'spam':\nprint(var.get())  # 'spam'",
+    "previous": "import contextvars\n\nvar = contextvars.ContextVar('var')\nvar.set('spam')\nprint(var.get())  # 'spam'\n\nctx = contextvars.copy_context()\n\ndef main():\n    # 'var' was set to 'spam' before\n    # calling 'copy_context()' and 'ctx.run(main)', so:\n    print(var.get())  # 'spam'\n    print(ctx[var])  # 'spam'\n\n    var.set('ham')\n\n    # Now, after setting 'var' to 'ham':\n    print(var.get())  # 'ham'\n    print(ctx[var])  # 'ham'\n\n# Any changes that the 'main' function makes to 'var'\n# will be contained in 'ctx'.\nctx.run(main)\n\n# The 'main()' function was run in the 'ctx' context,\n# so changes to 'var' are contained in it:\nprint(ctx[var])  # 'ham'\n\n# However, outside of 'ctx', 'var' is still set to 'spam':\nprint(var.get())  # 'spam'",
+    "proposal": "import contextvars\n\nvar = contextvars.ContextVar('var')\nvar.set('spam')\nprint(var.get())  # 'spam'\n\nctx = contextvars.copy_context()\n\ndef main():\n    # 'var' was set to 'spam' before\n    # calling 'copy_context()' and 'ctx.run(main)', so:\n    print(var.get())  # 'spam'\n    print(ctx[var])  # 'spam'\n\n    var.set('ham')\n\n    # Now, after setting 'var' to 'ham':\n    print(var.get())  # 'ham'\n    print(ctx[var])  # 'ham'\n\n# Any changes that the 'main' function makes to 'var'\n# will be contained in 'ctx'.\nctx.run(main)\n\n# The 'main()' function was run in the 'ctx' context,\n# so changes to 'var' are contained in it:\nprint(ctx[var])  # 'ham'\n\n# However, outside of 'ctx', 'var' is still set to 'spam':\nprint(var.get())  # 'spam'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:4d7e1cacbbac69fcaf3e5f6100be57e4:l:sv",
+    "source": "Return a shallow copy of the context object.",
+    "previous": "Returnerar en ytlig kopia av kontextobjektet.",
+    "proposal": "Returnerar en ytlig kopia av kontextobjektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:6a3c2ea2e37346d8526296ff9c0678dd:l:sv",
+    "source": "Return ``True`` if the *context* has a value for *var* set; return ``False`` otherwise.",
+    "previous": "Returnerar ``True`` om *kontexten* har ett värde för *var* inställt; returnerar ``False`` annars.",
+    "proposal": "Returnerar ``True`` om *context* har ett värde för *var*, annars ``False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:1595d173271311d499e26ab648f5fa39:l:sv",
+    "source": "Return the value of the *var* :class:`ContextVar` variable. If the variable is not set in the context object, a :exc:`KeyError` is raised.",
+    "previous": "Returnerar värdet på variabeln *var* :class:`ContextVar`. Om variabeln inte är inställd i context-objektet, uppstår ett :exc:`KeyError`.",
+    "proposal": "Returnerar värdet på variabeln *var* :class:`ContextVar`. Om variabeln inte är inställd i context-objektet, uppstår ett :exc:`KeyError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:78234c3cec29b28e3e65e4491557fd15:l:sv",
+    "source": "Return the value for *var* if *var* has the value in the context object.  Return *default* otherwise.  If *default* is not given, return ``None``.",
+    "previous": "Returnerar värdet för *var* om *var* har värdet i kontextobjektet.  Returnerar annars *default*.  Om *default* inte anges, returneras ``None``.",
+    "proposal": "Det valfria argumentet *default*, som endast får anges med namn, returneras av :meth:`ContextVar.get` när inget värde för variabeln hittas i den aktuella kontexten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:3de3a06da4f2ca8939c4a184068377e6:l:sv",
+    "source": "Return an iterator over the variables stored in the context object.",
+    "previous": "Returnerar en iterator över de variabler som finns lagrade i kontextobjektet.",
+    "proposal": "Returnerar en iterator över de variabler som finns lagrade i kontextobjektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:647e6339ee4687e34378cd4cc4c21d63:l:sv",
+    "source": "Return the number of variables set in the context object.",
+    "previous": "Returnerar antalet variabler som ställts in i kontextobjektet.",
+    "proposal": "Returnerar antalet variabler som ställts in i kontextobjektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:33fe0550b1604fa6c480d70eccaddb31:l:sv",
+    "source": "Return a list of all variables in the context object.",
+    "previous": "Returnerar en lista över alla variabler i kontextobjektet.",
+    "proposal": "Returnerar en lista över alla variabler i kontextobjektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:c5ef6e29e5810e2acc0c99e96872b532:l:sv",
+    "source": "Return a list of all variables' values in the context object.",
+    "previous": "Returnerar en lista över alla variablers värden i kontextobjektet.",
+    "proposal": "Returnerar en lista över alla variablers värden i kontextobjektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:697885f5c8f77060f79e36a4447a349e:l:sv",
+    "source": "Return a list of 2-tuples containing all variables and their values in the context object.",
+    "previous": "Returnerar en lista med 2-tuples som innehåller alla variabler och deras värden i kontextobjektet.",
+    "proposal": "Returnerar en lista med 2-tupler som innehåller alla variabler och deras värden i kontextobjektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:76e1cefd0a7c23e8cd9b0295d95febd7:l:sv",
+    "source": "asyncio support",
+    "previous": "stöd för asyncio",
+    "proposal": "stöd för asyncio",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--contextvars:s:94a186c9d1a2dc82e51d9f3a0bf17ec4:l:sv",
+    "source": "Context variables are natively supported in :mod:`asyncio` and are ready to be used without any extra configuration.  For example, here is a simple echo server, that uses a context variable to make the address of a remote client available in the Task that handles that client::",
+    "previous": "Kontextvariabler stöds inbyggt i :mod:`asyncio` och är redo att användas utan någon extra konfiguration.  Här är till exempel en enkel ekoserver som använder en kontextvariabel för att göra adressen till en fjärrklient tillgänglig i den Task som hanterar den klienten::",
+    "proposal": "Kontextvariabler stöds inbyggt i :mod:`asyncio` och kan användas utan extra konfiguration. Här är till exempel en enkel ekoserver som använder en kontextvariabel för att göra en fjärrklients adress tillgänglig i den Task som hanterar klienten::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--copy:s:09bf13a45e393ab8bf546e503cfbcfc9:l:sv",
+    "source": ":mod:`!copy` --- Shallow and deep copy operations",
+    "previous": ":mod:`!copy` --- Ytliga och djupa kopieringsoperationer",
+    "proposal": ":mod:`!copy` --- Ytliga och djupa kopieringsoperationer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--copy:s:92f090d3690f08e790c0c8d1270c5cce:l:sv",
+    "source": "**Source code:** :source:`Lib/copy.py`",
+    "previous": "**Källkod:** :source:`Lib/copy.py`",
+    "proposal": "**Källkod:** :source:`Lib/copy.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--copy:s:eef88e0e0df25b67e804bfe6b83ee1d6:l:sv",
+    "source": "Assignment statements in Python do not copy objects, they create bindings between a target and an object. For collections that are mutable or contain mutable items, a copy is sometimes needed so one can change one copy without changing the other. This module provides generic shallow and deep copy operations (explained below).",
+    "previous": "Tilldelningssatser i Python kopierar inte objekt, de skapar bindningar mellan ett mål och ett objekt. För samlingar som är föränderliga eller innehåller föränderliga objekt behövs ibland en kopia så att man kan ändra den ena kopian utan att ändra den andra. Denna modul tillhandahåller generiska ytliga och djupa kopieringsoperationer (förklaras nedan).",
+    "proposal": "Tilldelningssatser i Python kopierar inte objekt, de skapar bindningar mellan ett mål och ett objekt. För samlingar som är föränderliga eller innehåller föränderliga objekt behövs ibland en kopia så att man kan ändra den ena kopian utan att ändra den andra. Denna modul tillhandahåller generiska ytliga och djupa kopieringsoperationer (förklaras nedan).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--copy:s:e979280104672807716dc84f28a8ca8c:l:sv",
+    "source": "Interface summary:",
+    "previous": "Sammanfattning av gränssnittet:",
+    "proposal": "Sammanfattning av gränssnittet:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--copy:s:e09d912808a14d04074f6d5bfd16320c:l:sv",
+    "source": "Return a shallow copy of *obj*.",
+    "previous": "Returnerar en ytlig kopia av *obj*.",
+    "proposal": "Returnerar en ytlig kopia av *obj*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--copy:s:5f15b86a6651769ea6d81c06051eb754:l:sv",
+    "source": "Return a deep copy of *obj*.",
+    "previous": "Returnerar en djup kopia av *obj*.",
+    "proposal": "Returnerar en djup kopia av *obj*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--copy:s:2bd8f923f987ccb07ea10448a4964cb9:l:sv",
+    "source": "Creates a new object of the same type as *obj*, replacing fields with values from *changes*.",
+    "previous": "Skapar ett nytt objekt av samma typ som *obj*, där fälten ersätts med värden från *changes*.",
+    "proposal": "Skapar ett nytt objekt av samma typ som *obj*, där fälten ersätts med värden från *changes*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--copy:s:73fd24e835b0537c65dee0937ba7d1c6:l:sv",
+    "source": "Raised for module specific errors.",
+    "previous": "Utlöses för modulspecifika fel.",
+    "proposal": "Utlöses för modulspecifika fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--copy:s:efb26e4609630320819f086af3113c6b:l:sv",
+    "source": "The difference between shallow and deep copying is only relevant for compound objects (objects that contain other objects, like lists or class instances):",
+    "previous": "Skillnaden mellan ytlig och djup kopiering är endast relevant för sammansatta objekt (objekt som innehåller andra objekt, t.ex. listor eller klassinstanser):",
+    "proposal": "Skillnaden mellan ytlig och djup kopiering är endast relevant för sammansatta objekt (objekt som innehåller andra objekt, t.ex. listor eller klassinstanser):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--copy:s:06c1b47d88531309b46b6dce1ef15a32:l:sv",
+    "source": "A *shallow copy* constructs a new compound object and then (to the extent possible) inserts *references* into it to the objects found in the original.",
+    "previous": "En *ytlig kopia* konstruerar ett nytt sammansatt objekt och infogar sedan (i den mån det är möjligt) *referenser* till de objekt som finns i originalet.",
+    "proposal": "En *ytlig kopia* konstruerar ett nytt sammansatt objekt och infogar sedan (i den mån det är möjligt) *referenser* till de objekt som finns i originalet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--copy:s:d362eed91f64144683d797662d49055a:l:sv",
+    "source": "A *deep copy* constructs a new compound object and then, recursively, inserts *copies* into it of the objects found in the original.",
+    "previous": "En *djup kopia* konstruerar ett nytt sammansatt objekt och infogar sedan rekursivt *kopior* i det av de objekt som finns i originalet.",
+    "proposal": "Den *djupa kopian* konstruerar ett nytt sammansatt objekt och infogar sedan rekursivt *kopior* av objekten i originalet i det nya objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--copy:s:dd989fdd63ea3f5e6a70511339a0a82d:l:sv",
+    "source": "Two problems often exist with deep copy operations that don't exist with shallow copy operations:",
+    "previous": "Det finns ofta två problem med djupa kopieringsoperationer som inte finns med ytliga kopieringsoperationer:",
+    "proposal": "Det finns ofta två problem med djupa kopieringsoperationer som inte finns med ytliga kopieringsoperationer:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--copy:s:3faf79b1542880f0b3ad4df9deeddf1f:l:sv",
+    "source": "Recursive objects (compound objects that, directly or indirectly, contain a reference to themselves) may cause a recursive loop.",
+    "previous": "Rekursiva objekt (sammansatta objekt som, direkt eller indirekt, innehåller en referens till sig själva) kan orsaka en rekursiv loop.",
+    "proposal": "Rekursiva objekt (sammansatta objekt som, direkt eller indirekt, innehåller en referens till sig själva) kan orsaka en rekursiv loop.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--copy:s:8b88cbb2c60ed21fa36a0b1a60ade552:l:sv",
+    "source": "Because deep copy copies everything it may copy too much, such as data which is intended to be shared between copies.",
+    "previous": "Eftersom djup kopia kopierar allt kan den kopiera för mycket, t.ex. data som är avsedd att delas mellan kopior.",
+    "proposal": "Eftersom djup kopia kopierar allt kan den kopiera för mycket, t.ex. data som är avsedd att delas mellan kopior.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--copy:s:54585c6b34d8061f49705915b3681ea4:l:sv",
+    "source": "The :func:`deepcopy` function avoids these problems by:",
+    "previous": "Funktionen :func:`deepcopy` undviker dessa problem genom att:",
+    "proposal": "Funktionen :func:`deepcopy` undviker dessa problem genom att:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--copy:s:83cc534673478313d5c9584854e748ca:l:sv",
+    "source": "keeping a ``memo`` dictionary of objects already copied during the current copying pass; and",
+    "previous": "hålla en \"memo\"-ordbok över objekt som redan kopierats under det aktuella kopieringstillfället; och",
+    "proposal": "behålla en ``memo``-ordbok över objekt som redan kopierats under den aktuella kopieringen, och",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
