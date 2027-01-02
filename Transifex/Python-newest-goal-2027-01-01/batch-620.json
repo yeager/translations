@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:75023dec0d87f26654ae454f5d19b521:l:sv",
+    "source": "A :class:`ChainMap` groups multiple dicts or other mappings together to create a single, updateable view.  If no *maps* are specified, a single empty dictionary is provided so that a new chain always has at least one mapping.",
+    "previous": "En :class:`ChainMap` grupperar flera dicts eller andra mappningar tillsammans för att skapa en enda, uppdaterbar vy.  Om inga *mappningar* anges, tillhandahålls en enda tom ordbok så att en ny kedja alltid har minst en mappning.",
+    "proposal": "En :class:`ChainMap` grupperar flera dict eller andra mappningar till en enda uppdateringsbar vy.  Om inga *maps* anges tillhandahålls en enda tom ordbok så att en ny kedja alltid har minst en mappning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:ab8c25e02748736a0a59571a3f9bfe52:l:sv",
+    "source": "The underlying mappings are stored in a list.  That list is public and can be accessed or updated using the *maps* attribute.  There is no other state.",
+    "previous": "De underliggande mappningarna lagras i en lista.  Listan är offentlig och kan nås eller uppdateras med hjälp av attributet *maps*.  Det finns inget annat tillstånd.",
+    "proposal": "De underliggande mappningarna lagras i en lista.  Listan är offentlig och kan nås eller uppdateras med hjälp av attributet *maps*.  Det finns inget annat tillstånd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:e1d56780e3be4abfff619a486d5c9907:l:sv",
+    "source": "Lookups search the underlying mappings successively until a key is found.  In contrast, writes, updates, and deletions only operate on the first mapping.",
+    "previous": "Lookups söker igenom de underliggande mappningarna successivt tills en nyckel hittas.  Skrivningar, uppdateringar och borttagningar påverkar däremot bara den första mappningen.",
+    "proposal": "Vid uppslagning genomsöks de underliggande mappningarna i tur och ordning tills en nyckel hittas. Skrivningar, uppdateringar och borttagningar påverkar däremot bara den första mappningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:e19b110e8c6ac2a56e06d60f364cd324:l:sv",
+    "source": "A :class:`ChainMap` incorporates the underlying mappings by reference.  So, if one of the underlying mappings gets updated, those changes will be reflected in :class:`ChainMap`.",
+    "previous": "En :class:`ChainMap` innehåller de underliggande mappningarna genom referens.  Så om en av de underliggande mappningarna uppdateras, kommer dessa ändringar att återspeglas i :class:`ChainMap`.",
+    "proposal": "En :class:`ChainMap` inkluderar de underliggande mappningarna genom referens. Om en av dem uppdateras återspeglas ändringarna därför i :class:`ChainMap`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:b91360bb5ca42fcb9acff4849a048ece:l:sv",
+    "source": "All of the usual dictionary methods are supported.  In addition, there is a *maps* attribute, a method for creating new subcontexts, and a property for accessing all but the first mapping:",
+    "previous": "Alla de vanliga metoderna för ordböcker stöds.  Dessutom finns ett *maps*-attribut, en metod för att skapa nya underkontexter och en egenskap för att komma åt alla mappningar utom den första:",
+    "proposal": "Alla de vanliga metoderna för ordböcker stöds.  Dessutom finns ett *maps*-attribut, en metod för att skapa nya underkontexter och en egenskap för att komma åt alla mappningar utom den första:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:67c49b013e193b380f3fed92d0601664:l:sv",
+    "source": "A user updateable list of mappings.  The list is ordered from first-searched to last-searched.  It is the only stored state and can be modified to change which mappings are searched.  The list should always contain at least one mapping.",
+    "previous": "En lista med mappningar som kan uppdateras av användaren.  Listan är ordnad från först sökta till sist sökta.  Det är det enda lagrade tillståndet och kan modifieras för att ändra vilka mappningar som ska sökas.  Listan bör alltid innehålla minst en mappning.",
+    "proposal": "En lista med mappningar som kan uppdateras av användaren. Listan är ordnad från den som söks först till den som söks sist. Det är det enda lagrade tillståndet och kan ändras för att styra vilka mappningar som genomsöks. Listan bör alltid innehålla minst en mappning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:0f5a895d33b85d6288f94e633ec7e7bd:l:sv",
+    "source": "Returns a new :class:`ChainMap` containing a new map followed by all of the maps in the current instance.  If ``m`` is specified, it becomes the new map at the front of the list of mappings; if not specified, an empty dict is used, so that a call to ``d.new_child()`` is equivalent to: ``ChainMap({}, *d.maps)``. If any keyword arguments are specified, they update passed map or new empty dict. This method is used for creating subcontexts that can be updated without altering values in any of the parent mappings.",
+    "previous": "Returnerar en ny :class:`ChainMap` som innehåller en ny karta följd av alla kartor i den aktuella instansen.  Om ``m`` specificeras blir det den nya kartan längst fram i listan över mappningar; om den inte specificeras används en tom dict, så att ett anrop till ``d.new_child()`` är likvärdigt med: ``ChainMap({}, *d.maps)``. Om några nyckelordsargument anges uppdaterar de den map som skickas eller en ny tom dict. Den här metoden används för att skapa underkontexter som kan uppdateras utan att ändra värden i någon av de överordnade mappningarna.",
+    "proposal": "Returnerar en ny :class:`ChainMap` som innehåller en ny mappning följd av alla mappningar i den aktuella instansen. Om ``m`` anges blir den den nya mappningen först i listan. Annars används en tom dict, så att ett anrop till ``d.new_child()`` motsvarar ``ChainMap({}, *d.maps)``. Om några nyckelordsargument anges uppdaterar de den angivna mappningen eller den nya tomma ordboken. Metoden används för att skapa underkontexter som kan uppdateras utan att ändra värden i någon av de överordnade mappningarna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:1933f772c23d8f586ecf46e02664eb6c:l:sv",
+    "source": "The optional ``m`` parameter was added.",
+    "previous": "Den valfria parametern ``m`` har lagts till.",
+    "proposal": "Den valfria parametern ``m`` har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:d453eb91ed6cef3f9138593a26726ef3:l:sv",
+    "source": "Keyword arguments support was added.",
+    "previous": "Stöd för sökordsargument har lagts till.",
+    "proposal": "Stöd för sökordsargument har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:5190f27d0b8bbadf51464d066e0359db:l:sv",
+    "source": "Property returning a new :class:`ChainMap` containing all of the maps in the current instance except the first one.  This is useful for skipping the first map in the search.  Use cases are similar to those for the :keyword:`nonlocal` keyword used in :term:`nested scopes <nested scope>`.  The use cases also parallel those for the built-in :func:`super` function.  A reference to ``d.parents`` is equivalent to: ``ChainMap(*d.maps[1:])``.",
+    "previous": "Egenskap som returnerar en ny :class:`ChainMap` som innehåller alla kartor i den aktuella instansen utom den första.  Detta är användbart för att hoppa över den första kartan i sökningen.  Användningsfallen liknar dem för nyckelordet :keyword:`nonlocal` som används i :term:`nested scopes <nested scope>`.  Användningsfallen är också parallella med dem för den inbyggda funktionen :func:`super`.  En referens till ``d.parents`` är likvärdig med: ``ChainMap(*d.maps[1:])``.",
+    "proposal": "Egenskap som returnerar en ny :class:`ChainMap` som innehåller alla kartor i den aktuella instansen utom den första.  Detta är användbart för att hoppa över den första kartan i sökningen.  Användningsfallen liknar dem för nyckelordet :keyword:`nonlocal` som används i :term:`nested scopes <nested scope>`.  Användningsfallen är också parallella med dem för den inbyggda funktionen :func:`super`.  En referens till ``d.parents`` är likvärdig med: ``ChainMap(*d.maps[1:])``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:1f53cd76b0547e0aac094af2f3d75ae6:l:sv",
+    "source": "Note, the iteration order of a :class:`ChainMap` is determined by scanning the mappings last to first::",
+    "previous": "Observera att iterationsordningen för en :class:`ChainMap` bestäms genom att skanna mappningarna från sist till först::",
+    "proposal": "Observera att iterationsordningen för en :class:`ChainMap` bestäms genom att skanna mappningarna från sist till först::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:5788faa2cee609e100387de0f4d533a1:l:sv",
+    "source": "This gives the same ordering as a series of :meth:`dict.update` calls starting with the last mapping::",
+    "previous": "Detta ger samma ordning som en serie :meth:`dict.update`\\-anrop som börjar med den sista mappningen::",
+    "proposal": "Detta ger samma ordning som en serie :meth:`dict.update`\\-anrop som börjar med den sista mappningen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:a289d927039be53b10703fae6cdf67f1:l:sv",
+    "source": "Added support for ``|`` and ``|=`` operators, specified in :pep:`584`.",
+    "previous": "Lagt till stöd för operatorerna ``|`` och ``|=``, specificerat i :pep:`584`.",
+    "proposal": "Lagt till stöd för operatorerna ``|`` och ``|=``, specificerat i :pep:`584`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:0662adac7db4e134d3489889c090a015:l:sv",
+    "source": "The `MultiContext class <https://github.com/enthought/codetools/blob/4.0.0/codetools/contexts/multi_context.py>`_ in the Enthought `CodeTools package <https://github.com/enthought/codetools>`_ has options to support writing to any mapping in the chain.",
+    "previous": "Klassen `MultiContext <https://github.com/enthought/codetools/blob/4.0.0/codetools/contexts/multi_context.py>`_ i Enthoughts `CodeTools-paket <https://github.com/enthought/codetools>`_ har alternativ för att stödja skrivning till alla mappningar i kedjan.",
+    "proposal": "Klassen `MultiContext <https://github.com/enthought/codetools/blob/4.0.0/codetools/contexts/multi_context.py>`_ i Enthoughts `CodeTools-paket <https://github.com/enthought/codetools>`_ har alternativ för att tillåta skrivning till valfri mappning i kedjan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:78bc26aca639eade00d604f460085d9a:l:sv",
+    "source": "Django's `Context class <https://github.com/django/django/blob/main/django/template/context.py>`_ for templating is a read-only chain of mappings.  It also features pushing and popping of contexts similar to the :meth:`~collections.ChainMap.new_child` method and the :attr:`~collections.ChainMap.parents` property.",
+    "previous": "Djangos `Context class <https://github.com/django/django/blob/main/django/template/context.py>`_ för templating är en skrivskyddad kedja av mappningar.  Den innehåller också pushing och popping av kontexter som liknar metoden :meth:`~collections.ChainMap.new_child` och egenskapen :attr:`~collections.ChainMap.parents`.",
+    "proposal": "Djangos `Context-klass <https://github.com/django/django/blob/main/django/template/context.py>`_ för mallhantering är en skrivskyddad kedja av mappningar. Den har också stöd för att lägga till och ta bort kontexter, på liknande sätt som metoden :meth:`~collections.ChainMap.new_child` och egenskapen :attr:`~collections.ChainMap.parents`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:989d88a61e0f107a0a32f5403c72f1e8:l:sv",
+    "source": "The `Nested Contexts recipe <https://code.activestate.com/recipes/577434-nested-contexts-a-chain-of-mapping-objects/>`_ has options to control whether writes and other mutations apply only to the first mapping or to any mapping in the chain.",
+    "previous": "Receptet `Nested Contexts <https://code.activestate.com/recipes/577434-nested-contexts-a-chain-of-mapping-objects/>`_ har alternativ för att styra om skrivningar och andra mutationer endast ska gälla den första mappningen eller alla mappningar i kedjan.",
+    "proposal": "Receptet `Nested Contexts <https://code.activestate.com/recipes/577434-nested-contexts-a-chain-of-mapping-objects/>`_ har alternativ för att styra om skrivningar och andra ändringar endast ska gälla den första mappningen eller valfri mappning i kedjan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:af6aac8f52160b857ebe8bd5a41d3fae:l:sv",
+    "source": "A `greatly simplified read-only version of Chainmap <https://code.activestate.com/recipes/305268/>`_.",
+    "previous": "En `kraftigt förenklad skrivskyddad version av Chainmap <https://code.activestate.com/recipes/305268/>`_.",
+    "proposal": "En `kraftigt förenklad skrivskyddad version av ChainMap <https://code.activestate.com/recipes/305268/>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:22713b741ad5aa221427e6cefe300382:l:sv",
+    "source": ":class:`ChainMap` Examples and Recipes",
+    "previous": ":class:`ChainMap` Exempel och recept",
+    "proposal": ":class:`ChainMap` Exempel och recept",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:fe93185e0aec12331c3767d75926e097:l:sv",
+    "source": "This section shows various approaches to working with chained maps.",
+    "previous": "I detta avsnitt visas olika sätt att arbeta med kedjade kartor.",
+    "proposal": "I detta avsnitt visas olika sätt att arbeta med kedjade mappningar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:b93dd4130cff4753e582ccb048577082:l:sv",
+    "source": "Example of simulating Python's internal lookup chain::",
+    "previous": "Exempel på simulering av Pythons interna lookup-kedja::",
+    "proposal": "Exempel på simulering av Pythons interna uppslagningskedja::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:c68977a1d53b6cdc038fa763d9aa0b90:l:sv",
+    "source": "import builtins\npylookup = ChainMap(locals(), globals(), vars(builtins))",
+    "previous": "import builtins\npylookup = ChainMap(locals(), globals(), vars(builtins))",
+    "proposal": "import builtins\npylookup = ChainMap(locals(), globals(), vars(builtins))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:db67ecd2c9a3dd52f2f70f210efabd01:l:sv",
+    "source": "Example of letting user specified command-line arguments take precedence over environment variables which in turn take precedence over default values::",
+    "previous": "Exempel på att låta användarspecifika kommandoradsargument ha företräde framför miljövariabler som i sin tur har företräde framför standardvärden::",
+    "proposal": "Exempel på hur användarens angivna kommandoradsargument får företräde framför miljövariabler, som i sin tur får företräde framför standardvärden::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:1501855107cfd563a71660471c1e8eb5:l:sv",
+    "source": "import os, argparse\n\ndefaults = {'color': 'red', 'user': 'guest'}\n\nparser = argparse.ArgumentParser()\nparser.add_argument('-u', '--user')\nparser.add_argument('-c', '--color')\nnamespace = parser.parse_args()\ncommand_line_args = {k: v for k, v in vars(namespace).items() if v is not None}\n\ncombined = ChainMap(command_line_args, os.environ, defaults)\nprint(combined['color'])\nprint(combined['user'])",
+    "previous": "import os, argparse\n\ndefaults = {'color': 'red', 'user': 'guest'}\n\nparser = argparse.ArgumentParser()\nparser.add_argument('-u', '--user')\nparser.add_argument('-c', '--color')\nnamespace = parser.parse_args()\ncommand_line_args = {k: v for k, v in vars(namespace).items() if v is not None}\n\ncombined = ChainMap(command_line_args, os.environ, defaults)\nprint(combined['color'])\nprint(combined['user'])",
+    "proposal": "import os, argparse\n\ndefaults = {'color': 'red', 'user': 'guest'}\n\nparser = argparse.ArgumentParser()\nparser.add_argument('-u', '--user')\nparser.add_argument('-c', '--color')\nnamespace = parser.parse_args()\ncommand_line_args = {k: v for k, v in vars(namespace).items() if v is not None}\n\ncombined = ChainMap(command_line_args, os.environ, defaults)\nprint(combined['color'])\nprint(combined['user'])",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:217610151905e37306acfc3289106b0a:l:sv",
+    "source": "Example patterns for using the :class:`ChainMap` class to simulate nested contexts::",
+    "previous": "Exempel på mönster för användning av klassen :class:`ChainMap` för att simulera nästlade kontexter::",
+    "proposal": "Exempel på mönster för användning av klassen :class:`ChainMap` för att simulera nästlade kontexter::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:0e96ca33211f32c5021783641c9a20da:l:sv",
+    "source": "c = ChainMap()        # Create root context\nd = c.new_child()     # Create nested child context\ne = c.new_child()     # Child of c, independent from d\ne.maps[0]             # Current context dictionary -- like Python's locals()\ne.maps[-1]            # Root context -- like Python's globals()\ne.parents             # Enclosing context chain -- like Python's nonlocals\n\nd['x'] = 1            # Set value in current context\nd['x']                # Get first key in the chain of contexts\ndel d['x']            # Delete from current context\nlist(d)               # All nested values\nk in d                # Check all nested values\nlen(d)                # Number of nested values\nd.items()             # All nested items\ndict(d)               # Flatten into a regular dictionary",
+    "previous": "c = ChainMap() # Skapa rotkontext\nd = c.new_child() # Skapa ett nästlat barnkontext\ne = c.new_child() # Barn till c, oberoende av d\ne.maps[0] # Aktuell kontextordbok -- som Pythons locals()\ne.maps[-1] # Rotkontext -- som Pythons globals()\ne.parents # Omslutande kontextkedja -- som Pythons nonlocals\n\nd['x'] = 1 # Ange värde i aktuell kontext\nd['x'] # Hämta första nyckeln i kedjan av kontexter\ndel d['x'] # Ta bort från aktuell kontext\nlist(d) # Alla nästlade värden\nk in d # Kontrollera alla nästlade värden\nlen(d) # Antal nästlade värden\nd.items() # Alla nästlade objekt\ndict(d) # Plattas ut till en vanlig ordbok",
+    "proposal": "c = ChainMap() # Skapa rotkontext\nd = c.new_child() # Skapa ett nästlat barnkontext\ne = c.new_child() # Barn till c, oberoende av d\ne.maps[0] # Aktuell kontextordbok -- som Pythons locals()\ne.maps[-1] # Rotkontext -- som Pythons globals()\ne.parents # Omslutande kontextkedja -- som Pythons nonlocals\n\nd['x'] = 1 # Ange värde i aktuell kontext\nd['x'] # Hämta första nyckeln i kedjan av kontexter\ndel d['x'] # Ta bort från aktuell kontext\nlist(d) # Alla nästlade värden\nk in d # Kontrollera alla nästlade värden\nlen(d) # Antal nästlade värden\nd.items() # Alla nästlade objekt\ndict(d) # Plattas ut till en vanlig ordbok",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:5d8354135fbf4a9659bc8fb3e0190f64:l:sv",
+    "source": "The :class:`ChainMap` class only makes updates (writes and deletions) to the first mapping in the chain while lookups will search the full chain.  However, if deep writes and deletions are desired, it is easy to make a subclass that updates keys found deeper in the chain::",
+    "previous": "Klassen :class:`ChainMap` gör bara uppdateringar (skrivningar och raderingar) till den första mappningen i kedjan medan uppslagningar söker i hela kedjan.  Men om djupa skrivningar och raderingar önskas är det enkelt att skapa en underklass som uppdaterar nycklar som finns djupare i kedjan::",
+    "proposal": "Klassen :class:`ChainMap` gör bara uppdateringar (skrivningar och raderingar) till den första mappningen i kedjan medan uppslagningar söker i hela kedjan.  Men om djupa skrivningar och raderingar önskas är det enkelt att skapa en underklass som uppdaterar nycklar som finns djupare i kedjan::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:ae19f08078d30a8d3ebf65c44de8ee6c:l:sv",
+    "source": "class DeepChainMap(ChainMap):\n    'Variant of ChainMap that allows direct updates to inner scopes'\n\n    def __setitem__(self, key, value):\n        for mapping in self.maps:\n            if key in mapping:\n                mapping[key] = value\n                return\n        self.maps[0][key] = value\n\n    def __delitem__(self, key):\n        for mapping in self.maps:\n            if key in mapping:\n                del mapping[key]\n                return\n        raise KeyError(key)\n\n>>> d = DeepChainMap({'zebra': 'black'}, {'elephant': 'blue'}, {'lion': 'yellow'})\n>>> d['lion'] = 'orange'         # update an existing key two levels down\n>>> d['snake'] = 'red'           # new keys get added to the topmost dict\n>>> del d['elephant']            # remove an existing key one level down\n>>> d                            # display result\nDeepChainMap({'zebra': 'black', 'snake': 'red'}, {}, {'lion': 'orange'})",
+    "previous": "class DeepChainMap(ChainMap):\n    'Variant of ChainMap that allows direct updates to inner scopes'\n\n    def __setitem__(self, key, value):\n        for mapping in self.maps:\n            if key in mapping:\n                mapping[key] = value\n                return\n        self.maps[0][key] = value\n\n    def __delitem__(self, key):\n        for mapping in self.maps:\n            if key in mapping:\n                del mapping[key]\n                return\n        raise KeyError(key)\n\n>>> d = DeepChainMap({'zebra': 'black'}, {'elephant': 'blue'}, {'lion': 'yellow'})\n>>> d['lion'] = 'orange'         # update an existing key two levels down\n>>> d['snake'] = 'red'           # new keys get added to the topmost dict\n>>> del d['elephant']            # remove an existing key one level down\n>>> d                            # display result\nDeepChainMap({'zebra': 'black', 'snake': 'red'}, {}, {'lion': 'orange'})",
+    "proposal": "class DeepChainMap(ChainMap):\n    'Variant of ChainMap that allows direct updates to inner scopes'\n\n    def __setitem__(self, key, value):\n        for mapping in self.maps:\n            if key in mapping:\n                mapping[key] = value\n                return\n        self.maps[0][key] = value\n\n    def __delitem__(self, key):\n        for mapping in self.maps:\n            if key in mapping:\n                del mapping[key]\n                return\n        raise KeyError(key)\n\n>>> d = DeepChainMap({'zebra': 'black'}, {'elephant': 'blue'}, {'lion': 'yellow'})\n>>> d['lion'] = 'orange'         # update an existing key two levels down\n>>> d['snake'] = 'red'           # new keys get added to the topmost dict\n>>> del d['elephant']            # remove an existing key one level down\n>>> d                            # display result\nDeepChainMap({'zebra': 'black', 'snake': 'red'}, {}, {'lion': 'orange'})",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:c9c6d790cd8970aa9e07bdead678429c:l:sv",
+    "source": ":class:`Counter` objects",
+    "previous": ":class:`Counter`\\-objekt",
+    "proposal": ":class:`Counter`\\-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:0129176b9a1050c306c9cf8d2f56edde:l:sv",
+    "source": "A counter tool is provided to support convenient and rapid tallies. For example::",
+    "previous": "Ett räkneverktyg tillhandahålls för att stödja praktiska och snabba räkningar. Till exempel::",
+    "proposal": "Ett räknarverktyg finns för smidig och snabb räkning. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:a63434a63bc6c951eb111e90c1186b91:l:sv",
+    "source": ">>> # Tally occurrences of words in a list\n>>> cnt = Counter()\n>>> for word in ['red', 'blue', 'red', 'green', 'blue', 'blue']:\n...     cnt[word] += 1\n...\n>>> cnt\nCounter({'blue': 3, 'red': 2, 'green': 1})\n\n>>> # Find the ten most common words in Hamlet\n>>> import re\n>>> words = re.findall(r'\\w+', open('hamlet.txt').read().lower())\n>>> Counter(words).most_common(10)\n[('the', 1143), ('and', 966), ('to', 762), ('of', 669), ('i', 631),\n ('you', 554),  ('a', 546), ('my', 514), ('hamlet', 471), ('in', 451)]",
+    "previous": ">>> # Tally occurrences of words in a list\n>>> cnt = Counter()\n>>> for word in ['red', 'blue', 'red', 'green', 'blue', 'blue']:\n...     cnt[word] += 1\n...\n>>> cnt\nCounter({'blue': 3, 'red': 2, 'green': 1})\n\n>>> # Find the ten most common words in Hamlet\n>>> import re\n>>> words = re.findall(r'\\w+', open('hamlet.txt').read().lower())\n>>> Counter(words).most_common(10)\n[('the', 1143), ('and', 966), ('to', 762), ('of', 669), ('i', 631),\n ('you', 554),  ('a', 546), ('my', 514), ('hamlet', 471), ('in', 451)]",
+    "proposal": ">>> # Tally occurrences of words in a list\n>>> cnt = Counter()\n>>> for word in ['red', 'blue', 'red', 'green', 'blue', 'blue']:\n...     cnt[word] += 1\n...\n>>> cnt\nCounter({'blue': 3, 'red': 2, 'green': 1})\n\n>>> # Find the ten most common words in Hamlet\n>>> import re\n>>> words = re.findall(r'\\w+', open('hamlet.txt').read().lower())\n>>> Counter(words).most_common(10)\n[('the', 1143), ('and', 966), ('to', 762), ('of', 669), ('i', 631),\n ('you', 554),  ('a', 546), ('my', 514), ('hamlet', 471), ('in', 451)]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:bc3fbb9652d85682995d7e9768395bf3:l:sv",
+    "source": "A :class:`Counter` is a :class:`dict` subclass for counting :term:`hashable` objects. It is a collection where elements are stored as dictionary keys and their counts are stored as dictionary values.  Counts are allowed to be any integer value including zero or negative counts.  The :class:`Counter` class is similar to bags or multisets in other languages.",
+    "previous": "En :class:`Counter` är en :class:`dict`\\-underklass för att räkna :term:`hashable`\\-objekt. Det är en samling där element lagras som nycklar i en ordbok och deras antal lagras som ordboksvärden.  Antalet kan vara vilket heltalsvärde som helst, inklusive noll eller negativa värden.  Klassen :class:`Counter` liknar påsar eller multisets i andra språk.",
+    "proposal": "En :class:`Counter` är en :class:`dict`\\-underklass för att räkna :term:`hashable`\\-objekt. Det är en samling där element lagras som nycklar i en ordbok och deras antal lagras som ordboksvärden.  Antalet kan vara vilket heltalsvärde som helst, inklusive noll eller negativa värden.  Klassen :class:`Counter` liknar påsar eller multisets i andra språk.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:0987a22bb7ded29ff8c98d9b29f5c6ca:l:sv",
+    "source": "Elements are counted from an *iterable* or initialized from another *mapping* (or counter):",
+    "previous": "Element räknas från en *iterable* eller initialiseras från en annan *mapping* (eller räknare):",
+    "proposal": "Element räknas från ett *iterable* eller initialiseras från en annan *mapping* (eller räknare):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:1a7d4389c7243006c0b256a1880d4d9e:l:sv",
+    "source": "Counter objects have a dictionary interface except that they return a zero count for missing items instead of raising a :exc:`KeyError`:",
+    "previous": "Counter-objekt har ett dictionary-gränssnitt förutom att de returnerar ett nollvärde för saknade objekt i stället för att ge upphov till ett :exc:`KeyError`:",
+    "proposal": "Counter-objekt har ett ordboksgränssnitt, men returnerar antalet noll för saknade objekt i stället för att göra ett :exc:`KeyError`-undantag:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:bca41dadc421bd34d9f9dc501320d50b:l:sv",
+    "source": "Setting a count to zero does not remove an element from a counter. Use ``del`` to remove it entirely:",
+    "previous": "Att nollställa ett räkneverk tar inte bort ett element från ett räkneverk. Använd ``del`` för att ta bort det helt:",
+    "proposal": "Att sätta antalet till noll tar inte bort ett element från en räknare. Använd ``del`` för att ta bort det helt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:d1a942b448425a0a0283531fed1bc5cd:l:sv",
+    "source": "As a :class:`dict` subclass, :class:`Counter` inherited the capability to remember insertion order.  Math operations on *Counter* objects also preserve order.  Results are ordered according to when an element is first encountered in the left operand and then by the order encountered in the right operand.",
+    "previous": "Som en underklass till :class:`dict` ärvde :class:`Counter` förmågan att komma ihåg inmatningsordning.  Matematiska operationer på *Counter*-objekt bevarar också ordningen.  Resultaten sorteras efter när ett element först påträffas i den vänstra operanden och sedan efter den ordning som det påträffas i den högra operanden.",
+    "proposal": "Som underklass till :class:`dict` ärvde :class:`Counter` förmågan att komma ihåg insättningsordningen. Matematiska operationer på *Counter*-objekt bevarar också ordningen. Resultaten ordnas efter när ett element först påträffas i den vänstra operanden och sedan efter i vilken ordning det påträffas i den högra operanden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:6f72d4a9d40158d2b2b786b06a947cb2:l:sv",
+    "source": "Counter objects support additional methods beyond those available for all dictionaries:",
+    "previous": "Counter-objekt stöder ytterligare metoder utöver de som är tillgängliga för alla ordböcker:",
+    "proposal": "Counter-objekt stöder ytterligare metoder utöver de som är tillgängliga för alla ordböcker:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:f527f414ad689d13dec3ee4c405acbd4:l:sv",
+    "source": "Return an iterator over elements repeating each as many times as its count.  Elements are returned in the order first encountered. If an element's count is less than one, :meth:`elements` will ignore it.",
+    "previous": "Returnerar en iterator över element som upprepar varje element lika många gånger som dess antal.  Elementen returneras i den ordning de först påträffades. Om ett elements antal är mindre än ett kommer :meth:`elements` att ignorera det.",
+    "proposal": "Returnerar en iterator över element som upprepar varje element lika många gånger som dess antal.  Elementen returneras i den ordning de först påträffades. Om ett elements antal är mindre än ett kommer :meth:`elements` att ignorera det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:49296fb15799c074c8a560e5602f1bea:l:sv",
+    "source": "Return a list of the *n* most common elements and their counts from the most common to the least.  If *n* is omitted or ``None``, :meth:`most_common` returns *all* elements in the counter. Elements with equal counts are ordered in the order first encountered:",
+    "previous": "Returnerar en lista med de *n* vanligaste elementen och deras antal från det vanligaste till det minst vanliga.  Om *n* utelämnas eller ``None`` returnerar :meth:`most_common` *alla* element i räknaren. Element med lika antal ordnas i den ordning som de först påträffades:",
+    "proposal": "Returnerar en lista med de *n* vanligaste elementen och deras antal från det vanligaste till det minst vanliga.  Om *n* utelämnas eller ``None`` returnerar :meth:`most_common` *alla* element i räknaren. Element med lika antal ordnas i den ordning som de först påträffades:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:f244986b34b145678ceee23673672534:l:sv",
+    "source": "Elements are subtracted from an *iterable* or from another *mapping* (or counter).  Like :meth:`dict.update` but subtracts counts instead of replacing them.  Both inputs and outputs may be zero or negative.",
+    "previous": "Element subtraheras från en *iterable* eller från en annan *mappning* (eller räknare).  Som :meth:`dict.update` men subtraherar räkningar istället för att ersätta dem.  Både ingångar och utgångar kan vara noll eller negativa.",
+    "proposal": "Element subtraheras från ett *iterable* eller från en annan *mapping* (eller räknare). Som :meth:`dict.update` men subtraherar antal i stället för att ersätta dem. Både indata och utdata kan vara noll eller negativa.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:4f28aa518c9f2c737b0ff77d633c75ee:l:sv",
+    "source": "Compute the sum of the counts.",
+    "previous": "Beräkna summan av räkningarna.",
+    "proposal": "Beräkna summan av antalen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

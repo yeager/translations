@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:67da9c895f22d6509dfa719526c67515:l:sv",
+    "source": "This class method is not implemented for :class:`Counter` objects.",
+    "previous": "Denna klassmetod är inte implementerad för :class:`Counter`\\-objekt.",
+    "proposal": "Denna klassmetod är inte implementerad för :class:`Counter`\\-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:1b55588923c761e7ce7968961d780a59:l:sv",
+    "source": "Elements are counted from an *iterable* or added-in from another *mapping* (or counter).  Like :meth:`dict.update` but adds counts instead of replacing them.  Also, the *iterable* is expected to be a sequence of elements, not a sequence of ``(key, value)`` pairs.",
+    "previous": "Element räknas från en *iterable* eller läggs till från en annan *mappning* (eller räknare).  Som :meth:`dict.update` men lägger till räkningar istället för att ersätta dem.  Dessutom förväntas *iterable* vara en sekvens av element, inte en sekvens av par av typen ``(nyckel, värde)``.",
+    "proposal": "Element räknas från ett *iterable* eller läggs till från en annan *mapping* (eller räknare). Som :meth:`dict.update` men adderar antal i stället för att ersätta dem. Dessutom förväntas *iterable* vara en sekvens av element, inte en sekvens av par av typen ``(key, value)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:cf645b47d4e7d234d563613095c0ba4f:l:sv",
+    "source": "Counters support rich comparison operators for equality, subset, and superset relationships: ``==``, ``!=``, ``<``, ``<=``, ``>``, ``>=``. All of those tests treat missing elements as having zero counts so that ``Counter(a=1) == Counter(a=1, b=0)`` returns true.",
+    "previous": "Counters stöder omfattande jämförelseoperatorer för jämlikhet, delmängd och övermängdsrelationer: ``==``, ``!=``, ``<``, ``<=``, ``>``, ``>=``. Alla dessa tester behandlar saknade element som om de har noll i antal, så att ``Counter(a=1) == Counter(a=1, b=0)`` returnerar sant.",
+    "proposal": "Counter stöder fullständiga jämförelseoperatorer för likhet, delmängder och övermängder. Operatorerna är ``==``, ``!=``, ``<``, ``<=``, ``>`` och ``>=``. Alla dessa tester behandlar saknade element som om deras antal vore noll, så att ``Counter(a=1) == Counter(a=1, b=0)`` returnerar sant.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:aa453fa1085c0baece3289ca6df26eac:l:sv",
+    "source": "Rich comparison operations were added.",
+    "previous": "Rika jämförelseoperationer har lagts till.",
+    "proposal": "Stöd för samtliga jämförelseoperatorer har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:93566f690b14b34560af7c415664336f:l:sv",
+    "source": "In equality tests, missing elements are treated as having zero counts. Formerly, ``Counter(a=3)`` and ``Counter(a=3, b=0)`` were considered distinct.",
+    "previous": "I likhetstester behandlas saknade element som om de hade noll räkningar. Tidigare ansågs ``Counter(a=3)`` och ``Counter(a=3, b=0)`` vara skilda.",
+    "proposal": "I likhetstester behandlas saknade element som om deras antal vore noll. Tidigare ansågs ``Counter(a=3)`` och ``Counter(a=3, b=0)`` vara skilda.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:0a98efec4c31d0d480752506b673f931:l:sv",
+    "source": "Common patterns for working with :class:`Counter` objects::",
+    "previous": "Vanliga mönster för att arbeta med :class:`Counter`\\-objekt::",
+    "proposal": "Vanliga mönster för att arbeta med :class:`Counter`\\-objekt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:17cc1b4b24ef93f05aceaf8614fc7d27:l:sv",
+    "source": "c.total()                       # total of all counts\nc.clear()                       # reset all counts\nlist(c)                         # list unique elements\nset(c)                          # convert to a set\ndict(c)                         # convert to a regular dictionary\nc.items()                       # access the (elem, cnt) pairs\nCounter(dict(list_of_pairs))    # convert from a list of (elem, cnt) pairs\nc.most_common()[:-n-1:-1]       # n least common elements\n+c                              # remove zero and negative counts",
+    "previous": "c.total() # summa av alla räkningar\nc.clear() # återställ alla räkningar\nlist(c) # lista unika element\nset(c) # konvertera till en uppsättning\ndict(c) # konvertera till en vanlig ordbok\nc.items() # tillgång till paren (elem, cnt)\nCounter(dict(list_of_pairs))    # konvertera från en lista med (elem, cnt)-par\nc.most_common()[:-n-1:-1] # n minst gemensamma element\n+c # ta bort noll och negativa räkningar",
+    "proposal": "c.total() # summa av alla räkningar\nc.clear() # återställ alla räkningar\nlist(c) # lista unika element\nset(c) # konvertera till en uppsättning\ndict(c) # konvertera till en vanlig ordbok\nc.items() # tillgång till paren (elem, cnt)\nCounter(dict(list_of_pairs))    # konvertera från en lista med (elem, cnt)-par\nc.most_common()[:-n-1:-1] # n minst gemensamma element\n+c # ta bort noll och negativa räkningar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:6bbfd9d3d1c23816a86679bc749d049f:l:sv",
+    "source": "Unary addition and subtraction are shortcuts for adding an empty counter or subtracting from an empty counter.",
+    "previous": "Unary addition och subtraction är genvägar för att addera en tom räknare eller subtrahera från en tom räknare.",
+    "proposal": "Unärt plus och minus är genvägar för att addera en tom räknare respektive subtrahera från en tom räknare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:6498de27c4172f54202e2916381674ea:l:sv",
+    "source": "Added support for unary plus, unary minus, and in-place multiset operations.",
+    "previous": "Stöd för unary plus, unary minus och in-place multiset-operationer har lagts till.",
+    "proposal": "Stöd för unärt plus, unärt minus och flermängdsoperationer på plats har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:70b4949e17c3c86a7cf2e46d44b48bac:l:sv",
+    "source": "Counters were primarily designed to work with positive integers to represent running counts; however, care was taken to not unnecessarily preclude use cases needing other types or negative values.  To help with those use cases, this section documents the minimum range and type restrictions.",
+    "previous": "Räknare utformades i första hand för att fungera med positiva heltal för att representera löpande räkningar, men man var noga med att inte i onödan utesluta användningsfall som behövde andra typer eller negativa värden.  För att hjälpa till med dessa användningsfall dokumenterar detta avsnitt minimiintervall och typbegränsningar.",
+    "proposal": "Räknare utformades i första hand för att representera löpande antal med positiva heltal. Man var dock noga med att inte i onödan utesluta användningsfall som kräver andra typer eller negativa värden. För sådana användningsfall dokumenterar detta avsnitt de minsta intervall- och typbegränsningarna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:379d13b17360d1e211e79fff181a1b4e:l:sv",
+    "source": "The :class:`Counter` class itself is a dictionary subclass with no restrictions on its keys and values.  The values are intended to be numbers representing counts, but you *could* store anything in the value field.",
+    "previous": "Klassen :class:`Counter` är i sig en dictionary-subklass utan några restriktioner för dess nycklar och värden.  Värdena är avsedda att vara siffror som representerar antal, men du *kan* lagra vad som helst i värdefältet.",
+    "proposal": "Klassen :class:`Counter` är i sig en underklass till dict utan begränsningar för nycklar eller värden. Värdena är avsedda att vara tal som representerar antal, men du *kan* lagra vad som helst i värdefältet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:16e17d83ae5aa7c667990d1c4ba020e1:l:sv",
+    "source": "The :meth:`~Counter.most_common` method requires only that the values be orderable.",
+    "previous": "Metoden :meth:`~Counter.most_common` kräver endast att värdena är ordningsbara.",
+    "proposal": "Metoden :meth:`~Counter.most_common` kräver endast att värdena är ordningsbara.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:a1ff5688157fe076ebef7e09e5bfd7f0:l:sv",
+    "source": "For in-place operations such as ``c[key] += 1``, the value type need only support addition and subtraction.  So fractions, floats, and decimals would work and negative values are supported.  The same is also true for :meth:`~Counter.update` and :meth:`~Counter.subtract` which allow negative and zero values for both inputs and outputs.",
+    "previous": "För in-place-operationer som ``c[key] += 1`` behöver värdetypen bara stödja addition och subtraktion.  Så bråk, flyttal och decimaler skulle fungera och negativa värden stöds.  Detsamma gäller även för :meth:`~Counter.update` och :meth:`~Counter.subtract` som tillåter negativa och nollvärden för både in- och utdata.",
+    "proposal": "För operationer på plats, som ``c[key] += 1``, behöver värdetypen bara stödja addition och subtraktion. Bråk, flyttal och decimaltal fungerar alltså, och negativa värden stöds. Detsamma gäller :meth:`~Counter.update` och :meth:`~Counter.subtract`, som tillåter negativa värden och nollvärden för både indata och utdata.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:a29c4110a078f41753d8f7234cf09cdd:l:sv",
+    "source": "The multiset methods are designed only for use cases with positive values. The inputs may be negative or zero, but only outputs with positive values are created.  There are no type restrictions, but the value type needs to support addition, subtraction, and comparison.",
+    "previous": "Multiset-metoderna är endast avsedda för användningsfall med positiva värden. Ingångsvärdena kan vara negativa eller noll, men endast utgångar med positiva värden skapas.  Det finns inga typbegränsningar, men värdetypen måste stödja addition, subtraktion och jämförelse.",
+    "proposal": "Flermängdsmetoderna är bara avsedda för användningsfall med positiva värden. Indata kan vara negativa eller noll, men endast utdata med positiva värden skapas. Det finns inga typbegränsningar, men värdetypen måste stödja addition, subtraktion och jämförelse.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:014e7798625cfcd5412e122f2666804c:l:sv",
+    "source": "The :meth:`~Counter.elements` method requires integer counts.  It ignores zero and negative counts.",
+    "previous": "Metoden :meth:`~Counter.elements` kräver heltalsräkningar.  Den ignorerar noll och negativa räkningar.",
+    "proposal": "Metoden :meth:`~Counter.elements` kräver heltalsvärden för antalen. Den ignorerar noll och negativa antal.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:a090719f9e73b5826a52ae76c9e3d702:l:sv",
+    "source": "`Bag class <https://www.gnu.org/software/smalltalk/manual-base/html_node/Bag.html>`_ in Smalltalk.",
+    "previous": "`Bag-klass <https://www.gnu.org/software/smalltalk/manual-base/html_node/Bag.html>`_ i Smalltalk.",
+    "proposal": "`Bag-klass <https://www.gnu.org/software/smalltalk/manual-base/html_node/Bag.html>`_ i Smalltalk.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:30e1764a51f441f4189b3b483521864d:l:sv",
+    "source": "Wikipedia entry for `Multisets <https://en.wikipedia.org/wiki/Multiset>`_.",
+    "previous": "Wikipedia-inlägg för `Multisets <https://en.wikipedia.org/wiki/Multiset>`_.",
+    "proposal": "Wikipedia-inlägg för `Multisets <https://en.wikipedia.org/wiki/Multiset>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:06baeb1ab43ecaebbdcf59a4c9630cc6:l:sv",
+    "source": "`C++ multisets <http://www.java2s.com/Tutorial/Cpp/0380__set-multiset/Catalog0380__set-multiset.htm>`_ tutorial with examples.",
+    "previous": "`C++ multisets <http://www.java2s.com/Tutorial/Cpp/0380__set-multiset/Catalog0380__set-multiset.htm>`_ handledning med exempel.",
+    "proposal": "`C++ multisets <http://www.java2s.com/Tutorial/Cpp/0380__set-multiset/Catalog0380__set-multiset.htm>`_ handledning med exempel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:b30737330586c891210bc78658b4715f:l:sv",
+    "source": "For mathematical operations on multisets and their use cases, see *Knuth, Donald. The Art of Computer Programming Volume II, Section 4.6.3, Exercise 19*.",
+    "previous": "För matematiska operationer på flermängder och deras användningsområden, se *Knuth, Donald. The Art of Computer Programming Volume II, avsnitt 4.6.3, övning 19*.",
+    "proposal": "För matematiska operationer på flermängder och deras användningsområden, se *Knuth, Donald. The Art of Computer Programming Volume II, avsnitt 4.6.3, övning 19*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:7b6e66d5ff34fd0935beec88754e3f0c:l:sv",
+    "source": "To enumerate all distinct multisets of a given size over a given set of elements, see :func:`itertools.combinations_with_replacement`::",
+    "previous": "För att räkna upp alla distinkta fleruppsättningar av en viss storlek över en viss uppsättning element, se :func:`itertools.combinations_with_replacement`::",
+    "proposal": "För att räkna upp alla skilda flermängder av en viss storlek ur en given mängd element, se :func:`itertools.combinations_with_replacement`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:463019c88d3fea105a695b0fe60d8d4e:l:sv",
+    "source": "map(Counter, combinations_with_replacement('ABC', 2)) # --> AA AB AC BB BC CC",
+    "previous": "map(Räknare, kombinationer_med_ersättning('ABC', 2)) # --> AA AB AC BB BC CC",
+    "proposal": "map(Counter, combinations_with_replacement('ABC', 2)) # --> AA AB AC BB BC CC",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:75e52a5b1d8d2c57dfd10a7d691dfa80:l:sv",
+    "source": ":class:`deque` objects",
+    "previous": ":class:`deque`\\-objekt",
+    "proposal": ":class:`deque`\\-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:d6d7609a59fb16e82a3b5b6a04644780:l:sv",
+    "source": "Returns a new deque object initialized left-to-right (using :meth:`append`) with data from *iterable*.  If *iterable* is not specified, the new deque is empty.",
+    "previous": "Returnerar ett nytt deque-objekt som initierats från vänster till höger (med :meth:`append`) med data från *iterable*.  Om *iterable* inte anges är det nya deque-objektet tomt.",
+    "proposal": "Returnerar ett nytt deque-objekt som initierats från vänster till höger (med :meth:`append`) med data från *iterable*.  Om *iterable* inte anges är det nya deque-objektet tomt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:35be582b12caa25b0502a69f6c86e5ef:l:sv",
+    "source": "Deques are a generalization of stacks and queues (the name is pronounced \"deck\" and is short for \"double-ended queue\").  Deques support thread-safe, memory efficient appends and pops from either side of the deque with approximately the same *O*\\ (1) performance in either direction.",
+    "previous": "Deques är en generalisering av staplar och köer (namnet uttalas \"deck\" och är en förkortning av \"double-ended queue\").  Deques stöder trådsäkra, minneseffektiva appends och pops från vardera sidan av deque med ungefär samma *O*\\ (1) prestanda i båda riktningarna.",
+    "proposal": "Deques är en generalisering av stackar och köer (namnet uttalas ”deck” och är en förkortning av ”double-ended queue”). De stöder trådsäkra, minneseffektiva tillägg och borttagningar från båda ändar med ungefär samma *O*\\ (1)-prestanda i båda riktningarna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:d0ac4b6dfca48b1f8636fd60c2d83bfe:l:sv",
+    "source": "Though :class:`list` objects support similar operations, they are optimized for fast fixed-length operations and incur *O*\\ (*n*) memory movement costs for ``pop(0)`` and ``insert(0, v)`` operations which change both the size and position of the underlying data representation.",
+    "previous": "Även om :class:`list`\\-objekt stöder liknande operationer är de optimerade för snabba operationer med fasta längder och medför *O*\\ (*n*) minnesförflyttningskostnader för operationerna ``pop(0)`` och ``insert(0, v)`` som ändrar både storleken och positionen för den underliggande datarepresentationen.",
+    "proposal": "Även om :class:`list`\\-objekt stöder liknande operationer är de optimerade för snabba operationer med fast längd. Operationerna ``pop(0)`` och ``insert(0, v)`` ändrar både storleken och positionen för den underliggande datarepresentationen och medför minnesförflyttningar av kostnaden *O*\\ (*n*).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:a75ba74ebc6d3741e4a1255317494bb6:l:sv",
+    "source": "If *maxlen* is not specified or is ``None``, deques may grow to an arbitrary length.  Otherwise, the deque is bounded to the specified maximum length.  Once a bounded length deque is full, when new items are added, a corresponding number of items are discarded from the opposite end.  Bounded length deques provide functionality similar to the ``tail`` filter in Unix. They are also useful for tracking transactions and other pools of data where only the most recent activity is of interest.",
+    "previous": "Om *maxlen* inte anges eller är ``None``, kan deques växa till godtycklig längd.  I annat fall är deque begränsad till den angivna maximala längden.  När en deque med begränsad längd är full, när nya objekt läggs till, kasseras ett motsvarande antal objekt från den motsatta änden.  Deques med begränsad längd har en funktionalitet som liknar filtret ``tail`` i Unix. De är också användbara för att spåra transaktioner och andra datapooler där endast den senaste aktiviteten är av intresse.",
+    "proposal": "Om *maxlen* inte anges eller är ``None`` kan en deque växa till godtycklig längd. Annars begränsas den till den angivna maximala längden. När en längdbegränsad deque är full och nya objekt läggs till tas ett motsvarande antal objekt bort från den motsatta änden. Längdbegränsade deques har funktioner som liknar filtret ``tail`` i Unix. De är också användbara för att spåra transaktioner och andra samlingar av data där endast den senaste aktiviteten är av intresse.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:162de4095c378837632a70f94258899d:l:sv",
+    "source": "Deque objects support the following methods:",
+    "previous": "Deque-objekt stöder följande metoder:",
+    "proposal": "Deque-objekt stöder följande metoder:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:0e8b4dba614d82d882ea7d16d186ff72:l:sv",
+    "source": "Remove all elements from the deque leaving it with length 0.",
+    "previous": "Ta bort alla element från deque och lämna den med längd 0.",
+    "proposal": "Ta bort alla element från deque och lämna den med längd 0.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:298ca940e58a1049f201e336eab829c5:l:sv",
+    "source": "Create a shallow copy of the deque.",
+    "previous": "Skapa en ytlig kopia av deque.",
+    "proposal": "Skapa en ytlig kopia av deque.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:ccb4910b016db532792876ad8292701e:l:sv",
+    "source": "Extend the right side of the deque by appending elements from the iterable argument.",
+    "previous": "Förläng höger sida av deque genom att lägga till element från iterable-argumentet.",
+    "proposal": "Förläng höger sida av deque genom att lägga till element från iterable-argumentet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:7b25e20220355f10d67a00d76c95abf2:l:sv",
+    "source": "Extend the left side of the deque by appending elements from *iterable*. Note, the series of left appends results in reversing the order of elements in the iterable argument.",
+    "previous": "Förläng vänster sida av deque genom att lägga till element från *iterable*. Observera att serien av vänstra appends resulterar i att ordningen på elementen i iterable-argumentet vänds.",
+    "proposal": "Utöka vänster sida av deque genom att lägga till element från *iterable*. Observera att serien av tillägg från vänster gör att ordningen på elementen i argumentet vänds.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:910a0cde11024dc902d780cc278d83af:l:sv",
+    "source": "If the insertion would cause a bounded deque to grow beyond *maxlen*, an :exc:`IndexError` is raised.",
+    "previous": "Om införandet skulle leda till att en avgränsad deque växer bortom *maxlen*, kommer ett :exc:`IndexError` att uppstå.",
+    "proposal": "Om införandet skulle leda till att en avgränsad deque växer bortom *maxlen*, kommer ett :exc:`IndexError` att uppstå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:d6b8f404d7675fa46fa1a316e4aed8b0:l:sv",
+    "source": "Remove and return an element from the right side of the deque. If no elements are present, raises an :exc:`IndexError`.",
+    "previous": "Tar bort och returnerar ett element från höger sida av deque. Om inga element finns, uppstår ett :exc:`IndexError`.",
+    "proposal": "Tar bort och returnerar ett element från höger sida av deque. Om inga element finns, uppstår ett :exc:`IndexError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:88dcfe17e6d4dc8b5388c6100b61bd65:l:sv",
+    "source": "Remove and return an element from the left side of the deque. If no elements are present, raises an :exc:`IndexError`.",
+    "previous": "Tar bort och returnerar ett element från vänster sida av deque. Om inga element finns, uppstår ett :exc:`IndexError`.",
+    "proposal": "Tar bort och returnerar ett element från vänster sida av deque. Om inga element finns, uppstår ett :exc:`IndexError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:68016353cbe0beb9c8280aacc95d7428:l:sv",
+    "source": "Remove the first occurrence of *value*.  If not found, raises a :exc:`ValueError`.",
+    "previous": "Tar bort den första förekomsten av *värde*.  Om det inte hittas, uppstår ett :exc:`ValueError`.",
+    "proposal": "Tar bort den första förekomsten av *value*. Om den inte hittas uppstår ett :exc:`ValueError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:d92fdce5af622d23d650b24e9cf7db08:l:sv",
+    "source": "Reverse the elements of the deque in-place and then return ``None``.",
+    "previous": "Vänd elementen i deque på plats och returnera sedan ``None``.",
+    "proposal": "Vänd elementen i deque på plats och returnera sedan ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:05c432da7d110998a05c0a69b16a10ab:l:sv",
+    "source": "Rotate the deque *n* steps to the right.  If *n* is negative, rotate to the left.",
+    "previous": "Rotera dekanen *n* steg åt höger.  Om *n* är negativ, rotera till vänster.",
+    "proposal": "Rotera deque *n* steg åt höger. Om *n* är negativt, rotera åt vänster.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:6143b817430f56fc1482c8bf4dd89fec:l:sv",
+    "source": "When the deque is not empty, rotating one step to the right is equivalent to ``d.appendleft(d.pop())``, and rotating one step to the left is equivalent to ``d.append(d.popleft())``.",
+    "previous": "När deque inte är tom är rotation ett steg åt höger likvärdigt med ``d.appendleft(d.pop())``, och rotation ett steg åt vänster är likvärdigt med ``d.append(d.popleft())``.",
+    "proposal": "När deque inte är tom är rotation ett steg åt höger likvärdigt med ``d.appendleft(d.pop())``, och rotation ett steg åt vänster är likvärdigt med ``d.append(d.popleft())``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:ade9998d7d519a867456646d1b927cac:l:sv",
+    "source": "Deque objects also provide one read-only attribute:",
+    "previous": "Deque-objekt har också ett skrivskyddat attribut:",
+    "proposal": "Deque-objekt har också ett skrivskyddat attribut:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--collections:s:c07fca6170a7a67aaa76eb472bc8471d:l:sv",
+    "source": "Maximum size of a deque or ``None`` if unbounded.",
+    "previous": "Maximal storlek på en deque eller ``None`` om den är obegränsad.",
+    "proposal": "Maximal storlek på en deque eller ``None`` om den är obegränsad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
