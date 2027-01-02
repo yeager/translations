@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:afeaaab6423918b9428cdc18a3fc593c:l:sv",
+    "source": "If *preserve_metadata* is false (the default), only directory structures and file data are guaranteed to be copied. Set *preserve_metadata* to true to ensure that file and directory permissions, flags, last access and modification times, and extended attributes are copied where supported. This argument has no effect when copying files on Windows (where metadata is always preserved).",
+    "previous": "Om *preserve_metadata* är false (standard) är det bara katalogstrukturer och fildata som garanterat kopieras. Ange *preserve_metadata* till true för att säkerställa att fil- och katalogbehörigheter, flaggor, senaste åtkomst- och ändringstider samt utökade attribut kopieras där så stöds. Detta argument har ingen effekt vid kopiering av filer i Windows (där metadata alltid bevaras).",
+    "proposal": "Om *preserve_metadata* är falskt (standardvärdet) garanteras bara att katalogstrukturer och fildata kopieras. Sätt *preserve_metadata* till sant för att även kopiera fil- och katalogbehörigheter, flaggor, tider för senaste åtkomst och ändring samt utökade attribut där det stöds. Argumentet har ingen effekt när filer kopieras i Windows, där metadata alltid bevaras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:f84d80befa89cee584d984368587d7bd:l:sv",
+    "source": "Where supported by the operating system and file system, this method performs a lightweight copy, where data blocks are only copied when modified. This is known as copy-on-write.",
+    "previous": "Om operativsystemet och filsystemet stöder den här metoden utförs en lättviktskopiering, där datablock endast kopieras när de ändras. Detta är känt som copy-on-write.",
+    "proposal": "Där operativsystemet och filsystemet stöder det utför metoden en lättviktskopia, där datablock kopieras först när de ändras. Detta kallas copy-on-write.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:8a472f6517566970a0d9dada37d12614:l:sv",
+    "source": "Copy this file or directory tree into the given *target_dir*, which should be an existing directory. Other arguments are handled identically to :meth:`Path.copy`. Returns a new :class:`!Path` instance pointing to the copy.",
+    "previous": "Kopierar detta fil- eller katalogträd till den angivna *target_dir*, som bör vara en befintlig katalog. Andra argument hanteras identiskt med :meth:`Path.copy`. Returnerar en ny :class:`!Path`\\-instans som pekar på kopian.",
+    "proposal": "Kopierar den här filen eller katalogstrukturen till *target_dir*, som bör vara en befintlig katalog. Övriga argument hanteras på samma sätt som för :meth:`Path.copy`. Returnerar en ny instans av :class:`!Path` som pekar på kopian.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:250f9298e4b1812ed70360c969ca354d:l:sv",
+    "source": "Rename this file or directory to the given *target*, and return a new :class:`!Path` instance pointing to *target*.  On Unix, if *target* exists and is a file, it will be replaced silently if the user has permission. On Windows, if *target* exists, :exc:`FileExistsError` will be raised. *target* can be either a string or another path object::",
+    "previous": "Byt namn på denna fil eller katalog till det angivna *target* och returnera en ny :class:`!Path`\\-instans som pekar på *target*.  På Unix, om *target* finns och är en fil, kommer den att ersättas tyst om användaren har behörighet. På Windows, om *target* existerar, kommer :exc:`FileExistsError` att uppstå. *target* kan vara antingen en sträng eller ett annat sökvägsobjekt::",
+    "proposal": "Byt namn på den här filen eller katalogen till *target* och returnera en ny instans av :class:`!Path` som pekar på *target*. På Unix ersätts en befintlig målfil utan varning om användaren har behörighet. I Windows kastas :exc:`FileExistsError` om *target* finns. *target* kan vara en sträng eller ett annat sökvägsobjekt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:01abcf4acd94973084cc4c07b80de1f9:l:sv",
+    "source": ">>> p = Path('foo')\n>>> p.open('w').write('some text')\n9\n>>> target = Path('bar')\n>>> p.rename(target)\nPosixPath('bar')\n>>> target.open().read()\n'some text'",
+    "previous": ">>> p = Path('foo')\n>>> p.open('w').write('some text')\n9\n>>> target = Path('bar')\n>>> p.rename(target)\nPosixPath('bar')\n>>> target.open().read()\n'some text'",
+    "proposal": ">>> p = Path('foo')\n>>> p.open('w').write('some text')\n9\n>>> target = Path('bar')\n>>> p.rename(target)\nPosixPath('bar')\n>>> target.open().read()\n'some text'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:8a36be9b50415983d9aa4616f0a0a410:l:sv",
+    "source": "The target path may be absolute or relative. Relative paths are interpreted relative to the current working directory, *not* the directory of the :class:`!Path` object.",
+    "previous": "Målsökvägen kan vara absolut eller relativ. Relativa sökvägar tolkas i förhållande till den aktuella arbetskatalogen, *inte* katalogen för :class:`!Path`\\-objektet.",
+    "proposal": "Målsökvägen kan vara absolut eller relativ. Relativa sökvägar tolkas i förhållande till den aktuella arbetskatalogen, *inte* katalogen för :class:`!Path`\\-objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:24d0be8170bf2d581582a3d5362e36b2:l:sv",
+    "source": "It is implemented in terms of :func:`os.rename` and gives the same guarantees.",
+    "previous": "Den implementeras i form av :func:`os.rename` och ger samma garantier.",
+    "proposal": "Den implementeras i form av :func:`os.rename` och ger samma garantier.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:f6288c1fc334861bf920aed7a34e7b95:l:sv",
+    "source": "Added return value, return the new :class:`!Path` instance.",
+    "previous": "Lagt till returvärde, returnerar den nya :class:`!Path`\\-instansen.",
+    "proposal": "Ett returvärde har lagts till. Metoden returnerar den nya instansen av :class:`!Path`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:d1b519d9bb7bd03b852e9750cc978b63:l:sv",
+    "source": "Rename this file or directory to the given *target*, and return a new :class:`!Path` instance pointing to *target*.  If *target* points to an existing file or empty directory, it will be unconditionally replaced.",
+    "previous": "Byt namn på denna fil eller katalog till det angivna *target*, och returnera en ny :class:`!Path`\\-instans som pekar på *target*.  Om *target* pekar på en befintlig fil eller en tom katalog kommer den ovillkorligen att ersättas.",
+    "proposal": "Byt namn på denna fil eller katalog till det angivna *target*, och returnera en ny :class:`!Path`\\-instans som pekar på *target*.  Om *target* pekar på en befintlig fil eller en tom katalog kommer den ovillkorligen att ersättas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:fef384bdb5b66296a8e527b94cf2ce69:l:sv",
+    "source": "Move this file or directory tree to the given *target*, and return a new :class:`!Path` instance pointing to *target*.",
+    "previous": "Flytta detta fil- eller katalogträd till det angivna *målet*, och returnera en ny :class:`!Path`\\-instans som pekar på *målet*.",
+    "proposal": "Flytta den här filen eller katalogstrukturen till *target* och returnera en ny instans av :class:`!Path` som pekar på *target*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:877192619c0f24f2c7e1d22a1711b159:l:sv",
+    "source": "If the *target* doesn't exist it will be created. If both this path and the *target* are existing files, then the target is overwritten. If both paths point to the same file or directory, or the *target* is a non-empty directory, then :exc:`OSError` is raised.",
+    "previous": "Om *target* inte finns kommer den att skapas. Om både den här sökvägen och *target* är befintliga filer, skrivs målet över. Om båda sökvägarna pekar på samma fil eller katalog, eller om *target* är en katalog som inte är tom, kommer :exc:`OSError` att skapas.",
+    "proposal": "Om *target* inte finns skapas den. Om både den här sökvägen och *target* avser befintliga filer skrivs målfilen över. Om båda sökvägarna pekar på samma fil eller katalog, eller om *target* är en katalog som inte är tom, kastas :exc:`OSError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:3627abbbcfcf60a2af38fffc3620eff4:l:sv",
+    "source": "If both paths are on the same filesystem, the move is performed with :func:`os.replace`. Otherwise, this path is copied (preserving metadata and symlinks) and then deleted.",
+    "previous": "Om båda sökvägarna finns i samma filsystem utförs flytten med :func:`os.replace`. I annat fall kopieras sökvägen (med metadata och symlänkar bevarade) och raderas sedan.",
+    "proposal": "Om båda sökvägarna finns i samma filsystem utförs flytten med :func:`os.replace`. I annat fall kopieras sökvägen (med metadata och symlänkar bevarade) och raderas sedan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:d81a4c67dfc384e66e6f47ab0c523d59:l:sv",
+    "source": "Move this file or directory tree into the given *target_dir*, which should be an existing directory. Returns a new :class:`!Path` instance pointing to the moved path.",
+    "previous": "Flyttar detta fil- eller katalogträd till den angivna *target_dir*, som bör vara en befintlig katalog. Returnerar en ny :class:`!Path`\\-instans som pekar på den flyttade sökvägen.",
+    "proposal": "Flytta den här filen eller katalogstrukturen till *target_dir*, som bör vara en befintlig katalog. Returnerar en ny instans av :class:`!Path` som pekar på den flyttade sökvägen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:748921669468dfeff79f7f19dd752103:l:sv",
+    "source": "Remove this file or symbolic link.  If the path points to a directory, use :func:`Path.rmdir` instead.",
+    "previous": "Ta bort denna fil eller symboliska länk.  Om sökvägen pekar på en katalog, använd :func:`Path.rmdir` istället.",
+    "proposal": "Ta bort denna fil eller symboliska länk.  Om sökvägen pekar på en katalog, använd :func:`Path.rmdir` istället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:45739e7de15dad916baa576c18608fe8:l:sv",
+    "source": "If *missing_ok* is false (the default), :exc:`FileNotFoundError` is raised if the path does not exist.",
+    "previous": "Om *missing_ok* är false (standard) kommer :exc:`FileNotFoundError` att uppstå om sökvägen inte finns.",
+    "proposal": "Om *missing_ok* är false (standard) kommer :exc:`FileNotFoundError` att uppstå om sökvägen inte finns.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:72478c5b1474eb1e22045f4e3ccc9b27:l:sv",
+    "source": "If *missing_ok* is true, :exc:`FileNotFoundError` exceptions will be ignored (same behavior as the POSIX ``rm -f`` command).",
+    "previous": "Om *missing_ok* är true, ignoreras :exc:`FileNotFoundError` (samma beteende som POSIX-kommandot ``rm -f``).",
+    "proposal": "Om *missing_ok* är true, ignoreras :exc:`FileNotFoundError` (samma beteende som POSIX-kommandot ``rm -f``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:7bf302b759db7c6e0741a69738cba2d9:l:sv",
+    "source": "The *missing_ok* parameter was added.",
+    "previous": "Parametern *missing_ok* har lagts till.",
+    "proposal": "Parametern *missing_ok* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:57ea35315f6bf399ee17ef382fa5e9f8:l:sv",
+    "source": "Remove this directory.  The directory must be empty.",
+    "previous": "Ta bort den här katalogen.  Katalogen måste vara tom.",
+    "proposal": "Ta bort den här katalogen.  Katalogen måste vara tom.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:f477167fd247fc0b93d97dfba59fae1c:l:sv",
+    "source": "Permissions and ownership",
+    "previous": "Behörigheter och ägande",
+    "proposal": "Behörigheter och ägande",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:b83349bb5401ee551a6d320bc87b264c:l:sv",
+    "source": "Return the name of the user owning the file. :exc:`KeyError` is raised if the file's user identifier (UID) isn't found in the system database.",
+    "previous": "Returnerar namnet på den användare som äger filen. :exc:`KeyError` uppstår om filens användaridentifierare (UID) inte finns i systemdatabasen.",
+    "proposal": "Returnerar namnet på den användare som äger filen. :exc:`KeyError` uppstår om filens användaridentifierare (UID) inte finns i systemdatabasen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:6e8551033ef360b2df5c03377e118a8a:l:sv",
+    "source": "This method normally follows symlinks; to get the owner of the symlink, add the argument ``follow_symlinks=False``.",
+    "previous": "Denna metod följer normalt symlänkar; för att få ägaren till symlänken, lägg till argumentet ``follow_symlinks=False``.",
+    "proposal": "Denna metod följer normalt symlänkar; för att få ägaren till symlänken, lägg till argumentet ``follow_symlinks=False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:906d1b573571026eb6df70e530b1764c:l:sv",
+    "source": "Raises :exc:`UnsupportedOperation` if the :mod:`pwd` module is not available. In earlier versions, :exc:`NotImplementedError` was raised.",
+    "previous": "Utlöser :exc:`UnsupportedOperation` om modulen :mod:`pwd` inte är tillgänglig. I tidigare versioner gavs :exc:`NotImplementedError`.",
+    "proposal": "Kastar :exc:`UnsupportedOperation` om modulen :mod:`pwd` inte är tillgänglig. I tidigare versioner kastades i stället :exc:`NotImplementedError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:a40b28299a37292c9700fd27847d796c:l:sv",
+    "source": "Return the name of the group owning the file. :exc:`KeyError` is raised if the file's group identifier (GID) isn't found in the system database.",
+    "previous": "Returnerar namnet på den grupp som äger filen. :exc:`KeyError` uppstår om filens gruppidentifierare (GID) inte finns i systemdatabasen.",
+    "proposal": "Returnerar namnet på den grupp som äger filen. :exc:`KeyError` uppstår om filens gruppidentifierare (GID) inte finns i systemdatabasen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:879ade89726b74a2793ec12c3cb6ff73:l:sv",
+    "source": "This method normally follows symlinks; to get the group of the symlink, add the argument ``follow_symlinks=False``.",
+    "previous": "Denna metod följer normalt symlänkar; för att få gruppen i symbollänken, lägg till argumentet ``follow_symlinks=False``.",
+    "proposal": "Denna metod följer normalt symlänkar; för att få gruppen i symbollänken, lägg till argumentet ``follow_symlinks=False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:21465658b720f7fd633c3eb5cda26dbf:l:sv",
+    "source": "Raises :exc:`UnsupportedOperation` if the :mod:`grp` module is not available. In earlier versions, :exc:`NotImplementedError` was raised.",
+    "previous": "Utlöser :exc:`UnsupportedOperation` om modulen :mod:`grp` inte är tillgänglig. I tidigare versioner gavs :exc:`NotImplementedError`.",
+    "proposal": "Kastar :exc:`UnsupportedOperation` om modulen :mod:`grp` inte är tillgänglig. I tidigare versioner kastades i stället :exc:`NotImplementedError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:40de919f415c6bb667f676a06ea903e3:l:sv",
+    "source": "Change the file mode and permissions, like :func:`os.chmod`.",
+    "previous": "Ändra filens läge och behörigheter, som :func:`os.chmod`.",
+    "proposal": "Ändra filens läge och behörigheter, som :func:`os.chmod`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:fd54f8c916555d1e44b847d8f5996bc9:l:sv",
+    "source": "This method normally follows symlinks. Some Unix flavours support changing permissions on the symlink itself; on these platforms you may add the argument ``follow_symlinks=False``, or use :meth:`~Path.lchmod`.",
+    "previous": "Den här metoden följer normalt symlänkar. Vissa Unix-versioner stöder ändring av behörigheter på själva symbollänken; på dessa plattformar kan du lägga till argumentet ``follow_symlinks=False``, eller använda :meth:`~Path.lchmod`.",
+    "proposal": "Metoden följer normalt symboliska länkar. Vissa Unix-varianter stöder ändring av behörigheter på själva länken. På dessa plattformar kan du ange argumentet ``follow_symlinks=False`` eller använda :meth:`~Path.lchmod`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:e5ff95e4e43df09a23887cb6ace13806:l:sv",
+    "source": "Like :meth:`Path.chmod` but, if the path points to a symbolic link, the symbolic link's mode is changed rather than its target's.",
+    "previous": "Som :meth:`Path.chmod`, men om sökvägen pekar på en symbolisk länk ändras den symboliska länkens läge i stället för målets.",
+    "proposal": "Som :meth:`Path.chmod`, men om sökvägen pekar på en symbolisk länk ändras den symboliska länkens läge i stället för målets.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:21c0395a7af925e86b2b929ccb62ba5c:l:sv",
+    "source": "Pattern language",
+    "previous": "Mönster språk",
+    "proposal": "Mönsterspråk",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:725088d714e24e644b56757c4ab91c6d:l:sv",
+    "source": "The following wildcards are supported in patterns for :meth:`~PurePath.full_match`, :meth:`~Path.glob` and :meth:`~Path.rglob`:",
+    "previous": "Följande jokertecken stöds i mönster för :meth:`~PurePath.full_match`, :meth:`~Path.glob` och :meth:`~Path.rglob`:",
+    "proposal": "Följande jokertecken stöds i mönster för :meth:`~PurePath.full_match`, :meth:`~Path.glob` och :meth:`~Path.rglob`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:67efccaa2a04e0d3159ed10cea673800:l:sv",
+    "source": "``**`` (entire segment)",
+    "previous": "``**`` (hela segmentet)",
+    "proposal": "``**`` (hela segmentet)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:059b76f3ef80b829ee572777dce3ad3e:l:sv",
+    "source": "``*`` (entire segment)",
+    "previous": "``*`` (hela segmentet)",
+    "proposal": "``*`` (hela segmentet)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:2ec506417d2c56db0f837959ccd88db3:l:sv",
+    "source": "Matches one file or directory segment.",
+    "previous": "Matchar ett fil- eller katalogsegment.",
+    "proposal": "Matchar ett fil- eller katalogsegment.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:bb52d4be2a438c7baa216f75669d6037:l:sv",
+    "source": "``*`` (part of a segment)",
+    "previous": "``*`` (del av ett segment)",
+    "proposal": "``*`` (del av ett segment)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:5168ec388d89c1fc8f294762107cff46:l:sv",
+    "source": "Matches any number of non-separator characters, including zero.",
+    "previous": "Matchar valfritt antal tecken utan separator, inklusive noll.",
+    "proposal": "Matchar valfritt antal tecken utan separator, inklusive noll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:5093a50394f1245ced92268aedd8d544:l:sv",
+    "source": "Matches one non-separator character.",
+    "previous": "Matchar ett tecken utan separator.",
+    "proposal": "Matchar ett tecken utan separator.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:e1467347eadb34dcb7cd247b0a86a3a4:l:sv",
+    "source": "Matches one character in *seq*, where *seq* is a sequence of characters. Range expressions are supported; for example, ``[a-z]`` matches any lowercase ASCII letter. Multiple ranges can be combined: ``[a-zA-Z0-9_]`` matches any ASCII letter, digit, or underscore.",
+    "previous": "Matchar ett tecken i *seq*, där *seq* är en sekvens av tecken. Uttryck för intervall stöds, t.ex. ``[a-z]`` matchar alla gemena ASCII-bokstäver. Flera intervall kan kombineras: ``[a-zA-Z0-9_]`` matchar alla ASCII-bokstäver, siffror eller understreck.",
+    "proposal": "Matchar ett tecken i *seq*, där *seq* är en sekvens av tecken. Uttryck för intervall stöds, t.ex. ``[a-z]`` matchar alla gemena ASCII-bokstäver. Flera intervall kan kombineras: ``[a-zA-Z0-9_]`` matchar alla ASCII-bokstäver, siffror eller understreck.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:2b3e5ed7151c775030da4d7b867aabd9:l:sv",
+    "source": "Matches one character not in *seq*, where *seq* follows the same rules as above.",
+    "previous": "Matchar ett tecken som inte finns med i *seq*, där *seq* följer samma regler som ovan.",
+    "proposal": "Matchar ett tecken som inte finns med i *seq*, där *seq* följer samma regler som ovan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:ae2702ca83b7085687655c6a7dd68b3a:l:sv",
+    "source": "For a literal match, wrap the meta-characters in brackets. For example, ``\"[?]\"`` matches the character ``\"?\"``.",
+    "previous": "För en bokstavlig matchning omsluter du metatecknen inom parentes. Till exempel matchar ``\"[?]\"`` tecknet ``\"?\"``.",
+    "proposal": "För en bokstavlig matchning sätter du metatecknen inom hakparenteser. Till exempel matchar ``\"[?]\"`` tecknet ``\"?\"``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pathlib:s:519879f878758bafc86500395cb77fde:l:sv",
+    "source": "The \"``**``\" wildcard enables recursive globbing. A few examples:",
+    "previous": "Jokertecknet \"``**``\" möjliggör rekursiv globbing. Några exempel:",
+    "proposal": "Jokertecknet \"``**``\" möjliggör rekursiv globbing. Några exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
