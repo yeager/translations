@@ -1,0 +1,2185 @@
+{
+  "setup": {
+    "save_folder": {
+      "description": "SE Extended behöver lagringsbehörighet för att ladda ned och spara medier från Snapchat.\nVälj var medierna ska laddas ned.",
+      "select_folder_button": "Välj mapp"
+    },
+    "mappings": {
+      "info": "Skapar mappningar, det kan ta en stund...",
+      "generate_failure_no_snapchat": "SE Extended kunde inte hitta Snapchat. Försök installera om Snapchat.",
+      "generate_failure": "Det gick inte att skapa mappningarna. Försök igen."
+    },
+    "permissions": {
+      "description": "För att fortsätta måste du uppfylla följande krav:",
+      "notification_access": "Åtkomst till aviseringar",
+      "battery_optimization": "Batterioptimering",
+      "display_over_other_apps": "Visa ovanpå andra appar",
+      "install_unknown_apps": "Installera okända appar",
+      "request_button": "Begär"
+    },
+    "disclaimer": {
+      "title": "Välkommen till SE Extended-modulen.",
+      "subtitle": "Friskrivningsförklaring:",
+      "statement": "- Användaren ansvarar fullt ut för alla risker med att använda modulen.\n- SE Extended-modulen kan ändra hur Snapchat-appen fungerar. Granska noggrant hur modulen fungerar och fatta egna beslut om användningen.\n- Utvecklaren tar inget ansvar för varningar eller avstängningar av ditt Snapchat-konto som kan uppstå till följd av att du använder SE Extended-modulen. Användaren får själv bära alla konsekvenser.",
+      "agree_button": "Jag godkänner och fortsätter"
+    }
+  },
+  "scopes": {
+    "friend": "Vän",
+    "group": "Grupp"
+  },
+  "manager": {
+    "routes": {
+      "tasks": "Uppgifter",
+      "features": "Funktioner",
+      "manage_rule_feature": "Hantera regel",
+      "home": "Hem",
+      "home_logs": "Loggar",
+      "home_settings": "Inställningar",
+      "home_credits": "Tack till",
+      "home_about": "Om",
+      "home_third_party_libraries": "Tredjepartsbibliotek",
+      "home_advanced_debug_settings": "Avancerade felsökningsinställningar",
+      "home_updating": "Uppdaterar",
+      "home_appearance": "Utseende",
+      "home_app_theme": "Appens tema",
+      "logger_history": "Logghistorik",
+      "logged_stories": "Loggade stories",
+      "friend_tracker": "Vänspårning",
+      "edit_rule": "Redigera regel",
+      "file_imports": "Filimport",
+      "theming": "Teman",
+      "edit_theme": "Redigera tema",
+      "manage_repos": "Hantera kodförråd",
+      "social": "Socialt",
+      "manage_scope": "Hantera omfattning",
+      "messaging_preview": "Förhandsvisning",
+      "scripts": "Skript",
+      "module_info": "Modulinformation",
+      "better_location": "Bättre platsangivelse",
+      "liquid_glass_settings": "Liquid Glass-inställningar",
+      "easter_egg": "Påskägg",
+      "debug_testing_ui": "Felsökningsgränssnitt"
+    },
+    "sections": {
+      "home": {
+        "version_title": "v{versionName} · Förgrenad av bocajthomas",
+        "update_title": "Uppdatering av SE Extended",
+        "update_content": "Version {version} är tillgänglig!",
+        "download_button": "Ladda ned",
+        "downloading_button": "Laddar ned...",
+        "update_button": "Uppdatera",
+        "debug_build_summary_title": "Du kör ett felsökningsbygge av SE Extended",
+        "debug_build_summary_content": "Version {versionName} ({versionCode})",
+        "debug_build_summary_date": "Byggdatum: {date} ({days} dagar sedan)",
+        "quick_actions_title": "Snabbåtgärder",
+        "quick_actions_empty": "Inga snabbåtgärder tillagda",
+        "quick_actions_empty_desc": "Tryck på + för att lägga till snabbåtgärder"
+      },
+      "home_logs": {
+        "logs_empty": "Inga loggar hittades",
+        "logs_empty_desc": "Tillgängliga loggar visas här",
+        "clear_logs_button": "Rensa loggar",
+        "export_logs_button": "Exportera loggar",
+        "saving_logs_toast": "Sparar loggar. Det kan ta en stund...",
+        "saved_logs_success_toast": "Loggarna sparades",
+        "saved_logs_failure_toast": "Kunde inte spara loggarna"
+      },
+      "home_settings": {
+        "general_title": "Allmänt",
+        "actions_title": "Åtgärder",
+        "message_logger_title": "Meddelandelogg",
+        "debug_title": "Felsökning",
+        "success_toast": "Klart!",
+        "import_success_toast": "Databasen importerades",
+        "import_failed_toast": "Kunde inte importera databasen",
+        "export_success_toast": "Databasen exporterades",
+        "export_failed_toast": "Kunde inte exportera databasen",
+        "merge_success_toast": "Databaserna slogs samman",
+        "merge_failed_toast": "Kunde inte slå samman databaserna",
+        "clear_success_toast": "Databasen rensades",
+        "clear_failed_toast": "Kunde inte rensa databasen",
+        "message_logger_message_count": "{messageCount} meddelanden",
+        "message_logger_story_count": "{storyCount} stories",
+        "clear_button": "Rensa",
+        "view_logger_history_button": "Visa logghistorik"
+      },
+      "home_appearance": {
+        "theming_title": "Teman",
+        "navigation_bar_title": "Navigeringsfält",
+        "app_theme_title": "Appens tema",
+        "animation_title": "Animation",
+        "app_theme_description": "Ändra färgschema och temaläge",
+        "blur_effect_title": "Aktivera oskärpa (beta)",
+        "blur_effect_description": "Ger behållare en oskärpeeffekt",
+        "app_icon_title": "Appikon",
+        "app_icon_description": "Ändra appikonen",
+        "default_page_title": "Standardsida",
+        "default_page_description": "Ange standardsidan vid start",
+        "hide_bottom_bar_labels_title": "Dölj etiketter i nederfältet",
+        "hide_bottom_bar_labels_description": "Döljer etiketterna i det nedre navigeringsfältet",
+        "liquid_glass_title": "Liquid Glass (beta)",
+        "liquid_glass_description": "Aktiverar ett nytt experimentellt navigeringsfält med Liquid Glass",
+        "animation_speed_title": "Animationshastighet",
+        "animation_speed_description": "Ange appens animationshastighet"
+      },
+      "home_app_theme": {
+        "theme_palettes_title": "Färgpaletter",
+        "theme_mode_title": "Temaläge",
+        "pure_black_dark_mode_title": "Mörkt läge med helsvart bakgrund",
+        "auto_button": "Automatiskt",
+        "light_button": "Ljust",
+        "dark_button": "Mörkt"
+      },
+      "home_updating": {
+        "notification_title": "Aviseringar",
+        "notification_settings_title": "Öppna aviseringsinställningar",
+        "app_title": "App",
+        "check_for_app_updates_title": "Sök efter appuppdateringar",
+        "check_for_app_updates_description": "Söker automatiskt efter appuppdateringar varje gång du öppnar appen",
+        "update_checker_interval_title": "Intervall för uppdateringskontroll",
+        "update_checker_interval_description": "Välj hur ofta appuppdateringar ska sökas efter",
+        "update_installer_title": "Uppdateringsinstallerare",
+        "update_installer_description": "Välj vilken installerare som ska användas vid uppdatering av appen"
+      },
+      "home_about": {
+        "package_name_title": "Paketnamn",
+        "licence_title": "Projektets licens",
+        "source_code_title": "Källkod",
+        "telegram_title": "Gå med i vår Telegram-grupp",
+        "reddit_title": "Gå med i vår Reddit-grupp",
+        "donate_title": "Donera till SE Extended",
+        "wiki_title": "Visa SE Extendeds wiki",
+        "help_translate_title": "Hjälp till att översätta",
+        "help_translate_description": "Översätt SE Extended till ditt språk via Weblate",
+        "third_party_libraries_title": "Tredjepartsbibliotek",
+        "third_party_libraries_description": "Visa tredjepartsbiblioteken som SE Extended använder"
+      },
+      "home_credits": {
+        "donators_title": "Donatorer",
+        "contributors_title": "Bidragsgivare",
+        "translators_title": "Översättare",
+        "contributions_desc": "Bidrag"
+      },
+      "tasks": {
+        "tasks_empty": "Inga uppgifter hittades",
+        "tasks_empty_desc": "Uppgifter visas här",
+        "merge_button": "Slå samman",
+        "failed_to_open_file": "Kunde inte öppna filen",
+        "merge_files_toast": "Slår samman {count} filer",
+        "remove_selected_tasks_title": "Är du säker på att du vill ta bort de valda uppgifterna?",
+        "remove_all_tasks_title": "Är du säker på att du vill ta bort alla uppgifter?",
+        "delete_files_option": "Radera även filer",
+        "remove_selected_tasks_confirm": "Ta bort {count} uppgifter?",
+        "remove_all_tasks_confirm": "Ta bort alla uppgifter?"
+      },
+      "features": {
+        "disabled": "Inaktiverad",
+        "export_option": "Exportera",
+        "import_option": "Importera",
+        "reset_option": "Återställ",
+        "config_export_success_toast": "Konfigurationen exporterades",
+        "config_import_success_toast": "Konfigurationen importerades",
+        "config_import_failure_toast": "Kunde inte importera konfigurationen: {error}",
+        "config_export_failure_toast": "Kunde inte exportera konfigurationen: {error}",
+        "saved_config_snackbar": "Konfigurationen sparades",
+        "older_required": "Funktionen kräver Snapchat v{version} eller äldre för att fungera korrekt",
+        "newer_required": "Funktionen kräver Snapchat v{version} eller nyare för att fungera korrekt",
+        "search_feature_placeholder": "Sök funktioner"
+      },
+      "manage_rule_feature": {
+        "disable_state_option": "Inaktiverad",
+        "disable_state_subtext": "Inga vänner eller grupper påverkas",
+        "whitelist_state_option": "Ingen utom...",
+        "whitelist_state_subtext": "Endast {count} vänner eller grupper påverkas av regeln",
+        "whitelist_state_button": "Välj tillåtna vänner eller grupper",
+        "blacklist_state_option": "Alla utom...",
+        "blacklist_state_subtext": "Alla utom {count} vänner eller grupper påverkas av regeln",
+        "blacklist_state_button": "Välj undantagna vänner eller grupper",
+        "clear_list_button": "Rensa listan över vänner och grupper",
+        "clear_confirmation_text": "Är du säker på att du vill rensa listan?",
+        "cancel_confirmation_button": "Avbryt",
+        "confirm_confirmation_button": "Bekräfta"
+      },
+      "social": {
+        "friends_tab": "Vänner",
+        "groups_tab": "Grupper",
+        "friends_empty": "Inga vänner tillagda",
+        "groups_empty": "Inga grupper tillagda",
+        "friends_empty_desc": "Dina vänner visas här",
+        "groups_empty_desc": "Dina grupper visas här",
+        "streaks_expiration_short": "{hours}t",
+        "add_friend_group_button": "Lägg till vän eller grupp"
+      },
+      "scripts": {
+        "scripts_empty": "Inga skript hittades",
+        "scripts_empty_desc": "Installerade skript visas här",
+        "set_up_script_folder": "Ställ in skriptmappen",
+        "select_folder_button": "Välj mapp",
+        "search_script_placeholder": "Sök skript",
+        "open_scripts_folder_button": "Öppna skriptmappen",
+        "import_from_url_button": "Importera från URL",
+        "manage_repositories_button": "Hantera kodförråd",
+        "installed_scripts_tab": "Installerade skript",
+        "script_catalog_tab": "Skriptkatalog",
+        "script_catalog_empty": "Inga skript tillgängliga",
+        "script_catalog_empty_desc": "Tillgängliga skript visas här"
+      },
+      "module_info": {},
+      "manage_scope": {
+        "logged_stories_button": "Visa loggade stories",
+        "e2ee_title": "End-to-end-kryptering",
+        "rules_title": "Regler",
+        "participants_text": "{count} deltagare",
+        "not_found": "Hittades inte",
+        "streaks_title": "Streaks",
+        "streaks_length_text": "Längd: {length}",
+        "streaks_expiration_text": "Upphör om {eta}",
+        "streaks_expiration_text_expired": "Utgången",
+        "reminder_button": "Ange påminnelse",
+        "notes_placeholder": "Tryck för att lägga till en anteckning"
+      },
+      "logged_stories": {
+        "story_failed_to_load": "Kunde inte ladda",
+        "no_stories": "Inga stories hittades",
+        "save_from_cache_button": "Spara från cachen"
+      },
+      "messaging_preview": {
+        "bridge_connection_failed": "Kunde inte ansluta till bryggan. Kontrollera att Snapchat körs i bakgrunden",
+        "bridge_init_failed": "Kunde inte initiera meddelandebryggan. Kontrollera att Snapchat körs i bakgrunden",
+        "message_fetch_failed": "Det gick inte att hämta meddelanden",
+        "no_message_hint": "Inget meddelande",
+        "save_selection_option": "Spara urvalet",
+        "save_all_option": "Spara alla",
+        "unsave_selection_option": "Ta bort sparade markeringar för urvalet",
+        "unsave_all_option": "Avmarkera alla som sparade",
+        "mark_selection_as_seen_option": "Markera vald Snap som sedd",
+        "mark_all_as_seen_option": "Markera alla Snaps som sedda",
+        "delete_selection_option": "Ta bort urval",
+        "delete_all_option": "Radera alla"
+      },
+      "logger_history": {
+        "list_friend_format": "Vän {name}",
+        "list_group_format": "Grupp {name}",
+        "no_more_messages": "Inga fler meddelanden",
+        "search_message_placeholder": "Sök meddelanden",
+        "reverse_order_checkbox": "Omvänd ordning",
+        "chat_attachment": "Bilaga {index}",
+        "empty_message": "Tomt chattmeddelande",
+        "no_conversations_found": "Inga konversationer hittades",
+        "message_parse_failed": "Det gick inte att tolka meddelandet",
+        "unknown_sender": "Okänd avsändare",
+        "download_attachment_failed_toast": "Det gick inte att ladda ned bilagan",
+        "loading_conversations": "Laddar konversationer...",
+        "select_conversation": "Välj en konversation"
+      },
+      "file_imports": {
+        "import_file_button": "Importera fil",
+        "file_not_found": "Filen hittades inte",
+        "file_import_failed": "Kunde inte importera filen: {error}",
+        "file_imported": "Filen importerades",
+        "file_delete_failed": "Kunde inte ta bort filen",
+        "files_empty": "Inga filer hittades",
+        "files_empty_desc": "Här hittar du dina importerade filer för användning i Snapchat"
+      },
+      "better_location": {
+        "spoofed_coordinates_title": "Lat {latitude}, long {longitude}",
+        "save_coordinates_dialog_title": "Spara koordinater",
+        "saved_name_dialog_hint": "Sparat namn",
+        "latitude_dialog_hint": "Latitud",
+        "longitude_dialog_hint": "Longitud",
+        "save_dialog_button": "Spara",
+        "choose_location_button": "Välj plats",
+        "teleport_to_friend_button": "Teleportera till vän",
+        "spoof_location_toggle": "Förfalska plats",
+        "suspend_location_updates": "Pausa platsuppdateringar",
+        "saved_coordinates_title": "Sparade koordinater",
+        "no_saved_coordinates_hint": "Inga sparade koordinater",
+        "delete_dialog_title": "Ta bort sparad koordinat",
+        "delete_dialog_message": "Är du säker på att du vill ta bort den här sparade koordinaten?",
+        "teleport_to_friend_title": "Teleportera till vän",
+        "search_bar": "Sök",
+        "no_friends_map": "Inga vänner på kartan",
+        "no_friends_found": "Inga vänner hittades"
+      },
+      "theming": {
+        "themes_empty": "Inga teman hittades",
+        "themes_empty_desc": "Teman visas här",
+        "search_theme_placeholder": "Sök teman",
+        "new_theme_button": "Nytt tema",
+        "import_from_file_button": "Importera från fil",
+        "import_success_toast": "Temat importerades",
+        "import_from_url_button": "Importera från URL",
+        "manage_repositories_button": "Hantera kodförråd",
+        "installed_themes_tab": "Installerade teman",
+        "theme_catalog_tab": "Temakatalog",
+        "themes_catalog_empty": "Inga teman tillgängliga",
+        "themes_catalog_empty_desc": "Tillgängliga teman visas här",
+        "update_theme_button": "Uppdatera",
+        "installed_theme_button": "Installerad",
+        "install_theme_button": "Installera"
+      },
+      "edit_theme": {
+        "add_attribute_button": "Lägg till attribut",
+        "name_option": "Temanamn",
+        "description_option": "Beskrivning",
+        "version_option": "Version",
+        "author_option": "Upphovsperson",
+        "update_url_option": "Uppdaterings-URL",
+        "colors_empty": "Inga färger tillagda ännu",
+        "colors_empty_desc": "Färger visas här"
+      },
+      "manage_repos": {
+        "repositories_empty": "Inga kodförråd tillagda",
+        "repositories_empty_desc": "Kodförråd visas här",
+        "remove_repository_button": "Ta bort",
+        "add_repository_button": "Lägg till kodförråd"
+      },
+      "friend_tracker": {
+        "logs_tab": "Loggar",
+        "rules_tab": "Regler",
+        "rules_empty": "Inga regler hittades",
+        "rules_empty_desc": "Regler visas här",
+        "logs_empty": "Inga loggar hittades",
+        "logs_empty_desc": "Loggar från vänspårningen visas här",
+        "export_button": "Exportera",
+        "delete_button": "Radera",
+        "add_rule_button": "Lägg till regel"
+      },
+      "edit_rule": {
+        "inside_conversation": "Endast när jag är i konversationen",
+        "outside_conversation": "Endast när jag är utanför konversationen",
+        "snapchat_active": "Endast när Snapchat är aktivt",
+        "snapchat_inactive": "Endast när Snapchat är inaktivt",
+        "no_notification_snapchat_active": "Ingen avisering när Snapchat är aktivt",
+        "default_rule_name": "Egen regel",
+        "rule_name_placeholder": "Regelnamn",
+        "scope_title": "Omfattning",
+        "scope_all": "Alla vänner och grupper",
+        "scope_no_one_except": "Ingen utom",
+        "friends_groups": "vänner och grupper",
+        "scope_everyone_except": "Alla utom",
+        "events_title": "Händelser",
+        "events_empty": "Inga händelser hittades",
+        "events_empty_desc": "Händelser visas här",
+        "save_rule_button": "Spara regel",
+        "delete_rule_button": "Radera regel"
+      }
+    },
+    "dialogs": {
+      "add_friend": {
+        "title": "Lägg till vän eller grupp",
+        "search_hint": "Sök",
+        "fetch_error": "Det gick inte att hämta data",
+        "category_groups": "Grupper",
+        "category_friends": "Vänner",
+        "participants_text": "{count} deltagare"
+      },
+      "delete_friend": {
+        "title": "Radera {scope}",
+        "content": "Är du säker på att du vill radera {scope}?"
+      },
+      "scripting_warning": {
+        "title": "Varning",
+        "content": "SE Extended innehåller ett skriptverktyg som låter dig köra egen kod på enheten. Var ytterst försiktig och installera bara moduler från kända, tillförlitliga källor. Otillåtna eller obekräftade moduler kan medföra säkerhetsrisker för systemet."
+      },
+      "script_action": {
+        "title": "Modulåtgärder",
+        "update_module": "Uppdatera modul",
+        "how_to_use_module": "Använda modulen",
+        "view_module_changelog": "Visa modulens ändringslogg",
+        "edit_module": "Redigera modul",
+        "clear_module_data": "Rensa moduldata",
+        "delete_module": "Radera modul"
+      },
+      "script_settings": {
+        "no_settings_found": "Modulen har inga inställningar"
+      },
+      "import_script_url": {
+        "title": "Importera skript från URL",
+        "description": "Varning: Importerade skript kan skada enheten. Importera bara skript från betrodda källor.",
+        "url_hint": "Ange skriptets URL",
+        "import_button": "Importera"
+      },
+      "reset_config": {
+        "title": "Återställ konfiguration",
+        "content": "Är du säker på att du vill återställa konfigurationen?",
+        "success_toast": "Konfigurationen återställdes"
+      },
+      "export_config": {
+        "title": "Exportera känsliga data?",
+        "content": "Vill du exportera konfigurationen med känsliga data? Det kan till exempel vara platskoordinater"
+      },
+      "messaging_action": {
+        "title": "Välj innehållstyper att bearbeta",
+        "select_all_button": "Välj alla"
+      },
+      "file_imports": {
+        "title": "Välj en importerad fil",
+        "files_empty": "Inga filer hittades",
+        "files_empty_desc": "Kontrollera att du har importerat de filer som behövs under Filimport. Du hittar det via snabbåtgärderna på startsidan"
+      },
+      "import_theme_url": {
+        "title": "Importera tema från URL",
+        "url_hint": "Ange temats URL",
+        "import_button": "Importera"
+      },
+      "theme_settings": {
+        "title": "Temainställningar",
+        "duplicate_button": "Duplicera",
+        "duplicate_success_toast": "Temat duplicerades",
+        "export_button": "Exportera",
+        "export_success_toast": "Temat exporterades",
+        "export_failed_toast": "Kunde inte exportera temat! Kontrollera loggarna för mer information"
+      },
+      "delete_theme": {
+        "title": "Radera tema",
+        "content": "Är du säker på att du vill radera det här temat?",
+        "confirm_button": "Bekräfta",
+        "cancel_button": "Avbryt"
+      },
+      "add_theme_attribute": {
+        "title": "Välj ett attribut att lägga till",
+        "search_attribute": "Sök efter ett attribut",
+        "attribute_empty": "Inga attribut tillgängliga"
+      },
+      "add_repository_url": {
+        "title": "Lägg till kodförrådets URL",
+        "url_hint": "Ange kodförrådets URL",
+        "add_button": "Lägg till"
+      },
+      "export_logs": {
+        "title": "Exportera loggar?",
+        "content": "Det här exporterar loggar utifrån det aktuella filtret och sökfrågan.",
+        "exporting_hint": "Exporterar loggar...",
+        "export_as": "Exportera som",
+        "export_button": "Exportera"
+      },
+      "delete_logs": {
+        "title": "Radera loggar",
+        "content": "Det här raderar loggar utifrån det aktuella filtret och sökfrågan. Åtgärden kan inte ångras.",
+        "deleting_hint": "Raderar {count} loggar...",
+        "delete_button": "Radera"
+      },
+      "add_event": {
+        "title": "Lägg till händelse",
+        "type_title": "Typ",
+        "triggers_title": "Utlösare",
+        "conditions_title": "Villkor",
+        "add_button": "Lägg till"
+      },
+      "delete_rule": {
+        "title": "Radera regel",
+        "content": "Är du säker på att du vill radera den här regeln?",
+        "cancel_button": "Avbryt",
+        "delete_button": "Radera"
+      },
+      "update_checker_interval": {
+        "daily": "Dagligen",
+        "weekly": "Varje vecka",
+        "monthly": "Varje månad"
+      },
+      "message_logger_settings": {
+        "import_database_action": "Importera databas",
+        "export_database_action": "Exportera databas",
+        "merge_database_action": "Slå samman databaser",
+        "clear_database_action": "Rensa databas"
+      },
+      "message_logger_import_warning": {
+        "title": "Skriv över databasen?",
+        "content": "Det här skriver över din nuvarande databas för meddelandeloggen. Om du vill behålla innehållet exporterar du den nuvarande databasen och slår sedan samman den med databasen du vill importera innan du importerar den. SE Extended startar om för att tillämpa ändringarna. Vill du fortsätta?"
+      }
+    },
+    "update_notification": {
+      "content_title": "Uppdatering av SE Extended",
+      "content_description": "Version {versionName} är nu tillgänglig!"
+    },
+    "pallets": {
+      "dynamic": "Dynamisk",
+      "monochrome": "Monokrom",
+      "purraurora": "PurrAurora",
+      "strawberry_daiquiri": "Jordgubbsdaiquiri",
+      "tidal_wave": "Tidvattenvåg",
+      "green_apple": "Grönt äpple",
+      "midnight_dusk": "Midnattssvärta",
+      "nord": "Nord",
+      "teal_turqoise": "Blågrön turkos"
+    },
+    "animation_speeds": {
+      "slow": "Långsam",
+      "medium": "Medel",
+      "fast": "Snabb"
+    },
+    "app_icons": {
+      "default": "Standard",
+      "king": "King",
+      "trash": "Skräp",
+      "inverse": "Inverterad",
+      "light_blue": "Ljusblå",
+      "light_green": "Ljusgrön",
+      "light_pink": "Ljusrosa",
+      "dark_purple": "Mörklila",
+      "golden_earth": "Gyllene jord",
+      "honeycomb": "Bikaka",
+      "regal_dusk": "Kunglig skymning",
+      "cloud_nine": "Sjunde himlen",
+      "zen_garden": "Zenträdgård",
+      "ocean_flare": "Havsbloss",
+      "canyon_dusk": "Kanjonskymning",
+      "og_snapenhance": "OG SnapEnhance",
+      "mary_jane": "Mary Jane",
+      "lime": "Lime",
+      "midnight_blue": "Midnattsblå",
+      "ash_black": "Askgråsvart",
+      "deep_lichen": "Djup lavgrön",
+      "estate_red": "Egendomsröd",
+      "walnut_brown": "Valnötsbrun",
+      "mulled_wine": "Varmt vin"
+    }
+  },
+  "rules": {
+    "toasts": {
+      "enabled": "{ruleName} aktiverad",
+      "disabled": "{ruleName} inaktiverad"
+    },
+    "modes": {
+      "blacklist": "Blocklisteläge",
+      "whitelist": "Tillåtelseläge"
+    },
+    "properties": {
+      "auto_download": {
+        "name": "Automatisk nedladdning",
+        "description": "Ladda ned Snaps automatiskt när du tittar på dem",
+        "options": {
+          "blacklist": "Uteslut från automatisk nedladdning",
+          "whitelist": "Automatisk nedladdning"
+        }
+      },
+      "stealth": {
+        "name": "Smygläge",
+        "description": "Förhindrar andra från att se att du har öppnat deras Snaps, chattar och konversationer",
+        "options": {
+          "blacklist": "Undanta från smygläget",
+          "whitelist": "Smygläge"
+        }
+      },
+      "auto_save": {
+        "name": "Automatisk sparning",
+        "description": "Sparar chattmeddelanden när du visar dem",
+        "options": {
+          "blacklist": "Undanta från automatisk lagring",
+          "whitelist": "Automatisk sparning"
+        }
+      },
+      "unsaveable_messages": {
+        "name": "Meddelanden som inte går att spara",
+        "description": "Förhindrar att andra sparar meddelanden i chatten",
+        "options": {
+          "blacklist": "Undanta meddelanden som inte kan sparas",
+          "whitelist": "Meddelanden som inte går att spara"
+        }
+      },
+      "auto_open_snaps": {
+        "name": "Öppna Snaps automatiskt",
+        "description": "Öppnar automatiskt Snaps när du tar emot dem",
+        "options": {
+          "blacklist": "Undanta från automatisk öppning av Snaps",
+          "whitelist": "Öppna Snaps automatiskt"
+        }
+      },
+      "hide_friend_feed": {
+        "name": "Dölj från vänflödet"
+      },
+      "e2e_encryption": {
+        "name": "Använd end-to-end-kryptering"
+      },
+      "pin_conversation": {
+        "name": "Fäst konversation"
+      },
+      "exclude_message_logger": {
+        "name": "Undanta från meddelandeloggen"
+      }
+    }
+  },
+  "actions": {
+    "clean_snapchat_cache": {
+      "name": "Rengör Snapchat-cachen",
+      "description": "Rensar Snapchats cache"
+    },
+    "manage_friend_list": {
+      "name": "Hantera vänlista",
+      "description": "Importera eller exportera din vänlista vid säkerhetskopiering"
+    },
+    "export_chat_messages": {
+      "name": "Exportera chattmeddelanden",
+      "description": "Exporterar konversationens meddelanden till en JSON-, HTML- eller TXT-fil"
+    },
+    "export_memories": {
+      "name": "Exportera minnen",
+      "description": "Exporterar minnen till en ZIP-fil"
+    },
+    "bulk_messaging_action": {
+      "name": "Massåtgärder för meddelanden",
+      "description": "Utför åtgärder som att ta bort vänner eller radera flera konversationer"
+    },
+    "regen_mappings": {
+      "name": "Skapa om mappningar",
+      "description": "Skapa om mappningar manuellt"
+    },
+    "change_language": {
+      "name": "Byt språk",
+      "description": "Byt språk i SE Extended"
+    },
+    "disclaimer_statement": {
+      "name": "Friskrivningsförklaring",
+      "description": "Läs friskrivningsförklaringen"
+    },
+    "appearance": {
+      "name": "Utseende",
+      "description": "Ändra SE Extendeds utseende"
+    },
+    "updating": {
+      "name": "Uppdaterar",
+      "description": "Uppdateringsinställningar för SE Extended"
+    },
+    "credits": {
+      "name": "Tack till",
+      "description": "Visa alla medverkande"
+    },
+    "about": {
+      "name": "Om",
+      "description": "Information om den här modulen"
+    },
+    "file_imports": {
+      "name": "Filimport",
+      "description": "Importera filer för användning i Snapchat"
+    },
+    "friend_tracker": {
+      "name": "Vänspårning",
+      "description": "Spåra dina vänner på Snapchat"
+    },
+    "logger_history": {
+      "name": "Logghistorik",
+      "description": "Visa historiken för loggade meddelanden"
+    },
+    "theming": {
+      "name": "Tema",
+      "description": "Anpassa Snapchats utseende"
+    }
+  },
+  "features": {
+    "notices": {
+      "unstable": "⚠ Instabil",
+      "ban_risk": "⚠ Funktionen kan leda till avstängning",
+      "internal_behavior": "⚠ Detta kan störa Snapchats interna funktioner"
+    },
+    "properties": {
+      "downloader": {
+        "name": "Nedladdare",
+        "description": "Ladda ned medier från Snapchat",
+        "properties": {
+          "save_folder": {
+            "name": "Sparmapp",
+            "description": "Välj mappen som alla medier ska laddas ned till"
+          },
+          "auto_download_sources": {
+            "name": "Källor för automatisk nedladdning",
+            "description": "Välj vilka källor medier ska laddas ned automatiskt från"
+          },
+          "prevent_self_auto_download": {
+            "name": "Förhindra automatisk nedladdning av eget material",
+            "description": "Förhindrar att dina egna Snaps laddas ned automatiskt"
+          },
+          "path_format": {
+            "name": "Sökvägsformat",
+            "description": "Ange filsökvägsformat"
+          },
+          "allow_duplicate": {
+            "name": "Tillåt dubbletter",
+            "description": "Tillåter att samma medium laddas ned flera gånger"
+          },
+          "merge_overlays": {
+            "name": "Sammanfoga överlägg",
+            "description": "Kombinerar texten och mediet från en Snap till en enda fil"
+          },
+          "force_image_format": {
+            "name": "Tvinga bildformat",
+            "description": "Tvingar bilder att sparas i ett angivet format"
+          },
+          "force_voice_note_format": {
+            "name": "Tvinga format för röstmeddelanden",
+            "description": "Tvingar röstmeddelanden att sparas i ett angivet format"
+          },
+          "auto_download_voice_notes": {
+            "name": "Ladda ned röstmeddelanden automatiskt",
+            "description": "Laddar automatiskt ned röstmeddelanden när du spelar upp dem"
+          },
+          "download_profile_pictures": {
+            "name": "Ladda ned profilbilder",
+            "description": "Låter dig ladda ned profilbilder från profilsidan"
+          },
+          "opera_download_button": {
+            "name": "Nedladdningsknapp i Opera",
+            "description": "Lägger till en nedladdningsknapp i det övre högra hörnet när du visar en Snap.\nHåll in knappen för att tvinga nedladdning"
+          },
+          "download_context_menu": {
+            "name": "Nedladdning via snabbmenyn",
+            "description": "Låter dig ladda ned eller förhandsgranska meddelanden från en konversation eller story via snabbmenyn.\nHåll in knapparna för att tvinga nedladdning"
+          },
+          "ffmpeg_options": {
+            "name": "FFmpeg-alternativ",
+            "description": "Ange ytterligare FFmpeg-alternativ",
+            "properties": {
+              "threads": {
+                "name": "Trådar",
+                "description": "Antalet trådar som ska användas"
+              },
+              "preset": {
+                "name": "Förinställning",
+                "description": "Ställ in hastigheten för konverteringen"
+              },
+              "constant_rate_factor": {
+                "name": "Konstant kvalitetsfaktor",
+                "description": "Ange den konstanta kvalitetsfaktorn för videokodaren\nFrån 0 till 51 för libx264"
+              },
+              "video_bitrate": {
+                "name": "Videobithastighet",
+                "description": "Ställ in videobithastighet (kbps)"
+              },
+              "audio_bitrate": {
+                "name": "Ljudbithastighet",
+                "description": "Ställ in ljudets bithastighet (kbps)"
+              },
+              "custom_video_codec": {
+                "name": "Anpassad videokodek",
+                "description": "Ange en anpassad videokodek (t.ex. libx264)"
+              },
+              "custom_audio_codec": {
+                "name": "Anpassad ljudkodek",
+                "description": "Ange en anpassad ljudkodek (t.ex. AAC)"
+              }
+            }
+          },
+          "logging_options": {
+            "name": "Loggningsalternativ",
+            "description": "Inställningar för loggningsaviseringar",
+            "properties": {
+              "logging": {
+                "name": "Loggning",
+                "description": "Visar korta aviseringar när medier laddas ned"
+              },
+              "disappearing_rate": {
+                "name": "Visningstid",
+                "description": "Anger hur länge de korta aviseringarna visas, i millisekunder\nVärdet måste vara mellan 100 och 3000"
+              }
+            }
+          },
+          "custom_path_format": {
+            "name": "Format för anpassad sökväg",
+            "description": "Ange ett eget sökvägsformat för nedladdade medier\n\nTillgängliga variabler:\n - %username%\n - %source%\n - %hash%\n - %date_time%"
+          },
+          "file_hash_check": {
+            "name": "Kontrollera filhash",
+            "description": "Kontrollerar hashvärdet för befintliga filer för att undvika dubbla nedladdningar. Det kan göra nedladdningen långsammare"
+          },
+          "call_recorder": {
+            "name": "Samtalsinspelare",
+            "description": "Spelar automatiskt in röstsamtal"
+          },
+          "chat_wallpaper_downloader": {
+            "name": "Nedladdning av chattbakgrunder",
+            "description": "Låter dig ladda ned chattbakgrunder från profilsidan"
+          }
+        }
+      },
+      "user_interface": {
+        "name": "Användargränssnitt",
+        "description": "Ändra Snapchats utseende och känsla",
+        "properties": {
+          "enable_app_appearance": {
+            "name": "Aktivera utseendeinställningar för appen",
+            "description": "Aktiverar den dolda inställningen för appens utseende\nKan vara onödigt i nyare versioner av Snapchat"
+          },
+          "custom_theme": {
+            "name": "Eget tema",
+            "description": "Anpassa Snapchats färger\nObs! Om du väljer ett mörkt tema, som AMOLED, kan du behöva aktivera mörkt läge i appens utseendeinställningar för bästa resultat"
+          },
+          "custom_background": {
+            "name": "Egen bakgrund",
+            "description": "Låter dig ange en egen bakgrundsbild eller video.\nStöder endast .png, .mp4, .mkv, .avi, .jpg och .webp"
+          },
+          "liquid_glass_navigation_bar": {
+            "name": "Navigeringsfält med Liquid Glass",
+            "description": "Ersätter Snapchats vanliga navigeringsfält med ett med Liquid Glass"
+          },
+          "icon_style": {
+            "name": "Ikonstil",
+            "description": "Ändrar stilen på Material-ikoner\n\nFunktioner som stöds:\n - Opera-nedladdningsknapp\n - Knapp för att markera Snap som sedd\n - Knappar på vänflödets meny\n - COF-experiment\n - Meddelandeindikatorer\n - Loggning"
+          },
+          "disable_settings_menu": {
+            "name": "Inaktivera inställningsmenyn",
+            "description": "Inaktiverar inställningsmenyn i Snapchat"
+          },
+          "friend_feed_message_preview": {
+            "name": "Förhandsgranskning av meddelanden i vänflödet",
+            "description": "Visar en förhandsgranskning av de senaste meddelandena i vänflödet",
+            "properties": {
+              "amount": {
+                "name": "Antal",
+                "description": "Antalet meddelanden som ska förhandsgranskas"
+              }
+            }
+          },
+          "snap_preview": {
+            "name": "Förhandsgranskning av Snap",
+            "description": "Visar en liten förhandsgranskning bredvid osedda Snaps i chatten"
+          },
+          "bootstrap_override": {
+            "name": "Åsidosätt bootstrap",
+            "description": "Åsidosätter användargränssnittets bootstrap-inställningar",
+            "properties": {
+              "app_appearance": {
+                "name": "Appens utseende",
+                "description": "Anger ett bestående utseende för appen"
+              },
+              "home_tab": {
+                "name": "Fliken Hem",
+                "description": "Åsidosätter startfliken när Snapchat öppnas"
+              },
+              "simple_snapchat": {
+                "name": "Förenklat Snapchat",
+                "description": "Aktiverar en förenklad version av Snapchat"
+              }
+            }
+          },
+          "map_friend_nametags": {
+            "name": "Förbättrade namnetiketter på vänners kartpositioner",
+            "description": "Förbättrar vännernas namnetiketter på Snap Map"
+          },
+          "prevent_message_list_auto_scroll": {
+            "name": "Förhindra automatisk rullning i meddelandelistan",
+            "description": "Förhindrar att meddelandelistan rullas längst ned när du skickar eller tar emot ett meddelande"
+          },
+          "streak_expiration_info": {
+            "name": "Visa när streaks löper ut",
+            "description": "Visar en nedräkning bredvid räknaren för streaks"
+          },
+          "hide_friend_feed_entry": {
+            "name": "Dölj post i vänflödet",
+            "description": "Döljer en viss vän från vänflödet\nAnvänd fliken Social för att hantera den här funktionen"
+          },
+          "hide_streak_restore": {
+            "name": "Göm Streak-Återställning",
+            "description": "Döljer knappen Återställ i vänflödet"
+          },
+          "hide_quick_add_suggestions": {
+            "name": "Dölj förslag från Snabbtillägg",
+            "description": "Tar bort vänförslag från Snabbtillägg"
+          },
+          "hide_story_suggestions": {
+            "name": "Dölj storyförslag",
+            "description": "Tar bort förslag från sidan Stories"
+          },
+          "hide_ui_components": {
+            "name": "Dölj komponenter i användargränssnittet",
+            "description": "Välj vilka komponenter i användargränssnittet som ska döljas"
+          },
+          "opera_media_quick_info": {
+            "name": "Snabbinfo om medier i Opera",
+            "description": "Visar användbar information om medier, som skapandedatum, i snabbmenyn i Operas visare"
+          },
+          "old_bitmoji_selfie": {
+            "name": "Äldre Bitmoji-selfie",
+            "description": "Återinför Bitmoji-selfies från äldre Snapchat-versioner"
+          },
+          "disable_spotlight": {
+            "name": "Inaktivera Spotlight",
+            "description": "Inaktiverar Spotlight-sidan"
+          },
+          "custom_friend_feed_label": {
+            "name": "Egen etikett för vänflödet",
+            "description": "Ändrar sidans etikett i vänflödet"
+          },
+          "friend_feed_menu_buttons": {
+            "name": "Knappar på vänflödets meny",
+            "description": "Välj vilka knappar som ska visas i vänflödets meny"
+          },
+          "auto_close_friend_feed_menu": {
+            "name": "Stäng vänflödets meny automatiskt",
+            "description": "Stänger automatiskt vänflödets meny när du trycker på en inställningsknapp"
+          },
+          "vertical_story_viewer": {
+            "name": "Vertikal storyvisare",
+            "description": "Aktiverar den vertikala storyvisaren för alla stories"
+          },
+          "enable_friend_feed_menu_bar": {
+            "name": "Menyrad för vänflödet",
+            "description": "Aktiverar den nya menyraden för vänflödet"
+          },
+          "message_indicators": {
+            "name": "Meddelandeindikatorer",
+            "description": "Lägger till särskilda indikatorikoner på meddelanden\nObs! Indikatorerna är kanske inte 100 % korrekta"
+          },
+          "stealth_mode_indicator": {
+            "name": "Indikator för smygläge",
+            "description": "Lägger till emojin 👻 bredvid konversationer i smygläget"
+          },
+          "edit_text_override": {
+            "name": "Åsidosätt textredigering",
+            "description": "Åsidosätter textfältets beteende"
+          },
+          "prevent_forced_keyboard": {
+            "name": "Förhindra automatisk tangentbordsvisning",
+            "description": "Förhindrar Snapchat från att automatiskt visa tangentbordet när du öppnar en konversation"
+          }
+        }
+      },
+      "messaging": {
+        "name": "Meddelanden",
+        "description": "Ändra hur du interagerar med vänner",
+        "properties": {
+          "bypass_screenshot_detection": {
+            "name": "Kringgå skärmdumpsdetektering",
+            "description": "Förhindrar Snapchat från att upptäcka när du tar en skärmdump"
+          },
+          "anonymous_story_viewing": {
+            "name": "Anonym visning av stories",
+            "description": "Förhindrar andra från att se att du har tittat på deras story"
+          },
+          "prevent_story_rewatch_indicator": {
+            "name": "Förhindra indikator vid upprepad storyvisning",
+            "description": "Förhindrar andra från att se att du har tittat på deras story igen"
+          },
+          "hide_peek_a_peek": {
+            "name": "Dölj Peek-a-Peek",
+            "description": "Förhindrar att en avisering skickas när du halvsveper in i en chatt"
+          },
+          "hide_bitmoji_presence": {
+            "name": "Dölj Bitmoji-närvaro",
+            "description": "Förhindrar att din Bitmoji dyker upp medan du är i chatten"
+          },
+          "hide_typing_notifications": {
+            "name": "Dölj skrivaviseringar",
+            "description": "Förhindrar att andra ser att du skriver ett meddelande"
+          },
+          "unlimited_snap_view_time": {
+            "name": "Obegränsad visningstid för Snaps",
+            "description": "Tar bort tidsgränsen för visning av Snaps"
+          },
+          "auto_mark_as_read": {
+            "name": "Markera automatiskt som läst",
+            "description": "Markerar automatiskt meddelanden och Snaps som lästa även när smygläget är aktiverat"
+          },
+          "mark_snap_as_seen_button": {
+            "name": "Knapp för att markera Snap som sedd",
+            "description": "Lägger till en knapp för att markera en Snap som sedd när du visar den.\nDet fungerar även när smygläget är aktiverat"
+          },
+          "skip_when_marking_as_seen": {
+            "name": "Hoppa över vid markering som sedd",
+            "description": "Hoppar automatiskt till nästa Snap när du markerar en Snap som sedd.\nAnvänd tillsammans med knappen för att markera en Snap som sedd"
+          },
+          "loop_media_playback": {
+            "name": "Loopa medieuppspelning",
+            "description": "Spelar upp medier i en slinga när du visar Snaps eller stories"
+          },
+          "disable_replay_in_ff": {
+            "name": "Inaktivera återuppspelning i vänflödet",
+            "description": "Inaktiverar återuppspelning via ett långt tryck i vänflödet"
+          },
+          "half_swipe_notifier": {
+            "name": "Avisering vid halvsvep",
+            "description": "Aviserar dig när någon halvsveper in i en konversation",
+            "properties": {
+              "min_duration": {
+                "name": "Minsta varaktighet",
+                "description": "Minsta längd på halvsvepet (i sekunder)"
+              },
+              "max_duration": {
+                "name": "Maximal varaktighet",
+                "description": "Längsta längd på halvsvepet (i sekunder)"
+              }
+            }
+          },
+          "call_start_confirmation": {
+            "name": "Bekräfta samtalsstart",
+            "description": "Visar en bekräftelsedialog när du startar ett samtal"
+          },
+          "unlimited_conversation_pinning": {
+            "name": "Obegränsad fästning av konversationer",
+            "description": "Låter dig fästa ett obegränsat antal konversationer lokalt"
+          },
+          "disable_snap_mode_restrictions": {
+            "name": "Inaktivera begränsningar för Snap-läget",
+            "description": "Låter dig visa självförstörande Snaps utan begränsningar"
+          },
+          "prevent_message_sending": {
+            "name": "Förhindra att meddelanden skickas",
+            "description": "Förhindrar att vissa typer av meddelanden skickas"
+          },
+          "friend_mutation_notifier": {
+            "name": "Aviseringar om ändringar hos vänner",
+            "description": "Aviserar dig när något ändras i en väns profil"
+          },
+          "better_notifications": {
+            "name": "Bättre aviseringar",
+            "description": "Lägger till mer information i mottagna aviseringar",
+            "properties": {
+              "group_notifications": {
+                "name": "Grupperade aviseringar",
+                "description": "Grupperar aviseringar till en enda"
+              },
+              "chat_preview": {
+                "name": "Chattförhandsgranskning",
+                "description": "Visar en förhandsgranskning av mottagna meddelanden i aviseringen"
+              },
+              "media_preview": {
+                "name": "Medieförhandsgranskning",
+                "description": "Visar en förhandsgranskning av valda medietyper i aviseringen"
+              },
+              "media_caption": {
+                "name": "Mediebildtext",
+                "description": "Visar den bifogade bildtexten för mediet i aviseringen"
+              },
+              "stacked_media_messages": {
+                "name": "Grupperade mediemeddelanden",
+                "description": "Kombinerar flera mediemeddelanden till en textavisering när de inte kan förhandsgranskas. Använd tillsammans med Chattförhandsgranskning"
+              },
+              "friend_add_source": {
+                "name": "Källa för vänförfrågan",
+                "description": "Visar källan till en vänförfrågan i aviseringen"
+              },
+              "reply_button": {
+                "name": "Svarsknapp",
+                "description": "Lägger till en svarsknapp i aviseringen"
+              },
+              "smart_replies": {
+                "name": "Smarta svar",
+                "description": "Lägger till svarsförslag i aviseringar (Android 10 eller senare). Använd tillsammans med Svara-knappen"
+              },
+              "download_button": {
+                "name": "Nedladdningsknapp",
+                "description": "Låter dig ladda ned medier från aviseringen"
+              },
+              "mark_as_read_button": {
+                "name": "Knapp för att markera som läst",
+                "description": "Låter dig markera ett meddelande som läst från aviseringen"
+              },
+              "mark_as_read_and_save_in_chat": {
+                "name": "Markera som läst och spara i chatten",
+                "description": "Lägger till en knapp för att markera som läst och spara i chatten i aviseringen"
+              }
+            }
+          },
+          "notification_blacklist": {
+            "name": "Blocklista för aviseringar",
+            "description": "Välj vilka aviseringar som ska blockeras"
+          },
+          "message_logger": {
+            "name": "Meddelandelogg",
+            "description": "Förhindrar att meddelanden raderas",
+            "properties": {
+              "keep_my_own_messages": {
+                "name": "Behåll mina egna meddelanden",
+                "description": "Förhindrar att dina egna meddelanden raderas"
+              },
+              "auto_purge": {
+                "name": "Automatisk rensning",
+                "description": "Raderar automatiskt cachade meddelanden som är äldre än den angivna tiden"
+              },
+              "message_filter": {
+                "name": "Meddelandefilter",
+                "description": "Välj vilka meddelanden som ska loggas (lämna tomt för alla)"
+              },
+              "deleted_message_color": {
+                "name": "Färg på raderade meddelanden",
+                "description": "Anger färgen på raderade meddelanden"
+              }
+            }
+          },
+          "auto_save_messages_in_conversations": {
+            "name": "Spara meddelanden automatiskt",
+            "description": "Sparar automatiskt alla meddelanden i konversationer"
+          },
+          "gallery_media_send_override": {
+            "name": "Åsidosätt mediekälla från galleriet",
+            "description": "Anger en annan mediekälla när du skickar från galleriet"
+          },
+          "strip_media_metadata": {
+            "name": "Ta bort mediemetadata",
+            "description": "Tar bort mediers metadata innan de skickas som meddelanden"
+          },
+          "bypass_message_retention_policy": {
+            "name": "Kringgå regler för meddelandelagring",
+            "description": "Förhindrar att meddelanden raderas efter att du har visat dem"
+          },
+          "bypass_message_action_restrictions": {
+            "name": "Kringgå begränsningar för meddelandeåtgärder",
+            "description": "Låter dig reagera på en Snap utan att ha öppnat den eller spara ett meddelande som annars inte kan sparas"
+          },
+          "remove_groups_locked_status": {
+            "name": "Ta bort gruppers låsta status",
+            "description": "Låter dig visa gruppinformation efter att någon har kastat ut dig"
+          },
+          "double_tap_chat_action": {
+            "name": "Chattåtgärd vid dubbeltryckning",
+            "description": "Utför en egen åtgärd när du dubbeltrycker på ett meddelande i chatten"
+          },
+          "double_tap_chat_action_custom_emoji": {
+            "name": "Egen emojireaktion vid dubbeltryckning i chatten",
+            "description": "Anger en egen emojireaktion för chattåtgärden vid dubbeltryckning"
+          }
+        }
+      },
+      "global": {
+        "name": "Allmänt",
+        "description": "Justera allmänna Snapchat-inställningar",
+        "properties": {
+          "better_location": {
+            "name": "Förbättrad platsangivelse",
+            "description": "Förbättrar platsfunktionen i Snapchat",
+            "properties": {
+              "spoof_location": {
+                "name": "Ange falsk plats",
+                "description": "Anger en viss plats som din plats"
+              },
+              "coordinates": {
+                "name": "Koordinater",
+                "description": "Ställ in koordinaterna för den falska platsen"
+              },
+              "walk_radius": {
+                "name": "Gångradie",
+                "description": "Går slumpmässigt omkring inom denna radie (fot)"
+              },
+              "always_update_location": {
+                "name": "Uppdatera alltid plats",
+                "description": "Tvingar Snapchat att uppdatera platsen även när inga GPS-data tas emot"
+              },
+              "suspend_location_updates": {
+                "name": "Pausa platsuppdateringar",
+                "description": "Förhindrar att din plats uppdateras"
+              },
+              "spoof_battery_level": {
+                "name": "Ange falsk batterinivå",
+                "description": "Anger en falsk batterinivå för din enhet på kartan\nVärdet måste vara mellan 0 och 100"
+              },
+              "spoof_headphones": {
+                "name": "Ange falsk hörlursstatus",
+                "description": "Visar en falsk status för musiklyssning på kartan"
+              },
+              "show_battery_level": {
+                "name": "Visa batterinivå",
+                "description": "Visar dina vänners batterinivå på kartan"
+              }
+            }
+          },
+          "snapchat_plus": {
+            "name": "Snapchat Plus",
+            "description": "Aktiverar Snapchat Plus-funktioner\nVissa serverbaserade funktioner kanske inte fungerar"
+          },
+          "media_upload_quality": {
+            "name": "Kvalitet vid medieuppladdning",
+            "description": "Åsidosätter kvaliteten vid medieuppladdning",
+            "properties": {
+              "force_video_upload_source_quality": {
+                "name": "Tvinga originalkvalitet vid videouppladdning",
+                "description": "Tvingar Snapchat att använda videons ursprungliga kvalitet vid uppladdning\nObservera att detta kanske inte tar bort mediets metadata"
+              },
+              "disable_image_compression": {
+                "name": "Inaktivera bildkomprimering",
+                "description": "Inaktiverar bildkomprimering när medier laddas upp"
+              },
+              "custom_image_upload_format": {
+                "name": "Anpassat format för bilduppladdning",
+                "description": "Anger ett eget format för bilduppladdning\nVälj ett förlustfritt format, till exempel PNG, för bästa kvalitet"
+              }
+            }
+          },
+          "disable_confirmation_dialogs": {
+            "name": "Inaktivera bekräftelsedialoger",
+            "description": "Bekräftar automatiskt valda åtgärder"
+          },
+          "auto_updater": {
+            "name": "Automatisk uppdatering",
+            "description": "Söker automatiskt efter nya uppdateringar"
+          },
+          "disable_metrics": {
+            "name": "Inaktivera mätvärden",
+            "description": "Blockerar att skicka specifik analysdata till Snapchat"
+          },
+          "disable_story_sections": {
+            "name": "Inaktivera berättelsesektioner",
+            "description": "Tar bort avsnitt från sidan Stories\nDu kan behöva uppdatera sidan för att det ska fungera"
+          },
+          "block_ads": {
+            "name": "Blockera annonser",
+            "description": "Förhindrar att annonser visas"
+          },
+          "disable_custom_tabs": {
+            "name": "Inaktivera anpassade flikar",
+            "description": "Öppnar länkar i appar som stöds i stället för i webbläsaren"
+          },
+          "disable_permission_requests": {
+            "name": "Inaktivera behörighetsförfrågningar",
+            "description": "Förhindrar Snapchat från att be om specifika behörigheter"
+          },
+          "disable_memories_snap_feed": {
+            "name": "Inaktivera Memories Snap Feed",
+            "description": "Förhindrar att Snapchat visar de senaste minnena när du sveper upp i kameran"
+          },
+          "spotlight_comments_username": {
+            "name": "Användarnamn i Spotlight-kommentarer",
+            "description": "Visar författarens användarnamn i Spotlight-kommentarer"
+          },
+          "bypass_video_length_restriction": {
+            "name": "Kringgå begränsningar av videolängd",
+            "description": "Enkel: skickar en enda video\nDela upp: delar upp videor efter redigering"
+          },
+          "default_video_playback_rate": {
+            "name": "Standard videouppspelningshastighet",
+            "description": "Anger standardhastigheten för videouppspelning\nVärdet måste vara mellan 0,1 och 4,0"
+          },
+          "video_playback_rate_slider": {
+            "name": "Reglage för videouppspelningshastighet",
+            "description": "Lägger till ett reglage i Operas snabbmeny för att ändra videons uppspelningshastighet\nObs! Ändringarna gäller bara efterföljande videor"
+          },
+          "disable_google_play_dialogs": {
+            "name": "Inaktivera dialogrutor för Google Play-tjänster",
+            "description": "Förhindra att tillgänglighetsdialoger för Google Play-tjänster visas"
+          },
+          "default_volume_controls": {
+            "name": "Standardvolymkontroller",
+            "description": "Tvingar Snapchat att använda systemvolymkontroller"
+          },
+          "disable_telecom_framework": {
+            "name": "Inaktivera Telecom-ramverket",
+            "description": "Förhindrar att Snapchat använder Androids Telecom-ramverk\nDet låter dig lyssna på musik under ett samtal"
+          },
+          "hide_active_music": {
+            "name": "Dölj aktiv musik",
+            "description": "Förhindrar att Snapchat märker att du lyssnar på musik\nDå kan du ta Snaps med volymknapparna medan du lyssnar på musik"
+          },
+          "disable_snap_splitting": {
+            "name": "Inaktivera Snap Splitting",
+            "description": "Förhindrar att Snaps delas upp i flera delar\nBilder du skickar omvandlas till videor"
+          }
+        }
+      },
+      "rules": {
+        "name": "Regler",
+        "description": "Hantera automatiska funktioner för enskilda personer"
+      },
+      "camera": {
+        "name": "Kamera",
+        "description": "Justera rätt inställningar för den perfekta snäppet",
+        "properties": {
+          "disable_cameras": {
+            "name": "Inaktivera kameror",
+            "description": "Förhindrar att Snapchat använder de valda kamerorna"
+          },
+          "black_photos": {
+            "name": "Svarta foton",
+            "description": "Ersätter tagna foton med en svart bakgrund\nVideor påverkas inte"
+          },
+          "immersive_camera_preview": {
+            "name": "Immersiv förhandsgranskning",
+            "description": "Förhindrar att Snapchat beskär kamerans förhandsgranskning\nDetta kan få kamerabilden att blinka på vissa enheter"
+          },
+          "override_front_resolution": {
+            "name": "Åsidosätt främre kamerans upplösning",
+            "description": "Åsidosätter kameraupplösningen för den främre kameran"
+          },
+          "override_back_resolution": {
+            "name": "Åsidosätt bakre kamerans upplösning",
+            "description": "Åsidosätter kameraupplösningen för den bakre kameran"
+          },
+          "custom_resolution": {
+            "name": "Anpassad upplösning",
+            "description": "Anger en egen kameraupplösning, bredd x höjd (till exempel 1920x1080).\nEnheten måste stödja den angivna upplösningen"
+          },
+          "front_custom_frame_rate": {
+            "name": "Egen bildfrekvens för främre kameran",
+            "description": "Åsidosätter den främre kamerans bildfrekvens"
+          },
+          "back_custom_frame_rate": {
+            "name": "Egen bildfrekvens för bakre kameran",
+            "description": "Åsidosätter den bakre kamerans bildhastighet"
+          },
+          "force_camera_source_encoding": {
+            "name": "Tvinga kamerans källkodning",
+            "description": "Tvingar kameran att använda källkodningen"
+          },
+          "startup_default_camera": {
+            "name": "Förvald kamera vid start",
+            "description": "Anger den förvalda kameran när Snapchat öppnas"
+          },
+          "hevc_recording": {
+            "name": "HEVC-inspelning",
+            "description": "Använder HEVC (H.265) codec för videoinspelning"
+          }
+        }
+      },
+      "streaks_reminder": {
+        "name": "Påminnelse om streaks",
+        "description": "Aviserar dig regelbundet om dina streaks",
+        "properties": {
+          "interval": {
+            "name": "Intervall",
+            "description": "Intervallet mellan varje påminnelse (timmar)"
+          },
+          "remaining_hours": {
+            "name": "Återstående tid",
+            "description": "Återstående tid innan aviseringen visas (timmar)"
+          },
+          "group_notifications": {
+            "name": "Gruppera aviseringar",
+            "description": "Grupperar aviseringar till en enda"
+          }
+        }
+      },
+      "experimental": {
+        "name": "Experimentell",
+        "description": "Experimentella funktioner",
+        "properties": {
+          "native_hooks": {
+            "name": "Native Hooks",
+            "description": "Osäkra funktioner som kopplas in i Snapchats inbyggda kod",
+            "properties": {
+              "composer_hooks": {
+                "name": "Composer-krokar",
+                "description": "Infogar kod i det plattformsoberoende gränssnittsramverket Composer",
+                "properties": {
+                  "show_first_created_username": {
+                    "name": "Visa det första användarnamnet",
+                    "description": "Visar det första användarnamnet bredvid det aktuella användarnamnet på profilsidan"
+                  },
+                  "bypass_camera_roll_limit": {
+                    "name": "Kringgå gränsen för kamerarullen",
+                    "description": "Ökar det högsta antalet medier du kan skicka från kamerarullen"
+                  },
+                  "custom_self_destruct_snap_delay": {
+                    "name": "Anpassad fördröjning för självförstörande Snaps",
+                    "description": "Ger fler alternativ för självförstöringstimern när du skickar en Snap"
+                  },
+                  "composer_console": {
+                    "name": "Composer-konsol",
+                    "description": "Låter dig köra JavaScript-kod i Composer (endast ARM64)"
+                  },
+                  "composer_logs": {
+                    "name": "Composer-loggar",
+                    "description": "Dirigerar om Composers konsolloggar till SE Extended"
+                  }
+                }
+              },
+              "disable_bitmoji": {
+                "name": "Inaktivera Bitmoji",
+                "description": "Inaktiverar Bitmoji på vänners profiler"
+              },
+              "custom_emoji_font": {
+                "name": "Anpassat emojiteckensnitt",
+                "description": "Låter dig använda ett eget emojiteckensnitt. Fungerar bara med .ttf-teckensnitt"
+              },
+              "custom_shared_library": {
+                "name": "Eget delat bibliotek",
+                "description": "Laddar ett eget delat bibliotek i Snapchat. Funktionen är endast avsedd för testning"
+              }
+            }
+          },
+          "spoof": {
+            "name": "Förfalskning",
+            "description": "Förfalska olika uppgifter om dig",
+            "properties": {
+              "play_store_installer_package_name": {
+                "name": "Paketnamn för Play Butiks installerare",
+                "description": "Åsidosätter installerarens paketnamn till com.android.vending"
+              },
+              "remove_vpn_transport_flag": {
+                "name": "Ta bort VPN-transportflagga",
+                "description": "Förhindrar att Snapchat upptäcker VPN"
+              },
+              "remove_mock_location_flag": {
+                "name": "Ta bort flaggan för simulerad plats",
+                "description": "Förhindrar att Snapchat upptäcker simulerad plats"
+              }
+            }
+          },
+          "convert_message_locally": {
+            "name": "Konvertera meddelande lokalt",
+            "description": "Konverterar Snaps till externa chattmedier lokalt. Alternativet visas i chattens snabbmeny för nedladdning"
+          },
+          "media_file_picker": {
+            "name": "Mediafilväljare",
+            "description": "Låter dig välja valfri video- eller ljudfil från galleriet"
+          },
+          "story_logger": {
+            "name": "Storylogg",
+            "description": "Visar en historik över vänners stories"
+          },
+          "account_switcher": {
+            "name": "Kontoväxlare",
+            "description": "Låter dig växla mellan konton utan att logga ut\nHåll in sökikonen bredvid din Bitmoji-profil för att öppna menyn\nObs! Funktionen är experimentell och kommer troligen att ändras",
+            "properties": {
+              "auto_backup_current_account": {
+                "name": "Automatisk säkerhetskopiering av aktuellt konto",
+                "description": "Säkerhetskopierar automatiskt det aktuella kontot när du loggar ut eller byter konto"
+              }
+            }
+          },
+          "better_transcript": {
+            "name": "Bättre transkribering",
+            "description": "Förbättrar transkriberingen av röstmeddelanden",
+            "properties": {
+              "force_transcription": {
+                "name": "Tvinga transkribering av röstmeddelanden",
+                "description": "Låter alla röstmeddelanden transkriberas"
+              },
+              "preferred_transcription_lang": {
+                "name": "Önskat transkriberingsspråk",
+                "description": "Önskat språk för transkribering av röstmeddelanden (till exempel EN, ES, FR)"
+              },
+              "notification_transcript": {
+                "name": "Transkribering i aviseringar",
+                "description": "Transkriberar röstmeddelanden i aviseringar\nFunktionen kräver att Chattförhandsgranskning är aktiverad under Bättre aviseringar"
+              }
+            }
+          },
+          "voice_note_auto_play": {
+            "name": "Spela upp röstmeddelanden automatiskt",
+            "description": "Spelar automatiskt upp nästa röstmeddelande när det aktuella är slut"
+          },
+          "friend_notes": {
+            "name": "Vänanteckningar",
+            "description": "Låter dig lägga till anteckningar på vänners profiler"
+          },
+          "cof_experiments": {
+            "name": "COF-experiment",
+            "description": "Aktiverar ännu inte släppta Snapchat-funktioner och betafunktioner"
+          },
+          "edit_message": {
+            "name": "Redigera meddelanden",
+            "description": "Låter dig redigera meddelanden i konversationer"
+          },
+          "context_menu_fix": {
+            "name": "Korrigera snabbmenyn",
+            "description": "Försöker reparera vänflödets meny som inte kan visas korrekt när enheten är offline"
+          },
+          "app_lock": {
+            "name": "Applås",
+            "description": "Förhindrar åtkomst till Snapchat utan lösenkod",
+            "properties": {
+              "lock_on_resume": {
+                "name": "Lås när appen öppnas igen",
+                "description": "Låser appen när den öppnas igen"
+              }
+            }
+          },
+          "infinite_story_boost": {
+            "name": "Obegränsad Story Boost",
+            "description": "Kringgår väntetiden för Story Boost"
+          },
+          "meo_passcode_bypass": {
+            "name": "Kringgå lösenkoden för My Eyes Only",
+            "description": "Kringgår lösenkoden för My Eyes Only\nDet fungerar bara om lösenkoden tidigare har angetts korrekt"
+          },
+          "no_friend_score_delay": {
+            "name": "Ingen fördröjning för vänners poäng",
+            "description": "Tar bort fördröjningen när du visar en väns poäng"
+          },
+          "best_friend_pinning": {
+            "name": "Fäst bästa vän",
+            "description": "Låter dig fästa en vän som din främsta bästa vän. Obs! Bara du kan se vilken vän du har fäst"
+          },
+          "e2ee": {
+            "name": "End-to-end-kryptering",
+            "description": "Krypterar dina meddelanden med AES och en delad hemlig nyckel\nSe till att spara nyckeln på en säker plats!",
+            "properties": {
+              "encrypted_message_indicator": {
+                "name": "Indikator för krypterade meddelanden",
+                "description": "Lägger till en 🔒-emoji bredvid krypterade meddelanden"
+              },
+              "force_message_encryption": {
+                "name": "Tvinga meddelandekryptering",
+                "description": "Förhindrar att krypterade meddelanden skickas till personer som inte har aktiverat end-to-end-kryptering när flera konversationer har valts"
+              }
+            }
+          },
+          "add_friend_source_spoof": {
+            "name": "Förfalska källan till vänförfrågan",
+            "description": "Förfalskar källan till en vänförfrågan"
+          },
+          "hidden_snapchat_plus_features": {
+            "name": "Dolda Snapchat Plus-funktioner",
+            "description": "Aktiverar outgivna Snapchat Plus-funktioner och betafunktioner\nFungerar kanske inte i äldre versioner av Snapchat"
+          },
+          "custom_streaks_expiration_format": {
+            "name": "Anpassat format för när streaks löper ut",
+            "description": "Anpassar hur utgångstiden för streaks visas\n\nTillgängliga variabler:\n - %c: Antal streaks\n - %e: Timglasemoji\n - %d: Dagar\n - %h: Timmar\n - %m: Minuter\n - %s: Sekunder\n - %w: Återstående tid"
+          },
+          "prevent_forced_logout": {
+            "name": "Förhindra påtvingad utloggning",
+            "description": "Förhindrar att Snapchat loggar ut dig när du loggar in på en annan enhet"
+          },
+          "snapscore_changes": {
+            "name": "Ändringar i Snapscore",
+            "description": "Spårar ändringar i vänners Snapscore\nAnvänd bara funktionen i nyare versioner av Snapchat"
+          }
+        }
+      },
+      "scripting": {
+        "name": "Skript",
+        "description": "Kör egna skript för att utöka SE Extended",
+        "properties": {
+          "developer_mode": {
+            "name": "Utvecklarläge",
+            "description": "Visar felsökningsinformation i Snapchats användargränssnitt"
+          },
+          "module_folder": {
+            "name": "Modulmapp",
+            "description": "Mappen där skripten finns"
+          },
+          "auto_reload": {
+            "name": "Ladda om automatiskt",
+            "description": "Laddar automatiskt om skript när de ändras"
+          },
+          "integrated_ui": {
+            "name": "Integrerat användargränssnitt",
+            "description": "Låter skript lägga till egna komponenter i Snapchats användargränssnitt"
+          },
+          "disable_log_anonymization": {
+            "name": "Inaktivera logganonymisering",
+            "description": "Inaktiverar anonymisering av loggar"
+          },
+          "disable_optimization": {
+            "name": "Inaktivera optimering",
+            "description": "Inaktiverar optimeringen av skript. Detta kan orsaka prestandaproblem."
+          },
+          "disable_toasts": {
+            "name": "Inaktivera korta aviseringar",
+            "description": "Inaktiverar de korta aviseringarna som visas vid inläsning och avlastning"
+          }
+        }
+      },
+      "friend_tracker": {
+        "name": "Vänspårning",
+        "description": "Registrerar en väns aktivitet på Snapchat",
+        "properties": {
+          "record_messaging_events": {
+            "name": "Registrera meddelandehändelser",
+            "description": "Registrerar meddelandehändelser som att öppna en Snap eller läsa ett meddelande."
+          },
+          "allow_running_in_background": {
+            "name": "Tillåt körning i bakgrunden",
+            "description": "Låter spårningen köras i bakgrunden. Obs! Detta drar mycket batteri"
+          },
+          "auto_purge": {
+            "name": "Automatisk rensning",
+            "description": "Raderar automatiskt cachade händelser som är äldre än den angivna tiden"
+          }
+        }
+      }
+    },
+    "options": {
+      "app_appearance": {
+        "always_light": "Alltid ljust",
+        "always_dark": "Alltid mörkt"
+      },
+      "custom_theme": {
+        "amoled_dark_mode": "Mörkt AMOLED-läge",
+        "custom": "Egna teman (hantera teman via Snabbåtgärder)",
+        "material_you_light": "Material You ljust (Android 12 eller senare)",
+        "material_you_dark": "Material You mörkt (Android 12 eller senare)",
+        "light_blue": "Ljusblå",
+        "dark_blue": "Mörkblå",
+        "midnight_slate": "Midnattskiffer",
+        "earthy_autumn": "Jordnära höst",
+        "mint_chocolate": "Choklad med mynta",
+        "ginger_snap": "Ingefärskaka",
+        "lemon_meringue": "Maräng med citron",
+        "lava_flow": "Lavaflöde",
+        "ocean_fog": "Havsdis",
+        "alien_landscape": "Utomjordiskt landskap",
+        "watercolor_wash": "Akvarellton",
+        "zesty_lemon": "Pigg citron",
+        "tropical_paradise": "Tropiskt paradis",
+        "industrial_chic": "Industriell elegans",
+        "cherry_bomb": "Körsbärsbomb",
+        "woodland_mystery": "Skogsmysterium",
+        "galaxy_glitter": "Galaxglitter",
+        "creamy_vanilla": "Krämig vanilj",
+        "spicy_chili": "Stark chili",
+        "spring_meadow": "Våräng",
+        "midnight_library": "Midnattsbibliotek",
+        "lemon_sorbet": "Citronsorbet",
+        "cosmic_night": "Kosmisk natt",
+        "spicy_mustard": "Stark senap",
+        "peppermint_candy": "Pepparmyntsgodis",
+        "gingerbread_house": "Pepparkakshus",
+        "art_deco_glam": "Art déco-glamour",
+        "ocean_depths": "Havsdjup",
+        "bubblegum_pink": "Tuggummirosa",
+        "firefly_night": "Eldflugornas natt",
+        "apple_orchard": "Äppelodling",
+        "lavender_field": "Lavendelfält",
+        "lemon_drop": "Citronkaramell",
+        "modern_farmhouse": "Modernt bondgårdshus"
+      },
+      "friend_feed_menu_buttons": {
+        "auto_download": "⬇️ Automatisk nedladdning",
+        "auto_save": "💬 Spara meddelanden automatiskt",
+        "unsaveable_messages": "⬇️ Meddelanden som inte går att spara",
+        "auto_open_snaps": "📷 Öppna Snaps automatiskt",
+        "stealth": "👻 Smygläge",
+        "mark_snaps_as_seen": "👀 Markera Snaps som sedda",
+        "mark_stories_as_seen_locally": "👀 Markera stories som sedda lokalt",
+        "conversation_info": "👤 Konversationsinformation",
+        "e2e_encryption": "🔒 Använd E2E-kryptering"
+      },
+      "path_format": {
+        "create_author_folder": "Skapa en mapp för varje avsändare",
+        "create_source_folder": "Skapa mapp för varje typ av mediakälla",
+        "append_hash": "Lägg till en unik hash till filnamnet",
+        "append_source": "Lägg till mediekällan till filnamnet",
+        "append_username": "Lägg till användarnamnet i filnamnet",
+        "append_date_time": "Lägg till datum och tid i filnamnet"
+      },
+      "auto_download_sources": {
+        "friend_snaps": "Vänners Snaps",
+        "friend_stories": "Vänners stories",
+        "public_stories": "Offentliga stories",
+        "spotlight": "Strålkastare"
+      },
+      "logging": {
+        "started": "Startad",
+        "success": "Lyckades",
+        "progress": "Framsteg",
+        "failure": "Fel"
+      },
+      "notifications": {
+        "chat_screenshot": "Skärmdump",
+        "chat_screen_record": "Skärminspelning",
+        "snap_replay": "Återuppspelning av Snap",
+        "camera_roll_save": "Spara i kamerarullen",
+        "chat": "Chatt",
+        "chat_reply": "Chattsvar",
+        "snap": "Snap",
+        "typing": "Skriver",
+        "stories": "Berättelser",
+        "speaking": "Talar",
+        "chat_reaction": "DM-reaktion",
+        "group_chat_reaction": "Gruppreaktion",
+        "initiate_audio": "Inkommande ljudsamtal",
+        "abandon_audio": "Missat ljudsamtal",
+        "initiate_video": "Inkommande videosamtal",
+        "abandon_video": "Missat videosamtal",
+        "map_live_location": "Liveplats på kartan"
+      },
+      "gallery_media_send_override": {
+        "always_ask": "Fråga alltid",
+        "ORIGINAL": "Originalmedia",
+        "NOTE": "Ljudanteckning",
+        "SNAP": "Snap",
+        "SAVEABLE_SNAP": "Sparbar Snap"
+      },
+      "strip_media_metadata": {
+        "hide_caption_text": "Dölj bildtext",
+        "hide_snap_filters": "Dölj Snap-filter",
+        "hide_extras": "Dölj tillägg (till exempel omnämnanden)",
+        "remove_audio_note_duration": "Ta bort ljudanteckningens längd",
+        "remove_audio_note_transcript_capability": "Ta bort möjligheten att transkribera ljudanteckningen"
+      },
+      "hide_ui_components": {
+        "hide_profile_call_buttons": "Ta bort samtalsknappar på profilen",
+        "hide_snap_create_group_buttons": "Ta bort knapparna för att skapa Snap-grupper",
+        "hide_chat_call_buttons": "Ta bort samtalsknappar i chatten",
+        "hide_chat_camera_button": "Ta bort chattens kameraknapp",
+        "hide_chat_gallery_button": "Ta bort chattens galleriknapp",
+        "hide_explorer_token_button": "Ta bort knappen för utforskningstoken",
+        "hide_live_location_share_button": "Ta bort knappen för att dela liveplats",
+        "hide_stickers_button": "Ta bort dekalknappen",
+        "hide_voice_record_button": "Ta bort knappen för röstinspelning",
+        "hide_post_to_story_buttons": "Ta bort knapparna för att publicera i en story",
+        "hide_gift_snapchat_plus_reminders": "Ta bort påminnelser om att ge bort Snapchat Plus",
+        "hide_map_reactions": "Ta bort kartreaktioner"
+      },
+      "hide_story_suggestions": {
+        "hide_suggested_friend_stories": "Dölj föreslagna stories från vänner",
+        "hide_my_stories": "Dölj mina stories"
+      },
+      "home_tab": {
+        "map": "Karta",
+        "chat": "Chatt",
+        "camera": "Kamera",
+        "discover": "Upptäck",
+        "spotlight": "Spotlight"
+      },
+      "simple_snapchat": {
+        "always_enabled": "Alltid aktiverad",
+        "always_disabled": "Alltid inaktiverad"
+      },
+      "add_friend_source_spoof": {
+        "added_by_username": "Via användarnamn",
+        "added_by_mention": "Via omnämnande",
+        "added_by_group_chat": "Via gruppchatt",
+        "added_by_qr_code": "Med QR-kod",
+        "added_by_community": "Via gemenskapen",
+        "added_by_quick_add": "Via Snabbtillägg (hög risk för avstängning)"
+      },
+      "bypass_video_length_restriction": {
+        "single": "Ett enda medium",
+        "split": "Dela upp mediet"
+      },
+      "old_bitmoji_selfie": {
+        "2d": "2D-Bitmoji",
+        "3d": "3D-Bitmoji"
+      },
+      "disable_confirmation_dialogs": {
+        "erase_message": "Radera meddelande",
+        "remove_friend": "Ta bort vän",
+        "block_friend": "Blockera vän",
+        "ignore_friend": "Ignorera vän",
+        "hide_friend": "Dölj vän",
+        "hide_conversation": "Dölj konversation",
+        "clear_conversation": "Rensa konversation från vänflödet"
+      },
+      "auto_reload": {
+        "snapchat_only": "Endast Snapchat",
+        "all": "Alla (Snapchat + SE Extended)"
+      },
+      "edit_text_override": {
+        "multi_line_chat_input": "Chattinmatning på flera rader",
+        "bypass_text_input_limit": "Kringgå gränsen för textinmatning"
+      },
+      "auto_purge": {
+        "never": "Aldrig",
+        "1_hour": "1 timme",
+        "3_hours": "3 timmar",
+        "6_hours": "6 timmar",
+        "12_hours": "12 timmar",
+        "1_day": "1 dag",
+        "3_days": "3 dagar",
+        "1_week": "1 vecka",
+        "2_weeks": "2 veckor",
+        "1_month": "1 månad",
+        "3_months": "3 månader",
+        "6_months": "6 månader"
+      },
+      "disable_story_sections": {
+        "friends": "Vänner",
+        "suggested_stories": "Föreslagna stories",
+        "following": "Följer",
+        "discover": "Upptäck"
+      },
+      "disable_cameras": {
+        "front": "Främre kamera",
+        "back": "Bakre kamera"
+      },
+      "disable_permission_requests": {
+        "notifications": "Aviseringar",
+        "read_media_images": "Läsa mediebilder",
+        "read_media_video": "Läsa medievideor",
+        "camera": "Kamera",
+        "microphone": "Mikrofon",
+        "location": "Plats",
+        "read_contacts": "Läsa kontakter",
+        "nearby_devices": "Enheter i närheten",
+        "phone_calls": "Telefonsamtal"
+      },
+      "message_indicators": {
+        "encryption_indicator": "Lägger till en 🔒-ikon bredvid meddelanden som bara har skickats till dig",
+        "platform_indicator": "Lägger till ikonen för plattformen som ett medium skickades från (till exempel Android, iOS eller webben)",
+        "location_indicator": "Lägger till en 📍-ikon på Snaps som skickats med platsangivelse aktiverad",
+        "ovf_editor_indicator": "Visar om en Snap har skickats med OVF Editor",
+        "director_mode_indicator": "Lägger till en ✏️-ikon på Snaps som skickats med Director Mode, vilket kan användas för att skicka galleribilder som Snaps"
+      },
+      "auto_mark_as_read": {
+        "conversation_read": "Markera konversationen som läst när du skickar ett meddelande",
+        "snap_reply": "Markera Snaps som lästa när du svarar på dem",
+        "save_snap_in_chat": "Markera Snaps som lästa när du sparar dem i chatten i smygläge"
+      },
+      "friend_mutation_notifier": {
+        "remove_friend": "Avisera när någon tar bort dig som vän",
+        "birthday_changes": "Avisera när någon ändrar sin födelsedag",
+        "bitmoji_selfie_changes": "Avisera när någon ändrar sin Bitmoji-selfie",
+        "bitmoji_avatar_changes": "Avisera när någon ändrar sin Bitmoji-avatar",
+        "bitmoji_background_changes": "Avisera när någon ändrar sin Bitmoji-bakgrund",
+        "bitmoji_scene_changes": "Avisera när någon ändrar sin Bitmoji-scen"
+      },
+      "snapchat_plus": {
+        "not_subscribed": "Ingen prenumeration",
+        "basic": "Basic",
+        "ad_free": "Annonsfri"
+      },
+      "icon_style": {
+        "outlined": "Kontur",
+        "filled": "Fylld",
+        "sharp": "Skarp",
+        "two-tone": "Tvåtonad"
+      },
+      "double_tap_chat_action": {
+        "like_message": "Gilla meddelande",
+        "copy_text": "Kopiera text till urklipp",
+        "delete_message": "Radera meddelande",
+        "mark_as_read": "Markera som läst",
+        "custom_emoji_reaction": "Egen emojireaktion"
+      },
+      "startup_default_camera": {
+        "front": "Främre kamera",
+        "back": "Bakre kamera"
+      },
+      "call_recorder": {
+        "only_record_self": "Spela bara in mig",
+        "only_record_others": "Spela bara in andra",
+        "record_both": "Spela in båda sidor"
+      }
+    }
+  },
+  "friend_menu_option": {
+    "mark_snaps_as_seen": "Markera Snaps som sedda",
+    "mark_stories_as_seen_locally": "Markera stories som sedda lokalt",
+    "preview": "Förhandsgranska",
+    "stealth_mode": "Smygläge",
+    "auto_download_blacklist": "Blocklista för automatisk nedladdning",
+    "anti_auto_save": "Förhindra automatisk lagring"
+  },
+  "content_type": {
+    "CHAT": "Chatt",
+    "SNAP": "Snap",
+    "EXTERNAL_MEDIA": "Externa medier",
+    "NOTE": "Ljudanteckning",
+    "STICKER": "Dekal",
+    "SHARE": "Dela",
+    "STATUS": "Status",
+    "LOCATION": "Plats",
+    "STATUS_SAVE_TO_CAMERA_ROLL": "Sparat i kamerarullen",
+    "STATUS_CONVERSATION_CAPTURE_SCREENSHOT": "Skärmdump",
+    "STATUS_CONVERSATION_CAPTURE_RECORD": "Skärminspelning",
+    "STATUS_CALL_MISSED_VIDEO": "Missat videosamtal",
+    "STATUS_CALL_MISSED_AUDIO": "Missat röstsamtal",
+    "LIVE_LOCATION_SHARE": "Delning av liveplats",
+    "CREATIVE_TOOL_ITEM": "Objekt från kreativa verktyg",
+    "FAMILY_CENTER_INVITE": "Inbjudan till Familjecenter",
+    "FAMILY_CENTER_ACCEPT": "Godkännande i Familjecenter",
+    "FAMILY_CENTER_LEAVE": "Lämna Familjecenter",
+    "STATUS_PLUS_GIFT": "Status Plus-gåva",
+    "TINY_SNAP": "Tiny Snap",
+    "STATUS_COUNTDOWN": "Nedräkning",
+    "MAP_REACTION": "Kartreaktion"
+  },
+  "media_download_source": {
+    "none": "Ingen",
+    "pending": "Väntar",
+    "chat_media": "Chattmedier",
+    "story": "Story",
+    "public_story": "Offentlig story",
+    "spotlight": "Spotlight",
+    "profile_picture": "Profilbild",
+    "story_logger": "Storylogg",
+    "message_logger": "Meddelandelogg",
+    "merged": "Sammanslagna",
+    "voice_call": "Röstsamtal",
+    "chat_wallpaper": "Chattbakgrund"
+  },
+  "chat_action_menu": {
+    "preview_button": "Förhandsgranska",
+    "download_button": "Ladda ned",
+    "delete_logged_message_button": "Ta bort loggat meddelande",
+    "show_chat_edit_history": "Visa chattens redigeringshistorik",
+    "convert_message": "Konvertera meddelande",
+    "edit_message": "Redigera meddelande"
+  },
+  "opera_context_menu": {
+    "download": "Ladda ned medier",
+    "sent_at": "Skickat {date}",
+    "created_at": "Skapat {date}",
+    "expires_at": "Upphör {date}",
+    "media_size": "Mediets storlek: {size}",
+    "media_duration": "Mediets längd: {duration} ms",
+    "show_debug_info": "Visa felsökningsinformation"
+  },
+  "modal_option": {
+    "profile_info": "Profilinformation",
+    "close": "Stäng"
+  },
+  "gallery_media_send_override": {
+    "multiple_media_toast": "Du kan bara skicka ett medium i taget"
+  },
+  "mark_as_seen": {
+    "no_unseen_snaps_toast": "Inga osedda Snaps hittades!",
+    "seen_toast": "Markerat som sett!",
+    "unseen_toast": "Markerat som osedd!",
+    "already_seen_toast": "Redan markerat som sett!",
+    "already_unseen_toast": "Redan markerat som osedd!"
+  },
+  "conversation_preview": {
+    "streak_expiration": "upphör om {day} dagar {hour} timmar {minute} minuter",
+    "total_messages": "Totalt skickade/mottagna meddelanden: {count}",
+    "title": "Förhandsgranska",
+    "unknown_user": "Okänd användare",
+    "no_messages": "Inga meddelanden hittades!"
+  },
+  "profile_info": {
+    "title": "Profilinformation",
+    "first_created_username": "Första användarnamnet",
+    "mutable_username": "Möjligt att ändra användarnamnet",
+    "display_name": "Visningsnamn",
+    "added_date": "Datum tillagd",
+    "birthday": "Födelsedag: {day} {month}",
+    "hidden_birthday": "Födelsedag: dold",
+    "friendship": "Vänskap",
+    "add_source": "Källa till tillägg",
+    "snapchat_plus": "Snapchat Plus",
+    "snapchat_plus_state": {
+      "subscribed": "Prenumererar",
+      "not_subscribed": "Prenumererar inte"
+    }
+  },
+  "friendship_link_type": {
+    "mutual": "Ömsesidig",
+    "outgoing": "Utgående",
+    "blocked": "Blockerad",
+    "deleted": "Borttagen",
+    "following": "Följer",
+    "suggested": "Föreslagen",
+    "incoming": "Inkommande",
+    "incoming_follower": "Inkommande följare"
+  },
+  "bulk_messaging_action": {
+    "choose_action_title": "Välj en åtgärd",
+    "progress_status": "Bearbetar {index} av {total}",
+    "selection_dialog_continue_button": "Fortsätt",
+    "confirmation_dialog": {
+      "title": "Är du säker?",
+      "message": "Det här påverkar alla valda vänner. Åtgärden kan inte ångras."
+    },
+    "actions": {
+      "remove_friends": "Ta bort vänner",
+      "clear_conversations": "Rensa konversationer"
+    }
+  },
+  "chat_export": {
+    "exporter_dialog": {
+      "select_conversations_title": "Välj konversationer",
+      "text_field_selection": "{amount} valda",
+      "text_field_selection_all": "Alla",
+      "export_file_format_title": "Filformat för export",
+      "message_type_filter_title": "Filtrera meddelanden efter typ",
+      "amount_of_messages_title": "Antal meddelanden (lämna tomt för alla)",
+      "download_medias_title": "Ladda ned medier"
+    },
+    "dialog_negative_button": "Avbryt",
+    "dialog_positive_button": "Exportera",
+    "exported_to": "Exporterades till {path}",
+    "exporting_chats": "Exporterar chattar...",
+    "processing_chats": "Bearbetar {amount} konversationer...",
+    "export_fail": "Kunde inte exportera konversationen {conversation}",
+    "writing_output": "Skriver utdata...",
+    "finished": "Klart! Du kan nu stänga dialogrutan.",
+    "no_messages_found": "Inga meddelanden hittades!",
+    "exporting_message": "Exporterar {conversation}..."
+  },
+  "button": {
+    "ok": "OK",
+    "positive": "Ja",
+    "negative": "Nej",
+    "cancel": "Avbryt",
+    "confirm": "Bekräfta",
+    "open": "Öppna",
+    "download": "Ladda ned",
+    "send": "Skicka"
+  },
+  "better_notifications": {
+    "button": {
+      "reply": "Svara",
+      "download": "Ladda ned",
+      "mark_as_read": "Markera som läst"
+    }
+  },
+  "profile_picture_downloader": {
+    "button": "Ladda ned profilbild",
+    "title": "Nedladdning av profilbilder",
+    "avatar_option": "Avatar",
+    "background_option": "Bakgrund"
+  },
+  "call_start_confirmation": {
+    "dialog_title": "Starta samtal",
+    "dialog_message": "Är du säker på att du vill starta ett samtal?"
+  },
+  "half_swipe_notifier": {
+    "notification_channel_name": "Halvsvep",
+    "notification_content_dm": "{friend} halvsvepte just in i din chatt i {duration} sekunder",
+    "notification_content_group": "{friend} halvsvepte just in i {group} i {duration} sekunder"
+  },
+  "tracker_events": {
+    "conversation_enter": "Gick in i konversationen",
+    "conversation_exit": "Lämnade konversationen",
+    "started_typing": "Började skriva",
+    "stopped_typing": "Slutade skriva",
+    "started_speaking": "Började tala",
+    "stopped_speaking": "Slutade tala",
+    "started_peeking": "Började titta in",
+    "stopped_peeking": "Slutade titta in",
+    "message_read": "Meddelande läst",
+    "message_deleted": "Meddelande raderat",
+    "message_saved": "Meddelande sparat",
+    "message_unsaved": "Meddelande inte längre sparat",
+    "message_edited": "Meddelande redigerat",
+    "message_reaction_add": "Reaktion på meddelande tillagd",
+    "message_reaction_remove": "Reaktion på meddelande borttagen",
+    "snap_opened": "Snap öppnad",
+    "snap_replayed": "Snap visad igen",
+    "snap_replayed_twice": "Snap visad två gånger igen",
+    "snap_screenshot": "Skärmdump av Snap",
+    "snap_screen_record": "Skärminspelning av Snap"
+  },
+  "tracker_actions": {
+    "log": "Logg",
+    "in_app_notification": "Avisering i appen",
+    "push_notification": "Pushavisering",
+    "custom": "Anpassad"
+  },
+  "download_processor": {
+    "attachment_type": {
+      "snap": "Snap",
+      "sticker": "Dekal",
+      "gif": "GIF",
+      "external_media": "Externa medier",
+      "note": "Anteckning",
+      "original_story": "Ursprunglig story"
+    },
+    "select_attachments_title": "Välj bilagor",
+    "download_started_toast": "Nedladdningen startade",
+    "unsupported_content_type_toast": "Innehållstypen stöds inte!",
+    "failed_no_longer_available_toast": "Mediet är inte längre tillgängligt",
+    "no_attachments_toast": "Inga bilagor hittades!",
+    "already_queued_toast": "Mediet finns redan i kön!",
+    "already_downloaded_toast": "Mediet har redan laddats ned!",
+    "content_saved_toast": "Sparat!",
+    "download_toast": "Laddar ned {path}...",
+    "processing_toast": "Bearbetar {path}...",
+    "failed_generic_toast": "Kunde inte ladda ned",
+    "failed_to_create_preview_toast": "Kunde inte skapa förhandsgranskning",
+    "failed_processing_toast": "Bearbetningen misslyckades: {error}",
+    "failed_gallery_toast": "Kunde inte spara i galleriet: {error}",
+    "dash_no_chapter": "Inget kapitel hittades",
+    "dash_dialog": {
+      "title": "Ladda ned DASH-medier",
+      "download_all": "Ladda ned alla",
+      "segment_text": "Segment {from}–{to}"
+    }
+  },
+  "streaks_reminder": {
+    "notification_title": "Streaks",
+    "notification_text": "Du kommer att förlora din Streak med {friend} om {hoursLeft} timmar"
+  },
+  "biometric_auth": {
+    "unlock_button": "Lås upp",
+    "title": "Lås upp Snapchat",
+    "subtitle": "Autentisera dig för att låsa upp Snapchat"
+  },
+  "end_to_end_encryption": {
+    "toolbox": {
+      "no_shared_key": "Du har ännu ingen delad hemlighet med den här vännen. Tryck nedan för att skapa en ny.",
+      "shared_key_fingerprint": "Ditt fingeravtryck är:\n\n{fingerprint}\n\nKontrollera att det stämmer överens med din väns fingeravtryck!",
+      "initiate_exchange_button": "Starta nyckelutbyte"
+    },
+    "confirmation_dialogs": {
+      "title": "End-to-end-kryptering",
+      "confirmation_1": "VARNING: Det här skriver över din befintliga nyckel. Du förlorar åtkomsten till alla krypterade meddelanden från den här vännen. Är du säker på att du vill fortsätta?",
+      "confirmation_2": "Är du HELT säker på att du vill fortsätta? Det här är din sista chans att avbryta."
+    },
+    "unencrypted_conversation_send_failure_toast": "Du kan inte skicka krypterat innehåll till både krypterade och okrypterade konversationer!",
+    "native_hooks_send_failure_toast": "Kunde inte skicka! Aktivera Native Hooks i inställningarna.",
+    "no_participants_to_encrypt_toast": "Du har inga vänner i den här konversationen att kryptera meddelanden med!",
+    "encryption_failed_toast": "Kunde inte kryptera meddelandet! Kontrollera logcat för mer information.",
+    "accept_public_key_success_toast": "Den offentliga nyckeln godkändes!",
+    "accept_secret_key_success_toast": "Klart! Nu kan du skicka och ta emot krypterade meddelanden med den här vännen.",
+    "accept_public_key_failure_toast": "Kunde inte godkänna den offentliga nyckeln",
+    "accept_secret_key_failure_toast": "Kunde inte godkänna den hemliga nyckeln",
+    "accept_secret_button": "Godkänn hemlighet",
+    "accept_public_key_button": "Godkänn offentlig nyckel",
+    "outgoing_pk_message": "Begäran om nyckelutbyte",
+    "outgoing_secret_message": "Svar på nyckelutbyte",
+    "incoming_pk_message": "Du fick just en begäran om en offentlig nyckel. Tryck nedan för att godkänna den.",
+    "incoming_secret_message": "Din vän godkände just din offentliga nyckel. Tryck nedan för att godkänna hemligheten."
+  },
+  "auto_open_snaps": {
+    "title": "Öppna Snaps automatiskt",
+    "notification_content": "{count} Snaps öppnade"
+  },
+  "friend_mutation_observer": {
+    "notification_channel_name": "Övervakare av vänändringar",
+    "friend_removed": "{username} har tagit bort dig som vän",
+    "birthday_removed": "{username} har tagit bort sin födelsedag ({birthday})",
+    "birthday_added": "{username} har lagt till sin födelsedag ({birthday})",
+    "birthday_changed": "{username} har ändrat sin födelsedag från {oldBirthday} till {newBirthday}",
+    "bitmoji_selfie_changed": "{username} har ändrat sin Bitmoji-selfie",
+    "bitmoji_avatar_changed": "{username} har ändrat sin Bitmoji-avatar",
+    "bitmoji_background_changed": "{username} har ändrat sin Bitmoji-bakgrund",
+    "bitmoji_scene_changed": "{username} har ändrat sin Bitmoji-scen"
+  },
+  "material3_strings": {
+    "date_range_picker_start_headline": "Från",
+    "date_range_picker_end_headline": "Till",
+    "date_range_picker_title": "Välj datumintervall",
+    "date_picker_switch_to_calendar_mode": "Kalender",
+    "date_picker_switch_to_input_mode": "Inmatning",
+    "date_range_picker_scroll_to_previous_month": "Föregående månad",
+    "date_range_picker_scroll_to_next_month": "Nästa månad",
+    "date_picker_today_description": "I dag",
+    "date_range_picker_day_in_range": "Vald",
+    "date_input_invalid_for_pattern": "Ogiltigt datum",
+    "date_input_invalid_year_range": "Ogiltigt år",
+    "date_input_invalid_not_allowed": "Ogiltigt datum",
+    "date_range_input_invalid_range_input": "Ogiltigt datumintervall"
+  },
+  "theming_attributes": {
+    "sigColorTextPrimary": "Huvudtextens färg",
+    "sigColorChatChat": "Huvudtextens färg i vänflödet",
+    "sigColorBackgroundSurface": "Bakgrundsytans färg",
+    "sigColorChatPendingSending": "Sekundär textfärg i vänflödet",
+    "sigColorChatSnapWithSound": "Textfärg för Snaps med ljud",
+    "sigColorChatSnapWithoutSound": "Textfärg för Snaps utan ljud",
+    "actionSheetDescriptionTextColor": "Textfärg för åtgärdsmenyns beskrivningar",
+    "sigColorBackgroundMain": "Bakgrundsfärg",
+    "listBackgroundDrawable": "Konversationslistans bakgrund",
+    "sigColorChatConversationsLine": "Linjefärg för konversationer",
+    "actionSheetBackgroundDrawable": "Bakgrundsfärg för åtgärdsmenyn",
+    "actionSheetRoundedBackgroundDrawable": "Bakgrundsfärg för åtgärdsmenyns runda knappar",
+    "sigColorIconPrimary": "Ikonfärg för åtgärdsmenyn",
+    "sigExceptionColorCameraGridLines": "Färg på kamerans rutnätslinjer",
+    "listDivider": "Färg på listavdelare",
+    "sigColorIconSecondary": "Färg på sekundära ikoner",
+    "itemShapeFillColor": "Fyllningsfärg för objektformer",
+    "ringColor": "Ringfärg",
+    "ringStartColor": "Färg på ringens början",
+    "sigColorLayoutPlaceholder": "Färg för layoutplatshållare",
+    "scButtonColor": "Färg på Snapchat-knappar",
+    "recipientPillBackgroundDrawable": "Bakgrund för mottagaretikett",
+    "boxBackgroundColor": "Bakgrundsfärg för rutor",
+    "editTextColor": "Textfärg vid redigering",
+    "chipBackgroundColor": "Bakgrundsfärg för markörer",
+    "recipientInputStyle": "Stil för mottagarinmatning",
+    "rangeFillColor": "Fyllningsfärg för intervall",
+    "pstsIndicatorColor": "Färg på PSTS-indikator",
+    "pstsTabBackground": "Bakgrund för PSTS-flik",
+    "pstsDividerColor": "Färg på PSTS-avdelare",
+    "tabTextColor": "Fliktextens färg",
+    "statusBarForeground": "Förgrundsfärg för statusfält",
+    "statusBarBackground": "Bakgrundsfärg för statusfält",
+    "strokeColor": "Linjefärg",
+    "storyReplayViewRingColor": "Ringfärg vid återvisning av story",
+    "sigColorButtonPrimary": "Färg på primär knapp",
+    "sigColorBaseAppYellow": "Appens grundläggande gula färg",
+    "sigColorBackgroundSurfaceTranslucent": "Färg på genomskinlig bakgrundsyta",
+    "sigColorStoryRingFriendsFeedStoryRing": "Färg på storyringen i vänflödet",
+    "sigColorStoryRingDiscoverTabThumbnailStoryRing": "Färg på storyringen för miniatyrer på Upptäck-fliken"
+  },
+  "send_override_dialog": {
+    "title": "Skicka medier som {type}",
+    "duration": "Längd: {duration}",
+    "saveable_snap_hint": "Gör Snap sparbar i chatten",
+    "unlimited_duration": "Obegränsat"
+  },
+  "chat_wallpaper_downloader": {
+    "download_button": "Ladda ned chattbakgrund"
+  }
+}
