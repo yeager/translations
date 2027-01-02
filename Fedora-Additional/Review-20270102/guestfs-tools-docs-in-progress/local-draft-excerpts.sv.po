@@ -1464,6 +1464,18 @@ msgstr "Copyright (C) 2011 Red Hat Inc."
 msgid "html"
 msgstr "html"
 
+#. type: verbatim
+#: builder/virt-builder-repository.pod:3 builder/virt-builder.pod:3
+#, no-wrap, fuzzy
+msgid ""
+"<img src=\"virt-builder.svg\" width=\"250\"\n"
+"  style=\"float: right; clear: right;\" />\n"
+"\n"
+msgstr ""
+"<img src=\"virt-builder.svg\" width=\"250\"\n"
+"  style=\"float: right; clear: right;\" />\n"
+"\n"
+
 #. type: textblock
 #: builder/virt-builder-repository.pod:10
 #, fuzzy
@@ -1557,6 +1569,18 @@ msgstr ""
 "Observera att exempelkommandot körs i interaktivt läge. För automatiserat "
 "läge måste en minimal indexfil med avsnitt som detta skapas innan kommandot "
 "körs:"
+
+#. type: verbatim
+#: builder/virt-builder-repository.pod:51
+#, no-wrap, fuzzy
+msgid ""
+" [template_id]\n"
+" file=template_filename.qcow.xz\n"
+"\n"
+msgstr ""
+" [template_id]\n"
+" file=template_filename.qcow.xz\n"
+"\n"
 
 #. type: textblock
 #: builder/virt-builder-repository.pod:54
@@ -1696,6 +1720,12 @@ msgstr ""
 "B<OBS>: som standard söker virt-builder-repository efter nyckeln i "
 "användarens GPG-nyckelring."
 
+#. type: =item
+#: builder/virt-builder-repository.pod:122
+#, fuzzy
+msgid "B<--interactive>"
+msgstr "B<--interactive>"
+
 #. type: textblock
 #: builder/virt-builder-repository.pod:124
 #, fuzzy
@@ -1715,11 +1745,33 @@ msgstr ""
 "När uppgifter efterfrågas innebär C<-> att värdet lämnas tomt. Detta kan "
 "användas för att undvika att ange det beräknade standardvärdet."
 
+#. type: =item
+#: builder/virt-builder-repository.pod:130
+#, fuzzy
+msgid "B<--no-compression>"
+msgstr "B<--no-compression>"
+
 #. type: textblock
 #: builder/virt-builder-repository.pod:132
 #, fuzzy
 msgid "Don’t compress the template images."
 msgstr "Komprimera inte mallavbildningarna."
+
+#. type: =item
+#: builder/virt-builder-repository.pod:134 builder/virt-builder.pod:364
+#: get-kernel/virt-get-kernel.pod:104 resize/virt-resize.pod:462
+#: sparsify/virt-sparsify.pod:237
+#, fuzzy
+msgid "B<--machine-readable>"
+msgstr "B<--machine-readable>"
+
+#. type: =item
+#: builder/virt-builder-repository.pod:136 builder/virt-builder.pod:366
+#: get-kernel/virt-get-kernel.pod:106 resize/virt-resize.pod:464
+#: sparsify/virt-sparsify.pod:239
+#, fuzzy
+msgid "B<--machine-readable>=format"
+msgstr "B<--machine-readable>=format"
 
 #. type: textblock
 #: builder/virt-builder-repository.pod:138 builder/virt-builder.pod:368
@@ -1817,6 +1869,18 @@ msgstr ""
 "Använd alternativet ensamt för att fråga efter funktionerna i virt-builder-"
 "repository-binärfilen. Vanliga utdata ser ut så här:"
 
+#. type: verbatim
+#: builder/virt-builder-repository.pod:193
+#, no-wrap, fuzzy
+msgid ""
+" $ virt-builder-repository --machine-readable\n"
+" virt-builder-repository\n"
+"\n"
+msgstr ""
+" $ virt-builder-repository --machine-readable\n"
+" virt-builder-repository\n"
+"\n"
+
 #. type: textblock
 #: builder/virt-builder-repository.pod:196 builder/virt-builder.pod:1728
 #: get-kernel/virt-get-kernel.pod:185 resize/virt-resize.pod:664
@@ -1856,6 +1920,12 @@ msgstr ""
 "inträffar."
 
 #. type: textblock
+#: builder/virt-builder-repository.pod:209
+#, fuzzy
+msgid "L<virt-builder(1)> L<http://libguestfs.org/>."
+msgstr "L<virt-builder(1)> L<http://libguestfs.org/>."
+
+#. type: textblock
 #: builder/virt-builder-repository.pod:214
 #, fuzzy
 msgid "Cédric Bosdonnat L<mailto:cbosdonnat@suse.com>"
@@ -1872,6 +1942,58 @@ msgstr "Copyright (C) 2016-2025 SUSE Inc."
 #, fuzzy
 msgid "virt-builder - Build virtual machine images quickly"
 msgstr "virt-builder – bygg snabbt avbildningar av virtuella maskiner"
+
+#. type: verbatim
+#: builder/virt-builder.pod:19
+#, no-wrap, fuzzy
+msgid ""
+" virt-builder -l|--list [--long] [--list-format short|long|json] [os-version]\n"
+"\n"
+msgstr ""
+" virt-builder -l|--list [--long] [--list-format short|long|json] [os-version]\n"
+"\n"
+
+#. type: verbatim
+#: builder/virt-builder.pod:21
+#, no-wrap, fuzzy
+msgid ""
+" virt-builder --notes os-version\n"
+"\n"
+msgstr ""
+" virt-builder --notes os-version\n"
+"\n"
+
+#. type: verbatim
+#: builder/virt-builder.pod:23 builder/virt-builder.pod:1470
+#, no-wrap, fuzzy
+msgid ""
+" virt-builder --print-cache\n"
+"\n"
+msgstr ""
+" virt-builder --print-cache\n"
+"\n"
+
+#. type: verbatim
+#: builder/virt-builder.pod:25 builder/virt-builder.pod:1478
+#, no-wrap, fuzzy
+msgid ""
+" virt-builder --cache-all-templates\n"
+"\n"
+msgstr ""
+" virt-builder --cache-all-templates\n"
+"\n"
+
+#. type: verbatim
+#: builder/virt-builder.pod:29
+#, no-wrap, fuzzy
+msgid ""
+" virt-builder --get-kernel DISKIMAGE\n"
+"    [--format raw|qcow2] [--output OUTPUTDIR]\n"
+"\n"
+msgstr ""
+" virt-builder --get-kernel DISKIMAGE\n"
+"    [--format raw|qcow2] [--output OUTPUTDIR]\n"
+"\n"
 
 #. type: textblock
 #: builder/virt-builder.pod:34
@@ -1920,6 +2042,16 @@ msgstr ""
 msgid "List the virtual machines available"
 msgstr "Lista tillgängliga virtuella maskiner"
 
+#. type: verbatim
+#: builder/virt-builder.pod:53
+#, no-wrap, fuzzy
+msgid ""
+" virt-builder --list\n"
+"\n"
+msgstr ""
+" virt-builder --list\n"
+"\n"
+
 #. type: textblock
 #: builder/virt-builder.pod:55
 #, fuzzy
@@ -1942,11 +2074,31 @@ msgstr ""
 "När du har valt en gäst från listan kan du vilja se om det finns några "
 "installationsanteckningar:"
 
+#. type: verbatim
+#: builder/virt-builder.pod:62
+#, no-wrap, fuzzy
+msgid ""
+" virt-builder --notes fedora-41\n"
+"\n"
+msgstr ""
+" virt-builder --notes fedora-41\n"
+"\n"
+
 #. type: =head2
 #: builder/virt-builder.pod:64
 #, fuzzy
 msgid "Build a virtual machine"
 msgstr "Bygg en virtuell maskin"
+
+#. type: verbatim
+#: builder/virt-builder.pod:66
+#, no-wrap, fuzzy
+msgid ""
+" virt-builder fedora-41\n"
+"\n"
+msgstr ""
+" virt-builder fedora-41\n"
+"\n"
 
 #. type: textblock
 #: builder/virt-builder.pod:68
@@ -1991,6 +2143,16 @@ msgstr ""
 "Utdatafilens namn härleds från mallens namn, så i exemplet blir det "
 "F<fedora-41.img>. Du kan ändra utdatafilens namn med alternativet I<-o>:"
 
+#. type: verbatim
+#: builder/virt-builder.pod:83
+#, no-wrap, fuzzy
+msgid ""
+" virt-builder fedora-41 -o mydisk.img\n"
+"\n"
+msgstr ""
+" virt-builder fedora-41 -o mydisk.img\n"
+"\n"
+
 #. type: textblock
 #: builder/virt-builder.pod:85
 #, fuzzy
@@ -2001,11 +2163,31 @@ msgstr ""
 "Du kan också använda alternativet I<-o> för att skriva till befintliga "
 "enheter eller logiska volymer."
 
+#. type: verbatim
+#: builder/virt-builder.pod:88
+#, no-wrap, fuzzy
+msgid ""
+" virt-builder fedora-41 --format qcow2\n"
+"\n"
+msgstr ""
+" virt-builder fedora-41 --format qcow2\n"
+"\n"
+
 #. type: textblock
 #: builder/virt-builder.pod:90
 #, fuzzy
 msgid "As above, but write the output in qcow2 format to F<fedora-41.qcow2>."
 msgstr "Som ovan, men skriv utdata i qcow2-format till F<fedora-41.qcow2>."
+
+#. type: verbatim
+#: builder/virt-builder.pod:92
+#, no-wrap, fuzzy
+msgid ""
+" virt-builder fedora-41 --size 20G\n"
+"\n"
+msgstr ""
+" virt-builder fedora-41 --size 20G\n"
+"\n"
 
 #. type: textblock
 #: builder/virt-builder.pod:94
@@ -2017,6 +2199,16 @@ msgstr ""
 "Som ovan, men utdatas storlek blir 20 GB. Gästens operativsystem ändrar "
 "storlek när det kopieras till utdatafilen, automatiskt med hjälp av L<virt-"
 "resize(1)>."
+
+#. type: verbatim
+#: builder/virt-builder.pod:98
+#, no-wrap, fuzzy
+msgid ""
+" virt-builder fedora-41 --arch i686\n"
+"\n"
+msgstr ""
+" virt-builder fedora-41 --arch i686\n"
+"\n"
 
 #. type: textblock
 #: builder/virt-builder.pod:100
@@ -2061,6 +2253,16 @@ msgstr "Du kan också skapa användarkonton. Se L</USERS AND PASSWORDS> nedan."
 msgid "Set the hostname"
 msgstr "Ange värdnamn"
 
+#. type: verbatim
+#: builder/virt-builder.pod:116
+#, no-wrap, fuzzy
+msgid ""
+" virt-builder fedora-41 --hostname virt.example.com\n"
+"\n"
+msgstr ""
+" virt-builder fedora-41 --hostname virt.example.com\n"
+"\n"
+
 #. type: textblock
 #: builder/virt-builder.pod:118
 #, fuzzy
@@ -2083,6 +2285,16 @@ msgstr ""
 "För att installera paket från gästens vanliga programvaruförråd (t.ex. dnf "
 "eller apt):"
 
+#. type: verbatim
+#: builder/virt-builder.pod:125
+#, no-wrap, fuzzy
+msgid ""
+" virt-builder fedora-41 --install \"inkscape,@Xfce Desktop\"\n"
+"\n"
+msgstr ""
+" virt-builder fedora-41 --install \"inkscape,@Xfce Desktop\"\n"
+"\n"
+
 #. type: textblock
 #: builder/virt-builder.pod:127
 #, fuzzy
@@ -2098,6 +2310,16 @@ msgstr ""
 #, fuzzy
 msgid "To update the installed packages to the latest version:"
 msgstr "För att uppdatera de installerade paketen till senaste versionen:"
+
+#. type: verbatim
+#: builder/virt-builder.pod:132
+#, no-wrap, fuzzy
+msgid ""
+" virt-builder debian-7 --update\n"
+"\n"
+msgstr ""
+" virt-builder debian-7 --update\n"
+"\n"
 
 #. type: =head2
 #: builder/virt-builder.pod:134
@@ -2587,6 +2809,15 @@ msgstr ""
 "I allmänhet bör du I<inte> använda I<--no-network>. Här är dock några skäl "
 "till att du kan vilja göra det."
 
+#. type: =item
+#: builder/virt-builder.pod:407 builder/virt-builder.pod:901
+#: customize/virt-customize.pod:180 resize/virt-resize.pod:29
+#: resize/virt-resize.pod:674 resize/virt-resize.pod:790
+#: sparsify/virt-sparsify.pod:386
+#, fuzzy
+msgid "1."
+msgstr "1."
+
 #. type: textblock
 #: builder/virt-builder.pod:409 customize/virt-customize.pod:182
 #, fuzzy
@@ -2597,6 +2828,15 @@ msgstr ""
 "Den libguestfs-bakände du använder stöder inte nätverket. (Se "
 "L<guestfs(3)/BACKEND>.)"
 
+#. type: =item
+#: builder/virt-builder.pod:412 builder/virt-builder.pod:906
+#: customize/virt-customize.pod:185 resize/virt-resize.pod:43
+#: resize/virt-resize.pod:681 resize/virt-resize.pod:808
+#: sparsify/virt-sparsify.pod:393
+#, fuzzy
+msgid "2."
+msgstr "2."
+
 #. type: textblock
 #: builder/virt-builder.pod:414 customize/virt-customize.pod:187
 #, fuzzy
@@ -2606,6 +2846,14 @@ msgid ""
 msgstr ""
 "All programvara du behöver installera finns på en ansluten ISO-fil, så du "
 "behöver inget nätverk."
+
+#. type: =item
+#: builder/virt-builder.pod:417 builder/virt-builder.pod:916
+#: customize/virt-customize.pod:190 resize/virt-resize.pod:51
+#: resize/virt-resize.pod:687 sparsify/virt-sparsify.pod:399
+#, fuzzy
+msgid "3."
+msgstr "3."
 
 #. type: textblock
 #: builder/virt-builder.pod:419
@@ -2618,6 +2866,13 @@ msgstr ""
 "Du vill inte att opålitlig gästkod försöker nå värdens nätverk när virt-"
 "builder körs. Detta är särskilt relevant när du inte litar på källan till "
 "operativsystemsmallarna. (Se L</SECURITY> nedan.)"
+
+#. type: =item
+#: builder/virt-builder.pod:424 customize/virt-customize.pod:197
+#: resize/virt-resize.pod:60
+#, fuzzy
+msgid "4."
+msgstr "4."
 
 #. type: textblock
 #: builder/virt-builder.pod:426 customize/virt-customize.pod:199
@@ -2810,6 +3065,12 @@ msgstr ""
 #, fuzzy
 msgid "Customization options"
 msgstr "Anpassningsalternativ"
+
+#. type: textblock
+#: builder/virt-builder.pod:547 customize/virt-customize.pod:241
+#, fuzzy
+msgid "__CUSTOMIZE_OPTIONS__"
+msgstr "__CUSTOMIZE_OPTIONS__"
 
 #. type: =head1
 #: builder/virt-builder.pod:549
@@ -3458,6 +3719,18 @@ msgid "Booting directly using qemu or KVM"
 msgstr "Starta direkt med qemu eller KVM"
 
 #. type: textblock
+#: builder/virt-builder.pod:953
+#, fuzzy
+msgid ""
+"The qemu command line is not very stable or easy to use, hence libvirt "
+"should be used if possible.  However a command line similar to the following"
+" could be used to boot the virtual machine:"
+msgstr ""
+"Kommandoraden för qemu är varken särskilt stabil eller enkel att använda, så"
+" använd om möjligt libvirt. En kommandorad som liknar följande kan dock "
+"användas för att starta den virtuella maskinen:"
+
+#. type: textblock
 #: builder/virt-builder.pod:963
 #, fuzzy
 msgid ""
@@ -3617,6 +3890,18 @@ msgid ""
 msgstr ""
 "$XDG_CONFIG_HOME/virt-builder/repos.d/ (C<$XDG_CONFIG_HOME> är "
 "F<$HOME/.config> om den inte är satt)."
+
+#. type: textblock
+#: builder/virt-builder.pod:1061
+#, fuzzy
+msgid ""
+"$VIRT_BUILDER_DIRS/virt-builder/repos.d/ (where C<$VIRT_BUILDER_DIRS> means "
+"any of the directories in that environment variable, or just F</etc> if not "
+"set)."
+msgstr ""
+"$VIRT_BUILDER_DIRS/virt-builder/repos.d/ (där C<$VIRT_BUILDER_DIRS> avser "
+"någon av katalogerna i den miljövariabeln, eller enbart F</etc> om den inte "
+"är satt)."
 
 #. type: textblock
 #: builder/virt-builder.pod:1067
@@ -4764,6 +5049,12 @@ msgstr ""
 "värdnycklar med mera vid första starten, och klonerna bör inte få dubbla "
 "identiteter."
 
+#. type: textblock
+#: builder/virt-builder.pod:1608
+#, fuzzy
+msgid "See also: L<virt-sysprep(1)>."
+msgstr "Se även L<virt-sysprep(1)>."
+
 #. type: =head2
 #: builder/virt-builder.pod:1610
 #, fuzzy
@@ -5576,6 +5867,60 @@ msgstr ""
 msgid "Copyright (C) 2010-2025 Red Hat Inc."
 msgstr "Copyright (C) 2010-2025 Red Hat Inc."
 
+#. type: =end
+#: common/mlcustomize/customize-options.pod:1
+#: common/mlcustomize/customize-options.pod:25
+#: common/mlcustomize/v2v-customize-options.pod:1
+#: common/mlcustomize/v2v-customize-options.pod:25
+#: docs/guestfs-tools-release-notes-1.48.pod:108
+#: docs/guestfs-tools-release-notes-1.48.pod:112
+#: docs/guestfs-tools-release-notes-1.50.pod:106
+#: docs/guestfs-tools-release-notes-1.50.pod:110
+#: docs/guestfs-tools-release-notes-1.50.pod:114
+#: docs/guestfs-tools-release-notes-1.50.pod:118
+#: docs/guestfs-tools-release-notes-1.50.pod:166
+#: docs/guestfs-tools-release-notes-1.50.pod:170
+#: docs/guestfs-tools-release-notes-1.52.pod:12
+#: docs/guestfs-tools-release-notes-1.52.pod:16
+#: docs/guestfs-tools-release-notes-1.52.pod:75
+#: docs/guestfs-tools-release-notes-1.52.pod:79
+#: docs/guestfs-tools-release-notes-1.52.pod:105
+#: docs/guestfs-tools-release-notes-1.52.pod:109
+#: docs/guestfs-tools-release-notes-1.54.pod:12
+#: docs/guestfs-tools-release-notes-1.54.pod:16
+#: docs/guestfs-tools-release-notes-1.54.pod:94
+#: docs/guestfs-tools-release-notes-1.54.pod:98
+#: docs/guestfs-tools-release-notes-1.54.pod:134
+#: docs/guestfs-tools-release-notes-1.54.pod:138
+#: docs/guestfs-tools-release-notes-1.56.pod:12
+#: docs/guestfs-tools-release-notes-1.56.pod:16
+#: docs/guestfs-tools-release-notes-1.56.pod:122
+#: docs/guestfs-tools-release-notes-1.56.pod:126
+#: docs/guestfs-tools-release-notes-1.56.pod:170
+#: docs/guestfs-tools-release-notes-1.56.pod:174
+#, fuzzy
+msgid "comment"
+msgstr "kommentar"
+
+#. type: verbatim
+#: common/mlcustomize/customize-options.pod:3
+#: common/mlcustomize/v2v-customize-options.pod:3
+#, no-wrap, fuzzy
+msgid ""
+"libguestfs generated file\n"
+" WARNING: THIS FILE IS GENERATED FROM THE FOLLOWING FILES:\n"
+"          generator/customize.ml\n"
+"          and from the code in the generator/ subdirectory.\n"
+" ANY CHANGES YOU MAKE TO THIS FILE WILL BE LOST.\n"
+"\n"
+msgstr ""
+"libguestfs-genererad fil\n"
+" VARNING: DENNA FIL GENERERAS FRÅN FÖLJANDE FILER:\n"
+"          generator/customize.ml\n"
+"          och från koden i underkatalogen generator/.\n"
+" ALLA ÄNDRINGAR DU GÖR I DENNA FIL GÅR FÖRLORADE.\n"
+"\n"
+
 #. type: textblock
 #: common/mlcustomize/customize-options.pod:31
 #: common/mlcustomize/v2v-customize-options.pod:31
@@ -5692,6 +6037,14 @@ msgstr ""
 #, fuzzy
 msgid "This will not work with Windows guests."
 msgstr "Detta fungerar inte med Windows-gäster."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:88
+#: common/mlcustomize/v2v-customize-options.pod:88
+#: sysprep/sysprep-extra-options.pod:63
+#, fuzzy
+msgid "See also: I<--setxattr>, I<--upload>."
+msgstr "Se även I<--setxattr>, I<--upload>."
 
 #. type: textblock
 #: common/mlcustomize/customize-options.pod:92
@@ -6029,6 +6382,13 @@ msgstr ""
 msgid "The parameter can be one of:"
 msgstr "Parametern kan vara något av följande."
 
+#. type: =item
+#: common/mlcustomize/customize-options.pod:228
+#: sysprep/sysprep-extra-options.pod:215
+#, fuzzy
+msgid "ISO"
+msgstr "ISO"
+
 #. type: textblock
 #: common/mlcustomize/customize-options.pod:230
 #: sysprep/sysprep-extra-options.pod:217
@@ -6039,6 +6399,12 @@ msgid ""
 msgstr ""
 "Sökvägen till ISO-avbildningen med virtio-win-drivrutinerna (t.ex. "
 "F</usr/share/virtio-win/virtio-win.iso>)."
+
+#. type: =item
+#: common/mlcustomize/customize-options.pod:233
+#: sysprep/sysprep-extra-options.pod:220
+msgid "DIR"
+msgstr "KATALOG"
 
 #. type: textblock
 #: common/mlcustomize/customize-options.pod:235
@@ -6597,6 +6963,14 @@ msgstr ""
 "Parametern har tre kolonseparerade fält, filnamnet, det utökade attributets "
 "namn och dess värde. Filnamnet och attributnamnet får inte innehålla C<:>, "
 "men värdet får det."
+
+#. type: textblock
+#: common/mlcustomize/customize-options.pod:485
+#: common/mlcustomize/v2v-customize-options.pod:431
+#: sysprep/sysprep-extra-options.pod:539
+#, fuzzy
+msgid "See also: I<--chown>, I<--upload>."
+msgstr "Se även I<--chown>, I<--upload>."
 
 #. type: textblock
 #: common/mlcustomize/customize-options.pod:489
@@ -7297,6 +7671,13 @@ msgid "AUTHORS"
 msgstr "FÖRFATTARE"
 
 #. type: textblock
+#: customize/virt-customize.pod:410 sparsify/virt-sparsify.pod:481
+#: sysprep/virt-sysprep.pod:431
+#, fuzzy
+msgid "Copyright (C) 2011-2025 Red Hat Inc."
+msgstr "Copyright (C) 2011-2025 Red Hat Inc."
+
+#. type: textblock
 #: df/virt-df.pod:3
 #, fuzzy
 msgid "virt-df - Display free space on virtual filesystems"
@@ -7593,6 +7974,17 @@ msgid "Most spreadsheets and databases can import CSV directly."
 msgstr "De flesta kalkylblad och databaser kan importera CSV direkt."
 
 #. type: textblock
+#: df/virt-df.pod:273 diff/virt-diff.pod:265
+#: docs/guestfs-tools-release-notes-1.48.pod:130
+#: docs/guestfs-tools-release-notes-1.50.pod:182
+#: docs/guestfs-tools-release-notes-1.52.pod:123
+#: docs/guestfs-tools-release-notes-1.54.pod:154 drivers/virt-drivers.pod:250
+#: edit/virt-edit.pod:401 ls/virt-ls.pod:535
+#, fuzzy
+msgid "Copyright (C) 2009-2025 Red Hat Inc."
+msgstr "Copyright (C) 2009-2025 Red Hat Inc."
+
+#. type: textblock
 #: diff/virt-diff.pod:3
 #, fuzzy
 msgid "virt-diff - Differences between files in two virtual machines"
@@ -7864,6 +8256,14 @@ msgstr ""
 msgid "Guestfs tools 1.48.0 was released on B<14 March 2022>."
 msgstr "Guestfs tools 1.48.0 släpptes B<14 mars 2022>."
 
+#. type: =head2
+#: docs/guestfs-tools-release-notes-1.48.pod:12
+#: docs/guestfs-tools-release-notes-1.52.pod:25
+#: docs/guestfs-tools-release-notes-1.56.pod:18
+#, fuzzy
+msgid "virt-builder"
+msgstr "virt-builder"
+
 #. type: textblock
 #: docs/guestfs-tools-release-notes-1.48.pod:14
 #, fuzzy
@@ -7882,11 +8282,29 @@ msgstr ""
 msgid "New fedora-34 (armv7l) template is built to use UEFI."
 msgstr "Den nya fedora-34-mallen (armv7l) byggs för att använda UEFI."
 
+#. type: =head2
+#: docs/guestfs-tools-release-notes-1.48.pod:21
+#: docs/guestfs-tools-release-notes-1.50.pod:53
+#: docs/guestfs-tools-release-notes-1.52.pod:34
+#: docs/guestfs-tools-release-notes-1.54.pod:23
+#: docs/guestfs-tools-release-notes-1.56.pod:24
+#, fuzzy
+msgid "virt-customize"
+msgstr "virt-customize"
+
 #. type: textblock
 #: docs/guestfs-tools-release-notes-1.48.pod:23
 #, fuzzy
 msgid "The yescrypt password hashing method is now supported (Björn Esser)."
 msgstr "Hashmetoden yescrypt för lösenord stöds nu (Björn Esser)."
+
+#. type: =head2
+#: docs/guestfs-tools-release-notes-1.48.pod:26
+#: docs/guestfs-tools-release-notes-1.50.pod:67
+#: docs/guestfs-tools-release-notes-1.56.pod:50
+#, fuzzy
+msgid "virt-inspector"
+msgstr "virt-inspector"
 
 #. type: textblock
 #: docs/guestfs-tools-release-notes-1.48.pod:28
@@ -7908,6 +8326,14 @@ msgstr ""
 "Inspektion av LUKS-krypterade filsystem direkt på logiska volymer stöds nu, "
 "men du behöver libguestfs E<ge> 1.48 (Laszlo Ersek)."
 
+#. type: =head2
+#: docs/guestfs-tools-release-notes-1.48.pod:35
+#: docs/guestfs-tools-release-notes-1.50.pod:72
+#: docs/guestfs-tools-release-notes-1.56.pod:64
+#, fuzzy
+msgid "virt-sysprep"
+msgstr "virt-sysprep"
+
 #. type: textblock
 #: docs/guestfs-tools-release-notes-1.48.pod:37
 #, fuzzy
@@ -7917,6 +8343,12 @@ msgid ""
 msgstr ""
 "Lägg till en ny standardåtgärd med namnet C<net-nmconn> som tar bort "
 "NetworkManager-anslutningsprofiler (Laszlo Ersek)."
+
+#. type: =head2
+#: docs/guestfs-tools-release-notes-1.48.pod:40
+#, fuzzy
+msgid "virt-win-reg"
+msgstr "virt-win-reg"
 
 #. type: textblock
 #: docs/guestfs-tools-release-notes-1.48.pod:42
@@ -8073,6 +8505,42 @@ msgstr ""
 msgid "Armv7 guest fails to boot with qemu-3.0.0-1"
 msgstr "Armv7-gäst startar inte med qemu-3.0.0-1"
 
+#. type: =item
+#: docs/guestfs-tools-release-notes-1.48.pod:116
+#, fuzzy
+msgid "Björn Esser"
+msgstr "Björn Esser"
+
+#. type: =item
+#: docs/guestfs-tools-release-notes-1.48.pod:118
+#, fuzzy
+msgid "Lars Kaiser"
+msgstr "Lars Kaiser"
+
+#. type: =item
+#: docs/guestfs-tools-release-notes-1.48.pod:120
+#: docs/guestfs-tools-release-notes-1.50.pod:174
+#: docs/guestfs-tools-release-notes-1.52.pod:115
+#, fuzzy
+msgid "Laszlo Ersek"
+msgstr "Laszlo Ersek"
+
+#. type: =item
+#: docs/guestfs-tools-release-notes-1.48.pod:122
+#: docs/guestfs-tools-release-notes-1.50.pod:176
+#: docs/guestfs-tools-release-notes-1.52.pod:117
+#: docs/guestfs-tools-release-notes-1.54.pod:146
+#: docs/guestfs-tools-release-notes-1.56.pod:190
+#, fuzzy
+msgid "Richard W.M. Jones"
+msgstr "Richard W.M. Jones"
+
+#. type: =item
+#: docs/guestfs-tools-release-notes-1.48.pod:124
+#, fuzzy
+msgid "Stef Walter"
+msgstr "Stef Walter"
+
 #. type: =head1
 #: docs/guestfs-tools-release-notes-1.50.pod:5
 #, fuzzy
@@ -8103,6 +8571,12 @@ msgstr "Guestfs tools 1.50.0 släpptes B<7 februari 2023>."
 #, fuzzy
 msgid "Security"
 msgstr "Säkerhet"
+
+#. type: =item
+#: docs/guestfs-tools-release-notes-1.50.pod:16
+#, fuzzy
+msgid "CVE-2022-2211"
+msgstr "CVE-2022-2211"
 
 #. type: textblock
 #: docs/guestfs-tools-release-notes-1.50.pod:20
@@ -8411,6 +8885,12 @@ msgstr ""
 "L<virt-builder(1)> visar nu bättre felmeddelanden när en viss URL inte kan "
 "hämtas."
 
+#. type: =head2
+#: docs/guestfs-tools-release-notes-1.52.pod:30
+#, fuzzy
+msgid "virt-builder-repository"
+msgstr "virt-builder-repository"
+
 #. type: textblock
 #: docs/guestfs-tools-release-notes-1.52.pod:32
 #, fuzzy
@@ -8427,6 +8907,12 @@ msgstr ""
 "Nya alternativ I<--chown> och I<--tar-in> i L<virt-customize(1)> finns även "
 "i virt-builder och virt-sysprep."
 
+#. type: =head2
+#: docs/guestfs-tools-release-notes-1.52.pod:39
+#, fuzzy
+msgid "virt-diff"
+msgstr "virt-diff"
+
 #. type: textblock
 #: docs/guestfs-tools-release-notes-1.52.pod:41
 #, fuzzy
@@ -8438,6 +8924,13 @@ msgstr ""
 "L<virt-diff(1)> tar inte längre hänsyn till fälten C<st_dev> och C<st_ino>. "
 "En fil som flyttats över en monteringspunkt men i övrigt är identisk, till "
 "exempel i storlek och sökväg, visas därför inte som en skillnad."
+
+#. type: =head2
+#: docs/guestfs-tools-release-notes-1.52.pod:46
+#: docs/guestfs-tools-release-notes-1.54.pod:34
+#, fuzzy
+msgid "virt-drivers"
+msgstr "virt-drivers"
 
 #. type: textblock
 #: docs/guestfs-tools-release-notes-1.52.pod:48
@@ -8525,6 +9018,12 @@ msgstr ""
 msgid "virt-dib doesn't work with newer diskimage-builder version on RHEL8"
 msgstr ""
 "virt-dib fungerar inte med en nyare diskimage-builder-version på RHEL 8"
+
+#. type: =item
+#: docs/guestfs-tools-release-notes-1.52.pod:113
+#, fuzzy
+msgid "Jürgen Hötzel"
+msgstr "Jürgen Hötzel"
 
 #. type: =head1
 #: docs/guestfs-tools-release-notes-1.54.pod:5
@@ -8769,6 +9268,24 @@ msgstr ""
 #, fuzzy
 msgid "Issues building on macOS"
 msgstr "Problem vid bygge på macOS"
+
+#. type: =item
+#: docs/guestfs-tools-release-notes-1.54.pod:142
+#, fuzzy
+msgid "Jerry James"
+msgstr "Jerry James"
+
+#. type: =item
+#: docs/guestfs-tools-release-notes-1.54.pod:144
+#, fuzzy
+msgid "Kashyap Chamarthy"
+msgstr "Kashyap Chamarthy"
+
+#. type: =item
+#: docs/guestfs-tools-release-notes-1.54.pod:148
+#, fuzzy
+msgid "liuxiang"
+msgstr "liuxiang"
 
 #. type: =head1
 #: docs/guestfs-tools-release-notes-1.56.pod:5
@@ -9127,6 +9644,66 @@ msgstr ""
 "URI:n i konfigurationsfilen under /etc/virt-builder/repos.d behöver "
 "uppdateras till https:// [rhel-10.1]"
 
+#. type: =item
+#: docs/guestfs-tools-release-notes-1.56.pod:178
+#, fuzzy
+msgid "Christopher Byrne"
+msgstr "Christopher Byrne"
+
+#. type: =item
+#: docs/guestfs-tools-release-notes-1.56.pod:180
+#, fuzzy
+msgid "Cole Robinson"
+msgstr "Cole Robinson"
+
+#. type: =item
+#: docs/guestfs-tools-release-notes-1.56.pod:182
+#, fuzzy
+msgid "Fazle Arefin"
+msgstr "Fazle Arefin"
+
+#. type: =item
+#: docs/guestfs-tools-release-notes-1.56.pod:184
+#, fuzzy
+msgid "Fco. Javier F. Serrador"
+msgstr "Fco. Javier F. Serrador"
+
+#. type: =item
+#: docs/guestfs-tools-release-notes-1.56.pod:186
+#, fuzzy
+msgid "pulsarrush"
+msgstr "pulsarrush"
+
+#. type: =item
+#: docs/guestfs-tools-release-notes-1.56.pod:188
+#, fuzzy
+msgid "Rafael Fontenelle"
+msgstr "Rafael Fontenelle"
+
+#. type: =item
+#: docs/guestfs-tools-release-notes-1.56.pod:192
+#, fuzzy
+msgid "Srihari Parimi"
+msgstr "Srihari Parimi"
+
+#. type: =item
+#: docs/guestfs-tools-release-notes-1.56.pod:194
+#, fuzzy
+msgid "Temuri Doghonadze"
+msgstr "Temuri Doghonadze"
+
+#. type: =item
+#: docs/guestfs-tools-release-notes-1.56.pod:196
+#, fuzzy
+msgid "Yuri Chornoivan"
+msgstr "Yuri Chornoivan"
+
+#. type: textblock
+#: docs/guestfs-tools-release-notes-1.56.pod:202
+#, fuzzy
+msgid "Copyright (C) 2009-2026 Red Hat Inc."
+msgstr "Copyright (C) 2009-2026 Red Hat Inc."
+
 #. type: textblock
 #: drivers/virt-drivers.pod:3
 #, fuzzy
@@ -9184,6 +9761,12 @@ msgstr ""
 "Utdata är ett XML-dokument. På översta nivån listas de operativsystem som "
 "hittats, precis som i L<virt-inspector(1)>:"
 
+#. type: =head2
+#: drivers/virt-drivers.pod:44
+#, fuzzy
+msgid "E<lt>firmwareE<gt>"
+msgstr "E<lt>firmwareE<gt>"
+
 #. type: textblock
 #: drivers/virt-drivers.pod:46
 #, fuzzy
@@ -9231,6 +9814,12 @@ msgstr ""
 "lista över kärnmoduler och information om stöd för virtio. Ett fullständigt "
 "exempel finns på L<https://github.com/libguestfs/guestfs-"
 "tools/tree/master/drivers>."
+
+#. type: =head2
+#: drivers/virt-drivers.pod:88
+#, fuzzy
+msgid "E<lt>driversE<gt>"
+msgstr "E<lt>driversE<gt>"
 
 #. type: textblock
 #: drivers/virt-drivers.pod:90
@@ -10365,6 +10954,12 @@ msgid "This program returns C<0> on success, or C<1> on failure."
 msgstr "Programmet returnerar C<0> vid framgång och C<1> vid fel."
 
 #. type: textblock
+#: format/virt-format.pod:203
+#, fuzzy
+msgid "Copyright (C) 2012 Red Hat Inc."
+msgstr "Copyright (C) 2012 Red Hat Inc."
+
+#. type: textblock
 #: get-kernel/virt-get-kernel.pod:3
 #, fuzzy
 msgid "virt-get-kernel - Extract kernel and ramdisk from guests"
@@ -10477,6 +11072,12 @@ msgid ""
 msgstr ""
 "Använd alternativet ensamt för att fråga efter funktionerna i virt-get-"
 "kernel-binärfilen. Vanliga utdata ser ut så här:"
+
+#. type: textblock
+#: get-kernel/virt-get-kernel.pod:216
+#, fuzzy
+msgid "Copyright (C) 2013-2025 Red Hat Inc."
+msgstr "Copyright (C) 2013-2025 Red Hat Inc."
 
 #. type: textblock
 #: inspector/virt-inspector.pod:3
@@ -10721,6 +11322,12 @@ msgstr ""
 "visas bara om den virtuella maskinen har flera startbara operativsystem, "
 "vilket är mycket sällsynt i praktiken."
 
+#. type: =head2
+#: inspector/virt-inspector.pod:192
+#, fuzzy
+msgid "E<lt>operatingsystemE<gt>"
+msgstr "E<lt>operatingsystemE<gt>"
+
 #. type: textblock
 #: inspector/virt-inspector.pod:194
 #, fuzzy
@@ -10762,6 +11369,12 @@ msgstr ""
 "Elementet E<lt>rootE<gt> är rotfilsystemets enhet, sett från libguestfs. "
 "Blockenheterna kan ha helt andra namn inuti den virtuella maskinen."
 
+#. type: =head2
+#: inspector/virt-inspector.pod:222
+#, fuzzy
+msgid "E<lt>mountpointsE<gt>"
+msgstr "E<lt>mountpointsE<gt>"
+
 #. type: textblock
 #: inspector/virt-inspector.pod:224
 #, fuzzy
@@ -10785,6 +11398,12 @@ msgstr ""
 "Som med E<lt>rootE<gt> anges enheterna ur libguestfs perspektiv och kan ha "
 "helt andra namn inuti gästen. Bara monterbara filsystem finns i listan, inte"
 " exempelvis växlingsenheter."
+
+#. type: =head2
+#: inspector/virt-inspector.pod:241
+#, fuzzy
+msgid "E<lt>filesystemsE<gt>"
+msgstr "E<lt>filesystemsE<gt>"
 
 #. type: textblock
 #: inspector/virt-inspector.pod:243
@@ -10815,6 +11434,12 @@ msgid ""
 msgstr ""
 "De valfria elementen inuti E<lt>filesystemE<gt> är filsystemstypen, "
 "etiketten och UUID:t."
+
+#. type: =head2
+#: inspector/virt-inspector.pod:264
+#, fuzzy
+msgid "E<lt>applicationsE<gt>"
+msgstr "E<lt>applicationsE<gt>"
 
 #. type: textblock
 #: inspector/virt-inspector.pod:266
@@ -10865,6 +11490,12 @@ msgstr ""
 "Fälten för version och utgåva kanske inte finns för vissa typer av gäster. "
 "Andra fält är möjliga, se L<guestfs(3)/guestfs_inspect_list_applications>."
 
+#. type: =head2
+#: inspector/virt-inspector.pod:293
+#, fuzzy
+msgid "E<lt>drive_mappingsE<gt>"
+msgstr "E<lt>drive_mappingsE<gt>"
+
 #. type: textblock
 #: inspector/virt-inspector.pod:295
 #, fuzzy
@@ -10898,6 +11529,12 @@ msgstr ""
 "Observera att detta bara omfattar permanenta lokala filsystemsmappningar, "
 "inte exempelvis nätverksdelningar. Dessutom kanske NTFS-volymernas "
 "monteringspunkter inte listas här."
+
+#. type: =head2
+#: inspector/virt-inspector.pod:315
+#, fuzzy
+msgid "E<lt>iconE<gt>"
+msgstr "E<lt>iconE<gt>"
 
 #. type: textblock
 #: inspector/virt-inspector.pod:317
@@ -11145,6 +11782,12 @@ msgid ""
 msgstr ""
 "För att göra det hela mer förvirrande levererar vi i Red Hat Enterprise "
 "Linux 6 två versioner av virt-inspector med olika namn:"
+
+#. type: textblock
+#: inspector/virt-inspector.pod:514
+#, fuzzy
+msgid "Matthew Booth L<mbooth@redhat.com>"
+msgstr "Matthew Booth L<mbooth@redhat.com>"
 
 #. type: textblock
 #: log/virt-log.pod:3
@@ -11448,6 +12091,12 @@ msgstr ""
 msgid "These basic fields are always shown:"
 msgstr "Dessa grundläggande fält visas alltid."
 
+#. type: =item
+#: ls/virt-ls.pod:147
+#, fuzzy
+msgid "type"
+msgstr "type"
+
 #. type: textblock
 #: ls/virt-ls.pod:149
 #, fuzzy
@@ -11460,11 +12109,23 @@ msgstr ""
 "(teckenenhet), C<b> (blockenhet), C<p> (namngivet rör), C<l> (symbolisk "
 "länk), C<s> (socket) eller C<u> (okänd)."
 
+#. type: =item
+#: ls/virt-ls.pod:159
+#, fuzzy
+msgid "permissions"
+msgstr "permissions"
+
 #. type: textblock
 #: ls/virt-ls.pod:161
 #, fuzzy
 msgid "The Unix permissions, displayed as a 4 digit octal number."
-msgstr "Unix-rättigheterna visas som ett fyrsiffrigt oktalt tal."
+msgstr "Unix-rättigheterna visas som ett 4-siffrigt oktalt tal."
+
+#. type: =item
+#: ls/virt-ls.pod:163
+#, fuzzy
+msgid "size"
+msgstr "size"
 
 #. type: textblock
 #: ls/virt-ls.pod:165
@@ -11477,11 +12138,23 @@ msgstr ""
 "Filens storlek visas i byte om inte alternativet I<-h> eller I<--human-"
 "readable> anges. Då visas den i lättläst form."
 
+#. type: =item
+#: ls/virt-ls.pod:169
+#, fuzzy
+msgid "path"
+msgstr "path"
+
 #. type: textblock
 #: ls/virt-ls.pod:171
 #, fuzzy
 msgid "The full path of the file or directory."
 msgstr "Filens eller katalogens fullständiga sökväg."
+
+#. type: =item
+#: ls/virt-ls.pod:173
+#, fuzzy
+msgid "link"
+msgstr "link"
 
 #. type: textblock
 #: ls/virt-ls.pod:175
@@ -11505,6 +12178,18 @@ msgid ""
 "path:"
 msgstr "Med flaggan I<--uids> visas dessa extra fält före sökvägen."
 
+#. type: =item
+#: ls/virt-ls.pod:187
+#, fuzzy
+msgid "uid"
+msgstr "uid"
+
+#. type: =item
+#: ls/virt-ls.pod:189
+#, fuzzy
+msgid "gid"
+msgstr "gid"
+
 #. type: textblock
 #: ls/virt-ls.pod:191
 #, fuzzy
@@ -11521,17 +12206,35 @@ msgstr ""
 msgid "With the I<--times> flag, these additional fields are displayed:"
 msgstr "Med flaggan I<--times> visas dessa extra fält."
 
+#. type: =item
+#: ls/virt-ls.pod:200
+#, fuzzy
+msgid "atime"
+msgstr "atime"
+
 #. type: textblock
 #: ls/virt-ls.pod:202
 #, fuzzy
 msgid "The time of last access."
 msgstr "Tidpunkten för senaste åtkomst."
 
+#. type: =item
+#: ls/virt-ls.pod:204
+#, fuzzy
+msgid "mtime"
+msgstr "mtime"
+
 #. type: textblock
 #: ls/virt-ls.pod:206
 #, fuzzy
 msgid "The time of last modification."
 msgstr "Tidpunkten för senaste ändring."
+
+#. type: =item
+#: ls/virt-ls.pod:208
+#, fuzzy
+msgid "ctime"
+msgstr "ctime"
 
 #. type: textblock
 #: ls/virt-ls.pod:210
@@ -11555,6 +12258,12 @@ msgstr ""
 msgid "With the I<--extra-stats> flag, these additional fields are displayed:"
 msgstr "Med flaggan I<--extra-stats> visas dessa extra fält."
 
+#. type: =item
+#: ls/virt-ls.pod:221
+#, fuzzy
+msgid "device"
+msgstr "device"
+
 #. type: textblock
 #: ls/virt-ls.pod:223
 #, fuzzy
@@ -11565,11 +12274,23 @@ msgstr ""
 "Enheten som innehåller filen, visad som major:minor. Detta kanske inte "
 "motsvarar enheterna så som gästen känner till dem."
 
+#. type: =item
+#: ls/virt-ls.pod:226
+#, fuzzy
+msgid "inode"
+msgstr "inode"
+
 #. type: textblock
 #: ls/virt-ls.pod:228
 #, fuzzy
 msgid "The inode number."
 msgstr "Inodnumret."
+
+#. type: =item
+#: ls/virt-ls.pod:230
+#, fuzzy
+msgid "nlink"
+msgstr "nlink"
 
 #. type: textblock
 #: ls/virt-ls.pod:232
@@ -11577,12 +12298,24 @@ msgstr "Inodnumret."
 msgid "The number of hard links."
 msgstr "Antalet hårda länkar."
 
+#. type: =item
+#: ls/virt-ls.pod:234
+#, fuzzy
+msgid "rdev"
+msgstr "rdev"
+
 #. type: textblock
 #: ls/virt-ls.pod:236
 #, fuzzy
 msgid ""
 "For block and char special files, the device (displayed as major:minor)."
 msgstr "För block- och teckenspecialfiler, enheten (visad som major:minor)."
+
+#. type: =item
+#: ls/virt-ls.pod:239
+#, fuzzy
+msgid "blocks"
+msgstr "blocks"
 
 #. type: textblock
 #: ls/virt-ls.pod:241
@@ -11635,6 +12368,18 @@ msgstr ""
 "När virt-ls frågar efter nycklar och lösenfraser stängs ekot normalt av så "
 "att du inte ser vad du skriver. Om du inte är orolig för Tempest-attacker "
 "och ingen annan är i rummet kan du ange flaggan för att se vad du skriver."
+
+#. type: =item
+#: ls/virt-ls.pod:401
+#, fuzzy
+msgid "B<-R>"
+msgstr "B<-R>"
+
+#. type: =item
+#: ls/virt-ls.pod:403
+#, fuzzy
+msgid "B<--recursive>"
+msgstr "B<--recursive>"
 
 #. type: textblock
 #: ls/virt-ls.pod:405
@@ -11757,6 +12502,12 @@ msgstr ""
 "kan användas, men I<inte> skrivskyddade format som ISO9660. Här är några av "
 "de vanligaste alternativen."
 
+#. type: =item
+#: make-fs/virt-make-fs.pod:44
+#, fuzzy
+msgid "I<ext3>"
+msgstr "I<ext3>"
+
 #. type: textblock
 #: make-fs/virt-make-fs.pod:46
 #, fuzzy
@@ -11774,6 +12525,12 @@ msgstr ""
 #, fuzzy
 msgid "Useful if exporting data to a Windows guest."
 msgstr "Användbart vid export av data till en Windows-gäst."
+
+#. type: =item
+#: make-fs/virt-make-fs.pod:54
+#, fuzzy
+msgid "I<minix>"
+msgstr "I<minix>"
 
 #. type: textblock
 #: make-fs/virt-make-fs.pod:56
@@ -11920,6 +12677,12 @@ msgstr "Standardvärdet är C<512> byte."
 msgid "See also L<guestfs(3)/guestfs_add_drive_opts>."
 msgstr "Se även L<guestfs(3)/guestfs_add_drive_opts>."
 
+#. type: =item
+#: make-fs/virt-make-fs.pod:135
+#, fuzzy
+msgid "B<--floppy>"
+msgstr "B<--floppy>"
+
 #. type: textblock
 #: make-fs/virt-make-fs.pod:137
 #, fuzzy
@@ -11935,6 +12698,30 @@ msgid ""
 msgstr ""
 "Detta förväljer för närvarande storleken (1440 K), partitionstypen (MBR) och"
 " filsystemstypen (VFAT). I framtiden kan det också välja geometrin."
+
+#. type: =item
+#: make-fs/virt-make-fs.pod:142
+#, fuzzy
+msgid "B<--size=>N"
+msgstr "B<--size=>N"
+
+#. type: =item
+#: make-fs/virt-make-fs.pod:144
+#, fuzzy
+msgid "B<--size=+>N"
+msgstr "B<--size=+>N"
+
+#. type: =item
+#: make-fs/virt-make-fs.pod:146
+#, fuzzy
+msgid "B<-s> N"
+msgstr "B<-s> N"
+
+#. type: =item
+#: make-fs/virt-make-fs.pod:148
+#, fuzzy
+msgid "B<-s> B<+>N"
+msgstr "B<-s> B<+>N"
 
 #. type: textblock
 #: make-fs/virt-make-fs.pod:150
@@ -13795,9 +14582,9 @@ msgid ""
 " (1 temporary copy + 1 destination image).  This is in the worst case and "
 "usually much less space is required."
 msgstr ""
-"Virt-sparsify kan kräva upp till dubbla den virtuella storleken på "
-"källavbildningen, en tillfällig kopia och en målavbildning. Det är värsta "
-"fallet och vanligtvis behövs mycket mindre utrymme."
+"Virt-sparsify kan som mest kräva 2 gånger källavbildningens virtuella "
+"storlek (1 tillfällig kopia och 1 målavbildning).  Detta är värsta fallet. "
+"Vanligtvis krävs betydligt mindre utrymme."
 
 #. type: textblock
 #: sparsify/virt-sparsify.pod:56 sparsify/virt-sparsify.pod:444
@@ -15003,6 +15790,12 @@ msgid "Remove LVM2 system.devices file."
 msgstr "Ta bort LVM2:s system.devices-fil."
 
 #. type: textblock
+#: sysprep/sysprep-operations.pod:472
+#, fuzzy
+msgid "Change LVM2 PV and VG UUIDs."
+msgstr "Ändra UUID för LVM2:s fysiska volymer och volymgrupper."
+
+#. type: textblock
 #: sysprep/sysprep-operations.pod:474
 #, fuzzy
 msgid ""
@@ -15191,6 +15984,17 @@ msgid ""
 msgstr ""
 "Om gästen efter kloning får samma IP-adress visar ssh en tydlig varning om "
 "att värdnyckeln ändrats:"
+
+#. type: textblock
+#: sysprep/sysprep-operations.pod:669
+msgid "This removes temporary files under C</tmp> and C</var/tmp>."
+msgstr "Detta tar bort temporära filer i C</tmp> och C</var/tmp>."
+
+#. type: textblock
+#: sysprep/sysprep-operations.pod:674
+#, fuzzy
+msgid "Remove udev persistent net rules."
+msgstr "Ta bort beständiga udev-nätverksregler."
 
 #. type: textblock
 #: sysprep/sysprep-operations.pod:676
@@ -15470,6 +16274,18 @@ msgstr ""
 "behöva citera listan för att skydda den från skalet."
 
 #. type: textblock
+#: sysprep/virt-sysprep.pod:235
+#, fuzzy
+msgid "will mount the root directory with C<notime>.  This example:"
+msgstr "monterar rotkatalogen med C<notime>. Detta exempel"
+
+#. type: textblock
+#: sysprep/virt-sysprep.pod:239
+#, fuzzy
+msgid "will do the same, plus mount F</var> with C<rw,nodiratime>."
+msgstr "gör detsamma och monterar dessutom F</var> med C<rw,nodiratime>."
+
+#. type: textblock
 #: sysprep/virt-sysprep.pod:255
 #, fuzzy
 msgid ""
@@ -15551,6 +16367,18 @@ msgid ""
 msgstr ""
 "C<*> = aktiverad som standard när inget I<--enable>/I<--operations> anges."
 
+#. type: textblock
+#: sysprep/virt-sysprep.pod:322
+#, fuzzy
+msgid ""
+"Although virt-sysprep removes some sensitive information from the guest, it "
+"does not pretend to remove all of it.  You should examine the L</OPERATIONS>"
+" above and the guest afterwards."
+msgstr ""
+"Även om virt-sysprep tar bort en del känslig information från gästen gör det"
+" inte anspråk på att ta bort allt. Granska L</OPERATIONS> ovan och undersök "
+"gästen efteråt."
+
 #. type: =head2
 #: sysprep/virt-sysprep.pod:333
 #, fuzzy
@@ -15579,6 +16407,16 @@ msgstr ""
 "samma initiala entropi. Då kan exempelvis SSH-värdnycklar och TCP-"
 "sekvensnummer bli förutsägbara."
 
+#. type: textblock
+#: sysprep/virt-sysprep.pod:344
+#, fuzzy
+msgid ""
+"Therefore you should arrange to add more randomness I<after> cloning from a "
+"template too, which can be done by enabling just the customize module:"
+msgstr ""
+"Därför bör du se till att tillföra mer slumpmässighet I<efter> kloning från "
+"en mall också, vilket kan göras genom att bara aktivera anpassningsmodulen:"
+
 #. type: =head2
 #: sysprep/virt-sysprep.pod:361
 #, fuzzy
@@ -15594,6 +16432,18 @@ msgid ""
 msgstr ""
 "Windows 8:s ”snabb start” kan hindra virt-sysprep från att fungera. Se "
 "L<guestfs(3)/WINDOWS HIBERNATION AND WINDOWS 8 FAST STARTUP>."
+
+#. type: textblock
+#: sysprep/virt-sysprep.pod:427
+#, fuzzy
+msgid "Wanlong Gao, Fujitsu Ltd."
+msgstr "Wanlong Gao, Fujitsu Ltd."
+
+#. type: textblock
+#: sysprep/virt-sysprep.pod:433
+#, fuzzy
+msgid "Copyright (C) 2012 Fujitsu Ltd."
+msgstr "Copyright (C) 2012 Fujitsu Ltd."
 
 #. type: textblock
 #: tail/virt-tail.pod:3
@@ -15677,6 +16527,12 @@ msgid ""
 msgstr ""
 "C<virt-tail> har begränsat stöd för Windows-enhetsbokstäver och sökvägar "
 "(t.ex. F<E:\\foo\\bar.txt>)."
+
+#. type: textblock
+#: tail/virt-tail.pod:254
+#, fuzzy
+msgid "Copyright (C) 2016 Red Hat Inc."
+msgstr "Copyright (C) 2016 Red Hat Inc."
 
 #. type: textblock
 #: win-reg/virt-win-reg.in:34
@@ -16237,3 +17093,9 @@ msgstr ""
 "L<guestfish(1)>, L<virt-cat(1)>, L<virt-tail(1)>, L<Sys::Guestfs(3)>, "
 "L<Win::Hivex(3)>, L<Win::Hivex::Regedit(3)>, L<Sys::Virt(3)>, "
 "L<http://libguestfs.org/>."
+
+#. type: textblock
+#: win-reg/virt-win-reg.in:852
+#, fuzzy
+msgid "Copyright (C) 2010 Red Hat Inc."
+msgstr "Copyright (C) 2010 Red Hat Inc."
