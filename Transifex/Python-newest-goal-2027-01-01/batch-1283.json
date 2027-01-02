@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:61a6a2d29392af85ee8dab9de6f1a122:l:sv",
+    "source": "The following flag bits are defined for :attr:`~codeobject.co_flags`: bit ``0x04`` is set if the function uses the ``*arguments`` syntax to accept an arbitrary number of positional arguments; bit ``0x08`` is set if the function uses the ``**keywords`` syntax to accept arbitrary keyword arguments; bit ``0x20`` is set if the function is a generator. See :ref:`inspect-module-co-flags` for details on the semantics of each flags that might be present.",
+    "previous": "Följande flaggbitar är definierade för :attr:`~codeobject.co_flags`: bit ``0x04`` sätts om funktionen använder syntaxen ``*arguments`` för att acceptera ett godtyckligt antal positionella argument; bit ``0x08`` sätts om funktionen använder syntaxen ``**keywords`` för att acceptera godtyckliga nyckelordsargument; bit ``0x20`` sätts om funktionen är en generator. Se :ref:`inspect-module-co-flags` för detaljer om semantiken för varje flagga som kan förekomma.",
+    "proposal": "Följande flaggbitar är definierade för :attr:`~codeobject.co_flags`: bit ``0x04`` sätts om funktionen använder syntaxen ``*arguments`` för att acceptera ett godtyckligt antal positionella argument; bit ``0x08`` sätts om funktionen använder syntaxen ``**keywords`` för att acceptera godtyckliga nyckelordsargument; bit ``0x20`` sätts om funktionen är en generator. Se :ref:`inspect-module-co-flags` för detaljer om semantiken för varje flagga som kan förekomma.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:ec2abd38bf5b43b9dc2ca9e395b3a106:l:sv",
+    "source": "Future feature declarations (for example, ``from __future__ import division``) also use bits in :attr:`~codeobject.co_flags` to indicate whether a code object was compiled with a particular feature enabled. See :attr:`~__future__._Feature.compiler_flag`.",
+    "previous": "Deklarationer av framtida funktioner (t.ex. ``from __future__ import division``) använder också bitar i :attr:`~codeobject.co_flags` för att ange om ett kodobjekt kompilerades med en viss funktion aktiverad. Se :attr:`~__future__._Feature.compiler_flag`.",
+    "proposal": "Deklarationer av framtida funktioner (t.ex. ``from __future__ import division``) använder också bitar i :attr:`~codeobject.co_flags` för att ange om ett kodobjekt kompilerades med en viss funktion aktiverad. Se :attr:`~__future__._Feature.compiler_flag`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:7eee372de0a0209461b42ef72111da22:l:sv",
+    "source": "Other bits in :attr:`~codeobject.co_flags` are reserved for internal use.",
+    "previous": "Övriga bitar i :attr:`~codeobject.co_flags` är reserverade för internt bruk.",
+    "proposal": "Övriga bitar i :attr:`~codeobject.co_flags` är reserverade för internt bruk.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:da6fcc239c2bb6e391e829bc648d001e:l:sv",
+    "source": "If a code object represents a function and has a docstring, the :data:`~inspect.CO_HAS_DOCSTRING` bit is set in :attr:`~codeobject.co_flags` and the first item in :attr:`~codeobject.co_consts` is the docstring of the function.",
+    "previous": "Om ett kodobjekt representerar en funktion och har en docstring, sätts bit :data:`~inspect.CO_HAS_DOCSTRING` i :attr:`~codeobject.co_flags` och det första objektet i :attr:`~codeobject.co_consts` är funktionens docstring.",
+    "proposal": "Om ett kodobjekt representerar en funktion och har en dokumentationssträng, sätts bit :data:`~inspect.CO_HAS_DOCSTRING` i :attr:`~codeobject.co_flags` och det första objektet i :attr:`~codeobject.co_consts` är funktionens dokumentationssträng.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:b839a21c6408e2e7f7dbfdf99c47951c:l:sv",
+    "source": "Methods on code objects",
+    "previous": "Metoder på kodobjekt",
+    "proposal": "Metoder på kodobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:ce7480a06a901595088db58b1d9d0069:l:sv",
+    "source": "Returns an iterable over the source code positions of each :term:`bytecode` instruction in the code object.",
+    "previous": "Returnerar en iterabel över källkodspositionerna för varje :term:`bytecode`\\-instruktion i kodobjektet.",
+    "proposal": "Returnerar en iterabel över källkodspositionerna för varje :term:`bytecode`\\-instruktion i kodobjektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:fce0849b4011a3e335652e165f0e32e3:l:sv",
+    "source": "The iterator returns :class:`tuple`\\s containing the ``(start_line, end_line, start_column, end_column)``. The *i-th* tuple corresponds to the position of the source code that compiled to the *i-th* code unit. Column information is 0-indexed utf-8 byte offsets on the given source line.",
+    "previous": "Iteratorn returnerar :class:`tuple`` som innehåller ``(start_line, end_line, start_column, end_column)``. Tupeln *i-th* motsvarar positionen för den källkod som kompilerades till kodenheten *i-th*. Kolumninformationen är 0-indexerade utf-8-byteoffset på den angivna källkodsraden.",
+    "proposal": "Iteratorn returnerar :class:`tupler <tuple>` med värdena ``(start_line, end_line, start_column, end_column)``. Den *i*:te tupeln motsvarar positionen i den källkod som kompilerades till den *i*:te kodenheten. Kolumninformationen anges som nollbaserade byteoffset i UTF-8 på den angivna källkodsraden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:eb6a649149f959447642a2d9cb0b9be0:l:sv",
+    "source": "This positional information can be missing. A non-exhaustive lists of cases where this may happen:",
+    "previous": "Denna positionsinformation kan saknas. En icke uttömmande lista över fall där detta kan inträffa:",
+    "proposal": "Denna positionsinformation kan saknas. En icke uttömmande lista över fall där detta kan inträffa:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:0f742a75dc439e3860a1962f4fa66ecc:l:sv",
+    "source": "Running the interpreter with :option:`-X` ``no_debug_ranges``.",
+    "previous": "Kör tolken med :option:`\\-X` ``no_debug_ranges``.",
+    "proposal": "Kör tolken med :option:`-X` ``no_debug_ranges``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:1c8f327bcee82fe015fa8763e71616eb:l:sv",
+    "source": "Loading a pyc file compiled while using :option:`-X` ``no_debug_ranges``.",
+    "previous": "Läser in en pyc-fil som kompilerats med :option:`\\-X` ``no_debug_ranges``.",
+    "proposal": "Läser in en pyc-fil som kompilerats med :option:`-X` ``no_debug_ranges``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:688b6eadcbe5d33df342031567dbb81c:l:sv",
+    "source": "Position tuples corresponding to artificial instructions.",
+    "previous": "Positionstuplar som motsvarar artificiella instruktioner.",
+    "proposal": "Positionstupler som motsvarar artificiella instruktioner.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:bc69f3885048a88b58594ca378d028a3:l:sv",
+    "source": "Line and column numbers that can't be represented due to implementation specific limitations.",
+    "previous": "Rad- och kolumnnummer som inte kan representeras på grund av implementationsspecifika begränsningar.",
+    "proposal": "Rad- och kolumnnummer som inte kan representeras på grund av implementationsspecifika begränsningar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:bb07a6c4a0706e704929579a2145ca30:l:sv",
+    "source": "When this occurs, some or all of the tuple elements can be :const:`None`.",
+    "previous": "När detta inträffar kan vissa eller alla element i tupeln vara :const:`None`.",
+    "proposal": "När detta inträffar kan vissa eller alla element i tupeln vara :const:`None`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:cf794ab1797b9046f78cf699d3d37340:l:sv",
+    "source": "This feature requires storing column positions in code objects which may result in a small increase of disk usage of compiled Python files or interpreter memory usage. To avoid storing the extra information and/or deactivate printing the extra traceback information, the :option:`-X` ``no_debug_ranges`` command line flag or the :envvar:`PYTHONNODEBUGRANGES` environment variable can be used.",
+    "previous": "Den här funktionen kräver att kolumnpositioner lagras i kodobjekt, vilket kan leda till en liten ökning av diskanvändningen för kompilerade Python-filer eller tolkens minnesanvändning. För att undvika att lagra den extra informationen och/eller avaktivera utskrift av extra spårningsinformation kan kommandoradsflaggan :option:`\\-X` ``no_debug_ranges`` eller miljövariabeln :envvar:`PYTHONNODEBUGRANGES` användas.",
+    "proposal": "Den här funktionen kräver att kolumnpositioner lagras i kodobjekt, vilket kan leda till en liten ökning av diskanvändningen för kompilerade Python-filer eller tolkens minnesanvändning. För att undvika att lagra den extra informationen och/eller avaktivera utskrift av extra spårningsinformation kan kommandoradsflaggan :option:`-X` ``no_debug_ranges`` eller miljövariabeln :envvar:`PYTHONNODEBUGRANGES` användas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:9b62c2f2dbd5b08ddc46e35eedda2693:l:sv",
+    "source": "Returns an iterator that yields information about successive ranges of :term:`bytecode`\\s. Each item yielded is a ``(start, end, lineno)`` :class:`tuple`:",
+    "previous": "Returnerar en iterator som ger information om successiva intervall av :term:`bytecode`\\-element. Varje objekt som returneras är en ``(start, end, lineno)`` :class:`tuple`:",
+    "proposal": "Returnerar en iterator som ger information om successiva intervall av :term:`bytecode`-kod. Varje objekt som returneras är en ``(start, end, lineno)`` :class:`tuple`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:20c7ffcb9cfef9280ed820f47a953aa2:l:sv",
+    "source": "``start`` (an :class:`int`) represents the offset (inclusive) of the start of the :term:`bytecode` range",
+    "previous": "``start`` (en :class:`int`) representerar förskjutningen (inklusive) av början på :term:`bytecode`\\-intervallet",
+    "proposal": "``start`` (en :class:`int`) representerar förskjutningen (inklusive) av början på :term:`bytecode`\\-intervallet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:593ee83d3f44b5c4385b453f1a646335:l:sv",
+    "source": "``end`` (an :class:`int`) represents the offset (exclusive) of the end of the :term:`bytecode` range",
+    "previous": "``end`` (en :class:`int`) representerar förskjutningen (exklusiv) av slutet på :term:`bytecode`\\-intervallet",
+    "proposal": "``end`` (en :class:`int`) representerar förskjutningen (exklusiv) av slutet på :term:`bytecode`\\-intervallet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:ac00a3b04c64341df3f047240a873888:l:sv",
+    "source": "``lineno`` is an :class:`int` representing the line number of the :term:`bytecode` range, or ``None`` if the bytecodes in the given range have no line number",
+    "previous": "``lineno`` är en :class:`int` som representerar radnumret i :term:`bytecode`\\-intervallet, eller ``None`` om bytekoderna i det angivna intervallet inte har något radnummer",
+    "proposal": "``lineno`` är en :class:`int` som representerar radnumret i :term:`bytecode`\\-intervallet, eller ``None`` om bytekoderna i det angivna intervallet inte har något radnummer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:c355732bdc1ddba801ae9462b10796e9:l:sv",
+    "source": "The items yielded will have the following properties:",
+    "previous": "De produkter som erhålls kommer att ha följande egenskaper:",
+    "proposal": "De värden som lämnas har följande egenskaper:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:cf1b85f8ec298c456253a3fc6410fd99:l:sv",
+    "source": "The first range yielded will have a ``start`` of 0.",
+    "previous": "Det första intervallet som genereras har ``start`` 0.",
+    "proposal": "Det första intervallet som genereras har ``start`` 0.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:c90b10a51fd8f12259b51da9f58b9ab7:l:sv",
+    "source": "The ``(start, end)`` ranges will be non-decreasing and consecutive. That is, for any pair of :class:`tuple`\\s, the ``start`` of the second will be equal to the ``end`` of the first.",
+    "previous": "Områdena ``(start, end)`` kommer att vara icke avtagande och konsekutiva. Det vill säga, för varje par av :class:`tuple` kommer ``start`` för det andra att vara lika med ``end`` för det första.",
+    "proposal": "Områdena ``(start, end)`` kommer att vara icke avtagande och konsekutiva. Det vill säga, för varje par av :class:`tupler <tuple>` kommer ``start`` för det andra att vara lika med ``end`` för det första.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:dc45d60b11c62f964fe60e94df3be313:l:sv",
+    "source": "No range will be backwards: ``end >= start`` for all triples.",
+    "previous": "Inget intervall kommer att vara bakåtriktat: ``end >= start`` för alla tripplar.",
+    "proposal": "Inget intervall går bakåt. För alla tripplar gäller ``end >= start``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:da1218bf69ecbbedce9201542d12fd26:l:sv",
+    "source": "The last :class:`tuple` yielded will have ``end`` equal to the size of the :term:`bytecode`.",
+    "previous": "Den sista :class:`tuple` som erhålls kommer att ha ``end`` lika med storleken på :term:`bytecode`.",
+    "proposal": "Den sista :class:`tuple` som erhålls kommer att ha ``end`` lika med storleken på :term:`bytecode`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:9c982eb090957b4c984129507de19b14:l:sv",
+    "source": "Zero-width ranges, where ``start == end``, are allowed. Zero-width ranges are used for lines that are present in the source code, but have been eliminated by the :term:`bytecode` compiler.",
+    "previous": "Nollbreddsområden, där ``start == end``, är tillåtna. Områden med nollbredd används för rader som finns i källkoden, men som har eliminerats av kompilatorn :term:`bytecode`.",
+    "proposal": "Intervall med nollbredd, där ``start == end``, är tillåtna. Intervall med nollbredd används för rader som finns i källkoden, men som har eliminerats av kompilatorn för :term:`bytekod <bytecode>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:e871182fcce52fb0e8ddc692d1f51373:l:sv",
+    "source": ":pep:`626` - Precise line numbers for debugging and other tools.",
+    "previous": ":pep:`626` - Exakta radnummer för felsökning och andra verktyg.",
+    "proposal": ":pep:`626` - Exakta radnummer för felsökning och andra verktyg.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:5bb3ecd553051dd00c2e8c6f13377140:l:sv",
+    "source": "The PEP that introduced the :meth:`!co_lines` method.",
+    "previous": "Den PEP som introducerade metoden :meth:`!co_lines`.",
+    "proposal": "Den PEP som introducerade metoden :meth:`!co_lines`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:8da3be36e54041398810f3b799f2e6da:l:sv",
+    "source": "Return a copy of the code object with new values for the specified fields.",
+    "previous": "Returnerar en kopia av kodobjektet med nya värden för de angivna fälten.",
+    "proposal": "Returnerar en kopia av kodobjektet med nya värden för de angivna fälten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:7dc94b703c0e0aa83196a9d8e69565c3:l:sv",
+    "source": "Code objects are also supported by the generic function :func:`copy.replace`.",
+    "previous": "Kodobjekt stöds också av den generiska funktionen :func:`copy.replace`.",
+    "proposal": "Kodobjekt stöds också av den generiska funktionen :func:`copy.replace`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:aa716eeb4f07cc74f61aba20197b6a5c:l:sv",
+    "source": "Frame objects",
+    "previous": "Ramobjekt",
+    "proposal": "Ramobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:8cfd331cac5d277fc2be37fd1adb2946:l:sv",
+    "source": "Frame objects represent execution frames.  They may occur in :ref:`traceback objects <traceback-objects>`, and are also passed to registered trace functions.",
+    "previous": "Frame-objekt representerar exekveringsramar.  De kan förekomma i :ref:`traceback-objekt <traceback-objects>`, och skickas också till registrerade spårningsfunktioner.",
+    "proposal": "Ramobjekt representerar exekveringsramar.  De kan förekomma i :ref:`spårningsobjekt <traceback-objects>`, och skickas också till registrerade spårningsfunktioner.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:3dace456fc352a71599fa288843d1a8f:l:sv",
+    "source": "Points to the previous stack frame (towards the caller), or ``None`` if this is the bottom stack frame",
+    "previous": "Pekar på föregående stapelram (mot den som anropar), eller ``None`` om detta är den nedersta stapelramen",
+    "proposal": "Pekar på föregående stapelram (mot den som anropar), eller ``None`` om detta är den nedersta stapelramen",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:00925304eb29f3c7d8c8fcc16b3b814b:l:sv",
+    "source": "The :ref:`code object <code-objects>` being executed in this frame. Accessing this attribute raises an :ref:`auditing event <auditing>` ``object.__getattr__`` with arguments ``obj`` and ``\"f_code\"``.",
+    "previous": "Det :ref:`code object <code-objects>` som exekveras i denna frame. Åtkomst till detta attribut ger upphov till en :ref:`auditing event <auditing>` ``object.__getattr__`` med argumenten ``obj`` och ``\"f_code\"``.",
+    "proposal": "Det :ref:`kodobjekt <code-objects>` som exekveras i denna ram. Åtkomst till detta attribut ger upphov till en :ref:`granskningshändelse <auditing>` ``object.__getattr__`` med argumenten ``obj`` och ``\"f_code\"``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:f60a3db118e742fd42c9009baee56395:l:sv",
+    "source": "The mapping used by the frame to look up :ref:`local variables <naming>`. If the frame refers to an :term:`optimized scope`, this may return a write-through proxy object.",
+    "previous": "Den mappning som används av ramen för att leta upp :ref:`lokala variabler <naming>`. Om ramen refererar till en :term:`optimized scope`, kan detta returnera ett write-through proxy-objekt.",
+    "proposal": "Den mappning som används av ramen för att leta upp :ref:`lokala variabler <naming>`. Om ramen refererar till en :term:`optimerad namnrymd <optimized scope>`, kan detta returnera ett proxyobjekt som vidarebefordrar skrivningar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:cd3786de5531cae5f544684f2c84bfbe:l:sv",
+    "source": "Return a proxy for optimized scopes.",
+    "previous": "Returnera en proxy för optimerade scopes.",
+    "proposal": "Returnera en proxy för optimerade namnrymder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:1f3339e74fe0b356744594f5245b33ce:l:sv",
+    "source": "The dictionary used by the frame to look up :ref:`global variables <naming>`",
+    "previous": "Den ordbok som används av ramen för att slå upp :ref:`globala variabler <naming>`",
+    "proposal": "Den ordbok som används av ramen för att slå upp :ref:`globala variabler <naming>`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:daa06c3094f4f777e6cf7298dbdf9912:l:sv",
+    "source": "The dictionary used by the frame to look up :ref:`built-in (intrinsic) names <naming>`",
+    "previous": "Den ordbok som används av ramen för att slå upp :ref:`inbyggda (intrinsic) namn <naming>`",
+    "proposal": "Den ordbok som används av ramen för att slå upp :ref:`inbyggda (inbyggda) namn <naming>`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:9e7fe40504c27bb288f7bf55426e5e9f:l:sv",
+    "source": "The \"precise instruction\" of the frame object (this is an index into the :term:`bytecode` string of the :ref:`code object <code-objects>`)",
+    "previous": "Den \"exakta instruktionen\" för ramobjektet (detta är ett index i :term:`bytecode`\\-strängen i :ref:`code object <code-objects>`)",
+    "proposal": "Den \"exakta instruktionen\" för ramobjektet (detta är ett index i :term:`bytecode`\\-strängen i :ref:`kodobjekt <code-objects>`)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:a12b47dbde6bf2b6e63137e4440cf211:l:sv",
+    "source": "If not ``None``, this is a function called for various events during code execution (this is used by debuggers). Normally an event is triggered for each new source line (see :attr:`~frame.f_trace_lines`).",
+    "previous": "Om inte ``None``, är detta en funktion som anropas för olika händelser under kodkörning (detta används av debuggar). Normalt utlöses en händelse för varje ny källkodsrad (se :attr:`~frame.f_trace_lines`).",
+    "proposal": "Om inte ``None``, är detta en funktion som anropas för olika händelser under kodkörning (detta används av debuggar). Normalt utlöses en händelse för varje ny källkodsrad (se :attr:`~frame.f_trace_lines`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:72b3dddce4565a7e1fad2e573cf827e8:l:sv",
+    "source": "Set this attribute to :const:`False` to disable triggering a tracing event for each source line.",
+    "previous": "Ställ in detta attribut på :const:`False` för att inaktivera utlösningen av en spårningshändelse för varje källrad.",
+    "proposal": "Ställ in detta attribut på :const:`False` för att inaktivera utlösningen av en spårningshändelse för varje källrad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:8f06d2e3371778ec64af6a4ec0546404:l:sv",
+    "source": "Set this attribute to :const:`True` to allow per-opcode events to be requested. Note that this may lead to undefined interpreter behaviour if exceptions raised by the trace function escape to the function being traced.",
+    "previous": "Sätt detta attribut till :const:`True` för att tillåta att händelser per operationskod begärs. Observera att detta kan leda till ett odefinierat tolkbeteende om undantag som skapas av spårningsfunktionen flyr till den funktion som spåras.",
+    "proposal": "Sätt detta attribut till :const:`True` för att tillåta att händelser för varje operationskod kan begäras. Observera att detta kan leda till ett odefinierat tolkbeteende om undantag som utlöses av spårningsfunktionen fortplantas till den funktion som spåras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
