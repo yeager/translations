@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:add281522d12127a90cf888ba9678cdc:l:sv",
+    "source": "To illustrate creating and installing a handler we will use the ``HTTPBasicAuthHandler``. For a more detailed discussion of this subject -- including an explanation of how Basic Authentication works - see the `Basic Authentication Tutorial <https://web.archive.org/web/20201215133350/http://www.voidspace.org.uk/python/articles/authentication.shtml>`__.",
+    "previous": "För att illustrera hur man skapar och installerar en hanterare kommer vi att använda ``HTTPBasicAuthHandler``. För en mer detaljerad diskussion om detta ämne - inklusive en förklaring av hur Basic Authentication fungerar - se `Basic Authentication Tutorial <https://web.archive.org/web/20201215133350/http://www.voidspace.org.uk/python/articles/authentication.shtml>`__.",
+    "proposal": "Som exempel på hur du skapar och installerar en hanterare använder vi ``HTTPBasicAuthHandler``. För en utförligare diskussion, inklusive en förklaring av hur grundläggande autentisering fungerar, se `Basic Authentication Tutorial <https://web.archive.org/web/20201215133350/http://www.voidspace.org.uk/python/articles/authentication.shtml>`__.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:43d0c81d3a7841683a60d6585f784b34:l:sv",
+    "source": "When authentication is required, the server sends a header (as well as the 401 error code) requesting authentication.  This specifies the authentication scheme and a 'realm'. The header looks like: ``WWW-Authenticate: SCHEME realm=\"REALM\"``.",
+    "previous": "När autentisering krävs skickar servern ett huvud (samt felkoden 401) med en begäran om autentisering.  Detta anger autentiseringsschemat och en \"realm\". Headern ser ut som följer: ``WWW-Authenticate: SCHEME realm=\"REALM\"``.",
+    "proposal": "När autentisering krävs skickar servern ett huvud som begär autentisering, tillsammans med felkoden 401. Huvudet anger autentiseringsschemat och ett autentiseringsområde (realm). Det ser ut så här: ``WWW-Authenticate: SCHEME realm=\"REALM\"``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:8025602f6d4bb2cd9e0a0316a5232053:l:sv",
+    "source": "e.g.",
+    "previous": "t.ex.",
+    "proposal": "t.ex.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:1915af534b59e1b2c19962e77a1ca25c:l:sv",
+    "source": "WWW-Authenticate: Basic realm=\"cPanel Users\"",
+    "previous": "WWW-Autenticate: Basic realm=\"cPanel-användare\"",
+    "proposal": "WWW-Authenticate: Basic realm=\"cPanel Users\"",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:ba99c4394c118e41696c254cbfbda971:l:sv",
+    "source": "The client should then retry the request with the appropriate name and password for the realm included as a header in the request. This is 'basic authentication'. In order to simplify this process we can create an instance of ``HTTPBasicAuthHandler`` and an opener to use this handler.",
+    "previous": "Klienten bör sedan försöka igen med det lämpliga namnet och lösenordet för sfären som ingår som en rubrik i begäran. Detta är \"grundläggande autentisering\". För att förenkla denna process kan vi skapa en instans av ``HTTPBasicAuthHandler`` och en öppnare för att använda denna hanterare.",
+    "proposal": "Klienten bör sedan försöka igen med rätt användarnamn och lösenord för det autentiseringsområde som anges i begärans huvud. Detta kallas grundläggande autentisering. För att förenkla processen kan vi skapa en instans av ``HTTPBasicAuthHandler`` och en öppnare som använder hanteraren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:e0ed02ca95874fa923565e6ff315c266:l:sv",
+    "source": "The ``HTTPBasicAuthHandler`` uses an object called a password manager to handle the mapping of URLs and realms to passwords and usernames. If you know what the realm is (from the authentication header sent by the server), then you can use a ``HTTPPasswordMgr``. Frequently one doesn't care what the realm is. In that case, it is convenient to use ``HTTPPasswordMgrWithDefaultRealm``. This allows you to specify a default username and password for a URL. This will be supplied in the absence of you providing an alternative combination for a specific realm. We indicate this by providing ``None`` as the realm argument to the ``add_password`` method.",
+    "previous": "I ``HTTPBasicAuthHandler`` används ett objekt som kallas lösenordshanterare för att hantera mappningen av URL:er och sfärer till lösenord och användarnamn. Om du vet vad sfären är (från autentiseringshuvudet som skickas av servern) kan du använda en ``HTTPPasswordMgr``. Ofta bryr man sig inte om vad sfären är. I så fall är det bekvämt att använda ``HTTPPasswordMgrWithDefaultRealm``. Detta gör att du kan ange ett standardanvändarnamn och lösenord för en URL. Detta kommer att anges om du inte tillhandahåller en alternativ kombination för en specifik sfär. Vi anger detta genom att tillhandahålla ``None`` som realm-argument till metoden ``add_password``.",
+    "proposal": "I ``HTTPBasicAuthHandler`` används ett objekt som kallas lösenordshanterare för att hantera mappningen av URL:er och autentiseringsområden till lösenord och användarnamn. Om du vet vad autentiseringsområdet är (från autentiseringshuvudet som skickas av servern) kan du använda en ``HTTPPasswordMgr``. Ofta bryr man sig inte om vad autentiseringsområdet är. I så fall är det bekvämt att använda ``HTTPPasswordMgrWithDefaultRealm``. Detta gör att du kan ange ett standardanvändarnamn och lösenord för en URL. Detta kommer att anges om du inte tillhandahåller en alternativ kombination för en specifik autentiseringsområde. Vi anger detta genom att tillhandahålla ``None`` som realm-argument till metoden ``add_password``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:51c745630a04fc86e5fbca2e72a0cf5a:l:sv",
+    "source": "The top-level URL is the first URL that requires authentication. URLs \"deeper\" than the URL you pass to .add_password() will also match. ::",
+    "previous": "URL:en på högsta nivån är den första URL:en som kräver autentisering. URL:er som är \"djupare\" än den URL du skickar till .add_password() kommer också att matchas. ::",
+    "proposal": "URL:en på högsta nivån är den första URL:en som kräver autentisering. URL:er som är \"djupare\" än den URL du skickar till .add_password() kommer också att matchas. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:59422fbcf2a000272d82f3eb28a6c0fc:l:sv",
+    "source": "# create a password manager\npassword_mgr = urllib.request.HTTPPasswordMgrWithDefaultRealm()\n\n# Add the username and password.\n# If we knew the realm, we could use it instead of None.\ntop_level_url = \"http://example.com/foo/\"\npassword_mgr.add_password(None, top_level_url, username, password)\n\nhandler = urllib.request.HTTPBasicAuthHandler(password_mgr)\n\n# create \"opener\" (OpenerDirector instance)\nopener = urllib.request.build_opener(handler)\n\n# use the opener to fetch a URL\nopener.open(a_url)\n\n# Install the opener.\n# Now all calls to urllib.request.urlopen use our opener.\nurllib.request.install_opener(opener)",
+    "previous": "# create a password manager\npassword_mgr = urllib.request.HTTPPasswordMgrWithDefaultRealm()\n\n# Add the username and password.\n# If we knew the realm, we could use it instead of None.\ntop_level_url = \"http://example.com/foo/\"\npassword_mgr.add_password(None, top_level_url, username, password)\n\nhandler = urllib.request.HTTPBasicAuthHandler(password_mgr)\n\n# create \"opener\" (OpenerDirector instance)\nopener = urllib.request.build_opener(handler)\n\n# use the opener to fetch a URL\nopener.open(a_url)\n\n# Install the opener.\n# Now all calls to urllib.request.urlopen use our opener.\nurllib.request.install_opener(opener)",
+    "proposal": "# create a password manager\npassword_mgr = urllib.request.HTTPPasswordMgrWithDefaultRealm()\n\n# Add the username and password.\n# If we knew the realm, we could use it instead of None.\ntop_level_url = \"http://example.com/foo/\"\npassword_mgr.add_password(None, top_level_url, username, password)\n\nhandler = urllib.request.HTTPBasicAuthHandler(password_mgr)\n\n# create \"opener\" (OpenerDirector instance)\nopener = urllib.request.build_opener(handler)\n\n# use the opener to fetch a URL\nopener.open(a_url)\n\n# Install the opener.\n# Now all calls to urllib.request.urlopen use our opener.\nurllib.request.install_opener(opener)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:4e83db6b820333cb1365573bd7d76685:l:sv",
+    "source": "In the above example we only supplied our ``HTTPBasicAuthHandler`` to ``build_opener``. By default openers have the handlers for normal situations -- ``ProxyHandler`` (if a proxy setting such as an :envvar:`!http_proxy` environment variable is set), ``UnknownHandler``, ``HTTPHandler``, ``HTTPDefaultErrorHandler``, ``HTTPRedirectHandler``, ``FTPHandler``, ``FileHandler``, ``DataHandler``, ``HTTPErrorProcessor``.",
+    "previous": "I exemplet ovan skickade vi bara vår ``HTTPBasicAuthHandler`` till ``build_opener``. Som standard har öppnare hanterare för normala situationer -- ``ProxyHandler`` (om en proxyinställning såsom en :envvar:`!http_proxy` är inställd), ``UnknownHandler``, ``HTTPHandler``, ``HTTPDefaultErrorHandler``, ``HTTPRedirectHandler``, ``FTPHandler``, ``FileHandler``, ``DataHandler``, ``HTTPErrorProcessor``.",
+    "proposal": "I exemplet ovan skickade vi bara vår ``HTTPBasicAuthHandler`` till ``build_opener``. Som standard har öppnare hanterare för normala situationer -- ``ProxyHandler`` (om en proxyinställning såsom miljövariabeln :envvar:`!http_proxy` är inställd), ``UnknownHandler``, ``HTTPHandler``, ``HTTPDefaultErrorHandler``, ``HTTPRedirectHandler``, ``FTPHandler``, ``FileHandler``, ``DataHandler``, ``HTTPErrorProcessor``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:4b662671f1db778f95c235f5816d183c:l:sv",
+    "source": "``top_level_url`` is in fact *either* a full URL (including the 'http:' scheme component and the hostname and optionally the port number) e.g. ``\"http://example.com/\"`` *or* an \"authority\" (i.e. the hostname, optionally including the port number) e.g. ``\"example.com\"`` or ``\"example.com:8080\"`` (the latter example includes a port number).  The authority, if present, must NOT contain the \"userinfo\" component - for example ``\"joe:password@example.com\"`` is not correct.",
+    "previous": "``top_level_url`` är i själva verket *endera* en fullständig URL (inklusive \"http:\"-komponenten och värdnamnet och eventuellt portnumret), t.ex. ``\"http://example.com/\"`` *eller* en \"auktoritet\" (dvs. värdnamnet, eventuellt inklusive portnumret), t.ex. ``\"example.com\"`` eller ``\"example.com:8080\"`` (det senare exemplet inkluderar ett portnummer).  Den eventuella auktoriteten får INTE innehålla komponenten \"userinfo\" - t.ex. är \"joe:password@example.com\" inte korrekt.",
+    "proposal": "``top_level_url`` är i själva verket *endera* en fullständig URL (inklusive \"http:\"-komponenten och värdnamnet och eventuellt portnumret), t.ex. ``\"http://example.com/\"`` *eller* en \"auktoritet\" (dvs. värdnamnet, eventuellt inklusive portnumret), t.ex. ``\"example.com\"`` eller ``\"example.com:8080\"`` (det senare exemplet inkluderar ett portnummer).  Den eventuella auktoriteten får *inte* innehålla komponenten \"userinfo\" - t.ex. är \"joe:password@example.com\" inte korrekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:df0b878fe4f6a11c585be2d7465b15ac:l:sv",
+    "source": "Proxies",
+    "previous": "Proxies",
+    "proposal": "Proxyservrar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:19e021edc05497f018bd71e0b752e850:l:sv",
+    "source": "**urllib** will auto-detect your proxy settings and use those. This is through the ``ProxyHandler``, which is part of the normal handler chain when a proxy setting is detected.  Normally that's a good thing, but there are occasions when it may not be helpful [#]_. One way to do this is to setup our own ``ProxyHandler``, with no proxies defined. This is done using similar steps to setting up a `Basic Authentication`_ handler: ::",
+    "previous": "**urllib** kommer automatiskt att upptäcka dina proxyinställningar och använda dem. Detta sker genom ``ProxyHandler``, som är en del av den normala hanteringskedjan när en proxyinställning upptäcks.  Normalt är det bra, men det finns tillfällen då det kanske inte är till hjälp [#]_. Ett sätt att göra detta är att ställa in vår egen ``ProxyHandler``, utan några proxyer definierade. Detta görs genom att använda liknande steg som att sätta upp en `Basic Authentication`_ handler: ::",
+    "proposal": "**urllib** kommer automatiskt att upptäcka dina proxyinställningar och använda dem. Detta sker genom ``ProxyHandler``, som är en del av den normala hanteringskedjan när en proxyinställning upptäcks.  Normalt är det bra, men det finns tillfällen då det kanske inte är till hjälp [#]_. Ett sätt att göra detta är att skapa en egen ``ProxyHandler``, utan definierade proxyservrar. Detta görs genom att använda liknande steg som att sätta upp en hanterare för `grundläggande autentisering <Basic Authentication>`_: ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:fc1b4dcf7685d5af676b2d412741aa7f:l:sv",
+    "source": "Currently ``urllib.request`` *does not* support fetching of ``https`` locations through a proxy.  However, this can be enabled by extending urllib.request as shown in the recipe [#]_.",
+    "previous": "För närvarande har ``urllib.request`` *inte* stöd för hämtning av ``https``\\-platser via en proxy.  Detta kan dock aktiveras genom att utöka urllib.request som visas i receptet [#]_.",
+    "proposal": "För närvarande har ``urllib.request`` *inte* stöd för hämtning av ``https``-adresser via en proxy.  Detta kan dock aktiveras genom att utöka urllib.request som visas i receptet [#]_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:24a6066bb6f6ca85d8bcaa71be3acded:l:sv",
+    "source": "``HTTP_PROXY`` will be ignored if a variable ``REQUEST_METHOD`` is set; see the documentation on :func:`~urllib.request.getproxies`.",
+    "previous": "``HTTP_PROXY`` ignoreras om en variabel ``REQUEST_METHOD`` är inställd; se dokumentationen för :func:`~urllib.request.getproxies`.",
+    "proposal": "``HTTP_PROXY`` ignoreras om en variabel ``REQUEST_METHOD`` är inställd; se dokumentationen för :func:`~urllib.request.getproxies`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:4e0ff3b6ef56f23c3ef2a59bb1bb53cd:l:sv",
+    "source": "Sockets and Layers",
+    "previous": "Socklar och lager",
+    "proposal": "Socklar och lager",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:6f6f46d4a08f1c5bed0414ac4e1d00e5:l:sv",
+    "source": "The Python support for fetching resources from the web is layered.  urllib uses the :mod:`http.client` library, which in turn uses the socket library.",
+    "previous": "Python-stödet för att hämta resurser från webben är uppdelat i flera lager. urllib använder biblioteket :mod:`http.client`, som i sin tur använder socket-biblioteket.",
+    "proposal": "Python-stödet för att hämta resurser från webben är uppdelat i flera lager. urllib använder biblioteket :mod:`http.client`, som i sin tur använder socketbiblioteket.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:bc1f6ccf9992aba66c88d1b7a3fceb4a:l:sv",
+    "source": "As of Python 2.3 you can specify how long a socket should wait for a response before timing out. This can be useful in applications which have to fetch web pages. By default the socket module has *no timeout* and can hang. Currently, the socket timeout is not exposed at the http.client or urllib.request levels. However, you can set the default timeout globally for all sockets using ::",
+    "previous": "Från och med Python 2.3 kan du ange hur länge en socket ska vänta på ett svar innan tidsgränsen överskrids. Detta kan vara användbart i applikationer som måste hämta webbsidor. Som standard har socket-modulen *ingen timeout* och kan hänga sig. För närvarande är socket timeout inte exponerad på http.client eller urllib.request nivåerna. Du kan dock ställa in standardtimeout globalt för alla socklar med ::",
+    "proposal": "Från och med Python 2.3 kan du ange hur länge en socket ska vänta på ett svar innan tidsgränsen nås. Det kan vara användbart i program som måste hämta webbsidor. Som standard har socketmodulen *ingen tidsgräns* och kan bli hängande. Tidsgränsen för socklar kan för närvarande inte anges via http.client eller urllib.request. Du kan dock ange en global standardtidsgräns för alla socklar så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:448c3f34f24e32f774d79908d807c7ed:l:sv",
+    "source": "import socket\nimport urllib.request\n\n# timeout in seconds\ntimeout = 10\nsocket.setdefaulttimeout(timeout)\n\n# this call to urllib.request.urlopen now uses the default timeout\n# we have set in the socket module\nreq = urllib.request.Request('http://www.voidspace.org.uk')\nresponse = urllib.request.urlopen(req)",
+    "previous": "import socket\nimport urllib.request\n\n# timeout in seconds\ntimeout = 10\nsocket.setdefaulttimeout(timeout)\n\n# this call to urllib.request.urlopen now uses the default timeout\n# we have set in the socket module\nreq = urllib.request.Request('http://www.voidspace.org.uk')\nresponse = urllib.request.urlopen(req)",
+    "proposal": "import socket\nimport urllib.request\n\n# timeout in seconds\ntimeout = 10\nsocket.setdefaulttimeout(timeout)\n\n# this call to urllib.request.urlopen now uses the default timeout\n# we have set in the socket module\nreq = urllib.request.Request('http://www.voidspace.org.uk')\nresponse = urllib.request.urlopen(req)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:3af7e1ce56b52e3a2d2c7f9034b33769:l:sv",
+    "source": "Footnotes",
+    "previous": "Fotnoter",
+    "proposal": "Fotnoter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:9229940fe3a6ff1dcfffd131df39a8bc:l:sv",
+    "source": "This document was reviewed and revised by John Lee.",
+    "previous": "Detta dokument har granskats och reviderats av John Lee.",
+    "proposal": "Detta dokument har granskats och reviderats av John Lee.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:1a86c4a23beedaf38802cca723cbc44d:l:sv",
+    "source": "Google for example.",
+    "previous": "Google till exempel.",
+    "proposal": "Google till exempel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:46ff90ac9c0eb4bfe5ccc11fb3499f3a:l:sv",
+    "source": "Browser sniffing is a very bad practice for website design - building sites using web standards is much more sensible. Unfortunately a lot of sites still send different versions to different browsers.",
+    "previous": "Browser sniffing är en mycket dålig metod för webbplatsdesign - att bygga webbplatser med hjälp av webbstandarder är mycket mer förnuftigt. Tyvärr skickar många webbplatser fortfarande olika versioner till olika webbläsare.",
+    "proposal": "Webbläsaridentifiering är en mycket olämplig metod vid webbplatsutveckling. Det är betydligt bättre att bygga webbplatser enligt webbstandarder. Tyvärr skickar många webbplatser fortfarande olika versioner till olika webbläsare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:d7555139d335dcc2268131e3b3f2a82d:l:sv",
+    "source": "The user agent for MSIE 6 is *'Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1; SV1; .NET CLR 1.1.4322)'*",
+    "previous": "Användaragenten för MSIE 6 är *'Mozilla/4.0 (kompatibel; MSIE 6.0; Windows NT 5.1; SV1; .NET CLR 1.1.4322)'*",
+    "proposal": "The user agent for MSIE 6 is *'Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1; SV1; .NET CLR 1.1.4322)'*",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:8b48e2cd0ead21cf14679ac5529488a2:l:sv",
+    "source": "For details of more HTTP request headers, see `Quick Reference to HTTP Headers`_.",
+    "previous": "För mer information om HTTP-rubriker, se `Quick Reference to HTTP Headers`_.",
+    "proposal": "För mer information om HTTP-huvuden, se `Quick Reference to HTTP Headers`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:39dc50ffb9203361f2081f7aa6b925b8:l:sv",
+    "source": "In my case I have to use a proxy to access the internet at work. If you attempt to fetch *localhost* URLs through this proxy it blocks them. IE is set to use the proxy, which urllib picks up on. In order to test scripts with a localhost server, I have to prevent urllib from using the proxy.",
+    "previous": "I mitt fall måste jag använda en proxy för att komma åt internet på jobbet. Om du försöker hämta *localhost* webbadresser via den här proxyn blockeras de. IE är inställt på att använda proxyn, vilket urllib känner av. För att kunna testa skript med en localhost-server måste jag hindra urllib från att använda proxyn.",
+    "proposal": "I mitt fall måste jag använda en proxy för att komma åt internet på jobbet. Om du försöker hämta *localhost* webbadresser via den här proxyn blockeras de. IE är inställt på att använda proxyn, vilket urllib känner av. För att kunna testa skript med en localhost-server måste jag hindra urllib från att använda proxyn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:howto--urllib2:s:25448ca59c67ad2c7e87c4b3ce366c0e:l:sv",
+    "source": "urllib opener for SSL proxy (CONNECT method): `ASPN Cookbook Recipe <https://code.activestate.com/recipes/456195-urrlib2-opener-for-ssl-proxy-connect-method/>`_.",
+    "previous": "urllib-öppnare för SSL-proxy (CONNECT-metoden): `ASPN kokboksrecept <https://code.activestate.com/recipes/456195-urrlib2-opener-for-ssl-proxy-connect-method/>`_.",
+    "proposal": "urllib-öppnare för SSL-proxy (CONNECT-metoden): `ASPN-kokboksrecept <https://code.activestate.com/recipes/456195-urrlib2-opener-for-ssl-proxy-connect-method/>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:improve-page-nojs:s:cf7241d16a9251ceec12e2c8012ae92f:l:sv",
+    "source": "Improve a documentation page",
+    "previous": "Förbättra en dokumentationssida",
+    "proposal": "Förbättra en dokumentationssida",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:improve-page-nojs:s:85959edcb59b6993eb25f2bc1aa1d8c2:l:sv",
+    "source": "We are always interested to hear ideas about improvements to the documentation.",
+    "previous": "Vi tar alltid gärna emot förslag på förbättringar av dokumentationen.",
+    "proposal": "Vi tar alltid gärna emot förslag på förbättringar av dokumentationen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:improve-page-nojs:s:86311a5774caa5bf7d3735bf59ef7856:l:sv",
+    "source": "If the bug or suggested improvement concerns the translation of this documentation, open an issue or edit the page in `translation's repository <TRANSLATION_REPO_>`_ instead.",
+    "previous": "Om felet eller förbättringsförslaget gäller översättningen av dokumentationen kan du i stället öppna ett ärende eller redigera sidan i `översättningsarkivet <TRANSLATION_REPO_>`_.",
+    "proposal": "Om felet eller förbättringsförslaget gäller översättningen av dokumentationen kan du i stället öppna ett ärende eller redigera sidan i `översättningens kodförråd <TRANSLATION_REPO_>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:improve-page-nojs:s:accc4cf816a93f89e1d9da9fba9aadaa:l:sv",
+    "source": "You have a few ways to ask questions or suggest changes:",
+    "previous": "Du kan ställa frågor eller föreslå ändringar på flera sätt:",
+    "proposal": "Du kan ställa frågor eller föreslå ändringar på flera sätt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:improve-page-nojs:s:5fd58a4faa6f0b1ee51accf484a3fabe:l:sv",
+    "source": "You can start a discussion about the page on the Python discussion forum. This link will start a topic in the Documentation category: `New Documentation topic <https://discuss.python.org/new-topic?category=documentation>`_.",
+    "previous": "Du kan diskutera sidan i Pythons diskussionsforum. Den här länken startar ett ämne i kategorin Dokumentation: `Nytt ämne om dokumentation <https://discuss.python.org/new-topic?category=documentation>`_.",
+    "proposal": "Du kan diskutera sidan i Pythons diskussionsforum. Den här länken startar ett ämne i kategorin Dokumentation: `Nytt ämne om dokumentation <https://discuss.python.org/new-topic?category=documentation>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:improve-page-nojs:s:462b14635a899ab1bedc896c254ab2f1:l:sv",
+    "source": "You can open an issue on the Python GitHub issue tracker. This link will create a new issue with the \"docs\" label: `New docs issue <https://github.com/python/cpython/issues/new?template=documentation.yml>`_.",
+    "previous": "Du kan skapa ett ärende i Pythons ärendehanterare på GitHub. Den här länken skapar ett nytt ärende med etiketten \"docs\": `Nytt dokumentationsärende <https://github.com/python/cpython/issues/new?template=documentation.yml>`_.",
+    "proposal": "Du kan skapa ett ärende i Pythons ärendehanterare på GitHub. Den här länken skapar ett nytt ärende med etiketten \"docs\": `Nytt dokumentationsärende <https://github.com/python/cpython/issues/new?template=documentation.yml>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:improve-page:s:cf7241d16a9251ceec12e2c8012ae92f:l:sv",
+    "source": "Improve a documentation page",
+    "previous": "Förbättra en dokumentationssida",
+    "proposal": "Förbättra en dokumentationssida",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:improve-page:s:85959edcb59b6993eb25f2bc1aa1d8c2:l:sv",
+    "source": "We are always interested to hear ideas about improvements to the documentation.",
+    "previous": "Vi tar alltid gärna emot förslag på förbättringar av dokumentationen.",
+    "proposal": "Vi tar alltid gärna emot förslag på förbättringar av dokumentationen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:improve-page:s:c22cddce0acf2c484f2fb08205482ce5:l:sv",
+    "source": "You were reading \"PAGETITLE\" at `<PAGEURL>`_.  The source for that page is on `GitHub <https://github.com/python/cpython/blob/main/Doc/PAGESOURCE?plain=1>`_.",
+    "previous": "Du läste \"PAGETITLE\" på `<PAGEURL>`_. Källkoden till sidan finns på `GitHub <https://github.com/python/cpython/blob/main/Doc/PAGESOURCE?plain=1>`_.",
+    "proposal": "Du läste \"PAGETITLE\" på `<PAGEURL>`_. Källkoden till sidan finns på `GitHub <https://github.com/python/cpython/blob/main/Doc/PAGESOURCE?plain=1>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:improve-page:s:86311a5774caa5bf7d3735bf59ef7856:l:sv",
+    "source": "If the bug or suggested improvement concerns the translation of this documentation, open an issue or edit the page in `translation's repository <TRANSLATION_REPO_>`_ instead.",
+    "previous": "Om felet eller förbättringsförslaget gäller översättningen av dokumentationen kan du i stället öppna ett ärende eller redigera sidan i `översättningsarkivet <TRANSLATION_REPO_>`_.",
+    "proposal": "Om felet eller förbättringsförslaget gäller översättningen av dokumentationen kan du i stället öppna ett ärende eller redigera sidan i `översättningens kodförråd <TRANSLATION_REPO_>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:improve-page:s:accc4cf816a93f89e1d9da9fba9aadaa:l:sv",
+    "source": "You have a few ways to ask questions or suggest changes:",
+    "previous": "Du kan ställa frågor eller föreslå ändringar på flera sätt:",
+    "proposal": "Du kan ställa frågor eller föreslå ändringar på flera sätt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:improve-page:s:dfad7a968f0755a1f0ece83e5616a9e8:l:sv",
+    "source": "You can start a discussion about the page on the Python discussion forum. This link will start a pre-populated topic: `Question about page \"PAGETITLE\" <https://discuss.python.org/new-topic?category=documentation&title=Question+about+page+%22PAGETITLE%22&body=About+the+page+at+PAGEURL%3A>`_.",
+    "previous": "Du kan diskutera sidan i Pythons diskussionsforum. Länken startar ett förifyllt ämne: `Fråga om sidan \"PAGETITLE\" <https://discuss.python.org/new-topic?category=documentation&title=Question+about+page+%22PAGETITLE%22&body=About+the+page+at+PAGEURL%3A>`_.",
+    "proposal": "Du kan diskutera sidan i Pythons diskussionsforum. Länken startar ett förifyllt ämne: `Fråga om sidan \"PAGETITLE\" <https://discuss.python.org/new-topic?category=documentation&title=Question+about+page+%22PAGETITLE%22&body=About+the+page+at+PAGEURL%3A>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:improve-page:s:8f256563cc8601d92566e7a019b90931:l:sv",
+    "source": "You can open an issue on the Python GitHub issue tracker. This link will create a new pre-populated issue: `Docs: problem with page \"PAGETITLE\" <https://github.com/python/cpython/issues/new?template=documentation.yml&title=Docs%3A+problem+with+page+%22PAGETITLE%22&description=The+page+at+PAGEURL+has+a+problem%3A>`_.",
+    "previous": "Du kan skapa ett ärende i Pythons ärendehanterare på GitHub. Länken skapar ett förifyllt ärende: `Dokumentation: problem med sidan \"PAGETITLE\" <https://github.com/python/cpython/issues/new?template=documentation.yml&title=Docs%3A+problem+with+page+%22PAGETITLE%22&description=The+page+at+PAGEURL+has+a+problem%3A>`_.",
+    "proposal": "Du kan skapa ett ärende i Pythons ärendehanterare på GitHub. Länken skapar ett förifyllt ärende: `Dokumentation: problem med sidan \"PAGETITLE\" <https://github.com/python/cpython/issues/new?template=documentation.yml&title=Docs%3A+problem+with+page+%22PAGETITLE%22&description=The+page+at+PAGEURL+has+a+problem%3A>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:improve-page:s:80f5f2d288cb1984f9af4305f7aaa282:l:sv",
+    "source": "You can `edit the page on GitHub <https://github.com/python/cpython/blob/main/Doc/PAGESOURCE?plain=1>`_ to open a pull request and begin the contribution process.",
+    "previous": "Du kan `redigera sidan på GitHub <https://github.com/python/cpython/blob/main/Doc/PAGESOURCE?plain=1>`_ för att skapa en pull request och inleda bidragsprocessen.",
+    "proposal": "Du kan `redigera sidan på GitHub <https://github.com/python/cpython/blob/main/Doc/PAGESOURCE?plain=1>`_ för att skapa en pullbegäran och inleda bidragsprocessen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
