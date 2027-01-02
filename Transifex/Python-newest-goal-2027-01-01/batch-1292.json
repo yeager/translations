@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:c6a6f20a4e3e0147312e0015103dc799:l:sv",
+    "source": "The :class:`object` class itself does not provide these methods.",
+    "previous": "Klassen :class:`object` i sig tillhandahåller inte dessa metoder.",
+    "proposal": "Klassen :class:`object` i sig tillhandahåller inte dessa metoder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:d8869291686bad1fc907e36b5ae86643:l:sv",
+    "source": "Must return an *asynchronous iterator* object.",
+    "previous": "Måste returnera ett *asynkront iterator*-objekt.",
+    "proposal": "Måste returnera ett *asynkront iteratorobjekt*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:8f1a018dfd8d91a10cca97067f2e204a:l:sv",
+    "source": "Must return an *awaitable* resulting in a next value of the iterator.  Should raise a :exc:`StopAsyncIteration` error when the iteration is over.",
+    "previous": "Måste returnera en *awaitable* som resulterar i ett nästa värde för iteratorn.  Bör ge upphov till ett :exc:`StopAsyncIteration`\\-fel när iterationen är över.",
+    "proposal": "Måste returnera ett *objekt som kan inväntas* och som ger nästa värde från iteratorn. Bör ge upphov till ett :exc:`StopAsyncIteration`-undantag när iterationen är över.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:e34b0d2c62cf1a1f97317a947d2bcfd7:l:sv",
+    "source": "An example of an asynchronous iterable object::",
+    "previous": "Ett exempel på ett asynkront iterabelt objekt::",
+    "proposal": "Ett exempel på ett asynkront iterabelt objekt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:27c108312706f595d2fc1ad16fbc4923:l:sv",
+    "source": "class Reader:\n    async def readline(self):\n        ...\n\n    def __aiter__(self):\n        return self\n\n    async def __anext__(self):\n        val = await self.readline()\n        if val == b'':\n            raise StopAsyncIteration\n        return val",
+    "previous": "class Reader:\n    async def readline(self):\n        ...\n\n    def __aiter__(self):\n        return self\n\n    async def __anext__(self):\n        val = await self.readline()\n        if val == b'':\n            raise StopAsyncIteration\n        return val",
+    "proposal": "class Reader:\n    async def readline(self):\n        ...\n\n    def __aiter__(self):\n        return self\n\n    async def __anext__(self):\n        val = await self.readline()\n        if val == b'':\n            raise StopAsyncIteration\n        return val",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:e3a651229278683d511fa643f32f14a7:l:sv",
+    "source": "Prior to Python 3.7, :meth:`~object.__aiter__` could return an *awaitable* that would resolve to an :term:`asynchronous iterator <asynchronous iterator>`.",
+    "previous": "Före Python 3.7 kunde :meth:`~object.__aiter__` returnera en *awaitable* som skulle lösas till en :term:`asynkron iterator <asynchronous iterator>`.",
+    "proposal": "Före Python 3.7 kunde :meth:`~object.__aiter__` returnera ett *objekt som kan inväntas* och som skulle ge en :term:`asynkron iterator <asynchronous iterator>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:48c62e016cd77155be1166cfcb9fa502:l:sv",
+    "source": "Starting with Python 3.7, :meth:`~object.__aiter__` must return an asynchronous iterator object.  Returning anything else will result in a :exc:`TypeError` error.",
+    "previous": "Från och med Python 3.7 måste :meth:`~object.__aiter__` returnera ett asynkront iteratorobjekt.  Om något annat returneras kommer det att resultera i ett :exc:`TypeError`\\-fel.",
+    "proposal": "Från och med Python 3.7 måste :meth:`~object.__aiter__` returnera ett asynkront iteratorobjekt.  Om något annat returneras kommer det att resultera i ett :exc:`TypeError`\\-fel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:da385c68212c07ccc5afb99e42716d55:l:sv",
+    "source": "Asynchronous Context Managers",
+    "previous": "Asynkrona kontexthanterare",
+    "proposal": "Asynkrona kontexthanterare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:3e8ff606929ec1f8e4b99fe3b99ddcdf:l:sv",
+    "source": "An *asynchronous context manager* is a *context manager* that is able to suspend execution in its ``__aenter__`` and ``__aexit__`` methods.",
+    "previous": "En *asynkron kontexthanterare* är en *kontexthanterare* som kan avbryta exekveringen i sina metoder ``__aenter__`` och ``__aexit__``.",
+    "proposal": "En *asynkron kontexthanterare* är en *kontexthanterare* som kan pausa körningen i sina metoder ``__aenter__`` och ``__aexit__``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:a1d2ee15306dea998fe5b0df5c63e10f:l:sv",
+    "source": "Asynchronous context managers can be used in an :keyword:`async with` statement.",
+    "previous": "Asynkrona kontexthanterare kan användas i en :keyword:`async with`\\-sats.",
+    "proposal": "Asynkrona kontexthanterare kan användas i en :keyword:`async with`\\-sats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:2d4d3b097c48230811ae836a627b123d:l:sv",
+    "source": "Semantically similar to :meth:`~object.__enter__`, the only difference being that it must return an *awaitable*.",
+    "previous": "Semantiskt lik :meth:`~object.__enter__`, den enda skillnaden är att den måste returnera en *awaitable*.",
+    "proposal": "Liknar :meth:`~object.__enter__` till sin innebörd, men måste returnera ett *objekt som kan inväntas*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:f98ca81adcb31d4d2bc9476690b1810b:l:sv",
+    "source": "Semantically similar to :meth:`~object.__exit__`, the only difference being that it must return an *awaitable*.",
+    "previous": "Semantiskt lik :meth:`~object.__exit__`, den enda skillnaden är att den måste returnera en *awaitable*.",
+    "proposal": "Liknar :meth:`~object.__exit__` till sin innebörd, men måste returnera ett *objekt som kan inväntas*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:c144780603566b020a0e7db6532e4fb3:l:sv",
+    "source": "An example of an asynchronous context manager class::",
+    "previous": "Ett exempel på en asynkron kontexthanteringsklass::",
+    "proposal": "Ett exempel på en asynkron kontexthanterarklass::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:f9612a5844267f6ed739df1d8ca5cfb7:l:sv",
+    "source": "class AsyncContextManager:\n    async def __aenter__(self):\n        await log('entering context')\n\n    async def __aexit__(self, exc_type, exc, tb):\n        await log('exiting context')",
+    "previous": "class AsyncContextManager:\n    async def __aenter__(self):\n        await log('entering context')\n\n    async def __aexit__(self, exc_type, exc, tb):\n        await log('exiting context')",
+    "proposal": "class AsyncContextManager:\n    async def __aenter__(self):\n        await log('entering context')\n\n    async def __aexit__(self, exc_type, exc, tb):\n        await log('exiting context')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:3af7e1ce56b52e3a2d2c7f9034b33769:l:sv",
+    "source": "Footnotes",
+    "previous": "Fotnoter",
+    "proposal": "Fotnoter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:312a62c86843a20bd16de1054b6e0963:l:sv",
+    "source": "It *is* possible in some cases to change an object's type, under certain controlled conditions. It generally isn't a good idea though, since it can lead to some very strange behaviour if it is handled incorrectly.",
+    "previous": "Det *är* möjligt att i vissa fall ändra ett objekts typ, under vissa kontrollerade förhållanden. Det är dock i allmänhet ingen bra idé, eftersom det kan leda till mycket konstiga beteenden om det hanteras felaktigt.",
+    "proposal": "Det *är* möjligt att i vissa fall ändra ett objekts typ, under vissa kontrollerade förhållanden. Det är dock i allmänhet ingen bra idé, eftersom det kan leda till ett mycket märkligt beteende om det hanteras felaktigt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:e801aa235ed69ee7a6b37ec067f2b5f6:l:sv",
+    "source": "The :meth:`~object.__hash__`, :meth:`~object.__iter__`, :meth:`~object.__reversed__`, :meth:`~object.__contains__`, :meth:`~object.__class_getitem__` and :meth:`~os.PathLike.__fspath__` methods have special handling for this. Others will still raise a :exc:`TypeError`, but may do so by relying on the behavior that ``None`` is not callable.",
+    "previous": "Metoderna :meth:`~object.__hash__`, :meth:`~object.__iter__`, :meth:`~object.__reversed__`, :meth:`~object.__contains__`, :meth:`~object.__class_getitem__` och :meth:`~os.PathLike.__fspath__` har särskild hantering för detta. Andra kommer fortfarande att ge upphov till ett :exc:`TypeError`, men kan göra det genom att förlita sig på beteendet att ``None`` inte är anropbart.",
+    "proposal": "Metoderna :meth:`~object.__hash__`, :meth:`~object.__iter__`, :meth:`~object.__reversed__`, :meth:`~object.__contains__`, :meth:`~object.__class_getitem__` och :meth:`~os.PathLike.__fspath__` har särskild hantering för detta. Andra kommer fortfarande att ge upphov till ett :exc:`TypeError`, men kan göra det genom att förlita sig på beteendet att ``None`` inte är anropbart.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:c7e530d4876d49784eb9be0b325199b7:l:sv",
+    "source": "\"Does not support\" here means that the class has no such method, or the method returns :data:`NotImplemented`.  Do not set the method to ``None`` if you want to force fallback to the right operand's reflected method—that will instead have the opposite effect of explicitly *blocking* such fallback.",
+    "previous": "\"Stöder inte\" betyder här att klassen inte har någon sådan metod, eller att metoden returnerar :data:`NotImplemented`.  Sätt inte metoden till ``None`` om du vill tvinga fram fallback till den högra operandens reflekterade metod - det kommer istället att ha motsatt effekt att explicit *blockera* sådan fallback.",
+    "proposal": "\"Stöder inte\" betyder här att klassen inte har någon sådan metod, eller att metoden returnerar :data:`NotImplemented`.  Sätt inte metoden till ``None`` om du vill tvinga fram fallback till den högra operandens reflekterade metod - det kommer istället att ha motsatt effekt att explicit *blockera* sådan fallback.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:ee7f41498dce12661d62339298ce69f6:l:sv",
+    "source": "For operands of the same type, it is assumed that if the non-reflected method (such as :meth:`~object.__add__`) fails then the operation is not supported, which is why the reflected method is not called.",
+    "previous": "För operander av samma typ antas det att om den icke-reflekterade metoden (t.ex. :meth:`~object.__add__`) misslyckas stöds inte operationen, varför den reflekterade metoden inte anropas.",
+    "proposal": "För operander av samma typ antas det att om den icke-reflekterade metoden (t.ex. :meth:`~object.__add__`) misslyckas stöds inte operationen, varför den reflekterade metoden inte anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:d4c4a6205ba2a85d97418939d719993e:l:sv",
+    "source": "If the right operand's type is a subclass of the left operand's type, the reflected method having precedence allows subclasses to override their ancestors' operations.",
+    "previous": "Om den högra operandens typ är en subklass av den vänstra operandens typ, har den reflekterade metoden företräde, vilket gör att subklasser kan åsidosätta sina förfäders operationer.",
+    "proposal": "Om den högra operandens typ är en subklass av den vänstra operandens typ, har den reflekterade metoden företräde, vilket gör att subklasser kan åsidosätta sina basklassers operationer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:c8484f330617a99db0e71d65e9ccbb92:l:sv",
+    "source": "object",
+    "previous": "objekt",
+    "proposal": "objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:7a8153f7dc0f57d2f3462710d97d00cb:l:sv",
+    "source": "data",
+    "previous": "data",
+    "proposal": "data",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:1273d5bb0928f3dfeb3acb16b59975c9:l:sv",
+    "source": "built-in function",
+    "previous": "inbyggd funktion",
+    "proposal": "inbyggd funktion",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:db2f7cf2f8d7bbec9222372327e4bed5:l:sv",
+    "source": "id",
+    "previous": "id",
+    "proposal": "id",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:3190100143eef75fa97ee36e98fa3f8b:l:sv",
+    "source": "type",
+    "previous": "typ",
+    "proposal": "typ",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:b220d75e8d36250845b6307e85062f7a:l:sv",
+    "source": "identity of an object",
+    "previous": "identitet för ett objekt",
+    "proposal": "identitet för ett objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:c6f72324fd85369ff66273296a32f9ee:l:sv",
+    "source": "value of an object",
+    "previous": "värdet av ett objekt",
+    "proposal": "värde hos ett objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:0060ea7ac902a48e358aceb5228925d7:l:sv",
+    "source": "type of an object",
+    "previous": "typ av ett objekt",
+    "proposal": "typ av ett objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:15148ae0789277c14c8348bb18fdf67e:l:sv",
+    "source": "mutable object",
+    "previous": "föränderligt objekt",
+    "proposal": "föränderligt objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:cab9ff5073898200b7d48c0eb82de279:l:sv",
+    "source": "immutable object",
+    "previous": "oföränderligt objekt",
+    "proposal": "oföränderligt objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:b6cea06600e12c378cc131cc03cb97a3:l:sv",
+    "source": "garbage collection",
+    "previous": "skräpsamlare",
+    "proposal": "skräpinsamling",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:856dcecdf85e9bfb971875564a3f94ab:l:sv",
+    "source": "reference counting",
+    "previous": "referensräkning",
+    "proposal": "referensräkning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:a29112a8bde265d1ddcb3c04d130381f:l:sv",
+    "source": "unreachable object",
+    "previous": "oåtkomligt objekt",
+    "proposal": "oåtkomligt objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:c852e169996b5e373fb041538cb7abe1:l:sv",
+    "source": "container",
+    "previous": "behållare",
+    "proposal": "behållare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:41732394b783b44c9f753dfa4b2e2600:l:sv",
+    "source": "hierarchy",
+    "previous": "hierarki",
+    "proposal": "hierarki",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:9735d46aec89b0bec316d643138c9b17:l:sv",
+    "source": "extension",
+    "previous": "tillägg",
+    "proposal": "tillägg",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:de9aaf3e8231034a063d2a3bbce1003a:l:sv",
+    "source": "module",
+    "previous": "modul",
+    "proposal": "modul",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:d7aa32b0c582222819b91c8e0ccca765:l:sv",
+    "source": "C",
+    "previous": "C",
+    "proposal": "Asynkrona iteratorer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:2b3e8c387adc1cff765e605ad25a47fb:l:sv",
+    "source": "language",
+    "previous": "språk",
+    "proposal": "språk",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:b04d51efd065dfd24c9a1aa2e84ed611:l:sv",
+    "source": "attribute",
+    "previous": "attribut",
+    "proposal": "attribut",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
