@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:b549bff4040450854fd22e77cc3b56ef:l:sv",
+    "source": "Character Encodings",
+    "previous": "Kodning av tecken",
+    "proposal": "Kodning av tecken",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:13fc17f8ec943a0b529366e2bdc3cc18:l:sv",
+    "source": "The RFC requires that JSON be represented using either UTF-8, UTF-16, or UTF-32, with UTF-8 being the recommended default for maximum interoperability.",
+    "previous": "RFC kräver att JSON representeras med antingen UTF-8, UTF-16 eller UTF-32, där UTF-8 är den rekommenderade standardversionen för maximal interoperabilitet.",
+    "proposal": "RFC:n kräver att JSON representeras med UTF-8, UTF-16 eller UTF-32. UTF-8 rekommenderas som standard för maximal interoperabilitet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:f187993e0b33532ab800ab16a01d0923:l:sv",
+    "source": "Other than the *ensure_ascii* parameter, this module is defined strictly in terms of conversion between Python objects and :class:`Unicode strings <str>`, and thus does not otherwise directly address the issue of character encodings.",
+    "previous": "Förutom parametern *ensure_ascii* definieras den här modulen strikt i termer av konvertering mellan Python-objekt och :class:`Unicode-strängar <str>`, och tar därför inte direkt upp frågan om teckenkodning.",
+    "proposal": "Med undantag för parametern *ensure_ascii* definieras modulen strikt i termer av konvertering mellan Python-objekt och :class:`Unicode-strängar <str>` och behandlar därför i övrigt inte teckenkodningar direkt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:9747a1df6f6a6c16b554b71c57f5f737:l:sv",
+    "source": "The RFC prohibits adding a byte order mark (BOM) to the start of a JSON text, and this module's serializer does not add a BOM to its output. The RFC permits, but does not require, JSON deserializers to ignore an initial BOM in their input.  This module's deserializer raises a :exc:`ValueError` when an initial BOM is present.",
+    "previous": "Enligt RFC är det förbjudet att lägga till en byteordermark (BOM) i början av en JSON-text, och den här modulens serialiserare lägger inte till någon BOM i utdata. RFC tillåter, men kräver inte, att JSON-deserialiserare ignorerar en initial BOM i sin indata.  Den här modulens deserialiserare ger upphov till ett :exc:`ValueError` när en initial BOM finns.",
+    "proposal": "RFC:n förbjuder att ett byteordningsmärke (BOM) läggs till i början av en JSON-text, och modulens serialiserare lägger inte till något BOM i sina utdata. RFC:n tillåter, men kräver inte, att JSON-deserialiserare ignorerar ett inledande BOM i sina indata. Modulens deserialiserare höjer :exc:`ValueError` när ett inledande BOM förekommer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:029d3c15661c658568097a268011a9e8:l:sv",
+    "source": "The RFC does not explicitly forbid JSON strings which contain byte sequences that don't correspond to valid Unicode characters (e.g. unpaired UTF-16 surrogates), but it does note that they may cause interoperability problems. By default, this module accepts and outputs (when present in the original :class:`str`) code points for such sequences.",
+    "previous": "RFC förbjuder inte uttryckligen JSON-strängar som innehåller byte-sekvenser som inte motsvarar giltiga Unicode-tecken (t.ex. oparade UTF-16-surrogat), men noterar att de kan orsaka problem med interoperabilitet. Som standard accepterar och matar den här modulen ut (när de finns i den ursprungliga :class:`str`) kodpunkter för sådana sekvenser.",
+    "proposal": "RFC:n förbjuder inte uttryckligen JSON-strängar som innehåller bytesekvenser som inte motsvarar giltiga Unicode-tecken, till exempel oparade UTF-16-surrogat, men påpekar att de kan orsaka interoperabilitetsproblem. Som standard accepterar och matar modulen ut kodpunkter för sådana sekvenser när de förekommer i det ursprungliga :class:`str`-objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:dcd890ddd6f91c97a81f9a5b6bb072ec:l:sv",
+    "source": "Infinite and NaN Number Values",
+    "previous": "Oändliga och NaN-talvärden",
+    "proposal": "Oändliga och NaN-talvärden",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:deddc2673930cc46eda665e5eb9116af:l:sv",
+    "source": "The RFC does not permit the representation of infinite or NaN number values. Despite that, by default, this module accepts and outputs ``Infinity``, ``-Infinity``, and ``NaN`` as if they were valid JSON number literal values::",
+    "previous": "RFC tillåter inte representation av oändliga eller NaN-talvärden. Trots detta accepterar och matar den här modulen som standard ut ``Infinity``, ``\\-Infinity`` och ``NaN`` som om de vore giltiga JSON-numeriska bokstavliga värden::",
+    "proposal": "RFC:n tillåter inte representation av oändliga tal eller NaN. Trots det accepterar och matar modulen som standard ut ``Infinity``, ``-Infinity`` och ``NaN`` som om de vore giltiga JSON-tallitteraler::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:e0d0185b6c621fb49a1cf83550f7f522:l:sv",
+    "source": ">>> # Neither of these calls raises an exception, but the results are not valid JSON\n>>> json.dumps(float('-inf'))\n'-Infinity'\n>>> json.dumps(float('nan'))\n'NaN'\n>>> # Same when deserializing\n>>> json.loads('-Infinity')\n-inf\n>>> json.loads('NaN')\nnan",
+    "previous": ">>> # Neither of these calls raises an exception, but the results are not valid JSON\n>>> json.dumps(float('-inf'))\n'-Infinity'\n>>> json.dumps(float('nan'))\n'NaN'\n>>> # Same when deserializing\n>>> json.loads('-Infinity')\n-inf\n>>> json.loads('NaN')\nnan",
+    "proposal": ">>> # Neither of these calls raises an exception, but the results are not valid JSON\n>>> json.dumps(float('-inf'))\n'-Infinity'\n>>> json.dumps(float('nan'))\n'NaN'\n>>> # Same when deserializing\n>>> json.loads('-Infinity')\n-inf\n>>> json.loads('NaN')\nnan",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:c963e015e6fcc55492578624b97d3aa1:l:sv",
+    "source": "In the serializer, the *allow_nan* parameter can be used to alter this behavior.  In the deserializer, the *parse_constant* parameter can be used to alter this behavior.",
+    "previous": "I serializern kan parametern *allow_nan* användas för att ändra detta beteende.  I deserializern kan parametern *parse_constant* användas för att ändra detta beteende.",
+    "proposal": "I serialiseraren kan parametern *allow_nan* användas för att ändra detta beteende. I deserialiseraren kan parametern *parse_constant* användas för att ändra det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:f746d3c6f21abe4efb2c1432b4868cae:l:sv",
+    "source": "Repeated Names Within an Object",
+    "previous": "Upprepade namn inom ett objekt",
+    "proposal": "Upprepade namn inom ett objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:609225c42c3bef832a2a319f462f4fb6:l:sv",
+    "source": "The RFC specifies that the names within a JSON object should be unique, but does not mandate how repeated names in JSON objects should be handled.  By default, this module does not raise an exception; instead, it ignores all but the last name-value pair for a given name::",
+    "previous": "RFC anger att namnen i ett JSON-objekt ska vara unika, men anger inte hur upprepade namn i JSON-objekt ska hanteras.  Som standard ger den här modulen inte upphov till något undantag, utan ignorerar alla utom det sista namn-värdeparet för ett givet namn::",
+    "proposal": "RFC:n anger att namnen i ett JSON-objekt bör vara unika, men föreskriver inte hur upprepade namn ska hanteras. Som standard höjer modulen inget undantag utan ignorerar alla utom det sista namn-värdeparet för ett visst namn::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:470929c42297fcfb3a0f7a9b2814ca6a:l:sv",
+    "source": "The *object_pairs_hook* parameter can be used to alter this behavior.",
+    "previous": "Parametern *object_pairs_hook* kan användas för att ändra detta beteende.",
+    "proposal": "Parametern *object_pairs_hook* kan användas för att ändra detta beteende.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:93b0d23384231d38578548e0ecc5e8a1:l:sv",
+    "source": "Top-level Non-Object, Non-Array Values",
+    "previous": "Värden på högsta nivå som inte är objekt eller arrayer",
+    "proposal": "Värden på högsta nivå som inte är objekt eller arrayer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:9f5608f6781dddd1f56a1832104f6d58:l:sv",
+    "source": "The old version of JSON specified by the obsolete :rfc:`4627` required that the top-level value of a JSON text must be either a JSON object or array (Python :class:`dict` or :class:`list`), and could not be a JSON null, boolean, number, or string value.  :rfc:`7159` removed that restriction, and this module does not and has never implemented that restriction in either its serializer or its deserializer.",
+    "previous": "Den gamla versionen av JSON som specificeras av den föråldrade :rfc:`4627` krävde att toppnivåvärdet för en JSON-text måste vara antingen ett JSON-objekt eller en array (Python :class:`dict` eller :class:`list`), och kunde inte vara ett JSON null-, boolean-, nummer- eller strängvärde. :rfc:`7159` tog bort den begränsningen, och den här modulen implementerar inte och har aldrig implementerat den begränsningen i varken dess serializer eller dess deserializer.",
+    "proposal": "Den äldre versionen av JSON som specificeras i den föråldrade :rfc:`4627` krävde att värdet på högsta nivå i en JSON-text var antingen ett JSON-objekt eller en array (Python :class:`dict` eller :class:`list`). Det fick inte vara JSON-värdet null, ett booleskt värde, ett tal eller en sträng. :rfc:`7159` tog bort begränsningen, och modulen har aldrig tillämpat den i vare sig sin serialiserare eller sin deserialiserare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:c18f04c9577a8c820b9a469d3703858f:l:sv",
+    "source": "Regardless, for maximum interoperability, you may wish to voluntarily adhere to the restriction yourself.",
+    "previous": "För att uppnå maximal interoperabilitet kan det dock vara bra om du själv frivilligt följer begränsningen.",
+    "proposal": "För att uppnå maximal interoperabilitet kan det dock vara bra om du själv frivilligt följer begränsningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:58f8b9e5c096d7547637c2c772de03a1:l:sv",
+    "source": "Implementation Limitations",
+    "previous": "Begränsningar i genomförandet",
+    "proposal": "Begränsningar i implementationen",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:0273a9f4c0c17294dc714e9fb9143829:l:sv",
+    "source": "Some JSON deserializer implementations may set limits on:",
+    "previous": "Vissa implementeringar av JSON-deserializer kan sätta gränser för:",
+    "proposal": "Vissa implementeringar av JSON-deserializer kan sätta gränser för:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:30b01005068585076bc5ae4ba1a8f8ad:l:sv",
+    "source": "the size of accepted JSON texts",
+    "previous": "storleken på accepterade JSON-texter",
+    "proposal": "storleken på accepterade JSON-texter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:5a34cb0b47b1b08ec0f098851cc46427:l:sv",
+    "source": "the maximum level of nesting of JSON objects and arrays",
+    "previous": "den maximala nivån för nestning av JSON-objekt och matriser",
+    "proposal": "den maximala nästlingsnivån för JSON-objekt och arrayer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:d8550b8c1c9c61aa4e3371a89e793748:l:sv",
+    "source": "the range and precision of JSON numbers",
+    "previous": "intervall och precision för JSON-tal",
+    "proposal": "intervall och precision för JSON-tal",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:f073b056e1ea8c07a6dacf964cf66b13:l:sv",
+    "source": "the content and maximum length of JSON strings",
+    "previous": "innehåll och maximal längd för JSON-strängar",
+    "proposal": "innehåll och maximal längd för JSON-strängar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:3b08488e2e919780f8b2f08300839112:l:sv",
+    "source": "This module does not impose any such limits beyond those of the relevant Python datatypes themselves or the Python interpreter itself.",
+    "previous": "Denna modul inför inte några sådana begränsningar utöver de som gäller för de relevanta Python-datatyperna själva eller Python-tolken själv.",
+    "proposal": "Modulen inför inga sådana begränsningar utöver dem som gäller för de berörda datatyperna i Python eller för Python-tolken själv.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:4fe2da1815d1b9238f790a5badbdaeff:l:sv",
+    "source": "When serializing to JSON, beware any such limitations in applications that may consume your JSON.  In particular, it is common for JSON numbers to be deserialized into IEEE 754 double precision numbers and thus subject to that representation's range and precision limitations.  This is especially relevant when serializing Python :class:`int` values of extremely large magnitude, or when serializing instances of \"exotic\" numerical types such as :class:`decimal.Decimal`.",
+    "previous": "När du serialiserar till JSON bör du vara uppmärksam på sådana begränsningar i applikationer som kan konsumera din JSON.  I synnerhet är det vanligt att JSON-tal deserialiseras till IEEE 754-tal med dubbel precision och därmed omfattas av den representationens begränsningar för intervall och precision.  Detta är särskilt relevant vid serialisering av Python :class:`int`\\-värden av extremt stor magnitud, eller vid serialisering av instanser av \"exotiska\" numeriska typer som :class:`decimal.Decimal`.",
+    "proposal": "När du serialiserar till JSON bör du tänka på sådana begränsningar i de program som kan komma att läsa dina JSON-data. JSON-tal deserialiseras till exempel ofta till IEEE 754-tal med dubbel precision och omfattas då av representationens intervall- och precisionsbegränsningar. Detta är särskilt relevant vid serialisering av Python-värden av typen :class:`int` med extremt stor magnitud eller av instanser av ”exotiska” numeriska typer som :class:`decimal.Decimal`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:acfd66d2986c76d39a2ea1ebdda38093:l:sv",
+    "source": "Command-line interface",
+    "previous": "Kommandoradsgränssnitt",
+    "proposal": "Kommandoradsgränssnitt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:5b371202e12a5973a1318f4ea40d1dbe:l:sv",
+    "source": "**Source code:** :source:`Lib/json/tool.py`",
+    "previous": "**Källkod:** :source:`Lib/json/tool.py`",
+    "proposal": "**Källkod:** :source:`Lib/json/tool.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:b523033a9a180e7c508c61498a8c99e2:l:sv",
+    "source": "If the optional ``infile`` and ``outfile`` arguments are not specified, :data:`sys.stdin` and :data:`sys.stdout` will be used respectively:",
+    "previous": "Om de valfria argumenten ``infile`` och ``outfile`` inte anges, används :data:`sys.stdin` respektive :data:`sys.stdout`:",
+    "proposal": "Om de valfria argumenten ``infile`` och ``outfile`` inte anges, används :data:`sys.stdin` respektive :data:`sys.stdout`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:1666161ee4c0f4b7515c1afb29f0adf3:l:sv",
+    "source": "$ echo '{\"json\": \"obj\"}' | python -m json\n{\n    \"json\": \"obj\"\n}\n$ echo '{1.2:3.4}' | python -m json\nExpecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+    "previous": "$ echo '{\"json\": \"obj\"}' | python -m json\n{\n    \"json\": \"obj\"\n}\n$ echo '{1.2:3.4}' | python -m json\nExpecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+    "proposal": "$ echo '{\"json\": \"obj\"}' | python -m json\n{\n    \"json\": \"obj\"\n}\n$ echo '{1.2:3.4}' | python -m json\nExpecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:eb7df885fb8256b8d5011623ed5e7128:l:sv",
+    "source": "The output is now in the same order as the input. Use the :option:`--sort-keys` option to sort the output of dictionaries alphabetically by key.",
+    "previous": "Utdata är nu i samma ordning som indata. Använd alternativet :option:`\\--sort-keys` för att sortera utdata från ordböcker alfabetiskt efter nyckel.",
+    "proposal": "Utdata har nu samma ordning som indata. Använd alternativet :option:`--sort-keys` för att sortera utdata från ordböcker alfabetiskt efter nyckel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:246987c0c72bf6a8bf8bc3ad82509f74:l:sv",
+    "source": "Command-line options",
+    "previous": "Alternativ för kommandoraden",
+    "proposal": "Alternativ för kommandoraden",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:07e3f6146ca5e56999aa26a3da963a9d:l:sv",
+    "source": "The JSON file to be validated or pretty-printed:",
+    "previous": "Den JSON-fil som ska valideras eller skrivas ut:",
+    "proposal": "Den JSON-fil som ska valideras eller skrivas ut med formatering:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:6fff1b5cb20ab7f44dd4d5dd0872ced3:l:sv",
+    "source": "$ python -m json mp_films.json\n[\n    {\n        \"title\": \"And Now for Something Completely Different\",\n        \"year\": 1971\n    },\n    {\n        \"title\": \"Monty Python and the Holy Grail\",\n        \"year\": 1975\n    }\n]",
+    "previous": "$ python -m json mp_films.json\n[\n    {\n        \"title\": \"And Now for Something Completely Different\",\n        \"year\": 1971\n    },\n    {\n        \"title\": \"Monty Python and the Holy Grail\",\n        \"year\": 1975\n    }\n]",
+    "proposal": "$ python -m json mp_films.json\n[\n    {\n        \"title\": \"And Now for Something Completely Different\",\n        \"year\": 1971\n    },\n    {\n        \"title\": \"Monty Python and the Holy Grail\",\n        \"year\": 1975\n    }\n]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:337769bdece02a72f595370e38e3491a:l:sv",
+    "source": "If *infile* is not specified, read from :data:`sys.stdin`.",
+    "previous": "Om *infile* inte anges, läs från :data:`sys.stdin`.",
+    "proposal": "Om *infile* inte anges, läs från :data:`sys.stdin`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:e18349f4568d9499d1120f15015c368c:l:sv",
+    "source": "Write the output of the *infile* to the given *outfile*. Otherwise, write it to :data:`sys.stdout`.",
+    "previous": "Skriver utdata från *infile* till den angivna *outfile*. I annat fall skrivs den till :data:`sys.stdout`.",
+    "proposal": "Skriver utdata från *infile* till den angivna *outfile*. I annat fall skrivs den till :data:`sys.stdout`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:26df2f96e9820006078297344761fe76:l:sv",
+    "source": "Sort the output of dictionaries alphabetically by key.",
+    "previous": "Sortera utdata från ordböcker alfabetiskt efter nyckel.",
+    "proposal": "Sortera utdata från ordböcker alfabetiskt efter nyckel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:c20647c656ee258f0336eb024cd284df:l:sv",
+    "source": "Disable escaping of non-ascii characters, see :func:`json.dumps` for more information.",
+    "previous": "Inaktivera escaping av icke-ascii-tecken, se :func:`json.dumps` för mer information.",
+    "proposal": "Inaktivera specialteckenkodning för tecken utanför ASCII. Se :func:`json.dumps` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:b319c74254d30b4246f5e6c9929b8f0c:l:sv",
+    "source": "Parse every input line as separate JSON object.",
+    "previous": "Parsa varje inmatningsrad som ett separat JSON-objekt.",
+    "proposal": "Tolka varje indatarad som ett separat JSON-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:0f124c53c36f6adcb8b46145c9b3ffe6:l:sv",
+    "source": "Mutually exclusive options for whitespace control.",
+    "previous": "Ömsesidigt uteslutande alternativ för kontroll av blanksteg.",
+    "proposal": "Ömsesidigt uteslutande alternativ för kontroll av blanksteg.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:d405c33193cc172a7bce5ce607abf73f:l:sv",
+    "source": "Show the help message.",
+    "previous": "Visa hjälpmeddelandet.",
+    "proposal": "Visa hjälpmeddelandet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:3af7e1ce56b52e3a2d2c7f9034b33769:l:sv",
+    "source": "Footnotes",
+    "previous": "Fotnoter",
+    "proposal": "Fotnoter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--json:s:f91cb0c44b96f8152720e72bc6e95c46:l:sv",
+    "source": "As noted in `the errata for RFC 7159 <https://www.rfc-editor.org/errata_search.php?rfc=7159>`_, JSON permits literal U+2028 (LINE SEPARATOR) and U+2029 (PARAGRAPH SEPARATOR) characters in strings, whereas JavaScript (as of ECMAScript Edition 5.1) does not.",
+    "previous": "Såsom anges i `the errata for RFC 7159 <https://www.rfc-editor.org/errata_search.php?rfc=7159>`_, tillåter JSON bokstavliga U+2028 (LINE SEPARATOR) och U+2029 (PARAGRAPH SEPARATOR) tecken i strängar, medan JavaScript (från och med ECMAScript Edition 5.1) inte gör det.",
+    "proposal": "Som anges i `rättelserna till RFC 7159 <https://www.rfc-editor.org/errata_search.php?rfc=7159>`_ tillåter JSON tecknen U+2028 (LINE SEPARATOR) och U+2029 (PARAGRAPH SEPARATOR) direkt i strängar, medan JavaScript (från och med ECMAScript Edition 5.1) inte gör det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
