@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:65ae08be429f5937275a1f12f6e3cb45:l:sv",
+    "source": "Tuple comparison breaks for (priority, task) pairs if the priorities are equal and the tasks do not have a default comparison order.",
+    "previous": "Tupeljämförelsen bryts för (prioritet, uppgift)-par om prioriteringarna är lika och uppgifterna inte har en standardjämförelseordning.",
+    "proposal": "Jämförelsen av tupler av formen (prioritet, uppgift) misslyckas om prioriteterna är lika och uppgifterna saknar en standardordning för jämförelser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:1707d6f29f40d228c4d2ccd441e4cb68:l:sv",
+    "source": "If the priority of a task changes, how do you move it to a new position in the heap?",
+    "previous": "Om prioriteten för en uppgift ändras, hur flyttar du den till en ny position i högen?",
+    "proposal": "Om en uppgifts prioritet ändras, hur flyttar du den till en ny position i heapen?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:c540996c0504e615b7f6f41c51521caa:l:sv",
+    "source": "Or if a pending task needs to be deleted, how do you find it and remove it from the queue?",
+    "previous": "Eller om en väntande uppgift behöver raderas, hur hittar du den och tar bort den från kön?",
+    "proposal": "Eller om en väntande uppgift behöver raderas, hur hittar du den och tar bort den från kön?",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:54bbb8379108ec72d4caada1c9c30dc4:l:sv",
+    "source": "A solution to the first two challenges is to store entries as 3-element list including the priority, an entry count, and the task.  The entry count serves as a tie-breaker so that two tasks with the same priority are returned in the order they were added. And since no two entry counts are the same, the tuple comparison will never attempt to directly compare two tasks.",
+    "previous": "En lösning på de två första utmaningarna är att lagra poster som en lista med tre element, inklusive prioriteten, ett antal poster och uppgiften.  Entry count fungerar som en tie-breaker så att två uppgifter med samma prioritet returneras i den ordning de lades till. Och eftersom ingen posträkning är den andra lik kommer tuple-jämförelsen aldrig att försöka jämföra två uppgifter direkt.",
+    "proposal": "En lösning på de två första problemen är att lagra poster som listor med tre element, prioritet, ett löpnummer och uppgiften. Löpnumret avgör ordningen när två uppgifter har samma prioritet, så att de returneras i den ordning de lades till. Eftersom inga två löpnummer är lika försöker tupeljämförelsen aldrig jämföra två uppgifter direkt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:3e18720900940ebca3a5465c7b604858:l:sv",
+    "source": "Another solution to the problem of non-comparable tasks is to create a wrapper class that ignores the task item and only compares the priority field::",
+    "previous": "En annan lösning på problemet med icke jämförbara uppgifter är att skapa en omslutande klass som ignorerar uppgiftsobjektet och endast jämför prioritetsfältet::",
+    "proposal": "En annan lösning på problemet med icke jämförbara uppgifter är att skapa en omslutande klass som ignorerar uppgiftsobjektet och endast jämför prioritetsfältet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:5aee52b50c867fbedbd89b83f0983859:l:sv",
+    "source": "from dataclasses import dataclass, field\nfrom typing import Any\n\n@dataclass(order=True)\nclass PrioritizedItem:\n    priority: int\n    item: Any=field(compare=False)",
+    "previous": "from dataclasses import dataclass, field\nfrom typing import Any\n\n@dataclass(order=True)\nclass PrioritizedItem:\n    priority: int\n    item: Any=field(compare=False)",
+    "proposal": "from dataclasses import dataclass, field\nfrom typing import Any\n\n@dataclass(order=True)\nclass PrioritizedItem:\n    priority: int\n    item: Any=field(compare=False)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:b97a306e38a5fff050e7eed4ed21bd26:l:sv",
+    "source": "The remaining challenges revolve around finding a pending task and making changes to its priority or removing it entirely.  Finding a task can be done with a dictionary pointing to an entry in the queue.",
+    "previous": "De återstående utmaningarna handlar om att hitta en väntande uppgift och ändra dess prioritet eller ta bort den helt och hållet.  Att hitta en uppgift kan göras med en ordbok som pekar på en post i kön.",
+    "proposal": "De återstående utmaningarna handlar om att hitta en väntande uppgift och ändra dess prioritet eller ta bort den helt och hållet.  Att hitta en uppgift kan göras med en ordbok som pekar på en post i kön.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:7af71dac9c016929e9c0d7f33d6b022f:l:sv",
+    "source": "Removing the entry or changing its priority is more difficult because it would break the heap structure invariants.  So, a possible solution is to mark the entry as removed and add a new entry with the revised priority::",
+    "previous": "Att ta bort posten eller ändra dess prioritet är svårare eftersom det skulle bryta mot invarianterna för heapstrukturen.  En möjlig lösning är därför att markera posten som borttagen och lägga till en ny post med den reviderade prioriteten::",
+    "proposal": "Att ta bort posten eller ändra dess prioritet är svårare eftersom det skulle bryta mot invarianterna för heapstrukturen.  En möjlig lösning är därför att markera posten som borttagen och lägga till en ny post med den reviderade prioriteten::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:5ca75bfae2542343aa188d4410845dc5:l:sv",
+    "source": "pq = []                         # list of entries arranged in a heap\nentry_finder = {}               # mapping of tasks to entries\nREMOVED = '<removed-task>'      # placeholder for a removed task\ncounter = itertools.count()     # unique sequence count\n\ndef add_task(task, priority=0):\n    'Add a new task or update the priority of an existing task'\n    if task in entry_finder:\n        remove_task(task)\n    count = next(counter)\n    entry = [priority, count, task]\n    entry_finder[task] = entry\n    heappush(pq, entry)\n\ndef remove_task(task):\n    'Mark an existing task as REMOVED.  Raise KeyError if not found.'\n    entry = entry_finder.pop(task)\n    entry[-1] = REMOVED\n\ndef pop_task():\n    'Remove and return the lowest priority task. Raise KeyError if empty.'\n    while pq:\n        priority, count, task = heappop(pq)\n        if task is not REMOVED:\n            del entry_finder[task]\n            return task\n    raise KeyError('pop from an empty priority queue')",
+    "previous": "pq = []                         # list of entries arranged in a heap\nentry_finder = {}               # mapping of tasks to entries\nREMOVED = '<removed-task>'      # placeholder for a removed task\ncounter = itertools.count()     # unique sequence count\n\ndef add_task(task, priority=0):\n    'Add a new task or update the priority of an existing task'\n    if task in entry_finder:\n        remove_task(task)\n    count = next(counter)\n    entry = [priority, count, task]\n    entry_finder[task] = entry\n    heappush(pq, entry)\n\ndef remove_task(task):\n    'Mark an existing task as REMOVED.  Raise KeyError if not found.'\n    entry = entry_finder.pop(task)\n    entry[-1] = REMOVED\n\ndef pop_task():\n    'Remove and return the lowest priority task. Raise KeyError if empty.'\n    while pq:\n        priority, count, task = heappop(pq)\n        if task is not REMOVED:\n            del entry_finder[task]\n            return task\n    raise KeyError('pop from an empty priority queue')",
+    "proposal": "pq = []                         # list of entries arranged in a heap\nentry_finder = {}               # mapping of tasks to entries\nREMOVED = '<removed-task>'      # placeholder for a removed task\ncounter = itertools.count()     # unique sequence count\n\ndef add_task(task, priority=0):\n    'Add a new task or update the priority of an existing task'\n    if task in entry_finder:\n        remove_task(task)\n    count = next(counter)\n    entry = [priority, count, task]\n    entry_finder[task] = entry\n    heappush(pq, entry)\n\ndef remove_task(task):\n    'Mark an existing task as REMOVED.  Raise KeyError if not found.'\n    entry = entry_finder.pop(task)\n    entry[-1] = REMOVED\n\ndef pop_task():\n    'Remove and return the lowest priority task. Raise KeyError if empty.'\n    while pq:\n        priority, count, task = heappop(pq)\n        if task is not REMOVED:\n            del entry_finder[task]\n            return task\n    raise KeyError('pop from an empty priority queue')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:2a4bb578f71ed4291d83753d34e506e4:l:sv",
+    "source": "Theory",
+    "previous": "Teori",
+    "proposal": "Teori",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:23b1d19c8ad61c27a7af31425aa4b039:l:sv",
+    "source": "Heaps are arrays for which ``a[k] <= a[2*k+1]`` and ``a[k] <= a[2*k+2]`` for all *k*, counting elements from 0.  For the sake of comparison, non-existing elements are considered to be infinite.  The interesting property of a heap is that ``a[0]`` is always its smallest element.",
+    "previous": "Heaps är matriser för vilka ``a[k] <= a[2*k+1]`` och ``a[k] <= a[2*k+2]`` för alla *k*, räknat med element från 0. För jämförelsens skull anses icke-existerande element vara oändliga.  Den intressanta egenskapen hos en hög är att ``a[0]`` alltid är dess minsta element.",
+    "proposal": "Heapar är arrayer där ``a[k] <= a[2*k+1]`` och ``a[k] <= a[2*k+2]`` för alla *k*, med element räknade från 0. Vid jämförelser betraktas element som inte finns som oändliga. En viktig egenskap hos en heap är att ``a[0]`` alltid är dess minsta element.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:913f25d39439c4f1bf6f87e31e573057:l:sv",
+    "source": "In the tree above, each cell *k* is topping ``2*k+1`` and ``2*k+2``. In a usual binary tournament we see in sports, each cell is the winner over the two cells it tops, and we can trace the winner down the tree to see all opponents s/he had.  However, in many computer applications of such tournaments, we do not need to trace the history of a winner. To be more memory efficient, when a winner is promoted, we try to replace it by something else at a lower level, and the rule becomes that a cell and the two cells it tops contain three different items, but the top cell \"wins\" over the two topped cells.",
+    "previous": "I trädet ovan toppar varje cell *k* ``2*k+1`` och ``2*k+2``. I en vanlig binär turnering som vi ser i sport är varje cell vinnare över de två celler den toppar, och vi kan spåra vinnaren nedåt i trädet för att se alla motståndare han/hon hade.  I många datortillämpningar av sådana turneringar behöver vi dock inte spåra en vinnares historia. För att vara mer minneseffektiva försöker vi ersätta en vinnare med något annat på en lägre nivå, och regeln blir att en cell och de två celler som den toppar innehåller tre olika saker, men att den översta cellen \"vinner\" över de två toppade cellerna.",
+    "proposal": "I trädet ovan toppar varje cell *k* ``2*k+1`` och ``2*k+2``. I en vanlig binär turnering som vi ser i sport är varje cell vinnare över de två celler den toppar, och vi kan spåra vinnaren nedåt i trädet för att se alla motståndare han/hon hade.  I många datortillämpningar av sådana turneringar behöver vi dock inte spåra en vinnares historia. För att vara mer minneseffektiva försöker vi ersätta en vinnare med något annat på en lägre nivå, och regeln blir att en cell och de två celler som den toppar innehåller tre olika saker, men att den översta cellen \"vinner\" över de två toppade cellerna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:6dcc7a070e8ef1a1494a9f09456b4232:l:sv",
+    "source": "If this heap invariant is protected at all time, index 0 is clearly the overall winner.  The simplest algorithmic way to remove it and find the \"next\" winner is to move some loser (let's say cell 30 in the diagram above) into the 0 position, and then percolate this new 0 down the tree, exchanging values, until the invariant is re-established. This is clearly logarithmic on the total number of items in the tree. By iterating over all items, you get an *O*\\ (*n* log *n*) sort.",
+    "previous": "Om denna invariant i högen är skyddad hela tiden är index 0 helt klart den övergripande vinnaren.  Det enklaste algoritmiska sättet att ta bort det och hitta \"nästa\" vinnare är att flytta någon förlorare (låt oss säga cell 30 i diagrammet ovan) till 0-positionen och sedan perkolera denna nya 0 nedåt i trädet och utbyta värden tills invariansen återställs. Detta är tydligt logaritmiskt på det totala antalet objekt i trädet. Genom att iterera över alla objekt får du en *O*\\ (*n* log *n*) sortering.",
+    "proposal": "Om denna invariant i högen är skyddad hela tiden är index 0 helt klart den övergripande vinnaren.  Det enklaste algoritmiska sättet att ta bort det och hitta \"nästa\" vinnare är att flytta någon förlorare (låt oss säga cell 30 i diagrammet ovan) till 0-positionen och sedan perkolera denna nya 0 nedåt i trädet och utbyta värden tills invariansen återställs. Detta är tydligt logaritmiskt på det totala antalet objekt i trädet. Genom att iterera över alla objekt får du en *O*\\ (*n* log *n*) sortering.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:0fcb16d544f12fe99322e73553553025:l:sv",
+    "source": "A nice feature of this sort is that you can efficiently insert new items while the sort is going on, provided that the inserted items are not \"better\" than the last 0'th element you extracted.  This is especially useful in simulation contexts, where the tree holds all incoming events, and the \"win\" condition means the smallest scheduled time.  When an event schedules other events for execution, they are scheduled into the future, so they can easily go into the heap.  So, a heap is a good structure for implementing schedulers (this is what I used for my MIDI sequencer :-).",
+    "previous": "En trevlig egenskap hos denna sortering är att du effektivt kan infoga nya element medan sorteringen pågår, förutsatt att de infogade elementen inte är \"bättre\" än det sista 0:e elementet du extraherade.  Detta är särskilt användbart i simuleringssammanhang, där trädet innehåller alla inkommande händelser och \"win\"-villkoret innebär den minsta schemalagda tiden.  När en händelse schemalägger andra händelser för utförande schemaläggs de in i framtiden, så att de lätt kan hamna i högen.  Så en hög är en bra struktur för att implementera schemaläggare (det är vad jag använde för min MIDI-sequencer :-).",
+    "proposal": "En trevlig egenskap hos denna sortering är att du effektivt kan infoga nya element medan sorteringen pågår, förutsatt att de infogade elementen inte är \"bättre\" än det sista 0:e elementet du extraherade.  Detta är särskilt användbart i simuleringssammanhang, där trädet innehåller alla inkommande händelser och \"win\"-villkoret innebär den minsta schemalagda tiden.  När en händelse schemalägger andra händelser för utförande schemaläggs de in i framtiden, så att de lätt kan hamna i högen.  Så en hög är en bra struktur för att implementera schemaläggare (det är vad jag använde för min MIDI-sequencer :-).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:2d65f284a427211bea8ccc20610e11c5:l:sv",
+    "source": "Various structures for implementing schedulers have been extensively studied, and heaps are good for this, as they are reasonably speedy, the speed is almost constant, and the worst case is not much different than the average case. However, there are other representations which are more efficient overall, yet the worst cases might be terrible.",
+    "previous": "Olika strukturer för att implementera schemaläggare har studerats ingående, och heaps är bra för detta, eftersom de är rimligt snabba, hastigheten är nästan konstant och det värsta fallet inte skiljer sig mycket från det genomsnittliga fallet. Det finns dock andra representationer som är mer effektiva överlag, men de värsta fallen kan vara fruktansvärda.",
+    "proposal": "Olika strukturer för att implementera schemaläggare har studerats ingående, och heaps är bra för detta, eftersom de är rimligt snabba, hastigheten är nästan konstant och det värsta fallet inte skiljer sig mycket från det genomsnittliga fallet. Det finns dock andra representationer som är mer effektiva överlag, men de värsta fallen kan vara fruktansvärda.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:3185c09a298be8e66abc8dd9332346be:l:sv",
+    "source": "Heaps are also very useful in big disk sorts.  You most probably all know that a big sort implies producing \"runs\" (which are pre-sorted sequences, whose size is usually related to the amount of CPU memory), followed by a merging passes for these runs, which merging is often very cleverly organised [#]_. It is very important that the initial sort produces the longest runs possible.  Tournaments are a good way to achieve that.  If, using all the memory available to hold a tournament, you replace and percolate items that happen to fit the current run, you'll produce runs which are twice the size of the memory for random input, and much better for input fuzzily ordered.",
+    "previous": "Heaps är också mycket användbara i stora disksorteringar.  Du vet säkert alla att en stor sortering innebär att man producerar \"körningar\" (som är försorterade sekvenser, vars storlek vanligtvis är relaterad till mängden CPU-minne), följt av ett sammanslagningspass för dessa körningar, vilken sammanslagning ofta är mycket smart organiserad [#]_. Det är mycket viktigt att den inledande sorteringen ger så långa körningar som möjligt.  Turneringar är ett bra sätt att uppnå detta.  Om du använder allt minne som finns tillgängligt för att hålla en turnering, ersätter och perkolerar objekt som råkar passa den aktuella körningen, kommer du att producera körningar som är dubbelt så stora som minnet för slumpmässig inmatning, och mycket bättre för inmatning som är luddigt ordnad.",
+    "proposal": "Heaps är också mycket användbara i stora disksorteringar.  Du vet säkert alla att en stor sortering innebär att man producerar \"körningar\" (som är försorterade sekvenser, vars storlek vanligtvis är relaterad till mängden CPU-minne), följt av ett sammanslagningspass för dessa körningar, vilken sammanslagning ofta är mycket smart organiserad [#]_. Det är mycket viktigt att den inledande sorteringen ger så långa körningar som möjligt.  Turneringar är ett bra sätt att uppnå detta.  Om du använder allt minne som finns tillgängligt för att hålla en turnering, ersätter och perkolerar objekt som råkar passa den aktuella körningen, kommer du att producera körningar som är dubbelt så stora som minnet för slumpmässig inmatning, och mycket bättre för inmatning som är luddigt ordnad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:9fd8a475be28b8150f5767a77ed28942:l:sv",
+    "source": "Moreover, if you output the 0'th item on disk and get an input which may not fit in the current tournament (because the value \"wins\" over the last output value), it cannot fit in the heap, so the size of the heap decreases.  The freed memory could be cleverly reused immediately for progressively building a second heap, which grows at exactly the same rate the first heap is melting.  When the first heap completely vanishes, you switch heaps and start a new run.  Clever and quite effective!",
+    "previous": "Dessutom, om du matar ut det 0:e objektet på disken och får en inmatning som inte får plats i den aktuella turneringen (eftersom värdet \"vinner\" över det senaste utmatningsvärdet), kan det inte få plats i högen, så storleken på högen minskar.  Det frigjorda minnet kan på ett smart sätt omedelbart återanvändas för att successivt bygga upp en andra hög, som växer i exakt samma takt som den första högen smälter.  När den första högen helt försvinner byter man hög och startar en ny körning.  Smart och ganska effektivt!",
+    "proposal": "Dessutom, om du matar ut det 0:e objektet på disken och får en inmatning som inte får plats i den aktuella turneringen (eftersom värdet \"vinner\" över det senaste utmatningsvärdet), kan det inte få plats i högen, så storleken på högen minskar.  Det frigjorda minnet kan på ett smart sätt omedelbart återanvändas för att successivt bygga upp en andra hög, som växer i exakt samma takt som den första högen smälter.  När den första högen helt försvinner byter man hög och startar en ny körning.  Smart och ganska effektivt!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:37482ede7a50603f58bccbb52df248d0:l:sv",
+    "source": "In a word, heaps are useful memory structures to know.  I use them in a few applications, and I think it is good to keep a 'heap' module around. :-)",
+    "previous": "Kort sagt, heaps är användbara minnesstrukturer att känna till.  Jag använder dem i några program, och jag tror att det är bra att ha en \"heap\"-modul :-)",
+    "proposal": "Kort sagt är heapar användbara minnesstrukturer att känna till. Jag använder dem i några program och tycker att det är bra att ha en ”heap”-modul till hands. :-) ",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:3af7e1ce56b52e3a2d2c7f9034b33769:l:sv",
+    "source": "Footnotes",
+    "previous": "Fotnoter",
+    "proposal": "Fotnoter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--heapq:s:5af7ba1ebec1926709d15b483da1b67f:l:sv",
+    "source": "The disk balancing algorithms which are current, nowadays, are more annoying than clever, and this is a consequence of the seeking capabilities of the disks. On devices which cannot seek, like big tape drives, the story was quite different, and one had to be very clever to ensure (far in advance) that each tape movement will be the most effective possible (that is, will best participate at \"progressing\" the merge).  Some tapes were even able to read backwards, and this was also used to avoid the rewinding time. Believe me, real good tape sorts were quite spectacular to watch! From all times, sorting has always been a Great Art! :-)",
+    "previous": "De algoritmer för diskbalansering som används nuförtiden är mer irriterande än smarta, och detta är en följd av diskarnas sökfunktioner. På enheter som inte kan söka, som stora bandstationer, var historien en helt annan, och man var tvungen att vara mycket smart för att säkerställa (långt i förväg) att varje bandrörelse skulle vara så effektiv som möjligt (det vill säga bäst bidra till att \"föra fram\" sammanfogningen).  Vissa band kunde till och med läsas baklänges, och detta användes också för att undvika omspolningstiden. Tro mig, riktigt bra bandsorteringar var ganska spektakulära att se! Från alla tider har sortering alltid varit en stor konst! :-)",
+    "proposal": "De algoritmer för diskbalansering som används nuförtiden är mer irriterande än smarta, och detta är en följd av diskarnas sökfunktioner. På enheter som inte kan söka, som stora bandstationer, var historien en helt annan, och man var tvungen att vara mycket smart för att säkerställa (långt i förväg) att varje bandrörelse skulle vara så effektiv som möjligt (det vill säga bäst bidra till att \"föra fram\" sammanfogningen).  Vissa band kunde till och med läsas baklänges, och detta användes också för att undvika omspolningstiden. Tro mig, riktigt bra bandsorteringar var ganska spektakulära att se! Från alla tider har sortering alltid varit en stor konst! :-)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hmac:s:4ac99c7e02eb4aa40d0b9ec66060fee7:l:sv",
+    "source": ":mod:`!hmac` --- Keyed-Hashing for Message Authentication",
+    "previous": ":mod:`!hmac` --- Keyed-Hashing för autentisering av meddelanden",
+    "proposal": ":mod:`!hmac` --- Nycklad hashning för meddelandeautentisering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hmac:s:04f4bc6d4292f0572bef1cdb897bd474:l:sv",
+    "source": "**Source code:** :source:`Lib/hmac.py`",
+    "previous": "**Källkod:** :source:`Lib/hmac.py`",
+    "proposal": "**Källkod:** :source:`Lib/hmac.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hmac:s:7e2e06863c4e4fb2d675c698b931ad1c:l:sv",
+    "source": "This module implements the HMAC algorithm as described by :rfc:`2104`. The interface allows to use any hash function with a *fixed* digest size. In particular, extendable output functions such as SHAKE-128 or SHAKE-256 cannot be used with HMAC.",
+    "previous": "Denna modul implementerar HMAC-algoritmen enligt beskrivningen i :rfc:`2104`. Gränssnittet gör det möjligt att använda alla hashfunktioner med en *fixerad* digeststorlek. I synnerhet kan utdragbara utdatafunktioner som SHAKE-128 eller SHAKE-256 inte användas med HMAC.",
+    "proposal": "Den här modulen implementerar HMAC-algoritmen enligt :rfc:`2104`. Gränssnittet tillåter alla hashfunktioner med *fast* hashvärdesstorlek. Funktioner med utökningsbar utdata, som SHAKE-128 och SHAKE-256, kan alltså inte användas med HMAC.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hmac:s:61dad519d7e5ad4edbd504e56e1e2637:l:sv",
+    "source": "Return a new hmac object.  *key* is a bytes or bytearray object giving the secret key.  If *msg* is present, the method call ``update(msg)`` is made. *digestmod* is the digest name, digest constructor or module for the HMAC object to use.  It may be any name suitable to :func:`hashlib.new`. Despite its argument position, it is required.",
+    "previous": "Returnerar ett nytt hmac-objekt.  *key* är ett bytes- eller bytearray-objekt som anger den hemliga nyckeln.  Om *msg* är närvarande görs metodanropet ``update(msg)``. *digestmod* är digest-namnet, digest-konstruktören eller modulen för HMAC-objektet som ska användas.  Det kan vara vilket namn som helst som är lämpligt för :func:`hashlib.new`. Trots argumentets position är det obligatoriskt.",
+    "proposal": "Returnerar ett nytt hmac-objekt.  *key* är ett bytes- eller bytearray-objekt som anger den hemliga nyckeln.  Om *msg* är närvarande görs metodanropet ``update(msg)``. *digestmod* är digest-namnet, digest-konstruktören eller modulen för HMAC-objektet som ska användas.  Det kan vara vilket namn som helst som är lämpligt för :func:`hashlib.new`. Trots argumentets position är det obligatoriskt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hmac:s:e4262d95c26be66378b71109c4533c4d:l:sv",
+    "source": "Parameter *key* can be a bytes or bytearray object. Parameter *msg* can be of any type supported by :mod:`hashlib`. Parameter *digestmod* can be the name of a hash algorithm.",
+    "previous": "Parameter *key* kan vara ett bytes- eller bytearray-objekt. Parametern *msg* kan vara av vilken typ som helst som stöds av :mod:`hashlib`. Parametern *digestmod* kan vara namnet på en hashalgoritm.",
+    "proposal": "Parameter *key* kan vara ett bytes- eller bytearray-objekt. Parametern *msg* kan vara av vilken typ som helst som stöds av :mod:`hashlib`. Parametern *digestmod* kan vara namnet på en hashalgoritm.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hmac:s:8fc2e267c3d83fc0c294ac887c8199b1:l:sv",
+    "source": "The *digestmod* argument is now required.  Pass it as a keyword argument to avoid awkwardness when you do not have an initial *msg*.",
+    "previous": "Argumentet *digestmod* är nu obligatoriskt.  Skicka det som ett nyckelordsargument för att undvika besvärligheter när du inte har en inledande *msg*.",
+    "proposal": "Argumentet *digestmod* är nu obligatoriskt.  Skicka det som ett nyckelordsargument för att undvika besvärligheter när du inte har en inledande *msg*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hmac:s:b01eeaff8ffab69844815aef80fdf496:l:sv",
+    "source": "Return digest of *msg* for given secret *key* and *digest*. The function is equivalent to ``HMAC(key, msg, digest).digest()``, but uses an optimized C or inline implementation, which is faster for messages that fit into memory. The parameters *key*, *msg*, and *digest* have the same meaning as in :func:`~hmac.new`.",
+    "previous": "Returnerar digest av *msg* för given hemlighet *key* och *digest*. Funktionen är likvärdig med ``HMAC(key, msg, digest).digest()``, men använder en optimerad C- eller inline-implementering, som är snabbare för meddelanden som ryms i minnet. Parametrarna *key*, *msg* och *digest* har samma betydelse som i :func:`~hmac.new`.",
+    "proposal": "Returnerar digest av *msg* för given hemlighet *key* och *digest*. Funktionen är likvärdig med ``HMAC(key, msg, digest).digest()``, men använder en optimerad C- eller inline-implementering, som är snabbare för meddelanden som ryms i minnet. Parametrarna *key*, *msg* och *digest* har samma betydelse som i :func:`~hmac.new`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hmac:s:b6dae79e1553f7ef3aa7965e83d64073:l:sv",
+    "source": "CPython implementation detail, the optimized C implementation is only used when *digest* is a string and name of a digest algorithm, which is supported by OpenSSL.",
+    "previous": "CPython-implementeringsdetalj, den optimerade C-implementeringen används endast när *digest* är en sträng och namnet på en digest-algoritm, som stöds av OpenSSL.",
+    "proposal": "En detalj i CPythons implementation är att den optimerade C-implementationen bara används när *digest* är en sträng med namnet på en hashalgoritm som stöds av OpenSSL.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hmac:s:097de3a35fcbd468ac145271990f77bf:l:sv",
+    "source": "An HMAC object has the following methods:",
+    "previous": "Ett HMAC-objekt har följande metoder:",
+    "proposal": "Ett HMAC-objekt har följande metoder:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hmac:s:83a06b032d00d1facc54689b6c450c0d:l:sv",
+    "source": "Update the hmac object with *msg*.  Repeated calls are equivalent to a single call with the concatenation of all the arguments: ``m.update(a); m.update(b)`` is equivalent to ``m.update(a + b)``.",
+    "previous": "Uppdatera hmac-objektet med *msg*.  Upprepade anrop är likvärdiga med ett enda anrop med sammankoppling av alla argument: ``m.update(a); m.update(b)`` är likvärdigt med ``m.update(a + b)``.",
+    "proposal": "Uppdatera hmac-objektet med *msg*.  Upprepade anrop är likvärdiga med ett enda anrop med sammankoppling av alla argument: ``m.update(a); m.update(b)`` är likvärdigt med ``m.update(a + b)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hmac:s:62659ae8f96f58f01790ae48aca99aa1:l:sv",
+    "source": "Parameter *msg* can be of any type supported by :mod:`hashlib`.",
+    "previous": "Parametern *msg* kan vara av vilken typ som helst som stöds av :mod:`hashlib`.",
+    "proposal": "Parametern *msg* kan vara av vilken typ som helst som stöds av :mod:`hashlib`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hmac:s:722240a68ee7a4e0691e6b94533bf172:l:sv",
+    "source": "Return the digest of the bytes passed to the :meth:`update` method so far. This bytes object will be the same length as the *digest_size* of the digest given to the constructor.  It may contain non-ASCII bytes, including NUL bytes.",
+    "previous": "Returnerar sammanfattningen av de bytes som hittills skickats till :meth:`update`-metoden. Detta bytes-objekt kommer att vara lika långt som *digest_size* för den digest som ges till konstruktören.  Det kan innehålla icke-ASCII-bytes, inklusive NUL-bytes.",
+    "proposal": "Returnerar sammanfattningen av de bytes som hittills skickats till :meth:`update`-metoden. Detta bytes-objekt kommer att vara lika långt som *digest_size* för den digest som ges till konstruktören.  Det kan innehålla icke-ASCII-bytes, inklusive NUL-bytes.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hmac:s:fac79c4e027d1562c02bed91408a9c43:l:sv",
+    "source": "When comparing the output of :meth:`digest` to an externally supplied digest during a verification routine, it is recommended to use the :func:`compare_digest` function instead of the ``==`` operator to reduce the vulnerability to timing attacks.",
+    "previous": "När utdata från :meth:`digest` jämförs med en externt levererad digest under en verifieringsrutin, rekommenderas att funktionen :func:`compare_digest` används i stället för operatorn ``==`` för att minska sårbarheten för tidsattacker.",
+    "proposal": "När utdata från :meth:`digest` jämförs med en externt levererad digest under en verifieringsrutin, rekommenderas att funktionen :func:`compare_digest` används i stället för operatorn ``==`` för att minska sårbarheten för tidsattacker.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hmac:s:ae88e7dcf0fd78e349472b7c7fd639cf:l:sv",
+    "source": "Like :meth:`digest` except the digest is returned as a string twice the length containing only hexadecimal digits.  This may be used to exchange the value safely in email or other non-binary environments.",
+    "previous": "Som :meth:`digest` förutom att digestet returneras som en dubbelt så lång sträng som endast innehåller hexadecimala siffror.  Detta kan användas för att utbyta värdet på ett säkert sätt i e-post eller andra icke-binära miljöer.",
+    "proposal": "Som :meth:`digest` förutom att digestet returneras som en dubbelt så lång sträng som endast innehåller hexadecimala siffror.  Detta kan användas för att utbyta värdet på ett säkert sätt i e-post eller andra icke-binära miljöer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hmac:s:a530abc820a4e148b00f4df99b443fff:l:sv",
+    "source": "When comparing the output of :meth:`hexdigest` to an externally supplied digest during a verification routine, it is recommended to use the :func:`compare_digest` function instead of the ``==`` operator to reduce the vulnerability to timing attacks.",
+    "previous": "När utdata från :meth:`hexdigest` jämförs med en externt levererad sammanställning under en verifieringsrutin, rekommenderas det att använda funktionen :func:`compare_digest` istället för operatorn ``==`` för att minska sårbarheten för tidsattacker.",
+    "proposal": "När utdata från :meth:`hexdigest` jämförs med en externt levererad sammanställning under en verifieringsrutin, rekommenderas det att använda funktionen :func:`compare_digest` istället för operatorn ``==`` för att minska sårbarheten för tidsattacker.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hmac:s:54fbbd11e5b2750220287ad79dcfd874:l:sv",
+    "source": "Return a copy (\"clone\") of the hmac object.  This can be used to efficiently compute the digests of strings that share a common initial substring.",
+    "previous": "Returnerar en kopia (\"klon\") av hmac-objektet.  Detta kan användas för att effektivt beräkna digests av strängar som delar en gemensam initial delsträng.",
+    "proposal": "Returnerar en kopia (\"klon\") av hmac-objektet.  Detta kan användas för att effektivt beräkna digests av strängar som delar en gemensam initial delsträng.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hmac:s:91ebfd6f177ed594b7f2257680e50b20:l:sv",
+    "source": "A hash object has the following attributes:",
+    "previous": "Ett hash-objekt har följande attribut:",
+    "proposal": "Ett hash-objekt har följande attribut:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hmac:s:a84f8657fadc34be38bfa7db518f7ea2:l:sv",
+    "source": "The size of the resulting HMAC digest in bytes.",
+    "previous": "Storleken på den resulterande HMAC-digesten i byte.",
+    "proposal": "Storleken på den resulterande HMAC-digesten i byte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hmac:s:562fcba7b532609c1c60b3a24827a49f:l:sv",
+    "source": "The internal block size of the hash algorithm in bytes.",
+    "previous": "Den interna blockstorleken för hashalgoritmen i bytes.",
+    "proposal": "Den interna blockstorleken för hashalgoritmen i bytes.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--hmac:s:13a27ef8a7001732344d3cb4184be52d:l:sv",
+    "source": "The canonical name of this HMAC, always lowercase, e.g. ``hmac-md5``.",
+    "previous": "Det kanoniska namnet på denna HMAC, alltid med små bokstäver, t.ex. ``hmac-md5``.",
+    "proposal": "Det kanoniska namnet på denna HMAC, alltid med små bokstäver, t.ex. ``hmac-md5``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
