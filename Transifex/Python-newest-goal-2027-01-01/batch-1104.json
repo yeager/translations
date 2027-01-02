@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:141940f51897acd5d16d9e000eecef7c:l:sv",
+    "source": ":meth:`~Thread.join` raises a :exc:`RuntimeError` if an attempt is made to join the current thread as that would cause a deadlock. It is also an error to :meth:`~Thread.join` a thread before it has been started and attempts to do so raise the same exception.",
+    "previous": ":meth:`~Thread.join` ger upphov till ett :exc:`RuntimeError` om ett försök görs att ansluta till den aktuella tråden eftersom det skulle orsaka ett dödläge. Det är också ett fel att :meth:`~Thread.join` en tråd innan den har startats och försök att göra det ger upphov till samma undantag.",
+    "proposal": ":meth:`~Thread.join` utlöser :exc:`RuntimeError` om man försöker vänta på att den aktuella tråden avslutas, eftersom det skulle orsaka ett dödläge. Det är också ett fel att anropa :meth:`~Thread.join` innan tråden har startats. Ett sådant försök utlöser samma undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:2834b2557f88dae57e72635dbfd92015:l:sv",
+    "source": "If an attempt is made to join a running daemonic thread in late stages of :term:`Python finalization <interpreter shutdown>` :meth:`!join` raises a :exc:`PythonFinalizationError`.",
+    "previous": "Om ett försök görs att ansluta till en pågående daemonisk tråd i ett sent skede av :term:`Python finalization <interpreter shutdown>` ger :meth:`!join` upphov till ett :exc:`PythonFinalizationError`.",
+    "proposal": "Om ett försök görs att vänta på att en körande daemontråd avslutas i ett sent skede av :term:`Python finalization <interpreter shutdown>` ger :meth:`!join` upphov till ett :exc:`PythonFinalizationError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:3c55d4c6c85a4fe3824be3cb4e2bf2b4:l:sv",
+    "source": "May raise :exc:`PythonFinalizationError`.",
+    "previous": "Kan ge upphov till :exc:`PythonFinalizationError`.",
+    "proposal": "Kan ge upphov till :exc:`PythonFinalizationError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:ee4572ff052b6c85bd477d9001c23a78:l:sv",
+    "source": "A string used for identification purposes only. It has no semantics. Multiple threads may be given the same name.  The initial name is set by the constructor.",
+    "previous": "En sträng som endast används för identifieringsändamål. Den har ingen semantik. Flera trådar kan ges samma namn.  Det initiala namnet sätts av konstruktören.",
+    "proposal": "En sträng som endast används för identifieringsändamål. Den har ingen semantik. Flera trådar kan ges samma namn.  Det initiala namnet sätts av konstruktören.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:16a0a62f7a6b8bd80e6086c4c3613db1:l:sv",
+    "source": "On some platforms, the thread name is set at the operating system level when the thread starts, so that it is visible in task managers. This name may be truncated to fit in a system-specific limit (for example, 15 bytes on Linux or 63 bytes on macOS).",
+    "previous": "På vissa plattformar anges trådnamnet på operativsystemsnivå när tråden startar, så att det syns i aktivitetshanterare. Namnet kan trunkeras för att rymmas inom en systemspecifik gräns (t.ex. 15 byte på Linux eller 63 byte på macOS).",
+    "proposal": "På vissa plattformar anges trådnamnet på operativsystemsnivå när tråden startar, så att det syns i aktivitetshanterare. Namnet kan trunkeras för att rymmas inom en systemspecifik gräns (t.ex. 15 byte på Linux eller 63 byte på macOS).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:60c88efe0410bedd22e875b85434df3d:l:sv",
+    "source": "Changes to *name* are only reflected at the OS level when the currently running thread is renamed. (Setting the *name* attribute of a different thread only updates the Python Thread object.)",
+    "previous": "Ändringar av *name* återspeglas endast på OS-nivå när den tråd som körs för tillfället byter namn. (Att ställa in *name*-attributet för en annan tråd uppdaterar bara Python Thread-objektet)",
+    "proposal": "Ändringar av *name* återspeglas endast på OS-nivå när den tråd som körs för tillfället byter namn. (Att ställa in *name*-attributet för en annan tråd uppdaterar bara Python Thread-objektet)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:2c9658556f9093603438c374b1785ef1:l:sv",
+    "source": "Deprecated getter/setter API for :attr:`~Thread.name`; use it directly as a property instead.",
+    "previous": "Föråldrat getter/setter API för :attr:`~Thread.name`; använd det direkt som en egenskap istället.",
+    "proposal": "Föråldrat getter/setter API för :attr:`~Thread.name`; använd det direkt som en egenskap i stället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:14a3067a071cbe4990e7f9fb5ae09972:l:sv",
+    "source": "The 'thread identifier' of this thread or ``None`` if the thread has not been started.  This is a nonzero integer.  See the :func:`get_ident` function.  Thread identifiers may be recycled when a thread exits and another thread is created.  The identifier is available even after the thread has exited.",
+    "previous": "Trådidentifieraren för denna tråd eller ``None`` om tråden inte har startats.  Detta är ett heltal som inte är noll.  Se funktionen :func:`get_ident`.  Trådidentifierare kan återanvändas när en tråd avslutas och en ny tråd skapas.  Identifieraren är tillgänglig även efter att tråden har avslutats.",
+    "proposal": "Trådidentifieraren för denna tråd eller ``None`` om tråden inte har startats.  Detta är ett heltal som inte är noll.  Se funktionen :func:`get_ident`.  Trådidentifierare kan återanvändas när en tråd avslutas och en ny tråd skapas.  Identifieraren är tillgänglig även efter att tråden har avslutats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:762aae1145511be57f28a724bd19c555:l:sv",
+    "source": "The Thread ID (``TID``) of this thread, as assigned by the OS (kernel). This is a non-negative integer, or ``None`` if the thread has not been started. See the :func:`get_native_id` function. This value may be used to uniquely identify this particular thread system-wide (until the thread terminates, after which the value may be recycled by the OS).",
+    "previous": "Tråd-ID (``TID``) för denna tråd, som tilldelats av operativsystemet (kärnan). Detta är ett icke-negativt heltal, eller ``None`` om tråden inte har startats. Se funktionen :func:`get_native_id`. Detta värde kan användas för att unikt identifiera just denna tråd i hela systemet (tills tråden avslutas, varefter värdet kan återanvändas av operativsystemet).",
+    "proposal": "Tråd-ID (``TID``) för denna tråd, som tilldelats av operativsystemet (kärnan). Detta är ett icke-negativt heltal, eller ``None`` om tråden inte har startats. Se funktionen :func:`get_native_id`. Detta värde kan användas för att unikt identifiera just denna tråd i hela systemet (tills tråden avslutas, varefter värdet kan återanvändas av operativsystemet).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:04a69f9c7261df2380d712472645e967:l:sv",
+    "source": "Similar to Process IDs, Thread IDs are only valid (guaranteed unique system-wide) from the time the thread is created until the thread has been terminated.",
+    "previous": "I likhet med process-ID:n är tråd-ID:n endast giltiga (garanterat unika i hela systemet) från det att tråden skapas till dess att tråden har avslutats.",
+    "proposal": "I likhet med process-ID:n är tråd-ID:n endast giltiga (garanterat unika i hela systemet) från det att tråden skapas till dess att tråden har avslutats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:9e3a3435a188c52112b9c20c49ab0772:l:sv",
+    "source": "Return whether the thread is alive.",
+    "previous": "Returnerar om tråden är vid liv.",
+    "proposal": "Returnerar om tråden är vid liv.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:4f235b250e23b11c931075581bb89146:l:sv",
+    "source": "This method returns ``True`` just before the :meth:`~Thread.run` method starts until just after the :meth:`~Thread.run` method terminates.  The module function :func:`.enumerate` returns a list of all alive threads.",
+    "previous": "Denna metod returnerar ``True`` precis innan metoden :meth:`~Thread.run` startar till precis efter att metoden :meth:`~Thread.run` avslutas.  Modulfunktionen :func:`.enumerate` returnerar en lista över alla levande trådar.",
+    "proposal": "Denna metod returnerar ``True`` precis innan metoden :meth:`~Thread.run` startar till precis efter att metoden :meth:`~Thread.run` avslutas.  Modulfunktionen :func:`.enumerate` returnerar en lista över alla levande trådar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:d0952df373cd8b5614a3d3c2b12c413f:l:sv",
+    "source": "A boolean value indicating whether this thread is a daemon thread (``True``) or not (``False``).  This must be set before :meth:`~Thread.start` is called, otherwise :exc:`RuntimeError` is raised.  Its initial value is inherited from the creating thread; the main thread is not a daemon thread and therefore all threads created in the main thread default to :attr:`~Thread.daemon` = ``False``.",
+    "previous": "Ett booleskt värde som anger om denna tråd är en daemon-tråd (``True``) eller inte (``False``).  Detta måste anges innan :meth:`~Thread.start` anropas, annars kommer :exc:`RuntimeError` att aktiveras.  Dess initiala värde ärvs från den tråd som skapar den; huvudtråden är inte en daemon-tråd och därför har alla trådar som skapas i huvudtråden som standard :attr:`~Thread.daemon` = ``False``.",
+    "proposal": "Ett booleskt värde som anger om denna tråd är en daemon-tråd (``True``) eller inte (``False``).  Detta måste anges innan :meth:`~Thread.start` anropas, annars kommer :exc:`RuntimeError` att utlösas.  Dess initiala värde ärvs från den tråd som skapar den; huvudtråden är inte en daemon-tråd och därför har alla trådar som skapas i huvudtråden som standard :attr:`~Thread.daemon` = ``False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:69642f33a27a74d62897b21bd92bed62:l:sv",
+    "source": "The entire Python program exits when no alive non-daemon threads are left.",
+    "previous": "Hela Python-programmet avslutas när inga levande icke-daemon-trådar finns kvar.",
+    "proposal": "Hela Python-programmet avslutas när inga levande icke-daemon-trådar finns kvar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:0c1cc0f6ca71b07f3f115a57556a647d:l:sv",
+    "source": "Deprecated getter/setter API for :attr:`~Thread.daemon`; use it directly as a property instead.",
+    "previous": "Föråldrad getter/setter API för :attr:`~Thread.daemon`; använd den direkt som en egenskap istället.",
+    "proposal": "Föråldrad getter/setter API för :attr:`~Thread.daemon`; använd den direkt som en egenskap i stället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:37dd014488c340f1bd295be8744e7991:l:sv",
+    "source": "Lock objects",
+    "previous": "Lås objekt",
+    "proposal": "Lås objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:de19cc389a779742993e464535152f93:l:sv",
+    "source": "A primitive lock is a synchronization primitive that is not owned by a particular thread when locked.  In Python, it is currently the lowest level synchronization primitive available, implemented directly by the :mod:`_thread` extension module.",
+    "previous": "Ett primitivt lås är en synkroniseringsprimitiv som inte ägs av en viss tråd när den är låst.  I Python är det för närvarande den lägsta tillgängliga synkroniseringsprimitiven, som implementeras direkt av tilläggsmodulen :mod:`_thread`.",
+    "proposal": "Ett primitivt lås är en synkroniseringsprimitiv som inte ägs av en viss tråd när den är låst.  I Python är det för närvarande den lägsta tillgängliga synkroniseringsprimitiven, som implementeras direkt av tilläggsmodulen :mod:`_thread`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:efb3a28afdf19d76743c43454502007d:l:sv",
+    "source": "A primitive lock is in one of two states, \"locked\" or \"unlocked\". It is created in the unlocked state.  It has two basic methods, :meth:`~Lock.acquire` and :meth:`~Lock.release`.  When the state is unlocked, :meth:`~Lock.acquire` changes the state to locked and returns immediately.  When the state is locked, :meth:`~Lock.acquire` blocks until a call to :meth:`~Lock.release` in another thread changes it to unlocked, then the :meth:`~Lock.acquire` call resets it to locked and returns.  The :meth:`~Lock.release` method should only be called in the locked state; it changes the state to unlocked and returns immediately. If an attempt is made to release an unlocked lock, a :exc:`RuntimeError` will be raised.",
+    "previous": "Ett primitivt lås är i ett av två tillstånd, \"låst\" eller \"olåst\". Det skapas i det olåsta tillståndet.  Det har två grundläggande metoder, :meth:`~Lock.acquire` och :meth:`~Lock.release`.  När tillståndet är upplåst ändrar :meth:`~Lock.acquire` tillståndet till locked och återgår omedelbart.  När tillståndet är locked blockerar :meth:`~Lock.acquire` tills ett anrop till :meth:`~Lock.release` i en annan tråd ändrar det till unlocked, då återställer anropet till :meth:`~Lock.acquire` det till locked och returnerar.  Metoden :meth:`~Lock.release` bör endast anropas i låst tillstånd; den ändrar tillståndet till olåst och returnerar omedelbart. Om ett försök görs att frigöra ett olåst lås, kommer ett :exc:`RuntimeError` att uppstå.",
+    "proposal": "Ett primitivt lås är i ett av två tillstånd, \"låst\" eller \"olåst\". Det skapas i det olåsta tillståndet.  Det har två grundläggande metoder, :meth:`~Lock.acquire` och :meth:`~Lock.release`.  När tillståndet är upplåst ändrar :meth:`~Lock.acquire` tillståndet till locked och återgår omedelbart.  När tillståndet är locked blockerar :meth:`~Lock.acquire` tills ett anrop till :meth:`~Lock.release` i en annan tråd ändrar det till unlocked, då återställer anropet till :meth:`~Lock.acquire` det till locked och returnerar.  Metoden :meth:`~Lock.release` bör endast anropas i låst tillstånd; den ändrar tillståndet till olåst och returnerar omedelbart. Om ett försök görs att frigöra ett olåst lås, kommer ett :exc:`RuntimeError` att uppstå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:ad3ef2a37418f85da987eb9c97ed5aca:l:sv",
+    "source": "Locks also support the :ref:`context management protocol <with-locks>`.",
+    "previous": "Lås stöder också :ref:``context management protocol <with-locks>``.",
+    "proposal": "Lås stöder också :ref:``context management protocol <with-locks>``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:acc2f0e67c8c970e529c795dd7107bc1:l:sv",
+    "source": "When more than one thread is blocked in :meth:`~Lock.acquire` waiting for the state to turn to unlocked, only one thread proceeds when a :meth:`~Lock.release` call resets the state to unlocked; which one of the waiting threads proceeds is not defined, and may vary across implementations.",
+    "previous": "När mer än en tråd är blockerad i :meth:`~Lock.acquire` i väntan på att tillståndet ska övergå till olåst, fortsätter endast en tråd när ett anrop av :meth:`~Lock.release` återställer tillståndet till olåst; vilken av de väntande trådarna som fortsätter är inte definierat och kan variera mellan olika implementationer.",
+    "proposal": "När mer än en tråd är blockerad i :meth:`~Lock.acquire` i väntan på att tillståndet ska övergå till olåst, fortsätter endast en tråd när ett anrop av :meth:`~Lock.release` återställer tillståndet till olåst; vilken av de väntande trådarna som fortsätter är inte definierat och kan variera mellan olika implementationer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:fe851a8fee74d8eea89bfe89f08819e4:l:sv",
+    "source": "All methods are executed atomically.",
+    "previous": "Alla metoder utförs atomiskt.",
+    "proposal": "Alla metoder utförs atomiskt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:13e342a158f958df45edfd6a43f09466:l:sv",
+    "source": "The class implementing primitive lock objects.  Once a thread has acquired a lock, subsequent attempts to acquire it block, until it is released; any thread may release it.",
+    "previous": "Klassen som implementerar primitiva låsobjekt.  När en tråd har förvärvat ett lås blockeras efterföljande försök att förvärva det tills det släpps; vilken tråd som helst kan släppa det.",
+    "proposal": "Klassen som implementerar primitiva låsobjekt.  När en tråd har förvärvat ett lås blockeras efterföljande försök att förvärva det tills det släpps; vilken tråd som helst kan släppa det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:b1dc1913ab24783f9274e77df5a40eea:l:sv",
+    "source": "``Lock`` is now a class. In earlier Pythons, ``Lock`` was a factory function which returned an instance of the underlying private lock type.",
+    "previous": "``Lock`` är nu en klass. I tidigare Pythons var ``Lock`` en fabriksfunktion som returnerade en instans av den underliggande privata låstypen.",
+    "proposal": "``Lock`` är nu en klass. I tidigare Pythons var ``Lock`` en fabriksfunktion som returnerade en instans av den underliggande privata låstypen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:924c6b355ab4f8fed13554a4444fb854:l:sv",
+    "source": "Acquire a lock, blocking or non-blocking.",
+    "previous": "Förvärva ett lås, blockerande eller icke-blockerande.",
+    "proposal": "Ta ett lås, blockerande eller icke-blockerande.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:f7700aaa203aae72e5b8ae41d0b9611f:l:sv",
+    "source": "When invoked with the *blocking* argument set to ``True`` (the default), block until the lock is unlocked, then set it to locked and return ``True``.",
+    "previous": "När den anropas med argumentet *blocking* satt till ``True`` (standard), blockeras den tills låset låses upp, sedan sätts den till locked och returnerar ``True``.",
+    "proposal": "När den anropas med argumentet *blocking* satt till ``True`` (standard), blockeras den tills låset låses upp, sedan sätts den till locked och returnerar ``True``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:1c170bd26a34416514c20a281261e43f:l:sv",
+    "source": "When invoked with the *blocking* argument set to ``False``, do not block. If a call with *blocking* set to ``True`` would block, return ``False`` immediately; otherwise, set the lock to locked and return ``True``.",
+    "previous": "Blockera inte när anropet görs med argumentet *blocking* satt till ``False``. Om ett anrop med *blocking* satt till ``True`` skulle blockera, returnera ``False`` omedelbart; i annat fall, sätt låset till locked och returnera ``True``.",
+    "proposal": "Blockera inte när anropet görs med argumentet *blocking* satt till ``False``. Om ett anrop med *blocking* satt till ``True`` skulle blockera, returnera ``False`` omedelbart; i annat fall, sätt låset till locked och returnera ``True``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:b26c561498bb29c3906189645fd2f41d:l:sv",
+    "source": "The return value is ``True`` if the lock is acquired successfully, ``False`` if not (for example if the *timeout* expired).",
+    "previous": "Returvärdet är ``True`` om låset har förvärvats framgångsrikt, ``False`` om inte (t.ex. om *timeout* har löpt ut).",
+    "proposal": "Returvärdet är ``True`` om låset har förvärvats framgångsrikt, ``False`` om inte (t.ex. om *timeout* har löpt ut).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:5b33bb627bede3537c6df29a55ca9392:l:sv",
+    "source": "The *timeout* parameter is new.",
+    "previous": "Parametern *timeout* är ny.",
+    "proposal": "Parametern *timeout* är ny.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:9672cf1bfcb9ee322965b2d60abcb163:l:sv",
+    "source": "Lock acquisition can now be interrupted by signals on POSIX if the underlying threading implementation supports it.",
+    "previous": "Låsinhämtning kan nu avbrytas av signaler på POSIX om den underliggande trådningsimplementationen stöder det.",
+    "proposal": "Låsinhämtning kan nu avbrytas av signaler på POSIX om den underliggande trådningsimplementationen stöder det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:64b22dd0bd5c73aa655821ca85c57752:l:sv",
+    "source": "Lock acquisition can now be interrupted by signals on Windows.",
+    "previous": "Låsinhämtning kan nu avbrytas av signaler i Windows.",
+    "proposal": "Låsinhämtning kan nu avbrytas av signaler i Windows.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:4c9c6be662ba22d8e07f1ee9c43093a9:l:sv",
+    "source": "Release a lock.  This can be called from any thread, not only the thread which has acquired the lock.",
+    "previous": "Frigör ett lås.  Detta kan anropas från vilken tråd som helst, inte bara från den tråd som har förvärvat låset.",
+    "proposal": "Frigör ett lås.  Detta kan anropas från vilken tråd som helst, inte bara från den tråd som har förvärvat låset.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:132cdabf39c9dacc2a112b3732dabda0:l:sv",
+    "source": "When the lock is locked, reset it to unlocked, and return.  If any other threads are blocked waiting for the lock to become unlocked, allow exactly one of them to proceed.",
+    "previous": "När låset är låst återställer du det till olåst och återvänder.  Om några andra trådar är blockerade i väntan på att låset ska låsas upp, tillåter du att exakt en av dem fortsätter.",
+    "proposal": "När låset är låst ställs det om till olåst och metoden returnerar.  Om några andra trådar är blockerade i väntan på att låset ska låsas upp, tillåts exakt en av dem fortsätter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:889d37a6143b9b692f76c6ece595b063:l:sv",
+    "source": "When invoked on an unlocked lock, a :exc:`RuntimeError` is raised.",
+    "previous": "När den anropas på ett olåst lås uppstår ett :exc:`RuntimeError`.",
+    "proposal": "När den anropas på ett olåst lås uppstår ett :exc:`RuntimeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:2c01feb24d523b8f0b77d2b894906038:l:sv",
+    "source": "There is no return value.",
+    "previous": "Det finns inget returvärde.",
+    "proposal": "Det finns inget returvärde.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:6e3ce0404525d540439ce2c19b6fe382:l:sv",
+    "source": "Return ``True`` if the lock is acquired.",
+    "previous": "Returnerar ``True`` om låset är förvärvat.",
+    "proposal": "Returnerar ``True`` om låset är förvärvat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:4e7b5c905256d6119390840e413475b5:l:sv",
+    "source": "RLock objects",
+    "previous": "RLock-objekt",
+    "proposal": "RLock-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:1e20bcc4401ac7f3a32d437bb4a3559d:l:sv",
+    "source": "A reentrant lock is a synchronization primitive that may be acquired multiple times by the same thread.  Internally, it uses the concepts of \"owning thread\" and \"recursion level\" in addition to the locked/unlocked state used by primitive locks.  In the locked state, some thread owns the lock; in the unlocked state, no thread owns it.",
+    "previous": "Ett reentrant lås är en synkroniseringsprimitiv som kan förvärvas flera gånger av samma tråd.  Internt använder det koncepten \"ägande tråd\" och \"rekursionsnivå\" utöver det låsta/olåsta tillstånd som används av primitiva lås.  I låst tillstånd äger någon tråd låset; i olåst tillstånd äger ingen tråd det.",
+    "proposal": "Ett reentrant lås är en synkroniseringsprimitiv som kan förvärvas flera gånger av samma tråd.  Internt använder det koncepten \"ägande tråd\" och \"rekursionsnivå\" utöver det låsta/olåsta tillstånd som används av primitiva lås.  I låst tillstånd äger någon tråd låset; i olåst tillstånd äger ingen tråd det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:28b8fce445669919fa6356d3f239666c:l:sv",
+    "source": "Reentrant locks support the :ref:`context management protocol <with-locks>`, so it is recommended to use :keyword:`with` instead of manually calling :meth:`~RLock.acquire` and :meth:`~RLock.release` to handle acquiring and releasing the lock for a block of code.",
+    "previous": "Reentranta lås stöder :ref:`context management protocol <with-locks>`, så det rekommenderas att använda :keyword:`with` istället för att manuellt anropa :meth:`~RLock.acquire` och :meth:`~RLock.release` för att hantera förvärv och frigörande av låset för ett kodblock.",
+    "proposal": "Reentranta lås stöder :ref:`protokollet för kontexthantering <with-locks>`, så det rekommenderas att använda :keyword:`with` i stället för att manuellt anropa :meth:`~RLock.acquire` och :meth:`~RLock.release` för att hantera förvärv och frigörande av låset för ett kodblock.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:480ffa08cb9e737a7a38854e22bc797a:l:sv",
+    "source": ":meth:`~RLock.acquire`/:meth:`~RLock.release` must be used in pairs: each acquire must have a release in the thread that has acquired the lock. Failing to call release as many times the lock has been acquired can lead to deadlock.",
+    "previous": ":meth:`~RLock.acquire`/:meth:`~RLock.release` måste användas i par: varje acquire måste ha en release i den tråd som har förvärvat låset. Om man inte anropar release lika många gånger som låset har förvärvats kan det leda till dödläge.",
+    "proposal": ":meth:`~RLock.acquire`/:meth:`~RLock.release` måste användas i par: varje acquire måste ha en release i den tråd som har förvärvat låset. Om man inte anropar release lika många gånger som låset har förvärvats kan det leda till dödläge.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--threading:s:e7b84e5e231d94c0a64d67b70cc24e9c:l:sv",
+    "source": "This class implements reentrant lock objects.  A reentrant lock must be released by the thread that acquired it.  Once a thread has acquired a reentrant lock, the same thread may acquire it again without blocking; the thread must release it once for each time it has acquired it.",
+    "previous": "Denna klass implementerar objekt med återkommande lås.  Ett reentrant lås måste släppas av den tråd som förvärvade det.  När en tråd har förvärvat ett reentrant lås kan samma tråd förvärva det igen utan att blockera; tråden måste släppa det en gång för varje gång den har förvärvat det.",
+    "proposal": "Denna klass implementerar rekursiva låsobjekt.  Ett reentrant lås måste släppas av den tråd som förvärvade det.  När en tråd har förvärvat ett reentrant lås kan samma tråd förvärva det igen utan att blockera; tråden måste släppa det en gång för varje gång den har förvärvat det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
