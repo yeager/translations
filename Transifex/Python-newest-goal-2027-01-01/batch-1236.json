@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:0bfba10ef6d855966755ce349634ee31:l:sv",
+    "source": "Testing the truth value of an Element emits :exc:`DeprecationWarning`.",
+    "previous": "Test av sanningsvärdet för ett element ger upphov till :exc:`DeprecationWarning`.",
+    "proposal": "Test av sanningsvärdet för ett element ger upphov till :exc:`DeprecationWarning`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:e8c6aa04e17ea1c20dd7fa10db46d728:l:sv",
+    "source": "Prior to Python 3.8, the serialisation order of the XML attributes of elements was artificially made predictable by sorting the attributes by their name. Based on the now guaranteed ordering of dicts, this arbitrary reordering was removed in Python 3.8 to preserve the order in which attributes were originally parsed or created by user code.",
+    "previous": "Före Python 3.8 gjordes serialiseringsordningen för XML-attributen för element artificiellt förutsägbar genom att sortera attributen efter deras namn. Baserat på den nu garanterade ordningsföljden för dicts togs denna godtyckliga omordning bort i Python 3.8 för att bevara den ordning i vilken attributen ursprungligen analyserades eller skapades av användarkoden.",
+    "proposal": "Före Python 3.8 gjordes serialiseringsordningen för XML-attributen för element på konstgjord väg förutsägbar genom att sortera attributen efter deras namn. Baserat på den nu garanterade ordningsföljden för ordböcker togs denna godtyckliga omordning bort i Python 3.8 för att bevara den ordning i vilken attributen ursprungligen analyserades eller skapades av användarkoden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:7c8b69798b0a06fa937c3f16bfbf303d:l:sv",
+    "source": "In general, user code should try not to depend on a specific ordering of attributes, given that the `XML Information Set <https://www.w3.org/TR/xml-infoset/>`_ explicitly excludes the attribute order from conveying information. Code should be prepared to deal with any ordering on input. In cases where deterministic XML output is required, e.g. for cryptographic signing or test data sets, canonical serialisation is available with the :func:`canonicalize` function.",
+    "previous": "I allmänhet bör användarkod försöka att inte vara beroende av en specifik ordning av attribut, med tanke på att `XML Information Set <https://www.w3.org/TR/xml-infoset/>`_ uttryckligen utesluter attributordningen från att förmedla information. Koden bör vara förberedd på att hantera vilken ordning som helst i indata. I fall där deterministisk XML-utdata krävs, t.ex. för kryptografisk signering eller testdatauppsättningar, finns kanonisk serialisering tillgänglig med funktionen :func:`canonicalize`.",
+    "proposal": "I allmänhet bör användarkod försöka att inte vara beroende av en specifik ordning av attribut, med tanke på att `XML Information Set <https://www.w3.org/TR/xml-infoset/>`_ uttryckligen utesluter attributordningen från att förmedla information. Koden bör vara förberedd på att hantera vilken ordning som helst i indata. I fall där deterministisk XML-utdata krävs, t.ex. för kryptografisk signering eller testdatauppsättningar, finns kanonisk serialisering tillgänglig med funktionen :func:`canonicalize`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:61d7a3b90569b1851a68e58005c317e5:l:sv",
+    "source": "In cases where canonical output is not applicable but a specific attribute order is still desirable on output, code should aim for creating the attributes directly in the desired order, to avoid perceptual mismatches for readers of the code. In cases where this is difficult to achieve, a recipe like the following can be applied prior to serialisation to enforce an order independently from the Element creation::",
+    "previous": "I fall där kanonisk utdata inte är tillämplig men en specifik attributordning fortfarande är önskvärd vid utdata, bör koden sträva efter att skapa attributen direkt i önskad ordning för att undvika perceptuella missanpassningar för läsare av koden. I fall där detta är svårt att uppnå kan ett recept som följande tillämpas före serialisering för att genomdriva en ordning oberoende av elementskapandet::",
+    "proposal": "I fall där kanonisk utdata inte är tillämplig men en specifik attributordning fortfarande är önskvärd vid utdata, bör koden sträva efter att skapa attributen direkt i önskad ordning för att undvika att kodens läsare uppfattar ordningen fel. I fall där detta är svårt att uppnå kan ett recept som följande tillämpas före serialisering för att genomdriva en ordning oberoende av elementskapandet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:400775b963e8caf8f56e6c2f553354ca:l:sv",
+    "source": "def reorder_attributes(root):\n    for el in root.iter():\n        attrib = el.attrib\n        if len(attrib) > 1:\n            # adjust attribute order, e.g. by sorting\n            attribs = sorted(attrib.items())\n            attrib.clear()\n            attrib.update(attribs)",
+    "previous": "def reorder_attributes(rot):\n    för el i rot.iter():\n        attrib = el.attrib\n        if len(attrib) > 1:\n            # justera attributordningen, t.ex. genom sortering\n            attribs = sorterad(attrib.items())\n            attrib.clear()\n            attrib.update(attribs)",
+    "proposal": "def reorder_attributes(root):\n    for el in root.iter():\n        attrib = el.attrib\n        if len(attrib) > 1:\n            # justera attributordningen, t.ex. genom sortering\n            attribs = sorted(attrib.items())\n            attrib.clear()\n            attrib.update(attribs)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:490ada654aa5ac71208a62a5bdaf5996:l:sv",
+    "source": "ElementTree Objects",
+    "previous": "ElementTree-objekt",
+    "proposal": "ElementTree-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:d9b3a7952eee6b3b0d9745dd7d5b510d:l:sv",
+    "source": "ElementTree wrapper class.  This class represents an entire element hierarchy, and adds some extra support for serialization to and from standard XML.",
+    "previous": "Omslagsklassen ElementTree.  Den här klassen representerar en hel elementhierarki och ger lite extra stöd för serialisering till och från standard-XML.",
+    "proposal": "Omslagsklassen ElementTree.  Den här klassen representerar en hel elementhierarki och ger ytterligare stöd för serialisering till och från standard-XML.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:979515c0372cb5b72f48430245acb830:l:sv",
+    "source": "*element* is the root element.  The tree is initialized with the contents of the XML *file* if given.",
+    "previous": "*element* är rotelementet.  Trädet initialiseras med innehållet i XML *filen* om den anges.",
+    "proposal": "*element* är rotelementet.  Trädet initialiseras med innehållet i XML *filen* om den anges.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:19d3951f618dcb7b43a1ad89f8f1caea:l:sv",
+    "source": "Replaces the root element for this tree.  This discards the current contents of the tree, and replaces it with the given element.  Use with care.  *element* is an element instance.",
+    "previous": "Ersätter rotelementet för det här trädet.  Detta kastar bort det aktuella innehållet i trädet och ersätter det med det angivna elementet.  Använd med försiktighet.  *element* är en elementinstans.",
+    "proposal": "Ersätter rotelementet för det här trädet.  Detta kastar bort det aktuella innehållet i trädet och ersätter det med det angivna elementet.  Använd med försiktighet.  *element* är en elementinstans.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:c3ff463e82e19298b619cf1739c58a9b:l:sv",
+    "source": "Same as :meth:`Element.find`, starting at the root of the tree.",
+    "previous": "Samma som :meth:`Element.find`, med start vid trädets rot.",
+    "proposal": "Samma som :meth:`Element.find`, med start vid trädets rot.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:a186a0b07d5a3be04ada283ea0ea3f0c:l:sv",
+    "source": "Same as :meth:`Element.findall`, starting at the root of the tree.",
+    "previous": "Samma som :meth:`Element.findall`, med början vid trädets rot.",
+    "proposal": "Samma som :meth:`Element.findall`, med början vid trädets rot.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:af697e4ec5e3758ad8fd1d9d58f0e770:l:sv",
+    "source": "Same as :meth:`Element.findtext`, starting at the root of the tree.",
+    "previous": "Samma som :meth:`Element.findtext`, med början vid trädets rot.",
+    "proposal": "Samma som :meth:`Element.findtext`, med början vid trädets rot.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:560418d1d2fae9c8977d6e5535365f03:l:sv",
+    "source": "Returns the root element for this tree.",
+    "previous": "Returnerar rotelementet för detta träd.",
+    "proposal": "Returnerar rotelementet för detta träd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:408bf8b41b7318c2416d2a3471cc8652:l:sv",
+    "source": "Creates and returns a tree iterator for the root element.  The iterator loops over all elements in this tree, in section order.  *tag* is the tag to look for (default is to return all elements).",
+    "previous": "Skapar och returnerar en träditerator för rotelementet.  Iteratorn loopar över alla element i detta träd, i sektionsordning.  *tag* är den tagg som ska sökas (standard är att returnera alla element).",
+    "proposal": "Skapar och returnerar en träditerator för rotelementet.  Iteratorn går igenom alla element i detta träd, i sektionsordning.  *tag* är den tagg som ska sökas (standard är att returnera alla element).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:02b76fd643fb129334e51601b66d2437:l:sv",
+    "source": "Same as :meth:`Element.iterfind`, starting at the root of the tree.",
+    "previous": "Samma som :meth:`Element.iterfind`, med start vid trädets rot.",
+    "proposal": "Samma som :meth:`Element.iterfind`, med start vid trädets rot.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:3592fab818b77192e1f632a587026dbf:l:sv",
+    "source": "Loads an external XML section into this element tree.  *source* is a file name or :term:`file object`.  *parser* is an optional parser instance. If not given, the standard :class:`XMLParser` parser is used.  Returns the section root element.",
+    "previous": "Läser in ett externt XML-avsnitt i detta elementträd.  *source* är ett filnamn eller :term:`filobjekt`.  *parser* är en valfri parser-instans. Om den inte anges används standardparsern :class:`XMLParser`.  Returnerar sektionens rotelement.",
+    "proposal": "Läser in ett externt XML-avsnitt i detta elementträd.  *source* är ett filnamn eller :term:`filobjekt`.  *parser* är en valfri parser-instans. Om den inte anges används standardparsern :class:`XMLParser`.  Returnerar sektionens rotelement.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:83dd5cade1980298db7ed43faba7b243:l:sv",
+    "source": "Writes the element tree to a file, as XML.  *file* is a file name, or a :term:`file object` opened for writing.  *encoding* [1]_ is the output encoding (default is US-ASCII). *xml_declaration* controls if an XML declaration should be added to the file.  Use ``False`` for never, ``True`` for always, ``None`` for only if not US-ASCII or UTF-8 or Unicode (default is ``None``). *default_namespace* sets the default XML namespace (for \"xmlns\"). *method* is either ``\"xml\"``, ``\"html\"`` or ``\"text\"`` (default is ``\"xml\"``). The keyword-only *short_empty_elements* parameter controls the formatting of elements that contain no content.  If ``True`` (the default), they are emitted as a single self-closed tag, otherwise they are emitted as a pair of start/end tags.",
+    "previous": "Skriver elementträdet till en fil, som XML.  *file* är ett filnamn eller ett :term:`filobjekt` som öppnats för skrivning.  *encoding* [1]_ är kodningen för utdata (standard är US-ASCII). *xml_declaration* kontrollerar om en XML-deklaration ska läggas till i filen.  Använd ``False`` för aldrig, ``True`` för alltid, ``None`` för endast om inte US-ASCII eller UTF-8 eller Unicode (standard är ``None``). *default_namespace* anger standard XML-namnrymd (för \"xmlns\"). *method* är antingen ``\"xml\"``, ``\"html\"`` eller ``\"text\"`` (standard är ``\"xml\"``). Parametern *short_empty_elements*, som endast innehåller nyckelord, styr formateringen av element som inte innehåller något innehåll.  Om ``True`` (standard), skickas de ut som en enda självstängande tagg, annars skickas de ut som ett par start/slut-taggar.",
+    "proposal": "Skriver elementträdet till en fil, som XML.  *file* är ett filnamn eller ett :term:`filobjekt` som öppnats för skrivning.  *encoding* [1]_ är kodningen för utdata (standard är US-ASCII). *xml_declaration* kontrollerar om en XML-deklaration ska läggas till i filen.  Använd ``False`` för aldrig, ``True`` för alltid, ``None`` för endast om inte US-ASCII eller UTF-8 eller Unicode (standard är ``None``). *default_namespace* anger standard XML-namnrymd (för \"xmlns\"). *method* är antingen ``\"xml\"``, ``\"html\"`` eller ``\"text\"`` (standard är ``\"xml\"``). Parametern *short_empty_elements*, som endast kan anges med nyckelord, styr formateringen av element som inte innehåller något innehåll.  Om ``True`` (standard), skickas de ut som en enda självstängande tagg, annars skickas de ut som ett par med start- och sluttagg.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:a032f44cb6b88ee5fdb09d23f87ac050:l:sv",
+    "source": "The output is either a string (:class:`str`) or binary (:class:`bytes`). This is controlled by the *encoding* argument.  If *encoding* is ``\"unicode\"``, the output is a string; otherwise, it's binary.  Note that this may conflict with the type of *file* if it's an open :term:`file object`; make sure you do not try to write a string to a binary stream and vice versa.",
+    "previous": "Utdata är antingen en sträng (:class:`str`) eller binär (:class:`bytes`). Detta styrs av argumentet *encoding*.  Om *encoding* är ``\"unicode\"`` är utdata en sträng, annars är den binär.  Observera att detta kan stå i konflikt med typen av *fil* om det är ett öppet :term:`filobjekt`; se till att du inte försöker skriva en sträng till en binär ström och vice versa.",
+    "proposal": "Utdata är antingen en sträng (:class:`str`) eller binär (:class:`bytes`). Detta styrs av argumentet *encoding*.  Om *encoding* är ``\"unicode\"`` är utdata en sträng, annars är den binär.  Observera att detta kan stå i konflikt med typen av *file* om det är ett öppet :term:`filobjekt`; se till att du inte försöker skriva en sträng till en binär ström och vice versa.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:79a4fec29d85a094b0dc5208f742f59e:l:sv",
+    "source": "The :meth:`write` method now preserves the attribute order specified by the user.",
+    "previous": "Metoden :meth:`write` bevarar nu den attributordning som anges av användaren.",
+    "proposal": "Metoden :meth:`write` bevarar nu den attributordning som anges av användaren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:0ee25a0ff9a9a94a150097876b5eebe6:l:sv",
+    "source": "This is the XML file that is going to be manipulated::",
+    "previous": "Detta är den XML-fil som ska manipuleras::",
+    "proposal": "Detta är den XML-fil som ska manipuleras::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:032b3b34f226eaf62988cfe2fcf536f0:l:sv",
+    "source": "<html>\n    <head>\n        <title>Example page</title>\n    </head>\n    <body>\n        <p>Moved to <a href=\"http://example.org/\">example.org</a>\n        or <a href=\"http://example.com/\">example.com</a>.</p>\n    </body>\n</html>",
+    "previous": "<html>\n    <head>\n        <title>Exempel-sida</title>\n    </head>\n    <body>\n        <p>Flyttad till <a href=\"http://example.org/\">example.org</a>\n        eller <a href=\"http://example.com/\">exempel.com.</a></p>\n    </body>\n</html>",
+    "proposal": "<html>\n    <head>\n        <title>Example page</title>\n    </head>\n    <body>\n        <p>Moved to <a href=\"http://example.org/\">example.org</a>\n        or <a href=\"http://example.com/\">example.com</a>.</p>\n    </body>\n</html>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:02042d86102855c730e03fe1d802a255:l:sv",
+    "source": "Example of changing the attribute \"target\" of every link in first paragraph::",
+    "previous": "Exempel på ändring av attributet \"target\" för varje länk i första stycket::",
+    "proposal": "Exempel på ändring av attributet \"target\" för varje länk i första stycket::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:54a591adc159ec22ca636ed3dcb91475:l:sv",
+    "source": ">>> from xml.etree.ElementTree import ElementTree\n>>> tree = ElementTree()\n>>> tree.parse(\"index.xhtml\")\n<Element 'html' at 0xb77e6fac>\n>>> p = tree.find(\"body/p\")     # Finds first occurrence of tag p in body\n>>> p\n<Element 'p' at 0xb77ec26c>\n>>> links = list(p.iter(\"a\"))   # Returns list of all links\n>>> links\n[<Element 'a' at 0xb77ec2ac>, <Element 'a' at 0xb77ec1cc>]\n>>> for i in links:             # Iterates through all found links\n...     i.attrib[\"target\"] = \"blank\"\n...\n>>> tree.write(\"output.xhtml\")",
+    "previous": ">>> from xml.etree.ElementTree import ElementTree\n>>> tree = ElementTree()\n>>> tree.parse(\"index.xhtml\")\n<Element 'html' at 0xb77e6fac>\n>>> p = tree.find(\"body/p\")     # Finds first occurrence of tag p in body\n>>> p\n<Element 'p' at 0xb77ec26c>\n>>> links = list(p.iter(\"a\"))   # Returns list of all links\n>>> links\n[<Element 'a' at 0xb77ec2ac>, <Element 'a' at 0xb77ec1cc>]\n>>> for i in links:             # Iterates through all found links\n...     i.attrib[\"target\"] = \"blank\"\n...\n>>> tree.write(\"output.xhtml\")",
+    "proposal": ">>> from xml.etree.ElementTree import ElementTree\n>>> tree = ElementTree()\n>>> tree.parse(\"index.xhtml\")\n<Element 'html' at 0xb77e6fac>\n>>> p = tree.find(\"body/p\")     # Finds first occurrence of tag p in body\n>>> p\n<Element 'p' at 0xb77ec26c>\n>>> links = list(p.iter(\"a\"))   # Returns list of all links\n>>> links\n[<Element 'a' at 0xb77ec2ac>, <Element 'a' at 0xb77ec1cc>]\n>>> for i in links:             # Iterates through all found links\n...     i.attrib[\"target\"] = \"blank\"\n...\n>>> tree.write(\"output.xhtml\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:18f9036ce3cf9645f5997df416263614:l:sv",
+    "source": "QName Objects",
+    "previous": "QName-objekt",
+    "proposal": "QName-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:c341808041ab4217625eb7376efa233f:l:sv",
+    "source": "QName wrapper.  This can be used to wrap a QName attribute value, in order to get proper namespace handling on output.  *text_or_uri* is a string containing the QName value, in the form {uri}local, or, if the tag argument is given, the URI part of a QName.  If *tag* is given, the first argument is interpreted as a URI, and this argument is interpreted as a local name. :class:`QName` instances are opaque.",
+    "previous": "QName-omslag.  Detta kan användas för att omsluta ett QName-attributvärde för att få korrekt namnrymdshantering vid utdata.  *text_or_uri* är en sträng som innehåller QName-värdet i formen {uri}local, eller, om argumentet tag anges, URI-delen av ett QName.  Om *tag* anges tolkas det första argumentet som en URI, och detta argument tolkas som ett lokalt namn. :class:`QName`\\-instanser är opaka.",
+    "proposal": "QName-omslag.  Detta kan användas för att omsluta ett QName-attributvärde för att få korrekt namnrymdshantering vid utdata.  *text_or_uri* är en sträng som innehåller QName-värdet i formen {uri}local, eller, om argumentet *tag* anges, URI-delen av ett QName.  Om *tag* anges tolkas det första argumentet som en URI, och detta argument tolkas som ett lokalt namn. :class:`QName`\\-instanser är opaka.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:610c6eea8daee66d532ecfb19ce0a02a:l:sv",
+    "source": "TreeBuilder Objects",
+    "previous": "TreeBuilder-objekt",
+    "proposal": "TreeBuilder-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:bff1ce637af523fe7a4fdc8c6b26f5ca:l:sv",
+    "source": "Generic element structure builder.  This builder converts a sequence of start, data, end, comment and pi method calls to a well-formed element structure.  You can use this class to build an element structure using a custom XML parser, or a parser for some other XML-like format.",
+    "previous": "Generisk byggare av elementstruktur.  Denna byggare konverterar en sekvens av start-, data-, slut-, kommentar- och pi-metodanrop till en välformad elementstruktur.  Du kan använda den här klassen för att bygga en elementstruktur med hjälp av en anpassad XML-parser eller en parser för något annat XML-liknande format.",
+    "proposal": "Allmän byggare av elementstruktur.  Denna byggare konverterar en sekvens av metodanrop för start, data, end, comment och pi till en välformad elementstruktur.  Du kan använda den här klassen för att bygga en elementstruktur med hjälp av en anpassad XML-parser eller en parser för något annat XML-liknande format.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:58a11c72b637bdeba101bdfe065aa913:l:sv",
+    "source": "*element_factory*, when given, must be a callable accepting two positional arguments: a tag and a dict of attributes.  It is expected to return a new element instance.",
+    "previous": "*element_factory*, när den ges, måste vara en anropsbar som accepterar två positionella argument: en tagg och ett dict av attribut.  Den förväntas returnera en ny elementinstans.",
+    "proposal": "*element_factory*, när den ges, måste vara ett anropsbart objekt som accepterar två positionella argument: en tagg och en ordbok med attribut.  Den förväntas returnera en ny elementinstans.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:f86e58c269c76c7d1b9a8544d633fdfe:l:sv",
+    "source": "The *comment_factory* and *pi_factory* functions, when given, should behave like the :func:`Comment` and :func:`ProcessingInstruction` functions to create comments and processing instructions.  When not given, the default factories will be used.  When *insert_comments* and/or *insert_pis* is true, comments/pis will be inserted into the tree if they appear within the root element (but not outside of it).",
+    "previous": "Funktionerna *comment_factory* och *pi_factory*, när de anges, bör bete sig som funktionerna :func:`Comment` och :func:`ProcessingInstruction` för att skapa kommentarer och bearbetningsinstruktioner.  Om den inte anges kommer standardfabrikerna att användas.  När *insert_comments* och/eller *insert_pis* är true kommer kommentarer/pis att infogas i trädet om de förekommer i rotelementet (men inte utanför det).",
+    "proposal": "Funktionerna *comment_factory* och *pi_factory*, när de anges, bör bete sig som funktionerna :func:`Comment` och :func:`ProcessingInstruction` för att skapa kommentarer och bearbetningsinstruktioner.  Om de inte anges kommer standardfabrikerna att användas.  När *insert_comments* och/eller *insert_pis* är ``True`` kommer kommentarer och bearbetningsinstruktioner att infogas i trädet om de förekommer i rotelementet (men inte utanför det).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:44220debf763e499557688f5fcb856e6:l:sv",
+    "source": "Flushes the builder buffers, and returns the toplevel document element.  Returns an :class:`Element` instance.",
+    "previous": "Tömmer byggarens buffertar och returnerar dokumentelementet på högsta nivån.  Returnerar en instans av :class:`Element`.",
+    "proposal": "Tömmer byggarens buffertar och returnerar dokumentelementet på högsta nivån.  Returnerar en instans av :class:`Element`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:22e4ca05db87a61546b72b7b1a206895:l:sv",
+    "source": "Closes the current element.  *tag* is the element name.  Returns the closed element.",
+    "previous": "Stänger det aktuella elementet.  *tag* är elementets namn.  Returnerar det stängda elementet.",
+    "proposal": "Stänger det aktuella elementet.  *tag* är elementets namn.  Returnerar det stängda elementet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:bfcd7f75915c8e81aca36ca44fc77947:l:sv",
+    "source": "Opens a new element.  *tag* is the element name.  *attrs* is a dictionary containing element attributes.  Returns the opened element.",
+    "previous": "Öppnar ett nytt element.  *tag* är elementets namn.  *attrs* är en ordbok som innehåller elementattribut.  Returnerar det öppnade elementet.",
+    "proposal": "Öppnar ett nytt element.  *tag* är elementets namn.  *attrs* är en ordbok som innehåller elementattribut.  Returnerar det öppnade elementet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:c0f9ab68d17390e6130fc32ec9441bcc:l:sv",
+    "source": "Creates a comment with the given *text*.  If ``insert_comments`` is true, this will also add it to the tree.",
+    "previous": "Skapar en kommentar med den angivna *texten*.  Om ``insert_comments`` är true, kommer den också att läggas till i trädet.",
+    "proposal": "Skapar en kommentar med den angivna *text*.  Om ``insert_comments`` är ``True``, kommer den också att läggas till i trädet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:fb8b00de0478a16269cd0da1bc79e66c:l:sv",
+    "source": "Creates a process instruction with the given *target* name and *text*. If ``insert_pis`` is true, this will also add it to the tree.",
+    "previous": "Skapar en processinstruktion med det angivna *målnamnet* och *texten*. Om ``insert_pis`` är true, kommer detta också att lägga till den i trädet.",
+    "proposal": "Skapar en bearbetningsinstruktion med det angivna namnet *target* och texten *text*. Om ``insert_pis`` är ``True``, läggs den också till i trädet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:0eddf5e25b183c712ae18ca88ec9c6b3:l:sv",
+    "source": "In addition, a custom :class:`TreeBuilder` object can provide the following methods:",
+    "previous": "Dessutom kan ett anpassat :class:`TreeBuilder`\\-objekt tillhandahålla följande metoder:",
+    "proposal": "Dessutom kan ett anpassat :class:`TreeBuilder`\\-objekt tillhandahålla följande metoder:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:ce3ad04f578e8abc7d43a5c7b42b3786:l:sv",
+    "source": "Handles a doctype declaration.  *name* is the doctype name.  *pubid* is the public identifier.  *system* is the system identifier.  This method does not exist on the default :class:`TreeBuilder` class.",
+    "previous": "Hanterar en doctype-deklaration.  *name* är doctypens namn.  *pubid* är den offentliga identifieraren.  *system* är systemidentifieraren.  Den här metoden finns inte i standardklassen :class:`TreeBuilder`.",
+    "proposal": "Hanterar en dokumenttypsdeklaration.  *name* är dokumenttypens namn.  *pubid* är den offentliga identifieraren.  *system* är systemidentifieraren.  Den här metoden finns inte i standardklassen :class:`TreeBuilder`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:51b0eedbc275f923fd5c59825a474d3c:l:sv",
+    "source": "Is called whenever the parser encounters a new namespace declaration, before the ``start()`` callback for the opening element that defines it. *prefix* is ``''`` for the default namespace and the declared namespace prefix name otherwise.  *uri* is the namespace URI.",
+    "previous": "Anropas när parsern stöter på en ny namnrymdsdeklaration, före ``start()`` callback för det inledande element som definierar den. *prefix* är ``''`` för standardnamnrymden och det deklarerade namnrymdens prefixnamn i annat fall.  *uri* är namnrymdens URI.",
+    "proposal": "Anropas när parsern stöter på en ny namnrymdsdeklaration, före ``start()`` återanropet för det inledande element som definierar den. *prefix* är ``''`` för standardnamnrymden och namnet på det deklarerade namnrymdsprefixet i annat fall.  *uri* är namnrymdens URI.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:23ef5d1dcb26167d4e470900249ffa0a:l:sv",
+    "source": "Is called after the ``end()`` callback of an element that declared a namespace prefix mapping, with the name of the *prefix* that went out of scope.",
+    "previous": "Anropas efter ``end()`` callback för ett element som deklarerade en mappning av namnrymdsprefix, med namnet på det *prefix* som gick utanför räckvidden.",
+    "proposal": "Anropas efter ``end()`` återanropet för ett element som deklarerade en mappning av namnrymdsprefix, med namnet på det *prefix* vars giltighetsområde har upphört.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:d953464befd702787c363ec8101e4773:l:sv",
+    "source": "A `C14N 2.0 <https://www.w3.org/TR/xml-c14n2/>`_ writer.  Arguments are the same as for the :func:`canonicalize` function.  This class does not build a tree but translates the callback events directly into a serialised form using the *write* function.",
+    "previous": "En `C14N 2.0 <https://www.w3.org/TR/xml-c14n2/>`_ skribent.  Argumenten är desamma som för funktionen :func:`canonicalize`.  Den här klassen bygger inte ett träd utan översätter återuppringningshändelserna direkt till en serialiserad form med hjälp av funktionen *write*.",
+    "proposal": "En `C14N 2.0 <https://www.w3.org/TR/xml-c14n2/>`_ skrivare.  Argumenten är desamma som för funktionen :func:`canonicalize`.  Den här klassen bygger inte ett träd utan omvandlar återanropshändelserna direkt till en serialiserad form med hjälp av funktionen *write*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--xml_etree_elementtree:s:b8c650c7baa4c28fa2253c6b1f610603:l:sv",
+    "source": "XMLParser Objects",
+    "previous": "XMLParser-objekt",
+    "proposal": "XMLParser-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
