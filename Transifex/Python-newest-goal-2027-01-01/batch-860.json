@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:99fb0538fe0f5428c1b031c7f0f74a96:l:sv",
+    "source": "If *delay* is true, then file opening is deferred until the first call to :meth:`emit`.",
+    "previous": "Om *delay* är true, skjuts filöppningen upp till det första anropet till :meth:`emit`.",
+    "proposal": "Om *delay* är sant skjuts öppningen av filen upp till det första anropet till :meth:`emit`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:f51d95576e47ee012fe82fa1e7c818b9:l:sv",
+    "source": "If *atTime* is not ``None``, it must be a ``datetime.time`` instance which specifies the time of day when rollover occurs, for the cases where rollover is set to happen \"at midnight\" or \"on a particular weekday\". Note that in these cases, the *atTime* value is effectively used to compute the *initial* rollover, and subsequent rollovers would be calculated via the normal interval calculation.",
+    "previous": "Om *atTime* inte är ``None``, måste det vara en ``datetime.time``\\-instans som anger den tid på dagen då rollover sker, för de fall då rollover är inställd att ske \"vid midnatt\" eller \"på en viss veckodag\". Observera att i dessa fall används *atTime*-värdet för att beräkna den *initiala* rollovern, och efterföljande rollovers beräknas via den normala intervallberäkningen.",
+    "proposal": "Om *atTime* inte är ``None`` måste värdet vara en ``datetime.time``-instans som anger tidpunkten på dagen för rotation när den är inställd på att ske vid midnatt eller på en viss veckodag. Värdet för *atTime* används då för att beräkna den *första* rotationen. Efterföljande rotationer beräknas på vanligt sätt utifrån intervallet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:6a793e5969193ba749ec4739809ec5a5:l:sv",
+    "source": "If *errors* is specified, it's used to determine how encoding errors are handled.",
+    "previous": "Om *errors* anges används det för att bestämma hur kodningsfel ska hanteras.",
+    "proposal": "Om *errors* anges används värdet för att avgöra hur kodningsfel hanteras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:6e89d01ef48409d2e45465a9cd4a1914:l:sv",
+    "source": "Calculation of the initial rollover time is done when the handler is initialised. Calculation of subsequent rollover times is done only when rollover occurs, and rollover occurs only when emitting output. If this is not kept in mind, it might lead to some confusion. For example, if an interval of \"every minute\" is set, that does not mean you will always see log files with times (in the filename) separated by a minute; if, during application execution, logging output is generated more frequently than once a minute, *then* you can expect to see log files with times separated by a minute. If, on the other hand, logging messages are only output once every five minutes (say), then there will be gaps in the file times corresponding to the minutes where no output (and hence no rollover) occurred.",
+    "previous": "Beräkningen av den första rollover-tiden görs när hanteraren initialiseras. Beräkning av efterföljande rollover-tider görs endast när rollover inträffar, och rollover inträffar endast när utdata sänds ut. Om man inte tänker på detta kan det leda till viss förvirring. Om du t.ex. anger ett intervall på \"varje minut\" betyder det inte att du alltid kommer att se loggfiler med tider (i filnamnet) som är åtskilda med en minut; om loggningsutdata genereras oftare än en gång i minuten under programmets exekvering, *då* kan du förvänta dig att se loggfiler med tider som är åtskilda med en minut. Om loggmeddelanden å andra sidan bara matas ut var femte minut (t.ex.), kommer det att finnas luckor i filtiderna som motsvarar de minuter då ingen utmatning (och därmed ingen rollover) har skett.",
+    "proposal": "Tidpunkten för den första rotationen beräknas när hanteraren skapas. Tidpunkter för senare rotationer beräknas bara när en rotation sker, och rotation sker bara när något matas ut. Det är viktigt att tänka på detta. Ett intervall på ”varje minut” innebär till exempel inte att tiderna i loggfilernas namn alltid skiljer sig med en minut. Om loggutdata genereras oftare än en gång i minuten under körningen kan du förvänta dig att tiderna skiljer sig med en minut. Om loggmeddelanden däremot bara matas ut var femte minut blir det luckor i filernas tidsangivelser för de minuter då inget matades ut och ingen rotation skedde.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:ea14a1238029a1dfc37d1eec46cde385:l:sv",
+    "source": "*atTime* parameter was added.",
+    "previous": "*atTime*-parametern har lagts till.",
+    "proposal": "*atTime*-parametern har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:645bfa8afa9d7c665104b3ece7525e87:l:sv",
+    "source": "Outputs the record to the file, catering for rollover as described above.",
+    "previous": "Skickar ut posten till filen och tar hand om rollover enligt beskrivningen ovan.",
+    "proposal": "Matar ut posten till filen och hanterar rotation enligt beskrivningen ovan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:e520297928b253af2924cef4c1468ad9:l:sv",
+    "source": "See if enough time has passed for a rollover to occur and if it has, compute the next rollover time.",
+    "previous": "Se om det har gått tillräckligt lång tid för att en rollover ska inträffa och om så är fallet, beräkna nästa rollover-tid.",
+    "proposal": "Kontrollerar om tillräckligt lång tid har gått för en rotation och beräknar i så fall tidpunkten för nästa rotation.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:7a835be4314b21670b65e977c636bef4:l:sv",
+    "source": "SocketHandler",
+    "previous": "SocketHandler",
+    "proposal": "SocketHandler",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:4762c26ff96c6b0493317a7170962f12:l:sv",
+    "source": "Returns a new instance of the :class:`SocketHandler` class intended to communicate with a remote machine whose address is given by *host* and *port*.",
+    "previous": "Returnerar en ny instans av :class:`SocketHandler`\\-klassen avsedd att kommunicera med en fjärrmaskin vars adress anges av *host* och *port*.",
+    "proposal": "Returnerar en ny instans av klassen :class:`SocketHandler`, avsedd att kommunicera med en fjärrmaskin vars adress anges av *host* och *port*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:d83798cdbe0fbff4e346f9cbcf7f440a:l:sv",
+    "source": "If ``port`` is specified as ``None``, a Unix domain socket is created using the value in ``host`` - otherwise, a TCP socket is created.",
+    "previous": "Om ``port`` anges som ``None`` skapas ett Unix-domänuttag med hjälp av värdet i ``host`` - i annat fall skapas ett TCP-uttag.",
+    "proposal": "Om ``port`` anges som ``None`` skapas en Unix-domänsocket med värdet i ``host``. Annars skapas en TCP-socket.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:612a187c44b6863b16d80d08e8351cd5:l:sv",
+    "source": "Closes the socket.",
+    "previous": "Stänger uttaget.",
+    "proposal": "Stänger socketen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:4cc43d16d58130fe2667e984d9413b38:l:sv",
+    "source": "Pickles the record's attribute dictionary and writes it to the socket in binary format. If there is an error with the socket, silently drops the packet. If the connection was previously lost, re-establishes the connection. To unpickle the record at the receiving end into a :class:`~logging.LogRecord`, use the :func:`~logging.makeLogRecord` function.",
+    "previous": "Plockar upp postens attributordbok och skriver den till sockeln i binärt format. Om det uppstår ett fel med sockeln släpps paketet i tysthet. Om anslutningen tidigare har förlorats återupprättas anslutningen. För att avpickla posten i mottagaränden till en :class:`~logging.LogRecord`, använd funktionen :func:`~logging.makeLogRecord`.",
+    "proposal": "Serialiserar postens attributordbok med pickle och skriver den till socketen i binärt format. Om ett socketfel inträffar släpps paketet utan meddelande. Om anslutningen tidigare gått förlorad återupprättas den. Använd funktionen :func:`~logging.makeLogRecord` för att avserialisera posten till en :class:`~logging.LogRecord` på mottagarsidan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:cbbc96de0771eb0d2b7b5e87668547fd:l:sv",
+    "source": "Handles an error which has occurred during :meth:`emit`. The most likely cause is a lost connection. Closes the socket so that we can retry on the next event.",
+    "previous": "Hanterar ett fel som har inträffat under :meth:`emit`. Den mest troliga orsaken är en förlorad anslutning. Stänger sockeln så att vi kan försöka igen vid nästa händelse.",
+    "proposal": "Hanterar ett fel som inträffat under :meth:`emit`. Den troligaste orsaken är en förlorad anslutning. Stänger socketen så att ett nytt försök kan göras vid nästa händelse.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:8e29a52b08b1323f9cf09ab4ef79785f:l:sv",
+    "source": "This is a factory method which allows subclasses to define the precise type of socket they want. The default implementation creates a TCP socket (:const:`socket.SOCK_STREAM`).",
+    "previous": "Detta är en fabriksmetod som gör det möjligt för underklasser att definiera exakt vilken typ av socket de vill ha. Standardimplementeringen skapar ett TCP-socket (:const:`socket.SOCK_STREAM`).",
+    "proposal": "Det här är en fabriksmetod som låter underklasser ange exakt vilken typ av socket de vill ha. Standardimplementeringen skapar en TCP-socket (:const:`socket.SOCK_STREAM`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:94ef6d23d7393fe3e82797b347d0edb0:l:sv",
+    "source": "Pickles the record's attribute dictionary in binary format with a length prefix, and returns it ready for transmission across the socket. The details of this operation are equivalent to::",
+    "previous": "Plockar upp postens attributordbok i binärt format med ett längdprefix och returnerar den klar för överföring via sockeln. Detaljerna för denna operation är likvärdiga med::",
+    "proposal": "Serialiserar postens attributordbok med pickle i binärt format med ett längdprefix och returnerar den klar för överföring via socketen. Den här operationen motsvarar i detalj::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:f82bda00d09d28a634ac7b0eb5d6c9cc:l:sv",
+    "source": "Note that pickles aren't completely secure. If you are concerned about security, you may want to override this method to implement a more secure mechanism. For example, you can sign pickles using HMAC and then verify them on the receiving end, or alternatively you can disable unpickling of global objects on the receiving end.",
+    "previous": "Observera att pickles inte är helt säkra. Om du är orolig för säkerheten kanske du vill åsidosätta den här metoden för att implementera en säkrare mekanism. Du kan t.ex. signera pickles med HMAC och sedan verifiera dem i den mottagande änden, eller så kan du inaktivera unpickling av globala objekt i den mottagande änden.",
+    "proposal": "Observera att pickles inte är helt säkra. Om du är orolig för säkerheten kanske du vill åsidosätta den här metoden för att implementera en säkrare mekanism. Du kan t.ex. signera pickles med HMAC och sedan verifiera dem i den mottagande änden, eller så kan du inaktivera unpickling av globala objekt i den mottagande änden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:830625eae6699ac5515d95f841fa6e94:l:sv",
+    "source": "Send a pickled byte-string *packet* to the socket. The format of the sent byte-string is as described in the documentation for :meth:`~SocketHandler.makePickle`.",
+    "previous": "Skicka en picklad byte-sträng *packet* till sockeln. Formatet på den skickade byte-strängen är som beskrivs i dokumentationen för :meth:`~SocketHandler.makePickle`.",
+    "proposal": "Skicka en picklad bytesträng *packet* till socketen. Formatet beskrivs i dokumentationen för :meth:`~SocketHandler.makePickle`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:5078f7739101e5d2b1922728746f12fd:l:sv",
+    "source": "This function allows for partial sends, which can happen when the network is busy.",
+    "previous": "Denna funktion möjliggör partiella sändningar, vilket kan inträffa när nätverket är upptaget.",
+    "proposal": "Funktionen hanterar partiella sändningar, som kan inträffa när nätverket är upptaget.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:d9ec95aa77edac9895c1d3c714bca7f0:l:sv",
+    "source": "Tries to create a socket; on failure, uses an exponential back-off algorithm.  On initial failure, the handler will drop the message it was trying to send.  When subsequent messages are handled by the same instance, it will not try connecting until some time has passed.  The default parameters are such that the initial delay is one second, and if after that delay the connection still can't be made, the handler will double the delay each time up to a maximum of 30 seconds.",
+    "previous": "Försöker skapa ett uttag; om det misslyckas används en exponentiell back-off-algoritm.  Vid ett första misslyckande kommer hanteraren att släppa meddelandet som den försökte skicka.  När efterföljande meddelanden hanteras av samma instans kommer den inte att försöka ansluta förrän en viss tid har gått.  Standardparametrarna är sådana att den första fördröjningen är en sekund, och om anslutningen fortfarande inte kan upprättas efter denna fördröjning kommer hanteraren att dubbla fördröjningen varje gång upp till maximalt 30 sekunder.",
+    "proposal": "Försöker skapa en socket och använder vid misslyckande exponentiell väntetid mellan försöken. Vid det första misslyckandet släpper hanteraren meddelandet den försökte skicka. När samma instans hanterar senare meddelanden försöker den inte ansluta förrän en viss tid har gått. Som standard är den första fördröjningen en sekund. Om anslutningen fortfarande misslyckas fördubblas fördröjningen varje gång, upp till högst 30 sekunder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:a80dfc9853c0aea65f2d8ce5546be3fa:l:sv",
+    "source": "This behaviour is controlled by the following handler attributes:",
+    "previous": "Detta beteende styrs av följande hanterarattribut:",
+    "proposal": "Detta beteende styrs av följande hanterarattribut:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:9ec469c8518a68ebf0497e13b06ff580:l:sv",
+    "source": "``retryStart`` (initial delay, defaulting to 1.0 seconds).",
+    "previous": "``retryStart`` (initial fördröjning, standardvärde 1,0 sekunder).",
+    "proposal": "``retryStart`` (initial fördröjning, standardvärde 1,0 sekunder).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:5de03cb66aab9f504ee9c781cb93344a:l:sv",
+    "source": "``retryFactor`` (multiplier, defaulting to 2.0).",
+    "previous": "``retryFactor`` (multiplikator, standardvärde 2,0).",
+    "proposal": "``retryFactor`` (multiplikator, standardvärde 2,0).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:c9c3ead31088a98bd0d9ff7f95504175:l:sv",
+    "source": "``retryMax`` (maximum delay, defaulting to 30.0 seconds).",
+    "previous": "``retryMax`` (maximal fördröjning, standardvärde 30,0 sekunder).",
+    "proposal": "``retryMax`` (maximal fördröjning, standardvärde 30,0 sekunder).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:620e14eda79e4eb245924a60f3011ec7:l:sv",
+    "source": "This means that if the remote listener starts up *after* the handler has been used, you could lose messages (since the handler won't even attempt a connection until the delay has elapsed, but just silently drop messages during the delay period).",
+    "previous": "Det innebär att om fjärrlyssnaren startar *efter* att hanteraren har använts kan du förlora meddelanden (eftersom hanteraren inte ens försöker upprätta en anslutning förrän fördröjningen har gått ut, utan bara tyst släpper meddelanden under fördröjningsperioden).",
+    "proposal": "Det innebär att om fjärrlyssnaren startar *efter* att hanteraren har använts kan du förlora meddelanden (eftersom hanteraren inte ens försöker upprätta en anslutning förrän fördröjningen har gått ut, utan bara tyst släpper meddelanden under fördröjningsperioden).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:6f921cbb807f69add26f3401b03730ac:l:sv",
+    "source": "DatagramHandler",
+    "previous": "DatagramHanterare",
+    "proposal": "DatagramHandler",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:25bbdcade83f8dedc9e5d878bfcd78e7:l:sv",
+    "source": "Returns a new instance of the :class:`DatagramHandler` class intended to communicate with a remote machine whose address is given by *host* and *port*.",
+    "previous": "Returnerar en ny instans av klassen :class:`DatagramHandler` som är avsedd att kommunicera med en fjärrmaskin vars adress anges av *host* och *port*.",
+    "proposal": "Returnerar en ny instans av klassen :class:`DatagramHandler` som är avsedd att kommunicera med en fjärrmaskin vars adress anges av *host* och *port*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:76e10d8f73260195d245949b3ca267c0:l:sv",
+    "source": "As UDP is not a streaming protocol, there is no persistent connection between an instance of this handler and *host*. For this reason, when using a network socket, a DNS lookup might have to be made each time an event is logged, which can introduce some latency into the system. If this affects you, you can do a lookup yourself and initialize this handler using the looked-up IP address rather than the hostname.",
+    "previous": "Eftersom UDP inte är ett streamingprotokoll finns det ingen beständig anslutning mellan en instans av den här hanteraren och *host*. Därför kan en DNS-uppslagning behöva göras varje gång en händelse loggas när ett nätverksuttag används, vilket kan medföra viss fördröjning i systemet. Om detta påverkar dig kan du göra en sökning själv och initiera den här hanteraren med hjälp av den sökta IP-adressen i stället för värdnamnet.",
+    "proposal": "Eftersom UDP inte är ett strömningsprotokoll finns ingen beständig anslutning mellan hanterarinstansen och *host*. När en nätverkssocket används kan därför en DNS-uppslagning behövas varje gång en händelse loggas, vilket kan medföra viss fördröjning. Om detta påverkar dig kan du själv slå upp adressen och initiera hanteraren med IP-adressen i stället för värdnamnet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:4c59e40f7dd011dd44d529c194fb08c8:l:sv",
+    "source": "If ``port`` is specified as ``None``, a Unix domain socket is created using the value in ``host`` - otherwise, a UDP socket is created.",
+    "previous": "Om ``port`` anges som ``None`` skapas ett Unix-domänuttag med hjälp av värdet i ``host`` - annars skapas ett UDP-uttag.",
+    "proposal": "Om ``port`` anges som ``None`` skapas en Unix-domänsocket med värdet i ``host``. Annars skapas en UDP-socket.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:ed75f299ed8a5356a1ef50b584f75709:l:sv",
+    "source": "Pickles the record's attribute dictionary and writes it to the socket in binary format. If there is an error with the socket, silently drops the packet. To unpickle the record at the receiving end into a :class:`~logging.LogRecord`, use the :func:`~logging.makeLogRecord` function.",
+    "previous": "Plockar upp postens attributordbok och skriver den till sockeln i binärt format. Om det uppstår ett fel med sockeln släpps paketet i tysthet. För att avpickla posten i mottagaränden till en :class:`~logging.LogRecord`, använd funktionen :func:`~logging.makeLogRecord`.",
+    "proposal": "Serialiserar postens attributordbok med pickle och skriver den till socketen i binärt format. Vid ett socketfel släpps paketet utan meddelande. Använd funktionen :func:`~logging.makeLogRecord` för att avserialisera posten till en :class:`~logging.LogRecord` på mottagarsidan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:801ca0ac0b1495d8f512d9973b1362fd:l:sv",
+    "source": "The factory method of :class:`SocketHandler` is here overridden to create a UDP socket (:const:`socket.SOCK_DGRAM`).",
+    "previous": "Fabriksmetoden för :class:`SocketHandler` åsidosätts här för att skapa en UDP-socket (:const:`socket.SOCK_DGRAM`).",
+    "proposal": "Fabriksmetoden för :class:`SocketHandler` åsidosätts här för att skapa en UDP-socket (:const:`socket.SOCK_DGRAM`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:78820b3541bcab49e246b869226d931e:l:sv",
+    "source": "Send a pickled byte-string to a socket. The format of the sent byte-string is as described in the documentation for :meth:`SocketHandler.makePickle`.",
+    "previous": "Skicka en picklad byte-sträng till en socket. Formatet på den skickade byte-strängen är som beskrivet i dokumentationen för :meth:`SocketHandler.makePickle`.",
+    "proposal": "Skicka en picklad bytesträng till en socket. Formatet beskrivs i dokumentationen för :meth:`SocketHandler.makePickle`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:5942b3c2006c40d1fb3b5af59ba6d328:l:sv",
+    "source": "SysLogHandler",
+    "previous": "SysLogHandler",
+    "proposal": "SysLogHandler",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:424903ecc01ec09a74396f849ef6b3c8:l:sv",
+    "source": "Returns a new instance of the :class:`SysLogHandler` class intended to communicate with a remote Unix machine whose address is given by *address* in the form of a ``(host, port)`` tuple.  If *address* is not specified, ``('localhost', 514)`` is used.  The address is used to open a socket.  An alternative to providing a ``(host, port)`` tuple is providing an address as a string, for example '/dev/log'. In this case, a Unix domain socket is used to send the message to the syslog. If *facility* is not specified, :const:`LOG_USER` is used. The type of socket opened depends on the *socktype* argument, which defaults to :const:`socket.SOCK_DGRAM` and thus opens a UDP socket. To open a TCP socket (for use with the newer syslog daemons such as rsyslog), specify a value of :const:`socket.SOCK_STREAM`. If *timeout* is specified, it sets a timeout (in seconds) for the socket operations. This can help prevent the program from hanging indefinitely if the syslog server is unreachable. By default, *timeout* is ``None``, meaning no timeout is applied.",
+    "previous": "Returnerar en ny instans av klassen :class:`SysLogHandler` avsedd att kommunicera med en fjärrstyrd Unix-maskin vars adress anges av *address* i form av en tuppel ``(host, port)``. Om *address* inte anges används ``('localhost', 514)``. Adressen används för att öppna en socket. Ett alternativ till att ange en tuppel ``(host, port)`` är att ange en adress som en sträng, till exempel ’/dev/log’. I detta fall används en Unix-domänsocket för att skicka meddelandet till syslog. Om *facility* inte anges används :const:`LOG_USER`. Typen av socket som öppnas beror på argumentet *socktype*, som standard är :const:`socket.SOCK_DGRAM` och öppnar därmed en UDP-socket. För att öppna en TCP-socket (för användning med nyare syslog-daemoner som rsyslog) anger du värdet :const:`socket.SOCK_STREAM`. Om *timeout* anges, ställs en timeout (i sekunder) in för socket-operationerna. Detta kan hjälpa till att förhindra att programmet hänger sig på obestämd tid om syslog-servern är oåtkomlig. Som standard är *timeout* ``None``, vilket innebär att ingen timeout tillämpas.",
+    "proposal": "Returnerar en ny instans av klassen :class:`SysLogHandler` avsedd att kommunicera med en fjärrstyrd Unix-maskin vars adress anges av *address* i form av en tuppel ``(host, port)``. Om *address* inte anges används ``('localhost', 514)``. Adressen används för att öppna en socket. Ett alternativ till att ange en tuppel ``(host, port)`` är att ange en adress som en sträng, till exempel ’/dev/log’. I detta fall används en Unix-domänsocket för att skicka meddelandet till syslog. Om *facility* inte anges används :const:`LOG_USER`. Typen av socket som öppnas beror på argumentet *socktype*, som standard är :const:`socket.SOCK_DGRAM` och öppnar därmed en UDP-socket. För att öppna en TCP-socket (för användning med nyare syslog-daemoner som rsyslog) anger du värdet :const:`socket.SOCK_STREAM`. Om *timeout* anges, ställs en timeout (i sekunder) in för socket-operationerna. Detta kan hjälpa till att förhindra att programmet hänger sig på obestämd tid om syslog-servern är oåtkomlig. Som standard är *timeout* ``None``, vilket innebär att ingen timeout tillämpas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:418277455b041321578bdd44c085de50:l:sv",
+    "source": "Note that if your server is not listening on UDP port 514, :class:`SysLogHandler` may appear not to work. In that case, check what address you should be using for a domain socket - it's system dependent. For example, on Linux it's usually '/dev/log' but on OS/X it's '/var/run/syslog'. You'll need to check your platform and use the appropriate address (you may need to do this check at runtime if your application needs to run on several platforms). On Windows, you pretty much have to use the UDP option.",
+    "previous": "Observera att om din server inte lyssnar på UDP-port 514 kan det hända att :class:`SysLogHandler` inte fungerar. Kontrollera i så fall vilken adress du ska använda för ett domänuttag - det är systemberoende. På Linux är det t.ex. vanligtvis '/dev/log' men på OS/X är det '/var/run/syslog'. Du måste kontrollera din plattform och använda rätt adress (du kan behöva göra den här kontrollen vid körning om din applikation behöver köras på flera plattformar). På Windows måste du i stort sett använda UDP-alternativet.",
+    "proposal": "Observera att om din server inte lyssnar på UDP-port 514 kan det hända att :class:`SysLogHandler` inte fungerar. Kontrollera i så fall vilken adress du ska använda för ett domänuttag - det är systemberoende. På Linux är det t.ex. vanligtvis '/dev/log' men på OS/X är det '/var/run/syslog'. Du måste kontrollera din plattform och använda rätt adress (du kan behöva göra den här kontrollen vid körning om din applikation behöver köras på flera plattformar). På Windows måste du i stort sett använda UDP-alternativet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:f83b507550f810bff97ff505d855274a:l:sv",
+    "source": "On macOS 12.x (Monterey), Apple has changed the behaviour of their syslog daemon - it no longer listens on a domain socket. Therefore, you cannot expect :class:`SysLogHandler` to work on this system.",
+    "previous": "På macOS 12.x (Monterey) har Apple ändrat beteendet hos sin syslog-daemon - den lyssnar inte längre på ett domänuttag. Därför kan du inte förvänta dig att :class:`SysLogHandler` ska fungera på detta system.",
+    "proposal": "På macOS 12.x (Monterey) har Apple ändrat beteendet hos sin syslog-daemon - den lyssnar inte längre på ett domänuttag. Därför kan du inte förvänta dig att :class:`SysLogHandler` ska fungera på detta system.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:2da41b3917c3ea4811c4ad981d6016eb:l:sv",
+    "source": "See :gh:`91070` for more information.",
+    "previous": "Se :gh:`91070` för mer information.",
+    "proposal": "Se :gh:`91070` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:5de3b8c24e3e293af238cc9611fd0740:l:sv",
+    "source": "*socktype* was added.",
+    "previous": "*socktype* lades till.",
+    "proposal": "*socktype* lades till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:9f47c7bfd6113971ea2e7abb9e2bb749:l:sv",
+    "source": "*timeout* was added.",
+    "previous": "*timeout* har lagts till.",
+    "proposal": "*timeout* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:1e3c872cbaa1e00bb9ff0888eccd012e:l:sv",
+    "source": "Closes the socket to the remote host.",
+    "previous": "Stänger kontakten till fjärrvärden.",
+    "proposal": "Stänger socketen till fjärrvärden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--logging_handlers:s:06da66ac8e1ccdf59d704af717823293:l:sv",
+    "source": "Tries to create a socket and, if it's not a datagram socket, connect it to the other end. This method is called during handler initialization, but it's not regarded as an error if the other end isn't listening at this point - the method will be called again when emitting an event, if there is no socket at that point.",
+    "previous": "Försöker skapa ett uttag och, om det inte är ett datagramuttag, ansluta det till den andra änden. Denna metod anropas under initialiseringen av hanteraren, men det betraktas inte som ett fel om den andra änden inte lyssnar vid denna tidpunkt - metoden kommer att anropas igen när en händelse sänds ut, om det inte finns någon socket vid den tidpunkten.",
+    "proposal": "Försöker skapa en socket och ansluter den till andra änden om det inte är en datagramsocket. Metoden anropas när hanteraren initieras. Om andra änden inte lyssnar då betraktas det inte som ett fel. Metoden anropas igen när en händelse matas ut, om det då inte finns någon socket.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
