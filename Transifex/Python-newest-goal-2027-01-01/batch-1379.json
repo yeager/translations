@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:a22e8de864fc6338ae51507f76c345e7:l:sv",
+    "source": "Extending/Embedding Changes",
+    "previous": "Förändringar av utbyggnad och inbäddning",
+    "proposal": "Ändringar för tillägg och inbäddning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:931446d117edcabb416986d71df015e1:l:sv",
+    "source": "Some of the changes are under the covers, and will only be apparent to people writing C extension modules or embedding a Python interpreter in a larger application.  If you aren't dealing with Python's C API, you can safely skip this section.",
+    "previous": "Vissa av ändringarna är dolda och kommer bara att vara uppenbara för personer som skriver C-tilläggsmoduler eller bäddar in en Python-tolk i en större applikation.  Om du inte har att göra med Pythons C API kan du hoppa över det här avsnittet.",
+    "proposal": "Vissa av ändringarna sker under huven och kommer bara att märkas av personer som skriver C-tilläggsmoduler eller bäddar in en Python-tolk i en större program.  Om du inte har att göra med Pythons C API kan du hoppa över det här avsnittet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:5742ba19d8ea07e1e1ce431e66b830a6:l:sv",
+    "source": "The version number of the Python C API was incremented, so C extensions compiled for 1.5.2 must be recompiled in order to work with 2.0.  On Windows, it's not possible for Python 2.0 to import a third party extension built for Python 1.5.x due to how Windows DLLs work, so Python will raise an exception and the import will fail.",
+    "previous": "Versionsnumret för Python C API ökades, så C-tillägg som kompilerats för 1.5.2 måste kompileras om för att fungera med 2.0.  På Windows är det inte möjligt för Python 2.0 att importera ett tredjepartstillägg som är byggt för Python 1.5.x på grund av hur Windows DLL:er fungerar, så Python kommer att ge upphov till ett undantag och importen misslyckas.",
+    "proposal": "Versionsnumret för Pythons C-API höjdes, så C-tillägg som kompilerats för 1.5.2 måste kompileras om för att fungera med 2.0.  På Windows är det inte möjligt för Python 2.0 att importera ett tredjepartstillägg som är byggt för Python 1.5.x på grund av hur Windows DLL:er fungerar, så Python kommer att ge upphov till ett undantag och importen misslyckas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:318e1b46b6c063a36a7ee3b82120c69b:l:sv",
+    "source": "Users of Jim Fulton's ExtensionClass module will be pleased to find out that hooks have been added so that ExtensionClasses are now supported by :func:`isinstance` and :func:`issubclass`. This means you no longer have to remember to write code such as ``if type(obj) == myExtensionClass``, but can use the more natural ``if isinstance(obj, myExtensionClass)``.",
+    "previous": "Användare av Jim Fultons ExtensionClass-modul kommer att bli glada över att få reda på att hooks har lagts till så att ExtensionClasses nu stöds av :func:`isinstance` och :func:`issubclass`. Detta innebär att du inte längre behöver komma ihåg att skriva kod som ``if type(obj) == myExtensionClass``, utan kan använda den mer naturliga ``if isinstance(obj, myExtensionClass)``.",
+    "proposal": "Användare av Jim Fultons ExtensionClass-modul kommer att bli glada över att få reda på att anpassningsfunktioner har lagts till så att ExtensionClass-klasser nu stöds av :func:`isinstance` och :func:`issubclass`. Detta innebär att du inte längre behöver komma ihåg att skriva kod som ``if type(obj) == myExtensionClass``, utan kan använda den mer naturliga ``if isinstance(obj, myExtensionClass)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:eb99d550a67e793042463ecab4b66420:l:sv",
+    "source": "The :file:`Python/importdl.c` file, which was a mass of #ifdefs to support dynamic loading on many different platforms, was cleaned up and reorganised by Greg Stein.  :file:`importdl.c` is now quite small, and platform-specific code has been moved into a bunch of :file:`Python/dynload_\\*.c` files.  Another cleanup: there were also a number of :file:`my\\*.h` files in the Include/ directory that held various portability hacks; they've been merged into a single file, :file:`Include/pyport.h`.",
+    "previous": "Filen :file:`Python/importdl.c`, som var en massa #ifdefs för att stödja dynamisk laddning på många olika plattformar, rensades upp och omorganiserades av Greg Stein. :file:`importdl.c` är nu ganska liten, och plattformsspecifik kod har flyttats till ett gäng :file:`Python/dynload_\\*.c`\\-filer.  En annan uppstädning: det fanns också ett antal :file:`my\\*.h`\\-filer i Include/-katalogen som innehöll olika portabilitetshacks; de har slagits samman till en enda fil, :file:`Include/pyport.h`.",
+    "proposal": "Filen :file:`Python/importdl.c`, som var fylld av #ifdef-direktiv för att stödja dynamisk laddning på många olika plattformar, rensades upp och omorganiserades av Greg Stein. :file:`importdl.c` är nu ganska liten, och plattformsspecifik kod har flyttats till flera :file:`Python/dynload_\\*.c`\\-filer.  En annan förenkling: det fanns också ett antal :file:`my\\*.h`\\-filer i Include/-katalogen som innehöll olika lösningar för portabilitet; de har slagits samman till en enda fil, :file:`Include/pyport.h`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:7be83695b2063d1996d9afb936807484:l:sv",
+    "source": "Vladimir Marangozov's long-awaited malloc restructuring was completed, to make it easy to have the Python interpreter use a custom allocator instead of C's standard :c:func:`malloc`.  For documentation, read the comments in :file:`Include/pymem.h` and :file:`Include/objimpl.h`.  For the lengthy discussions during which the interface was hammered out, see the web archives of the 'patches' and 'python-dev' lists at python.org.",
+    "previous": "Vladimir Marangozovs efterlängtade malloc-omstrukturering slutfördes, för att göra det enkelt att få Python-tolken att använda en anpassad allokering istället för C:s standard :c:func:`malloc`.  För dokumentation, läs kommentarerna i :file:`Include/pymem.h` och :file:`Include/objimpl.h`.  För de långa diskussioner under vilka gränssnittet hamrades fram, se webbarkiven för listorna 'patches' och 'python-dev' på python.org.",
+    "proposal": "Vladimir Marangozovs efterlängtade omstrukturering av minnesallokeringen slutfördes, för att göra det enkelt att få Python-tolken att använda en egen minnesallokerare istället för C:s standard :c:func:`malloc`.  För dokumentation, läs kommentarerna i :file:`Include/pymem.h` och :file:`Include/objimpl.h`.  För de långa diskussioner under vilka gränssnittet utformades, se webbarkiven för listorna 'patches' och 'python-dev' på python.org.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:b86a46ddc44504a672220b6eae955bf0:l:sv",
+    "source": "Recent versions of the GUSI development environment for MacOS support POSIX threads.  Therefore, Python's POSIX threading support now works on the Macintosh.  Threading support using the user-space GNU ``pth`` library was also contributed.",
+    "previous": "Nya versioner av utvecklingsmiljön GUSI för MacOS har stöd för POSIX-trådar.  Därför fungerar nu Pythons stöd för POSIX-trådar på Macintosh.  Stöd för trådar som använder GNU ``pth``\\-biblioteket i användarutrymmet har också bidragit.",
+    "proposal": "Nya versioner av utvecklingsmiljön GUSI för MacOS har stöd för POSIX-trådar.  Därför fungerar nu Pythons stöd för POSIX-trådar på Macintosh.  Stöd för trådar som använder GNU ``pth``-biblioteket i användarutrymmet har också tillkommit.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:c6b5dd24961cf3b31859bceeefba2150:l:sv",
+    "source": "Threading support on Windows was enhanced, too.  Windows supports thread locks that use kernel objects only in case of contention; in the common case when there's no contention, they use simpler functions which are an order of magnitude faster.  A threaded version of Python 1.5.2 on NT is twice as slow as an unthreaded version; with the 2.0 changes, the difference is only 10%.  These improvements were contributed by Yakov Markovitch.",
+    "previous": "Stödet för trådar i Windows har också förbättrats.  Windows stöder trådlås som använder kärnobjekt endast i händelse av konkurrens; i det vanliga fallet när det inte finns någon konkurrens använder de enklare funktioner som är en storleksordning snabbare.  En trådad version av Python 1.5.2 på NT är dubbelt så långsam som en otrådad version; med ändringarna i 2.0 är skillnaden bara 10%.  Yakov Markovitch har bidragit med dessa förbättringar.",
+    "proposal": "Även stödet för trådar i Windows har förbättrats. Windows stöder trådlås som bara använder kärnobjekt när flera trådar konkurrerar om låset. I det vanliga fallet utan konkurrens använder de enklare funktioner som är tio gånger snabbare. En trådad version av Python 1.5.2 på NT är dubbelt så långsam som en otrådad version. Med ändringarna i 2.0 är skillnaden bara 10 %. Yakov Markovitch bidrog med förbättringarna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:c79c5f0d71806d80a8713450ca9c2ba5:l:sv",
+    "source": "Python 2.0's source now uses only ANSI C prototypes, so compiling Python now requires an ANSI C compiler, and can no longer be done using a compiler that only supports K&R C.",
+    "previous": "Python 2.0:s källkod använder nu bara ANSI C-prototyper, så för att kompilera Python krävs nu en ANSI C-kompilator och det går inte längre att använda en kompilator som bara stöder K&R C.",
+    "proposal": "Python 2.0:s källkod använder nu bara ANSI C-prototyper, så för att kompilera Python krävs nu en ANSI C-kompilator och det går inte längre att använda en kompilator som bara stöder K&R C.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:3a12319f2a9b9f296d2b06a3a22a2c73:l:sv",
+    "source": "Previously the Python virtual machine used 16-bit numbers in its bytecode, limiting the size of source files.  In particular, this affected the maximum size of literal lists and dictionaries in Python source; occasionally people who are generating Python code would run into this limit.  A patch by Charles G. Waldman raises the limit from ``2**16`` to ``2**32``.",
+    "previous": "Tidigare använde den virtuella Python-maskinen 16-bitars tal i sin bytekod, vilket begränsade storleken på källfiler.  I synnerhet påverkade detta den maximala storleken på bokstavslistor och lexikon i Python-källkod; ibland kunde personer som genererade Python-kod stöta på denna gräns.  En patch av Charles G. Waldman höjer gränsen från ``2**16`` till ``2**32``.",
+    "proposal": "Tidigare använde den virtuella Python-maskinen 16-bitarstal i sin bytekod, vilket begränsade storleken på källfiler.  I synnerhet påverkade detta den maximala storleken på listor och ordböcker angivna som litteraler i Python-källkod; ibland kunde personer som genererade Python-kod stöta på denna gräns.  En patch av Charles G. Waldman höjer gränsen från ``2**16`` till ``2**32``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:64f89af841bc23722cc1084ded6e1702:l:sv",
+    "source": "Three new convenience functions intended for adding constants to a module's dictionary at module initialization time were added: :c:func:`PyModule_AddObject`, :c:func:`PyModule_AddIntConstant`, and :c:func:`PyModule_AddStringConstant`.  Each of these functions takes a module object, a null-terminated C string containing the name to be added, and a third argument for the value to be assigned to the name.  This third argument is, respectively, a Python object, a C long, or a C string.",
+    "previous": "Tre nya bekvämlighetsfunktioner avsedda för att lägga till konstanter till en moduls ordbok vid modulens initialiseringstid har lagts till: :c:func:`PyModule_AddObject`, :c:func:`PyModule_AddIntConstant` och :c:func:`PyModule_AddStringConstant`.  Var och en av dessa funktioner tar ett modulobjekt, en nollavslutad C-sträng som innehåller det namn som ska läggas till och ett tredje argument för det värde som ska tilldelas namnet.  Det tredje argumentet är ett Python-objekt, en C-long eller en C-sträng.",
+    "proposal": "Tre nya bekvämlighetsfunktioner för att lägga till konstanter i en moduls ordbok vid modulens initiering har lagts till: :c:func:`PyModule_AddObject`, :c:func:`PyModule_AddIntConstant` och :c:func:`PyModule_AddStringConstant`.  Var och en av dessa funktioner tar ett modulobjekt, en nollavslutad C-sträng som innehåller det namn som ska läggas till och ett tredje argument för det värde som ska tilldelas namnet.  Det tredje argumentet är ett Python-objekt, en C-long eller en C-sträng.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:f11eccd7dfc7ba55e3da72e7459bed7d:l:sv",
+    "source": "A wrapper API was added for Unix-style signal handlers. :c:func:`PyOS_getsig` gets a signal handler and :c:func:`PyOS_setsig` will set a new handler.",
+    "previous": "Ett omslags-API har lagts till för signalhanterare i Unix-stil. :c:func:`PyOS_getsig` hämtar en signalhanterare och :c:func:`PyOS_setsig` ställer in en ny hanterare.",
+    "proposal": "Ett API med omslagsfunktioner har lagts till för signalhanterare i Unix-stil. :c:func:`PyOS_getsig` hämtar en signalhanterare och :c:func:`PyOS_setsig` ställer in en ny hanterare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:ef1822de36c553886955bb5ac6dbc690:l:sv",
+    "source": "Distutils: Making Modules Easy to Install",
+    "previous": "Distutils: Gör det enkelt att installera moduler",
+    "proposal": "Distutils: Gör det enkelt att installera moduler",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:d487cefcc545899e5b9a5b5148084b68:l:sv",
+    "source": "Before Python 2.0, installing modules was a tedious affair -- there was no way to figure out automatically where Python is installed, or what compiler options to use for extension modules.  Software authors had to go through an arduous ritual of editing Makefiles and configuration files, which only really work on Unix and leave Windows and MacOS unsupported.  Python users faced wildly differing installation instructions which varied between different extension packages, which made administering a Python installation something of  a chore.",
+    "previous": "Före Python 2.0 var det en tråkig historia att installera moduler - det fanns inget sätt att automatiskt ta reda på var Python var installerat eller vilka kompilatoralternativ som skulle användas för tilläggsmoduler.  Programvaruförfattare var tvungna att gå igenom en mödosam ritual med att redigera Makefiles och konfigurationsfiler, som egentligen bara fungerar på Unix och inte stöder Windows och MacOS.  Python-användare möttes av vitt skilda installationsinstruktioner som varierade mellan olika tilläggspaket, vilket gjorde det till något av en utmaning att administrera en Python-installation.",
+    "proposal": "Före Python 2.0 var det ett mödosamt arbete att installera moduler - det fanns inget sätt att automatiskt ta reda på var Python var installerad eller vilka kompilatoralternativ som skulle användas för tilläggsmoduler.  Programvaruförfattare var tvungna att gå igenom ett mödosamt arbete med att redigera Makefile-filer och konfigurationsfiler, som egentligen bara fungerar på Unix och inte stöder Windows och MacOS.  Python-användare möttes av vitt skilda installationsinstruktioner som varierade mellan olika tilläggspaket, vilket gjorde det till något av en utmaning att administrera en Python-installation.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:4b503016d6adfaa862d942257161d1dc:l:sv",
+    "source": "The SIG for distribution utilities, shepherded by Greg Ward, has created the Distutils, a system to make package installation much easier.  They form the ``distutils`` package, a new part of Python's standard library. In the best case, installing a Python module from source will require the same steps: first you simply mean unpack the tarball or zip archive, and the run \"``python setup.py install``\".  The platform will be automatically detected, the compiler will be recognized, C extension modules will be compiled, and the distribution installed into the proper directory.  Optional command-line arguments provide more control over the installation process, the distutils package offers many places to override defaults -- separating the build from the install, building or installing in non-default directories, and more.",
+    "previous": "SIG för distributionsverktyg, under ledning av Greg Ward, har skapat Distutils, ett system för att göra paketinstallationen mycket enklare.  De bildar paketet ``distutils``, en ny del av Pythons standardbibliotek. I bästa fall kräver installation av en Python-modul från källan samma steg: först betyder du helt enkelt packa upp tarball- eller zip-arkivet och kör \"``python setup.py install``\".  Plattformen kommer automatiskt att upptäckas, kompilatorn kommer att kännas igen, C-tilläggsmoduler kommer att kompileras och distributionen installeras i rätt katalog.  Valfria kommandoradsargument ger mer kontroll över installationsprocessen, distutils-paketet erbjuder många ställen att åsidosätta standardinställningar - separera byggandet från installationen, bygga eller installera i icke-standardkataloger, med mera.",
+    "proposal": "Arbetsgruppen för distributionsverktyg, ledd av Greg Ward, skapade Distutils för att förenkla paketinstallationer. Verktygen bildar paketet ``distutils``, en ny del av Pythons standardbibliotek. I bästa fall räcker det att packa upp tar- eller zip-arkivet med källkoden och köra ``python setup.py install``. Plattformen identifieras automatiskt, kompilatorn känns igen, C-tilläggsmodulerna kompileras och distributionen installeras i rätt katalog. Valfria kommandoradsargument ger mer kontroll över installationen. Distutils erbjuder många sätt att åsidosätta standardinställningarna, till exempel för att skilja byggsteget från installationen eller bygga och installera i andra kataloger.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:bd03a335cd646fca8d737c3e97349b57:l:sv",
+    "source": "In order to use the Distutils, you need to write a :file:`setup.py` script.  For the simple case, when the software contains only .py files, a minimal :file:`setup.py` can be just a few lines long::",
+    "previous": "För att kunna använda Distutils måste du skriva ett :file:`setup.py`\\-skript.  I det enkla fallet, när programvaran bara innehåller .py-filer, kan en minimal :file:`setup.py` vara bara några rader lång::",
+    "proposal": "För att kunna använda Distutils måste du skriva ett :file:`setup.py`-skript.  I det enkla fallet, när programvaran bara innehåller .py-filer, kan ett minimalt :file:`setup.py` vara bara några rader lång::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:741b7d28799dc4ac833b2eabb1e40941:l:sv",
+    "source": "The :file:`setup.py` file isn't much more complicated if the software consists of a few packages::",
+    "previous": "Filen :file:`setup.py` är inte mycket mer komplicerad om programvaran består av ett fåtal paket::",
+    "proposal": "Filen :file:`setup.py` är inte mycket mer komplicerad om programvaran består av ett fåtal paket::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:e4137c3c771af2a08897dd5c28ae22da:l:sv",
+    "source": "A C extension can be the most complicated case; here's an example taken from the PyXML package::",
+    "previous": "Ett C-tillägg kan vara det mest komplicerade fallet; här är ett exempel hämtat från PyXML-paketet::",
+    "proposal": "Ett C-tillägg kan vara mer komplicerat. Här är ett exempel från PyXML-paketet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:676fac5b8fbb3b34013b4b55f54f1eb4:l:sv",
+    "source": "from distutils.core import setup, Extension\n\nexpat_extension = Extension('xml.parsers.pyexpat',\n     define_macros = [('XML_NS', None)],\n     include_dirs = [ 'extensions/expat/xmltok',\n                      'extensions/expat/xmlparse' ],\n     sources = [ 'extensions/pyexpat.c',\n                 'extensions/expat/xmltok/xmltok.c',\n                 'extensions/expat/xmltok/xmlrole.c', ]\n       )\nsetup (name = \"PyXML\", version = \"0.5.4\",\n       ext_modules =[ expat_extension ] )",
+    "previous": "from distutils.core import setup, Extension\n\nexpat_extension = Extension('xml.parsers.pyexpat',\n     define_macros = [('XML_NS', None)],\n     include_dirs = [ 'extensions/expat/xmltok',\n                      'extensions/expat/xmlparse' ],\n     sources = [ 'extensions/pyexpat.c',\n                 'extensions/expat/xmltok/xmltok.c',\n                 'extensions/expat/xmltok/xmlrole.c', ]\n       )\nsetup (name = \"PyXML\", version = \"0.5.4\",\n       ext_modules =[ expat_extension ] )",
+    "proposal": "from distutils.core import setup, Extension\n\nexpat_extension = Extension('xml.parsers.pyexpat',\n     define_macros = [('XML_NS', None)],\n     include_dirs = [ 'extensions/expat/xmltok',\n                      'extensions/expat/xmlparse' ],\n     sources = [ 'extensions/pyexpat.c',\n                 'extensions/expat/xmltok/xmltok.c',\n                 'extensions/expat/xmltok/xmlrole.c', ]\n       )\nsetup (name = \"PyXML\", version = \"0.5.4\",\n       ext_modules =[ expat_extension ] )",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:37c6277e103fc9ac559cbfae29963dd1:l:sv",
+    "source": "The Distutils can also take care of creating source and binary distributions. The \"sdist\" command, run by \"``python setup.py sdist``', builds a source distribution such as :file:`foo-1.0.tar.gz`. Adding new commands isn't difficult, \"bdist_rpm\" and \"bdist_wininst\" commands have already been contributed to create an RPM distribution and a Windows installer for the software, respectively.  Commands to create other distribution formats such as Debian packages and Solaris :file:`.pkg` files are in various stages of development.",
+    "previous": "Distutils kan också ta hand om att skapa källkods- och binärdistributioner. Kommandot \"sdist\", som körs av \"``python setup.py sdist``\", bygger en källkodsdistribution som :file:`foo-1.0.tar.gz`. Det är inte svårt att lägga till nya kommandon, kommandona \"bdist_rpm\" och \"bdist_wininst\" har redan bidragit för att skapa en RPM-distribution respektive en Windows-installation för programvaran.  Kommandon för att skapa andra distributionsformat, t.ex. Debian-paket och Solaris :file:`.pkg`\\-filer, är i olika utvecklingsstadier.",
+    "proposal": "Distutils kan också ta hand om att skapa källkods- och binärdistributioner. Kommandot \"sdist\", som körs av \"``python setup.py sdist``\", bygger en källkodsdistribution som :file:`foo-1.0.tar.gz`. Det är inte svårt att lägga till nya kommandon, kommandona \"bdist_rpm\" och \"bdist_wininst\" har redan lagts till för att skapa en RPM-distribution respektive ett Windows-installationsprogram för programvaran.  Kommandon för att skapa andra distributionsformat, t.ex. Debian-paket och Solaris :file:`.pkg`-filer, är i olika utvecklingsstadier.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:35771494072c39725edbd267841efe29:l:sv",
+    "source": "All this is documented in a new manual, *Distributing Python Modules*, that joins the basic set of Python documentation.",
+    "previous": "Allt detta finns dokumenterat i en ny manual, *Distributing Python Modules*, som ansluter sig till den grundläggande Python-dokumentationen.",
+    "proposal": "Allt detta finns dokumenterat i en ny manual, *Distributing Python Modules*, som ingår i den grundläggande Python-dokumentationen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:903567119086ef62b794b6c913f0c639:l:sv",
+    "source": "XML Modules",
+    "previous": "XML-moduler",
+    "proposal": "XML-moduler",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:6aaf9f94226f00402d683be3ba2627ef:l:sv",
+    "source": "Python 1.5.2 included a simple XML parser in the form of the :mod:`!xmllib` module, contributed by Sjoerd Mullender.  Since 1.5.2's release, two different interfaces for processing XML have become common: SAX2 (version 2 of the Simple API for XML) provides an event-driven interface with some similarities to :mod:`!xmllib`, and the DOM (Document Object Model) provides a tree-based interface, transforming an XML document into a tree of nodes that can be traversed and modified.  Python 2.0 includes a SAX2 interface and a stripped-down DOM interface as part of the :mod:`xml` package. Here we will give a brief overview of these new interfaces; consult the Python documentation or the source code for complete details. The Python XML SIG is also working on improved documentation.",
+    "previous": "Python 1.5.2 innehöll en enkel XML-parser i form av modulen :mod:`!xmllib`, som Sjoerd Mullender bidrog med.  Sedan 1.5.2 släpptes har två olika gränssnitt för bearbetning av XML blivit vanliga: SAX2 (version 2 av Simple API for XML) tillhandahåller ett händelsedrivet gränssnitt med vissa likheter med :mod:`!xmllib`, och DOM (Document Object Model) tillhandahåller ett trädbaserat gränssnitt som omvandlar ett XML-dokument till ett träd med noder som kan korsas och modifieras.  Python 2.0 innehåller ett SAX2-gränssnitt och ett nedbantat DOM-gränssnitt som en del av paketet :mod:`xml`. Här kommer vi att ge en kort översikt över dessa nya gränssnitt; se Python-dokumentationen eller källkoden för fullständiga detaljer. Python XML SIG arbetar också med att förbättra dokumentationen.",
+    "proposal": "Python 1.5.2 innehöll en enkel XML-parser i form av modulen :mod:`!xmllib`, som Sjoerd Mullender bidrog med.  Sedan 1.5.2 släpptes har två olika gränssnitt för bearbetning av XML blivit vanliga: SAX2 (version 2 av Simple API for XML) tillhandahåller ett händelsedrivet gränssnitt med vissa likheter med :mod:`!xmllib`, och DOM (Document Object Model) tillhandahåller ett trädbaserat gränssnitt som omvandlar ett XML-dokument till ett träd med noder som man kan traversera och modifieras.  Python 2.0 innehåller ett SAX2-gränssnitt och ett förenklat DOM-gränssnitt som en del av paketet :mod:`xml`. Här kommer vi att ge en kort översikt över dessa nya gränssnitt; se Python-dokumentationen eller källkoden för fullständig information. Python XML SIG arbetar också med att förbättra dokumentationen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:317f6574d4db2955bfe4a8bb1227b692:l:sv",
+    "source": "SAX2 Support",
+    "previous": "SAX2-stöd",
+    "proposal": "SAX2-stöd",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:e225863830c32793c217f0864a5c0919:l:sv",
+    "source": "SAX defines an event-driven interface for parsing XML.  To use SAX, you must write a SAX handler class.  Handler classes inherit from various classes provided by SAX, and override various methods that will then be called by the XML parser.  For example, the :meth:`~xml.sax.handler.ContentHandler.startElement` and :meth:`~xml.sax.handler.ContentHandler.endElement` methods are called for every starting and end tag encountered by the parser, the :meth:`~xml.sax.handler.ContentHandler.characters` method is called for every chunk of character data, and so forth.",
+    "previous": "SAX definierar ett händelsestyrt gränssnitt för parsning av XML.  För att använda SAX måste du skriva en SAX-hanterarklass.  Hanteringsklasser ärver från olika klasser som tillhandahålls av SAX och åsidosätter olika metoder som sedan anropas av XML-parsern.  Till exempel anropas metoderna :meth:`~xml.sax.handler.ContentHandler.startElement` och :meth:`~xml.sax.handler.ContentHandler.endElement` för varje start- och sluttagg som parsaren stöter på, metoden :meth:`~xml.sax.handler.ContentHandler.characters` anropas för varje bit teckeninformation, och så vidare.",
+    "proposal": "SAX definierar ett händelsestyrt gränssnitt för parsning av XML.  För att använda SAX måste du skriva en SAX-hanterarklass.  Hanterarklasser ärver från olika klasser som tillhandahålls av SAX och åsidosätter olika metoder som sedan anropas av XML-parsern.  Till exempel anropas metoderna :meth:`~xml.sax.handler.ContentHandler.startElement` och :meth:`~xml.sax.handler.ContentHandler.endElement` för varje start- och sluttagg som parsaren stöter på, metoden :meth:`~xml.sax.handler.ContentHandler.characters` anropas för varje följd av teckendata, och så vidare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:30105889a388c57b6189218fabbf71f6:l:sv",
+    "source": "The advantage of the event-driven approach is that the whole document doesn't have to be resident in memory at any one time, which matters if you are processing really huge documents.  However, writing the SAX handler class can get very complicated if you're trying to modify the document structure in some elaborate way.",
+    "previous": "Fördelen med det händelsestyrda tillvägagångssättet är att hela dokumentet inte behöver finnas i minnet vid varje tillfälle, vilket är viktigt om du bearbetar riktigt stora dokument.  Att skriva SAX-hanterarklassen kan dock bli mycket komplicerat om du försöker ändra dokumentstrukturen på något detaljerat sätt.",
+    "proposal": "Fördelen med det händelsestyrda tillvägagångssättet är att hela dokumentet inte behöver finnas i minnet vid varje tillfälle, vilket är viktigt om du bearbetar riktigt stora dokument.  Att skriva SAX-hanterarklassen kan dock bli mycket komplicerat om du försöker ändra dokumentstrukturen på något mer genomgripande sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:f77f3d5d6cac42e747f983ed1425f886:l:sv",
+    "source": "For example, this little example program defines a handler that prints a message for every starting and ending tag, and then parses the file :file:`hamlet.xml` using it::",
+    "previous": "Det här lilla exempelprogrammet definierar till exempel en hanterare som skriver ut ett meddelande för varje start- och sluttagg och sedan analyserar filen :file:`hamlet.xml` med hjälp av den::",
+    "proposal": "Det här lilla exempelprogrammet definierar till exempel en hanterare som skriver ut ett meddelande för varje start- och sluttagg och sedan analyserar filen :file:`hamlet.xml` med hjälp av hanteraren::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:34fa31faec6773a85fbbb9fd315d95e8:l:sv",
+    "source": "from xml import sax\n\nclass SimpleHandler(sax.ContentHandler):\n    def startElement(self, name, attrs):\n        print 'Start of element:', name, attrs.keys()\n\n    def endElement(self, name):\n        print 'End of element:', name\n\n# Create a parser object\nparser = sax.make_parser()\n\n# Tell it what handler to use\nhandler = SimpleHandler()\nparser.setContentHandler( handler )\n\n# Parse a file!\nparser.parse( 'hamlet.xml' )",
+    "previous": "from xml import sax\n\nclass SimpleHandler(sax.ContentHandler):\n    def startElement(self, name, attrs):\n        print 'Start of element:', name, attrs.keys()\n\n    def endElement(self, name):\n        print 'End of element:', name\n\n# Create a parser object\nparser = sax.make_parser()\n\n# Tell it what handler to use\nhandler = SimpleHandler()\nparser.setContentHandler( handler )\n\n# Parse a file!\nparser.parse( 'hamlet.xml' )",
+    "proposal": "from xml import sax\n\nclass SimpleHandler(sax.ContentHandler):\n    def startElement(self, name, attrs):\n        print 'Start of element:', name, attrs.keys()\n\n    def endElement(self, name):\n        print 'End of element:', name\n\n# Create a parser object\nparser = sax.make_parser()\n\n# Tell it what handler to use\nhandler = SimpleHandler()\nparser.setContentHandler( handler )\n\n# Parse a file!\nparser.parse( 'hamlet.xml' )",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:8b0df785bebece95aa6b241078ff4ceb:l:sv",
+    "source": "For more information, consult the Python documentation, or the XML HOWTO at https://pyxml.sourceforge.net/topics/howto/xml-howto.html.",
+    "previous": "Mer information finns i Python-dokumentationen eller i XML HOWTO på https://pyxml.sourceforge.net/topics/howto/xml-howto.html.",
+    "proposal": "Mer information finns i Python-dokumentationen eller i XML HOWTO på https://pyxml.sourceforge.net/topics/howto/xml-howto.html.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:2ab37c950355cc3d60a50da6c5641e02:l:sv",
+    "source": "DOM Support",
+    "previous": "DOM-stöd",
+    "proposal": "DOM-stöd",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:176e2ec1d9b307d3cf31ba3bac2a8fe3:l:sv",
+    "source": "The Document Object Model is a tree-based representation for an XML document.  A top-level :class:`!Document` instance is the root of the tree, and has a single child which is the top-level :class:`!Element` instance. This :class:`!Element` has children nodes representing character data and any sub-elements, which may have further children of their own, and so forth.  Using the DOM you can traverse the resulting tree any way you like, access element and attribute values, insert and delete nodes, and convert the tree back into XML.",
+    "previous": "Document Object Model är en trädbaserad representation för ett XML-dokument.  En toppnivå :class:`!Document`\\-instans är roten i trädet och har ett enda barn som är toppnivå :class:`!Element`\\-instansen. Detta :class:`!Element` har barnnoder som representerar teckeninformation och eventuella underelement, som kan ha ytterligare egna barn, och så vidare.  Med hjälp av DOM kan du korsa det resulterande trädet hur du vill, komma åt element- och attributvärden, infoga och ta bort noder och konvertera trädet tillbaka till XML.",
+    "proposal": "Document Object Model är en trädbaserad representation av ett XML-dokument. En instans av :class:`!Document` är trädets rot och har ett enda barn, en instans av :class:`!Element` på översta nivån. Detta element har barnnoder som representerar teckendata och eventuella underelement, vilka i sin tur kan ha egna barn. Med DOM kan du traversera trädet som du vill, komma åt element- och attributvärden, infoga och ta bort noder samt konvertera trädet tillbaka till XML.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:5e555348d88c8c2e88a371fdc4185a58:l:sv",
+    "source": "The DOM is useful for modifying XML documents, because you can create a DOM tree, modify it by adding new nodes or rearranging subtrees, and then produce a new XML document as output.  You can also construct a DOM tree manually and convert it to XML, which can be a more flexible way of producing XML output than simply writing ``<tag1>``...\\ ``</tag1>`` to a file.",
+    "previous": "DOM är användbart för att modifiera XML-dokument, eftersom du kan skapa ett DOM-träd, modifiera det genom att lägga till nya noder eller omorganisera underträd och sedan producera ett nytt XML-dokument som utdata.  Du kan också konstruera ett DOM-träd manuellt och konvertera det till XML, vilket kan vara ett mer flexibelt sätt att producera XML-utdata än att bara skriva ``<tag1>``...\\ ``</tag1>`` till en fil.",
+    "proposal": "DOM är användbart för att modifiera XML-dokument, eftersom du kan skapa ett DOM-träd, modifiera det genom att lägga till nya noder eller omorganisera underträd och sedan producera ett nytt XML-dokument som utdata.  Du kan också konstruera ett DOM-träd manuellt och konvertera det till XML, vilket kan vara ett flexiblare sätt att skapa XML-utdata än att bara skriva ``<tag1>``...\\ ``</tag1>`` till en fil.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:0b1dcd490f596f0fedadc88de5591281:l:sv",
+    "source": "The DOM implementation included with Python lives in the :mod:`xml.dom.minidom` module.  It's a lightweight implementation of the Level 1 DOM with support for XML namespaces.  The  :func:`!parse` and :func:`!parseString` convenience functions are provided for generating a DOM tree::",
+    "previous": "Den DOM-implementering som ingår i Python finns i modulen :mod:`xml.dom.minidom`.  Det är en lättviktsimplementering av DOM på nivå 1 med stöd för XML-namnrymder.  Bekvämlighetsfunktionerna :func:`!parse` och :func:`!parseString` tillhandahålls för att generera ett DOM-träd::",
+    "proposal": "Den DOM-implementering som ingår i Python finns i modulen :mod:`xml.dom.minidom`.  Det är en lättviktsimplementering av DOM på nivå 1 med stöd för XML-namnrymder.  Bekvämlighetsfunktionerna :func:`!parse` och :func:`!parseString` tillhandahålls för att generera ett DOM-träd::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:289649fe3816f1eec832ffe494c52a1c:l:sv",
+    "source": "``doc`` is a :class:`!Document` instance.  :class:`!Document`, like all the other DOM classes such as :class:`!Element` and :class:`Text`, is a subclass of the :class:`!Node` base class.  All the nodes in a DOM tree therefore support certain common methods, such as :meth:`!toxml` which returns a string containing the XML representation of the node and its children.  Each class also has special methods of its own; for example, :class:`!Element` and :class:`!Document` instances have a method to find all child elements with a given tag name. Continuing from the previous 2-line example::",
+    "previous": "``doc`` är en :class:`!Document`\\-instans. :class:`!Document`, liksom alla andra DOM-klasser som :class:`!Element` och :class:`Text`, är en underklass av basklassen :class:`!Node`.  Alla noder i ett DOM-träd stöder därför vissa gemensamma metoder, t.ex. :meth:`!toxml` som returnerar en sträng som innehåller XML-representationen av noden och dess barn.  Varje klass har också sina egna specialmetoder; till exempel har :class:`!Element` och :class:`!Document` en metod för att hitta alla underordnade element med ett givet taggnamn. Fortsättning från det tidigare 2-radiga exemplet::",
+    "proposal": "``doc`` är en :class:`!Document`-instans. :class:`!Document`, liksom alla andra DOM-klasser som :class:`!Element` och :class:`Text`, är en underklass av basklassen :class:`!Node`.  Alla noder i ett DOM-träd stöder därför vissa gemensamma metoder, t.ex. :meth:`!toxml` som returnerar en sträng som innehåller XML-representationen av noden och dess barnnoder.  Varje klass har också sina egna specialmetoder; till exempel har :class:`!Element` och :class:`!Document` en metod för att hitta alla underordnade element med ett givet taggnamn. Fortsättning från det tidigare 2-radiga exemplet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:f4303e4b788ae1237a475565e54ce85f:l:sv",
+    "source": "perslist = doc.getElementsByTagName( 'PERSONA' )\nprint perslist[0].toxml()\nprint perslist[1].toxml()",
+    "previous": "perslist = doc.getElementsByTagName( 'PERSONA' )\nprint perslist[0].toxml()\nprint perslist[1].toxml()",
+    "proposal": "perslist = doc.getElementsByTagName( 'PERSONA' )\nprint perslist[0].toxml()\nprint perslist[1].toxml()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:c6f7c04331a2a705032fd2ecb8acb521:l:sv",
+    "source": "For the *Hamlet* XML file, the above few lines output::",
+    "previous": "För XML-filen *Hamlet* ger ovanstående rader följande resultat::",
+    "proposal": "För XML-filen *Hamlet* ger ovanstående rader följande resultat::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:7a9f57e9015f236c17d0c8debdba8e41:l:sv",
+    "source": "<PERSONA>CLAUDIUS, king of Denmark. </PERSONA>\n<PERSONA>HAMLET, son to the late, and nephew to the present king.</PERSONA>",
+    "previous": "<PERSONA>CLAUDIUS, kung av Danmark. </PERSONA>\n<PERSONA>HAMLET, son till den avlidne och brorson till den nuvarande kungen.</PERSONA>",
+    "proposal": "<PERSONA>CLAUDIUS, kung av Danmark. </PERSONA>\n<PERSONA>HAMLET, son till den avlidne och brorson till den nuvarande kungen.</PERSONA>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:d1dfe581bd0f632bdad90f8ad21f812d:l:sv",
+    "source": "The root element of the document is available as ``doc.documentElement``, and its children can be easily modified by deleting, adding, or removing nodes::",
+    "previous": "Dokumentets rotelement finns tillgängligt som ``doc.documentElement``, och dess barn kan enkelt ändras genom att ta bort, lägga till eller ta bort noder::",
+    "proposal": "Dokumentets rotelement finns tillgängligt som ``doc.documentElement``, och dess barn kan enkelt ändras genom att ta bort, lägga till eller flytta noder::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:d3368b965f979b7c8d991e01d2608671:l:sv",
+    "source": "root = doc.documentElement\n\n# Remove the first child\nroot.removeChild( root.childNodes[0] )\n\n# Move the new first child to the end\nroot.appendChild( root.childNodes[0] )\n\n# Insert the new first child (originally,\n# the third child) before the 20th child.\nroot.insertBefore( root.childNodes[0], root.childNodes[20] )",
+    "previous": "root = doc.documentElement\n\n# Ta bort det första barnet\nroot.removeChild( root.childNodes[0] )\n\n# Flytta det nya första barnet till slutet\nroot.appendChild( root.childNodes[0] )\n\n# Infoga det nya första barnet (ursprungligen,\n# det tredje barnet) före det 20:e barnet.\nroot.insertBefore( root.childNodes[0], root.childNodes[20] )",
+    "proposal": "root = doc.documentElement\n\n# Ta bort det första barnet\nroot.removeChild( root.childNodes[0] )\n\n# Flytta det nya första barnet till slutet\nroot.appendChild( root.childNodes[0] )\n\n# Infoga det nya första barnet (ursprungligen,\n# det tredje barnet) före det 20:e barnet.\nroot.insertBefore( root.childNodes[0], root.childNodes[20] )",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:whatsnew--2_0:s:dad154dde35c06be2c3c80234dac0fd7:l:sv",
+    "source": "Again, I will refer you to the Python documentation for a complete listing of the different :class:`!Node` classes and their various methods.",
+    "previous": "Återigen hänvisar jag till Python-dokumentationen för en fullständig lista över de olika :class:`!Node`\\-klasserna och deras olika metoder.",
+    "proposal": "Återigen hänvisar jag till Python-dokumentationen för en fullständig lista över de olika :class:`!Node`-klasserna och deras olika metoder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
