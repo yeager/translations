@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:6a88715a92506ebec5b4f1ac9de63d05:l:sv",
+    "source": "The *newline* argument works like that of :class:`TextIOWrapper`, except that when writing output to the stream, if *newline* is ``None``, newlines are written as ``\\n`` on all platforms.",
+    "previous": "Argumentet *newline* fungerar som i :class:`TextIOWrapper`, förutom att när utdata skrivs till strömmen, om *newline* är ``None``, skrivs nya linjer som ``\\n`` på alla plattformar.",
+    "proposal": "Argumentet *newline* fungerar som för :class:`TextIOWrapper`, utom att radslut skrivs som `\\n` på alla plattformar när *newline* är `None`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:d07f0e1d384a123dcc349ac390078371:l:sv",
+    "source": ":class:`StringIO` provides this method in addition to those from :class:`TextIOBase` and :class:`IOBase`:",
+    "previous": ":class:`StringIO` tillhandahåller denna metod utöver de som finns i :class:`TextIOBase` och :class:`IOBase`:",
+    "proposal": ":class:`StringIO` tillhandahåller denna metod utöver de som finns i :class:`TextIOBase` och :class:`IOBase`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:e6c23fc33f308268c4e7d322389e587e:l:sv",
+    "source": "Return a :class:`str` containing the entire contents of the buffer. Newlines are decoded as if by :meth:`~TextIOBase.read`, although the stream position is not changed.",
+    "previous": "Returnerar en :class:`str` som innehåller hela innehållet i bufferten. Nya rader avkodas som om de vore :meth:`~TextIOBase.read`, även om flödespositionen inte ändras.",
+    "proposal": "Returnera en :class:`str` som innehåller hela buffertens innehåll. Radslut avkodas som av :meth:`~TextIOBase.read`, men strömmens position ändras inte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:6f05abfddd76e60c7e9eda325554fde8:l:sv",
+    "source": "Example usage::",
+    "previous": "Exempel på användning::",
+    "proposal": "Exempel på användning::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:f44dc12d331cf3b80153171db2c26992:l:sv",
+    "source": "import io\n\noutput = io.StringIO()\noutput.write('First line.\\n')\nprint('Second line.', file=output)\n\n# Retrieve file contents -- this will be\n# 'First line.\\nSecond line.\\n'\ncontents = output.getvalue()\n\n# Close object and discard memory buffer --\n# .getvalue() will now raise an exception.\noutput.close()",
+    "previous": "import io\n\noutput = io.StringIO()\noutput.write('Första raden.\\n')\nprint('Andra raden.', file=output)\n\n# Hämta filinnehållet -- detta kommer att vara\n# 'Första raden.\\nSekundära raden.\\n'\ninnehåll = output.getvalue()\n\n# Stäng objektet och kasta minnesbufferten --\n# .getvalue() kommer nu att ge upphov till ett undantag.\noutput.close()",
+    "proposal": "import io\n\noutput = io.StringIO()\noutput.write('First line.\\n')\nprint('Second line.', file=output)\n\n# Retrieve file contents -- this will be\n# 'First line.\\nSecond line.\\n'\ncontents = output.getvalue()\n\n# Close object and discard memory buffer --\n# .getvalue() will now raise an exception.\noutput.close()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:f470cf47f3c3fa186a3184098fd415b7:l:sv",
+    "source": "A helper codec that decodes newlines for :term:`universal newlines` mode. It inherits from :class:`codecs.IncrementalDecoder`.",
+    "previous": "En hjälpcodec som avkodar newlines för :term:`universal newlines`\\-läget. Den ärver från :class:`codecs.IncrementalDecoder`.",
+    "proposal": "En hjälpkodek som avkodar radslut för läget :term:`universal newlines`. Den ärver från :class:`codecs.IncrementalDecoder`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:0d898f2f4e4d2035c077e9ff2ab609ec:l:sv",
+    "source": "The following protocols can be used for annotating function and method arguments for simple stream reading or writing operations. They are decorated with :deco:`typing.runtime_checkable`.",
+    "previous": "Följande protokoll kan användas för att annotera funktions- och metodargument för enkla läs- eller skrivoperationer i strömmar. De är dekorerade med :deco:`typing.runtime_checkable`.",
+    "proposal": "Följande protokoll kan användas för att annotera funktions- och metodargument för enkla läs- eller skrivoperationer i strömmar. De är dekorerade med :deco:`typing.runtime_checkable`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:25135bd82e284d13fcb929bf9b47ad36:l:sv",
+    "source": "Generic protocol for reading from a file or other input stream. ``T`` will usually be :class:`str` or :class:`bytes`, but can be any type that is read from the stream.",
+    "previous": "Generiskt protokoll för att läsa från en fil eller annan inmatningsström. ``T`` kommer vanligtvis att vara :class:`str` eller :class:`bytes`, men kan vara vilken typ som helst som läses från strömmen.",
+    "proposal": "Generiskt protokoll för att läsa från en fil eller annan inmatningsström. ``T`` kommer vanligtvis att vara :class:`str` eller :class:`bytes`, men kan vara vilken typ som helst som läses från strömmen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:d971c072c166b8b745e5006d8d3d5434:l:sv",
+    "source": "Read data from the input stream and return it. If *size* is specified, it should be an integer, and at most *size* items (bytes/characters) will be read.",
+    "previous": "Läser data från inmatningsströmmen och returnerar den. Om *size* anges ska det vara ett heltal, och högst *size* objekt (byte/tecken) kommer att läsas.",
+    "proposal": "Läser data från inmatningsströmmen och returnerar den. Om *size* anges ska det vara ett heltal, och högst *size* objekt (byte/tecken) kommer att läsas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:8c292bd00957271ecc1d292ce9b01647:l:sv",
+    "source": "For example::",
+    "previous": "Till exempel::",
+    "proposal": "Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:ec916b8105e8e0120ad91070a74b1603:l:sv",
+    "source": "def read_it(reader: Reader[str]):\n    data = reader.read(11)\n    assert isinstance(data, str)",
+    "previous": "def read_it(reader: Läsare[str]):\n    data = läsare.läs(11)\n    assert isinstance(data, str)",
+    "proposal": "def read_it(reader: Reader[str]):\n    data = reader.read(11)\n    assert isinstance(data, str)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:99eeb2d106b5a406439d368d6d93e59f:l:sv",
+    "source": "Generic protocol for writing to a file or other output stream. ``T`` will usually be :class:`str` or :class:`bytes`, but can be any type that can be written to the stream.",
+    "previous": "Generiskt protokoll för att skriva till en fil eller annan utdataström. ``T`` kommer vanligtvis att vara :class:`str` eller :class:`bytes`, men kan vara vilken typ som helst som kan skrivas till strömmen.",
+    "proposal": "Generiskt protokoll för att skriva till en fil eller annan utdataström. ``T`` kommer vanligtvis att vara :class:`str` eller :class:`bytes`, men kan vara vilken typ som helst som kan skrivas till strömmen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:636f3de09a4718f003829097ce5dedef:l:sv",
+    "source": "Write *data* to the output stream and return the number of items (bytes/characters) written.",
+    "previous": "Skriv *data* till utdataströmmen och returnera antalet objekt (bytes/tecken) som skrivits.",
+    "proposal": "Skriv *data* till utdataströmmen och returnera antalet objekt (bytes/tecken) som skrivits.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:5e625c9caea2cafd4e1b598978cfddd5:l:sv",
+    "source": "See :ref:`typing-io` for other I/O related protocols and classes that can be used for static type checking.",
+    "previous": "Se :ref:`typing-io` för andra I/O-relaterade protokoll och klasser som kan användas för statisk typkontroll.",
+    "proposal": "Se :ref:`typing-io` för andra I/O-relaterade protokoll och klasser som kan användas för statisk typkontroll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:faf2376bc5d01b68a25cfa67f7d384d1:l:sv",
+    "source": "Performance",
+    "previous": "Prestanda",
+    "proposal": "Prestanda",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:1a15c8977c81ff818d2d194a9aa2cc2e:l:sv",
+    "source": "This section discusses the performance of the provided concrete I/O implementations.",
+    "previous": "I det här avsnittet diskuteras prestandan för de konkreta I/O-implementeringarna.",
+    "proposal": "I det här avsnittet diskuteras prestandan för de konkreta I/O-implementeringarna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:57e38d6275687a20929b4cdffd211577:l:sv",
+    "source": "By reading and writing only large chunks of data even when the user asks for a single byte, buffered I/O hides any inefficiency in calling and executing the operating system's unbuffered I/O routines.  The gain depends on the OS and the kind of I/O which is performed.  For example, on some modern OSes such as Linux, unbuffered disk I/O can be as fast as buffered I/O.  The bottom line, however, is that buffered I/O offers predictable performance regardless of the platform and the backing device.  Therefore, it is almost always preferable to use buffered I/O rather than unbuffered I/O for binary data.",
+    "previous": "Genom att bara läsa och skriva stora bitar data även när användaren ber om en enda byte döljer buffrad I/O ineffektiviteten i anrop och exekvering av operativsystemets obuffrade I/O-rutiner.  Vinsten beror på operativsystemet och vilken typ av I/O som utförs.  På vissa moderna operativsystem som Linux kan till exempel obuffrad disk-I/O vara lika snabb som buffrad I/O.  Slutsatsen är dock att buffrad I/O ger förutsägbar prestanda oavsett plattform och backingenhet.  Därför är det nästan alltid att föredra att använda buffrad I/O i stället för obuffrad I/O för binära data.",
+    "proposal": "Genom att läsa och skriva stora mängder data åt gången, även när användaren ber om en enda byte, döljer buffrad I/O ineffektiviteten i anropen till och körningen av operativsystemets obuffrade I/O-rutiner. Vinsten beror på operativsystemet och typen av I/O. På vissa moderna operativsystem som Linux kan obuffrad disk-I/O vara lika snabb som buffrad I/O. Buffrad I/O ger dock förutsägbar prestanda oavsett plattform och underliggande enhet. Därför är buffrad I/O nästan alltid att föredra för binära data.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:7fd40cf18199381b3b88237b918147f5:l:sv",
+    "source": "Text I/O over a binary storage (such as a file) is significantly slower than binary I/O over the same storage, because it requires conversions between unicode and binary data using a character codec.  This can become noticeable handling huge amounts of text data like large log files.  Also, :meth:`~TextIOBase.tell` and :meth:`~TextIOBase.seek` are both quite slow due to the reconstruction algorithm used.",
+    "previous": "Text-I/O över en binär lagring (t.ex. en fil) är betydligt långsammare än binär I/O över samma lagring, eftersom det krävs konverteringar mellan unicode och binär data med hjälp av en teckenkodek.  Detta kan bli märkbart vid hantering av stora mängder textdata, t.ex. stora loggfiler.  Dessutom är både :meth:`~TextIOBase.tell` och :meth:`~TextIOBase.seek` ganska långsamma på grund av den rekonstruktionsalgoritm som används.",
+    "proposal": "Text-I/O över en binär lagring (t.ex. en fil) är betydligt långsammare än binär I/O över samma lagring, eftersom det krävs konverteringar mellan unicode och binär data med hjälp av en teckenkodek.  Detta kan bli märkbart vid hantering av stora mängder textdata, t.ex. stora loggfiler.  Dessutom är både :meth:`~TextIOBase.tell` och :meth:`~TextIOBase.seek` ganska långsamma på grund av den rekonstruktionsalgoritm som används.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:980ae1ad6b51e6217257be415b3aff24:l:sv",
+    "source": ":class:`StringIO`, however, is a native in-memory unicode container and will exhibit similar speed to :class:`BytesIO`.",
+    "previous": ":class:`StringIO` är dock en inbyggd unicode-behållare i minnet och kommer att uppvisa liknande hastighet som :class:`BytesIO`.",
+    "proposal": ":class:`StringIO` är dock en inbyggd unicode-behållare i minnet och kommer att uppvisa liknande hastighet som :class:`BytesIO`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:246635ec7195e4aa44f4fcbe4d1bffec:l:sv",
+    "source": "Multi-threading",
+    "previous": "Multi-threading",
+    "proposal": "Multi-threading",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:eb79fc23a2639534c56e59b04f2e01ee:l:sv",
+    "source": ":class:`FileIO` objects are thread-safe to the extent that the operating system calls (such as :manpage:`read(2)` under Unix) they wrap are thread-safe too.",
+    "previous": ":class:`FileIO`\\-objekt är trådsäkra i den utsträckning som de anrop från operativsystemet (t.ex. :manpage:`read(2)` under Unix) som de omsluter också är trådsäkra.",
+    "proposal": ":class:`FileIO`\\-objekt är trådsäkra i den utsträckning som de anrop från operativsystemet (t.ex. :manpage:`read(2)` under Unix) som de omsluter också är trådsäkra.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:fee4df5cd08b29aaffaa05e44b3f3336:l:sv",
+    "source": "Binary buffered objects (instances of :class:`BufferedReader`, :class:`BufferedWriter`, :class:`BufferedRandom` and :class:`BufferedRWPair`) protect their internal structures using a lock; it is therefore safe to call them from multiple threads at once.",
+    "previous": "Binära buffrade objekt (instanser av :class:`BufferedReader`, :class:`BufferedWriter`, :class:`BufferedRandom` och :class:`BufferedRWPair`) skyddar sina interna strukturer med hjälp av ett lås; det är därför säkert att anropa dem från flera trådar samtidigt.",
+    "proposal": "Binära buffrade objekt (instanser av :class:`BufferedReader`, :class:`BufferedWriter`, :class:`BufferedRandom` och :class:`BufferedRWPair`) skyddar sina interna strukturer med hjälp av ett lås; det är därför säkert att anropa dem från flera trådar samtidigt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:60e7377ecc42bbfeda2100b05b8583e1:l:sv",
+    "source": ":class:`TextIOWrapper` objects are not thread-safe.",
+    "previous": ":class:`TextIOWrapper`\\-objekt är inte tråd-säkra.",
+    "proposal": ":class:`TextIOWrapper`-objekt är inte trådsäkra.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:65601c0b6a955afade16f70024a6fdbb:l:sv",
+    "source": "Reentrancy",
+    "previous": "Reentrancy",
+    "proposal": "Återinträde",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:7ef941a3a34dc8fc55666f5745d4166a:l:sv",
+    "source": "Binary buffered objects (instances of :class:`BufferedReader`, :class:`BufferedWriter`, :class:`BufferedRandom` and :class:`BufferedRWPair`) are not reentrant.  While reentrant calls will not happen in normal situations, they can arise from doing I/O in a :mod:`signal` handler.  If a thread tries to re-enter a buffered object which it is already accessing, a :exc:`RuntimeError` is raised.  Note this doesn't prohibit a different thread from entering the buffered object.",
+    "previous": "Binära buffrade objekt (instanser av :class:`BufferedReader`, :class:`BufferedWriter`, :class:`BufferedRandom` och :class:`BufferedRWPair`) är inte reentranta.  Även om reentranta anrop inte kommer att ske i normala situationer kan de uppstå när I/O görs i en :mod:`signal`\\-hanterare.  Om en tråd försöker återgå till ett buffrat objekt som den redan har tillgång till, uppstår ett :exc:`RuntimeError`.  Observera att detta inte hindrar en annan tråd från att komma in i det buffrade objektet.",
+    "proposal": "Binära buffrade objekt (instanser av :class:`BufferedReader`, :class:`BufferedWriter`, :class:`BufferedRandom` och :class:`BufferedRWPair`) är inte reentranta.  Även om reentranta anrop inte kommer att ske i normala situationer kan de uppstå när I/O görs i en :mod:`signal`\\-hanterare.  Om en tråd försöker återgå till ett buffrat objekt som den redan har tillgång till, uppstår ett :exc:`RuntimeError`.  Observera att detta inte hindrar en annan tråd från att komma in i det buffrade objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:579b8a1fd17325a6dbc2c71787ea5a06:l:sv",
+    "source": "The above implicitly extends to text files, since the :func:`open` function will wrap a buffered object inside a :class:`TextIOWrapper`.  This includes standard streams and therefore affects the built-in :func:`print` function as well.",
+    "previous": "Ovanstående gäller implicit även textfiler, eftersom funktionen :func:`open` kommer att packa in ett buffrat objekt i en :class:`TextIOWrapper`.  Detta inkluderar standardströmmar och påverkar därför även den inbyggda funktionen :func:`print`.",
+    "proposal": "Ovanstående gäller implicit även textfiler, eftersom funktionen :func:`open` kommer att packa in ett buffrat objekt i en :class:`TextIOWrapper`.  Detta inkluderar standardströmmar och påverkar därför även den inbyggda funktionen :func:`print`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:3046ac524bd188fd69c320b76f44682c:l:sv",
+    "source": "file object",
+    "previous": "filobjekt",
+    "proposal": "filobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:41ec81a2c906c8ce2234abe9d3fa3cde:l:sv",
+    "source": "io module",
+    "previous": "io-modul",
+    "proposal": "io-modul",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:fec722d8e64f546d5da3413ba09c212f:l:sv",
+    "source": "universal newlines",
+    "previous": "universella nya rader",
+    "proposal": "universella nya rader",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:01bacf186043a5af13f4159abe64d569:l:sv",
+    "source": "io.TextIOWrapper class",
+    "previous": "io.TextIOWrapper-klass",
+    "proposal": "io.TextIOWrapper-klass",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--io:s:cfe29c3939bd48de090fdaa3fd339aa4:l:sv",
+    "source": "io.IncrementalNewlineDecoder class",
+    "previous": "io.IncrementalNewlineDecoder-klass",
+    "proposal": "io.IncrementalNewlineDecoder-klass",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ipaddress:s:a25fc381a2031a63061329f0c164dd15:l:sv",
+    "source": ":mod:`!ipaddress` --- IPv4/IPv6 manipulation library",
+    "previous": ":mod:`!ipaddress` --- Bibliotek för manipulering av IPv4/IPv6",
+    "proposal": ":mod:`!ipaddress` --- Bibliotek för manipulering av IPv4/IPv6",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ipaddress:s:b116952f28dab53ef87b67bc2ef8bfff:l:sv",
+    "source": "**Source code:** :source:`Lib/ipaddress.py`",
+    "previous": "**Källkod:** :source:`Lib/ipaddress.py`",
+    "proposal": "**Källkod:** :source:`Lib/ipaddress.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ipaddress:s:97e377081b84c06b3065b85795b15fe8:l:sv",
+    "source": "The functions and classes in this module make it straightforward to handle various tasks related to IP addresses, including checking whether or not two hosts are on the same subnet, iterating over all hosts in a particular subnet, checking whether or not a string represents a valid IP address or network definition, and so on.",
+    "previous": "Funktionerna och klasserna i den här modulen gör det enkelt att hantera olika uppgifter som rör IP-adresser, t.ex. att kontrollera om två värddatorer finns i samma subnät eller inte, att iterera över alla värddatorer i ett visst subnät, att kontrollera om en sträng representerar en giltig IP-adress eller nätverksdefinition eller inte osv.",
+    "proposal": "Funktionerna och klasserna i modulen gör det enkelt att hantera olika uppgifter som rör IP-adresser, till exempel att kontrollera om två värddatorer finns i samma subnät, iterera över alla värddatorer i ett visst subnät och kontrollera om en sträng representerar en giltig IP-adress eller nätverksdefinition.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ipaddress:s:1d8175396640f9cc2863a853af2e903c:l:sv",
+    "source": "This is the full module API reference—for an overview and introduction, see :ref:`ipaddress-howto`.",
+    "previous": "Detta är den fullständiga API-referensen för modulen - för en översikt och introduktion, se :ref:`ipaddress-howto`.",
+    "proposal": "Detta är den fullständiga API-referensen för modulen - för en översikt och introduktion, se :ref:`ipaddress-howto`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ipaddress:s:2a761f4b284de8418ec893a34803db18:l:sv",
+    "source": "Convenience factory functions",
+    "previous": "Bekväma fabriksfunktioner",
+    "proposal": "Fabriksfunktioner för bekväm användning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ipaddress:s:ba9fe4ddd888dc1f9b49e269c7e5e51c:l:sv",
+    "source": "Return an :class:`IPv4Address` or :class:`IPv6Address` object depending on the IP address passed as argument.  Either IPv4 or IPv6 addresses may be supplied; integers less than ``2**32`` will be considered to be IPv4 by default. A :exc:`ValueError` is raised if *address* does not represent a valid IPv4 or IPv6 address.",
+    "previous": "Returnerar ett :class:`IPv4Address`- eller :class:`IPv6Address`-objekt beroende på den IP-adress som anges som argument.  Antingen IPv4- eller IPv6-adresser kan anges; heltal mindre än ``2**32`` kommer att betraktas som IPv4 som standard. Ett :exc:`ValueError` uppstår om *address* inte representerar en giltig IPv4- eller IPv6-adress.",
+    "proposal": "Returnerar ett :class:`IPv4Address`- eller :class:`IPv6Address`-objekt beroende på den IP-adress som anges som argument.  Antingen IPv4- eller IPv6-adresser kan anges; heltal mindre än ``2**32`` kommer att betraktas som IPv4 som standard. Ett :exc:`ValueError` uppstår om *address* inte representerar en giltig IPv4- eller IPv6-adress.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ipaddress:s:4818cb76d7684ac68b2543df08c99a36:l:sv",
+    "source": "Return an :class:`IPv4Network` or :class:`IPv6Network` object depending on the IP address passed as argument.  *address* is a string or integer representing the IP network.  Either IPv4 or IPv6 networks may be supplied; integers less than ``2**32`` will be considered to be IPv4 by default.  *strict* is passed to :class:`IPv4Network` or :class:`IPv6Network` constructor.  A :exc:`ValueError` is raised if *address* does not represent a valid IPv4 or IPv6 address, or if the network has host bits set.",
+    "previous": "Returnerar ett :class:`IPv4Network` eller :class:`IPv6Network` objekt beroende på den IP-adress som anges som argument.  *address* är en sträng eller ett heltal som representerar IP-nätverket.  Antingen IPv4- eller IPv6-nätverk kan anges; heltal som är mindre än ``2**32`` kommer att anses vara IPv4 som standard.  *strict* skickas till :class:`IPv4Network` eller :class:`IPv6Network` konstruktören.  Ett :exc:`ValueError` uppstår om *address* inte representerar en giltig IPv4- eller IPv6-adress, eller om nätverket har host-bitar inställda.",
+    "proposal": "Returnerar ett :class:`IPv4Network` eller :class:`IPv6Network` objekt beroende på den IP-adress som anges som argument.  *address* är en sträng eller ett heltal som representerar IP-nätverket.  Antingen IPv4- eller IPv6-nätverk kan anges; heltal som är mindre än ``2**32`` kommer att anses vara IPv4 som standard.  *strict* skickas till :class:`IPv4Network` eller :class:`IPv6Network` konstruktören.  Ett :exc:`ValueError` uppstår om *address* inte representerar en giltig IPv4- eller IPv6-adress, eller om nätverket har host-bitar inställda.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ipaddress:s:af030f2e8c0e539a43ce334b35b89572:l:sv",
+    "source": "Return an :class:`IPv4Interface` or :class:`IPv6Interface` object depending on the IP address passed as argument.  *address* is a string or integer representing the IP address.  Either IPv4 or IPv6 addresses may be supplied; integers less than ``2**32`` will be considered to be IPv4 by default.  A :exc:`ValueError` is raised if *address* does not represent a valid IPv4 or IPv6 address.",
+    "previous": "Returnerar ett :class:`IPv4Interface`- eller :class:`IPv6Interface`-objekt beroende på IP-adressen som anges som argument.  *address* är en sträng eller ett heltal som representerar IP-adressen.  Antingen IPv4- eller IPv6-adresser kan anges; heltal som är mindre än ``2**32`` kommer att betraktas som IPv4 som standard.  Ett :exc:`ValueError` uppstår om *address* inte representerar en giltig IPv4- eller IPv6-adress.",
+    "proposal": "Returnerar ett :class:`IPv4Interface`- eller :class:`IPv6Interface`-objekt beroende på IP-adressen som anges som argument.  *address* är en sträng eller ett heltal som representerar IP-adressen.  Antingen IPv4- eller IPv6-adresser kan anges; heltal som är mindre än ``2**32`` kommer att betraktas som IPv4 som standard.  Ett :exc:`ValueError` uppstår om *address* inte representerar en giltig IPv4- eller IPv6-adress.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ipaddress:s:1533ffe35a1bbfee3e0482f347050b37:l:sv",
+    "source": "One downside of these convenience functions is that the need to handle both IPv4 and IPv6 formats means that error messages provide minimal information on the precise error, as the functions don't know whether the IPv4 or IPv6 format was intended. More detailed error reporting can be obtained by calling the appropriate version specific class constructors directly.",
+    "previous": "En nackdel med dessa bekvämlighetsfunktioner är att behovet av att hantera både IPv4- och IPv6-format innebär att felmeddelanden ger minimal information om det exakta felet, eftersom funktionerna inte vet om IPv4- eller IPv6-formatet var avsett. Mer detaljerad felrapportering kan erhållas genom att anropa de lämpliga versionsspecifika klasskonstruktörerna direkt.",
+    "proposal": "En nackdel med dessa bekvämlighetsfunktioner är att behovet av att hantera både IPv4- och IPv6-format innebär att felmeddelanden ger minimal information om det exakta felet, eftersom funktionerna inte vet om IPv4- eller IPv6-formatet var avsett. Mer detaljerad felrapportering kan erhållas genom att anropa de lämpliga versionsspecifika klasskonstruktörerna direkt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
