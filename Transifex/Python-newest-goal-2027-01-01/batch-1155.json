@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:2bfc65a991f440fe05ba6bb4f730f866:l:sv",
+    "source": "However, this does not apply to ``Literal`` types referenced through a type alias, to avoid forcing evaluation of the underlying :class:`TypeAliasType`::",
+    "previous": "Detta gäller dock inte för ``Literal``\\-typer som refereras till via ett typalias, för att undvika att tvinga fram en utvärdering av den underliggande :class:`TypeAliasType`::",
+    "proposal": "Detta gäller dock inte för ``Literal``\\-typer som refereras till via ett typalias, för att undvika att tvinga fram en utvärdering av den underliggande :class:`TypeAliasType`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:b9412108c32b0d4c2f60358f0741dc4f:l:sv",
+    "source": "type A = Literal[1, 2]\nassert Literal[A, 3] != Literal[1, 2, 3]",
+    "previous": "typ A = Litteral[1, 2]\nassert Litteral[A, 3] != Litteral[1, 2, 3]",
+    "proposal": "type A = Literal[1, 2]\nassert Literal[A, 3] != Literal[1, 2, 3]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:9619c86ae4343e2273028686b1de9745:l:sv",
+    "source": "assert Literal[1, 2, 1] == Literal[1, 2]",
+    "previous": "assert Literal[1, 2, 1] == Literal[1, 2]",
+    "proposal": "assert Literal[1, 2, 1] == Literal[1, 2]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:2c0a816ba8305d530057853f996f1035:l:sv",
+    "source": "When comparing literals, the argument order is ignored, e.g.::",
+    "previous": "Vid jämförelse av literaler ignoreras argumentordningen, t.ex.::",
+    "proposal": "Vid jämförelse av literaler ignoreras argumentordningen, t.ex.::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:308d3d634fd343a6e7ba7e678199b4d5:l:sv",
+    "source": "assert Literal[1, 2] == Literal[2, 1]",
+    "previous": "assert Literal[1, 2] == Literal[2, 1]",
+    "proposal": "assert Literal[1, 2] == Literal[2, 1]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:9af88bbd112e353d873bf21b41e0fb43:l:sv",
+    "source": "You cannot subclass or instantiate a ``Literal``.",
+    "previous": "Du kan inte underklassa eller instansiera en ``Literal``.",
+    "proposal": "Du kan inte underklassa eller instansiera en ``Literal``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:207aa5634db11ac89d51b009346020d8:l:sv",
+    "source": "You cannot write ``Literal[X][Y]``.",
+    "previous": "Du kan inte skriva ``Literal[X][Y]``.",
+    "proposal": "Du kan inte skriva ``Literal[X][Y]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:9869d2ccae70320b74f2482048b566d9:l:sv",
+    "source": "``Literal`` now de-duplicates parameters.  Equality comparisons of ``Literal`` objects are no longer order dependent. ``Literal`` objects will now raise a :exc:`TypeError` exception during equality comparisons if one of their parameters are not :term:`hashable`.",
+    "previous": "``Literal`` avduplicerar nu parametrar.  Jämlikhetsjämförelser av ``Literal``\\ -objekt är inte längre beroende av ordning. ``Literal`` objekt kommer nu att ge upphov till ett :exc:`TypeError` undantag under jämlikhetsjämförelser om en av deras parametrar inte är :term:`hashable`.",
+    "proposal": "Funktionen ``Literal`` tar nu bort dubbletter bland parametrarna. Likhetsjämförelser av ``Literal``-objekt är inte längre ordningsberoende. Objekten höjer nu :exc:`TypeError` vid likhetsjämförelser om någon parameter inte är :term:`hashable`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:fb73fdd07685efd1c7beafd8023eb663:l:sv",
+    "source": "Special type construct to mark class variables.",
+    "previous": "Särskild typkonstruktion för att markera klassvariabler.",
+    "proposal": "Särskild typkonstruktion för att markera klassvariabler.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:68103549e3459b842cf218d406641db9:l:sv",
+    "source": "As introduced in :pep:`526`, a variable annotation wrapped in ClassVar indicates that a given attribute is intended to be used as a class variable and should not be set on instances of that class. Usage::",
+    "previous": "Som introducerades i :pep:`526`, anger en variabelannotation omsluten av ClassVar att ett visst attribut är avsett att användas som en klassvariabel och inte bör ställas in på instanser av den klassen. Användning::",
+    "proposal": "Enligt :pep:`526` anger en variabelannotation omsluten av ClassVar att ett visst attribut är avsett att användas som en klassvariabel och inte bör ställas in på instanser av den klassen. Användning::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:60efb238599215828e5b81405ea5a161:l:sv",
+    "source": "class Starship:\n    stats: ClassVar[dict[str, int]] = {} # class variable\n    damage: int = 10                     # instance variable",
+    "previous": "class Starship:\n    stats: ClassVar[dict[str, int]] = {} # class variable\n    damage: int = 10                     # instance variable",
+    "proposal": "class Starship:\n    stats: ClassVar[dict[str, int]] = {} # class variable\n    damage: int = 10                     # instance variable",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:caea8e14b47effc642cf9c1ee0e388ee:l:sv",
+    "source": ":data:`ClassVar` accepts only types and cannot be further subscribed.",
+    "previous": ":data:`ClassVar` accepterar endast typer och kan inte tecknas ytterligare.",
+    "proposal": ":data:`ClassVar` accepterar endast typer och kan inte parametriseras ytterligare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:ac8f84cb2b1f081345bb6be14596bb8e:l:sv",
+    "source": "enterprise_d = Starship(3000)\nenterprise_d.stats = {} # Error, setting class variable on instance\nStarship.stats = {}     # This is OK",
+    "previous": "enterprise_d = Starship(3000)\nenterprise_d.stats = {} # Error, setting class variable on instance\nStarship.stats = {}     # This is OK",
+    "proposal": "enterprise_d = Starship(3000)\nenterprise_d.stats = {} # Error, setting class variable on instance\nStarship.stats = {}     # This is OK",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:3ab573b67178f6ca09e258ee1837c02f:l:sv",
+    "source": ":data:`ClassVar` can now be nested in :data:`Final` and vice versa.",
+    "previous": ":data:`ClassVar` kan nu nestas i :data:`Final` och vice versa.",
+    "proposal": ":data:`ClassVar` kan nu nestas i :data:`Final` och vice versa.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:ee7a3aa391207e17ade4f1c437cf0500:l:sv",
+    "source": "Special typing construct to indicate final names to type checkers.",
+    "previous": "Särskild typkonstruktion för att ange slutliga namn till typkontrollanter.",
+    "proposal": "Särskild typkonstruktion för att ange slutliga namn till typkontrollanter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:825c8b424002c00f78d45dd2defd3867:l:sv",
+    "source": "Final names cannot be reassigned in any scope. Final names declared in class scopes cannot be overridden in subclasses.",
+    "previous": "Slutnamn kan inte omfördelas i något scope. Slutnamn som deklareras i klassens scope kan inte åsidosättas i underklasser.",
+    "proposal": "Slutliga namn kan inte tilldelas på nytt i något namnrymdsomfång. Slutliga namn som deklareras i en klass namnrymd kan inte åsidosättas i underklasser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:3f7c26cf2c1b4e201738ff55417df316:l:sv",
+    "source": "MAX_SIZE: Final = 9000\nMAX_SIZE += 1  # Error reported by type checker\n\nclass Connection:\n    TIMEOUT: Final[int] = 10\n\nclass FastConnector(Connection):\n    TIMEOUT = 1  # Error reported by type checker",
+    "previous": "MAX_SIZE: Final = 9000\nMAX_SIZE += 1  # Error reported by type checker\n\nclass Connection:\n    TIMEOUT: Final[int] = 10\n\nclass FastConnector(Connection):\n    TIMEOUT = 1  # Error reported by type checker",
+    "proposal": "MAX_SIZE: Final = 9000\nMAX_SIZE += 1  # Error reported by type checker\n\nclass Connection:\n    TIMEOUT: Final[int] = 10\n\nclass FastConnector(Connection):\n    TIMEOUT = 1  # Error reported by type checker",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:22305e0db956ffb94908866f670cd7ca:l:sv",
+    "source": "There is no runtime checking of these properties. See :pep:`591` for more details.",
+    "previous": "Det finns ingen körtidskontroll av dessa egenskaper. Se :pep:`591` för mer information.",
+    "proposal": "Det finns ingen körtidskontroll av dessa egenskaper. Se :pep:`591` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:10b31d58ff4a774aa64c0f72c9b91c24:l:sv",
+    "source": ":data:`Final` can now be nested in :data:`ClassVar` and vice versa.",
+    "previous": ":data:`Final` kan nu nestas i :data:`ClassVar` och vice versa.",
+    "proposal": ":data:`Final` kan nu nestas i :data:`ClassVar` och vice versa.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:a75b134b3b0a1ca63514dfee6f5dc51d:l:sv",
+    "source": "Special typing construct to mark a :class:`TypedDict` key as required.",
+    "previous": "Speciell typningskonstruktion för att markera en :class:`TypedDict`\\-nyckel som nödvändig.",
+    "proposal": "Speciell typningskonstruktion för att markera en :class:`TypedDict`\\-nyckel som nödvändig.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:0aaf8ff70e57cd0758089cc5500c7b8a:l:sv",
+    "source": "This is mainly useful for ``total=False`` TypedDicts. See :class:`TypedDict` and :pep:`655` for more details.",
+    "previous": "Detta är främst användbart för ``total=False`` TypedDicts. Se :class:`TypedDict` och :pep:`655` för mer information.",
+    "proposal": "Detta är främst användbart för ``total=False`` TypedDicts. Se :class:`TypedDict` och :pep:`655` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:bf4fc44750ca7df65b231baa7aa0a1c2:l:sv",
+    "source": "Special typing construct to mark a :class:`TypedDict` key as potentially missing.",
+    "previous": "Speciell typningskonstruktion för att markera en :class:`TypedDict`\\-nyckel som potentiellt saknad.",
+    "proposal": "Speciell typningskonstruktion för att markera en :class:`TypedDict`\\-nyckel som potentiellt saknad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:d9b4ad7e7685106cc5ca35ea280b21db:l:sv",
+    "source": "See :class:`TypedDict` and :pep:`655` for more details.",
+    "previous": "Se :class:`TypedDict` och :pep:`655` för mer information.",
+    "proposal": "Se :class:`TypedDict` och :pep:`655` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:9b4793181aa7a4abd9befad402dfbfa4:l:sv",
+    "source": "A special typing construct to mark an item of a :class:`TypedDict` as read-only.",
+    "previous": "En speciell typningskonstruktion för att markera ett objekt i en :class:`TypedDict` som skrivskyddat.",
+    "proposal": "En speciell typningskonstruktion för att markera ett objekt i en :class:`TypedDict` som skrivskyddat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:2a2af3175966cd1fc5dc6a6f0f10832a:l:sv",
+    "source": "There is no runtime checking for this property.",
+    "previous": "Det finns ingen runtime-kontroll för denna egenskap.",
+    "proposal": "Det finns ingen runtime-kontroll för denna egenskap.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:e660a49179448c8c398c469f50aaf343:l:sv",
+    "source": "See :class:`TypedDict` and :pep:`705` for more details.",
+    "previous": "Se :class:`TypedDict` och :pep:`705` för mer information.",
+    "proposal": "Se :class:`TypedDict` och :pep:`705` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:30515c86f71b05ee09efbca5cebb46ef:l:sv",
+    "source": "Special typing form to add context-specific metadata to an annotation.",
+    "previous": "Särskilt skrivformulär för att lägga till kontextspecifika metadata i en annotering.",
+    "proposal": "Särskild typform för att lägga till kontextspecifika metadata i en annotering.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:09073ad5deb84ff3c1c6e1409ab3bf9c:l:sv",
+    "source": "Add metadata ``x`` to a given type ``T`` by using the annotation ``Annotated[T, x]``. Metadata added using ``Annotated`` can be used by static analysis tools or at runtime. At runtime, the metadata is stored in a :attr:`!__metadata__` attribute.",
+    "previous": "Lägg till metadata ``x`` till en given typ ``T`` genom att använda annotationen ``Annotated[T, x]``. Metadata som läggs till med ``Annotated`` kan användas av statiska analysverktyg eller vid körning. Vid körning lagras metadata i ett :attr:`!__metadata__`\\-attribut.",
+    "proposal": "Lägg till metadata ``x`` till en given typ ``T`` genom att använda annotationen ``Annotated[T, x]``. Metadata som läggs till med ``Annotated`` kan användas av statiska analysverktyg eller vid körning. Vid körning lagras metadata i ett :attr:`!__metadata__`\\-attribut.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:18f2c89ff58b1b3663db26821599486c:l:sv",
+    "source": "If a library or tool encounters an annotation ``Annotated[T, x]`` and has no special logic for the metadata, it should ignore the metadata and simply treat the annotation as ``T``. As such, ``Annotated`` can be useful for code that wants to use annotations for purposes outside Python's static typing system.",
+    "previous": "Om ett bibliotek eller verktyg stöter på en annotation ``Annotated[T, x]`` och inte har någon speciell logik för metadata, bör det ignorera metadata och helt enkelt behandla annotationen som ``T``. Som sådan kan ``Annotated`` vara användbar för kod som vill använda annotationer för ändamål utanför Pythons statiska typningssystem.",
+    "proposal": "Om ett bibliotek eller verktyg stöter på en annotation ``Annotated[T, x]`` och inte har någon speciell logik för metadata, bör det ignorera metadata och helt enkelt behandla annotationen som ``T``. Därmed kan ``Annotated`` vara användbar för kod som vill använda annotationer för ändamål utanför Pythons statiska typningssystem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:d8a9841edf988d57b424a34fee567154:l:sv",
+    "source": "The responsibility of how to interpret the metadata lies with the tool or library encountering an ``Annotated`` annotation. A tool or library encountering an ``Annotated`` type can scan through the metadata elements to determine if they are of interest (e.g., using :func:`isinstance`).",
+    "previous": "Ansvaret för hur metadata ska tolkas ligger hos det verktyg eller bibliotek som stöter på en ``Annotated``\\-annotation. Ett verktyg eller bibliotek som stöter på en ``Annotated``\\-typ kan söka igenom metadataelementen för att avgöra om de är av intresse (t.ex. med hjälp av :func:`isinstance`).",
+    "proposal": "Ansvaret för hur metadata ska tolkas ligger hos det verktyg eller bibliotek som stöter på en ``Annotated``\\-annotation. Ett verktyg eller bibliotek som stöter på en ``Annotated``\\-typ kan söka igenom metadataelementen för att avgöra om de är av intresse (t.ex. med hjälp av :func:`isinstance`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:75d7a92288583b42f5d569bd9ebcdfc9:l:sv",
+    "source": "Here is an example of how you might use ``Annotated`` to add metadata to type annotations if you were doing range analysis:",
+    "previous": "Här är ett exempel på hur du kan använda ``Annotated`` för att lägga till metadata till typannoteringar om du gör intervallanalys:",
+    "proposal": "Här är ett exempel på hur du kan använda ``Annotated`` för att lägga till metadata till typannoteringar om du gör intervallanalys:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:d3aaa1947c78f702f65a3c118a50bd27:l:sv",
+    "source": "@dataclass\nclass ValueRange:\n    lo: int\n    hi: int\n\nT1 = Annotated[int, ValueRange(-10, 5)]\nT2 = Annotated[T1, ValueRange(-20, 3)]",
+    "previous": "@dataclass\nclass ValueRange:\n    lo: int\n    hi: int\n\nT1 = Annotated[int, ValueRange(-10, 5)]\nT2 = Annotated[T1, ValueRange(-20, 3)]",
+    "proposal": "@dataclass\nclass ValueRange:\n    lo: int\n    hi: int\n\nT1 = Annotated[int, ValueRange(-10, 5)]\nT2 = Annotated[T1, ValueRange(-20, 3)]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:e15acd6513743c972026db70ca33e1bb:l:sv",
+    "source": "The first argument to ``Annotated`` must be a valid type. Multiple metadata elements can be supplied as ``Annotated`` supports variadic arguments. The order of the metadata elements is preserved and matters for equality checks::",
+    "previous": "Det första argumentet till ``Annotated`` måste vara en giltig typ. Flera metadataelement kan anges eftersom ``Annotated`` stöder variadiska argument. Ordningen på metadataelementen bevaras och är viktig för jämlikhetskontroller::",
+    "proposal": "Det första argumentet till ``Annotated`` måste vara en giltig typ. Flera metadataelement kan anges eftersom ``Annotated`` stöder variadiska argument. Ordningen på metadataelementen bevaras och är viktig för jämlikhetskontroller::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:3bc41645edd6350e7ca550b3eaabffba:l:sv",
+    "source": "@dataclass\nclass ctype:\n     kind: str\n\na1 = Annotated[int, ValueRange(3, 10), ctype(\"char\")]\na2 = Annotated[int, ctype(\"char\"), ValueRange(3, 10)]\n\nassert a1 != a2  # Order matters",
+    "previous": "@dataclass\nclass ctype:\n     kind: str\n\na1 = Annotated[int, ValueRange(3, 10), ctype(\"char\")]\na2 = Annotated[int, ctype(\"char\"), ValueRange(3, 10)]\n\nassert a1 != a2  # Order matters",
+    "proposal": "@dataclass\nclass ctype:\n     kind: str\n\na1 = Annotated[int, ValueRange(3, 10), ctype(\"char\")]\na2 = Annotated[int, ctype(\"char\"), ValueRange(3, 10)]\n\nassert a1 != a2  # Order matters",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:84618126a04f83337e2c279bb57817bc:l:sv",
+    "source": "It is up to the tool consuming the annotations to decide whether the client is allowed to add multiple metadata elements to one annotation and how to merge those annotations.",
+    "previous": "Det är upp till det verktyg som konsumerar annotationerna att avgöra om klienten får lägga till flera metadataelement i en annotation och hur dessa annotationer ska slås samman.",
+    "proposal": "Det är upp till det verktyg som konsumerar annotationerna att avgöra om klienten får lägga till flera metadataelement i en annotation och hur dessa annotationer ska slås samman.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:98c50174f898ebc2d8fde3dccfdb586a:l:sv",
+    "source": "Nested ``Annotated`` types are flattened. The order of the metadata elements starts with the innermost annotation::",
+    "previous": "Nästlade ``Annotated``\\-typer plattas ut. Ordningen på metadataelementen börjar med den innersta annotationen::",
+    "proposal": "Nästlade ``Annotated``\\-typer plattas ut. Ordningen på metadataelementen börjar med den innersta annotationen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:6ece414af379d5501995fa14a4a3fd4e:l:sv",
+    "source": "assert Annotated[Annotated[int, ValueRange(3, 10)], ctype(\"char\")] == Annotated[\n    int, ValueRange(3, 10), ctype(\"char\")\n]",
+    "previous": "assert Annoterad[Annoterad[int, ValueRange(3, 10)], ctype(\"char\")] == Annoterad[\n    int, Värdeintervall(3, 10), ctype(\"char\")\n]",
+    "proposal": "assert Annotated[Annotated[int, ValueRange(3, 10)], ctype(\"char\")] == Annotated[\n    int, ValueRange(3, 10), ctype(\"char\")\n]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:2fd34983a03dcbcae6176a198f7c90b9:l:sv",
+    "source": "However, this does not apply to ``Annotated`` types referenced through a type alias, to avoid forcing evaluation of the underlying :class:`TypeAliasType`::",
+    "previous": "Detta gäller dock inte för ``Annoterade`` typer som refereras till via ett typalias, för att undvika att tvinga fram en utvärdering av den underliggande :class:`TypeAliasType`::",
+    "proposal": "Detta gäller dock inte för ``Annoterade`` typer som refereras till via ett typalias, för att undvika att tvinga fram en utvärdering av den underliggande :class:`TypeAliasType`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:d4c93128d45c09aa6082f29efe02d8f1:l:sv",
+    "source": "type From3To10[T] = Annotated[T, ValueRange(3, 10)]\nassert Annotated[From3To10[int], ctype(\"char\")] != Annotated[\n   int, ValueRange(3, 10), ctype(\"char\")\n]",
+    "previous": "type From3To10[T] = Annoterad[T, ValueRange(3, 10)]\nassert Annoterad[From3To10[int], ctype(\"char\")] != Annoterad[\n   int, Värdeintervall(3, 10), ctype(\"char\")\n]",
+    "proposal": "type From3To10[T] = Annotated[T, ValueRange(3, 10)]\nassert Annotated[From3To10[int], ctype(\"char\")] != Annotated[\n   int, ValueRange(3, 10), ctype(\"char\")\n]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:9b41bfcb0746c82f016d142a8ac10681:l:sv",
+    "source": "Duplicated metadata elements are not removed::",
+    "previous": "Duplicerade metadataelement tas inte bort:",
+    "proposal": "Duplicerade metadataelement tas inte bort:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
