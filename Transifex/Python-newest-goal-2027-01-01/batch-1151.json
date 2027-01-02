@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:c3570e48138e9937e88ec4d3b4474ca5:l:sv",
+    "source": "A variable annotated with ``C`` may accept a value of type ``C``. In contrast, a variable annotated with ``type[C]`` (or deprecated :class:`typing.Type[C] <Type>`) may accept values that are classes themselves -- specifically, it will accept the *class object* of ``C``. For example::",
+    "previous": "En variabel annoterad med ``C`` kan acceptera ett värde av typen ``C``. Däremot kan en variabel annoterad med ``type[C]`` (eller föråldrade :class:`typing.Type[C] <Type>`) acceptera värden som är klasser i sig -- specifikt kommer den att acceptera *class object* av ``C``. Till exempel::",
+    "proposal": "En variabel annoterad med ``C`` kan acceptera ett värde av typen ``C``. Däremot kan en variabel annoterad med ``type[C]`` (eller utfasade :class:`typing.Type[C] <Type>`) acceptera värden som är klasser i sig -- specifikt kommer den att acceptera *klassobjektet* av ``C``. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:a62d26f7cdc48a8e31040ce13d55986d:l:sv",
+    "source": "a = 3         # Has type ``int``\nb = int       # Has type ``type[int]``\nc = type(a)   # Also has type ``type[int]``",
+    "previous": "a = 3 # Har typen ``int``\nb = int # Har typen ``typ[int]``\nc = type(a) # Har också typen ``type[int]``",
+    "proposal": "a = 3         # Has type ``int``\nb = int       # Has type ``type[int]``\nc = type(a)   # Also has type ``type[int]``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:8c26c39576e33c5ffc00f8e86a55a349:l:sv",
+    "source": "Note that ``type[C]`` is covariant::",
+    "previous": "Observera att ``type[C]`` är kovariant::",
+    "proposal": "Observera att ``type[C]`` är kovariant::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:b0792a22af9414cc5ff04f586babbf29:l:sv",
+    "source": "class User: ...\nclass ProUser(User): ...\nclass TeamUser(User): ...\n\ndef make_new_user(user_class: type[User]) -> User:\n    # ...\n    return user_class()\n\nmake_new_user(User)      # OK\nmake_new_user(ProUser)   # Also OK: ``type[ProUser]`` is a subtype of ``type[User]``\nmake_new_user(TeamUser)  # Still fine\nmake_new_user(User())    # Error: expected ``type[User]`` but got ``User``\nmake_new_user(int)       # Error: ``type[int]`` is not a subtype of ``type[User]``",
+    "previous": "class User: ...\nclass ProUser(User): ...\nclass TeamUser(User): ...\n\ndef make_new_user(user_class: type[User]) -> User:\n    # ...\n    return user_class()\n\nmake_new_user(User)      # OK\nmake_new_user(ProUser)   # Also OK: ``type[ProUser]`` is a subtype of ``type[User]``\nmake_new_user(TeamUser)  # Still fine\nmake_new_user(User())    # Error: expected ``type[User]`` but got ``User``\nmake_new_user(int)       # Error: ``type[int]`` is not a subtype of ``type[User]``",
+    "proposal": "class User: ...\nclass ProUser(User): ...\nclass TeamUser(User): ...\n\ndef make_new_user(user_class: type[User]) -> User:\n    # ...\n    return user_class()\n\nmake_new_user(User)      # OK\nmake_new_user(ProUser)   # Also OK: ``type[ProUser]`` is a subtype of ``type[User]``\nmake_new_user(TeamUser)  # Still fine\nmake_new_user(User())    # Error: expected ``type[User]`` but got ``User``\nmake_new_user(int)       # Error: ``type[int]`` is not a subtype of ``type[User]``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:d3f570536977b4174f46ab045530ec40:l:sv",
+    "source": "The only legal parameters for :class:`type` are classes, :data:`Any`, :ref:`type variables <generics>`, and unions of any of these types. For example::",
+    "previous": "De enda lagliga parametrarna för :class:`type` är klasser, :data:`Any`, :ref:`type variables <generics>` och unioner av någon av dessa typer. Till exempel::",
+    "proposal": "De enda giltiga parametrarna för :class:`type` är klasser, :data:`Any`, :ref:`type variables <generics>` och unioner av någon av dessa typer. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:7509af8dbfe3604e3ab32f49418686f6:l:sv",
+    "source": "def new_non_team_user(user_class: type[BasicUser | ProUser]): ...\n\nnew_non_team_user(BasicUser)  # OK\nnew_non_team_user(ProUser)    # OK\nnew_non_team_user(TeamUser)   # Error: ``type[TeamUser]`` is not a subtype\n                              # of ``type[BasicUser | ProUser]``\nnew_non_team_user(User)       # Also an error",
+    "previous": "def new_non_team_user(user_class: type[BasicUser | ProUser]): ...\n\nnew_non_team_user(BasicUser)  # OK\nnew_non_team_user(ProUser)    # OK\nnew_non_team_user(TeamUser)   # Error: ``type[TeamUser]`` is not a subtype\n                              # of ``type[BasicUser | ProUser]``\nnew_non_team_user(User)       # Also an error",
+    "proposal": "def new_non_team_user(user_class: type[BasicUser | ProUser]): ...\n\nnew_non_team_user(BasicUser)  # OK\nnew_non_team_user(ProUser)    # OK\nnew_non_team_user(TeamUser)   # Error: ``type[TeamUser]`` is not a subtype\n                              # of ``type[BasicUser | ProUser]``\nnew_non_team_user(User)       # Also an error",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:1196f7f3cfd446f35f317a84a60cfe3d:l:sv",
+    "source": "``type[Any]`` is equivalent to :class:`type`, which is the root of Python's :ref:`metaclass hierarchy <metaclasses>`.",
+    "previous": "``type[Any]`` är ekvivalent med :class:`type`, som är roten till Pythons :ref:`metaklasshierarki <metaclasses>`.",
+    "proposal": "``type[Any]`` är ekvivalent med :class:`type`, som är roten till Pythons :ref:`metaklasshierarki <metaclasses>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:bd8ebb2cd368428da69b3ceda0fb9aee:l:sv",
+    "source": "Annotating generators and coroutines",
+    "previous": "Annotering av generatorer och coroutines",
+    "proposal": "Annotering av generatorer och coroutines",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:18799621937ef68cc7ad899b496b6900:l:sv",
+    "source": "A generator can be annotated using the generic type :class:`Generator[YieldType, SendType, ReturnType] <collections.abc.Generator>`. For example::",
+    "previous": "En generator kan annoteras med hjälp av den generiska typen :class:`Generator[YieldType, SendType, ReturnType] <collections.abc.Generator>`. Till exempel::",
+    "proposal": "En generator kan annoteras med hjälp av den generiska typen :class:`Generator[YieldType, SendType, ReturnType] <collections.abc.Generator>`. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:febd53fd321514f3f168093e75d8c468:l:sv",
+    "source": "def echo_round() -> Generator[int, float, str]:\n    sent = yield 0\n    while sent >= 0:\n        sent = yield round(sent)\n    return 'Done'",
+    "previous": "def echo_round() -> Generator[int, float, str]:\n    sent = yield 0\n    while sent >= 0:\n        sent = yield round(sent)\n    return 'Done'",
+    "proposal": "def echo_round() -> Generator[int, float, str]:\n    sent = yield 0\n    while sent >= 0:\n        sent = yield round(sent)\n    return 'Done'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:4f7c394e378d1e409ce46f5fb4578782:l:sv",
+    "source": "Note that unlike many other generic classes in the standard library, the ``SendType`` of :class:`~collections.abc.Generator` behaves contravariantly, not covariantly or invariantly.",
+    "previous": "Observera att till skillnad från många andra generiska klasser i standardbiblioteket beter sig ``SendType`` i :class:`~collections.abc.Generator` kontravariant, inte kovariant eller invariant.",
+    "proposal": "Observera att till skillnad från många andra generiska klasser i standardbiblioteket beter sig ``SendType`` i :class:`~collections.abc.Generator` kontravariant, inte kovariant eller invariant.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:88beadd22cd25be2606bdd54cb4dfeb4:l:sv",
+    "source": "The ``SendType`` and ``ReturnType`` parameters default to :const:`!None`::",
+    "previous": "Parametrarna ``SendType`` och ``ReturnType`` är som standard :const:`!None`::",
+    "proposal": "Parametrarna ``SendType`` och ``ReturnType`` är som standard :const:`!None`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:ea19e88f3a0bdfdd9e99f862cee2ac99:l:sv",
+    "source": "def infinite_stream(start: int) -> Generator[int]:\n    while True:\n        yield start\n        start += 1",
+    "previous": "def infinite_stream(start: int) -> Generator[int]:\n    while True:\n        yield start\n        start += 1",
+    "proposal": "def infinite_stream(start: int) -> Generator[int]:\n    while True:\n        yield start\n        start += 1",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:3992549fe90bb4d681388786f18e095a:l:sv",
+    "source": "It is also possible to set these types explicitly::",
+    "previous": "Det är också möjligt att ange dessa typer explicit::",
+    "proposal": "Det är också möjligt att ange dessa typer explicit::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:d2c193ebc7197c7ec1544354fc83575b:l:sv",
+    "source": "def infinite_stream(start: int) -> Generator[int, None, None]:\n    while True:\n        yield start\n        start += 1",
+    "previous": "def infinite_stream(start: int) -> Generator[int, None, None]:\n    while True:\n        yield start\n        start += 1",
+    "proposal": "def infinite_stream(start: int) -> Generator[int, None, None]:\n    while True:\n        yield start\n        start += 1",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:4732662c42e4cd3ec7e1132685ec2882:l:sv",
+    "source": "Simple generators that only ever yield values can also be annotated as having a return type of either :class:`Iterable[YieldType] <collections.abc.Iterable>` or :class:`Iterator[YieldType] <collections.abc.Iterator>`::",
+    "previous": "Enkla generatorer som bara ger värden kan också annoteras som att de har en returtyp av antingen :class:`Iterable[YieldType] <collections.abc.Iterable>` eller :class:`Iterator[YieldType] <collections.abc.Iterator>`::",
+    "proposal": "Enkla generatorer som bara ger värden kan också annoteras som att de har en returtyp av antingen :class:`Iterable[YieldType] <collections.abc.Iterable>` eller :class:`Iterator[YieldType] <collections.abc.Iterator>`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:b24fef8d8f1666f88094ec03496586bc:l:sv",
+    "source": "def infinite_stream(start: int) -> Iterator[int]:\n    while True:\n        yield start\n        start += 1",
+    "previous": "def infinite_stream(start: int) -> Iterator[int]:\n    while True:\n        yield start\n        start += 1",
+    "proposal": "def infinite_stream(start: int) -> Iterator[int]:\n    while True:\n        yield start\n        start += 1",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:9da27491f0016cee25b027c6557a0234:l:sv",
+    "source": "Async generators are handled in a similar fashion, but don't expect a ``ReturnType`` type argument (:class:`AsyncGenerator[YieldType, SendType] <collections.abc.AsyncGenerator>`). The ``SendType`` argument defaults to :const:`!None`, so the following definitions are equivalent::",
+    "previous": "Asynkrona generatorer hanteras på ett liknande sätt, men förvänta dig inte ett argument av typen ``ReturnType`` (:class:`AsyncGenerator[YieldType, SendType] <collections.abc.AsyncGenerator>`). Argumentet ``SendType`` är som standard :const:`!None`, så följande definitioner är likvärdiga::",
+    "proposal": "Asynkrona generatorer hanteras på ett liknande sätt, men förvänta dig inte ett argument av typen ``ReturnType`` (:class:`AsyncGenerator[YieldType, SendType] <collections.abc.AsyncGenerator>`). Argumentet ``SendType`` är som standard :const:`!None`, så följande definitioner är likvärdiga::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:e6c9a0d5b07bdbb60bcbb13f2cf50768:l:sv",
+    "source": "async def infinite_stream(start: int) -> AsyncGenerator[int]:\n    while True:\n        yield start\n        start = await increment(start)\n\nasync def infinite_stream(start: int) -> AsyncGenerator[int, None]:\n    while True:\n        yield start\n        start = await increment(start)",
+    "previous": "async def infinite_stream(start: int) -> AsyncGenerator[int]:\n    while True:\n        yield start\n        start = await increment(start)\n\nasync def infinite_stream(start: int) -> AsyncGenerator[int, None]:\n    while True:\n        yield start\n        start = await increment(start)",
+    "proposal": "async def infinite_stream(start: int) -> AsyncGenerator[int]:\n    while True:\n        yield start\n        start = await increment(start)\n\nasync def infinite_stream(start: int) -> AsyncGenerator[int, None]:\n    while True:\n        yield start\n        start = await increment(start)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:4854119d4659ea4c25795166e2ea421f:l:sv",
+    "source": "As in the synchronous case, :class:`AsyncIterable[YieldType] <collections.abc.AsyncIterable>` and :class:`AsyncIterator[YieldType] <collections.abc.AsyncIterator>` are available as well::",
+    "previous": "Precis som i det synkrona fallet är :class:`AsyncIterable[YieldType] <collections.abc.AsyncIterable>` och :class:`AsyncIterator[YieldType] <collections.abc.AsyncIterator>` också tillgängliga::",
+    "proposal": "Precis som i det synkrona fallet är :class:`AsyncIterable[YieldType] <collections.abc.AsyncIterable>` och :class:`AsyncIterator[YieldType] <collections.abc.AsyncIterator>` också tillgängliga::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:2232cde8752d51097a8d848f94e28160:l:sv",
+    "source": "async def infinite_stream(start: int) -> AsyncIterator[int]:\n    while True:\n        yield start\n        start = await increment(start)",
+    "previous": "async def infinite_stream(start: int) -> AsyncIterator[int]:\n    while True:\n        yield start\n        start = await increment(start)",
+    "proposal": "async def infinite_stream(start: int) -> AsyncIterator[int]:\n    while True:\n        yield start\n        start = await increment(start)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:c6d3a5542a8342d81e232d167b69676d:l:sv",
+    "source": "Coroutines can be annotated using :class:`Coroutine[YieldType, SendType, ReturnType] <collections.abc.Coroutine>`. Generic arguments correspond to those of :class:`~collections.abc.Generator`, for example::",
+    "previous": "Coroutines kan annoteras med :class:`Coroutine[YieldType, SendType, ReturnType] <collections.abc.Coroutine>`. Generiska argument motsvarar de i :class:`~collections.abc.Generator`, till exempel::",
+    "proposal": "Korutiner kan annoteras med :class:`Coroutine[YieldType, SendType, ReturnType] <collections.abc.Coroutine>`. De generiska argumenten motsvarar dem för :class:`~collections.abc.Generator`, till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:7cd8609ea5f68a8d5d66058ea4529864:l:sv",
+    "source": "from collections.abc import Coroutine\nc: Coroutine[list[str], str, int]  # Some coroutine defined elsewhere\nx = c.send('hi')                   # Inferred type of 'x' is list[str]\nasync def bar() -> None:\n    y = await c                    # Inferred type of 'y' is int",
+    "previous": "from collections.abc import Coroutine\nc: Coroutine[list[str], str, int]  # Some coroutine defined elsewhere\nx = c.send('hi')                   # Inferred type of 'x' is list[str]\nasync def bar() -> None:\n    y = await c                    # Inferred type of 'y' is int",
+    "proposal": "from collections.abc import Coroutine\nc: Coroutine[list[str], str, int]  # Some coroutine defined elsewhere\nx = c.send('hi')                   # Inferred type of 'x' is list[str]\nasync def bar() -> None:\n    y = await c                    # Inferred type of 'y' is int",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:a45eaf2ef6ee14e4db6f0a3f5012717e:l:sv",
+    "source": "User-defined generic types",
+    "previous": "Användardefinierade generiska typer",
+    "proposal": "Användardefinierade generiska typer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:30fa64695ad93c9e484ce425be269552:l:sv",
+    "source": "A user-defined class can be defined as a generic class.",
+    "previous": "En användardefinierad klass kan definieras som en generisk klass.",
+    "proposal": "En användardefinierad klass kan definieras som en generisk klass.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:8f8888622ec3f2345af4a8e98f35e64f:l:sv",
+    "source": "from logging import Logger\n\nclass LoggedVar[T]:\n    def __init__(self, value: T, name: str, logger: Logger) -> None:\n        self.name = name\n        self.logger = logger\n        self.value = value\n\n    def set(self, new: T) -> None:\n        self.log('Set ' + repr(self.value))\n        self.value = new\n\n    def get(self) -> T:\n        self.log('Get ' + repr(self.value))\n        return self.value\n\n    def log(self, message: str) -> None:\n        self.logger.info('%s: %s', self.name, message)",
+    "previous": "from logging import Logger\n\nclass LoggedVar[T]:\n    def __init__(self, value: T, name: str, logger: Logger) -> None:\n        self.name = name\n        self.logger = logger\n        self.value = value\n\n    def set(self, new: T) -> None:\n        self.log('Set ' + repr(self.value))\n        self.value = new\n\n    def get(self) -> T:\n        self.log('Get ' + repr(self.value))\n        return self.value\n\n    def log(self, message: str) -> None:\n        self.logger.info('%s: %s', self.name, message)",
+    "proposal": "from logging import Logger\n\nclass LoggedVar[T]:\n    def __init__(self, value: T, name: str, logger: Logger) -> None:\n        self.name = name\n        self.logger = logger\n        self.value = value\n\n    def set(self, new: T) -> None:\n        self.log('Set ' + repr(self.value))\n        self.value = new\n\n    def get(self) -> T:\n        self.log('Get ' + repr(self.value))\n        return self.value\n\n    def log(self, message: str) -> None:\n        self.logger.info('%s: %s', self.name, message)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:044fc91f092b71f6ef08757e33fac5b4:l:sv",
+    "source": "This syntax indicates that the class ``LoggedVar`` is parameterised around a single :ref:`type variable <typevar>` ``T`` . This also makes ``T`` valid as a type within the class body.",
+    "previous": "Denna syntax indikerar att klassen ``LoggedVar`` är parametriserad kring en enda :ref:`typvariabel <typevar>` ``T`` . Detta gör också att ``T`` är giltigt som typ inom klassens kropp.",
+    "proposal": "Denna syntax anger att klassen ``LoggedVar`` är parametriserad kring en enda :ref:`typvariabel <typevar>` ``T``. Detta gör också att ``T`` är giltigt som typ inom klassens kropp.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:4d1e4c265400296f73000bbf5783db69:l:sv",
+    "source": "Generic classes implicitly inherit from :class:`Generic`. For compatibility with Python 3.11 and lower, it is also possible to inherit explicitly from :class:`Generic` to indicate a generic class::",
+    "previous": "Generiska klasser ärver implicit från :class:`Generic`. För kompatibilitet med Python 3.11 och lägre är det också möjligt att ärva explicit från :class:`Generic` för att ange en generisk klass::",
+    "proposal": "Generiska klasser ärver implicit från :class:`Generic`. För kompatibilitet med Python 3.11 och lägre är det också möjligt att ärva explicit från :class:`Generic` för att ange en generisk klass::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:0b35982ca247488b7d8bbf3091710798:l:sv",
+    "source": "from typing import TypeVar, Generic\n\nT = TypeVar('T')\n\nclass LoggedVar(Generic[T]):\n    ...",
+    "previous": "from typing import TypeVar, Generic\n\nT = TypeVar('T')\n\nclass LoggedVar(Generic[T]):\n    ...",
+    "proposal": "from typing import TypeVar, Generic\n\nT = TypeVar('T')\n\nclass LoggedVar(Generic[T]):\n    ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:627c0a531ca4f7eeaeb8d6fe718a610d:l:sv",
+    "source": "Generic classes have :meth:`~object.__class_getitem__` methods, meaning they can be parameterised at runtime (e.g. ``LoggedVar[int]`` below)::",
+    "previous": "Generiska klasser har :meth:`~object.__class_getitem__`\\-metoder, vilket innebär att de kan parametriseras vid körning (t.ex. ``LoggedVar[int]`` nedan)::",
+    "proposal": "Generiska klasser har :meth:`~object.__class_getitem__`\\-metoder, vilket innebär att de kan parametriseras vid körning (t.ex. ``LoggedVar[int]`` nedan)::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:4cdc92bca058389d50260b785af0b413:l:sv",
+    "source": "from collections.abc import Iterable\n\ndef zero_all_vars(vars: Iterable[LoggedVar[int]]) -> None:\n    for var in vars:\n        var.set(0)",
+    "previous": "from collections.abc import Iterable\n\ndef zero_all_vars(vars: Iterable[LoggedVar[int]]) -> None:\n    for var in vars:\n        var.set(0)",
+    "proposal": "from collections.abc import Iterable\n\ndef zero_all_vars(vars: Iterable[LoggedVar[int]]) -> None:\n    for var in vars:\n        var.set(0)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:a94ee598d8dc555bbcc678edfdfdf146:l:sv",
+    "source": "A generic type can have any number of type variables. All varieties of :class:`TypeVar` are permissible as parameters for a generic type::",
+    "previous": "En generisk typ kan ha ett valfritt antal typvariabler. Alla varianter av :class:`TypeVar` är tillåtna som parametrar för en generisk typ::",
+    "proposal": "En generisk typ kan ha ett valfritt antal typvariabler. Alla varianter av :class:`TypeVar` är tillåtna som parametrar för en generisk typ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:383662b2338a3433583cfdf25d83753e:l:sv",
+    "source": "from typing import TypeVar, Generic, Sequence\n\nclass WeirdTrio[T, B: Sequence[bytes], S: (int, str)]:\n    ...\n\nOldT = TypeVar('OldT', contravariant=True)\nOldB = TypeVar('OldB', bound=Sequence[bytes], covariant=True)\nOldS = TypeVar('OldS', int, str)\n\nclass OldWeirdTrio(Generic[OldT, OldB, OldS]):\n    ...",
+    "previous": "from typing import TypeVar, Generic, Sequence\n\nclass WeirdTrio[T, B: Sequence[bytes], S: (int, str)]:\n    ...\n\nOldT = TypeVar('OldT', contravariant=True)\nOldB = TypeVar('OldB', bound=Sequence[bytes], covariant=True)\nOldS = TypeVar('OldS', int, str)\n\nclass OldWeirdTrio(Generic[OldT, OldB, OldS]):\n    ...",
+    "proposal": "from typing import TypeVar, Generic, Sequence\n\nclass WeirdTrio[T, B: Sequence[bytes], S: (int, str)]:\n    ...\n\nOldT = TypeVar('OldT', contravariant=True)\nOldB = TypeVar('OldB', bound=Sequence[bytes], covariant=True)\nOldS = TypeVar('OldS', int, str)\n\nclass OldWeirdTrio(Generic[OldT, OldB, OldS]):\n    ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:26b1adee100f6982df9368728fbe9e50:l:sv",
+    "source": "Each type variable argument to :class:`Generic` must be distinct. This is thus invalid::",
+    "previous": "Varje typvariabelargument till :class:`Generic` måste vara distinkt. Detta är alltså ogiltigt:",
+    "proposal": "Varje typvariabelargument till :class:`Generic` måste vara distinkt. Detta är alltså ogiltigt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:02f325d827b79457e13085deb03212cd:l:sv",
+    "source": "from typing import TypeVar, Generic\n...\n\nclass Pair[M, M]:  # SyntaxError\n    ...\n\nT = TypeVar('T')\n\nclass Pair(Generic[T, T]):   # INVALID\n    ...",
+    "previous": "from typing import TypeVar, Generic\n...\n\nclass Pair[M, M]:  # SyntaxError\n    ...\n\nT = TypeVar('T')\n\nclass Pair(Generic[T, T]):   # INVALID\n    ...",
+    "proposal": "from typing import TypeVar, Generic\n...\n\nclass Pair[M, M]:  # SyntaxError\n    ...\n\nT = TypeVar('T')\n\nclass Pair(Generic[T, T]):   # INVALID\n    ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:1bfd1df7b1b003afc98023bb05b3f9be:l:sv",
+    "source": "Generic classes can also inherit from other classes::",
+    "previous": "Generiska klasser kan också ärva från andra klasser::",
+    "proposal": "Generiska klasser kan också ärva från andra klasser::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:dafe87bbe4d05f7ca9ccc8a9b4d4cdd2:l:sv",
+    "source": "from collections.abc import Sized\n\nclass LinkedList[T](Sized):\n    ...",
+    "previous": "from collections.abc import Sized\n\nclass LinkedList[T](Sized):\n    ...",
+    "proposal": "from collections.abc import Sized\n\nclass LinkedList[T](Sized):\n    ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:a5a8e1a829379b28cf5819525158dabc:l:sv",
+    "source": "When inheriting from generic classes, some type parameters could be fixed::",
+    "previous": "När man ärvde från generiska klasser kunde vissa typparametrar fixas::",
+    "proposal": "Vid arv från generiska klasser kan vissa typparametrar ges fasta värden::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:69f6537aeeba95e7c93e19f3bf05af9e:l:sv",
+    "source": "from collections.abc import Mapping\n\nclass MyDict[T](Mapping[str, T]):\n    ...",
+    "previous": "from collections.abc import Mapping\n\nclass MyDict[T](Mapping[str, T]):\n    ...",
+    "proposal": "from collections.abc import Mapping\n\nclass MyDict[T](Mapping[str, T]):\n    ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:227b9de0cb01e5faf5aeef7a1909b557:l:sv",
+    "source": "In this case ``MyDict`` has a single parameter, ``T``.",
+    "previous": "I det här fallet har ``MyDict`` en enda parameter, ``T``.",
+    "proposal": "I det här fallet har ``MyDict`` en enda parameter, ``T``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
