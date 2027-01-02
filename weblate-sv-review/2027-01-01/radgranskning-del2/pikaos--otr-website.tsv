@@ -1,0 +1,150 @@
+1	otr är ett kompilerat, minnessäkert systemspråk för Linux, med C-huvudfiler tillgängliga genom en import och allt du behöver för att bygga, testa och formatera i ett enda program.
+9	MINNESSÄKERT · INGEN SKRÄPSAMLARE · KOMPILERINGSTID · SAMVERKAN MED C ·
+12	otr kompileras utan skräpsamlare och utan att du behöver skriva ut livstider. Zoolander-kompositorn, skrivbordet Otter Shell och otr-kompilatorn är alla skrivna i det.
+21	Säker kod kan inte använda minne efter att det har frigjorts, frigöra det två gånger, gå utanför en arrays gränser, läsa ett värde som aldrig tilldelats eller tävla med en annan tråd om åtkomsten. Kompilatorn bevisar det, en funktion i taget. Här kan en lista flytta på sig medan något fortfarande pekar in i den:
+25	Du ser all frigöring.
+26	Om ett värde äger något kompilerar otr inte förrän varje exekveringsväg lämnar tillbaka det. Det lägger aldrig in ett dolt anrop i din kod. Det talar om vilken rad som saknas, och du skriver den.
+30	Referenser kan inte lagras i vanliga strukturer, så du skriver aldrig ut någon livstid. För data som pekar på andra data öppnar du en region. Allt i den kan peka på allt annat, även i cykler, och allt frigörs på en gång.
+36	Vanliga funktioner körs vid kompileringen, så tabellerna är färdiga i binärfilen. Generiska funktioner returnerar typer. Kod kan gå igenom fälten i en struktur, och det är så standardbiblioteket läser JSON direkt in i din struktur.
+38	Komptime och generiska funktioner
+40	Importera en huvudfil och anropa funktionerna i den. Du skriver inga bindningar och kör ingen generator. Gå i god för de funktioner du litar på i importen, så kan resten av programmet anropa dem som vilka andra som helst.
+46	En simd for-loop vektoriseras, eller så får du veta varför det inte går. Lägg till ett ord så lagras en lista med strukturer kolumn för kolumn. Binärfilen för utgåvan innehåller en version för varje processorgeneration och väljer rätt när den startar.
+49	Uppgifter kan låna från funktionen som startade dem, eftersom kompilatorn vet när de är klara. Samma kod körs på en trådpool eller på io_uring.
+53	otr bygger, kör, testar, formaterar, dokumenterar och kommunicerar med din redigerare. Clang, länkaren och C-biblioteken följer med för x86-64 och AArch64, glibc och musl. Du kan bygga för en annan maskin utan att installera något mer.
+80	Vill du se hur språket håller i ett stort program kan du öppna något av dessa.
+84	En Wayland-kompositor med HDR, femton layouter och ett driftingrace.
+86	Kompositorbiblioteket under Zoolander, från protokollet på ledningen till Vulkan-renderaren.
+90	Verktygslådan, texthantering och ritning, Wayland-klient, ljud, HTTP och kryptografi som apparna delar.
+91	Kärnan i säkerhetsreglerna är bevisad i Lean 4, och ett fuzzningstest jämför kompilatorn med en andra, fristående kontroll.
+94	Samma program i tre språk räknar fem miljoner ord, simulerar några planeter och hittar primtalen under hundra miljoner. När det körs blir alla tre klara inom 2 % från varandra. Att bygga det är en annan sak.
+99	Binärfil, strippad
+101	Zigs byggtid omfattar kompilering av dess egen körmiljö från källkod.
+111	Mätt den 18 december 2026 på en Ryzen 9 9950X3D med Linux 7.3.9. otr 0.2.11 (release-fast), Zig 0.17.1 (ReleaseFast) och Rust 1.95.0 (opt-level 3, fat LTO, panic abort), alla för x86-64-v3. Fem byggen med tomma cacher och tio körningar av varje program, växelvis och låsta till en kärna. Skriptet finns i kodförrådet under bench/apps, så du kan köra det på din egen dator.
+113	Från Zig känner du igen comptime och fel som värden. Från Rust känner du igen lån. Från Go ett enda nyckelord för loopar och inga semikolon. Det finns en sida för vart och ett, och en för C, som visar vad som skiljer sig.
+120	Klona kodförrådet. Skriptet hämtar en utgiven version av otr, som sedan bygger resten.
+127	Enkel syntax
+130	Oföränderliga som standard. Skriv var när de ska kunna ändras.
+131	Valfria värden
+132	Om ett värde kan saknas framgår det av dess typ. Det finns inget null att snubbla över.
+137	Gränssnitt
+139	Slutningar
+140	Fångstlistan visar exakt vad de håller i.
+142	Frigöring skrivs intill det som ska frigöras.
+159	En ägare, flera inom en tråd eller flera över trådgränser.
+169	Generiska funktioner
+171	Begränsningar
+172	Ange vad en typ måste erbjuda så kontrolleras funktionskroppen en gång, där du skrev den.
+178	Uppgifter
+185	Avbryt en uppgift så vaknar det den väntar på.
+188	Två körmiljöer
+189	En trådpool eller fibrer på io_uring, med samma kod.
+192	Struktur av arrayer
+199	Import av huvudfiler
+200	Läses av libclang som följer med otr.
+202	Gå i god för en C-funktion en gång och beskriv dess pekare som utsnitt.
+204	Då ser lånekontrollen till att C:s egna regler följs.
+205	Återanropsfunktioner
+212	Kompileras tillsammans med din kod av Clang som finns i otr.
+248	Lås, kanaler, trådar och återanropsfunktioner.
+265	otrlings: lär dig otr genom att rätta små program
+266	En kurs i otr som körs i din terminal. Varje övning är ett litet program med ett fel. Du rättar det i din redigerare och kompilatorn berättar hur det går.
+267	Lär dig
+268	Lär dig genom att rätta små program.
+269	otrlings är en kurs som körs i din terminal. Du får ett kort program som nästan är rätt, och kompilatorn berättar vad som är fel. Du rättar det, sparar det och får nästa.
+270	Börja med otrlings
+271	Lär dig otr genom att rätta små program.
+272	otrlings är en kurs för din terminal och din egen redigerare. Varje övning är ett kort program med ett fel eller en lucka. Du bör ha programmerat lite tidigare, i valfritt språk.
+273	Starta kursen
+274	Visa övningarna
+275	Börja
+276	Öppna en terminal på PikaOS och skriv dessa rader.
+277	I bash, zsh eller fish
+278	Du behöver inget konto. För att fortsätta en annan dag kör du den sista raden igen i samma mapp. Kursen minns var du var.
+279	Läs, rätta, spara.
+280	Ha terminalen och redigeraren sida vid sida. Texten överst i filen förklarar vad som är nytt. När du sparar kontrollerar otrlings filen och visar vad kompilatorn säger.
+281	Om du fastnar trycker du på h för ett tips. Du kan hoppa över en övning, gå tillbaka till en tidigare eller börja om med en. När den är löst kan du jämföra din lösning med ett annat sätt att skriva den.
+282	En övning.
+283	Den här kommer tidigt. Ser du vad som saknas?
+284	Det räcker med en else-gren med det andra priset. Meddelandet säger var du ska titta och anger regeln, och dokumentationen förklarar varje regel.
+285	Det här får du lära dig.
+286	Ämnena bygger på varandra. Varje namn leder till sina övningar.
+287	Grunderna
+288	Minne och fel
+289	Större program
+290	Program för skrivbordet
+291	Första stegen
+292	Hur ett program ser ut och hur du skriver ut något.
+293	Värden och typer
+294	Namn på värden, heltal och bråktal samt hur du omvandlar det ena till det andra.
+295	Beslut och loopar
+296	Att välja mellan saker och upprepa dem.
+297	Funktioner
+298	Att lämna över värden, få svar och städa upp med defer.
+299	Arrayer, utsnitt och text
+300	Många värden på rad, en vy över några av dem och text som en rad byte.
+301	Strukturer
+302	Värden som hör ihop, med egna funktioner.
+303	Uppräkningar och unioner
+304	Ett värde som är en av flera saker.
+305	Något eller inget
+306	Värden som kan saknas och vad du gör då.
+307	När något går fel
+308	Fel är värden och kompilatorn ser till att du inte förbiser dem.
+309	Ägarskap
+310	Vem som lämnar tillbaka minnet och vad som händer när det överlämnas.
+311	Lån
+312	Vad du får göra med något som tillhör någon annan och hur länge.
+313	Samlingar
+314	Listor, tabeller, mängder och köer från standardbiblioteket.
+315	Regioner, pooler och celler
+316	För saker som pekar på varandra, kommer och går eller delas av flera delar av programmet.
+317	Slutningar och gränssnitt
+318	Funktioner som minns något och funktioner som tar emot vad som helst med rätt metoder.
+319	Medan programmet byggs
+320	Tabeller som är färdiga innan programmet startar och kod för många typer.
+321	Moduler, paket och tester
+322	Program med flera filer och program som kontrollerar sig själva.
+323	Filer och program
+324	Läsning och skrivning, JSON och start av andra program.
+325	Flera saker samtidigt
+326	Uppgifter, kanaler, lås och trådar.
+327	Data och vektorer
+328	Hur värden ligger i minnet och hur du arbetar med många i ett steg.
+329	C och osäker kod
+330	Anropa C-bibliotek och bli anropad av dem.
+331	Från standardbiblioteket
+332	Slump, kontrollsummor, komprimering och nätverket.
+333	Egna program
+334	Ett livsspel, en miniräknare, en att göra-lista och sökning genom många filer.
+335	Rektanglar och färger
+336	Var något är, hur stort det är och vilken färg det har.
+337	Ritning
+338	Former, text och pixlar, först till en bild.
+339	Tema, inställningar och språk
+340	Med färgerna, inställningarna och språket som användaren har valt.
+341	Fönster
+342	Knappar, tangenter, textfält, listor och timers.
+343	Layout
+344	Rader och kolumner som hittar sin egen plats.
+345	Två program
+346	En tekokstimer och ett fönster för anteckningar.
+347	Till sist ett eget fönster.
+348	Den sista delen använder biblioteken som Otter-skrivbordet är byggt med. Den börjar med en rektangel och slutar med två program som följer användarens färgval.
+349	otrlings hämtar biblioteken när du kommer dit. Om du bara vill lära dig språket kan du sluta före den delen.
+350	Otter-biblioteken
+351	Är något oklart?
+352	Då behöver kursen också rättas. Öppna ett ärende med övningens nummer och berätta var du fastnade.
+353	Rapportera det
+354	En terminal och en textredigerare sida vid sida. Terminalen visar en förloppsindikator, övningen Ett värde innan det läses, kompilatorns meddelande om att price kan användas innan det har initierats och tangenterna för tips, listan och mer. Redigeraren visar det korta programmet med förklaringen överst.
+355	Två små fönster med Otter Shells utseende. En tetimer visar 2:33 med ett delvis fyllt fält, val mellan grönt, svart och örtte samt en pausknapp. Ett anteckningsfönster har ett skrivfält och fyra anteckningar om att mata uttrarna, kartlägga floden åt Pika, läsa sidan om regioner och skriva ett eget fönster.
+356	Ställ in din redigerare.
+357	Du kan använda den redigerare du vill. Dessa paket ger den stöd för otr. Koden får färger, fel markeras medan du skriver och namn kompletteras åt dig. Installera paketet för din redigerare och starta om den.
+358	Det är allt. Öppna mappen otrlings i VS Code och sedan en fil från exercises. Ovanför varje test finns en länk som kör det.
+359	Det är allt. K visar vad något är, grn byter namn på det och Ctrl+] går till där det definieras.
+360	Det andra paketet, ALE, låter Vim visa kompilatorns meddelanden. Om du bara vill ha färgerna kan du hoppa över det.
+361	Färgerna finns där direkt. För meddelandena öppnar du Settings, Configure Kate, LSP Client och User Server Settings och klistrar in texten från filen /usr/share/kate-otr/lspclient.json. Kate frågar en gång om det får starta otr.
+362	Helix läser bara språk från dina egna inställningar. De två sista raderna lägger till otr där. Kör dem en gång.
+363	Otter Shell, Zed och VSCodium
+364	Textredigeraren i Otter Shell visar otr med färger utan något paket. För Zed och VSCodium, liksom för andra system än PikaOS, finns instruktionerna med källkoden.
+365	Redigerarstöd för otr
+366	VS Code med ett otr-program öppet. Efter p och en punkt erbjuder en lista fälten x och y samt metoderna move och sum, med typen i64 bredvid x. Koden har färger och ovanför huvudfunktionen finns en länk för att köra programmet.

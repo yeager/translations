@@ -1,0 +1,1502 @@
+[
+  {
+    "index": 1,
+    "id": 237731328,
+    "source": "otr is a compiled, memory-safe systems language for Linux, with C headers one import away and everything you need to build, test and format in one program.",
+    "context": "meta.home.description",
+    "before": "otr är ett kompilerat, minnessäkert systemspråk för Linux, med C-headrar en import bort och allt du behöver för att bygga, testa och formatera i ett enda program.",
+    "after": "otr är ett kompilerat, minnessäkert systemspråk för Linux, med C-huvudfiler tillgängliga genom en import och allt du behöver för att bygga, testa och formatera i ett enda program.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 9,
+    "id": 237731336,
+    "source": "MEMORY SAFE · NO GARBAGE COLLECTOR · COMPTIME · C INTEROP ·",
+    "context": "marquee.text",
+    "before": "MINNESSÄKERT · INGEN SKRÄPSAMLARE · COMPTIME · SAMVERKAN MED C ·",
+    "after": "MINNESSÄKERT · INGEN SKRÄPSAMLARE · KOMPILERINGSTID · SAMVERKAN MED C ·",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 12,
+    "id": 237731339,
+    "source": "otr is compiled, with no garbage collector and no lifetimes to write out. The Zoolander compositor, the Otter Shell desktop and the otr compiler are all written in it.",
+    "context": "hero.body",
+    "before": "otr är kompilerat, utan skräpsamlare och utan livstider att skriva ut. Compositorn Zoolander, skrivbordet Otter Shell och otr-kompilatorn är alla skrivna i det.",
+    "after": "otr kompileras utan skräpsamlare och utan att du behöver skriva ut livstider. Zoolander-kompositorn, skrivbordet Otter Shell och otr-kompilatorn är alla skrivna i det.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 21,
+    "id": 237731348,
+    "source": "Safe code can’t use memory after it’s freed, free it twice, run off the end of an array, read a value that was never set, or race another thread for it. The compiler proves that, one function at a time. Here a list might move while something still points into it:",
+    "context": "safety.body",
+    "before": "Säker kod kan inte använda minne efter att det har frigjorts, frigöra det två gånger, springa förbi slutet på en array, läsa ett värde som aldrig sattes eller tävla med en annan tråd om det. Kompilatorn bevisar det, en funktion i taget. Här kan en lista flytta på sig medan något fortfarande pekar in i den:",
+    "after": "Säker kod kan inte använda minne efter att det har frigjorts, frigöra det två gånger, gå utanför en arrays gränser, läsa ett värde som aldrig tilldelats eller tävla med en annan tråd om åtkomsten. Kompilatorn bevisar det, en funktion i taget. Här kan en lista flytta på sig medan något fortfarande pekar in i den:",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 25,
+    "id": 237731352,
+    "source": "You can see every cleanup.",
+    "context": "cleanup.title",
+    "before": "Du ser all städning.",
+    "after": "Du ser all frigöring.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 26,
+    "id": 237731353,
+    "source": "If a value owns something, otr won’t compile until every path gives it back. It never slips a hidden call into your code. It tells you which line is missing, and you write it.",
+    "context": "cleanup.body",
+    "before": "Om ett värde äger något vägrar otr kompilera tills varje väg lämnar tillbaka det. Det smyger aldrig in ett dolt anrop i din kod. Det säger vilken rad som saknas, och du skriver den.",
+    "after": "Om ett värde äger något kompilerar otr inte förrän varje exekveringsväg lämnar tillbaka det. Det lägger aldrig in ett dolt anrop i din kod. Det talar om vilken rad som saknas, och du skriver den.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 30,
+    "id": 237731357,
+    "source": "References can’t be stored in ordinary structs, which is why you never write a lifetime. For data that points at other data, open a region. Everything in it can point at everything else, cycles included, and it’s all freed together.",
+    "context": "linked.region",
+    "before": "Referenser kan inte lagras i vanliga structar, och därför skriver du aldrig en livstid. För data som pekar på andra data öppnar du en region. Allt i den kan peka på allt annat, även i cykler, och allt frigörs på en gång.",
+    "after": "Referenser kan inte lagras i vanliga strukturer, så du skriver aldrig ut någon livstid. För data som pekar på andra data öppnar du en region. Allt i den kan peka på allt annat, även i cykler, och allt frigörs på en gång.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 36,
+    "id": 237731363,
+    "source": "Ordinary functions run at compile time, so tables arrive finished in the binary. Generics are functions that return types. Code can walk the fields of a struct, which is how the standard library reads JSON straight into yours.",
+    "context": "comptime.body",
+    "before": "Vanliga funktioner kan köras vid kompileringen, så tabeller ligger färdiga i binären. Generics är funktioner som returnerar typer. Kod kan gå igenom fälten i en struct, och det är så standardbiblioteket läser JSON rakt in i din.",
+    "after": "Vanliga funktioner körs vid kompileringen, så tabellerna är färdiga i binärfilen. Generiska funktioner returnerar typer. Kod kan gå igenom fälten i en struktur, och det är så standardbiblioteket läser JSON direkt in i din struktur.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 38,
+    "id": 237731365,
+    "source": "Comptime and generics",
+    "context": "comptime.link",
+    "before": "Comptime och generics",
+    "after": "Komptime och generiska funktioner",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 40,
+    "id": 237731367,
+    "source": "Import a header and call it. You don’t write bindings and you don’t run a generator. Vouch for the functions you trust in the import, and the rest of your program calls them like any other.",
+    "context": "c.body",
+    "before": "Importera en header och anropa funktionerna i den. Du skriver inga bindningar och kör ingen generator. Gå i god för funktionerna du litar på i importen, så anropar resten av programmet dem som vilka andra som helst.",
+    "after": "Importera en huvudfil och anropa funktionerna i den. Du skriver inga bindningar och kör ingen generator. Gå i god för de funktioner du litar på i importen, så kan resten av programmet anropa dem som vilka andra som helst.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 46,
+    "id": 237731373,
+    "source": "A simd for loop either vectorises or tells you why it can’t. Add one word and a list of structs is stored column by column. The release binary carries a version for each generation of processor and picks the right one when it starts.",
+    "context": "fast.simd",
+    "before": "En simd for-loop vektoriseras, eller så får du veta varför det inte går. Lägg till ett ord så lagras en lista med structar kolumn för kolumn. Release-binären innehåller en version för varje processorgeneration och väljer rätt när den startar.",
+    "after": "En simd for-loop vektoriseras, eller så får du veta varför det inte går. Lägg till ett ord så lagras en lista med strukturer kolumn för kolumn. Binärfilen för utgåvan innehåller en version för varje processorgeneration och väljer rätt när den startar.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 49,
+    "id": 237731376,
+    "source": "Tasks can borrow from the function that started them, because the compiler knows when they finish. The same code runs on a thread pool or on io_uring.",
+    "context": "fast.tasks",
+    "before": "Tasks kan låna från funktionen som startade dem, eftersom kompilatorn vet när de är klara. Samma kod körs på en trådpool eller på io_uring.",
+    "after": "Uppgifter kan låna från funktionen som startade dem, eftersom kompilatorn vet när de är klara. Samma kod körs på en trådpool eller på io_uring.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 53,
+    "id": 237731380,
+    "source": "otr builds, runs, tests, formats, documents, and talks to your editor. Clang, the linker and the C libraries come with it, for x86-64 and AArch64, glibc and musl. You can build for another machine without installing anything else.",
+    "context": "tools.body",
+    "before": "otr bygger, kör, testar, formaterar, dokumenterar och pratar med din editor. Clang, länkaren och C-biblioteken följer med, för x86-64 och AArch64, glibc och musl. Du kan bygga för en annan maskin utan att installera något mer.",
+    "after": "otr bygger, kör, testar, formaterar, dokumenterar och kommunicerar med din redigerare. Clang, länkaren och C-biblioteken följer med för x86-64 och AArch64, glibc och musl. Du kan bygga för en annan maskin utan att installera något mer.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 80,
+    "id": 237731407,
+    "source": "To see how the language holds up in a large program, open one of these.",
+    "context": "proof.body",
+    "before": "Vill du se hur språket håller i ett stort program kan du öppna något av de här.",
+    "after": "Vill du se hur språket håller i ett stort program kan du öppna något av dessa.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 84,
+    "id": 237731411,
+    "source": "A Wayland compositor with HDR, fifteen layouts and a drift race.",
+    "context": "proof.zoolander.text",
+    "before": "En Wayland-compositor med HDR, femton layouter och ett driftingrace.",
+    "after": "En Wayland-kompositor med HDR, femton layouter och ett driftingrace.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 86,
+    "id": 237731413,
+    "source": "The compositor library under Zoolander, from the wire protocol to the Vulkan renderer.",
+    "context": "proof.zooland.text",
+    "before": "Compositorbiblioteket under Zoolander, från wire-protokollet till Vulkan-renderaren.",
+    "after": "Kompositorbiblioteket under Zoolander, från protokollet på ledningen till Vulkan-renderaren.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 90,
+    "id": 237731417,
+    "source": "The toolkit, text and drawing, Wayland client, audio, HTTP and cryptography the apps share.",
+    "context": "proof.libraries.text",
+    "before": "Verktygslådan, text och ritning, Wayland-klient, ljud, HTTP och kryptografi som apparna delar.",
+    "after": "Verktygslådan, texthantering och ritning, Wayland-klient, ljud, HTTP och kryptografi som apparna delar.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 91,
+    "id": 237731418,
+    "source": "The core of the safety rules is proved in Lean 4, and a fuzzer compares the compiler with a second, separate checker.",
+    "context": "proof.checked",
+    "before": "Kärnan i säkerhetsreglerna är bevisad i Lean 4, och en fuzzer jämför kompilatorn med en andra, fristående kontroll.",
+    "after": "Kärnan i säkerhetsreglerna är bevisad i Lean 4, och ett fuzzningstest jämför kompilatorn med en andra, fristående kontroll.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 94,
+    "id": 237731421,
+    "source": "The same program in three languages: count five million words, simulate some planets, find the primes below a hundred million. Running it, all three finish within 2% of each other. Building it is another matter.",
+    "context": "numbers.body",
+    "before": "Samma program i tre språk: räkna fem miljoner ord, simulera några planeter, hitta primtalen under hundra miljoner. När det körs blir alla tre klara inom 2 % från varandra. Att bygga det är en annan sak.",
+    "after": "Samma program i tre språk räknar fem miljoner ord, simulerar några planeter och hittar primtalen under hundra miljoner. När det körs blir alla tre klara inom 2 % från varandra. Att bygga det är en annan sak.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 99,
+    "id": 237731426,
+    "source": "Binary, stripped",
+    "context": "numbers.binary",
+    "before": "Binär, strippad",
+    "after": "Binärfil, strippad",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 101,
+    "id": 237731428,
+    "source": "Zig’s build time includes compiling its own runtime from source.",
+    "context": "numbers.note",
+    "before": "Zigs byggtid omfattar kompilering av dess egen runtime från källkod.",
+    "after": "Zigs byggtid omfattar kompilering av dess egen körmiljö från källkod.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 111,
+    "id": 237731438,
+    "source": "Measured on 18 December 2026 on a Ryzen 9 9950X3D with Linux 7.3.9: otr 0.2.11 (release-fast), Zig 0.17.1 (ReleaseFast) and Rust 1.95.0 (opt-level 3, fat LTO, panic abort), all for x86-64-v3. Five builds with empty caches, and ten runs of each program, interleaved and pinned to one core. The script is in the repository under bench/apps, so you can run it on your own machine.",
+    "context": "numbers.method",
+    "before": "Mätt den 18 december 2026 på en Ryzen 9 9950X3D med Linux 7.3.9: otr 0.2.11 (release-fast), Zig 0.17.1 (ReleaseFast) och Rust 1.95.0 (opt-level 3, fat LTO, panic abort), alla för x86-64-v3. Fem byggen med tomma cachar och tio körningar av varje program, sammanflätade och låsta till en kärna. Skriptet ligger i kodförrådet under bench/apps, så du kan köra det på din egen dator.",
+    "after": "Mätt den 18 december 2026 på en Ryzen 9 9950X3D med Linux 7.3.9. otr 0.2.11 (release-fast), Zig 0.17.1 (ReleaseFast) och Rust 1.95.0 (opt-level 3, fat LTO, panic abort), alla för x86-64-v3. Fem byggen med tomma cacher och tio körningar av varje program, växelvis och låsta till en kärna. Skriptet finns i kodförrådet under bench/apps, så du kan köra det på din egen dator.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 113,
+    "id": 237731440,
+    "source": "From Zig you’ll recognise comptime and errors as values. From Rust, borrowing. From Go, one loop keyword and no semicolons. There is a page for each, and one for C, that shows what changes.",
+    "context": "from.body",
+    "before": "Från Zig känner du igen comptime och fel som värden. Från Rust, lån. Från Go, ett enda nyckelord för loopar och inga semikolon. Det finns en sida för vart och ett, och en för C, som visar vad som skiljer.",
+    "after": "Från Zig känner du igen comptime och fel som värden. Från Rust känner du igen lån. Från Go ett enda nyckelord för loopar och inga semikolon. Det finns en sida för vart och ett, och en för C, som visar vad som skiljer sig.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 120,
+    "id": 237731447,
+    "source": "Clone the repository. The script fetches a released otr, and that builds the rest.",
+    "context": "install.source.body",
+    "before": "Klona kodförrådet. Skriptet hämtar en släppt otr, och den bygger resten.",
+    "after": "Klona kodförrådet. Skriptet hämtar en utgiven version av otr, som sedan bygger resten.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 127,
+    "id": 237731454,
+    "source": "Small syntax",
+    "context": "all.language.syntax.name",
+    "before": "Liten syntax",
+    "after": "Enkel syntax",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 130,
+    "id": 237731457,
+    "source": "Fixed by default. Write var when it should change.",
+    "context": "all.language.inference.text",
+    "before": "Fasta som standard. Skriv var när de ska kunna ändras.",
+    "after": "Oföränderliga som standard. Skriv var när de ska kunna ändras.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 131,
+    "id": 237731458,
+    "source": "Optionals",
+    "context": "all.language.optionals.name",
+    "before": "Optionals",
+    "after": "Valfria värden",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 132,
+    "id": 237731459,
+    "source": "A value that may be missing says so in its type. There is no null to trip over.",
+    "context": "all.language.optionals.text",
+    "before": "Ett värde som kan saknas säger det i sin typ. Det finns ingen null att snubbla på.",
+    "after": "Om ett värde kan saknas framgår det av dess typ. Det finns inget null att snubbla över.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 137,
+    "id": 237731464,
+    "source": "Interfaces",
+    "context": "all.language.interfaces.name",
+    "before": "Interface",
+    "after": "Gränssnitt",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 139,
+    "id": 237731466,
+    "source": "Closures",
+    "context": "all.language.closures.name",
+    "before": "Closures",
+    "after": "Slutningar",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 140,
+    "id": 237731467,
+    "source": "The capture list shows exactly what they hold.",
+    "context": "all.language.closures.text",
+    "before": "Capture-listan visar exakt vad de håller i.",
+    "after": "Fångstlistan visar exakt vad de håller i.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 142,
+    "id": 237731469,
+    "source": "Cleanup written beside the thing it cleans up.",
+    "context": "all.language.defer.text",
+    "before": "Städningen skriven bredvid det den städar.",
+    "after": "Frigöring skrivs intill det som ska frigöras.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 159,
+    "id": 237731486,
+    "source": "One owner, several on a thread, or several across threads.",
+    "context": "all.memory.pointers.text",
+    "before": "En ägare, flera i en tråd eller flera över trådar.",
+    "after": "En ägare, flera inom en tråd eller flera över trådgränser.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 169,
+    "id": 237731496,
+    "source": "Generics",
+    "context": "all.comptime.generics.name",
+    "before": "Generics",
+    "after": "Generiska funktioner",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 171,
+    "id": 237731498,
+    "source": "Constraints",
+    "context": "all.comptime.constraints.name",
+    "before": "Constraints",
+    "after": "Begränsningar",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 172,
+    "id": 237731499,
+    "source": "Say what a type must provide and the body is checked once, where you wrote it.",
+    "context": "all.comptime.constraints.text",
+    "before": "Säg vad en typ måste erbjuda så kontrolleras kroppen en gång, där du skrev den.",
+    "after": "Ange vad en typ måste erbjuda så kontrolleras funktionskroppen en gång, där du skrev den.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 178,
+    "id": 237731505,
+    "source": "Tasks",
+    "context": "all.parallel.tasks.name",
+    "before": "Tasks",
+    "after": "Uppgifter",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 185,
+    "id": 237731512,
+    "source": "Cancel a task and whatever it’s waiting for wakes up.",
+    "context": "all.parallel.cancel.text",
+    "before": "Avbryt en task så vaknar det den väntar på.",
+    "after": "Avbryt en uppgift så vaknar det den väntar på.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 188,
+    "id": 237731515,
+    "source": "Two runtimes",
+    "context": "all.parallel.uring.name",
+    "before": "Två runtimes",
+    "after": "Två körmiljöer",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 189,
+    "id": 237731516,
+    "source": "A thread pool, or fibers on io_uring, with the same code.",
+    "context": "all.parallel.uring.text",
+    "before": "En trådpool, eller fibrer på io_uring, med samma kod.",
+    "after": "En trådpool eller fibrer på io_uring, med samma kod.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 192,
+    "id": 237731519,
+    "source": "Struct of arrays",
+    "context": "all.parallel.soa.name",
+    "before": "Struct of arrays",
+    "after": "Struktur av arrayer",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 199,
+    "id": 237731526,
+    "source": "Header imports",
+    "context": "all.c.headers.name",
+    "before": "Import av headrar",
+    "after": "Import av huvudfiler",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 200,
+    "id": 237731527,
+    "source": "Read by the libclang that comes with otr.",
+    "context": "all.c.headers.text",
+    "before": "Läses av den libclang som följer med otr.",
+    "after": "Läses av libclang som följer med otr.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 202,
+    "id": 237731529,
+    "source": "Vouch for a C function once and restate its pointers as slices.",
+    "context": "all.c.safe.text",
+    "before": "Gå i god för en C-funktion en gång och beskriv dess pekare som slices.",
+    "after": "Gå i god för en C-funktion en gång och beskriv dess pekare som utsnitt.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 204,
+    "id": 237731531,
+    "source": "The borrow checker then enforces C’s own rules.",
+    "context": "all.c.owned.text",
+    "before": "Då ser borrow checkern till att C:s egna regler följs.",
+    "after": "Då ser lånekontrollen till att C:s egna regler följs.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 205,
+    "id": 237731532,
+    "source": "Callbacks",
+    "context": "all.c.callbacks.name",
+    "before": "Callbacks",
+    "after": "Återanropsfunktioner",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 212,
+    "id": 237731539,
+    "source": "Compiled alongside yours by the Clang inside otr.",
+    "context": "all.c.sources.text",
+    "before": "Kompileras tillsammans med din av den Clang som finns i otr.",
+    "after": "Kompileras tillsammans med din kod av Clang som finns i otr.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 248,
+    "id": 237731575,
+    "source": "Locks, channels, threads and callbacks.",
+    "context": "all.std.concurrency.text",
+    "before": "Lås, kanaler, trådar och callbacks.",
+    "after": "Lås, kanaler, trådar och återanropsfunktioner.",
+    "state": 20,
+    "status": "verified"
+  },
+  {
+    "index": 265,
+    "id": 239553934,
+    "source": "otrlings: learn otr by fixing small programs",
+    "context": "meta.otrlings.title",
+    "before": "",
+    "after": "otrlings: lär dig otr genom att rätta små program",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 266,
+    "id": 239553935,
+    "source": "A course for otr in your terminal. Each exercise is a small program with a mistake in it. You fix it in your editor, and the compiler tells you how it goes.",
+    "context": "meta.otrlings.description",
+    "before": "",
+    "after": "En kurs i otr som körs i din terminal. Varje övning är ett litet program med ett fel. Du rättar det i din redigerare och kompilatorn berättar hur det går.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 267,
+    "id": 239553936,
+    "source": "Learn",
+    "context": "sections.otrlings",
+    "before": "",
+    "after": "Lär dig",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 268,
+    "id": 239553937,
+    "source": "Learn it by fixing small programs.",
+    "context": "learn.title",
+    "before": "",
+    "after": "Lär dig genom att rätta små program.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 269,
+    "id": 239553938,
+    "source": "otrlings is a course that runs in your terminal. It gives you a short program that is almost right, and the compiler says what is wrong with it. You fix it, save it and get the next one.",
+    "context": "learn.body",
+    "before": "",
+    "after": "otrlings är en kurs som körs i din terminal. Du får ett kort program som nästan är rätt, och kompilatorn berättar vad som är fel. Du rättar det, sparar det och får nästa.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 270,
+    "id": 239553939,
+    "source": "Start with otrlings",
+    "context": "learn.link",
+    "before": "",
+    "after": "Börja med otrlings",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 271,
+    "id": 239553940,
+    "source": "Learn otr by fixing small programs.",
+    "context": "otrlings.title",
+    "before": "",
+    "after": "Lär dig otr genom att rätta små program.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 272,
+    "id": 239553941,
+    "source": "otrlings is a course for your terminal and your own editor. Each exercise is a short program with one mistake or one gap in it. You should have programmed a little before, in any language.",
+    "context": "otrlings.body",
+    "before": "",
+    "after": "otrlings är en kurs för din terminal och din egen redigerare. Varje övning är ett kort program med ett fel eller en lucka. Du bör ha programmerat lite tidigare, i valfritt språk.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 273,
+    "id": 239553942,
+    "source": "Start the course",
+    "context": "otrlings.begin",
+    "before": "",
+    "after": "Starta kursen",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 274,
+    "id": 239553943,
+    "source": "See the exercises",
+    "context": "otrlings.source",
+    "before": "",
+    "after": "Visa övningarna",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 275,
+    "id": 239553944,
+    "source": "Start.",
+    "context": "otrlings.start.title",
+    "before": "",
+    "after": "Börja",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 276,
+    "id": 239553945,
+    "source": "On PikaOS, open a terminal and type these lines.",
+    "context": "otrlings.start.body",
+    "before": "",
+    "after": "Öppna en terminal på PikaOS och skriv dessa rader.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 277,
+    "id": 239553946,
+    "source": "In bash, zsh or fish",
+    "context": "otrlings.start.sample",
+    "before": "",
+    "after": "I bash, zsh eller fish",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 278,
+    "id": 239553947,
+    "source": "You don’t need an account. To go on another day, run the last line again in the same folder. It knows where you were.",
+    "context": "otrlings.start.after",
+    "before": "",
+    "after": "Du behöver inget konto. För att fortsätta en annan dag kör du den sista raden igen i samma mapp. Kursen minns var du var.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 279,
+    "id": 239553948,
+    "source": "Read, fix, save.",
+    "context": "otrlings.work.title",
+    "before": "",
+    "after": "Läs, rätta, spara.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 280,
+    "id": 239553949,
+    "source": "Keep the terminal and your editor side by side. The text at the top of the file explains what is new. When you save, otrlings checks the file and shows what the compiler says.",
+    "context": "otrlings.work.body",
+    "before": "",
+    "after": "Ha terminalen och redigeraren sida vid sida. Texten överst i filen förklarar vad som är nytt. När du sparar kontrollerar otrlings filen och visar vad kompilatorn säger.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 281,
+    "id": 239553950,
+    "source": "If you are stuck, press h for a hint. You can skip an exercise, go back to an earlier one, or start one again. When it’s solved, you can compare yours with another way to write it.",
+    "context": "otrlings.work.stuck",
+    "before": "",
+    "after": "Om du fastnar trycker du på h för ett tips. Du kan hoppa över en övning, gå tillbaka till en tidigare eller börja om med en. När den är löst kan du jämföra din lösning med ett annat sätt att skriva den.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 282,
+    "id": 239553952,
+    "source": "One exercise.",
+    "context": "otrlings.exercise.title",
+    "before": "",
+    "after": "En övning.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 283,
+    "id": 239553953,
+    "source": "This one comes early. Can you see what’s missing?",
+    "context": "otrlings.exercise.body",
+    "before": "",
+    "after": "Den här kommer tidigt. Ser du vad som saknas?",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 284,
+    "id": 239553954,
+    "source": "An else with the other price is all it takes. The message says where to look and names the rule, and the docs explain every rule.",
+    "context": "otrlings.exercise.after",
+    "before": "",
+    "after": "Det räcker med en else-gren med det andra priset. Meddelandet säger var du ska titta och anger regeln, och dokumentationen förklarar varje regel.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 285,
+    "id": 239553955,
+    "source": "What you learn.",
+    "context": "otrlings.topics.title",
+    "before": "",
+    "after": "Det här får du lära dig.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 286,
+    "id": 239553956,
+    "source": "The topics build on each other. Each name leads to its exercises.",
+    "context": "otrlings.topics.body",
+    "before": "",
+    "after": "Ämnena bygger på varandra. Varje namn leder till sina övningar.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 287,
+    "id": 239553957,
+    "source": "The basics",
+    "context": "otrlings.topics.basics",
+    "before": "",
+    "after": "Grunderna",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 288,
+    "id": 239553958,
+    "source": "Memory and mistakes",
+    "context": "otrlings.topics.care",
+    "before": "",
+    "after": "Minne och fel",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 289,
+    "id": 239553959,
+    "source": "Larger programs",
+    "context": "otrlings.topics.further",
+    "before": "",
+    "after": "Större program",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 290,
+    "id": 239553960,
+    "source": "Programs for the desktop",
+    "context": "otrlings.topics.windows",
+    "before": "",
+    "after": "Program för skrivbordet",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 291,
+    "id": 239553961,
+    "source": "First steps",
+    "context": "otrlings.topics.first_steps.name",
+    "before": "",
+    "after": "Första stegen",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 292,
+    "id": 239553962,
+    "source": "What a program looks like, and how to print something.",
+    "context": "otrlings.topics.first_steps.text",
+    "before": "",
+    "after": "Hur ett program ser ut och hur du skriver ut något.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 293,
+    "id": 239553963,
+    "source": "Values and types",
+    "context": "otrlings.topics.values.name",
+    "before": "",
+    "after": "Värden och typer",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 294,
+    "id": 239553964,
+    "source": "Names for values, whole numbers and fractions, and how to turn one into the other.",
+    "context": "otrlings.topics.values.text",
+    "before": "",
+    "after": "Namn på värden, heltal och bråktal samt hur du omvandlar det ena till det andra.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 295,
+    "id": 239553965,
+    "source": "Decisions and loops",
+    "context": "otrlings.topics.control_flow.name",
+    "before": "",
+    "after": "Beslut och loopar",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 296,
+    "id": 239553966,
+    "source": "Choosing between things and doing things again.",
+    "context": "otrlings.topics.control_flow.text",
+    "before": "",
+    "after": "Att välja mellan saker och upprepa dem.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 297,
+    "id": 239553967,
+    "source": "Functions",
+    "context": "otrlings.topics.functions.name",
+    "before": "",
+    "after": "Funktioner",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 298,
+    "id": 239553968,
+    "source": "Handing over values, getting answers back, and tidying up with defer.",
+    "context": "otrlings.topics.functions.text",
+    "before": "",
+    "after": "Att lämna över värden, få svar och städa upp med defer.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 299,
+    "id": 239553969,
+    "source": "Arrays, slices and text",
+    "context": "otrlings.topics.arrays_and_text.name",
+    "before": "",
+    "after": "Arrayer, utsnitt och text",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 300,
+    "id": 239553970,
+    "source": "Many values in a row, a view of some of them, and text as a row of bytes.",
+    "context": "otrlings.topics.arrays_and_text.text",
+    "before": "",
+    "after": "Många värden på rad, en vy över några av dem och text som en rad byte.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 301,
+    "id": 239553971,
+    "source": "Structs",
+    "context": "otrlings.topics.structs.name",
+    "before": "",
+    "after": "Strukturer",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 302,
+    "id": 239553972,
+    "source": "Values that belong together, with their own functions.",
+    "context": "otrlings.topics.structs.text",
+    "before": "",
+    "after": "Värden som hör ihop, med egna funktioner.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 303,
+    "id": 239553973,
+    "source": "Enums and unions",
+    "context": "otrlings.topics.enums_and_unions.name",
+    "before": "",
+    "after": "Uppräkningar och unioner",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 304,
+    "id": 239553974,
+    "source": "A value that is one of several things.",
+    "context": "otrlings.topics.enums_and_unions.text",
+    "before": "",
+    "after": "Ett värde som är en av flera saker.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 305,
+    "id": 239553975,
+    "source": "Something or nothing",
+    "context": "otrlings.topics.optionals.name",
+    "before": "",
+    "after": "Något eller inget",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 306,
+    "id": 239553976,
+    "source": "Values that may be missing, and what to do then.",
+    "context": "otrlings.topics.optionals.text",
+    "before": "",
+    "after": "Värden som kan saknas och vad du gör då.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 307,
+    "id": 239553977,
+    "source": "When something goes wrong",
+    "context": "otrlings.topics.errors.name",
+    "before": "",
+    "after": "När något går fel",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 308,
+    "id": 239553978,
+    "source": "Errors are values, and the compiler makes sure you don’t overlook them.",
+    "context": "otrlings.topics.errors.text",
+    "before": "",
+    "after": "Fel är värden och kompilatorn ser till att du inte förbiser dem.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 309,
+    "id": 239553979,
+    "source": "Owning things",
+    "context": "otrlings.topics.ownership.name",
+    "before": "",
+    "after": "Ägarskap",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 310,
+    "id": 239553980,
+    "source": "Who gives memory back, and what happens when it is handed on.",
+    "context": "otrlings.topics.ownership.text",
+    "before": "",
+    "after": "Vem som lämnar tillbaka minnet och vad som händer när det överlämnas.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 311,
+    "id": 239553981,
+    "source": "Borrowing",
+    "context": "otrlings.topics.borrowing.name",
+    "before": "",
+    "after": "Lån",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 312,
+    "id": 239553982,
+    "source": "What you may do with something that belongs to somebody else, and for how long.",
+    "context": "otrlings.topics.borrowing.text",
+    "before": "",
+    "after": "Vad du får göra med något som tillhör någon annan och hur länge.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 313,
+    "id": 239553983,
+    "source": "Collections",
+    "context": "otrlings.topics.collections.name",
+    "before": "",
+    "after": "Samlingar",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 314,
+    "id": 239553984,
+    "source": "Lists, maps, sets and queues from the standard library.",
+    "context": "otrlings.topics.collections.text",
+    "before": "",
+    "after": "Listor, tabeller, mängder och köer från standardbiblioteket.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 315,
+    "id": 239553985,
+    "source": "Regions, pools and cells",
+    "context": "otrlings.topics.memory_tools.name",
+    "before": "",
+    "after": "Regioner, pooler och celler",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 316,
+    "id": 239553986,
+    "source": "For things that point at each other, that come and go, or that several places share.",
+    "context": "otrlings.topics.memory_tools.text",
+    "before": "",
+    "after": "För saker som pekar på varandra, kommer och går eller delas av flera delar av programmet.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 317,
+    "id": 239553987,
+    "source": "Closures and interfaces",
+    "context": "otrlings.topics.closures_and_interfaces.name",
+    "before": "",
+    "after": "Slutningar och gränssnitt",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 318,
+    "id": 239553988,
+    "source": "Functions that remember something, and functions that take anything with the right methods.",
+    "context": "otrlings.topics.closures_and_interfaces.text",
+    "before": "",
+    "after": "Funktioner som minns något och funktioner som tar emot vad som helst med rätt metoder.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 319,
+    "id": 239553989,
+    "source": "While the program is built",
+    "context": "otrlings.topics.comptime.name",
+    "before": "",
+    "after": "Medan programmet byggs",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 320,
+    "id": 239553990,
+    "source": "Tables that are finished before the program starts, and code for many types.",
+    "context": "otrlings.topics.comptime.text",
+    "before": "",
+    "after": "Tabeller som är färdiga innan programmet startar och kod för många typer.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 321,
+    "id": 239553991,
+    "source": "Modules, packages and tests",
+    "context": "otrlings.topics.modules_and_tests.name",
+    "before": "",
+    "after": "Moduler, paket och tester",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 322,
+    "id": 239553992,
+    "source": "Programs of several files, and programs that check themselves.",
+    "context": "otrlings.topics.modules_and_tests.text",
+    "before": "",
+    "after": "Program med flera filer och program som kontrollerar sig själva.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 323,
+    "id": 239553993,
+    "source": "Files and programs",
+    "context": "otrlings.topics.files_and_programs.name",
+    "before": "",
+    "after": "Filer och program",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 324,
+    "id": 239553994,
+    "source": "Reading and writing, JSON, and starting other programs.",
+    "context": "otrlings.topics.files_and_programs.text",
+    "before": "",
+    "after": "Läsning och skrivning, JSON och start av andra program.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 325,
+    "id": 239553995,
+    "source": "Several things at once",
+    "context": "otrlings.topics.concurrency.name",
+    "before": "",
+    "after": "Flera saker samtidigt",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 326,
+    "id": 239553996,
+    "source": "Tasks, channels, locks and threads.",
+    "context": "otrlings.topics.concurrency.text",
+    "before": "",
+    "after": "Uppgifter, kanaler, lås och trådar.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 327,
+    "id": 239553997,
+    "source": "Data and vectors",
+    "context": "otrlings.topics.data_layout.name",
+    "before": "",
+    "after": "Data och vektorer",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 328,
+    "id": 239553998,
+    "source": "How values lie in memory, and how to work on many in one step.",
+    "context": "otrlings.topics.data_layout.text",
+    "before": "",
+    "after": "Hur värden ligger i minnet och hur du arbetar med många i ett steg.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 329,
+    "id": 239553999,
+    "source": "C and unsafe code",
+    "context": "otrlings.topics.c_and_unsafe.name",
+    "before": "",
+    "after": "C och osäker kod",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 330,
+    "id": 239554000,
+    "source": "Calling C libraries, and being called by them.",
+    "context": "otrlings.topics.c_and_unsafe.text",
+    "before": "",
+    "after": "Anropa C-bibliotek och bli anropad av dem.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 331,
+    "id": 239554001,
+    "source": "From the standard library",
+    "context": "otrlings.topics.library_tour.name",
+    "before": "",
+    "after": "Från standardbiblioteket",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 332,
+    "id": 239554002,
+    "source": "Chance, checksums, compression and the network.",
+    "context": "otrlings.topics.library_tour.text",
+    "before": "",
+    "after": "Slump, kontrollsummor, komprimering och nätverket.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 333,
+    "id": 239554003,
+    "source": "Programs of your own",
+    "context": "otrlings.topics.projects.name",
+    "before": "",
+    "after": "Egna program",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 334,
+    "id": 239554004,
+    "source": "A game of life, a calculator, a to-do list and a search through many files.",
+    "context": "otrlings.topics.projects.text",
+    "before": "",
+    "after": "Ett livsspel, en miniräknare, en att göra-lista och sökning genom många filer.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 335,
+    "id": 239554005,
+    "source": "Rectangles and colours",
+    "context": "otrlings.topics.otter_shapes.name",
+    "before": "",
+    "after": "Rektanglar och färger",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 336,
+    "id": 239554006,
+    "source": "Where something is, how large it is and what colour it has.",
+    "context": "otrlings.topics.otter_shapes.text",
+    "before": "",
+    "after": "Var något är, hur stort det är och vilken färg det har.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 337,
+    "id": 239554007,
+    "source": "Drawing",
+    "context": "otrlings.topics.otter_drawing.name",
+    "before": "",
+    "after": "Ritning",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 338,
+    "id": 239554008,
+    "source": "Shapes, text and pixels, first into a picture.",
+    "context": "otrlings.topics.otter_drawing.text",
+    "before": "",
+    "after": "Former, text och pixlar, först till en bild.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 339,
+    "id": 239554009,
+    "source": "Theme, settings and languages",
+    "context": "otrlings.topics.otter_settings.name",
+    "before": "",
+    "after": "Tema, inställningar och språk",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 340,
+    "id": 239554010,
+    "source": "Using the colours, preferences and language the user has chosen.",
+    "context": "otrlings.topics.otter_settings.text",
+    "before": "",
+    "after": "Med färgerna, inställningarna och språket som användaren har valt.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 341,
+    "id": 239554011,
+    "source": "Windows",
+    "context": "otrlings.topics.otter_windows.name",
+    "before": "",
+    "after": "Fönster",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 342,
+    "id": 239554012,
+    "source": "Buttons, keys, text fields, lists and timers.",
+    "context": "otrlings.topics.otter_windows.text",
+    "before": "",
+    "after": "Knappar, tangenter, textfält, listor och timers.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 343,
+    "id": 239554013,
+    "source": "Layout",
+    "context": "otrlings.topics.otter_layout.name",
+    "before": "",
+    "after": "Layout",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 344,
+    "id": 239554014,
+    "source": "Rows and columns that find their own place.",
+    "context": "otrlings.topics.otter_layout.text",
+    "before": "",
+    "after": "Rader och kolumner som hittar sin egen plats.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 345,
+    "id": 239554015,
+    "source": "Two programs",
+    "context": "otrlings.topics.otter_programs.name",
+    "before": "",
+    "after": "Två program",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 346,
+    "id": 239554016,
+    "source": "A tea timer and a window for notes.",
+    "context": "otrlings.topics.otter_programs.text",
+    "before": "",
+    "after": "En tekokstimer och ett fönster för anteckningar.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 347,
+    "id": 239554017,
+    "source": "At the end, a window of your own.",
+    "context": "otrlings.desktop.title",
+    "before": "",
+    "after": "Till sist ett eget fönster.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 348,
+    "id": 239554018,
+    "source": "The last part uses the libraries that the Otter desktop is made with. It starts with a rectangle and ends with two programs that follow the user’s colours.",
+    "context": "otrlings.desktop.body",
+    "before": "",
+    "after": "Den sista delen använder biblioteken som Otter-skrivbordet är byggt med. Den börjar med en rektangel och slutar med två program som följer användarens färgval.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 349,
+    "id": 239554019,
+    "source": "otrlings fetches these libraries when you get there. If you only want the language, you can stop before that part.",
+    "context": "otrlings.desktop.after",
+    "before": "",
+    "after": "otrlings hämtar biblioteken när du kommer dit. Om du bara vill lära dig språket kan du sluta före den delen.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 350,
+    "id": 239554020,
+    "source": "The Otter libraries",
+    "context": "otrlings.desktop.link",
+    "before": "",
+    "after": "Otter-biblioteken",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 351,
+    "id": 239554021,
+    "source": "Something is unclear?",
+    "context": "otrlings.help.title",
+    "before": "",
+    "after": "Är något oklart?",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 352,
+    "id": 239554022,
+    "source": "Then the course needs fixing too. Open an issue with the number of the exercise and say where you got stuck.",
+    "context": "otrlings.help.body",
+    "before": "",
+    "after": "Då behöver kursen också rättas. Öppna ett ärende med övningens nummer och berätta var du fastnade.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 353,
+    "id": 239554023,
+    "source": "Report it",
+    "context": "otrlings.help.link",
+    "before": "",
+    "after": "Rapportera det",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 354,
+    "id": 239554024,
+    "source": "A terminal and a text editor side by side. The terminal shows a progress bar, the exercise called A value before it is read, the message of the compiler that price may be used before it is initialised, and the keys for a hint, the list and more. The editor shows the short program with its explanation at the top.",
+    "context": "media.otrlings-course",
+    "before": "",
+    "after": "En terminal och en textredigerare sida vid sida. Terminalen visar en förloppsindikator, övningen Ett värde innan det läses, kompilatorns meddelande om att price kan användas innan det har initierats och tangenterna för tips, listan och mer. Redigeraren visar det korta programmet med förklaringen överst.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 355,
+    "id": 239554025,
+    "source": "Two small windows in the look of Otter Shell. A tea timer shows 2:33 with a bar that is partly filled, a choice of green, black and herbs, and a pause button. A notes window has a field to write in and four notes: feed the otters, map the river for Pika, read the page about regions, write a window of my own.",
+    "context": "media.otrlings-programs",
+    "before": "",
+    "after": "Två små fönster med Otter Shells utseende. En tetimer visar 2:33 med ett delvis fyllt fält, val mellan grönt, svart och örtte samt en pausknapp. Ett anteckningsfönster har ett skrivfält och fyra anteckningar om att mata uttrarna, kartlägga floden åt Pika, läsa sidan om regioner och skriva ett eget fönster.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 356,
+    "id": 239593148,
+    "source": "Set up your editor.",
+    "context": "otrlings.editor.title",
+    "before": "",
+    "after": "Ställ in din redigerare.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 357,
+    "id": 239593149,
+    "source": "You can use the editor you like. These packages teach it otr: the code gets its colours, mistakes are marked while you type, and names are completed for you. Install the one for your editor and start the editor again.",
+    "context": "otrlings.editor.body",
+    "before": "",
+    "after": "Du kan använda den redigerare du vill. Dessa paket ger den stöd för otr. Koden får färger, fel markeras medan du skriver och namn kompletteras åt dig. Installera paketet för din redigerare och starta om den.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 358,
+    "id": 239593150,
+    "source": "That’s all. Open the folder otrlings in VS Code, then a file from exercises. Above each test there is a link that runs it.",
+    "context": "otrlings.editor.code",
+    "before": "",
+    "after": "Det är allt. Öppna mappen otrlings i VS Code och sedan en fil från exercises. Ovanför varje test finns en länk som kör det.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 359,
+    "id": 239593151,
+    "source": "That’s all. K shows what something is, grn renames it, and Ctrl+] goes to where it is defined.",
+    "context": "otrlings.editor.neovim",
+    "before": "",
+    "after": "Det är allt. K visar vad något är, grn byter namn på det och Ctrl+] går till där det definieras.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 360,
+    "id": 239593152,
+    "source": "The second package, ALE, lets Vim show the compiler’s messages. If you only want the colours, leave it out.",
+    "context": "otrlings.editor.vim",
+    "before": "",
+    "after": "Det andra paketet, ALE, låter Vim visa kompilatorns meddelanden. Om du bara vill ha färgerna kan du hoppa över det.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 361,
+    "id": 239593153,
+    "source": "The colours are there at once. For the messages, open Settings, Configure Kate, LSP Client, User Server Settings, and paste the text of the file /usr/share/kate-otr/lspclient.json. Kate asks once whether it may start otr.",
+    "context": "otrlings.editor.kate",
+    "before": "",
+    "after": "Färgerna finns där direkt. För meddelandena öppnar du Settings, Configure Kate, LSP Client och User Server Settings och klistrar in texten från filen /usr/share/kate-otr/lspclient.json. Kate frågar en gång om det får starta otr.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 362,
+    "id": 239593154,
+    "source": "Helix only reads languages from your own settings. The last two lines add otr there. Run them once.",
+    "context": "otrlings.editor.helix",
+    "before": "",
+    "after": "Helix läser bara språk från dina egna inställningar. De två sista raderna lägger till otr där. Kör dem en gång.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 363,
+    "id": 239593155,
+    "source": "Otter Shell, Zed and VSCodium",
+    "context": "otrlings.editor.others",
+    "before": "",
+    "after": "Otter Shell, Zed och VSCodium",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 364,
+    "id": 239593156,
+    "source": "The text editor of Otter Shell shows otr in colour without a package. For Zed and VSCodium, and for other systems than PikaOS, the instructions are with the source.",
+    "context": "otrlings.editor.rest",
+    "before": "",
+    "after": "Textredigeraren i Otter Shell visar otr med färger utan något paket. För Zed och VSCodium, liksom för andra system än PikaOS, finns instruktionerna med källkoden.",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 365,
+    "id": 239593157,
+    "source": "Editor support for otr",
+    "context": "otrlings.editor.link",
+    "before": "",
+    "after": "Redigerarstöd för otr",
+    "state": 0,
+    "status": "verified"
+  },
+  {
+    "index": 366,
+    "id": 239593158,
+    "source": "VS Code with an otr program open. After p and a dot, a list offers the fields x and y and the methods move and sum, with the type i64 beside x. The code has colours, and a link to run the program is above its main function.",
+    "context": "media.otrlings-editor",
+    "before": "",
+    "after": "VS Code med ett otr-program öppet. Efter p och en punkt erbjuder en lista fälten x och y samt metoderna move och sum, med typen i64 bredvid x. Koden har färger och ovanför huvudfunktionen finns en länk för att köra programmet.",
+    "state": 0,
+    "status": "verified"
+  }
+]
