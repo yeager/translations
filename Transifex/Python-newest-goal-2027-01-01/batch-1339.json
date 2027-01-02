@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:3ead1ad896a58db426488b83807af9e2:l:sv",
+    "source": "After a file object is closed, either by a :keyword:`with` statement or by calling ``f.close()``, attempts to use the file object will automatically fail. ::",
+    "previous": "När ett filobjekt har stängts, antingen genom en :keyword:`with`\\-sats eller genom att anropa ``f.close()``, kommer försök att använda filobjektet automatiskt att misslyckas. ::",
+    "proposal": "När ett filobjekt har stängts, antingen genom en :keyword:`with`\\-sats eller genom att anropa ``f.close()``, kommer försök att använda filobjektet automatiskt att misslyckas. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:bd96d14c828d7c48843234b2d4b3b2d7:l:sv",
+    "source": "The rest of the examples in this section will assume that a file object called ``f`` has already been created.",
+    "previous": "I resten av exemplen i det här avsnittet förutsätts att ett filobjekt med namnet ``f`` redan har skapats.",
+    "proposal": "I resten av exemplen i det här avsnittet förutsätts att ett filobjekt med namnet ``f`` redan har skapats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:28350c79e2b75bd782e305006b39008e:l:sv",
+    "source": "To read a file's contents, call ``f.read(size)``, which reads some quantity of data and returns it as a string (in text mode) or bytes object (in binary mode). *size* is an optional numeric argument.  When *size* is omitted or negative, the entire contents of the file will be read and returned; it's your problem if the file is twice as large as your machine's memory. Otherwise, at most *size* characters (in text mode) or *size* bytes (in binary mode) are read and returned. If the end of the file has been reached, ``f.read()`` will return an empty string (``''``).  ::",
+    "previous": "För att läsa en fils innehåll, anropa ``f.read(size)``, som läser en viss mängd data och returnerar den som en sträng (i textläge) eller ett bytesobjekt (i binärt läge). *size* är ett valfritt numeriskt argument.  När *size* utelämnas eller är negativt kommer hela filens innehåll att läsas och returneras; det är ditt problem om filen är dubbelt så stor som din maskins minne. Annars läses och returneras högst *size* tecken (i textläge) eller *size* byte (i binärt läge). Om slutet av filen har nåtts kommer ``f.read()`` att returnera en tom sträng (``''``).  ::",
+    "proposal": "För att läsa en fils innehåll, anropa ``f.read(size)``, som läser en viss mängd data och returnerar den som en sträng (i textläge) eller ett bytesobjekt (i binärt läge). *size* är ett valfritt numeriskt argument.  När *size* utelämnas eller är negativt kommer hela filens innehåll att läsas och returneras; det är ditt problem om filen är dubbelt så stor som minnet i din dator. Annars läses och returneras högst *size* tecken (i textläge) eller *size* byte (i binärt läge). Om slutet av filen har nåtts kommer ``f.read()`` att returnera en tom sträng (``''``).  ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:ec2b604fde3247ee39d564cafdb612e5:l:sv",
+    "source": "``f.readline()`` reads a single line from the file; a newline character (``\\n``) is left at the end of the string, and is only omitted on the last line of the file if the file doesn't end in a newline.  This makes the return value unambiguous; if ``f.readline()`` returns an empty string, the end of the file has been reached, while a blank line is represented by ``'\\n'``, a string containing only a single newline.  ::",
+    "previous": "``f.readline()`` läser en enda rad från filen; ett tecken för ny rad (``\\n``) lämnas i slutet av strängen och utelämnas endast på den sista raden i filen om filen inte slutar med en ny rad.  Detta gör returvärdet otvetydigt; om ``f.readline()`` returnerar en tom sträng har slutet på filen nåtts, medan en tom rad representeras av ``'\\n'``, en sträng som bara innehåller en enda ny rad. ::",
+    "proposal": "``f.readline()`` läser en enda rad från filen; ett tecken för ny rad (``\\n``) lämnas i slutet av strängen och utelämnas endast på den sista raden i filen om filen inte slutar med en ny rad.  Detta gör returvärdet otvetydigt; om ``f.readline()`` returnerar en tom sträng har slutet på filen nåtts, medan en tom rad representeras av ``'\\n'``, en sträng som bara innehåller en enda ny rad. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:1cfb7a7e272e9acf79c79c4c0c6c8a3f:l:sv",
+    "source": "For reading lines from a file, you can loop over the file object. This is memory efficient, fast, and leads to simple code::",
+    "previous": "För att läsa rader från en fil kan du loopa över filobjektet. Detta är minnessnålt, snabbt och leder till enkel kod::",
+    "proposal": "För att läsa rader från en fil kan du loopa över filobjektet. Detta är minnessnålt, snabbt och leder till enkel kod::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:15ed8bdb125cb4887ae88ed4fc0205cf:l:sv",
+    "source": ">>> for line in f:\n...     print(line, end='')\n...\nThis is the first line of the file.\nSecond line of the file",
+    "previous": ">>> for line in f:\n...     print(line, end='')\n...\nThis is the first line of the file.\nSecond line of the file",
+    "proposal": ">>> for line in f:\n...     print(line, end='')\n...\nThis is the first line of the file.\nSecond line of the file",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:0088ab81e229f57a6a6982f0be311d47:l:sv",
+    "source": "If you want to read all the lines of a file in a list you can also use ``list(f)`` or ``f.readlines()``.",
+    "previous": "Om du vill läsa alla rader i en fil i en lista kan du också använda ``list(f)`` eller ``f.readlines()``.",
+    "proposal": "Om du vill läsa alla rader i en fil i en lista kan du också använda ``list(f)`` eller ``f.readlines()``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:a819cc0e3ab7045490a3022edd946e30:l:sv",
+    "source": "``f.write(string)`` writes the contents of *string* to the file, returning the number of characters written. ::",
+    "previous": "``f.write(string)`` skriver innehållet i *string* till filen och returnerar antalet tecken som skrivits. ::",
+    "proposal": "``f.write(string)`` skriver innehållet i *string* till filen och returnerar antalet tecken som skrivits. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:5db82aeef6173dc11794ebdbc3067191:l:sv",
+    "source": "Other types of objects need to be converted -- either to a string (in text mode) or a bytes object (in binary mode) -- before writing them::",
+    "previous": "Andra typer av objekt måste konverteras - antingen till en sträng (i textläge) eller till ett bytesobjekt (i binärt läge) - innan de skrivs::",
+    "proposal": "Andra typer av objekt måste konverteras --- antingen till en sträng (i textläge) eller till ett bytesobjekt (i binärt läge) --- innan de skrivs::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:8b23587f7c6ef8fa745514e60adc22da:l:sv",
+    "source": "``f.tell()`` returns an integer giving the file object's current position in the file represented as number of bytes from the beginning of the file when in binary mode and an opaque number when in text mode.",
+    "previous": "``f.tell()`` returnerar ett heltal som anger filobjektets aktuella position i filen representerat som antal byte från början av filen i binärläge och ett opakt tal i textläge.",
+    "proposal": "``f.tell()`` returnerar ett heltal som anger filobjektets aktuella position i filen, uttryckt som antal byte från början av filen i binärt läge och ett opakt tal i textläge.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:20ddeafec98fca0d8570aef2b2ec1d8e:l:sv",
+    "source": "To change the file object's position, use ``f.seek(offset, whence)``.  The position is computed from adding *offset* to a reference point; the reference point is selected by the *whence* argument.  A *whence* value of 0 measures from the beginning of the file, 1 uses the current file position, and 2 uses the end of the file as the reference point.  *whence* can be omitted and defaults to 0, using the beginning of the file as the reference point. ::",
+    "previous": "Om du vill ändra filobjektets position använder du ``f.seek(offset, whence)``.  Positionen beräknas genom att lägga till *offset* till en referenspunkt; referenspunkten väljs med argumentet *whence*.  Ett *whence*-värde på 0 mäter från början av filen, 1 använder den aktuella filpositionen och 2 använder slutet av filen som referenspunkt.  *whence* kan utelämnas och har standardvärdet 0, vilket innebär att filens början används som referenspunkt. ::",
+    "proposal": "Om du vill ändra filobjektets position använder du ``f.seek(offset, whence)``.  Positionen beräknas genom att lägga till *offset* till en referenspunkt; referenspunkten väljs med argumentet *whence*.  Ett *whence*-värde på 0 mäter från början av filen, 1 använder den aktuella filpositionen och 2 använder slutet av filen som referenspunkt.  *whence* kan utelämnas och har standardvärdet 0, vilket innebär att filens början används som referenspunkt. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:bad6d1f538dfb254f9fe05416a6173b0:l:sv",
+    "source": ">>> f = open('workfile', 'rb+')\n>>> f.write(b'0123456789abcdef')\n16\n>>> f.seek(5)      # Go to the 6th byte in the file\n5\n>>> f.read(1)\nb'5'\n>>> f.seek(-3, 2)  # Go to the 3rd byte before the end\n13\n>>> f.read(1)\nb'd'",
+    "previous": ">>> f = open('workfile', 'rb+')\n>>> f.write(b'0123456789abcdef')\n16\n>>> f.seek(5)      # Go to the 6th byte in the file\n5\n>>> f.read(1)\nb'5'\n>>> f.seek(-3, 2)  # Go to the 3rd byte before the end\n13\n>>> f.read(1)\nb'd'",
+    "proposal": ">>> f = open('workfile', 'rb+')\n>>> f.write(b'0123456789abcdef')\n16\n>>> f.seek(5)      # Go to the 6th byte in the file\n5\n>>> f.read(1)\nb'5'\n>>> f.seek(-3, 2)  # Go to the 3rd byte before the end\n13\n>>> f.read(1)\nb'd'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:95c658a892937eba07f81f8fdc851883:l:sv",
+    "source": "In text files (those opened without a ``b`` in the mode string), only seeks relative to the beginning of the file are allowed (the exception being seeking to the very file end with ``seek(0, 2)``) and the only valid *offset* values are those returned from the ``f.tell()``, or zero. Any other *offset* value produces undefined behaviour.",
+    "previous": "I textfiler (som öppnas utan ``b`` i lägessträngen) tillåts endast sökningar relativt början av filen (undantaget är sökning till slutet av filen med ``seek(0, 2)``) och de enda giltiga *offset*-värdena är de som returneras från ``f.tell()``, eller noll. Alla andra *offset*-värden ger ett odefinierat beteende.",
+    "proposal": "I textfiler (som öppnas utan ``b`` i lägessträngen) tillåts endast sökningar relativt början av filen (undantaget är sökning till slutet av filen med ``seek(0, 2)``) och de enda giltiga *offset*-värdena är de som returneras från ``f.tell()``, eller noll. Alla andra *offset*-värden ger ett odefinierat beteende.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:ae7c74627e9a3c97d707884fd9d2949b:l:sv",
+    "source": "File objects have some additional methods, such as :meth:`~io.IOBase.isatty` and :meth:`~io.IOBase.truncate` which are less frequently used; consult the Library Reference for a complete guide to file objects.",
+    "previous": "Filobjekt har några ytterligare metoder, t.ex. :meth:`~io.IOBase.isatty` och :meth:`~io.IOBase.truncate` som används mindre ofta; se Library Reference för en fullständig guide till filobjekt.",
+    "proposal": "Filobjekt har några ytterligare metoder, t.ex. :meth:`~io.IOBase.isatty` och :meth:`~io.IOBase.truncate`, som används mindre ofta; se biblioteksreferensen för en fullständig guide till filobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:8de05d4f9aa01af1aabd5d89df40bd80:l:sv",
+    "source": "Saving structured data with :mod:`json`",
+    "previous": "Spara strukturerad data med :mod:`json`",
+    "proposal": "Spara strukturerad data med :mod:`json`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:75f44004ff4fc497e95c2dbd27237e97:l:sv",
+    "source": "Strings can easily be written to and read from a file.  Numbers take a bit more effort, since the :meth:`~io.TextIOBase.read` method only returns strings, which will have to be passed to a function like :func:`int`, which takes a string like ``'123'`` and returns its numeric value 123.  When you want to save more complex data types like nested lists and dictionaries, parsing and serializing by hand becomes complicated.",
+    "previous": "Strängar kan enkelt skrivas till och läsas från en fil.  Siffror kräver lite mer ansträngning, eftersom metoden :meth:`~io.TextIOBase.read` bara returnerar strängar, som måste skickas till en funktion som :func:`int`, som tar en sträng som ``'123'`` och returnerar dess numeriska värde 123.  När du vill spara mer komplexa datatyper som nästlade listor och lexikon blir det komplicerat att parsa och serialisera för hand.",
+    "proposal": "Strängar kan enkelt skrivas till och läsas från en fil.  Tal kräver lite mer ansträngning, eftersom metoden :meth:`~io.TextIOBase.read` bara returnerar strängar, som måste skickas till en funktion som :func:`int`, som tar en sträng som ``'123'`` och returnerar dess numeriska värde 123.  När du vill spara mer komplexa datatyper som nästlade listor och ordböcker blir det komplicerat att parsa och serialisera för hand.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:9bce284db5e5009f31a6363834ef7485:l:sv",
+    "source": "Rather than having users constantly writing and debugging code to save complicated data types to files, Python allows you to use the popular data interchange format called `JSON (JavaScript Object Notation) <https://json.org>`_.  The standard module called :mod:`json` can take Python data hierarchies, and convert them to string representations; this process is called :dfn:`serializing`.  Reconstructing the data from the string representation is called :dfn:`deserializing`.  Between serializing and deserializing, the string representing the object may have been stored in a file or data, or sent over a network connection to some distant machine.",
+    "previous": "I stället för att användarna ständigt måste skriva och felsöka kod för att spara komplicerade datatyper i filer, kan du med Python använda det populära datautbytesformatet `JSON (JavaScript Object Notation) <https://json.org>`_.  Standardmodulen som kallas :mod:`json` kan ta Python-datahierarkier och konvertera dem till strängrepresentationer; denna process kallas :dfn:`serializing`.  Att rekonstruera data från strängrepresentationen kallas :dfn:`deserializing`.  Mellan serialisering och deserialisering kan strängen som representerar objektet ha lagrats i en fil eller data, eller skickats över en nätverksanslutning till någon avlägsen maskin.",
+    "proposal": "I stället för att användarna ständigt måste skriva och felsöka kod för att spara komplexa datatyper i filer kan de med Python använda det populära datautbytesformatet `JSON (JavaScript Object Notation) <https://json.org>`_. Standardmodulen :mod:`json` kan omvandla hierarkier av Python-data till strängrepresentationer. Processen kallas :dfn:`serialisering <serializing>`. Att återskapa data från strängrepresentationen kallas :dfn:`deserialisering <deserializing>`. Mellan serialisering och deserialisering kan strängen som representerar objektet ha lagrats i en fil eller som data, eller skickats över ett nätverk till en avlägsen dator.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:2ae5ec940c69cfa3d7a5ade4796b1b50:l:sv",
+    "source": "The JSON format is commonly used by modern applications to allow for data exchange.  Many programmers are already familiar with it, which makes it a good choice for interoperability.",
+    "previous": "JSON-formatet används ofta av moderna applikationer för att möjliggöra datautbyte.  Många programmerare är redan bekanta med det, vilket gör det till ett bra val för interoperabilitet.",
+    "proposal": "JSON-formatet används ofta av moderna applikationer för att möjliggöra datautbyte.  Många programmerare är redan bekanta med det, vilket gör det till ett bra val för interoperabilitet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:d0ccf05b2ae602e8c898c4b1065751f4:l:sv",
+    "source": "If you have an object ``x``, you can view its JSON string representation with a simple line of code::",
+    "previous": "Om du har ett objekt ``x`` kan du visa dess JSON-strängrepresentation med en enkel kodrad::",
+    "proposal": "Om du har ett objekt ``x`` kan du visa dess JSON-strängrepresentation med en enkel kodrad::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:35c3a4b3ffd46ec732f1666fca3d8ede:l:sv",
+    "source": "Another variant of the :func:`~json.dumps` function, called :func:`~json.dump`, simply serializes the object to a :term:`text file`.  So if ``f`` is a :term:`text file` object opened for writing, we can do this::",
+    "previous": "En annan variant av funktionen :func:`~json.dumps`, som kallas :func:`~json.dump`, serialiserar helt enkelt objektet till en :term:`textfil`.  Så om ``f`` är ett :term:`text file`\\-objekt som är öppet för skrivning kan vi göra så här::",
+    "proposal": "En annan variant av funktionen :func:`~json.dumps`, som kallas :func:`~json.dump`, serialiserar helt enkelt objektet till en :term:`text file`.  Om alltså ``f`` är ett :term:`text file`\\-objekt som är öppet för skrivning kan vi göra så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:7306ab39c3aa09cf1145f330bca99b10:l:sv",
+    "source": "json.dump(x, f)",
+    "previous": "json.dump(x, f)",
+    "proposal": "json.dump(x, f)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:876b28b043984166096200e0de19a277:l:sv",
+    "source": "To decode the object again, if ``f`` is a :term:`binary file` or :term:`text file` object which has been opened for reading::",
+    "previous": "För att avkoda objektet igen, om ``f`` är ett :term:`binary file`\\- eller :term:`textfil`\\-objekt som har öppnats för läsning::",
+    "proposal": "För att avkoda objektet igen, om ``f`` är ett objekt av typen :term:`binary file` eller :term:`text file` som har öppnats för läsning::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:0238fd01a60bb2fb3b0778e3b4d6428e:l:sv",
+    "source": "x = json.load(f)",
+    "previous": "x = json.load(f)",
+    "proposal": "x = json.load(f)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:15c3072724d4e1f3169c4e3f5d1a9eca:l:sv",
+    "source": "This simple serialization technique can handle lists and dictionaries, but serializing arbitrary class instances in JSON requires a bit of extra effort. The reference for the :mod:`json` module contains an explanation of this.",
+    "previous": "Denna enkla serialiseringsteknik kan hantera listor och ordböcker, men serialisering av godtyckliga klassinstanser i JSON kräver lite extra ansträngning. Referensen för modulen :mod:`json` innehåller en förklaring av detta.",
+    "proposal": "Denna enkla serialiseringsteknik kan hantera listor och ordböcker, men serialisering av godtyckliga klassinstanser i JSON kräver lite extra ansträngning. Referensdokumentationen för modulen :mod:`json` innehåller en förklaring av detta.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:c3003b6c89cc65504c002558684b5592:l:sv",
+    "source": ":mod:`pickle` - the pickle module",
+    "previous": ":mod:`pickle` - pickle-modulen",
+    "proposal": ":mod:`pickle` - pickle-modulen",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:b000e90aff324e617d35397059fac97b:l:sv",
+    "source": "Contrary to :ref:`JSON <tut-json>`, *pickle* is a protocol which allows the serialization of arbitrarily complex Python objects.  As such, it is specific to Python and cannot be used to communicate with applications written in other languages.  It is also insecure by default: deserializing pickle data coming from an untrusted source can execute arbitrary code, if the data was crafted by a skilled attacker.",
+    "previous": "I motsats till :ref:`JSON <tut-json>` är *pickle* ett protokoll som tillåter serialisering av godtyckligt komplexa Python-objekt.  Som sådant är det specifikt för Python och kan inte användas för att kommunicera med applikationer skrivna på andra språk.  Det är också osäkert som standard: deserialisering av pickle-data som kommer från en icke betrodd källa kan exekvera godtycklig kod om data har skapats av en skicklig angripare.",
+    "proposal": "I motsats till :ref:`JSON <tut-json>` är *pickle* ett protokoll som tillåter serialisering av godtyckligt komplexa Python-objekt.  Som sådant är det specifikt för Python och kan inte användas för att kommunicera med applikationer skrivna på andra språk.  Det är också osäkert som standard: deserialisering av pickle-data som kommer från en icke betrodd källa kan exekvera godtycklig kod om data har skapats av en skicklig angripare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:ecec1401c578970a3f57de96f335a452:l:sv",
+    "source": "formatted string literal",
+    "previous": "formaterad sträng bokstavlig",
+    "proposal": "formaterad stränglitteral",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:ef7a90ee40d7f770b8ff6141b08cfcc0:l:sv",
+    "source": "interpolated string literal",
+    "previous": "interpolated string literal",
+    "proposal": "interpolerad stränglitteral",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:adb83abb849cf16e021496a67364537b:l:sv",
+    "source": "string",
+    "previous": "sträng",
+    "proposal": "sträng",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:e31bb3a6773bfb76e2e38b19b565346f:l:sv",
+    "source": "formatted literal",
+    "previous": "formaterad bokstav",
+    "proposal": "formaterad litteral",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:9b34764d16d9fc28054ccbeacde2d8c4:l:sv",
+    "source": "interpolated literal",
+    "previous": "interpolated literal",
+    "proposal": "interpolerad litteral",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:28ed4e999ab5f444e54677c6f180e285:l:sv",
+    "source": "f-string",
+    "previous": "f-sträng",
+    "proposal": "f-sträng",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:16a6ccaf172328fbb4133787d6317b03:l:sv",
+    "source": "fstring",
+    "previous": "fsträng",
+    "proposal": "f-sträng",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:1273d5bb0928f3dfeb3acb16b59975c9:l:sv",
+    "source": "built-in function",
+    "previous": "inbyggd funktion",
+    "proposal": "inbyggd funktion",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:4e3de6a4d050f1923c92c92fd09cb4f1:l:sv",
+    "source": "open",
+    "previous": "öppen",
+    "proposal": "open",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:c8484f330617a99db0e71d65e9ccbb92:l:sv",
+    "source": "object",
+    "previous": "objekt",
+    "proposal": "objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:1ec3bfecf409569cee8f7787388bd40c:l:sv",
+    "source": "file",
+    "previous": "fil",
+    "proposal": "fil",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:de9aaf3e8231034a063d2a3bbce1003a:l:sv",
+    "source": "module",
+    "previous": "modul",
+    "proposal": "modul",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:89d9373e583ab6c6bef60ddf154ed781:l:sv",
+    "source": "json",
+    "previous": "json",
+    "proposal": "json",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--interactive:s:db2c1d36920386460433c6f7b070c9bb:l:sv",
+    "source": "Interactive Input Editing and History Substitution",
+    "previous": "Interaktiv inmatningsredigering och historikersättning",
+    "proposal": "Interaktiv redigering av indata och historikersättning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
