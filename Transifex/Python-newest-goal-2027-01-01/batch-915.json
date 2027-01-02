@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:7f0dda8c0a620de563786bc138d53191:l:sv",
+    "source": "Finally, the Option subclass::",
+    "previous": "Slutligen kan Option-underklassen::",
+    "proposal": "är alternativsträngen på kommandoraden som utlöser återanropet. (Om ett långt alternativ förkortades blir ``opt_str`` den fullständiga, kanoniska alternativsträngen. Om användaren t.ex. anger ``--foo`` som förkortning för ``--foobar`` blir ``opt_str`` ``\"--foobar\"``.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:ca80600dfbf53ee6000092da87ba979f:l:sv",
+    "source": "parser = OptionParser(option_class=MyOption)\nparser.add_option(\"-c\", type=\"complex\")",
+    "previous": "parser = OptionParser(option_class=MyOption)\nparser.add_option(\"-c\", type=\"complex\")",
+    "proposal": "``value``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:5f78e81a93fa46f880bcb688f75637d5:l:sv",
+    "source": "Alternately, you can build your own option list and pass it to OptionParser; if you don't use :meth:`add_option` in the above way, you don't need to tell OptionParser which option class to use::",
+    "previous": "Alternativt kan du skapa din egen alternativlista och skicka den till OptionParser; om du inte använder :meth:`add_option` på ovanstående sätt behöver du inte tala om för OptionParser vilken alternativklass som ska användas::",
+    "proposal": "Alternativt kan du skapa din egen alternativlista och skicka den till OptionParser; om du inte använder :meth:`add_option` på ovanstående sätt behöver du inte tala om för OptionParser vilken alternativklass som ska användas::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:aa6debcfafc3045db22d0302abc4bf97:l:sv",
+    "source": "option_list = [MyOption(\"-c\", action=\"store\", type=\"complex\", dest=\"c\")]\nparser = OptionParser(option_list=option_list)",
+    "previous": "option_list = [MyOption(\"-c\", action=\"store\", type=\"complex\", dest=\"c\")]\nparser = OptionParser(option_list=option_list)",
+    "proposal": "option_list = [MyOption(\"-c\", action=\"store\", type=\"complex\", dest=\"c\")]\nparser = OptionParser(option_list=option_list)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:47c4418efc8f6a231a9937b525dc1b96:l:sv",
+    "source": "Adding new actions",
+    "previous": "Lägga till nya åtgärder",
+    "proposal": "Lägga till nya åtgärder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:498d4a00d46591dc9299adcd012eafcd:l:sv",
+    "source": "\"store\" actions",
+    "previous": "\"lagra\" åtgärder",
+    "proposal": "”store”-åtgärder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:a976ae3c7e0980077bbb53d19c3eea6c:l:sv",
+    "source": "\"typed\" actions",
+    "previous": "\"typade\" åtgärder",
+    "proposal": "”typed”-åtgärder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:5f0e9b19752659a2afe7f5f36f40aa32:l:sv",
+    "source": "actions that take a value from the command line and expect it to be of a certain type; or rather, a string that can be converted to a certain type. These options require a :attr:`~Option.type` attribute to the Option constructor.",
+    "previous": "åtgärder som tar ett värde från kommandoraden och förväntar sig att det ska vara av en viss typ; eller snarare en sträng som kan konverteras till en viss typ. Dessa alternativ kräver ett :attr:`~Option.type`-attribut till Option-konstruktören.",
+    "proposal": "åtgärder som hämtar ett värde från kommandoraden och förväntar sig en viss typ, eller snarare en sträng som kan konverteras till den typen. Dessa alternativ kräver attributet :attr:`~Option.type` i konstruktören för Option.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:a3e5cc5c4e11610cb32cda31f62a1ffc:l:sv",
+    "source": "These are overlapping sets: some default \"store\" actions are ``\"store\"``, ``\"store_const\"``, ``\"append\"``, and ``\"count\"``, while the default \"typed\" actions are ``\"store\"``, ``\"append\"``, and ``\"callback\"``.",
+    "previous": "Dessa är överlappande uppsättningar: vissa standard \"store\"-åtgärder är ``\"store\"``, ``\"store_const\"``, ``\"append\"`` och ``\"count\"``, medan standard \"typed\"-åtgärder är ``\"store\"``, ``\"append\"`` och ``\"callback\"``.",
+    "proposal": "Dessa är överlappande uppsättningar: vissa standard \"store\"-åtgärder är ``\"store\"``, ``\"store_const\"``, ``\"append\"`` och ``\"count\"``, medan standard \"typed\"-åtgärder är ``\"store\"``, ``\"append\"`` och ``\"callback\"``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:34693385ed27ab72d9daf6f82a1a4776:l:sv",
+    "source": "When you add an action, you need to categorize it by listing it in at least one of the following class attributes of Option (all are lists of strings):",
+    "previous": "När du lägger till en åtgärd måste du kategorisera den genom att lista den i minst ett av följande klassattribut för Option (alla är listor med strängar):",
+    "proposal": "När du lägger till en åtgärd måste du kategorisera den genom att lista den i minst ett av följande klassattribut för Option (alla är listor med strängar):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:91fd238e56e8dcdccf8e59484f022760:l:sv",
+    "source": "All actions must be listed in ACTIONS.",
+    "previous": "Alla åtgärder måste listas i ACTIONS.",
+    "proposal": "Alla åtgärder måste listas i ACTIONS.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:d8df5653405e749ff4ec74fc28be3db7:l:sv",
+    "source": "\"store\" actions are additionally listed here.",
+    "previous": "\"Store\"-åtgärder är dessutom listade här.",
+    "proposal": "”store”-åtgärder listas dessutom här.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:dce0abd0f740de731dabd67934c67ce9:l:sv",
+    "source": "\"typed\" actions are additionally listed here.",
+    "previous": "\"typade\" åtgärder listas dessutom här.",
+    "proposal": "”typed”-åtgärder listas dessutom här.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:98afbc35d4f945c9e88960e986d5a5da:l:sv",
+    "source": "In order to actually implement your new action, you must override Option's :meth:`take_action` method and add a case that recognizes your action.",
+    "previous": "För att faktiskt kunna implementera din nya åtgärd måste du åsidosätta Options :meth:`take_action`-metod och lägga till ett fall som känner igen din åtgärd.",
+    "proposal": "För att implementera den nya åtgärden måste du åsidosätta Options metod :meth:`take_action` och lägga till ett fall som känner igen åtgärden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:0f39ffb5ac377033491d574f68b728f8:l:sv",
+    "source": "For example, let's add an ``\"extend\"`` action.  This is similar to the standard ``\"append\"`` action, but instead of taking a single value from the command-line and appending it to an existing list, ``\"extend\"`` will take multiple values in a single comma-delimited string, and extend an existing list with them.  That is, if ``--names`` is an ``\"extend\"`` option of type ``\"string\"``, the command line ::",
+    "previous": "Låt oss till exempel lägga till en ``\"extend\"``-åtgärd.  Detta liknar standardåtgärden ``\"append\"``, men i stället för att ta ett enda värde från kommandoraden och lägga till det i en befintlig lista, tar ``\"extend\"`` flera värden i en enda kommaseparerad sträng och utökar en befintlig lista med dem.  Det vill säga, om ``--names`` är ett ``\"extend\"``-alternativ av typen ``\"string\"``, kommer kommandoraden ::",
+    "proposal": "Låt oss till exempel lägga till en ``\"extend\"``-åtgärd.  Detta liknar standardåtgärden ``\"append\"``, men i stället för att ta ett enda värde från kommandoraden och lägga till det i en befintlig lista, tar ``\"extend\"`` flera värden i en enda kommaseparerad sträng och utökar en befintlig lista med dem.  Det vill säga, om ``--names`` är ett ``\"extend\"``-alternativ av typen ``\"string\"``, kommer kommandoraden ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:f2f1a4cd956677cf984b9a3d1230bd36:l:sv",
+    "source": "--names=foo,bar --names blah --names ding,dong",
+    "previous": "--namn=foo,bar --namn blah --namn ding,dong",
+    "proposal": "--names=foo,bar --names blah --names ding,dong",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:737859474e7cefc8b73e7c30087afe44:l:sv",
+    "source": "would result in a list  ::",
+    "previous": "skulle resultera i en lista ::",
+    "proposal": "skulle resultera i en lista ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:467582b1114865d3c00d374c5eca7189:l:sv",
+    "source": "[\"foo\", \"bar\", \"blah\", \"ding\", \"dong\"]",
+    "previous": "[\"foo\", \"bar\", \"blah\", \"ding\", \"dong\"]",
+    "proposal": "[\"foo\", \"bar\", \"blah\", \"ding\", \"dong\"]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:96c9a89451df128e482ccd25973653ab:l:sv",
+    "source": "Again we define a subclass of Option::",
+    "previous": "Återigen definierar vi en underklass av Option::",
+    "proposal": "Återigen definierar vi en underklass av Option::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:86cdec6122a9cf375e948adc83f8ad93:l:sv",
+    "source": "Features of note:",
+    "previous": "Funktioner av betydelse:",
+    "proposal": "Funktioner av betydelse:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:19ff57a6712c4b119f3e73c123307d19:l:sv",
+    "source": "``\"extend\"`` both expects a value on the command-line and stores that value somewhere, so it goes in both :attr:`~Option.STORE_ACTIONS` and :attr:`~Option.TYPED_ACTIONS`.",
+    "previous": "``\"extend\"`` både förväntar sig ett värde på kommandoraden och lagrar det värdet någonstans, så det går in i både :attr:`~Option.STORE_ACTIONS` och :attr:`~Option.TYPED_ACTIONS`.",
+    "proposal": "``\"extend\"`` både förväntar sig ett värde på kommandoraden och lagrar det någonstans. Därför ingår det i både :attr:`~Option.STORE_ACTIONS` och :attr:`~Option.TYPED_ACTIONS`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:03d7b9e7ddcc9c9b4123cc90d04bccf0:l:sv",
+    "source": "values.ensure_value(attr, value)",
+    "previous": "values.ensure_value(attr, värde)",
+    "proposal": "values.ensure_value(attr, value)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:38f9b7a0259983b2ee4ba0bced82774b:l:sv",
+    "source": "Exceptions",
+    "previous": "Undantag",
+    "proposal": "Undantag",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:6b310ad23a79223e6c0c20791f8b6e26:l:sv",
+    "source": "Raised if an :class:`Option` instance is created with invalid or inconsistent arguments.",
+    "previous": "Utlöses om en :class:`Option`-instans skapas med ogiltiga eller inkonsekventa argument.",
+    "proposal": "Utlöses om en :class:`Option`-instans skapas med ogiltiga eller inkonsekventa argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:33a5871d8dac872960081973c21555f0:l:sv",
+    "source": "Raised if conflicting options are added to an :class:`OptionParser`.",
+    "previous": "Uppstår om motstridiga alternativ läggs till i en :class:`OptionParser`.",
+    "proposal": "Uppstår om motstridiga alternativ läggs till i en :class:`OptionParser`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:a49c99276a8bf8a0c6c7b7524bb90e22:l:sv",
+    "source": "Raised if an invalid option value is encountered on the command line.",
+    "previous": "Utlöses om ett ogiltigt alternativvärde påträffas på kommandoraden.",
+    "proposal": "Utlöses om ett ogiltigt alternativvärde påträffas på kommandoraden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:b38928b8c677dcf268e385730017b3a7:l:sv",
+    "source": "Raised if an invalid option is passed on the command line.",
+    "previous": "Utlöses om ett ogiltigt alternativ anges på kommandoraden.",
+    "proposal": "Utlöses om ett ogiltigt alternativ anges på kommandoraden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--optparse:s:f8fe0092beb3caa96c36d9519f6718f6:l:sv",
+    "source": "Raised if an ambiguous option is passed on the command line.",
+    "previous": "Utlöses om ett tvetydigt alternativ skickas på kommandoraden.",
+    "proposal": "Utlöses om ett tvetydigt alternativ skickas på kommandoraden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:a90e1c582d43949c7e7ae89f0d3ea24c:l:sv",
+    "source": ":mod:`!os` --- Miscellaneous operating system interfaces",
+    "previous": ":mod:`!os` --- Diverse gränssnitt för operativsystem",
+    "proposal": ":mod:`!os` --- Diverse gränssnitt för operativsystem",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:8c1ec1ef06394c00ed9eb2f785927ae7:l:sv",
+    "source": "**Source code:** :source:`Lib/os.py`",
+    "previous": "**Källkod:** :source:`Lib/os.py`",
+    "proposal": "**Källkod:** :source:`Lib/os.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:37d2b8deb35876831a8face4ed3a6ff2:l:sv",
+    "source": "This module provides a portable way of using operating system dependent functionality.  If you just want to read or write a file see :func:`open`, if you want to manipulate paths, see the :mod:`os.path` module, and if you want to read all the lines in all the files on the command line see the :mod:`fileinput` module.  For creating temporary files and directories see the :mod:`tempfile` module, and for high-level file and directory handling see the :mod:`shutil` module.",
+    "previous": "Denna modul ger ett portabelt sätt att använda operativsystemberoende funktionalitet.  Om du bara vill läsa eller skriva en fil, se :func:`open`, om du vill manipulera sökvägar, se :mod:`os.path`\\-modulen, och om du vill läsa alla rader i alla filer på kommandoraden, se :mod:`fileinput`\\-modulen.  För att skapa temporära filer och kataloger, se modulen :mod:`tempfile`, och för fil- och kataloghantering på hög nivå, se modulen :mod:`shutil`.",
+    "proposal": "Denna modul ger ett portabelt sätt att använda operativsystemberoende funktionalitet.  Om du bara vill läsa eller skriva en fil, se :func:`open`, om du vill manipulera sökvägar, se :mod:`os.path`\\-modulen, och om du vill läsa alla rader i alla filer på kommandoraden, se :mod:`fileinput`\\-modulen.  För att skapa temporära filer och kataloger, se modulen :mod:`tempfile`, och för fil- och kataloghantering på hög nivå, se modulen :mod:`shutil`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:92c64e96ceee31f8936af39edb012c6b:l:sv",
+    "source": "Notes on the availability of these functions:",
+    "previous": "Anteckningar om tillgängligheten för dessa funktioner:",
+    "proposal": "Anmärkningar om när dessa funktioner är tillgängliga",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:9e0136aecc19d7625aac06a0115da098:l:sv",
+    "source": "The design of all built-in operating system dependent modules of Python is such that as long as the same functionality is available, it uses the same interface; for example, the function ``os.stat(path)`` returns stat information about *path* in the same format (which happens to have originated with the POSIX interface).",
+    "previous": "Utformningen av alla inbyggda operativsystemberoende moduler i Python är sådan att så länge samma funktionalitet finns tillgänglig använder den samma gränssnitt; till exempel returnerar funktionen ``os.stat(path)`` statinformation om *path* i samma format (som råkar ha sitt ursprung i POSIX-gränssnittet).",
+    "proposal": "Utformningen av alla inbyggda operativsystemberoende moduler i Python är sådan att så länge samma funktionalitet finns tillgänglig använder den samma gränssnitt; till exempel returnerar funktionen ``os.stat(path)`` statinformation om *path* i samma format (som råkar ha sitt ursprung i POSIX-gränssnittet).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:4b7151be176da8fd9c92fcad4ad9127e:l:sv",
+    "source": "All functions accepting path or file names accept both bytes and string objects, and result in an object of the same type, if a path or file name is returned.",
+    "previous": "Alla funktioner som accepterar sökvägar eller filnamn accepterar både bytes och strängobjekt, och resulterar i ett objekt av samma typ om en sökväg eller ett filnamn returneras.",
+    "proposal": "Alla funktioner som tar emot sökvägar eller filnamn accepterar både byte- och strängobjekt och returnerar ett objekt av samma typ om de returnerar en sökväg eller ett filnamn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:4639cf08954e77868aa9919fca645b0e:l:sv",
+    "source": "On VxWorks, os.popen, os.fork, os.execv and os.spawn*p* are not supported.",
+    "previous": "På VxWorks stöds inte os.popen, os.fork, os.execv och os.spawn*p*.",
+    "proposal": "På VxWorks stöds inte os.popen, os.fork, os.execv och os.spawn*p*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:39284e6bbf78cad04e122b4fef291542:l:sv",
+    "source": "All functions in this module raise :exc:`OSError` (or subclasses thereof) in the case of invalid or inaccessible file names and paths, or other arguments that have the correct type, but are not accepted by the operating system.",
+    "previous": "Alla funktioner i den här modulen ger upphov till :exc:`OSError` (eller underklasser till dessa) om filnamn och sökvägar är ogiltiga eller otillgängliga, eller om andra argument av rätt typ inte accepteras av operativsystemet.",
+    "proposal": "Alla funktioner i den här modulen ger upphov till :exc:`OSError` (eller underklasser till dessa) om filnamn och sökvägar är ogiltiga eller otillgängliga, eller om andra argument av rätt typ inte accepteras av operativsystemet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:410dfa40f7520e070159ae8a35fecc8b:l:sv",
+    "source": "An alias for the built-in :exc:`OSError` exception.",
+    "previous": "Ett alias för det inbyggda undantaget :exc:`OSError`.",
+    "proposal": "Ett alias för det inbyggda undantaget :exc:`OSError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:9de5e8f4d00f27fd6c912d3a71d64b14:l:sv",
+    "source": "The name of the operating system dependent module imported.  The following names have currently been registered: ``'posix'``, ``'nt'``, ``'java'``.",
+    "previous": "Namnet på den operativsystemberoende modul som importeras.  Följande namn har för närvarande registrerats: ``'posix'``, ``'nt'``, ``'java'``.",
+    "proposal": "Namnet på den operativsystemberoende modul som importeras.  Följande namn har för närvarande registrerats: ``'posix'``, ``'nt'``, ``'java'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:c07fd324bf381b7a13adaaaff84536fb:l:sv",
+    "source": ":data:`sys.platform` has a finer granularity.  :func:`os.uname` gives system-dependent version information.",
+    "previous": ":data:`sys.platform` har en finare granularitet. :func:`os.uname` ger systemberoende versionsinformation.",
+    "proposal": ":data:`sys.platform` har en finare granularitet. :func:`os.uname` ger systemberoende versionsinformation.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:f613da6be5ae8b122f09798dc47001d2:l:sv",
+    "source": "The :mod:`platform` module provides detailed checks for the system's identity.",
+    "previous": "Modulen :mod:`platform` ger detaljerade kontroller av systemets identitet.",
+    "proposal": "Modulen :mod:`platform` ger detaljerad information om systemets identitet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
