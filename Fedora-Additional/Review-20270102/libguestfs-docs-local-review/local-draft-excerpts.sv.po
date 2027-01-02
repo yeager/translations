@@ -5813,6 +5813,478 @@ msgstr ""
 msgid "MISCELLANEOUS QUESTIONS"
 msgstr "ÖVRIGA FRÅGOR"
 
+#. type: =item
+#: docs/guestfs-faq.pod:1356
+#, fuzzy
+msgid "i."
+msgstr "i."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1358
+#, fuzzy
+msgid ""
+"The VM kernel (1) can cache data in memory, so it doesn't appear in the disk"
+" image."
+msgstr ""
+"VM-kärnan (1) kan lagra data i minnet så att de inte syns i diskavbilden."
+
+#. type: =item
+#: docs/guestfs-faq.pod:1361
+#, fuzzy
+msgid "ii."
+msgstr "ii."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1363
+#, fuzzy
+msgid ""
+"The libguestfs appliance kernel (2) doesn't expect that the disk image is "
+"changing underneath it, so its own cache is not magically updated even when "
+"the VM kernel (1) does update the disk image."
+msgstr ""
+"Kärnan i libguestfs hjälpsystem (2) förväntar sig inte att diskavbilden "
+"ändras under den, så dess egen cache uppdateras inte automatiskt ens när VM-"
+"kärnan (1) uppdaterar diskavbilden."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1369
+#, fuzzy
+msgid ""
+"The only supported solution is to restart the entire libguestfs appliance "
+"whenever you want to look at changes in the disk image.  At the API level "
+"that corresponds to calling C<guestfs_shutdown> followed by "
+"C<guestfs_launch>, which is a heavyweight operation (see also L<guestfs-"
+"performance(3)>)."
+msgstr ""
+"Den enda lösning som stöds är att starta om hela libguestfs hjälpsystem "
+"varje gång du vill se ändringar i diskavbilden. På API-nivå motsvarar det "
+"att anropa C<guestfs_shutdown> och sedan C<guestfs_launch>, vilket är en "
+"omfattande operation (se även L<guestfs-performance(3)>)."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1393
+#, fuzzy
+msgid ""
+"Use a tool like L<virt-bmap|http://git.annexia.org/?p=virt-bmap.git> "
+"instead."
+msgstr ""
+"Använd i stället ett verktyg som L<virt-bmap|http://git.annexia.org/?p=virt-"
+"bmap.git>."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1398
+#, fuzzy
+msgid "Run an agent inside the guest."
+msgstr "Kör en agent inuti gästen."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1402
+#, fuzzy
+msgid ""
+"Nothing helps if the guest is making more fundamental changes (eg.  deleting"
+" filesystems).  For those kinds of things you must relaunch the appliance."
+msgstr ""
+"Ingenting hjälper om gästen gör mer grundläggande ändringar, till exempel "
+"tar bort filsystem. För sådana ändringar måste du starta om hjälpsystemet."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1406
+#, fuzzy
+msgid ""
+"(Note there is a third problem that you need to use consistent snapshots to "
+"really examine live disk images, but that’s a general problem with using "
+"libguestfs against any live disk image.)"
+msgstr ""
+"(Observera att det finns ett tredje problem. Du behöver använda konsistenta "
+"ögonblicksbilder för att verkligen undersöka aktiva diskavbilder, men det är"
+" ett allmänt problem när libguestfs används mot aktiva diskavbilder.)"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1412
+#, fuzzy
+msgid "L<guestfish(1)>, L<guestfs(3)>, L<http://libguestfs.org/>."
+msgstr "L<guestfish(1)>, L<guestfs(3)>, L<http://libguestfs.org/>."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:1422 docs/guestfs-performance.pod:519
+#, fuzzy
+msgid "Copyright (C) 2012-2025 Red Hat Inc."
+msgstr "Copyright (C) 2012-2025 Red Hat Inc."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:3
+#, fuzzy
+msgid "guestfs-hacking - extending and contributing to libguestfs"
+msgstr "guestfs-hacking - utöka och bidra till libguestfs"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:7
+#, fuzzy
+msgid "This manual page is for hackers who want to extend libguestfs itself."
+msgstr ""
+"Den här manualsidan är avsedd för utvecklare som vill utöka libguestfs "
+"självt."
+
+#. type: =head1
+#: docs/guestfs-hacking.pod:9
+#, fuzzy
+msgid "THE SOURCE CODE"
+msgstr "KÄLLKODEN"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:11
+#, fuzzy
+msgid ""
+"Libguestfs source is located in the github repository "
+"L<https://github.com/libguestfs/libguestfs>"
+msgstr ""
+"Källkoden till libguestfs finns i GitHub-arkivet "
+"L<https://github.com/libguestfs/libguestfs>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:14
+#, fuzzy
+msgid ""
+"Large amounts of boilerplate code in libguestfs (RPC, bindings, "
+"documentation) are generated.  This means that many source files will appear"
+" to be missing from a straightforward git checkout.  You have to run the "
+"generator (C<./configure && make -C generator>) in order to create those "
+"files."
+msgstr ""
+"Stora mängder rutinmässig kod i libguestfs (RPC, bindningar, dokumentation) "
+"genereras. Därför verkar många källfiler saknas vid en vanlig git-"
+"utcheckning. Du måste köra generatorn (C<./configure && make -C generator>) "
+"för att skapa dem."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:20
+#, fuzzy
+msgid ""
+"Libguestfs uses an autotools-based build system, with the main files being "
+"F<configure.ac> and F<Makefile.am>.  See L</THE BUILD SYSTEM>."
+msgstr ""
+"Libguestfs använder ett autotools-baserat byggsystem med F<configure.ac> och"
+" F<Makefile.am> som huvudfiler. Se L</THE BUILD SYSTEM>."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:23
+#, fuzzy
+msgid ""
+"The F<generator> subdirectory contains the generator, plus files describing "
+"the API.  The F<lib> subdirectory contains source for the library.  The "
+"F<appliance> and F<daemon> subdirectories contain the source for the code "
+"that builds the appliance, and the code that runs in the appliance "
+"respectively.  Other directories are covered in the section L<SOURCE CODE "
+"SUBDIRECTORIES> below."
+msgstr ""
+"Underkatalogen F<generator> innehåller generatorn och filer som beskriver "
+"API:et. Underkatalogen F<lib> innehåller bibliotekets källkod. "
+"Underkatalogerna F<appliance> och F<daemon> innehåller koden som bygger "
+"hjälpsystemet respektive koden som körs i det. Övriga kataloger beskrivs i "
+"avsnittet L<SOURCE CODE SUBDIRECTORIES> nedan."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:30
+#, fuzzy
+msgid ""
+"Apart from the fact that all API entry points go via some generated code, "
+"the library is straightforward.  (In fact, even the generated code is "
+"designed to be readable, and should be read as ordinary code).  Some actions"
+" run entirely in the library, and are written as C functions in files under "
+"F<lib>.  Others are forwarded to the daemon where (after some generated RPC "
+"marshalling) they appear as C functions in files under F<daemon>."
+msgstr ""
+"Bortsett från att alla ingångspunkter i API:et går via genererad kod är "
+"biblioteket okomplicerat. (Även den genererade koden är utformad för att "
+"vara läsbar och bör läsas som vanlig kod.) Vissa åtgärder körs helt i "
+"biblioteket och är skrivna som C-funktioner i filer under F<lib>. Andra "
+"vidarebefordras till demonen där de, efter viss genererad RPC-marshalling, "
+"visas som C-funktioner i filer under F<daemon>."
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:38
+#, fuzzy
+msgid "To build from source, first read the L<guestfs-building(1)>."
+msgstr "För att bygga från källkoden, läs först L<guestfs-building(1)>."
+
+#. type: =head2
+#: docs/guestfs-hacking.pod:40
+#, fuzzy
+msgid "SOURCE CODE SUBDIRECTORIES"
+msgstr "KÄLLKODENS UNDERKATALOGER"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:42
+#, fuzzy
+msgid ""
+"There are a lot of subdirectories in the source tree! Which ones should you "
+"concentrate on first? F<lib> and F<daemon> which contain the source code of "
+"the core library.  F<generator> is the code generator described above, so "
+"that is important.  The F<Makefile.am> in the root directory will tell you "
+"in which order the subdirectories get built.  And then if you are looking at"
+" a particular tool (eg. F<customize>) or language binding (eg. F<python>), "
+"go straight to that subdirectory, but remember that if you didn't run the "
+"generator yet, then you may find files which appear to be missing."
+msgstr ""
+"Det finns många underkataloger i källkodsträdet! Vilka bör du koncentrera "
+"dig på först? F<lib> och F<daemon> innehåller kärnbibliotekets källkod. "
+"F<generator> är kodgeneratorn som beskrivs ovan och är därför viktig. "
+"F<Makefile.am> i rotkatalogen visar i vilken ordning underkatalogerna byggs."
+" Om du tittar på ett visst verktyg (till exempel F<customize>) eller en "
+"språkbindning (till exempel F<python>) kan du gå direkt till den "
+"underkatalogen. Kom dock ihåg att filer kan verka saknas om du ännu inte har"
+" kört generatorn."
+
+#. type: =item
+#: docs/guestfs-hacking.pod:54
+#, fuzzy
+msgid "F<align>"
+msgstr "F<align>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:56
+#, fuzzy
+msgid "L<virt-alignment-scan(1)> command and documentation."
+msgstr "Kommandot L<virt-alignment-scan(1)> och dess dokumentation."
+
+#. type: =item
+#: docs/guestfs-hacking.pod:58
+#, fuzzy
+msgid "F<appliance>"
+msgstr "F<appliance>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:60
+#, fuzzy
+msgid "The libguestfs appliance, build scripts and so on."
+msgstr "Libguestfs hjälpsystem, byggskript och så vidare."
+
+#. type: =item
+#: docs/guestfs-hacking.pod:62
+#, fuzzy
+msgid "F<bash>"
+msgstr "F<bash>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:64
+#, fuzzy
+msgid "Bash tab-completion scripts."
+msgstr "Skript för tab-komplettering i Bash."
+
+#. type: =item
+#: docs/guestfs-hacking.pod:66
+#, fuzzy
+msgid "F<build-aux>"
+msgstr "F<build-aux>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:68
+#, fuzzy
+msgid "Various build scripts used by autotools."
+msgstr "Olika byggskript som används av autotools."
+
+#. type: =item
+#: docs/guestfs-hacking.pod:70
+#, fuzzy
+msgid "F<builder>"
+msgstr "F<builder>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:72
+#, fuzzy
+msgid "L<virt-builder(1)> command and documentation."
+msgstr "Kommandot L<virt-builder(1)> och dess dokumentation."
+
+#. type: =item
+#: docs/guestfs-hacking.pod:74
+#, fuzzy
+msgid "F<cat>"
+msgstr "F<cat>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:76
+#, fuzzy
+msgid ""
+"The L<virt-cat(1)>, L<virt-filesystems(1)>, L<virt-log(1)>, L<virt-ls(1)> "
+"and L<virt-tail(1)> commands and documentation."
+msgstr ""
+"Kommandona L<virt-cat(1)>, L<virt-filesystems(1)>, L<virt-log(1)>, L<virt-"
+"ls(1)> och L<virt-tail(1)> samt deras dokumentation."
+
+#. type: =item
+#: docs/guestfs-hacking.pod:79
+#, fuzzy
+msgid "F<common>"
+msgstr "F<common>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:81
+#, fuzzy
+msgid ""
+"Various libraries of internal code can be found in the F<common> "
+"subdirectory:"
+msgstr "Olika bibliotek med intern kod finns i underkatalogen F<common>:"
+
+#. type: =item
+#: docs/guestfs-hacking.pod:86
+#, fuzzy
+msgid "F<common/edit>"
+msgstr "F<common/edit>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:88
+#, fuzzy
+msgid ""
+"Common code for interactively and non-interactively editing files within a "
+"libguestfs filesystem."
+msgstr ""
+"Gemensam kod för interaktiv och icke-interaktiv redigering av filer i ett "
+"libguestfs-filsystem."
+
+#. type: =item
+#: docs/guestfs-hacking.pod:91
+#, fuzzy
+msgid "F<common/errnostring>"
+msgstr "F<common/errnostring>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:93
+#, fuzzy
+msgid ""
+"The communication protocol used between the library and the daemon running "
+"inside the appliance has to encode errnos as strings, which is handled by "
+"this library."
+msgstr ""
+"Kommunikationsprotokollet mellan biblioteket och demonen som körs i "
+"hjälpsystemet måste koda felnummer som strängar. Det här biblioteket "
+"hanterar det."
+
+#. type: =item
+#: docs/guestfs-hacking.pod:97
+#, fuzzy
+msgid "F<common/mlcustomize>"
+msgstr "F<common/mlcustomize>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:99
+#, fuzzy
+msgid ""
+"Library code associated with C<virt-customize> but also used in other tools."
+msgstr ""
+"Bibliotekskod som hör till C<virt-customize> men också används av andra "
+"verktyg."
+
+#. type: =item
+#: docs/guestfs-hacking.pod:102
+#, fuzzy
+msgid "F<common/mlgettext>"
+msgstr "F<common/mlgettext>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:104
+#, fuzzy
+msgid ""
+"Small, generated wrapper which allows libguestfs to be compiled with or "
+"without ocaml-gettext.  This is generated by F<./configure>."
+msgstr ""
+"Ett litet genererat omslag som gör att libguestfs kan kompileras med eller "
+"utan ocaml-gettext. Det genereras av F<./configure>."
+
+#. type: =item
+#: docs/guestfs-hacking.pod:107
+#, fuzzy
+msgid "F<common/mlpcre>"
+msgstr "F<common/mlpcre>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:109
+#, fuzzy
+msgid ""
+"Lightweight OCaml bindings for Perl Compatible Regular Expressions (PCRE).  "
+"Note this is not related in any way to Markus Mottl's ocaml-pcre library."
+msgstr ""
+"Lättviktiga OCaml-bindningar för Perl-kompatibla reguljära uttryck (PCRE). "
+"Observera att detta inte har något samband med Markus Mottls ocaml-pcre-"
+"bibliotek."
+
+#. type: =item
+#: docs/guestfs-hacking.pod:113
+#, fuzzy
+msgid "F<common/mlprogress>"
+msgstr "F<common/mlprogress>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:115
+#, fuzzy
+msgid ""
+"OCaml bindings for the progress bar functions (see F<common/progress>)."
+msgstr ""
+"OCaml-bindningar för förloppsindikatorns funktioner (se F<common/progress>)."
+
+#. type: =item
+#: docs/guestfs-hacking.pod:117
+#, fuzzy
+msgid "F<common/mlstdutils>"
+msgstr "F<common/mlstdutils>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:119
+#, fuzzy
+msgid "A library of pure OCaml utility functions used in many places."
+msgstr ""
+"Ett bibliotek med rena OCaml-verktygsfunktioner som används på många "
+"ställen."
+
+#. type: =item
+#: docs/guestfs-hacking.pod:121
+#, fuzzy
+msgid "F<common/mltools>"
+msgstr "F<common/mltools>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:123
+#, fuzzy
+msgid ""
+"OCaml utility functions only used by the OCaml virt tools (like C<virt-"
+"sysprep>, C<virt-customize> etc.)"
+msgstr ""
+"OCaml-verktygsfunktioner som bara används av virt-verktygen skrivna i OCaml "
+"(till exempel C<virt-sysprep>, C<virt-customize> osv.)"
+
+#. type: =item
+#: docs/guestfs-hacking.pod:126
+#, fuzzy
+msgid "F<common/mlutils>"
+msgstr "F<common/mlutils>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:128
+#, fuzzy
+msgid ""
+"OCaml bindings for C functions in C<common/utils>, and some POSIX bindings "
+"which are missing from the OCaml stdlib."
+msgstr ""
+"OCaml-bindningar för C-funktioner i C<common/utils> och några POSIX-"
+"bindningar som saknas i OCaml:s standardbibliotek."
+
+#. type: =item
+#: docs/guestfs-hacking.pod:131
+#, fuzzy
+msgid "F<common/mlvisit>"
+msgstr "F<common/mlvisit>"
+
+#. type: textblock
+#: docs/guestfs-hacking.pod:133
+#, fuzzy
+msgid "OCaml bindings for the visit functions (see F<common/visit>)."
+msgstr "OCaml-bindningar för besöksfunktionerna (se F<common/visit>)."
+
+#. type: =item
+#: docs/guestfs-hacking.pod:135
+#, fuzzy
+msgid "F<common/mlxml>"
+msgstr "F<common/mlxml>"
+
 #. type: textblock
 #: docs/guestfs-release-notes-1.34.pod:353
 #, fuzzy

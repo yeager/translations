@@ -3128,5 +3128,290 @@
     "source_sha256": "ff0a021e46233aa0cade704e833f232a37634935b0b9c55b8ae0e9e08ab98f4f",
     "draft": " virt-cat fedora.img /var/log/messages\n\n",
     "status": "locally_compared"
+  },
+  "44270656": {
+    "source_sha256": "4c83460fa84a82bdfb87719c82726d7e3c0f60deebce523ecff333e422a04fe1",
+    "draft": "i.",
+    "status": "locally_compared"
+  },
+  "44270657": {
+    "source_sha256": "99b8b1c419de9565140c086f88b6f1caa0c2158b65e8f6eb75d8a2c5e46cd55e",
+    "draft": "VM-kärnan (1) kan lagra data i minnet så att de inte syns i diskavbilden.",
+    "status": "locally_compared"
+  },
+  "44270658": {
+    "source_sha256": "941a4b7576ce5cbd9abd954cec5c5f01335d4b7972f0adb55c13890986e958ad",
+    "draft": "ii.",
+    "status": "locally_compared"
+  },
+  "44270659": {
+    "source_sha256": "860a90915832f4ce80aee41038bb667de072a3f45703e610060fe9d3c2455d84",
+    "draft": "Kärnan i libguestfs hjälpsystem (2) förväntar sig inte att diskavbilden ändras under den, så dess egen cache uppdateras inte automatiskt ens när VM-kärnan (1) uppdaterar diskavbilden.",
+    "status": "locally_compared"
+  },
+  "44270660": {
+    "source_sha256": "1b17bba3774404d642d07c599c1e2baf4281d543c1d174ab579b5ae862f7ab33",
+    "draft": "Den enda lösning som stöds är att starta om hela libguestfs hjälpsystem varje gång du vill se ändringar i diskavbilden. På API-nivå motsvarar det att anropa C<guestfs_shutdown> och sedan C<guestfs_launch>, vilket är en omfattande operation (se även L<guestfs-performance(3)>).",
+    "status": "locally_compared"
+  },
+  "44270664": {
+    "source_sha256": "0a439eb653a6fd72917cdcc6ab07269ecf1441a202748557b6ea2508f3218e8c",
+    "draft": "Använd i stället ett verktyg som L<virt-bmap|http://git.annexia.org/?p=virt-bmap.git>.",
+    "status": "locally_compared"
+  },
+  "44270665": {
+    "source_sha256": "152e80a4d2e2de92c1f4c278396292265c139fadebfeba0516d2d04502818b2e",
+    "draft": "Kör en agent inuti gästen.",
+    "status": "locally_compared"
+  },
+  "44270666": {
+    "source_sha256": "dfb62bc92453e4bdc46a0a7a55f3c39a155a1b7719b42d2ef696c509b3954fe4",
+    "draft": "Ingenting hjälper om gästen gör mer grundläggande ändringar, till exempel tar bort filsystem. För sådana ändringar måste du starta om hjälpsystemet.",
+    "status": "locally_compared"
+  },
+  "44270667": {
+    "source_sha256": "da42f38a5b14bc05054199f79eac90a2504c600f078337eec74da9d9e0902023",
+    "draft": "(Observera att det finns ett tredje problem. Du behöver använda konsistenta ögonblicksbilder för att verkligen undersöka aktiva diskavbilder, men det är ett allmänt problem när libguestfs används mot aktiva diskavbilder.)",
+    "status": "locally_compared"
+  },
+  "44270670": {
+    "source_sha256": "f745edfe0741347b631b69534a0c053ede27067dba14139321b902f51162ee2a",
+    "draft": "guestfs-hacking - utöka och bidra till libguestfs",
+    "status": "locally_compared"
+  },
+  "44270671": {
+    "source_sha256": "2f72ee19a3861b40af9e70e6a947244c2b9018d06252532f2585f5e4c10d31e8",
+    "draft": "Den här manualsidan är avsedd för utvecklare som vill utöka libguestfs självt.",
+    "status": "locally_compared"
+  },
+  "44270672": {
+    "source_sha256": "afcc0dfeeb91646ac6f2b2518650a6a62229d625cd616200b18baab2dfaa27e8",
+    "draft": "KÄLLKODEN",
+    "status": "locally_compared"
+  },
+  "44270673": {
+    "source_sha256": "d4007a60be7d45c59d609d6387ded08f56e6fa85f58266dcf63877c8e0b655a3",
+    "draft": "Källkoden till libguestfs finns i GitHub-arkivet L<https://github.com/libguestfs/libguestfs>",
+    "status": "locally_compared"
+  },
+  "44270674": {
+    "source_sha256": "fa92c12a180cc8728256bb22cfca991cfd45dfe8dc65fdb2b56f70997112f7fb",
+    "draft": "Stora mängder rutinmässig kod i libguestfs (RPC, bindningar, dokumentation) genereras. Därför verkar många källfiler saknas vid en vanlig git-utcheckning. Du måste köra generatorn (C<./configure && make -C generator>) för att skapa dem.",
+    "status": "locally_compared"
+  },
+  "44270675": {
+    "source_sha256": "b6c3232d1524bc37157ee9820b90d69d1a3a08baa591ff0ff1f6c9f16e3ad652",
+    "draft": "Libguestfs använder ett autotools-baserat byggsystem med F<configure.ac> och F<Makefile.am> som huvudfiler. Se L</THE BUILD SYSTEM>.",
+    "status": "locally_compared"
+  },
+  "44270676": {
+    "source_sha256": "8e37e23f2aadc5980c894511071ebf5e9e5e17a02cb2e1f25ce95132b1c4d2c8",
+    "draft": "Underkatalogen F<generator> innehåller generatorn och filer som beskriver API:et. Underkatalogen F<lib> innehåller bibliotekets källkod. Underkatalogerna F<appliance> och F<daemon> innehåller koden som bygger hjälpsystemet respektive koden som körs i det. Övriga kataloger beskrivs i avsnittet L<SOURCE CODE SUBDIRECTORIES> nedan.",
+    "status": "locally_compared"
+  },
+  "44270677": {
+    "source_sha256": "da98874c76021afd996103e2ad0b56eca661d3b5c326d1f5bc213606f1a6da71",
+    "draft": "Bortsett från att alla ingångspunkter i API:et går via genererad kod är biblioteket okomplicerat. (Även den genererade koden är utformad för att vara läsbar och bör läsas som vanlig kod.) Vissa åtgärder körs helt i biblioteket och är skrivna som C-funktioner i filer under F<lib>. Andra vidarebefordras till demonen där de, efter viss genererad RPC-marshalling, visas som C-funktioner i filer under F<daemon>.",
+    "status": "locally_compared"
+  },
+  "44270678": {
+    "source_sha256": "8a73a5ebfe2531c6754f1fbf5b71fbea7ef2a892b7a9879ee0d7348b041b5343",
+    "draft": "För att bygga från källkoden, läs först L<guestfs-building(1)>.",
+    "status": "locally_compared"
+  },
+  "44270679": {
+    "source_sha256": "9fb860c7d52f6b5574cf1bb4d61ea7533e93e9454f832b9eb600731ed348cc81",
+    "draft": "KÄLLKODENS UNDERKATALOGER",
+    "status": "locally_compared"
+  },
+  "44270680": {
+    "source_sha256": "f7b7e83ae3983fcaf3ecb53425dbedfb990407886175f2cccf61eebbe1ce5c7f",
+    "draft": "Det finns många underkataloger i källkodsträdet! Vilka bör du koncentrera dig på först? F<lib> och F<daemon> innehåller kärnbibliotekets källkod. F<generator> är kodgeneratorn som beskrivs ovan och är därför viktig. F<Makefile.am> i rotkatalogen visar i vilken ordning underkatalogerna byggs. Om du tittar på ett visst verktyg (till exempel F<customize>) eller en språkbindning (till exempel F<python>) kan du gå direkt till den underkatalogen. Kom dock ihåg att filer kan verka saknas om du ännu inte har kört generatorn.",
+    "status": "locally_compared"
+  },
+  "44270682": {
+    "source_sha256": "76e9cd319c7c1eb5694f089655cac9e5f16703ad955df1664eeaf76960653de7",
+    "draft": "Kommandot L<virt-alignment-scan(1)> och dess dokumentation.",
+    "status": "locally_compared"
+  },
+  "44270684": {
+    "source_sha256": "3e6f3ca310197e933bd43b49bfb63985e2d17f2169958078c5a424f614fa5b8d",
+    "draft": "Libguestfs hjälpsystem, byggskript och så vidare.",
+    "status": "locally_compared"
+  },
+  "44270686": {
+    "source_sha256": "4fd8681293e320a9b0041bf2dca2ff14f5135918b7c6b8b29a9d17cd815e77aa",
+    "draft": "Skript för tab-komplettering i Bash.",
+    "status": "locally_compared"
+  },
+  "44270688": {
+    "source_sha256": "be5e19b8542926fd1c6f934a4e09ebfbe002f8fbdce15b3029066940fbedaae8",
+    "draft": "Olika byggskript som används av autotools.",
+    "status": "locally_compared"
+  },
+  "44270690": {
+    "source_sha256": "f97599c6a5f44af69fda2e31b67291dacec9328e4aebd5c55e55d3c7dd406e0c",
+    "draft": "Kommandot L<virt-builder(1)> och dess dokumentation.",
+    "status": "locally_compared"
+  },
+  "44270692": {
+    "source_sha256": "1fe17dbfc952a5e1b5b897983c91ec92d816ca79b93721d6def00356c71720b8",
+    "draft": "Kommandona L<virt-cat(1)>, L<virt-filesystems(1)>, L<virt-log(1)>, L<virt-ls(1)> och L<virt-tail(1)> samt deras dokumentation.",
+    "status": "locally_compared"
+  },
+  "44270694": {
+    "source_sha256": "690514716fe6cc768e992ac5e07db698e3430f6aaacadda7aa188f11b53f783a",
+    "draft": "Olika bibliotek med intern kod finns i underkatalogen F<common>:",
+    "status": "locally_compared"
+  },
+  "44270696": {
+    "source_sha256": "bb1539259044cd640375e9bb5d94c9e1079c6a9b21dde8edfbd02e4714919fa0",
+    "draft": "Gemensam kod för interaktiv och icke-interaktiv redigering av filer i ett libguestfs-filsystem.",
+    "status": "locally_compared"
+  },
+  "44270698": {
+    "source_sha256": "e5023384b13d266b84ecf0100e61254390241295aecb57ae719f66fbf7fd5ed8",
+    "draft": "Kommunikationsprotokollet mellan biblioteket och demonen som körs i hjälpsystemet måste koda felnummer som strängar. Det här biblioteket hanterar det.",
+    "status": "locally_compared"
+  },
+  "44270700": {
+    "source_sha256": "691616b3a8ae581e75b36d390339e37cff29fc53dad3185a2d79e6eb22efa3a6",
+    "draft": "Bibliotekskod som hör till C<virt-customize> men också används av andra verktyg.",
+    "status": "locally_compared"
+  },
+  "44270702": {
+    "source_sha256": "0bf578b0b8be5be67f2f72ef78316c6aa791e0b18ac16ef46b90caa108094b17",
+    "draft": "Ett litet genererat omslag som gör att libguestfs kan kompileras med eller utan ocaml-gettext. Det genereras av F<./configure>.",
+    "status": "locally_compared"
+  },
+  "44270704": {
+    "source_sha256": "275a324052da9a8b274865bed7e345fd84a16964c230e5d9aa781b8df34934af",
+    "draft": "Lättviktiga OCaml-bindningar för Perl-kompatibla reguljära uttryck (PCRE). Observera att detta inte har något samband med Markus Mottls ocaml-pcre-bibliotek.",
+    "status": "locally_compared"
+  },
+  "44270706": {
+    "source_sha256": "d33c250b4586aef4bbb08aa86f82d0b3c6a8a3770e5556927513abfd2deeefdb",
+    "draft": "OCaml-bindningar för förloppsindikatorns funktioner (se F<common/progress>).",
+    "status": "locally_compared"
+  },
+  "44270708": {
+    "source_sha256": "b8e4af8a0c5969d13e240aa7705535454b6d0afa16bbb1fadb4ed048a0c43992",
+    "draft": "Ett bibliotek med rena OCaml-verktygsfunktioner som används på många ställen.",
+    "status": "locally_compared"
+  },
+  "44270710": {
+    "source_sha256": "386a9a2ece49a55273f45d4727b45d57cdeb7e9d7df434931e0cff820073c5b8",
+    "draft": "OCaml-verktygsfunktioner som bara används av virt-verktygen skrivna i OCaml (till exempel C<virt-sysprep>, C<virt-customize> osv.)",
+    "status": "locally_compared"
+  },
+  "44270712": {
+    "source_sha256": "5e379e71c9ec4085c756bb06680c2b45e42aa71e06acdff8f17575a1deb9d051",
+    "draft": "OCaml-bindningar för C-funktioner i C<common/utils> och några POSIX-bindningar som saknas i OCaml:s standardbibliotek.",
+    "status": "locally_compared"
+  },
+  "44270714": {
+    "source_sha256": "57f3c18921080b5fb586f6b2d23da1328d2ff81876f7ba44042f64aaece9191d",
+    "draft": "OCaml-bindningar för besöksfunktionerna (se F<common/visit>).",
+    "status": "locally_compared"
+  },
+  "44270668": {
+    "source_sha256": "1a1194b44fcc7eb183509b8701e57b981560485445200a987ea4ffcbe2e3ae03",
+    "draft": "L<guestfish(1)>, L<guestfs(3)>, L<http://libguestfs.org/>.",
+    "status": "locally_compared"
+  },
+  "44270669": {
+    "source_sha256": "29c11d568684db8fcc1458919c3d08111bfe0b50017a4f02fb579ecfec2226d9",
+    "draft": "Copyright (C) 2012-2025 Red Hat Inc.",
+    "status": "locally_compared"
+  },
+  "44270681": {
+    "source_sha256": "d946fd8f8630e3956d88edda73cef163b20322081ccc60929eeb0cb2262edb65",
+    "draft": "F<align>",
+    "status": "locally_compared"
+  },
+  "44270683": {
+    "source_sha256": "bd1bb2fed09f55980fbe8b924342b78c5ece495ba9f5649376ac372bc8809243",
+    "draft": "F<appliance>",
+    "status": "locally_compared"
+  },
+  "44270685": {
+    "source_sha256": "cbc9db2f948d6c8aafddb3a1a346e05bbccade5d98a3f94cbdc8402febdffe77",
+    "draft": "F<bash>",
+    "status": "locally_compared"
+  },
+  "44270687": {
+    "source_sha256": "fb53f603d688088a51c0243ade39e24e3b2041968200427b055975533c23feda",
+    "draft": "F<build-aux>",
+    "status": "locally_compared"
+  },
+  "44270689": {
+    "source_sha256": "7711882e94b218438863b571c678825f5559dd41ec0a9251862441f3e2cdc599",
+    "draft": "F<builder>",
+    "status": "locally_compared"
+  },
+  "44270691": {
+    "source_sha256": "ebbcc65bbb05125eb13aa84deb16a02dcd2741fa65003f659355756211c1e9d6",
+    "draft": "F<cat>",
+    "status": "locally_compared"
+  },
+  "44270693": {
+    "source_sha256": "118d727bd5f69672075087bf44ad20646a5a6ccebc8a5715b726b5004522bcb1",
+    "draft": "F<common>",
+    "status": "locally_compared"
+  },
+  "44270695": {
+    "source_sha256": "a1c4e367203376b8f30241530540f499884642c952a9d42aad13e9caa9fb3171",
+    "draft": "F<common/edit>",
+    "status": "locally_compared"
+  },
+  "44270697": {
+    "source_sha256": "5dbbd9ae206328a472b3fac2debddad13380582b9e01fb64b5b90cd481da7abb",
+    "draft": "F<common/errnostring>",
+    "status": "locally_compared"
+  },
+  "44270699": {
+    "source_sha256": "95953d10af8f5ca6d25dde681d51f9c0659fcf184981a7437138b73bb1689b88",
+    "draft": "F<common/mlcustomize>",
+    "status": "locally_compared"
+  },
+  "44270701": {
+    "source_sha256": "9d4991bcb59da3caa0d92f0e2a4919f6375bc37446130560cb9349243e03acc7",
+    "draft": "F<common/mlgettext>",
+    "status": "locally_compared"
+  },
+  "44270703": {
+    "source_sha256": "d92ed46c38805317cd6ebb4a01af8ceadd50ca44f5d6761a0d5e86bfe3bbd2c7",
+    "draft": "F<common/mlpcre>",
+    "status": "locally_compared"
+  },
+  "44270705": {
+    "source_sha256": "f463d457acf0a2a778bfd22a596904e04db83d80b0c243f254fa6041f98aa16b",
+    "draft": "F<common/mlprogress>",
+    "status": "locally_compared"
+  },
+  "44270707": {
+    "source_sha256": "f8e73ed4bb9c97ab430c70889c651497f70eff21baf30db41e9f3340f0069197",
+    "draft": "F<common/mlstdutils>",
+    "status": "locally_compared"
+  },
+  "44270709": {
+    "source_sha256": "63d0076c1f0d0f7c9a4802d26e5e973a0a95d0eba7c34277d70b419f7c557009",
+    "draft": "F<common/mltools>",
+    "status": "locally_compared"
+  },
+  "44270711": {
+    "source_sha256": "25b18fbe98d4a1c675c0cab3f2273940cb33615a09599761dfe4e84b87a543bc",
+    "draft": "F<common/mlutils>",
+    "status": "locally_compared"
+  },
+  "44270713": {
+    "source_sha256": "70d9e59c929e300e98234ee5f8d40dd7f2f4c351a569d8057791aa0447b3e464",
+    "draft": "F<common/mlvisit>",
+    "status": "locally_compared"
+  },
+  "44270715": {
+    "source_sha256": "01b3f40dc3d058cfc2b4704110e63211998e47429a28f63770d712b7b891a5b3",
+    "draft": "F<common/mlxml>",
+    "status": "locally_compared"
   }
 }
