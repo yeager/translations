@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:84985ff7935b213cc7b33161dc47d4ee:l:sv",
+    "source": "The type object for proxies of objects which are not callable.",
+    "previous": "Typobjektet för proxies av objekt som inte är anropsbara.",
+    "proposal": "Typobjektet för proxyobjekt av objekt som inte är anropsbara.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:d1be7d2c2a3e2ec453f0a6d1001920fa:l:sv",
+    "source": "The type object for proxies of callable objects.",
+    "previous": "Typobjektet för proxyer av anropsbara objekt.",
+    "proposal": "Typobjektet för proxyer av anropsbara objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:565678de34518a92bc62f486ade6833e:l:sv",
+    "source": "Sequence containing all the type objects for proxies.  This can make it simpler to test if an object is a proxy without being dependent on naming both proxy types.",
+    "previous": "Sekvens som innehåller alla typobjekt för proxy.  Detta kan göra det enklare att testa om ett objekt är en proxy utan att vara beroende av att namnge båda proxytyperna.",
+    "proposal": "Sekvens som innehåller alla typobjekt för proxy.  Detta kan göra det enklare att testa om ett objekt är en proxy utan att vara beroende av att namnge båda proxytyperna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:e0b3d6b964b262f4154715544c82ff04:l:sv",
+    "source": ":pep:`205` - Weak References",
+    "previous": ":pep:`205` - Svaga referenser",
+    "proposal": ":pep:`205` - Svaga referenser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:3dd51abb44b4616172eadba7e26371d4:l:sv",
+    "source": "The proposal and rationale for this feature, including links to earlier implementations and information about similar features in other languages.",
+    "previous": "Förslaget och motiveringen till den här funktionen, inklusive länkar till tidigare implementeringar och information om liknande funktioner i andra språk.",
+    "proposal": "Förslaget och motiveringen till den här funktionen, inklusive länkar till tidigare implementeringar och information om liknande funktioner i andra språk.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:6343e20fd1e4d5255184c180cd64828d:l:sv",
+    "source": "Weak Reference Objects",
+    "previous": "Svaga referensobjekt",
+    "proposal": "Svaga referensobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:caa850e5da50bf301543768909232ed9:l:sv",
+    "source": "Weak reference objects have no methods and no attributes besides :attr:`ref.__callback__`. A weak reference object allows the referent to be obtained, if it still exists, by calling it:",
+    "previous": "Svaga referensobjekt har inga metoder och inga attribut förutom :attr:`ref.__callback__`. Ett svagt referensobjekt gör att referenten kan erhållas, om den fortfarande finns, genom att anropa det:",
+    "proposal": "Svaga referensobjekt har inga metoder och inga attribut förutom :attr:`ref.__callback__`. Ett svagt referensobjekt gör att referenten kan erhållas, om den fortfarande finns, genom att anropa det:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:ca615c944cc09bc660ff44c376c68054:l:sv",
+    "source": "If the referent no longer exists, calling the reference object returns :const:`None`:",
+    "previous": "Om referenten inte längre finns, returneras :const:`None` när referensobjektet anropas:",
+    "proposal": "Om referenten inte längre finns, returneras :const:`None` när referensobjektet anropas:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:cd9d87e8fd472ad8eb653edb50a82221:l:sv",
+    "source": "Testing that a weak reference object is still live should be done using the expression ``ref() is not None``.  Normally, application code that needs to use a reference object should follow this pattern::",
+    "previous": "Testning av att ett svagt referensobjekt fortfarande är aktivt bör göras med hjälp av uttrycket ``ref() is not None``.  Normalt bör applikationskod som behöver använda ett referensobjekt följa detta mönster::",
+    "proposal": "Testning av att ett svagt referensobjekt fortfarande är aktivt bör göras med hjälp av uttrycket ``ref() is not None``.  Normalt bör applikationskod som behöver använda ett referensobjekt följa detta mönster::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:f29c112296ab41d8417dd87c75588d05:l:sv",
+    "source": "# r is a weak reference object\no = r()\nif o is None:\n    # referent has been garbage collected\n    print(\"Object has been deallocated; can't frobnicate.\")\nelse:\n    print(\"Object is still live!\")\n    o.do_something_useful()",
+    "previous": "# r är ett svagt referensobjekt\no = r()\nom o är None:\n    # referensen har blivit skräpinsamlad\n    print(\"Objektet har avallokerats; kan inte frobnisera.\")\nelse:\n    print(\"Objektet är fortfarande levande!\")\n    o.gör_något_nyttigt()",
+    "proposal": "# r är ett svagt referensobjekt\no = r()\nif o is None:\n    # referenten har samlats in\n    print(\"Object has been deallocated; can't frobnicate.\")\nelse:\n    print(\"Object is still live!\")\n    o.do_something_useful()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:75b5ea76e34544ec6657135299428b65:l:sv",
+    "source": "Using a separate test for \"liveness\" creates race conditions in threaded applications; another thread can cause a weak reference to become invalidated before the weak reference is called; the idiom shown above is safe in threaded applications as well as single-threaded applications.",
+    "previous": "Att använda ett separat test för \"liveness\" skapar tävlingsförhållanden i gängade applikationer; en annan tråd kan orsaka att en svag referens blir ogiltig innan den svaga referensen anropas; idiomet som visas ovan är säkert i gängade applikationer såväl som i enkeltrådade applikationer.",
+    "proposal": "Att använda ett separat test för ”livslängd” skapar tävlingsförhållanden i flertrådade applikationer; en annan tråd kan orsaka att en svag referens blir ogiltig innan den svaga referensen anropas; idiomet som visas ovan är säkert i flertrådade applikationer såväl som i entrådade applikationer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:0831c49e79e43ac3dd52c85bb1825c9a:l:sv",
+    "source": "Specialized versions of :class:`ref` objects can be created through subclassing. This is used in the implementation of the :class:`WeakValueDictionary` to reduce the memory overhead for each entry in the mapping.  This may be most useful to associate additional information with a reference, but could also be used to insert additional processing on calls to retrieve the referent.",
+    "previous": "Specialiserade versioner av :class:`ref`\\-objekt kan skapas genom subklassning. Detta används i implementeringen av :class:`WeakValueDictionary` för att minska minneskostnaden för varje post i mappningen.  Detta kan vara mest användbart för att associera ytterligare information med en referens, men kan också användas för att infoga ytterligare bearbetning vid anrop för att hämta referensen.",
+    "proposal": "Specialiserade versioner av :class:`ref`\\-objekt kan skapas genom subklassning. Detta används i implementeringen av :class:`WeakValueDictionary` för att minska minneskostnaden för varje post i mappningen.  Detta kan vara mest användbart för att associera ytterligare information med en referens, men kan också användas för att infoga ytterligare bearbetning vid anrop för att hämta referenten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:3e7fd83791699025553052c61c566416:l:sv",
+    "source": "This example shows how a subclass of :class:`ref` can be used to store additional information about an object and affect the value that's returned when the referent is accessed::",
+    "previous": "Detta exempel visar hur en subklass av :class:`ref` kan användas för att lagra ytterligare information om ett objekt och påverka det värde som returneras när referenten anropas::",
+    "proposal": "Detta exempel visar hur en subklass av :class:`ref` kan användas för att lagra ytterligare information om ett objekt och påverka det värde som returneras när referenten anropas::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:4fa3c656ad557f47fb417f7561254539:l:sv",
+    "source": "import weakref\n\nclass ExtendedRef(weakref.ref):\n    def __init__(self, ob, callback=None, /, **annotations):\n        super().__init__(ob, callback)\n        self.__counter = 0\n        for k, v in annotations.items():\n            setattr(self, k, v)\n\n    def __call__(self):\n        \"\"\"Return a pair containing the referent and the number of\n        times the reference has been called.\n        \"\"\"\n        ob = super().__call__()\n        if ob is not None:\n            self.__counter += 1\n            ob = (ob, self.__counter)\n        return ob",
+    "previous": "import weakref\n\nclass ExtendedRef(weakref.ref):\n    def __init__(self, ob, callback=None, /, **annotations):\n        super().__init__(ob, callback)\n        self.__counter = 0\n        for k, v in annotations.items():\n            setattr(self, k, v)\n\n    def __call__(self):\n        \"\"\"Return a pair containing the referent and the number of\n        times the reference has been called.\n        \"\"\"\n        ob = super().__call__()\n        if ob is not None:\n            self.__counter += 1\n            ob = (ob, self.__counter)\n        return ob",
+    "proposal": "import weakref\n\nclass ExtendedRef(weakref.ref):\n    def __init__(self, ob, callback=None, /, **annotations):\n        super().__init__(ob, callback)\n        self.__counter = 0\n        for k, v in annotations.items():\n            setattr(self, k, v)\n\n    def __call__(self):\n        \"\"\"Return a pair containing the referent and the number of\n        times the reference has been called.\n        \"\"\"\n        ob = super().__call__()\n        if ob is not None:\n            self.__counter += 1\n            ob = (ob, self.__counter)\n        return ob",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:81eeab9506186e2dca8faefa78d54067:l:sv",
+    "source": "Example",
+    "previous": "Exempel",
+    "proposal": "Exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:c60fd2e169223a06e2cc701720cea4f6:l:sv",
+    "source": "This simple example shows how an application can use object IDs to retrieve objects that it has seen before.  The IDs of the objects can then be used in other data structures without forcing the objects to remain alive, but the objects can still be retrieved by ID if they do.",
+    "previous": "Detta enkla exempel visar hur en applikation kan använda objekt-ID:n för att hämta objekt som den har sett förut.  Objektens ID:n kan sedan användas i andra datastrukturer utan att objekten tvingas leva vidare, men om de gör det kan de ändå hämtas via ID.",
+    "proposal": "Detta enkla exempel visar hur en applikation kan använda objekt-ID:n för att hämta objekt som den har sett förut.  Objektens ID:n kan sedan användas i andra datastrukturer utan att objekten tvingas leva vidare, men om de gör det kan de ändå hämtas via ID.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:5249de6126f39bbbeb0d3dc530f61604:l:sv",
+    "source": "import weakref\n\n_id2obj_dict = weakref.WeakValueDictionary()\n\ndef remember(obj):\n    oid = id(obj)\n    _id2obj_dict[oid] = obj\n    return oid\n\ndef id2obj(oid):\n    return _id2obj_dict[oid]",
+    "previous": "import weakref\n\n_id2obj_dict = weakref.WeakValueDictionary()\n\ndef remember(obj):\n    oid = id(obj)\n    _id2obj_dict[oid] = obj\n    return oid\n\ndef id2obj(oid):\n    return _id2obj_dict[oid]",
+    "proposal": "import weakref\n\n_id2obj_dict = weakref.WeakValueDictionary()\n\ndef remember(obj):\n    oid = id(obj)\n    _id2obj_dict[oid] = obj\n    return oid\n\ndef id2obj(oid):\n    return _id2obj_dict[oid]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:e179281b91c878db6fadde328e43f1ce:l:sv",
+    "source": "Finalizer Objects",
+    "previous": "Finalizer-objekt",
+    "proposal": "Finalizer-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:c23f46bee52253f38126c371469e8a92:l:sv",
+    "source": "The main benefit of using :class:`finalize` is that it makes it simple to register a callback without needing to preserve the returned finalizer object.  For instance",
+    "previous": "Den största fördelen med att använda :class:`finalize` är att det gör det enkelt att registrera en callback utan att behöva bevara det returnerade finalizer-objektet.  Exempelvis",
+    "proposal": "Den största fördelen med att använda :class:`finalize` är att det gör det enkelt att registrera en callback utan att behöva bevara det returnerade finalizer-objektet.  Exempelvis",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:397fbc82b79254ba70c91a699f59cd97:l:sv",
+    "source": "The finalizer can be called directly as well.  However the finalizer will invoke the callback at most once.",
+    "previous": "Finalizer kan också anropas direkt.  Finalizern kommer dock att anropa callbacken högst en gång.",
+    "proposal": "En slutförare kan också anropas direkt. Den anropar dock återanropsfunktionen högst en gång.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:9d76a8287df4a122ca301b28e191c2c1:l:sv",
+    "source": "You can unregister a finalizer using its :meth:`~finalize.detach` method.  This kills the finalizer and returns the arguments passed to the constructor when it was created.",
+    "previous": "Du kan avregistrera en finalizer med hjälp av dess :meth:`~finalize.detach`\\-metod.  Detta dödar finalizern och returnerar de argument som skickades till konstruktören när den skapades.",
+    "proposal": "Du kan avregistrera en slutförare med hjälp av dess :meth:`~finalize.detach`\\-metod.  Detta dödar slutföraren och returnerar de argument som skickades till konstruktören när den skapades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:417259a4411024d138c0313fcf5a0794:l:sv",
+    "source": "Unless you set the :attr:`~finalize.atexit` attribute to :const:`False`, a finalizer will be called when the program exits if it is still alive.  For instance",
+    "previous": "Om du inte sätter attributet :attr:`~finalize.atexit` till :const:`False`, kommer en finalizer att anropas när programmet avslutas om det fortfarande är vid liv.  Exempelvis",
+    "proposal": "Om du inte sätter attributet :attr:`~finalize.atexit` till :const:`False`, kommer en finalizer att anropas när programmet avslutas om det fortfarande är vid liv.  Exempelvis",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:bb74d2b5b42d6bf3a9e934083c43d4a1:l:sv",
+    "source": ">>> obj = Object()\n>>> weakref.finalize(obj, print, \"obj dead or exiting\")\n<finalize object at ...; for 'Object' at ...>\n>>> exit()\nobj dead or exiting",
+    "previous": ">>> obj = Object()\n>>> weakref.finalize(obj, print, \"obj dead or exiting\")\n<finalize object at ...; for 'Object' at ...>\n>>> exit()\nobj dead or exiting",
+    "proposal": ">>> obj = Object()\n>>> weakref.finalize(obj, print, \"obj dead or exiting\")\n<finalize object at ...; for 'Object' at ...>\n>>> exit()\nobj dead or exiting",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:5f20919cbacb9ae2055e479ea52e5459:l:sv",
+    "source": "Comparing finalizers with :meth:`~object.__del__` methods",
+    "previous": "Jämförelse av finalizers med :meth:`~object.__del__`\\-metoder",
+    "proposal": "Jämförelse av slutförare med :meth:`~object.__del__`\\-metoder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:d1a21d9d010cfebe71a6670745cad7ff:l:sv",
+    "source": "Suppose we want to create a class whose instances represent temporary directories.  The directories should be deleted with their contents when the first of the following events occurs:",
+    "previous": "Antag att vi vill skapa en klass vars instanser representerar tillfälliga kataloger.  Katalogerna ska raderas med sitt innehåll när den första av följande händelser inträffar:",
+    "proposal": "Antag att vi vill skapa en klass vars instanser representerar tillfälliga kataloger.  Katalogerna ska raderas med sitt innehåll när den första av följande händelser inträffar:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:db207250a4c2513c6ed4519fb0ebb2a8:l:sv",
+    "source": "the object is garbage collected,",
+    "previous": "objektet är skräpinsamlat,",
+    "proposal": "objektet samlas in,",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:d2d34d3fe947c8eac736738ccb758e4e:l:sv",
+    "source": "the object's :meth:`!remove` method is called, or",
+    "previous": "objektets :meth:`!remove`\\-metod anropas, eller",
+    "proposal": "objektets :meth:`!remove`\\-metod anropas, eller",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:0ff72cbf265d429e48973beb90837c9a:l:sv",
+    "source": "the program exits.",
+    "previous": "avslutas programmet.",
+    "proposal": "programmet avslutas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:b36702504bb11d17205838f9739e8c7e:l:sv",
+    "source": "We might try to implement the class using a :meth:`~object.__del__` method as follows::",
+    "previous": "Vi kan försöka implementera klassen med hjälp av en :meth:`~object.__del__`\\-metod enligt följande::",
+    "proposal": "Vi kan försöka implementera klassen med hjälp av en :meth:`~object.__del__`\\-metod enligt följande::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:570acc0629e69c491f27bcbe6c04558a:l:sv",
+    "source": "class TempDir:\n    def __init__(self):\n        self.name = tempfile.mkdtemp()\n\n    def remove(self):\n        if self.name is not None:\n            shutil.rmtree(self.name)\n            self.name = None\n\n    @property\n    def removed(self):\n        return self.name is None\n\n    def __del__(self):\n        self.remove()",
+    "previous": "class TempDir:\n    def __init__(self):\n        self.name = tempfile.mkdtemp()\n\n    def remove(self):\n        if self.name is not None:\n            shutil.rmtree(self.name)\n            self.name = None\n\n    @property\n    def removed(self):\n        return self.name is None\n\n    def __del__(self):\n        self.remove()",
+    "proposal": "class TempDir:\n    def __init__(self):\n        self.name = tempfile.mkdtemp()\n\n    def remove(self):\n        if self.name is not None:\n            shutil.rmtree(self.name)\n            self.name = None\n\n    @property\n    def removed(self):\n        return self.name is None\n\n    def __del__(self):\n        self.remove()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:1580e0a1691ac901efddaca88c3e274d:l:sv",
+    "source": "A more robust alternative can be to define a finalizer which only references the specific functions and objects that it needs, rather than having access to the full state of the object::",
+    "previous": "Ett mer robust alternativ kan vara att definiera en finalizer som bara refererar till de specifika funktioner och objekt som den behöver, i stället för att ha tillgång till objektets fullständiga tillstånd:",
+    "proposal": "Ett mer robust alternativ kan vara att definiera en slutförare som bara refererar till de specifika funktioner och objekt som den behöver, i stället för att ha tillgång till objektets fullständiga tillstånd:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:5b38b1831a47789b5573e8b15254adb7:l:sv",
+    "source": "class TempDir:\n    def __init__(self):\n        self.name = tempfile.mkdtemp()\n        self._finalizer = weakref.finalize(self, shutil.rmtree, self.name)\n\n    def remove(self):\n        self._finalizer()\n\n    @property\n    def removed(self):\n        return not self._finalizer.alive",
+    "previous": "class TempDir:\n    def __init__(self):\n        self.name = tempfile.mkdtemp()\n        self._finalizer = weakref.finalize(self, shutil.rmtree, self.name)\n\n    def remove(self):\n        self._finalizer()\n\n    @property\n    def removed(self):\n        return not self._finalizer.alive",
+    "proposal": "class TempDir:\n    def __init__(self):\n        self.name = tempfile.mkdtemp()\n        self._finalizer = weakref.finalize(self, shutil.rmtree, self.name)\n\n    def remove(self):\n        self._finalizer()\n\n    @property\n    def removed(self):\n        return not self._finalizer.alive",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:f9a675ff2c174d026bb0476bf27ce9ce:l:sv",
+    "source": "Defined like this, our finalizer only receives a reference to the details it needs to clean up the directory appropriately. If the object never gets garbage collected the finalizer will still be called at exit.",
+    "previous": "Definierad på det här sättet får vår finalizer bara en referens till de detaljer den behöver för att städa upp katalogen på lämpligt sätt. Om objektet aldrig blir skräpinsamlat kommer finalizern fortfarande att anropas vid avslut.",
+    "proposal": "Definierad på det här sättet får vår finalizer bara en referens till de detaljer den behöver för att städa upp katalogen på lämpligt sätt. Om objektet aldrig blir skräpinsamlat kommer finalizern fortfarande att anropas vid avslut.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:8fff79bd9acf1b8b7664f8cfcbc0be0b:l:sv",
+    "source": "The other advantage of weakref based finalizers is that they can be used to register finalizers for classes where the definition is controlled by a third party, such as running code when a module is unloaded::",
+    "previous": "Den andra fördelen med weakref-baserade finalizers är att de kan användas för att registrera finalizers för klasser där definitionen styrs av en tredje part, t.ex. att köra kod när en modul avlastas:",
+    "proposal": "Den andra fördelen med slutförare baserade på weakref är att de kan användas för att registrera slutförare för klasser där definitionen styrs av en tredje part, t.ex. att köra kod när en modul avlastas:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:dc3328152cad99ccb0cf304017add841:l:sv",
+    "source": "import weakref, sys\ndef unloading_module():\n    # implicit reference to the module globals from the function body\nweakref.finalize(sys.modules[__name__], unloading_module)",
+    "previous": "import weakref, sys\ndef unloading_module():\n    # implicit referens till modulens globaler från funktionskroppen\nweakref.finalize(sys.modules[__name__], unloading_module)",
+    "proposal": "import weakref, sys\ndef unloading_module():\n    # implicit referens till modulens globaler från funktionskroppen\nweakref.finalize(sys.modules[__name__], unloading_module)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--weakref:s:d683b56ab633000e235fe6c6206a339a:l:sv",
+    "source": "If you create a finalizer object in a daemonic thread just as the program exits then there is the possibility that the finalizer does not get called at exit.  However, in a daemonic thread :func:`atexit.register`, ``try: ... finally: ...`` and ``with: ...`` do not guarantee that cleanup occurs either.",
+    "previous": "Om du skapar ett finalizer-objekt i en daemonisk tråd precis när programmet avslutas finns det en möjlighet att finalizern inte anropas vid avslutningen.  Men i en daemonisk tråd :func:`atexit.register`, ``try: ... finally: ...`` och ``with: ...`` inte heller garantera att upprensning sker.",
+    "proposal": "Om du skapar ett slutförarobjekt i en daemontråd precis när programmet avslutas finns det en möjlighet att slutföraren inte anropas vid avslutningen.  Men i en daemontråd :func:`atexit.register`, ``try: ... finally: ...`` och ``with: ...`` inte heller garantera att upprensning sker.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--webbrowser:s:c8335a71a9af239606256631f34f9bda:l:sv",
+    "source": ":mod:`!webbrowser` --- Convenient web-browser controller",
+    "previous": ":mod:`!webbrowser` --- Bekväm styrning av webbläsare",
+    "proposal": ":mod:`!webbrowser` --- Bekväm styrning av webbläsare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--webbrowser:s:a2a722e2cacdd7be29fc0f39371f4dab:l:sv",
+    "source": "**Source code:** :source:`Lib/webbrowser.py`",
+    "previous": "**Källkod:** :source:`Lib/webbrowser.py`",
+    "proposal": "**Källkod:** :source:`Lib/webbrowser.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--webbrowser:s:ea638aca0f13115adb2a35439ee15e9a:l:sv",
+    "source": "Under Unix, graphical browsers are preferred under X11, but text-mode browsers will be used if graphical browsers are not available or an X11 display isn't available.  If text-mode browsers are used, the calling process will block until the user exits the browser.",
+    "previous": "Under Unix föredras grafiska webbläsare under X11, men webbläsare i textläge kommer att användas om grafiska webbläsare inte är tillgängliga eller om en X11-skärm inte är tillgänglig.  Om webbläsare i textläge används kommer den anropande processen att blockeras tills användaren avslutar webbläsaren.",
+    "proposal": "Under Unix föredras grafiska webbläsare under X11, men webbläsare i textläge kommer att användas om grafiska webbläsare inte är tillgängliga eller om en X11-skärm inte är tillgänglig.  Om webbläsare i textläge används kommer den anropande processen att blockeras tills användaren avslutar webbläsaren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--webbrowser:s:49488508f014af960888540495893a6a:l:sv",
+    "source": "If the environment variable :envvar:`BROWSER` exists, it is interpreted as the :data:`os.pathsep`-separated list of browsers to try ahead of the platform defaults.  When the value of a list part contains the string ``%s``, then it is interpreted as a literal browser command line to be used with the argument URL substituted for ``%s``; if the value is a single word that refers to one of the already registered browsers this browser is added to the front of the search list; if the part does not contain ``%s``, it is simply interpreted as the name of the browser to launch. [1]_",
+    "previous": "Om miljövariabeln :envvar:`BROWSER` finns tolkas den som den :data:`os.pathsep`\\-separerade listan över webbläsare som ska provas före plattformens standardinställningar.  Om värdet på en del av listan innehåller strängen ``%s`` tolkas den som en bokstavlig kommandorad för webbläsaren som ska användas med argumentet URL ersatt med ``%s``; om värdet är ett enda ord som hänvisar till en av de redan registrerade webbläsarna läggs denna webbläsare till längst fram i söklistan; om delen inte innehåller ``%s`` tolkas den helt enkelt som namnet på den webbläsare som ska startas. [1]_",
+    "proposal": "Om miljövariabeln :envvar:`BROWSER` finns tolkas den som den :data:`os.pathsep`\\-separerade listan över webbläsare som ska provas före plattformens standardinställningar.  Om värdet på en del av listan innehåller strängen ``%s`` tolkas den som en bokstavlig kommandorad för webbläsaren som ska användas med argumentet URL ersatt med ``%s``; om värdet är ett enda ord som hänvisar till en av de redan registrerade webbläsarna läggs denna webbläsare till längst fram i söklistan; om delen inte innehåller ``%s`` tolkas den helt enkelt som namnet på den webbläsare som ska startas. [1]_",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
