@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:97b286f0c7cdcdc5e2a5eca7a9e49523:l:sv",
+    "source": "When a name is used in a code block, it is resolved using the nearest enclosing scope.  The set of all such scopes visible to a code block is called the block's :dfn:`environment`.",
+    "previous": "När ett namn används i ett kodblock löses det upp med hjälp av det närmast omgivande scopet.  Uppsättningen av alla sådana scopes som är synliga för ett kodblock kallas blockets :dfn:`environment`.",
+    "proposal": "När ett namn används i ett kodblock löses det upp med hjälp av det närmast omgivande scopet.  Uppsättningen av alla sådana scopes som är synliga för ett kodblock kallas blockets :dfn:`environment`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:8bb961051a2317f9d8a8f217c50b0761:l:sv",
+    "source": "When a name is not found at all, a :exc:`NameError` exception is raised. If the current scope is a function scope, and the name refers to a local variable that has not yet been bound to a value at the point where the name is used, an :exc:`UnboundLocalError` exception is raised. :exc:`UnboundLocalError` is a subclass of :exc:`NameError`.",
+    "previous": "Om ett namn inte hittas alls, uppstår ett :exc:`NameError` undantag. Om det aktuella omfånget är ett funktionsomfång och namnet hänvisar till en lokal variabel som ännu inte har bundits till ett värde vid den punkt där namnet används, kommer ett :exc:`UnboundLocalError` undantag att uppstå. :exc:`UnboundLocalError` är en subklass av :exc:`NameError`.",
+    "proposal": "Om ett namn inte hittas alls, uppstår ett :exc:`NameError` undantag. Om det aktuella omfånget är ett funktionsomfång och namnet hänvisar till en lokal variabel som ännu inte har bundits till ett värde vid den punkt där namnet används, kommer ett :exc:`UnboundLocalError` undantag att uppstå. :exc:`UnboundLocalError` är en subklass av :exc:`NameError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:e6bce5965c2516324c3cf14c353e5dc6:l:sv",
+    "source": "If a name binding operation occurs anywhere within a code block, all uses of the name within the block are treated as references to the current block.  This can lead to errors when a name is used within a block before it is bound.  This rule is subtle.  Python lacks declarations and allows name binding operations to occur anywhere within a code block.  The local variables of a code block can be determined by scanning the entire text of the block for name binding operations. See :ref:`the FAQ entry on UnboundLocalError <faq-unboundlocalerror>` for examples.",
+    "previous": "Om en namnbindningsoperation sker var som helst inom ett kodblock, behandlas alla användningar av namnet inom blocket som referenser till det aktuella blocket.  Detta kan leda till fel när ett namn används inom ett block innan det är bundet.  Denna regel är subtil.  Python saknar deklarationer och tillåter att namnbindning sker var som helst inom ett kodblock.  De lokala variablerna i ett kodblock kan bestämmas genom att skanna hela texten i blocket för namnbindningsoperationer. Se :ref:`FAQ-posten om UnboundLocalError <faq-unboundlocalerror>` för exempel.",
+    "proposal": "Om en namnbindningsoperation sker var som helst inom ett kodblock, behandlas alla användningar av namnet inom blocket som referenser till det aktuella blocket.  Detta kan leda till fel när ett namn används inom ett block innan det är bundet.  Denna regel är subtil.  Python saknar deklarationer och tillåter att namnbindning sker var som helst inom ett kodblock.  De lokala variablerna i ett kodblock kan bestämmas genom att skanna hela texten i blocket för namnbindningsoperationer. Se :ref:`FAQ-posten om UnboundLocalError <faq-unboundlocalerror>` för exempel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:33f920c00c0758451f99883b95000ca5:l:sv",
+    "source": "If the :keyword:`global` statement occurs within a block, all uses of the names specified in the statement refer to the bindings of those names in the top-level namespace.  Names are resolved in the top-level namespace by searching the global namespace, i.e. the namespace of the module containing the code block, and the builtins namespace, the namespace of the module :mod:`builtins`.  The global namespace is searched first.  If the names are not found there, the builtins namespace is searched next. If the names are also not found in the builtins namespace, new variables are created in the global namespace. The global statement must precede all uses of the listed names.",
+    "previous": "Om :keyword:`global`\\-satsen förekommer i ett block, hänvisar alla användningar av de namn som anges i satsen till bindningarna av dessa namn i namnrymden på översta nivån.  Namn löses i namnrymden på översta nivån genom att söka i den globala namnrymden, dvs. namnrymden för den modul som innehåller kodblocket, och namnrymden för inbyggda program, namnrymden för modulen :mod:`builtins`.  Den globala namnrymden genomsöks först.  Om namnen inte hittas där, söks därefter i builtins-namnrymden. Om namnen inte heller hittas i namnrymden för builtins skapas nya variabler i den globala namnrymden. Global-satsen måste föregå alla användningar av de listade namnen.",
+    "proposal": "Om :keyword:`global`\\-satsen förekommer i ett block, hänvisar alla användningar av de namn som anges i satsen till bindningarna av dessa namn i namnrymden på översta nivån.  Namn löses i namnrymden på översta nivån genom att söka i den globala namnrymden, dvs. namnrymden för den modul som innehåller kodblocket, och namnrymden för inbyggda program, namnrymden för modulen :mod:`builtins`.  Den globala namnrymden genomsöks först.  Om namnen inte hittas där, söks därefter i builtins-namnrymden. Om namnen inte heller hittas i namnrymden för builtins skapas nya variabler i den globala namnrymden. Global-satsen måste föregå alla användningar av de listade namnen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:893840f86307c1b6b485900aff5eb7ed:l:sv",
+    "source": "The :keyword:`global` statement has the same scope as a name binding operation in the same block.  If the nearest enclosing scope for a free variable contains a global statement, the free variable is treated as a global.",
+    "previous": "Satsen :keyword:`global` har samma omfattning som en namnbindningsoperation i samma block.  Om det närmaste omslutande området för en fri variabel innehåller en global-sats, behandlas den fria variabeln som en global.",
+    "proposal": "Satsen :keyword:`global` har samma omfattning som en namnbindningsoperation i samma block.  Om det närmaste omslutande området för en fri variabel innehåller en global-sats, behandlas den fria variabeln som en global.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:3d1e4ef7208a63bd1a5037150ffe5122:l:sv",
+    "source": "The :keyword:`nonlocal` statement causes corresponding names to refer to previously bound variables in the nearest enclosing function scope. :exc:`SyntaxError` is raised at compile time if the given name does not exist in any enclosing function scope. :ref:`Type parameters <type-params>` cannot be rebound with the :keyword:`!nonlocal` statement.",
+    "previous": "Satsen :keyword:`nonlocal` gör att motsvarande namn refererar till tidigare bundna variabler i närmaste omslutande funktionsområde. :exc:`SyntaxError` tas upp vid kompilering om det angivna namnet inte finns i något omslutande funktionsområde. :ref:`Type parameters <type-params>` kan inte återbindas med satsen :keyword:`!nonlocal`.",
+    "proposal": "Satsen :keyword:`nonlocal` gör att motsvarande namn refererar till tidigare bundna variabler i närmaste omslutande funktionsområde. :exc:`SyntaxError` tas upp vid kompilering om det angivna namnet inte finns i något omslutande funktionsområde. :ref:`Type parameters <type-params>` kan inte återbindas med satsen :keyword:`!nonlocal`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:b5e809055b001f55222acc9d11e0329c:l:sv",
+    "source": "The namespace for a module is automatically created the first time a module is imported.  The main module for a script is always called :mod:`__main__`.",
+    "previous": "Namnrymden för en modul skapas automatiskt första gången en modul importeras.  Huvudmodulen för ett skript kallas alltid :mod:`__main__`.",
+    "proposal": "Namnrymden för en modul skapas automatiskt första gången en modul importeras.  Huvudmodulen för ett skript kallas alltid :mod:`__main__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:7bed0693ea32e05179494c7b556f531f:l:sv",
+    "source": "Class definition blocks and arguments to :func:`exec` and :func:`eval` are special in the context of name resolution. A class definition is an executable statement that may use and define names. These references follow the normal rules for name resolution with an exception that unbound local variables are looked up in the global namespace. The namespace of the class definition becomes the attribute dictionary of the class. The scope of names defined in a class block is limited to the class block; it does not extend to the code blocks of methods. This includes comprehensions and generator expressions, but it does not include :ref:`annotation scopes <annotation-scopes>`, which have access to their enclosing class scopes. This means that the following will fail::",
+    "previous": "Klassdefinitionsblock och argument till :func:`exec` och :func:`eval` är speciella i samband med namnupplösning. En klassdefinition är en körbar sats som kan använda och definiera namn. Dessa referenser följer de normala reglerna för namnupplösning med undantaget att obundna lokala variabler söks upp i den globala namnrymden. Namnrymden för klassdefinitionen blir klassens attributordbok. Omfattningen av namn som definieras i ett klassblock är begränsad till klassblocket; den omfattar inte metodernas kodblock. Detta inkluderar förståelser och generatoruttryck, men det inkluderar inte :ref:`annotation scopes <annotation-scopes>`, som har tillgång till sina omslutande klassomfång. Detta innebär att följande kommer att misslyckas::",
+    "proposal": "Klassdefinitionsblock och argument till :func:`exec` och :func:`eval` är speciella i samband med namnupplösning. En klassdefinition är en körbar sats som kan använda och definiera namn. Dessa referenser följer de normala reglerna för namnupplösning med undantaget att obundna lokala variabler söks upp i den globala namnrymden. Namnrymden för klassdefinitionen blir klassens attributordbok. Omfattningen av namn som definieras i ett klassblock är begränsad till klassblocket; den omfattar inte metodernas kodblock. Detta inkluderar förståelser och generatoruttryck, men det inkluderar inte :ref:`annotation scopes <annotation-scopes>`, som har tillgång till sina omslutande klassomfång. Detta innebär att följande kommer att misslyckas::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:e211c5983fa45a1ef2064661cce52704:l:sv",
+    "source": "class A:\n    a = 42\n    b = list(a + i for i in range(10))",
+    "previous": "class A:\n    a = 42\n    b = list(a + i for i in range(10))",
+    "proposal": "class A:\n    a = 42\n    b = list(a + i for i in range(10))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:c11ffb7ca2444967c6945243dae281d5:l:sv",
+    "source": "However, the following will succeed::",
+    "previous": "Följande kommer dock att lyckas::",
+    "proposal": "Följande kommer dock att lyckas::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:d82a3236310210425cf5e04d40d67f12:l:sv",
+    "source": "class A:\n    type Alias = Nested\n    class Nested: pass\n\nprint(A.Alias.__value__)  # <type 'A.Nested'>",
+    "previous": "class A:\n    type Alias = Nested\n    class Nested: pass\n\nprint(A.Alias.__value__)  # <type 'A.Nested'>",
+    "proposal": "class A:\n    type Alias = Nested\n    class Nested: pass\n\nprint(A.Alias.__value__)  # <type 'A.Nested'>",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:b5be9b8ab15be8cfbb162c44de5f2d7c:l:sv",
+    "source": "Annotation scopes",
+    "previous": "Omfattningar av anteckningar",
+    "proposal": "Annoteringsräckvidder",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:c0d0a979c569fc7b514428a4d01213b5:l:sv",
+    "source": ":term:`Annotations <annotation>`, :ref:`type parameter lists <type-params>` and :keyword:`type` statements introduce *annotation scopes*, which behave mostly like function scopes, but with some exceptions discussed below.",
+    "previous": ":term:`Annotations <annotation>`, :ref:`type parameter lists <type-params>` och :keyword:`type` introducerar *annotation scopes*, som mestadels beter sig som funktion scopes, men med några undantag som diskuteras nedan.",
+    "proposal": ":term:`Annoteringar <annotation>`, :ref:`typparameterlistor <type-params>` och satser med :keyword:`type` introducerar *annoteringsräckvidder*, som till största delen beter sig som funktionsräckvidder, med några undantag som diskuteras nedan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:4ab8bd98ee4489f76b79a27aa32866aa:l:sv",
+    "source": "Annotation scopes are used in the following contexts:",
+    "previous": "Annotationsscopes används i följande sammanhang:",
+    "proposal": "Annoteringsräckvidder används i följande sammanhang:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:214ac05c43035d460e780c6444c0e4fc:l:sv",
+    "source": ":term:`Function annotations <function annotation>`.",
+    "previous": ":term:`Funktionsannoteringar <function annotation>`.",
+    "proposal": ":term:`Funktionsannoteringar <function annotation>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:429831de05a0d58ac83577a198f7a490:l:sv",
+    "source": ":term:`Variable annotations <variable annotation>`.",
+    "previous": ":term:`Variabelanteckningar <variable annotation>`.",
+    "proposal": ":term:`Variabelannoteringar <variable annotation>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:caad30908efb230e17e1a0133648c567:l:sv",
+    "source": "Type parameter lists for :ref:`generic type aliases <generic-type-aliases>`.",
+    "previous": "Typ-parameterlistor för :ref:`generiska typalias <generic-type-aliases>`.",
+    "proposal": "Typparameterlistor för :ref:`generiska typalias <generic-type-aliases>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:236cfea4a37a202a5a37ea55fa50b628:l:sv",
+    "source": "Type parameter lists for :ref:`generic functions <generic-functions>`. A generic function's annotations are executed within the annotation scope, but its defaults and decorators are not.",
+    "previous": "Typ parameterlistor för :ref:`generiska funktioner <generic-functions>`. En generisk funktions annotationer exekveras inom annotationens scope, men dess standardvärden och dekoratorer gör det inte.",
+    "proposal": "Typparameterlistor för :ref:`generiska funktioner <generic-functions>`. En generisk funktions annoteringar exekveras inom annoteringsräckvidden, men dess standardvärden och dekoratorer gör det inte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:8a775c071ad335b172b8145489e79393:l:sv",
+    "source": "Type parameter lists for :ref:`generic classes <generic-classes>`. A generic class's base classes and keyword arguments are executed within the annotation scope, but its decorators are not.",
+    "previous": "Typ parameterlistor för :ref:`generiska klasser <generic-classes>`. En generisk klass basklasser och nyckelordsargument exekveras inom annotationens scope, men dess dekoratorer gör det inte.",
+    "proposal": "Typparameterlistor för :ref:`generiska klasser <generic-classes>`. En generisk klass basklasser och nyckelordsargument exekveras inom annoteringsräckvidden, men dess dekoratorer gör det inte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:65ce6f9c4d657839411f3ec091afb6f0:l:sv",
+    "source": "The bounds, constraints, and default values for type parameters (:ref:`lazily evaluated <lazy-evaluation>`).",
+    "previous": "Gränser, begränsningar och standardvärden för typparametrar (:ref:`slently evaluated <lazy-evaluation>`).",
+    "proposal": "Gränser, begränsningar och standardvärden för typparametrar (:ref:`utvärderas vid behov <lazy-evaluation>`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:adcd846e2980b129dd0797ecf45cf8fa:l:sv",
+    "source": "The value of type aliases (:ref:`lazily evaluated <lazy-evaluation>`).",
+    "previous": "Värdet av typalias (:ref:`slentrianmässigt utvärderad <lazy-evaluation>`).",
+    "proposal": "Värdet av typalias (:ref:`utvärderas vid behov <lazy-evaluation>`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:57207eb6e18172052ecf8beb0ff8d78e:l:sv",
+    "source": "Annotation scopes differ from function scopes in the following ways:",
+    "previous": "Annotationsscopes skiljer sig från funktionsscopes på följande sätt:",
+    "proposal": "Annoteringsräckvidder skiljer sig från funktionsräckvidder på följande sätt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:7fec496f75eeda87d56e1d7c057c0f4a:l:sv",
+    "source": "Annotation scopes have access to their enclosing class namespace. If an annotation scope is immediately within a class scope, or within another annotation scope that is immediately within a class scope, the code in the annotation scope can use names defined in the class scope as if it were executed directly within the class body. This contrasts with regular functions defined within classes, which cannot access names defined in the class scope.",
+    "previous": "Annotationsscopes har tillgång till sitt omslutande klassnamnrum. Om ett annotationsscope ligger omedelbart inom ett klass-scope, eller inom ett annat annotationsscope som ligger omedelbart inom ett klass-scope, kan koden i annotationsscopet använda namn som definieras i klass-scopet som om den exekverades direkt i klassens kropp. Detta står i kontrast till vanliga funktioner som definieras inom klasser, vilka inte kan komma åt namn som definieras i klassens scope.",
+    "proposal": "Annoteringsräckvidder har tillgång till den omslutande klassens namnrymd. Om en annoteringsräckvidd ligger direkt inom en klassräckvidd, eller inom en annan annoteringsräckvidd som ligger direkt inom en klassräckvidd, kan koden i annoteringsräckvidden använda namn som definierats i klassräckvidden som om den kördes direkt i klasskroppen. Vanliga funktioner som definieras i klasser kan däremot inte komma åt namn som definierats i klassräckvidden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:2196039e66d3adc95ef6ca651cb74473:l:sv",
+    "source": "Expressions in annotation scopes cannot contain :keyword:`yield`, ``yield from``, :keyword:`await`, or :token:`:= <python-grammar:assignment_expression>` expressions. (These expressions are allowed in other scopes contained within the annotation scope.)",
+    "previous": "Uttryck i annotationsscopes kan inte innehålla :keyword:`yield`, ``yield from``, :keyword:`await`, eller :token:`:= <python-grammar:assignment_expression>`\\-uttryck. (Dessa uttryck är tillåtna i andra scopes som ingår i annotationsscopet)",
+    "proposal": "Uttryck i annoteringsräckvidder kan inte innehålla :keyword:`yield`, ``yield from``, :keyword:`await`, eller :token:`:= <python-grammar:assignment_expression>`\\-uttryck. (Dessa uttryck är tillåtna i andra räckvidder som ingår i annoteringsräckvidden)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:30422f56469e42e54dbc1acd294492c2:l:sv",
+    "source": "Names defined in annotation scopes cannot be rebound with :keyword:`nonlocal` statements in inner scopes. This includes only type parameters, as no other syntactic elements that can appear within annotation scopes can introduce new names.",
+    "previous": "Namn som definieras i annotationsscopes kan inte reboundas med :keyword:`nonlocal`\\-satser i inner scopes. Detta gäller endast typparametrar, eftersom inga andra syntaktiska element som kan förekomma inom annotationsscopes kan introducera nya namn.",
+    "proposal": "Namn som definieras i annoteringsräckvidder kan inte bindas om med :keyword:`nonlocal`\\-satser i inre räckvidder. Detta gäller endast typparametrar, eftersom inga andra syntaktiska element som kan förekomma inom annoteringsräckvidder kan introducera nya namn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:ad343b4dbde4d647eb3b3957f462d6fb:l:sv",
+    "source": "While annotation scopes have an internal name, that name is not reflected in the :term:`qualified name` of objects defined within the scope. Instead, the :attr:`~definition.__qualname__` of such objects is as if the object were defined in the enclosing scope.",
+    "previous": "Även om annotationsscopes har ett internt namn, återspeglas inte detta namn i :term:`kvalificerat namn` för objekt som definieras inom scopet. Istället är :attr:`~definition.__qualname__` för sådana objekt som om objektet definierades i det omslutande scopet.",
+    "proposal": "Även om annoteringsräckvidder har ett internt namn, återspeglas inte detta namn i :term:`kvalificerat namn` för objekt som definieras inom räckvidden. I stället är :attr:`~definition.__qualname__` för sådana objekt som om objektet definierades i det omslutande räckvidden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:be7efc69310f1d41d6b8f7290cecfa1e:l:sv",
+    "source": "Annotation scopes were introduced in Python 3.12 as part of :pep:`695`.",
+    "previous": "Annotation scopes introducerades i Python 3.12 som en del av :pep:`695`.",
+    "proposal": "Annoteringsräckvidder introducerades i Python 3.12 som en del av :pep:`695`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:b101ad98c3bb7aa3a6a34f8e96adb2bb:l:sv",
+    "source": "Annotation scopes are also used for type parameter defaults, as introduced by :pep:`696`.",
+    "previous": "Annotation scopes används också för standardvärden för typparametrar, vilket introducerades av :pep:`696`.",
+    "proposal": "Annoteringsräckvidder används också för standardvärden för typparametrar, vilket introducerades av :pep:`696`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:042a769ad2517e215158efdbb1204958:l:sv",
+    "source": "Annotation scopes are now also used for annotations, as specified in :pep:`649` and :pep:`749`.",
+    "previous": "Annotation scopes används nu även för annotationer, enligt specifikationerna i :pep:`649` och :pep:`749`.",
+    "proposal": "Annoteringsräckvidder används nu även för annoteringar, enligt specifikationerna i :pep:`649` och :pep:`749`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:a8e35a6c9b3e5b51ca7bb24761a47801:l:sv",
+    "source": "Lazy evaluation",
+    "previous": "Ledig utvärdering",
+    "proposal": "Utvärdering vid behov",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:1dce53b8e9adf6b30718dedb8e0782a4:l:sv",
+    "source": "Most annotation scopes are *lazily evaluated*. This includes annotations, the values of type aliases created through the :keyword:`type` statement, and the bounds, constraints, and default values of type variables created through the :ref:`type parameter syntax <type-params>`. This means that they are not evaluated when the type alias or type variable is created, or when the object carrying annotations is created. Instead, they are only evaluated when necessary, for example when the ``__value__`` attribute on a type alias is accessed.",
+    "previous": "De flesta annotationsscope utvärderas *slentrianmässigt*. Detta inkluderar annoteringar, värdena för typalias som skapats genom :keyword:`type`\\-satsen och gränser, begränsningar och standardvärden för typvariabler som skapats genom :ref:`type parameter syntax <type-params>`. Detta innebär att de inte utvärderas när typaliaset eller typvariabeln skapas, eller när objektet med annoteringar skapas. Istället utvärderas de bara när det är nödvändigt, till exempel när attributet ``__value__`` på ett typalias används.",
+    "proposal": "De flesta annoteringsräckvidder utvärderas *vid behov*. Detta inkluderar annoteringar, värdena för typalias som skapats genom :keyword:`type`\\-satsen och gränser, begränsningar och standardvärden för typvariabler som skapats genom :ref:`syntaxen för typparametrar <type-params>`. Detta innebär att de inte utvärderas när typaliaset eller typvariabeln skapas, eller när objektet med annoteringar skapas. I stället utvärderas de bara när det är nödvändigt, till exempel när attributet ``__value__`` på ett typalias används.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:03f9e4c691cd0f8d7c84f0704a9f8a03:l:sv",
+    "source": "Example:",
+    "previous": "Exempel:",
+    "proposal": "Exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:6a21536929710cf2bcd4a8cab3c50aa2:l:sv",
+    "source": ">>> type Alias = 1/0\n>>> Alias.__value__\nTraceback (most recent call last):\n  ...\nZeroDivisionError: division by zero\n>>> def func[T: 1/0](): pass\n>>> T = func.__type_params__[0]\n>>> T.__bound__\nTraceback (most recent call last):\n  ...\nZeroDivisionError: division by zero",
+    "previous": ">>> type Alias = 1/0\n>>> Alias.__value__\nTraceback (most recent call last):\n  ...\nZeroDivisionError: division by zero\n>>> def func[T: 1/0](): pass\n>>> T = func.__type_params__[0]\n>>> T.__bound__\nTraceback (most recent call last):\n  ...\nZeroDivisionError: division by zero",
+    "proposal": ">>> type Alias = 1/0\n>>> Alias.__value__\nTraceback (most recent call last):\n  ...\nZeroDivisionError: division by zero\n>>> def func[T: 1/0](): pass\n>>> T = func.__type_params__[0]\n>>> T.__bound__\nTraceback (most recent call last):\n  ...\nZeroDivisionError: division by zero",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:bff78903a236fdaab9eebbc179063f77:l:sv",
+    "source": "Here the exception is raised only when the ``__value__`` attribute of the type alias or the ``__bound__`` attribute of the type variable is accessed.",
+    "previous": "Här utlöses undantaget endast när attributet ``__value__`` för typaliaset eller attributet ``__bound__`` för typvariabeln används.",
+    "proposal": "Här utlöses undantaget endast när attributet ``__value__`` för typaliaset eller attributet ``__bound__`` för typvariabeln används.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:8a4a2f9172780be5757de4c5393d9af0:l:sv",
+    "source": "This behavior is primarily useful for references to types that have not yet been defined when the type alias or type variable is created. For example, lazy evaluation enables creation of mutually recursive type aliases::",
+    "previous": "Detta beteende är främst användbart för referenser till typer som ännu inte har definierats när typaliaset eller typvariabeln skapas. Latent utvärdering gör det till exempel möjligt att skapa ömsesidigt rekursiva typalias::",
+    "proposal": "Detta beteende är främst användbart för referenser till typer som ännu inte har definierats när typaliaset eller typvariabeln skapas. Utvärdering vid behov gör det till exempel möjligt att skapa ömsesidigt rekursiva typalias::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:917404ad94ba8ae6e5279d0228e27247:l:sv",
+    "source": "from typing import Literal\n\ntype SimpleExpr = int | Parenthesized\ntype Parenthesized = tuple[Literal[\"(\"], Expr, Literal[\")\"]]\ntype Expr = SimpleExpr | tuple[SimpleExpr, Literal[\"+\", \"-\"], Expr]",
+    "previous": "from typing import Literal\n\ntype SimpleExpr = int | Parenthesized\ntype Parenthesized = tuple[Literal[\"(\"], Expr, Literal[\")\"]]\ntype Expr = SimpleExpr | tuple[SimpleExpr, Literal[\"+\", \"-\"], Expr]",
+    "proposal": "from typing import Literal\n\ntype SimpleExpr = int | Parenthesized\ntype Parenthesized = tuple[Literal[\"(\"], Expr, Literal[\")\"]]\ntype Expr = SimpleExpr | tuple[SimpleExpr, Literal[\"+\", \"-\"], Expr]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:e3d8f85beb6e1588de5bed7e8f6cdee8:l:sv",
+    "source": "Lazily evaluated values are evaluated in :ref:`annotation scope <annotation-scopes>`, which means that names that appear inside the lazily evaluated value are looked up as if they were used in the immediately enclosing scope.",
+    "previous": "Latent utvärderade värden utvärderas i :ref:`annotation scope <annotation-scopes>`, vilket innebär att namn som förekommer inuti det latent utvärderade värdet slås upp som om de användes i det omedelbart omgivande scopet.",
+    "proposal": "Värden som utvärderas vid behov utvärderas i en :ref:`annoteringsräckvidd <annotation-scopes>`. Namn som förekommer i värdet slås därför upp som om de användes i den direkt omslutande räckvidden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:6ebfc2bd1efb3551bfc694294c9db6a8:l:sv",
+    "source": "Builtins and restricted execution",
+    "previous": "Inbyggnader och begränsat utförande",
+    "proposal": "Inbyggda namn och begränsad exekvering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:fa36424cb695e466617c3a0c6550f41d:l:sv",
+    "source": "Users should not touch ``__builtins__``; it is strictly an implementation detail.  Users wanting to override values in the builtins namespace should :keyword:`import` the :mod:`builtins` module and modify its attributes appropriately.",
+    "previous": "Användare bör inte röra ``__builtins__``; det är enbart en implementationsdetalj.  Användare som vill åsidosätta värden i namnrymden för builtins bör :keyword:`import` modulen :mod:`builtins` och ändra dess attribut på lämpligt sätt.",
+    "proposal": "Användare bör inte röra ``__builtins__``; det är enbart en implementationsdetalj.  Användare som vill åsidosätta värden i namnrymden för builtins bör :keyword:`import` modulen :mod:`builtins` och ändra dess attribut på lämpligt sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--executionmodel:s:d4bd45f687a29bb18ab1ef5bd14d05c5:l:sv",
+    "source": "The builtins namespace associated with the execution of a code block is actually found by looking up the name ``__builtins__`` in its global namespace; this should be a dictionary or a module (in the latter case the module's dictionary is used).  By default, when in the :mod:`__main__` module, ``__builtins__`` is the built-in module :mod:`builtins`; when in any other module, ``__builtins__`` is an alias for the dictionary of the :mod:`builtins` module itself.",
+    "previous": "Namnrymden för inbyggda program som är associerad med exekveringen av ett kodblock hittas genom att slå upp namnet ``__builtins__`` i dess globala namnrymd; detta bör vara en ordbok eller en modul (i det senare fallet används modulens ordbok).  Som standard är ``__builtins__`` den inbyggda modulen :mod:`builtins` när den finns i modulen :mod:`__main__`; när den finns i någon annan modul är ``__builtins__`` ett alias för ordlistan i själva modulen :mod:`builtins`.",
+    "proposal": "Namnrymden för inbyggda program som är associerad med exekveringen av ett kodblock hittas genom att slå upp namnet ``__builtins__`` i dess globala namnrymd; detta bör vara en ordbok eller en modul (i det senare fallet används modulens ordbok).  Som standard är ``__builtins__`` den inbyggda modulen :mod:`builtins` när den finns i modulen :mod:`__main__`; när den finns i någon annan modul är ``__builtins__`` ett alias för ordlistan i själva modulen :mod:`builtins`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
