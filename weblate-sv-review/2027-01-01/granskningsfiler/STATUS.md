@@ -80,3 +80,11 @@ Denna tabell ersätter äldre status för samma projekt ovan. Antalen gäller re
 | lxd | 1 519 / 1 519 | Komplett lxd.po finns i arkivet. Weblate visar att komponenten är automatiskt låst efter misslyckad arkivsammanslagning. 1 518 översättningar väntar på publicering, en matchade redan. |
 | openatv | 9 137 / 9 137 | Alla 9 137 måltexter matchade vid ny återläsning, inklusive rättelser i metrixhd och en normaliserad rad. Kompletta filer finns i arkivet. |
 | freeyourgadget | 6 844 / 6 844 | Senaste återläsning gav 5 901 matchande, 134 ändringsbara och 809 skrivskyddade poster. Hela gadgetbridge-filen köades för import. Importen slutfördes med 134 uppdaterade och 5 901 överhoppade. 809 skrivskyddade förslag finns i granskningsrapporten. Återläsning efter import återstår. |
+
+## Fortsatt kontroll av publicering
+
+| Projekt | Lokal granskning | Senaste publiceringskontroll |
+|---|---:|---|
+| kicad | 37 688 / 37 688 | Kompletta filer i kicad-review-checkpoint.tar.gz. Återläsning efter masterimport gav 15 701/15 717 matchande i master-source, 11 559/11 693 i v10, 9 888/10 124 i v9 och 148/154 i glossary. v10 köades därefter i webbläsaren. v9 nekades eftersom en import redan pågick. Full återläsning återstår. |
+| openwrt | 14 148 / 14 148 | 31 av 32 köade importuppgifter slutfördes med 213 accepterade ändringar. En uppgift misslyckades. 19 komponenter hade ändrats på Weblate och 9 gav HTTP 429. Ny jämförelse och återförsök återstår. |
+| freeyourgadget | 6 844 / 6 844 | Återläsning gav 6 034 matchande och 809 skrivskyddade poster. Se granskningsarkivet. |
