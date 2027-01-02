@@ -5,3 +5,9 @@ Eleven conflicting PRs were rebased locally. manifest.json records original, bas
 The live Power Weblate Swedish QML catalog had 57 untranslated entries. These matched the previously reviewed catalog by exact Qt context and source. Existing live translations were preserved. The full catalog was uploaded using the Weblate API, and all 57 changes were verified by downloading it again. The API returned one cross-component propagation warning. See power-submission.json.
 
 power-focused.po contains the 57 additions. Msgfmt and l10n-lint passed. Svlang, Hunspell Swedish, Swedish TM and Swedish FOSS Terminology outputs are included for review. Automated findings are advisory and do not establish full semantic correctness. The live Audit and Meta-Analysis snapshots are included for subsequent review; they were not modified.
+
+## Audit and Meta-Analysis submissions
+
+Audit had 105 untranslated QML entries and Meta-Analysis initially had 283. After refreshing the live catalog, two Meta-Analysis entries had already been translated. The remaining 281 were submitted. All 105 Audit and 281 Meta-Analysis changes were verified by downloading the live catalogs after import. Existing translations were retained.
+
+Focused catalogs were checked with msgfmt, l10n-lint, svlang, Hunspell Swedish, Swedish TM and Swedish FOSS Terminology. Lint reported zero errors and warnings on the final focused catalogs. Dictionary and terminology matches are advisory. The source-to-target mapping for Meta-Analysis is in prepare-meta.py. The submission helper refuses to overwrite a changed live catalog.
