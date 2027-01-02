@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:3b9a05749182495f231cead840f6fc10:l:sv",
+    "source": "The returned value will be a copy of the result of the call or a proxy to a new shared object -- see documentation for the *method_to_typeid* argument of :meth:`BaseManager.register`.",
+    "previous": "Det returnerade värdet är en kopia av resultatet av anropet eller en proxy till ett nytt delat objekt - se dokumentation för argumentet *method_to_typeid* i :meth:`BaseManager.register`.",
+    "proposal": "Det returnerade värdet är en kopia av resultatet av anropet eller en proxy till ett nytt delat objekt - se dokumentation för argumentet *method_to_typeid* i :meth:`BaseManager.register`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:239d4d065a6e08d5167bbc2b87a21369:l:sv",
+    "source": "Note in particular that an exception will be raised if *methodname* has not been *exposed*.",
+    "previous": "Observera särskilt att ett undantag kommer att uppstå om *methodname* inte har *exposed*.",
+    "proposal": "Det bör särskilt noteras att ett undantag utlöses om *methodname* inte har exponerats med *exposed*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:75d556eab3c34f01b9bc354d54a949a1:l:sv",
+    "source": "An example of the usage of :meth:`_callmethod`:",
+    "previous": "Ett exempel på användning av :meth:`_callmethod`:",
+    "proposal": "Ett exempel på användning av :meth:`_callmethod`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:deb4297e8e767965ee8cfd435f34e789:l:sv",
+    "source": ">>> l = manager.list(range(10))\n>>> l._callmethod('__len__')\n10\n>>> l._callmethod('__getitem__', (slice(2, 7),)) # equivalent to l[2:7]\n[2, 3, 4, 5, 6]\n>>> l._callmethod('__getitem__', (20,))          # equivalent to l[20]\nTraceback (most recent call last):\n...\nIndexError: list index out of range",
+    "previous": ">>> l = manager.list(intervall(10))\n>>> l._callmethod('__len__')\n10\n>>> l._callmethod('__getitem__', (slice(2, 7),)) # likvärdig med l[2:7]\n[2, 3, 4, 5, 6]\n>>> l._callmethod('__getitem__', (20,))          # motsvarar l[20]\nTraceback (senaste anropet senast):\n...\nIndexError: listindex utanför intervallet",
+    "proposal": ">>> l = manager.list(range(10))\n>>> l._callmethod('__len__')\n10\n>>> l._callmethod('__getitem__', (slice(2, 7),)) # equivalent to l[2:7]\n[2, 3, 4, 5, 6]\n>>> l._callmethod('__getitem__', (20,))          # equivalent to l[20]\nTraceback (most recent call last):\n...\nIndexError: list index out of range",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:0451839db1534254598ba0bfb8c89ca7:l:sv",
+    "source": "Return a copy of the referent.",
+    "previous": "Returnera en kopia av referenten.",
+    "proposal": "Returnera en kopia av referenten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:8c8334bb89a646ba2e10b7129052f647:l:sv",
+    "source": "If the referent is unpicklable then this will raise an exception.",
+    "previous": "Om referensen inte är betningsbar kommer detta att leda till ett undantag.",
+    "proposal": "Om referenten inte kan serialiseras med pickle utlöses ett undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:5532dcce4ffa24da498d065aa5bbcac4:l:sv",
+    "source": "Return a representation of the proxy object.",
+    "previous": "Returnerar en representation av proxyobjektet.",
+    "proposal": "Returnerar en representation av proxyobjektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:6aff0359e662a0cd0d477b6011560342:l:sv",
+    "source": "Return the representation of the referent.",
+    "previous": "Returnera representationen av referenten.",
+    "proposal": "Returnera representationen av referenten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:5a969778949561e31b22eef82868c7a1:l:sv",
+    "source": "Cleanup",
+    "previous": "Rensa upp",
+    "proposal": "Rensa upp",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:2a0c0e1b592e9e17df9c41fa690b4f48:l:sv",
+    "source": "A proxy object uses a weakref callback so that when it gets garbage collected it deregisters itself from the manager which owns its referent.",
+    "previous": "Ett proxyobjekt använder ett weakref-callback så att det avregistrerar sig från den manager som äger dess referent när det samlas in.",
+    "proposal": "Ett proxyobjekt använder en weakref-återanropsfunktion för att avregistrera sig från hanteraren som äger dess referent när objektet tas om hand av skräpsamlaren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:96bbc687b076d345d7a9d6a3385c2b4c:l:sv",
+    "source": "A shared object gets deleted from the manager process when there are no longer any proxies referring to it.",
+    "previous": "Ett delat objekt tas bort från managerprocessen när det inte längre finns några proxyer som hänvisar till det.",
+    "proposal": "Ett delat objekt tas bort från hanterarprocessen när inga proxyobjekt längre hänvisar till det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:4fa9c0fdceb0f909e0ccaee2b854052b:l:sv",
+    "source": "Process Pools",
+    "previous": "Processpooler",
+    "proposal": "Processpooler",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:4a9e1fad1dedfceaec41af0bccd85067:l:sv",
+    "source": "One can create a pool of processes which will carry out tasks submitted to it with the :class:`Pool` class.",
+    "previous": "Med klassen :class:`Pool` kan man skapa en pool av processer som utför uppgifter som skickas till den.",
+    "proposal": "Med klassen :class:`Pool` kan man skapa en pool av processer som utför uppgifter som skickas till den.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:d67c91e3edae557a14a3af229840eaf8:l:sv",
+    "source": "A process pool object which controls a pool of worker processes to which jobs can be submitted.  It supports asynchronous results with timeouts and callbacks and has a parallel map implementation.",
+    "previous": "Ett processpoolobjekt som kontrollerar en pool av arbetsprocesser till vilka jobb kan skickas.  Det stöder asynkrona resultat med timeouts och callbacks och har en parallell map-implementering.",
+    "proposal": "Ett processpoolobjekt som styr en pool av arbetsprocesser till vilka jobb kan skickas. Det stöder asynkrona resultat med tidsgränser och återanropsfunktioner och har en parallell implementation av map.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:d8d158162ec3e459e32af12a87d0eefc:l:sv",
+    "source": "*processes* is the number of worker processes to use.  If *processes* is ``None`` then the number returned by :func:`os.process_cpu_count` is used.",
+    "previous": "*processes* är antalet arbetsprocesser som ska användas.  Om *processes* är ``None`` används det antal som returneras av :func:`os.process_cpu_count`.",
+    "proposal": "*processes* är antalet arbetsprocesser som ska användas.  Om *processes* är ``None`` används det antal som returneras av :func:`os.process_cpu_count`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:fe12c74aede557e59813cb2e0c1d6e64:l:sv",
+    "source": "If *initializer* is not ``None`` then each worker process will call ``initializer(*initargs)`` when it starts.",
+    "previous": "Om *initializer* inte är ``None`` kommer varje arbetsprocess att anropa ``initializer(*initargs)`` när den startar.",
+    "proposal": "Om *initializer* inte är ``None`` anropar varje arbetsprocess ``initializer(*initargs)`` när den startar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:a6af35f7148c9fc5078b235a141acdce:l:sv",
+    "source": "*maxtasksperchild* is the number of tasks a worker process can complete before it will exit and be replaced with a fresh worker process, to enable unused resources to be freed. The default *maxtasksperchild* is ``None``, which means worker processes will live as long as the pool.",
+    "previous": "*maxtasksperchild* är antalet uppgifter som en arbetsprocess kan slutföra innan den avslutas och ersätts med en ny arbetsprocess, så att oanvända resurser kan frigöras. Standardvärdet för *maxtasksperchild* är ``None``, vilket innebär att arbetsprocesser kommer att leva lika länge som poolen.",
+    "proposal": "*maxtasksperchild* är antalet uppgifter som en arbetsprocess kan slutföra innan den avslutas och ersätts med en ny arbetsprocess, så att oanvända resurser kan frigöras. Standardvärdet för *maxtasksperchild* är ``None``, vilket innebär att arbetsprocesser kommer att leva lika länge som poolen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:9bd21208845bf779053ca2c2298492a3:l:sv",
+    "source": "Note that the methods of the pool object should only be called by the process which created the pool.",
+    "previous": "Observera att metoderna i poolobjektet endast ska anropas av den process som skapade poolen.",
+    "proposal": "Observera att metoderna i poolobjektet endast ska anropas av den process som skapade poolen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:07aa56eb2bbee831a5aedb332d558047:l:sv",
+    "source": "Note that it is **not correct** to rely on the garbage collector to destroy the pool as CPython does not assure that the finalizer of the pool will be called (see :meth:`object.__del__` for more information).",
+    "previous": "Observera att det är **inte korrekt** att förlita sig på att skräpsamlaren förstör poolen eftersom CPython inte garanterar att poolens finalizer kommer att anropas (se :meth:`object.__del__` för mer information).",
+    "proposal": "Observera att det är **inte korrekt** att förlita sig på att skräpsamlaren förstör poolen eftersom CPython inte garanterar att poolens finalizer kommer att anropas (se :meth:`object.__del__` för mer information).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:7bc43df8ccc7178286b0b871415b99f3:l:sv",
+    "source": "Added the *maxtasksperchild* parameter.",
+    "previous": "Parametern *maxtasksperchild* har lagts till.",
+    "proposal": "Parametern *maxtasksperchild* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:6cc40c035162c05fbb0110c1407eac9d:l:sv",
+    "source": "Added the *context* parameter.",
+    "previous": "Parametern *context* har lagts till.",
+    "proposal": "Parametern *context* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:f0e74659a722d3e84940e0b5ef4220ca:l:sv",
+    "source": "*processes* uses :func:`os.process_cpu_count` by default, instead of :func:`os.cpu_count`.",
+    "previous": "*processes* använder :func:`os.process_cpu_count` som standard, istället för :func:`os.cpu_count`.",
+    "proposal": "*processes* använder :func:`os.process_cpu_count` som standard, istället för :func:`os.cpu_count`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:b31fbcd6c191a3a5f38f9b16bf05adbf:l:sv",
+    "source": "Call *func* with arguments *args* and keyword arguments *kwds*.  It blocks until the result is ready. Given this blocks, :meth:`apply_async` is better suited for performing work in parallel. Additionally, *func* is only executed in one of the workers of the pool.",
+    "previous": "Anropa *func* med argumenten *args* och nyckelordsargumenten *kwds*.  Den blockerar tills resultatet är klart. Med tanke på dessa blockeringar är :meth:`apply_async` bättre lämpad för att utföra arbete parallellt. Dessutom utförs *func* endast i en av poolens arbetare.",
+    "proposal": "Anropa *func* med argumenten *args* och nyckelordsargumenten *kwds*.  Den blockerar tills resultatet är klart. Med tanke på dessa blockeringar är :meth:`apply_async` bättre lämpad för att utföra arbete parallellt. Dessutom utförs *func* endast i en av poolens arbetare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:ecd3dc74d5d59a06c73da4a80b48c559:l:sv",
+    "source": "A variant of the :meth:`apply` method which returns a :class:`~multiprocessing.pool.AsyncResult` object.",
+    "previous": "En variant av metoden :meth:`apply` som returnerar ett :class:`~multiprocessing.pool.AsyncResult`-objekt.",
+    "proposal": "En variant av metoden :meth:`apply` som returnerar ett :class:`~multiprocessing.pool.AsyncResult`-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:3466b4816b01d5cc47b0eda02a5df474:l:sv",
+    "source": "If *callback* is specified then it should be a callable which accepts a single argument.  When the result becomes ready *callback* is applied to it, that is unless the call failed, in which case the *error_callback* is applied instead.",
+    "previous": "Om *callback* specificeras ska det vara en callable som accepterar ett enda argument.  När resultatet är klart används *callback* på det, såvida inte anropet misslyckades, i vilket fall *error_callback* används i stället.",
+    "proposal": "Om *callback* specificeras ska det vara en callable som accepterar ett enda argument.  När resultatet är klart används *callback* på det, såvida inte anropet misslyckades, i vilket fall *error_callback* används i stället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:5009942a8dcb03d785ed3c25f5f3f637:l:sv",
+    "source": "If *error_callback* is specified then it should be a callable which accepts a single argument.  If the target function fails, then the *error_callback* is called with the exception instance.",
+    "previous": "Om *error_callback* anges bör det vara en callable som accepterar ett enda argument.  Om målfunktionen misslyckas anropas *error_callback* med undantagsinstansen.",
+    "proposal": "Om *error_callback* anges bör det vara en callable som accepterar ett enda argument.  Om målfunktionen misslyckas anropas *error_callback* med undantagsinstansen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:257d0f326ea7691ac4ff7968e99a4255:l:sv",
+    "source": "Callbacks should complete immediately since otherwise the thread which handles the results will get blocked.",
+    "previous": "Återkallelser bör slutföras omedelbart eftersom den tråd som hanterar resultaten annars blockeras.",
+    "proposal": "Återanropsfunktioner bör slutföras omedelbart, eftersom tråden som hanterar resultaten annars blockeras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:7f305c8139f981b331d827888ca3114a:l:sv",
+    "source": "A parallel equivalent of the :func:`map` built-in function (it supports only one *iterable* argument though, for multiple iterables see :meth:`starmap`). It blocks until the result is ready.",
+    "previous": "En parallell motsvarighet till den inbyggda funktionen :func:`map` (den stöder dock bara ett *iterable*-argument, för flera iterables se :meth:`starmap`). Den blockerar tills resultatet är klart.",
+    "proposal": "En parallell motsvarighet till den inbyggda funktionen :func:`map` (den stöder dock bara ett *iterable*-argument, för flera iterables se :meth:`starmap`). Den blockerar tills resultatet är klart.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:312b27714aacb583a278e9dd67dceaf8:l:sv",
+    "source": "This method chops the iterable into a number of chunks which it submits to the process pool as separate tasks.  The (approximate) size of these chunks can be specified by setting *chunksize* to a positive integer.",
+    "previous": "Den här metoden delar upp iterabeln i ett antal bitar som den skickar till processpoolen som separata uppgifter.  Den (ungefärliga) storleken på dessa bitar kan anges genom att *chunksize* sätts till ett positivt heltal.",
+    "proposal": "Den här metoden delar upp iterabeln i ett antal bitar som den skickar till processpoolen som separata uppgifter.  Den (ungefärliga) storleken på dessa bitar kan anges genom att *chunksize* sätts till ett positivt heltal.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:82ad59e226561a716826e6c251eb2794:l:sv",
+    "source": "Note that it may cause high memory usage for very long iterables. Consider using :meth:`imap` or :meth:`imap_unordered` with explicit *chunksize* option for better efficiency.",
+    "previous": "Observera att det kan orsaka hög minnesanvändning för mycket långa iterabler. Överväg att använda :meth:`imap` eller :meth:`imap_unordered` med explicit *chunksize*-alternativ för bättre effektivitet.",
+    "proposal": "Observera att det kan orsaka hög minnesanvändning för mycket långa iterabler. Överväg att använda :meth:`imap` eller :meth:`imap_unordered` med explicit *chunksize*-alternativ för bättre effektivitet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:b2a3c70f829aaf5027f5a8128f8e572b:l:sv",
+    "source": "A variant of the :meth:`.map` method which returns a :class:`~multiprocessing.pool.AsyncResult` object.",
+    "previous": "En variant av metoden :meth:`.map` som returnerar ett :class:`~multiprocessing.pool.AsyncResult`-objekt.",
+    "proposal": "En variant av metoden :meth:`.map` som returnerar ett :class:`~multiprocessing.pool.AsyncResult`-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:f9d3464debf77c303b1bdbc27cff3634:l:sv",
+    "source": "The *chunksize* argument is the same as the one used by the :meth:`.map` method.  For very long iterables using a large value for *chunksize* can make the job complete **much** faster than using the default value of ``1``.",
+    "previous": "Argumentet *chunksize* är detsamma som det som används av metoden :meth:`.map`.  För mycket långa iterabler kan ett stort värde för *chunksize* göra att jobbet slutförs **mycket** snabbare än om standardvärdet ``1`` används.",
+    "proposal": "Argumentet *chunksize* är detsamma som det som används av metoden :meth:`.map`.  För mycket långa iterabler kan ett stort värde för *chunksize* göra att jobbet slutförs **mycket** snabbare än om standardvärdet ``1`` används.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:2aa6950199d9d2d98f710ce669c7a775:l:sv",
+    "source": "Also if *chunksize* is ``1`` then the :meth:`!next` method of the iterator returned by the :meth:`imap` method has an optional *timeout* parameter: ``next(timeout)`` will raise :exc:`multiprocessing.TimeoutError` if the result cannot be returned within *timeout* seconds.",
+    "previous": "Även om *chunksize* är ``1`` så har :meth:`!next`-metoden för iteratorn som returneras av :meth:`imap`-metoden en valfri *timeout*-parameter: ``next(timeout)`` kommer att ge upphov till :exc:`multiprocessing.TimeoutError` om resultatet inte kan returneras inom *timeout* sekunder.",
+    "proposal": "Om *chunksize* är ``1`` har dessutom :meth:`!next`-metoden för iteratorn som returneras av :meth:`imap` en valfri *timeout*-parameter: ``next(timeout)`` utlöser :exc:`multiprocessing.TimeoutError` om resultatet inte kan returneras inom *timeout* sekunder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:e2631dd5f39fb6321f22a8cfa556c033:l:sv",
+    "source": "The same as :meth:`imap` except that the ordering of the results from the returned iterator should be considered arbitrary.  (Only when there is only one worker process is the order guaranteed to be \"correct\".)",
+    "previous": "Samma som :meth:`imap` förutom att ordningsföljden på resultaten från den returnerade iteratorn bör betraktas som godtycklig.  (Endast när det bara finns en arbetsprocess garanteras att ordningen är \"korrekt\")",
+    "proposal": "Samma som :meth:`imap` förutom att ordningsföljden på resultaten från den returnerade iteratorn bör betraktas som godtycklig.  (Endast när det bara finns en arbetsprocess garanteras att ordningen är \"korrekt\")",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:49416615b0b775c36e54b98df4242eef:l:sv",
+    "source": "Like :meth:`~multiprocessing.pool.Pool.map` except that the elements of the *iterable* are expected to be iterables that are unpacked as arguments.",
+    "previous": "Som :meth:`~multiprocessing.pool.Pool.map` förutom att elementen i *iterable* förväntas vara iterables som packas upp som argument.",
+    "proposal": "Som :meth:`~multiprocessing.pool.Pool.map`, men elementen i *iterable* förväntas vara iterabler som packas upp till argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:bc8fd1379947ddd9a971f4dc5b74bd4c:l:sv",
+    "source": "Hence an *iterable* of ``[(1,2), (3, 4)]`` results in ``[func(1,2), func(3,4)]``.",
+    "previous": "Därför resulterar en *iterabel* av ``[(1,2), (3,4)]`` i ``[func(1,2), func(3,4)]``.",
+    "proposal": "Därför resulterar en *iterabel* av ``[(1,2), (3,4)]`` i ``[func(1,2), func(3,4)]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:ead46582ee0678a56d74862c72f4a48f:l:sv",
+    "source": "A combination of :meth:`starmap` and :meth:`map_async` that iterates over *iterable* of iterables and calls *func* with the iterables unpacked. Returns a result object.",
+    "previous": "En kombination av :meth:`starmap` och :meth:`map_async` som itererar över *iterable* av iterabler och anropar *func* med iterablerna uppackade. Returnerar ett resultatobjekt.",
+    "proposal": "En kombination av :meth:`starmap` och :meth:`map_async` som itererar över *iterable* av iterabler och anropar *func* med iterablerna uppackade. Returnerar ett resultatobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:f9839aba4e71abec59e0895c622a22f5:l:sv",
+    "source": "Prevents any more tasks from being submitted to the pool.  Once all the tasks have been completed the worker processes will exit.",
+    "previous": "Förhindrar att fler uppgifter skickas till poolen.  När alla uppgifter har slutförts kommer arbetsprocesserna att avslutas.",
+    "proposal": "Förhindrar att fler uppgifter skickas till poolen.  När alla uppgifter har slutförts kommer arbetsprocesserna att avslutas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:716ad77fac69b953cf4d9782a1527950:l:sv",
+    "source": "Stops the worker processes immediately without completing outstanding work.  When the pool object is garbage collected :meth:`terminate` will be called immediately.",
+    "previous": "Stoppar arbetsprocesserna omedelbart utan att slutföra utestående arbete.  När poolobjektet skräpsamlas kommer :meth:`terminate` att anropas omedelbart.",
+    "proposal": "Stoppar arbetsprocesserna omedelbart utan att slutföra utestående arbete.  När poolobjektet skräpsamlas kommer :meth:`terminate` att anropas omedelbart.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:dd903417f969a3b9b10047e5049c4285:l:sv",
+    "source": "Wait for the worker processes to exit.  One must call :meth:`close` or :meth:`terminate` before using :meth:`join`.",
+    "previous": "Vänta på att arbetsprocesserna ska avslutas.  Man måste anropa :meth:`close` eller :meth:`terminate` innan man använder :meth:`join`.",
+    "proposal": "Vänta på att arbetsprocesserna ska avslutas.  Man måste anropa :meth:`close` eller :meth:`terminate` innan man använder :meth:`join`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
