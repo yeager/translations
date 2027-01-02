@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:3681899cb4443eccb0b785ca43aeaf62:l:sv",
+    "source": "Another helpful tool is the :func:`sum` function which helps mitigate loss-of-precision during summation.  It uses extended precision for intermediate rounding steps as values are added onto a running total. That can make a difference in overall accuracy so that the errors do not accumulate to the point where they affect the final total:",
+    "previous": "Ett annat användbart verktyg är funktionen :func:`sum` som hjälper till att minska precisionsförlusten vid summering.  Den använder utökad precision för mellanliggande avrundningssteg när värden läggs till i en löpande totalsumma. Det kan göra skillnad för den totala noggrannheten så att felen inte ackumuleras till den punkt där de påverkar den slutliga totalsumman:",
+    "proposal": "Ett annat användbart verktyg är funktionen :func:`sum` som hjälper till att minska precisionsförlusten vid summering.  Den använder utökad precision för mellanliggande avrundningssteg när värden läggs till i en löpande totalsumma. Det kan göra skillnad för den totala noggrannheten så att felen inte ackumuleras till den punkt där de påverkar den slutliga totalsumman:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:200bfed8020bdf932d34c6cc876c7b6a:l:sv",
+    "source": "The :func:`math.fsum` goes further and tracks all of the \"lost digits\" as values are added onto a running total so that the result has only a single rounding.  This is slower than :func:`sum` but will be more accurate in uncommon cases where large magnitude inputs mostly cancel each other out leaving a final sum near zero:",
+    "previous": ":func:`math.fsum` går längre och spårar alla \"förlorade siffror\" när värden läggs till en löpande summa så att resultatet bara har en enda avrundning.  Detta är långsammare än :func:`sum` men kommer att vara mer exakt i ovanliga fall där stora ingångsvärden mestadels upphäver varandra och ger en slutlig summa nära noll:",
+    "proposal": ":func:`math.fsum` går längre och spårar alla \"förlorade siffror\" när värden läggs till en löpande summa så att resultatet bara har en enda avrundning.  Detta är långsammare än :func:`sum` men kommer att vara mer exakt i ovanliga fall där stora ingångsvärden mestadels upphäver varandra och ger en slutlig summa nära noll:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:259496e2ba6fa279981e6a2baef294e4:l:sv",
+    "source": ">>> arr = [-0.10430216751806065, -266310978.67179024, 143401161448607.16,\n...        -143401161400469.7, 266262841.31058735, -0.003244936839808227]\n>>> float(sum(map(Fraction, arr)))   # Exact summation with single rounding\n8.042173697819788e-13\n>>> math.fsum(arr)                   # Single rounding\n8.042173697819788e-13\n>>> sum(arr)                         # Multiple roundings in extended precision\n8.042178034628478e-13\n>>> total = 0.0\n>>> for x in arr:\n...     total += x                   # Multiple roundings in standard precision\n...\n>>> total                            # Straight addition has no correct digits!\n-0.0051575902860057365",
+    "previous": ">>> arr = [-0.10430216751806065, -266310978.67179024, 143401161448607.16,\n...        -143401161400469.7, 266262841.31058735, -0.003244936839808227]\n>>> float(sum(map(Fraction, arr)))   # Exact summation with single rounding\n8.042173697819788e-13\n>>> math.fsum(arr)                   # Single rounding\n8.042173697819788e-13\n>>> sum(arr)                         # Multiple roundings in extended precision\n8.042178034628478e-13\n>>> total = 0.0\n>>> for x in arr:\n...     total += x                   # Multiple roundings in standard precision\n...\n>>> total                            # Straight addition has no correct digits!\n-0.0051575902860057365",
+    "proposal": ">>> arr = [-0.10430216751806065, -266310978.67179024, 143401161448607.16,\n...        -143401161400469.7, 266262841.31058735, -0.003244936839808227]\n>>> float(sum(map(Fraction, arr)))   # Exact summation with single rounding\n8.042173697819788e-13\n>>> math.fsum(arr)                   # Single rounding\n8.042173697819788e-13\n>>> sum(arr)                         # Multiple roundings in extended precision\n8.042178034628478e-13\n>>> total = 0.0\n>>> for x in arr:\n...     total += x                   # Multiple roundings in standard precision\n...\n>>> total                            # Straight addition has no correct digits!\n-0.0051575902860057365",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:3cadf668235a027df31e3b2a4d19634c:l:sv",
+    "source": "Representation Error",
+    "previous": "Representation Fel",
+    "proposal": "Representationsfel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:179ef0273c1e7c28a8882197e0ae370b:l:sv",
+    "source": "This section explains the \"0.1\" example in detail, and shows how you can perform an exact analysis of cases like this yourself.  Basic familiarity with binary floating-point representation is assumed.",
+    "previous": "I detta avsnitt förklaras exemplet \"0,1\" i detalj och det visas hur du själv kan utföra en exakt analys av fall som detta.  Grundläggande kännedom om binär flyttalsrepresentation förutsätts.",
+    "proposal": "I detta avsnitt förklaras exemplet \"0.1\" i detalj och det visas hur du själv kan utföra en exakt analys av fall som detta.  Grundläggande kännedom om binär flyttalsrepresentation förutsätts.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:3a8ec4cb80981270918054f44f0bc06e:l:sv",
+    "source": ":dfn:`Representation error` refers to the fact that some (most, actually) decimal fractions cannot be represented exactly as binary (base 2) fractions. This is the chief reason why Python (or Perl, C, C++, Java, Fortran, and many others) often won't display the exact decimal number you expect.",
+    "previous": ":dfn:`Representation error` hänvisar till det faktum att vissa (de flesta, faktiskt) decimalfraktioner inte kan representeras exakt som binära (bas 2) fraktioner. Detta är den främsta anledningen till att Python (eller Perl, C, C++, Java, Fortran och många andra) ofta inte visar det exakta decimaltal du förväntar dig.",
+    "proposal": ":dfn:`Representationsfel <Representation error>` hänvisar till det faktum att vissa (de flesta, faktiskt) decimalbråk inte kan representeras exakt som binära bråk (bas 2). Detta är den främsta anledningen till att Python (eller Perl, C, C++, Java, Fortran och många andra) ofta inte visar det exakta decimaltal du förväntar dig.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:cbe6d1372aa101606956458f71d5ac8b:l:sv",
+    "source": "Why is that?  1/10 is not exactly representable as a binary fraction.  Since at least 2000, almost all machines use IEEE 754 binary floating-point arithmetic, and almost all platforms map Python floats to IEEE 754 binary64 \"double precision\" values.  IEEE 754 binary64 values contain 53 bits of precision, so on input the computer strives to convert 0.1 to the closest fraction it can of the form *J*/2**\\ *N* where *J* is an integer containing exactly 53 bits. Rewriting ::",
+    "previous": "Varför är det så?  1/10 är inte exakt representerbar som en binär fraktion.  Sedan åtminstone år 2000 använder nästan alla maskiner IEEE 754 binär aritmetik med flyttal och nästan alla plattformar mappar Python-flottal till IEEE 754 binär64-värden med \"dubbel precision\".  IEEE 754 binary64-värden innehåller 53 bitars precision, så vid inmatning strävar datorn efter att konvertera 0,1 till det närmaste bråket den kan av formen *J*/2**\\ *N* där *J* är ett heltal som innehåller exakt 53 bitar. Omskrivning ::",
+    "proposal": "Varför är det så?  1/10 är inte exakt representerbar som en binär fraktion.  Sedan åtminstone år 2000 använder nästan alla maskiner IEEE 754 binär flyttalsaritmetik och nästan alla plattformar avbildar Pythons flyttal på IEEE 754 binary64-värden med \"dubbel precision\".  IEEE 754 binary64-värden innehåller 53 bitars precision, så vid inmatning strävar datorn efter att konvertera 0.1 till det närmaste bråket den kan av formen *J*/2**\\ *N* där *J* är ett heltal som innehåller exakt 53 bitar. Omskrivet::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:22f31f3cb68bb3f923253307d8511ed6:l:sv",
+    "source": "1 / 10 ~= J / (2**N)",
+    "previous": "1 / 10 ~= J / (2**N)",
+    "proposal": "1 / 10 ~= J / (2**N)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:be67678777edcbc4cc0200e8435936ed:l:sv",
+    "source": "as ::",
+    "previous": "som ::",
+    "proposal": "som ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:5fa391c534e3cf086193f4b38804d254:l:sv",
+    "source": "J ~= 2**N / 10",
+    "previous": "J ~= 2**N / 10",
+    "proposal": "J ~= 2**N / 10",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:552b78850c2307853dd794d82c9f1331:l:sv",
+    "source": "and recalling that *J* has exactly 53 bits (is ``>= 2**52`` but ``< 2**53``), the best value for *N* is 56:",
+    "previous": "och med tanke på att *J* har exakt 53 bitar (är ``>= 2**52`` men ``< 2**53``), är det bästa värdet för *N* 56:",
+    "proposal": "och med tanke på att *J* har exakt 53 bitar (är ``>= 2**52`` men ``< 2**53``), är det bästa värdet för *N* 56:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:f84d1d64932183654548466b1c2875ca:l:sv",
+    "source": "That is, 56 is the only value for *N* that leaves *J* with exactly 53 bits.  The best possible value for *J* is then that quotient rounded:",
+    "previous": "Det vill säga 56 är det enda värdet för *N* som gör att *J* har exakt 53 bitar.  Det bästa möjliga värdet för *J* är då denna kvot avrundad:",
+    "proposal": "Det vill säga 56 är det enda värdet för *N* som gör att *J* har exakt 53 bitar.  Det bästa möjliga värdet för *J* är då denna kvot avrundad:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:05a4359f44b73bdb212121f9b02eee45:l:sv",
+    "source": "Since the remainder is more than half of 10, the best approximation is obtained by rounding up:",
+    "previous": "Eftersom återstoden är mer än hälften av 10 erhålls den bästa approximationen genom att avrunda uppåt:",
+    "proposal": "Eftersom återstoden är mer än hälften av 10 erhålls den bästa approximationen genom att avrunda uppåt:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:5bb9331712570aaada5dbd688f9463c7:l:sv",
+    "source": "Therefore the best possible approximation to 1/10 in IEEE 754 double precision is::",
+    "previous": "Därför är den bästa möjliga approximationen av 1/10 i IEEE 754 dubbel precision::",
+    "proposal": "Därför är den bästa möjliga approximationen av 1/10 i IEEE 754 med dubbel precision::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:11eebc92112d2319bdf1f6f0edbd369b:l:sv",
+    "source": "Dividing both the numerator and denominator by two reduces the fraction to::",
+    "previous": "Genom att dividera både täljaren och nämnaren med två minskar bråket till::",
+    "proposal": "Genom att dividera både täljaren och nämnaren med två förenklas bråket till::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:661760050ca0680598c5bd1b188cc196:l:sv",
+    "source": "Note that since we rounded up, this is actually a little bit larger than 1/10; if we had not rounded up, the quotient would have been a little bit smaller than 1/10.  But in no case can it be *exactly* 1/10!",
+    "previous": "Observera att eftersom vi avrundade uppåt är detta faktiskt lite större än 1/10; om vi inte hade avrundat uppåt skulle kvoten ha varit lite mindre än 1/10.  Men det kan inte i något fall vara *exakt* 1/10!",
+    "proposal": "Observera att eftersom vi avrundade uppåt är detta faktiskt lite större än 1/10; om vi inte hade avrundat uppåt skulle kvoten ha varit lite mindre än 1/10.  Men det kan inte i något fall vara *exakt* 1/10!",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:9c84537e755ffb85a4ee502850d88ea1:l:sv",
+    "source": "So the computer never \"sees\" 1/10:  what it sees is the exact fraction given above, the best IEEE 754 double approximation it can get:",
+    "previous": "Så datorn \"ser\" aldrig 1/10: vad den ser är den exakta fraktionen som anges ovan, den bästa IEEE 754-dubbelapproximationen som den kan få:",
+    "proposal": "Så datorn \"ser\" aldrig 1/10: vad den ser är den exakta bråket som anges ovan, den bästa IEEE 754-approximationen med dubbel precision som den kan få:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:57a10de6f64668bab45518e183e8b7af:l:sv",
+    "source": "If we multiply that fraction by 10\\*\\*55, we can see the value out to 55 decimal digits:",
+    "previous": "Om vi multiplicerar bråket med 10\\*\\*55 kan vi se värdet med 55 decimalers noggrannhet:",
+    "proposal": "Om vi multiplicerar bråket med 10\\*\\*55 kan vi se värdet med 55 decimalers noggrannhet:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:c8cbd4160192d73453063506c1b0ac2d:l:sv",
+    "source": "meaning that the exact number stored in the computer is equal to the decimal value 0.1000000000000000055511151231257827021181583404541015625. Instead of displaying the full decimal value, many languages (including older versions of Python), round the result to 17 significant digits:",
+    "previous": "vilket innebär att det exakta talet som lagras i datorn är lika med decimalvärdet 0,1000000000000000055511151231257827021181583404541015625. Istället för att visa hela decimalvärdet avrundar många språk (inklusive äldre versioner av Python) resultatet till 17 signifikanta siffror:",
+    "proposal": "vilket innebär att det exakta talet som lagras i datorn är lika med decimalvärdet 0.1000000000000000055511151231257827021181583404541015625. Istället för att visa hela decimalvärdet avrundar många språk (inklusive äldre versioner av Python) resultatet till 17 signifikanta siffror:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:4ddf3b5d651918b717008f545940ff9c:l:sv",
+    "source": "The :mod:`fractions` and :mod:`decimal` modules make these calculations easy:",
+    "previous": "Modulerna :mod:`fractions` och :mod:`decimal` gör dessa beräkningar enkla:",
+    "proposal": "Modulerna :mod:`fractions` och :mod:`decimal` gör dessa beräkningar enkla:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--floatingpoint:s:08dd943370cb8a72a57e76545fd06ba3:l:sv",
+    "source": ">>> from decimal import Decimal\n>>> from fractions import Fraction\n\n>>> Fraction.from_float(0.1)\nFraction(3602879701896397, 36028797018963968)\n\n>>> (0.1).as_integer_ratio()\n(3602879701896397, 36028797018963968)\n\n>>> Decimal.from_float(0.1)\nDecimal('0.1000000000000000055511151231257827021181583404541015625')\n\n>>> format(Decimal.from_float(0.1), '.17')\n'0.10000000000000001'",
+    "previous": ">>> from decimal import Decimal\n>>> from fractions import Fraction\n\n>>> Fraction.from_float(0.1)\nFraction(3602879701896397, 36028797018963968)\n\n>>> (0.1).as_integer_ratio()\n(3602879701896397, 36028797018963968)\n\n>>> Decimal.from_float(0.1)\nDecimal('0.1000000000000000055511151231257827021181583404541015625')\n\n>>> format(Decimal.from_float(0.1), '.17')\n'0.10000000000000001'",
+    "proposal": ">>> from decimal import Decimal\n>>> from fractions import Fraction\n\n>>> Fraction.from_float(0.1)\nFraction(3602879701896397, 36028797018963968)\n\n>>> (0.1).as_integer_ratio()\n(3602879701896397, 36028797018963968)\n\n>>> Decimal.from_float(0.1)\nDecimal('0.1000000000000000055511151231257827021181583404541015625')\n\n>>> format(Decimal.from_float(0.1), '.17')\n'0.10000000000000001'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--index:s:c90df5ced06f11cd1e7b4e5704e541ee:l:sv",
+    "source": "The Python Tutorial",
+    "previous": "Python-guiden",
+    "proposal": "Python-handledningen",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--index:s:f83efee5b4dfad5dc562869c62ff6090:l:sv",
+    "source": "This tutorial is designed for *programmers* that are new to the Python language, **not** *beginners* who are new to programming.",
+    "previous": "Denna handledning är utformad för *programmerare* som är nya i Python-språket, **inte** *nybörjare* som är nya i programmering.",
+    "proposal": "Denna handledning är utformad för *programmerare* som är nya i Python-språket, **inte** *nybörjare* som är nya i programmering.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--index:s:e1820efb3fe38ef9f5f3fdbb790d1e15:l:sv",
+    "source": "Python is an easy to learn, powerful programming language. It has efficient high-level data structures and a simple but effective approach to object-oriented programming. Python's elegant syntax and dynamic typing, together with its interpreted nature, make it an ideal language for scripting and rapid application development in many areas on most platforms.",
+    "previous": "Python är ett kraftfullt programmeringsspråk som är lätt att lära sig. Det har effektiva datastrukturer på hög nivå och ett enkelt men effektivt tillvägagångssätt för objektorienterad programmering. Pythons eleganta syntax och dynamiska typning, tillsammans med dess tolkade natur, gör det till ett idealiskt språk för skriptning och snabb applikationsutveckling inom många områden på de flesta plattformar.",
+    "proposal": "Python är ett kraftfullt programmeringsspråk som är lätt att lära sig. Det har effektiva datastrukturer på hög nivå och ett enkelt men effektivt tillvägagångssätt för objektorienterad programmering. Pythons eleganta syntax och dynamiska typning, tillsammans med att det är ett tolkat språk, gör det till ett idealiskt språk för skriptning och snabb applikationsutveckling inom många områden på de flesta plattformar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--index:s:850fd853f3451a4744e8bdd52ab040c6:l:sv",
+    "source": "The Python interpreter and the extensive standard library are freely available in source or binary form for all major platforms from the Python website, https://www.python.org/, and may be freely distributed. The same site also contains distributions of and pointers to many free third party Python modules, programs and tools, and additional documentation.",
+    "previous": "Pythontolken och det omfattande standardbiblioteket finns fritt tillgängliga i källkodsform och binär form för alla större plattformar på Pythons webbplats, https://www.python.org/, och får distribueras fritt. Där finns också paket och länkar till många kostnadsfria Pythonmoduler, program och verktyg från tredje part samt ytterligare dokumentation.",
+    "proposal": "Pythontolken och det omfattande standardbiblioteket finns fritt tillgängliga i källkodsform och binär form för alla större plattformar på Pythons webbplats, https://www.python.org/, och får distribueras fritt. Där finns också paket och länkar till många kostnadsfria Pythonmoduler, program och verktyg från tredje part samt ytterligare dokumentation.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--index:s:90e6d44c2edc939d120707061d129ab2:l:sv",
+    "source": "The Python interpreter is easily extended with new functions and data types implemented in C or C++ (or other languages callable from C). Python is also suitable as an extension language for customizable applications.",
+    "previous": "Python-tolken kan enkelt utökas med nya funktioner och datatyper som implementerats i C eller C++ (eller andra språk som kan anropas från C). Python är också lämpligt som ett tilläggsspråk för anpassningsbara applikationer.",
+    "proposal": "Python-tolken kan enkelt utökas med nya funktioner och datatyper som implementerats i C eller C++ (eller andra språk som kan anropas från C). Python är också lämpligt som ett tilläggsspråk för anpassningsbara applikationer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--index:s:b03a8b721e091b7efe79d02f246d245d:l:sv",
+    "source": "This tutorial introduces the reader informally to the basic concepts and features of the Python language and system. Be aware that it expects you to have a basic understanding of programming in general. It helps to have a Python interpreter handy for hands-on experience, but all examples are self-contained, so the tutorial can be read off-line as well.",
+    "previous": "Denna handledning ger läsaren en informell introduktion till de grundläggande begreppen och funktionerna i Python-språket och Python-systemet. Tänk på att den förväntar sig att du har en grundläggande förståelse för programmering i allmänhet. Det är bra att ha en Python-tolk till hands för praktisk erfarenhet, men alla exempel är fristående, så handledningen kan också läsas offline.",
+    "proposal": "Denna handledning ger läsaren en informell introduktion till de grundläggande begreppen och funktionerna i Python-språket och Python-systemet. Tänk på att den förväntar sig att du har en grundläggande förståelse för programmering i allmänhet. Det är bra att ha en Python-tolk till hands för praktisk erfarenhet, men alla exempel är fristående, så handledningen kan också läsas offline.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--index:s:adccd3d27c8d7fb36f81900e68a5ce4d:l:sv",
+    "source": "This tutorial does not attempt to be comprehensive and cover every single feature, or even every commonly used feature. Instead, it introduces many of Python's most noteworthy features, and will give you a good idea of the language's flavor and style. After reading it, you will be able to read and write Python modules and programs, and you will be ready to learn more about the various Python library modules described in :ref:`library-index`.",
+    "previous": "Denna handledning försöker inte vara heltäckande och täcka varje enskild funktion eller ens varje vanligt förekommande funktion. Istället introducerar den många av Pythons mest anmärkningsvärda funktioner och ger dig en god uppfattning om språkets smak och stil. När du har läst den kommer du att kunna läsa och skriva Python-moduler och -program, och du kommer att vara redo att lära dig mer om de olika Python-biblioteksmodulerna som beskrivs i :ref:`library-index`.",
+    "proposal": "Denna handledning försöker inte vara heltäckande och täcka varje enskild funktion eller ens varje vanligt förekommande funktion. Istället introducerar den många av Pythons mest anmärkningsvärda funktioner och ger dig en god uppfattning om språkets karaktär och stil. När du har läst den kommer du att kunna läsa och skriva Python-moduler och -program, och du kommer att vara redo att lära dig mer om de olika modulerna i Python-biblioteket som beskrivs i :ref:`library-index`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--index:s:84df6cd44e8a320fc6a51bf36bccc6b7:l:sv",
+    "source": "The :ref:`glossary` is also worth going through.",
+    "previous": ":ref:`glossary` är också värt att gå igenom.",
+    "proposal": ":ref:`glossary` är också värt att gå igenom.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:935f3203ddf7fe842334d6b7931ca78e:l:sv",
+    "source": "There are several ways to present the output of a program; data can be printed in a human-readable form, or written to a file for future use. This chapter will discuss some of the possibilities.",
+    "previous": "Det finns flera sätt att presentera utdata från ett program; data kan skrivas ut i en läsbar form eller skrivas till en fil för framtida användning. I detta kapitel diskuteras några av dessa möjligheter.",
+    "proposal": "Det finns flera sätt att presentera utdata från ett program; data kan skrivas ut i en läsbar form eller skrivas till en fil för framtida användning. I detta kapitel diskuteras några av dessa möjligheter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:1b674e29710a253748791029a3d4b584:l:sv",
+    "source": "So far we've encountered two ways of writing values: *expression statements* and the :func:`print` function.  (A third way is using the :meth:`~io.TextIOBase.write` method of file objects; the standard output file can be referenced as ``sys.stdout``. See the Library Reference for more information on this.)",
+    "previous": "Hittills har vi stött på två sätt att skriva värden: *uttryckssatser* och funktionen :func:`print`.  (Ett tredje sätt är att använda metoden :meth:`~io.TextIOBase.write` för filobjekt; standardutdatafilen kan refereras till som ``sys.stdout``. Se biblioteksreferensen för mer information om detta)",
+    "proposal": "Hittills har vi stött på två sätt att skriva värden: *uttryckssatser* och funktionen :func:`print`.  (Ett tredje sätt är att använda metoden :meth:`~io.TextIOBase.write` för filobjekt; filen för standardutdata kan anges som ``sys.stdout``. Se biblioteksreferensen för mer information om detta.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:23239205ca168ba93d2a31199d734a70:l:sv",
+    "source": "Often you'll want more control over the formatting of your output than simply printing space-separated values. There are several ways to format output.",
+    "previous": "Ofta vill du ha mer kontroll över formateringen av dina utdata än att bara skriva ut mellanslagsseparerade värden. Det finns flera sätt att formatera utdata.",
+    "proposal": "Ofta vill du ha mer kontroll över formateringen av dina utdata än att bara skriva ut mellanslagsseparerade värden. Det finns flera sätt att formatera utdata.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:a8868f0756fb0e6b7b7b4d720afb88ec:l:sv",
+    "source": "To use :ref:`formatted string literals <tut-f-strings>`, begin a string with ``f`` or ``F`` before the opening quotation mark or triple quotation mark. Inside this string, you can write a Python expression between ``{`` and ``}`` characters that can refer to variables or literal values.",
+    "previous": "För att använda :ref:`formaterade stränglitteraler <tut-f-strings>`, börja en sträng med ``f`` eller ``F`` före det inledande citattecknet eller trippelcitationstecknet. Inuti denna sträng kan du skriva ett Python-uttryck mellan tecknen ``{`` och ``}`` som kan referera till variabler eller bokstavliga värden.",
+    "proposal": "För att använda :ref:`formaterade stränglitteraler <tut-f-strings>`, börja en sträng med ``f`` eller ``F`` före det inledande citattecknet eller trippelcitationstecknet. Inuti denna sträng kan du skriva ett Python-uttryck mellan tecknen ``{`` och ``}`` som kan referera till variabler eller bokstavliga värden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:56b0813592881b18d1aa627351119a14:l:sv",
+    "source": "The :meth:`str.format` method of strings requires more manual effort.  You'll still use ``{`` and ``}`` to mark where a variable will be substituted and can provide detailed formatting directives, but you'll also need to provide the information to be formatted. In the following code block there are two examples of how to format variables:",
+    "previous": "Metoden :meth:`str.format` för strängar kräver mer manuellt arbete.  Du kommer fortfarande att använda ``{`` och ``}`` för att markera var en variabel ska ersättas och kan ge detaljerade formateringsdirektiv, men du måste också tillhandahålla den information som ska formateras. I följande kodblock finns två exempel på hur man formaterar variabler:",
+    "proposal": "Metoden :meth:`str.format` för strängar kräver mer manuellt arbete.  Du kommer fortfarande att använda ``{`` och ``}`` för att markera var en variabel ska ersättas och kan ge detaljerade formateringsdirektiv, men du måste också tillhandahålla den information som ska formateras. I följande kodblock finns två exempel på hur man formaterar variabler:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:a1794101a30a842c952fd50b35f0aa78:l:sv",
+    "source": "Notice how the ``yes_votes`` are padded with spaces and a negative sign only for negative numbers. The example also prints ``percentage`` multiplied by 100, with 2 decimal places and followed by a percent sign (see :ref:`formatspec` for details).",
+    "previous": "Lägg märke till hur ``yes_votes`` fylls i med mellanslag och ett negativt tecken endast för negativa tal. I exemplet skrivs även ``procent`` ut multiplicerat med 100, med 2 decimaler och följt av ett procenttecken (se :ref:`formatspec` för detaljer).",
+    "proposal": "Lägg märke till hur ``yes_votes`` fylls i med mellanslag och ett negativt tecken endast för negativa tal. I exemplet skrivs även ``percentage`` ut multiplicerat med 100, med 2 decimaler och följt av ett procenttecken (se :ref:`formatspec` för detaljer).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:f2aa946cb45243cffe70c64a8034044a:l:sv",
+    "source": "Finally, you can do all the string handling yourself by using string slicing and concatenation operations to create any layout you can imagine.  The string type has some methods that perform useful operations for padding strings to a given column width.",
+    "previous": "Slutligen kan du göra all stränghantering själv genom att använda strängskärning och konkatenering för att skapa vilken layout du än kan tänka dig.  Strängtypen har några metoder som utför användbara operationer för att fylla ut strängar till en given kolumnbredd.",
+    "proposal": "Slutligen kan du göra all stränghantering själv genom att använda uttag av delsträngar och konkatenering för att skapa vilken layout du än kan tänka dig.  Strängtypen har några metoder som utför användbara operationer för att fylla ut strängar till en given kolumnbredd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:193e2c6d8004ec814e3cec0ce7bd67b9:l:sv",
+    "source": "When you don't need fancy output but just want a quick display of some variables for debugging purposes, you can convert any value to a string with the :func:`repr` or :func:`str` functions.",
+    "previous": "Om du inte behöver några avancerade utdata utan bara vill ha en snabb visning av några variabler för felsökning kan du konvertera valfritt värde till en sträng med funktionerna :func:`repr` eller :func:`str`.",
+    "proposal": "Om du inte behöver några avancerade utdata utan bara vill ha en snabb visning av några variabler för felsökning kan du konvertera valfritt värde till en sträng med funktionerna :func:`repr` eller :func:`str`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:4948b8753015e754aec26fc7e626b2ae:l:sv",
+    "source": "The :func:`str` function is meant to return representations of values which are fairly human-readable, while :func:`repr` is meant to generate representations which can be read by the interpreter (or will force a :exc:`SyntaxError` if there is no equivalent syntax).  For objects which don't have a particular representation for human consumption, :func:`str` will return the same value as :func:`repr`.  Many values, such as numbers or structures like lists and dictionaries, have the same representation using either function.  Strings, in particular, have two distinct representations.",
+    "previous": "Funktionen :func:`str` är tänkt att returnera representationer av värden som är någorlunda läsbara för människor, medan :func:`repr` är tänkt att generera representationer som kan läsas av tolken (eller tvinga fram ett :exc:`SyntaxError` om det inte finns någon motsvarande syntax).  För objekt som inte har en särskild representation för mänsklig konsumtion, kommer :func:`str` att returnera samma värde som :func:`repr`.  Många värden, t.ex. tal eller strukturer som listor och ordböcker, har samma representation med båda funktionerna.  Strängar, i synnerhet, har två olika representationer.",
+    "proposal": "Funktionen :func:`str` är tänkt att returnera representationer av värden som är någorlunda läsbara för människor, medan :func:`repr` är tänkt att generera representationer som kan läsas av tolken (eller tvinga fram ett :exc:`SyntaxError` om det inte finns någon motsvarande syntax).  För objekt som inte har en särskild representation för människor, kommer :func:`str` att returnera samma värde som :func:`repr`.  Många värden, t.ex. tal eller strukturer som listor och ordböcker, har samma representation med båda funktionerna.  Strängar, i synnerhet, har två olika representationer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:6587ba8c98534621b89d1d0f9b1956fc:l:sv",
+    "source": "Some examples::",
+    "previous": "Några exempel::",
+    "proposal": "Några exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:tutorial--inputoutput:s:2534dc53d0b8f193d596415b5ff5ef9c:l:sv",
+    "source": ">>> s = 'Hello, world.'\n>>> str(s)\n'Hello, world.'\n>>> repr(s)\n\"'Hello, world.'\"\n>>> str(1/7)\n'0.14285714285714285'\n>>> x = 10 * 3.25\n>>> y = 200 * 200\n>>> s = 'The value of x is ' + repr(x) + ', and y is ' + repr(y) + '...'\n>>> print(s)\nThe value of x is 32.5, and y is 40000...\n>>> # The repr() of a string adds string quotes and backslashes:\n>>> hello = 'hello, world\\n'\n>>> hellos = repr(hello)\n>>> print(hellos)\n'hello, world\\n'\n>>> # The argument to repr() may be any Python object:\n>>> repr((x, y, ('spam', 'eggs')))\n\"(32.5, 40000, ('spam', 'eggs'))\"",
+    "previous": ">>> s = 'Hello, world.'\n>>> str(s)\n'Hello, world.'\n>>> repr(s)\n\"'Hello, world.'\"\n>>> str(1/7)\n'0.14285714285714285'\n>>> x = 10 * 3.25\n>>> y = 200 * 200\n>>> s = 'The value of x is ' + repr(x) + ', and y is ' + repr(y) + '...'\n>>> print(s)\nThe value of x is 32.5, and y is 40000...\n>>> # The repr() of a string adds string quotes and backslashes:\n>>> hello = 'hello, world\\n'\n>>> hellos = repr(hello)\n>>> print(hellos)\n'hello, world\\n'\n>>> # The argument to repr() may be any Python object:\n>>> repr((x, y, ('spam', 'eggs')))\n\"(32.5, 40000, ('spam', 'eggs'))\"",
+    "proposal": ">>> s = 'Hello, world.'\n>>> str(s)\n'Hello, world.'\n>>> repr(s)\n\"'Hello, world.'\"\n>>> str(1/7)\n'0.14285714285714285'\n>>> x = 10 * 3.25\n>>> y = 200 * 200\n>>> s = 'The value of x is ' + repr(x) + ', and y is ' + repr(y) + '...'\n>>> print(s)\nThe value of x is 32.5, and y is 40000...\n>>> # The repr() of a string adds string quotes and backslashes:\n>>> hello = 'hello, world\\n'\n>>> hellos = repr(hello)\n>>> print(hellos)\n'hello, world\\n'\n>>> # The argument to repr() may be any Python object:\n>>> repr((x, y, ('spam', 'eggs')))\n\"(32.5, 40000, ('spam', 'eggs'))\"",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
