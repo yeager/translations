@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: sssd-docs 2.3.0\n"
 "Report-Msgid-Bugs-To: sssd-devel@redhat.com\n"
 "POT-Creation-Date: 2026-12-21 17:22+0000\n"
-"PO-Revision-Date: 2027-01-02 12:51+0000\n"
+"PO-Revision-Date: 2027-01-02 12:55+0000\n"
 "Last-Translator: Daniel Nylander <po@danielnylander.se>\n"
 "Language-Team: Swedish <https://translate.fedoraproject.org/projects/sssd/sssd-manpage-master/sv/>\n"
 "Language: sv\n"
@@ -1028,6 +1028,42 @@ msgid "Supported values for this option include:"
 msgstr "Värden som stöds för detta alternativ inkluderar:"
 
 #. type: Content of:
+#. <reference><refentry><refsect1><variablelist><varlistentry><listitem><para>
+#: sssd.8.xml:60
+msgid "<emphasis>0</emphasis>: Disable timestamp in the debug messages"
+msgstr ""
+"<emphasis>0</emphasis>: Inaktivera tidsstämpeln i felsökningsmeddelandena"
+
+#. type: Content of:
+#. <reference><refentry><refsect1><variablelist><varlistentry><listitem><para>
+#: sssd.8.xml:73
+msgid ""
+"<emphasis>1</emphasis>: Add microseconds to the timestamp in debug messages"
+msgstr ""
+"<emphasis>1</emphasis>: Lägg till mikrosekunder till tidsstämpeln i "
+"felsökningsmeddelandena"
+
+#. type: Content of:
+#. <reference><refentry><refsect1><variablelist><varlistentry><listitem><para>
+#: sssd.8.xml:92
+msgid ""
+"<emphasis>stderr</emphasis>: Redirect debug messages to standard error "
+"output."
+msgstr ""
+"<emphasis>stderr</emphasis>: Omdirigera felsökningsmeddelanden till "
+"standardfel."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><variablelist><varlistentry><listitem><para>
+#: sssd.8.xml:169
+msgid ""
+"Informs the SSSD to gracefully terminate all of its child processes and then"
+" shut down the monitor."
+msgstr ""
+"Instruerar SSSD att avsluta alla underprocesser ordnat och sedan stänga av "
+"övervakaren."
+
+#. type: Content of:
 #. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
 #: sssd-krb5.5.xml:287
 msgid ""
@@ -1446,6 +1482,17 @@ msgstr ""
 "tjänster som returnerar ett ogiltigt ppolicy-tillägg."
 
 #. type: Content of:
+#. <reference><refentry><refsect1><variablelist><varlistentry><listitem><para>
+#: sssd.8.xml:261
+msgid ""
+"Other codes denote different errors, most probably about missing required "
+"access rights. See SSSD and system logs for details."
+msgstr ""
+"Andra koder anger olika fel, oftast på grund av att nödvändiga "
+"åtkomsträttigheter saknas. Mer information finns i SSSD:s och systemets "
+"loggar."
+
+#. type: Content of:
 #. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
 #: sssd.conf.5.xml:2762
 msgid ""
@@ -1480,6 +1527,19 @@ msgstr ""
 "Observera att 'access_provider = ldap' måste anges för att funktionen ska "
 "fungera. 'ldap_pwd_policy' måste också anges som shadow eller mit_kerberos. "
 "Dessa alternativ fungerar inte med lösenordspolicyer på serversidan."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><variablelist><varlistentry><listitem><para>
+#: sssd.8.xml:211
+msgid ""
+"Tells the SSSD to reschedule the periodic tasks. The internal watchdog sends"
+" this signal to the providers when a clock shift is detected although it can"
+" be sent to any sssd_be process directly."
+msgstr ""
+"Instruerar SSSD att schemalägga om de periodiska uppgifterna. Den interna "
+"övervakningsprocessen skickar signalen till leverantörerna när en "
+"klockändring upptäcks, men den kan även skickas direkt till en valfri "
+"sssd_be-process."
 
 #. type: Content of:
 #. <reference><refentry><refsect1><refsect2><para><variablelist><varlistentry><listitem><para>
@@ -1758,6 +1818,14 @@ msgstr ""
 "Observera: i tidigare versioner av SSSD förväntades denna inställning redan "
 "vara URL-kodad."
 
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-idp.5.xml:336
+msgid ""
+"Note: Scheduled token refreshes are not preserved across restarts of SSSD."
+msgstr ""
+"Observera: schemalagda tokenförnyelser bevaras inte när SSSD startas om."
+
 #. type: Content of: <reference><refentry><refsect1><para><programlisting>
 #: sssd-idp.5.xml:411
 #, no-wrap
@@ -1797,6 +1865,23 @@ msgstr ""
 "idp_id_scope = https://graph.microsoft.com/.default\n"
 "idp_auth_scope = openid profile email\n"
 "idp_auth_user_identifier_attr = onPremisesImmutableId\n"
+
+#. type: Content of: <reference><refentry><refsect1><para>
+#: sssd-idp.5.xml:443
+msgid ""
+"In the hybrid Active Directory and Entra ID example above, "
+"<quote>onPremisesImmutableId</quote> is used during authentication so the "
+"IdP result matches the AD objectGUID UUID stored in the SSSD cache. The "
+"attribute must be requested via <quote>$select</quote> on the Graph userinfo"
+" endpoint and is only populated for users synchronized from Active Directory"
+" with objectGUID as the sourceAnchor."
+msgstr ""
+"I det hybrida exemplet ovan med Active Directory och Entra ID används "
+"<quote>onPremisesImmutableId</quote> vid autentisering så att IdP-resultatet"
+" matchar det UUID för AD-attributet objectGUID som lagras i SSSD-cachen. "
+"Attributet måste begäras via <quote>$select</quote> i Graphs userinfo-"
+"slutpunkt och fylls bara i för användare som synkroniserats från Active "
+"Directory med objectGUID som sourceAnchor."
 
 #. type: Content of: <reference><refentry><refsect1><para>
 #: sssd_krb5_localauth_plugin.8.xml:79
