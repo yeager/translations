@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:8d045d4d267e1e90dd5cb1c24a4024d6:l:sv",
+    "source": "The *context* keyword-only parameter was added. See :pep:`567` for more details.",
+    "previous": "Parametern *context* (endast nyckelord) har lagts till. Se :pep:`567` för mer information.",
+    "proposal": "Parametern *context* (endast nyckelord) har lagts till. Se :pep:`567` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:dc4e5cf5f25a712a9edf6a9e7cff0d17:l:sv",
+    "source": "Most :mod:`asyncio` scheduling functions don't allow passing keyword arguments.  To do that, use :func:`functools.partial`::",
+    "previous": "De flesta :mod:`asyncio`\\-schemaläggningsfunktioner tillåter inte att nyckelordsargument skickas.  För att göra det, använd :func:`functools.partial`::",
+    "proposal": "De flesta :mod:`asyncio`\\-schemaläggningsfunktioner tillåter inte att nyckelordsargument skickas.  För att göra det, använd :func:`functools.partial`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:50b7a88cdd9e5b8db7f1a4d9bbe13056:l:sv",
+    "source": "# will schedule \"print(\"Hello\", flush=True)\"\nloop.call_soon(\n    functools.partial(print, \"Hello\", flush=True))",
+    "previous": "# kommer att schemalägga \"print(\"Hello\", flush=True)\"\nloop.call_soon(\n    functools.partial(print, \"Hello\", flush=True))",
+    "proposal": "# will schedule \"print(\"Hello\", flush=True)\"\nloop.call_soon(\n    functools.partial(print, \"Hello\", flush=True))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:af2adcdc94913ad2f4f823cdafd037c8:l:sv",
+    "source": "Using partial objects is usually more convenient than using lambdas, as asyncio can render partial objects better in debug and error messages.",
+    "previous": "Att använda partiella objekt är vanligtvis mer praktiskt än att använda lambdas, eftersom asyncio kan göra partiella objekt bättre i felsöknings- och felmeddelanden.",
+    "proposal": "Det är oftast smidigare att använda partial-objekt än lambdafunktioner, eftersom asyncio kan återge partial-objekt bättre i felsöknings- och felmeddelanden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:b780b0c0d4c05438c623a138ab421a61:l:sv",
+    "source": "Scheduling delayed callbacks",
+    "previous": "Schemaläggning av fördröjda återuppringningar",
+    "proposal": "Schemaläggning av fördröjda återuppringningar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:d5c642acb73a51e779a1b9b8203e30a5:l:sv",
+    "source": "Event loop provides mechanisms to schedule callback functions to be called at some point in the future.  Event loop uses monotonic clocks to track time.",
+    "previous": "Event loop tillhandahåller mekanismer för att schemalägga callback-funktioner som ska anropas vid någon tidpunkt i framtiden.  Händelseslingan använder monotona klockor för att hålla reda på tiden.",
+    "proposal": "Händelseslingan har mekanismer för att schemalägga återanropsfunktioner vid en framtida tidpunkt. Den använder monotona klockor för att hålla reda på tiden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:6e8779e917250e4bb43a8ac71d30cdfa:l:sv",
+    "source": "Schedule *callback* to be called after the given *delay* number of seconds (can be either an int or a float).",
+    "previous": "Schemalägg *callback* som ska anropas efter det angivna *delay*-antalet sekunder (kan vara antingen ett int eller ett float).",
+    "proposal": "Schemalägg *callback* så att den anropas efter det angivna antalet sekunder i *delay* (ett heltal eller ett flyttal).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:7881ab0083be12fa75a01a059ed5da0f:l:sv",
+    "source": "An instance of :class:`asyncio.TimerHandle` is returned which can be used to cancel the callback.",
+    "previous": "En instans av :class:`asyncio.TimerHandle` returneras som kan användas för att avbryta återuppringningen.",
+    "proposal": "En instans av :class:`asyncio.TimerHandle` returneras. Den kan användas för att avbryta återanropet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:ded265ad755cbfed3766efcd12e807ea:l:sv",
+    "source": "*callback* will be called exactly once.  If two callbacks are scheduled for exactly the same time, the order in which they are called is undefined.",
+    "previous": "*callback* kommer att anropas exakt en gång.  Om två callbacks är schemalagda för exakt samma tid, är ordningen i vilken de anropas odefinierad.",
+    "proposal": "*callback* anropas exakt en gång. Om två återanrop schemaläggs för exakt samma tid är anropsordningen odefinierad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:e242328a3c2cecbd8cb6269275dc4cd3:l:sv",
+    "source": "An optional keyword-only *context* argument allows specifying a custom :class:`contextvars.Context` for the *callback* to run in. The current context is used when no *context* is provided.",
+    "previous": "Ett valfritt argument *context* med endast nyckelord gör det möjligt att ange en anpassad :class:`contextvars.Context` som *callback* ska köras i. Den aktuella kontexten används när ingen *kontext* anges.",
+    "proposal": "Det valfria argumentet *context*, som endast får anges med nyckelord, gör det möjligt att ange en anpassad :class:`contextvars.Context` som *callback* ska köras i. Den aktuella kontexten används om *context* inte anges.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:842938112b303c39359eef380f3bf592:l:sv",
+    "source": "For performance, callbacks scheduled with :meth:`loop.call_later` may run up to one clock-resolution early (see ``time.get_clock_info('monotonic').resolution``).",
+    "previous": "För prestanda kan återanrop som schemalagts med :meth:`loop.call_later` köras upp till en klockupplösning för tidigt (se ``time.get_clock_info('monotonic').resolution``).",
+    "proposal": "Av prestandaskäl kan återanrop som schemalagts med :meth:`loop.call_later` köras upp till en klockupplösning för tidigt (se ``time.get_clock_info('monotonic').resolution``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:d0f7b432cd878136efc3494a6cf7adfd:l:sv",
+    "source": "In Python 3.7 and earlier with the default event loop implementation, the *delay* could not exceed one day. This has been fixed in Python 3.8.",
+    "previous": "I Python 3.7 och tidigare med standardimplementeringen av händelseslingan kunde *fördröjningen* inte överstiga en dag. Detta har åtgärdats i Python 3.8.",
+    "proposal": "I Python 3.7 och tidigare kunde *delay* inte överstiga en dag med standardimplementeringen av händelseslingan. Detta åtgärdades i Python 3.8.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:176e1405f0df4784c5aecd741612f256:l:sv",
+    "source": "Schedule *callback* to be called at the given absolute timestamp *when* (an int or a float), using the same time reference as :meth:`loop.time`.",
+    "previous": "Schemalägg *callback* så att den anropas vid den angivna absoluta tidsstämpeln *when* (en int eller en float), med samma tidsreferens som :meth:`loop.time`.",
+    "proposal": "Schemalägg *callback* så att den anropas vid den angivna absoluta tidsstämpeln *when* (en int eller en float), med samma tidsreferens som :meth:`loop.time`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:324f37f0db8669661ef8ab5929321fce:l:sv",
+    "source": "This method's behavior is the same as :meth:`call_later`.",
+    "previous": "Den här metodens beteende är detsamma som :meth:`call_later`.",
+    "proposal": "Den här metodens beteende är detsamma som :meth:`call_later`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:7ae2bdfb324e551f113c7b0b76e5a66c:l:sv",
+    "source": "For performance, callbacks scheduled with :meth:`loop.call_at` may run up to one clock-resolution early (see ``time.get_clock_info('monotonic').resolution``).",
+    "previous": "För prestanda kan återanrop som schemalagts med :meth:`loop.call_at` köras upp till en klockupplösning för tidigt (se ``time.get_clock_info('monotonic').resolution``).",
+    "proposal": "För prestanda kan återanrop som schemalagts med :meth:`loop.call_at` köras upp till en klockupplösning för tidigt (se ``time.get_clock_info('monotonic').resolution``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:06edc1b759e47cafe751ee74dc8e1699:l:sv",
+    "source": "In Python 3.7 and earlier with the default event loop implementation, the difference between *when* and the current time could not exceed one day.  This has been fixed in Python 3.8.",
+    "previous": "I Python 3.7 och tidigare med standardimplementeringen av händelseslingan kunde skillnaden mellan *when* och aktuell tid inte överstiga en dag.  Detta har åtgärdats i Python 3.8.",
+    "proposal": "I Python 3.7 och tidigare med standardimplementeringen av händelseslingan kunde skillnaden mellan *when* och aktuell tid inte överstiga en dag.  Detta har åtgärdats i Python 3.8.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:8e432d0eeb64a19cf57645f061c34b43:l:sv",
+    "source": "Return the current time, as a :class:`float` value, according to the event loop's internal monotonic clock.",
+    "previous": "Returnerar aktuell tid, som ett :class:`float`\\-värde, enligt händelseslingans interna monotona klocka.",
+    "proposal": "Returnera aktuell tid som ett :class:`float`-värde enligt händelseslingans interna monotona klocka.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:437cfc8218cc24c41ce6b62779fda3a9:l:sv",
+    "source": "The :func:`asyncio.sleep` function.",
+    "previous": "Funktionen :func:`asyncio.sleep`.",
+    "proposal": "Funktionen :func:`asyncio.sleep`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:44cbfeb02fb968fb6f7a728501177866:l:sv",
+    "source": "Create an :class:`asyncio.Future` object attached to the event loop.",
+    "previous": "Skapa ett :class:`asyncio.Future`\\-objekt som är kopplat till händelseslingan.",
+    "proposal": "Skapa ett :class:`asyncio.Future`\\-objekt som är kopplat till händelseslingan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:0fdc3e12af4cc064216cf9f72628b723:l:sv",
+    "source": "This is the preferred way to create Futures in asyncio. This lets third-party event loops provide alternative implementations of the Future object (with better performance or instrumentation).",
+    "previous": "Detta är det föredragna sättet att skapa Futures i asyncio. Detta gör det möjligt för tredjeparts händelseslingor att tillhandahålla alternativa implementeringar av Future-objektet (med bättre prestanda eller instrumentering).",
+    "proposal": "Detta är det rekommenderade sättet att skapa Future-objekt i asyncio. Det gör att händelseslingor från tredje part kan tillhandahålla alternativa implementationer av Future-objektet med bättre prestanda eller instrumentering.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:eb0a8209c28c93c1c26c5da043ef67e0:l:sv",
+    "source": "Schedule the execution of :ref:`coroutine <coroutine>` *coro*. Return a :class:`Task` object.",
+    "previous": "Schemalägg utförandet av :ref:`coroutine <coroutine>` *coro*. Returnerar ett :class:`Task`\\-objekt.",
+    "proposal": "Schemalägg utförandet av :ref:`coroutine <coroutine>` *coro*. Returnerar ett :class:`Task`\\-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:93609e1d2e690ec9a6bc5f2598f24d0c:l:sv",
+    "source": "Third-party event loops can use their own subclass of :class:`Task` for interoperability. In this case, the result type is a subclass of :class:`Task`.",
+    "previous": "Händelseslingor från tredje part kan använda sin egen subklass av :class:`Task` för interoperabilitet. I det här fallet är resultattypen en subklass av :class:`Task`.",
+    "proposal": "Händelseslingor från tredje part kan använda sin egen subklass av :class:`Task` för interoperabilitet. I det här fallet är resultattypen en subklass av :class:`Task`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:4d934dbc656613b34a6b0fdd95a9b2f1:l:sv",
+    "source": "The full function signature is largely the same as that of the :class:`Task` constructor (or factory) - all of the keyword arguments to this function are passed through to that interface.",
+    "previous": "Den fullständiga funktionssignaturen är i stort sett densamma som för :class:`Task`\\-konstruktören (eller fabriken) - alla nyckelordsargument till denna funktion skickas vidare till det gränssnittet.",
+    "proposal": "Den fullständiga funktionssignaturen är i stort sett densamma som för :class:`Task`\\-konstruktören (eller fabriken) - alla nyckelordsargument till denna funktion skickas vidare till det gränssnittet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:8dab37e4d2e0da3bc8a317e987e04860:l:sv",
+    "source": "If the *name* argument is provided and not ``None``, it is set as the name of the task using :meth:`Task.set_name`.",
+    "previous": "Om argumentet *name* anges och inte ``None``, anges det som namnet på uppgiften med hjälp av :meth:`Task.set_name`.",
+    "proposal": "Om argumentet *name* anges och inte ``None``, anges det som namnet på uppgiften med hjälp av :meth:`Task.set_name`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:db50ca83ff76de9d1d9f43f736290085:l:sv",
+    "source": "An optional keyword-only *context* argument allows specifying a custom :class:`contextvars.Context` for the *coro* to run in. The current context copy is created when no *context* is provided.",
+    "previous": "Ett valfritt argument *context* med endast nyckelord gör det möjligt att ange en anpassad :class:`contextvars.Context` som *coro* ska köras i. Den aktuella kontextkopian skapas när ingen *kontext* anges.",
+    "proposal": "Det valfria argumentet *context*, som endast får anges med nyckelord, anger en anpassad :class:`contextvars.Context` som *coro* ska köras i. Om *context* inte anges skapas en kopia av den aktuella kontexten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:c9b19d241bb4498894138798643ce585:l:sv",
+    "source": "An optional keyword-only *eager_start* argument allows specifying if the task should execute eagerly during the call to create_task, or be scheduled later. If *eager_start* is not passed the mode set by :meth:`loop.set_task_factory` will be used.",
+    "previous": "Ett valfritt argument *eager_start*, som endast innehåller nyckelord, gör det möjligt att ange om uppgiften ska utföras ivrigt under anropet till create_task eller schemaläggas senare. Om *eager_start* inte anges kommer det läge som anges av :meth:`loop.set_task_factory` att användas.",
+    "proposal": "Det valfria argumentet *eager_start*, som endast får anges med nyckelord, anger om uppgiften ska börja köras direkt under anropet till create_task eller schemaläggas till senare. Om *eager_start* inte anges används läget som ställts in av :meth:`loop.set_task_factory`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:bd7f2c90c7ba9675f01c0d836da5a481:l:sv",
+    "source": "Added the *name* parameter.",
+    "previous": "Parametern *name* har lagts till.",
+    "proposal": "Parametern *name* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:6cc40c035162c05fbb0110c1407eac9d:l:sv",
+    "source": "Added the *context* parameter.",
+    "previous": "Parametern *context* har lagts till.",
+    "proposal": "Parametern *context* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:88c5951251f308df3ed90ef56e2c712b:l:sv",
+    "source": "Added ``kwargs`` which passes on arbitrary extra parameters, including  ``name`` and ``context``.",
+    "previous": "Lagt till ``kwargs`` som skickar vidare godtyckliga extra parametrar, inklusive ``name`` och ``context``.",
+    "proposal": "Lagt till ``kwargs`` som skickar vidare godtyckliga extra parametrar, inklusive ``name`` och ``context``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:9d19075431eaa006934417077ec34f84:l:sv",
+    "source": "Rolled back the change that passes on *name* and *context* (if it is None), while still passing on other arbitrary keyword arguments (to avoid breaking backwards compatibility with 3.13.3).",
+    "previous": "Återställde ändringen som skickar vidare *name* och *context* (om det är None), men som fortfarande skickar vidare andra godtyckliga nyckelordsargument (för att undvika att bryta bakåtkompatibiliteten med 3.13.3).",
+    "proposal": "Ändringen som skickade vidare *name* och *context* (om det är None) återställdes. Andra godtyckliga nyckelordsargument skickas fortfarande vidare för att bevara bakåtkompatibiliteten med 3.13.3.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:150b309faf17bf502402da3918de27f2:l:sv",
+    "source": "All *kwargs* are now passed on. The *eager_start* parameter works with eager task factories.",
+    "previous": "Alla *kwargs* skickas nu vidare. Parametern *eager_start* fungerar med \"eager task factories\".",
+    "proposal": "Alla *kwargs* skickas nu vidare. Parametern *eager_start* fungerar med fabriker som startar uppgifter direkt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:4e78f70e8b1ca9ef6adcaf877a4e911f:l:sv",
+    "source": "Set a task factory that will be used by :meth:`loop.create_task`.",
+    "previous": "Ange en uppgiftsfabrik som ska användas av :meth:`loop.create_task`.",
+    "proposal": "Ange en uppgiftsfabrik som ska användas av :meth:`loop.create_task`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:65b5f9da17f1de88776fe000aa88a7f0:l:sv",
+    "source": "If *factory* is ``None`` the default task factory will be set. Otherwise, *factory* must be a *callable* with the signature matching ``(loop, coro, **kwargs)``, where *loop* is a reference to the active event loop, and *coro* is a coroutine object.  The callable must pass on all *kwargs*, and return a :class:`asyncio.Task`-compatible object.",
+    "previous": "Om *factory* är ``None`` kommer standarduppgiftsfabriken att ställas in. Annars måste *factory* vara en *callable* med en signatur som matchar ``(loop, coro, **kwargs)``, där *loop* är en referens till den aktiva händelseslingan och *coro* är ett coroutine-objekt.  Callable måste skicka vidare alla *kwargs* och returnera ett :class:`asyncio.Task`\\-kompatibelt objekt.",
+    "proposal": "Om *factory* är ``None`` ställs standardfabriken för uppgifter in. Annars måste *factory* vara ett *anropbart objekt* med signaturen ``(loop, coro, **kwargs)``, där *loop* är en referens till den aktiva händelseslingan och *coro* är ett korutinobjekt. Det anropbara objektet måste skicka vidare alla *kwargs* och returnera ett objekt som är kompatibelt med :class:`asyncio.Task`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:bc5a4fca7aee9c0f358458c5ca064266:l:sv",
+    "source": "Required that all *kwargs* are passed on to :class:`asyncio.Task`.",
+    "previous": "Kräver att alla *kwargs* skickas vidare till :class:`asyncio.Task`.",
+    "proposal": "Kräver att alla *kwargs* skickas vidare till :class:`asyncio.Task`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:92a46c330c275639cf0771fa6d1c20be:l:sv",
+    "source": "*name* is no longer passed to task factories. *context* is no longer passed to task factories if it is ``None``.",
+    "previous": "*name* skickas inte längre till uppgiftsfabriker. *context* skickas inte längre till uppgiftsfabriker om det är ``None``.",
+    "proposal": "*name* skickas inte längre till uppgiftsfabriker. *context* skickas inte längre till uppgiftsfabriker om det är ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:d3d67d6a69343e2c169031701cedfdd1:l:sv",
+    "source": "*name* and *context* are now unconditionally passed on to task factories again.",
+    "previous": "*name* och *context* skickas nu ovillkorligen vidare till uppgiftsfabrikerna igen.",
+    "proposal": "*name* och *context* skickas nu ovillkorligen vidare till uppgiftsfabrikerna igen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:32c0f2d3c61e124f106e3f5ded360a58:l:sv",
+    "source": "Return a task factory or ``None`` if the default one is in use.",
+    "previous": "Returnerar en uppgiftsfabrik eller ``None`` om standardfabriken används.",
+    "proposal": "Returnerar en uppgiftsfabrik eller ``None`` om standardfabriken används.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:170b8503d1462440c594812f1168d6d6:l:sv",
+    "source": "Opening network connections",
+    "previous": "Öppna nätverksanslutningar",
+    "proposal": "Öppna nätverksanslutningar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:81c8783cd4086c5f55c1af2e68aa66a6:l:sv",
+    "source": "Open a streaming transport connection to a given address specified by *host* and *port*.",
+    "previous": "Öppna en anslutning för strömmande transport till en given adress som specificeras av *host* och *port*.",
+    "proposal": "Öppna en strömmande transportanslutning till den adress som anges av *host* och *port*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:ed81b1325d233790fc52c1565dd5bb37:l:sv",
+    "source": "The socket family can be either :py:const:`~socket.AF_INET` or :py:const:`~socket.AF_INET6` depending on *host* (or the *family* argument, if provided).",
+    "previous": "Socketfamiljen kan vara antingen :py:const:`~socket.AF_INET` eller :py:const:`~socket.AF_INET6` beroende på *host* (eller argumentet *family*, om det anges).",
+    "proposal": "Socketfamiljen kan vara antingen :py:const:`~socket.AF_INET` eller :py:const:`~socket.AF_INET6` beroende på *host* (eller argumentet *family*, om det anges).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]

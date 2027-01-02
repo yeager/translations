@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-dev:s:820376803ae6ace3edcb05b2aa97ba9c:l:sv",
+    "source": "asyncio uses the :mod:`logging` module and all logging is performed via the ``\"asyncio\"`` logger.",
+    "previous": "asyncio använder modulen :mod:`logging` och all loggning sker via loggern ``\"asyncio\"``.",
+    "proposal": "asyncio använder modulen :mod:`logging` och all loggning sker via loggern ``\"asyncio\"``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-dev:s:aa6d4a4b50a9f033f46d19e183659584:l:sv",
+    "source": "logging.getLogger(\"asyncio\").setLevel(logging.WARNING)",
+    "previous": "logging.getLogger(\"asyncio\").setLevel(logging.WARNING)",
+    "proposal": "logging.getLogger(\"asyncio\").setLevel(logging.WARNING)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-dev:s:1f470ba0771c505fa99a50d8c085629a:l:sv",
+    "source": "Network logging can block the event loop. It is recommended to use a separate thread for handling logs or use non-blocking IO. For example, see :ref:`blocking-handlers`.",
+    "previous": "Nätverksloggning kan blockera händelseslingan. Vi rekommenderar att du använder en separat tråd för att hantera loggar eller använder icke-blockerande IO. Se till exempel :ref:`blocking-handlers`.",
+    "proposal": "Nätverksloggning kan blockera händelseslingan. Använd helst en separat tråd för logghantering eller icke-blockerande I/O. Se till exempel :ref:`blocking-handlers`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-dev:s:378c32957c599cee926788bdc02c3c94:l:sv",
+    "source": "Detect never-awaited coroutines",
+    "previous": "Upptäck aldrig efterlängtade coroutines",
+    "proposal": "Upptäck korutiner som aldrig inväntas",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-dev:s:8e1521436d4ea56f86d019645381e9d2:l:sv",
+    "source": "import asyncio\n\nasync def test():\n    print(\"never scheduled\")\n\nasync def main():\n    test()\n\nasyncio.run(main())",
+    "previous": "import asyncio\n\nasync def test():\n    print(\"never scheduled\")\n\nasync def main():\n    test()\n\nasyncio.run(main())",
+    "proposal": "import asyncio\n\nasync def test():\n    print(\"never scheduled\")\n\nasync def main():\n    test()\n\nasyncio.run(main())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-dev:s:85c5a8b9c1b01dc0b6ec474e975b6993:l:sv",
+    "source": "Output::",
+    "previous": "Utgång::",
+    "proposal": "Utdata::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-dev:s:f1b7f40d2753a4bfd486ac008fc4327e:l:sv",
+    "source": "test.py:7: RuntimeWarning: coroutine 'test' was never awaited\n  test()",
+    "previous": "test.py:7: RuntimeWarning: coroutine 'test' was never awaited\n  test()",
+    "proposal": "test.py:7: RuntimeWarning: coroutine 'test' was never awaited\n  test()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-dev:s:63707c20e84dfe10016e910f838f4d36:l:sv",
+    "source": "Output in debug mode::",
+    "previous": "Utdata i felsökningsläge::",
+    "proposal": "Utdata i felsökningsläge::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-dev:s:f64f59a7aa707700ce5ac88b4fdfce1e:l:sv",
+    "source": "async def main():\n    await test()",
+    "previous": "async def main():\n    await test()",
+    "proposal": "async def main():\n    await test()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-dev:s:1a64ea6b79cd0ca371d296cd0e9efc6d:l:sv",
+    "source": "Detect never-retrieved exceptions",
+    "previous": "Upptäck undantag som aldrig hämtats",
+    "proposal": "Upptäck undantag som aldrig hämtas",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-dev:s:55b32f3d861408dcfe30551d41429c0d:l:sv",
+    "source": "If a :meth:`Future.set_exception` is called but the Future object is never awaited on, the exception would never be propagated to the user code.  In this case, asyncio would emit a log message when the Future object is garbage collected.",
+    "previous": "Om en :meth:`Future.set_exception` anropas men Future-objektet aldrig blir väntat på, kommer undantaget aldrig att spridas till användarkoden.  I detta fall skulle asyncio skicka ut ett loggmeddelande när Future-objektet samlas in.",
+    "proposal": "Om :meth:`Future.set_exception` anropas men Future-objektet aldrig inväntas sprids undantaget aldrig till användarkoden. I det fallet skulle asyncio logga ett meddelande när skräpsamlaren tar hand om Future-objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-dev:s:ef418e82523de8fe3f7fe3c68a71bee5:l:sv",
+    "source": "Example of an unhandled exception::",
+    "previous": "Exempel på ett ohanterat undantag::",
+    "proposal": "Exempel på ett ohanterat undantag::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-dev:s:2c5f3039463d7a4d51f8e4564a63d182:l:sv",
+    "source": "import asyncio\n\nasync def bug():\n    raise Exception(\"not consumed\")\n\nasync def main():\n    asyncio.create_task(bug())\n\nasyncio.run(main())",
+    "previous": "import asyncio\n\nasync def bug():\n    raise Exception(\"not consumed\")\n\nasync def main():\n    asyncio.create_task(bug())\n\nasyncio.run(main())",
+    "proposal": "import asyncio\n\nasync def bug():\n    raise Exception(\"not consumed\")\n\nasync def main():\n    asyncio.create_task(bug())\n\nasyncio.run(main())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-dev:s:dad9eef6a6a2e6dfefbf954272f34889:l:sv",
+    "source": ":ref:`Enable the debug mode <asyncio-debug-mode>` to get the traceback where the task was created::",
+    "previous": ":ref:`Aktivera felsökningsläget <asyncio-debug-mode>` för att få en spårning av var uppgiften skapades::",
+    "proposal": ":ref:`Aktivera felsökningsläget <asyncio-debug-mode>` för att få en stackspårning som visar var uppgiften skapades::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-dev:s:3169a49ccd81212d4a94ed24f8d32291:l:sv",
+    "source": "asyncio.run(main(), debug=True)",
+    "previous": "asyncio.run(main(), debug=True)",
+    "proposal": "asyncio.run(main(), debug=True)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-dev:s:3f577aad0480184b16ebb75ec8cf7657:l:sv",
+    "source": "Consider the following example::",
+    "previous": "Tänk på följande exempel::",
+    "proposal": "Tänk på följande exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:1dde53e39fca1ddaccc463cae6a418cb:l:sv",
+    "source": "**Source code:** :source:`Lib/asyncio/events.py`, :source:`Lib/asyncio/base_events.py`",
+    "previous": "**Källkod:** :source:`Lib/asyncio/events.py`, :source:`Lib/asyncio/base_events.py`",
+    "proposal": "**Källkod:** :source:`Lib/asyncio/events.py`, :source:`Lib/asyncio/base_events.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:9ceb8655d308b1905649bfcaf343f94b:l:sv",
+    "source": "Preface",
+    "previous": "Förord",
+    "proposal": "Förord",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:211fd23a5a8d752a3c7bdbeb0db8eddc:l:sv",
+    "source": "The event loop is the core of every asyncio application. Event loops run asynchronous tasks and callbacks, perform network IO operations, and run subprocesses.",
+    "previous": "Händelseslingan är kärnan i varje asyncio-applikation. Händelseslingor kör asynkrona uppgifter och återuppringningar, utför IO-operationer i nätverket och kör underprocesser.",
+    "proposal": "Händelseslingan är kärnan i varje asyncio-program. Händelseslingor kör asynkrona uppgifter och återanrop, utför nätverks-I/O och kör delprocesser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:cbdad6bac786f5c1c3e1e44a7f1d916e:l:sv",
+    "source": "Application developers should typically use the high-level asyncio functions, such as :func:`asyncio.run`, and should rarely need to reference the loop object or call its methods.  This section is intended mostly for authors of lower-level code, libraries, and frameworks, who need finer control over the event loop behavior.",
+    "previous": "Programutvecklare bör vanligtvis använda asynciofunktionerna på hög nivå, till exempel :func:`asyncio.run`, och bör sällan behöva referera till loopobjektet eller anropa dess metoder.  Det här avsnittet är främst avsett för författare av kod på lägre nivå, bibliotek och ramverk som behöver finare kontroll över händelseslingans beteende.",
+    "proposal": "Programutvecklare bör vanligtvis använda asyncio-funktionerna på hög nivå, till exempel :func:`asyncio.run`, och behöver sällan referera till slingobjektet eller anropa dess metoder. Det här avsnittet riktar sig främst till författare av kod på lägre nivå, bibliotek och ramverk som behöver finare kontroll över händelseslingans beteende.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:8e8798465e74f162d14ad26448e760b9:l:sv",
+    "source": "Obtaining the Event Loop",
+    "previous": "Få fram händelseslingan",
+    "proposal": "Hämta händelseslingan",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:799adacebe6d4352cd57526ce74b6a9e:l:sv",
+    "source": "The following low-level functions can be used to get, set, or create an event loop:",
+    "previous": "Följande lågnivåfunktioner kan användas för att hämta, ställa in eller skapa en händelseslinga:",
+    "proposal": "Följande lågnivåfunktioner kan användas för att hämta, ställa in eller skapa en händelseslinga:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:90edab4c2deec341d2d0bdee0a05043f:l:sv",
+    "source": "Return the running event loop in the current OS thread.",
+    "previous": "Returnerar den pågående händelseslingan i den aktuella OS-tråden.",
+    "proposal": "Returnera den händelseslinga som körs i den aktuella OS-tråden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:9c5d0a06a5e145e8f591be6762a19288:l:sv",
+    "source": "Raise a :exc:`RuntimeError` if there is no running event loop.",
+    "previous": "Skapa ett :exc:`RuntimeError` om det inte finns någon pågående händelseslinga.",
+    "proposal": "Utlös :exc:`RuntimeError` om ingen händelseslinga körs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:66906bc297bba67e3804c70cd534134d:l:sv",
+    "source": "This function can only be called from a coroutine or a callback.",
+    "previous": "Denna funktion kan endast anropas från en coroutine eller en callback.",
+    "proposal": "Denna funktion kan endast anropas från en korutin eller ett återanrop.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:009aadada740889b99f7b478df60dada:l:sv",
+    "source": "Get the current event loop.",
+    "previous": "Hämta den aktuella händelseslingan.",
+    "proposal": "Hämta den aktuella händelseslingan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:e0e2758a7c515ebb7ab3586141179c9f:l:sv",
+    "source": "When called from a coroutine or a callback (e.g. scheduled with call_soon or similar API), this function will always return the running event loop.",
+    "previous": "När den här funktionen anropas från en coroutine eller en callback (t.ex. schemalagd med call_soon eller liknande API) returnerar den alltid den pågående händelseslingan.",
+    "proposal": "När funktionen anropas från en korutin eller ett återanrop (t.ex. schemalagt med call_soon eller ett liknande API) returnerar den alltid händelseslingan som körs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:b79f585a3345fe6a139b256324199e3a:l:sv",
+    "source": "If there is no running event loop set, the function will return the result of the ``get_event_loop_policy().get_event_loop()`` call.",
+    "previous": "Om det inte finns någon pågående händelseslinga inställd, returnerar funktionen resultatet av anropet ``get_event_loop_policy().get_event_loop()``.",
+    "proposal": "Om det inte finns någon pågående händelseslinga inställd, returnerar funktionen resultatet av anropet ``get_event_loop_policy().get_event_loop()``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:81523257f5333ce4db062675f4a3eceb:l:sv",
+    "source": "Because this function has rather complex behavior (especially when custom event loop policies are in use), using the :func:`get_running_loop` function is preferred to :func:`get_event_loop` in coroutines and callbacks.",
+    "previous": "Eftersom den här funktionen har ett ganska komplext beteende (särskilt när anpassade policys för händelseslingor används) är det bättre att använda funktionen :func:`get_running_loop` än :func:`get_event_loop` i coroutines och callbacks.",
+    "proposal": "Eftersom den här funktionen har ett ganska komplext beteende, särskilt när anpassade policyer för händelseslingor används, är det bättre att använda :func:`get_running_loop` än :func:`get_event_loop` i korutiner och återanrop.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:3a1c2330bf96a20c3463d79116b2abfc:l:sv",
+    "source": "As noted above, consider using the higher-level :func:`asyncio.run` function, instead of using these lower level functions to manually create and close an event loop.",
+    "previous": "Som nämnts ovan bör du överväga att använda funktionen :func:`asyncio.run` på högre nivå istället för att använda dessa funktioner på lägre nivå för att manuellt skapa och stänga en händelseslinga.",
+    "proposal": "Som nämnts ovan bör du överväga att använda funktionen :func:`asyncio.run` på högre nivå istället för att använda dessa funktioner på lägre nivå för att manuellt skapa och stänga en händelseslinga.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:53307ad3b7dc49a40b8ab9265d9d0836:l:sv",
+    "source": "The :mod:`!asyncio` policy system is deprecated and will be removed in Python 3.16; from there on, this function will return the current running event loop if present else it will return the loop set by :func:`set_event_loop`.",
+    "previous": "Policysystemet :mod:`!asyncio` är föråldrat och kommer att tas bort i Python 3.16; från och med då kommer denna funktion att returnera den aktuella pågående händelseslingan om den finns annars kommer den att returnera den slinga som ställts in av :func:`set_event_loop`.",
+    "proposal": "Policysystemet i :mod:`!asyncio` är föråldrat och kommer att tas bort i Python 3.16. Därefter returnerar funktionen den aktuella händelseslingan om den körs, annars den slinga som anges av :func:`set_event_loop`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:052dbc1e25cf855f993bfb183ab9b390:l:sv",
+    "source": "Set *loop* as the current event loop for the current OS thread.",
+    "previous": "Ange *loop* som aktuell händelseslinga för den aktuella OS-tråden.",
+    "proposal": "Ange *loop* som aktuell händelseslinga för den aktuella OS-tråden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:5e9d4f3fc7ef691fca40b1e6e0634fc4:l:sv",
+    "source": "Create and return a new event loop object.",
+    "previous": "Skapa och returnera ett nytt objekt för händelseslingan.",
+    "proposal": "Skapa och returnera ett nytt händelseslingeobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:9e3196f968a481819a3df5d4b9146944:l:sv",
+    "source": "Note that the behaviour of :func:`get_event_loop`, :func:`set_event_loop`, and :func:`new_event_loop` functions can be altered by :ref:`setting a custom event loop policy <asyncio-policies>`.",
+    "previous": "Observera att beteendet hos funktionerna :func:`get_event_loop`, :func:`set_event_loop` och :func:`new_event_loop` kan ändras genom :ref:`setting a custom event loop policy <asyncio-policies>`.",
+    "proposal": "Observera att beteendet hos funktionerna :func:`get_event_loop`, :func:`set_event_loop` och :func:`new_event_loop` kan ändras genom att :ref:`ange en anpassad policy för händelseslingor <asyncio-policies>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:ac59aac40aac0a4bec27ee7506601169:l:sv",
+    "source": "async def main():\n    ...\n\nasyncio.run(main())",
+    "previous": "async def main():\n    ...\n\nasyncio.run(main())",
+    "proposal": "async def main():\n    ...\n\nasyncio.run(main())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:8a0949d3aded051c6fa13dd53f9a8b8a:l:sv",
+    "source": "def start_server(loop): ...\n\nloop = asyncio.get_event_loop()\ntry:\n    start_server(loop)\n    loop.run_forever()\nfinally:\n    loop.close()",
+    "previous": "def start_server(loop): ...\n\nloop = asyncio.get_event_loop()\ntry:\n    start_server(loop)\n    loop.run_forever()\nfinally:\n    loop.close()",
+    "proposal": "def start_server(loop): ...\n\nloop = asyncio.get_event_loop()\ntry:\n    start_server(loop)\n    loop.run_forever()\nfinally:\n    loop.close()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:b8cde94f2936b3b764ea4589939a12ff:l:sv",
+    "source": "def start_server(loop): ...\n\nasync def main():\n    start_server(asyncio.get_running_loop())\n    await asyncio.Event().wait()\n\nasyncio.run(main())",
+    "previous": "def start_server(loop): ...\n\nasync def main():\n    start_server(asyncio.get_running_loop())\n    await asyncio.Event().wait()\n\nasyncio.run(main())",
+    "proposal": "def start_server(loop): ...\n\nasync def main():\n    start_server(asyncio.get_running_loop())\n    await asyncio.Event().wait()\n\nasyncio.run(main())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:e2cd959b87963f2118af5f3d9002551d:l:sv",
+    "source": "async def operation_one(): ...\ndef blocking_code(): ...\nasync def operation_two(): ...\n\nloop = asyncio.get_event_loop()\ntry:\n    loop.run_until_complete(operation_one())\n    blocking_code()\n    loop.run_until_complete(operation_two())\nfinally:\n    loop.close()",
+    "previous": "async def operation_one(): ...\ndef blocking_code(): ...\nasync def operation_two(): ...\n\nloop = asyncio.get_event_loop()\ntry:\n    loop.run_until_complete(operation_one())\n    blocking_code()\n    loop.run_until_complete(operation_two())\nfinally:\n    loop.close()",
+    "proposal": "async def operation_one(): ...\ndef blocking_code(): ...\nasync def operation_two(): ...\n\nloop = asyncio.get_event_loop()\ntry:\n    loop.run_until_complete(operation_one())\n    blocking_code()\n    loop.run_until_complete(operation_two())\nfinally:\n    loop.close()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:093fc274857f5b8e66efc1b9854f73d7:l:sv",
+    "source": "async def operation_one(): ...\ndef blocking_code(): ...\nasync def operation_two(): ...\n\nwith asyncio.Runner() as runner:\n    runner.run(operation_one())\n    blocking_code()\n    runner.run(operation_two())",
+    "previous": "async def operation_one(): ...\ndef blocking_code(): ...\nasync def operation_two(): ...\n\nwith asyncio.Runner() as runner:\n    runner.run(operation_one())\n    blocking_code()\n    runner.run(operation_two())",
+    "proposal": "async def operation_one(): ...\ndef blocking_code(): ...\nasync def operation_two(): ...\n\nwith asyncio.Runner() as runner:\n    runner.run(operation_one())\n    blocking_code()\n    runner.run(operation_two())",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--asyncio-eventloop:s:a53604b33ca7ae39b858fa8fb5c66c24:l:sv",
+    "source": "Contents",
+    "previous": "Innehåll",
+    "proposal": "Innehåll",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
