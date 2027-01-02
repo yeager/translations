@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:d9af3e950ff5de28898924e61d2e6a66:l:sv",
+    "source": "Reassociate the current thread with a Linux namespace. See the :manpage:`setns(2)` and :manpage:`namespaces(7)` man pages for more details.",
+    "previous": "Kopplar om den aktuella tråden till ett Linux-namnrymd. Se manualerna :manpage:`setns(2)` och :manpage:`namespaces(7)` för mer information.",
+    "proposal": "Avkoda det sökvägsliknande objektet *filename* med :term:`filesystem encoding and error handler`. Returnera ``str`` oförändrat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:da9d6e220524655896602dc5ecb65fbd:l:sv",
+    "source": "If *fd* refers to a :file:`/proc/{pid}/ns/` link, ``setns()`` reassociates the calling thread with the namespace associated with that link, and *nstype* may be set to one of the :ref:`CLONE_NEW* constants <os-unshare-clone-flags>` to impose constraints on the operation (``0`` means no constraints).",
+    "previous": "Om *fd* refererar till en :file:`/proc/{pid}/ns/` länk, ``setns()`` återassocierar den anropande tråden med namnrymden som associeras med länken, och *nstype* kan sättas till en av :ref:`CLONE_NEW* konstanterna <os-unshare-clone-flags>` för att införa begränsningar för operationen (``0`` betyder inga begränsningar).",
+    "proposal": "Om *fd* refererar till en :file:`/proc/{pid}/ns/` länk, ``setns()`` återassocierar den anropande tråden med namnrymden som associeras med länken, och *nstype* kan sättas till en av :ref:`CLONE_NEW* konstanterna <os-unshare-clone-flags>` för att införa begränsningar för operationen (``0`` betyder inga begränsningar).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:ad5c48799ea9184f9e6d9c65e8259e2c:l:sv",
+    "source": "Since Linux 5.8, *fd* may refer to a PID file descriptor obtained from :func:`~os.pidfd_open`. In this case, ``setns()`` reassociates the calling thread into one or more of the same namespaces as the thread referred to by *fd*. This is subject to any constraints imposed by *nstype*, which is a bit mask combining one or more of the :ref:`CLONE_NEW* constants <os-unshare-clone-flags>`, e.g. ``setns(fd, os.CLONE_NEWUTS | os.CLONE_NEWPID)``. The caller's memberships in unspecified namespaces are left unchanged.",
+    "previous": "Sedan Linux 5.8 kan *fd* referera till en PID-filbeskrivare som erhållits från :func:`~os.pidfd_open`. I detta fall återassocierar ``setns()`` den anropande tråden till ett eller flera av samma namnrymder som den tråd som *fd* refererar till. Detta är föremål för eventuella begränsningar som åläggs av *nstype*, som är en bitmask som kombinerar en eller flera av :ref:`CLONE_NEW*-konstanterna <os-unshare-clone-flags>`, t.ex. ``setns(fd, os.CLONE_NEWUTS | os.CLONE_NEWPID)``. Anroparens medlemskap i ospecificerade namnrymder lämnas oförändrade.",
+    "proposal": "Sedan Linux 5.8 kan *fd* referera till en PID-filbeskrivare som erhållits från :func:`~os.pidfd_open`. I detta fall återassocierar ``setns()`` den anropande tråden till ett eller flera av samma namnrymder som den tråd som *fd* refererar till. Detta är föremål för eventuella begränsningar som åläggs av *nstype*, som är en bitmask som kombinerar en eller flera av :ref:`CLONE_NEW*-konstanterna <os-unshare-clone-flags>`, t.ex. ``setns(fd, os.CLONE_NEWUTS | os.CLONE_NEWPID)``. Anroparens medlemskap i ospecificerade namnrymder lämnas oförändrade.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:ab2062f24db7549e3eee7d4425bc3bdd:l:sv",
+    "source": "*fd* can be any object with a :meth:`~io.IOBase.fileno` method, or a raw file descriptor.",
+    "previous": "*fd* kan vara vilket objekt som helst med en :meth:`~io.IOBase.fileno`\\-metod eller en rå filbeskrivare.",
+    "proposal": "Om ett objekt av typen :class:`str` eller :class:`bytes` skickas in returneras det oförändrat. Annars anropas :meth:`~os.PathLike.__fspath__` och dess värde returneras om det är ett objekt av typen :class:`str` eller :class:`bytes`. I alla andra fall kastas :exc:`TypeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:63859970ec5523caa8c334bd6a5cd3ce:l:sv",
+    "source": "This example reassociates the thread with the ``init`` process's network namespace::",
+    "previous": "I detta exempel kopplas tråden om till ``init``\\-processens nätverksnamnrymd::",
+    "proposal": "I detta exempel kopplas tråden om till ``init``\\-processens nätverksnamnrymd::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:4a1f41f225fa7a2ee7aeef096ebcfc16:l:sv",
+    "source": "fd = os.open(\"/proc/1/ns/net\", os.O_RDONLY)\nos.setns(fd, os.CLONE_NEWNET)\nos.close(fd)",
+    "previous": "fd = os.open(\"/proc/1/ns/net\", os.O_RDONLY)\nos.setns(fd, os.CLONE_NEWNET)\nos.close(fd)",
+    "proposal": "fd = os.open(\"/proc/1/ns/net\", os.O_RDONLY)\nos.setns(fd, os.CLONE_NEWNET)\nos.close(fd)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:893c99819198dba9209fd76dc800d3a3:l:sv",
+    "source": "The :func:`~os.unshare` function.",
+    "previous": "Funktionen :func:`~os.unshare`.",
+    "proposal": "Funktionen :func:`~os.unshare`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:1a5399a84f34aba0fe8baaa36136911d:l:sv",
+    "source": "Call the system call :c:func:`!setpgrp` or ``setpgrp(0, 0)`` depending on which version is implemented (if any).  See the Unix manual for the semantics.",
+    "previous": "Anropa systemanropet :c:func:`!setpgrp` eller ``setpgrp(0, 0)`` beroende på vilken version som är implementerad (om någon).  Se Unix-manualen för semantiken.",
+    "proposal": "Anropa systemanropet :c:func:`!setpgrp` eller ``setpgrp(0, 0)`` beroende på vilken version som är implementerad (om någon).  Se Unix-manualen för semantiken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:2326574faf52242aa5a790e7df8ea056:l:sv",
+    "source": "Call the system call :c:func:`!setpgid` to set the process group id of the process with id *pid* to the process group with id *pgrp*.  See the Unix manual for the semantics.",
+    "previous": "Anropa systemanropet :c:func:`!setpgid` för att ange processgrupps-id för processen med id *pid* till processgruppen med id *pgrp*.  Se Unix-manualen för semantiken.",
+    "proposal": "Anropa systemanropet :c:func:`!setpgid` för att ange processgrupps-id för processen med id *pid* till processgruppen med id *pgrp*.  Se Unix-manualen för semantiken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:b01cf1be043b31569743ef5d6fcf6fd7:l:sv",
+    "source": "Set program scheduling priority. The value *which* is one of :const:`PRIO_PROCESS`, :const:`PRIO_PGRP`, or :const:`PRIO_USER`, and *who* is interpreted relative to *which* (a process identifier for :const:`PRIO_PROCESS`, process group identifier for :const:`PRIO_PGRP`, and a user ID for :const:`PRIO_USER`). A zero value for *who* denotes (respectively) the calling process, the process group of the calling process, or the real user ID of the calling process. *priority* is a value in the range -20 to 19. The default priority is 0; lower priorities cause more favorable scheduling.",
+    "previous": "Ställer in prioritet för programschemaläggning. Värdet *which* är ett av :const:`PRIO_PROCESS`, :const:`PRIO_PGRP` eller :const:`PRIO_USER`, och *who* tolkas i förhållande till *which* (en processidentifierare för :const:`PRIO_PROCESS`, en processgruppsidentifierare för :const:`PRIO_PGRP` och ett användar-ID för :const:`PRIO_USER`). Ett nollvärde för *who* betecknar (respektive) den anropande processen, den anropande processens processgrupp eller den anropande processens verkliga användar-ID. *priority* är ett värde i intervallet -20 till 19. Standardprioriteten är 0; lägre prioriteringar ger en mer gynnsam schemaläggning.",
+    "proposal": "Ställ in prioriteten för programschemaläggning. Värdet *which* är ett av :const:`PRIO_PROCESS`, :const:`PRIO_PGRP` eller :const:`PRIO_USER`. *who* tolkas i förhållande till *which* (en processidentifierare för :const:`PRIO_PROCESS`, en processgruppsidentifierare för :const:`PRIO_PGRP` och ett användar-ID för :const:`PRIO_USER`). Om *who* är noll avses respektive den anropande processen, dess processgrupp eller dess verkliga användar-ID. *priority* ligger i intervallet -20 till 19. Standardprioriteten är 0. Lägre prioriteringar ger förmånligare schemaläggning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:de851198c9c396b8b5aa2122994e12ad:l:sv",
+    "source": "Set the current process's real and effective group ids.",
+    "previous": "Ange den aktuella processens verkliga och effektiva grupp-ID:n.",
+    "proposal": "Ange den aktuella processens verkliga och effektiva grupp-ID:n.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:5bd133e285bfe68b1c4c7761bd423814:l:sv",
+    "source": "Set the current process's real, effective, and saved group ids.",
+    "previous": "Ange den aktuella processens verkliga, effektiva och sparade grupp-id:n.",
+    "proposal": "Ange den aktuella processens verkliga, effektiva och sparade grupp-id:n.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:54bc9965db0c2fe03474cc5e4bdee5b6:l:sv",
+    "source": "Set the current process's real, effective, and saved user ids.",
+    "previous": "Ange den aktuella processens verkliga, effektiva och sparade användar-ID:n.",
+    "proposal": "Ange den aktuella processens verkliga, effektiva och sparade användar-ID:n.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:d5d6b4e0eb8aa32daccc9e91ab260473:l:sv",
+    "source": "Set the current process's real and effective user ids.",
+    "previous": "Ange den aktuella processens verkliga och effektiva användar-id.",
+    "proposal": "Ange den aktuella processens verkliga och effektiva användar-id.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:23937caaee3d87426ba9fba383893b9a:l:sv",
+    "source": "Call the system call :c:func:`!getsid`.  See the Unix manual for the semantics.",
+    "previous": "Anropa systemanropet :c:func:`!getsid`.  Se Unix-manualen för semantiken.",
+    "proposal": "Anropa systemanropet :c:func:`!getsid`.  Se Unix-manualen för semantiken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:fb1563bb1ad7b2755e81f2af3006d665:l:sv",
+    "source": "Call the system call :c:func:`!setsid`.  See the Unix manual for the semantics.",
+    "previous": "Anropa systemanropet :c:func:`!setsid`.  Se Unix-manualen för semantiken.",
+    "proposal": "Anropa systemanropet :c:func:`!setsid`.  Se Unix-manualen för semantiken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:430b85312691593d966701ecaab800ad:l:sv",
+    "source": "Set the current process's user id.",
+    "previous": "Ange användar-ID för den aktuella processen.",
+    "proposal": "Ange användar-ID för den aktuella processen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:7c53562bd1fc42ddb367f7909dde2e52:l:sv",
+    "source": "Return the error message corresponding to the error code in *code*. On platforms where :c:func:`!strerror` returns ``NULL`` when given an unknown error number, :exc:`ValueError` is raised.",
+    "previous": "Returnerar felmeddelandet som motsvarar felkoden i *code*. På plattformar där :c:func:`!strerror` returnerar ``NULL`` när det ges ett okänt felnummer, uppstår :exc:`ValueError`.",
+    "proposal": "Returnerar felmeddelandet som motsvarar felkoden i *code*. På plattformar där :c:func:`!strerror` returnerar ``NULL`` när det ges ett okänt felnummer, uppstår :exc:`ValueError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:2556ff82a0d157f245e83c29c823d61f:l:sv",
+    "source": "``True`` if the native OS type of the environment is bytes (eg. ``False`` on Windows).",
+    "previous": "``True`` om den ursprungliga OS-typen för miljön är bytes (t.ex. ``False`` på Windows).",
+    "proposal": "``True`` om operativsystemet använder byte för miljön (t.ex. ``False`` i Windows).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:00c62916f803dba8dc0cb093e93a2a5e:l:sv",
+    "source": "Set the current numeric umask and return the previous umask.",
+    "previous": "Ställ in den aktuella numeriska umasken och returnera den föregående umasken.",
+    "proposal": "Ställ in den aktuella numeriska umasken och returnera den föregående umasken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:9b4be78fc2cda3ace182a05fd471999f:l:sv",
+    "source": "Return type changed from a tuple to a tuple-like object with named attributes.",
+    "previous": "Returtypen ändrades från en tupel till ett tupelliknande objekt med namngivna attribut.",
+    "proposal": "Returtypen ändrades från en tupel till ett tupelliknande objekt med namngivna attribut.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:eeac979ce710f40e2a0a7369be873340:l:sv",
+    "source": "Unset (delete) the environment variable named *key*. Such changes to the environment affect subprocesses started with :func:`os.system`, :func:`popen` or :func:`fork` and :func:`execv`.",
+    "previous": "Ta bort (unset) miljövariabeln med namnet *key*. Sådana ändringar i miljön påverkar underprocesser som startas med :func:`os.system`, :func:`popen` eller :func:`fork` och :func:`execv`.",
+    "proposal": "Ta bort (unset) miljövariabeln med namnet *key*. Sådana ändringar i miljön påverkar underprocesser som startas med :func:`os.system`, :func:`popen` eller :func:`fork` och :func:`execv`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:73c05787b6c8e95c8daa17768908da4f:l:sv",
+    "source": "Deletion of items in :data:`os.environ` is automatically translated into a corresponding call to :func:`unsetenv`; however, calls to :func:`unsetenv` don't update :data:`os.environ`, so it is actually preferable to delete items of :data:`os.environ`.",
+    "previous": "Radering av objekt i :data:`os.environ` översätts automatiskt till ett motsvarande anrop till :func:`unsetenv`; anrop till :func:`unsetenv` uppdaterar dock inte :data:`os.environ`, så det är faktiskt att föredra att radera objekt i :data:`os.environ`.",
+    "proposal": "Radering av objekt i :data:`os.environ` översätts automatiskt till ett motsvarande anrop till :func:`unsetenv`; anrop till :func:`unsetenv` uppdaterar dock inte :data:`os.environ`, så det är faktiskt att föredra att radera objekt i :data:`os.environ`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:bd2121c2e013296cd30cd1d2063e8a90:l:sv",
+    "source": "The function is now always available and is also available on Windows.",
+    "previous": "Funktionen är nu alltid tillgänglig och finns även i Windows.",
+    "proposal": "Funktionen är nu alltid tillgänglig och finns även i Windows.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:da20465c13934b8567a738ebc6f5cf3e:l:sv",
+    "source": "Disassociate parts of the process execution context, and move them into a newly created namespace. See the :manpage:`unshare(2)` man page for more details. The *flags* argument is a bit mask, combining zero or more of the :ref:`CLONE_* constants <os-unshare-clone-flags>`, that specifies which parts of the execution context should be unshared from their existing associations and moved to a new namespace. If the *flags* argument is ``0``, no changes are made to the calling process's execution context.",
+    "previous": "Avskiljer delar av processens exekveringskontext och flyttar dem till ett nyskapat namnrymd. Se :manpage:`unshare(2)` man page för mer information. Argumentet *flags* är en bitmask som kombinerar noll eller flera av :ref:`CLONE_*-konstanterna <os-unshare-clone-flags>`, som anger vilka delar av exekveringskontexten som ska skiljas från sina befintliga associationer och flyttas till ett nytt namnrymd. Om argumentet *flags* är ``0`` görs inga ändringar i den anropande processens exekveringskontext.",
+    "proposal": "Frikoppla delar av processens körningskontext och flytta dem till en nyskapad namnrymd. Se manualsidan :manpage:`unshare(2)` för mer information. Argumentet *flags* är en bitmask som kombinerar noll eller flera av :ref:`CLONE_* constants <os-unshare-clone-flags>` och anger vilka delar av körningskontexten som ska kopplas loss från sina befintliga associationer och flyttas till en ny namnrymd. Om *flags* är ``0`` ändras inte den anropande processens körningskontext.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:cc453738f94cf2bf309935c9ebaa1431:l:sv",
+    "source": "The :func:`~os.setns` function.",
+    "previous": "Funktionen :func:`~os.setns`.",
+    "proposal": "Funktionen :func:`~os.setns`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:e942a0a27b43df2d312ad4eaaa41eafd:l:sv",
+    "source": "Flags to the :func:`unshare` function, if the implementation supports them. See :manpage:`unshare(2)` in the Linux manual for their exact effect and availability.",
+    "previous": "Flaggor till funktionen :func:`unshare`, om implementationen stödjer dem. Se :manpage:`unshare(2)` i Linux-manualen för deras exakta effekt och tillgänglighet.",
+    "proposal": "Flaggor till funktionen :func:`unshare`, om implementationen stödjer dem. Se :manpage:`unshare(2)` i Linux-manualen för deras exakta effekt och tillgänglighet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:e23d5971214ab2799f9dd0b447ad3de2:l:sv",
+    "source": "File Object Creation",
+    "previous": "Skapande av filobjekt",
+    "proposal": "Skapande av filobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:0f87dce18c76dac11ae7c486861f6ef5:l:sv",
+    "source": "These functions create new :term:`file objects <file object>`.  (See also :func:`~os.open` for opening file descriptors.)",
+    "previous": "Dessa funktioner skapar nya :term:`filobjekt <file object>`.  (Se även :func:`~os.open` för att öppna filbeskrivare)",
+    "proposal": "Dessa funktioner skapar nya :term:`filobjekt <file object>`.  (Se även :func:`~os.open` för att öppna filbeskrivare)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:d0762e8ca7402cacee33008b6ef212ca:l:sv",
+    "source": "Return an open file object connected to the file descriptor *fd*.  This is an alias of the :func:`open` built-in function and accepts the same arguments. The only difference is that the first argument of :func:`fdopen` must always be an integer.",
+    "previous": "Returnerar ett öppet filobjekt som är anslutet till filbeskrivaren *fd*.  Detta är ett alias för den inbyggda funktionen :func:`open` och accepterar samma argument. Den enda skillnaden är att det första argumentet i :func:`fdopen` alltid måste vara ett heltal.",
+    "proposal": "Returnerar ett öppet filobjekt som är anslutet till filbeskrivaren *fd*.  Detta är ett alias för den inbyggda funktionen :func:`open` och accepterar samma argument. Den enda skillnaden är att det första argumentet i :func:`fdopen` alltid måste vara ett heltal.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:837cf63af098757208f3accfe6fa33ab:l:sv",
+    "source": "File Descriptor Operations",
+    "previous": "Operationer för filbeskrivare",
+    "proposal": "Operationer för filbeskrivare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:9a1738b9642403ae734ca6adbccb9d8a:l:sv",
+    "source": "These functions operate on I/O streams referenced using file descriptors.",
+    "previous": "Dessa funktioner arbetar med I/O-strömmar som refereras med hjälp av filbeskrivare.",
+    "proposal": "Dessa funktioner arbetar med I/O-strömmar som refereras med hjälp av filbeskrivare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:7cdc32d2df53aa4d14763dfb378ce3e4:l:sv",
+    "source": "File descriptors are small integers corresponding to a file that has been opened by the current process.  For example, standard input is usually file descriptor 0, standard output is 1, and standard error is 2.  Further files opened by a process will then be assigned 3, 4, 5, and so forth.  The name \"file descriptor\" is slightly deceptive; on Unix platforms, sockets and pipes are also referenced by file descriptors.",
+    "previous": "File descriptors är små heltal som motsvarar en fil som har öppnats av den aktuella processen.  Till exempel är standardinmatning vanligtvis fildeskriptor 0, standardutmatning är 1 och standardfel är 2. Ytterligare filer som öppnas av en process tilldelas sedan 3, 4, 5 och så vidare.  Namnet \"file descriptor\" är något missvisande; på Unix-plattformar refereras även sockets och pipes till file descriptors.",
+    "proposal": "Filbeskrivare är små heltal som motsvarar en fil som öppnats av den aktuella processen. Standardinmatning har t.ex. vanligtvis filbeskrivare 0, standardutmatning 1 och standardfel 2. Ytterligare filer som processen öppnar tilldelas sedan 3, 4, 5 och så vidare. Namnet ”filbeskrivare” är något missvisande. På Unix refereras även uttag (sockets) och rör med filbeskrivare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:cb6da6119e4b94be840fa1f6428093a4:l:sv",
+    "source": "The :meth:`~io.IOBase.fileno` method can be used to obtain the file descriptor associated with a :term:`file object` when required.  Note that using the file descriptor directly will bypass the file object methods, ignoring aspects such as internal buffering of data.",
+    "previous": "Metoden :meth:`~io.IOBase.fileno` kan användas för att erhålla den filbeskrivning som är associerad med ett :term:`file object` när så krävs.  Observera att om du använder filbeskrivaren direkt kommer du att kringgå filobjektets metoder och ignorera aspekter som intern buffring av data.",
+    "proposal": "Metoden :meth:`~io.IOBase.fileno` kan användas för att hämta filbeskrivaren som hör till ett :term:`file object`. Observera att direkt användning av filbeskrivaren går förbi filobjektets metoder och därmed bland annat ignorerar intern buffring av data.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:f268261c787bbf4585ac0aab1227d696:l:sv",
+    "source": "Close file descriptor *fd*.",
+    "previous": "Stäng filbeskrivaren *fd*.",
+    "proposal": "Stäng filbeskrivaren *fd*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:3162c0ac1ef440166c0f6329c3f6bb2c:l:sv",
+    "source": "This function is intended for low-level I/O and must be applied to a file descriptor as returned by :func:`os.open` or :func:`pipe`.  To close a \"file object\" returned by the built-in function :func:`open` or by :func:`popen` or :func:`fdopen`, use its :meth:`~io.IOBase.close` method.",
+    "previous": "Denna funktion är avsedd för I/O på låg nivå och måste tillämpas på en filbeskrivare som returneras av :func:`os.open` eller :func:`pipe`.  För att stänga ett \"filobjekt\" som returneras av den inbyggda funktionen :func:`open` eller av :func:`popen` eller :func:`fdopen`, använd dess :meth:`~io.IOBase.close` metod.",
+    "proposal": "Funktionen är avsedd för I/O på låg nivå och måste tillämpas på en filbeskrivare som returnerats av :func:`os.open` eller :func:`pipe`. Använd metoden :meth:`~io.IOBase.close` för att stänga ett filobjekt som returnerats av den inbyggda funktionen :func:`open` eller av :func:`popen` eller :func:`fdopen`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:bad5909531c19c8ea4e92775b3f767e6:l:sv",
+    "source": "Close all file descriptors from *fd_low* (inclusive) to *fd_high* (exclusive), ignoring errors. Equivalent to (but much faster than)::",
+    "previous": "Stänger alla filbeskrivare från *fd_low* (inklusive) till *fd_high* (exklusive), ignorerar fel. Motsvarar (men är mycket snabbare än)::",
+    "proposal": "Stäng alla filbeskrivare från *fd_low* (inklusive) till *fd_high* (exklusive) och ignorera fel. Motsvarar följande, men är mycket snabbare::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:224b1ddf57b079f84d25ad99d7872960:l:sv",
+    "source": "for fd in range(fd_low, fd_high):\n    try:\n        os.close(fd)\n    except OSError:\n        pass",
+    "previous": "för fd i intervallet(fd_low, fd_high):\n    försök:\n        os.close(fd)\n    utom OSError:\n        passera",
+    "proposal": "for fd in range(fd_low, fd_high):\n    try:\n        os.close(fd)\n    except OSError:\n        pass",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:df694ff9b60ad368d63dcd2a14381980:l:sv",
+    "source": "Copy *count* bytes from file descriptor *src*, starting from offset *offset_src*, to file descriptor *dst*, starting from offset *offset_dst*. If *offset_src* is ``None``, then *src* is read from the current position; respectively for *offset_dst*.",
+    "previous": "Kopiera *count* bytes från filbeskrivaren *src*, med start från offset *offset_src*, till filbeskrivaren *dst*, med start från offset *offset_dst*. Om *offset_src* är ``None`` läses *src* från den aktuella positionen; motsvarande gäller för *offset_dst*.",
+    "proposal": "Kopiera *count* bytes från filbeskrivaren *src*, med start från offset *offset_src*, till filbeskrivaren *dst*, med start från offset *offset_dst*. Om *offset_src* är ``None`` läses *src* från den aktuella positionen; motsvarande gäller för *offset_dst*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:4d2eeadae2e4c5fda587d0e718aa32f7:l:sv",
+    "source": "In Linux kernel older than 5.3, the files pointed to by *src* and *dst* must reside in the same filesystem, otherwise an :exc:`OSError` is raised with :attr:`~OSError.errno` set to :const:`errno.EXDEV`.",
+    "previous": "I Linuxkärnan äldre än 5.3 måste filerna som *src* och *dst* pekar på finnas i samma filsystem, annars uppstår ett :exc:`OSError` med :attr:`~OSError.errno` satt till :const:`errno.EXDEV`.",
+    "proposal": "I Linuxkärnan äldre än 5.3 måste filerna som *src* och *dst* pekar på finnas i samma filsystem, annars uppstår ett :exc:`OSError` med :attr:`~OSError.errno` satt till :const:`errno.EXDEV`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
