@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:8d994769cd098d4e260fdfb87257269f:l:sv",
+    "source": "Optionally, an iterator (not a sequence) yielding successive key-value pairs.  These items will be stored to the object using ``obj[key] = value``.  This is primarily used for dictionary subclasses, but may be used by other classes as long as they implement :meth:`__setitem__`.",
+    "previous": "Eventuellt en iterator (inte en sekvens) som ger successiva nyckel-värde-par.  Dessa objekt kommer att lagras i objektet med ``obj[key] = value``.  Detta används främst för dictionary-subklasser, men kan användas av andra klasser så länge de implementerar :meth:`__setitem__`.",
+    "proposal": "Valfritt kan en iterator (inte en sekvens) ge på varandra följande nyckelvärdespar. Dessa element lagras i objektet med ``obj[key] = value``. Detta används främst för underklasser till dict, men även andra klasser kan använda det så länge de implementerar :meth:`__setitem__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:bd50d490eaa4e0e138844a83ea921fa5:l:sv",
+    "source": "Optionally, a callable with a ``(obj, state)`` signature. This callable allows the user to programmatically control the state-updating behavior of a specific object, instead of using ``obj``'s static :meth:`__setstate__` method. If not ``None``, this callable will have priority over ``obj``'s :meth:`__setstate__`.",
+    "previous": "Eventuellt en anropbar funktion med signaturen ``(obj, state)``. Denna anropsbarhet tillåter användaren att programmatiskt kontrollera tillståndsuppdateringsbeteendet för ett specifikt objekt, istället för att använda ``obj`` statiska :meth:`__setstate__` metod. Om inte ``None``, kommer denna anropsbarhet att ha prioritet över ``obj`` :meth:`__setstate__`.",
+    "proposal": "Valfritt kan ett anropsbart objekt med signaturen ``(obj, state)`` anges. Det gör det möjligt att programmatiskt styra hur ett visst objekts tillstånd uppdateras, i stället för att använda dess statiska metod :meth:`__setstate__`. Om värdet inte är ``None`` har det anropsbara objektet företräde framför ``obj``:s :meth:`__setstate__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:add5c31ee99cb607dce4ee0a8a01b52f:l:sv",
+    "source": "The optional sixth tuple item, ``(obj, state)``, was added.",
+    "previous": "Det valfria sjätte tuple-objektet, ``(obj, state)``, lades till.",
+    "proposal": "Det valfria sjätte elementet i tupeln, ``(obj, state)``, lades till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:a22cc459613a25b1a62d2b25eb0c410c:l:sv",
+    "source": "Alternatively, a :meth:`__reduce_ex__` method may be defined.  The only difference is this method should take a single integer argument, the protocol version.  When defined, pickle will prefer it over the :meth:`__reduce__` method.  In addition, :meth:`__reduce__` automatically becomes a synonym for the extended version.  The main use for this method is to provide backwards-compatible reduce values for older Python releases.",
+    "previous": "Alternativt kan en :meth:`__reduce_ex__`\\-metod definieras.  Den enda skillnaden är att denna metod ska ta ett enda heltalsargument, protokollversionen.  När den definieras kommer pickle att föredra den framför :meth:`__reduce__`\\-metoden.  Dessutom blir :meth:`__reduce__` automatiskt en synonym för den utökade versionen.  Huvudanvändningen för denna metod är att tillhandahålla bakåtkompatibla reduce-värden för äldre Python-versioner.",
+    "proposal": "Alternativt kan metoden :meth:`__reduce_ex__` definieras. Den enda skillnaden är att metoden ska ta ett enda heltalsargument, protokollversionen. Om den är definierad föredrar pickle den framför metoden :meth:`__reduce__`. Dessutom blir :meth:`__reduce__` automatiskt en synonym för den utökade versionen. Metoden används främst för att tillhandahålla bakåtkompatibla reduktionsvärden för äldre Python-versioner.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:9161ca706972954d038c83a833618700:l:sv",
+    "source": "Persistence of External Objects",
+    "previous": "Persistens för externa objekt",
+    "proposal": "Beständighet för externa objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:03174b953445e6abca7281576e737d81:l:sv",
+    "source": "To pickle objects that have an external persistent ID, the pickler must have a custom :meth:`~Pickler.persistent_id` method that takes an object as an argument and returns either ``None`` or the persistent ID for that object. When ``None`` is returned, the pickler simply pickles the object as normal. When a persistent ID string is returned, the pickler will pickle that object, along with a marker so that the unpickler will recognize it as a persistent ID.",
+    "previous": "För att plocka objekt som har ett externt beständigt ID måste plockaren ha en egen :meth:`~Pickler.persistent_id`\\-metod som tar ett objekt som argument och returnerar antingen ``None`` eller det beständiga ID:t för objektet. När ``None`` returneras betar betaren helt enkelt objektet som normalt. När en persistent ID-sträng returneras kommer picklern att pickla det objektet, tillsammans med en markör så att unpickllern känner igen det som ett persistent ID.",
+    "proposal": "För att serialisera objekt med ett externt beständigt ID måste picklern ha en egen metod :meth:`~Pickler.persistent_id` som tar ett objekt som argument och returnerar antingen ``None`` eller objektets beständiga ID. Om ``None`` returneras serialiserar picklern objektet som vanligt. Om en sträng med ett beständigt ID returneras serialiserar picklern objektet tillsammans med en markör så att unpicklern känner igen det som ett beständigt ID.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:0468b2a3efd25a7b9eabfd7d084ee99a:l:sv",
+    "source": "To unpickle external objects, the unpickler must have a custom :meth:`~Unpickler.persistent_load` method that takes a persistent ID object and returns the referenced object.",
+    "previous": "För att unpickla externa objekt måste unpicklern ha en anpassad :meth:`~Unpickler.persistent_load`\\-metod som tar ett persistent ID-objekt och returnerar det refererade objektet.",
+    "proposal": "För att deserialisera externa objekt måste unpicklern ha en egen metod :meth:`~Unpickler.persistent_load` som tar ett objekt med ett beständigt ID och returnerar det refererade objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:8b5d2ff2c05b74e6c39e2f8cb1f155fc:l:sv",
+    "source": "Here is a comprehensive example presenting how persistent ID can be used to pickle external objects by reference.",
+    "previous": "Här följer ett omfattande exempel som visar hur persistent ID kan användas för att plocka externa objekt genom referens.",
+    "proposal": "Här följer ett omfattande exempel som visar hur ett beständigt ID kan användas för att serialisera externa objekt genom referens.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:1519c4feeb916f46cc52df4d8be7dace:l:sv",
+    "source": "# Simple example presenting how persistent ID can be used to pickle\n# external objects by reference.\n\nimport pickle\nimport sqlite3\nfrom collections import namedtuple\n\n# Simple class representing a record in our database.\nMemoRecord = namedtuple(\"MemoRecord\", \"key, task\")\n\nclass DBPickler(pickle.Pickler):\n\n    def persistent_id(self, obj):\n        # Instead of pickling MemoRecord as a regular class instance, we emit a\n        # persistent ID.\n        if isinstance(obj, MemoRecord):\n            # Here, our persistent ID is simply a tuple, containing a tag and a\n            # key, which refers to a specific record in the database.\n            return (\"MemoRecord\", obj.key)\n        else:\n            # If obj does not have a persistent ID, return None. This means obj\n            # needs to be pickled as usual.\n            return None\n\n\nclass DBUnpickler(pickle.Unpickler):\n\n    def __init__(self, file, connection):\n        super().__init__(file)\n        self.connection = connection\n\n    def persistent_load(self, pid):\n        # This method is invoked whenever a persistent ID is encountered.\n        # Here, pid is the tuple returned by DBPickler.\n        cursor = self.connection.cursor()\n        type_tag, key_id = pid\n        if type_tag == \"MemoRecord\":\n            # Fetch the referenced record from the database and return it.\n            cursor.execute(\"SELECT * FROM memos WHERE key=?\", (str(key_id),))\n            key, task = cursor.fetchone()\n            return MemoRecord(key, task)\n        else:\n            # Always raises an error if you cannot return the correct object.\n            # Otherwise, the unpickler will think None is the object referenced\n            # by the persistent ID.\n            raise pickle.UnpicklingError(\"unsupported persistent object\")\n\n\ndef main():\n    import io\n    import pprint\n\n    # Initialize and populate our database.\n    conn = sqlite3.connect(\":memory:\")\n    cursor = conn.cursor()\n    cursor.execute(\"CREATE TABLE memos(key INTEGER PRIMARY KEY, task TEXT)\")\n    tasks = (\n        'give food to fish',\n        'prepare group meeting',\n        'fight with a zebra',\n        )\n    for task in tasks:\n        cursor.execute(\"INSERT INTO memos VALUES(NULL, ?)\", (task,))\n\n    # Fetch the records to be pickled.\n    cursor.execute(\"SELECT * FROM memos\")\n    memos = [MemoRecord(key, task) for key, task in cursor]\n    # Save the records using our custom DBPickler.\n    file = io.BytesIO()\n    DBPickler(file).dump(memos)\n\n    print(\"Pickled records:\")\n    pprint.pprint(memos)\n\n    # Update a record, just for good measure.\n    cursor.execute(\"UPDATE memos SET task='learn italian' WHERE key=1\")\n\n    # Load the records from the pickle data stream.\n    file.seek(0)\n    memos = DBUnpickler(file, conn).load()\n\n    print(\"Unpickled records:\")\n    pprint.pprint(memos)\n\n\nif __name__ == '__main__':\n    main()\n",
+    "previous": "# Enkelt exempel som visar hur persistent ID kan användas för att plocka\n# externa objekt genom referens.\n\nimport pickle\nimport sqlite3\nfrom collections import namedtuple\n\n# Simple class representing a record in our database.\nMemoRecord = namedtuple(\"MemoRecord\", \"key, task\")\n\nclass DBPickler(pickle.Pickler):\n\n    def persistent_id(self, obj):\n        # Instead of pickling MemoRecord as a regular class instance, we emit a\n        # persistent ID.\n        if isinstance(obj, MemoRecord):\n            # Here, our persistent ID is simply a tuple, containing a tag and a\n            # key, which refers to a specific record in the database.\n            return (\"MemoRecord\", obj.key)\n        else:\n            # If obj does not have a persistent ID, return None. This means obj\n            # needs to be pickled as usual.\n            return None\n\n\nclass DBUnpickler(pickle.Unpickler):\n\n    def __init__(self, file, connection):\n        super().__init__(file)\n        self.connection = connection\n\n    def persistent_load(self, pid):\n        # This method is invoked whenever a persistent ID is encountered.\n        # Here, pid is the tuple returned by DBPickler.\n        cursor = self.connection.cursor()\n        type_tag, key_id = pid\n        if type_tag == \"MemoRecord\":\n            # Fetch the referenced record from the database and return it.\n            cursor.execute(\"SELECT * FROM memos WHERE key=?\", (str(key_id),))\n            key, task = cursor.fetchone()\n            return MemoRecord(key, task)\n        else:\n            # Always raises an error if you cannot return the correct object.\n            # Otherwise, the unpickler will think None is the object referenced\n            # by the persistent ID.\n            raise pickle.UnpicklingError(\"unsupported persistent object\")\n\n\ndef main():\n    import io\n    import pprint\n\n    # Initialize and populate our database.\n    conn = sqlite3.connect(\":memory:\")\n    cursor = conn.cursor()\n    cursor.execute(\"CREATE TABLE memos(key INTEGER PRIMARY KEY, task TEXT)\")\n    tasks = (\n        'give food to fish',\n        'prepare group meeting',\n        'fight with a zebra',\n        )\n    for task in tasks:\n        cursor.execute(\"INSERT INTO memos VALUES(NULL, ?)\", (task,))\n\n    # Fetch the records to be pickled.\n    cursor.execute(\"SELECT * FROM memos\")\n    memos = [MemoRecord(key, task) for key, task in cursor]\n    # Save the records using our custom DBPickler.\n    file = io.BytesIO()\n    DBPickler(file).dump(memos)\n\n    print(\"Pickled records:\")\n    pprint.pprint(memos)\n\n    # Update a record, just for good measure.\n    cursor.execute(\"UPDATE memos SET task='learn italian' WHERE key=1\")\n\n    # Load the records from the pickle data stream.\n    file.seek(0)\n    memos = DBUnpickler(file, conn).load()\n\n    print(\"Unpickled records:\")\n    pprint.pprint(memos)\n\n\nif __name__ == '__main__':\n    main()\n",
+    "proposal": "# Enkelt exempel som visar hur persistent ID kan användas för att plocka\n# externa objekt genom referens.\n\nimport pickle\nimport sqlite3\nfrom collections import namedtuple\n\n# Simple class representing a record in our database.\nMemoRecord = namedtuple(\"MemoRecord\", \"key, task\")\n\nclass DBPickler(pickle.Pickler):\n\n    def persistent_id(self, obj):\n        # Instead of pickling MemoRecord as a regular class instance, we emit a\n        # persistent ID.\n        if isinstance(obj, MemoRecord):\n            # Here, our persistent ID is simply a tuple, containing a tag and a\n            # key, which refers to a specific record in the database.\n            return (\"MemoRecord\", obj.key)\n        else:\n            # If obj does not have a persistent ID, return None. This means obj\n            # needs to be pickled as usual.\n            return None\n\n\nclass DBUnpickler(pickle.Unpickler):\n\n    def __init__(self, file, connection):\n        super().__init__(file)\n        self.connection = connection\n\n    def persistent_load(self, pid):\n        # This method is invoked whenever a persistent ID is encountered.\n        # Here, pid is the tuple returned by DBPickler.\n        cursor = self.connection.cursor()\n        type_tag, key_id = pid\n        if type_tag == \"MemoRecord\":\n            # Fetch the referenced record from the database and return it.\n            cursor.execute(\"SELECT * FROM memos WHERE key=?\", (str(key_id),))\n            key, task = cursor.fetchone()\n            return MemoRecord(key, task)\n        else:\n            # Always raises an error if you cannot return the correct object.\n            # Otherwise, the unpickler will think None is the object referenced\n            # by the persistent ID.\n            raise pickle.UnpicklingError(\"unsupported persistent object\")\n\n\ndef main():\n    import io\n    import pprint\n\n    # Initialize and populate our database.\n    conn = sqlite3.connect(\":memory:\")\n    cursor = conn.cursor()\n    cursor.execute(\"CREATE TABLE memos(key INTEGER PRIMARY KEY, task TEXT)\")\n    tasks = (\n        'give food to fish',\n        'prepare group meeting',\n        'fight with a zebra',\n        )\n    for task in tasks:\n        cursor.execute(\"INSERT INTO memos VALUES(NULL, ?)\", (task,))\n\n    # Fetch the records to be pickled.\n    cursor.execute(\"SELECT * FROM memos\")\n    memos = [MemoRecord(key, task) for key, task in cursor]\n    # Save the records using our custom DBPickler.\n    file = io.BytesIO()\n    DBPickler(file).dump(memos)\n\n    print(\"Pickled records:\")\n    pprint.pprint(memos)\n\n    # Update a record, just for good measure.\n    cursor.execute(\"UPDATE memos SET task='learn italian' WHERE key=1\")\n\n    # Load the records from the pickle data stream.\n    file.seek(0)\n    memos = DBUnpickler(file, conn).load()\n\n    print(\"Unpickled records:\")\n    pprint.pprint(memos)\n\n\nif __name__ == '__main__':\n    main()\n",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:cdbd6207887997801c5a2b9a0cf76ade:l:sv",
+    "source": "Dispatch Tables",
+    "previous": "Expeditionsbord",
+    "proposal": "Dispatchtabeller",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:5b87e22f98443241dd873f28a73f9a74:l:sv",
+    "source": "If one wants to customize pickling of some classes without disturbing any other code which depends on pickling, then one can create a pickler with a private dispatch table.",
+    "previous": "Om man vill anpassa betningen av vissa klasser utan att störa någon annan kod som är beroende av betningen, kan man skapa en betare med en privat dispatch-tabell.",
+    "proposal": "Om man vill anpassa serialiseringen av vissa klasser utan att påverka annan kod som är beroende av serialisering med pickle kan man skapa en pickler med en privat dispatchtabell.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:a8c70421ecdf899273b5ba37d48766ec:l:sv",
+    "source": "The global dispatch table managed by the :mod:`copyreg` module is available as :data:`!copyreg.dispatch_table`.  Therefore, one may choose to use a modified copy of :data:`!copyreg.dispatch_table` as a private dispatch table.",
+    "previous": "Den globala dispatch-tabellen som hanteras av modulen :mod:`copyreg` är tillgänglig som :data:`!copyreg.dispatch_table`.  Därför kan man välja att använda en modifierad kopia av :data:`!copyreg.dispatch_table` som en privat dispatch-tabell.",
+    "proposal": "Den globala dispatchtabell som hanteras av modulen :mod:`copyreg` finns tillgänglig som :data:`!copyreg.dispatch_table`. Därför kan man använda en modifierad kopia av :data:`!copyreg.dispatch_table` som privat dispatchtabell.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:248c82c274d0cc81aa015ec0b94ba6d3:l:sv",
+    "source": "For example ::",
+    "previous": "Till exempel ::",
+    "proposal": "Till exempel ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:b4c5922b25604dc652688f78e6c1974e:l:sv",
+    "source": "f = io.BytesIO()\np = pickle.Pickler(f)\np.dispatch_table = copyreg.dispatch_table.copy()\np.dispatch_table[SomeClass] = reduce_SomeClass",
+    "previous": "f = io.BytesIO()\np = pickle.Pickler(f)\np.dispatch_table = copyreg.dispatch_table.copy()\np.dispatch_table[SomeClass] = reduce_SomeClass",
+    "proposal": "f = io.BytesIO()\np = pickle.Pickler(f)\np.dispatch_table = copyreg.dispatch_table.copy()\np.dispatch_table[SomeClass] = reduce_SomeClass",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:90e7ec3c39ee447e90195347e625cd59:l:sv",
+    "source": "creates an instance of :class:`pickle.Pickler` with a private dispatch table which handles the ``SomeClass`` class specially.  Alternatively, the code ::",
+    "previous": "skapar en instans av :class:`pickle.Pickler` med en privat dispatch-tabell som hanterar klassen ``SomeClass`` speciellt.  Alternativt kan koden ::",
+    "proposal": "skapar en instans av :class:`pickle.Pickler` med en privat dispatchtabell som hanterar klassen ``SomeClass`` på ett särskilt sätt. Alternativt kan koden ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:ae6e62a6a5c81cbb32f9afcecb4fba87:l:sv",
+    "source": "class MyPickler(pickle.Pickler):\n    dispatch_table = copyreg.dispatch_table.copy()\n    dispatch_table[SomeClass] = reduce_SomeClass\nf = io.BytesIO()\np = MyPickler(f)",
+    "previous": "class MyPickler(pickle.Pickler):\n    dispatch_table = copyreg.dispatch_table.copy()\n    dispatch_table[SomeClass] = reduce_SomeClass\nf = io.BytesIO()\np = MyPickler(f)",
+    "proposal": "class MyPickler(pickle.Pickler):\n    dispatch_table = copyreg.dispatch_table.copy()\n    dispatch_table[SomeClass] = reduce_SomeClass\nf = io.BytesIO()\np = MyPickler(f)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:3f593f3c3dc620d6d2c0ea88d8e2e00d:l:sv",
+    "source": "does the same but all instances of ``MyPickler`` will by default share the private dispatch table.  On the other hand, the code ::",
+    "previous": "gör samma sak men alla instanser av ``MyPickler`` kommer som standard att dela den privata dispatch-tabellen.  Å andra sidan, koden ::",
+    "proposal": "gör samma sak, men alla instanser av ``MyPickler`` delar som standard den privata dispatchtabellen. Å andra sidan gör koden ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:6971e2fc0db95976373829f18858d599:l:sv",
+    "source": "copyreg.pickle(SomeClass, reduce_SomeClass)\nf = io.BytesIO()\np = pickle.Pickler(f)",
+    "previous": "copyreg.pickle(SomeClass, reduce_SomeClass)\nf = io.BytesIO()\np = pickle.Pickler(f)",
+    "proposal": "copyreg.pickle(SomeClass, reduce_SomeClass)\nf = io.BytesIO()\np = pickle.Pickler(f)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:438023ad4000511aded51c6b77951b1a:l:sv",
+    "source": "modifies the global dispatch table shared by all users of the :mod:`copyreg` module.",
+    "previous": "ändrar den globala fördelningstabellen som delas av alla användare av modulen :mod:`copyreg`.",
+    "proposal": "ändrar den globala dispatchtabell som delas av alla användare av modulen :mod:`copyreg`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:a4c12b516cb343981c6046a165a6fe81:l:sv",
+    "source": "Handling Stateful Objects",
+    "previous": "Hantering av Stateful-objekt",
+    "proposal": "Hantering av objekt med tillstånd",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:fb4be30d26d92dc8b142c6e26e16be15:l:sv",
+    "source": "Here's an example that shows how to modify pickling behavior for a class. The :class:`!TextReader` class below opens a text file, and returns the line number and line contents each time its :meth:`!readline` method is called. If a :class:`!TextReader` instance is pickled, all attributes *except* the file object member are saved. When the instance is unpickled, the file is reopened, and reading resumes from the last location. The :meth:`!__setstate__` and :meth:`!__getstate__` methods are used to implement this behavior. ::",
+    "previous": "Här är ett exempel som visar hur man ändrar pickling-beteendet för en klass. Klassen :class:`!TextReader` nedan öppnar en textfil och returnerar radnummer och radinnehåll varje gång dess metod :meth:`!readline` anropas. Om en :class:`!TextReader`\\-instans är picklad sparas alla attribut *utom* objektmedlemmen file. När instansen avpicklas öppnas filen igen och läsningen återupptas från den senaste platsen. Metoderna :meth:`!__setstate__` och :meth:`!__getstate__` används för att implementera detta beteende. ::",
+    "proposal": "Här är ett exempel som visar hur serialiseringsbeteendet kan ändras för en klass. Klassen :class:`!TextReader` nedan öppnar en textfil och returnerar radnumret och radens innehåll varje gång metoden :meth:`!readline` anropas. Om en :class:`!TextReader`-instans serialiseras sparas alla attribut *utom* filobjektet. När instansen deserialiseras öppnas filen igen och läsningen fortsätter från den senaste positionen. Metoderna :meth:`!__setstate__` och :meth:`!__getstate__` används för att implementera detta beteende. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:b6c70fbe5e16b7019d88a5c4aff0c7d4:l:sv",
+    "source": "class TextReader:\n    \"\"\"Print and number lines in a text file.\"\"\"\n\n    def __init__(self, filename):\n        self.filename = filename\n        self.file = open(filename)\n        self.lineno = 0\n\n    def readline(self):\n        self.lineno += 1\n        line = self.file.readline()\n        if not line:\n            return None\n        if line.endswith('\\n'):\n            line = line[:-1]\n        return \"%i: %s\" % (self.lineno, line)\n\n    def __getstate__(self):\n        # Copy the object's state from self.__dict__ which contains\n        # all our instance attributes. Always use the dict.copy()\n        # method to avoid modifying the original state.\n        state = self.__dict__.copy()\n        # Remove the unpicklable entries.\n        del state['file']\n        return state\n\n    def __setstate__(self, state):\n        # Restore instance attributes (i.e., filename and lineno).\n        self.__dict__.update(state)\n        # Restore the previously opened file's state. To do so, we need to\n        # reopen it and read from it until the line count is restored.\n        file = open(self.filename)\n        for _ in range(self.lineno):\n            file.readline()\n        # Finally, save the file.\n        self.file = file",
+    "previous": "class TextReader:\n    \"\"\"Print and number lines in a text file.\"\"\"\n\n    def __init__(self, filename):\n        self.filename = filename\n        self.file = open(filename)\n        self.lineno = 0\n\n    def readline(self):\n        self.lineno += 1\n        line = self.file.readline()\n        if not line:\n            return None\n        if line.endswith('\\n'):\n            line = line[:-1]\n        return \"%i: %s\" % (self.lineno, line)\n\n    def __getstate__(self):\n        # Copy the object's state from self.__dict__ which contains\n        # all our instance attributes. Always use the dict.copy()\n        # method to avoid modifying the original state.\n        state = self.__dict__.copy()\n        # Remove the unpicklable entries.\n        del state['file']\n        return state\n\n    def __setstate__(self, state):\n        # Restore instance attributes (i.e., filename and lineno).\n        self.__dict__.update(state)\n        # Restore the previously opened file's state. To do so, we need to\n        # reopen it and read from it until the line count is restored.\n        file = open(self.filename)\n        for _ in range(self.lineno):\n            file.readline()\n        # Finally, save the file.\n        self.file = file",
+    "proposal": "class TextReader:\n    \"\"\"Print and number lines in a text file.\"\"\"\n\n    def __init__(self, filename):\n        self.filename = filename\n        self.file = open(filename)\n        self.lineno = 0\n\n    def readline(self):\n        self.lineno += 1\n        line = self.file.readline()\n        if not line:\n            return None\n        if line.endswith('\\n'):\n            line = line[:-1]\n        return \"%i: %s\" % (self.lineno, line)\n\n    def __getstate__(self):\n        # Copy the object's state from self.__dict__ which contains\n        # all our instance attributes. Always use the dict.copy()\n        # method to avoid modifying the original state.\n        state = self.__dict__.copy()\n        # Remove the unpicklable entries.\n        del state['file']\n        return state\n\n    def __setstate__(self, state):\n        # Restore instance attributes (i.e., filename and lineno).\n        self.__dict__.update(state)\n        # Restore the previously opened file's state. To do so, we need to\n        # reopen it and read from it until the line count is restored.\n        file = open(self.filename)\n        for _ in range(self.lineno):\n            file.readline()\n        # Finally, save the file.\n        self.file = file",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:567384f1630697635385cd0aab0646be:l:sv",
+    "source": "A sample usage might be something like this::",
+    "previous": "Ett exempel på användning kan vara ungefär så här::",
+    "proposal": "Ett exempel på användning kan vara ungefär så här::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:b8db345701c39d0972c03d09514ed10a:l:sv",
+    "source": "Custom Reduction for Types, Functions, and Other Objects",
+    "previous": "Anpassad reduktion för typer, funktioner och andra objekt",
+    "proposal": "Anpassad reduktion för typer, funktioner och andra objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:2e67837a7d3b69b023597e33a594b13e:l:sv",
+    "source": "Sometimes, :attr:`~Pickler.dispatch_table` may not be flexible enough. In particular we may want to customize pickling based on another criterion than the object's type, or we may want to customize the pickling of functions and classes.",
+    "previous": "Ibland kanske :attr:`~Pickler.dispatch_table` inte är tillräckligt flexibel. I synnerhet kanske vi vill anpassa betningen baserat på ett annat kriterium än objektets typ, eller så kanske vi vill anpassa betningen av funktioner och klasser.",
+    "proposal": "Ibland kanske :attr:`~Pickler.dispatch_table` inte är tillräckligt flexibel. Vi kanske vill anpassa serialiseringen utifrån något annat kriterium än objektets typ, eller anpassa serialiseringen av funktioner och klasser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:c67713c1f0a8230b43103c7ce1919764:l:sv",
+    "source": "For those cases, it is possible to subclass from the :class:`Pickler` class and implement a :meth:`~Pickler.reducer_override` method. This method can return an arbitrary reduction tuple (see :meth:`~object.__reduce__`). It can alternatively return :data:`NotImplemented` to fallback to the traditional behavior.",
+    "previous": "För dessa fall är det möjligt att subklassa från :class:`Pickler`\\-klassen och implementera en :meth:`~Pickler.reducer_override`\\-metod. Denna metod kan returnera en godtycklig reduktionstupel (se :meth:`~object.__reduce__`). Den kan alternativt returnera :data:`NotImplemented` för att återgå till det traditionella beteendet.",
+    "proposal": "I dessa fall kan man skapa en underklass till :class:`Pickler` och implementera metoden :meth:`~Pickler.reducer_override`. Metoden kan returnera en godtycklig reduktionstupel (se :meth:`~object.__reduce__`). Den kan också returnera :data:`NotImplemented` för att återgå till det traditionella beteendet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:92b80dec676fddfdd7a7c3cddf2cdc7f:l:sv",
+    "source": "If both the :attr:`~Pickler.dispatch_table` and :meth:`~Pickler.reducer_override` are defined, then :meth:`~Pickler.reducer_override` method takes priority.",
+    "previous": "Om både :attr:`~Pickler.dispatch_table` och :meth:`~Pickler.reducer_override` är definierade, så har metoden :meth:`~Pickler.reducer_override` prioritet.",
+    "proposal": "Om både :attr:`~Pickler.dispatch_table` och :meth:`~Pickler.reducer_override` är definierade, så har metoden :meth:`~Pickler.reducer_override` prioritet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:73de82c4fc48e789db83bbac352022d0:l:sv",
+    "source": "For performance reasons, :meth:`~Pickler.reducer_override` may not be called for the following objects: ``None``, ``True``, ``False``, and exact instances of :class:`int`, :class:`float`, :class:`bytes`, :class:`str`, :class:`dict`, :class:`set`, :class:`frozenset`, :class:`list` and :class:`tuple`.",
+    "previous": "Av prestandaskäl får :meth:`~Pickler.reducer_override` inte anropas för följande objekt: ``None``, ``True``, ``False`` och exakta instanser av :class:`int`, :class:`float`, :class:`bytes`, :class:`str`, :class:`dict`, :class:`set`, :class:`frozenset`, :class:`list` och :class:`tuple`.",
+    "proposal": "Av prestandaskäl kanske :meth:`~Pickler.reducer_override` inte anropas för följande objekt: ``None``, ``True``, ``False`` och exakta instanser av :class:`int`, :class:`float`, :class:`bytes`, :class:`str`, :class:`dict`, :class:`set`, :class:`frozenset`, :class:`list` och :class:`tuple`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:a136b43fd540595c8c10625476c3939f:l:sv",
+    "source": "Here is a simple example where we allow pickling and reconstructing a given class::",
+    "previous": "Här är ett enkelt exempel där vi tillåter betning och rekonstruktion av en given klass::",
+    "proposal": "Här är ett enkelt exempel där vi tillåter serialisering och rekonstruktion av en given klass::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:97d34d7fb55be72501955a730f0dbb96:l:sv",
+    "source": "import io\nimport pickle\n\nclass MyClass:\n    my_attribute = 1\n\nclass MyPickler(pickle.Pickler):\n    def reducer_override(self, obj):\n        \"\"\"Custom reducer for MyClass.\"\"\"\n        if getattr(obj, \"__name__\", None) == \"MyClass\":\n            return type, (obj.__name__, obj.__bases__,\n                          {'my_attribute': obj.my_attribute})\n        else:\n            # For any other object, fallback to usual reduction\n            return NotImplemented\n\nf = io.BytesIO()\np = MyPickler(f)\np.dump(MyClass)\n\ndel MyClass\n\nunpickled_class = pickle.loads(f.getvalue())\n\nassert isinstance(unpickled_class, type)\nassert unpickled_class.__name__ == \"MyClass\"\nassert unpickled_class.my_attribute == 1",
+    "previous": "import io\nimport pickle\n\nclass MyClass:\n    my_attribute = 1\n\nclass MyPickler(pickle.Pickler):\n    def reducer_override(self, obj):\n        \"\"\"Custom reducer for MyClass.\"\"\"\n        if getattr(obj, \"__name__\", None) == \"MyClass\":\n            return type, (obj.__name__, obj.__bases__,\n                          {'my_attribute': obj.my_attribute})\n        else:\n            # For any other object, fallback to usual reduction\n            return NotImplemented\n\nf = io.BytesIO()\np = MyPickler(f)\np.dump(MyClass)\n\ndel MyClass\n\nunpickled_class = pickle.loads(f.getvalue())\n\nassert isinstance(unpickled_class, type)\nassert unpickled_class.__name__ == \"MyClass\"\nassert unpickled_class.my_attribute == 1",
+    "proposal": "import io\nimport pickle\n\nclass MyClass:\n    my_attribute = 1\n\nclass MyPickler(pickle.Pickler):\n    def reducer_override(self, obj):\n        \"\"\"Custom reducer for MyClass.\"\"\"\n        if getattr(obj, \"__name__\", None) == \"MyClass\":\n            return type, (obj.__name__, obj.__bases__,\n                          {'my_attribute': obj.my_attribute})\n        else:\n            # For any other object, fallback to usual reduction\n            return NotImplemented\n\nf = io.BytesIO()\np = MyPickler(f)\np.dump(MyClass)\n\ndel MyClass\n\nunpickled_class = pickle.loads(f.getvalue())\n\nassert isinstance(unpickled_class, type)\nassert unpickled_class.__name__ == \"MyClass\"\nassert unpickled_class.my_attribute == 1",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:bb7ccbc7d653ad14ef3ac3329365adc9:l:sv",
+    "source": "Out-of-band Buffers",
+    "previous": "Buffertar utanför bandet",
+    "proposal": "Buffertar utanför pickle-strömmen",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:9db45b68c05dced1ce87e8b48d57c35e:l:sv",
+    "source": "This constraint can be eschewed if both the *provider* (the implementation of the object types to be transferred) and the *consumer* (the implementation of the communications system) support the out-of-band transfer facilities provided by pickle protocol 5 and higher.",
+    "previous": "Denna begränsning kan undvikas om både *provider* (implementationen av de objekttyper som ska överföras) och *consumer* (implementationen av kommunikationssystemet) stöder de överföringsmöjligheter utanför bandet som tillhandahålls av pickle protocol 5 och högre.",
+    "proposal": "Denna begränsning kan undvikas om både *provider* (implementationen av de objekttyper som ska överföras) och *consumer* (implementationen av kommunikationssystemet) stöder möjligheten att överföra buffertar utanför pickle-strömmen, som finns i pickle-protokoll 5 och senare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:2859fb450a3834a9308a0154897e2265:l:sv",
+    "source": "Provider API",
+    "previous": "Leverantörs-API",
+    "proposal": "Leverantörs-API",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:094d9e93b45b48684efba2a60af95eb7:l:sv",
+    "source": "The large data objects to be pickled must implement a :meth:`~object.__reduce_ex__` method specialized for protocol 5 and higher, which returns a :class:`PickleBuffer` instance (instead of e.g. a :class:`bytes` object) for any large data.",
+    "previous": "De stora dataobjekt som ska betas måste implementera en :meth:`~object.__reduce_ex__`\\-metod som är specialiserad för protokoll 5 och högre, som returnerar en :class:`PickleBuffer`\\-instans (i stället för t.ex. ett :class:`bytes`\\-objekt) för alla stora data.",
+    "proposal": "De stora dataobjekt som ska serialiseras måste implementera en metod :meth:`~object.__reduce_ex__` som är anpassad för protokoll 5 och senare och som returnerar en :class:`PickleBuffer`-instans (i stället för exempelvis ett :class:`bytes`-objekt) för alla stora datamängder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:c76999d4782f5383b81be4f5e4b013a6:l:sv",
+    "source": "Consumer API",
+    "previous": "API för konsumenter",
+    "proposal": "API för konsumenter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:4b353ee246d4f49544ff1e01e259d665:l:sv",
+    "source": "A communications system can enable custom handling of the :class:`PickleBuffer` objects generated when serializing an object graph.",
+    "previous": "Ett kommunikationssystem kan möjliggöra anpassad hantering av :class:`PickleBuffer`\\-objekt som genereras vid serialisering av en objektgraf.",
+    "proposal": "Ett kommunikationssystem kan möjliggöra anpassad hantering av :class:`PickleBuffer`\\-objekt som genereras vid serialisering av en objektgraf.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:66bd5fb42964c4f6633c826810d61adc:l:sv",
+    "source": "On the sending side, it needs to pass a *buffer_callback* argument to :class:`Pickler` (or to the :func:`dump` or :func:`dumps` function), which will be called with each :class:`PickleBuffer` generated while pickling the object graph.  Buffers accumulated by the *buffer_callback* will not see their data copied into the pickle stream, only a cheap marker will be inserted.",
+    "previous": "På sändningssidan måste den skicka ett *buffer_callback*-argument till :class:`Pickler` (eller till :func:`dump` eller :func:`dumps`\\-funktionen), som kommer att anropas med varje :class:`PickleBuffer` som genereras när objektgrafen plockas.  Buffertar som ackumuleras av *buffer_callback* kommer inte att få sina data kopierade till pickle-strömmen, endast en billig markör kommer att infogas.",
+    "proposal": "På sändarsidan behöver kommunikationssystemet skicka ett *buffer_callback*-argument till :class:`Pickler` (eller till funktionen :func:`dump` eller :func:`dumps`). Funktionen anropas med varje :class:`PickleBuffer` som skapas när objektgrafen serialiseras. Data från buffertar som samlas in av *buffer_callback* kopieras inte till pickle-strömmen. Där infogas bara en markör som är billig att skapa.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:67a572aeee9c43cf938615024cdaf2d7:l:sv",
+    "source": "On the receiving side, it needs to pass a *buffers* argument to :class:`Unpickler` (or to the :func:`load` or :func:`loads` function), which is an iterable of the buffers which were passed to *buffer_callback*. That iterable should produce buffers in the same order as they were passed to *buffer_callback*.  Those buffers will provide the data expected by the reconstructors of the objects whose pickling produced the original :class:`PickleBuffer` objects.",
+    "previous": "På mottagarsidan måste den skicka ett *buffers*-argument till :class:`Unpickler` (eller till funktionen :func:`load` eller :func:`loads`), som är en iterabel av de buffertar som skickades till *buffer_callback*. Denna iterabel bör producera buffertar i samma ordning som de skickades till *buffer_callback*.  Dessa buffertar kommer att tillhandahålla de data som förväntas av rekonstruktörerna av de objekt vars betning producerade de ursprungliga :class:`PickleBuffer`\\-objekten.",
+    "proposal": "På mottagarsidan behöver kommunikationssystemet skicka ett *buffers*-argument till :class:`Unpickler` (eller till funktionen :func:`load` eller :func:`loads`). Argumentet ska vara en iterabel samling av de buffertar som skickades till *buffer_callback*. Iterationen bör ge buffertarna i samma ordning som de skickades till *buffer_callback*. Buffertarna tillhandahåller de data som behövs för att rekonstruera de objekt vars serialisering gav de ursprungliga :class:`PickleBuffer`-objekten.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:128140c9bdc2b325b5ec453797819bc6:l:sv",
+    "source": "Between the sending side and the receiving side, the communications system is free to implement its own transfer mechanism for out-of-band buffers. Potential optimizations include the use of shared memory or datatype-dependent compression.",
+    "previous": "Mellan sändar- och mottagarsidan är kommunikationssystemet fritt att implementera sin egen överföringsmekanism för buffertar utanför bandet. Potentiella optimeringar inkluderar användning av delat minne eller datatypberoende komprimering.",
+    "proposal": "Mellan sändar- och mottagarsidan kan kommunikationssystemet implementera en egen överföringsmekanism för buffertar utanför pickle-strömmen. Möjliga optimeringar är att använda delat minne eller komprimering som beror på datatypen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--pickle:s:81eeab9506186e2dca8faefa78d54067:l:sv",
+    "source": "Example",
+    "previous": "Exempel",
+    "proposal": "Exempel",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
