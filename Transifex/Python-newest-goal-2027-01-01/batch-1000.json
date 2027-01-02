@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:1552d205a375e08717934512685d9d05:l:sv",
+    "source": "Recursively move a file or directory (*src*) to another location and return the destination.",
+    "previous": "Flytta rekursivt en fil eller katalog (*src*) till en annan plats och returnera destinationen.",
+    "proposal": "Flytta rekursivt en fil eller katalog (*src*) till en annan plats och returnera destinationen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:636aa005e483a5534a066748d0dee037:l:sv",
+    "source": "If *dst* is an existing directory or a symlink to a directory, then *src* is moved inside that directory. The destination path in that directory must not already exist.",
+    "previous": "Om *dst* är en befintlig katalog eller en symlänk till en katalog, flyttas *src* till den katalogen. Målsökvägen i den katalogen får inte redan existera.",
+    "proposal": "Om *dst* är en befintlig katalog eller en symlänk till en katalog, flyttas *src* till den katalogen. Målsökvägen i den katalogen får inte redan existera.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:53919512fca0f1b754c8cf356fffb830:l:sv",
+    "source": "If *dst* already exists but is not a directory, it may be overwritten depending on :func:`os.rename` semantics.",
+    "previous": "Om *dst* redan finns men inte är en katalog kan den komma att skrivas över beroende på :func:`os.rename` semantik.",
+    "proposal": "Om *dst* redan finns men inte är en katalog kan den komma att skrivas över beroende på :func:`os.rename` semantik.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:291a93982ab3f096fabc9c3faa88c474:l:sv",
+    "source": "If *copy_function* is given, it must be a callable that takes two arguments, *src* and the destination, and will be used to copy *src* to the destination if :func:`os.rename` cannot be used.  If the source is a directory, :func:`copytree` is called, passing it the *copy_function*. The default *copy_function* is :func:`copy2`.  Using :func:`~shutil.copy` as the *copy_function* allows the move to succeed when it is not possible to also copy the metadata, at the expense of not copying any of the metadata.",
+    "previous": "Om *copy_function* anges måste det vara en anropsbar funktion som tar två argument, *src* och destinationen, och som kommer att användas för att kopiera *src* till destinationen om :func:`os.rename` inte kan användas.  Om källan är en katalog anropas :func:`copytree` som får *copy_function*. Standard *copy_function* är :func:`copy2`.  Genom att använda :func:`~shutil.copy` som *copy_function* kan flytten lyckas när det inte är möjligt att även kopiera metadata, på bekostnad av att inga metadata kopieras.",
+    "proposal": "Om *copy_function* anges måste det vara ett anropbart objekt som tar två argument, *src* och destinationen. Det används för att kopiera *src* till destinationen om :func:`os.rename` inte kan användas. Om källan är en katalog anropas :func:`copytree` med *copy_function*. Standardvärdet för *copy_function* är :func:`copy2`. Genom att använda :func:`~shutil.copy` som *copy_function* kan flytten lyckas när det inte går att kopiera metadata, men då kopieras inga metadata.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:83e31d84becada872841c885747f00a8:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``shutil.move`` with arguments ``src``, ``dst``.",
+    "previous": "Utlöser en :ref:`auditing event <auditing>` ``shutil.move`` med argumenten ``src``, ``dst``.",
+    "proposal": "Utlöser en :ref:`granskningshändelse <auditing>` ``shutil.move`` med argumenten ``src``, ``dst``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:501c34c78dc7df4c95c60f77ab9a891b:l:sv",
+    "source": "Added explicit symlink handling for foreign filesystems, thus adapting it to the behavior of GNU's :program:`mv`. Now returns *dst*.",
+    "previous": "Lade till explicit symlänkhantering för utländska filsystem och anpassade den därmed till beteendet i GNU:s :program:`mv`. Returnerar nu *dst*.",
+    "proposal": "Explicit hantering av symboliska länkar mellan filsystem lades till för att anpassa beteendet till GNU:s :program:`mv`. Returnerar nu *dst*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:2c94400bf3fd50e65f92e45a23d22798:l:sv",
+    "source": "Added the *copy_function* keyword argument.",
+    "previous": "Lagt till nyckelordsargumentet *copy_function*.",
+    "proposal": "Lagt till nyckelordsargumentet *copy_function*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:d543e5f88a4ac1f5a32dc60038c981b5:l:sv",
+    "source": "Accepts a :term:`path-like object` for both *src* and *dst*.",
+    "previous": "Accepterar en :term:`path-like object` för både *src* och *dst*.",
+    "proposal": "Accepterar ett :term:`sökvägsliknande objekt <path-like object>` för både *src* och *dst*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:418a1bf7520a2d650e2e89fb131139d6:l:sv",
+    "source": "Return disk usage statistics about the given path as a :term:`named tuple` with the attributes *total*, *used* and *free*, which are the amount of total, used and free space, in bytes. *path* may be a file or a directory.",
+    "previous": "Returnerar diskanvändningsstatistik för den angivna sökvägen som en :term:`named tuple` med attributen *total*, *used* och *free*, som är mängden totalt, använt och ledigt utrymme i byte. *path* kan vara en fil eller en katalog.",
+    "proposal": "Returnerar statistik över diskanvändningen för den angivna sökvägen som en :term:`namngiven tupel <named tuple>` med attributen *total*, *used* och *free*. De anger det totala, använda respektive lediga utrymmet i byte. *path* kan vara en fil eller en katalog.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:c669147b4244b559dba49733a89b187e:l:sv",
+    "source": "On Unix filesystems, *path* must point to a path within a **mounted** filesystem partition. On those platforms, CPython doesn't attempt to retrieve disk usage information from non-mounted filesystems.",
+    "previous": "På Unix-filsystem måste *path* peka på en sökväg inom en **monterad** filsystemspartition. På dessa plattformar försöker CPython inte att hämta information om diskanvändning från icke monterade filsystem.",
+    "proposal": "På Unix-filsystem måste *path* peka på en sökväg inom en **monterad** filsystemspartition. På dessa plattformar försöker CPython inte att hämta information om diskanvändning från icke monterade filsystem.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:69d4e4760d7d9ee79fa345ae31bfdfd5:l:sv",
+    "source": "On Windows, *path* can now be a file or directory.",
+    "previous": "I Windows kan *path* nu vara en fil eller katalog.",
+    "proposal": "I Windows kan *path* nu vara en fil eller katalog.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:21811823a10dc7ba4d166260430843ae:l:sv",
+    "source": "Change owner *user* and/or *group* of the given *path*.",
+    "previous": "Ändra ägare *user* och/eller *group* för den angivna *path*.",
+    "proposal": "Ändra ägare *user* och/eller grupp *group* för den angivna *path*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:4dfbe1df9d6c5ad0e7d494cad58f89d3:l:sv",
+    "source": "*user* can be a system user name or a uid; the same applies to *group*. At least one argument is required.",
+    "previous": "*user* kan vara ett systemanvändarnamn eller ett uid; samma sak gäller för *group*. Minst ett argument krävs.",
+    "proposal": "*user* kan vara ett systemanvändarnamn eller ett uid; samma sak gäller för *group*. Minst ett argument krävs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:c3b720ddbf386a7a7af6c92d2fff35f4:l:sv",
+    "source": "See also :func:`os.chown`, the underlying function.",
+    "previous": "Se även :func:`os.chown`, den underliggande funktionen.",
+    "proposal": "Se även :func:`os.chown`, den underliggande funktionen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:b175404e61f1554a7b5411fbd6aa86c3:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``shutil.chown`` with arguments ``path``, ``user``, ``group``.",
+    "previous": "Utlöser en :ref:`auditing-händelse <auditing>` ``shutil.chown`` med argumenten ``path``, ``user``, ``group``.",
+    "proposal": "Utlöser en :ref:`granskningshändelse <auditing>` ``shutil.chown`` med argumenten ``path``, ``user``, ``group``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:a6a442cedbeec7b14acb91ed2201188f:l:sv",
+    "source": "Added *dir_fd* and *follow_symlinks* parameters.",
+    "previous": "Parametrarna *dir_fd* och *follow_symlinks* har lagts till.",
+    "proposal": "Parametrarna *dir_fd* och *follow_symlinks* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:02fb28116413b8622e5b196786da4aea:l:sv",
+    "source": "Return the path to an executable which would be run if the given *cmd* was called.  If no *cmd* would be called, return ``None``.",
+    "previous": "Returnerar sökvägen till en körbar fil som skulle köras om den angivna *cmd* anropades.  Om ingen *cmd* skulle anropas returneras ``None``.",
+    "proposal": "Returnerar sökvägen till en körbar fil som skulle köras om den angivna *cmd* anropades.  Om ingen *cmd* skulle anropas returneras ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:8acc786a56381371f070cabbb569b78c:l:sv",
+    "source": "*mode* is a permission mask passed to :func:`os.access`, by default determining if the file exists and is executable.",
+    "previous": "*mode* är en behörighetsmask som skickas till :func:`os.access`, som standard avgör den om filen finns och är körbar.",
+    "proposal": "*mode* är en behörighetsmask som skickas till :func:`os.access` för att som standard avgöra om filen finns och är körbar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:4be6cbc8e8036f5dfabd364d80bb6d3c:l:sv",
+    "source": "*path* is a \"``PATH`` string\" specifying the directories to look in, delimited by :data:`os.pathsep`. When no *path* is specified, the :envvar:`PATH` environment variable is read from :data:`os.environ`, falling back to :data:`os.defpath` if it is not set.",
+    "previous": "*path* är en \"``PATH``\\-sträng\" som anger de kataloger som ska sökas i, avgränsad av :data:`os.pathsep`. Om ingen *path* anges, läses miljövariabeln :envvar:`PATH` från :data:`os.environ`, och faller tillbaka till :data:`os.defpath` om den inte är inställd.",
+    "proposal": "*path* är en \"``PATH``\\-sträng\" som anger de kataloger som ska sökas i, avgränsad av :data:`os.pathsep`. Om ingen *path* anges, läses miljövariabeln :envvar:`PATH` från :data:`os.environ`, och faller tillbaka till :data:`os.defpath` om den inte är inställd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:e67e7e678ba25225456c0dccf982c2c5:l:sv",
+    "source": "If *cmd* contains a directory component, :func:`!which` only checks the specified path directly and does not search the directories listed in *path* or in the system's :envvar:`PATH` environment variable.",
+    "previous": "Om *cmd* innehåller en katalogkomponent kontrollerar :func:`!which` endast den angivna sökvägen direkt och söker inte i de kataloger som anges i *path* eller i systemets miljövariabel :envvar:`PATH`.",
+    "proposal": "Om *cmd* innehåller en katalogkomponent kontrollerar :func:`!which` endast den angivna sökvägen direkt och söker inte i de kataloger som anges i *path* eller i systemets miljövariabel :envvar:`PATH`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:be75220f1dab13118be33114b39339c2:l:sv",
+    "source": "On Windows, the current directory is prepended to the *path* if *mode* does not include ``os.X_OK``. When the *mode* does include ``os.X_OK``, the Windows API ``NeedCurrentDirectoryForExePathW`` will be consulted to determine if the current directory should be prepended to *path*. To avoid consulting the current working directory for executables: set the environment variable ``NoDefaultCurrentDirectoryInExePath``.",
+    "previous": "I Windows prependlas den aktuella katalogen till *path* om *mode* inte innehåller ``os.X_OK``. När *mode* innehåller ``os.X_OK``, kommer Windows API ``NeedCurrentDirectoryForExePathW`` att konsulteras för att avgöra om den aktuella katalogen ska läggas till *path*. För att undvika att den aktuella arbetskatalogen konsulteras för körbara filer: ställ in miljövariabeln ``NoDefaultCurrentDirectoryInExePath``.",
+    "proposal": "I Windows läggs den aktuella katalogen först i *path* om *mode* inte innehåller ``os.X_OK``. När *mode* innehåller ``os.X_OK`` används Windows API-funktionen ``NeedCurrentDirectoryForExePathW`` för att avgöra om den aktuella katalogen ska läggas först i *path*. För att undvika att den aktuella arbetskatalogen genomsöks efter körbara filer, sätt miljövariabeln ``NoDefaultCurrentDirectoryInExePath``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:f4565ea1b04aa0a1cd07c1edc7753307:l:sv",
+    "source": "Also on Windows, the :envvar:`PATHEXT` environment variable is used to resolve commands that may not already include an extension. For example, if you call ``shutil.which(\"python\")``, :func:`which` will search ``PATHEXT`` to know that it should look for ``python.exe`` within the *path* directories. For example, on Windows::",
+    "previous": "I Windows används även miljövariabeln :envvar:`PATHEXT` för att lösa kommandon som kanske inte redan innehåller ett tillägg. Om du till exempel anropar ``shutil.which(\"python\")``, kommer :func:`which` att söka i ``PATHEXT`` för att veta att den ska leta efter ``python.exe`` i katalogerna *path*. Till exempel på Windows::",
+    "proposal": "I Windows används även miljövariabeln :envvar:`PATHEXT` för att hitta kommandon som kanske saknar filändelse. Om du till exempel anropar ``shutil.which(\"python\")`` söker :func:`which` i ``PATHEXT`` och får då veta att den ska leta efter ``python.exe`` i katalogerna *path*. Till exempel på Windows::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:ab67e4bdfe5dabcb956628a47fba73d4:l:sv",
+    "source": "This is also applied when *cmd* is a path that contains a directory component::",
+    "previous": "Detta gäller även när *cmd* är en sökväg som innehåller en katalogkomponent::",
+    "proposal": "Detta gäller även när *cmd* är en sökväg som innehåller en katalogkomponent::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:c8fbcc77f6cd8d1f4c691c57e47c9eb5:l:sv",
+    "source": "The :class:`bytes` type is now accepted.  If *cmd* type is :class:`bytes`, the result type is also :class:`bytes`.",
+    "previous": "Typen :class:`bytes` accepteras nu.  Om *cmd*-typen är :class:`bytes`, är resultattypen också :class:`bytes`.",
+    "proposal": "Typen :class:`bytes` accepteras nu.  Om *cmd*-typen är :class:`bytes`, är resultattypen också :class:`bytes`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:bb36b49e1df753ecc681f102e8514653:l:sv",
+    "source": "On Windows, the current directory is no longer prepended to the search path if *mode* includes ``os.X_OK`` and WinAPI ``NeedCurrentDirectoryForExePathW(cmd)`` is false, else the current directory is prepended even if it is already in the search path; ``PATHEXT`` is used now even when *cmd* includes a directory component or ends with an extension that is in ``PATHEXT``; and filenames that have no extension can now be found.",
+    "previous": "I Windows läggs inte längre den aktuella katalogen till i sökvägen om *mode* innehåller ``os.X_OK`` och WinAPI ``NeedCurrentDirectoryForExePathW(cmd)`` är false, annars läggs den aktuella katalogen till även om den redan finns i sökvägen; ``PATHEXT`` används nu även när *cmd* innehåller en katalogkomponent eller slutar med ett tillägg som finns i ``PATHEXT``; och filnamn som inte har något tillägg kan nu hittas.",
+    "proposal": "I Windows läggs den aktuella katalogen inte längre först i sökvägen om *mode* innehåller ``os.X_OK`` och WinAPI-funktionen ``NeedCurrentDirectoryForExePathW(cmd)`` är falsk. Annars läggs katalogen först även om den redan finns i sökvägen. ``PATHEXT`` används nu även när *cmd* innehåller en katalogkomponent eller slutar med en filändelse som finns i ``PATHEXT``. Filnamn utan filändelse kan nu också hittas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:4a99bb66ad990b9e79b03a554fe1f068:l:sv",
+    "source": "Platform-dependent efficient copy operations",
+    "previous": "Plattformsberoende effektiva kopieringsoperationer",
+    "proposal": "Plattformsberoende effektiva kopieringsoperationer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:8bef2f7abc8cea94b67ccdcb3cc73c55:l:sv",
+    "source": "Starting from Python 3.8, all functions involving a file copy (:func:`copyfile`, :func:`~shutil.copy`, :func:`copy2`, :func:`copytree`, and :func:`move`) may use platform-specific \"fast-copy\" syscalls in order to copy the file more efficiently (see :issue:`33671`). \"fast-copy\" means that the copying operation occurs within the kernel, avoiding the use of userspace buffers in Python as in \"``outfd.write(infd.read())``\".",
+    "previous": "Från och med Python 3.8 kan alla funktioner som involverar en filkopiering (:func:`copyfile`, :func:`~shutil.copy`, :func:`copy2`, :func:`copytree`, och :func:`move`) använda plattformsspecifika \"fast-copy\" syscalls för att kopiera filen mer effektivt (se :issue:`33671`). \"Fast-copy\" innebär att kopieringsoperationen sker i kärnan, vilket undviker användning av userspace-buffertar i Python som i \"``outfd.write(infd.read())``\".",
+    "proposal": "Från och med Python 3.8 kan alla funktioner som kopierar en fil (:func:`copyfile`, :func:`~shutil.copy`, :func:`copy2`, :func:`copytree` och :func:`move`) använda plattformsspecifika systemanrop för snabbkopiering för att kopiera filen effektivare (se :issue:`33671`). Vid snabbkopiering sker kopieringen i kärnan, vilket gör att Python slipper använda buffertar i användarutrymmet som i ``outfd.write(infd.read())``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:6affe7b833ef8b7899fb8bfdb0cefe68:l:sv",
+    "source": "On macOS `fcopyfile`_ is used to copy the file content (not metadata).",
+    "previous": "På macOS används `fcopyfile`_ för att kopiera filinnehållet (inte metadata).",
+    "proposal": "På macOS används `fcopyfile`_ för att kopiera filinnehållet (inte metadata).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:45d25983ec0bff1c72b64f8285be4247:l:sv",
+    "source": "On Linux :func:`os.copy_file_range` or :func:`os.sendfile` is used.",
+    "previous": "På Linux används :func:`os.copy_file_range` eller :func:`os.sendfile`.",
+    "proposal": "På Linux används :func:`os.copy_file_range` eller :func:`os.sendfile`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:0a84c669b8dd68f7a73b87e6b2019658:l:sv",
+    "source": "On Solaris :func:`os.sendfile` is used.",
+    "previous": "På Solaris används :func:`os.sendfile`.",
+    "proposal": "På Solaris används :func:`os.sendfile`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:caeb506a4ab7d0278bf3c67b62e06a52:l:sv",
+    "source": "Solaris now uses :func:`os.sendfile`.",
+    "previous": "Solaris använder nu :func:`os.sendfile`.",
+    "proposal": "Solaris använder nu :func:`os.sendfile`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:18d1ee69cfdb02e86a4c6ce589b32c4f:l:sv",
+    "source": "Copy-on-write or server-side copy may be used internally via :func:`os.copy_file_range` on supported Linux filesystems.",
+    "previous": "Copy-on-write eller kopiering på serversidan kan användas internt via :func:`os.copy_file_range` på Linux-filsystem som stöds.",
+    "proposal": "Kopiering vid skrivning eller kopiering på serversidan kan användas internt via :func:`os.copy_file_range` på Linux-filsystem som stöder det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:cbba57cfbcd3081fe8ab81049846c37f:l:sv",
+    "source": "copytree example",
+    "previous": "exempel på copytree",
+    "proposal": "exempel på copytree",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:908ee7ea1ea3a1cb7a592637a457e633:l:sv",
+    "source": "An example that uses the :func:`ignore_patterns` helper::",
+    "previous": "Ett exempel som använder hjälpen :func:`ignore_patterns`::",
+    "proposal": "Ett exempel som använder hjälpen :func:`ignore_patterns`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:b1ac105250651e39ff85c73e64049bf2:l:sv",
+    "source": "from shutil import copytree, ignore_patterns\n\ncopytree(source, destination, ignore=ignore_patterns('*.pyc', 'tmp*'))",
+    "previous": "from shutil import copytree, ignore_patterns\n\ncopytree(source, destination, ignore=ignore_patterns('*.pyc', 'tmp*'))",
+    "proposal": "from shutil import copytree, ignore_patterns\n\ncopytree(source, destination, ignore=ignore_patterns('*.pyc', 'tmp*'))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:5e8bb3182024706fbaadef3694c4c906:l:sv",
+    "source": "This will copy everything except ``.pyc`` files and files or directories whose name starts with ``tmp``.",
+    "previous": "Detta kopierar allt utom ``.pyc``\\-filer och filer eller kataloger vars namn börjar med ``tmp``.",
+    "proposal": "Detta kopierar allt utom ``.pyc``\\-filer och filer eller kataloger vars namn börjar med ``tmp``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:163458ab1cddfe96c4ece499779a5058:l:sv",
+    "source": "Another example that uses the *ignore* argument to add a logging call::",
+    "previous": "Ett annat exempel som använder *ignore*-argumentet för att lägga till ett loggningsanrop::",
+    "proposal": "Ett annat exempel som använder *ignore*-argumentet för att lägga till ett loggningsanrop::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:6d564ce66e30efe9e710c13e174023b2:l:sv",
+    "source": "from shutil import copytree\nimport logging\n\ndef _logpath(path, names):\n    logging.info('Working in %s', path)\n    return []   # nothing will be ignored\n\ncopytree(source, destination, ignore=_logpath)",
+    "previous": "from shutil import copytree\nimport logging\n\ndef _logpath(path, names):\n    logging.info('Working in %s', path)\n    return []   # nothing will be ignored\n\ncopytree(source, destination, ignore=_logpath)",
+    "proposal": "from shutil import copytree\nimport logging\n\ndef _logpath(path, names):\n    logging.info('Working in %s', path)\n    return []   # nothing will be ignored\n\ncopytree(source, destination, ignore=_logpath)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:848c4c141b972e98849214b63551610f:l:sv",
+    "source": "rmtree example",
+    "previous": "exempel på rmtree",
+    "proposal": "exempel på rmtree",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shutil:s:e96ded040afb1075f9abcc26788b8930:l:sv",
+    "source": "This example shows how to remove a directory tree on Windows where some of the files have their read-only bit set. It uses the onexc callback to clear the readonly bit and reattempt the remove. Any subsequent failure will propagate. ::",
+    "previous": "Det här exemplet visar hur man tar bort ett katalogträd i Windows där vissa av filerna har skrivskyddad bit inställd. Det använder onexc callback för att rensa den skrivskyddade biten och göra ett nytt försök att ta bort. Eventuella efterföljande fel kommer att sprida sig. ::",
+    "proposal": "Det här exemplet visar hur man tar bort ett katalogträd i Windows när vissa filer har skrivskyddsflaggan satt. Det använder återanropsfunktionen onexc för att rensa skrivskyddsflaggan och försöka ta bort filen igen. Eventuella efterföljande fel skickas vidare. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
