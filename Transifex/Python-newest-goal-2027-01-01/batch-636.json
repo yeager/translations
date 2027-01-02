@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:1686823b83758e649c4d650e4da1fcbd:l:sv",
+    "source": "`isolated <interp-isolation_>`_, by default",
+    "previous": "`isolated <interp-isolation_>`_, som standard",
+    "proposal": "`isolerade <interp-isolation_>`_, som standard",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:1c9d8b53ae597f7b128e96bc901368fd:l:sv",
+    "source": "no implicit threads",
+    "previous": "inga implicita trådar",
+    "proposal": "inga implicita trådar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:d521d25cd0f2396b867af148d079df08:l:sv",
+    "source": "not all PyPI packages support use in multiple interpreters yet",
+    "previous": "inte alla PyPI-paket stöder användning i flera tolkar ännu",
+    "proposal": "inte alla PyPI-paket stöder användning i flera tolkar ännu",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:98b74440fab1e5968a4cf4748dee6524:l:sv",
+    "source": "Introduction",
+    "previous": "Introduktion",
+    "proposal": "Introduktion",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:49074ac43b5004c0a3dec58a0d95b0cb:l:sv",
+    "source": "An \"interpreter\" is effectively the execution context of the Python runtime.  It contains all of the state the runtime needs to execute a program.  This includes things like the import state and builtins. (Each thread, even if there's only the main thread, has some extra runtime state, in addition to the current interpreter, related to the current exception and the bytecode eval loop.)",
+    "previous": "En \"tolk\" är i själva verket exekveringskontexten för Pythons runtime.  Den innehåller allt tillstånd som körtiden behöver för att exekvera ett program.  Detta inkluderar saker som importstatus och builtins. (Varje tråd, även om det bara finns en huvudtråd, har lite extra körtidstillstånd, utöver den aktuella tolken, relaterat till det aktuella undantaget och bytecode eval-loopen)",
+    "proposal": "En ”tolk” är i praktiken Pythons körningskontext. Den innehåller allt tillstånd som körtiden behöver för att exekvera ett program, däribland importtillståndet och de inbyggda funktionerna. (Varje tråd, även om bara huvudtråden finns, har ytterligare körtidstillstånd utöver den aktuella tolken som rör det aktuella undantaget och bytekodens evalueringsslinga.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:4961bf329acffc7750d26657fc0b6077:l:sv",
+    "source": "The concept and functionality of the interpreter have been a part of Python since version 2.2, but the feature was only available through the C-API and not well known, and the `isolation <interp-isolation_>`_ was relatively incomplete until version 3.12.",
+    "previous": "Konceptet och funktionaliteten för tolken har varit en del av Python sedan version 2.2, men funktionen var endast tillgänglig via C-API och inte särskilt välkänd, och `isoleringen <interp-isolation_>`_ var relativt ofullständig fram till version 3.12.",
+    "proposal": "Konceptet och funktionaliteten för tolken har varit en del av Python sedan version 2.2, men funktionen var endast tillgänglig via C-API och inte särskilt välkänd, och `isoleringen <interp-isolation_>`_ var relativt ofullständig fram till version 3.12.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:6268f2a1468e3c772f44626641f10319:l:sv",
+    "source": "Multiple Interpreters and Isolation",
+    "previous": "Flera tolkar och isolering",
+    "proposal": "Flera tolkar och isolering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:7206e1243e967d0b31f947569887bc02:l:sv",
+    "source": "A Python implementation may support using multiple interpreters in the same process.  CPython has this support.  Each interpreter is effectively isolated from the others (with a limited number of carefully managed process-global exceptions to the rule).",
+    "previous": "En Python-implementation kan stödja användning av flera tolkar i samma process.  CPython har detta stöd.  Varje tolk är effektivt isolerad från de andra (med ett begränsat antal noggrant hanterade processglobala undantag från regeln).",
+    "proposal": "En Python-implementation kan stödja användning av flera tolkar i samma process.  CPython har detta stöd.  Varje tolk är effektivt isolerad från de andra (med ett begränsat antal noggrant hanterade processglobala undantag från regeln).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:bcb5994df56dd33d3cb28d2d714ceff1:l:sv",
+    "source": "That isolation is primarily useful as a strong separation between distinct logical components of a program, where you want to have careful control of how those components interact.",
+    "previous": "Denna isolering är främst användbar som en stark separation mellan distinkta logiska komponenter i ett program, där du vill ha noggrann kontroll över hur dessa komponenter interagerar.",
+    "proposal": "Denna isolering är främst användbar som en stark separation mellan distinkta logiska komponenter i ett program, där du vill ha noggrann kontroll över hur dessa komponenter interagerar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:ca4bc6691976190a7cab279dc2941727:l:sv",
+    "source": "Interpreters in the same process can technically never be strictly isolated from one another since there are few restrictions on memory access within the same process.  The Python runtime makes a best effort at isolation but extension modules may easily violate that. Therefore, do not use multiple interpreters in security-sensitive situations, where they shouldn't have access to each other's data.",
+    "previous": "Tolkar i samma process kan tekniskt sett aldrig vara strikt isolerade från varandra eftersom det finns få restriktioner för minnesåtkomst inom samma process.  Pythons runtime gör sitt bästa för att isolera, men tilläggsmoduler kan lätt bryta mot detta. Använd därför inte flera tolkar i säkerhetskänsliga situationer, där de inte bör ha tillgång till varandras data.",
+    "proposal": "Tolkar i samma process kan tekniskt sett aldrig vara strikt isolerade från varandra eftersom det finns få restriktioner för minnesåtkomst inom samma process.  Pythons runtime gör sitt bästa för att isolera, men tilläggsmoduler kan lätt bryta mot detta. Använd därför inte flera tolkar i säkerhetskänsliga situationer, där de inte bör ha tillgång till varandras data.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:c620710cb014360523abeebca1196f6a:l:sv",
+    "source": "Running in an Interpreter",
+    "previous": "Att köra in en tolk",
+    "proposal": "Att köra in en tolk",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:55c3a299f8dc3a59e6f2e889fcf66670:l:sv",
+    "source": "Running in a different interpreter involves switching to it in the current thread and then calling some function.  The runtime will execute the function using the current interpreter's state.  The :mod:`!concurrent.interpreters` module provides a basic API for creating and managing interpreters, as well as the switch-and-call operation.",
+    "previous": "Att köra i en annan tolk innebär att man växlar till den i den aktuella tråden och sedan anropar någon funktion.  Runtime kommer att exekvera funktionen med hjälp av den aktuella tolkens tillstånd.  Modulen :mod:`!concurrent.interpreters` tillhandahåller ett grundläggande API för att skapa och hantera tolkar, samt för att växla och anropa.",
+    "proposal": "Att köra i en annan tolk innebär att man växlar till den i den aktuella tråden och sedan anropar en funktion. Körtiden exekverar funktionen med den aktuella tolkens tillstånd. Modulen :mod:`!concurrent.interpreters` tillhandahåller ett grundläggande API för att skapa och hantera tolkar samt för att växla och anropa.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:ff0d89bc76c8273eafcdcb6bc340774e:l:sv",
+    "source": "No other threads are automatically started for the operation. There is `a helper <interp-call-in-thread_>`_ for that though. There is another dedicated helper for calling the builtin :func:`exec` in an interpreter.",
+    "previous": "Inga andra trådar startas automatiskt för operationen. Det finns dock `en hjälpare <interp-call-in-thread_>`_ för det. Det finns en annan dedikerad hjälp för att anropa den inbyggda :func:`exec` i en tolk.",
+    "proposal": "Inga andra trådar startas automatiskt för operationen. För det finns dock en `hjälpfunktion <interp-call-in-thread_>`_. Det finns en annan särskild hjälpfunktion för att anropa den inbyggda funktionen :func:`exec` i en tolk.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:2b8f7f5e082f1c376e2d180d25c03b11:l:sv",
+    "source": "When :func:`exec` (or :func:`eval`) are called in an interpreter, they run using the interpreter's :mod:`!__main__` module as the \"globals\" namespace.  The same is true for functions that aren't associated with any module.  This is the same as how scripts invoked from the command-line run in the :mod:`!__main__` module.",
+    "previous": "När :func:`exec` (eller :func:`eval`) anropas i en tolk, körs de med tolkens :mod:`!__main__`-modul som \"globals\"-namnrymd.  Detsamma gäller för funktioner som inte är associerade med någon modul.  Detta är samma sak som att skript som anropas från kommandoraden körs i modulen :mod:`!__main__`.",
+    "proposal": "När :func:`exec` (eller :func:`eval`) anropas i en tolk, körs de med tolkens :mod:`!__main__`-modul som \"globals\"-namnrymd.  Detsamma gäller för funktioner som inte är associerade med någon modul.  Detta är samma sak som att skript som anropas från kommandoraden körs i modulen :mod:`!__main__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:27d8f78df5df46ecb3cee0bab706b994:l:sv",
+    "source": "Concurrency and Parallelism",
+    "previous": "Samtidighet och parallellism",
+    "proposal": "Samtidighet och parallellism",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:355326b3944826a9d352d2ae99f8753d:l:sv",
+    "source": "As noted earlier, interpreters do not provide any concurrency on their own.  They strictly represent the isolated execution context the runtime will use *in the current thread*.  That isolation makes them similar to processes, but they still enjoy in-process efficiency, like threads.",
+    "previous": "Som tidigare nämnts tillhandahåller tolkar inte någon samtidighet i sig själva.  De representerar strikt den isolerade exekveringskontext som körtiden kommer att använda * i den aktuella tråden*.  Denna isolering gör att de liknar processer, men de har fortfarande effektivitet i processen, precis som trådar.",
+    "proposal": "Som tidigare nämnts ger tolkar inte någon samtidighet i sig själva. De representerar enbart den isolerade exekveringskontext som körtiden använder *i den aktuella tråden*. Isoleringen gör dem lika processer, men de har fortfarande samma effektivitet inom processen som trådar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:05a405168676cc06cf6bee76a32919ed:l:sv",
+    "source": "All that said, interpreters do naturally support certain flavors of concurrency. There's a powerful side effect of that isolation.  It enables a different approach to concurrency than you can take with async or threads.  It's a similar concurrency model to CSP or the actor model, a model which is relatively easy to reason about.",
+    "previous": "Allt detta sagt, tolkar stöder naturligtvis vissa varianter av samtidighet. Det finns en kraftfull bieffekt av den isoleringen.  Det möjliggör ett annat tillvägagångssätt för samtidighet än du kan ta med async eller trådar.  Det är en liknande samtidighetsmodell som CSP eller aktormodellen, en modell som är relativt lätt att resonera om.",
+    "proposal": "Tolkar stöder dock naturligt vissa former av samtidighet. En viktig bieffekt av isoleringen är att den möjliggör ett annat sätt att hantera samtidighet än med async eller trådar. Modellen liknar CSP eller aktörsmodellen och är relativt enkel att resonera om.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:55cfb3f6c7018d6c341a8b79eb9829e2:l:sv",
+    "source": "You can take advantage of that concurrency model in a single thread, switching back and forth between interpreters, Stackless-style. However, this model is more useful when you combine interpreters with multiple threads.  This mostly involves starting a new thread, where you switch to another interpreter and run what you want there.",
+    "previous": "Du kan dra nytta av den här samtidighetsmodellen i en enda tråd genom att växla fram och tillbaka mellan tolkarna på samma sätt som Stackless. Den här modellen är dock mer användbar när du kombinerar tolkar med flera trådar.  Detta innebär oftast att man startar en ny tråd, där man växlar till en annan tolk och kör det man vill där.",
+    "proposal": "Du kan dra nytta av den här samtidighetsmodellen i en enda tråd genom att växla fram och tillbaka mellan tolkarna på samma sätt som Stackless. Den här modellen är dock mer användbar när du kombinerar tolkar med flera trådar.  Detta innebär oftast att man startar en ny tråd, där man växlar till en annan tolk och kör det man vill där.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:2eca79397f3e97f6e5a6b4b7423d8033:l:sv",
+    "source": "Each actual thread in Python, even if you're only running in the main thread, has its own *current* execution context.  Multiple threads can use the same interpreter or different ones.",
+    "previous": "Varje faktisk tråd i Python, även om du bara kör i huvudtråden, har sin egen *aktuella* exekveringskontext.  Flera trådar kan använda samma tolk eller olika.",
+    "proposal": "Varje faktisk tråd i Python, även om du bara kör i huvudtråden, har sin egen *aktuella* exekveringskontext.  Flera trådar kan använda samma tolk eller olika.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:968258ad7a08efe6906674371849eed2:l:sv",
+    "source": "At a high level, you can think of the combination of threads and interpreters as threads with opt-in sharing.",
+    "previous": "På en hög nivå kan man tänka sig kombinationen av trådar och tolkar som trådar med opt-in-delning.",
+    "proposal": "På en övergripande nivå kan man se kombinationen av trådar och tolkar som trådar där delning måste väljas uttryckligen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:7265a54b854f311f03e98a3b3c3c75d5:l:sv",
+    "source": "As a significant bonus, interpreters are sufficiently isolated that they do not share the :term:`GIL`, which means combining threads with multiple interpreters enables full multi-core parallelism. (This has been the case since Python 3.12.)",
+    "previous": "Som en betydande bonus är tolkarna tillräckligt isolerade för att de inte delar :term:`GIL`, vilket innebär att kombinera trådar med flera tolkar möjliggör full parallellism med flera kärnor. (Detta har varit fallet sedan Python 3.12.)",
+    "proposal": "En stor fördel är att tolkarna är tillräckligt isolerade för att inte dela :term:`GIL`. Kombinationen av trådar och flera tolkar möjliggör därför full parallellism över flera kärnor. (Så har det varit sedan Python 3.12.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:782dda7e766fcfceb56de4157d72b986:l:sv",
+    "source": "Communication Between Interpreters",
+    "previous": "Kommunikation mellan tolkar",
+    "proposal": "Kommunikation mellan tolkar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:f4e6cfc948b7c0995586b904c43414bf:l:sv",
+    "source": "In practice, multiple interpreters are useful only if we have a way to communicate between them.  This usually involves some form of message passing, but can even mean sharing data in some carefully managed way.",
+    "previous": "I praktiken är flera tolkar bara användbara om vi har ett sätt att kommunicera mellan dem.  Detta innebär vanligtvis någon form av meddelandepassning, men kan även innebära att data delas på något noggrant hanterat sätt.",
+    "proposal": "I praktiken är flera tolkar bara användbara om vi har ett sätt att kommunicera mellan dem.  Detta innebär vanligtvis någon form av meddelandepassning, men kan även innebära att data delas på något noggrant hanterat sätt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:e66bb437183112fbee4d17bab939a137:l:sv",
+    "source": "With this in mind, the :mod:`!concurrent.interpreters` module provides a :class:`queue.Queue` implementation, available through :func:`create_queue`.",
+    "previous": "Med detta i åtanke tillhandahåller modulen :mod:`!concurrent.interpreters` en implementation av :class:`queue.Queue`, tillgänglig via :func:`create_queue`.",
+    "proposal": "Med detta i åtanke tillhandahåller modulen :mod:`!concurrent.interpreters` en implementation av :class:`queue.Queue`, tillgänglig via :func:`create_queue`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:5cdf4f8dbc16ba3156cf65d9f2e36f7f:l:sv",
+    "source": "\"Sharing\" Objects",
+    "previous": "\"Delning\" av objekt",
+    "proposal": "\"Delning\" av objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:24a5e3fab54dc1ac088dee2793115b32:l:sv",
+    "source": "Any data actually shared between interpreters loses the thread-safety provided by the :term:`GIL`.  There are various options for dealing with this in extension modules.  However, from Python code the lack of thread-safety means objects can't actually be shared, with a few exceptions.  Instead, a copy must be created, which means mutable objects won't stay in sync.",
+    "previous": "Alla data som faktiskt delas mellan tolkar förlorar den trådsäkerhet som tillhandahålls av :term:`GIL`.  Det finns olika alternativ för att hantera detta i tilläggsmoduler.  Från Python-kod innebär dock bristen på trådsäkerhet att objekt faktiskt inte kan delas, med några få undantag.  Istället måste en kopia skapas, vilket innebär att föränderliga objekt inte förblir synkroniserade.",
+    "proposal": "Alla data som faktiskt delas mellan tolkar förlorar den trådsäkerhet som :term:`GIL` ger. Det finns olika sätt att hantera detta i tilläggsmoduler. Från Python-kod innebär bristen på trådsäkerhet dock att objekt inte kan delas direkt, med några få undantag. I stället måste en kopia skapas, vilket innebär att föränderliga objekt inte förblir synkroniserade.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:c3b4c243ff37759d10a4556be316386f:l:sv",
+    "source": "By default, most objects are copied with :mod:`pickle` when they are passed to another interpreter.  Nearly all of the immutable builtin objects are either directly shared or copied efficiently.  For example:",
+    "previous": "Som standard kopieras de flesta objekt med :mod:`pickle` när de skickas till en annan tolk.  Nästan alla oföränderliga inbyggda objekt delas antingen direkt eller kopieras på ett effektivt sätt.  Till exempel:",
+    "proposal": "Som standard kopieras de flesta objekt med :mod:`pickle` när de skickas till en annan tolk.  Nästan alla oföränderliga inbyggda objekt delas antingen direkt eller kopieras på ett effektivt sätt.  Till exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:a15c3664c463d5eb2bba5fc6469881f0:l:sv",
+    "source": ":class:`bool` (:const:`True` and :const:`False`)",
+    "previous": ":class:`bool` (:const:`True` och :const:`False`)",
+    "proposal": ":class:`bool` (:const:`True` och :const:`False`)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:5e44586ffda54780aac7d86f63c75c34:l:sv",
+    "source": ":class:`tuple` (of similarly supported objects)",
+    "previous": ":class:`tuple` (av objekt som stöds på liknande sätt)",
+    "proposal": ":class:`tuple` (av objekt som stöds på liknande sätt)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:3dd42bfc8345e82c43b4a40a3426ec49:l:sv",
+    "source": "Reference",
+    "previous": "Referens",
+    "proposal": "Referens",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:aa608d333aec1d24b9a47ee10f8d3367:l:sv",
+    "source": "This module defines the following functions:",
+    "previous": "Denna modul definierar följande funktioner:",
+    "proposal": "Denna modul definierar följande funktioner:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:63fae69baa960680017c29acb404e226:l:sv",
+    "source": "Return a :class:`list` of :class:`Interpreter` objects, one for each existing interpreter.",
+    "previous": "Returnerar en :class:`list` av :class:`Interpreter`-objekt, ett för varje befintlig tolk.",
+    "proposal": "Returnerar en :class:`list` av :class:`Interpreter`-objekt, ett för varje befintlig tolk.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:af56794966286728988e23cfb3a85445:l:sv",
+    "source": "Return an :class:`Interpreter` object for the currently running interpreter.",
+    "previous": "Returnerar ett :class:`Interpreter`-objekt för den tolk som körs för tillfället.",
+    "proposal": "Returnerar ett :class:`Interpreter`-objekt för den tolk som körs för tillfället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:ea896b69fc0ef9e87778baf52e697844:l:sv",
+    "source": "Return an :class:`Interpreter` object for the main interpreter. This is the interpreter the runtime created to run the :term:`REPL` or the script given at the command-line.  It is usually the only one.",
+    "previous": "Returnerar ett :class:`Interpreter`-objekt för huvudtolken. Detta är den tolk som körtiden skapade för att köra :term:`REPL` eller det skript som gavs på kommandoraden.  Det är vanligtvis den enda.",
+    "proposal": "Returnerar ett :class:`Interpreter`-objekt för huvudtolken. Detta är den tolk som körtiden skapade för att köra :term:`REPL` eller det skript som gavs på kommandoraden.  Det är vanligtvis den enda.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:143fff978ef0befb9d7e245b7c4e25bc:l:sv",
+    "source": "Initialize a new (idle) Python interpreter and return a :class:`Interpreter` object for it.",
+    "previous": "Initiera en ny (inaktiv) Python-tolk och returnera ett :class:`Interpreter`-objekt för den.",
+    "proposal": "Initiera en ny (inaktiv) Python-tolk och returnera ett :class:`Interpreter`-objekt för den.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:e65650c7bc73391713fb2bd8441b3046:l:sv",
+    "source": "Initialize a new cross-interpreter queue and return a :class:`Queue` object for it.",
+    "previous": "Initiera en ny tolköverskridande kö och returnera ett :class:`Queue`-objekt för den.",
+    "proposal": "Initiera en ny kö mellan tolkar och returnera ett :class:`Queue`-objekt för den.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:7d933b6e48b62c2fb7fa0f1c94983963:l:sv",
+    "source": "Interpreter objects",
+    "previous": "Tolkningsobjekt",
+    "proposal": "Interpreter-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:7f7819c5fc12d6c756c27d8768a22f90:l:sv",
+    "source": "A single interpreter in the current process.",
+    "previous": "En enda tolk i den aktuella processen.",
+    "proposal": "En enda tolk i den aktuella processen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:4529c6379d752df36de3323bb9643e63:l:sv",
+    "source": "Generally, :class:`Interpreter` shouldn't be called directly. Instead, use :func:`create` or one of the other module functions.",
+    "previous": "Generellt sett bör inte :class:`Interpreter` anropas direkt. Använd istället :func:`create` eller någon av de andra modulfunktionerna.",
+    "proposal": "Generellt sett bör inte :class:`Interpreter` anropas direkt. Använd istället :func:`create` eller någon av de andra modulfunktionerna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--concurrent_interpreters:s:74b8236e88626ca1286da0b4b176111a:l:sv",
+    "source": "(read-only)",
+    "previous": "(skrivskyddad)",
+    "proposal": "(skrivskyddad)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
