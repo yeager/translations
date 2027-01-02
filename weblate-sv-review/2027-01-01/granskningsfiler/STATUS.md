@@ -78,3 +78,5 @@ Denna tabell ersätter äldre status för samma projekt ovan. Antalen gäller re
 |---|---:|---|
 | muos | 4 518 / 4 518 | Hela mux.json importerades. Weblate rapporterade 169 uppdaterade och 4 349 överhoppade. Samtliga 4 518 måltexter matchade vid återläsning. |
 | lxd | 1 519 / 1 519 | Komplett lxd.po finns i arkivet. Weblate visar att komponenten är automatiskt låst efter misslyckad arkivsammanslagning. 1 518 översättningar väntar på publicering, en matchade redan. |
+| openatv | 9 137 / 9 137 | Alla 9 137 måltexter matchade vid ny återläsning, inklusive rättelser i metrixhd och en normaliserad rad. Kompletta filer finns i arkivet. |
+| freeyourgadget | 6 844 / 6 844 | Senaste återläsning gav 5 901 matchande, 134 ändringsbara och 809 skrivskyddade poster. Hela gadgetbridge-filen köades för import. Slutförandet är ännu inte verifierat. Skrivskyddade förslag finns i granskningsrapporten. |
