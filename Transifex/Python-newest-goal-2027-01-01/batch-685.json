@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:b4a1bf74750f368e85484f509fcfe7ad:l:sv",
+    "source": "Because naive ``datetime`` objects are treated by many ``datetime`` methods as local times, it is preferred to use aware datetimes to represent times in UTC. As such, the recommended way to create an object representing the current time in UTC is by calling ``datetime.now(timezone.utc)``.",
+    "previous": "Eftersom naiva ``datetime``-objekt behandlas av många ``datetime``-metoder som lokala tider, är det att föredra att använda medvetna datatider för att representera tider i UTC. Det rekommenderade sättet att skapa ett objekt som representerar den aktuella tiden i UTC är därför att anropa ``datetime.now(timezone.utc)``.",
+    "proposal": "Eftersom många ``datetime``-metoder behandlar naive-objekt som lokala tider är det bäst att använda aware-objekt för tider i UTC. Det rekommenderade sättet att skapa ett objekt som representerar aktuell tid i UTC är därför att anropa ``datetime.now(timezone.utc)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:15e6cf0ca96c7272ab536b0b1ad38468:l:sv",
+    "source": "Use :meth:`datetime.now` with :const:`UTC` instead.",
+    "previous": "Använd :meth:`datetime.now` med :const:`UTC` istället.",
+    "proposal": "Använd :meth:`datetime.now` med :const:`UTC` istället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:c107b24525d093db2320cfb5c60c5e8e:l:sv",
+    "source": "Return the local date and time corresponding to the POSIX timestamp, such as is returned by :func:`time.time`. If optional argument *tz* is ``None`` or not specified, the timestamp is converted to the platform's local date and time, and the returned :class:`.datetime` object is naive.",
+    "previous": "Returnerar det lokala datumet och tiden som motsvarar POSIX-tidstämpeln, såsom den returneras av :func:`time.time`. Om det valfria argumentet *tz* är ``None`` eller inte anges, konverteras tidsmarkören till plattformens lokala datum och tid och det returnerade :class:`.datetime`-objektet är naivt.",
+    "proposal": "Returnerar det lokala datumet och tiden som motsvarar POSIX-tidstämpeln, såsom den returneras av :func:`time.time`. Om det valfria argumentet *tz* är ``None`` eller inte anges, konverteras tidsstämpeln till plattformens lokala datum och tid och det returnerade :class:`.datetime`-objektet är av typen naive.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:5524dea3ca28c918d11f06a0866f3986:l:sv",
+    "source": "If *tz* is not ``None``, it must be an instance of a :class:`tzinfo` subclass, and the timestamp is converted to *tz*’s time zone.",
+    "previous": "Om *tz* inte är ``None`` måste det vara en instans av en :class:`tzinfo`-underklass, och tidsstämpeln konverteras till *tz*:s tidszon.",
+    "proposal": "Om *tz* inte är ``None`` måste det vara en instans av en :class:`tzinfo`-underklass, och tidsstämpeln konverteras till *tz*:s tidszon.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:cca31656117276ba676cfc7fa335d596:l:sv",
+    "source": ":meth:`fromtimestamp` may raise :exc:`OverflowError`, if the timestamp is out of the range of values supported by the platform C :c:func:`localtime` or :c:func:`gmtime` functions, and :exc:`OSError` on :c:func:`localtime` or :c:func:`gmtime` failure. It's common for this to be restricted to years in 1970 through 2038. Note that on non-POSIX systems that include leap seconds in their notion of a timestamp, leap seconds are ignored by :meth:`fromtimestamp`, and then it's possible to have two timestamps differing by a second that yield identical :class:`.datetime` objects. This method is preferred over :meth:`utcfromtimestamp`.",
+    "previous": ":meth:`fromtimestamp` kan ge upphov till :exc:`OverflowError`, om tidsstämpeln är utanför det värdeintervall som stöds av plattformens C-funktioner :c:func:`localtime` eller :c:func:`gmtime`, och :exc:`OSError` om :c:func:`localtime` eller :c:func:`gmtime` misslyckas. Det är vanligt att detta begränsas till år 1970 till och med 2038. Observera att på icke-POSIX-system som inkluderar skottsekunder i sin uppfattning av en tidsstämpel, ignoreras skottsekunder av :meth:`fromtimestamp`, och då är det möjligt att ha två tidsstämplar som skiljer sig med en sekund som ger identiska :class:`.datetime`-objekt. Denna metod är att föredra framför :meth:`utcfromtimestamp`.",
+    "proposal": ":meth:`fromtimestamp` kan ge upphov till :exc:`OverflowError`, om tidsstämpeln är utanför det värdeintervall som stöds av plattformens C-funktioner :c:func:`localtime` eller :c:func:`gmtime`, och :exc:`OSError` om :c:func:`localtime` eller :c:func:`gmtime` misslyckas. Det är vanligt att detta begränsas till år 1970 till och med 2038. Observera att på icke-POSIX-system som inkluderar skottsekunder i sin uppfattning av en tidsstämpel, ignoreras skottsekunder av :meth:`fromtimestamp`, och då är det möjligt att ha två tidsstämplar som skiljer sig med en sekund som ger identiska :class:`.datetime`-objekt. Denna metod är att föredra framför :meth:`utcfromtimestamp`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:74ff5d2f125f571ee8d255501d3cb6cd:l:sv",
+    "source": "Raise :exc:`OverflowError` instead of :exc:`ValueError` if the timestamp is out of the range of values supported by the platform C :c:func:`localtime` or :c:func:`gmtime` functions. Raise :exc:`OSError` instead of :exc:`ValueError` on :c:func:`localtime` or :c:func:`gmtime` failure.",
+    "previous": "Skapa :exc:`OverflowError` istället för :exc:`ValueError` om tidsstämpeln ligger utanför det värdeintervall som stöds av plattform C-funktionerna :c:func:`localtime` eller :c:func:`gmtime`. Skapa :exc:`OSError` istället för :exc:`ValueError` om :c:func:`localtime` eller :c:func:`gmtime` misslyckas.",
+    "proposal": "Utlös :exc:`OverflowError` istället för :exc:`ValueError` om tidsstämpeln ligger utanför det värdeintervall som stöds av plattformens C-funktionerna :c:func:`localtime` eller :c:func:`gmtime`. Utlös :exc:`OSError` istället för :exc:`ValueError` om :c:func:`localtime` eller :c:func:`gmtime` misslyckas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:6d4868106f2298d4d7f7d0fc7d242393:l:sv",
+    "source": ":meth:`fromtimestamp` may return instances with :attr:`.fold` set to 1.",
+    "previous": ":meth:`fromtimestamp` kan returnera instanser med :attr:`.fold` satt till 1.",
+    "proposal": ":meth:`fromtimestamp` kan returnera instanser med :attr:`.fold` satt till 1.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:c7801129b32120856da60e1746f84449:l:sv",
+    "source": "Return the UTC :class:`.datetime` corresponding to the POSIX timestamp, with :attr:`.tzinfo` ``None``.  (The resulting object is naive.)",
+    "previous": "Returnerar UTC :class:`.datetime` motsvarande POSIX-tidsstämpeln, med :attr:`.tzinfo` ``None``.  (Det resulterande objektet är naivt.)",
+    "proposal": "Returnerar UTC-tid av typen :class:`.datetime` motsvarande POSIX-tidsstämpeln, med :attr:`.tzinfo` ``None``.  (Det resulterande objektet är av typen naive.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:460c5557992fd4520e4f6652c549b984:l:sv",
+    "source": "This may raise :exc:`OverflowError`, if the timestamp is out of the range of values supported by the platform C :c:func:`gmtime` function, and :exc:`OSError` on :c:func:`gmtime` failure. It's common for this to be restricted to years in 1970 through 2038.",
+    "previous": "Detta kan ge upphov till :exc:`OverflowError`, om tidsstämpeln ligger utanför det värdeintervall som stöds av plattform C :c:func:`gmtime`-funktionen, och :exc:`OSError` om :c:func:`gmtime` misslyckas. Det är vanligt att detta är begränsat till år 1970 till 2038.",
+    "proposal": "Detta kan ge upphov till :exc:`OverflowError`, om tidsstämpeln ligger utanför det värdeintervall som stöds av plattformens C :c:func:`gmtime`-funktionen, och :exc:`OSError` om :c:func:`gmtime` misslyckas. Det är vanligt att detta är begränsat till år 1970 till 2038.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:c59d07d8668f5ecd8aed4d4481a66175:l:sv",
+    "source": "To get an aware :class:`.datetime` object, call :meth:`fromtimestamp`::",
+    "previous": "För att få ett medvetet :class:`.datetime`-objekt, anropa :meth:`fromtimestamp`::",
+    "proposal": "För att få ett :class:`.datetime`-objekt av typen aware, anropa :meth:`fromtimestamp`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:749ac7bc9ae14ccce07f6ce3462258e0:l:sv",
+    "source": "datetime.fromtimestamp(timestamp, timezone.utc)",
+    "previous": "datetime.fromtimestamp(timestamp, tidszon.utc)",
+    "proposal": "datetime.fromtimestamp(timestamp, timezone.utc)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:363bad291bf51fc46ae2f6f1b009b8e0:l:sv",
+    "source": "On the POSIX compliant platforms, it is equivalent to the following expression::",
+    "previous": "På POSIX-kompatibla plattformar är det likvärdigt med följande uttryck::",
+    "proposal": "På POSIX-kompatibla plattformar är det likvärdigt med följande uttryck::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:e7fab79ab4504b2d3e11ec2e30a81c7b:l:sv",
+    "source": "datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=timestamp)",
+    "previous": "datetime(1970, 1, 1, tzinfo=tidszon.utc) + timedelta(sekunder=tidstämpel)",
+    "proposal": "datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(seconds=timestamp)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:50c6ccd932d3fa1b8c7caeaf382d8f55:l:sv",
+    "source": "except the latter formula always supports the full years range: between :const:`MINYEAR` and :const:`MAXYEAR` inclusive.",
+    "previous": "förutom att den senare formeln alltid stöder hela årsintervallet: mellan :const:`MINYEAR` och :const:`MAXYEAR` inklusive.",
+    "proposal": "förutom att den senare formeln alltid stöder hela årsintervallet: mellan :const:`MINYEAR` och :const:`MAXYEAR` inklusive.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:4192638d88c04fe4a3f3b1997ae0dede:l:sv",
+    "source": "Because naive ``datetime`` objects are treated by many ``datetime`` methods as local times, it is preferred to use aware datetimes to represent times in UTC. As such, the recommended way to create an object representing a specific timestamp in UTC is by calling ``datetime.fromtimestamp(timestamp, tz=timezone.utc)``.",
+    "previous": "Eftersom naiva ``datetime``-objekt behandlas av många ``datetime``-metoder som lokala tider, är det att föredra att använda medvetna datatider för att representera tider i UTC. Därför är det rekommenderade sättet att skapa ett objekt som representerar en specifik tidsstämpel i UTC att anropa ``datetime.fromtimestamp(timestamp, tz=timezone.utc)``.",
+    "proposal": "Eftersom många ``datetime``-metoder behandlar naive-objekt som lokala tider är det bäst att använda aware-objekt för tider i UTC. Det rekommenderade sättet att skapa ett objekt som representerar en viss tidsstämpel i UTC är därför att anropa ``datetime.fromtimestamp(timestamp, tz=timezone.utc)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:ecea173ebd173f9c4307e9918f47b17b:l:sv",
+    "source": "Raise :exc:`OverflowError` instead of :exc:`ValueError` if the timestamp is out of the range of values supported by the platform C :c:func:`gmtime` function. Raise :exc:`OSError` instead of :exc:`ValueError` on :c:func:`gmtime` failure.",
+    "previous": "Utlös :exc:`OverflowError` istället för :exc:`ValueError` om tidsstämpeln ligger utanför det värdeintervall som stöds av plattform C :c:func:`gmtime`-funktionen. Skapa :exc:`OSError` istället för :exc:`ValueError` om :c:func:`gmtime` misslyckas.",
+    "proposal": "Utlös :exc:`OverflowError` istället för :exc:`ValueError` om tidsstämpeln ligger utanför det värdeintervall som stöds av plattformens C :c:func:`gmtime`-funktionen. Utlös :exc:`OSError` istället för :exc:`ValueError` om :c:func:`gmtime` misslyckas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:7f33e72f70fd08503f92595a44249563:l:sv",
+    "source": "Use :meth:`datetime.fromtimestamp` with :const:`UTC` instead.",
+    "previous": "Använd :meth:`datetime.fromtimestamp` med :const:`UTC` istället.",
+    "proposal": "Använd :meth:`datetime.fromtimestamp` med :const:`UTC` istället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:05132b9192574d23f047ec0c2d71bbfd:l:sv",
+    "source": "Return the :class:`.datetime` corresponding to the proleptic Gregorian ordinal, where January 1 of year 1 has ordinal 1. :exc:`ValueError` is raised unless ``1 <= ordinal <= datetime.max.toordinal()``. The hour, minute, second and microsecond of the result are all 0, and :attr:`.tzinfo` is ``None``.",
+    "previous": "Returnerar :class:`.datetime` motsvarande den proleptiska gregorianska ordinalen, där 1 januari år 1 har ordinal 1. :exc:`ValueError` uppstår om inte ``1 <= ordinal <= datetime.max.toordinal()``. Timmen, minuten, sekunden och mikrosekunden i resultatet är alla 0, och :attr:`.tzinfo` är ``None``.",
+    "proposal": "Returnerar :class:`.datetime` motsvarande den proleptiska gregorianska ordinalen, där 1 januari år 1 har ordinal 1. :exc:`ValueError` uppstår om inte ``1 <= ordinal <= datetime.max.toordinal()``. Timmen, minuten, sekunden och mikrosekunden i resultatet är alla 0, och :attr:`.tzinfo` är ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:21bec97d60aa1dd17bf7a3e0c6d6904c:l:sv",
+    "source": "For any :class:`.datetime` object ``d``, ``d == datetime.combine(d.date(), d.time(), d.tzinfo)``.",
+    "previous": "För varje :class:`.datetime`-objekt ``d``, ``d == datetime.combine(d.date(), d.time(), d.tzinfo)``.",
+    "proposal": "För varje :class:`.datetime`-objekt ``d``, ``d == datetime.combine(d.date(), d.time(), d.tzinfo)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:1950be7c90c65eac462afc32c6e05047:l:sv",
+    "source": "Added the *tzinfo* argument.",
+    "previous": "Lagt till argumentet *tzinfo*.",
+    "proposal": "Lagt till argumentet *tzinfo*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:ffbeb95c5f52e84723af714b29cd5a48:l:sv",
+    "source": "Return a :class:`.datetime` corresponding to a *date_string* in any valid ISO 8601 format, with the following exceptions:",
+    "previous": "Returnera en :class:`.datetime` som motsvarar en *date_string* i valfritt giltigt ISO 8601-format, med följande undantag:",
+    "proposal": "Returnera en :class:`.datetime` som motsvarar en *date_string* i valfritt giltigt ISO 8601-format, med följande undantag:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:d7ff6f171b3cd6cbde539572707d4a5a:l:sv",
+    "source": "Time zone offsets may have fractional seconds.",
+    "previous": "Tidszonsförskjutningar kan ha bråkdelar av sekunder.",
+    "proposal": "Tidszonsförskjutningar kan ha bråkdelar av sekunder.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:7ba3253710cf5805ec20009e2d3fb20d:l:sv",
+    "source": "The ``T`` separator may be replaced by any single unicode character.",
+    "previous": "Avgränsaren ``T`` kan ersättas med valfritt unicode-tecken.",
+    "proposal": "Avgränsaren ``T`` kan ersättas med valfritt Unicode-tecken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:2dae194b38f1b332e1e98747b32e8d21:l:sv",
+    "source": "Fractional hours and minutes are not supported.",
+    "previous": "Bråkdelar av timmar och minuter stöds inte.",
+    "proposal": "Bråkdelar av timmar och minuter stöds inte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:3306ad1d1ea9c17724b780e785db6c1a:l:sv",
+    "source": "Previously, this method only supported formats that could be emitted by :meth:`date.isoformat` or :meth:`datetime.isoformat`.",
+    "previous": "Tidigare stödde den här metoden endast format som kunde anges av :meth:`date.isoformat` eller :meth:`datetime.isoformat`.",
+    "proposal": "Tidigare stödde den här metoden endast format som kunde anges av :meth:`date.isoformat` eller :meth:`datetime.isoformat`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:8121e8175d684c77dd1dd5777bf9e927:l:sv",
+    "source": "Return a :class:`.datetime` corresponding to *date_string*, parsed according to *format*.",
+    "previous": "Returnerar en :class:`.datetime` som motsvarar *date_string*, tolkad enligt *format*.",
+    "proposal": "Returnerar en :class:`.datetime` som motsvarar *date_string*, tolkad enligt *format*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:555ce1e8e6a1d893dce92a7c2cb8ff03:l:sv",
+    "source": "If *format* does not contain microseconds or time zone information, this is equivalent to::",
+    "previous": "Om *format* inte innehåller mikrosekunder eller information om tidszon motsvarar detta::",
+    "proposal": "Om *format* inte innehåller mikrosekunder eller information om tidszon motsvarar detta::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:59536f3b03e3ec816b861529a03fdb23:l:sv",
+    "source": "datetime(*(time.strptime(date_string, format)[0:6]))",
+    "previous": "datetime(*(time.strptime(date_string, format)[0:6]))",
+    "proposal": "datetime(*(time.strptime(date_string, format)[0:6]))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:1cef4d391458af8fc2244e5a51f02d8f:l:sv",
+    "source": ":exc:`ValueError` is raised if the date_string and format can't be parsed by :func:`time.strptime` or if it returns a value which isn't a time tuple.  See also :ref:`strftime-strptime-behavior` and :meth:`datetime.fromisoformat`.",
+    "previous": ":exc:`ValueError` uppstår om datumsträngen och formatet inte kan tolkas av :func:`time.strptime` eller om det returnerar ett värde som inte är en tidstupel.  Se även :ref:`strftime-strptime-behavior` och :meth:`datetime.fromisoformat`.",
+    "proposal": ":exc:`ValueError` uppstår om datumsträngen och formatet inte kan tolkas av :func:`time.strptime` eller om det senare returnerar ett värde som inte är en tidstupel.  Se även :ref:`strftime-strptime-behavior` och :meth:`datetime.fromisoformat`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:7296d14ee74a408ee4d2a61233d11cf1:l:sv",
+    "source": "The earliest representable :class:`.datetime`, ``datetime(MINYEAR, 1, 1, tzinfo=None)``.",
+    "previous": "Den tidigaste representerbara :class:`.datetime`, ``datetime(MINYEAR, 1, 1, tzinfo=None)``.",
+    "proposal": "Den tidigaste representerbara :class:`.datetime`, ``datetime(MINYEAR, 1, 1, tzinfo=None)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:329ca7523e9b5992c117e71bb22f3a56:l:sv",
+    "source": "The latest representable :class:`.datetime`, ``datetime(MAXYEAR, 12, 31, 23, 59, 59, 999999, tzinfo=None)``.",
+    "previous": "Den senaste representerbara :class:`.datetime`, ``datetime(MAXYEAR, 12, 31, 23, 59, 59, 999999, tzinfo=None)``.",
+    "proposal": "Den senaste representerbara :class:`.datetime`, ``datetime(MAXYEAR, 12, 31, 23, 59, 59, 999999, tzinfo=None)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:5b4283957af6937e8e65de7260fe05c2:l:sv",
+    "source": "The smallest possible difference between non-equal :class:`.datetime` objects, ``timedelta(microseconds=1)``.",
+    "previous": "Den minsta möjliga skillnaden mellan icke lika :class:`.datetime`-objekt, ``timedelta(microseconds=1)``.",
+    "proposal": "Den minsta möjliga skillnaden mellan icke lika :class:`.datetime`-objekt, ``timedelta(microseconds=1)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:5c5f9d6872a6aca684c57187cf0e4ded:l:sv",
+    "source": "In ``range(24)``.",
+    "previous": "I ``range(24)``.",
+    "proposal": "I ``range(24)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:b67cf57b61c7ecc2dc2354ffb3c94ae6:l:sv",
+    "source": "In ``range(60)``.",
+    "previous": "I ``range(60)``.",
+    "proposal": "I ``range(60)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:d45cc3393382a398f0e6c809cd8870ea:l:sv",
+    "source": "In ``range(1000000)``.",
+    "previous": "I ``intervall(1000000)``.",
+    "proposal": "I ``intervall(1000000)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:fef3fb793dfeeecfccad4db0a95b3408:l:sv",
+    "source": "The object passed as the *tzinfo* argument to the :class:`.datetime` constructor, or ``None`` if none was passed.",
+    "previous": "Det objekt som skickades som *tzinfo*-argument till :class:`.datetime`-konstruktören, eller ``None`` om inget skickades.",
+    "proposal": "Det objekt som skickades som *tzinfo*-argument till :class:`.datetime`-konstruktören, eller ``None`` om inget skickades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:09f111982fa91995e715a088ce7bb82c:l:sv",
+    "source": "In ``[0, 1]``. Used to disambiguate wall times during a repeated interval. (A repeated interval occurs when clocks are rolled back at the end of daylight saving time or when the UTC offset for the current zone is decreased for political reasons.) The values 0 and 1 represent, respectively, the earlier and later of the two moments with the same wall time representation.",
+    "previous": "I ``[0, 1]``. Används för att särskilja väggtider under ett upprepat intervall. (Ett upprepat intervall inträffar när klockorna ställs tillbaka i slutet av sommartiden eller när UTC-offset för den aktuella zonen minskas av politiska skäl) Värdena 0 och 1 representerar den tidigare respektive den senare av de två tidpunkterna med samma väggtidsrepresentation.",
+    "proposal": "I ``[0, 1]``. Används för att skilja mellan lokala klockslag under ett upprepat intervall. (Ett sådant intervall uppstår när klockorna ställs tillbaka vid sommartidens slut eller när den aktuella zonens UTC-förskjutning minskas av politiska skäl.) Värdena 0 och 1 representerar den tidigare respektive den senare av de två tidpunkter som har samma lokala klockslag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:48f76199d9eccb27d6750be2aa6db068:l:sv",
+    "source": "``datetime2 = datetime1 + timedelta``",
+    "previous": "``datetime2 = datetime1 + timedelta``",
+    "proposal": "``datetime2 = datetime1 + timedelta``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:b07274d492359eab5bbd008096d6dc1b:l:sv",
+    "source": "``datetime2 = datetime1 - timedelta``",
+    "previous": "``datetime2 = datetime1 - timedelta``",
+    "proposal": "``datetime2 = datetime1 - timedelta``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--datetime:s:b35db39574f64401b908840addd63b45:l:sv",
+    "source": "``timedelta = datetime1 - datetime2``",
+    "previous": "``timedelta = datetime1 - datetime2``",
+    "proposal": "``timedelta = datetime1 - datetime2``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
