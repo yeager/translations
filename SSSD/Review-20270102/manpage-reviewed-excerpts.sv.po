@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: sssd-docs 2.3.0\n"
 "Report-Msgid-Bugs-To: sssd-devel@redhat.com\n"
 "POT-Creation-Date: 2026-12-21 17:22+0000\n"
-"PO-Revision-Date: 2027-01-02 12:44+0000\n"
+"PO-Revision-Date: 2027-01-02 12:51+0000\n"
 "Last-Translator: Daniel Nylander <po@danielnylander.se>\n"
 "Language-Team: Swedish <https://translate.fedoraproject.org/projects/sssd/sssd-manpage-master/sv/>\n"
 "Language: sv\n"
@@ -1644,6 +1644,64 @@ msgstr ""
 " Verktyget nsupdate måste stödja DoT – kontrollera <emphasis>man "
 "nsupdate</emphasis> innan du aktiverar det i SSSD."
 
+#. type: Content of: <reference><refentry><refsect1><para>
+#: sssd-idp.5.xml:36
+msgid ""
+"The IdP provider is a back end used to connect to an OAuth 2.0 and REST "
+"based identity provider (IdP). Since products might have individual "
+"implementation of the REST API for looking up user and group attributes "
+"dedicated code might be required, see the <quote>idp_type</quote> option for"
+" details."
+msgstr ""
+"IdP-leverantören är en bakände som används för att ansluta till en OAuth "
+"2.0- och REST-baserad identitetsleverantör (IdP). Eftersom produkter kan ha "
+"egna implementationer av REST-API:et för att söka efter användar- och "
+"gruppattribut kan särskild kod krävas. Se alternativet "
+"<quote>idp_type</quote> för mer information."
+
+#. type: Content of: <reference><refentry><refsect1><para>
+#: sssd-idp.5.xml:43
+msgid ""
+"IdPs typically do not provide POSIX attributes like e.g.  user Id (UID) or "
+"home directory. SSSD's IdP provider will autogenerate the needed attributes."
+" The default algorithm to generate user IDs (UIDs) and group IDs (GIDs) aims"
+" to create reproducible IDs on different systems. As a drawback it might "
+"happen that the algorithm assigns the same ID to different objects and only "
+"the first one requested via SSSD will be available."
+msgstr ""
+"IdP:er tillhandahåller vanligtvis inte POSIX-attribut som användar-ID (UID) "
+"eller hemkatalog. SSSD:s IdP-leverantör genererar automatiskt de attribut "
+"som behövs. Standardalgoritmen för att generera användar-ID (UID) och grupp-"
+"ID (GID) syftar till att skapa reproducerbara ID på olika system. En nackdel"
+" är att algoritmen kan tilldela samma ID till olika objekt, och endast det "
+"första som begärs via SSSD kommer att vara tillgängligt."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-idp.5.xml:143
+msgid ""
+"ID of the IdP client used by SSSD to authenticate users and as a client to "
+"lookup user and group attributes. This client must offer device "
+"authorization according to RFC-8628 and must have permissions to search and "
+"read user and group attributes."
+msgstr ""
+"ID för IdP-klienten som används av SSSD för att autentisera användare och "
+"för att söka efter användar- och gruppattribut. Denna klient måste erbjuda "
+"enhetsauktorisering enligt RFC-8628 och måste ha behörighet att söka och "
+"läsa användar- och gruppattribut."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-idp.5.xml:210
+msgid ""
+"Scope required for looking up user and group attributes with the REST API. "
+"The scopes are used by the server to determine which attributes/claims are "
+"returned to the caller."
+msgstr ""
+"Omfattning som krävs för att söka efter användar- och gruppattribut med "
+"REST-API:et. Omfattningarna används av servern för att avgöra vilka "
+"attribut/anspråk som ska returneras till den som gör anropet."
+
 #. type: Content of:
 #. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
 #: sssd-ipa.5.xml:466
@@ -1689,6 +1747,16 @@ msgstr ""
 "autentiseringen som SSSD använder cachade autentiseringsuppgifter även när "
 "anslutning finns. Om den cachade autentiseringen misslyckas återgår SSSD "
 "genast till nätverksansluten autentisering."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-idp.5.xml:216
+msgid ""
+"Note: In previous versions of SSSD, this option was expected to already be "
+"URL-encoded."
+msgstr ""
+"Observera: i tidigare versioner av SSSD förväntades denna inställning redan "
+"vara URL-kodad."
 
 #. type: Content of: <reference><refentry><refsect1><para><programlisting>
 #: sssd-idp.5.xml:411
@@ -1849,3 +1917,16 @@ msgstr ""
 #: sssd-ldap.5.xml:1066
 msgid "Default: true, false for the AD and IPA provider"
 msgstr "Standard: true, false för AD- och IPA-leverantörerna"
+
+#. type: Content of: <reference><refentry><refsect1><para>
+#: sssd-sudo.5.xml:270
+msgid ""
+"2. <emphasis>Set ldap_sudo_search_base</emphasis>. Set the search base to "
+"the container that holds the sudo rules to limit the scope of the lookup. "
+"This is also important for security, see the <quote>SECURITY "
+"CONSIDERATIONS</quote> section."
+msgstr ""
+"2. <emphasis>Ange ldap_sudo_search_base</emphasis>. Ange sökbasen som den "
+"behållare som innehåller sudo-reglerna för att begränsa uppslagningens "
+"omfattning. Detta är också viktigt för säkerheten. Se avsnittet "
+"<quote>SÄKERHETSÖVERVÄGANDEN</quote>."
