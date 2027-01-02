@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:61bce2833e4a9634487de84788c320e0:l:sv",
+    "source": "A :class:`dis.Positions` object containing the start line number, end line number, start column offset, and end column offset associated with the instruction being executed by the frame this traceback corresponds to.",
+    "previous": "Ett :class:`dis.Positions`\\-objekt som innehåller startradnummer, slutradnummer, startkolumnförskjutning och slutkolumnförskjutning som är associerade med den instruktion som utförs av den ram som denna traceback motsvarar.",
+    "proposal": "Ett :class:`dis.Positions`-objekt som innehåller start- och slutradnummer samt förskjutningarna för start- och slutkolumnen för instruktionen som körs i den ram som detta spårningsobjekt motsvarar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:c49854693b04b071503c3d9ab1fb8318:l:sv",
+    "source": ":class:`!Traceback` is now a class instance (that is backwards compatible with the previous :term:`named tuple`).",
+    "previous": ":class:`!Traceback` är nu en klassinstans (som är bakåtkompatibel med den tidigare :term:`named tuple`).",
+    "proposal": ":class:`!Traceback` är nu en klassinstans (som är bakåtkompatibel med den tidigare :term:`named tuple`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:5461a3721d96646b8e89ccfee6f470b4:l:sv",
+    "source": "Keeping references to frame objects, as found in the first element of the frame records these functions return, can cause your program to create reference cycles.  Once a reference cycle has been created, the lifespan of all objects which can be accessed from the objects which form the cycle can become much longer even if Python's optional cycle detector is enabled.  If such cycles must be created, it is important to ensure they are explicitly broken to avoid the delayed destruction of objects and increased memory consumption which occurs.",
+    "previous": "Om man behåller referenser till ramobjekt, som finns i det första elementet i de ramposter som dessa funktioner returnerar, kan det leda till att programmet skapar referenscykler.  När en referenscykel har skapats kan livslängden för alla objekt som kan nås från de objekt som bildar cykeln bli mycket längre, även om Pythons valfria cykeldetektor är aktiverad.  Om sådana cykler måste skapas är det viktigt att se till att de uttryckligen bryts för att undvika den fördröjda förstörelsen av objekt och den ökade minnesförbrukning som uppstår.",
+    "proposal": "Om referenser till ramobjekt behålls, som i det första elementet i de ramposter som funktionerna returnerar, kan programmet skapa referenscykler. När en referenscykel har skapats kan livslängden för alla objekt som nås från objekten i cykeln bli mycket längre, även om Pythons valfria cykeldetektor är aktiverad. Om sådana cykler måste skapas är det viktigt att uttryckligen bryta dem för att undvika att objekt förstörs senare och att minnesförbrukningen ökar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:0a0816c053d1384175f8b23a1cad81d8:l:sv",
+    "source": "Though the cycle detector will catch these, destruction of the frames (and local variables) can be made deterministic by removing the cycle in a :keyword:`finally` clause.  This is also important if the cycle detector was disabled when Python was compiled or using :func:`gc.disable`.  For example::",
+    "previous": "Även om cykeldetektorn kommer att fånga upp dessa, kan förstörelsen av ramarna (och lokala variabler) göras deterministisk genom att ta bort cykeln i en :keyword:`finally`\\-sats.  Detta är också viktigt om cykeldetektorn var inaktiverad när Python kompilerades eller med :func:`gc.disable`.  Till exempel::",
+    "proposal": "Även om cykeldetektorn fångar upp dem kan förstöringen av ramarna och de lokala variablerna göras deterministisk genom att bryta cykeln i en :keyword:`finally`-sats. Detta är också viktigt om cykeldetektorn inaktiverades när Python kompilerades eller med :func:`gc.disable`. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:e4d33342bbc9fd81602c02e3ca996701:l:sv",
+    "source": "def handle_stackframe_without_leak():\n    frame = inspect.currentframe()\n    try:\n        # do something with the frame\n    finally:\n        del frame",
+    "previous": "def handle_stackframe_without_leak():\n    frame = inspect.currentframe()\n    try:\n        # do something with the frame\n    finally:\n        del frame",
+    "proposal": "def handle_stackframe_without_leak():\n    frame = inspect.currentframe()\n    try:\n        # do something with the frame\n    finally:\n        del frame",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:641e25a0f8bf3c2a082026dabd32bec7:l:sv",
+    "source": "If you want to keep the frame around (for example to print a traceback later), you can also break reference cycles by using the :meth:`frame.clear` method.",
+    "previous": "Om du vill behålla ramen (t.ex. för att skriva ut en traceback senare) kan du också bryta referenscykler genom att använda metoden :meth:`frame.clear`.",
+    "proposal": "Om du vill behålla ramen (t.ex. för att skriva ut en traceback senare) kan du också bryta referenscykler genom att använda metoden :meth:`frame.clear`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:1fd457cab036b37a8558af34d8072e84:l:sv",
+    "source": "The optional *context* argument supported by most of these functions specifies the number of lines of context to return, which are centered around the current line.",
+    "previous": "Det valfria argumentet *context* som stöds av de flesta av dessa funktioner anger antalet rader med kontext som ska returneras, vilka är centrerade runt den aktuella raden.",
+    "proposal": "Det valfria argumentet *context* som stöds av de flesta av dessa funktioner anger antalet rader med kontext som ska returneras, vilka är centrerade runt den aktuella raden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:23f6e4387cec229bc836c5dab0e8d3e4:l:sv",
+    "source": "Get information about a frame or traceback object.  A :class:`Traceback` object is returned.",
+    "previous": "Hämta information om en ram eller ett traceback-objekt.  Ett :class:`Traceback`\\-objekt returneras.",
+    "proposal": "Hämta information om en ram eller ett traceback-objekt.  Ett :class:`Traceback`\\-objekt returneras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:b0797368bad899e8f7e199cf00eb1fbd:l:sv",
+    "source": "A :class:`Traceback` object is returned instead of a named tuple.",
+    "previous": "Ett :class:`Traceback`\\-objekt returneras istället för en namngiven tupel.",
+    "proposal": "Ett :class:`Traceback`\\-objekt returneras istället för en namngiven tupel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:db262c77271365c74d352445b79852e8:l:sv",
+    "source": "Get a list of :class:`FrameInfo` objects for a frame and all outer frames. These frames represent the calls that lead to the creation of *frame*. The first entry in the returned list represents *frame*; the last entry represents the outermost call on *frame*'s stack.",
+    "previous": "Hämta en lista med :class:`FrameInfo`\\-objekt för en ram och alla yttre ramar. Dessa ramar representerar de anrop som leder till skapandet av *frame*. Den första posten i den returnerade listan representerar *frame*; den sista posten representerar det yttersta anropet på *frame*:s stack.",
+    "proposal": "Hämta en lista med :class:`FrameInfo`\\-objekt för en ram och alla yttre ramar. Dessa ramar representerar de anrop som leder till skapandet av *frame*. Den första posten i den returnerade listan representerar *frame*; den sista posten representerar det yttersta anropet på *frame*:s stack.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:89c113ac4bbe2110fce67d92962c92f2:l:sv",
+    "source": "A list of :term:`named tuples <named tuple>` ``FrameInfo(frame, filename, lineno, function, code_context, index)`` is returned.",
+    "previous": "En lista med :term:`namngivna tupler <named tuple>` ``FrameInfo(frame, filename, lineno, function, code_context, index)`` returneras.",
+    "proposal": "En lista med :term:`namngivna tupler <named tuple>` ``FrameInfo(frame, filename, lineno, function, code_context, index)`` returneras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:d86da2006bee8e0dee5b33f8c4f1f549:l:sv",
+    "source": "A list of :class:`FrameInfo` objects is returned.",
+    "previous": "En lista med :class:`FrameInfo`\\-objekt returneras.",
+    "proposal": "En lista med :class:`FrameInfo`\\-objekt returneras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:46dc446c08d8c7bc32b1f36218e14905:l:sv",
+    "source": "Get a list of :class:`FrameInfo` objects for a traceback's frame and all inner frames.  These frames represent calls made as a consequence of *frame*. The first entry in the list represents *traceback*; the last entry represents where the exception was raised.",
+    "previous": "Hämta en lista med :class:`FrameInfo`\\-objekt för en tracebacks ram och alla inre ramar.  Dessa ramar representerar anrop som görs som en konsekvens av *frame*. Den första posten i listan representerar *traceback*; den sista posten representerar var undantaget uppstod.",
+    "proposal": "Hämta en lista med :class:`FrameInfo`-objekt för en spårnings ram och alla inre ramar. Dessa ramar motsvarar anrop som gjorts till följd av *frame*. Den första posten i listan motsvarar *traceback* och den sista visar var undantaget reses.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:ef51083782fe234234265d2c433f3122:l:sv",
+    "source": "Return the frame object for the caller's stack frame.",
+    "previous": "Returnerar ramobjektet för anroparens stackram.",
+    "proposal": "Returnerar ramobjektet för anroparens stackram.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:8208f3463e37e6fb4ed63b64af0c29fe:l:sv",
+    "source": "This function relies on Python stack frame support in the interpreter, which isn't guaranteed to exist in all implementations of Python.  If running in an implementation without Python stack frame support this function returns ``None``.",
+    "previous": "Denna funktion förlitar sig på Python stack frame-stöd i tolken, vilket inte garanterat finns i alla implementationer av Python.  Om den körs i en implementering utan stöd för Python stack frame returnerar denna funktion ``None``.",
+    "proposal": "Den här funktionen förlitar sig på stöd för Pythons stackramar i tolken, vilket inte garanteras i alla Python-implementationer. Om implementationen saknar sådant stöd returnerar funktionen `None`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:d48fd52a113158cece25164cccba0cab:l:sv",
+    "source": "Return a list of :class:`FrameInfo` objects for the caller's stack.  The first entry in the returned list represents the caller; the last entry represents the outermost call on the stack.",
+    "previous": "Returnerar en lista med :class:`FrameInfo`\\-objekt för anroparens stack.  Den första posten i den returnerade listan representerar anroparen; den sista posten representerar det yttersta anropet på stacken.",
+    "proposal": "Returnerar en lista med :class:`FrameInfo`\\-objekt för anroparens stack.  Den första posten i den returnerade listan representerar anroparen; den sista posten representerar det yttersta anropet på stacken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:c0f44c455f90e444da02c763376883d3:l:sv",
+    "source": "Return a list of :class:`FrameInfo` objects for the stack between the current frame and the frame in which an exception currently being handled was raised in.  The first entry in the list represents the caller; the last entry represents where the exception was raised.",
+    "previous": "Returnerar en lista med :class:`FrameInfo`\\-objekt för stacken mellan den aktuella ramen och den ram i vilken ett undantag som för närvarande hanteras uppstod.  Den första posten i listan representerar anroparen; den sista posten representerar var undantaget uppstod.",
+    "proposal": "Returnerar en lista med :class:`FrameInfo`\\-objekt för stacken mellan den aktuella ramen och den ram i vilken ett undantag som för närvarande hanteras uppstod.  Den första posten i listan representerar anroparen; den sista posten representerar var undantaget uppstod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:0d314412320f79289d5ab2a87824bef9:l:sv",
+    "source": "Fetching attributes statically",
+    "previous": "Hämta attribut statiskt",
+    "proposal": "Hämta attribut statiskt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:5610760f0f0b7575b5583ab724a1827b:l:sv",
+    "source": "Both :func:`getattr` and :func:`hasattr` can trigger code execution when fetching or checking for the existence of attributes. Descriptors, like properties, will be invoked and :meth:`~object.__getattr__` and :meth:`~object.__getattribute__` may be called.",
+    "previous": "Både :func:`getattr` och :func:`hasattr` kan utlösa kodexekvering när de hämtar eller kontrollerar om attribut finns. Deskriptorer, som egenskaper, kommer att anropas och :meth:`~object.__getattr__` och :meth:`~object.__getattribute__` kan anropas.",
+    "proposal": "Både :func:`getattr` och :func:`hasattr` kan utlösa kodexekvering när de hämtar eller kontrollerar om attribut finns. Deskriptorer, som egenskaper, kommer att anropas och :meth:`~object.__getattr__` och :meth:`~object.__getattribute__` kan anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:da04c3fa0a326d25912a45c2f5fb65ea:l:sv",
+    "source": "Retrieve attributes without triggering dynamic lookup via the descriptor protocol, :meth:`~object.__getattr__` or :meth:`~object.__getattribute__`.",
+    "previous": "Hämta attribut utan att utlösa dynamisk uppslagning via descriptor-protokollet, :meth:`~object.__getattr__` eller :meth:`~object.__getattribute__`.",
+    "proposal": "Hämta attribut utan att utlösa dynamisk uppslagning via deskriptorprotokollet, :meth:`~object.__getattr__` eller :meth:`~object.__getattribute__`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:6b3bb2d0cbf4e76c42b1b63fd5f3578d:l:sv",
+    "source": "Note: this function may not be able to retrieve all attributes that getattr can fetch (like dynamically created attributes) and may find attributes that getattr can't (like descriptors that raise AttributeError). It can also return descriptors objects instead of instance members.",
+    "previous": "Observera: den här funktionen kanske inte kan hämta alla attribut som getattr kan hämta (t.ex. dynamiskt skapade attribut) och kan hitta attribut som getattr inte kan (t.ex. beskrivningar som ger AttributeError). Den kan också returnera deskriptorobjekt i stället för instansmedlemmar.",
+    "proposal": "Observera att funktionen kanske inte kan hämta alla attribut som getattr kan hämta, till exempel dynamiskt skapade attribut. Den kan också hitta attribut som getattr inte kan hämta, till exempel deskriptorer som reser AttributeError. I vissa fall kan den returnera deskriptorobjekt i stället för instansmedlemmar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:b6e3300a1e3309bb5714cf6932197c60:l:sv",
+    "source": "If the instance :attr:`~object.__dict__` is shadowed by another member (for example a property) then this function will be unable to find instance members.",
+    "previous": "Om instansen :attr:`~object.__dict__` skuggas av en annan medlem (t.ex. en egenskap) kommer denna funktion inte att kunna hitta instansmedlemmar.",
+    "proposal": "Om instansen :attr:`~object.__dict__` skuggas av en annan medlem (t.ex. en egenskap) kommer denna funktion inte att kunna hitta instansmedlemmar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:92e1044eb4a0a98ee574bc02c2586021:l:sv",
+    "source": ":func:`getattr_static` does not resolve descriptors, for example slot descriptors or getset descriptors on objects implemented in C. The descriptor object is returned instead of the underlying attribute.",
+    "previous": ":func:`getattr_static` löser inte deskriptorer, t.ex. slotdeskriptorer eller getsetdeskriptorer på objekt som implementerats i C. Deskriptorobjektet returneras i stället för det underliggande attributet.",
+    "proposal": ":func:`getattr_static` löser inte deskriptorer, t.ex. slotdeskriptorer eller getsetdeskriptorer på objekt som implementerats i C. Deskriptorobjektet returneras i stället för det underliggande attributet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:375ec81c6018d3dcf0e2d08399c90448:l:sv",
+    "source": "You can handle these with code like the following. Note that for arbitrary getset descriptors invoking these may trigger code execution::",
+    "previous": "Du kan hantera dessa med kod som följande. Observera att för godtyckliga getset-beskrivare kan anrop av dessa utlösa kodkörning::",
+    "proposal": "Du kan hantera dessa med kod som i följande exempel. Observera att anrop av godtyckliga getset-deskriptorer kan utlösa kodkörning::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:c883adbe3692a38ffe03fd75ecd3efa1:l:sv",
+    "source": "# example code for resolving the builtin descriptor types\nclass _foo:\n    __slots__ = ['foo']\n\nslot_descriptor = type(_foo.foo)\ngetset_descriptor = type(type(open(__file__)).name)\nwrapper_descriptor = type(str.__dict__['__add__'])\ndescriptor_types = (slot_descriptor, getset_descriptor, wrapper_descriptor)\n\nresult = getattr_static(some_object, 'foo')\nif type(result) in descriptor_types:\n    try:\n        result = result.__get__()\n    except AttributeError:\n        # descriptors can raise AttributeError to\n        # indicate there is no underlying value\n        # in which case the descriptor itself will\n        # have to do\n        pass",
+    "previous": "# example code for resolving the builtin descriptor types\nclass _foo:\n    __slots__ = ['foo']\n\nslot_descriptor = type(_foo.foo)\ngetset_descriptor = type(type(open(__file__)).name)\nwrapper_descriptor = type(str.__dict__['__add__'])\ndescriptor_types = (slot_descriptor, getset_descriptor, wrapper_descriptor)\n\nresult = getattr_static(some_object, 'foo')\nif type(result) in descriptor_types:\n    try:\n        result = result.__get__()\n    except AttributeError:\n        # descriptors can raise AttributeError to\n        # indicate there is no underlying value\n        # in which case the descriptor itself will\n        # have to do\n        pass",
+    "proposal": "# example code for resolving the builtin descriptor types\nclass _foo:\n    __slots__ = ['foo']\n\nslot_descriptor = type(_foo.foo)\ngetset_descriptor = type(type(open(__file__)).name)\nwrapper_descriptor = type(str.__dict__['__add__'])\ndescriptor_types = (slot_descriptor, getset_descriptor, wrapper_descriptor)\n\nresult = getattr_static(some_object, 'foo')\nif type(result) in descriptor_types:\n    try:\n        result = result.__get__()\n    except AttributeError:\n        # descriptors can raise AttributeError to\n        # indicate there is no underlying value\n        # in which case the descriptor itself will\n        # have to do\n        pass",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:23c5b9d188529ff77e538b22af5f4657:l:sv",
+    "source": "Current State of Generators, Coroutines, and Asynchronous Generators",
+    "previous": "Aktuellt läge för generatorer, coroutines och asynkrona generatorer",
+    "proposal": "Aktuellt tillstånd för generatorer, korutiner och asynkrona generatorer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:e98eea9741dcf6710b32fc3427afaa76:l:sv",
+    "source": "When implementing coroutine schedulers and for other advanced uses of generators, it is useful to determine whether a generator is currently executing, is waiting to start or resume or execution, or has already terminated. :func:`getgeneratorstate` allows the current state of a generator to be determined easily.",
+    "previous": "När man implementerar coroutine-schemaläggare och för andra avancerade användningar av generatorer är det användbart att avgöra om en generator körs för närvarande, väntar på att starta eller återuppta körningen eller redan har avslutats. :func:`getgeneratorstate` gör det enkelt att avgöra en generators aktuella tillstånd.",
+    "proposal": "När du implementerar schemaläggare för korutiner eller använder generatorer på andra avancerade sätt är det användbart att avgöra om en generator körs, väntar på att starta eller återuppta körningen eller redan har avslutats. Med :func:`getgeneratorstate` kan du enkelt avgöra generatorns aktuella tillstånd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:7b1a0d7cd7224143d48c0b5bb5d5c3da:l:sv",
+    "source": "Get current state of a generator-iterator.",
+    "previous": "Hämta aktuellt tillstånd för en generator-iterator.",
+    "proposal": "Hämta aktuellt tillstånd för en generator-iterator.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:bba1301e57736dead169d3812415e3b1:l:sv",
+    "source": "Possible states are:",
+    "previous": "Möjliga tillstånd är:",
+    "proposal": "Möjliga tillstånd är:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:03cc05ab4144a568e3366299ef34f49d:l:sv",
+    "source": "GEN_CREATED: Waiting to start execution.",
+    "previous": "GEN_CREATED: Väntar på att starta exekvering.",
+    "proposal": "GEN_CREATED: Väntar på att starta exekvering.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:72046f0bae7055a14cf3c794caf31e8d:l:sv",
+    "source": "GEN_RUNNING: Currently being executed by the interpreter.",
+    "previous": "GEN_RUNNING: Exekveras för närvarande av tolken.",
+    "proposal": "GEN_RUNNING: Exekveras för närvarande av tolken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:637e28083ee58b93aa0b715a549d8510:l:sv",
+    "source": "GEN_SUSPENDED: Currently suspended at a yield expression.",
+    "previous": "GEN_SUSPENDED: För närvarande suspenderad vid ett yield-uttryck.",
+    "proposal": "GEN_SUSPENDED: För närvarande pausad vid ett yield-uttryck.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:94db2748fac06b76a090ab8083ce14b6:l:sv",
+    "source": "GEN_CLOSED: Execution has completed.",
+    "previous": "GEN_CLOSED: Exekveringen har slutförts.",
+    "proposal": "GEN_CLOSED: Exekveringen har slutförts.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:d4899ecadc9729f4c2d79ca57fb316fe:l:sv",
+    "source": "Get current state of a coroutine object.  The function is intended to be used with coroutine objects created by :keyword:`async def` functions, but will accept any coroutine-like object that has ``cr_running`` and ``cr_frame`` attributes.",
+    "previous": "Hämta aktuellt tillstånd för ett coroutine-objekt.  Funktionen är avsedd att användas med coroutine-objekt som skapats av :keyword:`async def`\\-funktioner, men accepterar alla coroutine-liknande objekt som har attributen ``cr_running`` och ``cr_frame``.",
+    "proposal": "Hämta aktuellt tillstånd för ett korutinobjekt. Funktionen är avsedd för korutinobjekt som skapats av :keyword:`async def`-funktioner, men accepterar alla korutinliknande objekt med attributen `cr_running` och `cr_frame`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:56c6a0ce0c0035739aec9d1c3845ff9c:l:sv",
+    "source": "CORO_CREATED: Waiting to start execution.",
+    "previous": "CORO_CREATED: Väntar på att starta exekvering.",
+    "proposal": "CORO_CREATED: Väntar på att starta exekvering.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:faa1c24d180bf9e15cb8cf8ff42e6ea3:l:sv",
+    "source": "CORO_RUNNING: Currently being executed by the interpreter.",
+    "previous": "CORO_RUNNING: Exekveras för närvarande av tolken.",
+    "proposal": "CORO_RUNNING: Exekveras för närvarande av tolken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:4350798ed04b94d61202cde4dd404f0b:l:sv",
+    "source": "CORO_SUSPENDED: Currently suspended at an await expression.",
+    "previous": "CORO_SUSPENDED: För närvarande avbruten vid ett await-uttryck.",
+    "proposal": "CORO_SUSPENDED: För närvarande pausad vid ett await-uttryck.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:d5fcb92d3889c58f67efb1d9aacf096a:l:sv",
+    "source": "CORO_CLOSED: Execution has completed.",
+    "previous": "CORO_CLOSED: Exekveringen har slutförts.",
+    "proposal": "CORO_CLOSED: Exekveringen har slutförts.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:aeef07fd632a01e1de51e5bfc491ddac:l:sv",
+    "source": "Get current state of an asynchronous generator object.  The function is intended to be used with asynchronous iterator objects created by :keyword:`async def` functions which use the :keyword:`yield` statement, but will accept any asynchronous generator-like object that has ``ag_running`` and ``ag_frame`` attributes.",
+    "previous": "Hämta aktuellt tillstånd för ett asynkront generatorobjekt.  Funktionen är avsedd att användas med asynkrona iteratorobjekt som skapats av :keyword:`async def`\\-funktioner som använder :keyword:`yield`\\-satsen, men accepterar alla asynkrona generatorliknande objekt som har attributen ``ag_running`` och ``ag_frame``.",
+    "proposal": "Hämta aktuellt tillstånd för ett asynkront generatorobjekt.  Funktionen är avsedd att användas med asynkrona iteratorobjekt som skapats av :keyword:`async def`\\-funktioner som använder :keyword:`yield`\\-satsen, men accepterar alla asynkrona generatorliknande objekt som har attributen ``ag_running`` och ``ag_frame``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--inspect:s:d996f8206c90e7053fa4cd68d5b76186:l:sv",
+    "source": "AGEN_CREATED: Waiting to start execution.",
+    "previous": "AGEN_CREATED: Väntar på att starta körning.",
+    "proposal": "AGEN_CREATED: Väntar på att starta körning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
