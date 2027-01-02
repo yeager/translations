@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:0a86d4d1569513050587fefd1b76e906:l:sv",
+    "source": "File Names, Command Line Arguments, and Environment Variables",
+    "previous": "Filnamn, kommandoradsargument och miljövariabler",
+    "proposal": "Filnamn, kommandoradsargument och miljövariabler",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:9ff21d35a6708e2d715647ada15388c5:l:sv",
+    "source": "In Python, file names, command line arguments, and environment variables are represented using the string type. On some systems, decoding these strings to and from bytes is necessary before passing them to the operating system. Python uses the :term:`filesystem encoding and error handler` to perform this conversion (see :func:`sys.getfilesystemencoding`).",
+    "previous": "I Python representeras filnamn, kommandoradsargument och miljövariabler med hjälp av strängtypen. På vissa system är det nödvändigt att avkoda dessa strängar till och från bytes innan de skickas till operativsystemet. Python använder :term:`filesystem encoding and error handler` för att utföra denna konvertering (se :func:`sys.getfilesystemencoding`).",
+    "proposal": "I Python representeras filnamn, kommandoradsargument och miljövariabler som strängar. På vissa system måste dessa strängar konverteras till och från byte innan de skickas till operativsystemet. Python använder :term:`filesystem encoding and error handler` för konverteringen (se :func:`sys.getfilesystemencoding`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:df9760468f1ecadedc51d67a51adb533:l:sv",
+    "source": "The :term:`filesystem encoding and error handler` are configured at Python startup by the :c:func:`PyConfig_Read` function: see :c:member:`~PyConfig.filesystem_encoding` and :c:member:`~PyConfig.filesystem_errors` members of :c:type:`PyConfig`.",
+    "previous": ":term:`filesystem encoding and error handler` konfigureras vid Python-start av funktionen :c:func:`PyConfig_Read`: se :c:member:`~PyConfig.filesystem_encoding` och :c:member:`~PyConfig.filesystem_errors` i :c:type:`PyConfig`.",
+    "proposal": ":term:`filesystem encoding and error handler` konfigureras vid Python-start av funktionen :c:func:`PyConfig_Read`: se :c:member:`~PyConfig.filesystem_encoding` och :c:member:`~PyConfig.filesystem_errors` i :c:type:`PyConfig`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:85f9ccb4fe01ec3a38222cd219ad2d19:l:sv",
+    "source": "On some systems, conversion using the file system encoding may fail. In this case, Python uses the :ref:`surrogateescape encoding error handler <surrogateescape>`, which means that undecodable bytes are replaced by a Unicode character U+DC\\ *xx* on decoding, and these are again translated to the original byte on encoding.",
+    "previous": "På vissa system kan konvertering med hjälp av filsystemets kodning misslyckas. I detta fall använder Python :ref:`surrogateescape encoding error handler <surrogateescape>`, vilket innebär att oavkodbara byte ersätts med ett Unicode-tecken U+DC\\ *xx* vid avkodning, och dessa översätts igen till den ursprungliga byten vid kodning.",
+    "proposal": "På vissa system kan konverteringen med filsystemets kodning misslyckas. Då använder Python :ref:`surrogateescape encoding error handler <surrogateescape>`. Det innebär att byte som inte kan avkodas ersätts med ett Unicode-tecken U+DC\\ *xx* vid avkodning och omvandlas tillbaka till ursprunglig byte vid kodning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:4f8c7128f750fb45ae6e621a7899218c:l:sv",
+    "source": "The :term:`file system encoding <filesystem encoding and error handler>` must guarantee to successfully decode all bytes below 128. If the file system encoding fails to provide this guarantee, API functions can raise :exc:`UnicodeError`.",
+    "previous": "Den :term:`file system encoding <filesystem encoding and error handler>` måste garantera att alla byte under 128 avkodas framgångsrikt. Om filsystemets kodning inte kan ge denna garanti kan API-funktioner ge upphov till :exc:`UnicodeError`.",
+    "proposal": "Den :term:`file system encoding <filesystem encoding and error handler>` måste garantera att alla byte under 128 avkodas framgångsrikt. Om filsystemets kodning inte kan ge denna garanti kan API-funktioner ge upphov till :exc:`UnicodeError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:7e2226dfbb55e736ca317bf52431795d:l:sv",
+    "source": "See also the :term:`locale encoding`.",
+    "previous": "Se även :term:`locale encoding`.",
+    "proposal": "Se även :term:`locale encoding`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:fa3492d87396e09b56a25a151937f271:l:sv",
+    "source": "Python UTF-8 Mode",
+    "previous": "Python UTF-8-läge",
+    "proposal": "Python UTF-8-läge",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:2e5329e87440ea14372984c74cc443ad:l:sv",
+    "source": "See :pep:`540` for more details.",
+    "previous": "Se :pep:`540` för mer information.",
+    "proposal": "Se :pep:`540` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:28816fc9f6761830e03d3cd832ae23d6:l:sv",
+    "source": "The Python UTF-8 Mode ignores the :term:`locale encoding` and forces the usage of the UTF-8 encoding:",
+    "previous": "Pythons UTF-8-läge ignorerar :term:`locale encoding` och tvingar fram användning av UTF-8-kodning:",
+    "proposal": "Pythons UTF-8-läge ignorerar :term:`locale encoding` och tvingar fram användning av UTF-8-kodning:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:6fb80fe9e1a8be5cc08c72ca0c76fe1e:l:sv",
+    "source": "Use UTF-8 as the :term:`filesystem encoding <filesystem encoding and error handler>`.",
+    "previous": "Använd UTF-8 som :term:`filsystemskodning <filesystem encoding and error handler>`.",
+    "proposal": "Använd UTF-8 som :term:`filsystemskodning <filesystem encoding and error handler>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:eb694dac639932c6fe2ba7cdf5a87acf:l:sv",
+    "source": ":func:`sys.getfilesystemencoding` returns ``'utf-8'``.",
+    "previous": ":func:`sys.getfilesystemencoding` returnerar ``'utf-8'``.",
+    "proposal": ":func:`sys.getfilesystemencoding` returnerar ``'utf-8'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:c0b299eba79b603a73ffeca4e7a4ad51:l:sv",
+    "source": ":func:`locale.getpreferredencoding` returns ``'utf-8'`` (the *do_setlocale* argument has no effect).",
+    "previous": ":func:`locale.getpreferredencoding` returnerar ``'utf-8'`` (argumentet *do_setlocale* har ingen effekt).",
+    "proposal": ":func:`locale.getpreferredencoding` returnerar ``'utf-8'`` (argumentet *do_setlocale* har ingen effekt).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:888e5fea53ad2dbdaccb04fa008c96f8:l:sv",
+    "source": ":data:`sys.stdin`, :data:`sys.stdout`, and :data:`sys.stderr` all use UTF-8 as their text encoding, with the ``surrogateescape`` :ref:`error handler <error-handlers>` being enabled for :data:`sys.stdin` and :data:`sys.stdout` (:data:`sys.stderr` continues to use ``backslashreplace`` as it does in the default locale-aware mode)",
+    "previous": ":data:`sys.stdin`, :data:`sys.stdout` och :data:`sys.stderr` använder alla UTF-8 som textkodning, med ``surrogateescape`` :ref:`error handler <error-handlers>` aktiverat för :data:`sys.stdin` och :data:`sys.stdout` (:data:`sys.stderr` fortsätter att använda ``backslashreplace`` som det gör i standardläget för locale-aware)",
+    "proposal": ":data:`sys.stdin`, :data:`sys.stdout` och :data:`sys.stderr` använder alla UTF-8 som textkodning, med ``surrogateescape`` :ref:`error handler <error-handlers>` aktiverat för :data:`sys.stdin` och :data:`sys.stdout` (:data:`sys.stderr` fortsätter att använda ``backslashreplace`` som det gör i standardläget för locale-aware)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:a7008ba4f4eaabaa8dbd1e80e10ffc9b:l:sv",
+    "source": "On Unix, :func:`os.device_encoding` returns ``'utf-8'`` rather than the device encoding.",
+    "previous": "På Unix returnerar :func:`os.device_encoding` ``'utf-8'`` i stället för enhetens kodning.",
+    "proposal": "På Unix returnerar :func:`os.device_encoding` ``'utf-8'`` i stället för enhetens kodning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:296b6583b19fe580b0f4c1d637e1e149:l:sv",
+    "source": "Note that the standard stream settings in UTF-8 mode can be overridden by :envvar:`PYTHONIOENCODING` (just as they can be in the default locale-aware mode).",
+    "previous": "Observera att standardinställningarna för strömmar i UTF-8-läge kan åsidosättas med :envvar:`PYTHONIOENCODING` (precis som de kan i standardläget för lokalmedvetenhet).",
+    "proposal": "Observera att standardinställningarna för strömmarna i UTF-8-läge kan åsidosättas med :envvar:`PYTHONIOENCODING`, precis som i standardläget där den aktuella lokalen beaktas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:ad5ca7ed3c59ccccc49f4621b92d29a0:l:sv",
+    "source": "As a consequence of the changes in those lower level APIs, other higher level APIs also exhibit different default behaviours:",
+    "previous": "Som en följd av förändringarna i dessa API:er på lägre nivå uppvisar även andra API:er på högre nivå olika standardbeteenden:",
+    "proposal": "Som en följd av förändringarna i dessa API:er på lägre nivå uppvisar även andra API:er på högre nivå olika standardbeteenden:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:3ec8d2ed059ce078167d16dfb7f1bb4a:l:sv",
+    "source": "Command line arguments, environment variables and filenames are decoded to text using the UTF-8 encoding.",
+    "previous": "Argument på kommandoraden, miljövariabler och filnamn avkodas till text med UTF-8-kodning.",
+    "proposal": "Argument på kommandoraden, miljövariabler och filnamn avkodas till text med UTF-8-kodning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:4b50ef5d9ec0c5a85d6112e87b7c8444:l:sv",
+    "source": ":func:`os.fsdecode` and :func:`os.fsencode` use the UTF-8 encoding.",
+    "previous": ":func:`os.fsdecode` och :func:`os.fsencode` använder UTF-8-kodning.",
+    "proposal": ":func:`os.fsdecode` och :func:`os.fsencode` använder UTF-8-kodning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:4277fc4ca7ba8a7f187850dda2f0e66a:l:sv",
+    "source": ":func:`open`, :func:`io.open`, and :func:`codecs.open` use the UTF-8 encoding by default. However, they still use the strict error handler by default so that attempting to open a binary file in text mode is likely to raise an exception rather than producing nonsense data.",
+    "previous": ":func:`open`, :func:`io.open` och :func:`codecs.open` använder UTF-8-kodning som standard. De använder dock fortfarande den strikta felhanteringen som standard så att försök att öppna en binär fil i textläge sannolikt kommer att leda till ett undantag snarare än att producera nonsensdata.",
+    "proposal": ":func:`open`, :func:`io.open` och :func:`codecs.open` använder UTF-8-kodning som standard. De använder dock fortfarande den strikta felhanteringen som standard så att försök att öppna en binär fil i textläge sannolikt kommer att leda till ett undantag snarare än att producera nonsensdata.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:c22c3fe883b9813389f8b98074856cb3:l:sv",
+    "source": "See also the :ref:`UTF-8 mode on Windows <win-utf8-mode>` and the :term:`filesystem encoding and error handler`.",
+    "previous": "Se även :ref:`UTF-8-läge på Windows <win-utf8-mode>` och :term:`filesystem encoding and error handler`.",
+    "proposal": "Se även :ref:`UTF-8-läge på Windows <win-utf8-mode>` och :term:`filesystem encoding and error handler`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:96bd8de85899fcd638ddb34ebbe207c6:l:sv",
+    "source": "Process Parameters",
+    "previous": "Processparametrar",
+    "proposal": "Processparametrar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:e3dc674783f6e92b55811349dbcf1f60:l:sv",
+    "source": "These functions and data items provide information and operate on the current process and user.",
+    "previous": "Dessa funktioner och dataelement ger information och fungerar på den aktuella processen och användaren.",
+    "proposal": "Dessa funktioner och dataobjekt ger information om och verkar på den aktuella processen och användaren.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:05210f411e5ad032b502a4087faae2a6:l:sv",
+    "source": "Return the filename corresponding to the controlling terminal of the process.",
+    "previous": "Returnerar filnamnet som motsvarar processens kontrollterminal.",
+    "proposal": "Returnerar filnamnet som motsvarar processens kontrollterminal.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:8c751c4aab0db0b811cdfbddf0b4ea56:l:sv",
+    "source": "Availability",
+    "previous": "Tillgänglighet",
+    "proposal": "Tillgänglighet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:c6d215246c0f7efcdb2c74cc34a8c28d:l:sv",
+    "source": "A :term:`mapping` object where keys and values are strings that represent the process environment.  For example, ``environ['HOME']`` is the pathname of your home directory (on some platforms), and is equivalent to ``getenv(\"HOME\")`` in C.",
+    "previous": "Ett :term:`mapping`\\-objekt där nycklar och värden är strängar som representerar processmiljön.  Exempelvis är ``environ['HOME']`` sökvägen till din hemkatalog (på vissa plattformar) och motsvarar ``getenv(\"HOME\")`` i C.",
+    "proposal": "Ett :term:`mapping`\\-objekt där nycklar och värden är strängar som representerar processmiljön.  Exempelvis är ``environ['HOME']`` sökvägen till din hemkatalog (på vissa plattformar) och motsvarar ``getenv(\"HOME\")`` i C.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:0dc0d9d2bb7cef5a16da8e7bcc810825:l:sv",
+    "source": "This mapping may be used to modify the environment as well as query the environment.  :func:`putenv` will be called automatically when the mapping is modified.",
+    "previous": "Denna mappning kan användas för att ändra miljön samt för att fråga om miljön. :func:`putenv` anropas automatiskt när mappningen ändras.",
+    "proposal": "Denna mappning kan användas för att ändra miljön samt för att fråga om miljön. :func:`putenv` anropas automatiskt när mappningen ändras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:2b88bd6bc387be8650126090f418603a:l:sv",
+    "source": "On Unix, keys and values use :func:`sys.getfilesystemencoding` and ``'surrogateescape'`` error handler. Use :data:`environb` if you would like to use a different encoding.",
+    "previous": "På Unix använder nycklar och värden :func:`sys.getfilesystemencoding` och felhanteraren ``'surrogateescape'``. Använd :data:`environb` om du vill använda en annan kodning.",
+    "proposal": "På Unix använder nycklar och värden :func:`sys.getfilesystemencoding` och felhanteraren ``'surrogateescape'``. Använd :data:`environb` om du vill använda en annan kodning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:98fd55c53d458d77e2ac8f3b002ad5ab:l:sv",
+    "source": "On Windows, the keys are converted to uppercase. This also applies when getting, setting, or deleting an item. For example, ``environ['monty'] = 'python'`` maps the key ``'MONTY'`` to the value ``'python'``.",
+    "previous": "I Windows konverteras tangenterna till versaler. Detta gäller även när du hämtar, ställer in eller tar bort ett objekt. Exempelvis mappar ``environ['monty'] = 'python'`` nyckeln ``'MONTY'`` till värdet ``'python'``.",
+    "proposal": "I Windows konverteras nycklarna till versaler. Detta gäller även när ett objekt hämtas, ställs in eller tas bort. Exempelvis kopplar ``environ['monty'] = 'python'`` nyckeln ``'MONTY'`` till värdet ``'python'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:1a545e15c610fd81b2f7a651d28087f7:l:sv",
+    "source": "Calling :func:`putenv` directly does not change :data:`os.environ`, so it's better to modify :data:`os.environ`.",
+    "previous": "Att anropa :func:`putenv` direkt ändrar inte :data:`os.environ`, så det är bättre att ändra :data:`os.environ`.",
+    "proposal": "Att anropa :func:`putenv` direkt ändrar inte :data:`os.environ`, så det är bättre att ändra :data:`os.environ`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:4665675419da1b26e7015381d8f37ae5:l:sv",
+    "source": "On some platforms, including FreeBSD and macOS, setting ``environ`` may cause memory leaks.  Refer to the system documentation for :c:func:`!putenv`.",
+    "previous": "På vissa plattformar, inklusive FreeBSD och macOS, kan inställningen ``environ`` orsaka minnesläckage.  Se systemdokumentationen för :c:func:`!putenv`.",
+    "proposal": "På vissa plattformar, inklusive FreeBSD och macOS, kan inställningen ``environ`` orsaka minnesläckage.  Se systemdokumentationen för :c:func:`!putenv`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:f01159632bc18b7d043b3fdf2fc47ecb:l:sv",
+    "source": "Raises an :ref:`auditing event <auditing>` ``os.unsetenv`` with argument ``key``.",
+    "previous": "Utlöser en :ref:`auditing event <auditing>` ``os.unsetenv`` med argumentet ``key``.",
+    "proposal": "Utlöser en :ref:`granskningshändelse <auditing>` ``os.unsetenv`` med argumentet ``key``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:58f2c0360533df5df3f53478748678f7:l:sv",
+    "source": "The :func:`os.reload_environ` function.",
+    "previous": "Funktionen :func:`os.reload_environ`.",
+    "proposal": "Funktionen :func:`os.reload_environ`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:8dd3c55502b2a6bb99ab348e7b09688f:l:sv",
+    "source": "Updated to support :pep:`584`'s merge (``|``) and update (``|=``) operators.",
+    "previous": "Uppdaterad för att stödja :pep:`584`\\:s operatorer för sammanslagning (``|``) och uppdatering (``|=``).",
+    "proposal": "Uppdaterad för att stödja operatorerna för sammanslagning (``|``) och uppdatering (``|=``) enligt :pep:`584`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:1f50828b0b667ca19e3d42b3135a4bff:l:sv",
+    "source": "Bytes version of :data:`environ`: a :term:`mapping` object where both keys and values are :class:`bytes` objects representing the process environment. :data:`environ` and :data:`environb` are synchronized (modifying :data:`environb` updates :data:`environ`, and vice versa).",
+    "previous": "Bytesversion av :data:`environ`: ett :term:`mapping`\\-objekt där både nycklar och värden är :class:`bytes`\\-objekt som representerar processmiljön. :data:`environ` och :data:`environb` är synkroniserade (om du ändrar :data:`environb` uppdateras :data:`environ` och vice versa).",
+    "proposal": "Bytesversion av :data:`environ`: ett :term:`mapping`\\-objekt där både nycklar och värden är :class:`bytes`\\-objekt som representerar processmiljön. :data:`environ` och :data:`environb` är synkroniserade (om du ändrar :data:`environb` uppdateras :data:`environ` och vice versa).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:32d803dc7ea1bd5732ac4f901f2c8931:l:sv",
+    "source": ":data:`environb` is only available if :const:`supports_bytes_environ` is ``True``.",
+    "previous": ":data:`environb` är endast tillgängligt om :const:`supports_bytes_environ` är ``True``.",
+    "proposal": ":data:`environb` är endast tillgängligt om :const:`supports_bytes_environ` är ``True``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:cf866ecc2f53ff869f83a9c60a327f55:l:sv",
+    "source": "The :data:`os.environ` and :data:`os.environb` mappings are a cache of environment variables at the time that Python started. As such, changes to the current process environment are not reflected if made outside Python, or by :func:`os.putenv` or :func:`os.unsetenv`. Use :func:`!os.reload_environ` to update :data:`os.environ` and :data:`os.environb` with any such changes to the current process environment.",
+    "previous": "Mappningarna :data:`os.environ` och :data:`os.environb` är en cache av miljövariabler vid den tidpunkt då Python startade. Därför återspeglas inte ändringar i den aktuella processmiljön om de görs utanför Python, eller av :func:`os.putenv` eller :func:`os.unsetenv`. Använd :func:`!os.reload_environ` för att uppdatera :data:`os.environ` och :data:`os.environb` med alla sådana ändringar i den aktuella processmiljön.",
+    "proposal": "Mappningarna :data:`os.environ` och :data:`os.environb` är en cache av miljövariabler vid den tidpunkt då Python startade. Därför återspeglas inte ändringar i den aktuella processmiljön om de görs utanför Python, eller av :func:`os.putenv` eller :func:`os.unsetenv`. Använd :func:`!os.reload_environ` för att uppdatera :data:`os.environ` och :data:`os.environb` med alla sådana ändringar i den aktuella processmiljön.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:87b5ae96f4a806a5c59539ecefdacde4:l:sv",
+    "source": "These functions are described in :ref:`os-file-dir`.",
+    "previous": "Dessa funktioner beskrivs i :ref:`os-file-dir`.",
+    "proposal": "Dessa funktioner beskrivs i :ref:`os-file-dir`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:a178bad57b2a6a4781449209b21891da:l:sv",
+    "source": "Encode :term:`path-like <path-like object>` *filename* to the :term:`filesystem encoding and error handler`; return :class:`bytes` unchanged.",
+    "previous": "Kodar :term:`sökvägsliknande <path-like object>` *filename* till :term:`filesystem encoding and error handler`; returnerar :class:`bytes` oförändrad.",
+    "proposal": "Kodningen av :term:`path-like <path-like object>` *filename* använder :term:`filesystem encoding and error handler`. :class:`bytes` returneras oförändrat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:bd594ff9a11ac82cc37805a9e6617e99:l:sv",
+    "source": ":func:`fsdecode` is the reverse function.",
+    "previous": ":func:`fsdecode` är den omvända funktionen.",
+    "proposal": ":func:`fsdecode` utför den omvända konverteringen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--os:s:f5755f04fc73b7e8b6da77b722ead508:l:sv",
+    "source": "Support added to accept objects implementing the :class:`os.PathLike` interface.",
+    "previous": "Stöd har lagts till för att acceptera objekt som implementerar gränssnittet :class:`os.PathLike`.",
+    "proposal": "Stöd har lagts till för att acceptera objekt som implementerar gränssnittet :class:`os.PathLike`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
