@@ -2370,3 +2370,334 @@ msgstr ""
 #: docs/virt-v2v-input-vmware.pod:220
 msgid "INPUT FROM VDDK"
 msgstr "INDATA FRÅN VDDK"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:222
+msgid ""
+"Virt-v2v is able to import guests using VMware’s proprietary VDDK library "
+"(a.k.a. VixDiskLib)."
+msgstr ""
+"Virt-v2v kan importera gäster med VMware:s proprietära VDDK-bibliotek (även "
+"kallat VixDiskLib)."
+
+#. type: =head2
+#: docs/virt-v2v-input-vmware.pod:225
+msgid "VDDK: Prerequisites"
+msgstr "VDDK: Förutsättningar"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:231
+msgid ""
+"As the VDDK library is not open source, and the license of this library does"
+" not permit redistribution or commercial use, you must obtain VDDK yourself "
+"and satisfy yourself that your usage of the library is permitted by the "
+"license."
+msgstr ""
+"VDDK-biblioteket har inte öppen källkod och dess licens tillåter inte "
+"vidaredistribution eller kommersiell användning. Du måste själv skaffa VDDK "
+"och försäkra dig om att licensen tillåter din användning av biblioteket."
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:238
+msgid ""
+"nbdkit E<ge> 1.6 is recommended, as it ships with the VDDK plugin enabled "
+"unconditionally."
+msgstr ""
+"nbdkit E<ge> 1.6 rekommenderas eftersom VDDK-insticksmodulen alltid är "
+"aktiverad i den versionen."
+
+#. type: =item
+#: docs/virt-v2v-input-vmware.pod:241 docs/virt-v2v-output-local.pod:114
+#: docs/virt-v2v.pod:1882
+msgid "3."
+msgstr "3."
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:243
+msgid "VDDK imports require a feature added in libvirt E<ge> 3.7."
+msgstr "VDDK-import kräver en funktion som lades till i libvirt E<ge> 3.7."
+
+#. type: =item
+#: docs/virt-v2v-input-vmware.pod:245 docs/virt-v2v-output-local.pod:135
+msgid "4."
+msgstr "4."
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:247
+msgid "The VMware server must not be in maintenance mode."
+msgstr "VMware-servern får inte vara i underhållsläge."
+
+#. type: =head2
+#: docs/virt-v2v-input-vmware.pod:251
+msgid "VDDK: ESXi NFC service memory limits"
+msgstr "VDDK: Minnesgränser för ESXi:s NFC-tjänst"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:253
+msgid "In the verbose log you may see errors like:"
+msgstr "I den utförliga loggen kan du se fel som liknar följande:"
+
+#. type: verbatim
+#: docs/virt-v2v-input-vmware.pod:255
+#, no-wrap
+msgid ""
+" nbdkit: vddk[3]: error: [NFC ERROR] NfcFssrvrProcessErrorMsg:\n"
+" received NFC error 5 from server: Failed to allocate the\n"
+" requested 2097176 bytes\n"
+"\n"
+msgstr ""
+" nbdkit: vddk[3]: error: [NFC ERROR] NfcFssrvrProcessErrorMsg:\n"
+" received NFC error 5 from server: Failed to allocate the\n"
+" requested 2097176 bytes\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:259
+msgid ""
+"This seems especially common when there are multiple parallel connections "
+"open to the VMware server."
+msgstr ""
+"Det här verkar vara särskilt vanligt när flera parallella anslutningar till "
+"VMware-servern är öppna."
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:262
+msgid ""
+"These can be caused by resource limits set on the VMware server.  You can "
+"increase the limit for the NFC service by editing "
+"F</etc/vmware/hostd/config.xml> and adjusting the C<E<lt>maxMemoryE<gt>> "
+"setting:"
+msgstr ""
+"Felen kan orsakas av resursgränser på VMware-servern. Du kan höja gränsen "
+"för NFC-tjänsten genom att redigera F</etc/vmware/hostd/config.xml> och "
+"justera inställningen C<E<lt>maxMemoryE<gt>>:"
+
+#. type: verbatim
+#: docs/virt-v2v-input-vmware.pod:267
+#, no-wrap
+msgid ""
+" <nfcsvc>\n"
+"   <path>libnfcsvc.so</path>\n"
+"   <enabled>true</enabled>\n"
+"   <maxMemory>50331648</maxMemory>\n"
+"   <maxStreamMemory>10485760</maxStreamMemory>\n"
+" </nfcsvc>\n"
+"\n"
+msgstr ""
+" <nfcsvc>\n"
+"   <path>libnfcsvc.so</path>\n"
+"   <enabled>true</enabled>\n"
+"   <maxMemory>50331648</maxMemory>\n"
+"   <maxStreamMemory>10485760</maxStreamMemory>\n"
+" </nfcsvc>\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:274
+msgid "and restarting the C<hostd> service:"
+msgstr "och starta om tjänsten C<hostd>:"
+
+#. type: verbatim
+#: docs/virt-v2v-input-vmware.pod:276
+#, no-wrap
+msgid ""
+" # /etc/init.d/hostd restart\n"
+"\n"
+msgstr ""
+" # /etc/init.d/hostd restart\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:278
+msgid "For more information see L<https://bugzilla.redhat.com/1614276>."
+msgstr "Se L<https://bugzilla.redhat.com/1614276> för mer information."
+
+#. type: =head2
+#: docs/virt-v2v-input-vmware.pod:280
+msgid "VDDK: \"error: VixDiskLibVim: Failed to open disk using NFC. VixError 1\""
+msgstr ""
+"VDDK: ”error: VixDiskLibVim: Failed to open disk using NFC. VixError 1”"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:282
+msgid "If you see an error similar to:"
+msgstr "Om du ser ett fel som liknar följande:"
+
+#. type: verbatim
+#: docs/virt-v2v-input-vmware.pod:284
+#, no-wrap
+msgid ""
+" nbdkit: vddk[2]: error: VixDiskLibVim: Failed to open disk using NFC. VixError 1 at 1166.\n"
+"\n"
+msgstr ""
+" nbdkit: vddk[2]: error: VixDiskLibVim: Failed to open disk using NFC. VixError 1 at 1166.\n"
+"\n"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:286
+msgid ""
+"then it is caused by a bug in VDDK E<le> 6.7.  The suggested solution it to "
+"upgrade to the latest VDDK.  See also L<https://bugzilla.redhat.com/1684075>"
+msgstr ""
+"beror det på ett fel i VDDK E<le> 6.7. Den föreslagna lösningen är att "
+"uppgradera till senaste VDDK. Se även L<https://bugzilla.redhat.com/1684075>"
+
+#. type: =head2
+#: docs/virt-v2v-input-vmware.pod:290
+msgid "VDDK: URI"
+msgstr "VDDK: URI"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:327
+msgid ""
+"If C<E<lt>vmware:morefE<gt>> does not appear in the metadata, then you need "
+"to upgrade libvirt."
+msgstr ""
+"Om C<E<lt>vmware:morefE<gt>> saknas i metadata måste du uppgradera libvirt."
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:330
+msgid ""
+"B<If the above commands do not work, then virt-v2v is not going to work "
+"either>.  Fix your URI and/or your VMware server before continuing."
+msgstr ""
+"B<Om kommandona ovan inte fungerar kommer virt-v2v inte heller att fungera>."
+" Rätta din URI eller VMware-servern, eller båda, innan du fortsätter."
+
+#. type: =head2
+#: docs/virt-v2v-input-vmware.pod:334
+msgid "VDDK: Importing a guest"
+msgstr "VDDK: Importera en gäst"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:336
+msgid ""
+"The I<-it vddk> parameter selects VDDK as the input transport for disks."
+msgstr "Parametern I<-it vddk> väljer VDDK som indatatransport för diskar."
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:338
+msgid ""
+"To import a particular guest from vCenter server or ESXi hypervisor, use a "
+"command like the following, substituting the URI and guest name:"
+msgstr ""
+"För att importera en viss gäst från en vCenter-server eller ESXi-hypervisor "
+"använder du ett kommando som det följande och ersätter URI:n och gästnamnet."
+
+#. type: =head2
+#: docs/virt-v2v-input-vmware.pod:355
+msgid "VDDK: Thumbprint"
+msgstr "VDDK: Tumavtryck"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:357
+msgid ""
+"You may specify the thumbprint of the VMware server using the I<-io vddk-"
+"thumbprint=XX:XX...> parameter.  Doing so increases security against some "
+"man-in-the-middle attacks."
+msgstr ""
+"Du kan ange VMware-serverns tumavtryck med parametern I<-io vddk-"
+"thumbprint=XX:XX...>. Det ökar säkerheten mot vissa mellanhandsangrepp."
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:361
+msgid ""
+"Since virt-v2v 2.10, this parameter is not required.  Virt-v2v will get the "
+"thumbprint from the server if it is not specified (but the L<openssl(1)> "
+"command must be installed for this to work)."
+msgstr ""
+"Sedan virt-v2v 2.10 behövs inte den här parametern. Om tumavtrycket saknas "
+"hämtar virt-v2v det från servern. För att det ska fungera måste kommandot "
+"L<openssl(1)> vara installerat."
+
+#. type: =head2
+#: docs/virt-v2v-input-vmware.pod:365
+msgid "VDDK: Debugging VDDK failures"
+msgstr "VDDK: Felsöka VDDK-problem"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:367
+msgid ""
+"The VDDK library can be operated in a verbose mode where it gives (very) "
+"verbose messages.  Use ‘virt-v2v -v -x’ as usual to enable verbose messages."
+msgstr ""
+"VDDK-biblioteket kan köras i ett utförligt läge där det ger mycket "
+"detaljerade meddelanden. Aktivera utförliga meddelanden som vanligt med "
+"”virt-v2v -v -x”."
+
+#. type: =head2
+#: docs/virt-v2v-input-vmware.pod:371
+msgid "VDDK: Slow imports and repeated NBD_ClientOpen messages"
+msgstr "VDDK: Långsam import och upprepade NBD_ClientOpen-meddelanden"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:373
+msgid ""
+"If imports over VDDK are slow, and ‘virt-v2v -v -x’ shows many "
+"C<NBD_ClientOpen> messages, then you are hitting an apparent bug in S<VDDK "
+"6.7> (https://bugzilla.redhat.com/1901489).  Upgrade to at least S<VDDK 7> "
+"to resolve the issue."
+msgstr ""
+"Om import via VDDK går långsamt och ”virt-v2v -v -x” visar många "
+"C<NBD_ClientOpen>-meddelanden beror det sannolikt på ett fel i S<VDDK 6.7> "
+"(https://bugzilla.redhat.com/1901489). Uppgradera till minst S<VDDK 7> för "
+"att lösa problemet."
+
+#. type: =head1
+#: docs/virt-v2v-input-vmware.pod:378
+msgid "INPUT FROM NFC"
+msgstr "INDATA FRÅN NFC"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:382
+msgid "Basic usage is:"
+msgstr "Grundläggande användning"
+
+#. type: =head1
+#: docs/virt-v2v-input-vmware.pod:390
+msgid "INPUT FROM VMWARE OVA"
+msgstr "INDATA FRÅN VMWARE OVA"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:392
+msgid ""
+"Virt-v2v is able to import guests from VMware’s OVA (Open Virtualization "
+"Appliance) files.  Only OVAs exported from VMware vSphere will work."
+msgstr ""
+"Virt-v2v kan importera gäster från VMware:s OVA-filer (Open Virtualization "
+"Appliance). Endast OVA-filer som exporterats från VMware vSphere fungerar."
+
+#. type: =head2
+#: docs/virt-v2v-input-vmware.pod:396
+msgid "OVA: Create OVA"
+msgstr "OVA: Skapa en OVA"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:398
+msgid ""
+"To create an OVA in vSphere, use the \"Export OVF Template\" option (from "
+"the VM context menu, or from the File menu).  Either \"Folder of files\" "
+"(OVF) or \"Single file\" (OVA) will work, but OVA is probably easier to deal"
+" with.  OVA files are really just uncompressed tar files, so you can use "
+"commands like C<tar tf VM.ova> to view their contents."
+msgstr ""
+"Skapa en OVA i vSphere med alternativet ”Exportera OVF-mall” i den virtuella"
+" maskinens snabbmeny eller på Arkiv-menyn. Både ”Mapp med filer” (OVF) och "
+"”Enskild fil” (OVA) fungerar, men OVA är troligen enklare att hantera. OVA-"
+"filer är egentligen okomprimerade tar-filer, så du kan använda kommandon som"
+" C<tar tf VM.ova> för att visa innehållet."
+
+#. type: =head3
+#: docs/virt-v2v-input-vmware.pod:405
+msgid "Create OVA with ovftool"
+msgstr "Skapa en OVA med ovftool"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:407
+msgid "You can also use VMware’s proprietary C<ovftool>:"
+msgstr "Du kan också använda VMware:s proprietära C<ovftool>:"
+
+#. type: textblock
+#: docs/virt-v2v-input-vmware.pod:413
+msgid "To connect to vCenter:"
+msgstr "För att ansluta till vCenter:"
