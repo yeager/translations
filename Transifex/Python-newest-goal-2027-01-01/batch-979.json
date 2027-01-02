@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:bcc842b51a7ae40fcf77d6baeb8af772:l:sv",
+    "source": "Characters that are not within a range can be matched by :dfn:`complementing` the set.  If the first character of the set is ``'^'``, all the characters that are *not* in the set will be matched.  For example, ``[^5]`` will match any character except ``'5'``, and ``[^^]`` will match any character except ``'^'``.  ``^`` has no special meaning if it's not the first character in the set.",
+    "previous": "Tecken som inte finns inom ett intervall kan matchas genom att :dfn:`komplettera` uppsättningen.  Om det första tecknet i uppsättningen är ``'^'`` kommer alla tecken som *inte* finns i uppsättningen att matchas.  Till exempel kommer ``[^5]`` att matcha alla tecken utom ``'5'``, och ``[^^]`` kommer att matcha alla tecken utom ``'^'``.  ``^`` har ingen speciell betydelse om det inte är det första tecknet i uppsättningen.",
+    "proposal": "Tecken som inte finns inom ett intervall kan matchas genom att :dfn:`komplettera` uppsättningen.  Om det första tecknet i uppsättningen är ``'^'`` kommer alla tecken som *inte* finns i uppsättningen att matchas.  Till exempel kommer ``[^5]`` att matcha alla tecken utom ``'5'``, och ``[^^]`` kommer att matcha alla tecken utom ``'^'``.  ``^`` har ingen speciell betydelse om det inte är det första tecknet i uppsättningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:3647aa9e4a76767ac6fa9cc3956c4e4d:l:sv",
+    "source": "To match a literal ``']'`` inside a set, precede it with a backslash, or place it at the beginning of the set.  For example, both ``[()[\\]{}]`` and ``[]()[{}]`` will match a right bracket, as well as left bracket, braces, and parentheses.",
+    "previous": "För att matcha en bokstavlig ``']'`` inuti en uppsättning, föregå den med ett backslash eller placera den i början av uppsättningen.  Till exempel kommer både ``[()[\\]{}]`` och ``[]()[{}]`` att matcha en högerparentes såväl som vänsterparenteser, hakparenteser och parenteser.",
+    "proposal": "För att matcha en bokstavlig ``']'`` inuti en uppsättning, föregå den med ett backslash eller placera den i början av uppsättningen.  Till exempel kommer både ``[()[\\]{}]`` och ``[]()[{}]`` att matcha en högerparentes såväl som vänsterparenteser, hakparenteser och parenteser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:0b1dc94b71ed824b93248249520289f9:l:sv",
+    "source": "Support of nested sets and set operations as in `Unicode Technical Standard #18`_ might be added in the future.  This would change the syntax, so to facilitate this change a :exc:`FutureWarning` will be raised in ambiguous cases for the time being. That includes sets starting with a literal ``'['`` or containing literal character sequences ``'--'``, ``'&&'``, ``'~~'``, and ``'||'``.  To avoid a warning escape them with a backslash.",
+    "previous": "Stöd för nästlade mängder och mängdoperationer som i `Unicode Technical Standard #18`_ kan komma att läggas till i framtiden.  Detta skulle ändra syntaxen, så för att underlätta denna förändring kommer en :exc:`FutureWarning` att visas i tvetydiga fall för tillfället. Detta inkluderar uppsättningar som börjar med en bokstavlig ``'['`` eller innehåller bokstavliga teckensekvenser ``'--'``, ``'&&'``, ``'~~'`` och ``'||'``.  För att undvika en varning, undvik dem med ett backslash.",
+    "proposal": "Stöd för nästlade mängder och mängdoperationer som i `Unicode Technical Standard #18`_ kan komma att läggas till i framtiden.  Detta skulle ändra syntaxen, så för att underlätta denna förändring kommer en :exc:`FutureWarning` att visas i tvetydiga fall för tillfället. Detta inkluderar uppsättningar som börjar med en bokstavlig ``'['`` eller innehåller bokstavliga teckensekvenser ``'--'``, ``'&&'``, ``'~~'`` och ``'||'``.  För att undvika en varning, undvik dem med ett backslash.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:f090a72b25d736ae90cc150c3eed4da8:l:sv",
+    "source": ":exc:`FutureWarning` is raised if a character set contains constructs that will change semantically in the future.",
+    "previous": ":exc:`FutureWarning` utlöses om en teckenuppsättning innehåller konstruktioner som kommer att förändras semantiskt i framtiden.",
+    "proposal": ":exc:`FutureWarning` utlöses om en teckenuppsättning innehåller konstruktioner som kommer att förändras semantiskt i framtiden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:cd6b7bab8d7ea826c0d236891620bf48:l:sv",
+    "source": "``A|B``, where *A* and *B* can be arbitrary REs, creates a regular expression that will match either *A* or *B*.  An arbitrary number of REs can be separated by the ``'|'`` in this way.  This can be used inside groups (see below) as well.  As the target string is scanned, REs separated by ``'|'`` are tried from left to right. When one pattern completely matches, that branch is accepted. This means that once *A* matches, *B* will not be tested further, even if it would produce a longer overall match.  In other words, the ``'|'`` operator is never greedy.  To match a literal ``'|'``, use ``\\|``, or enclose it inside a character class, as in ``[|]``.",
+    "previous": "``A|B``, där *A* och *B* kan vara godtyckliga RE:s, skapar ett reguljärt uttryck som matchar antingen *A* eller *B*.  Ett godtyckligt antal RE:s kan separeras med ``'|'`` på detta sätt.  Detta kan även användas inom grupper (se nedan).  När målsträngen skannas testas RE:s som separerats med ``'|'`` från vänster till höger. När ett mönster matchar fullständigt accepteras den grenen. Detta innebär att när *A* matchar kommer *B* inte att testas ytterligare, även om det skulle ge en längre total matchning.  Med andra ord är operatorn ``'|'`` aldrig girig.  Om du vill matcha en bokstavlig ``'|'`` använder du ``\\|` eller omsluter den i en teckenklass, som i ``[|]``.",
+    "proposal": "``A|B``, där *A* och *B* kan vara godtyckliga reguljära uttryck, skapar ett uttryck som matchar antingen *A* eller *B*. Ett godtyckligt antal uttryck kan på detta sätt separeras med ``'|'``, även inom grupper (se nedan). När målsträngen genomsöks prövas uttrycken som separerats med ``'|'`` från vänster till höger. När ett mönster matchar fullständigt accepteras den grenen. När *A* har matchat prövas alltså inte *B* vidare, även om det skulle ge en längre total matchning. Operatorn ``'|'`` är med andra ord aldrig girig. För att matcha ett bokstavligt ``'|'`` använder du ``\\|`` eller placerar det i en teckenklass, som i ``[|]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:bf2a71b37aa78020fc52fb539d2acfc1:l:sv",
+    "source": "Matches whatever regular expression is inside the parentheses, and indicates the start and end of a group; the contents of a group can be retrieved after a match has been performed, and can be matched later in the string with the ``\\number`` special sequence, described below.  To match the literals ``'('`` or ``')'``, use ``\\(`` or ``\\)``, or enclose them inside a character class: ``[(]``, ``[)]``.",
+    "previous": "Matchar det reguljära uttryck som finns inom parentesen och anger början och slutet på en grupp; innehållet i en grupp kan hämtas efter att en matchning har utförts och kan matchas senare i strängen med specialsekvensen ``\\number``, som beskrivs nedan.  För att matcha bokstavstecken ``'('`` eller ``')'``, använd ``(`` eller ``\\)``, eller omslut dem i en teckenklass: ``[(]``, ``[)]``.",
+    "proposal": "Matchar det reguljära uttryck som finns inom parentesen och anger början och slutet på en grupp; innehållet i en grupp kan hämtas efter att en matchning har utförts och kan matchas senare i strängen med specialsekvensen ``\\number``, som beskrivs nedan.  För att matcha bokstavstecken ``'('`` eller ``')'``, använd ``\\(`` eller ``\\)``, eller omslut dem i en teckenklass: ``[(]``, ``[)]``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:d4d05e4389bbec9c13f7d7d35ac14c0f:l:sv",
+    "source": "This is an extension notation (a ``'?'`` following a ``'('`` is not meaningful otherwise).  The first character after the ``'?'`` determines what the meaning and further syntax of the construct is. Extensions usually do not create a new group; ``(?P<name>...)`` is the only exception to this rule. Following are the currently supported extensions.",
+    "previous": "Detta är en utvidgad notation (en ``'?'`` efter en ``'('`` är inte meningsfull i övrigt).  Det första tecknet efter ``'?'`` avgör vad konstruktionen har för betydelse och vidare syntax. Tillägg skapar vanligtvis inte en ny grupp; ``(?P<name>...)`` är det enda undantaget från denna regel. Följande är de tillägg som för närvarande stöds.",
+    "proposal": "Detta är en utvidgad notation (en ``'?'`` efter en ``'('`` är inte meningsfull i övrigt).  Det första tecknet efter ``'?'`` avgör vad konstruktionen har för betydelse och vidare syntax. Tillägg skapar vanligtvis inte en ny grupp; ``(?P<name>...)`` är det enda undantaget från denna regel. Följande är de tillägg som för närvarande stöds.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:bfcd267ebf9ee35c8eb7ddcff0730f4c:l:sv",
+    "source": "(One or more letters from the set ``'a'``, ``'i'``, ``'L'``, ``'m'``, ``'s'``, ``'u'``, ``'x'``.) The group matches the empty string; the letters set the corresponding flags for the entire regular expression:",
+    "previous": "(En eller flera bokstäver från uppsättningen ``'a'``, ``'i'``, ``'L'``, ``'m'``, ``'s'``, ``'u'``, ``'x'``.) Gruppen matchar den tomma strängen; bokstäverna anger motsvarande flaggor för hela det reguljära uttrycket:",
+    "proposal": "(En eller flera bokstäver från uppsättningen ``'a'``, ``'i'``, ``'L'``, ``'m'``, ``'s'``, ``'u'``, ``'x'``.) Gruppen matchar den tomma strängen; bokstäverna anger motsvarande flaggor för hela det reguljära uttrycket:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:03ebe1307a325d95fd6dd46627f12ec2:l:sv",
+    "source": ":const:`re.A` (ASCII-only matching)",
+    "previous": ":const:`re.A` (endast ASCII-matchning)",
+    "proposal": ":const:`re.A` (endast ASCII-matchning)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:758f890ef0a58f1e84c96742fab1d0c1:l:sv",
+    "source": ":const:`re.I` (ignore case)",
+    "previous": ":const:`re.I` (ignorera fall)",
+    "proposal": ":const:`re.I` (skiftlägesokänslig matchning)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:54bf847f1d35261226be56fcdc046132:l:sv",
+    "source": ":const:`re.L` (locale dependent)",
+    "previous": ":const:`re.L` (lokalberoende)",
+    "proposal": ":const:`re.L` (lokalberoende)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:df01c26079bda2a7bd8fa25aca7148d2:l:sv",
+    "source": ":const:`re.M` (multi-line)",
+    "previous": ":const:`re.M` (flerradig)",
+    "proposal": ":const:`re.M` (flerradig)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:58d269f55777949beed54bd9d1635ea9:l:sv",
+    "source": ":const:`re.S` (dot matches all)",
+    "previous": ":const:`re.S` (prick matchar alla)",
+    "proposal": ":const:`re.S` (prick matchar alla)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:c3e3e71397ea059e8aa4c101eed8245e:l:sv",
+    "source": ":const:`re.U` (Unicode matching)",
+    "previous": ":const:`re.U` (Unicode-matchning)",
+    "proposal": ":const:`re.U` (Unicode-matchning)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:496df0d16903c0f12c7693c5caf61e2d:l:sv",
+    "source": ":const:`re.X` (verbose)",
+    "previous": ":const:`re.X` (långsam)",
+    "proposal": ":const:`re.X` (utökad syntax)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:f43bf7ae54839aac0b2b6d1077e1be9a:l:sv",
+    "source": "(The flags are described in :ref:`contents-of-module-re`.) This is useful if you wish to include the flags as part of the regular expression, instead of passing a *flag* argument to the :func:`re.compile` function. Flags should be used first in the expression string.",
+    "previous": "(Flaggorna beskrivs i :ref:`contents-of-module-re`.) Detta är användbart om du vill inkludera flaggorna som en del av det reguljära uttrycket, istället för att skicka ett *flag*-argument till :func:`re.compile`\\-funktionen. Flaggorna bör användas först i uttryckssträngen.",
+    "proposal": "(Flaggorna beskrivs i :ref:`contents-of-module-re`.) Detta är användbart om du vill inkludera flaggorna som en del av det reguljära uttrycket, istället för att skicka ett *flag*-argument till :func:`re.compile`\\-funktionen. Flaggorna bör användas först i uttryckssträngen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:80c89cf041e7dc0b82b26f9797c6d805:l:sv",
+    "source": "This construction can only be used at the start of the expression.",
+    "previous": "Denna konstruktion kan endast användas i början av uttrycket.",
+    "proposal": "Denna konstruktion kan endast användas i början av uttrycket.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:2a5c6111c0bd9cf619153aad89e7eb0c:l:sv",
+    "source": "A non-capturing version of regular parentheses.  Matches whatever regular expression is inside the parentheses, but the substring matched by the group *cannot* be retrieved after performing a match or referenced later in the pattern.",
+    "previous": "En icke-fångande version av reguljära parenteser.  Matchar det reguljära uttryck som finns inom parentesen, men den delsträng som matchas av gruppen *kan* inte hämtas efter en matchning eller refereras till senare i mönstret.",
+    "proposal": "En icke-fångande version av reguljära parenteser.  Matchar det reguljära uttryck som finns inom parentesen, men den delsträng som matchas av gruppen *kan* inte hämtas efter en matchning eller refereras till senare i mönstret.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:85037b655d4b551db3d1b3f8a9a074c5:l:sv",
+    "source": "(Zero or more letters from the set ``'a'``, ``'i'``, ``'L'``, ``'m'``, ``'s'``, ``'u'``, ``'x'``, optionally followed by ``'-'`` followed by one or more letters from the ``'i'``, ``'m'``, ``'s'``, ``'x'``.) The letters set or remove the corresponding flags for the part of the expression:",
+    "previous": "(Noll eller flera bokstäver från uppsättningen ``'a'``, ``'i'``, ``'L'``, ``'m'``, ``'s'``, ``'u'``, ``'x'``, eventuellt följt av ``'-'`` följt av en eller flera bokstäver från ``'i'``, ``'m'``, ``'s'``, ``'x'``.) Bokstäverna sätter eller tar bort motsvarande flaggor för den del av uttrycket:",
+    "proposal": "(Noll eller flera bokstäver från uppsättningen ``'a'``, ``'i'``, ``'L'``, ``'m'``, ``'s'``, ``'u'``, ``'x'``, eventuellt följt av ``'-'`` följt av en eller flera bokstäver från ``'i'``, ``'m'``, ``'s'``, ``'x'``.) Bokstäverna sätter eller tar bort motsvarande flaggor för den del av uttrycket:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:6aca52261709d30e5764ae15fc48af9f:l:sv",
+    "source": "(The flags are described in :ref:`contents-of-module-re`.)",
+    "previous": "(Flaggorna beskrivs i :ref:`contents-of-module-re`.)",
+    "proposal": "(Flaggorna beskrivs i :ref:`contents-of-module-re`.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:3f699ac559c8314d04c3a454a33585b6:l:sv",
+    "source": "The letters ``'a'``, ``'L'`` and ``'u'`` are mutually exclusive when used as inline flags, so they can't be combined or follow ``'-'``.  Instead, when one of them appears in an inline group, it overrides the matching mode in the enclosing group.  In Unicode patterns ``(?a:...)`` switches to ASCII-only matching, and ``(?u:...)`` switches to Unicode matching (default).  In bytes patterns ``(?L:...)`` switches to locale dependent matching, and ``(?a:...)`` switches to ASCII-only matching (default). This override is only in effect for the narrow inline group, and the original matching mode is restored outside of the group.",
+    "previous": "Bokstäverna ``'a'``, ``'L'`` och ``'u'`` är ömsesidigt uteslutande när de används som inline-flaggor, så de kan inte kombineras eller följa ``'-'``.  Istället, när en av dem visas i en inline-grupp, åsidosätter den matchningsläget i den omslutande gruppen.  I Unicode-mönster växlar ``(?a:...)`` till enbart ASCII-matchning och ``(?u:...)`` växlar till Unicode-matchning (standard).  I bytesmönster växlar ``(?L:...)`` till lokalberoende matchning och ``(?a:...)`` växlar till enbart ASCII-matchning (standard). Detta åsidosättande gäller endast för gruppen narrow inline, och det ursprungliga matchningsläget återställs utanför gruppen.",
+    "proposal": "Bokstäverna ``'a'``, ``'L'`` och ``'u'`` är ömsesidigt uteslutande när de används som inline-flaggor, så de kan inte kombineras eller följa ``'-'``.  Istället, när en av dem visas i en inline-grupp, åsidosätter den matchningsläget i den omslutande gruppen.  I Unicode-mönster växlar ``(?a:...)`` till enbart ASCII-matchning och ``(?u:...)`` växlar till Unicode-matchning (standard).  I bytesmönster växlar ``(?L:...)`` till lokalberoende matchning och ``(?a:...)`` växlar till enbart ASCII-matchning (standard). Detta åsidosättande gäller endast för gruppen narrow inline, och det ursprungliga matchningsläget återställs utanför gruppen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:e299b7d7436ba5a144b100635f608c7c:l:sv",
+    "source": "The letters ``'a'``, ``'L'`` and ``'u'`` also can be used in a group.",
+    "previous": "Bokstäverna ``'a'``, ``'L'`` och ``'u'`` kan också användas i en grupp.",
+    "proposal": "Bokstäverna ``'a'``, ``'L'`` och ``'u'`` kan också användas i en grupp.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:2fb1c56783e8371fc0725f894094d51e:l:sv",
+    "source": "Attempts to match ``...`` as if it was a separate regular expression, and if successful, continues to match the rest of the pattern following it. If the subsequent pattern fails to match, the stack can only be unwound to a point *before* the ``(?>...)`` because once exited, the expression, known as an :dfn:`atomic group`, has thrown away all stack points within itself. Thus, ``(?>.*).`` would never match anything because first the ``.*`` would match all characters possible, then, having nothing left to match, the final ``.`` would fail to match. Since there are no stack points saved in the Atomic Group, and there is no stack point before it, the entire expression would thus fail to match.",
+    "previous": "Försöker matcha ``...`` som om det vore ett separat reguljärt uttryck, och om det lyckas fortsätter det att matcha resten av det efterföljande mönstret. Om det efterföljande mönstret inte matchar kan stacken bara rullas tillbaka till en punkt *före* ``(?>...)`` eftersom uttrycket, som kallas en :dfn:`atomisk grupp`, har kastat bort alla stackpunkter inom sig när det väl har avslutats. Således skulle ``(?>.*).`` aldrig matcha någonting eftersom först ``.*`` skulle matcha alla möjliga tecken, sedan, när det inte fanns något kvar att matcha, skulle den sista ``.`` misslyckas med att matcha. Eftersom det inte finns några stackpunkter sparade i Atomic Group, och det inte finns någon stackpunkt före den, skulle hela uttrycket alltså inte matcha.",
+    "proposal": "Försöker matcha ``...`` som om det vore ett separat reguljärt uttryck, och om det lyckas fortsätter det att matcha resten av det efterföljande mönstret. Om det efterföljande mönstret inte matchar kan stacken bara rullas tillbaka till en punkt *före* ``(?>...)`` eftersom uttrycket, som kallas en :dfn:`atomisk grupp`, har kastat bort alla stackpunkter inom sig när det väl har avslutats. Således skulle ``(?>.*).`` aldrig matcha någonting eftersom först ``.*`` skulle matcha alla möjliga tecken, sedan, när det inte fanns något kvar att matcha, skulle den sista ``.`` misslyckas med att matcha. Eftersom det inte finns några stackpunkter sparade i Atomic Group, och det inte finns någon stackpunkt före den, skulle hela uttrycket alltså inte matcha.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:f33387b64eea07c6b46e0f6b787adf4f:l:sv",
+    "source": "Similar to regular parentheses, but the substring matched by the group is accessible via the symbolic group name *name*.  Group names must be valid Python identifiers, and in :class:`bytes` patterns they can only contain bytes in the ASCII range.  Each group name must be defined only once within a regular expression.  A symbolic group is also a numbered group, just as if the group were not named.",
+    "previous": "Liknar vanliga parenteser, men den delsträng som matchas av gruppen är tillgänglig via det symboliska gruppnamnet *namn*.  Gruppnamn måste vara giltiga Python-identifierare och i :class:`bytes`\\-mönster kan de endast innehålla byte i ASCII-intervallet.  Varje gruppnamn får bara definieras en gång inom ett reguljärt uttryck.  En symbolisk grupp är också en numrerad grupp, precis som om gruppen inte hade något namn.",
+    "proposal": "Liknar vanliga parenteser, men den delsträng som gruppen matchar kan nås via det symboliska gruppnamnet *name*. Gruppnamn måste vara giltiga Python-identifierare och får i :class:`bytes`-mönster bara innehålla byte i ASCII-intervallet. Varje gruppnamn får bara definieras en gång i ett reguljärt uttryck. En symbolisk grupp är också en numrerad grupp, precis som en grupp utan namn.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:a0f44a6f281663c35cedfac331daadef:l:sv",
+    "source": "Named groups can be referenced in three contexts.  If the pattern is ``(?P<quote>['\"]).*?(?P=quote)`` (i.e. matching a string quoted with either single or double quotes):",
+    "previous": "Namngivna grupper kan refereras till i tre sammanhang.  Om mönstret är ``(?P<quote>['\"]).*?(?P=quote)`` (d.v.s. matchning av en sträng som citeras med antingen enkla eller dubbla citattecken):",
+    "proposal": "Namngivna grupper kan refereras till i tre sammanhang.  Om mönstret är ``(?P<quote>['\"]).*?(?P=quote)`` (d.v.s. matchning av en sträng som citeras med antingen enkla eller dubbla citattecken):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:8fd27da65c2f6142314be214a4cc4204:l:sv",
+    "source": "Context of reference to group \"quote\"",
+    "previous": "Sammanhang med hänvisning till gruppen \"offert\"",
+    "proposal": "Sammanhang för referens till gruppen \"quote\"",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:b3a152fe7926494f5952de53c6faa81b:l:sv",
+    "source": "Ways to reference it",
+    "previous": "Sätt att hänvisa till den",
+    "proposal": "Sätt att hänvisa till den",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:39619caeac9fd8c20453001141c82297:l:sv",
+    "source": "in the same pattern itself",
+    "previous": "i samma mönster själv",
+    "proposal": "i själva mönstret",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:440b1b8c66ae086b4ddfc1f67630ebbf:l:sv",
+    "source": "``(?P=quote)`` (as shown)",
+    "previous": "``(?P=quote)`` (som visas)",
+    "proposal": "``(?P=quote)`` (som visas)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:b354252b5cd817a5ddbf90c98dd6e8b8:l:sv",
+    "source": "when processing match object *m*",
+    "previous": "vid bearbetning av matchningsobjekt *m*",
+    "proposal": "vid bearbetning av matchningsobjekt *m*",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:f1d7108525c4c50c21e449252f62ed03:l:sv",
+    "source": "``m.end('quote')`` (etc.)",
+    "previous": "``m.end('quote')`` (etc.)",
+    "proposal": "``m.end('quote')`` (etc.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:eb55db9f4a7c2dac6e00da540f32a60e:l:sv",
+    "source": "in a string passed to the *repl* argument of ``re.sub()``",
+    "previous": "i en sträng som skickas till *repl*-argumentet i ``re.sub()``",
+    "proposal": "i en sträng som skickas till *repl*-argumentet i ``re.sub()``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:0de523daa51f1840403df57bb90193a6:l:sv",
+    "source": "``\\g<quote>``",
+    "previous": "<quote>",
+    "proposal": "``\\g<quote>``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:ebe6c01f6eabb5ad3d480dec2da15045:l:sv",
+    "source": "``\\g<1>``",
+    "previous": "<1>",
+    "proposal": "``\\g<1>``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:8ba40069d941bc05c387727d3ffe8e78:l:sv",
+    "source": "In :class:`bytes` patterns, group *name* can only contain bytes in the ASCII range (``b'\\x00'``-``b'\\x7f'``).",
+    "previous": "I :class:`bytes`\\-mönster kan gruppen *name* bara innehålla byte i ASCII-intervallet (``b'\\x00'``\\-``b'\\x7f'``).",
+    "proposal": "I :class:`bytes`\\-mönster kan gruppen *name* bara innehålla byte i ASCII-intervallet (``b'\\x00'``\\-``b'\\x7f'``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:ff9156bb6b300504f550457d2f469b29:l:sv",
+    "source": "``(?P=name)``",
+    "previous": "``(?P=namn)``",
+    "proposal": "``(?P=name)``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:c21fc40c927c73ff45f84557da3d4e3a:l:sv",
+    "source": "A backreference to a named group; it matches whatever text was matched by the earlier group named *name*.",
+    "previous": "En återreferens till en namngiven grupp; den matchar den text som matchades av den tidigare gruppen med namnet *namn*.",
+    "proposal": "En bakåtreferens till en namngiven grupp. Den matchar den text som den tidigare gruppen med namnet *name* matchade.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:2d4de73e95a785492f44b676bf297c98:l:sv",
+    "source": "A comment; the contents of the parentheses are simply ignored.",
+    "previous": "En kommentar; innehållet i parentesen ignoreras helt enkelt.",
+    "proposal": "En kommentar; innehållet i parentesen ignoreras helt enkelt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:71531b787d5df16fc346aa7e12cd3d09:l:sv",
+    "source": "Matches if ``...`` matches next, but doesn't consume any of the string.  This is called a :dfn:`lookahead assertion`.  For example, ``Isaac (?=Asimov)`` will match ``'Isaac '`` only if it's followed by ``'Asimov'``.",
+    "previous": "Matchar om ``...`` matchar nästa, men inte förbrukar någon del av strängen.  Detta kallas för ett :dfn:`lookahead-assertion`.  Till exempel kommer ``Isaac (?=Asimov)`` att matcha ``'Isaac'`` endast om det följs av ``'Asimov'``.",
+    "proposal": "Matchar om ``...`` matchar nästa, men inte förbrukar någon del av strängen.  Detta kallas för ett :dfn:`lookahead-assertion`.  Till exempel kommer ``Isaac (?=Asimov)`` att matcha ``'Isaac '`` endast om det följs av ``'Asimov'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--re:s:4b9625d5a4d4b7c6f0c214b7e48ca748:l:sv",
+    "source": "Matches if ``...`` doesn't match next.  This is a :dfn:`negative lookahead assertion`. For example, ``Isaac (?!Asimov)`` will match ``'Isaac '`` only if it's *not* followed by ``'Asimov'``.",
+    "previous": "Matchar om ``...`` inte matchar nästa.  Detta är ett :dfn:`negativt lookahead-antagande`. Till exempel kommer ``Isaac (?!Asimov)`` att matcha ``'Isaac'`` endast om det *inte* följs av ``'Asimov'``.",
+    "proposal": "Matchar om ``...`` inte matchar nästa.  Detta är ett :dfn:`negativt lookahead-antagande`. Till exempel kommer ``Isaac (?!Asimov)`` att matcha ``'Isaac '`` endast om det *inte* följs av ``'Asimov'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
