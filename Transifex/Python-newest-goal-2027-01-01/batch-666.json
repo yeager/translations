@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:3582d9e88571fbc0ee9e416131e8267c:l:sv",
+    "source": "Only one *ch* can be pushed before :meth:`!getch` is called.",
+    "previous": "Endast en *ch* kan skjutas innan :meth:`!getch` anropas.",
+    "proposal": "Bara ett *ch* kan läggas tillbaka innan :meth:`!getch` anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:f5d0c800c3db4d5d3b4059d700f7e8bc:l:sv",
+    "source": "Update the :const:`LINES` and :const:`COLS` module variables. Useful for detecting manual screen resize.",
+    "previous": "Uppdatera modulvariablerna :const:`LINES` och :const:`COLS`. Användbar för att upptäcka manuell skärmstorleksändring.",
+    "proposal": "Uppdatera modulvariablerna :const:`LINES` och :const:`COLS`. Användbart för att upptäcka manuell ändring av skärmstorleken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:bede3cbb97c2bc67f465c2b95f35273c:l:sv",
+    "source": "Push *ch* so the next :meth:`~window.get_wch` will return it.",
+    "previous": "Tryck *ch* så att nästa :meth:`~window.get_wch` returnerar den.",
+    "proposal": "Lägg tillbaka *ch* så att nästa :meth:`~window.get_wch` returnerar det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:a09c242eda558ea64855b76cdf5293d6:l:sv",
+    "source": "Only one *ch* can be pushed before :meth:`!get_wch` is called.",
+    "previous": "Endast en *ch* kan skjutas innan :meth:`!get_wch` anropas.",
+    "proposal": "Bara ett *ch* kan läggas tillbaka innan :meth:`!get_wch` anropas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:c31b47c311f65fe6f5cadb7bdee1e5f3:l:sv",
+    "source": "Push a :const:`KEY_MOUSE` event onto the input queue, associating the given state data with it.",
+    "previous": "Lägg till en händelse av typen :const:`KEY_MOUSE` i indatakön och associera den med de angivna tillståndsuppgifterna.",
+    "proposal": "Lägg till en händelse av typen :const:`KEY_MOUSE` i indatakön och associera den med de angivna tillståndsuppgifterna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:575af9f466883155dec37d8f0e68acbf:l:sv",
+    "source": "If used, this function should be called before :func:`initscr` or newterm are called.  When *flag* is ``False``, the values of lines and columns specified in the terminfo database will be used, even if environment variables :envvar:`LINES` and :envvar:`COLUMNS` (used by default) are set, or if curses is running in a window (in which case default behavior would be to use the window size if :envvar:`LINES` and :envvar:`COLUMNS` are not set).",
+    "previous": "Om denna funktion används bör den anropas innan :func:`initscr` eller newterm anropas.  När *flag* är ``False`` kommer värdena för rader och kolumner som anges i terminfo-databasen att användas, även om miljövariablerna :envvar:`LINES` och :envvar:`COLUMNS` (används som standard) är inställda, eller om curses körs i ett fönster (i vilket fall standardbeteendet skulle vara att använda fönsterstorleken om :envvar:`LINES` och :envvar:`COLUMNS` inte är inställda).",
+    "proposal": "Om denna funktion används bör den anropas innan :func:`initscr` eller newterm anropas.  När *flag* är ``False`` kommer värdena för rader och kolumner som anges i terminfo-databasen att användas, även om miljövariablerna :envvar:`LINES` och :envvar:`COLUMNS` (används som standard) är inställda, eller om curses körs i ett fönster (i vilket fall standardbeteendet skulle vara att använda fönsterstorleken om :envvar:`LINES` och :envvar:`COLUMNS` inte är inställda).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:a16fbf69ef78e7b183ae98c3cc541feb:l:sv",
+    "source": "Equivalent to ``assume_default_colors(-1, -1)``.",
+    "previous": "Motsvarar ``assume_default_colors(-1, -1)``.",
+    "proposal": "Motsvarar ``assume_default_colors(-1, -1)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:e88a3b197a1eb62f20cbb2bb3a6d1a4e:l:sv",
+    "source": "Initialize curses and call another callable object, *func*, which should be the rest of your curses-using application.  If the application raises an exception, this function will restore the terminal to a sane state before re-raising the exception and generating a traceback.  The callable object *func* is then passed the main window 'stdscr' as its first argument, followed by any other arguments passed to :func:`!wrapper`.  Before calling *func*, :func:`!wrapper` turns on cbreak mode, turns off echo, enables the terminal keypad, and initializes colors if the terminal has color support.  On exit (whether normally or by exception) it restores cooked mode, turns on echo, and disables the terminal keypad.",
+    "previous": "Initialiserar curses och anropar ett annat anropsbart objekt, *func*, som bör vara resten av din curses-användande applikation.  Om programmet ger upphov till ett undantag kommer den här funktionen att återställa terminalen till ett sunt tillstånd innan undantaget ges upphov till ett nytt undantag och en spårning genereras.  Det anropbara objektet *func* får sedan huvudfönstret 'stdscr' som sitt första argument, följt av alla andra argument som skickas till :func:`!wrapper`.  Innan *func* anropas slår :func:`!wrapper` på cbreak-läget, stänger av echo, aktiverar terminalens knappsats och initialiserar färger om terminalen har färgstöd.  När programmet avslutas (normalt eller genom undantag) återställs cooked mode, echo slås på och terminalens knappsats inaktiveras.",
+    "proposal": "Initialisera curses och anropa ett annat anropsbart objekt, *func*, som ska utgöra resten av ditt program som använder curses. Om programmet utlöser ett undantag återställer denna funktion terminalen till ett fungerande tillstånd innan undantaget utlöses på nytt och en stackspårning genereras. Det anropsbara objektet *func* får sedan huvudfönstret 'stdscr' som första argument, följt av övriga argument som skickats till :func:`!wrapper`. Innan *func* anropas aktiverar :func:`!wrapper` cbreak-läget, stänger av ekot, aktiverar terminalens knappsats och initialiserar färger om terminalen stöder färger. När funktionen avslutas, normalt eller med ett undantag, återställs cooked-läget, ekot aktiveras och terminalens knappsats stängs av.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:e67155d2ba16c3477ffa45b292f7d07a:l:sv",
+    "source": "Window objects, as returned by :func:`initscr` and :func:`newwin` above, have the following methods and attributes:",
+    "previous": "Fönsterobjekt, som returneras av :func:`initscr` och :func:`newwin` ovan, har följande metoder och attribut:",
+    "proposal": "Fönsterobjekt, som returneras av :func:`initscr` och :func:`newwin` ovan, har följande metoder och attribut:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:20d01e02d2c992292c3b976c8130730a:l:sv",
+    "source": "Paint character *ch* at ``(y, x)`` with attributes *attr*, overwriting any character previously painted at that location.  By default, the character position and attributes are the current settings for the window object.",
+    "previous": "Måla tecknet *ch* på ``(y, x)`` med attributen *attr*, och skriv över alla tecken som tidigare målats på den platsen.  Som standard är teckenpositionen och attributen de aktuella inställningarna för fönsterobjektet.",
+    "proposal": "Måla tecknet *ch* på ``(y, x)`` med attributen *attr*, och skriv över alla tecken som tidigare målats på den platsen.  Som standard är teckenpositionen och attributen de aktuella inställningarna för fönsterobjektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:8fb34d5652f2c1df410934908793d00d:l:sv",
+    "source": "Paint at most *n* characters of the character string *str* at ``(y, x)`` with attributes *attr*, overwriting anything previously on the display.",
+    "previous": "Måla högst *n* tecken i teckensträngen *str* vid ``(y, x)`` med attributen *attr* och skriv över allt som tidigare visats på skärmen.",
+    "proposal": "Måla högst *n* tecken i teckensträngen *str* vid ``(y, x)`` med attributen *attr* och skriv över allt som tidigare visats på skärmen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:62484911888a508b2e0c961016b1cb23:l:sv",
+    "source": "Paint the character string *str* at ``(y, x)`` with attributes *attr*, overwriting anything previously on the display.",
+    "previous": "Måla teckensträngen *str* vid ``(y, x)`` med attributen *attr* och skriv över allt som tidigare visats på skärmen.",
+    "proposal": "Måla teckensträngen *str* vid ``(y, x)`` med attributen *attr* och skriv över allt som tidigare visats på skärmen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:a275f766c8e746c27a973d1843aaf8ca:l:sv",
+    "source": "Remove attribute *attr* from the \"background\" set applied to all writes to the current window.",
+    "previous": "Ta bort attributet *attr* från \"background\"-uppsättningen som används för alla skrivningar till det aktuella fönstret.",
+    "proposal": "Ta bort attributet *attr* från \"background\"-uppsättningen som används för alla skrivningar till det aktuella fönstret.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:5367f3a0b0b4e937f854ca9cd4337ad7:l:sv",
+    "source": "Set the \"background\" set of attributes to *attr*.  This set is initially ``0`` (no attributes).",
+    "previous": "Ställ in \"bakgrunds\"-uppsättningen av attribut till *attr*.  Denna uppsättning är initialt ``0`` (inga attribut).",
+    "proposal": "Ställ in \"bakgrunds\"-uppsättningen av attribut till *attr*.  Denna uppsättning är initialt ``0`` (inga attribut).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:3f998cea83bdbc11e0ae109235a0d8d5:l:sv",
+    "source": "Set the background property of the window to the character *ch*, with attributes *attr*.  The change is then applied to every character position in that window:",
+    "previous": "Ställ in fönstrets bakgrundsegenskap till tecknet *ch*, med attribut *attr*.  Ändringen tillämpas sedan på varje teckenposition i det fönstret:",
+    "proposal": "Ställ in fönstrets bakgrundsegenskap till tecknet *ch*, med attribut *attr*.  Ändringen tillämpas sedan på varje teckenposition i det fönstret:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:8ece6af22b752371efe7599730a15517:l:sv",
+    "source": "The attribute of every character in the window  is changed to the new background attribute.",
+    "previous": "Attributet för varje tecken i fönstret ändras till det nya bakgrundsattributet.",
+    "proposal": "Attributet för varje tecken i fönstret ändras till det nya bakgrundsattributet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:87764b38d6efaa1dbb0e62eab605b9c7:l:sv",
+    "source": "Wherever  the  former background character appears, it is changed to the new background character.",
+    "previous": "Varhelst den tidigare bakgrundskaraktären dyker upp byts den ut mot den nya bakgrundskaraktären.",
+    "proposal": "Varhelst den tidigare bakgrundstecknet dyker upp byts den ut mot den nya bakgrundstecknet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:8b2f8186d7d4c7f23f4ad5ffb4a6e667:l:sv",
+    "source": "Set the window's background.  A window's background consists of a character and any combination of attributes.  The attribute part of the background is combined (OR'ed) with all non-blank characters that are written into the window.  Both the character and attribute parts of the background are combined with the blank characters.  The background becomes a property of the character and moves with the character through any scrolling and insert/delete line/character operations.",
+    "previous": "Ställ in fönstrets bakgrund.  Ett fönsters bakgrund består av ett tecken och en valfri kombination av attribut.  Attributdelen av bakgrunden kombineras (OR'ed) med alla icke-tomma tecken som skrivs in i fönstret.  Både karaktärs- och attributdelen av bakgrunden kombineras med de tomma tecknen.  Bakgrunden blir en egenskap hos tecknet och flyttas med tecknet genom alla skrollningar och operationer för att infoga/ta bort rader/tecken.",
+    "proposal": "Ställ in fönstrets bakgrund. Ett fönsters bakgrund består av ett tecken och en valfri kombination av attribut. Bakgrundens attributdel kombineras (med bitvis ELLER) med alla tecken utom blanksteg som skrivs till fönstret. Både teckendelen och attributdelen av bakgrunden kombineras med blankstegen. Bakgrunden blir en egenskap hos tecknet och följer med det vid rullning och när rader eller tecken infogas eller tas bort.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:f620331527baf08b940dd5e95b929e78:l:sv",
+    "source": "Draw a border around the edges of the window. Each parameter specifies  the character to use for a specific part of the border; see the table below for more details.",
+    "previous": "Rita en kant runt fönstrets kanter. Varje parameter anger vilket tecken som ska användas för en viss del av kanten; se tabellen nedan för mer information.",
+    "proposal": "Rita en kant runt fönstrets kanter. Varje parameter anger vilket tecken som ska användas för en viss del av kanten; se tabellen nedan för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:dacb401aa6d21266b22cf37f4c0ef5cc:l:sv",
+    "source": "A ``0`` value for any parameter will cause the default character to be used for that parameter.  Keyword parameters can *not* be used.  The defaults are listed in this table:",
+    "previous": "Ett värde ``0`` för en parameter innebär att standardtecknet används för den parametern.  Nyckelordsparametrar kan *inte* användas.  Standardvärdena anges i denna tabell:",
+    "proposal": "Ett värde ``0`` för en parameter innebär att standardtecknet används för den parametern.  Nyckelordsparametrar kan *inte* användas.  Standardvärdena anges i denna tabell:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:416326ffac033d3b10c957fcb6d44e58:l:sv",
+    "source": "Parameter",
+    "previous": "Parameter",
+    "proposal": "Parameter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:d0042a700e9bdf79689d63ee6846dc0e:l:sv",
+    "source": "Description",
+    "previous": "Beskrivning",
+    "proposal": "Beskrivning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:a567624c910d6d6cf1a4c66c6747810d:l:sv",
+    "source": "Default value",
+    "previous": "Standardvärde",
+    "proposal": "Standardvärde",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:4bd4f2cdc97e6110fe7a164277d1e3b7:l:sv",
+    "source": "*ls*",
+    "previous": "*ls*",
+    "proposal": "*ls*",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:280952a3c069913b8614608966a8f0b4:l:sv",
+    "source": "Left side",
+    "previous": "Vänster sida",
+    "proposal": "Vänster sida",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:f48e451bf08f6a7ec3d6983f56ed7ebe:l:sv",
+    "source": "*rs*",
+    "previous": "*rs*",
+    "proposal": "*rs*",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:377d5fc129e008cd92105ab7ec0b8732:l:sv",
+    "source": "Right side",
+    "previous": "Höger sida",
+    "proposal": "Höger sida",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:9aceb29d0d66d9d553de4499b3eb62c9:l:sv",
+    "source": "*ts*",
+    "previous": "*ts*",
+    "proposal": "*ts*",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:e254a34f3a1001f00adc55aba5552783:l:sv",
+    "source": "Top",
+    "previous": "Topp",
+    "proposal": "Topp",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:45d1925099fd54ab86dc37b52d931c7d:l:sv",
+    "source": "*bs*",
+    "previous": "*bs*",
+    "proposal": "*bs*",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:b36a2f68db0c49e0c45e775c3d54c894:l:sv",
+    "source": "Bottom",
+    "previous": "Botten",
+    "proposal": "Botten",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:7a145f3b2d4de46a61cf747807012dae:l:sv",
+    "source": "*tl*",
+    "previous": "*tl*",
+    "proposal": "*tl*",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:375585ba71121763bcf1588e5c1c8540:l:sv",
+    "source": "Upper-left corner",
+    "previous": "Övre vänstra hörnet",
+    "proposal": "Övre vänstra hörnet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:218eb0a597398dcaacee1610656b95ac:l:sv",
+    "source": "*tr*",
+    "previous": "*tr*",
+    "proposal": "*tr*",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:98c52eb8219c1eb178905e0ea9a41ebe:l:sv",
+    "source": "Upper-right corner",
+    "previous": "Övre högra hörnet",
+    "proposal": "Övre högra hörnet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:5820b0207397a8f5588eaa543cec5bd3:l:sv",
+    "source": "*bl*",
+    "previous": "*bl*",
+    "proposal": "*bl*",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:7906df3da57a141aa9644633d0b2f9e6:l:sv",
+    "source": "Bottom-left corner",
+    "previous": "Nedre vänstra hörnet",
+    "proposal": "Nedre vänstra hörnet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:ba863b8b9e519e1715293cef41703a33:l:sv",
+    "source": "*br*",
+    "previous": "*br*",
+    "proposal": "*br*",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:020b2dae063bd08c249d019ca9f4bebd:l:sv",
+    "source": "Bottom-right corner",
+    "previous": "Nedre högra hörnet",
+    "proposal": "Nedre högra hörnet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--curses:s:c70d5cbe57e871ff95801a38019dfb6b:l:sv",
+    "source": "Similar to :meth:`border`, but both *ls* and *rs* are *vertch* and both *ts* and *bs* are *horch*.  The default corner characters are always used by this function.",
+    "previous": "Liknar :meth:`border`, men både *ls* och *rs* är *vertch* och både *ts* och *bs* är *horch*.  Standardhörntecknen används alltid av denna funktion.",
+    "proposal": "Liknar :meth:`border`, men både *ls* och *rs* är *vertch* och både *ts* och *bs* är *horch*.  Standardhörntecknen används alltid av denna funktion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
