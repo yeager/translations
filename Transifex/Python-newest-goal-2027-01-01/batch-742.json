@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:e0fea242fb6a8958f9a95a82130bc30b:l:sv",
+    "source": "Return a message object structure from a string.  This is equivalent to ``Parser().parsestr(s)``.  *_class* and *policy* are interpreted as with the :class:`~email.parser.Parser` class constructor.",
+    "previous": "Returnerar en meddelandeobjektstruktur från en sträng.  Detta är likvärdigt med ``Parser().parsestr(s)``.  *_class* och *policy* tolkas som med :class:`~email.parser.Parser`-klassens konstruktör.",
+    "proposal": "Returnerar en meddelandeobjektstruktur från en sträng.  Detta är likvärdigt med ``Parser().parsestr(s)``.  *_class* och *policy* tolkas som med :class:`~email.parser.Parser`-klassens konstruktör.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:f282dbf21c24f0148a6424b88c73c245:l:sv",
+    "source": "Return a message object structure tree from an open :term:`file object`. This is equivalent to ``Parser().parse(fp)``.  *_class* and *policy* are interpreted as with the :class:`~email.parser.Parser` class constructor.",
+    "previous": "Returnerar ett strukturträd för meddelandeobjekt från ett öppet :term:`filobjekt`. Detta är likvärdigt med ``Parser().parse(fp)``.  *_class* och *policy* tolkas som med :class:`~email.parser.Parser` klasskonstruktören.",
+    "proposal": "Returnerar ett strukturträd för meddelandeobjekt från ett öppet :term:`filobjekt`. Detta är likvärdigt med ``Parser().parse(fp)``.  *_class* och *policy* tolkas som med :class:`~email.parser.Parser` klasskonstruktören.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:7362199d96d095931c83b99c5d3f8e56:l:sv",
+    "source": "Here's an example of how you might use :func:`message_from_bytes` at an interactive Python prompt::",
+    "previous": "Här är ett exempel på hur du kan använda :func:`message_from_bytes` i en interaktiv Python-prompt::",
+    "proposal": "Här är ett exempel på hur du kan använda :func:`message_from_bytes` i en interaktiv Python-prompt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:66d35d0dc44cd75a797cf3f942aac73c:l:sv",
+    "source": ">>> import email\n>>> msg = email.message_from_bytes(myBytes)",
+    "previous": ">>> import e-post\n>>> msg = email.message_from_bytes(myBytes)",
+    "proposal": ">>> import email\n>>> msg = email.message_from_bytes(myBytes)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:401f2a5c5f935213fb2e01f4a752ed59:l:sv",
+    "source": "Additional notes",
+    "previous": "Ytterligare anmärkningar",
+    "proposal": "Ytterligare anmärkningar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:fb76b58b957d435605ca252fcd72e155:l:sv",
+    "source": "Here are some notes on the parsing semantics:",
+    "previous": "Här följer några kommentarer om semantiken i parsningen:",
+    "proposal": "Här följer några kommentarer om semantiken i parsningen:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:bb0b501ecf7f890069da7d1b8f4be395:l:sv",
+    "source": "Most non-\\ :mimetype:`multipart` type messages are parsed as a single message object with a string payload.  These objects will return ``False`` for :meth:`~email.message.EmailMessage.is_multipart`, and :meth:`~email.message.EmailMessage.iter_parts` will yield an empty list.",
+    "previous": "De flesta meddelanden av typen :mimetype:`multipart` som inte är av typen :mimetype:`multipart` analyseras som ett enda meddelandeobjekt med en sträng som nyttolast.  Dessa objekt kommer att returnera ``False`` för :meth:`~email.message.EmailMessage.is_multipart`, och :meth:`~email.message.EmailMessage.iter_parts` kommer att ge en tom lista.",
+    "proposal": "De flesta meddelanden som inte är av typen :mimetype:`multipart` tolkas som ett enda meddelandeobjekt med en sträng som nyttolast. Objekten returnerar ``False`` från :meth:`~email.message.EmailMessage.is_multipart`, och :meth:`~email.message.EmailMessage.iter_parts` ger en tom lista.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:3a6e3b1ec7b61a9bcd5a138e917906cb:l:sv",
+    "source": "All :mimetype:`multipart` type messages will be parsed as a container message object with a list of sub-message objects for their payload.  The outer container message will return ``True`` for :meth:`~email.message.EmailMessage.is_multipart`, and :meth:`~email.message.EmailMessage.iter_parts` will yield a list of subparts.",
+    "previous": "Alla meddelanden av typen :mimetype:`multipart` tolkas som ett containermeddelandeobjekt med en lista över undermeddelandeobjekt för nyttolasten.  Det yttre containermeddelandet returnerar ``True`` för :meth:`~email.message.EmailMessage.is_multipart`, och :meth:`~email.message.EmailMessage.iter_parts` ger en lista med underdelar.",
+    "proposal": "Alla meddelanden av typen :mimetype:`multipart` tolkas som ett behållarobjekt med en lista av undermeddelandeobjekt som nyttolast. Det yttre meddelandet returnerar ``True`` från :meth:`~email.message.EmailMessage.is_multipart`, och :meth:`~email.message.EmailMessage.iter_parts` ger en lista med underdelar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:3a7e1d86049c04d1d0923ce6a4272b5c:l:sv",
+    "source": "Most messages with a content type of :mimetype:`message/\\*` (such as :mimetype:`message/delivery-status` and :mimetype:`message/rfc822`) will also be parsed as container object containing a list payload of length 1.  Their :meth:`~email.message.EmailMessage.is_multipart` method will return ``True``. The single element yielded by :meth:`~email.message.EmailMessage.iter_parts` will be a sub-message object.",
+    "previous": "De flesta meddelanden med innehållstypen :mimetype:`message/\\*` (t.ex. :mimetype:`message/delivery-status` och :mimetype:`message/rfc822`) kommer också att analyseras som containerobjekt som innehåller en list payload av längd 1. Deras metod :meth:`~email.message.EmailMessage.is_multipart` kommer att returnera ``True``. Det enskilda element som erhålls genom :meth:`~email.message.EmailMessage.iter_parts` kommer att vara ett undermeddelandeobjekt.",
+    "proposal": "De flesta meddelanden med innehållstypen :mimetype:`message/\\*` (som :mimetype:`message/delivery-status` och :mimetype:`message/rfc822`) tolkas också som behållarobjekt med en listnyttolast av längden 1. Deras metod :meth:`~email.message.EmailMessage.is_multipart` returnerar ``True``. Det enda element som :meth:`~email.message.EmailMessage.iter_parts` ger är ett undermeddelandeobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_parser:s:b3a6145a8a1a3a2cdab12cfb3a7da318:l:sv",
+    "source": "Some non-standards-compliant messages may not be internally consistent about their :mimetype:`multipart`\\ -edness.  Such messages may have a :mailheader:`Content-Type` header of type :mimetype:`multipart`, but their :meth:`~email.message.EmailMessage.is_multipart` method may return ``False``. If such messages were parsed with the :class:`~email.parser.FeedParser`, they will have an instance of the :class:`~email.errors.MultipartInvariantViolationDefect` class in their *defects* attribute list.  See :mod:`email.errors` for details.",
+    "previous": "Vissa meddelanden som inte följer standarderna kanske inte är internt konsekventa när det gäller deras :mimetype:`multipart`-edness.  Sådana meddelanden kan ha en :mailheader:`Content-Type` header av typen :mimetype:`multipart`, men deras :meth:`~email.message.EmailMessage.is_multipart` metod kan returnera ``False``. Om sådana meddelanden analyserades med :class:`~email.parser.FeedParser`, kommer de att ha en instans av :class:`~email.errors.MultipartInvariantViolationDefect`-klassen i sin *defects*-attributlista.  Se :mod:`email.errors` för detaljer.",
+    "proposal": "Vissa meddelanden som inte följer standarderna kan vara internt inkonsekventa i fråga om huruvida de är flerdelade. De kan ha ett :mailheader:`Content-Type`-huvud av typen :mimetype:`multipart`, men deras metod :meth:`~email.message.EmailMessage.is_multipart` kan returnera ``False``. Om sådana meddelanden tolkats med :class:`~email.parser.FeedParser` innehåller deras attributlista *defects* en instans av :class:`~email.errors.MultipartInvariantViolationDefect`. Se :mod:`email.errors` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_policy:s:3af7e1ce56b52e3a2d2c7f9034b33769:l:sv",
+    "source": "Footnotes",
+    "previous": "Fotnoter",
+    "proposal": "Fotnoter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_utils:s:d433ffb022f296b17158c6641b103e07:l:sv",
+    "source": ":mod:`!email.utils`: Miscellaneous utilities",
+    "previous": ":mod:`!email.utils`: Diverse verktyg",
+    "proposal": ":mod:`!email.utils`: Diverse verktyg",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_utils:s:29bf9c132cba3cc5a88fea81cdae8466:l:sv",
+    "source": "**Source code:** :source:`Lib/email/utils.py`",
+    "previous": "**Källkod:** :source:`Lib/email/utils.py`",
+    "proposal": "**Källkod:** :source:`Lib/email/utils.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_utils:s:b3f12e082c4edcd46fac33bc0d62810f:l:sv",
+    "source": "The *isdst* parameter.",
+    "previous": "Parametern *isdst*.",
+    "proposal": "Parametern *isdst*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_utils:s:8eaa3b82d54fd57a668997b275a52901:l:sv",
+    "source": "Added the *domain* keyword.",
+    "previous": "Nyckelordet *domain* har lagts till.",
+    "proposal": "Nyckelordet *domain* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_utils:s:e7a6495f1692b63fb1640bb3e43df27c:l:sv",
+    "source": "The remaining functions are part of the legacy (``Compat32``) email API.  There is no need to directly use these with the new API, since the parsing and formatting they provide is done automatically by the header parsing machinery of the new API.",
+    "previous": "De återstående funktionerna är en del av det äldre (``Compat32``) e-post-API:et.  Det finns inget behov av att direkt använda dessa med det nya API:et, eftersom den parsning och formatering som de tillhandahåller görs automatiskt av det nya API:ets maskineri för parsning av rubriker.",
+    "proposal": "De återstående funktionerna är en del av det äldre (``Compat32``) e-post-API:et.  Det finns inget behov av att direkt använda dessa med det nya API:et, eftersom den parsning och formatering som de tillhandahåller görs automatiskt av det nya API:ets maskineri för parsning av rubriker.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_utils:s:cc741adbfdf1abe6bd6cc6e63fb221e5:l:sv",
+    "source": "Return a new string with backslashes in *str* replaced by two backslashes, and double quotes replaced by backslash-double quote.",
+    "previous": "Returnerar en ny sträng med bindestreck i *str* ersatta av två bindestreck och dubbla citattecken ersatta av backslash-dubbla citattecken.",
+    "proposal": "Returnera en ny sträng där omvända snedstreck i *str* ersatts med två omvända snedstreck och dubbla citattecken ersatts med ett omvänt snedstreck följt av ett dubbelt citattecken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_utils:s:0cfb2664e605e7d9e72f3c3bd90a5a20:l:sv",
+    "source": "Return a new string which is an *unquoted* version of *str*. If *str* ends and begins with double quotes, they are stripped off.  Likewise if *str* ends and begins with angle brackets, they are stripped off.",
+    "previous": "Returnerar en ny sträng som är en *okvoterad* version av *str*. Om *str* börjar och slutar med dubbla citattecken tas de bort.  Likaså om *str* slutar och börjar med vinkelparenteser, tas de bort.",
+    "proposal": "Returnera en ny sträng som är en version av *str* utan omgivande citattecken. Om *str* börjar och slutar med dubbla citattecken tas de bort. Detsamma gäller vinkelparenteser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_utils:s:b4589e8863678ef152d58d943e4be617:l:sv",
+    "source": "If *strict* is true, use a strict parser which rejects malformed inputs.",
+    "previous": "Om *strict* är true, använd en strikt parser som avvisar felaktiga inmatningar.",
+    "proposal": "Om *strict* är true, använd en strikt parser som avvisar felaktiga inmatningar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_utils:s:2e74c6c92558f6422144b8fa9a14e588:l:sv",
+    "source": "Add *strict* optional parameter and reject malformed inputs by default.",
+    "previous": "Lägg till *strict* valfri parameter och avvisa felaktiga inmatningar som standard.",
+    "proposal": "Lägg till *strict* valfri parameter och avvisa felaktiga inmatningar som standard.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_utils:s:695b6078358feccea623b1857c2830fa:l:sv",
+    "source": "Optional *charset* is the character set that will be used in the :rfc:`2047` encoding of the ``realname`` if the ``realname`` contains non-ASCII characters.  Can be an instance of :class:`str` or a :class:`~email.charset.Charset`.  Defaults to ``utf-8``.",
+    "previous": "Valfri *charset* är den teckenuppsättning som kommer att användas i :rfc:`2047`\\-kodningen av ``realname`` om ``realname`` innehåller icke-ASCII-tecken.  Kan vara en instans av :class:`str` eller en :class:`~email.charset.Charset`.  Standardvärdet är ``utf-8``.",
+    "proposal": "Valfri *charset* är den teckenuppsättning som kommer att användas i :rfc:`2047`\\-kodningen av ``realname`` om ``realname`` innehåller icke-ASCII-tecken.  Kan vara en instans av :class:`str` eller en :class:`~email.charset.Charset`.  Standardvärdet är ``utf-8``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_utils:s:d02ff11610a7a1f65fb828201b0657ff:l:sv",
+    "source": "Added the *charset* option.",
+    "previous": "Alternativet *charset* har lagts till.",
+    "proposal": "Alternativet *charset* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_utils:s:c522b28a20450ebbf896530290528a95:l:sv",
+    "source": "Here's a simple example that gets all the recipients of a message::",
+    "previous": "Här är ett enkelt exempel som hämtar alla mottagare av ett meddelande::",
+    "proposal": "Här är ett enkelt exempel som hämtar alla mottagare av ett meddelande::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_utils:s:78108b5e5178513f118a6b0243a67187:l:sv",
+    "source": "from email.utils import getaddresses\n\ntos = msg.get_all('to', [])\nccs = msg.get_all('cc', [])\nresent_tos = msg.get_all('resent-to', [])\nresent_ccs = msg.get_all('resent-cc', [])\nall_recipients = getaddresses(tos + ccs + resent_tos + resent_ccs)",
+    "previous": "from email.utils import getaddresses\n\ntos = msg.get_all('to', [])\nccs = msg.get_all('cc', [])\nresent_tos = msg.get_all('resent-to', [])\nresent_ccs = msg.get_all('resent-cc', [])\nall_recipients = getaddresses(tos + ccs + resent_tos + resent_ccs)",
+    "proposal": "from email.utils import getaddresses\n\ntos = msg.get_all('to', [])\nccs = msg.get_all('cc', [])\nresent_tos = msg.get_all('resent-to', [])\nresent_ccs = msg.get_all('resent-cc', [])\nall_recipients = getaddresses(tos + ccs + resent_tos + resent_ccs)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_utils:s:916ddd581b7b8ddf6a95fa10e44c764f:l:sv",
+    "source": "Performs the same function as :func:`parsedate`, but returns either ``None`` or a 10-tuple; the first 9 elements make up a tuple that can be passed directly to :func:`time.mktime`, and the tenth is the offset of the date's timezone from UTC (which is the official term for Greenwich Mean Time) [#]_.  If the input string has no timezone, the last element of the tuple returned is ``0``, which represents UTC. Note that indexes 6, 7, and 8 of the result tuple are not usable.",
+    "previous": "Utför samma funktion som :func:`parsedate`, men returnerar antingen ``None`` eller en 10-tupel; de första 9 elementen utgör en tupel som kan skickas direkt till :func:`time.mktime`, och det tionde är förskjutningen av datumets tidszon från UTC (som är den officiella termen för Greenwich Mean Time) [#]_.  Om indatasträngen inte har någon tidszon är det sista elementet i den tupel som returneras ``0``, vilket representerar UTC. Observera att index 6, 7 och 8 i resultattupeln inte är användbara.",
+    "proposal": "Utför samma funktion som :func:`parsedate`, men returnerar antingen ``None`` eller en 10-tupel; de första 9 elementen utgör en tupel som kan skickas direkt till :func:`time.mktime`, och det tionde är förskjutningen av datumets tidszon från UTC (som är den officiella termen för Greenwich Mean Time) [#]_.  Om indatasträngen inte har någon tidszon är det sista elementet i den tupel som returneras ``0``, vilket representerar UTC. Observera att index 6, 7 och 8 i resultattupeln inte är användbara.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_utils:s:e792fee2bad9d5e258e408a08e790865:l:sv",
+    "source": "Turn a 10-tuple as returned by :func:`parsedate_tz` into a UTC timestamp (seconds since the Epoch).  If the timezone item in the tuple is ``None``, assume local time.",
+    "previous": "Gör om en 10-tupel som returneras av :func:`parsedate_tz` till en UTC-tidsmarkör (sekunder sedan epoken).  Om tidszonsobjektet i tupeln är ``None``, antas lokal tid.",
+    "proposal": "Gör om en tiotupel som returneras av :func:`parsedate_tz` till en UTC-tidsstämpel (sekunder sedan epoken). Om tidszonsvärdet i tupeln är ``None`` antas lokal tid.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_utils:s:6d8e22a55d256d6f2d462d11e08679f7:l:sv",
+    "source": "Fri, 09 Nov 2001 01:08:47 -0000",
+    "previous": "Fri, 09 Nov 2001 01:08:47 -0000",
+    "proposal": "Fri, 09 Nov 2001 01:08:47 -0000",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_utils:s:8cea1a45d96910700fec77f2aac5d47c:l:sv",
+    "source": "Decode the string *s* according to :rfc:`2231`.",
+    "previous": "Avkoda strängen *s* enligt :rfc:`2231`.",
+    "proposal": "Avkoda strängen *s* enligt :rfc:`2231`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_utils:s:26dcd331e9bd9b00ef4d289295bc9ccf:l:sv",
+    "source": "For convenience, if the *value* passed to :func:`collapse_rfc2231_value` is not a tuple, it should be a string and it is returned unquoted.",
+    "previous": "För enkelhetens skull, om *värdet* som skickas till :func:`collapse_rfc2231_value` inte är en tupel, bör det vara en sträng och den returneras utan citat.",
+    "proposal": "Om *value* som skickas till :func:`collapse_rfc2231_value` inte är en tupel bör det vara en sträng. Den returneras då utan omgivande citattecken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_utils:s:b56168b8a9e714942c5cb016c624f81a:l:sv",
+    "source": "Decode parameters list according to :rfc:`2231`.  *params* is a sequence of 2-tuples containing elements of the form ``(content-type, string-value)``.",
+    "previous": "Avkodar parameterlista enligt :rfc:`2231`.  *params* är en sekvens av 2-tupler som innehåller element av formen ``(content-type, string-value)``.",
+    "proposal": "Avkodar parameterlista enligt :rfc:`2231`.  *params* är en sekvens av 2-tupler som innehåller element av formen ``(content-type, string-value)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--email_utils:s:3af7e1ce56b52e3a2d2c7f9034b33769:l:sv",
+    "source": "Footnotes",
+    "previous": "Fotnoter",
+    "proposal": "Fotnoter",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ensurepip:s:26f3034852283390801e0f6df98dce66:l:sv",
+    "source": ":mod:`!ensurepip` --- Bootstrapping the ``pip`` installer",
+    "previous": ":mod:`!ensurepip` --- Bootstrapping för för ``pip``\\-installeraren",
+    "proposal": ":mod:`!ensurepip` --- Initiera installationen av ``pip``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ensurepip:s:370ab5eb7493916058482ccf0e04ed77:l:sv",
+    "source": "**Source code:** :source:`Lib/ensurepip`",
+    "previous": "**Källkod:** :source:`Lib/ensurepip`",
+    "proposal": "**Källkod:** :source:`Lib/ensurepip`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ensurepip:s:1c7f690d3e9e68f81f8f9f68d9bb2299:l:sv",
+    "source": "In most cases, end users of Python shouldn't need to invoke this module directly (as ``pip`` should be bootstrapped by default), but it may be needed if installing ``pip`` was skipped when installing Python (or when creating a virtual environment) or after explicitly uninstalling ``pip``.",
+    "previous": "I de flesta fall bör slutanvändare av Python inte behöva anropa denna modul direkt (eftersom ``pip`` bör startas upp som standard), men det kan behövas om installationen av ``pip`` hoppades över när Python installerades (eller när en virtuell miljö skapades) eller efter att ``pip`` uttryckligen avinstallerats.",
+    "proposal": "I de flesta fall bör slutanvändare av Python inte behöva anropa denna modul direkt (eftersom ``pip`` bör startas upp som standard), men det kan behövas om installationen av ``pip`` hoppades över när Python installerades (eller när en virtuell miljö skapades) eller efter att ``pip`` uttryckligen avinstallerats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ensurepip:s:111703390a4313bbc5871c0b65ed35c9:l:sv",
+    "source": "This module *does not* access the internet. All of the components needed to bootstrap ``pip`` are included as internal parts of the package.",
+    "previous": "Denna modul har *inte* tillgång till internet. Alla komponenter som behövs för att starta upp ``pip`` ingår som interna delar av paketet.",
+    "proposal": "Denna modul *ansluter inte* till internet. Alla komponenter som behövs för att initiera installationen av ``pip`` ingår som interna delar av paketet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ensurepip:s:2ae210a0935f413acb0a74c004271e95:l:sv",
+    "source": ":ref:`installing-index`",
+    "previous": ":ref:`installing-index`",
+    "proposal": ":ref:`installing-index`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ensurepip:s:8f273ff308d5fc34b5cb32d9a85c787c:l:sv",
+    "source": "The end user guide for installing Python packages",
+    "previous": "Slutanvändarhandboken för installation av Python-paket",
+    "proposal": "Slutanvändarhandboken för installation av Python-paket",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ensurepip:s:597318b171b4a1efa0800d2692297e29:l:sv",
+    "source": ":pep:`453`: Explicit bootstrapping of pip in Python installations",
+    "previous": ":pep:`453`: Explicit bootstrapping av pip i Python-installationer",
+    "proposal": ":pep:`453`: Explicit initiering av pip vid Python-installationer",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ensurepip:s:f1c1442d76c04830b64db580e682c237:l:sv",
+    "source": "The original rationale and specification for this module.",
+    "previous": "Den ursprungliga motiveringen och specifikationen för denna modul.",
+    "proposal": "Den ursprungliga motiveringen och specifikationen för denna modul.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ensurepip:s:5a7fc2cf95bfae1cd140384c5cc0e450:l:sv",
+    "source": "This module is not supported on :ref:`mobile platforms <mobile-availability>` or :ref:`WebAssembly platforms <wasm-availability>`.",
+    "previous": "Denna modul stöds inte på :ref:`mobila plattformar <mobile-availability>` eller :ref:`WebAssembly-plattformar <wasm-availability>`.",
+    "proposal": "Denna modul stöds inte på :ref:`mobila plattformar <mobile-availability>` eller :ref:`WebAssembly-plattformar <wasm-availability>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
