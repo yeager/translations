@@ -9596,6 +9596,501 @@ msgid "PROGRESS NOTIFICATION MESSAGES"
 msgstr "MEDDELANDEN OM FÖRLOPP"
 
 #. type: textblock
+#: docs/guestfs-internals.pod:351
+#, fuzzy
+msgid ""
+"The daemon may send progress notification messages at any time.  These are "
+"distinguished by the normal length word being replaced by "
+"C<GUESTFS_PROGRESS_FLAG>, followed by a fixed size progress message."
+msgstr ""
+"Demonen kan när som helst skicka meddelanden om förloppet. De känns igen på "
+"att det vanliga längdordet ersätts av C<GUESTFS_PROGRESS_FLAG>, följt av ett"
+" förloppsmeddelande med fast storlek."
+
+#. type: textblock
+#: docs/guestfs-internals.pod:355
+#, fuzzy
+msgid ""
+"The library turns them into progress callbacks (see "
+"L<guestfs(3)/GUESTFS_EVENT_PROGRESS>) if there is a callback registered, or "
+"discards them if not."
+msgstr ""
+"Biblioteket omvandlar dem till återanrop för förlopp (se "
+"L<guestfs(3)/GUESTFS_EVENT_PROGRESS>) om ett återanrop har registrerats, "
+"annars kastas de bort."
+
+#. type: textblock
+#: docs/guestfs-internals.pod:359
+#, fuzzy
+msgid ""
+"The daemon self-limits the frequency of progress messages it sends (see "
+"C<daemon/proto.c:notify_progress>).  Not all calls generate progress "
+"messages."
+msgstr ""
+"Demonen begränsar själv hur ofta den skickar förloppsmeddelanden (se "
+"C<daemon/proto.c:notify_progress>). Alla anrop genererar inte "
+"förloppsmeddelanden."
+
+#. type: =head2
+#: docs/guestfs-internals.pod:363
+#, fuzzy
+msgid "FIXED APPLIANCE"
+msgstr "FAST HJÄLPSYSTEM"
+
+#. type: textblock
+#: docs/guestfs-internals.pod:365
+#, fuzzy
+msgid ""
+"When libguestfs (or libguestfs tools) are run, they search a path looking "
+"for an appliance.  The path is built into libguestfs, or can be set using "
+"the C<LIBGUESTFS_PATH> environment variable."
+msgstr ""
+"När libguestfs eller dess verktyg körs söker de längs en sökväg efter ett "
+"hjälpsystem. Sökvägen är inbyggd i libguestfs eller kan anges med "
+"miljövariabeln C<LIBGUESTFS_PATH>."
+
+#. type: textblock
+#: docs/guestfs-internals.pod:369
+#, fuzzy
+msgid ""
+"Normally a supermin appliance is located on this path (see "
+"L<supermin(1)/SUPERMIN APPLIANCE>).  libguestfs reconstructs this into a "
+"full appliance by running C<supermin --build>."
+msgstr ""
+"Normalt finns ett supermin-hjälpsystem längs sökvägen (se "
+"L<supermin(1)/SUPERMIN APPLIANCE>). libguestfs återskapar det till ett "
+"fullständigt hjälpsystem genom att köra C<supermin --build>."
+
+#. type: textblock
+#: docs/guestfs-internals.pod:373
+#, fuzzy
+msgid ""
+"However, a simpler \"fixed appliance\" can also be used.  libguestfs detects"
+" this by looking for a directory on the path containing all the following "
+"files:"
+msgstr ""
+"Ett enklare ”fast hjälpsystem” kan dock också användas. libguestfs upptäcker"
+" det genom att leta efter en katalog längs sökvägen som innehåller alla "
+"följande filer:"
+
+#. type: =item
+#: docs/guestfs-internals.pod:379
+#, fuzzy
+msgid "* F<kernel>"
+msgstr "* F<kernel>"
+
+#. type: =item
+#: docs/guestfs-internals.pod:381
+#, fuzzy
+msgid "* F<initrd>"
+msgstr "* F<initrd>"
+
+#. type: =item
+#: docs/guestfs-internals.pod:383
+#, fuzzy
+msgid "* F<root>"
+msgstr "* F<root>"
+
+#. type: =item
+#: docs/guestfs-internals.pod:385
+#, fuzzy
+msgid "* F<README.fixed> (note that it B<must> be present as well)"
+msgstr "* F<README.fixed> (observera att även den B<måste> finnas med)"
+
+#. type: textblock
+#: docs/guestfs-internals.pod:389
+#, fuzzy
+msgid ""
+"If the fixed appliance is found, libguestfs skips supermin entirely and just"
+" runs the virtual machine (using qemu or the current backend, see "
+"L<guestfs(3)/BACKEND>) with the kernel, initrd and root disk from the fixed "
+"appliance."
+msgstr ""
+"Om det fasta hjälpsystemet hittas hoppar libguestfs helt över supermin och "
+"kör bara den virtuella maskinen (med qemu eller den aktuella bakänden, se "
+"L<guestfs(3)/BACKEND>) med kärnan, initrd och rotdisken från det fasta "
+"hjälpsystemet."
+
+#. type: textblock
+#: docs/guestfs-internals.pod:394
+#, fuzzy
+msgid ""
+"Thus the fixed appliance can be used when a platform or a Linux distribution"
+" does not support supermin.  You build the fixed appliance on a platform "
+"that does support supermin using L<libguestfs-make-fixed-appliance(1)>, copy"
+" it over, and use that to run libguestfs."
+msgstr ""
+"Det fasta hjälpsystemet kan alltså användas när en plattform eller "
+"Linuxdistribution inte stöder supermin. Du bygger det fasta hjälpsystemet på"
+" en plattform som stöder supermin med L<libguestfs-make-fixed-appliance(1)>,"
+" kopierar det och använder det sedan för att köra libguestfs."
+
+#. type: textblock
+#: docs/guestfs-performance.pod:3
+#, fuzzy
+msgid "guestfs-performance - engineering libguestfs for greatest performance"
+msgstr "guestfs-performance - optimera libguestfs för bästa prestanda"
+
+#. type: textblock
+#: docs/guestfs-performance.pod:7
+#, fuzzy
+msgid ""
+"This page documents how to get the greatest performance out of libguestfs, "
+"especially when you expect to use libguestfs to manipulate thousands of "
+"virtual machines or disk images."
+msgstr ""
+"Den här sidan beskriver hur du får bästa möjliga prestanda ur libguestfs, "
+"särskilt när du tänker använda libguestfs för att ändra tusentals virtuella "
+"maskiner eller diskavbilder."
+
+#. type: textblock
+#: docs/guestfs-performance.pod:11
+#, fuzzy
+msgid ""
+"Three main areas are covered. Libguestfs runs an appliance (a small Linux "
+"distribution) inside qemu/KVM.  The first two areas are: minimizing the time"
+" taken to start this appliance, and the number of times the appliance has to"
+" be started.  The third area is shortening the time taken for inspection of "
+"VMs."
+msgstr ""
+"Tre huvudområden behandlas. Libguestfs kör ett hjälpsystem (en liten "
+"Linuxdistribution) inuti qemu/KVM. De två första områdena är följande: att "
+"minimera tiden det tar att starta hjälpsystemet och antalet gånger det "
+"behöver startas. Det tredje är att förkorta tiden för inspektion av "
+"virtuella maskiner."
+
+#. type: =head1
+#: docs/guestfs-performance.pod:17
+#, fuzzy
+msgid "BASELINE MEASUREMENTS"
+msgstr "REFERENSMÄTNINGAR"
+
+#. type: textblock
+#: docs/guestfs-performance.pod:19
+#, fuzzy
+msgid ""
+"Before making changes to how you use libguestfs, take baseline measurements."
+msgstr "Gör referensmätningar innan du ändrar hur du använder libguestfs."
+
+#. type: =head2
+#: docs/guestfs-performance.pod:22
+#, fuzzy
+msgid "Baseline: Starting the appliance"
+msgstr "Referensvärde: start av hjälpsystemet"
+
+#. type: textblock
+#: docs/guestfs-performance.pod:24
+#, fuzzy
+msgid ""
+"On an unloaded machine, time how long it takes to start up the appliance:"
+msgstr ""
+"Mät hur lång tid det tar att starta hjälpsystemet på en obelastad maskin:"
+
+#. type: verbatim
+#: docs/guestfs-performance.pod:27 docs/guestfs-performance.pod:175
+#: docs/guestfs-testing.pod:48
+#, no-wrap, fuzzy
+msgid ""
+" time guestfish -a /dev/null run\n"
+"\n"
+msgstr ""
+" time guestfish -a /dev/null run\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-performance.pod:29
+#, fuzzy
+msgid ""
+"Run this command several times in a row and discard the first few runs, so "
+"that you are measuring a typical \"hot cache\" case."
+msgstr ""
+"Kör kommandot flera gånger i följd och bortse från de första körningarna så "
+"att du mäter ett typiskt fall med varm cache."
+
+#. type: textblock
+#: docs/guestfs-performance.pod:32
+#, fuzzy
+msgid ""
+"I<Side note for developers:> There is a program called F<boot-benchmark> in "
+"L<https://github.com/libguestfs/libguestfs-analysis-tools> which does the "
+"same thing, but performs multiple runs and prints the mean and standard "
+"deviation."
+msgstr ""
+"I<Sidonotering för utvecklare:> Det finns ett program som heter F<boot-"
+"benchmark> i L<https://github.com/libguestfs/libguestfs-analysis-tools> som "
+"gör samma sak men kör flera gånger och skriver ut medelvärdet och "
+"standardavvikelsen."
+
+#. type: =head3
+#: docs/guestfs-performance.pod:38 docs/guestfs-performance.pod:71
+#, fuzzy
+msgid "Explanation"
+msgstr "Förklaring"
+
+#. type: textblock
+#: docs/guestfs-performance.pod:40
+#, fuzzy
+msgid ""
+"The guestfish command above starts up the libguestfs appliance on a null "
+"disk, and then immediately shuts it down.  The first time you run the "
+"command, it will create an appliance and cache it (usually under "
+"F</var/tmp/.guestfs-*>).  Subsequent runs should reuse the cached appliance."
+msgstr ""
+"Kommandot guestfish ovan startar libguestfs hjälpsystem med en nulldisk och "
+"stänger sedan genast av det. Första gången du kör kommandot skapas ett "
+"hjälpsystem och lagras i cachen (vanligen under F</var/tmp/.guestfs-*>). "
+"Senare körningar bör återanvända det cachade hjälpsystemet."
+
+#. type: =head3
+#: docs/guestfs-performance.pod:46 docs/guestfs-performance.pod:82
+#, fuzzy
+msgid "Expected results"
+msgstr "Förväntade resultat"
+
+#. type: textblock
+#: docs/guestfs-performance.pod:48
+#, fuzzy
+msgid ""
+"You should expect to be getting times under 6 seconds.  If the times you see"
+" on an unloaded machine are above this, then see the section "
+"L</TROUBLESHOOTING POOR PERFORMANCE> below."
+msgstr ""
+"Du bör kunna få tider under 6 sekunder. Om tiderna på en obelastad maskin är"
+" högre än så, se avsnittet L</TROUBLESHOOTING POOR PERFORMANCE> nedan."
+
+#. type: =head2
+#: docs/guestfs-performance.pod:52
+#, fuzzy
+msgid "Baseline: Performing inspection of a guest"
+msgstr "Referensvärde: inspektion av en gäst"
+
+#. type: textblock
+#: docs/guestfs-performance.pod:54
+#, fuzzy
+msgid ""
+"For this test you will need an unloaded machine and at least one real guest "
+"or disk image.  If you are planning to use libguestfs against only X guests "
+"(eg. X = Windows), then using an X guest here would be most appropriate.  If"
+" you are planning to run libguestfs against a mix of guests, then use a mix "
+"of guests for testing here."
+msgstr ""
+"För det här testet behöver du en obelastad maskin och minst en riktig gäst "
+"eller diskavbild. Om du planerar att använda libguestfs enbart mot X-gäster "
+"(till exempel X = Windows) är det lämpligast att använda en X-gäst här. Om "
+"du planerar att köra libguestfs mot en blandning av gäster bör du använda en"
+" sådan blandning i testet."
+
+#. type: textblock
+#: docs/guestfs-performance.pod:60
+#, fuzzy
+msgid ""
+"Time how long it takes to perform inspection and mount the disks of the "
+"guest.  Use the first command if you will be using disk images, and the "
+"second command if you will be using libvirt."
+msgstr ""
+"Mät tiden det tar att inspektera och montera gästens diskar. Använd det "
+"första kommandot om du ska använda diskavbilder och det andra om du ska "
+"använda libvirt."
+
+#. type: verbatim
+#: docs/guestfs-performance.pod:64
+#, no-wrap, fuzzy
+msgid ""
+" time guestfish --ro -a disk.img -i exit\n"
+"\n"
+msgstr ""
+" time guestfish --ro -a disk.img -i exit\n"
+"\n"
+
+#. type: verbatim
+#: docs/guestfs-performance.pod:66
+#, no-wrap, fuzzy
+msgid ""
+" time guestfish --ro -d GuestName -i exit\n"
+"\n"
+msgstr ""
+" time guestfish --ro -d GuestName -i exit\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-performance.pod:68
+#, fuzzy
+msgid ""
+"Run the command several times in a row and discard the first few runs, so "
+"that you are measuring a typical \"hot cache\" case."
+msgstr ""
+"Kör kommandot flera gånger i följd och bortse från de första körningarna så "
+"att du mäter ett typiskt fall med varm cache."
+
+#. type: textblock
+#: docs/guestfs-performance.pod:73
+#, fuzzy
+msgid ""
+"This command starts up the libguestfs appliance on the named disk image or "
+"libvirt guest, performs libguestfs inspection on it (see "
+"L<guestfs(3)/INSPECTION>), mounts the guest’s disks, then discards all these"
+" results and shuts down."
+msgstr ""
+"Kommandot startar libguestfs hjälpsystem med den angivna diskavbilden eller "
+"libvirt-gästen, utför libguestfs inspektion på den (se "
+"L<guestfs(3)/INSPECTION>), monterar gästens diskar, kastar sedan bort alla "
+"resultat och stänger av."
+
+#. type: textblock
+#: docs/guestfs-performance.pod:78
+#, fuzzy
+msgid ""
+"The first time you run the command, it will create an appliance and cache it"
+" (usually under F</var/tmp/.guestfs-*>).  Subsequent runs should reuse the "
+"cached appliance."
+msgstr ""
+"Första gången du kör kommandot skapas ett hjälpsystem och lagras i cachen "
+"(vanligen under F</var/tmp/.guestfs-*>). Senare körningar bör återanvända "
+"det cachade hjälpsystemet."
+
+#. type: textblock
+#: docs/guestfs-performance.pod:84
+#, fuzzy
+msgid ""
+"You should expect times which are E<le> 5 seconds greater than measured in "
+"the first baseline test above.  (For example, if the first baseline test ran"
+" in 5 seconds, then this test should run in E<le> 10 seconds)."
+msgstr ""
+"Du bör kunna förvänta dig tider som är E<le> 5 sekunder längre än vid det "
+"första referenstestet ovan (om det första referenstestet till exempel tog 5 "
+"sekunder bör detta test ta E<le> 10 sekunder)."
+
+#. type: =head1
+#: docs/guestfs-performance.pod:89
+#, fuzzy
+msgid "UNDERSTANDING THE APPLIANCE AND WHEN IT IS BUILT/CACHED"
+msgstr "FÖRSTÅ NÄR HJÄLPSYSTEMET BYGGS OCH LAGRAS I CACHEN"
+
+#. type: textblock
+#: docs/guestfs-performance.pod:91
+#, fuzzy
+msgid ""
+"The first time you use libguestfs, it will build and cache an appliance.  "
+"This is usually in F</var/tmp/.guestfs-*>, unless you have set C<$TMPDIR> or"
+" C<$LIBGUESTFS_CACHEDIR> in which case it will be under that temporary "
+"directory."
+msgstr ""
+"Första gången du använder libguestfs byggs ett hjälpsystem och lagras i "
+"cachen. Det ligger vanligen i F</var/tmp/.guestfs-*>, om du inte har satt "
+"C<$TMPDIR> eller C<$LIBGUESTFS_CACHEDIR>. Då ligger det i den angivna "
+"temporära katalogen."
+
+#. type: textblock
+#: docs/guestfs-performance.pod:96
+#, fuzzy
+msgid ""
+"For more information about how the appliance is constructed, see "
+"L<supermin(1)/SUPERMIN APPLIANCES>."
+msgstr ""
+"Mer information om hur hjälpsystemet byggs finns i L<supermin(1)/SUPERMIN "
+"APPLIANCES>."
+
+#. type: textblock
+#: docs/guestfs-performance.pod:99
+#, fuzzy
+msgid ""
+"Every time libguestfs runs it will check that no host files used by the "
+"appliance have changed.  If any have, then the appliance is rebuilt.  This "
+"usually happens when a package is installed or updated on the host (eg. "
+"using programs like C<yum> or C<apt-get>).  The reason for reconstructing "
+"the appliance is security: the new program that has been installed might "
+"contain a security fix, and so we want to include the fixed program in the "
+"appliance automatically."
+msgstr ""
+"Varje gång libguestfs körs kontrollerar det att inga värdfiler som "
+"hjälpsystemet använder har ändrats. Om några har ändrats byggs hjälpsystemet"
+" om. Detta händer vanligtvis när ett paket installeras eller uppdateras på "
+"värden (till exempel med program som C<yum> eller C<apt-get>). Skälet är "
+"säkerhet: Det nyinstallerade programmet kan innehålla en säkerhetsrättning, "
+"och därför vill vi automatiskt ta med det rättade programmet i "
+"hjälpsystemet."
+
+#. type: textblock
+#: docs/guestfs-performance.pod:107
+#, fuzzy
+msgid "These are the performance implications:"
+msgstr "Detta får följande konsekvenser för prestandan:"
+
+#. type: textblock
+#: docs/guestfs-performance.pod:113
+#, fuzzy
+msgid ""
+"The process of building (or rebuilding) the cached appliance is slow, and "
+"you can avoid this happening by using a fixed appliance (see below)."
+msgstr ""
+"Att bygga eller bygga om det cachade hjälpsystemet tar tid. Du kan undvika "
+"detta genom att använda ett fast hjälpsystem (se nedan)."
+
+#. type: textblock
+#: docs/guestfs-performance.pod:119
+#, fuzzy
+msgid ""
+"If not using a fixed appliance, be aware that updating software on the host "
+"will cause a one time rebuild of the appliance."
+msgstr ""
+"Om du inte använder ett fast hjälpsystem bör du tänka på att en uppdatering "
+"av programvaran på värden leder till att hjälpsystemet byggs om en gång."
+
+#. type: textblock
+#: docs/guestfs-performance.pod:124
+#, fuzzy
+msgid ""
+"F</var/tmp> (or C<$TMPDIR>, C<$LIBGUESTFS_CACHEDIR>) should be on a fast "
+"disk, and have plenty of space for the appliance."
+msgstr ""
+"F</var/tmp> (eller C<$TMPDIR>, C<$LIBGUESTFS_CACHEDIR>) bör ligga på en "
+"snabb disk med gott om plats för hjälpsystemet."
+
+#. type: =head1
+#: docs/guestfs-performance.pod:129
+#, fuzzy
+msgid "USING A FIXED APPLIANCE"
+msgstr "ANVÄNDA ETT FAST HJÄLPSYSTEM"
+
+#. type: textblock
+#: docs/guestfs-performance.pod:131
+#, fuzzy
+msgid ""
+"To fully control when the appliance is built, you can build a fixed "
+"appliance.  This appliance should be stored on a fast local disk."
+msgstr ""
+"För att helt styra när hjälpsystemet byggs kan du bygga ett fast "
+"hjälpsystem. Det bör lagras på en snabb lokal disk."
+
+#. type: textblock
+#: docs/guestfs-performance.pod:134
+#, fuzzy
+msgid "To build the appliance, run the command:"
+msgstr "Bygg hjälpsystemet genom att köra kommandot:"
+
+#. type: verbatim
+#: docs/guestfs-performance.pod:136
+#, no-wrap, fuzzy
+msgid ""
+" libguestfs-make-fixed-appliance <directory>\n"
+"\n"
+msgstr ""
+" libguestfs-make-fixed-appliance <directory>\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-performance.pod:138
+#, fuzzy
+msgid ""
+"replacing C<E<lt>directoryE<gt>> with the name of a directory where the "
+"appliance will be stored (normally you would name a subdirectory, for "
+"example: F</usr/local/lib/guestfs/appliance> or F</dev/shm/appliance>)."
+msgstr ""
+"Ersätt C<E<lt>directoryE<gt>> med namnet på en katalog där hjälpsystemet ska"
+" lagras. Vanligtvis anger du en underkatalog, till exempel: "
+"F</usr/local/lib/guestfs/appliance> eller F</dev/shm/appliance>."
+
+#. type: textblock
 #: docs/guestfs-release-notes-1.34.pod:353
 #, fuzzy
 msgid ""

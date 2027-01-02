@@ -5278,5 +5278,250 @@
     "source_sha256": "eeec6b47f25fcec1f34ada04e927ab270ee4ca5285a982cae212b6dfcbea32f7",
     "draft": " total length (header + ret,\n      but not including the length word itself,\n      and not including the chunks)\n struct guestfs_message_header (encoded as XDR)\n struct guestfs_<foo>_ret (encoded as XDR)\n sequence of chunks for FileOut param #0\n sequence of chunks for FileOut param #1 etc.\n\n",
     "status": "locally_compared"
+  },
+  "44271091": {
+    "source_sha256": "9bc8d5e24e71adbba091ada87670fb144f19cba817f1142bb98ef437829e5f83",
+    "draft": "Demonen kan när som helst skicka meddelanden om förloppet. De känns igen på att det vanliga längdordet ersätts av C<GUESTFS_PROGRESS_FLAG>, följt av ett förloppsmeddelande med fast storlek.",
+    "status": "locally_compared"
+  },
+  "44271092": {
+    "source_sha256": "db893c1e7a569804fbc2c177a0f5e4cb01e3c2f7acb4e49dd3ee46eaae8279fb",
+    "draft": "Biblioteket omvandlar dem till återanrop för förlopp (se L<guestfs(3)/GUESTFS_EVENT_PROGRESS>) om ett återanrop har registrerats, annars kastas de bort.",
+    "status": "locally_compared"
+  },
+  "44271093": {
+    "source_sha256": "06f55881d4f08f76e51f3c815c23f8d291ebca164960ea3d48fe9b0635b7483f",
+    "draft": "Demonen begränsar själv hur ofta den skickar förloppsmeddelanden (se C<daemon/proto.c:notify_progress>). Alla anrop genererar inte förloppsmeddelanden.",
+    "status": "locally_compared"
+  },
+  "44271094": {
+    "source_sha256": "1adfac121c4184b807676c94ee254da9437ecdcd7bc1a1f91c27be4e4a22958a",
+    "draft": "FAST HJÄLPSYSTEM",
+    "status": "locally_compared"
+  },
+  "44271095": {
+    "source_sha256": "ca202ef7c27c6cd94f327250dbb9008c5e718ee8222a604207b62d3dd265d4bd",
+    "draft": "När libguestfs eller dess verktyg körs söker de längs en sökväg efter ett hjälpsystem. Sökvägen är inbyggd i libguestfs eller kan anges med miljövariabeln C<LIBGUESTFS_PATH>.",
+    "status": "locally_compared"
+  },
+  "44271096": {
+    "source_sha256": "7f19c892184e6bae7a1f321155451b38ed2a366c868805fbca364eddc7304986",
+    "draft": "Normalt finns ett supermin-hjälpsystem längs sökvägen (se L<supermin(1)/SUPERMIN APPLIANCE>). libguestfs återskapar det till ett fullständigt hjälpsystem genom att köra C<supermin --build>.",
+    "status": "locally_compared"
+  },
+  "44271097": {
+    "source_sha256": "f0c2bd0e4c73fa30361f3907a2216d3f188777001433dec7ec10049113a814d7",
+    "draft": "Ett enklare ”fast hjälpsystem” kan dock också användas. libguestfs upptäcker det genom att leta efter en katalog längs sökvägen som innehåller alla följande filer:",
+    "status": "locally_compared"
+  },
+  "44271098": {
+    "source_sha256": "ed363e585d3c71a3ee1ab9ec64648d99359eb1d11d852d315226b81e079beda4",
+    "draft": "* F<kernel>",
+    "status": "locally_compared"
+  },
+  "44271099": {
+    "source_sha256": "96f44d3ccb62576a58779c081705209e84e1436510a414731d4384cae024144b",
+    "draft": "* F<initrd>",
+    "status": "locally_compared"
+  },
+  "44271100": {
+    "source_sha256": "7ed1a17250d26cf02b6f3c955f227ce8e107273e4aaa8f8120814f26fc0f4efa",
+    "draft": "* F<root>",
+    "status": "locally_compared"
+  },
+  "44271101": {
+    "source_sha256": "6aeefa8f1671d6a330b519ab919d2500965e2c8bc8220036ceb158e09034960d",
+    "draft": "* F<README.fixed> (observera att även den B<måste> finnas med)",
+    "status": "locally_compared"
+  },
+  "44271102": {
+    "source_sha256": "3dbf2dd1f41c2f17281e8bbc14c0e1528b1fae8367197ab8df98a0e77e03c24b",
+    "draft": "Om det fasta hjälpsystemet hittas hoppar libguestfs helt över supermin och kör bara den virtuella maskinen (med qemu eller den aktuella bakänden, se L<guestfs(3)/BACKEND>) med kärnan, initrd och rotdisken från det fasta hjälpsystemet.",
+    "status": "locally_compared"
+  },
+  "44271103": {
+    "source_sha256": "fba949171d22020939ca9fda1682c12574b6f3ab6cc391a2721460ebc7429b72",
+    "draft": "Det fasta hjälpsystemet kan alltså användas när en plattform eller Linuxdistribution inte stöder supermin. Du bygger det fasta hjälpsystemet på en plattform som stöder supermin med L<libguestfs-make-fixed-appliance(1)>, kopierar det och använder det sedan för att köra libguestfs.",
+    "status": "locally_compared"
+  },
+  "44271105": {
+    "source_sha256": "5ae6f1b59dde2d90eeca76dd43c1fd63ae662abc5a91e16836260b0f420f12fa",
+    "draft": "guestfs-performance - optimera libguestfs för bästa prestanda",
+    "status": "locally_compared"
+  },
+  "44271106": {
+    "source_sha256": "7ff4a863d91cb10e9d7b138745d36224431d1e0211dcb426a5c83cfb907bffc2",
+    "draft": "Den här sidan beskriver hur du får bästa möjliga prestanda ur libguestfs, särskilt när du tänker använda libguestfs för att ändra tusentals virtuella maskiner eller diskavbilder.",
+    "status": "locally_compared"
+  },
+  "44271107": {
+    "source_sha256": "475b1ce97376f6e4d1c60365a2713e8e175b39c611fb5f04decdc6faa788d3e2",
+    "draft": "Tre huvudområden behandlas. Libguestfs kör ett hjälpsystem (en liten Linuxdistribution) inuti qemu/KVM. De två första områdena är följande: att minimera tiden det tar att starta hjälpsystemet och antalet gånger det behöver startas. Det tredje är att förkorta tiden för inspektion av virtuella maskiner.",
+    "status": "locally_compared"
+  },
+  "44271108": {
+    "source_sha256": "2737b67f798f413a12daf96e6c26322dcde70fc53a60b51ff51f0b9c50f9f091",
+    "draft": "REFERENSMÄTNINGAR",
+    "status": "locally_compared"
+  },
+  "44271109": {
+    "source_sha256": "47bca65cc6f996ce58057f81ec04778ad18752e8a955ddfcbbbe636a18090249",
+    "draft": "Gör referensmätningar innan du ändrar hur du använder libguestfs.",
+    "status": "locally_compared"
+  },
+  "44271110": {
+    "source_sha256": "b1d437a9b95149fee979faf84b02becb6556dea58e48fa5501e9d9c77ca49e39",
+    "draft": "Referensvärde: start av hjälpsystemet",
+    "status": "locally_compared"
+  },
+  "44271111": {
+    "source_sha256": "7feee00fbb971f29eae3b1ef3fa5e4d8eaf88b14d38ebcc4680ecfecd6dc95b5",
+    "draft": "Mät hur lång tid det tar att starta hjälpsystemet på en obelastad maskin:",
+    "status": "locally_compared"
+  },
+  "44271113": {
+    "source_sha256": "42b2c1c1fc0496349ec170e6320567154227c1e333161e7d702c303871ab56f9",
+    "draft": "Kör kommandot flera gånger i följd och bortse från de första körningarna så att du mäter ett typiskt fall med varm cache.",
+    "status": "locally_compared"
+  },
+  "44271114": {
+    "source_sha256": "2aae3c13805ed79174b913f57b23c72e44da5da0be06d07e9e07a55d89aec0dc",
+    "draft": "I<Sidonotering för utvecklare:> Det finns ett program som heter F<boot-benchmark> i L<https://github.com/libguestfs/libguestfs-analysis-tools> som gör samma sak men kör flera gånger och skriver ut medelvärdet och standardavvikelsen.",
+    "status": "locally_compared"
+  },
+  "44271115": {
+    "source_sha256": "16ee4625bce919a2ec1a3ac9e3168a9e2c5d04a3159fd30539788f175e44b3ba",
+    "draft": "Förklaring",
+    "status": "locally_compared"
+  },
+  "44271116": {
+    "source_sha256": "2dcf7640e7c09051fee17ad86e8c692c9387f2cb159091d00ad2c7c607b5c920",
+    "draft": "Kommandot guestfish ovan startar libguestfs hjälpsystem med en nulldisk och stänger sedan genast av det. Första gången du kör kommandot skapas ett hjälpsystem och lagras i cachen (vanligen under F</var/tmp/.guestfs-*>). Senare körningar bör återanvända det cachade hjälpsystemet.",
+    "status": "locally_compared"
+  },
+  "44271117": {
+    "source_sha256": "eb5baa273e7461f94d37308a6890052d13610da391623ef8f1a7ede6f32431bc",
+    "draft": "Förväntade resultat",
+    "status": "locally_compared"
+  },
+  "44271118": {
+    "source_sha256": "a9eb0f9c4f2ebd9c4ea5c7ed0e0a63e634054915a9913430056f2130a3d20298",
+    "draft": "Du bör kunna få tider under 6 sekunder. Om tiderna på en obelastad maskin är högre än så, se avsnittet L</TROUBLESHOOTING POOR PERFORMANCE> nedan.",
+    "status": "locally_compared"
+  },
+  "44271119": {
+    "source_sha256": "0f74d7f0a53603d1e0b5488b87188d652cab965a6413a4451d1d605c52a10503",
+    "draft": "Referensvärde: inspektion av en gäst",
+    "status": "locally_compared"
+  },
+  "44271120": {
+    "source_sha256": "d1bb14c46407568cd9b48acd290353b8da439bd766499057a130f51d3dc2e299",
+    "draft": "För det här testet behöver du en obelastad maskin och minst en riktig gäst eller diskavbild. Om du planerar att använda libguestfs enbart mot X-gäster (till exempel X = Windows) är det lämpligast att använda en X-gäst här. Om du planerar att köra libguestfs mot en blandning av gäster bör du använda en sådan blandning i testet.",
+    "status": "locally_compared"
+  },
+  "44271121": {
+    "source_sha256": "f1e84324f66573d176751d6331a2fa84f2006e35ca2b18de7649d2e3eef6b0d7",
+    "draft": "Mät tiden det tar att inspektera och montera gästens diskar. Använd det första kommandot om du ska använda diskavbilder och det andra om du ska använda libvirt.",
+    "status": "locally_compared"
+  },
+  "44271124": {
+    "source_sha256": "0722f7708b81a78610aba07c9a6e59f9886e711acd0b23c422b70ef9b7b2f3b5",
+    "draft": "Kör kommandot flera gånger i följd och bortse från de första körningarna så att du mäter ett typiskt fall med varm cache.",
+    "status": "locally_compared"
+  },
+  "44271125": {
+    "source_sha256": "cc0eb05c6286c63d9a455e97f322a248f651529fcdd961dbb33197ac6c76d95e",
+    "draft": "Kommandot startar libguestfs hjälpsystem med den angivna diskavbilden eller libvirt-gästen, utför libguestfs inspektion på den (se L<guestfs(3)/INSPECTION>), monterar gästens diskar, kastar sedan bort alla resultat och stänger av.",
+    "status": "locally_compared"
+  },
+  "44271126": {
+    "source_sha256": "0db1d820ec66e07298ff8e314ccc692d4d86e8d6d6ccbb4ac7711d7b81993c2e",
+    "draft": "Första gången du kör kommandot skapas ett hjälpsystem och lagras i cachen (vanligen under F</var/tmp/.guestfs-*>). Senare körningar bör återanvända det cachade hjälpsystemet.",
+    "status": "locally_compared"
+  },
+  "44271127": {
+    "source_sha256": "fba38ef0d60daca6a874f5e02ecacefead82eb650669680174169ec8e6fe5b6b",
+    "draft": "Du bör kunna förvänta dig tider som är E<le> 5 sekunder längre än vid det första referenstestet ovan (om det första referenstestet till exempel tog 5 sekunder bör detta test ta E<le> 10 sekunder).",
+    "status": "locally_compared"
+  },
+  "44271128": {
+    "source_sha256": "3a72f1fb7511a4e7d7b068c40c0f94c776e000db432cfbc0c60d403adb240572",
+    "draft": "FÖRSTÅ NÄR HJÄLPSYSTEMET BYGGS OCH LAGRAS I CACHEN",
+    "status": "locally_compared"
+  },
+  "44271129": {
+    "source_sha256": "b6581a0355ff7297351049f1be413c0736c940568ce38df39cda56d46d225364",
+    "draft": "Första gången du använder libguestfs byggs ett hjälpsystem och lagras i cachen. Det ligger vanligen i F</var/tmp/.guestfs-*>, om du inte har satt C<$TMPDIR> eller C<$LIBGUESTFS_CACHEDIR>. Då ligger det i den angivna temporära katalogen.",
+    "status": "locally_compared"
+  },
+  "44271130": {
+    "source_sha256": "fc1b08f187e2a1ae29125d47b3163f158ad55ee4cd93c2f23ca341469b0df6b3",
+    "draft": "Mer information om hur hjälpsystemet byggs finns i L<supermin(1)/SUPERMIN APPLIANCES>.",
+    "status": "locally_compared"
+  },
+  "44271131": {
+    "source_sha256": "5ecb12d80e4c364c2c2eb7a37fe9296b10e7ab504fe364186ca26aaf7429736c",
+    "draft": "Varje gång libguestfs körs kontrollerar det att inga värdfiler som hjälpsystemet använder har ändrats. Om några har ändrats byggs hjälpsystemet om. Detta händer vanligtvis när ett paket installeras eller uppdateras på värden (till exempel med program som C<yum> eller C<apt-get>). Skälet är säkerhet: Det nyinstallerade programmet kan innehålla en säkerhetsrättning, och därför vill vi automatiskt ta med det rättade programmet i hjälpsystemet.",
+    "status": "locally_compared"
+  },
+  "44271132": {
+    "source_sha256": "56bf9d6a9e4474998bde2fa965b1d5af0cee29a9778a117b4244851fad4bdf48",
+    "draft": "Detta får följande konsekvenser för prestandan:",
+    "status": "locally_compared"
+  },
+  "44271133": {
+    "source_sha256": "4e14f90d6ef3d07e83482d3a720cb7edb5ce35d597d226dd9a72e932257dd8ca",
+    "draft": "Att bygga eller bygga om det cachade hjälpsystemet tar tid. Du kan undvika detta genom att använda ett fast hjälpsystem (se nedan).",
+    "status": "locally_compared"
+  },
+  "44271134": {
+    "source_sha256": "2aab377beb70e80c32642dd36379cbb40dab339e90d9e0b9612538f5fb98bad4",
+    "draft": "Om du inte använder ett fast hjälpsystem bör du tänka på att en uppdatering av programvaran på värden leder till att hjälpsystemet byggs om en gång.",
+    "status": "locally_compared"
+  },
+  "44271135": {
+    "source_sha256": "408e559a1a1ab8e8cab5bfd408fb26f04aeea638debb1f6924591852ff85a16c",
+    "draft": "F</var/tmp> (eller C<$TMPDIR>, C<$LIBGUESTFS_CACHEDIR>) bör ligga på en snabb disk med gott om plats för hjälpsystemet.",
+    "status": "locally_compared"
+  },
+  "44271136": {
+    "source_sha256": "55307d84ae4c1a9e9b1501b3f19db05c4de14041866c8ed592f2e789e5fbf07b",
+    "draft": "ANVÄNDA ETT FAST HJÄLPSYSTEM",
+    "status": "locally_compared"
+  },
+  "44271137": {
+    "source_sha256": "3247f726ef085e6bdc7717605c5288d03f145f1479ab5730cba099707a1cbc81",
+    "draft": "För att helt styra när hjälpsystemet byggs kan du bygga ett fast hjälpsystem. Det bör lagras på en snabb lokal disk.",
+    "status": "locally_compared"
+  },
+  "44271138": {
+    "source_sha256": "4c94cac2e12b935a5ff2a3aa0d713438639241d9022c3b323161de6adeb31dba",
+    "draft": "Bygg hjälpsystemet genom att köra kommandot:",
+    "status": "locally_compared"
+  },
+  "44271140": {
+    "source_sha256": "c17ba1ea0346d4e0390b73c378492f3decc92ec43e478b8af05f2dfba3c4c34a",
+    "draft": "Ersätt C<E<lt>directoryE<gt>> med namnet på en katalog där hjälpsystemet ska lagras. Vanligtvis anger du en underkatalog, till exempel: F</usr/local/lib/guestfs/appliance> eller F</dev/shm/appliance>.",
+    "status": "locally_compared"
+  },
+  "44271112": {
+    "source_sha256": "5063205e1add2606dfb94b9b18df1b703395507103d360191ba44f7245b0bef2",
+    "draft": " time guestfish -a /dev/null run\n\n",
+    "status": "locally_compared"
+  },
+  "44271122": {
+    "source_sha256": "e019fa27dee2c437220e951fc6f91f1ca6a5bb59012a0c446dbffb3d4ecb2f46",
+    "draft": " time guestfish --ro -a disk.img -i exit\n\n",
+    "status": "locally_compared"
+  },
+  "44271123": {
+    "source_sha256": "9c8703a4533d1ad9e4d58d7d7ca0cf5d335baee765c04f46930ed35647cf5707",
+    "draft": " time guestfish --ro -d GuestName -i exit\n\n",
+    "status": "locally_compared"
+  },
+  "44271139": {
+    "source_sha256": "7294177db9087f52bd687af8bb8b7fe6de5757898efb5d18902edc8471241f43",
+    "draft": " libguestfs-make-fixed-appliance <directory>\n\n",
+    "status": "locally_compared"
   }
 }
