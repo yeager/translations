@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:50e1e201fe17d9dc4474390b00b03db0:l:sv",
+    "source": "Consider using functions that pass command arguments with lists such as :func:`subprocess.run` with ``shell=False``.",
+    "previous": "Överväg att använda funktioner som skickar kommandoparametrar med listor, t.ex. :func:`subprocess.run` med ``shell=False``.",
+    "proposal": "Överväg att använda funktioner som skickar kommandoparametrar med listor, t.ex. :func:`subprocess.run` med ``shell=False``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:67a386cb73ded2fd3b02e5a7955d460c:l:sv",
+    "source": "This idiom would be unsafe:",
+    "previous": "Detta idiom skulle vara osäkert:",
+    "proposal": "Detta idiom skulle vara osäkert:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:e01c110238cbb12cbe3bf15478f8ab70:l:sv",
+    "source": ":func:`quote` lets you plug the security hole:",
+    "previous": ":func:`quote` låter dig täppa till säkerhetshålet:",
+    "proposal": ":func:`quote` låter dig täppa till säkerhetshålet:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:37f4e62fe4eccd758b2d71bb3571091d:l:sv",
+    "source": "The quoting is compatible with UNIX shells and with :func:`split`:",
+    "previous": "Citeringen är kompatibel med UNIX-shell och med :func:`split`:",
+    "proposal": "Citeringen är kompatibel med UNIX-skal och med :func:`split`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:c0e061bce4bafd67d200dc0d7aee100f:l:sv",
+    "source": "A :class:`~shlex.shlex` instance or subclass instance is a lexical analyzer object.  The initialization argument, if present, specifies where to read characters from.  It must be a file-/stream-like object with :meth:`~io.TextIOBase.read` and :meth:`~io.TextIOBase.readline` methods, or a string.  If no argument is given, input will be taken from ``sys.stdin``. The second optional argument is a filename string, which sets the initial value of the :attr:`~shlex.infile` attribute.  If the *instream* argument is omitted or equal to ``sys.stdin``, this second argument defaults to \"stdin\".  The *posix* argument defines the operational mode: when *posix* is not true (default), the :class:`~shlex.shlex` instance will operate in compatibility mode.  When operating in POSIX mode, :class:`~shlex.shlex` will try to be as close as possible to the POSIX shell parsing rules.  The *punctuation_chars* argument provides a way to make the behaviour even closer to how real shells parse.  This can take a number of values: the default value, ``False``, preserves the behaviour seen under Python 3.5 and earlier.  If set to ``True``, then parsing of the characters ``();<>|&`` is changed: any run of these characters (considered punctuation characters) is returned as a single token.  If set to a non-empty string of characters, those characters will be used as the punctuation characters.  Any characters in the :attr:`wordchars` attribute that appear in *punctuation_chars* will be removed from :attr:`wordchars`.  See :ref:`improved-shell-compatibility` for more information. *punctuation_chars* can be set only upon :class:`~shlex.shlex` instance creation and can't be modified later.",
+    "previous": "En :class:`~shlex.shlex`\\-instans eller underklass-instans är ett lexikaliskt analysobjekt.  Initialiseringsargumentet, om det finns, anger varifrån tecken ska läsas.  Det måste vara ett fil-/strömliknande objekt med metoderna :meth:`~io.TextIOBase.read` och :meth:`~io.TextIOBase.readline`, eller en sträng.  Om inget argument anges kommer indata att hämtas från ``sys.stdin``. Det andra valfria argumentet är en filnamnssträng som anger det initiala värdet för attributet :attr:`~shlex.infile`.  Om argumentet *instream* utelämnas eller är lika med ``sys.stdin``, är detta andra argument standardvärdet \"stdin\".  Argumentet *posix* definierar driftläget: när *posix* inte är sant (standard), kommer :class:`~shlex.shlex`\\-instansen att fungera i kompatibilitetsläge.  I POSIX-läge kommer :class:`~shlex.shlex` att försöka ligga så nära POSIX-skalets parsningsregler som möjligt.  Argumentet *punctuation_chars* ger ett sätt att göra beteendet ännu närmare hur riktiga skal parsar.  Detta kan anta ett antal värden: standardvärdet, ``False``, bevarar det beteende som ses under Python 3.5 och tidigare.  Om det sätts till ``True``, ändras tolkningen av tecknen ``();<>|&``: varje serie av dessa tecken (som betraktas som skiljetecken) returneras som en enda token.  Om den är inställd på en icke-tom sträng av tecken, kommer dessa tecken att användas som skiljetecken.  Alla tecken i attributet :attr:`wordchars` som förekommer i *punctuation_chars* kommer att tas bort från :attr:`wordchars`.  Se :ref:`improved-shell-compatibility` för mer information. *punctuation_chars* kan endast ställas in när :class:`~shlex.shlex` instansen skapas och kan inte ändras senare.",
+    "proposal": "En instans av :class:`~shlex.shlex` eller av en underklass är ett lexikalt analysobjekt. Initialiseringsargumentet anger, om det finns, varifrån tecken ska läsas. Det måste vara ett fil- eller strömliknande objekt med metoderna :meth:`~io.TextIOBase.read` och :meth:`~io.TextIOBase.readline`, eller en sträng. Om inget argument anges hämtas indata från ``sys.stdin``. Det andra valfria argumentet är en filnamnssträng som anger det initiala värdet för attributet :attr:`~shlex.infile`. Om argumentet *instream* utelämnas eller är lika med ``sys.stdin`` är standardvärdet för det andra argumentet ”stdin”. Argumentet *posix* anger driftläget. När *posix* inte är sant (standardvärdet) arbetar instansen av :class:`~shlex.shlex` i kompatibilitetsläge. I POSIX-läge försöker :class:`~shlex.shlex` ligga så nära POSIX-skalets tolkningsregler som möjligt. Argumentet *punctuation_chars* gör beteendet ännu mer likt hur riktiga skal tolkar indata. Det kan anta ett antal värden. Standardvärdet ``False`` bevarar beteendet i Python 3.5 och tidigare. Om värdet sätts till ``True`` ändras tolkningen av tecknen ``();<>|&`` så att varje följd av dessa tecken (som betraktas som skiljetecken) returneras som en enda token. Om värdet är en icke-tom teckensträng används dessa tecken som skiljetecken. Alla tecken i attributet :attr:`wordchars` som förekommer i *punctuation_chars* tas bort från :attr:`wordchars`. Se :ref:`improved-shell-compatibility` för mer information. *punctuation_chars* kan bara anges när en instans av :class:`~shlex.shlex` skapas och kan inte ändras senare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:aad9f21efb3d3bd0e3afc367f5a9f18f:l:sv",
+    "source": "The *punctuation_chars* parameter was added.",
+    "previous": "Parametern *punctuation_chars* har lagts till.",
+    "proposal": "Parametern *punctuation_chars* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:39e0dd62e72673eeb1e201df4064c404:l:sv",
+    "source": "Module :mod:`configparser`",
+    "previous": "Modul :mod:`configparser`",
+    "proposal": "Modul :mod:`configparser`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:217818422e1481e64e9234e8f44dbc5e:l:sv",
+    "source": "Parser for configuration files similar to the Windows :file:`.ini` files.",
+    "previous": "Parser för konfigurationsfiler som liknar Windows :file:`.ini`\\-filer.",
+    "proposal": "Parser för konfigurationsfiler som liknar Windows :file:`.ini`\\-filer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:997bac68cab3dc1110a9b0e34eb73028:l:sv",
+    "source": "shlex Objects",
+    "previous": "shlex Objekt",
+    "proposal": "shlex-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:1f09202cb8fa78a11307573ec69361e9:l:sv",
+    "source": "A :class:`~shlex.shlex` instance has the following methods:",
+    "previous": "En :class:`~shlex.shlex`\\-instans har följande metoder:",
+    "proposal": "En :class:`~shlex.shlex`\\-instans har följande metoder:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:cdc8c28029009b1d683f5295972f5455:l:sv",
+    "source": "Return a token.  If tokens have been stacked using :meth:`push_token`, pop a token off the stack.  Otherwise, read one from the input stream.  If reading encounters an immediate end-of-file, :attr:`eof` is returned (the empty string (``''``) in non-POSIX mode, and ``None`` in POSIX mode).",
+    "previous": "Returnerar en token.  Om tokens har staplats med hjälp av :meth:`push_token`, plocka en token från stapeln.  I annat fall, läs en från inmatningsströmmen.  Om läsningen stöter på ett omedelbart filslut returneras :attr:`eof` (den tomma strängen (``''``) i icke-POSIX-läge och ``None`` i POSIX-läge).",
+    "proposal": "Returnerar en token. Om token har lagts på stacken med :meth:`push_token` hämtas en token från stacken. Annars läses en från indataströmmen. Om läsningen omedelbart når filslutet returneras :attr:`eof` (den tomma strängen (``''``) i icke-POSIX-läge och ``None`` i POSIX-läge).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:7184a9e500d83f24cb1265fc95eb4a9b:l:sv",
+    "source": "Push the argument onto the token stack.",
+    "previous": "Lägg argumentet på token-stacken.",
+    "proposal": "Lägg argumentet på tokenstacken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:8dcdcb951c9c0a29cef026cd6b615425:l:sv",
+    "source": "Read a raw token.  Ignore the pushback stack, and do not interpret source requests.  (This is not ordinarily a useful entry point, and is documented here only for the sake of completeness.)",
+    "previous": "Läs en rå token.  Ignorera pushback-stacken och tolka inte källförfrågningar.  (Detta är normalt inte en användbar ingångspunkt och dokumenteras här endast för fullständighetens skull)",
+    "proposal": "Läs en rå token. Ignorera återläggningsstacken och tolka inte källförfrågningar. (Detta är normalt ingen användbar ingångspunkt och dokumenteras här endast för fullständighetens skull.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:bcde13ad7f9314cce903509a7f01212a:l:sv",
+    "source": "When :class:`~shlex.shlex` detects a source request (see :attr:`source` below) this method is given the following token as argument, and expected to return a tuple consisting of a filename and an open file-like object.",
+    "previous": "När :class:`~shlex.shlex` upptäcker en källa (se :attr:`source` nedan) får denna metod följande token som argument, och förväntas returnera en tupel bestående av ett filnamn och ett öppet filliknande objekt.",
+    "proposal": "När :class:`~shlex.shlex` upptäcker en källförfrågan (se :attr:`source` nedan) får denna metod följande token som argument och förväntas returnera en tupel med ett filnamn och ett öppet filliknande objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:88e72999ce79589958a55e7f69d7fb89:l:sv",
+    "source": "Normally, this method first strips any quotes off the argument.  If the result is an absolute pathname, or there was no previous source request in effect, or the previous source was a stream (such as ``sys.stdin``), the result is left alone.  Otherwise, if the result is a relative pathname, the directory part of the name of the file immediately before it on the source inclusion stack is prepended (this behavior is like the way the C preprocessor handles ``#include \"file.h\"``).",
+    "previous": "Normalt tar den här metoden först bort alla citattecken från argumentet.  Om resultatet är ett absolut sökvägsnamn, eller om det inte fanns någon tidigare källbegäran, eller om den tidigare källan var en ström (t.ex. ``sys.stdin``), lämnas resultatet i fred.  I annat fall, om resultatet är ett relativt sökvägsnamn, läggs katalogdelen av namnet på filen omedelbart före det i källinkluderingsstapeln till (detta beteende liknar det sätt på vilket C-förprocessorn hanterar ``#include \"file.h\"``).",
+    "proposal": "Normalt tar den här metoden först bort alla citattecken från argumentet.  Om resultatet är ett absolut sökvägsnamn, eller om det inte fanns någon tidigare källbegäran, eller om den tidigare källan var en ström (t.ex. ``sys.stdin``), lämnas resultatet i fred.  I annat fall, om resultatet är ett relativt sökvägsnamn, läggs katalogdelen av namnet på filen omedelbart före det i källinkluderingsstapeln till (detta beteende liknar det sätt på vilket C-förprocessorn hanterar ``#include \"file.h\"``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:4ba80cc4c61154e62a4461256286f058:l:sv",
+    "source": "The result of the manipulations is treated as a filename, and returned as the first component of the tuple, with :func:`open` called on it to yield the second component. (Note: this is the reverse of the order of arguments in instance initialization!)",
+    "previous": "Resultatet av manipuleringarna behandlas som ett filnamn och returneras som den första komponenten i tupeln, med :func:`open` anropad för att ge den andra komponenten. (Obs: detta är omvänd ordning på argumenten vid initiering av instanser!)",
+    "proposal": "Resultatet av manipuleringarna behandlas som ett filnamn och returneras som den första komponenten i tupeln, med :func:`open` anropad för att ge den andra komponenten. (Obs: detta är omvänd ordning på argumenten vid initiering av instanser!)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:806ef7cb4620c6008597c599df1e3a7e:l:sv",
+    "source": "This hook is exposed so that you can use it to implement directory search paths, addition of file extensions, and other namespace hacks. There is no corresponding 'close' hook, but a shlex instance will call the :meth:`~io.IOBase.close` method of the sourced input stream when it returns EOF.",
+    "previous": "Denna hook är exponerad så att du kan använda den för att implementera katalogsökvägar, tillägg av filändelser och andra namnrymdshack. Det finns ingen motsvarande \"close\"-hook, men en shlex-instans kommer att anropa :meth:`~io.IOBase.close`\\-metoden för den hämtade inmatningsströmmen när den returnerar EOF.",
+    "proposal": "Den här återanropspunkten är tillgänglig så att du kan använda den för att implementera katalogsökvägar, lägga till filändelser och göra andra ingrepp i namnrymden. Det finns ingen motsvarande ”close”-funktion, men en shlex-instans anropar metoden :meth:`~io.IOBase.close` för den hämtade indataströmmen när den returnerar EOF.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:47c9361b8b56c79dbc7f4f9895e8ede1:l:sv",
+    "source": "For more explicit control of source stacking, use the :meth:`push_source` and :meth:`pop_source` methods.",
+    "previous": "För mer explicit kontroll av källans stapling, använd metoderna :meth:`push_source` och :meth:`pop_source`.",
+    "proposal": "För mer explicit kontroll över källstacken, använd metoderna :meth:`push_source` och :meth:`pop_source`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:ad6b260b40fd669677c7cd248dcc04ba:l:sv",
+    "source": "Push an input source stream onto the input stack.  If the filename argument is specified it will later be available for use in error messages.  This is the same method used internally by the :meth:`sourcehook` method.",
+    "previous": "Skjuter upp en inmatningskällström på inmatningsstapeln.  Om filnamnsargumentet anges kommer det senare att vara tillgängligt för användning i felmeddelanden.  Detta är samma metod som används internt av metoden :meth:`sourcehook`.",
+    "proposal": "Lägg en indataström på indatastacken. Om filnamnsargumentet anges blir det senare tillgängligt för felmeddelanden. Det är samma metod som :meth:`sourcehook` använder internt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:ec966f8b5a329471ce831d7bf5adc6df:l:sv",
+    "source": "Pop the last-pushed input source from the input stack. This is the same method used internally when the lexer reaches EOF on a stacked input stream.",
+    "previous": "Plocka bort den senast inmatade källan från inmatningsstapeln. Detta är samma metod som används internt när lexaren når EOF på en staplad inmatningsström.",
+    "proposal": "Ta bort den senast tillagda indatakällan från indatastacken. Det är samma metod som används internt när lexaren når EOF i en ström på stacken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:98e16e52ac61c6fe6d1a8fd2212124f6:l:sv",
+    "source": "This method generates an error message leader in the format of a Unix C compiler error label; the format is ``'\"%s\", line %d: '``, where the ``%s`` is replaced with the name of the current source file and the ``%d`` with the current input line number (the optional arguments can be used to override these).",
+    "previous": "Denna metod genererar en felmeddelandeledare i formatet för en Unix C-kompilators feletikett; formatet är ``'\"%s\", rad %d: '``, där ``%s`` ersätts med namnet på den aktuella källfilen och ``%d`` med det aktuella radnumret för inmatningen (de valfria argumenten kan användas för att åsidosätta dessa).",
+    "proposal": "Denna metod genererar början av ett felmeddelande i formatet för en Unix C-kompilators felmeddelande. Formatet är ``'\"%s\", line %d: '``, där ``%s`` ersätts med namnet på den aktuella källfilen och ``%d`` med det aktuella radnumret i indata. De valfria argumenten kan användas för att åsidosätta dessa värden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:460b827a8f1a208d707017085604251b:l:sv",
+    "source": "Instances of :class:`~shlex.shlex` subclasses have some public instance variables which either control lexical analysis or can be used for debugging:",
+    "previous": "Instanser av underklasserna :class:`~shlex.shlex` har några offentliga instansvariabler som antingen styr den lexikala analysen eller kan användas för felsökning:",
+    "proposal": "Instanser av underklasser till :class:`~shlex.shlex` har några offentliga instansvariabler som antingen styr den lexikala analysen eller kan användas för felsökning:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:1bdb0359f5220b3d7f8b09da14b0570a:l:sv",
+    "source": "The string of characters that are recognized as comment beginners. All characters from the comment beginner to end of line are ignored. Includes just ``'#'`` by default.",
+    "previous": "Den teckensträng som identifieras som början på en kommentar. Alla tecken från kommentarens början till slutet av raden ignoreras. Inkluderar bara ``'#'`` som standard.",
+    "proposal": "Den teckensträng som identifieras som början på en kommentar. Alla tecken från kommentarens början till slutet av raden ignoreras. Inkluderar bara ``'#'`` som standard.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:f3c8bfeae575602cbedba4325d788be5:l:sv",
+    "source": "The string of characters that will accumulate into multi-character tokens.  By default, includes all ASCII alphanumerics and underscore.  In POSIX mode, the accented characters in the Latin-1 set are also included.  If :attr:`punctuation_chars` is not empty, the characters ``~-./*?=``, which can appear in filename specifications and command line parameters, will also be included in this attribute, and any characters which appear in ``punctuation_chars`` will be removed from ``wordchars`` if they are present there. If :attr:`whitespace_split` is set to ``True``, this will have no effect.",
+    "previous": "Den teckensträng som kommer att ackumuleras till flerteckentokens.  Som standard ingår alla alfanumeriska ASCII-tecken och understreck.  I POSIX-läge ingår även de accentuerade tecknen i Latin-1-uppsättningen.  Om :attr:`punctuation_chars` inte är tomt, kommer tecknen ``~-./*?=``, som kan förekomma i filnamnsspecifikationer och kommandoradsparametrar, också att inkluderas i detta attribut, och alla tecken som förekommer i ``punctuation_chars`` kommer att tas bort från ``wordchars`` om de förekommer där. Om :attr:`whitespace_split` är satt till ``True``, kommer detta inte att ha någon effekt.",
+    "proposal": "Den teckensträng som kommer att ackumuleras till flerteckentokens.  Som standard ingår alla alfanumeriska ASCII-tecken och understreck.  I POSIX-läge ingår även de accentuerade tecknen i Latin-1-uppsättningen.  Om :attr:`punctuation_chars` inte är tomt, kommer tecknen ``~-./*?=``, som kan förekomma i filnamnsspecifikationer och kommandoradsparametrar, också att inkluderas i detta attribut, och alla tecken som förekommer i ``punctuation_chars`` kommer att tas bort från ``wordchars`` om de förekommer där. Om :attr:`whitespace_split` är satt till ``True``, kommer detta inte att ha någon effekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:bf5c2115f2c18cd344cab92b489a2f64:l:sv",
+    "source": "Characters that will be considered whitespace and skipped.  Whitespace bounds tokens.  By default, includes space, tab, linefeed and carriage-return.",
+    "previous": "Tecken som ska betraktas som blanksteg och hoppas över.  Blanksteg avgränsar tokens.  Som standard ingår mellanslag, tabb, radmatning och carriage-return.",
+    "proposal": "Tecken som betraktas som blanktecken och hoppas över. Blanktecken avgränsar token. Som standard ingår mellanslag, tabulator, radmatning och vagnretur.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:2f35300188a2aa019e71ae562d185ca7:l:sv",
+    "source": "Characters that will be considered as escape. This will be only used in POSIX mode, and includes just ``'\\'`` by default.",
+    "previous": "Tecken som kommer att betraktas som escape. Detta kommer endast att användas i POSIX-läge, och inkluderar bara ``'\\'`` som standard.",
+    "proposal": "Tecken som betraktas som escape-tecken. Detta används endast i POSIX-läge och omfattar som standard bara ``'\\\\'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:0869b4c0c2c2f8ac6f0ceb1bcc3e3cec:l:sv",
+    "source": "Characters that will be considered string quotes.  The token accumulates until the same quote is encountered again (thus, different quote types protect each other as in the shell.)  By default, includes ASCII single and double quotes.",
+    "previous": "Tecken som kommer att betraktas som strängcitat.  Token ackumuleras tills samma citattecken påträffas igen (olika citattyper skyddar alltså varandra som i skalet.) Som standard ingår ASCII enkla och dubbla citattecken.",
+    "proposal": "Tecken som betraktas som strängavgränsare. En token byggs upp tills samma citattecken påträffas igen (olika typer av citattecken skyddar alltså varandra som i skalet). Som standard ingår enkla och dubbla ASCII-citattecken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:33af83c84cd16f3f79e1733dc3aa936f:l:sv",
+    "source": "Characters in :attr:`quotes` that will interpret escape characters defined in :attr:`escape`.  This is only used in POSIX mode, and includes just ``'\"'`` by default.",
+    "previous": "Tecken i :attr:`quotes` som kommer att tolka escape-tecken definierade i :attr:`escape`.  Detta används endast i POSIX-läge och inkluderar bara ``'\"'`` som standard.",
+    "proposal": "Tecken i :attr:`quotes` som tolkar escape-tecken definierade i :attr:`escape`. Detta används endast i POSIX-läge och omfattar som standard bara ``'\"'``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:812ff2d7744a9031335f2eceeb7cdd38:l:sv",
+    "source": "If ``True``, tokens will only be split in whitespaces.  This is useful, for example, for parsing command lines with :class:`~shlex.shlex`, getting tokens in a similar way to shell arguments.  When used in combination with :attr:`punctuation_chars`, tokens will be split on whitespace in addition to those characters.",
+    "previous": "Om ``True``, kommer tokens endast att delas upp i blanksteg.  Detta är användbart, till exempel, för att analysera kommandorader med :class:`~shlex.shlex`, och få tokens på ett liknande sätt som skalargument.  När det används i kombination med :attr:`punctuation_chars`, kommer tokens att delas upp på blanksteg utöver dessa tecken.",
+    "proposal": "Om ``True``, kommer tokens endast att delas upp i blanksteg.  Detta är användbart, till exempel, för att analysera kommandorader med :class:`~shlex.shlex`, och få tokens på ett liknande sätt som skalargument.  När det används i kombination med :attr:`punctuation_chars`, kommer tokens att delas upp på blanksteg utöver dessa tecken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:6fbb73f9bef3dfe4a3ff4e1fca61dc05:l:sv",
+    "source": "The :attr:`punctuation_chars` attribute was made compatible with the :attr:`whitespace_split` attribute.",
+    "previous": "Attributet :attr:`punctuation_chars` har gjorts kompatibelt med attributet :attr:`whitespace_split`.",
+    "proposal": "Attributet :attr:`punctuation_chars` har gjorts kompatibelt med attributet :attr:`whitespace_split`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:13f37b7e588fa42964f102055ce873f2:l:sv",
+    "source": "The name of the current input file, as initially set at class instantiation time or stacked by later source requests.  It may be useful to examine this when constructing error messages.",
+    "previous": "Namnet på den aktuella indatafilen, som ursprungligen ställdes in vid klassens instantiering eller staplades av senare källförfrågningar.  Det kan vara användbart att undersöka detta när man konstruerar felmeddelanden.",
+    "proposal": "Namnet på den aktuella indatafilen, som anges när klassen instansieras eller läggs på stacken av senare källförfrågningar. Det kan vara användbart att undersöka detta när felmeddelanden skapas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:73378a935cfc014f0ee056ce0129d0a5:l:sv",
+    "source": "The input stream from which this :class:`~shlex.shlex` instance is reading characters.",
+    "previous": "Den inmatningsström från vilken denna :class:`~shlex.shlex`\\-instans läser tecken.",
+    "proposal": "Den inmatningsström från vilken denna :class:`~shlex.shlex`\\-instans läser tecken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:80ab7f19a9d07614c10e5a53e92c2b23:l:sv",
+    "source": "This attribute is ``None`` by default.  If you assign a string to it, that string will be recognized as a lexical-level inclusion request similar to the ``source`` keyword in various shells.  That is, the immediately following token will be opened as a filename and input will be taken from that stream until EOF, at which point the :meth:`~io.IOBase.close` method of that stream will be called and the input source will again become the original input stream.  Source requests may be stacked any number of levels deep.",
+    "previous": "Detta attribut är ``None`` som standard.  Om du tilldelar det en sträng kommer den strängen att tolkas som en inkluderingsbegäran på lexikal nivå, på samma sätt som nyckelordet ``ource`` i olika skal.  Det vill säga, den omedelbart följande token öppnas som ett filnamn och indata tas från den strömmen till EOF, varvid :meth:`~io.IOBase.close`\\-metoden för den strömmen anropas och indatakällan åter blir den ursprungliga indataströmmen.  Källförfrågningar kan staplas på valfritt antal nivåer.",
+    "proposal": "Detta attribut är ``None`` som standard. Om du tilldelar det en sträng känns strängen igen som en inkluderingsbegäran på lexikal nivå, liknande nyckelordet ``source`` i olika skal. Den omedelbart följande token öppnas då som ett filnamn och indata hämtas från den strömmen tills EOF nås. Då anropas metoden :meth:`~io.IOBase.close` för strömmen och den ursprungliga indataströmmen blir åter indatakälla. Källförfrågningar kan läggas på stacken i valfritt antal nivåer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:789e1b2ac37ad013c0cf340751993152:l:sv",
+    "source": "If this attribute is numeric and ``1`` or more, a :class:`~shlex.shlex` instance will print verbose progress output on its behavior.  If you need to use this, you can read the module source code to learn the details.",
+    "previous": "Om det här attributet är numeriskt och ``1`` eller mer, kommer en :class:`~shlex.shlex`\\-instans att skriva ut utförliga förloppsdata om sitt beteende.  Om du behöver använda detta kan du läsa modulens källkod för att få mer information.",
+    "proposal": "Om det här attributet är numeriskt och ``1`` eller mer, kommer en :class:`~shlex.shlex`\\-instans att skriva ut utförliga förloppsdata om sitt beteende.  Om du behöver använda detta kan du läsa modulens källkod för att få mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:04b96ee9f4357ee9e8cd8ad2ac81aa93:l:sv",
+    "source": "Source line number (count of newlines seen so far plus one).",
+    "previous": "Källans radnummer (antal nya rader som hittills setts plus ett).",
+    "proposal": "Källans radnummer (antalet hittills påträffade radbrytningar plus ett).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:1ef314ea0f8618f1018b54d56d6afeac:l:sv",
+    "source": "The token buffer.  It may be useful to examine this when catching exceptions.",
+    "previous": "Buffert för token.  Det kan vara användbart att undersöka detta när man fångar upp undantag.",
+    "proposal": "Buffert för token.  Det kan vara användbart att undersöka detta när man fångar upp undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:09a21ef64e4c669f1ff45e0592749517:l:sv",
+    "source": "Token used to determine end of file. This will be set to the empty string (``''``), in non-POSIX mode, and to ``None`` in POSIX mode.",
+    "previous": "Token som används för att avgöra slutet på filen. Detta kommer att sättas till den tomma strängen (``''``) i icke-POSIX-läge och till ``None`` i POSIX-läge.",
+    "proposal": "Token som används för att avgöra slutet på filen. Detta kommer att sättas till den tomma strängen (``''``) i icke-POSIX-läge och till ``None`` i POSIX-läge.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:6935264e9966b2b5e0c288c52ad90d79:l:sv",
+    "source": "A read-only property. Characters that will be considered punctuation. Runs of punctuation characters will be returned as a single token. However, note that no semantic validity checking will be performed: for example, '>>>' could be returned as a token, even though it may not be recognised as such by shells.",
+    "previous": "A read-only property. Characters that will be considered punctuation. Runs of punctuation characters will be returned as a single token. However, note that no semantic validity checking will be performed: for example, '>>>' could be returned as a token, even though it may not be recognised as such by shells.",
+    "proposal": "En skrivskyddad egenskap. Tecken som betraktas som skiljetecken. Följder av skiljetecken returneras som en enda token. Ingen semantisk giltighetskontroll görs dock. Till exempel kan ”>>>” returneras som en token även om skal kanske inte känner igen den som en sådan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:08a1d46576142059c2cf6cf8fdf70fd4:l:sv",
+    "source": "Parsing Rules",
+    "previous": "Parsing-regler",
+    "proposal": "Tolkningsregler",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--shlex:s:e84a69c038aeff4428b837f64df301ca:l:sv",
+    "source": "Quote characters are not recognized within words (``Do\"Not\"Separate`` is parsed as the single word ``Do\"Not\"Separate``);",
+    "previous": "Citationstecken identifieras inte inom ord (``Do\"Not\"Separate`` tolkas som det enskilda ordet ``Do\"Not\"Separate``);",
+    "proposal": "Citationstecken identifieras inte inom ord (``Do\"Not\"Separate`` tolkas som det enskilda ordet ``Do\"Not\"Separate``);",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
