@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functional:s:f56d07e3d77846d65e0c53d6ef9faf86:l:sv",
+    "source": "The following modules are documented in this chapter:",
+    "previous": "Följande moduler dokumenteras i detta kapitel:",
+    "proposal": "Följande moduler dokumenteras i detta kapitel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:c07a91aa0cf0fb1aef34763e694ae7bb:l:sv",
+    "source": ":mod:`!functools` --- Higher-order functions and operations on callable objects",
+    "previous": ":mod:`!functools` --- Funktioner av högre ordning och operationer på anropsbara objekt",
+    "proposal": ":mod:`!functools` --- Funktioner av högre ordning och operationer på anropsbara objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:5d6fd2b2d88d7f02ab4d2ac76c07f634:l:sv",
+    "source": "**Source code:** :source:`Lib/functools.py`",
+    "previous": "**Källkod:** :source:`Lib/functools.py`",
+    "proposal": "**Källkod:** :source:`Lib/functools.py`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:33a3a3b97f9514719e000e879df7e4f6:l:sv",
+    "source": "Simple lightweight unbounded function cache.  Sometimes called `\"memoize\" <https://en.wikipedia.org/wiki/Memoization>`_.",
+    "previous": "Enkel lättviktig obegränsad funktionscache.  Kallas ibland för \"memoize\" <https://en.wikipedia.org/wiki/Memoization>`_.",
+    "proposal": "En enkel, lättviktig och obegränsad funktionscache. Kallas ibland för `\"memoize\" <https://en.wikipedia.org/wiki/Memoization>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:8c292bd00957271ecc1d292ce9b01647:l:sv",
+    "source": "For example::",
+    "previous": "Till exempel::",
+    "proposal": "Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:5eaf08d7ea2ce8cec040cf08cb99610f:l:sv",
+    "source": "The cache is threadsafe so that the wrapped function can be used in multiple threads.  This means that the underlying data structure will remain coherent during concurrent updates.",
+    "previous": "Cachen är trådsäker så att den omslutna funktionen kan användas i flera trådar.  Detta innebär att den underliggande datastrukturen förblir sammanhängande under samtidiga uppdateringar.",
+    "proposal": "Cachen är trådsäker så att den omslutna funktionen kan användas i flera trådar.  Detta innebär att den underliggande datastrukturen förblir sammanhängande under samtidiga uppdateringar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:4953a0c32500c24bac5b0fee953ec9f2:l:sv",
+    "source": "It is possible for the wrapped function to be called more than once if another thread makes an additional call before the initial call has been completed and cached.",
+    "previous": "Det är möjligt att den inkapslade funktionen anropas mer än en gång om en annan tråd gör ett ytterligare anrop innan det första anropet har slutförts och cachats.",
+    "proposal": "Det är möjligt att den inkapslade funktionen anropas mer än en gång om en annan tråd gör ett ytterligare anrop innan det första anropet har slutförts och cachats.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:8cd6818de3de706493f56e954533e993:l:sv",
+    "source": "Example::",
+    "previous": "Exempel::",
+    "proposal": "Exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:ed0946fd1bf2b1a828f864683b2e0d1b:l:sv",
+    "source": "The *cached_property* decorator only runs on lookups and only when an attribute of the same name doesn't exist.  When it does run, the *cached_property* writes to the attribute with the same name. Subsequent attribute reads and writes take precedence over the *cached_property* method and it works like a normal attribute.",
+    "previous": "Dekoratorn *cached_property* körs endast vid uppslagningar och endast när ett attribut med samma namn inte existerar.  När den körs skriver *cached_property* till attributet med samma namn. Efterföljande läsningar och skrivningar av attribut har företräde framför metoden *cached_property* och den fungerar som ett vanligt attribut.",
+    "proposal": "Dekoratorn *cached_property* körs endast vid uppslagningar och endast när ett attribut med samma namn inte existerar.  När den körs skriver *cached_property* till attributet med samma namn. Efterföljande läsningar och skrivningar av attribut har företräde framför metoden *cached_property* och den fungerar som ett vanligt attribut.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:856023d0404be06a7addf8135becf5a0:l:sv",
+    "source": "The cached value can be cleared by deleting the attribute.  This allows the *cached_property* method to run again.",
+    "previous": "Det cachade värdet kan rensas genom att attributet tas bort.  Detta gör att metoden *cached_property* kan köras igen.",
+    "proposal": "Det cachade värdet kan rensas genom att attributet tas bort.  Detta gör att metoden *cached_property* kan köras igen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:7e166e69c014fc49e2ac6935f6fbfbc6:l:sv",
+    "source": "The *cached_property* does not prevent a possible race condition in multi-threaded usage. The getter function could run more than once on the same instance, with the latest run setting the cached value. If the cached property is idempotent or otherwise not harmful to run more than once on an instance, this is fine. If synchronization is needed, implement the necessary locking inside the decorated getter function or around the cached property access.",
+    "previous": "Egenskapen *cached_property* förhindrar inte ett möjligt tävlingsförhållande vid användning med flera trådar. Getter-funktionen kan köras mer än en gång på samma instans, där den senaste körningen ställer in det cachade värdet. Om den cachade egenskapen är idempotent eller på annat sätt inte skadlig för att köras mer än en gång på en instans, är detta bra. Om synkronisering behövs, implementera den nödvändiga låsningen i den dekorerade getter-funktionen eller runt åtkomsten till den cachade egenskapen.",
+    "proposal": "Egenskapen *cached_property* förhindrar inte ett möjligt tävlingsförhållande vid användning med flera trådar. Getter-funktionen kan köras mer än en gång på samma instans, där den senaste körningen ställer in det cachade värdet. Om den cachade egenskapen är idempotent eller på annat sätt inte skadlig för att köras mer än en gång på en instans, är detta bra. Om synkronisering behövs, implementera den nödvändiga låsningen i den dekorerade getter-funktionen eller runt åtkomsten till den cachade egenskapen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:3f994e8138660de0935df7b1172f58da:l:sv",
+    "source": "Note, this decorator interferes with the operation of :pep:`412` key-sharing dictionaries.  This means that instance dictionaries can take more space than usual.",
+    "previous": "Observera att denna dekorator stör funktionen hos :pep:`412` nyckeldelningsordböcker.  Detta innebär att instansordböcker kan ta mer utrymme än vanligt.",
+    "proposal": "Observera att dekoratorn stör funktionen hos nyckeldelande ordböcker enligt :pep:`412`. Det innebär att instansordböcker kan ta mer plats än vanligt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:0b1596fcad05a8e261101620f96e5c24:l:sv",
+    "source": "Also, this decorator requires that the ``__dict__`` attribute on each instance be a mutable mapping. This means it will not work with some types, such as metaclasses (since the ``__dict__`` attributes on type instances are read-only proxies for the class namespace), and those that specify ``__slots__`` without including ``__dict__`` as one of the defined slots (as such classes don't provide a ``__dict__`` attribute at all).",
+    "previous": "Den här dekoratorn kräver också att attributet ``__dict__`` på varje instans är en muterbar mappning. Detta innebär att den inte kommer att fungera med vissa typer, till exempel metaklasser (eftersom attributen ``__dict__`` på typinstanser är skrivskyddade proxyer för klassens namnrymd) och de som anger ``__slots__`` utan att inkludera ``__dict__`` som en av de definierade slottarna (eftersom sådana klasser inte tillhandahåller ett attribut ``__dict__`` alls).",
+    "proposal": "Dekoratorn kräver också att attributet ``__dict__`` på varje instans är en ändringsbar mappning. Den fungerar därför inte med vissa typer, exempelvis metaklasser (eftersom attributen ``__dict__`` på typinstanser är skrivskyddade proxyobjekt för klassens namnrymd), eller med typer som anger ``__slots__`` utan att inkludera ``__dict__`` bland de definierade platserna. Sådana klasser tillhandahåller inget attribut ``__dict__``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:4bd60adb07bd0f425b77e2948f7b2f78:l:sv",
+    "source": "Transform an old-style comparison function to a :term:`key function`.  Used with tools that accept key functions (such as :func:`sorted`, :func:`min`, :func:`max`, :func:`heapq.nlargest`, :func:`heapq.nsmallest`, :func:`itertools.groupby`).  This function is primarily used as a transition tool for programs being converted from Python 2 which supported the use of comparison functions.",
+    "previous": "Omvandlar en gammaldags jämförelsefunktion till en :term:`nyckelfunktion`.  Används med verktyg som accepterar nyckelfunktioner (t.ex. :func:`sorted`, :func:`min`, :func:`max`, :func:`heapq.nlargest`, :func:`heapq.nsmallest`, :func:`itertools.groupby`).  Denna funktion används främst som ett övergångsverktyg för program som konverteras från Python 2 som stödde användningen av jämförelsefunktioner.",
+    "proposal": "Omvandlar en jämförelsefunktion av äldre typ till en :term:`key function`. Den används med verktyg som accepterar nyckelfunktioner (t.ex. :func:`sorted`, :func:`min`, :func:`max`, :func:`heapq.nlargest`, :func:`heapq.nsmallest`, :func:`itertools.groupby`). Funktionen används främst för att underlätta övergången för program som konverteras från Python 2, som stödde jämförelsefunktioner.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:a76f55ca9ca786f0938f6c2f888b05da:l:sv",
+    "source": "A comparison function is any callable that accepts two arguments, compares them, and returns a negative number for less-than, zero for equality, or a positive number for greater-than.  A key function is a callable that accepts one argument and returns another value to be used as the sort key.",
+    "previous": "En jämförelsefunktion är en anropsbar funktion som tar emot två argument, jämför dem och returnerar ett negativt tal för mindre än, noll för likhet eller ett positivt tal för större än.  En nyckelfunktion är en anropsbar funktion som tar emot ett argument och returnerar ett annat värde som används som sorteringsnyckel.",
+    "proposal": "En jämförelsefunktion är en anropsbar funktion som tar emot två argument, jämför dem och returnerar ett negativt tal för mindre än, noll för likhet eller ett positivt tal för större än.  En nyckelfunktion är en anropsbar funktion som tar emot ett argument och returnerar ett annat värde som används som sorteringsnyckel.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:853534ebe430c26fa8b2c0cca4c6aea6:l:sv",
+    "source": "sorted(iterable, key=cmp_to_key(locale.strcoll))  # locale-aware sort order",
+    "previous": "sorterad(iterabel, nyckel=cmp_till_nyckel(locale.strcoll))  # lokalmedveten sorteringsordning",
+    "proposal": "sorted(iterable, key=cmp_to_key(locale.strcoll))  # locale-aware sort order",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:8371a7e03b99066ace98bdeb6fb1cc5b:l:sv",
+    "source": "For sorting examples and a brief sorting tutorial, see :ref:`sortinghowto`.",
+    "previous": "För sorteringsexempel och en kort sorteringshandledning, se :ref:`sortinghowto`.",
+    "proposal": "För sorteringsexempel och en kort sorteringshandledning, se :ref:`sortinghowto`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:380bb588c079870a82623c2809c04401:l:sv",
+    "source": "Since a dictionary is used to cache results, the positional and keyword arguments to the function must be :term:`hashable`.",
+    "previous": "Eftersom en ordbok används för att cacha resultat måste positionella argument och nyckelordsargument till funktionen vara :term:`hashable`.",
+    "proposal": "Eftersom en ordbok används för att cacha resultat måste positionella argument och nyckelordsargument till funktionen vara :term:`hashable`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:2bb380246b8c91dd14db5ebfa7623f4f:l:sv",
+    "source": "Distinct argument patterns may be considered to be distinct calls with separate cache entries.  For example, ``f(a=1, b=2)`` and ``f(b=2, a=1)`` differ in their keyword argument order and may have two separate cache entries.",
+    "previous": "Olika argumentmönster kan betraktas som olika anrop med olika cacheposter.  Till exempel skiljer sig ``f(a=1, b=2)`` och ``f(b=2, a=1)`` åt i ordningsföljden på nyckelordets argument och kan ha två separata cacheposter.",
+    "proposal": "Olika argumentmönster kan betraktas som olika anrop med separata cacheposter. Till exempel skiljer sig ``f(a=1, b=2)`` och ``f(b=2, a=1)`` åt i ordningen på nyckelordsargumenten och kan få två separata cacheposter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:4bf30403f7fd8318b4e1cb8050e03534:l:sv",
+    "source": "If *user_function* is specified, it must be a callable. This allows the *lru_cache* decorator to be applied directly to a user function, leaving the *maxsize* at its default value of 128::",
+    "previous": "Om *user_function* specificeras måste den vara en callable. Detta gör att *lru_cache*-dekoratorn kan tillämpas direkt på en användarfunktion, och *maxsize* behåller sitt standardvärde på 128::",
+    "proposal": "Om *user_function* specificeras måste den vara en callable. Detta gör att *lru_cache*-dekoratorn kan tillämpas direkt på en användarfunktion, och *maxsize* behåller sitt standardvärde på 128::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:dbe84e2311cd0f9983edb0d98da13d01:l:sv",
+    "source": "If *maxsize* is set to ``None``, the LRU feature is disabled and the cache can grow without bound.",
+    "previous": "Om *maxsize* är satt till ``None`` inaktiveras LRU-funktionen och cacheminnet kan växa obegränsat.",
+    "proposal": "Om *maxsize* är satt till ``None`` inaktiveras LRU-funktionen och cacheminnet kan växa obegränsat.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:e6bcb9839f5e07140e3d795f75c183f7:l:sv",
+    "source": "If *typed* is set to true, function arguments of different types will be cached separately.  If *typed* is false, the implementation will usually regard them as equivalent calls and only cache a single result. (Some types such as *str* and *int* may be cached separately even when *typed* is false.)",
+    "previous": "Om *typed* är satt till true kommer funktionsargument av olika typer att cachas separat.  Om *typed* är false kommer implementationen vanligtvis att betrakta dem som likvärdiga anrop och bara cacha ett enda resultat. (Vissa typer som *str* och *int* kan cachelagras separat även när *typed* är false.)",
+    "proposal": "Om *typed* är satt till true kommer funktionsargument av olika typer att cachas separat.  Om *typed* är false kommer implementationen vanligtvis att betrakta dem som likvärdiga anrop och bara cacha ett enda resultat. (Vissa typer som *str* och *int* kan cachelagras separat även när *typed* är false.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:0d6a420399e102bd72e507d685585ba0:l:sv",
+    "source": "The wrapped function is instrumented with a :func:`!cache_parameters` function that returns a new :class:`dict` showing the values for *maxsize* and *typed*.  This is for information purposes only.  Mutating the values has no effect.",
+    "previous": "Den omslutna funktionen är utrustad med en :func:`!cache_parameters`-funktion som returnerar en ny :class:`dict` som visar värdena för *maxsize* och *typed*.  Detta är endast för informationsändamål.  Mutation av värdena har ingen effekt.",
+    "proposal": "Den omslutna funktionen är utrustad med en :func:`!cache_parameters`-funktion som returnerar en ny :class:`dict` som visar värdena för *maxsize* och *typed*.  Detta är endast för informationsändamål.  Mutation av värdena har ingen effekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:c662f737d345c0f1db94a68f7db81d69:l:sv",
+    "source": "To help measure the effectiveness of the cache and tune the *maxsize* parameter, the wrapped function is instrumented with a :func:`!cache_info` function that returns a :term:`named tuple` showing *hits*, *misses*, *maxsize* and *currsize*.",
+    "previous": "För att hjälpa till att mäta effektiviteten i cacheminnet och justera parametern *maxsize* har den omslutna funktionen försetts med en :func:`!cache_info`-funktion som returnerar en :term:`named tuple` med *hits*, *misses*, *maxsize* och *currsize*.",
+    "proposal": "För att hjälpa till att mäta effektiviteten i cacheminnet och justera parametern *maxsize* har den omslutna funktionen försetts med en :func:`!cache_info`-funktion som returnerar en :term:`named tuple` med *hits*, *misses*, *maxsize* och *currsize*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:c960b5d04c963604a99b6a11b04524d9:l:sv",
+    "source": "The decorator also provides a :func:`!cache_clear` function for clearing or invalidating the cache.",
+    "previous": "Dekoratorn innehåller också en :func:`!cache_clear`-funktion för att tömma eller inaktivera cachen.",
+    "proposal": "Dekoratorn tillhandahåller också en :func:`!cache_clear`-funktion för att tömma eller ogiltigförklara cachen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:5d52cbf63c43ff66de809369a470397d:l:sv",
+    "source": "The original underlying function is accessible through the :attr:`__wrapped__` attribute.  This is useful for introspection, for bypassing the cache, or for rewrapping the function with a different cache.",
+    "previous": "Den underliggande originalfunktionen är tillgänglig via attributet :attr:`__wrapped__`.  Detta är användbart för introspektion, för att kringgå cacheminnet eller för att återpacka funktionen med ett annat cacheminne.",
+    "proposal": "Den underliggande originalfunktionen är tillgänglig via attributet :attr:`__wrapped__`.  Detta är användbart för introspektion, för att kringgå cacheminnet eller för att återpacka funktionen med ett annat cacheminne.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:eec95c4a8cdacf1a744ebefbb57afd77:l:sv",
+    "source": "The cache keeps references to the arguments and return values until they age out of the cache or until the cache is cleared.",
+    "previous": "Cachen behåller referenser till argumenten och returvärdena tills de åldras ut ur cachen eller tills cachen rensas.",
+    "proposal": "Cachen behåller referenser till argumenten och returvärdena tills posterna tas bort ur cachen eller tills cachen töms.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:9e322d9191e6c71691ce0914cee1e814:l:sv",
+    "source": "If a method is cached, the ``self`` instance argument is included in the cache.  See :ref:`faq-cache-method-calls`",
+    "previous": "Om en metod cachelagras inkluderas instansargumentet ``self`` i cacheminnet.  Se :ref:`faq-cache-metod-anrop`",
+    "proposal": "Om en metod cachelagras ingår instansargumentet ``self`` i cachen. Se :ref:`faq-cache-method-calls`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:663950d2f49bf67fbd83a10a1c13c0dd:l:sv",
+    "source": "An `LRU (least recently used) cache <https://en.wikipedia.org/wiki/Cache_replacement_policies#Least_Recently_Used_(LRU)>`_ works best when the most recent calls are the best predictors of upcoming calls (for example, the most popular articles on a news server tend to change each day).  The cache's size limit assures that the cache does not grow without bound on long-running processes such as web servers.",
+    "previous": "En `LRU-cache (least recently used) <https://en.wikipedia.org/wiki/Cache_replacement_policies#Least_Recently_Used_(LRU)>`_ fungerar bäst när de senaste anropen är de bästa indikatorerna på kommande anrop (t.ex. de mest populära artiklarna på en nyhetsserver tenderar att ändras varje dag).  Cachens storleksbegränsning säkerställer att cacheminnet inte växer obegränsat i långvariga processer, t.ex. webbservrar.",
+    "proposal": "En `LRU-cache (least recently used) <https://en.wikipedia.org/wiki/Cache_replacement_policies#Least_Recently_Used_(LRU)>`_ fungerar bäst när de senaste anropen är de bästa indikatorerna på kommande anrop (t.ex. de mest populära artiklarna på en nyhetsserver tenderar att ändras varje dag).  Cachens storleksbegränsning säkerställer att cacheminnet inte växer obegränsat i långvariga processer, t.ex. webbservrar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:2e7a7996f357bfc73585775b206ef85f:l:sv",
+    "source": "In general, the LRU cache should only be used when you want to reuse previously computed values.  Accordingly, it doesn't make sense to cache functions with side-effects, functions that need to create distinct mutable objects on each call (such as generators and async functions), or impure functions such as time() or random().",
+    "previous": "I allmänhet bör LRU-cachen endast användas när du vill återanvända tidigare beräknade värden.  Följaktligen är det inte meningsfullt att cachelagra funktioner med bieffekter, funktioner som måste skapa distinkta föränderliga objekt vid varje anrop (t.ex. generatorer och asynkrona funktioner) eller orena funktioner som time() eller random().",
+    "proposal": "I allmänhet bör LRU-cachen endast användas när du vill återanvända tidigare beräknade värden.  Följaktligen är det inte meningsfullt att cachelagra funktioner med bieffekter, funktioner som måste skapa distinkta föränderliga objekt vid varje anrop (t.ex. generatorer och asynkrona funktioner) eller orena funktioner som time() eller random().",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:dd0f2e6c99606da5b13cb2d3f26d2b15:l:sv",
+    "source": "Example of an LRU cache for static web content::",
+    "previous": "Exempel på en LRU-cache för statiskt webbinnehåll::",
+    "proposal": "Exempel på en LRU-cache för statiskt webbinnehåll::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:b7464f49658d56776d7239daa7239ee2:l:sv",
+    "source": "@lru_cache(maxsize=32)\ndef get_pep(num):\n    'Retrieve text of a Python Enhancement Proposal'\n    resource = f'https://peps.python.org/pep-{num:04d}'\n    try:\n        with urllib.request.urlopen(resource) as s:\n            return s.read()\n    except urllib.error.HTTPError:\n        return 'Not Found'\n\n>>> for n in 8, 290, 308, 320, 8, 218, 320, 279, 289, 320, 9991:\n...     pep = get_pep(n)\n...     print(n, len(pep))\n\n>>> get_pep.cache_info()\nCacheInfo(hits=3, misses=8, maxsize=32, currsize=8)",
+    "previous": "@lru_cache(maxstorlek=32)\ndef get_pep(num):\n    \"Hämta texten i ett förslag till Python-förbättring\n    resurs = f'https://peps.python.org/pep-{num:04d}'\n    försök:\n        med urllib.request.urlopen(resource) som s:\n            return s.read()\n    except urllib.error.HTTPError:\n        return 'Hittades inte'\n\n>>> för n i 8, 290, 308, 320, 8, 218, 320, 279, 289, 320, 9991:\n... pep = get_pep(n)\n... print(n, len(pep))\n\n>>> get_pep.cache_info()\nCacheInfo(hits=3, misses=8, maxsize=32, currsize=8)",
+    "proposal": "@lru_cache(maxsize=32)\ndef get_pep(num):\n    'Retrieve text of a Python Enhancement Proposal'\n    resource = f'https://peps.python.org/pep-{num:04d}'\n    try:\n        with urllib.request.urlopen(resource) as s:\n            return s.read()\n    except urllib.error.HTTPError:\n        return 'Not Found'\n\n>>> for n in 8, 290, 308, 320, 8, 218, 320, 279, 289, 320, 9991:\n...     pep = get_pep(n)\n...     print(n, len(pep))\n\n>>> get_pep.cache_info()\nCacheInfo(hits=3, misses=8, maxsize=32, currsize=8)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:ced5a3c2bbca7947a99d068a88dc6ab1:l:sv",
+    "source": "Example of efficiently computing `Fibonacci numbers <https://en.wikipedia.org/wiki/Fibonacci_number>`_ using a cache to implement a `dynamic programming <https://en.wikipedia.org/wiki/Dynamic_programming>`_ technique::",
+    "previous": "Exempel på effektiv beräkning av Fibonacci-tal <https://en.wikipedia.org/wiki/Fibonacci_number>`_ med hjälp av en cache för att implementera en teknik för dynamisk programmering <https://en.wikipedia.org/wiki/Dynamic_programming>`_::",
+    "proposal": "Exempel på effektiv beräkning av Fibonacci-tal <https://en.wikipedia.org/wiki/Fibonacci_number>`_ med hjälp av en cache för att implementera en teknik för dynamisk programmering <https://en.wikipedia.org/wiki/Dynamic_programming>`_::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:810a09316c3a4a9b1857ec0ecd590bf9:l:sv",
+    "source": "@lru_cache(maxsize=None)\ndef fib(n):\n    if n < 2:\n        return n\n    return fib(n-1) + fib(n-2)\n\n>>> [fib(n) for n in range(16)]\n[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610]\n\n>>> fib.cache_info()\nCacheInfo(hits=28, misses=16, maxsize=None, currsize=16)",
+    "previous": "@lru_cache(maxstorlek=None)\ndef fib(n):\n    om n < 2:\n        returnera n\n    returnera fib(n-1) + fib(n-2)\n\n>>> [fib(n) för n i intervall(16)]\n[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610]\n\n>>> fib.cache_info()\nCacheInfo(träffar=28, missar=16, maxstorlek=None, aktuell storlek=16)",
+    "proposal": "@lru_cache(maxsize=None)\ndef fib(n):\n    if n < 2:\n        return n\n    return fib(n-1) + fib(n-2)\n\n>>> [fib(n) for n in range(16)]\n[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610]\n\n>>> fib.cache_info()\nCacheInfo(hits=28, misses=16, maxsize=None, currsize=16)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:4fa3692e5bdaf96c9a05d1bf8e3cf18e:l:sv",
+    "source": "Added the *typed* option.",
+    "previous": "Alternativet *typed* har lagts till.",
+    "proposal": "Alternativet *typed* har lagts till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:dc79d90a930f5422ac0551a8b48e0ed6:l:sv",
+    "source": "Added the *user_function* option.",
+    "previous": "Lagt till alternativet *user_function*.",
+    "proposal": "Lagt till alternativet *user_function*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:b14ed41cd6768a318286a680a03c9bda:l:sv",
+    "source": "Added the function :func:`!cache_parameters`",
+    "previous": "Lagt till funktionen :func:`!cache_parameters`",
+    "proposal": "Lagt till funktionen :func:`!cache_parameters`",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:2f5ee278b2b6eb7399028ba2cf7d72f5:l:sv",
+    "source": "Given a class defining one or more rich comparison ordering methods, this class decorator supplies the rest.  This simplifies the effort involved in specifying all of the possible rich comparison operations:",
+    "previous": "Om en klass definierar en eller flera ordningsmetoder för rik jämförelse, tillhandahåller denna klassdekorator resten.  Detta förenklar arbetet med att specificera alla möjliga operationer för rik jämförelse:",
+    "proposal": "Om en klass definierar en eller flera ordningsmetoder för rik jämförelse, tillhandahåller denna klassdekorator resten.  Detta förenklar arbetet med att specificera alla möjliga operationer för rik jämförelse:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:0454d4e2d7d1c0c0360f17d1ef1a4f34:l:sv",
+    "source": "The class must define one of :meth:`~object.__lt__`, :meth:`~object.__le__`, :meth:`~object.__gt__`, or :meth:`~object.__ge__`. In addition, the class should supply an :meth:`~object.__eq__` method.",
+    "previous": "Klassen måste definiera en av :meth:`~object.__lt__`, :meth:`~object.__le__`, :meth:`~object.__gt__` eller :meth:`~object.__ge__`. Dessutom bör klassen tillhandahålla en :meth:`~object.__eq__`-metod.",
+    "proposal": "Klassen måste definiera en av :meth:`~object.__lt__`, :meth:`~object.__le__`, :meth:`~object.__gt__` eller :meth:`~object.__ge__`. Dessutom bör klassen tillhandahålla en :meth:`~object.__eq__`-metod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--functools:s:4767d5ff3d0738cf68e26c8d9e63210f:l:sv",
+    "source": "While this decorator makes it easy to create well behaved totally ordered types, it *does* come at the cost of slower execution and more complex stack traces for the derived comparison methods. If performance benchmarking indicates this is a bottleneck for a given application, implementing all six rich comparison methods instead is likely to provide an easy speed boost.",
+    "previous": "Den här dekoratorn gör det enkelt att skapa välfungerande, helt ordnade typer, men det sker på bekostnad av långsammare exekvering och mer komplexa stackspår för de härledda jämförelsemetoderna. Om prestandajämförelser visar att detta är en flaskhals för en viss applikation, är det troligt att det är enkelt att öka hastigheten genom att implementera alla sex rika jämförelsemetoderna istället.",
+    "proposal": "Den här dekoratorn gör det enkelt att skapa välfungerande, helt ordnade typer, men det sker på bekostnad av långsammare exekvering och mer komplexa stackspår för de härledda jämförelsemetoderna. Om prestandajämförelser visar att detta är en flaskhals för en viss applikation, är det troligt att det är enkelt att öka hastigheten genom att implementera alla sex rika jämförelsemetoderna istället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
