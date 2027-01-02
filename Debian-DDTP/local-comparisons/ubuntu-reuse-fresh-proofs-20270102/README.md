@@ -1,0 +1,1 @@
+Fresh 003 040–059 proof excludes unchanged php-di from corrections. Local intake revalidated the original separately. 002 060–099 includes independent corrected-draft proofs. Live approval and publication remain separate.
