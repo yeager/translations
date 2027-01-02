@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:5c8a813785c32505449454e2133bfa23:l:sv",
+    "source": "The *errors* argument will be assigned to an attribute of the same name. Assigning to this attribute makes it possible to switch between different error handling strategies during the lifetime of the :class:`IncrementalEncoder` object.",
+    "previous": "Argumentet *errors* kommer att tilldelas ett attribut med samma namn. Genom att tilldela detta attribut blir det möjligt att växla mellan olika felhanteringsstrategier under :class:`IncrementalEncoder`-objektets livstid.",
+    "proposal": "Argumentet *errors* kommer att tilldelas ett attribut med samma namn. Genom att tilldela detta attribut blir det möjligt att växla mellan olika felhanteringsstrategier under :class:`IncrementalEncoder`-objektets livstid.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:3c7df5f21a606a7e9474e6ca9b837e25:l:sv",
+    "source": "Encodes *object* (taking the current state of the encoder into account) and returns the resulting encoded object. If this is the last call to :meth:`encode` *final* must be true (the default is false).",
+    "previous": "Kodar *objekt* (med hänsyn tagen till kodarens aktuella tillstånd) och returnerar det resulterande kodade objektet. Om detta är det sista anropet till :meth:`encode` måste *final* vara true (standard är false).",
+    "proposal": "Kodar *object* med hänsyn till kodarens aktuella tillstånd och returnerar det kodade objektet. Om detta är det sista anropet till :meth:`encode` måste *final* vara sant (standardvärdet är falskt).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:2df89e3eba47e18580ff4858d45ad435:l:sv",
+    "source": "Reset the encoder to the initial state. The output is discarded: call ``.encode(object, final=True)``, passing an empty byte or text string if necessary, to reset the encoder and to get the output.",
+    "previous": "Återställ kodaren till det ursprungliga tillståndet. Utdata kastas: anropa ``.encode(object, final=True)``, och skicka en tom byte- eller textsträng om det behövs, för att återställa kodaren och få utdata.",
+    "proposal": "Återställ kodaren till det ursprungliga tillståndet. Utdata kastas: anropa ``.encode(object, final=True)``, och skicka en tom byte- eller textsträng om det behövs, för att återställa kodaren och få utdata.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:68cfd6f1100055e609f33c7ce3a3f82b:l:sv",
+    "source": "Return the current state of the encoder which must be an integer. The implementation should make sure that ``0`` is the most common state. (States that are more complicated than integers can be converted into an integer by marshaling/pickling the state and encoding the bytes of the resulting string into an integer.)",
+    "previous": "Returnerar det aktuella tillståndet för kodaren som måste vara ett heltal. Implementationen bör se till att ```0`` är det vanligaste tillståndet. (Tillstånd som är mer komplicerade än heltal kan konverteras till ett heltal genom att marshala/pickla tillståndet och koda bytena i den resulterande strängen till ett heltal)",
+    "proposal": "Returnera kodarens aktuella tillstånd, som måste vara ett heltal. Implementeringen bör se till att ``0`` är det vanligaste tillståndet. Tillstånd som är mer komplicerade än heltal kan konverteras till heltal genom att serialisera tillståndet med marshal eller pickle och koda den resulterande strängens bytes till ett heltal.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:6ed295c22f05974bb17216df6b570a4f:l:sv",
+    "source": "Set the state of the encoder to *state*. *state* must be an encoder state returned by :meth:`getstate`.",
+    "previous": "Ställ in kodarens tillstånd till *state*. *state* måste vara ett kodartillstånd som returneras av :meth:`getstate`.",
+    "proposal": "Ställ in kodarens tillstånd till *state*. *state* måste vara ett kodartillstånd som returneras av :meth:`getstate`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:6eaea5e4a9e438cdfbae272928c27309:l:sv",
+    "source": "IncrementalDecoder Objects",
+    "previous": "IncrementalDecoder Objekt",
+    "proposal": "IncrementalDecoder-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:4c910fc3bf86d0fb804a76d476e3f5e9:l:sv",
+    "source": "The :class:`IncrementalDecoder` class is used for decoding an input in multiple steps. It defines the following methods which every incremental decoder must define in order to be compatible with the Python codec registry.",
+    "previous": "Klassen :class:`IncrementalDecoder` används för att avkoda en indata i flera steg. Den definierar följande metoder som varje inkrementell avkodare måste definiera för att vara kompatibel med Pythons kodek-register.",
+    "proposal": "Klassen :class:`IncrementalDecoder` används för att avkoda en indata i flera steg. Den definierar följande metoder som varje inkrementell avkodare måste definiera för att vara kompatibel med Pythons kodek-register.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:a67b7062f0713630ad18b9afafe46445:l:sv",
+    "source": "Constructor for an :class:`IncrementalDecoder` instance.",
+    "previous": "Konstruktör för en instans av :class:`IncrementalDecoder`.",
+    "proposal": "Konstruktör för en instans av :class:`IncrementalDecoder`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:29929a8e815c9297e13548405a21bb29:l:sv",
+    "source": "All incremental decoders must provide this constructor interface. They are free to add additional keyword arguments, but only the ones defined here are used by the Python codec registry.",
+    "previous": "Alla inkrementella avkodare måste tillhandahålla detta konstruktörsgränssnitt. Det står dem fritt att lägga till ytterligare nyckelordsargument, men endast de som definieras här används av Pythons kodek-register.",
+    "proposal": "Alla inkrementella avkodare måste tillhandahålla detta konstruktörsgränssnitt. Det står dem fritt att lägga till ytterligare nyckelordsargument, men endast de som definieras här används av Pythons kodek-register.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:709564fa0ac441a972c7dd2a7f9f9720:l:sv",
+    "source": "The :class:`IncrementalDecoder` may implement different error handling schemes by providing the *errors* keyword argument. See :ref:`error-handlers` for possible values.",
+    "previous": ":class:`IncrementalDecoder` kan implementera olika felhanteringssystem genom att tillhandahålla nyckelordsargumentet *errors*. Se :ref:`error-handlers` för möjliga värden.",
+    "proposal": ":class:`IncrementalDecoder` kan implementera olika felhanteringssystem genom att tillhandahålla nyckelordsargumentet *errors*. Se :ref:`error-handlers` för möjliga värden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:5fd47d5fcdd7955b108d6172abd4e6b4:l:sv",
+    "source": "The *errors* argument will be assigned to an attribute of the same name. Assigning to this attribute makes it possible to switch between different error handling strategies during the lifetime of the :class:`IncrementalDecoder` object.",
+    "previous": "Argumentet *errors* kommer att tilldelas ett attribut med samma namn. Genom att tilldela detta attribut blir det möjligt att växla mellan olika felhanteringsstrategier under :class:`IncrementalDecoder`-objektets livstid.",
+    "proposal": "Argumentet *errors* kommer att tilldelas ett attribut med samma namn. Genom att tilldela detta attribut blir det möjligt att växla mellan olika felhanteringsstrategier under :class:`IncrementalDecoder`-objektets livstid.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:8aa062df45254f906c71a79108192047:l:sv",
+    "source": "Decodes *object* (taking the current state of the decoder into account) and returns the resulting decoded object. If this is the last call to :meth:`decode` *final* must be true (the default is false). If *final* is true the decoder must decode the input completely and must flush all buffers. If this isn't possible (e.g. because of incomplete byte sequences at the end of the input) it must initiate error handling just like in the stateless case (which might raise an exception).",
+    "previous": "Avkodar *objekt* (med hänsyn tagen till avkodarens aktuella tillstånd) och returnerar det avkodade objektet. Om detta är det sista anropet till :meth:`decode` måste *final* vara true (standardvärdet är false). Om *final* är true måste avkodaren avkoda indata helt och hållet och tömma alla buffertar. Om detta inte är möjligt (t.ex. på grund av ofullständiga byte-sekvenser i slutet av indata) måste den initiera felhantering precis som i det statslösa fallet (vilket kan leda till ett undantag).",
+    "proposal": "Avkodar *object* med hänsyn till avkodarens aktuella tillstånd och returnerar det avkodade objektet. Om detta är det sista anropet till :meth:`decode` måste *final* vara sant (standardvärdet är falskt). Om *final* är sant måste avkodaren avkoda alla indata och tömma alla buffertar. Om det inte är möjligt, till exempel på grund av ofullständiga bytes-sekvenser i slutet av indata, måste den inleda felhantering precis som i det tillståndslösa fallet, vilket kan utlösa ett undantag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:9b8e64728ec707ddd4c84319d273c3f2:l:sv",
+    "source": "Reset the decoder to the initial state.",
+    "previous": "Återställer dekodern till utgångsläget.",
+    "proposal": "Återställ avkodaren till det ursprungliga tillståndet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:a8525cfbb83066d0e26a0b7fc7d74df9:l:sv",
+    "source": "Return the current state of the decoder. This must be a tuple with two items, the first must be the buffer containing the still undecoded input. The second must be an integer and can be additional state info. (The implementation should make sure that ``0`` is the most common additional state info.) If this additional state info is ``0`` it must be possible to set the decoder to the state which has no input buffered and ``0`` as the additional state info, so that feeding the previously buffered input to the decoder returns it to the previous state without producing any output. (Additional state info that is more complicated than integers can be converted into an integer by marshaling/pickling the info and encoding the bytes of the resulting string into an integer.)",
+    "previous": "Returnerar avkodarens aktuella tillstånd. Detta måste vara en tupel med två poster, den första måste vara bufferten som innehåller den fortfarande oavkodade inmatningen. Den andra måste vara ett heltal och kan vara ytterligare tillståndsinformation. (Implementationen bör se till att ``0`` är den vanligaste ytterligare tillståndsinformationen) Om denna ytterligare tillståndsinformation är ``0`` måste det vara möjligt att ställa in avkodaren till det tillstånd som inte har någon buffrad indata och ``0`` som ytterligare tillståndsinformation, så att matning av den tidigare buffrade indata till avkodaren återför den till föregående tillstånd utan att producera någon utdata. (Ytterligare tillståndsinformation som är mer komplicerad än heltal kan konverteras till ett heltal genom att marshala/pickla informationen och koda bytena i den resulterande strängen till ett heltal)",
+    "proposal": "Returnera avkodarens aktuella tillstånd. Det måste vara en tupel med två poster. Den första måste vara bufferten med ännu oavkodade indata. Den andra måste vara ett heltal och kan innehålla ytterligare tillståndsinformation. Implementeringen bör se till att ``0`` är den vanligaste ytterligare tillståndsinformationen. Om denna information är ``0`` måste det gå att ställa in avkodaren på tillståndet utan buffrade indata och med ``0`` som ytterligare tillståndsinformation, så att avkodaren återgår till det tidigare tillståndet utan att producera utdata när de tidigare buffrade indata matas in. Ytterligare tillståndsinformation som är mer komplicerad än heltal kan konverteras till ett heltal genom att serialisera informationen med marshal eller pickle och koda den resulterande strängens bytes till ett heltal.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:7db11118ead530b12d295a0dcd0f2173:l:sv",
+    "source": "Set the state of the decoder to *state*. *state* must be a decoder state returned by :meth:`getstate`.",
+    "previous": "Ställ in avkodarens tillstånd till *state*. *state* måste vara ett avkodartillstånd som returneras av :meth:`getstate`.",
+    "proposal": "Ställ in avkodarens tillstånd till *state*. *state* måste vara ett avkodartillstånd som returneras av :meth:`getstate`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:1578efec15bed197ff2634f301513dc6:l:sv",
+    "source": "Stream Encoding and Decoding",
+    "previous": "Kodning och avkodning av strömmar",
+    "proposal": "Kodning och avkodning av strömmar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:58b9491394173651454f15fff725b130:l:sv",
+    "source": "The :class:`StreamWriter` and :class:`StreamReader` classes provide generic working interfaces which can be used to implement new encoding submodules very easily. See :mod:`!encodings.utf_8` for an example of how this is done.",
+    "previous": "Klasserna :class:`StreamWriter` och :class:`StreamReader` tillhandahåller generiska arbetsgränssnitt som kan användas för att implementera nya kodningsundermoduler mycket enkelt. Se :mod:`!encodings.utf_8` för ett exempel på hur detta görs.",
+    "proposal": "Klasserna :class:`StreamWriter` och :class:`StreamReader` tillhandahåller generiska arbetsgränssnitt som kan användas för att implementera nya kodningsundermoduler mycket enkelt. Se :mod:`!encodings.utf_8` för ett exempel på hur detta görs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:621628d815742d6b5a76d840c7ad0c88:l:sv",
+    "source": "StreamWriter Objects",
+    "previous": "StreamWriter-objekt",
+    "proposal": "StreamWriter-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:a08526e984656342674b39405cce0e40:l:sv",
+    "source": "The :class:`StreamWriter` class is a subclass of :class:`Codec` and defines the following methods which every stream writer must define in order to be compatible with the Python codec registry.",
+    "previous": "Klassen :class:`StreamWriter` är en underklass till :class:`Kodek` och definierar följande metoder som alla streamwriters måste definiera för att vara kompatibla med Pythons kodek-register.",
+    "proposal": "Klassen :class:`StreamWriter` är en underklass till :class:`Kodek` och definierar följande metoder som alla streamwriters måste definiera för att vara kompatibla med Pythons kodek-register.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:3b42184ca22a1c5aa05779b58660000d:l:sv",
+    "source": "Constructor for a :class:`StreamWriter` instance.",
+    "previous": "Konstruktör för en :class:`StreamWriter`-instans.",
+    "proposal": "Konstruktör för en :class:`StreamWriter`-instans.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:38c2fd0292859583fea76cfb9f5fc68b:l:sv",
+    "source": "All stream writers must provide this constructor interface. They are free to add additional keyword arguments, but only the ones defined here are used by the Python codec registry.",
+    "previous": "Alla strömskrivare måste tillhandahålla detta konstruktörsgränssnitt. De är fria att lägga till ytterligare nyckelordsargument, men endast de som definieras här används av Pythons kodek-register.",
+    "proposal": "Alla strömskrivare måste tillhandahålla detta konstruktörsgränssnitt. De är fria att lägga till ytterligare nyckelordsargument, men endast de som definieras här används av Pythons kodek-register.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:e3abfdc8628e27a9c044ed61cfc3449a:l:sv",
+    "source": "The *stream* argument must be a file-like object open for writing text or binary data, as appropriate for the specific codec.",
+    "previous": "Argumentet *stream* måste vara ett filliknande objekt som är öppet för att skriva text eller binära data, beroende på vad som är lämpligt för den specifika kodeken.",
+    "proposal": "Argumentet *stream* måste vara ett filliknande objekt som är öppet för att skriva text eller binära data, beroende på vad som är lämpligt för den specifika kodeken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:68a6ecf6aaf83b7d35990230fe13986f:l:sv",
+    "source": "The :class:`StreamWriter` may implement different error handling schemes by providing the *errors* keyword argument. See :ref:`error-handlers` for the standard error handlers the underlying stream codec may support.",
+    "previous": "Klassen :class:`StreamWriter` kan implementera olika felhanteringssystem genom att tillhandahålla nyckelordsargumentet *errors*. Se :ref:`error-handlers` för de standardfelhanterare som den underliggande stream-kodek kan stödja.",
+    "proposal": "Klassen :class:`StreamWriter` kan implementera olika felhanteringssystem genom att tillhandahålla nyckelordsargumentet *errors*. Se :ref:`error-handlers` för de standardfelhanterare som den underliggande kodek för strömmen kan stödja.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:8ea4d8cff3ca362cbd97fc1112d08b86:l:sv",
+    "source": "The *errors* argument will be assigned to an attribute of the same name. Assigning to this attribute makes it possible to switch between different error handling strategies during the lifetime of the :class:`StreamWriter` object.",
+    "previous": "Argumentet *errors* kommer att tilldelas ett attribut med samma namn. Genom att tilldela detta attribut blir det möjligt att växla mellan olika felhanteringsstrategier under :class:`StreamWriter`-objektets livstid.",
+    "proposal": "Argumentet *errors* kommer att tilldelas ett attribut med samma namn. Genom att tilldela detta attribut blir det möjligt att växla mellan olika felhanteringsstrategier under :class:`StreamWriter`-objektets livstid.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:0613c6d3d921e000f714aed1f2458d90:l:sv",
+    "source": "Writes the object's contents encoded to the stream.",
+    "previous": "Skriver objektets innehåll kodat till strömmen.",
+    "proposal": "Skriver objektets innehåll kodat till strömmen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:5036dc1a3cb487f60bf1da04896658c3:l:sv",
+    "source": "Writes the concatenated iterable of strings to the stream (possibly by reusing the :meth:`write` method). Infinite or very large iterables are not supported. The standard bytes-to-bytes codecs do not support this method.",
+    "previous": "Skriver den konkatenerade iterationen av strängar till strömmen (eventuellt genom att återanvända metoden :meth:`write`). Oändliga eller mycket stora iterabler stöds inte. De vanliga bytes-till-bytes-kodekerna stöder inte denna metod.",
+    "proposal": "Skriver de sammanfogade strängarna från den itererbara samlingen till strömmen, eventuellt genom att återanvända metoden :meth:`write`. Oändliga eller mycket stora itererbara samlingar stöds inte. De vanliga kodekarna för bytes till bytes stöder inte metoden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:13982fb4c4b19ad834196bc15df2669b:l:sv",
+    "source": "Resets the codec buffers used for keeping internal state.",
+    "previous": "Återställer kodek-buffertarna som används för att hålla internt tillstånd.",
+    "proposal": "Återställer kodek-buffertarna som används för att hålla internt tillstånd.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:588217d7def8f5caaae5ed7a726a8232:l:sv",
+    "source": "Calling this method should ensure that the data on the output is put into a clean state that allows appending of new fresh data without having to rescan the whole stream to recover state.",
+    "previous": "Genom att anropa den här metoden kan man säkerställa att data på utdatasidan försätts i ett rent tillstånd som gör det möjligt att lägga till nya data utan att behöva skanna om hela flödet till ett återställt tillstånd.",
+    "proposal": "Anrop av metoden bör försätta utdata i ett rent tillstånd så att nya data kan läggas till utan att hela strömmen behöver läsas igen för att återställa tillståndet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:be7bdfe36aace38c957491eb6f3c2ded:l:sv",
+    "source": "In addition to the above methods, the :class:`StreamWriter` must also inherit all other methods and attributes from the underlying stream.",
+    "previous": "Förutom ovanstående metoder måste :class:`StreamWriter` också ärva alla andra metoder och attribut från den underliggande strömmen.",
+    "proposal": "Förutom ovanstående metoder måste :class:`StreamWriter` också ärva alla andra metoder och attribut från den underliggande strömmen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:72f7d8b055599b04fd3e7e0d49378683:l:sv",
+    "source": "StreamReader Objects",
+    "previous": "StreamReader-objekt",
+    "proposal": "StreamReader-objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:3a9bbcc46207dabca8602152e81500d5:l:sv",
+    "source": "The :class:`StreamReader` class is a subclass of :class:`Codec` and defines the following methods which every stream reader must define in order to be compatible with the Python codec registry.",
+    "previous": "Klassen :class:`StreamReader` är en underklass till :class:`Kodek` och definierar följande metoder som varje strömläsare måste definiera för att vara kompatibel med Pythons kodek-register.",
+    "proposal": "Klassen :class:`StreamReader` är en underklass till :class:`Kodek` och definierar följande metoder som varje strömläsare måste definiera för att vara kompatibel med Pythons kodek-register.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:b9215f7b659b2b7aeb03081f9784053a:l:sv",
+    "source": "Constructor for a :class:`StreamReader` instance.",
+    "previous": "Konstruktor för en :class:`StreamReader`-instans.",
+    "proposal": "Konstruktor för en :class:`StreamReader`-instans.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:7adc54414bcbc5a0a0d04dac92703672:l:sv",
+    "source": "All stream readers must provide this constructor interface. They are free to add additional keyword arguments, but only the ones defined here are used by the Python codec registry.",
+    "previous": "Alla strömläsare måste tillhandahålla detta konstruktörsgränssnitt. De är fria att lägga till ytterligare nyckelordsargument, men endast de som definieras här används av Pythons kodek-register.",
+    "proposal": "Alla strömläsare måste tillhandahålla detta konstruktörsgränssnitt. De är fria att lägga till ytterligare nyckelordsargument, men endast de som definieras här används av Pythons kodek-register.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:77159d32ffa1d1e92bd7afec22f155b0:l:sv",
+    "source": "The *stream* argument must be a file-like object open for reading text or binary data, as appropriate for the specific codec.",
+    "previous": "Argumentet *stream* måste vara ett filliknande objekt som är öppet för läsning av text eller binära data, beroende på vad som är lämpligt för den specifika kodeken.",
+    "proposal": "Argumentet *stream* måste vara ett filliknande objekt som är öppet för läsning av text eller binära data, beroende på vad som är lämpligt för den specifika kodeken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:f39f705b4318b5407da745717448c73e:l:sv",
+    "source": "The :class:`StreamReader` may implement different error handling schemes by providing the *errors* keyword argument. See :ref:`error-handlers` for the standard error handlers the underlying stream codec may support.",
+    "previous": "Klassen :class:`StreamReader` kan implementera olika felhanteringssystem genom att tillhandahålla nyckelordsargumentet *errors*. Se :ref:`error-handlers` för de standardfelhanterare som den underliggande stream-kodek kan stödja.",
+    "proposal": "Klassen :class:`StreamReader` kan implementera olika felhanteringssystem genom att tillhandahålla nyckelordsargumentet *errors*. Se :ref:`error-handlers` för de standardfelhanterare som den underliggande kodek för strömmen kan stödja.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:37c303354332c43907c0b0d6035903ef:l:sv",
+    "source": "The *errors* argument will be assigned to an attribute of the same name. Assigning to this attribute makes it possible to switch between different error handling strategies during the lifetime of the :class:`StreamReader` object.",
+    "previous": "Argumentet *errors* kommer att tilldelas ett attribut med samma namn. Genom att tilldela detta attribut blir det möjligt att växla mellan olika felhanteringsstrategier under :class:`StreamReader`-objektets livstid.",
+    "proposal": "Argumentet *errors* kommer att tilldelas ett attribut med samma namn. Genom att tilldela detta attribut blir det möjligt att växla mellan olika felhanteringsstrategier under :class:`StreamReader`-objektets livstid.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:0b3f93f134272f6e22db2552d36ac82c:l:sv",
+    "source": "The set of allowed values for the *errors* argument can be extended with :func:`register_error`.",
+    "previous": "Uppsättningen av tillåtna värden för argumentet *errors* kan utökas med :func:`register_error`.",
+    "proposal": "Uppsättningen av tillåtna värden för argumentet *errors* kan utökas med :func:`register_error`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:f17b5594d61f9bf2b513aa49076fa024:l:sv",
+    "source": "Decodes data from the stream and returns the resulting object.",
+    "previous": "Avkodar data från strömmen och returnerar det resulterande objektet.",
+    "proposal": "Avkodar data från strömmen och returnerar det resulterande objektet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:54519ccb8af8c3633e5a8ef105b6b3e4:l:sv",
+    "source": "The *chars* argument indicates the number of decoded code points or bytes to return. The :func:`read` method will never return more data than requested, but it might return less, if there is not enough available.",
+    "previous": "Argumentet *chars* anger antalet avkodade kodpunkter eller byte som ska returneras. Metoden :func:`read` kommer aldrig att returnera mer data än vad som begärts, men den kan returnera mindre om det inte finns tillräckligt med data tillgängligt.",
+    "proposal": "Argumentet *chars* anger antalet avkodade kodpunkter eller byte som ska returneras. Metoden :func:`read` kommer aldrig att returnera mer data än vad som begärts, men den kan returnera mindre om det inte finns tillräckligt med data tillgängligt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--codecs:s:3249d7d5fb788eeb8ae302b467bad538:l:sv",
+    "source": "The *size* argument indicates the approximate maximum number of encoded bytes or code points to read for decoding. The decoder can modify this setting as appropriate. The default value -1 indicates to read and decode as much as possible. This parameter is intended to prevent having to decode huge files in one step.",
+    "previous": "Argumentet *size* anger det ungefärliga maximala antalet kodade bytes eller kodpunkter som ska läsas för avkodning. Avkodaren kan ändra denna inställning på lämpligt sätt. Standardvärdet -1 anger att så mycket som möjligt ska läsas och avkodas. Denna parameter är avsedd att förhindra att stora filer måste avkodas i ett steg.",
+    "proposal": "Argumentet *size* anger det ungefärliga maximala antalet kodade bytes eller kodpunkter som ska läsas för avkodning. Avkodaren kan ändra denna inställning på lämpligt sätt. Standardvärdet -1 anger att så mycket som möjligt ska läsas och avkodas. Denna parameter är avsedd att förhindra att stora filer måste avkodas i ett steg.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
