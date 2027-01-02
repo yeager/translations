@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:c64d014bdccfc921c4daec9883be39d6:l:sv",
+    "source": "Complete and write out a frame. Future data provided to :meth:`~.compress` will be written into a new frame and *cannot* reference past data.",
+    "previous": "Komplettera och skriv ut en ram. Framtida data som tillhandahålls till :meth:`~.compress` kommer att skrivas in i en ny ram och *kan* inte referera till tidigare data.",
+    "proposal": "Slutför och skriv ut en ram. Framtida data som skickas till :meth:`~.compress` skrivs i en ny ram och *kan inte* referera till tidigare data.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:ff748e36cbaf1157d6497283908765cc:l:sv",
+    "source": "The last mode passed to either :meth:`~.compress` or :meth:`~.flush`. The value can be one of :attr:`~.CONTINUE`, :attr:`~.FLUSH_BLOCK`, or :attr:`~.FLUSH_FRAME`. The initial value is :attr:`~.FLUSH_FRAME`, signifying that the compressor is at the start of a new frame.",
+    "previous": "Det sista läget som skickades till antingen :meth:`~.compress` eller :meth:`~.flush`. Värdet kan vara ett av :attr:`~.CONTINUE`, :attr:`~.FLUSH_BLOCK` eller :attr:`~.FLUSH_FRAME`. Initialvärdet är :attr:`~.FLUSH_FRAME`, vilket betyder att kompressorn är i början av en ny bildruta.",
+    "proposal": "Det senaste läget som skickades till :meth:`~.compress` eller :meth:`~.flush`. Värdet kan vara :attr:`~.CONTINUE`, :attr:`~.FLUSH_BLOCK` eller :attr:`~.FLUSH_FRAME`. Startvärdet är :attr:`~.FLUSH_FRAME`, vilket anger att kompressorn befinner sig i början av en ny ram.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:93056e91639125fa3b9123a58b578836:l:sv",
+    "source": "Create a decompressor object, which can be used to decompress data incrementally.",
+    "previous": "Skapa ett dekompressorobjekt som kan användas för att dekomprimera data stegvis.",
+    "proposal": "Skapa ett dekompressorobjekt som kan användas för att dekomprimera data stegvis.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:2fef76f8fcecf52c9ff2e1241f8df818:l:sv",
+    "source": "For a more convenient way of decompressing an entire compressed stream at once, see the module-level function :func:`decompress`.",
+    "previous": "För ett mer bekvämt sätt att dekomprimera en hel komprimerad ström på en gång, se modulen :func:`decompress`.",
+    "proposal": "För ett smidigare sätt att dekomprimera en hel komprimerad ström på en gång, se funktionen :func:`decompress` på modulnivå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:a7e5e4c4f5c15f88145dbc448cb44166:l:sv",
+    "source": "This class does not transparently handle inputs containing multiple compressed frames, unlike the :func:`decompress` function and :class:`ZstdFile` class. To decompress a multi-frame input, you should use :func:`decompress`, :class:`ZstdFile` if working with a :term:`file object`, or multiple :class:`!ZstdDecompressor` instances.",
+    "previous": "Till skillnad från :func:`decompress`-funktionen och :class:`ZstdFile`-klassen hanterar den här klassen inte inmatningar som innehåller flera komprimerade bildrutor på ett transparent sätt. För att dekomprimera en inmatning med flera bildrutor bör du använda :func:`decompress`, :class:`ZstdFile` om du arbetar med ett :term:`file-objekt`, eller flera :class:`!ZstdDecompressor`-instanser.",
+    "proposal": "Till skillnad från funktionen :func:`decompress` och klassen :class:`ZstdFile` hanterar denna klass inte indata med flera komprimerade ramar automatiskt. För att dekomprimera indata med flera ramar bör du använda :func:`decompress`, :class:`ZstdFile` om du arbetar med ett :term:`filobjekt <file object>`, eller flera :class:`!ZstdDecompressor`-instanser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:4572eb31333e2fb0301b3a7f51465508:l:sv",
+    "source": "Decompress *data* (a :term:`bytes-like object`), returning uncompressed data as bytes. Some of *data* may be buffered internally, for use in later calls to :meth:`!decompress`. The returned data should be concatenated with the output of any previous calls to :meth:`!decompress`.",
+    "previous": "Dekomprimerar *data* (ett :term:`bytesliknande objekt`) och returnerar okomprimerad data som bytes. En del av *data* kan buffras internt, för användning i senare anrop till :meth:`!decompress`. Den returnerade datan bör sammanfogas med resultatet från eventuella tidigare anrop till :meth:`!decompress`.",
+    "proposal": "Dekomprimerar *data* (ett :term:`bytesliknande objekt`) och returnerar okomprimerad data som bytes. En del av *data* kan buffras internt, för användning i senare anrop till :meth:`!decompress`. Den returnerade datan bör sammanfogas med resultatet från eventuella tidigare anrop till :meth:`!decompress`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:ffc43f91653b431615b526e736c44912:l:sv",
+    "source": "If all of the input data was decompressed and returned (either because this was less than *max_length* bytes, or because *max_length* was negative), the :attr:`~.needs_input` attribute will be set to ``True``.",
+    "previous": "Om alla indata dekomprimerades och returnerades (antingen för att de var mindre än *max_length* bytes eller för att *max_length* var negativ), kommer attributet :attr:`~.needs_input` att sättas till ``True``.",
+    "proposal": "Om alla indata dekomprimerades och returnerades (antingen för att de var mindre än *max_length* bytes eller för att *max_length* var negativ), kommer attributet :attr:`~.needs_input` att sättas till ``True``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:8e3f390e9836b7589eacc1f53ec3779c:l:sv",
+    "source": "``True`` if the end-of-stream marker has been reached.",
+    "previous": "``True`` om markören för slutet av flödet har nåtts.",
+    "proposal": "``True`` om markören för slutet av flödet har nåtts.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:e0fcc9bc16a7190d300adb413ad14d34:l:sv",
+    "source": "Data found after the end of the compressed stream.",
+    "previous": "Data som hittas efter slutet av den komprimerade strömmen.",
+    "proposal": "Data som hittas efter slutet av den komprimerade strömmen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:5553869daf43182aa4af22ce50339e97:l:sv",
+    "source": "Before the end of the stream is reached, this will be ``b''``.",
+    "previous": "Innan slutet av strömmen nås kommer detta att vara ``b''``.",
+    "proposal": "Innan slutet av strömmen nås kommer detta att vara ``b''``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:0d4faaeca6dd49c1a58d791fd93337d2:l:sv",
+    "source": "``False`` if the :meth:`.decompress` method can provide more decompressed data before requiring new compressed input.",
+    "previous": "``False`` om metoden :meth:`.decompress`` kan tillhandahålla mer dekomprimerad data innan den kräver ny komprimerad inmatning.",
+    "proposal": "``False`` om metoden :meth:`.decompress`` kan tillhandahålla mer dekomprimerad data innan den kräver ny komprimerad inmatning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:5e45392c386be50b0bb83a166cebb6bc:l:sv",
+    "source": "Zstandard dictionaries",
+    "previous": "Zstandard-ordböcker",
+    "proposal": "Zstandard-ordböcker",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:f0b68cddaac1b36fb95c93dadf2fe164:l:sv",
+    "source": "Train a Zstandard dictionary, returning a :class:`ZstdDict` instance. Zstandard dictionaries enable more efficient compression of smaller sizes of data, which is traditionally difficult to compress due to less repetition. If you are compressing multiple similar groups of data (such as similar files), Zstandard dictionaries can improve compression ratios and speed significantly.",
+    "previous": "Tränar en Zstandard-ordbok och returnerar en instans av :class:`ZstdDict`. Zstandard-ordböcker möjliggör effektivare komprimering av mindre datastorlekar, som traditionellt är svåra att komprimera på grund av mindre upprepning. Om du komprimerar flera liknande datagrupper (t.ex. liknande filer) kan Zstandard-ordböcker förbättra komprimeringsgraden och hastigheten avsevärt.",
+    "proposal": "Träna en Zstandard-ordbok och returnera en :class:`ZstdDict`-instans. Zstandard-ordböcker möjliggör effektivare komprimering av små datamängder, som traditionellt är svåra att komprimera eftersom de innehåller färre upprepningar. Om du komprimerar flera liknande datamängder, till exempel liknande filer, kan Zstandard-ordböcker förbättra både komprimeringsförhållandet och hastigheten avsevärt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:7b72017237f4261d6b27fa29be3da2bc:l:sv",
+    "source": "The *samples* argument (an iterable of :class:`bytes` objects), is the population of samples used to train the Zstandard dictionary.",
+    "previous": "Argumentet *samples* (en iterabel av :class:`bytes`-objekt) är den population av prover som används för att träna Zstandard-ordboken.",
+    "proposal": "Argumentet *samples* (en iterabel av :class:`bytes`-objekt) är den population av prover som används för att träna Zstandard-ordboken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:34e9a0719a9f5a8592589a9eb0f9b5af:l:sv",
+    "source": "The *dict_size* argument, an integer, is the maximum size (in bytes) the Zstandard dictionary should be. The Zstandard documentation suggests an absolute maximum of no more than 100 KB, but the maximum can often be smaller depending on the data. Larger dictionaries generally slow down compression, but improve compression ratios. Smaller dictionaries lead to faster compression, but reduce the compression ratio.",
+    "previous": "Argumentet *dict_size*, ett heltal, är den maximala storleken (i byte) som Zstandard-ordboken ska ha. I Zstandard-dokumentationen föreslås en absolut maxstorlek på högst 100 KB, men maxstorleken kan ofta vara mindre beroende på data. Större ordböcker gör i allmänhet komprimeringen långsammare, men förbättrar komprimeringsgraden. Mindre ordlistor leder till snabbare komprimering, men minskar komprimeringsgraden.",
+    "proposal": "Argumentet *dict_size*, ett heltal, är den maximala storleken (i byte) som Zstandard-ordboken ska ha. I Zstandard-dokumentationen föreslås en absolut maxstorlek på högst 100 KB, men maxstorleken kan ofta vara mindre beroende på data. Större ordböcker gör i allmänhet komprimeringen långsammare, men förbättrar komprimeringsgraden. Mindre ordlistor leder till snabbare komprimering, men minskar komprimeringsgraden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:8ad535ceded8f5482e46ec8813d3795d:l:sv",
+    "source": "An advanced function for converting a \"raw content\" Zstandard dictionary into a regular Zstandard dictionary. \"Raw content\" dictionaries are a sequence of bytes that do not need to follow the structure of a normal Zstandard dictionary.",
+    "previous": "En avancerad funktion för att konvertera en Zstandard-ordbok med \"rått innehåll\" till en vanlig Zstandard-ordbok. ordböcker med \"obearbetat innehåll\" är en sekvens av bytes som inte behöver följa strukturen för en vanlig Zstandard-ordbok.",
+    "proposal": "En avancerad funktion för att konvertera en Zstandard-ordbok med ”rått innehåll” till en vanlig Zstandard-ordbok. Ordböcker med rått innehåll är en sekvens av byte som inte behöver följa strukturen för en vanlig Zstandard-ordbok.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:8cb69bcb54956f804c2cd6c3010ad8cb:l:sv",
+    "source": "The *zstd_dict* argument is a :class:`ZstdDict` instance with the :attr:`~ZstdDict.dict_content` containing the raw dictionary contents.",
+    "previous": "Argumentet *zstd_dict* är en instans av :class:`ZstdDict` med :attr:`~ZstdDict.dict_content` som innehåller det råa innehållet i ordboken.",
+    "proposal": "Argumentet *zstd_dict* är en instans av :class:`ZstdDict` med :attr:`~ZstdDict.dict_content` som innehåller det råa innehållet i ordboken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:04780501d29b896e580ad61ac3640674:l:sv",
+    "source": "The *samples* argument (an iterable of :class:`bytes` objects), contains sample data for generating the Zstandard dictionary.",
+    "previous": "Argumentet *samples* (en iterabel av :class:`bytes`-objekt) innehåller exempeldata för generering av Zstandard-ordboken.",
+    "proposal": "Argumentet *samples* (en iterabel av :class:`bytes`-objekt) innehåller exempeldata för generering av Zstandard-ordboken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:26feb8aaaf8127afaf154ff26861dd5d:l:sv",
+    "source": "The *dict_size* argument, an integer, is the maximum size (in bytes) the Zstandard dictionary should be. See :func:`train_dict` for suggestions on the maximum dictionary size.",
+    "previous": "Argumentet *dict_size*, ett heltal, är den maximala storleken (i byte) som Zstandard-ordboken ska ha. Se :func:`train_dict` för förslag på den maximala ordboksstorleken.",
+    "proposal": "Argumentet *dict_size*, ett heltal, är den maximala storleken (i byte) som Zstandard-ordboken ska ha. Se :func:`train_dict` för förslag på den maximala ordboksstorleken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:a5f54a57a792e75d807729e47746e60d:l:sv",
+    "source": "The *level* argument (an integer) is the compression level expected to be passed to the compressors using this dictionary. The dictionary information varies for each compression level, so tuning for the proper compression level can make compression more efficient.",
+    "previous": "Argumentet *level* (ett heltal) är den komprimeringsnivå som förväntas skickas till kompressorerna med hjälp av denna ordbok. Informationen i ordlistan varierar för varje komprimeringsnivå, så om du ställer in rätt komprimeringsnivå kan komprimeringen bli effektivare.",
+    "proposal": "Argumentet *level* (ett heltal) är den komprimeringsnivå som förväntas användas av kompressorerna som nyttjar denna ordbok. Informationen i ordboken varierar med komprimeringsnivån, så komprimeringen kan bli effektivare om rätt nivå anges.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:f76a175de28235f3907ce78e878c881d:l:sv",
+    "source": "A wrapper around Zstandard dictionaries. Dictionaries can be used to improve the compression of many small chunks of data. Use :func:`train_dict` if you need to train a new dictionary from sample data.",
+    "previous": "Ett omslag runt Zstandard-ordböcker. Ordböcker kan användas för att förbättra komprimeringen av många små bitar av data. Använd :func:`train_dict` om du behöver träna en ny ordbok från exempeldata.",
+    "proposal": "Ett hölje runt Zstandard-ordböcker. Ordböcker kan förbättra komprimeringen av många små datamängder. Använd :func:`train_dict` om du behöver träna en ny ordbok från exempeldata.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:b0eaee7f09a5d9e341d0275b0b4a0a24:l:sv",
+    "source": "The *dict_content* argument (a :term:`bytes-like object`), is the already trained dictionary information.",
+    "previous": "Argumentet *dict_content* (ett :term:`bytesliknande objekt`) är den redan utbildade ordboksinformationen.",
+    "proposal": "Argumentet *dict_content* (ett :term:`bytesliknande objekt <bytes-like object>`) innehåller informationen i den redan tränade ordboken.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:8a386371cd8204ee955e64d364813cb7:l:sv",
+    "source": "The *is_raw* argument, a boolean, is an advanced parameter controlling the meaning of *dict_content*. ``True`` means *dict_content* is a \"raw content\" dictionary, without any format restrictions. ``False`` means *dict_content* is an ordinary Zstandard dictionary, created from Zstandard functions, for example, :func:`train_dict` or the external :program:`zstd` CLI.",
+    "previous": "Argumentet *is_raw*, ett boolean, är en avancerad parameter som styr betydelsen av *dict_content*. ``True`` betyder att *dict_content* är en ordbok med \"rått innehåll\", utan några formatbegränsningar. ``False`` betyder att *dict_content* är en vanlig Zstandard-ordbok, skapad från Zstandard-funktioner, till exempel :func:`train_dict` eller det externa :program:`zstd` CLI.",
+    "proposal": "Argumentet *is_raw*, ett booleskt värde, är en avancerad parameter som styr betydelsen av *dict_content*. ``True`` betyder att *dict_content* är en ordbok med ”rått innehåll” utan formatbegränsningar. ``False`` betyder att *dict_content* är en vanlig Zstandard-ordbok som skapats med Zstandard-funktioner, till exempel :func:`train_dict` eller det externa kommandoradsverktyget :program:`zstd`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:754fd91ac13bb782d44757394b220262:l:sv",
+    "source": "When passing a :class:`!ZstdDict` to a function, the :attr:`!as_digested_dict` and :attr:`!as_undigested_dict` attributes can control how the dictionary is loaded by passing them as the ``zstd_dict`` argument, for example, ``compress(data, zstd_dict=zd.as_digested_dict)``. Digesting a dictionary is a costly operation that occurs when loading a Zstandard dictionary. When making multiple calls to compression or decompression, passing a digested dictionary will reduce the overhead of loading the dictionary.",
+    "previous": "När du skickar en :class:`!ZstdDict` till en funktion kan attributen :attr:`!as_digested_dict` och :attr:`!as_undigested_dict` styra hur ordboken laddas genom att skicka dem som argumentet ``zstd_dict``, till exempel ``compress(data, zstd_dict=zd.as_digested_dict)``. Att smälta en ordbok är en kostsam operation som sker när en Zstandard-ordbok laddas. När du gör flera anrop till komprimering eller dekomprimering minskar omkostnaderna för att ladda ordboken genom att skicka en digererad ordbok.",
+    "proposal": "När du skickar en :class:`!ZstdDict` till en funktion kan attributen :attr:`!as_digested_dict` och :attr:`!as_undigested_dict` styra hur ordboken laddas genom att skickas som argumentet ``zstd_dict``, till exempel ``compress(data, zstd_dict=zd.as_digested_dict)``. Att förbehandla en ordbok är en kostsam operation som sker när en Zstandard-ordbok laddas. Vid flera anrop till komprimering eller dekomprimering minskar laddningskostnaden om en förbehandlad ordbok skickas med.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:010e1686dbcec2b8e1e78b622ee79cbc:l:sv",
+    "source": "Difference for compression",
+    "previous": "Skillnad för komprimering",
+    "proposal": "Skillnad för komprimering",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:c8e623b8be4382b539195666e01a9f55:l:sv",
+    "source": "Digested dictionary",
+    "previous": "Digererad ordbok",
+    "proposal": "Förbehandlad ordbok",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:35d0712a8ec89388e7229e15805aec24:l:sv",
+    "source": "Undigested dictionary",
+    "previous": "Osmält ordbok",
+    "proposal": "Obearbetad ordbok",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:b1adfdb06ca5ddcd30dd9584309c6f49:l:sv",
+    "source": "Advanced parameters of the compressor which may be overridden by the dictionary's parameters",
+    "previous": "Avancerade parametrar för kompressorn som kan åsidosättas av ordbokens parametrar",
+    "proposal": "Avancerade parametrar för kompressorn som kan åsidosättas av ordbokens parametrar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:799d51e44df301b4d85f239510c8c721:l:sv",
+    "source": "``window_log``, ``hash_log``, ``chain_log``, ``search_log``, ``min_match``, ``target_length``, ``strategy``, ``enable_long_distance_matching``, ``ldm_hash_log``, ``ldm_min_match``, ``ldm_bucket_size_log``, ``ldm_hash_rate_log``, and some non-public parameters.",
+    "previous": "``window_log``, ``hash_log``, ``chain_log``, ``search_log``, ``min_match``, ``target_length``, ``strategy``, ``enable_long_distance_matching``, ``ldm_hash_log``, ``ldm_min_match``, ``ldm_bucket_size_log``, ``ldm_hash_rate_log`` och vissa icke-offentliga parametrar.",
+    "proposal": "``window_log``, ``hash_log``, ``chain_log``, ``search_log``, ``min_match``, ``target_length``, ``strategy``, ``enable_long_distance_matching``, ``ldm_hash_log``, ``ldm_min_match``, ``ldm_bucket_size_log``, ``ldm_hash_rate_log`` och vissa icke-offentliga parametrar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:6846ba559f7f55c20a67d890d03d20e0:l:sv",
+    "source": "None",
+    "previous": "Ingen",
+    "proposal": "Ingen",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:9a7355a4d3192146267d92685244b6e4:l:sv",
+    "source": ":class:`!ZstdDict` internally caches the dictionary",
+    "previous": ":class:`!ZstdDict` cachelagrar ordboken internt",
+    "proposal": ":class:`!ZstdDict` cachelagrar ordboken internt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:033c2b7e577e5d92b0ff82e4203d958c:l:sv",
+    "source": "Yes. It's faster when loading a digested dictionary again with the same compression level.",
+    "previous": "Ja, det går snabbare att läsa in en smält ordbok igen med samma komprimeringsnivå.",
+    "proposal": "Ja. Det går snabbare att läsa in en förbehandlad ordbok igen med samma komprimeringsnivå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:d36d1ca6691fd4bc85559a3bffe9316e:l:sv",
+    "source": "No. If you wish to load an undigested dictionary multiple times, consider reusing a compressor object.",
+    "previous": "Nej. Om du vill ladda en obehandlad ordbok flera gånger kan du överväga att återanvända ett kompressorobjekt.",
+    "proposal": "Nej. Om du vill ladda en obearbetad ordbok flera gånger kan du överväga att återanvända ett kompressorobjekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:7b58e8f9b636d5aa96089b388e202c09:l:sv",
+    "source": "If passing a :class:`!ZstdDict` without any attribute, an undigested dictionary is passed by default when compressing and a digested dictionary is generated if necessary and passed by default when decompressing.",
+    "previous": "Om du skickar en :class:`!ZstdDict` utan något attribut, skickas en odigererad ordbok som standard vid komprimering och en digererad ordbok genereras vid behov och skickas som standard vid dekomprimering.",
+    "proposal": "Om du skickar en :class:`!ZstdDict` utan något attribut skickas som standard en obearbetad ordbok vid komprimering. Vid dekomprimering skapas vid behov en förbehandlad ordbok och skickas som standard.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:e2dad40512e0a724ba3060f04ebd1d31:l:sv",
+    "source": "The content of the Zstandard dictionary, a ``bytes`` object. It's the same as the *dict_content* argument in the ``__init__`` method. It can be used with other programs, such as the ``zstd`` CLI program.",
+    "previous": "Innehållet i Zstandard-ordboken, ett ``bytes``-objekt. Det är samma sak som argumentet *dict_content* i metoden ``__init__``. Det kan användas med andra program, t.ex. CLI-programmet ``zstd``.",
+    "proposal": "Innehållet i Zstandard-ordboken, ett ``bytes``-objekt. Det är samma sak som argumentet *dict_content* i metoden ``__init__``. Det kan användas med andra program, t.ex. CLI-programmet ``zstd``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:72cdfe2303dd4a24e557a83d067142da:l:sv",
+    "source": "Identifier of the Zstandard dictionary, a non-negative int value.",
+    "previous": "Identifierare för Zstandard-ordlistan, ett icke-negativt int-värde.",
+    "proposal": "Zstandard-ordbokens identifierare, ett icke-negativt heltalsvärde.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:f1beaebedb0851808fd97667c07d9332:l:sv",
+    "source": "Non-zero means the dictionary is ordinary, created by Zstandard functions and following the Zstandard format.",
+    "previous": "Icke-noll betyder att ordlistan är vanlig, skapad av Zstandard-funktioner och följer Zstandard-formatet.",
+    "proposal": "Ett värde skilt från noll betyder att ordboken är en vanlig ordbok som skapats av Zstandard-funktioner och följer Zstandard-formatet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:2c2753f2368492cd07874024bf36d3c8:l:sv",
+    "source": "``0`` means a \"raw content\" dictionary, free of any format restriction, used for advanced users.",
+    "previous": "``0`` innebär en ordbok med \"obearbetat innehåll\", fri från formatbegränsningar, som används av avancerade användare.",
+    "proposal": "``0`` betyder en ordbok med ”rått innehåll”, utan formatbegränsningar, för avancerade användare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:792063245a6cbac0a8feb49361ba1e05:l:sv",
+    "source": "The meaning of ``0`` for :attr:`!ZstdDict.dict_id` is different from the ``dictionary_id`` attribute to the :func:`get_frame_info` function.",
+    "previous": "Betydelsen av ``0`` för :attr:`!ZstdDict.dict_id` skiljer sig från attributet ``dictionary_id`` för funktionen :func:`get_frame_info`.",
+    "proposal": "Betydelsen av ``0`` för :attr:`!ZstdDict.dict_id` skiljer sig från attributet ``dictionary_id`` för funktionen :func:`get_frame_info`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--compression_zstd:s:95ea52e5b53982bb22b63269a671ff56:l:sv",
+    "source": "Load as a digested dictionary.",
+    "previous": "Ladda som en smält ordbok.",
+    "proposal": "Ladda som en förbehandlad ordbok.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
