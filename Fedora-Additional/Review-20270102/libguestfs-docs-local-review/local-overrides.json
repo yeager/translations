@@ -2423,5 +2423,280 @@
     "source_sha256": "599e570eb46da98e1ae19094ea5f39d5139fb26c86ad730e8bea67a95ded4be2",
     "draft": " guestfish -a nbd://remote\n\n",
     "status": "locally_compared"
+  },
+  "44270491": {
+    "source_sha256": "33bcbbb8b622d7f420ad81ad55b4b560114c67913597c63209a521af8c18dfa8",
+    "draft": "Windows ReFS",
+    "status": "locally_compared"
+  },
+  "44270492": {
+    "source_sha256": "87a19b3728b6c2265ada78681ec96db91852c181d937cd55d039b111048357fb",
+    "draft": "Windows ReFS är Microsofts motsvarighet till ZFS/Btrfs. Filsystemet har ännu inte analyserats genom baklängeskonstruktion och implementerats i Linuxkärnan, så libguestfs stöder det inte. För närvarande verkar det vara mycket ovanligt i praktiken.",
+    "status": "locally_compared"
+  },
+  "44270493": {
+    "source_sha256": "e5b30f13c2824dacd5a0de600acbb4bc8f957791f1f107ae8b308326cd2310bf",
+    "draft": "Tecken utanför ASCII visas inte på VFAT-filsystem.",
+    "status": "locally_compared"
+  },
+  "44270494": {
+    "source_sha256": "08b1f01d091ce017d188feebc8f22abd45a73cffe9481bd4e2b4b2cafddb92cb",
+    "draft": "Typiska symtom på problemet:",
+    "status": "locally_compared"
+  },
+  "44270495": {
+    "source_sha256": "a27779b54d956ab44f642a05474fbacbb712e05505803e134c23b222cc643d0a",
+    "draft": "Du får ett fel när du skapar en fil vars namn innehåller tecken utanför ASCII, särskilt tecken som kräver mer än 8 bitar från asiatiska språk (kinesiska, japanska med flera). Filsystemet är VFAT.",
+    "status": "locally_compared"
+  },
+  "44270496": {
+    "source_sha256": "20c18d3da711defdcf45d93194c0ea4261b98b8eb0c43348bba219ff9d423b75",
+    "draft": "När du listar en katalog på ett VFAT-filsystem visas filnamnen som frågetecken.",
+    "status": "locally_compared"
+  },
+  "44270497": {
+    "source_sha256": "cea56d268f5a9480dd2d78241ea2511e351c7de5380dc0fda933f2d694eafbdb",
+    "draft": "Detta är en konstruktionsbrist i GNU/Linux-systemet.",
+    "status": "locally_compared"
+  },
+  "44270498": {
+    "source_sha256": "c5d9070d3020e149a4643c26ccbf31c5825873da43262ea4cbb81360d09e0c6c",
+    "draft": "VFAT lagrar långa filnamn som UTF-16-tecken. När Linuxkärnan öppnar eller returnerar filnamn måste den översätta dem till någon form av 8-bitarssträng. UTF-8 vore det självklara valet, om det inte vore för Linuxanvändare som fortsätter använda andra lokaler än UTF-8 (användarens lokal är inte känd för kärnan eftersom den hanteras av libc).",
+    "status": "locally_compared"
+  },
+  "44270499": {
+    "source_sha256": "3fe1333230806d51e8b0838057a16005b4c016aec72935a6ab98557553da494a",
+    "draft": "Därför måste du tala om för kärnan vilken konvertering den ska göra när du monterar filsystemet. De två metoderna är parametern C<iocharset> (som inte är relevant för libguestfs) och flaggan C<utf8>.",
+    "status": "locally_compared"
+  },
+  "44270500": {
+    "source_sha256": "3a696a9b49c0014504ec5c5423aab56245095b61a2ff87c1ca0c638e9e97b737",
+    "draft": "För att använda ett VFAT-filsystem måste du alltså lägga till flaggan C<utf8> vid monteringen. Använd följande från guestfish:",
+    "status": "locally_compared"
+  },
+  "44270502": {
+    "source_sha256": "bb7400179ef933a5f3ceb5e31ba854aaf371b229ce03e99082fc8163e5c69aac",
+    "draft": "eller på guestfish kommandorad:",
+    "status": "locally_compared"
+  },
+  "44270504": {
+    "source_sha256": "6913b2a7d0ea4855e0d8e947dd70214e600af1059c22355329eb4ac560cd51f6",
+    "draft": "eller från API:et:",
+    "status": "locally_compared"
+  },
+  "44270506": {
+    "source_sha256": "bdbc571e33ab2d0956510559a674680e595988bf3df838e6ea58f7b44c2aa857",
+    "draft": "Kärnan konverterar då filnamnen till och från UTF-8-strängar.",
+    "status": "locally_compared"
+  },
+  "44270507": {
+    "source_sha256": "d9f78a79fc8e50d68d80f4c9b093811bcbefd068ce2b29b05740310bf62ec82f",
+    "draft": "Vi övervägde att lägga till monteringsalternativet automatiskt, men tyvärr finns det flera problem med det:",
+    "status": "locally_compared"
+  },
+  "44270508": {
+    "source_sha256": "47c35ba3e88238a6986bb3b27cf401f1f5c5a24a3e57a6e9e938cd94477774e3",
+    "draft": "På vissa Linuxsystem fungerar inte monteringsalternativet C<utf8>. Vi vet inte exakt på vilka system eller varför, men en användare rapporterade detta på ett tillförlitligt sätt.",
+    "status": "locally_compared"
+  },
+  "44270509": {
+    "source_sha256": "d06e514acddc513f20b79b57d00a4a7c2d566656baf93997898a505f641c4d43",
+    "draft": "Det skulle hindra dig från att använda parametern C<iocharset> eftersom den är oförenlig med C<utf8>. Det är förmodligen ingen bra idé att använda parametern, men vi vill inte hindra det.",
+    "status": "locally_compared"
+  },
+  "44270510": {
+    "source_sha256": "31bd84e982dd379d887fbf9bc4820725ab19fdba64580c7014a6ae4916109d63",
+    "draft": "Tecken utanför ASCII visas som understreck (_) på ISO9660-filsystem.",
+    "status": "locally_compared"
+  },
+  "44270511": {
+    "source_sha256": "cd557b421ca698cb5237a848d560ab53abad2bae9fdced46539a008ea7d46dc4",
+    "draft": "Filsystemet förbereddes inte korrekt med mkisofs eller genisoimage. Se till att filsystemet skapades med Joliet- och/eller Rock Ridge-tillägg. libguestfs behöver inga särskilda monteringsalternativ för att hantera filsystemet.",
+    "status": "locally_compared"
+  },
+  "44270512": {
+    "source_sha256": "6af6cb8a5978dd56c95cf60eb1728a36a8409400f7ac50e5fdd2e3a0e4598a23",
+    "draft": "Det går inte att öppna Windows-gäster som använder NTFS.",
+    "status": "locally_compared"
+  },
+  "44270513": {
+    "source_sha256": "d5375b87cacb336d768a520c562d927eafbafc6c5c7fa40ba566ce57bea0a38b",
+    "draft": "Du ser fel som följande:",
+    "status": "locally_compared"
+  },
+  "44270515": {
+    "source_sha256": "960e7ca10a04f41116c45678e1fcecebf51dba9beee192ac60c14d71834959a9",
+    "draft": "På Red Hat Enterprise Linux eller CentOS E<lt> 7.2 måste du installera paketet L<libguestfs-winsupport|https://people.redhat.com/~rjones/libguestfs-winsupport/>. I RHEL E<ge> 7.2 ingår C<libguestfs-winsupport> i RHEL:s grunddistribution, men se nästa fråga.",
+    "status": "locally_compared"
+  },
+  "44270516": {
+    "source_sha256": "06729749785e75c8f10f7ffa8d22e0502ac1b43478f860928c27daa07cf7ccc8",
+    "draft": "”mount: unsupported filesystem type” med NTFS i RHEL E<ge> 7.2",
+    "status": "locally_compared"
+  },
+  "44270517": {
+    "source_sha256": "6e4845c4e6350ba6a599b73ca1ec957c681526565656d18a7c0c29f1b8782e64",
+    "draft": "I RHEL 7.2 kunde vi lägga till C<libguestfs-winsupport> i RHEL:s grunddistribution, men vi var tvungna att inaktivera möjligheten att använda det för att öppna och redigera filsystem. Det stöds bara tillsammans med L<virt-v2v(1)>. Om du försöker använda L<guestfish(1)> eller L<guestmount(1)> eller några andra program på ett NTFS-filsystem får du följande fel:",
+    "status": "locally_compared"
+  },
+  "44270519": {
+    "source_sha256": "2db59b5a3b1778023b3f510239cb5ae20b172a5b5ffb7411c3593efdc459d1f2",
+    "draft": "Detta är ingen konfiguration som stöds, och den kommer inte att fås att fungera i RHEL. Det är ingen idé att öppna en felrapport om det, eftersom den omedelbart kommer att markeras som C<CLOSED -E<gt> WONTFIX>.",
+    "status": "locally_compared"
+  },
+  "44270521": {
+    "source_sha256": "9a87d398fa9106cce316f7752f3e7da8bc14e58d0de1756b842bea6065f71ae4",
+    "draft": "Det går inte att öppna eller inspektera RHEL 7-gäster.",
+    "status": "locally_compared"
+  },
+  "44270522": {
+    "source_sha256": "9cf5b86109a393fdb51fe8f4921cc9af63a78b85e0c917c08c045ea9dd9add38",
+    "draft": "Det går inte att öppna Linux-gäster som använder XFS.",
+    "status": "locally_compared"
+  },
+  "44270523": {
+    "source_sha256": "5621d6de1add9428b20c11940c4b24d30f80946f197f484ba1be75ec193cbae0",
+    "draft": "RHEL 7-gäster och andra gäster som använder XFS kan öppnas av libguestfs, men du måste installera paketet C<libguestfs-xfs>.",
+    "status": "locally_compared"
+  },
+  "44270524": {
+    "source_sha256": "b21ca43bcc6b1a0b146f7d5b056c8bdb169e4ad74b1e2a4689806a3da1f59e36",
+    "draft": "ANVÄNDA LIBGUESTFS I EGNA PROGRAM",
+    "status": "locally_compared"
+  },
+  "44270525": {
+    "source_sha256": "0b6d40c652243753504e543226df1f38a5d56a1a2dfb3266b1fb800e8680a883",
+    "draft": "API:et har hundratals metoder, var ska jag börja?",
+    "status": "locally_compared"
+  },
+  "44270526": {
+    "source_sha256": "e127f979ae640e58a2b461e6dd60eabda9175cc51c5f961bae5cb9941a9bf270",
+    "draft": "Vi rekommenderar att du börjar med att läsa API-översikten: L<guestfs(3)/API OVERVIEW>.",
+    "status": "locally_compared"
+  },
+  "44270527": {
+    "source_sha256": "26baeb3f8e215f53a8471df0f757b2902739397020f0399a66fcf8bc32a9fea0",
+    "draft": "Även om API-översikten täcker C-API:et är den värd att läsa också om du tänker använda ett annat programmeringsspråk, eftersom API:et är detsamma, med enkla och logiska ändringar av anropens namn:",
+    "status": "locally_compared"
+  },
+  "44270529": {
+    "source_sha256": "1ffb2f9873756fa83a546e476aa181c99d52cc06afdfa2504487ffb1afbf3c7f",
+    "draft": "När du känner till API-översikten bör du titta på den här listan med utgångspunkter för bindningar till andra språk: L<guestfs(3)/USING LIBGUESTFS WITH OTHER PROGRAMMING LANGUAGES>.",
+    "status": "locally_compared"
+  },
+  "44270530": {
+    "source_sha256": "0482acc6639a71ca54c70d8814d1fb54b46811eecf022d2b87933591d7e888f8",
+    "draft": "Kan jag använda libguestfs i ett proprietärt program, ett program med sluten källkod eller ett kommersiellt program?",
+    "status": "locally_compared"
+  },
+  "44270531": {
+    "source_sha256": "f0a54be29c4bb674fcfacc874220c189f50367d093a55ea6c63de8fdbf92c07c",
+    "draft": "I allmänhet ja. Detta är dock ingen juridisk rådgivning. Läs licensen som följer med libguestfs och kontakta en jurist om du har specifika frågor.",
+    "status": "locally_compared"
+  },
+  "44270532": {
+    "source_sha256": "d5e69d8a60798a26cda9df7e724d1a694adb4368277c8babdff846eb77bf7be3",
+    "draft": "I källkodsträdet finns licensen i filen C<COPYING.LIB> (LGPLv2+ för biblioteket och bindningarna) och C<COPYING> (GPLv2+ för fristående program).",
+    "status": "locally_compared"
+  },
+  "44270534": {
+    "source_sha256": "d34764f27a0770858c23b8b33ec84484491f508c67c5110714e118582d52167d",
+    "draft": "FELSÖKA LIBGUESTFS",
+    "status": "locally_compared"
+  },
+  "44270535": {
+    "source_sha256": "86acc58a209f9718a3c986ccd24fb892ddc6f5c78bda9accc10407cd4693e0db",
+    "draft": "Hjälp, det fungerar inte!",
+    "status": "locally_compared"
+  },
+  "44270538": {
+    "source_sha256": "3148d5ffd07f976482441ad72622a1c2a41fec6b722208b86f6d599fc5b64ee7",
+    "draft": "Vad försöker du göra?",
+    "status": "locally_compared"
+  },
+  "44270539": {
+    "source_sha256": "77a88e3325c1fe90634500da3fc023e167d9da41328a3785e0ae8ccc515a4052",
+    "draft": "Vilka exakta kommandon körde du?",
+    "status": "locally_compared"
+  },
+  "44270540": {
+    "source_sha256": "6df8deb68382cfe9e0d7f29ac69a485ebff2f406ebde667553cc594e4fbadc76",
+    "draft": "Vilket exakt felmeddelande eller vilken utmatning gav kommandona?",
+    "status": "locally_compared"
+  },
+  "44270541": {
+    "source_sha256": "23f663630e2f28250c09d7a0c370f55eebf635772f9ce27e46797ab8ef297f4b",
+    "draft": "4.",
+    "status": "locally_compared"
+  },
+  "44270544": {
+    "source_sha256": "540dd397b2d380dcc3f59796c4facc43379929f1a3b5e6cc9a218274391b635b",
+    "draft": "5.",
+    "status": "locally_compared"
+  },
+  "44270545": {
+    "source_sha256": "b8be684ceef2d803214512f1c2904b49675d0a987e8287797f39c65a70554132",
+    "draft": "Ange versionen av libguestfs, operativsystemets version och hur du installerade libguestfs (till exempel från källkoden, med C<yum install> osv.)",
+    "status": "locally_compared"
+  },
+  "44270546": {
+    "source_sha256": "7997d70349e7b78cc59ce79d541e431591517745c9af4ac22b8d235149edb52f",
+    "draft": "Hur felsöker jag när jag använder ett libguestfs-program eller verktyg (till exempel virt-customize eller virt-df)?",
+    "status": "locally_compared"
+  },
+  "44270547": {
+    "source_sha256": "df602995b756dc1afcde77b5e6f91289c8fd8aa6c699b61cf7d43f813e7d4b38",
+    "draft": "Det finns två miljövariabler av typen C<LIBGUESTFS_*> som du kan sätta för att få mer information från libguestfs.",
+    "status": "locally_compared"
+  },
+  "44270548": {
+    "source_sha256": "588cbaa27f329be353be603643e8fe41ab4f73f37256089085474f6cbe423656",
+    "draft": "C<LIBGUESTFS_TRACE>",
+    "status": "locally_compared"
+  },
+  "44270549": {
+    "source_sha256": "b49362b8f1fd5314517569e1b5208a31b57ad4aa25f4866699b54a141d42efc0",
+    "draft": "Sätt denna till 1 så skriver libguestfs ut varje kommando eller API-anrop i ett format som liknar guestfish-kommandon.",
+    "status": "locally_compared"
+  },
+  "44270550": {
+    "source_sha256": "cfe735143f0fcce786c28c2ca0b9d6a318f47758a9c06cae0eeb3eca16ad9aef",
+    "draft": "C<LIBGUESTFS_DEBUG>",
+    "status": "locally_compared"
+  },
+  "44270501": {
+    "source_sha256": "76017a96ac0d6e3361a857c13cbceedae2894bd1d7b645eccd41bc94586fd9d6",
+    "draft": " ><fs> mount-options utf8 /dev/sda1 /\n\n",
+    "status": "locally_compared"
+  },
+  "44270503": {
+    "source_sha256": "a48319dd7fef35e1616b4da03ba42d90c0b209f87c304b929f8f101b0de6f61f",
+    "draft": " guestfish [...] -m /dev/sda1:/:utf8\n\n",
+    "status": "locally_compared"
+  },
+  "44270505": {
+    "source_sha256": "211e8218eefa7ffd3085996f9d595bb302b1f22b1ec08b9c1c06ae67149bb6cf",
+    "draft": " guestfs_mount_options (g, \"utf8\", \"/dev/sda1\", \"/\");\n\n",
+    "status": "locally_compared"
+  },
+  "44270514": {
+    "source_sha256": "608e465f4a7e1c6a5d1125ff835bf88e4a09b9f8e0e313bd1e3ff0d571a09278",
+    "draft": " mount: unknown filesystem type 'ntfs'\n\n",
+    "status": "locally_compared"
+  },
+  "44270518": {
+    "source_sha256": "85050efb4af9fc56413884e853c03dccbdf2a9aad03fbf53f0510dfe3bd173ab",
+    "draft": " mount: unsupported filesystem type\n\n",
+    "status": "locally_compared"
+  },
+  "44270528": {
+    "source_sha256": "ac43483de156ec540327cfadaed0cb257318560a3d4cb43360ffe4a9feadca26",
+    "draft": "                  C  guestfs_ln_sf (g, target, linkname);\n             Python  g.ln_sf (target, linkname);\n              OCaml  g#ln_sf target linkname;\n               Perl  $g->ln_sf (target, linkname);\n  Shell (guestfish)  ln-sf target linkname\n                PHP  guestfs_ln_sf ($g, $target, $linkname);\n\n",
+    "status": "locally_compared"
+  },
+  "44270533": {
+    "source_sha256": "86b8a65d414fe54e448aa59039053e77aa9638e9e34f6fe3e94cb3603a257ec1",
+    "draft": "<!-- old anchor for the next section --> <a name=\"debug\"/>",
+    "status": "locally_compared"
   }
 }

@@ -4412,6 +4412,511 @@ msgstr ""
 msgid "See L<https://www.kernel.org/doc/Documentation/filesystems/ufs.txt>"
 msgstr "Se L<https://www.kernel.org/doc/Documentation/filesystems/ufs.txt>"
 
+#. type: =head2
+#: docs/guestfs-faq.pod:754
+#, fuzzy
+msgid "Windows ReFS"
+msgstr "Windows ReFS"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:756
+#, fuzzy
+msgid ""
+"Windows ReFS is Microsoft’s ZFS/Btrfs copy.  This filesystem has not yet "
+"been reverse engineered and implemented in the Linux kernel, and therefore "
+"libguestfs doesn't support it.  At the moment it seems to be very rare \"in "
+"the wild\"."
+msgstr ""
+"Windows ReFS är Microsofts motsvarighet till ZFS/Btrfs. Filsystemet har ännu"
+" inte analyserats genom baklängeskonstruktion och implementerats i "
+"Linuxkärnan, så libguestfs stöder det inte. För närvarande verkar det vara "
+"mycket ovanligt i praktiken."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:761
+#, fuzzy
+msgid "Non-ASCII characters don’t appear on VFAT filesystems."
+msgstr "Tecken utanför ASCII visas inte på VFAT-filsystem."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:763
+#, fuzzy
+msgid "Typical symptoms of this problem:"
+msgstr "Typiska symtom på problemet:"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:769
+#, fuzzy
+msgid ""
+"You get an error when you create a file where the filename contains non-"
+"ASCII characters, particularly non 8-bit characters from Asian languages "
+"(Chinese, Japanese, etc).  The filesystem is VFAT."
+msgstr ""
+"Du får ett fel när du skapar en fil vars namn innehåller tecken utanför "
+"ASCII, särskilt tecken som kräver mer än 8 bitar från asiatiska språk "
+"(kinesiska, japanska med flera). Filsystemet är VFAT."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:775
+#, fuzzy
+msgid ""
+"When you list a directory from a VFAT filesystem, filenames appear as "
+"question marks."
+msgstr ""
+"När du listar en katalog på ett VFAT-filsystem visas filnamnen som "
+"frågetecken."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:780
+#, fuzzy
+msgid "This is a design flaw of the GNU/Linux system."
+msgstr "Detta är en konstruktionsbrist i GNU/Linux-systemet."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:782
+#, fuzzy
+msgid ""
+"VFAT stores long filenames as UTF-16 characters.  When opening or returning "
+"filenames, the Linux kernel has to translate these to some form of 8 bit "
+"string.  UTF-8 would be the obvious choice, except for Linux users who "
+"persist in using non-UTF-8 locales (the user’s locale is not known to the "
+"kernel because it’s a function of libc)."
+msgstr ""
+"VFAT lagrar långa filnamn som UTF-16-tecken. När Linuxkärnan öppnar eller "
+"returnerar filnamn måste den översätta dem till någon form av "
+"8-bitarssträng. UTF-8 vore det självklara valet, om det inte vore för "
+"Linuxanvändare som fortsätter använda andra lokaler än UTF-8 (användarens "
+"lokal är inte känd för kärnan eftersom den hanteras av libc)."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:788
+#, fuzzy
+msgid ""
+"Therefore you have to tell the kernel what translation you want done when "
+"you mount the filesystem.  The two methods are the C<iocharset> parameter "
+"(which is not relevant to libguestfs) and the C<utf8> flag."
+msgstr ""
+"Därför måste du tala om för kärnan vilken konvertering den ska göra när du "
+"monterar filsystemet. De två metoderna är parametern C<iocharset> (som inte "
+"är relevant för libguestfs) och flaggan C<utf8>."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:792
+#, fuzzy
+msgid ""
+"So to use a VFAT filesystem you must add the C<utf8> flag when mounting.  "
+"From guestfish, use:"
+msgstr ""
+"För att använda ett VFAT-filsystem måste du alltså lägga till flaggan "
+"C<utf8> vid monteringen. Använd följande från guestfish:"
+
+#. type: verbatim
+#: docs/guestfs-faq.pod:795
+#, no-wrap, fuzzy
+msgid ""
+" ><fs> mount-options utf8 /dev/sda1 /\n"
+"\n"
+msgstr ""
+" ><fs> mount-options utf8 /dev/sda1 /\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:797
+#, fuzzy
+msgid "or on the guestfish command line:"
+msgstr "eller på guestfish kommandorad:"
+
+#. type: verbatim
+#: docs/guestfs-faq.pod:799
+#, no-wrap, fuzzy
+msgid ""
+" guestfish [...] -m /dev/sda1:/:utf8\n"
+"\n"
+msgstr ""
+" guestfish [...] -m /dev/sda1:/:utf8\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:801
+#, fuzzy
+msgid "or from the API:"
+msgstr "eller från API:et:"
+
+#. type: verbatim
+#: docs/guestfs-faq.pod:803
+#, no-wrap, fuzzy
+msgid ""
+" guestfs_mount_options (g, \"utf8\", \"/dev/sda1\", \"/\");\n"
+"\n"
+msgstr ""
+" guestfs_mount_options (g, \"utf8\", \"/dev/sda1\", \"/\");\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:805
+#, fuzzy
+msgid "The kernel will then translate filenames to and from UTF-8 strings."
+msgstr "Kärnan konverterar då filnamnen till och från UTF-8-strängar."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:807
+#, fuzzy
+msgid ""
+"We considered adding this mount option transparently, but unfortunately "
+"there are several problems with doing that:"
+msgstr ""
+"Vi övervägde att lägga till monteringsalternativet automatiskt, men tyvärr "
+"finns det flera problem med det:"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:814
+#, fuzzy
+msgid ""
+"On some Linux systems, the C<utf8> mount option doesn't work.  We don't "
+"precisely understand what systems or why, but this was reliably reported by "
+"one user."
+msgstr ""
+"På vissa Linuxsystem fungerar inte monteringsalternativet C<utf8>. Vi vet "
+"inte exakt på vilka system eller varför, men en användare rapporterade detta"
+" på ett tillförlitligt sätt."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:820
+#, fuzzy
+msgid ""
+"It would prevent you from using the C<iocharset> parameter because it is "
+"incompatible with C<utf8>.  It is probably not a good idea to use this "
+"parameter, but we don't want to prevent it."
+msgstr ""
+"Det skulle hindra dig från att använda parametern C<iocharset> eftersom den "
+"är oförenlig med C<utf8>. Det är förmodligen ingen bra idé att använda "
+"parametern, men vi vill inte hindra det."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:826
+#, fuzzy
+msgid "Non-ASCII characters appear as underscore (_) on ISO9660 filesystems."
+msgstr "Tecken utanför ASCII visas som understreck (_) på ISO9660-filsystem."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:828
+#, fuzzy
+msgid ""
+"The filesystem was not prepared correctly with mkisofs or genisoimage.  Make"
+" sure the filesystem was created using Joliet and/or Rock Ridge extensions."
+"  libguestfs does not require any special mount options to handle the "
+"filesystem."
+msgstr ""
+"Filsystemet förbereddes inte korrekt med mkisofs eller genisoimage. Se till "
+"att filsystemet skapades med Joliet- och/eller Rock Ridge-tillägg. "
+"libguestfs behöver inga särskilda monteringsalternativ för att hantera "
+"filsystemet."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:833
+#, fuzzy
+msgid "Cannot open Windows guests which use NTFS."
+msgstr "Det går inte att öppna Windows-gäster som använder NTFS."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:835
+#, fuzzy
+msgid "You see errors like:"
+msgstr "Du ser fel som följande:"
+
+#. type: verbatim
+#: docs/guestfs-faq.pod:837
+#, no-wrap, fuzzy
+msgid ""
+" mount: unknown filesystem type 'ntfs'\n"
+"\n"
+msgstr ""
+" mount: unknown filesystem type 'ntfs'\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:839
+#, fuzzy
+msgid ""
+"On Red Hat Enterprise Linux or CentOS E<lt> 7.2, you have to install the "
+"L<libguestfs-winsupport|https://people.redhat.com/~rjones/libguestfs-"
+"winsupport/> package.  In RHEL E<ge> 7.2, C<libguestfs-winsupport> is part "
+"of the base RHEL distribution, but see the next question."
+msgstr ""
+"På Red Hat Enterprise Linux eller CentOS E<lt> 7.2 måste du installera "
+"paketet L<libguestfs-"
+"winsupport|https://people.redhat.com/~rjones/libguestfs-winsupport/>. I RHEL"
+" E<ge> 7.2 ingår C<libguestfs-winsupport> i RHEL:s grunddistribution, men se"
+" nästa fråga."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:845
+#, fuzzy
+msgid "\"mount: unsupported filesystem type\" with NTFS in RHEL E<ge> 7.2"
+msgstr "”mount: unsupported filesystem type” med NTFS i RHEL E<ge> 7.2"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:847
+#, fuzzy
+msgid ""
+"In RHEL 7.2 we were able to add C<libguestfs-winsupport> to the base RHEL "
+"distribution, but we had to disable the ability to use it for opening and "
+"editing filesystems.  It is only supported when used with L<virt-v2v(1)>.  "
+"If you try to use L<guestfish(1)> or L<guestmount(1)> or some other programs"
+" on an NTFS filesystem, you will see the error:"
+msgstr ""
+"I RHEL 7.2 kunde vi lägga till C<libguestfs-winsupport> i RHEL:s "
+"grunddistribution, men vi var tvungna att inaktivera möjligheten att använda"
+" det för att öppna och redigera filsystem. Det stöds bara tillsammans med "
+"L<virt-v2v(1)>. Om du försöker använda L<guestfish(1)> eller "
+"L<guestmount(1)> eller några andra program på ett NTFS-filsystem får du "
+"följande fel:"
+
+#. type: verbatim
+#: docs/guestfs-faq.pod:853
+#, no-wrap, fuzzy
+msgid ""
+" mount: unsupported filesystem type\n"
+"\n"
+msgstr ""
+" mount: unsupported filesystem type\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:855
+#, fuzzy
+msgid ""
+"This is not a supported configuration, and it will not be made to work in "
+"RHEL.  Don't bother to open a bug about it, as it will be immediately "
+"C<CLOSED -E<gt> WONTFIX>."
+msgstr ""
+"Detta är ingen konfiguration som stöds, och den kommer inte att fås att "
+"fungera i RHEL. Det är ingen idé att öppna en felrapport om det, eftersom "
+"den omedelbart kommer att markeras som C<CLOSED -E<gt> WONTFIX>."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:863
+#, fuzzy
+msgid "Cannot open or inspect RHEL 7 guests."
+msgstr "Det går inte att öppna eller inspektera RHEL 7-gäster."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:865
+#, fuzzy
+msgid "Cannot open Linux guests which use XFS."
+msgstr "Det går inte att öppna Linux-gäster som använder XFS."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:867
+#, fuzzy
+msgid ""
+"RHEL 7 guests, and any other guests that use XFS, can be opened by "
+"libguestfs, but you have to install the C<libguestfs-xfs> package."
+msgstr ""
+"RHEL 7-gäster och andra gäster som använder XFS kan öppnas av libguestfs, "
+"men du måste installera paketet C<libguestfs-xfs>."
+
+#. type: =head1
+#: docs/guestfs-faq.pod:870
+#, fuzzy
+msgid "USING LIBGUESTFS IN YOUR OWN PROGRAMS"
+msgstr "ANVÄNDA LIBGUESTFS I EGNA PROGRAM"
+
+#. type: =head2
+#: docs/guestfs-faq.pod:872
+#, fuzzy
+msgid "The API has hundreds of methods, where do I start?"
+msgstr "API:et har hundratals metoder, var ska jag börja?"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:874
+#, fuzzy
+msgid ""
+"We recommend you start by reading the API overview: L<guestfs(3)/API "
+"OVERVIEW>."
+msgstr ""
+"Vi rekommenderar att du börjar med att läsa API-översikten: L<guestfs(3)/API"
+" OVERVIEW>."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:877
+#, fuzzy
+msgid ""
+"Although the API overview covers the C API, it is still worth reading even "
+"if you are going to use another programming language, because the API is the"
+" same, just with simple logical changes to the names of the calls:"
+msgstr ""
+"Även om API-översikten täcker C-API:et är den värd att läsa också om du "
+"tänker använda ett annat programmeringsspråk, eftersom API:et är detsamma, "
+"med enkla och logiska ändringar av anropens namn:"
+
+#. type: verbatim
+#: docs/guestfs-faq.pod:882
+#, no-wrap, fuzzy
+msgid ""
+"                  C  guestfs_ln_sf (g, target, linkname);\n"
+"             Python  g.ln_sf (target, linkname);\n"
+"              OCaml  g#ln_sf target linkname;\n"
+"               Perl  $g->ln_sf (target, linkname);\n"
+"  Shell (guestfish)  ln-sf target linkname\n"
+"                PHP  guestfs_ln_sf ($g, $target, $linkname);\n"
+"\n"
+msgstr ""
+"                  C  guestfs_ln_sf (g, target, linkname);\n"
+"             Python  g.ln_sf (target, linkname);\n"
+"              OCaml  g#ln_sf target linkname;\n"
+"               Perl  $g->ln_sf (target, linkname);\n"
+"  Shell (guestfish)  ln-sf target linkname\n"
+"                PHP  guestfs_ln_sf ($g, $target, $linkname);\n"
+"\n"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:889
+#, fuzzy
+msgid ""
+"Once you're familiar with the API overview, you should look at this list of "
+"starting points for other language bindings: L<guestfs(3)/USING LIBGUESTFS "
+"WITH OTHER PROGRAMMING LANGUAGES>."
+msgstr ""
+"När du känner till API-översikten bör du titta på den här listan med "
+"utgångspunkter för bindningar till andra språk: L<guestfs(3)/USING "
+"LIBGUESTFS WITH OTHER PROGRAMMING LANGUAGES>."
+
+#. type: =head2
+#: docs/guestfs-faq.pod:893
+#, fuzzy
+msgid ""
+"Can I use libguestfs in my proprietary / closed source / commercial program?"
+msgstr ""
+"Kan jag använda libguestfs i ett proprietärt program, ett program med sluten"
+" källkod eller ett kommersiellt program?"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:896
+#, fuzzy
+msgid ""
+"In general, yes.  However this is not legal advice - read the license that "
+"comes with libguestfs, and if you have specific questions contact a lawyer."
+msgstr ""
+"I allmänhet ja. Detta är dock ingen juridisk rådgivning. Läs licensen som "
+"följer med libguestfs och kontakta en jurist om du har specifika frågor."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:900
+#, fuzzy
+msgid ""
+"In the source tree the license is in the file C<COPYING.LIB> (LGPLv2+ for "
+"the library and bindings) and C<COPYING> (GPLv2+ for the standalone "
+"programs)."
+msgstr ""
+"I källkodsträdet finns licensen i filen C<COPYING.LIB> (LGPLv2+ för "
+"biblioteket och bindningarna) och C<COPYING> (GPLv2+ för fristående "
+"program)."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:906
+#, fuzzy
+msgid "<!-- old anchor for the next section --> <a name=\"debug\"/>"
+msgstr "<!-- old anchor for the next section --> <a name=\"debug\"/>"
+
+#. type: =head1
+#: docs/guestfs-faq.pod:911
+#, fuzzy
+msgid "DEBUGGING LIBGUESTFS"
+msgstr "FELSÖKA LIBGUESTFS"
+
+#. type: =head2
+#: docs/guestfs-faq.pod:913
+#, fuzzy
+msgid "Help, it’s not working!"
+msgstr "Hjälp, det fungerar inte!"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:928
+#, fuzzy
+msgid "What are you trying to do?"
+msgstr "Vad försöker du göra?"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:932
+#, fuzzy
+msgid "What exact command(s) did you run?"
+msgstr "Vilka exakta kommandon körde du?"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:936
+#, fuzzy
+msgid "What was the precise error or output of these commands?"
+msgstr "Vilket exakt felmeddelande eller vilken utmatning gav kommandona?"
+
+#. type: =item
+#: docs/guestfs-faq.pod:938 docs/internal-documentation.pod:209
+#: docs/internal-documentation.pod:333 docs/internal-documentation.pod:1512
+#: rescue/virt-rescue.pod:436
+#, fuzzy
+msgid "4."
+msgstr "4."
+
+#. type: =item
+#: docs/guestfs-faq.pod:946 docs/internal-documentation.pod:338
+#: docs/internal-documentation.pod:1522 rescue/virt-rescue.pod:444
+#, fuzzy
+msgid "5."
+msgstr "5."
+
+#. type: textblock
+#: docs/guestfs-faq.pod:948
+#, fuzzy
+msgid ""
+"Include the version of libguestfs, the operating system version, and how you"
+" installed libguestfs (eg. from source, C<yum install>, etc.)"
+msgstr ""
+"Ange versionen av libguestfs, operativsystemets version och hur du "
+"installerade libguestfs (till exempel från källkoden, med C<yum install> "
+"osv.)"
+
+#. type: =head2
+#: docs/guestfs-faq.pod:953
+#, fuzzy
+msgid ""
+"How do I debug when using any libguestfs program or tool (eg. virt-customize"
+" or virt-df)?"
+msgstr ""
+"Hur felsöker jag när jag använder ett libguestfs-program eller verktyg (till"
+" exempel virt-customize eller virt-df)?"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:956
+#, fuzzy
+msgid ""
+"There are two C<LIBGUESTFS_*> environment variables you can set in order to "
+"get more information from libguestfs."
+msgstr ""
+"Det finns två miljövariabler av typen C<LIBGUESTFS_*> som du kan sätta för "
+"att få mer information från libguestfs."
+
+#. type: =item
+#: docs/guestfs-faq.pod:961
+#, fuzzy
+msgid "C<LIBGUESTFS_TRACE>"
+msgstr "C<LIBGUESTFS_TRACE>"
+
+#. type: textblock
+#: docs/guestfs-faq.pod:963
+#, fuzzy
+msgid ""
+"Set this to 1 and libguestfs will print out each command / API call in a "
+"format which is similar to guestfish commands."
+msgstr ""
+"Sätt denna till 1 så skriver libguestfs ut varje kommando eller API-anrop i "
+"ett format som liknar guestfish-kommandon."
+
+#. type: =item
+#: docs/guestfs-faq.pod:966
+#, fuzzy
+msgid "C<LIBGUESTFS_DEBUG>"
+msgstr "C<LIBGUESTFS_DEBUG>"
+
 #. type: textblock
 #: docs/guestfs-release-notes-1.34.pod:353
 #, fuzzy
