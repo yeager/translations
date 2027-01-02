@@ -19,3 +19,9 @@ A further 152 missing QML translations were prepared and checked with the same t
 ## Additional verified QML submissions
 
 Survival 81, Robust 57, Process 53, Factor 52 and Reliability 62 Swedish entries were submitted and verified by re-downloading each live catalog. Existing live translations were preserved. All 305 focused entries passed l10n-lint with zero errors and warnings. Msgfmt, svlang, Hunspell Swedish, Swedish TM and Swedish FOSS Terminology were also run. The scripts and results are included. Automated checks do not replace runtime or expert review.
+
+## R message catalogs
+
+Meta-Analysis and Regression R messages were reviewed for statistical terminology, HTML and format arguments. Concurrent Weblate propagation filled some entries before submission. Four Meta-Analysis plural entries and one Regression plural entry initially remained empty because ordinary msgstr verification does not cover msgstr[n]. These were corrected and both forms verified using fix-plurals.py. The source Regression Plot entry has the unusual plural source Partial Regression Plot; the proposed forms preserve that distinction.
+
+Audit R has 32 remaining proposed messages. Weblate rejected the upload with HTTP 403 because the translation is locked. The candidate is archived. All 213 originally focused R messages passed l10n-lint after corrections, and the format token check passed. Plural verification is recorded separately in the plural result files.
