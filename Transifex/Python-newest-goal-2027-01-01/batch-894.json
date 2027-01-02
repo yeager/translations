@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:661f46a6c032415f01777304a7c2b4a4:l:sv",
+    "source": "Create a shared :class:`set` object and return a proxy for it.",
+    "previous": "Skapa ett delat :class:`set`-objekt och returnera en proxy för det.",
+    "proposal": "Skapa ett delat :class:`set`-objekt och returnera en proxy för det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:3c5a2234e11f0ee0afa97704d5af8308:l:sv",
+    "source": ":class:`set` support was added.",
+    "previous": "stöd för :class:`set` har lagts till.",
+    "proposal": "Hanterarprocesser stängs av så snart de tas om hand av skräpsamlaren eller deras överordnade process avslutas. Hanterarklasserna definieras i modulen :mod:`multiprocessing.managers`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:4ff317e620d97abdcd9d60680a361c46:l:sv",
+    "source": "Shared objects are capable of being nested.  For example, a shared container object such as a shared list can contain other shared objects which will all be managed and synchronized by the :class:`SyncManager`.",
+    "previous": "Delade objekt kan vara nästlade.  Ett delat containerobjekt, t.ex. en delad lista, kan innehålla andra delade objekt som alla hanteras och synkroniseras av :class:`SyncManager`.",
+    "proposal": "Delade objekt kan vara nästlade.  Ett delat containerobjekt, t.ex. en delad lista, kan innehålla andra delade objekt som alla hanteras och synkroniseras av :class:`SyncManager`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:38cb24803839d481045549aff166c2a3:l:sv",
+    "source": "A type that can register with :class:`SyncManager`.",
+    "previous": "En typ som kan registreras med :class:`SyncManager`.",
+    "proposal": "En typ som kan registreras med :class:`SyncManager`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:3b58265d5859979a18dbd8642ae3245b:l:sv",
+    "source": "A namespace object has no public methods, but does have writable attributes. Its representation shows the values of its attributes.",
+    "previous": "Ett namespace-objekt har inga publika metoder, men har skrivbara attribut. Dess representation visar värdena för dess attribut.",
+    "proposal": "Ett namespace-objekt har inga publika metoder, men har skrivbara attribut. Dess representation visar värdena för dess attribut.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:ec75e2d215d02e8ecc77cb1c7b95aa24:l:sv",
+    "source": "However, when using a proxy for a namespace object, an attribute beginning with ``'_'`` will be an attribute of the proxy and not an attribute of the referent:",
+    "previous": "När man använder en proxy för ett namnrymdsobjekt kommer dock ett attribut som börjar med ``'_'`` att vara ett attribut för proxyn och inte ett attribut för referenten:",
+    "proposal": "När man använder en proxy för ett namnrymdsobjekt kommer dock ett attribut som börjar med ``'_'`` att vara ett attribut för proxyn och inte ett attribut för referenten:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:620416a9122821013d156d4d1ab924eb:l:sv",
+    "source": ">>> mp_context = multiprocessing.get_context('spawn')\n>>> manager = mp_context.Manager()\n>>> Global = manager.Namespace()\n>>> Global.x = 10\n>>> Global.y = 'hello'\n>>> Global._z = 12.3    # this is an attribute of the proxy\n>>> print(Global)\nNamespace(x=10, y='hello')",
+    "previous": ">>> mp_context = multiprocessing.get_context('spawn')\n>>> manager = mp_context.manager()\n>>> Global = manager.Namespace()\n>>> Global.x = 10\n>>> Global.y = 'hallå'\n>>> Global._z = 12.3 # detta är ett attribut för proxyn\n>>> print(Global)\nNamespace(x=10, y='hallå')",
+    "proposal": ">>> mp_context = multiprocessing.get_context('spawn')\n>>> manager = mp_context.Manager()\n>>> Global = manager.Namespace()\n>>> Global.x = 10\n>>> Global.y = 'hello'\n>>> Global._z = 12.3    # this is an attribute of the proxy\n>>> print(Global)\nNamespace(x=10, y='hello')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:24ed215287c2ef9d9c24b84b7304542e:l:sv",
+    "source": "Customized managers",
+    "previous": "Skräddarsydda chefer",
+    "proposal": "Anpassade hanterare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:a2fffc2f0acc109b94784f82d850f52d:l:sv",
+    "source": "To create one's own manager, one creates a subclass of :class:`BaseManager` and uses the :meth:`~BaseManager.register` classmethod to register new types or callables with the manager class.  For example::",
+    "previous": "För att skapa en egen manager skapar man en subklass av :class:`BaseManager` och använder klassmetoden :meth:`~BaseManager.register` för att registrera nya typer eller anropbara objekt i managerklassen.  Till exempel::",
+    "proposal": "För att skapa en egen hanterare skapar man en underklass av :class:`BaseManager` och använder klassmetoden :meth:`~BaseManager.register` för att registrera nya typer eller anropsbara objekt hos hanterarklassen. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:70a335d9b432a7dc3724d5409ca54437:l:sv",
+    "source": "from multiprocessing.managers import BaseManager\n\nclass MathsClass:\n    def add(self, x, y):\n        return x + y\n    def mul(self, x, y):\n        return x * y\n\nclass MyManager(BaseManager):\n    pass\n\nMyManager.register('Maths', MathsClass)\n\nif __name__ == '__main__':\n    with MyManager() as manager:\n        maths = manager.Maths()\n        print(maths.add(4, 3))         # prints 7\n        print(maths.mul(7, 8))         # prints 56",
+    "previous": "från multiprocessing.managers import BaseManager\n\nklass MathsClass:\n    def add(self, x, y):\n        returnerar x + y\n    def mul(self, x, y):\n        returnerar x * y\n\nklass MyManager(BaseManager):\n    pass\n\nMyManager.register('Maths', MathsClass)\n\nif __name__ == '__main__':\n    med MyManager() som manager:\n        maths = manager.Maths()\n        print(maths.add(4, 3))         # skriver ut 7\n        print(maths.mul(7, 8))         # skriver ut 56",
+    "proposal": "from multiprocessing.managers import BaseManager\n\nclass MathsClass:\n    def add(self, x, y):\n        return x + y\n    def mul(self, x, y):\n        return x * y\n\nclass MyManager(BaseManager):\n    pass\n\nMyManager.register('Maths', MathsClass)\n\nif __name__ == '__main__':\n    with MyManager() as manager:\n        maths = manager.Maths()\n        print(maths.add(4, 3))         # prints 7\n        print(maths.mul(7, 8))         # prints 56",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:a1e52208c4b94651cca6a74e11edb507:l:sv",
+    "source": "Using a remote manager",
+    "previous": "Använda en fjärrstyrd manager",
+    "proposal": "Använda en fjärrhanterare",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:a10add0ff952c8e62a5d7335637f23a6:l:sv",
+    "source": "It is possible to run a manager server on one machine and have clients use it from other machines (assuming that the firewalls involved allow it).",
+    "previous": "Det är möjligt att köra en manager-server på en maskin och låta klienter använda den från andra maskiner (förutsatt att de berörda brandväggarna tillåter det).",
+    "proposal": "Det går att köra en hanterarserver på en dator och låta klienter på andra datorer använda den, förutsatt att de berörda brandväggarna tillåter det.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:6b8e70bcbc0e88db61cccc389c8c647e:l:sv",
+    "source": "Running the following commands creates a server for a single shared queue which remote clients can access::",
+    "previous": "Om du kör följande kommandon skapas en server för en enda delad kö som fjärrklienter kan komma åt::",
+    "proposal": "Om du kör följande kommandon skapas en server för en enda delad kö som fjärrklienter kan komma åt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:fb981dc4091535979d58208599cd69e4:l:sv",
+    "source": ">>> from multiprocessing.managers import BaseManager\n>>> from queue import Queue\n>>> queue = Queue()\n>>> class QueueManager(BaseManager): pass\n>>> QueueManager.register('get_queue', callable=lambda:queue)\n>>> m = QueueManager(address=('', 50000), authkey=b'abracadabra')\n>>> s = m.get_server()\n>>> s.serve_forever()",
+    "previous": ">>> från multiprocessing.managers importera BaseManager\n>>> från queue importera Queue\n>>> kö = kö()\n>>> class QueueManager(BaseManager): pass\n>>> QueueManager.register('get_queue', callable=lambda:queue)\n>>> m = QueueManager(adress=('', 50000), authkey=b'abracadabra')\n>>> s = m.hämta_server()\n>>> s.serve_forever()",
+    "proposal": ">>> from multiprocessing.managers import BaseManager\n>>> from queue import Queue\n>>> queue = Queue()\n>>> class QueueManager(BaseManager): pass\n>>> QueueManager.register('get_queue', callable=lambda:queue)\n>>> m = QueueManager(address=('', 50000), authkey=b'abracadabra')\n>>> s = m.get_server()\n>>> s.serve_forever()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:a655c45aa2347005bb309b525e9e96c4:l:sv",
+    "source": "One client can access the server as follows::",
+    "previous": "En klient kan komma åt servern på följande sätt::",
+    "proposal": "En klient kan komma åt servern på följande sätt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:af5b81838565b76339312e8ef803a737:l:sv",
+    "source": ">>> from multiprocessing.managers import BaseManager\n>>> class QueueManager(BaseManager): pass\n>>> QueueManager.register('get_queue')\n>>> m = QueueManager(address=('foo.bar.org', 50000), authkey=b'abracadabra')\n>>> m.connect()\n>>> queue = m.get_queue()\n>>> queue.put('hello')",
+    "previous": ">>> from multiprocessing.managers import BaseManager\n>>> class QueueManager(BaseManager): pass\n>>> QueueManager.register('get_queue')\n>>> m = QueueManager(adress=('foo.bar.org', 50000), authkey=b'abracadabra')\n>>> m.connect()\n>>> kö = m.hämta_kö()\n>>> queue.put('hej')",
+    "proposal": ">>> from multiprocessing.managers import BaseManager\n>>> class QueueManager(BaseManager): pass\n>>> QueueManager.register('get_queue')\n>>> m = QueueManager(address=('foo.bar.org', 50000), authkey=b'abracadabra')\n>>> m.connect()\n>>> queue = m.get_queue()\n>>> queue.put('hello')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:9129016af462a4a46a3c5a6cd285207f:l:sv",
+    "source": "Another client can also use it::",
+    "previous": "En annan kund kan också använda den::",
+    "proposal": "En annan kund kan också använda den::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:031a74b101e38040b68e569c2c9242a2:l:sv",
+    "source": ">>> from multiprocessing.managers import BaseManager\n>>> class QueueManager(BaseManager): pass\n>>> QueueManager.register('get_queue')\n>>> m = QueueManager(address=('foo.bar.org', 50000), authkey=b'abracadabra')\n>>> m.connect()\n>>> queue = m.get_queue()\n>>> queue.get()\n'hello'",
+    "previous": ">>> from multiprocessing.managers import BaseManager\n>>> class QueueManager(BaseManager): pass\n>>> QueueManager.register('get_queue')\n>>> m = QueueManager(adress=('foo.bar.org', 50000), authkey=b'abracadabra')\n>>> m.connect()\n>>> kö = m.get_queue()\n>>> queue.get()\n'hej'",
+    "proposal": ">>> from multiprocessing.managers import BaseManager\n>>> class QueueManager(BaseManager): pass\n>>> QueueManager.register('get_queue')\n>>> m = QueueManager(address=('foo.bar.org', 50000), authkey=b'abracadabra')\n>>> m.connect()\n>>> queue = m.get_queue()\n>>> queue.get()\n'hello'",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:15207c7b3e384fb0b87150c799403ee6:l:sv",
+    "source": "Local processes can also access that queue, using the code from above on the client to access it remotely::",
+    "previous": "Lokala processer kan också komma åt den kön genom att använda koden från ovan på klienten för att komma åt den på distans::",
+    "proposal": "Lokala processer kan också komma åt den kön genom att använda koden från ovan på klienten för att komma åt den på distans::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:e15ce2b5a86ac9bbaa717b71fe675435:l:sv",
+    "source": ">>> from multiprocessing import Process, Queue\n>>> from multiprocessing.managers import BaseManager\n>>> class Worker(Process):\n...     def __init__(self, q):\n...         self.q = q\n...         super().__init__()\n...     def run(self):\n...         self.q.put('local hello')\n...\n>>> queue = Queue()\n>>> w = Worker(queue)\n>>> w.start()\n>>> class QueueManager(BaseManager): pass\n...\n>>> QueueManager.register('get_queue', callable=lambda: queue)\n>>> m = QueueManager(address=('', 50000), authkey=b'abracadabra')\n>>> s = m.get_server()\n>>> s.serve_forever()",
+    "previous": ">>> från multiprocessing importera Process, Kö\n>>> från multiprocessing.managers importera BaseManager\n>>> klass Arbetare(Process):\n... def __init__(self, q):\n... self.q = q\n... super().__init__()\n... def run(self):\n... self.q.put('lokalt hej')\n...\n>>> kö = kö()\n>>> w = arbetare(kö)\n>>> w.start()\n>>> class QueueManager(BaseManager): pass\n...\n>>> QueueManager.register('get_queue', callable=lambda: queue)\n>>> m = QueueManager(adress=('', 50000), authkey=b'abracadabra')\n>>> s = m.hämta_server()\n>>> s.serve_forever()",
+    "proposal": ">>> from multiprocessing import Process, Queue\n>>> from multiprocessing.managers import BaseManager\n>>> class Worker(Process):\n...     def __init__(self, q):\n...         self.q = q\n...         super().__init__()\n...     def run(self):\n...         self.q.put('local hello')\n...\n>>> queue = Queue()\n>>> w = Worker(queue)\n>>> w.start()\n>>> class QueueManager(BaseManager): pass\n...\n>>> QueueManager.register('get_queue', callable=lambda: queue)\n>>> m = QueueManager(address=('', 50000), authkey=b'abracadabra')\n>>> s = m.get_server()\n>>> s.serve_forever()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:bfdada93d68c216b4b537588361ceadd:l:sv",
+    "source": "Proxy Objects",
+    "previous": "Proxy-objekt",
+    "proposal": "Proxyobjekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:8e887bb92f9946d6997932dab8af9504:l:sv",
+    "source": "A proxy is an object which *refers* to a shared object which lives (presumably) in a different process.  The shared object is said to be the *referent* of the proxy.  Multiple proxy objects may have the same referent.",
+    "previous": "En proxy är ett objekt som *refererar* till ett delat objekt som lever (förmodligen) i en annan process.  Det delade objektet sägs vara proxyns *referent*.  Flera proxyobjekt kan ha samma referent.",
+    "proposal": "En proxy är ett objekt som *refererar* till ett delat objekt som lever (förmodligen) i en annan process.  Det delade objektet sägs vara proxyns *referent*.  Flera proxyobjekt kan ha samma referent.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:2e36ed9a5214c7fe8f087929bc32896e:l:sv",
+    "source": "A proxy object has methods which invoke corresponding methods of its referent (although not every method of the referent will necessarily be available through the proxy).  In this way, a proxy can be used just like its referent can:",
+    "previous": "Ett proxyobjekt har metoder som anropar motsvarande metoder hos sin referent (även om inte alla metoder hos referenten nödvändigtvis är tillgängliga via proxyn).  På så sätt kan en proxy användas precis som dess referent kan:",
+    "proposal": "Ett proxyobjekt har metoder som anropar motsvarande metoder hos sin referent (även om inte alla metoder hos referenten nödvändigtvis är tillgängliga via proxyn).  På så sätt kan en proxy användas precis som dess referent kan:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:6eac7ec1b554025591c32e9c591cdd69:l:sv",
+    "source": ">>> mp_context = multiprocessing.get_context('spawn')\n>>> manager = mp_context.Manager()\n>>> l = manager.list([i*i for i in range(10)])\n>>> print(l)\n[0, 1, 4, 9, 16, 25, 36, 49, 64, 81]\n>>> print(repr(l))\n<ListProxy object, typeid 'list' at 0x...>\n>>> l[4]\n16\n>>> l[2:5]\n[4, 9, 16]",
+    "previous": ">>> mp_context = multiprocessing.get_context('spawn')\n>>> manager = mp_context.manager()\n>>> l = manager.list([i*i for i in range(10)])\n>>> print(l)\n[0, 1, 4, 9, 16, 25, 36, 49, 64, 81]\n>>> Skriv ut(repr(l))\n<ListProxy-objekt, typid 'list' vid 0x...> >>> l[4\n>>> l[4]\n16\n>>> l[2:5]\n[4, 9, 16]",
+    "proposal": ">>> mp_context = multiprocessing.get_context('spawn')\n>>> manager = mp_context.Manager()\n>>> l = manager.list([i*i for i in range(10)])\n>>> print(l)\n[0, 1, 4, 9, 16, 25, 36, 49, 64, 81]\n>>> print(repr(l))\n<ListProxy object, typeid 'list' at 0x...>\n>>> l[4]\n16\n>>> l[2:5]\n[4, 9, 16]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:6a44a26dd3760be18232ad6259c94cec:l:sv",
+    "source": "Notice that applying :func:`str` to a proxy will return the representation of the referent, whereas applying :func:`repr` will return the representation of the proxy.",
+    "previous": "Observera att om du använder :func:`str` på en proxy kommer representationen av referenten att returneras, medan om du använder :func:`repr` kommer representationen av proxyn att returneras.",
+    "proposal": "Observera att om du använder :func:`str` på en proxy kommer representationen av referenten att returneras, medan om du använder :func:`repr` kommer representationen av proxyn att returneras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:68eb3d41012e33d1e530786e1fb5f36e:l:sv",
+    "source": "An important feature of proxy objects is that they are picklable so they can be passed between processes.  As such, a referent can contain :ref:`multiprocessing-proxy_objects`.  This permits nesting of these managed lists, dicts, and other :ref:`multiprocessing-proxy_objects`:",
+    "previous": "En viktig egenskap hos proxyobjekt är att de kan plockas upp så att de kan skickas mellan processer.  Som sådan kan en referent innehålla :ref:`multiprocessing-proxy_objects`.  Detta tillåter nestning av dessa hanterade listor, dicts och andra :ref:`multiprocessing-proxy_objects`:",
+    "proposal": "En viktig egenskap hos proxyobjekt är att de kan serialiseras med pickle och därmed skickas mellan processer. En referent kan därför innehålla :ref:`multiprocessing-proxy_objects`. Det gör det möjligt att nästla dessa hanterade listor, ordböcker och andra :ref:`multiprocessing-proxy_objects`:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:601e13f1103687f043a5128952437b50:l:sv",
+    "source": ">>> a = manager.list()\n>>> b = manager.list()\n>>> a.append(b)         # referent of a now contains referent of b\n>>> print(a, b)\n[<ListProxy object, typeid 'list' at ...>] []\n>>> b.append('hello')\n>>> print(a[0], b)\n['hello'] ['hello']",
+    "previous": ">>> a = chef.lista()\n>>> b = chef.lista()\n>>> a.append(b) # referent av a innehåller nu referent av b\n>>> print(a, b)\n[<ListProxy-objekt, typid 'list' vid ...>] []\n>>> b.append('hello')\n>>> print(a[0], b)\n['hallå'] ['hallå']",
+    "proposal": ">>> a = manager.list()\n>>> b = manager.list()\n>>> a.append(b)         # referent of a now contains referent of b\n>>> print(a, b)\n[<ListProxy object, typeid 'list' at ...>] []\n>>> b.append('hello')\n>>> print(a[0], b)\n['hello'] ['hello']",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:9fde695dbd08f4258cc34b465fba6c06:l:sv",
+    "source": "Similarly, dict and list proxies may be nested inside one another::",
+    "previous": "På samma sätt kan dict- och list-proxies vara inbäddade i varandra::",
+    "proposal": "På samma sätt kan proxyobjekt för dict och list nästlas inuti varandra::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:67b91b45f3bcf840b1ace5da4b892b83:l:sv",
+    "source": "If standard (non-proxy) :class:`list` or :class:`dict` objects are contained in a referent, modifications to those mutable values will not be propagated through the manager because the proxy has no way of knowing when the values contained within are modified.  However, storing a value in a container proxy (which triggers a ``__setitem__`` on the proxy object) does propagate through the manager and so to effectively modify such an item, one could re-assign the modified value to the container proxy::",
+    "previous": "Om standard (icke-proxy) :class:`list`- eller :class:`dict`-objekt finns i en referent, kommer ändringar av dessa föränderliga värden inte att spridas genom hanteraren eftersom proxyn inte har något sätt att veta när de värden som finns i den ändras.  Att lagra ett värde i en containerproxy (vilket utlöser en ``__setitem__`` på proxyobjektet) sprids dock genom hanteraren och för att effektivt modifiera ett sådant objekt kan man därför tilldela det modifierade värdet till containerproxyn igen::",
+    "proposal": "Om standard (icke-proxy) :class:`list`- eller :class:`dict`-objekt finns i en referent, kommer ändringar av dessa föränderliga värden inte att spridas genom hanteraren eftersom proxyn inte har något sätt att veta när de värden som finns i den ändras.  Att lagra ett värde i en containerproxy (vilket utlöser en ``__setitem__`` på proxyobjektet) sprids dock genom hanteraren och för att effektivt modifiera ett sådant objekt kan man därför tilldela det modifierade värdet till containerproxyn igen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:c8da173254beea97371f4c8cd7cb5f66:l:sv",
+    "source": "# create a list proxy and append a mutable object (a dictionary)\nlproxy = manager.list()\nlproxy.append({})\n# now mutate the dictionary\nd = lproxy[0]\nd['a'] = 1\nd['b'] = 2\n# at this point, the changes to d are not yet synced, but by\n# updating the dictionary, the proxy is notified of the change\nlproxy[0] = d",
+    "previous": "# skapa en listproxy och lägg till ett föränderligt objekt (en ordbok)\nlproxy = manager.list()\nlproxy.append({})\n# mutera nu ordboken\nd = lproxy[0]\nd['a'] = 1\nd['b'] = 2\n# Vid den här tidpunkten är ändringarna i d ännu inte synkroniserade, men genom att\n# uppdatering av ordlistan meddelas proxyn om ändringen\nlproxy[0] = d",
+    "proposal": "# create a list proxy and append a mutable object (a dictionary)\nlproxy = manager.list()\nlproxy.append({})\n# now mutate the dictionary\nd = lproxy[0]\nd['a'] = 1\nd['b'] = 2\n# at this point, the changes to d are not yet synced, but by\n# updating the dictionary, the proxy is notified of the change\nlproxy[0] = d",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:41215c761977ac2c0464d339c21306b0:l:sv",
+    "source": "This approach is perhaps less convenient than employing nested :ref:`multiprocessing-proxy_objects` for most use cases but also demonstrates a level of control over the synchronization.",
+    "previous": "Detta tillvägagångssätt är kanske mindre bekvämt än att använda nästlade :ref:`multiprocessing-proxy_objects` för de flesta användningsfall, men det ger också en viss kontroll över synkroniseringen.",
+    "proposal": "Detta tillvägagångssätt är kanske mindre bekvämt än att använda nästlade :ref:`multiprocessing-proxy_objects` för de flesta användningsfall, men det ger också en viss kontroll över synkroniseringen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:0a41b9f4ee55b1bce0d93229eac82bd6:l:sv",
+    "source": ">>> manager.list([1,2,3]) == [1,2,3]\nFalse",
+    "previous": ">>> manager.list([1,2,3]) == [1,2,3]\nFalsk",
+    "proposal": ">>> manager.list([1,2,3]) == [1,2,3]\nFalse",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:2df82ce4a07ca795ca4ea73131b7a5ba:l:sv",
+    "source": "One should just use a copy of the referent instead when making comparisons.",
+    "previous": "Man bör bara använda en kopia av referenten istället när man gör jämförelser.",
+    "proposal": "Man bör bara använda en kopia av referenten istället när man gör jämförelser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:02317bdf1cef875fbbc49aa0c589320e:l:sv",
+    "source": "Proxy objects are instances of subclasses of :class:`BaseProxy`.",
+    "previous": "Proxyobjekt är instanser av underklasser till :class:`BaseProxy`.",
+    "proposal": "Proxyobjekt är instanser av underklasser till :class:`BaseProxy`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:c479c4eb7832ef6913422dee9d96f65f:l:sv",
+    "source": "Call and return the result of a method of the proxy's referent.",
+    "previous": "Anropa och returnera resultatet av en metod i proxyns referent.",
+    "proposal": "Anropa och returnera resultatet av en metod i proxyns referent.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:251553d2a22e221a31c366767049b401:l:sv",
+    "source": "If ``proxy`` is a proxy whose referent is ``obj`` then the expression ::",
+    "previous": "Om ``proxy`` är en proxy vars referent är ``obj`` så är uttrycket ::",
+    "proposal": "Om ``proxy`` är en proxy vars referent är ``obj`` så är uttrycket ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:1ab051f2d014095127589defecb61025:l:sv",
+    "source": "proxy._callmethod(methodname, args, kwds)",
+    "previous": "proxy._callmethod(metodnamn, args, kwds)",
+    "proposal": "proxy._callmethod(methodname, args, kwds)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:023a2f59e407af87d0c938190cac9394:l:sv",
+    "source": "will evaluate the expression ::",
+    "previous": "kommer att utvärdera uttrycket ::",
+    "proposal": "kommer att utvärdera uttrycket ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:f325efc7a2a1e014b6770b52862162b2:l:sv",
+    "source": "getattr(obj, methodname)(*args, **kwds)",
+    "previous": "getattr(obj, metodnamn)(*args, **kwds)",
+    "proposal": "getattr(obj, methodname)(*args, **kwds)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--multiprocessing:s:389a7e58a9ebf4c2d6f7e43889318f46:l:sv",
+    "source": "in the manager's process.",
+    "previous": "i chefens process.",
+    "proposal": "I hanterarens process.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
