@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: sssd-docs 2.3.0\n"
 "Report-Msgid-Bugs-To: sssd-devel@redhat.com\n"
 "POT-Creation-Date: 2026-12-21 17:22+0000\n"
-"PO-Revision-Date: 2027-01-02 11:08+0000\n"
+"PO-Revision-Date: 2027-01-02 11:11+0000\n"
 "Last-Translator: Daniel Nylander <po@danielnylander.se>\n"
 "Language-Team: Swedish <https://translate.fedoraproject.org/projects/sssd/sssd-manpage-master/sv/>\n"
 "Language: sv\n"
@@ -320,6 +320,53 @@ msgstr ""
 
 #. type: Content of:
 #. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap.5.xml:386
+msgid ""
+"Determine how often to check the cache for inactive entries (such as groups "
+"with no members and users who have never logged in) and remove them to save "
+"space."
+msgstr ""
+"Anger hur ofta cachen ska kontrolleras efter inaktiva poster (såsom grupper "
+"utan medlemmar och användare som aldrig har loggat in) och hur ofta dessa "
+"ska tas bort för att spara utrymme."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap.5.xml:392
+msgid ""
+"Setting this option to zero will disable the cache cleanup operation. Please"
+" note that if enumeration is enabled, the cleanup task is required in order "
+"to detect entries removed from the server and can't be disabled. By default,"
+" the cleanup task will run every 3 hours with enumeration enabled."
+msgstr ""
+"Om detta alternativ sätts till noll inaktiveras cacherensningen. Observera "
+"att rensningsuppgiften krävs om uppräkning är aktiverad för att upptäcka "
+"poster som tagits bort från servern, och den kan då inte inaktiveras. Som "
+"standard körs rensningsuppgiften var tredje timme när uppräkning är "
+"aktiverad."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap.5.xml:613
+msgid ""
+"Specifies a timeout (in seconds) that a connection to an LDAP server will be"
+" maintained. After this time, the connection will be re-established. If used"
+" in parallel with SASL/GSSAPI, the sooner of the two values (this value vs. "
+"the TGT lifetime)  will be used."
+msgstr ""
+"Anger hur länge (i sekunder) en anslutning till en LDAP-server upprätthålls."
+" Efter denna tid återupprättas anslutningen. Om alternativet används "
+"parallellt med SASL/GSSAPI används det av de två värdena som löper ut först "
+"(detta värde eller TGT-livslängden)."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap.5.xml:736
+msgid "Disable Active Directory range retrieval."
+msgstr "Avaktivera hämtning av intervall från Active Directory."
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
 #: sssd-ldap.5.xml:877
 msgid ""
 "A dereference lookup is a means of fetching all group members in a single "
@@ -327,9 +374,9 @@ msgid ""
 "methods. The currently supported servers are 389/RHDS, OpenLDAP and Active "
 "Directory."
 msgstr ""
-"En derefereringsuppslagning är ett sätt att hämta alla gruppmedlemmar i ett "
+"En dereferensuppslagning är ett sätt att hämta alla gruppmedlemmar i ett "
 "enda LDAP-anrop.  Olika LDAP-servrar kan implementera olika "
-"derefereringsmetoder.  De servrar som stöds för närvarande är 389/RHDS, "
+"dereferensmetoder.  De servrar som stöds för närvarande är 389/RHDS, "
 "OpenLDAP och Active Directory."
 
 #. type: Content of:
@@ -573,6 +620,17 @@ msgstr ""
 " misslyckas."
 
 #. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap.5.xml:671
+msgid ""
+"Specifies a timeout (in seconds) that an idle connection to an LDAP server "
+"will be maintained.  If the connection is idle for more than this time then "
+"the connection will be closed."
+msgstr ""
+"Anger hur länge (i sekunder) en inaktiv anslutning till en LDAP-server "
+"behålls. Om anslutningen är inaktiv längre än så stängs den."
+
+#. type: Content of:
 #. <reference><refentry><refsect1><refsect2><variablelist><varlistentry><listitem><para><variablelist><varlistentry><listitem><para>
 #: sssd.conf.5.xml:2460
 msgid ""
@@ -748,6 +806,24 @@ msgstr ""
 msgid ""
 "Default: 0 (only the root user is allowed to access the autofs responder)"
 msgstr "Standard: 0 (endast root-användaren tillåts komma åt autofs-svararen)"
+
+#. type: Content of:
+#. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
+#: sssd-ldap.5.xml:739
+msgid ""
+"Active Directory limits the number of members that can be retrieved in a "
+"single lookup using the MaxValRange policy, which defaults to 1500 members. "
+"If a group contains more than 1500 members, the reply includes an AD-"
+"specific range extension. When enabled, this option prevents SSSD from "
+"parsing the range extension. As a result large groups will appear as they "
+"have no members."
+msgstr ""
+"Active Directory begränsar antalet medlemmar som kan hämtas i en enda "
+"sökning med hjälp av MaxValRange-policyn, som är 1500 medlemmar som "
+"standard. Om en grupp innehåller fler än 1500 medlemmar innehåller svaret en"
+" AD-specifik intervallförlängning. När detta alternativ är aktiverat "
+"förhindrar det SSSD från att analysera intervallförlängningen. Som ett "
+"resultat kommer stora grupper att visas som om de saknar medlemmar."
 
 #. type: Content of:
 #. <reference><refentry><refsect1><para><variablelist><varlistentry><listitem><para>
