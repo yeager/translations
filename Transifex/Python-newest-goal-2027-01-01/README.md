@@ -2,10 +2,10 @@
 
 Pågående granskning i Transifex, 2027-01-01.
 
-Ögonblicksbilden omfattade 75 535 översatta strängar. En separat API-hämtning visade 15 285 strängar utan svensk text. I de arkiverade batcherna har 11 148 övriga rader jämförts med källtexten och 5 687 tekniska referenser, kodexempel och notation kontrollerats för exakt överensstämmelse. Alla 16 835 har verifierats som granskade via API. Av dessa var 593 tidigare utan svensk text. Siffrorna använder mellanrum som tusentalsavgränsare. Fullständig granskning återstår.
+Ögonblicksbilden omfattade 75 535 översatta strängar. En separat API-hämtning visade 15 285 strängar utan svensk text. I de arkiverade batcherna har 11 232 övriga rader jämförts med källtexten och 5 723 tekniska referenser, kodexempel och notation kontrollerats för exakt överensstämmelse. Alla 16 955 har verifierats som granskade via API. Av dessa var 593 tidigare utan svensk text. Siffrorna använder mellanrum som tusentalsavgränsare. Fullständig granskning återstår.
 
 Batchfilerna innehåller källtext, tidigare måltext och förslag. De komprimerade kvittenserna visar API-resultaten. Tekniska rader omfattar bland annat oförändrade kodidentifierare och kodexempel. Klassificeringen är delvis regelbaserad. De tre första tekniska referenserna verifierades separat och återfinns som redan granskade i batch 003.
 
 Kontrollerna kördes mot den ursprungliga ögonblicksbilden före omgångens ändringar. l10n-lint, svlang, Hunspell, formatkontroll med msgfmt, strukturella kontroller och uppslag i svensk översättningsminnesdatabas och FOSS-terminologi användes. Nyöversättningarna kontrollerades också separat. Resultaten i checks.json är signaler för fortsatt granskning. Hunspell räknar ordlinjer, inte felaktiga strängar. Term- och minnesträffar bekräftar inte betydelsen. Källkod och Sphinx-referenser kan ge falska larm.
 
-qa-532 omfattar omgång 531–532 samt tidigare reparerade rader. Ytterligare en sträng lämnades ogranskad för separat hantering.
+Senaste kompletterande kontroller omfattar batch 533–535 samt tidigare reparerade rader. Se qa-535-filerna för resultat och terminologi- och minnesuppslag.
