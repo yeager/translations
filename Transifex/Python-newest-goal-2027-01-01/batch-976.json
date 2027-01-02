@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:fbbf2f79453e0655d74645ccd96db5c4:l:sv",
+    "source": "To shuffle an immutable sequence and return a new shuffled list, use ``sample(x, k=len(x))`` instead.",
+    "previous": "Om du vill blanda en oföränderlig sekvens och returnera en ny blandad lista använder du ``sample(x, k=len(x))`` istället.",
+    "proposal": "Om du vill blanda en oföränderlig sekvens och returnera en ny blandad lista använder du ``sample(x, k=len(x))`` istället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:c3b2a95b10d6454cfa83fc2423580df5:l:sv",
+    "source": "Note that even for small ``len(x)``, the total number of permutations of *x* can quickly grow larger than the period of most random number generators. This implies that most permutations of a long sequence can never be generated.  For example, a sequence of length 2080 is the largest that can fit within the period of the Mersenne Twister random number generator.",
+    "previous": "Observera att även för små ``len(x)`` kan det totala antalet permutationer av *x* snabbt bli större än perioden för de flesta slumptalsgeneratorer. Detta innebär att de flesta permutationer av en lång sekvens aldrig kan genereras.  Till exempel är en sekvens med längden 2080 den största som kan rymmas inom perioden för slumptalsgeneratorn Mersenne Twister.",
+    "proposal": "Observera att även för små ``len(x)`` kan det totala antalet permutationer av *x* snabbt bli större än perioden för de flesta slumptalsgeneratorer. Detta innebär att de flesta permutationer av en lång sekvens aldrig kan genereras.  Till exempel är en sekvens med längden 2080 den största som kan rymmas inom perioden för slumptalsgeneratorn Mersenne Twister.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:d62aa48d8053ed70677faea126286ccd:l:sv",
+    "source": "Removed the optional parameter *random*.",
+    "previous": "Den valfria parametern *random* har tagits bort.",
+    "proposal": "Den valfria parametern *random* har tagits bort.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:d81e2aaed659a86eda663c0d47919d53:l:sv",
+    "source": "Return a *k* length list of unique elements chosen from the population sequence.  Used for random sampling without replacement.",
+    "previous": "Returnerar en *k* lång lista med unika element som valts från populationssekvensen.  Används för slumpmässig provtagning utan ersättning.",
+    "proposal": "Returnerar en lista med *k* unika element som valts från populationssekvensen. Används för slumpmässigt urval utan återläggning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:872996e65dca65dc729b321f4bfbb66e:l:sv",
+    "source": "Returns a new list containing elements from the population while leaving the original population unchanged.  The resulting list is in selection order so that all sub-slices will also be valid random samples.  This allows raffle winners (the sample) to be partitioned into grand prize and second place winners (the subslices).",
+    "previous": "Returnerar en ny lista som innehåller element från populationen medan den ursprungliga populationen lämnas oförändrad.  Den resulterande listan är i urvalsordning så att alla delskivor också kommer att vara giltiga slumpmässiga urval.  Detta gör det möjligt att dela upp lotterivinnare (urvalet) i vinnare av förstapriset och andraplatsen (underskivorna).",
+    "proposal": "Returnerar en ny lista med element från populationen utan att ändra den ursprungliga populationen. Listan följer urvalsordningen, så även alla dellistor är giltiga slumpmässiga urval. Därmed kan lotterivinnarna (urvalet) delas upp i vinnare av första- och andrapriset (dellistorna).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:a3d3361b1689d54c6f0a600aba567a5a:l:sv",
+    "source": "Members of the population need not be :term:`hashable` or unique.  If the population contains repeats, then each occurrence is a possible selection in the sample.",
+    "previous": "Medlemmarna i populationen behöver inte vara :term:`hashable` eller unika.  Om populationen innehåller upprepningar är varje förekomst ett möjligt urval i urvalet.",
+    "proposal": "Medlemmarna i populationen behöver inte vara :term:`hashable` eller unika.  Om populationen innehåller upprepningar är varje förekomst ett möjligt urval i urvalet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:a4e048ce93a96320efd1fd2d029787c1:l:sv",
+    "source": "Repeated elements can be specified one at a time or with the optional keyword-only *counts* parameter.  For example, ``sample(['red', 'blue'], counts=[4, 2], k=5)`` is equivalent to ``sample(['red', 'red', 'red', 'red', 'blue', 'blue'], k=5)``.",
+    "previous": "Upprepade element kan anges ett i taget eller med den valfria parametern *counts* som endast innehåller nyckelord.  Exempelvis är ``sample(['red', 'blue'], counts=[4, 2], k=5)`` likvärdigt med ``sample(['red', 'red', 'red', 'red', 'blue', 'blue'], k=5)``.",
+    "proposal": "Upprepade element kan anges ett i taget eller med den valfria parametern *counts*, som endast får anges med nyckelord. Till exempel är ``sample(['red', 'blue'], counts=[4, 2], k=5)`` likvärdigt med ``sample(['red', 'red', 'red', 'red', 'blue', 'blue'], k=5)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:fb501fe35c049de8f2fe7fc618cb3a86:l:sv",
+    "source": "To choose a sample from a range of integers, use a :func:`range` object as an argument.  This is especially fast and space efficient for sampling from a large population:  ``sample(range(10000000), k=60)``.",
+    "previous": "Om du vill välja ett urval från ett intervall av heltal använder du ett :func:`range`\\-objekt som argument.  Detta är särskilt snabbt och utrymmeseffektivt för provtagning från en stor population: ``sample(range(10000000), k=60)``.",
+    "proposal": "Om du vill välja ett urval från ett intervall av heltal använder du ett :func:`range`\\-objekt som argument.  Detta är särskilt snabbt och utrymmeseffektivt för provtagning från en stor population: ``sample(range(10000000), k=60)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:9e1175e300f5aa53c6c0bb3575b85192:l:sv",
+    "source": "If the sample size is larger than the population size, a :exc:`ValueError` is raised.",
+    "previous": "Om urvalsstorleken är större än populationsstorleken uppstår ett :exc:`ValueError`.",
+    "proposal": "Om urvalsstorleken är större än populationsstorleken uppstår ett :exc:`ValueError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:97d8d3a9ceada5ad07e90fd293a0e3b6:l:sv",
+    "source": "Added the *counts* parameter.",
+    "previous": "Lagt till parametern *counts*.",
+    "proposal": "Lagt till parametern *counts*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:7e109ab1191e4434d991ddbc3df9e05c:l:sv",
+    "source": "The *population* must be a sequence.  Automatic conversion of sets to lists is no longer supported.",
+    "previous": "*Population* måste vara en sekvens.  Automatisk konvertering av sets till listor stöds inte längre.",
+    "proposal": "*population* måste vara en sekvens. Automatisk konvertering av mängder till listor stöds inte längre.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:18cbad55ed1bc5a501e22cd1538305a5:l:sv",
+    "source": "Discrete distributions",
+    "previous": "Diskreta fördelningar",
+    "proposal": "Diskreta fördelningar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:06f8ef13018816878a8388a80173246f:l:sv",
+    "source": "The following function generates a discrete distribution.",
+    "previous": "Följande funktion genererar en diskret fördelning.",
+    "proposal": "Följande funktion genererar en diskret fördelning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:2f0c69a7fb1778d3e331a61672017e5a:l:sv",
+    "source": "`Binomial distribution <https://mathworld.wolfram.com/BinomialDistribution.html>`_. Return the number of successes for *n* independent trials with the probability of success in each trial being *p*:",
+    "previous": "`Binomialfördelning <https://mathworld.wolfram.com/BinomialDistribution.html>`_. Returnera antalet lyckade försök för *n* oberoende försök där sannolikheten för att lyckas i varje försök är *p*:",
+    "proposal": "`Binomialfördelning <https://mathworld.wolfram.com/BinomialDistribution.html>`_. Returnera antalet lyckade försök för *n* oberoende försök där sannolikheten för att lyckas i varje försök är *p*:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:fb59ac0a276cfeb89adc710345529a65:l:sv",
+    "source": "Mathematically equivalent to::",
+    "previous": "Matematiskt likvärdig med::",
+    "proposal": "Matematiskt likvärdig med::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:b64faaa7ba10cc81dcf83875bd19f791:l:sv",
+    "source": "sum(random() < p for i in range(n))",
+    "previous": "sum(random() < p för i i intervallet(n))",
+    "proposal": "sum(random() < p for i in range(n))",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:153375862a9f3ee9793bb26aac092896:l:sv",
+    "source": "The number of trials *n* should be a non-negative integer. The probability of success *p* should be between ``0.0 <= p <= 1.0``. The result is an integer in the range ``0 <= X <= n``.",
+    "previous": "Antalet försök *n* ska vara ett icke-negativt heltal. Sannolikheten för framgång *p* ska ligga mellan ``0,0 <= p <= 1,0``. Resultatet är ett heltal i intervallet ``0 <= X <= n``.",
+    "proposal": "Antalet försök *n* ska vara ett icke-negativt heltal. Sannolikheten att lyckas, *p*, ska ligga i intervallet ``0.0 <= p <= 1.0``. Resultatet är ett heltal i intervallet ``0 <= X <= n``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:574e0d1281f48f02abb39dda92621181:l:sv",
+    "source": "Real-valued distributions",
+    "previous": "Realvärdesdistributioner",
+    "proposal": "Realvärdesdistributioner",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:de273c23108cd96774045cd332bb6c36:l:sv",
+    "source": "The following functions generate specific real-valued distributions. Function parameters are named after the corresponding variables in the distribution's equation, as used in common mathematical practice; most of these equations can be found in any statistics text.",
+    "previous": "Följande funktioner genererar specifika realvärdesfördelningar. Funktionsparametrarna är namngivna efter motsvarande variabler i fördelningens ekvation, som används i vanlig matematisk praxis; de flesta av dessa ekvationer kan hittas i vilken statistiktext som helst.",
+    "proposal": "Följande funktioner genererar specifika realvärdesfördelningar. Funktionsparametrarna är namngivna efter motsvarande variabler i fördelningens ekvation, som används i vanlig matematisk praxis; de flesta av dessa ekvationer kan hittas i vilken statistiktext som helst.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:9221e0a141841c6a3b9b2badf5e0c788:l:sv",
+    "source": "Return the next random floating-point number in the range ``0.0 <= X < 1.0``",
+    "previous": "Returnerar nästa slumpmässiga flyttal i intervallet ``0,0 <= X < 1,0``",
+    "proposal": "Returnerar nästa slumpmässiga flyttal i intervallet ``0.0 <= X < 1.0``",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:a1a82e8b32434ce6b1aca6a9620d9375:l:sv",
+    "source": "Return a random floating-point number *N* such that ``a <= N <= b`` for ``a <= b`` and ``b <= N <= a`` for ``b < a``.",
+    "previous": "Returnerar ett slumpmässigt flyttal *N* så att ``a <= N <= b`` för ``a <= b`` och ``b <= N <= a`` för ``b < a``.",
+    "proposal": "Returnerar ett slumpmässigt flyttal *N* så att ``a <= N <= b`` för ``a <= b`` och ``b <= N <= a`` för ``b < a``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:b5e0a01cf952b06ac6f5c6ff0583f53c:l:sv",
+    "source": "The end-point value ``b`` may or may not be included in the range depending on floating-point rounding in the expression ``a + (b-a) * random()``.",
+    "previous": "Slutpunktsvärdet ``b`` kan ingå eller inte ingå i intervallet beroende på avrundningen av flyttal i uttrycket ``a + (b-a) * random()``.",
+    "proposal": "Slutpunktsvärdet ``b`` kan ingå eller inte ingå i intervallet beroende på avrundningen av flyttal i uttrycket ``a + (b-a) * random()``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:bfac16e211bb25c37906fa47aa36fa67:l:sv",
+    "source": "Return a random floating-point number *N* such that ``low <= N <= high`` and with the specified *mode* between those bounds.  The *low* and *high* bounds default to zero and one.  The *mode* argument defaults to the midpoint between the bounds, giving a symmetric distribution.",
+    "previous": "Returnerar ett slumpmässigt flyttal *N* så att ``låg <= N <= hög`` och med det angivna *läget* mellan dessa gränser.  Gränserna *low* och *high* är som standard noll och ett.  Argumentet *mode* är som standard mittpunkten mellan gränserna, vilket ger en symmetrisk fördelning.",
+    "proposal": "Returnerar ett slumpmässigt flyttal *N* så att ``low <= N <= high``, med det angivna värdet *mode* mellan gränserna. Standardvärdena för *low* och *high* är noll respektive ett. Standardvärdet för *mode* är mittpunkten mellan gränserna, vilket ger en symmetrisk fördelning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:fd9757ca2ec378bf841aac9eaec451a3:l:sv",
+    "source": "Beta distribution.  Conditions on the parameters are ``alpha > 0`` and ``beta > 0``. Returned values range between 0 and 1.",
+    "previous": "Betafördelning.  Villkoren för parametrarna är ``alpha > 0`` och ``beta > 0``. Returnerade värden varierar mellan 0 och 1.",
+    "proposal": "Betafördelning.  Villkoren för parametrarna är ``alpha > 0`` och ``beta > 0``. Returnerade värden varierar mellan 0 och 1.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:d6c20595a805108e48f2e1ee56417846:l:sv",
+    "source": "Exponential distribution.  *lambd* is 1.0 divided by the desired mean.  It should be nonzero.  (The parameter would be called \"lambda\", but that is a reserved word in Python.)  Returned values range from 0 to positive infinity if *lambd* is positive, and from negative infinity to 0 if *lambd* is negative.",
+    "previous": "Exponentiell fördelning.  *lambd* är 1,0 dividerat med önskat medelvärde.  Det bör vara ett värde som inte är noll.  (Parametern skulle kallas \"lambda\", men det är ett reserverat ord i Python)  Returnerade värden sträcker sig från 0 till positiv oändlighet om *lambd* är positiv, och från negativ oändlighet till 0 om *lambd* är negativ.",
+    "proposal": "Exponentiell fördelning.  *lambd* är 1,0 dividerat med önskat medelvärde.  Det bör vara ett värde som inte är noll.  (Parametern skulle kallas \"lambda\", men det är ett reserverat ord i Python)  Returnerade värden sträcker sig från 0 till positiv oändlighet om *lambd* är positiv, och från negativ oändlighet till 0 om *lambd* är negativ.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:c76dd47df031fc0547f1bd6828b88f76:l:sv",
+    "source": "Added the default value for ``lambd``.",
+    "previous": "Lagt till standardvärde för ``lambd``.",
+    "proposal": "Lagt till standardvärde för ``lambd``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:ebb09f5d1420f9d3de920c060b9119f0:l:sv",
+    "source": "Gamma distribution.  (*Not* the gamma function!)  The shape and scale parameters, *alpha* and *beta*, must have positive values. (Calling conventions vary and some sources define 'beta' as the inverse of the scale).",
+    "previous": "Gammafördelning.  (*Inte* gammafunktionen!) Parametrarna för form och skala, *alpha* och *beta*, måste ha positiva värden. (Benämningskonventionerna varierar och vissa källor definierar \"beta\" som skalans invers).",
+    "proposal": "Gammafördelning.  (*Inte* gammafunktionen!) Parametrarna för form och skala, *alpha* och *beta*, måste ha positiva värden. (Benämningskonventionerna varierar och vissa källor definierar \"beta\" som skalans invers).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:846cc1dd352c7b53915028d7a88df5c0:l:sv",
+    "source": "The probability distribution function is::",
+    "previous": "Sannolikhetsfördelningsfunktionen är::",
+    "proposal": "Sannolikhetsfördelningsfunktionen är::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:90cdfdd38b67e2acf822442957c98605:l:sv",
+    "source": "          x ** (alpha - 1) * math.exp(-x / beta)\npdf(x) =  --------------------------------------\n            math.gamma(alpha) * beta ** alpha",
+    "previous": "          x ** (alfa - 1) * math.exp(-x / beta)\npdf(x) = --------------------------------------\n            math.gamma(alfa) * beta ** alfa",
+    "proposal": "          x ** (alpha - 1) * math.exp(-x / beta)\npdf(x) =  --------------------------------------\n            math.gamma(alpha) * beta ** alpha",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:ea3cdf2395e1b28915fbc5b2047d4574:l:sv",
+    "source": "Normal distribution, also called the Gaussian distribution. *mu* is the mean, and *sigma* is the standard deviation.  This is slightly faster than the :func:`normalvariate` function defined below.",
+    "previous": "Normalfördelning, även kallad gaussisk fördelning. *mu* är medelvärdet och *sigma* är standardavvikelsen.  Detta är något snabbare än funktionen :func:`normalvariate` som definieras nedan.",
+    "proposal": "Normalfördelning, även kallad gaussisk fördelning. *mu* är medelvärdet och *sigma* är standardavvikelsen. Detta är något snabbare än funktionen :func:`normalvariate` som definieras nedan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:ce2b82ac5d264f11fe72a5a6f2ba84cf:l:sv",
+    "source": "Multithreading note:  When two threads call this function simultaneously, it is possible that they will receive the same return value.  This can be avoided in three ways. 1) Have each thread use a different instance of the random number generator. 2) Put locks around all calls. 3) Use the slower, but thread-safe :func:`normalvariate` function instead.",
+    "previous": "Notering om multithreading: När två trådar anropar denna funktion samtidigt är det möjligt att de får samma returvärde.  Detta kan undvikas på tre sätt. 1) Låt varje tråd använda en annan instans av slumptalsgeneratorn. 2) Sätt lås runt alla anrop. 3) Använd den långsammare men trådsäkra funktionen :func:`normalvariate` istället.",
+    "proposal": "Notering om multithreading: När två trådar anropar denna funktion samtidigt är det möjligt att de får samma returvärde.  Detta kan undvikas på tre sätt. 1) Låt varje tråd använda en annan instans av slumptalsgeneratorn. 2) Sätt lås runt alla anrop. 3) Använd den långsammare men trådsäkra funktionen :func:`normalvariate` istället.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:20fd40b64c3032e81cbd12cafe122bd0:l:sv",
+    "source": "*mu* and *sigma* now have default arguments.",
+    "previous": "*mu* och *sigma* har nu standardargument.",
+    "proposal": "*mu* och *sigma* har nu standardargument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:295f7aeba8496f49abcaaf5999f3f48d:l:sv",
+    "source": "Log normal distribution.  If you take the natural logarithm of this distribution, you'll get a normal distribution with mean *mu* and standard deviation *sigma*.  *mu* can have any value, and *sigma* must be greater than zero.",
+    "previous": "Logaritmisk normalfördelning.  Om du tar den naturliga logaritmen av den här fördelningen får du en normalfördelning med medelvärde *mu* och standardavvikelse *sigma*.  *mu* kan ha vilket värde som helst och *sigma* måste vara större än noll.",
+    "proposal": "Logaritmisk normalfördelning.  Om du tar den naturliga logaritmen av den här fördelningen får du en normalfördelning med medelvärde *mu* och standardavvikelse *sigma*.  *mu* kan ha vilket värde som helst och *sigma* måste vara större än noll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:d97e71f343c8640020737cfb7111bf54:l:sv",
+    "source": "Normal distribution.  *mu* is the mean, and *sigma* is the standard deviation.",
+    "previous": "Normalfördelning.  *mu* är medelvärdet och *sigma* är standardavvikelsen.",
+    "proposal": "Normalfördelning.  *mu* är medelvärdet och *sigma* är standardavvikelsen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:ab126cc3977b78cde44f47e93a23a4f9:l:sv",
+    "source": "*mu* is the mean angle, expressed in radians between 0 and 2\\*\\ *pi*, and *kappa* is the concentration parameter, which must be greater than or equal to zero.  If *kappa* is equal to zero, this distribution reduces to a uniform random angle over the range 0 to 2\\*\\ *pi*.",
+    "previous": "*mu* är medelvinkeln, uttryckt i radianer mellan 0 och 2\\*\\ *pi*, och *kappa* är koncentrationsparametern, som måste vara större än eller lika med noll.  Om *kappa* är lika med noll reduceras denna fördelning till en enhetlig slumpmässig vinkel över intervallet 0 till 2\\*\\ *pi*.",
+    "proposal": "*mu* är medelvinkeln, uttryckt i radianer mellan 0 och 2\\*\\ *pi*, och *kappa* är koncentrationsparametern, som måste vara större än eller lika med noll.  Om *kappa* är lika med noll reduceras denna fördelning till en enhetlig slumpmässig vinkel över intervallet 0 till 2\\*\\ *pi*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:5954c9f245388837b3f7c17e200dc27f:l:sv",
+    "source": "Pareto distribution.  *alpha* is the shape parameter.",
+    "previous": "Pareto-fördelning.  *alpha* är formparametern.",
+    "proposal": "Pareto-fördelning.  *alpha* är formparametern.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:07f9b1d97cabc3ba06ae217a827305a4:l:sv",
+    "source": "Weibull distribution.  *alpha* is the scale parameter and *beta* is the shape parameter.",
+    "previous": "Weibullfördelning.  *alpha* är skalparametern och *beta* är formparametern.",
+    "proposal": "Weibullfördelning.  *alpha* är skalparametern och *beta* är formparametern.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:22eee1017ff039640fc4cb6876c10be4:l:sv",
+    "source": "Alternative Generator",
+    "previous": "Alternativ generator",
+    "proposal": "Alternativ generator",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:8a7b0f1a918cfe4f228150e7a56e16bc:l:sv",
+    "source": "Formerly the *seed* could be any hashable object.  Now it is limited to: ``None``, :class:`int`, :class:`float`, :class:`str`, :class:`bytes`, or :class:`bytearray`.",
+    "previous": "Tidigare kunde *seed* vara vilket hashbart objekt som helst.  Nu är det begränsat till: ``None``, :class:`int`, :class:`float`, :class:`str`, :class:`bytes`, eller :class:`bytearray`.",
+    "proposal": "Tidigare kunde *seed* vara vilket hashbart objekt som helst.  Nu är det begränsat till: ``None``, :class:`int`, :class:`float`, :class:`str`, :class:`bytes`, eller :class:`bytearray`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--random:s:1cbbf2ec0e24d19bb74fde25324e6b84:l:sv",
+    "source": "Subclasses of :class:`!Random` should override the following methods if they wish to make use of a different basic generator:",
+    "previous": "Subklasser av :class:`!Random` bör åsidosätta följande metoder om de vill använda en annan grundläggande generator:",
+    "proposal": "Subklasser av :class:`!Random` bör åsidosätta följande metoder om de vill använda en annan grundläggande generator:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
