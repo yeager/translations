@@ -1,0 +1,1784 @@
+sv
+<date>2006-04-08</date>
+PO4A-DISPLAY-MAN
+1
+2020-04-19
+Po4a-verktyg
+po4a-display-man
+visa en översatt man-sida enligt en PO
+<command>po4a-display-man</command> <arg choice='plain'><option>-p</option> </arg> <arg choice='plain'><replaceable>PO_FILE</replaceable></arg> <arg choice='opt'><arg choice='plain'><option>-m</option> </arg><arg choice='plain'><replaceable>MASTER_FILE</replaceable></arg></arg> <arg choice='opt'><arg choice='plain'><option>-o</option> </arg><arg choice='plain'><replaceable>PO4A_OPT</replaceable></arg></arg>
+BESKRIVNING
+Översättare kan använda <command>po4a-display-man</command> för att se hur deras översättning av en man-sida kommer att visas för slutanvändarna, utan att behöva kompilera om och installera om hela projektet.
+Detta skript fungerar endast med man-sidor som är skrivna direkt i <emphasis remap='I'>nroff</emphasis> och hanteras av po4a:s <emphasis remap='I'>man-modul</emphasis>.  Manualsidor som genererats från andra format, såsom DocBook eller POD, stöds inte.  Se <citerefentry><refentrytitle>po4a-display-pod</refentrytitle><manvolnum>1</manvolnum></citerefentry> för ett motsvarande stöd för <emphasis remap='I'>POD</emphasis> -dokument.
+FLAGGOR
+<option>-p </option><replaceable>PO_FILE</replaceable>
+PO-filen som innehåller översättningarna.
+<option>-m </option><replaceable>MASTER_FILE</replaceable>
+Den ursprungliga man-sidan.  Det kan vara den absoluta eller relativa sökvägen till den ursprungliga man-sidan (gzippad eller inte), namnet på man-sidan eller namnet och sektionen på man-sidan (med formatet man.section).  När huvuddokumentet inte tillhandahålls med flaggan <option>-m</option> försöker <command>po4a-display-man</command> att hitta den ursprungliga man-sidan baserat på radreferensen för den första strängen i PO.
+<option>-o </option><replaceable>PO4A_OPT</replaceable>
+Några flaggor att vidarebefordra till <citerefentry><refentrytitle>po4a-translate</refentrytitle><manvolnum>1</manvolnum></citerefentry>.
+SE ÄVEN
+<citerefentry> <refentrytitle>po4a-display-pod</refentrytitle><manvolnum>1</manvolnum> </citerefentry>
+UPPHOVSPERSON
+Thomas Huriaux
+<date>2009-03-16</date>
+PO4A-DISPLAY-POD
+2009-03-16
+po4a-display-pod
+visning av en översatt POD-fil enligt en PO
+<command>po4a-display-pod</command> <arg choice='plain'><option>-p </option></arg> <arg choice='plain'><replaceable>PO_FILE</replaceable></arg> <arg choice='plain'><option>-m </option></arg> <arg choice='plain'><replaceable>POD_FILE</replaceable></arg> <arg choice='opt'><arg choice='plain'><option>-o </option></arg><arg choice='plain'><replaceable>PO4A_OPT</replaceable></arg></arg>
+Översättare kan använda <command>po4a-display-pod</command> för att se hur deras översättning av en man-sida kommer att visas för slutanvändarna, utan att behöva kompilera om och installera om hela projektet.  Oftast finns POD-filen endast tillgänglig i källkodspaketet eller inbäddad i Perl-skript.
+<option>-m </option><replaceable>POD_FILE</replaceable>
+Den ursprungliga POD-filen som används av po4a för att generera PO-filen.
+<citerefentry> <refentrytitle>po4a-display-man</refentrytitle><manvolnum>1</manvolnum> </citerefentry>
+Florentin Duneau
+NAMN
+po4a – uppdatera både PO-filerna och översatta dokument på en gång
+SYNOPSIS
+B<po4a> [I<options>] I<config_file>
+po4a (PO för allt) underlättar underhållet av dokumentationsöversättningar med hjälp av de klassiska gettext-verktygen. Den viktigaste funktionen i po4a är att den separerar översättningen av innehållet från dokumentstrukturen. Se sidan L<po4a(7)> för en enkel introduktion till detta projekt.
+Vid körning analyserar B<po4a> alla dokumentationsfiler som anges i dess konfigurationsfil. Det uppdaterar PO-filerna (som innehåller översättningen) för att återspegla eventuella ändringar i dokumentationen och producerar en översatt dokumentation genom att infoga översättningen av innehållet (som finns i PO-filerna) i strukturen för det ursprungliga huvuddokumentet.
+Inledningsvis innehåller PO-filerna endast de strängar som ska översättas från den ursprungliga dokumentationen. Detta filformat gör det möjligt för översättarna att manuellt tillhandahålla en översättning för varje stycke som extraherats av B<po4a>. Om dokumentationen modifieras efter översättningen markerar B<po4a> motsvarande översättningar som "fuzzy" i PO-filen för att begära en manuell granskning av översättarna. Översättarna kan också tillhandahålla så kallade "tillägg", som är extra innehåll som anger till exempel vem som har gjort översättningen och hur man rapporterar buggar.
+ master documents ---+---->-------->---------+
+  (doc authoring)    |                       |
+                     V   (po4a executions)   >-----+--> translated
+                     |                       |     |     documents
+ existing PO files -->--> updated PO files >-+     |
+      ^                            |               |
+      |                            V               |
+      +----------<---------<-------+               ^
+       (manual translation process)                |
+                                                   |
+ addendum -->--------------------------------------+
+Arbetsflödet i B<po4a> är asynkront, vilket passar bra för öppen källkodsprojekt. Dokumentationsförfattarna skriver huvuddokumenten i sin egen takt. Översättarna granskar och uppdaterar översättningarna i PO-filerna. Underhållarna kör B<po4a> vid behov för att återspegla eventuella ändringar i den ursprungliga dokumentationen i PO-filerna och för att producera uppdaterade dokumentationsöversättningar genom att infoga den senaste översättningen i den senaste dokumentstrukturen.
+Som standard skapas ett översatt dokument när minst 80 % av dess innehåll är översatt. Den oöversatta texten behålls på originalspråket.  Den skapade dokumentationen blandar alltså språk om översättningen inte är fullständig. Du kan ändra tröskelvärdet på 80 % med flaggan I<--keep> som beskrivs nedan. Observera dock att det kan vara demotiverande för översättarna att deras arbete nästan aldrig visas för användarna om översättningarna kasseras så snart de inte är 100 % färdiga, medan det kan vara störande för slutanvändarna om "översättningar" som är för ofullständiga visas.
+Att lagra de översatta dokumentationsfilerna i versionshanteringssystemet är förmodligen en dålig idé, eftersom de genereras automatiskt. De värdefulla filerna är PO-filerna, som innehåller det hårda arbete som dina kollegor har lagt ner. Vissa tycker också att det är enklare att kommunicera med översättarna via en onlineplattform som S<weblate>, men detta är naturligtvis helt valfritt.
+Snabbstartsguide
+Låt oss anta att du underhåller ett program som heter B<foo> som har en man-sida F<man/foo.1> skriven på engelska (det gemensamma språket i de flesta öppen källkodsprojekt, men B<po4a> kan användas från eller till vilket språk som helst). För en tid sedan tillhandahöll någon en tysk översättning med namnet F<man/foo.de.1> och försvann sedan.  Detta är ett problem eftersom du just fått en felrapport om att din dokumentation innehåller allvarligt missvisande information som måste korrigeras på alla språk, men du talar inte tyska så du kan bara ändra originalet, inte översättningen. Nu vill en annan bidragsgivare bidra med en översättning till japanska, ett språk som du inte heller behärskar.
+Det är dags att konvertera din dokumentation till B<po4a> för att lösa dina dokumentationsunderhållsproblem. Du vill uppdatera dokumentationen när det behövs, du vill underlätta arbetet för dina kollegor och du vill se till att dina användare aldrig ser någon föråldrad och därmed missvisande dokumentation.
+Konverteringen består av två steg: installera po4a-infrastrukturen och konvertera den tidigare tyska översättningen för att rädda det tidigare arbetet. Den senare delen görs med hjälp av S<po4a-gettextize> enligt följande. Som beskrivs i dokumentationen för L<po4a-gettextize(1)> är denna process sällan helt automatisk, men när den väl är klar kan filen B<de.po> som innehåller den tyska översättningen integreras i ditt po4a-arbetsflöde.
+  po4a-gettextize --format man --master foo.1 --localized foo.de.1 --po de.po
+Låt oss nu konfigurera po4a. Med rätt filstruktur kan din konfigurationsfil se ut så här:
+ [po_directory] man/po4a/
+
+ [type: man] man/foo.1 $lang:man/translated/foo.$lang.1
+Det anger att alla PO-filer (som innehåller översättarnas arbete) finns i katalogen F<man/po4a/> och att du bara har en huvudfil, F<man/foo.1>. Om du hade flera huvudfiler skulle du ha flera rader som liknar den andra. Varje sådan rad anger också var motsvarande översättningsfiler ska skrivas. Här finns den tyska översättningen av F<man/foo.1> i F<man/translated/foo.de.1>.
+Det sista vi behöver för att slutföra konfigurationen av B<po4a> är en POT-fil som innehåller mallmaterialet som ska användas för att starta en ny översättning.  Skapa helt enkelt en tom fil med filändelsen S<.pot> i den angivna S<po_directory> (t.ex. F<man/po4a/foo.pot>), så fyller B<po4a> den med det förväntade innehållet.
+Här är en sammanfattning av filerna i denna installation:
+  ├── man/
+  │   ├── foo.1        <- Den ursprungliga man-sidan, på engelska
+  │   ├── po4a/
+  │   │   ├── de.po    <- Den tyska PO-översättningen, från gettextization
+  │   │   └── foo.pot  <- POT-mallen för framtida översättningar (tom i början)
+  │   └── translated/  <- Katalog där översättningarna kommer att skapas
+  └── po4a.cfg         <- Konfigurationsfilen
+När det är konfigurerat kommer kommandot B<po4a> att analysera din dokumentation, uppdatera POT-mallfilen, använda den för att uppdatera PO-översättningsfilerna och använda dem för att uppdatera dokumentationsöversättningsfilerna. Allt i ett kommando:
+        po4a --verbose po4a.cfg
+Det var allt. B<po4a> är nu helt konfigurerat. När du har rättat felet i F<man/foo.1> kommer den felaktiga paragrafen i den tyska översättningen att ersättas med den korrigerade texten på engelska. Att blanda språk är inte optimalt, men det är det enda sättet att ta bort fel i översättningar som du inte ens förstår och säkerställa att innehållet som presenteras för användarna aldrig är missvisande. Det är också mycket enklare att uppdatera den tyska översättningen i motsvarande PO-fil, så språkblandningen kanske inte varar så länge. Slutligen, när en japansk översättare vill bidra med en ny översättning, bör hon byta namn på S<foo.pot> till S<ja.po> och slutföra översättningen. När du har den här filen lägger du bara in den i F<man/po4a/po/>. En översatt sida visas som F<man/translated/foo.ja.1> (förutsatt att tillräckligt med innehåll är översatt) när du kör B<po4a> igen.
+B<-k>, B<--keep>
+Minsta tröskelvärde för översättningsprocent för att behålla (dvs. skriva) den resulterande filen (standard: 80). Dvs. som standard måste filer översättas till minst 80% to för att skrivas till disk.
+B<-w>, B<--width>
+Kolumn där vi ska bryta den resulterande filen om formatet stöder det (standard: 76). Om det angivna värdet är 0 eller negativt kommer den resulterande filen inte att brytas alls. Detta är användbart med vissa format som kan brytas när de bryts om.
+B<-h>, B<--help>
+Visa ett kort hjälpmelding.
+B<-M>, B<--master-charset>
+Teckenuppsättning för filerna som innehåller dokumenten som ska översättas. Observera att alla huvuddokument måste använda samma teckenuppsättning.
+B<-L>, B<--localized-charset>
+Teckenuppsättning för filerna som innehåller de lokaliserade dokumenten. Observera att alla översatta dokument använder samma teckenuppsättning.
+B<-A>, B<--addendum-charset>
+Teckenuppsättning för tilläggen. Observera att alla tillägg ska ha samma teckenuppsättning.
+B<-V>, B<--version>
+Visa versionen av skriptet och avsluta.
+B<-v>, B<--verbose>
+Öka programmets detaljeringsgrad.
+B<-q>, B<--quiet>
+Minska programmets verbositet.
+B<-d>, B<--debug>
+Skriv ut viss felsökningsinformation.
+B<-o>, B<--option>
+Extra flaggor som ska skickas till formattillägget. Se dokumentationen för varje tillägg för mer information om giltiga flaggor och deras betydelse. Du kan till exempel skicka '-o tablecells' till AsciiDoc-parsern, medan textparsern accepterar '-o tabs=split'.
+B<-f>, B<--force>
+Generera alltid POT- och PO-filerna, även om B<po4a> anser att det inte är nödvändigt.
+Standardbeteendet (när B<--force> inte är angivet) är följande:
+Om POT-filen redan finns, regenereras den om ett huvuddokument eller konfigurationsfilen är nyare (om inte B<--no-update> anges).  POT-filen skrivs också till ett tillfälligt dokument och B<po4a> verifierar att ändringarna verkligen behövs.
+Dessutom regenereras en översättning endast om dess huvuddokument, PO-filen, ett av dess tillägg eller konfigurationsfilen är nyare.  För att undvika att försöka regenerera översättningar som inte klarar tröskeltestet (se B<--keep>) kan en fil med filändelsen F<.po4a-stamp> skapas (se B<--stamp>).
+Om ett huvuddokument innehåller filer bör du använda flaggan B<--force>, eftersom ändringstidpunkten för dessa inkluderade filer inte beaktas.
+PO-filerna genereras alltid på nytt baserat på POT med L<msgmerge(1)> med parametern B<-U>.
+B<--stamp>
+Anger att B<po4a> ska skapa stämpel-filer när en översättning inte genereras eftersom den inte når tröskelvärdet. Dessa stämpel-filer namnges efter det förväntade översatta dokumentet, med filändelsen F<.po4a-stamp>.
+Obs! Detta aktiverar endast skapandet av F<.po4a-stamp>-filerna. Stämpelfilerna används alltid om de finns, och de tas bort med B<--rm-translations> eller när filen slutligen översätts.
+B<--no-translations>
+Skapa inte de översatta dokumenten, uppdatera endast POT- och PO-filerna.
+B<--no-update>
+Ändra inte POT- och PO-filerna, endast översättningen får uppdateras.
+B<--keep-translations>
+Behåller befintliga översättningsfiler även om översättningen inte uppfyller tröskelvärdet som anges av B<--keep>.  Den här flaggan skapar inte nya översättningsfiler med lite innehåll, men det sparar befintliga översättningar som försämras på grund av ändringar i huvudfilerna.
+VARNING: Denna flagga ändrar po4a-beteendet på ett ganska drastiskt sätt: dina översatta filer kommer inte att uppdateras alls förrän översättningen förbättras. Använd endast denna flagga om du föredrar att leverera en föråldrad översatt dokumentation framför att leverera en korrekt oöversatt dokumentation.
+B<--rm-translations>
+Ta bort de översatta filerna (innebär B<--no-translations>).
+B<--no-backups>
+Denna flagga har ingen funktion sedan version 0.41 och kan komma att tas bort i senare versioner.
+B<--rm-backups>
+B<--translate-only> I<translated-file>
+Översätt endast den angivna filen. Det kan vara användbart för att påskynda bearbetningen om en konfigurationsfil innehåller många filer. Observera att denna flagga inte uppdaterar PO- och POT-filer. Denna flagga kan användas flera gånger.
+B<--variable> I<var>B<=>I<value>
+Definiera en variabel som kommer att expanderas i konfigurationsfilen B<po4a>.  Varje förekomst av I<$(var)> kommer att ersättas med I<value>.  Denna option kan användas flera gånger.
+B<--target-lang> I<LANG>
+Uppdatera PO-filer och generera översatta dokument endast för det angivna språket. Den här flaggan kan användas flera gånger.
+B<--srcdir> I<SRCDIR>
+Ställ in baskatalogen för alla indata-dokument som anges i konfigurationsfilen B<po4a>.
+Om både I<destdir> och I<srcdir> anges, söks efter inmatningsfiler i följande kataloger, i ordning: I<destdir>, den aktuella katalogen och I<srcdir>. Utmatningsfiler skrivs till I<destdir> om det anges, eller till den aktuella katalogen.
+B<--destdir> I<DESTDIR>
+Ställ in baskatalogen för alla utdatadokument som anges i konfigurationsfilen B<po4a> (se B<--srcdir> ovan).
+Flaggor som modifierar POT-rubriken
+B<--porefs> I<type>
+Ange referensformatet. Argumentet I<type> kan vara B<never> för att inte skapa någon referens, B<file> för att endast ange filen utan radnummer, B<counter> för att ersätta radnumret med en ökande räknare och B<full> för att inkludera fullständiga referenser (standard: full).
+B<--wrap-po> B<no>|B<newlines>|I<number> (standard: 76)
+Ange hur po-filen ska formateras. Detta ger valet mellan antingen filer som är snyggt formaterade men som kan leda till git-konflikter, eller filer som är lättare att hantera automatiskt, men svårare att läsa för människor.
+Historiskt sett har gettext-paketet omformaterat po-filerna vid den 77:e kolumnen av kosmetiska skäl. Denna flagga anger po4a:s beteende. Om det är inställt på ett numeriskt värde kommer po4a att bryta po-filen efter denna kolumn och efter radbrytningar i innehållet. Om det är inställt på B<newlines> kommer po4a endast att dela upp msgid och msgstr efter radbrytningar i innehållet. Om det är inställt på B<no> kommer po4a inte att bryta po-filen alls.  Referenskommentarerna bryts alltid av de gettext-verktyg som vi använder internt.
+Baserat på värdet för denna flagga kommer lämpliga flaggor (B<--no-wrap> eller B<--width>=I<number>) att skickas till underliggande gettext-verktyg.  Tyvärr har gettext ingen motsvarighet till B<--wrap-po> I<no>, så i det fallet kommer B<--no-wrap> att skickas (samma som för B<--wrap-po> I<newlines>).
+Observera att denna flagga inte påverkar hur msgid och msgstr bryts, dvs. hur radbrytningar läggs till i innehållet i dessa strängar.
+B<--master-language>
+Språket i källfilerna som innehåller dokumenten som ska översättas. Observera att alla originaldokument måste vara skrivna på samma språk.
+B<--msgid-bugs-address> I<email@address>
+Ställ in rapportadressen för msgid-buggar. Som standard har de skapade POT-filerna inga Report-Msgid-Bugs-To-fält.
+B<--copyright-holder> I<string>
+Ange upphovsrättsinnehavaren i POT-rubriken. Standardvärdet är "Free Software Foundation, Inc."
+B<--package-name> I<string>
+Ange paketnamnet för POT-rubriken. Standardvärdet är "PACKAGE".
+B<--package-version> I<string>
+Ställ in paketversionen för POT-rubriken. Standardvärdet är "VERSION".
+Flaggor för att ändra PO-filerna
+B<--msgmerge-opt> I<options>
+Extra flaggor för L<msgmerge(1)>.
+Obs: B<$lang> kommer att utökas till det aktuella språket.
+B<--no-previous>
+Den här flaggan tar bort B<--previous> från flaggorna som skickas till L<msgmerge(1)>.  Det här är nödvändigt för att stödja versioner av L<gettext(3)> som är äldre än 0.16.
+B<--previous>
+Den här flaggan lägger till B<--previous> till flaggorna som skickas till L<msgmerge(1)>.  Det kräver L<gettext(3)> 0.16 eller senare och är aktiverat som standard.
+KONFIGURATIONSFIL
+po4a förväntar sig en konfigurationsfil som argument. Denna fil måste innehålla följande element:
+Sökvägen till PO-filerna och listan över språk som finns i projektet;
+Valfritt kan vissa globala flaggor och så kallade konfigurationsalias användas som mallar för att konfigurera enskilda huvudfiler;
+Listan över varje huvudfil som ska översättas, tillsammans med specifika parametrar.
+Alla rader innehåller ett kommando mellan hakparenteser, följt av dess parametrar. Kommentarer börjar med tecknet '#' och fortsätter till slutet av raden. Du kan undvika slutet av raden för att sprida ett kommando över flera rader.
+Några fullständiga exempel presenteras på denna sida, medan andra exempel finns i katalogen C<t/cfg> i källkodsdistributionen.
+Hitta PO- och POT-filerna
+Den enklaste lösningen är att uttryckligen ange sökvägen till POT- och PO-filerna, enligt följande:
+ [po4a_paths] man/po/project.pot de:man/po/de.po fr:man/po/fr.po
+Här anges först sökvägen till POT-filen och sedan sökvägarna till de tyska och franska PO-filerna.
+Samma information kan skrivas på följande sätt för att minska risken för kopierings-/klistringsfel:
+ [po4a_langs] fr de
+ [po4a_paths] man/po/project.pot $lang:man/po/$lang.po
+Komponenten C<$lang> expanderas automatiskt med hjälp av den medföljande språklistan, vilket minskar risken för kopierings-/klistringsfel när ett nytt språk läggs till.
+Du kan komprimera samma information ytterligare genom att endast ange sökvägen till katalogen som innehåller ditt översättningsprojekt, enligt följande.
+ [po_directory] man/po/
+Den angivna katalogen måste innehålla en uppsättning PO-filer, var och en med namnet F<XX.po> där C<XX> är ISO 639-1-koden för det språk som används i filen. Katalogen måste också innehålla en enda POT-fil med filändelsen C<.pot>. Vid första körningen kan denna fil vara tom, men den måste finnas (po4a kan inte gissa namnet som ska användas före filändelsen).
+Observera att du måste välja endast en av flaggorna C<po_directory> och C<po4a_paths>. Den första flaggan (C<po_directory>) är mer kompakt och minskar risken för kopierings-/klistringsfel, men tvingar dig att använda den förväntade projektstrukturen och filnamnen. Den andra (C<po4a_paths>) är mer explicit, förmodligen mer läsbar och rekommenderas när du konfigurerar ditt första projekt med po4a.
+Centraliserade eller delade PO-filer?
+Som standard skapar po4a en enda PO-fil per målspråk, som innehåller hela innehållet i ditt översättningsprojekt. När projektet växer kan storleken på dessa filer bli ett problem. När du använder weblate är det möjligt att ange prioriteringar för varje översättningssegment (dvs. msgid) så att de viktiga översätts först. Vissa översättningsteam föredrar ändå att dela upp innehållet i flera filer.
+För att ha en PO-fil per huvudfil behöver du bara använda strängen C<$master> i namnet på dina PO-filer på raden C<[po4a_paths]>, enligt följande.
+ [po4a_paths] doc/$master/$master.pot $lang:doc/$master/$lang.po
+Med denna rad kommer po4a att skapa separata POT- och PO-filer för varje dokument som ska översättas.  Om du till exempel har 3 dokument och 5 språk kommer detta att resultera i 3 POT-filer och 15 PO-filer. Dessa filer namnges enligt specifikationen i mallen C<po4a_paths>, där C<$master> ersätts med basnamnet på varje dokument som ska översättas. Vid namnskonflikter kan du ange vilken POT-fil som ska användas på följande sätt, med parametern C<pot=>.
+Denna funktion kan också användas för att gruppera flera översatta filer i samma POT-fil. Följande exempel ger endast två POT-filer: F<l10n/po/foo.pot> (innehåller materialet från F<foo/gui.xml>) och F<l10n/po/bar.pot> (innehåller materialet från både F<bar/gui.xml> och F<bar/cli.xml>).
+ [po4a_langs] de fr ja
+ [po4a_paths] l10n/po/$master.pot $lang:l10n/po/$master.$lang.po
+ [type: xml] foo/gui.xml $lang:foo/gui.$lang.xml pot=foo
+ [type: xml] bar/gui.xml $lang:bar/gui.$lang.xml pot=bar
+ [type: xml] bar/cli.xml $lang:bar/cli.$lang.xml pot=bar
+I delat läge skapar B<po4a> ett tillfälligt kompendium under PO-uppdateringen för att dela översättningarna mellan alla PO-filer. Om två PO-filer har olika översättningar för samma sträng markerar B<po4a> denna sträng som fuzzy och skickar båda översättningarna i alla PO-filer som innehåller denna sträng. När översättaren har tagit bort fuzzy-markeringen används den automatiskt i alla PO-filer.
+Ange vilka dokument som ska översättas
+Du måste också ange vilka dokument som ska översättas. För varje huvudfil måste du ange vilken formatparser som ska användas, var det översatta dokumentet ska sparas och eventuellt vissa konfigurationsinställningar. Filnamn ska anges inom citationstecken eller med escape-tecken om de innehåller mellanslag. Här är ett exempel:
+ [type: sgml] "doc/my stuff.sgml"  "fr:doc/fr/mon truc.sgml"  de:doc/de/mein\ kram.sgml
+ [type: man] script fr:doc/fr/script.1 de:doc/de/script.1
+ [type: docbook] doc/script.xml fr:doc/fr/script.xml \
+             de:doc/de/script.xml
+Men återigen är dessa komplexa rader svåra att läsa och ändra, t.ex. när man lägger till ett nytt språk. Det är mycket enklare att omorganisera saker med hjälp av mallen C<$lang> enligt följande:
+ [type: sgml]    doc/my_stuff.sgml $lang:doc/$lang/my_stuff.sgml
+ [type: man]     script.1          $lang:po/$lang/script.1
+ [type: docbook] doc/script.xml    $lang:doc/$lang/script.xml
+Ange flaggor
+Det finns två typer av flaggor: I<po4a options> är standardvärden för po4a-kommandoradsflaggorna, medan I<format options> används för att ändra formatparsarnas beteende. Som ett I<po4a options> kan du till exempel ange i din konfigurationsfil att standardvärdet för kommandoradsparametern B<--keep> är 50% i istället för 80 %. I<Format options> finns dokumentation på den specifika sidan för varje parsningsmodul, t.ex. L<Locale::Po4a::Xml(3pm)>. Du kan till exempel skicka B<nostrip> till XML-parsern för att inte ta bort mellanslagen runt de extraherade strängarna.
+Du kan skicka dessa flaggor för en specifik huvudfil, eller till och med för en specifik översättning av den filen, med hjälp av C<opt:> och C<opt_XX:> för språket C<XX>.  I följande exempel skickas flaggan B<nostrip> till XML-tolkaren (för alla språk), medan tröskelvärdet reduceras till 0% f för den franska översättningen (som därmed alltid behålls).
+ [type:xml] toto.xml $lang:toto.$lang.xml opt:"-o nostrip" opt_fr:"--keep 0"
+I alla fall måste dessa konfigurationsdelar placeras i slutet av raden. Deklarationen av filer måste komma först, sedan eventuella tillägg (se nedan) och därefter endast flaggorna. Grupperingen av konfigurationsdelar är inte särskilt viktig, eftersom elementen internt sammanfogas som strängar. Följande exempel är alla likvärdiga:
+  [type:xml] toto.xml $lang:toto.$lang.xml opt:"--keep 20" opt:"-o nostrip" opt_fr:"--keep 0"
+  [type:xml] toto.xml $lang:toto.$lang.xml opt:"--keep 20 -o nostrip" opt_fr:"--keep 0"
+  [type:xml] toto.xml $lang:toto.$lang.xml opt:--keep opt:20 opt:-o opt:nostrip opt_fr:--keep opt_fr:0
+Observera att språkspecifika flaggor inte används när POT-filen skapas. Det är till exempel omöjligt att endast skicka B<nostrip> till parsern när den franska översättningen skapas, eftersom samma POT-fil används för att uppdatera alla språk. De enda flaggor som kan vara språkspecifika är därför de som används när översättningen skapas, såsom flaggan C<--keep>.
+Konfigurationsalias
+För att överföra samma flaggor till flera filer är det bäst att definiera ett typalias enligt följande. I nästa exempel överförs C<--keep 0> till alla italienska översättningar med hjälp av denna C<test> -typ, som är en utvidgning av C<man> -typen.
+  [po4a_alias:test] man opt_it:"--keep 0"
+  [type: test] man/page.1 $lang:man/$lang/page.1
+Du kan också utöka en befintlig typ genom att återanvända samma namn för aliaset på följande sätt. Detta tolkas inte som en felaktig rekursiv definition.
+  [po4a_alias:man] man opt_it:"--keep 0"
+  [type: man] man/page.1 $lang:man/$lang/page.1
+Globala standardflaggor
+Du kan också använda C<[options]>-rader för att definiera flaggor som måste användas för alla filer, oavsett typ.
+  [flaggor] --keep 20 --option nostrip
+Precis som med kommandoradsflaggor kan du förkorta parametrarna som skickas i konfigurationsfilen:
+  [flaggor] -k 20 -o nostrip
+Flaggprioriteringar
+Flaggorna för varje källa är sammankopplade, vilket säkerställer att standardvärdena enkelt kan åsidosättas av mer specifika flaggor. Ordningen är följande:
+C<[options]>-rader anger standardvärden som kan åsidosättas av andra källor.
+Därefter används typalias. Språkspecifika inställningar åsidosätter de inställningar som gäller för alla språk.
+Inställningar som är specifika för en viss huvudfil åsidosätter både standardinställningarna och de som kommer från typalias. Även i detta fall åsidosätter språkspecifika inställningar de globala inställningarna.
+Slutligen åsidosätter parametrar som anges på kommandoraden för B<po4a> alla inställningar från konfigurationsfilen.
+Exempel
+Här är ett exempel som visar hur man citerar mellanslag och citattecken:
+ [po_directory] man/po/
+ 
+ [options] --master-charset UTF-8
+ 
+ [po4a_alias:man] man opt:"-o \"mdoc=NAME,SEE ALSO\""
+ [type:man] t-05-config/test02_man.1 $lang:tmp/test02_man.$lang.1 \
+            opt:"-k 75" opt_it:"-L UTF-8" opt_fr:--verbose
+Tillägg: Lägga till extra innehåll i översättningen
+Om du vill lägga till ett extra avsnitt i översättningen, till exempel för att ge översättaren kredit, måste du definiera ett tillägg till raden som definierar din huvudfil. Se sidan L<po4a(7)> för mer information om syntaxen för tilläggsfiler.
+ [type: pod] script fr:doc/fr/script.1 \
+             add_fr:doc/l10n/script.fr.add
+Du kan också använda språkmallar enligt följande:
+ [type: pod] script $lang:doc/$lang/script.1 \
+             add_$lang:doc/l10n/script.$lang.add
+Om ett tillägg inte är tillämpligt, kasseras översättningen.
+Modifierare för tilläggsdeklarationen
+Tilläggsmodifierare kan förenkla konfigurationsfilen i fall där inte alla språk har ett tillägg, eller när listan över tillägg varierar mellan olika språk. Modifieraren är ett enda tecken som placeras före filnamnet.
+B<?>
+Inkludera I<addendum_path> om denna fil finns, annars gör ingenting.
+B<@>
+I<addendum_path> är inte ett vanligt tillägg utan en fil som innehåller en lista med tillägg, ett per rad. Varje tillägg kan föregås av modifierare.
+B<!>
+I<addendum_path> kasseras, det laddas inte och kommer inte att laddas av någon ytterligare tilläggsspecifikation.
+Följande inkluderar ett tillägg på valfritt språk, men endast om det finns. Inget fel rapporteras om tillägget inte finns.
+ [type: pod] script $lang:doc/$lang/script.1  add_$lang:?doc/l10n/script.$lang.add
+Nedan följer en lista med tillägg för varje språk:
+ [type: pod] script $lang:doc/$lang/script.1  add_$lang:@doc/l10n/script.$lang.add
+Filtrera de översatta strängarna
+Ibland vill man dölja vissa strängar från översättningsprocessen. I så fall kan man ange en C<pot_in>-parameter i huvudfilen för att ange namnet på den fil som ska användas istället för den riktiga huvudfilen när POT-filen skapas. Här är ett exempel:
+  [type:docbook] book.xml          \
+          pot_in:book-filtered.xml \
+          $lang:book.$lang.xml
+Med denna inställning kommer strängarna som ska översättas att extraheras från F<book-filtered.xml> (som måste skapas innan B<po4a> anropas), medan de översatta filerna kommer att skapas från F<book.xml>. Som ett resultat kommer alla strängar som ingår i F<book.xml> men inte i F<book-filtered.xml> inte att inkluderas i PO-filerna, vilket förhindrar översättarna från att översätta dem. Dessa strängar kommer alltså att lämnas oförändrade när de översatta dokumenten skapas.  Detta minskar naturligtvis översättningsnivån, så du kan behöva flaggan C<--keep> för att säkerställa att dokumentet skapas ändå.
+L<po4a-gettextize(1)>, L<po4a(7)>.
+UPPHOVSPERSONER
+ Denis Barbier <barbier@linuxfr.org>
+ Nicolas François <nicolas.francois@centraliens.net>
+ Martin Quinson (mquinson#debian.org)
+UPPHOVSRÄTT OCH LICENS
+Copyright 2002-2023 av SPI, inc.
+Detta program är fri programvara; du får distribuera och/eller modifiera det enligt villkoren i GPL v2.0 eller senare (se filen COPYING).
+po4a-gettextize - konvertera en originalfil (och dess översättning) till en PO-fil
+B<po4a-gettextize> B<-f> I<fmt> B<-m> I<master.doc> B<-l> I<XX.doc> B<-p> I<XX.po>
+(I<XX.po> är utdata, alla andra är indata)
+Skriptet B<po4a-gettextize> hjälper dig att konvertera dina befintliga översättningar till ett po4a-baserat arbetsflöde. Detta behöver endast göras en gång för att rädda en befintlig översättning vid konvertering till po4a, inte regelbundet efter konverteringen av ditt projekt. Denna mödosamma process förklaras i detalj i avsnittet "Konvertera en manuell översättning till po4a" nedan.
+Du måste tillhandahålla både en huvudfil (t.ex. källan på engelska) och en befintlig översatt fil (t.ex. ett tidigare översättningsförsök utan po4a). Om du tillhandahåller mer än en huvudfil eller översättningsfil kommer de att användas i sekvens, men det kan vara enklare att gettextisera varje sida eller kapitel separat och sedan använda L<msgmerge(1)> för att slå samman alla producerade PO-filer. Som du önskar.
+Om huvuddokumentet innehåller icke-ASCII-tecken kommer den nya genererade PO-filen att vara i UTF-8. Om huvuddokumentet är helt i ASCII kommer den genererade PO-filen att använda kodningen i det översatta indokumentet.
+B<-f>, B<--format>
+Format på den dokumentation du vill hantera. Använd flaggan B<--help-format> för att se listan över tillgängliga format.
+B<-m>, B<--master>
+Fil som innehåller huvuddokumentet som ska översättas. Du kan använda den här flaggan flera gånger om du vill gettexta flera dokument.
+Teckenuppsättning för filen som innehåller dokumentet som ska översättas.
+B<-l>, B<--localized>
+Fil som innehåller det lokaliserade (översatta) dokumentet. Om du har angett flera huvudfiler kan du ange flera lokaliserade filer genom att använda den här flaggan flera gånger.
+Teckenuppsättning för filen som innehåller det lokaliserade dokumentet.
+B<-p>, B<--po>
+Fil där meddelandekatalogen ska skrivas. Om ingen fil anges kommer meddelandekatalogen att skrivas till standardutmatningen.
+B<--help-format>
+Lista de dokumentationsformat som po4a förstår.
+B<-k> B<--keep-temps>
+Behåll de tillfälliga master- och lokaliserade POT-filerna som skapades före sammanslagningen. Detta kan vara användbart för att förstå varför dessa filer blir osynkroniserade, vilket leder till gettextiseringsproblem.
+Konvertera en manuell översättning till po4a
+B<po4a-gettextize> synkroniserar masterfilen och de lokaliserade filerna för att extrahera deras innehåll till en PO-fil. Innehållet i masterfilen ger B<msgid> medan innehållet i den lokaliserade filen ger B<msgstr>. Denna process är något ömtålig: den N:te strängen i den översatta filen ska vara översättningen av den N:te strängen i originalet.
+Gettextisering fungerar bäst om du lyckas hämta den exakta versionen av originaldokumentet som användes för översättningen. Även då kan du behöva justera både originalfilerna och de lokaliserade filerna för att anpassa deras struktur om den ändrats av den ursprungliga översättaren, så det rekommenderas att arbeta med kopior av filerna.
+Internt rapporterar varje po4a-parser den syntaktiska typen för varje extraherad sträng. Det är så desynkronisering upptäcks under gettextiseringen.  I exemplet nedan är det mycket osannolikt att den fjärde strängen i översättningen (av typen "kapitel") är översättningen av den fjärde strängen i originalet (av typen "stycke"). Det är mer troligt att ett nytt stycke har lagts till i originalet, eller att två originalstycken har slagits samman i översättningen.
+    Original         Översättning
+
+  chapter            kapitel
+    paragraph          stycke
+    paragraph          stycke
+    paragraph        kapitel
+  chapter              stycke
+    paragraph          stycke
+B<po4a-gettextize> kommer att diagnostisera alla strukturella desynkroniseringar utförligt. När detta inträffar bör du manuellt redigera filerna för att lägga till falska stycken eller ta bort lite innehåll här och där tills strukturen i båda filerna faktiskt stämmer överens. Nedan följer några tips för att rädda så mycket som möjligt av den befintliga översättningen när du gör detta.
+Om du har turen att ha en perfekt matchning i filstrukturerna direkt, tar det bara några sekunder att skapa en korrekt PO-fil. Annars kommer du snart att förstå varför den här processen har ett så fult namn :) Ändå är gettextisering ofta snabbare än att översätta allt igen. Jag gettextiserade den franska översättningen av hela Perl-dokumentationen på en dag trots synkroniseringsproblemen med I<many>. Med tanke på textmängden (2 MB originaltext) skulle det ha tagit flera månader att starta om översättningen utan att först rädda de gamla översättningarna. Dessutom är detta slitgöra priset man måste betala för att få bekvämligheten med po4a. När konverteringen är klar kommer synkroniseringen mellan huvuddokument och översättningar alltid att ske helt automatiskt.
+Efter en lyckad gettextisering bör de producerade dokumenten kontrolleras manuellt för att upptäcka eventuella oupptäckta skillnader och dolda fel, enligt beskrivningen nedan.
+Tips och tricks för gettextiseringsprocessen
+Gettextiseringen avbryts så snart en desynkronisering upptäcks. När detta inträffar måste du redigera filerna så mycket som behövs för att återställa filernas struktur. B<po4a-gettextize> är ganska detaljerad när något går fel. Den rapporterar de strängar som inte stämmer överens, deras positioner i texten och typen av varje sträng. Dessutom dumpas den PO-fil som genererats hittills som F<gettextization.failed.po> för vidare granskning.
+Här är några tips som kan hjälpa dig i denna mödosamma process och se till att du kan återanvända så mycket som möjligt av den tidigare översättningen:
+Ta bort allt extra innehåll i översättningarna, till exempel avsnittet med tack till översättarna. De ska läggas till separat på B<po4a> som tillägg (se L<po4a(7)>).
+När du redigerar filerna för att anpassa deras strukturer, bör du helst redigera översättningen om möjligt. Om ändringarna i originalet är för omfattande kommer den gamla och den nya versionen inte att matchas under den första po4a-körningen efter gettextisering (se nedan). Alla översättningar som inte matchar kommer ändå att kasseras. Med detta sagt bör du ändå redigera originaldokumentet om det är för svårt att få gettextiseringen att fortsätta på annat sätt, även om det innebär att ett stycke av översättningen kasseras. Det viktiga är att få en första PO-fil att börja med.
+Tveka inte att ta bort allt originalinnehåll som inte skulle finnas i den översatta versionen. Detta innehåll kommer automatiskt att återinföras efteråt, när PO-filen synkroniseras med dokumentet.
+Du bör antagligen informera den ursprungliga författaren om alla strukturella förändringar i översättningen som verkar motiverade. Problem i originaldokumentet bör rapporteras till författaren. Att åtgärda dem i din översättning åtgärdar dem bara för en del av gemenskapen. Dessutom är det omöjligt att göra det när man använder po4a ;) Men du bör antagligen vänta till slutet av konverteringen till B<po4a> innan du ändrar originalfilerna.
+Ibland stämmer innehållet i styckena överens, men inte deras typer. Att åtgärda detta är ganska formatberoende. I POD och man beror det ofta på att det ena innehåller en rad som börjar med ett blanksteg medan det andra inte gör det. I dessa format kan sådana stycken inte brytas och blir därför en annan typ. Ta bara bort blanksteget så är det fixat. Det kan också vara ett skrivfel i taggnamnet i XML.
+På samma sätt kan två stycken slås ihop i POD när skiljelinjen innehåller några mellanslag eller när det inte finns någon tom rad mellan raden B<=item> och innehållet i objektet.
+Ibland kan meddelandet om desynkronisering verka konstigt eftersom översättningen är kopplad till fel originalstycke. Det är ett tecken på ett problem som inte upptäcktes tidigare i processen. Sök efter den faktiska desynkroniseringspunkten genom att inspektera filen F<gettextization.failed.po> som skapades och åtgärda problemet där det verkligen finns.
+Andra problem kan uppstå på grund av duplicerade strängar i antingen originalet eller översättningen. Duplicerade strängar slås samman i PO-filer, med två referenser.  Detta utgör ett problem för gettextiseringsalgoritmen, som är en enkel en-till-en-koppling mellan B<msgid>-posterna i både masterfilen och de lokaliserade filerna. Man tror dock att de senaste versionerna av po4a hanterar duplicerade strängar på ett korrekt sätt, så du bör rapportera eventuella kvarstående problem som du stöter på.
+Granskning av filer som skapats av B<po4a-gettextize>
+Alla filer som skapas av B<po4a-gettextize> bör granskas manuellt, även om skriptet avslutas utan problem. Du bör bläddra igenom PO-filen och se till att B<msgid> och B<msgstr> faktiskt stämmer överens. Det är inte nödvändigt att se till att översättningen är helt korrekt ännu, eftersom alla poster ändå markeras som fuzzy-översättningar. Du behöver bara kontrollera om det finns uppenbara matchningsproblem, eftersom dåligt matchade översättningar kommer att dumpas i efterföljande steg medan du vill rädda dem.
+Lyckligtvis kräver detta steg inte att man behärskar målspråken, eftersom man bara vill känna igen liknande element i varje B<msgid> och dess motsvarande B<msgstr>. Eftersom jag själv talar franska, engelska och lite tyska kan jag göra detta för alla europeiska språk, även om jag inte kan ett ord av de flesta av dessa språk. Ibland lyckas jag upptäcka matchande problem i icke-latinska språk genom att titta på stränglängd, frasstrukturer (stämmer antalet frågetecken?) och andra ledtrådar, men jag föredrar att någon annan granskar dessa språk.
+Om du upptäcker en avvikelse, redigera originalfilen och översättningsfilen som om B<po4a-gettextize> rapporterade ett fel, och försök igen. När du har en bra PO-fil för din tidigare översättning, säkerhetskopiera den tills po4a fungerar korrekt.
+Kör B<po4a> för första gången
+Det enklaste sättet att konfigurera po4a är att skriva en B<po4a.conf> -konfigurationsfil och använda det integrerade B<po4a> -programmet (B<po4a-updatepo> och B<po4a-translate> är föråldrade). Se avsnittet "CONFIGURATION FILE" i L<po4a(1)> -dokumentationen för mer information.
+När B<po4a> körs för första gången kommer den aktuella versionen av huvuddokumenten att användas för att uppdatera PO-filerna som innehåller de gamla översättningarna som du räddat genom gettextisering. Detta kan ta ganska lång tid, eftersom många av B<msgid>-posterna från gettextiseringen inte exakt matchar elementen i POT-filen som skapats från de senaste huvudfilerna. Detta tvingar gettext att söka efter den närmaste med hjälp av en kostsam algoritm för stränglikhet.  Till exempel tog den första körningen av den franska översättningen av Perl-dokumentationen (5,5 MB PO-fil) cirka 48 timmar (ja, två dagar), medan de efterföljande bara tog några sekunder.
+Flytta dina översättningar till produktion
+Efter denna första körning är PO-filerna redo att granskas av översättarna. Alla poster har markerats som fuzzy i PO-filen av B<po4a-gettextization>, vilket innebär att de måste granskas noggrant innan de används. Översättarna bör kontrollera varje post för att verifiera att den återställda översättningen faktiskt stämmer överens med den aktuella originaltexten, uppdatera översättningen vid behov och ta bort fuzzy-markeringarna.
+När tillräckligt många fuzzy-markeringar har tagits bort börjar B<po4a> generera översättningsfilerna på disken, och du är redo att flytta ditt översättningsflöde till produktion. Vissa projekt tycker att det är användbart att använda weblate för att samordna mellan översättare och underhållsansvariga, men det ligger utanför B<po4a>:s räckvidd.
+L<po4a(1)>, L<po4a-normalize(1)>, L<po4a-translate(1)>, L<po4a-updatepo(1)>, L<po4a(7)>.
+po4a-normalize – normalisera en dokumentationsfil genom att analysera den i po4a och skriva tillbaka den
+B<po4a-normalize> B<-f> I<fmt> I<master.doc>
+Målet med po4a-projektet (PO för allt) är att underlätta översättningar (och, ännu mer intressant, underhållet av översättningar) med hjälp av gettext-verktyg på områden där de inte förväntades användas, såsom dokumentation.
+Skriptet B<po4a-normalize> är ett felsökningsverktyg som används för att säkerställa att po4a inte ändrar dokumentet när det inte ska göra det. Använd det endast om du utvecklar en ny modul eller om du tvivlar på verktygens tillförlitlighet.
+Det genererade dokumentet skrivs till F<po4a-normalize.output>, medan den genererade POT-filen skrivs till F<po4a-normalize.po> som standard, men du kan använda flaggorna B<--localized> och B<--pot> för att ändra detta.
+B<-b>, B<--blank>
+Skapa ett tomt översatt dokument. Det genererade översatta dokumentet kommer att genereras med antagandet att alla meddelanden översätts med ett mellanslag eller en ny rad.
+Detta är användbart för att kontrollera vilka delar av dokumentet som inte kan översättas.
+Både B<--blank> och B<--capitalize> kan inte anges samtidigt.
+B<-C>, B<--capitalize>
+Skapa ett översatt dokument och motsvarande po-fil med originalsträngarna översatta till sina versaler.
+Detta är användbart för att kontrollera vilka delar av dokumentet som inte kan översättas och generera testdata för po4a.
+Namn på den normaliserade filen som ska skapas (standard är I<po4a-normalize.output>).
+B<-p>, B<--pot>
+Pot-fil att producera (I<po4a-normalize.po> som standard).
+L<po4a-gettextize(1)>, L<po4a-translate(1)>, L<po4a-updatepo(1)>, L<po4a(7)>
+po4a-translate – konvertera en PO-fil tillbaka till dokumentationsformat
+B<po4a-translate> B<-f> I<fmt> B<-m> I<master.doc> B<-p> I<XX.po> B<-l> I<XX.doc>
+(I<XX.doc> är utdata, alla andra är indata)
+Skriptet B<po4a-translate> ansvarar för att konvertera översättningen (som gjordes i en PO-fil) tillbaka till dokumentationsformatet. Den medföljande PO-filen ska vara översättningen av POT-filen som skapades av L<po4a-gettextize(1)>.
+B<-a>, B<--addendum>
+Lägg till en fil till den resulterande filen (för att till exempel ange översättarens namn eller en sektion "Om denna översättning"). Den första raden i filen som ska infogas ska vara en PO4A-rubrik som anger var den ska läggas till (se avsnitt B<HOWTO add extra text to translations> i L<po4a(7)>).
+Fil som innehåller huvuddokumentet som ska översättas.
+Fil där det lokaliserade (översatta) dokumentet ska skrivas.
+Fil från vilken meddelandekatalogen ska läsas.
+Minimigräns för översättningsprocent för att behålla (dvs. skriva) den resulterande filen (standard: 80). Dvs. som standard måste filer översättas till minst 80% to för att skrivas.
+Lägga till innehåll (förutom översättningar) till genererade filer
+För att lägga till extra innehåll till det genererade dokumentet utöver det du översatt (som översättarens namn eller ett avsnitt om översättningen) bör du använda flaggan B<--addendum>.
+Den första raden i tillägget måste vara en rubrik som anger var det ska placeras i dokumentet (det kan vara före eller efter en viss del av dokumentet). Resten av filen läggs till ordagrant i den resulterande filen utan ytterligare bearbetning.
+Observera att om po4a-translate inte lyckas lägga till någon av de angivna filerna, kasseras hela översättningen (eftersom den saknade filen kan vara den som anger författaren, vilket skulle hindra användarna från att kontakta honom för att rapportera fel i översättningen).
+Rubriken har en ganska strikt syntax. För mer information om hur du använder den här funktionen och hur den fungerar, se man-sidan för L<po4a(7)>.
+L<po4a-gettextize(1)>, L<po4a-normalize(1)>, L<po4a-updatepo(1)>, L<po4a(7)>
+po4a-updatepo - uppdatera översättningen (i PO-format) av dokumentationen
+B<po4a-updatepo> B<-f> I<fmt> (B<-m> I<master.doc>)+ (B<-p> I<XX.po>)+
+(I<XX.po> är utgångarna, alla andra är ingångar)
+Skriptet B<po4a-updatepo> ansvarar för att uppdatera PO-filer så att de återspeglar ändringarna som gjorts i den ursprungliga dokumentationsfilen. För detta konverterar det dokumentationsfilen till en POT-fil och anropar L<msgmerge(1)> på denna nya POT-fil och på de tillhandahållna PO-filerna.
+Det är möjligt att ange mer än en PO-fil (om du vill uppdatera flera språk samtidigt) och flera dokumentationsfiler (om du vill lagra översättningarna av flera dokument i samma PO-fil).
+Om huvuddokumentet innehåller icke-ASCII-tecken kommer detta skript att konvertera PO-filerna till UTF-8 (om de inte redan är det) för en transparent hantering av icke-standardtecken.
+Fil(er) som innehåller huvuddokumentet som ska översättas.
+Teckenuppsättning för filerna som innehåller dokumentet som ska översättas. Observera att alla filer måste ha samma teckenuppsättning.
+PO-fil(er) som ska uppdateras. Om dessa filer inte finns skapas de av B<po4a-updatepo>.
+Den här flaggan tar bort B<--previous> från flaggorna som skickas till L<msgmerge(1)>.  Det här hjälper till att stödja gamla versioner av L<gettext(3)> (före v0.16).
+B<--porefs> I<type>[,B<wrap>|B<nowrap>]
+Argumentet kan följas av ett kommatecken och antingen nyckelordet B<wrap> eller B<nowrap>.  Referenser skrivs som standard på en enda rad.  Flaggan B<wrap> bryter referenser på flera rader för att efterlikna L<gettext(3)> -verktyg (L<xgettext(1)> och L<msgmerge(1)>).  Denna flagga kommer att bli standard i en framtida version, eftersom det är mer praktiskt.  Flaggan B<nowrap> finns tillgängligt så att användare som vill behålla det gamla beteendet kan göra det.
+Historiskt sett har gettext-paketet omformaterat po-filerna vid den 77:e kolumnen av kosmetiska skäl. Denna flagga anger po4a:s beteende. Om det är inställt på ett numeriskt värde kommer po4a att bryta po-filen efter denna kolumn och efter radbrytningar i innehållet. Om det är inställt på B<newlines> kommer po4a endast att dela upp msgid och msgstr efter radbrytningar i innehållet. Om det är inställt på B<no> kommer po4a inte att bryta po-filen alls.  Brytningen av referenskommentarerna styrs av flaggan B<--porefs>.
+L<po4a-gettextize(1)>, L<po4a-normalize(1)>, L<po4a-translate(1)>, L<po4a(7)>
+msguntypot - uppdatera PO-filer när ett stavfel har rättats i POT-filen
+B<msguntypot> B<-o> I<old_pot> B<-n> I<new_pot> I<pofiles>...
+När du rättar ett trivialt fel som säkert inte påverkar översättningarna (t.ex. ett stavfel) i en POT-fil, bör du ta bort fuzzy-markeringen från motsvarande msgstr i de översatta PO-filerna för att undvika extra arbete för översättarna.
+Denna uppgift är svår och felbenägen när den utförs manuellt, och detta verktyg finns till för att hjälpa dig att göra det korrekt. Du behöver bara tillhandahålla de två versionerna av POT-filen: före redigeringen och efter, som markerat i sammanfattningen ovan, och sedan sker allt automatiskt.
+HUR MAN ANVÄNDER DET
+Kort sagt, när du upptäcker ett stavfel i ett av dina [engelska] meddelanden, gör följande:
+- Regenerera dina POT- och PO-filer.
+  make -C po/ update-po # för översättningar av meddelandeprogram
+  debconf-updatepo      # för debconf-översättningar
+  po4a po4a.conf        # för po4a-baserade dokumentationsöversättningar
+eller något annat, beroende på projektets bygginställningar. Du vet väl hur du ser till att dina POT- och PO-filer är uppdaterade?
+- Gör en kopia av din POT-fil.
+  cp myfile.pot myfile.pot.orig
+- Gör en kopia av alla dina PO-filer.
+  mkdir po_fridge; cp *.po po_fridge
+- Rätta till ditt stavfel.
+$EDITOR filen_där_det_finns_ett_stavfel
+Se ovan.
+När du rättade stavfelet markerades alla översättningar som osäkra (fuzzy). Den här olyckliga ändringen är den enda skillnaden mellan PO-filerna i huvudkatalogen och filerna i po_fridge. Så här löser du detta.
+- Kasta bort de fuzzy-markerade översättningarna och återställ dem från po_fridge.
+  cp po_fridge/*.po .
+- Slå ihop PO-filerna manuellt med den nya POT-filen, men ta hänsyn till onödiga fuzzy-markeringar.
+  msguntypot -o myfile.pot.orig -n myfile.pot *.po
+- Städning.
+  rm -rf myfile.pot.orig po_fridge
+Du är klar. Stavfelet har tagits bort från msgstr i både dina POT- och PO-filer, och PO-filerna har inte markerats som fuzzy under processen. Dina översättare älskar dig redan.
+Trots sitt namn ingår detta verktyg inte i gettext-verktygssviten. Det ingår istället i po4a. Mer exakt är det ett Perl-skript som använder de fina po4a-modulerna. För mer information om po4a, se:
+L<po4a(7)>
+ Martin Quinson (mquinson#debian.org)
+Copyright 2005 av SPI, inc.
+po4a – ramverk för översättning av dokumentation och annat material
+Introduktion
+po4a (PO for anything) underlättar underhållet av dokumentationsöversättningar med hjälp av de klassiska gettext-verktygen. Den viktigaste funktionen i po4a är att det separerar översättningen av innehållet från dokumentstrukturen.
+Detta dokument fungerar som en introduktion till po4a-projektet med fokus på potentiella användare som överväger att använda detta verktyg och på nyfikna som vill förstå varför saker och ting är som de är.
+Varför po4a?
+Filosofin bakom fri programvara är att göra tekniken tillgänglig för alla. Men licensiering är inte det enda man måste tänka på: fri programvara som inte är översatt är värdelös för dem som inte talar engelska. Därför har vi fortfarande en del arbete kvar att göra för att göra programvaran tillgänglig för alla.
+Denna situation är välkänd för de flesta projekt och alla är nu övertygade om nödvändigheten av att översätta allt. Ändå kräver de faktiska översättningarna en enorm insats av många individer, som hindras av små tekniska svårigheter.
+Tack och lov är öppen källkodsprogramvara faktiskt mycket väl översatt med hjälp av verktygssviten gettext. Dessa verktyg används för att extrahera strängarna som ska översättas från ett program och presentera strängarna i ett standardiserat format (kallat PO-filer eller översättningskataloger). Ett helt ekosystem av verktyg har vuxit fram för att hjälpa översättarna att översätta dessa PO-filer. Resultatet används sedan av gettext vid körning för att visa översatta meddelanden för slutanvändarna.
+När det gäller dokumentation är situationen dock fortfarande något nedslående. Vid första anblicken kan det verka enklare att översätta dokumentation än att översätta ett program, eftersom det verkar som om man bara behöver kopiera dokumentationens källfil och börja översätta innehållet. Men när den ursprungliga dokumentationen ändras blir det snabbt en mardröm för översättarna att hålla reda på ändringarna. Om detta görs manuellt är uppgiften otrevlig och felbenägen.
+Föråldrade översättningar är ofta värre än inga översättningar alls. Slutanvändare kan luras av dokumentation som beskriver ett gammalt beteende hos programmet. Dessutom kan de inte kommunicera direkt med underhållarna eftersom de inte talar engelska. Underhållarna kan inte heller åtgärda problemet eftersom de inte kan alla språk som dokumentationen är översatt till. Dessa svårigheter, som ofta orsakas av dåliga verktyg, kan undergräva motivationen hos frivilliga översättare, vilket förvärrar problemet ytterligare.
+B<The goal of the po4a project is to ease the work of documentation translators>.  I synnerhet gör det dokumentationsöversättningar I<maintainable>.
+Tanken är att återanvända och anpassa gettext-metoden till detta område. Precis som med gettext extraheras texterna från sina ursprungliga platser och presenteras för översättarna som PO-översättningskataloger. Översättarna kan använda de klassiska gettext-verktygen för att övervaka arbetet, samarbeta och organisera sig i team. po4a infogar sedan översättningarna direkt i dokumentationsstrukturen för att producera översatta källfiler som kan bearbetas och distribueras precis som de engelska filerna. Alla stycken som inte översätts lämnas på engelska i det färdiga dokumentet, vilket säkerställer att slutanvändarna aldrig ser en föråldrad översättning i dokumentationen.
+Detta automatiserar det mesta av det tunga arbetet med översättningsunderhållet. Det blir mycket enkelt att upptäcka vilka stycken som behöver uppdateras, och processen är helt automatiserad när element omordnas utan ytterligare modifieringar. Specifik verifiering kan också användas för att minska risken för formateringsfel som skulle kunna leda till ett trasigt dokument.
+Se även B<FAQ> nedan i detta dokument för en mer fullständig lista över fördelar och nackdelar med denna metod.
+Format som stöds
+För närvarande har denna metod framgångsrikt implementerats i flera olika textformateringsformat:
+man (mogen parser)
+Det gamla goda manualformatet, som används av så många program. Stöd för po4a är mycket välkommet här, eftersom detta format är något svårt att använda och inte särskilt användarvänligt för nybörjare.
+Modulen L<Locale::Po4a::Man(3pm)|Man> stöder även mdoc-formatet, som används av BSD-man-sidorna (de är också ganska vanliga på Linux).
+AsciiDoc (mogen parser)
+Detta format är ett lättviktigt markup-format som är avsett att underlätta skapandet av dokumentation. Det används till exempel för att dokumentera git-systemet. Dessa man-sidor översätts med hjälp av po4a.
+Se L<Locale::Po4a::AsciiDoc> för mer information.
+pod (mogen parser)
+Detta är formatet för Perl Online Documentation. Språket och tilläggen själva dokumenteras med hjälp av detta format, liksom de flesta befintliga Perl-skript. Det gör det enkelt att hålla dokumentationen nära den faktiska koden genom att bädda in dem båda i samma fil. Det underlättar för programmeraren, men tyvärr inte för översättaren, tills du använder po4a.
+Se L<Locale::Po4a::Pod> för mer information.
+sgml (mogen parser)
+Även om detta format numera har ersatts av XML, används det fortfarande för dokument som är längre än några skärmbilder. Det kan till och med användas för hela böcker.  Dokument av denna längd kan vara mycket svåra att uppdatera. B<diff> visar sig ofta vara värdelös när den ursprungliga texten har indragits på nytt efter uppdateringen.  Lyckligtvis kan po4a hjälpa dig efter den processen.
+För närvarande stöds endast DebianDoc och DocBook DTD, men det är väldigt enkelt att lägga till stöd för nya. Det är till och med möjligt att använda po4a på en okänd SGML DTD utan att ändra koden genom att ange nödvändig information på kommandoraden. Se L<Locale::Po4a::Sgml(3pm)> för mer information.
+TeX / LaTeX (mogen parser)
+LaTeX-formatet är ett viktigt dokumentationsformat som används inom fri programvara och för publikationer.
+Modulen L<Locale::Po4a::LaTeX(3pm)|LaTeX> testades med Python-dokumentationen, en bok och några presentationer.
+text (mogen parser)
+Textformatet är grundformatet för många format som innehåller långa textblock, inklusive Markdown, fortunes, YAML front matter section, debian/changelog och debian/control.
+Detta stöder det vanliga formatet som används i statiska webbplatsgeneratorer, README-filer och andra dokumentationssystem. Se L<Locale::Po4a::Text(3pm)|Text> för mer information.
+xml och XHMTL (förmodligen mogen parser)
+XML-formatet är ett basformat för många dokumentationsformat.
+För närvarande stöds DocBook DTD (se L<Locale::Po4a::Docbook(3pm)> för mer information) och XHTML av po4a.
+BibTex (förmodligen mogen parser)
+BibTex-formatet används tillsammans med LaTex för formatering av referenslistor (bibliografier).
+Se L<Locale::Po4a::BibTex> för mer information.
+Docbook (förmodligen mogen parser)
+Ett XML-baserat markup-språk som använder semantiska taggar för att beskriva dokument.
+Se L<Locale::Po4a:Docbook> för mer information.
+Guide XML (förmodligen mogen parser)
+Ett XML-dokumentationsformat. Denna modul utvecklades specifikt för att underlätta support och underhåll av översättningar av Gentoo Linux-dokumentation fram till åtminstone mars 2016 (baserat på Wayback Machine). Gentoo har sedan dess gått över till DevBook XML-formatet.
+Se L<Locale::Po4a:Guide> för mer information.
+Wml (förmodligen mogen parser)
+Web Markup Language, blanda inte ihop WML med WAP-tekniken som används i mobiltelefoner. Denna modul är beroende av Xhtml-modulen, som i sin tur är beroende av XmL-modulen.
+Se L<Locale::Po4a::Wml> för mer information.
+Yaml (förmodligen mogen parser)
+En strikt superset av JSON. YAML används ofta i system- eller konfigurationsprojekt. YAML är kärnan i Red Hats Ansible.
+Se L<Locale::Po4a::Yaml> för mer information.
+RubyDoc (förmodligen mogen parser)
+Ruby Document (RD)-formatet var ursprungligen standardformatet för dokumentation för Ruby och Ruby-projekt innan det konverterades till RDoc 2002. Den japanska versionen av Ruby Reference Manual använder dock fortfarande RD.
+Se L<Locale::Po4a::RubyDoc> för mer information.
+Halibut (förmodligen experimentell parser)
+Ett system för dokumentproduktion, med element som liknar TeX, debiandoc-sgml, TeXinfo och andra, utvecklat av Simon Tatham, utvecklaren av PuTTY.
+Se L<Locale::Po4a:Halibut> för mer information.
+Ini (förmodligen experimentell parser)
+Konfigurationsfilformat som populariserades av MS-DOS.
+Se L<Locale::Po4a::Ini> för mer information.
+texinfo (mycket experimentell parser)
+All GNU-dokumentation är skriven i detta format (det är till och med ett av kraven för att bli ett officiellt GNU-projekt). Stödet för L<Locale::Po4a::Texinfo(3pm)|Texinfo> i po4a är fortfarande i sin linda. Vänligen rapportera buggar och önskemål om funktioner.
+gemtext (mycket experimentell parser)
+Det inbyggda ren textformatet i Gemini-protokollet. Filändelsen C<.gmi> används vanligtvis. Stödet för denna modul i po4a är fortfarande i sin linda. Om du upptäcker något, vänligen rapportera ett fel eller skicka en funktionsförfrågan.
+org (mycket experimentell parser)
+Det dokumentformat som används av Org-läget. Stödet för denna modul i po4a är fortfarande i sin linda. Om du upptäcker något, vänligen rapportera ett fel eller en funktionsförfrågan.
+vimhelp (mycket experimentell parser)
+Formatet som används för Vim-hjälpfiler (och viss dokumentation för plugin-program från tredje part). Stödet för detta format i po4a är fortfarande i sin linda. Om du upptäcker något, vänligen skicka in en felrapport eller en funktionsförfrågan.
+simplepod (mycket experimentell parser)
+I likhet med den tidigare nämnda I<pod> använder denna den nya L<Pod::Simple> som parser.  Eftersom den är nyutvecklad kan vissa buggar förekomma.  Om du upptäcker något konstigt beteende, vänligen meddela oss.  Så småningom kommer denna modul att ersätta I<pod>.
+Andra format som stöds
+Po4a kan också hantera vissa mer sällsynta eller specialiserade format, såsom dokumentation av kompileringsflaggor för Linux-kärnorna 2.4+ (L<Locale::Po4a::KernelHelp>) eller diagram som skapats med verktyget dia (L<Locale::Po4a::Dia>). Det är ofta mycket enkelt att lägga till ett nytt format och det viktigaste är att ta fram en parser för det format du vill använda. Se L<Locale::Po4a::TransTractor(3pm)> för mer information om detta.
+Format som inte stöds
+Tyvärr saknar po4a fortfarande stöd för flera dokumentationsformat. Många av dem skulle vara lätta att stödja i po4a. Detta inkluderar format som inte bara används för dokumentation, såsom paketbeskrivningar (deb och rpm), frågor om paketinstallationsskript, paketändringsloggar och alla specialiserade filformat som används av program såsom spelscenarier eller wine-resursfiler.
+Använda po4a
+Det enklaste sättet att använda detta verktyg i ditt projekt är att skriva en konfigurationsfil för programmet B<po4a> och endast interagera med detta program. Se dokumentationen på L<po4a(1)>. Resten av detta avsnitt innehåller mer detaljerad information för avancerade användare av po4a som vill fördjupa sina kunskaper.
+Detaljerad översikt över po4a-arbetsflödet
+Läs L<po4a(1)> innan du går vidare till detta mycket detaljerade avsnitt för att få en förenklad översikt över po4a-arbetsflödet. Kom tillbaka hit när du vill få en fullständig bild, med nästan alla detaljer.
+I följande schema är F<master.doc> ett exempel på namnet på dokumentationen som ska översättas; F<XX.doc> är samma dokument översatt till språket XX, medan F<doc.XX.po> är översättningskatalogen för det dokumentet på språket XX. Dokumentationsförfattare kommer främst att arbeta med F<master.doc> (som kan vara en man-sida, ett XML-dokument, en AsciiDoc-fil etc.), översättarna kommer främst att arbeta med PO-filen, medan slutanvändarna endast kommer att se filen F<XX.doc>.
+Övergångar med hakparenteser, såsom C<[po4a updates po]>, representerar körningen av ett po4a-verktyg, medan övergångar med klammerparenteser, såsom C<{update of master.doc}> representerar en manuell modifiering av projektets filer.
+                                   master.doc
+                                       |
+                                       V
+     +<-----<----+<-----<-----<--------+------->-------->-------+
+     :           |                     |                        :
+{översättning}   |          {uppdatering av master.doc}         :
+     :           |                     |                        :
+   XX.doc        |                     V                        V
+ (valfri)        |                 master.doc ->-------->------>+
+     :           |                   (ny)                       |
+     V           V                     |                        |
+  [po4a-gettextize]   doc.XX.po -->+   |                        |
+          |            (gammal)    |   |                        |
+          |              ^         V   V                        |
+          |              |   [po4a uppdaterar po]               |
+          V              |           |                          V
+   translation.pot       ^           V                          |
+          |              |        doc.XX.po                     |
+          |              |         (osäker)                     |
+    {översättning}       |           |                          |
+          |              ^           V                          V
+          |              |     {manuell redigering}             |
+          |              |           |                          |
+          V              |           V                          V
+      doc.XX.po --->---->+<---<-- doc.XX.po    addendum     master.doc
+      (inledande)               (aktuell)     (valfri)     (aktuell)   
+          :                          |            |             |
+          :                          V            |             |
+          +----->----->----->------> +            |             |
+                                     |            |             |
+                                     V            V             V
+                                     +------>-----+------<------+
+                                                  |
+                                                  V
+                                     [po4a uppdaterar översättningar]
+                                                  |
+                                                  V
+                                                XX.doc
+                                             (aktuell)
+Återigen är detta schema alltför komplicerat. Se L<po4a(1)> för en förenklad översikt.
+Den vänstra delen visar hur L<po4a-gettextize(1)> kan användas för att konvertera ett befintligt översättningsprojekt till po4a-infrastrukturen. Detta skript tar ett originaldokument och dess översatta motsvarighet och försöker skapa motsvarande PO-fil. En sådan manuell konvertering är ganska omständlig (se dokumentationen för L<po4a-gettextize(1)> för mer information), men den behövs bara en gång för att konvertera dina befintliga översättningar. Om du inte har några översättningar att konvertera kan du strunta i detta och fokusera på den högra delen av schemat.
+I den övre högra delen visas den ursprungliga författarens åtgärd, uppdatering av dokumentationen. Den mellersta högra delen visar de automatiska uppdateringarna av översättningsfilerna: det nya materialet extraheras och jämförs med den befintliga översättningen. Den tidigare översättningen används för de delar som inte har ändrats, medan delvis modifierade delar kopplas till den tidigare översättningen med en "fuzzy"-markör som indikerar att översättningen måste uppdateras. Nytt eller kraftigt modifierat material lämnas oöversatt.
+Sedan visar I<manual editing>-blocket översättarnas arbete, som modifierar PO-filerna för att tillhandahålla översättningar till varje originalsträng och originalstycke. Detta kan göras med hjälp av antingen en specifik editor såsom B<GNOME Translation Editor>, KDE:s B<Lokalize> eller B<poedit>, eller med hjälp av en online-lokaliseringsplattform såsom B<weblate> eller B<pootle>. Översättningsresultatet är en uppsättning PO-filer, en per språk. Se gettext-dokumentationen för mer information.
+Den nedre delen av figuren visar hur B<po4a> skapar ett översatt källdokument från F<master.doc> originaldokumentet och F<doc.XX.po> översättningskatalogen som uppdaterats av översättarna. Dokumentets struktur återanvänds, medan det ursprungliga innehållet ersätts med dess översatta motsvarighet. Valfritt kan ett tillägg användas för att lägga till extra text till översättningen. Detta används ofta för att lägga till översättarens namn till det slutliga dokumentet. Se nedan för mer information.
+När B<po4a> anropas uppdateras både översättningsfilerna och de översatta dokumentationsfilerna automatiskt.
+Starta ett nytt översättningsprojekt
+Om du börjar från grunden behöver du bara skriva en konfigurationsfil för po4a, så är du klar. Relevanta mallar skapas för de filer som saknas, så att dina bidragsgivare kan översätta ditt projekt till sitt språk. Se L<po4a(1)> för en snabbstartsguide och alla detaljer.
+Om du har en befintlig översättning, dvs. en dokumentationsfil som har översatts manuellt, kan du integrera dess innehåll i ditt po4a-arbetsflöde med hjälp av B<po4a-gettextize>. Denna uppgift är lite besvärlig (som beskrivs i verktygets manual), men när ditt projekt väl har konverterats till po4a-arbetsflöde kommer allt att uppdateras automatiskt.
+Uppdatering av översättningar och dokument
+När det är konfigurerat räcker det att anropa B<po4a> för att uppdatera både översättningsfilerna (PO-filer) och de översatta dokumenten. Du kan skicka C<--no-translations> till B<po4a> för att inte uppdatera översättningarna (och därmed bara uppdatera PO-filerna) eller C<--no-update> för att inte uppdatera PO-filerna (och därmed bara uppdatera översättningarna). Detta motsvarar ungefär de enskilda skripten B<po4a-updatepo> och B<po4a-translate> som nu är föråldrade (se "Varför är de enskilda skripten föråldrade" i FAQ nedan).
+Använda tillägg för att lägga till extra text i översättningar
+Att lägga till ny text i översättningen är förmodligen det enda som är enklare på lång sikt när du översätter filer manuellt :). Detta inträffar när du vill lägga till ett extra avsnitt i det översatta dokumentet, som inte motsvarar något innehåll i originaldokumentet. Det klassiska användningsfallet är att ge krediter till översättningsteamet och att ange hur man rapporterar översättningsspecifika problem.
+Med po4a måste du ange B<addendum>-filer, som konceptuellt kan ses som patchar som appliceras på det lokaliserade dokumentet efter bearbetning. Varje tillägg måste tillhandahållas som en separat fil, vars format dock skiljer sig mycket från de klassiska patcharna. Den första raden är en I<header line>, som definierar infogningspunkten för tillägget (med en tyvärr kryptisk syntax – se nedan), medan resten av filen läggs till ordagrant på den bestämda positionen.
+Rubrikraden måste börja med strängen B<PO4A-HEADER:>, följt av en semikolonseparerad lista med fälten I<key>B<=>I<value>.
+Till exempel deklarerar följande rubrik ett tillägg som måste placeras i slutet av översättningen.
+ PO4A-HEADER: mode=eof
+Det blir mer komplicerat när du vill lägga till extra innehåll mitt i dokumentet. Följande rubrik deklarerar ett tillägg som måste placeras efter XML-sektionen som innehåller strängen C<About this document> i översättningen.
+ PO4A-HEADER: position=Om detta dokument; mode=after; endboundary=</section>
+I praktiken söker po4a, när det försöker tillämpa ett tillägg, efter den första raden som matchar argumentet C<position> (detta kan vara ett reguljärt uttryck). Glöm inte att po4a här beaktar dokumentet B<translated>. Denna dokumentation är på engelska, men din rad bör antagligen se ut som följer om du vill att ditt tillägg ska tillämpas på den franska översättningen av dokumentet.
+ PO4A-HEADER: position=Om detta dokument; mode=after; endboundary=</section>
+När C<position> har hittats i måldokumentet söker po4a efter nästa rad efter C<position> som matchar den angivna C<endboundary>. Tillägget läggs till direkt efter den raden med läget B<after> (eftersom vi angav en I<endboundary>, dvs. en gräns som avslutar det aktuella avsnittet).
+Exakt samma effekt kan uppnås med följande rubrik, som är likvärdig:
+ PO4A-HEADER: position=Om detta dokument; mode=after; beginboundary=<section>
+Här söker po4a efter den första raden som matchar C<< <section> >> efter raden som matchar C<About this document> i översättningen. Tillägget läggs till B<before> den raden eftersom vi har angett en I<beginboundary>, det vill säga en gräns som markerar början på nästa avsnitt. Rubrikraden anger alltså att tillägget ska placeras efter avsnittet som innehåller C<About this document> och att ett avsnitt börjar med en rad som innehåller taggen C<< <section> >>. Detta motsvarar föregående exempel eftersom det du vill är att lägga till tillägget antingen efter C<< </section> >> eller före C<< <section> >>.
+Du kan också ställa in infogningsläget I<mode> till värdet C<before>, med en liknande semantik: genom att kombinera C<mode=before> med en C<endboundary> kommer tillägget att placeras precis B<after> den matchade gränsen, det vill säga den sista potentiella gränsen före C<position>. Genom att kombinera C<mode=before> med en C<beginboundary> kommer tillägget att placeras precis B<before> den matchade gränsen, det vill säga den sista potentiella gränsen före C<position>.
+  Läge   | Gränstyp      |     Använd gräns        | Infogningspunkt jämfört med gränsen
+ ========|===============|========================|=========================================
+ 'before'| 'endboundary' | last before 'position' | Direkt efter den valda gränsen
+ 'before'|'beginboundary'| last before 'position' | Direkt före den valda gränsen
+ 'after' | 'endboundary' | first after 'position' | Direkt efter den valda gränsen
+ 'after' |'beginboundary'| first after 'position' | Direkt före den valda gränsen
+ 'eof'   |   (none)      |  n/a                   | Slut på fil
+Tips och tricks om tillägg
+Kom ihåg att detta är reguljära uttryck. Om du till exempel vill matcha slutet på en nroff-sektion som slutar med raden C<.fi>, ska du inte använda C<.fi> som B<endboundary>, eftersom det kommer att matcha C<the[ fi]le>, vilket uppenbarligen inte är vad du förväntar dig. Det korrekta B<endboundary> i det fallet är: C<^\.fi$>.
+Vita utrymmen ÄR viktiga i innehållet i C<position> och gränserna. Så de två följande raderna B<are different>. Den andra kommer endast att hittas om det finns tillräckligt med efterföljande utrymmen i det översatta dokumentet.
+ PO4A-HEADER: position=Om detta dokument; mode=after; beginboundary=<section>
+ PO4A-HEADER: position=Om detta dokument ; mode=after; beginboundary=<section>
+Även om denna kontextsökning kan anses fungera ungefär på varje rad i det översatta dokumentet (B<translated>), fungerar den i själva verket på den interna datasträngen i det översatta dokumentet. Denna interna datasträng kan vara en text som sträcker sig över ett stycke som innehåller flera rader eller kan vara en XML-tagg i sig själv. Den exakta I<insertion point> av tillägget måste vara före eller efter den interna datasträngen och kan inte finnas inom den interna datasträngen.
+Skicka argumentet C<-vv> till B<po4a> för att förstå hur tilläggen läggs till i översättningen. Det kan också vara bra att köra B<po4a> i felsökningsläge för att se den faktiska interna datasträngen när ditt tillägg inte gäller.
+Exempel på tillägg
+Om du vill lägga till något efter följande nroff-avsnitt:
+  .SH "UPPHOVSPERSONER"
+Du bör välja en tvåstegsmetod genom att ställa in B<mode=after>. Sedan bör du begränsa sökningen till raden efter B<AUTHORS> med argumentet B<position> regex. Därefter bör du matcha början av nästa avsnitt (dvs. B<^\.SH>) med argumentet B<beginboundary> regex. Det vill säga:
+ PO4A-HEADER:mode=after;position=AUTHORS;beginboundary=\.SH
+Om du vill lägga till något direkt efter en viss rad (t.ex. efter raden "Copyright Big Dude"), använd en B<position> som matchar denna rad, B<mode=after>, och ange en B<beginboundary>, som matchar vilken rad som helst.
+ PO4A-HEADER:mode=after;position=Copyright Big Dude, 2004;beginboundary=^
+Om du vill lägga till något i slutet av dokumentet, ange en B<position> som matchar valfri rad i dokumentet (men endast en rad. Po4a fortsätter inte om den inte är unik) och ange en B<endboundary> som inte matchar något. Använd inte enkla strängar här, såsom B<"EOF">, utan välj hellre sådana som har mindre chans att förekomma i dokumentet.
+ PO4A-HEADER:mode=after;position=About this document;beginboundary=FakePo4aBoundary
+Mer detaljerat exempel
+Originaldokument (POD-format):
+ |=head1 NAMN
+ |
+ |dummy - ett dummyprogram
+ |
+ |=head1 UPPHOVSPERSON
+ |
+ |jag
+Därefter kommer följande tillägg att säkerställa att ett avsnitt (på franska) om översättaren läggs till i slutet av filen (på franska betyder "TRADUCTEUR" "ÖVERSÄTTARE" och "moi" betyder "jag").
+ |PO4A-HEADER:mode=after;position=AUTEUR;beginboundary=^=head
+ |
+ |=head1 TRADUCTEUR
+ |
+ |moi
+ |
+För att lägga till ditt tillägg före FÖRFATTAREN, använd följande rubrik:
+ PO4A-HEADER:mode=after;position=NOM;beginboundary=^=head1
+Detta fungerar eftersom nästa rad som matchar B<beginboundary> C</^=head1/> efter avsnittet "NAME" (översatt till "NOM" på franska) är den som anger författarna. Tillägget kommer alltså att placeras mellan de båda avsnitten. Observera att om ett annat avsnitt läggs till mellan avsnitten NAME och AUTHOR senare, kommer po4a felaktigt att placera tilläggen före det nya avsnittet.
+För att undvika detta kan du uppnå samma resultat med hjälp av B<mode>=I<before>:
+ PO4A-HEADER:mode=before;position=^=head1 AUTEUR
+Hur fungerar det?
+Detta kapitel ger dig en kort översikt över po4a:s interna funktioner, så att du kan känna dig mer säker på att hjälpa oss att underhålla och förbättra det. Det kan också hjälpa dig att förstå varför det inte fungerar som du förväntat dig och hur du kan lösa dina problem.
+TransTractors och projektarkitektur
+I kärnan av po4a-projektet är klassen L<Locale::Po4a::TransTractor(3pm)|TransTractor> den gemensamma förfadern till alla po4a-parsers. Detta märkliga namn kommer från det faktum att den samtidigt ansvarar för att översätta dokument och extrahera strängar.
+Mer formellt krävs ett dokument att översätta samt en PO-fil som innehåller översättningarna som ska användas som indata för att producera två separata utdata: En annan PO-fil (resultatet av extraheringen av översättningsbara strängar från indatadokumentet) och ett översatt dokument (med samma struktur som indatadokumentet, men där alla översättningsbara strängar har ersatts med innehållet i indataprofilen). Här är en grafisk representation av detta:
+   Input document --\                             /---> Output document
+                     \      TransTractor::       /       (translated)
+                      +-->--   parse()  --------+
+                     /                           \
+   Input PO --------/                             \---> Output PO
+                                                       (extracted)
+Denna lilla kod är kärnan i hela po4a-arkitekturen. Om du anger både indata och bortser från utdata PO får du B<po4a-translate>. Om du istället bortser från utdatadokumentet får du B<po4a-updatepo>. B<po4a> använder en första TransTractor för att få en uppdaterad utdatapot-fil (utan att ta hänsyn till utdatadokumenten), anropar B<msgmerge -U> för att uppdatera PO-filerna med översättningar på disken och bygger en andra TransTractor med dessa uppdaterade po-filer för att uppdatera utdatadokumenten. Kort sagt, B<po4a> erbjuder en helhetslösning för att uppdatera det som behövs, med hjälp av en enda konfigurationsfil.
+B<po4a-gettextize> använder också två TransTractors, men på ett annat sätt: Det skapar en TransTractor per språk och skapar sedan en ny PO-fil med msgids från originaldokumentet som msgids och msgids från det översatta dokumentet som msgstrs. Det krävs stor noggrannhet för att säkerställa att strängarna som matchas på detta sätt verkligen matchar, vilket beskrivs i L<po4a-gettextize(1)>.
+Formatspecifika parsers
+Alla po4a-formatparsers är implementerade ovanpå TransTractor. Vissa av dem är mycket enkla, såsom Text, Markdown och AsciiDoc. De laddar raderna en efter en med hjälp av C<TransTractor::shiftline()>, samlar in innehållet i styckena eller vad det nu är. När en sträng är helt parsad använder parsern C<TransTractor::translate()> för att (1) lägga till denna sträng till utdata-PO-filen och (2) hämta översättningen från inmatnings-PO-filen. Parsern skickar sedan resultatet till utdatafilen med hjälp av C<TransTractor::pushline()>.
+Vissa andra parsers är mer komplexa eftersom de förlitar sig på en extern parser för att analysera indatadokumentet. Parsers för Xml, HTML, SGML och Pod är byggda på SAX-parsers. De deklarerar återkopplingar till händelser som "Jag har hittat en ny titel med följande innehåll" för att uppdatera utdatadokumentet och mata ut POT-filer enligt indatainnehållet med hjälp av C<TransTractor::translate()> och C<TransTractor::pushline()>. Yaml-parsern är liknande men ändå annorlunda: den serialiserar en datastruktur som producerats av YAML::Tiny-parsern. Det är därför som Yaml-modulen i po4a inte kan deklarera referensraderna: parsern sparar inte platsen för varje sträng i inmatningsfilen, så vi kan bara ange "$filename:1" som strängplats. De SAX-orienterade parsrarna använder globala variabler och andra knep för att spara filnamn och radnummer för referenser.
+Ett specifikt problem uppstår i samband med filkodningar och BOM-markörer. Enkla parsers kan bortse från detta problem, som hanteras av C<TransTractor::read()> (används internt för att hämta raderna i ett indatadokument), men moduler som är beroende av en extern parser måste se till att alla filer läses med ett lämpligt PerlIO-avkodningslager. Det enklaste är att öppna filen själv och tillhandahålla en filhanterare eller direkt hela strängen till din externa parser. Se C<Pod::read()> och C<Pod::parse()> för ett exempel. Innehållet som läses av TransTractor ignoreras, men ett nytt filhandtag skickas till den externa parsern. Den viktiga delen är läget C<< "<:encoding($charset)" >> som skickas till B<open()>-funktionen i Perl.
+Po-objekt
+Klassen L<Locale::Po4a::Po(3pm)|Po> ansvarar för att ladda och använda PO- och POT-filer. I grund och botten kan du läsa en fil, lägga till poster, hämta översättningar med metoden B<gettext()> och skriva PO till en fil. Mer avancerade funktioner, såsom att slå samman en PO-fil med en POT-fil eller validera en fil, delegeras till L<msgmerge(1)> respektive L<msgfmt(1)>.
+Bidra till po4a
+Även om du aldrig tidigare har bidragit till något öppen källkodsprojekt är du välkommen: vi är villiga att hjälpa och handleda dig här. po4a underhålls numera bäst av sina användare. Eftersom vi saknar arbetskraft försöker vi göra projektet välkomnande genom att förbättra dokumentationen och de automatiska testerna så att du känner dig trygg med att bidra till projektet. Se filen CONTRIBUTING.md för mer information.
+Öppen källkodsprojekt som använder po4a
+Här är en mycket ofullständig lista över projekt som använder po4a i produktionen för sin dokumentation. Om du vill lägga till ditt projekt i listan, skicka oss ett e-postmeddelande (eller en Merge Request).
+adduser (man): verktyg för hantering av användare och grupper.
+apt (man, docbook): Debians pakethanterare.
+aptitude (docbook, svg): terminalbaserad pakethanterare för Debian
+L<F-Droid-webbplats|https://gitlab.com/fdroid/fdroid-website> (markdown): katalog över installerbara FOSS-appar (fri programvara med öppen källkod) för Android-plattformen.
+L<git|https://github.com/jnavila/git-manpages-l10n> (asciidoc): distribuerat versionshanteringssystem för att spåra ändringar i källkoden.
+L<Linux manpages|https://salsa.debian.org/manpages-l10n-team/manpages-l10n> (man)
+Detta projekt tillhandahåller en infrastruktur för översättning av många man-sidor till olika språk, redo för integration i flera stora distributioner (Arch Linux, Debian och derivat, Fedora).
+L<Stellarium|https://github.com/Stellarium/stellarium> (HTML): ett gratis planetarium med öppen källkod för din dator. po4a används för att översätta beskrivningarna av himmelskulturen.
+L<Jamulus|https://jamulus.io/> (markdown, yaml, HTML): ett FOSS-program för online-jamming i realtid. Webbplatsens dokumentation underhålls på flera språk med hjälp av po4a.
+Andra saker att reda ut: L<https://gitlab.com/fdroid/fdroid-website/> L<https://github.com/fsfe/reuse-docs/pull/61>
+FAQ
+Hur uttalar man po4a?
+Personligen uttalar jag det som L<pouah|https://en.wiktionary.org/wiki/pouah>, vilket är ett franskt onomatopoetiskt uttryck som vi använder istället för yuck :) Jag kanske har ett konstigt sinne för humor :)
+Varför är de enskilda skripten föråldrade?
+Faktum är att B<po4a-updatepo> och B<po4a-translate> är föråldrade till förmån för B<po4a>. Anledningen är att även om B<po4a> kan användas som ersättning för dessa skript när du har tillhandahållit en konfigurationsfil, finns det ganska mycket kodduplicering här. Enskilda skript är cirka 150 rader långa, medan programmet B<po4a> är 1200 rader långt, så de gör mycket utöver de gemensamma interna funktionerna. Koddupliceringen resulterar i buggar i båda versionerna och kräver två korrigeringar. Ett exempel på sådan duplicering är buggarna #1022216 i Debian och problemet #442 i GitHub som hade exakt samma korrigering, men den ena i B<po4a> och den andra i B<po4a-updatepo>.
+På sikt skulle jag vilja slopa de enskilda skripten och bara behålla en version av den här koden. Det som är säkert är att de enskilda skripten inte kommer att förbättras längre, så endast B<po4a> kommer att få de nya funktionerna. Med det sagt finns det ingen brådska att fasa ut dem. Jag planerar att behålla de enskilda skripten så länge som möjligt, och åtminstone fram till 2030. Om ditt projekt fortfarande använder B<po4a-updatepo> och B<po4a-translate> år 2030 kan du få problem.
+Vi kan också ta bort avvecklingen av dessa skript vid någon tidpunkt, om en omstrukturering minskar koddupliceringen till noll. Om du har en idé (eller ännu bättre: en patch), är din hjälp välkommen.
+Hur är det med andra översättningsverktyg för dokumentation som använder gettext?
+Det finns några stycken. Här är en lista som kanske inte är komplett, och fler verktyg är på väg.
+B<poxml>
+Detta är ett verktyg som utvecklats av KDE-teamet för att hantera DocBook XML. Såvitt jag vet var detta det första programmet som extraherade strängar för översättning från dokumentation till PO-filer och infogade dem igen efter översättningen.
+Den kan bara hantera XML och endast en viss DTD. Jag är ganska missnöjd med hanteringen av listor, som slutar i ett stort msgid. När listan blir stor blir biten svårare att smälta.
+B<po-debiandoc>
+Detta program, utvecklat av Denis Barbier, är en sorts föregångare till po4a SGML-modulen, som mer eller mindre har gjort det föråldrat. Som namnet antyder hanterar det endast DebianDoc DTD, som mer eller mindre är en föråldrad DTD.
+B<xml2po.py>
+Används av GIMP Documentation Team sedan 2004, fungerar ganska bra även om det, som namnet antyder, endast fungerar med XML-filer och kräver specialkonfigurerade makefiler.
+B<Sphinx>
+Sphinx Documentation Project använder också gettext i stor utsträckning för att hantera sina översättningar. Tyvärr fungerar det bara för några få textformat, rest och markdown, även om det kanske är det enda verktyget som hanterar hela översättningsprocessen.
+De främsta fördelarna med po4a jämfört med dem är att det är enkelt att lägga till extra innehåll (vilket är ännu svårare där) och möjligheten att uppnå gettextisering.
+SAMMANFATTNING av fördelarna med den gettextbaserade metoden
+Översättningarna lagras inte tillsammans med originalet, vilket gör det möjligt att upptäcka om översättningarna blir inaktuella.
+Översättningarna lagras i separata filer, vilket förhindrar att översättare av olika språk stör varandra, både när de skickar in sina patchar och på filkodningsnivå.
+Det baseras internt på B<gettext> (men B<po4a> erbjuder ett mycket enkelt gränssnitt så att du inte behöver förstå det interna för att kunna använda det).  På så sätt behöver vi inte implementera hjulet på nytt, och tack vare deras breda användning kan vi anta att dessa verktyg är mer eller mindre buggfria.
+Ingenting förändrades för slutanvändaren (förutom att översättningarna förhoppningsvis kommer att underhållas bättre). Den resulterande dokumentationsfilen som distribueras är exakt densamma.
+Översättare behöver inte lära sig någon ny filsyntax och deras favoritredigerare för PO-filer (som Emacs PO-läge, Lokalize eller Gtranslator) fungerar utan problem.
+gettext erbjuder ett enkelt sätt att få statistik om vad som är gjort, vad som bör granskas och uppdateras och vad som återstår att göra. Några exempel finns på följande adresser:
+ - https://docs.kde.org/stable5/en/kdesdk/lokalize/project-view.html
+ - http://www.debian.org/intl/l10n/
+Men allt är inte grönt, och denna strategi har också några nackdelar som vi måste ta itu med.
+Tillägg är något konstiga vid första anblicken.
+Du kan inte anpassa den översatta texten efter dina önskemål, till exempel dela upp ett stycke här och slå ihop två andra där. Men i viss mening bör ett problem med originalet ändå rapporteras som ett fel.
+Även om gränssnittet är enkelt är det fortfarande ett nytt verktyg som människor måste lära sig.
+En av mina drömmar skulle vara att på något sätt integrera po4a i Gtranslator eller Lokalize. När en dokumentationsfil öppnas extraheras strängarna automatiskt, och en översatt fil + po-fil kan skrivas till disken. Om vi lyckas skapa en MS Word (TM)-modul (eller åtminstone RTF) kan professionella översättare till och med använda den.
+Dokumentationen för det allt-i-ett-verktyg som du bör använda: L<po4a(1)>.
+Dokumentationen för de enskilda po4a-skripten: L<po4a-gettextize(1)>, L<po4a-updatepo(1)>, L<po4a-translate(1)>, L<po4a-normalize(1)>.
+De ytterligare hjälpscripten: L<msguntypot(1)>, L<po4a-display-man(1)>, L<po4a-display-pod(1)>.
+Tolkaren för varje format, särskilt för att se vilka flaggor de accepterar: L<Locale::Po4a::AsciiDoc(3pm)>, L<Locale::Po4a::Dia(3pm)>, L<Locale::Po4a::Gemtext(3pm)>, L<Locale::Po4a::Guide(3pm)>, L<Locale::Po4a::Ini(3pm)>, L<Locale::Po4a::KernelHelp(3pm)>, L<Locale::Po4a::Man(3pm)>, L<Locale::Po4a::RubyDoc(3pm)>, L<Locale::Po4a::Texinfo(3pm)>, L<Locale::Po4a::Text(3pm)>, L<Locale::Po4a::Xhtml(3pm)>, L<Locale::Po4a::Yaml(3pm)>, L<Locale::Po4a::BibTeX(3pm)>, L<Locale::Po4a::Docbook(3pm)>, L<Locale::Po4a::Halibut(3pm)>, L<Locale::Po4a::LaTeX(3pm)>, L<Locale::Po4a::Org(3pm)>, L<Locale::Po4a::Pod(3pm)>, L<Locale::Po4a::SimplePod(3pm)>, L<Locale::Po4a::Sgml(3pm)>, L<Locale::Po4a::TeX(3pm)>, L<Locale::Po4a::VimHelp>, L<Locale::Po4a::Wml(3pm)>, L<Locale::Po4a::Xml(3pm)>.
+Implementeringen av kärninfrastrukturen: L<Locale::Po4a::TransTractor(3pm)> (särskilt viktigt för att förstå kodens organisation), L<Locale::Po4a::Chooser(3pm)>, L<Locale::Po4a::Po(3pm)>, L<Locale::Po4a::Common(3pm)>. Se även filen F<CONTRIBUTING.md> i källkodsträdet.
+ Denis Barbier <barbier,linuxfr.org>
+ Martin Quinson (mquinson#debian.org)
+Locale::Po4a::AsciiDoc – konvertera AsciiDoc-dokument från/till PO-filer
+Locale::Po4a::AsciiDoc är ett modul som hjälper till med översättning av dokumentation i AsciiDoc-format.
+FLAGGOR SOM ACCEPTERAS AV DENNA MODUL
+Detta är modulens specifika flaggor:
+B<definitions>
+Namnet på en fil som innehåller definitioner för po4a, enligt definitionen i avsnittet B<INLINE CUSTOMIZATION>.  Du kan använda denna flagga om det inte är möjligt att placera definitionerna i det dokument som översätts.
+I en definitionsfil får rader inte börja med två snedstreck, utan direkt med B<po4a:>.
+B<entry>
+En lista med attributposter som du vill översätta, separerade med mellanslag. Som standard är inga attributposter översättningsbara.
+B<macro>
+Mellanslagsavgränsad lista över makrodefinitioner.
+B<style>
+Lista med stildefinitioner separerade med mellanslag.
+B<forcewrap>
+Aktivera automatisk radbrytning i icke-verbatim-block, även om resultatet kan misstolkas av AsciiDoc-formaterare.
+Som standard kommer po4a inte att bryta de producerade AsciiDoc-filerna eftersom en manuell kontroll krävs för att säkerställa att brytningen inte ändrar formateringen. Tänk till exempel på följande listpunkt:
+ * en lång mening som slutar med siffran 1. En andra mening.
+Om omslaget leder till följande presentation delas artikeln upp i en numrerad underlista. För att göra saken ännu värre är det bara de som talar det språk som används i översättningen som kan granska situationen.
+ * en lång mening som slutar med siffran
+   1. En andra mening.
+Observera att det inte bör vara något problem att inte packa in filerna som skapas av po4a, eftersom dessa filer är avsedda att bearbetas automatiskt. De bör ändå inte betraktas som källfiler.
+Med denna flagga kommer po4a att producera snyggare AsciiDoc-filer, men det kan leda till eventuellt felaktigt formaterade utdata.
+B<noimagetargets>
+Som standard är målen för blockbilder översättningsbara för att ge möjlighet att peka innehållet mot översatta bilder. Detta kan stoppas genom att ställa in denna flagga.
+B<tablecells>
+Den här flaggan är en flagga som aktiverar segmentering av undertabeller i cellinnehåll. Segmenteringen är begränsad till cellinnehåll, utan någon analys inuti det.
+B<compat>
+Ändra parsningsreglerna för kompatibilitet med olika verktyg. Tillgängliga flaggor är "asciidoc" eller "asciidoctor". Asciidoctor har strängare tolkningsregler, såsom att längden på öppnande och stängande blockfences måste vara lika.
+B<nolinting>
+Inaktivera linting-meddelanden. När källkoden inte kan korrigeras för en tydligare dokumentstruktur är dessa meddelanden meningslösa.
+B<cleanspaces>
+Ta bort extra mellanslag från källsegmenten i läget utan radbrytning. Detta är användbart när översättningsverktygen är känsliga för antalet mellanslag.
+B<yfm_keys>
+Kommaseparerad lista över nycklar som ska bearbetas för översättning i YAML Front Matter-sektionen. Alla andra nycklar hoppas över. Nycklar matchas med en skiftlägeskänslig matchning. Om B<yfm_paths> och B<yfm_keys> används tillsammans inkluderas värden om de matchas av minst en av flaggorna. Arrayvärden översätts alltid, såvida inte flaggan B<yfm_skip_array> anges.
+B<yfm_skip_array>
+Översätt inte arrayvärden i YAML Front Matter-sektionen.
+B<yfm_paths>
+Kommaseparerad lista över hashvägar som ska bearbetas för extrahering i YAML Front Matter-sektionen, alla andra vägar hoppas över. Vägar matchas med en skiftlägeskänslig matchning. Om B<yfm_paths> och B<yfm_keys> används tillsammans inkluderas värden om de matchas av minst en av flaggorna.  Arrayvärden returneras alltid om inte flaggan B<yfm_skip_array> anges.
+INLINE-ANPASSNING
+AsciiDoc-modulen kan anpassas med rader som börjar med B<//po4a:>. Dessa rader tolkas som kommandon till parsern. Följande kommandon känns igen:
+B<//po4a: macro >I<name>B<[>I<attribute list>B<]>
+Här beskrivs i detalj parametrarna för en B<macro>; I<name> måste vara ett giltigt makronamn och avslutas med ett understreck om målet måste översättas.
+Argumentet I<attributlista> är en kommaseparerad lista som innehåller information om översättningsbara argument.  Denna lista innehåller antingen siffror, för att definiera positionsparametrar, eller namngivna attribut.
+Om ett plustecken (B<+>) placeras framför I<name>, översätts makrot och dess argument som en helhet.  I detta fall behöver ingen attributlista definieras, men hakparenteser måste finnas med.
+B<//po4a: style >B<[>I<attribute list>B<]>
+Här beskrivs i detalj vilka attribut i en stil som måste översättas.
+Argumentet I<attributlista> är en kommaseparerad lista som innehåller information om översättningsbara argument.  Denna lista innehåller antingen siffror, för att definiera positionsparametrar, eller namngivna attribut.  Det första attributet är stilnamnet, det kommer inte att översättas.
+Om ett plustecken (B<+>) placeras framför stilnamnet översätts attributlistan i sin helhet. Det finns inget behov av att definiera översättningsbara attribut.
+Om ett minustecken (B<->) läggs till före stilnamnet, översätts inte detta attribut.
+Om ett procenttecken (B<%>) läggs till stilnamnet behandlas stilen som ordagrant. Raderna i stycket eller blocket med sådan stil bevaras i po-filerna och motsvarande poster markeras som no-wrap.
+B<//po4a: entry >I<name>
+Detta deklarerar en attributpost som översättningsbar. Som standard översätts de inte.
+STATUS FÖR DENNA MODUL
+Testat med framgång på enkla AsciiDoc-filer.
+ Nicolas François <nicolas.francois@centraliens.net>
+ Denis Barbier <barbier@linuxfr.org>
+ Copyright © 2005-2008 Nicolas FRANÇOIS <nicolas.francois@centraliens.net>.
+ Copyright © 2012 Denis BARBIER <barbier@linuxfr.org>.
+ Copyright © 2017 Martin Quinson <mquinson#debian.org>.
+Locale::Po4a::BibTeX - konvertera BibTeX-dokument från/till PO-filer
+Locale::Po4a::BibTeX är ett modul som hjälper till att översätta bibliografier i BibTeX-format till andra [mänskliga] språk.
+Fältvärden extraheras och föreslås för översättning.
+INGEN.
+Det är en mycket enkel modul, men fortfarande ung.
+ Nicolas François <nicolas.francois@centraliens.net>
+ Copyright © 2006 Nicolas FRANÇOIS <nicolas.francois@centraliens.net>.
+Locale::Po4a::Chooser – hantera po4a-moduler
+Locale::Po4a::Chooser är ett modul för att hantera po4a-moduler. Tidigare kände alla po4a-binärer till alla po4a-moduler (pod, man, sgml, etc.). Detta gjorde det tråkigt att lägga till en ny modul, eftersom man var tvungen att se till att dokumentationen var synkroniserad i alla moduler och att var och en av dem kunde komma åt den nya modulen.
+Nu behöver du bara anropa funktionen Locale::Po4a::Chooser::new() och ange modulens namn som argument.
+Funktionen Locale::Po4a::Chooser::list() listar tillgängliga format och avslutas med det värde som skickats som argument. Så vi anropar Locale::Po4a::Chooser::list(0) när vi begär en lista över format, och Locale::Po4a::Chooser::list(1) när ett ogiltigt formatnamn skickas.
+Om po4a:
+L<Locale::Po4a::Po(3pm)>, L<Locale::Po4a::TransTractor(3pm)>, L<po4a(7)|po4a.7>
+Om moduler:
+L<Locale::Po4a::Dia(3pm)>, L<Locale::Po4a::Docbook(3pm)>, L<Locale::Po4a::Gemtext(3pm)>, L<Locale::Po4a::Guide(3pm)>, L<Locale::Po4a::Halibut(3pm)>, L<Locale::Po4a::Ini(3pm)>, L<Locale::Po4a::KernelHelp(3pm)>, L<Locale::Po4a::LaTeX(3pm)>, L<Locale::Po4a::Man(3pm)>, L<Locale::Po4a::Org(3pm)>, L<Locale::Po4a::Pod(3pm)>, L<Locale::Po4a::RubyDoc(3pm)>, L<Locale::Po4a::Sgml(3pm)>, L<Locale::Po4a::SimplePod(3pm)>, L<Locale::Po4a::TeX(3pm)>, L<Locale::Po4a::Texinfo(3pm)>, L<Locale::Po4a::Text(3pm)>, L<Locale::Po4a::VimHelp(3pm)>, L<Locale::Po4a::Wml(3pm)>, L<Locale::Po4a::Xhtml(3pm)>, L<Locale::Po4a::Xml(3pm)>, L<Locale::Po4a::Yaml(3pm)>.
+ Denis Barbier <barbier@linuxfr.org>
+ Martin Quinson (mquinson#debian.org)
+Copyright © 2002-2005, 2014, 2017 SPI, Inc.
+Locale::Po4a::Common - gemensamma delar av po4a-skripten och verktygen
+Locale::Po4a::Common innehåller gemensamma delar av po4a-skripten och några användbara funktioner som används tillsammans med de andra modulerna.
+Om det behövs kan du inaktivera användningen av Text::WrapI18N på följande sätt:
+    use Locale::Po4a::Common qw(nowrapi18n);
+    use Locale::Po4a::Text;
+istället för:
+    use Locale::Po4a::Text;
+Ordningen är viktig här: eftersom de flesta Locale::Po4a-moduler laddar Locale::Po4a::Common, avgör den första gången denna modul laddas om Text::WrapI18N används.
+FUNKTIONER
+Visa utdatameddelanden
+visa_version($)
+Visar den aktuella versionen av skriptet och ett kort meddelande om upphovsrätt. Det tar namnet på skriptet som argument.
+wrap_msg($@)
+Denna funktion visar ett meddelande på samma sätt som sprintf(), men formaterar resultatet så att det ser snyggt ut på terminalen.
+wrap_mod($$@)
+Denna funktion fungerar som wrap_msg(), men den tar ett modulnamn som första argument och lämnar ett mellanslag till vänster om meddelandet.
+wrap_ref_mod($$$@)
+Denna funktion fungerar som wrap_msg(), men tar en fil:radreferens som första argument, ett modulnamn som andra argument och lämnar ett mellanslag till vänster om meddelandet.
+Wrappers för andra moduler
+Locale::Gettext
+När modulen Locale::Gettext inte kan laddas tillhandahåller denna modul en tom implementering av följande funktioner. I så fall översätts inte po4a-meddelanden, men programmet fortsätter att fungera.
+Om Locale::gettext finns, anropar denna wrapper också setlocale(LC_MESSAGES, "") så att anropare inte heller är beroende av POSIX-modulen.
+bindtextdomain($$)
+textdomän($)
+gettext($)
+dgettext($$)
+ Jordi Vilalta <jvprat@gmail.com>
+Copyright © 2005 SPI, Inc.
+Locale::Po4a::Dia – konvertera okomprimerade Dia-diagram från/till PO-filer
+Locale::Po4a::Dia är ett modul som hjälper till att översätta diagram i det okomprimerade Dia-formatet till andra [mänskliga] språk.
+Du kan hämta Dia (den grafiska redigeraren för dessa diagram) från:
+  https://wiki.gnome.org/Apps/Dia
+ÖVERSÄTTNING MED PO4A::DIA
+Denna modul översätter endast okomprimerade Dia-diagram. Du kan spara dina okomprimerade diagram med Dia själv genom att avmarkera "Komprimera diagramfiler" i dialogrutan "Spara diagram".
+Ett annat sätt är att packa upp dia-filerna från kommandoraden med:
+  gunzip < original.dia > uncompressed.dia
+Denna modul är fullt funktionell, eftersom den bygger på L<Locale::Po4a::Xml>-modulen. Den definierar endast översättningsbara taggar (E<lt>dia:stringE<gt>) och filtrerar interna strängar (innehållet i E<lt>dia:diagramdataE<gt> taggen) som inte är intressanta för översättning.
+L<Locale::Po4a::TransTractor(3pm)>, L<Locale::Po4a::Xml(3pm)>, L<po4a(7)|po4a.7>
+Copyright © 2004 Jordi Vilalta <jvprat@gmail.com>
+Locale::Po4a::Docbook – konvertera DocBook XML-dokument från/till PO-filer
+Locale::Po4a::Docbook är ett modul som hjälper till att översätta DocBook XML-dokument till andra [mänskliga] språk.
+Denna modul är fullt funktionell, eftersom den bygger på L<Locale::Po4a::Xml>-modulen. Den definierar endast översättningsbara taggar och attribut.
+Det enda kända problemet är att det ännu inte hanterar enheter, inklusive filinkluderingsenheter, men du kan översätta de flesta av dessa filer separat (förutom de typiska enhetsfilerna), och det är oftast bättre att hålla dem åtskilda.
+ÅSIDOSÄTTA STANDARDBETEENDET MED KOMMANDORADSFLAGGOR
+Standardinställningen för systemets moduler är att vara på den säkra sidan.
+Till exempel är standardinställningen för taggen B<< <author> >> att den ska visas under B<< <para> >>.  Men du kanske bara använder den under B<< <bookinfo> >>.  I så fall kanske du vill översätta den separat för varje författare.
+Om du inte gillar standardbeteendet för xml-modulen och dess derivatmoduler kan du ange kommandoradsflaggor för att ändra deras beteende. Du kan till exempel lägga till följande i po4a-konfigurationsfilen:
+  opt:"-k 0 -o nodefault=\"<bookinfo> <author>\" \
+            -o break=\"<bookinfo> <author>\" \
+            -o untranslated=\"<bookinfo>\" \
+            -o translated=\"<author>\""
+Detta åsidosätter standardbeteendet för B<< <bookinfo> >> och B<< <author> >>, ställ in B<< <bookinfo> >> och B<< <author> >> för att bryta indataströmmen på dessa taggar, ställ in B<< <bookinfo> >> för att inte översätta dess taggade innehåll och ställ in B<< <author> >> för att översätta dess taggade innehåll.
+ Copyright © 2004 Jordi Vilalta  <jvprat@gmail.com>
+ Copyright © 2007-2009 Nicolas François <nicolas.francois@centraliens.net>
+Locale::Po4a::Gemtext – konvertera Gemtext-dokument från/till PO-filer
+Locale::Po4a::Gemtext är ett modul som hjälper till att översätta Gemtext-dokument till andra [mänskliga] språk.
+Testat med framgång på enkla Gemtext-filer, såsom den officiella Gemtext-dokumentationen.
+L<Locale::Po4a::TransTractor(3pm)>, L<po4a(7)|po4a.7>
+ gemmaro <gemmaro.dev@gmail.com>
+ Copyright © 2024 gemmaro <gemmaro.dev@gmail.com>.
+Locale::Po4a::Guide – konvertera Guide XML-dokument från/till PO-filer
+Locale::Po4a::Guide är ett modul som hjälper till att översätta Gentoo Linux-dokumentationen i Guide XML-format till andra [mänskliga] språk.
+Detta format dokumenteras här: http://www.gentoo.org/doc/en/xml-guide.xml
+Det enda kända problemet är att det inte inkluderar filer med taggen <include href="...">, men du kan översätta alla dessa filer separat, och det är oftast bättre att ha dem separerade.
+Locale::Po4a::Halibut – konvertera Halibut-dokument och derivat från/till PO-filer
+Locale::Po4a::Halibut är ett modul som hjälper till att översätta Halibut-dokument till andra [mänskliga] språk.
+Denna modul innehåller definitioner av vanliga Halibut-kommandon och miljöer.
+Denna modul är fortfarande i betaversion. Skicka gärna feedback och önskemål om funktioner.
+VARNING
+Vissa konstruktioner har dåligt stöd. De kända konstruktionerna dokumenteras nedan.
+Verbatim-block
+  \c foo
+  \c bar
+Verbatim-blocket betraktas inte som en helhet. Varje rad översätts separat.
+L<Locale::Po4a::TeX(3pm)|Locale::Po4a::TeX>, L<Locale::Po4a::TransTractor(3pm)|Locale::Po4a::TransTractor>, L<po4a(7)|po4a.7>
+Copyright © 2004-2008 Nicolas FRANÇOIS <nicolas.francois@centraliens.net>.
+Locale::Po4a::Ini - konvertera INI-filer från/till PO-filer
+Locale::Po4a::Ini är ett modul som hjälper till att översätta INI-filer till andra [mänskliga] språk.
+Modulen söker efter rader i följande format och extraherar den citerade texten:
+identifierare="text som kan översättas"
+OBS: Om texten inte citeras kommer den att ignoreras.
+ Razvan Rusu <rrusu@bitdefender.com>
+ Costin Stroie <cstroie@bitdefender.com>
+Copyright © 2006 BitDefender
+Locale::Po4a::KernelHelp – konvertera hjälp för kärnkonfiguration från/till PO-filer
+Locale::Po4a::KernelHelp är ett modul som hjälper till att översätta dokumentationen för Linux-kärnans konfigurationsflaggor till andra [mänskliga] språk.
+Denna modul är precis skriven och behöver testas mer. Det mesta av det arbete som behövs kommer att handla om de verktyg som används för att analysera denna fil (och konfigurera kärnan), så att de accepterar att läsa dokumentationen från en annan (översatt) fil.
+L<Pod::Parser>, L<Locale::Po4a::Man(3pm)>, L<Locale::Po4a::Pod(3pm)>, L<Locale::Po4a::TransTractor(3pm)>, L<po4a(7)|po4a.7>
+Copyright © 2002 SPI, Inc.
+Locale::Po4a::LaTeX – konvertera LaTeX-dokument och derivat från/till PO-filer
+Locale::Po4a::LaTeX är ett modul som hjälper till att översätta LaTeX-dokument till andra [mänskliga] språk. Det kan också användas som bas för att bygga moduler för LaTeX-baserade dokument.
+Denna modul innehåller definitioner av vanliga LaTeX-kommandon och miljöer.
+Se man-sidan för L<Locale::Po4a::TeX(3pm)|Locale::Po4a::TeX> för en lista över erkända flaggor.
+Copyright © 2004, 2005 Nicolas FRANÇOIS <nicolas.francois@centraliens.net>.
+Locale::Po4a::Man - konvertera manualer från/till PO-filer
+Locale::Po4a::Man är ett modul som hjälper till att översätta dokumentation i nroff-format (språket i manualer) till andra [mänskliga] språk.
+ÖVERSÄTTNING MED PO4A::MAN
+Denna modul försöker verkligen underlätta översättarens arbete. Därför är texten som översättarna får inte en ordagrann kopia av texten i manualen. De grövre delarna av nroff-formatet är dolda, så att översättarna inte kan förstöra dem.
+Figursättning
+Avsnitt utan indrag omformateras automatiskt för översättaren. Detta kan leda till mindre skillnader i det genererade resultatet, eftersom de omformateringsregler som används av groff inte är särskilt tydliga. Till exempel behålls ibland två mellanslag efter en parentes.
+Hur som helst, skillnaden kommer bara att handla om placeringen av de extra mellanslagen i det ombrutna stycket, och jag tycker att det är värt det.
+Fontspecifikation
+Den första ändringen gäller specifikationer för teckensnittsändringar. I nroff finns det flera sätt att ange om ett visst ord ska skrivas med små bokstäver, fetstil eller kursiv stil. I texten som ska översättas finns det bara ett sätt, lånat från POD-formatet (Perl online documentation):
+IE<lt>textE<gt> -- kursiv text
+motsvarande \fItext\fP eller ".I text"
+BE<lt>textE<gt> -- fet text
+motsvarande \fBtext\fP eller ".B text"
+RE<lt>textE<gt> -- roman text
+motsvarande \fRtext\fP
+CWE<lt>textE<gt> text med konstant bredd
+motsvarande \f(CWtext\fP eller ".CW text"
+Anmärkning: CW-ansiktet är inte tillgängligt för alla groff-enheter. Det rekommenderas inte att använda det. Det tillhandahålls för din bekvämlighet.
+Automatisk translitterering av tecken
+Po4a omvandlar automatiskt vissa tecken för att underlätta översättningen eller granskningen av översättningen. Här är listan över omvandlingarna:
+bindestreck
+Bindestreck (-) och minustecken (\-) i man-sidor translittereras alla till enkla streck (-) i PO-filen. Därefter translittereras alla streck till roff-minustecken (\-) när översättningen infogas i utdatadokumentet.
+Översättare kan tvinga fram ett bindestreck genom att använda roff-tecknet '\[hy]' i sina översättningar.
+icke-brytande mellanslag
+Översättare kan använda fasta mellanslag i sina översättningar. Dessa fasta mellanslag (0xA0 i latin1) kommer att translittereras till ett roff-fast mellanslag ('\ ').
+citat translitterationer
+`` och '' translittereras respektive till \*(lq och \*(rq.
+För att undvika dessa translitterationer kan översättare infoga ett roff-tecken med nollbredd (dvs. använda `\&` respektive '\&').
+Att lägga till "E<lt>" och "E<gt>" i översättningar
+Eftersom dessa tecken används för att avgränsa delar under teckensnittsmodifiering kan du inte använda dem ordagrant. Använd istället EE<lt>ltE<gt> och EE<lt>gtE<gt> (som i POD, en gång till).
+B<debug>
+Aktivera felsökning för vissa interna mekanismer i denna modul. Använd källkoden för att se vilka delar som kan felsökas.
+B<verbose>
+Öka detaljeringsgraden.
+B<groff_code>
+Den här flaggan styr modulens beteende när den stöter på en .de-, .ie- eller .if-sektion. Det kan ha följande värden:
+I<fail>
+Detta är standardvärdet. Modulen kommer att misslyckas när en .de-, .ie- eller .if-sektion påträffas.
+I<verbatim>
+Anger att avsnitten .de, .ie eller .if måste kopieras som de är från originalet till det översatta dokumentet.
+I<translate>
+Anger att avsnitten .de, .ie eller .if kommer att föreslås för översättning.  Du bör endast använda denna flagga om en översättningsbar sträng finns i ett av dessa avsnitt. I annat fall bör I<verbatim> föredras.
+B<generated>
+Den här flaggan anger att filen har genererats och att po4a inte ska försöka upptäcka om man-sidorna har genererats från ett annat format. Den här flaggan är obligatoriskt för att kunna använda po4a på genererade man-sidor. Observera att det ofta är mer känsligt att översätta genererade sidor istället för källtexter, och därför är det en dålig idé.
+B<mdoc>
+Den här flaggan är bara användbart för mdoc-sidor.
+Det väljer ett striktare stöd för mdoc-formatet genom att tala om för po4a att inte översätta avsnittet 'NAME'. mdoc-sidor vars 'NAME'-avsnitt översätts genererar inga sidhuvuden eller sidfötter.
+Enligt sidan groff_mdoc är avsnitten NAME, SYNOPSIS och DESCRIPTION
+obligatoriska.
+Det finns inga kända problem med översatta SYNOPSIS- eller DESCRIPTION-avsnitt,
+men du kan också ange dessa avsnitt på följande sätt:
+ -o mdoc=NAME,SYNOPSIS,DESCRIPTION
+Det här mdoc-problemet kan också lösas med ett tillägg som detta:
+ PO4A-HEADER:mode=before;position=^.Dd
+ .TH DOCUMENT_TITLE 1 "Månad dag, år" OS "Avsnittets namn"
+Följande flaggor anger beteendet för ett användardefinierat makro (med en .de-begäran) eller för ett klassiskt makro som inte stöds av po4a. De tar som argument en kommaseparerad lista med makron. Till exempel:
+ -o noarg=FO,OB,AR -o translate_joined=BA,ZQ,UX
+Observera: om ett makro inte stöds av po4a och du anser att det är ett standardmakro för roff, bör du skicka in det till po4a-utvecklingsteamet.
+B<untranslated>
+B<untranslated> indikerar att detta makro (vid dess argument) inte behöver översättas.
+B<noarg>
+B<noarg> är som B<untranslated>, förutom att po4a kommer att verifiera att inget argument läggs till i denna makro.
+B<translate_joined>
+B<translate_joined> indikerar att po4a måste föreslå att makroets argument översätts.
+B<translate_each>
+Med B<translate_each> kommer argumenten också att föreslås för översättningen, med undantag för att varje argument kommer att översättas separat.
+B<no_wrap>
+Denna flagga tar som argument en lista med kommaseparerade par I<begin>:I<end>, där I<begin> och I<end> är kommandon som avgränsar början och slutet på ett avsnitt som inte ska ombrytas.
+Observera: inget test utförs för att säkerställa att ett I<end> -kommando matchar sitt I<begin> -kommando; alla avslutande kommandon stoppar no_wrap-läget.  Om du har ett I<begin> -makro (respektive I<end>) som inte har något I<end> -makro (respektive I<begin>), kan du ange ett befintligt I<end> -makro (som fi) eller I<begin> -makro (som nf) som motsvarighet.  Dessa makron (och deras argument) kommer inte att översättas.
+B<inline>
+Den här flaggan anger en lista med makron separerade med kommatecken som inte får dela upp det aktuella stycket. Strängen som ska översättas kommer då att innehålla I<foo E<lt>.bar baz quxE<gt> quux>, där I<bar> är kommandot som ska infogas och I<baz qux> dess argument.
+B<unknown_macros>
+Denna flagga anger hur po4a ska agera när ett okänt makro hittas.  Som standard avbryts po4a med en varning.  Det kan ha följande värden: B<failed> (standardvärdet), B<untranslated>, B<noarg>, B<translate_joined> eller B<translate_each> (se ovan för en förklaring av dessa värden).
+SKRIVA MAN-SIDOR SOM ÖVERENSSTÄMMER MED PO4A::MAN
+Denna modul är fortfarande mycket begränsad, och kommer alltid att vara det, eftersom den inte är en riktig nroff-tolk. Det skulle vara möjligt att skapa en riktig nroff-tolk, för att låta författare använda alla befintliga makron, eller till och med definiera nya på sina sidor, men vi ville inte göra det. Det skulle vara för svårt, och vi tyckte att det inte var nödvändigt. Vi anser att om manualsidesförfattare vill se sina produktioner översatta, måste de kanske anpassa sig för att underlätta översättarnas arbete.
+Således har den man-parser som implementerats i po4a några kända begränsningar som vi inte riktigt är benägna att korrigera, och som kommer att utgöra några fallgropar som du måste undvika om du vill att översättare ska ta hand om din dokumentation.
+Programmera inte i nroff
+nroff är ett komplett programmeringsspråk med makrodefinitioner, villkorssatser och så vidare. Eftersom denna parser inte är en fullfjädrad nroff-tolkar kommer den att misslyckas på sidor som använder dessa funktioner (det finns cirka 200 sådana sidor på min dator).
+Använd det vanliga makrosetet
+Det finns fortfarande några makron som inte stöds av po4a::man. Detta beror endast på att jag inte har lyckats hitta någon dokumentation om dem. Här är en lista över makron som inte stöds och som används på min dator. Observera att listan inte är fullständig, eftersom programmet avbryts vid det första makrot som inte stöds. Om du har information om något av dessa makron lägger jag gärna till stöd för dem. På grund av dessa makron är cirka 250 sidor på min dator otillgängliga för po4a::man.
+ ..               ."              .AT             .b              .bank
+ .BE              ..br            .Bu             .BUGS           .BY
+ .ce              .dbmmanage      .do                             .En
+ .EP              .EX             .Fi             .hw             .i
+ .Id              .l              .LO             .mf
+ .N               .na             .NF             .nh             .nl
+ .Nm              .ns             .NXR            .OPTIONS        .PB
+ .pp              .PR             .PRE            .PU             .REq
+ .RH              .rn             .S<             .sh             .SI
+ .splitfont       .Sx             .T              .TF             .The
+ .TT              .UC             .ul             .Vb             .zZ
+Dölja text från po4a
+Ibland vet författaren att vissa delar inte är översättningsbara och inte bör extraheras av po4a. Till exempel kan en flagga acceptera ett argument I<other>, och I<other> kan också visas som det sista objektet i en lista. I det första fallet bör I<other> inte vara översättningsbart. I det andra fallet bör I<other> översättas.
+I sådana fall kan författaren undvika po4a för att extrahera vissa strängar genom att använda vissa speciella groff-konstruktioner:
+ .if !'po4a'hide' .B annat
+(detta kräver flaggan B<-o groff_code=verbatim>)
+Ett nytt makro kan också definieras för att automatisera detta:
+ .de IR_untranslated
+ .    IR \\$@
+ ..
+ .IR_untranslated \-q ", " \-\-quiet
+(detta kräver flaggorna B<-o groff_code=verbatim> och B<-o untranslated=IR_untranslated>; med denna konstruktion är villkoret B<.if !'po4a'hide'> inte strikt nödvändigt eftersom po4a inte kommer att analysera det interna i makrodefinitionen)
+eller använda ett alias:
+ .als IR_untranslated IR
+Detta kräver flaggan B<-o untranslated=als,IR_untranslated>.
+Slutsats
+Sammanfattningsvis: håll det enkelt och försök inte vara smart när du skriver dina man-sidor. Det finns många möjligheter i nroff, men denna parser stöder inte alla. Försök till exempel inte att använda \c för att avbryta textbearbetningen (som 40 sidor på min dator gör). Se också till att placera makroargumenten på samma rad som själva makrot. Jag vet att det är giltigt i nroff, men det skulle komplicera parsern för mycket.
+En annan möjlighet är naturligtvis att använda ett annat format som är mer översättarvänligt (som POD med po4a::pod eller något av XML-familjens format, till exempel SGML), men tack vare po4a::man behövs det inte längre. Om källformatet för din dokumentation är POD eller XML kan det dock vara klokt att översätta källformatet och inte det genererade formatet. I de flesta fall kommer po4a::man att upptäcka genererade sidor och utfärda en varning. Det kommer till och med att vägra att bearbeta POD-genererade sidor, eftersom dessa sidor hanteras perfekt av po4a::pod och eftersom deras nroff-motsvarighet definierar en hel del nya makron som jag inte ville skriva stöd för. På min dator är 1432 av de 4323 sidorna genererade från POD och kommer att ignoreras av po4a::man.
+I de flesta fall kommer po4a::man att upptäcka problemet och vägra att bearbeta sidan, och istället visa ett anpassat meddelande. I vissa sällsynta fall kommer programmet att slutföras utan varning, men resultatet kommer att bli felaktigt. Sådana fall kallas "buggar" ;) Om du stöter på ett sådant fall, se till att rapportera detta, tillsammans med en lösning om möjligt…
+Denna modul kan användas för de flesta befintliga man-sidor.
+Vissa tester körs regelbundet på Linux-datorer:
+en tredjedel av sidorna avvisas eftersom de har skapats från ett annat format som stöds av po4a (t.ex. POD eller SGML).
+10% of de återstående sidorna avvisas med ett fel (t.ex. ett groff-makro stöds inte).
+Sedan accepteras mindre än 1% av sidorna tyst av po4a, men med betydande problem (dvs. saknade ord eller nya ord infogade)
+De andra sidorna hanteras vanligtvis utan större skillnader än skillnader i avstånd eller radbrytningar (teckensnittsproblem i mindre än 10% of av de bearbetade sidorna).
+L<Locale::Po4a::Pod(3pm)>, L<Locale::Po4a::TransTractor(3pm)>, L<po4a(7)|po4a.7>
+Copyright © 2002-2008 SPI, Inc.
+Locale::Po4a::Org – konvertera Org-dokument från/till PO-filer.
+ [type:org] /path/to/master.org              \
+        $lang:/path/to/translation.$lang.org \
+        opt:"                                \
+        --option skip_keywords='             \
+            include                          \
+            export_file_name                 \
+            link'                            \
+        --option skip_properties='           \
+            copying                          \
+            NOBLOCKING                       \
+            ORDERED'"
+C<Locale::Po4a::Org> är ett modul som hjälper till med översättning av dokumentation i Org-format, som används av L<Org Mode|https://orgmode.org/>.
+KONFIGURATION
+B<skip_keywords>
+Lista med nyckelord separerade med mellanslag som inte kommer att översättas.
+B<skip_properties>
+Mellanslagsavgränsad lista över egenskaper som inte kommer att översättas.
+B<skip_heading>
+Om detta är ett sant värde, hoppa över översättningen av rubriker. När din översättning konverteras till Texinfo-format kan översättningen av rubriker leda till att nodnamnen blir konstiga. Denna flagga förhindrar det.
+Denna modul befinner sig i ett tidigt utvecklingsstadium. Den har testats framgångsrikt på enkla Org-filer, såsom L<Org Mode Compact Guide|https://orgmode.org/guide/>. Den stöder dock inte hela L<Org syntax|https://orgmode.org/worg/org-syntax.html>; fotnoter och kapslade vanliga listor kan till exempel inte analyseras för närvarande.
+ Copyright © 2024 gemmaro.
+Detta program är fri programvara; du får distribuera och/eller modifiera det enligt villkoren i GPL v2.0 eller senare (se filen F<COPYING> ).
+Locale::Po4a::Po - Modul för hantering av PO-filer
+    use Locale::Po4a::Po;
+    my $pofile=Locale::Po4a::Po->new();
+
+    # Läs PO-filen
+    $pofile->read('file.po');
+
+    # Lägg till en post
+    $pofile->push('msgid' => 'Hello', 'msgstr' => 'bonjour',
+                  'flags' => "wrap", 'reference'=>'file.c:46');
+
+    # Hämta en översättning
+    $pofile->gettext("Hello"); # returnerar 'bonjour'
+
+    # Skriv tillbaka till en fil
+    $pofile->write('otherfile.po');
+Locale::Po4a::Po är ett modul som gör det möjligt att manipulera meddelandekataloger. Du kan ladda och skriva från/till en fil (vars filändelse ofta är I<po>), du kan skapa nya poster direkt eller begära översättning av en sträng.
+För en mer utförlig beskrivning av meddelandekataloger i PO-format och deras användning, se informationsdokumentationen för programmet gettext (nod "`PO-filer"').
+Denna modul är en del av po4a-projektet, vars mål är att använda PO-filer (ursprungligen utformade för att underlätta översättning av programmeddelanden) för att översätta allt, inklusive dokumentation (man-sidor, infomanualer), paketbeskrivningar, debconf-mallar och allt annat som kan dra nytta av detta.
+Funktioner som rör hela meddelandekataloger
+ny()
+Skapar en ny meddelandekatalog. Om ett argument anges är det namnet på en PO-fil som vi ska ladda.
+läs($)
+Läser en PO-fil (vars namn anges som argument). Befintliga poster i self tas inte bort, utan de nya läggs till i slutet av katalogen.
+skriv($)
+Skriver den aktuella katalogen till den angivna filen.
+skriv_om_nödvändigt($$)
+Som skriva, men om PO- eller POT-filen redan finns kommer objektet att skrivas till en temporär fil som jämförs med den befintliga filen för att kontrollera om uppdateringen behövs (detta undviker att ändra en POT bara för att uppdatera en radreferens eller fältet POT-Creation-Date).
+filter($)
+Denna funktion extraherar en katalog från en befintlig katalog. Endast de poster som har en referens i den angivna filen kommer att placeras i den resulterande katalogen.
+Denna funktion analyserar sitt argument, konverterar det till en Perl-funktionsdefinition, utvärderar denna definition och filtrerar de fält för vilka denna funktion returnerar true.
+Ibland älskar jag Perl ;)
+Funktioner för att använda en meddelandekatalog för översättningar
+gettext($%)
+Begär översättning av strängen som anges som argument i den aktuella katalogen. Funktionen returnerar den ursprungliga (oöversatta) strängen om strängen inte hittades.
+Efter strängen som ska översättas kan du skicka en hash med extra argument. Här är de giltiga posterna:
+B<wrap>
+boolean som anger om vi kan anse att blanktecken i strängen inte är viktiga. Om ja, kanoniserar funktionen strängen innan den söker efter en översättning och radbryter resultatet.
+B<wrapcol>
+den kolumn där vi ska bryta (standard: 76).
+stats_get()
+Returnerar statistik om andelen träffar i gettext sedan senaste gången stats_clear() anropades. Observera att det inte är samma statistik som den som skrivs ut av msgfmt --statistic. Här är det statistik om den senaste användningen av PO-filen, medan msgfmt rapporterar filens status. Exempel på användning:
+    [viss användning av PO-filen för att översätta saker]
+
+    ($percent,$hit,$queries) = $pofile->stats_get();
+    print "Hittills har vi hittat översättningar för $percent\% ($hit av $queries) av strängar.\n";
+stats_clear()
+Rensar statistiken om gettext-träffar.
+Funktioner för att skapa en meddelandekatalog
+push(%)
+Lägg till en ny post i slutet av den aktuella katalogen. Argumenten ska bilda en hashtabell. Giltiga nycklar är:
+B<msgid>
+strängen på originalspråket.
+B<msgstr>
+översättningen.
+B<reference>
+en indikation på var denna sträng hittades. Exempel: file.c:46 (vilket betyder i 'file.c' på rad 46). Det kan vara en lista separerad med mellanslag om det finns flera förekomster.
+B<comment>
+en kommentar som har lagts till här manuellt (av översättarna). Formatet här är fritt.
+B<automatic>
+en kommentar som automatiskt lades till av strängutdragningsprogrammet. Se flaggan B<--add-comments> i programmet B<xgettext> för mer information.
+B<flags>
+mellanslagsavgränsad lista över alla definierade flaggor för denna post.
+Giltiga flaggor är: B<c-text>, B<python-text>, B<lisp-text>, B<elisp-text>, B<librep-text>, B<smalltalk-text>, B<java-text>, B<awk-text>, B<object-pascal-text>, B<ycp-text>, B<tcl-text>, B<wrap>, B<no-wrap> och B<fuzzy>.
+Se gettext-dokumentationen för deras betydelse.
+B<type>
+detta är främst ett internt argument: det används vid gettextisering av dokument. Tanken här är att analysera både originalet och översättningen till ett PO-objekt och slå ihop dem, med den enas msgid som msgid och den andras msgid som msgstr. För att säkerställa att allt blir korrekt tilldelas varje msgid i PO-objekt en typ baserat på deras struktur (som "chapt", "sect1", "p" och så vidare i DocBook). Om strängtyperna inte är desamma betyder det att de båda filerna inte har samma struktur, och processen rapporterar ett fel.
+Denna information skrivs som automatisk kommentar i PO-filen, eftersom det ger översättarna lite sammanhang om de strängar som ska översättas.
+booleskt värde som anger om blanktecken kan ändras vid kosmetiska omformateringar. Om värdet är sant kanoniseras strängen före användning.
+Denna information skrivs till PO-filen med hjälp av flaggan B<wrap> eller B<no-wrap>.
+ignoreras; nyckeln behålls för bakåtberäkningsbarhet.
+Övriga funktioner
+count_entries()
+Returnerar antalet poster i katalogen (utan rubriken).
+count_entries_doc()
+Returnerar antalet poster i dokumentet. Om en sträng förekommer flera gånger i dokumentet räknas den flera gånger.
+msgid($)
+Returnerar msgid för det angivna numret.
+msgid_doc($)
+Returnerar msgid med den angivna positionen i dokumentet.
+type_doc($)
+Returnerar typen av msgid med den angivna positionen i dokumentet. Detta är förmodligen endast användbart för gettextisering, och det lagras separat från {$msgid}{'type'} eftersom den senare platsen kan skrivas över av en annan typ när $msgid dupliceras i huvuddokumentet.
+get_charset()
+Returnerar teckenuppsättningen som anges i PO-rubriken. Om den inte har angetts returneras "UTF-8".
+gettext_wrap_opts($)
+En liten verktygsfunktion som returnerar en sträng med lämpliga flaggor för C<--no-wrap>/C<--width>-gettext-verktygen som motsvarar det angivna B<wrap-po>-värdet.
+Locale::Po4a::Pod - konvertera POD-data från/till PO-filer
+    use Locale::Po4a::Pod;
+    my $parser = Locale::Po4a::Pod->new();
+
+    # Läs POD från STDIN och skriv till STDOUT.
+    $parser->parse_from_filehandle;
+
+    # Läs POD från file.pod och skriv till file.txt.
+    $parser->parse_from_file ('file.pod', 'file.txt');
+Locale::Po4a::Pod är ett modul som hjälper till att översätta dokumentation i POD-format (det föredragna språket för att dokumentera Perl) till andra [mänskliga] språk.
+En ny L<SimplePod|Locale::Po4a::SimplePod>-parser är nu tillgänglig. Överväg att använda den istället för det nuvarande Pod-modulet. Om du stöter på några buggar skulle vi uppskatta om du rapporterar dem.
+Ovanstående varningsmeddelande kommer att visas under en övergångsperiod.  För att inaktivera det, ställ in flaggan C<no-warn-simple>.
+Jag tycker att den här modulen är mycket stabil, och det finns bara en känd bugg med F</usr/lib/perl5/Tk/MainWindow.pod> (och några andra sidor, se nedan) som innehåller:
+  C<" #n">
+Oturen ville att detta i po4a-versionen delades upp på två rader på grund av radbrytningen. Som ett resultat innehåller man-sidan i originalversionen:
+ " #n"
+och min innehåller:
+ "" #n""
+vilket är logiskt eftersom CE<lt>foobarE<gt> omskrivs till "foobar".
+Komplett lista över sidor som har detta problem på min dator (av 564 sidor; observera att det beror på den valda radbrytningskolumnen):
+ /usr/lib/perl5/Tk/MainWindow.pod
+ /usr/share/perl/5.8.0/overload.pod
+ /usr/share/perl/5.8.0/pod/perlapi.pod
+ /usr/share/perl/5.8.0/pod/perldelta.pod
+ /usr/share/perl/5.8.0/pod/perlfaq5.pod
+ /usr/share/perl/5.8.0/pod/perlpod.pod
+ /usr/share/perl/5.8.0/pod/perlre.pod
+ /usr/share/perl/5.8.0/pod/perlretut.pod
+INTERNA DELAR
+Som en härledd klass från Pod::Parser stöder Locale::Po4a::Pod samma metoder och gränssnitt.  Se L<Pod::Parser> för alla detaljer; kortfattat skapar man en ny parser med C<< Locale::Po4a::Pod->new() >> och anropar sedan antingen parse_from_filehandle() eller parse_from_file().
+L<Pod::Parser>, L<Locale::Po4a::Man(3pm)>, L<Locale::Po4a::TransTractor(3pm)>, L<po4a(7)|po4a.7>
+Locale::Po4a::RubyDoc -- Konvertera Ruby Document-data från/till PO-filer
+Locale::Po4a::RubyDoc är ett modul som hjälper till att översätta dokumentation i Ruby Document (RD)-format (ett språk som används för att dokumentera Ruby) till andra [mänskliga] språk.
+Denna modul har testats framgångsrikt på enkla Ruby Document-filer som täcker en stor del av formatsyntaxen.
+En känd begränsning är att den inte korrekt känner igen den staplade strukturen i det inmatade Ruby-dokumentet: detta innebär att när till exempel ett EnumListItem består av mer än ett block, är det bara det första blocket som faktiskt känns igen som EnumListItem, medan de efterföljande blocken betraktas som TextBlocks...
+Denna modul stöder följande flagga:
+B<puredoc>
+Hantera filer som är helt skapade i Ruby-dokumentformaterad text (utan någon "=begin"-rad).
+Som standard hanterar denna modul endast Ruby Document-formaterad text mellan raderna "=begin" och "=end" (och ignorerar därmed bland annat allt som föregår den första raden "=begin").
+L<Locale::Po4a::TransTractor(3pm)>
+Francesco Poli <invernomuto@paranoici.org>
+ Copyright © 2016-2017 Francesco Poli <invernomuto@paranoici.org>
+Detta verk är fri programvara; du kan distribuera och/eller modifiera det enligt villkoren i GNU General Public License som publicerats av Free Software Foundation; antingen version 2 av licensen eller (efter eget val) någon senare version.
+Detta verk distribueras i hopp om att det ska vara till nytta, men UTAN NÅGON GARANTI, inte ens den underförstådda garantin om SÄLJBARHET eller LÄMPLIGHET FÖR ETT VISST SYFTE. Se GNU General Public License för mer information.
+Du bör ha fått en kopia av GNU General Public License tillsammans med detta verk. Om så inte är fallet, skriv till Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
+Delar av koden (såsom många reguljära uttryck) har anpassats från källkoden till rdtool, enligt villkoren i GNU General Public License, version 2 eller senare. Dessa delar är ursprungligen:
+ Copyright © 2004      MoonWolf <moonwolf@moonwolf.com>
+ Copyright © 2011-2012 Youhei SASAKI <uwabami@gfd-dennou.org>
+Initialiseringskoden har anpassats från källkoden för Locale::Po4a::Text, enligt villkoren i GNU General Public License, version 2 eller senare. Denna kod var ursprungligen:
+ Copyright © 2005-2008 Nicolas FRANÇOIS <nicolas.francois@centraliens.net>
+Locale::Po4a::Sgml - konvertera SGML-dokument från/till PO-filer
+Locale::Po4a::Sgml är ett modul som hjälper till att översätta dokumentation i SGML-format till andra [mänskliga] språk.
+Denna modul använder L<onsgmls(1)> för att analysera SGML-filerna. Se till att den är installerad. Se också till att DTD för SGML-filerna är installerade i systemet.
+Mellanslagsavgränsad lista med nyckelord som anger vilken kategori av extra felsökningsmeddelanden som ska visas. Möjliga värden är: C<entities>, C<generic>, C<onsgml>, C<refs> och C<tag>.
+Ge mer information om vad som händer.
+B<translate>
+Mellanslagsavgränsad lista över extra taggar (utöver de som tillhandahålls av DTD) vars innehåll ska bilda en extra msgid, dvs. som ska översättas.
+B<section>
+Mellanslagsavgränsad lista över extra taggar (utöver de som tillhandahålls av DTD)  som innehåller andra taggar, varav vissa tillhör kategori B<translate>.
+B<indent>
+Mellanslagsavgränsad lista över taggar som ökar indragningsnivån. Detta påverkar indragningen i det resulterande dokumentet.
+B<verbatim>
+Layouten inom dessa taggar bör inte ändras. Stycket kommer inte att brytas om, och ingen extra indragning eller ny rad kommer att läggas till av kosmetiska skäl.
+B<empty>
+Taggar som inte behöver stängas.
+B<ignore>
+Taggar som ignoreras och betraktas som vanliga tecken av po4a. Det vill säga att de kan ingå i en msgid. Till exempel är E<lt>bE<gt> en bra kandidat för denna kategori, eftersom om man placerar den i avsnittet B<translate> skulle det skapas msgids med endast dess innehåll, vilket är dåligt eftersom det vanligtvis inte är en hel mening.
+B<attributes>
+En lista med attribut som behöver översättas, separerade med mellanslag. Du kan ange attributen med deras namn (till exempel C<lang>), men du kan också lägga till en tagghierarki framför namnet för att ange att attributet endast ska översättas när det finns i den angivna taggen. Till exempel: C<< <bbb><aaa>lang >> anger att attributet C<lang> endast ska översättas om det finns i en C<< <aaa> >>-tagg, som finns i en C<< <bbb> >>-tagg.  Taggnamnen är egentligen reguljära uttryck, så du kan också skriva saker som C<< <aaa|bbb>lang >> för att endast översätta C<lang> -attribut som finns i en C<< <aaa> >>- eller en C<< <bbb> >>-tagg.
+B<qualify>
+En lista med attribut separerade med mellanslag för vilka översättningen måste kvalificeras med attributnamnet, dvs. texten som extraheras för översättningen kommer att inkludera både attributnamnet och dess värde. Till exempel för en tagg som C<< <aaa lang_en="foo"> >> kommer översättarna att få strängen C<lang_en="foo">. Observera att detta automatiskt lägger till det angivna attributet i listan B<attributes> också.
+B<force>
+Fortsätt även om DTD är okänt eller om L<onsgmls(1)> hittar fel i inmatningsfilen.
+B<include-all>
+Som standard hoppas msgids som endast innehåller en entitet (som C<&version;>) över för att underlätta för översättarna. Om du aktiverar den här flaggan förhindras denna optimering. Det kan vara användbart om dokumentet innehåller en konstruktion som C<< <title>&Aacute;</title> >>, även om jag tvivlar på att sådant någonsin skulle inträffa...
+B<ignore-inclusion>
+Mellanslagsavgränsad lista över enheter som inte kommer att infogas. Använd denna option med försiktighet: det kan leda till att L<onsgmls(1)> (används internt) lägger till taggar och gör utdatadokumentet ogiltigt.
+Resultatet är perfekt. Det vill säga, de genererade dokumenten är exakt samma som originalen. Men det finns fortfarande några problem:
+Felmeddelandet från L<onsgmls(1)> omdirigeras som standard till /dev/null, vilket uppenbarligen är fel. Jag vet inte hur man undviker det.
+Problemet är att jag måste "skydda" de villkorliga inkluderingarna (dvs. C<E<lt>! [ %foo [> och C<]]E<gt>>) från L<onsgmls(1)>. Annars äter L<onsgmls(1)> upp dem, och jag vet inte hur jag ska återställa dem i det slutliga dokumentet. För att förhindra det skriver jag om dem till C<{PO4A-beg-foo}> och C<{PO4A-end}>.
+Problemet med detta är att C<{PO4A-end}> och liknande som jag lägger till är ogiltiga i dokumentet (inte i en E<lt>pE<gt>tagg eller liknande).
+Om du vill visa L<onsgmls(1)>-utdata, lägg bara till följande i din kommandorad (eller po4a-konfigurationsrad):
+  -o debug=onsgmls
+Det fungerar endast med DebianDoc och DocBook DTD. Att lägga till stöd för en ny DTD bör vara mycket enkelt. Mekanismen är densamma för alla DTD, du behöver bara ange en lista över befintliga taggar och några av deras egenskaper.
+Jag håller med, det behövs mer dokumentation, men det är fortfarande i betaversion, och jag avskyr att dokumentera saker som kan/kommer att ändras.
+Varning, stödet för DTD:er är ganska experimentellt. Jag har inte läst någon referensmanual för att hitta definitionen av varje tagg. Jag har lagt till taggdefinitioner i modulen tills den fungerar för vissa dokument som jag hittat på nätet. Om ditt dokument använder fler taggar än mitt kommer det inte att fungera. Men som jag sa ovan bör det vara ganska enkelt att fixa det.
+Jag testade DocBook endast mot SAG (System Administrator Guide), men detta dokument är ganska stort och bör använda de flesta av DocBooks specifika funktioner.
+För DebianDoc testade jag några av manualerna från DDP, men ännu inte alla.
+Vid filinkludering kommer strängreferenser för meddelanden i PO-filer (dvs. rader som C<#: en/titletoc.sgml:9460>) att bli felaktiga.
+Detta beror på att jag förbehandlar filen för att skydda den villkorliga inkluderingen (dvs. C<E<lt>! [ %foo [> och C<]]E<gt>>) och vissa enheter (som C<&version;>) från L<onsgmls(1)> eftersom jag vill att de ska vara ordagrant identiska med det genererade dokumentet. För att göra detta skapar jag en tillfällig kopia av inmatningsfilen och gör alla ändringar jag vill ha innan jag skickar den till L<onsgmls(1)> för parsning.
+För att det ska fungera ersätter jag enheterna som begär en filinkludering med innehållet i den angivna filen (så att jag också kan skydda det som behöver finnas i en underfil). Men hittills har ingenting gjorts för att korrigera referenserna (dvs. filnamn och radnummer) efteråt. Jag är inte säker på vad som är bäst att göra.
+Denna modul är en anpassad version av sgmlspl (SGML-efterbehandlare för ONSGMLS-parsern) som var:
+ Copyright © 1995 David Megginson <dmeggins@aix1.uottawa.ca>
+Anpassningen för po4a gjordes av:
+ Copyright © 1995 David Megginson <dmeggins@aix1.uottawa.ca>.
+ Copyright © 2002-2005 SPI, Inc.
+1;
+__SLUT__
+Locale::Po4a::SimplePod – konvertera POD-data från/till PO-filer med Pod::Simple
+  [po4a_paths] /sökväg/till/pot $lang:/sökväg/till/po
+  [type:SimplePod] /sökväg/till/källa.pod $lang:/sökväg/till/lokalanpassad.pod
+eller
+  [po4a_paths] /sökväg/till/pot $lang:/sökväg/till/po
+  [po4a_alias:pod] SimplePod
+  [type:pod] /sökväg/till/källa.pod $lang:/sökväg/till/lokalanpassad.pod
+Detta är ett modul som hjälper till att översätta dokumentation i POD-format (det föredragna språket för dokumentation av Perl) till andra mänskliga språk.
+De viktigaste skillnaderna mellan det nuvarande Pod-formatet och SimplePod-formatet är följande:
+SimplePod-formatet innehåller aldrig extra radbrytningar i meddelanden som ska översättas. Det nuvarande Pod-formatet kan dock innehålla extra radbrytningar, särskilt i ordagrant återgivna meddelanden.
+Avsnitt kan återges med radbrytning.  L<Pod::Parser>-modulen kan tillämpa särskild hantering för radbrytning, vilket gör det svårt att replikera med L<Pod::Simple>.  L<Pod::Simple> verkar dock ge ett mer naturligt resultat.
+I SimplePod innehåller C<=for>-meddelandet (t.ex. C<=for comment text>) inte något formatnamn (som C<comment>), så meddelandet består enbart av text.  Däremot behåller det nuvarande Pod-formatet formatnamnet, vilket resulterar i ett meddelande som C<comment text>.  Det förstnämnda beteendet anses vara bekvämare för översättare.
+Inlägg som det nedan, som betecknar C<=end comment>, finns inte längre i den aktuella Pod-modulen. Eftersom dessa inte är översättningsbara meddelanden är deras frånvaro en förbättring.
+  #. type: =end
+  #: sample.pod:10
+  msgid "kommentar"
+  msgstr ""
+Textblock vars POD-format är osäkert behandlas nu som C<no-wrap>.  Detta gäller till exempel innehållet i ett C<=begin html>-block.  I Pod-modulen behandlades dessa inte som C<no-wrap>, vilket ibland resulterade i radbrytningar.
+Parametersektionen C<=begin> översätts inte längre. I den aktuella Pod-modulen ingår den. Om det finns ett behov av att inkludera den i översättningen, vänligen rapportera detta.
+Denna modul är fortfarande nyutvecklad, så den är mindre stabil än L<Locale::Po4a::Pod>.  Den fortsätter att utvecklas och det finns utrymme för ytterligare förbättringar.  Dess beteende kan komma att förändras över tid och ytterligare flaggor kan introduceras för att optimera översättningsupplevelsen för användarna.  Återkoppling och användningsfall från verkliga tillämpningar kommer att spela en viktig roll för att styra dess framtida utveckling.
+Koden täcks helt av vår testserie och vi känner inte till några befintliga buggar. Men 2025 har den ännu inte testats i verkliga översättningsarbetsflöden i externa projekt. Vi anser dock att modulen är redo för produktionsanvändning, även om vissa buggar oundvikligen kan upptäckas när den får bredare användning.
+Denna modul är avsedd att ersätta den nuvarande L<Locale::Po4a::Pod> -modulen.  Anledningen är att L<Pod::Parser>, som används av den nuvarande L<Locale::Po4a::Pod>, nu är föråldrad, och det rekommenderas att använda L<Pod::Simple> istället.  Se även L<GitHub issue #256 "Consider migrating away from deprecated C<Pod::Parser>"|https://github.com/mquinson/po4a/issues/256>.
+L<Pod::Simple>, L<Locale::Po4a::Pod>, L<Locale::Po4a::TransTractor>, L<po4a(7)|po4a.7>, L<Locale::Po4a::SimplePod::Parser>.
+  gemmaro <gemmaro.dev@gmail.com>
+  Copyright (C) 2025 gemmaro <gemmaro.dev@gmail.com>.
+Locale::Po4a::TeX - konvertera TeX-dokument och derivat från/till PO-filer
+Locale::Po4a::TeX är ett modul som hjälper till att översätta TeX-dokument till andra [mänskliga] språk. Det kan också användas som bas för att bygga moduler för TeX-baserade dokument.
+Användare bör antagligen använda LaTeX-modulen, som ärver från TeX-modulen och innehåller definitioner av vanliga LaTeX-kommandon.
+ÖVERSÄTTNING MED PO4A::TEX
+Denna modul kan användas direkt för att hantera generiska TeX-dokument. Detta delar upp ditt dokument i mindre block (stycken, verbatim-block eller ännu mindre som titlar eller index).
+Det finns några flaggor (beskrivna i nästa avsnitt) som kan anpassa detta beteende.  Om detta inte passar ditt dokumentformat uppmuntras du att skriva din egen derivatmodul utifrån denna, för att beskriva detaljerna i ditt format.  Se avsnittet B<WRITING DERIVATE MODULES> nedan för en beskrivning av processen.
+Denna modul kan också anpassas med rader som börjar med "% po4a:" i TeX-filen. Denna process beskrivs i avsnittet B<INLINE CUSTOMIZATION>.
+Kommaseparerad lista över miljöer som inte ska ombrytas.
+Observera att det finns en skillnad mellan verbatim- och no_wrap-miljöer. Det finns ingen kommando- och kommentaranalys i verbatim-block.
+Om denna miljö inte redan har registrerats kommer po4a att anta att denna miljö inte tar emot några parametrar.
+B<exclude_include>
+Kolonavgränsad lista över filer som inte ska inkluderas av \input och \include.
+Kommaseparerad lista över miljöer som ska tas bokstavligt.
+Använd dessa flaggor för att åsidosätta standardbeteendet för de definierade kommandona.
+TeX-modulen kan anpassas med rader som börjar med B<% po4a:>. Dessa rader tolkas som kommandon till parsern. Följande kommandon känns igen:
+B<% po4a: command> I<command1> B<alias> I<command2>
+Anger att argumenten för kommandot I<command1> ska behandlas som argument för kommandot I<command2>.
+B<% po4a: command> I<command1> I<parameters>
+Här beskrivs i detalj parametrarna för kommandot I<command1>.  Denna information kommer att användas för att kontrollera antalet argument och deras typer.
+Du kan föregå kommandot I<command1> med
+en asterisk (B<*>)
+po4a extraherar detta kommando från stycken (om det finns i början eller slutet av ett stycke). Översättarna måste sedan översätta de parametrar som är markerade som översättningsbara.
+ett plus (B<+>)
+När det gäller asterisker extraheras kommandot om det förekommer i slutet av ett block, men parametrarna översätts inte separat. Översättaren måste översätta kommandot tillsammans med alla dess parametrar. Detta bevarar mer sammanhang och är användbart för kommandon med korta ord i parametrarna, som kan ha flera betydelser (och översättningar).
+Observera att du i detta fall inte behöver ange vilka parametrar som är översättningsbara, men po4a måste känna till parametrarnas typ och antal.
+ett minus (B<->)
+I det här fallet extraheras inte kommandot från något block. Men om det förekommer ensamt i ett block, kommer endast de parametrar som är markerade som översättningsbara att presenteras för översättaren. Detta är användbart för teckensnittskommandon. Dessa kommandon bör i allmänhet inte separeras från sitt stycke (för att behålla sammanhanget), men det finns ingen anledning att besvära översättaren med dem om en hel sträng är innesluten i ett sådant kommando.
+Argumentet I<parameters> består av [] (för ett valfritt
+argument) eller {} (för ett obligatoriskt argument).
+Du kan placera ett understreck (_) inuti hakparenteserna eller klammerparenteserna för att ange att
+parametern måste översättas. Till exempel:
+% po4a: command *chapter [_]{_}
+Detta indikerar att kapitelkommandot har två parametrar: en valfri
+(kort titel) och en obligatorisk, som båda måste översättas.
+Om du vill ange att kommandot href har två obligatoriska parametrar,
+att du inte vill översätta URL:en (första parametern) och att du inte vill att
+detta kommando ska separeras från sitt stycke (vilket gör det möjligt
+för översättaren att flytta länken i meningen), kan du använda:
+ % po4a: command -href {}{_}
+I detta fall används informationen som anger vilka argument som måste översättas endast om ett stycke endast består av detta href-kommando.
+B<% po4a: environment> I<env> I<parameters>
+Detta definierar de parametrar som accepteras av I<env>-miljön och specificerar vilka som ska översättas.
+Denna information används senare för att kontrollera antalet argument för
+\begin-kommandot.
+Syntaxen för I<parameters>-argumentet är densamma som beskrivs för
+andra kommandon.
+Den första parametern för \begin-kommandot är namnet på miljön.
+Denna parameter får inte anges i listan över parametrar. Här är
+några exempel:
+ % po4a: miljö multicols {}
+ % po4a: miljö equation
+När det gäller kommandona kan I<env> föregås av ett plustecken (+) för att ange att kommandot \begin måste översättas med alla dess argument.
+B<% po4a: separator> I<env> B<">I<regex>B<">
+Anger att en miljö ska delas upp enligt det angivna reguljära uttrycket.
+Det reguljära uttrycket avgränsas av citattecken. Det bör inte skapa någon bakåtreferens. Du bör använda (?:) om du behöver en grupp. Det kan också behöva några escape-tecken.
+LaTeX-modulen använder till exempel det reguljära uttrycket "(?:&|\\\\)" för att översätta varje cell i en tabell separat (raderna separeras med '\\' och cellerna med '&').
+Begreppet miljö utvidgas till den typ som visas i PO-filen. Detta kan användas för att dela upp på "\\\\" i det första obligatoriska argumentet i kommandot title. I detta fall är miljön title{#1}.
+B<% po4a: verbatim environment> I<env>
+Ange att I<env> är en ordagrann miljö.  Kommentarer och kommandon ignoreras i denna miljö.
+SKAPA HÄRLEDDA MODULER
+B<pre_trans>
+B<post_trans>
+B<add_comment>
+Lägg till en sträng som en kommentar som ska läggas till runt nästa översatta element. Detta är främst användbart för texinfo-modulen, eftersom kommentarer hanteras automatiskt i TeX.
+Wrapper runt Transtractors översättning, med filter för för- och efterbearbetning.
+Kommentarer till ett stycke infogas som en PO-kommentar till den första översatta strängen i detta stycke.
+B<get_leading_command>($buffer)
+Denna funktion returnerar:
+Ett kommandonamn
+Om inget kommando hittas i början av den angivna buffert, kommer denna sträng att vara tom. Endast kommandon som kan separeras beaktas. Hash %separated_command innehåller listan över dessa kommandon.
+En variant
+Detta anger om en variant används. Till exempel kan en asterisk (*) läggas till i slutet av sektionskommandot för att ange att de inte ska numreras. I detta fall kommer fältet att innehålla "*". Om det inte finns någon variant är fältet en tom sträng.
+En matris av tupler (typ av argument, argument)
+Argumenttypen kan vara antingen '{' (för obligatoriska argument) eller '[' (för valfria argument).
+Den återstående buffert
+Resten av buffertminnet efter borttagandet av detta inledande kommando och dess argument. Om inget kommando hittas, lämnas det ursprungliga buffertminnet orört och returneras i detta fält.
+B<get_trailing_command>($buffer)
+Samma som B<get_leading_command>, men för kommandon i slutet av en buffert.
+B<translate_buffer>
+Översätt en buffert rekursivt genom att separera inledande och avslutande kommandon (de som ska översättas separat) från bufferten.
+Om en funktion definieras i %translate_buffer_env för den aktuella miljön, kommer denna funktion att användas för att översätta bufferten istället för translate_buffer().
+B<read>
+Överbelastar Transtractors read().
+B<read_file>
+Läs en fil rekursivt och lägg till inkluderade filer som inte finns med i @exclude_include-matrisen.  Inkluderade filer söks med hjälp av kommandot B<kpsewhich> från Kpathsea-biblioteket.
+Förutom delen om filinkludering är det ett utdrag ur Transtractors läsning.
+B<parse_definition_file>
+Subrutin för att analysera en fil med po4a-direktiv (definitioner för nya kommandon).
+B<parse_definition_line>
+Analysera en definitionsrad av formen "% po4a: ".
+Se avsnittet B<INLINE CUSTOMIZATION> för mer information.
+B<is_closed>
+B<parse>
+B<docheader>
+INTERNA FUNKTIONER som används för att skriva derivatparsers
+Kommando- och miljöfunktioner tar följande argument (utöver objektet $self):
+En matris av (typ, argument) tupler
+Den nuvarande miljön
+De första tre argumenten extraheras av get_leading_command eller get_trailing_command.
+Kommando- och miljöfunktioner returnerar översättningen av kommandot med dess argument och en ny miljö.
+Miljöfunktioner anropas när ett \begin-kommando hittas. De anropas med \begin-kommandot och dess argument.
+TeX-modulen föreslår endast en kommandofunktion och en miljöfunktion: generic_command och generic_environment.
+generic_command använder den information som anges av
+register_generic_command eller genom att lägga till en definition i TeX-filen:
+% po4a: kommando I<command1> I<parameters>
+generic_environment använder den information som anges av
+register_generic_environment eller genom att lägga till en definition i TeX-filen:
+% po4a: environment I<env> I<parameters>
+Båda funktionerna översätter endast de parametrar som har angetts som översättningsbara (med ett '_'). generic_environment lägger till namnet på miljön till miljöstacken och generic_command lägger till namnet på kommandot följt av en identifierare för parametern (som {#7} eller [#2]).
+Denna modul behöver testas mer.
+Det testades på en bok och med Python-dokumentationen.
+ATT GÖRA-LISTA
+Automatisk upptäckt av nya kommandon
+TeX-modulen kunde analysera newcommand-argumenten och försöka gissa antalet argument, deras typ och om de skulle översättas eller inte.
+Översättning av miljöavgränsaren
+När \item används som miljöavgränsare läggs argumentet item till följande sträng.
+Vissa kommandon bör läggas till i miljöstacken
+Dessa kommandon ska anges av par. Detta kan användas för att ange kommandon som inleder eller avslutar en verbatim-miljö.
+Andra
+Olika andra punkter är markerade med TODO i källkoden.
+KÄNDA BUGGAR
+Olika punkter är markerade med FIXME i källkoden.
+L<Locale::Po4a::LaTeX(3pm)|Locale::Po4a::LaTeX>, L<Locale::Po4a::TransTractor(3pm)|Locale::Po4a::TransTractor>, L<po4a(7)|po4a.7>
+Locale::Po4a::Texinfo – konvertera Texinfo-dokument och derivat från/till PO-filer
+Locale::Po4a::Texinfo är ett modul som hjälper till att översätta Texinfo-dokument till andra [mänskliga] språk.
+Denna modul innehåller definitioner av vanliga Texinfo-kommandon och miljöer.
+Endast kommentarer som börjar med "TRANSLATORS" läggs till i PO-filerna för att vägleda översättarna.
+Denna modul är fortfarande i betaversion och inte klar för produktionsanvändning. Skicka gärna patchar för att bidra, men inte felrapporter, eftersom vi inte vet hur vi ska hantera dem.
+ingen varning
+Varna inte om det aktuella tillståndet för denna modul.
+Copyright © 2004-2007 Nicolas FRANÇOIS <nicolas.francois@centraliens.net>.
+Locale::Po4a::Text - konvertera textdokument från/till PO-filer
+Locale::Po4a::Text är ett modul som hjälper till att översätta textdokument till andra [mänskliga] språk.
+Avsnitt delas upp på tomma rader (eller rader som endast innehåller mellanslag eller tabulatorer).
+Om ett stycke innehåller en rad som börjar med ett blanksteg (eller tabulator), kommer detta stycke inte att ombrytas.
+B<keyvalue>
+Behandla stycken som ser ut som ett kolonavgränsat nyckel-värdepar som ordagrant (med C<no-wrap>-flaggan i PO-filen). En nyckel-värdeparsträng är en sträng som C<key: value>, som innehåller ett eller flera tecken som inte är kolon eller mellanslag, följt av ett kolon och minst ett tecken som inte är mellanslag före slutet av raden.
+B<nobullets>
+Inaktivera detektering av kulor.
+Som standard betraktas inte ett stycke med punktlistor som ett ordagrant stycke (med flaggan C<no-wrap> i PO-filen) när en punktlista upptäcks. Istället omformateras motsvarande stycke i översättningen.
+B<tabs=>I<mode>
+Ange hur tabelleringar ska hanteras. I<mode> kan vara någon av följande:
+B<split>
+Rader med tabelleringar introducerar avbrott i det aktuella stycket.
+Avsnitt som innehåller tabeller kommer inte att omformateras.
+Som standard betraktas tabulatorer som mellanslag.
+B<breaks=>I<regex>
+Ett reguljärt uttryck som matchar rader som introducerar brytningar. Det reguljära uttrycket kommer att förankras så att hela raden måste matcha.
+B<debianchangelog>
+Hantera sidhuvudet och sidfoten i släppta versioner, som endast innehåller information som inte kan översättas.
+B<fortunes>
+Hantera formatet för lyckosamma ord, som separerar lyckosamma ord med en rad som består av '%' eller '%%', och använd '%%' som början på en kommentar.
+B<markdown>
+Hantera vissa specialmarkeringar i Markdown-formaterade texter.
+B<yfm_keys> (endast markdown)
+B<yfm_lenient> (endast markdown)
+Tillåt YAML Front Matter-parsern att misslyckas vid felaktigt formaterade huvuden. Det är särskilt användbart om filen börjar med en horisontell linje i stället för ett YAML-huvud och du vill använda enbart tre bindestreck för linjen.
+B<yfm_paths> (endast markdown)
+B<yfm_skip_array> (endast markdown)
+B<control>[B<=>I<field_list>]
+Hantera Debians kontrollfiler. En kommaseparerad lista över fält som ska översättas kan tillhandahållas.
+B<neverwrap>
+Förhindra att po4a bryter några rader. Detta innebär att allt innehåll hanteras ordagrant, även enkla stycken.
+Testad med framgång på enkla textfiler och NEWS.Debian-filer.
+ Copyright © 2005-2008 Nicolas FRANÇOIS <nicolas.francois@centraliens.net>.
+
+ Copyright © 2008-2009, 2018 Jonas Smedegaard <dr@jones.dk>.
+ Copyright © 2020 Martin Quinson <mquinson#debian.org>.
+Locale::Po4a::TransTractor – generisk trans(lator ex)tractor.
+Den här klassen är basklass för alla parsrar i po4a som analyserar ett dokument, söker efter översättningsbara strängar, extraherar dem till en PO-fil och ersätter dem med översättningarna i utdatadokumentet.
+Mer formellt tar den följande argument som indata:
+-
+ett dokument att översätta;
+en PO-fil som innehåller de översättningar som ska användas.
+Som utdata producerar den:
+en annan PO-fil, som är resultatet av extraheringen av översättningsbara strängar från indatadokumentet;
+ett översatt dokument med samma struktur som det ursprungliga, men där alla översättningsbara strängar har ersatts med översättningarna i den PO-fil som angetts som indata.
+Här är en grafisk representation av detta:
+   Input document --\                             /---> Output document
+                     \                           /       (translated)
+                      +-> parse() function -----+
+                     /                           \
+   Input PO --------/                             \---> Output PO
+                                                         (extracted)
+FUNKTIONER SOM DIN PARSARE BÖR ÅSIDOSÄTTA
+parse()
+Det är här allt arbete utförs: analys av indata, generering av utdata och extrahering av översättningsbara strängar. Detta är ganska enkelt med hjälp av de funktioner som presenteras i avsnittet B<INTERNAL FUNCTIONS> nedan. Se även B<SYNOPSIS>, som innehåller ett exempel.
+Denna funktion anropas av funktionen process() nedan, men om du väljer att använda funktionen new() och lägga till innehåll manuellt i ditt dokument måste du själv anropa denna funktion.
+docheader()
+Denna funktion returnerar den rubrik som vi ska lägga till i det producerade dokumentet, korrekt citerad för att vara en kommentar på målspråket.  Se avsnittet B<Educating developers about translations>, från L<po4a(7)|po4a.7>, för information om vad den är bra för.
+Följande exempel analyserar en lista med stycken som börjar med "<p>". För enkelhetens skull antar vi att dokumentet är välformaterat, dvs. att <p> är den enda taggtypen som finns, och att denna tagg finns i början av varje stycke.
+ sub parse {
+   my $self = shift;
+
+   PARAGRAPH: while (1) {
+       my ($paragraph,$pararef)=("","");
+       my $first=1;
+       my ($line,$lref)=$self->shiftline();
+       while (defined($line)) {
+           if ($line =~ m/<p>/ && !$first--; ) {
+               # Inte första gången vi ser <p>.
+               # Sätt tillbaka den aktuella raden i indata,
+               #  och lägg den byggda paragrafen till utdata
+               $self->unshiftline($line,$lref);
+
+               # När dokumentet nu har byggts, översätt det:
+               #   - Ta bort den inledande taggen
+               $paragraph =~ s/^<p>//s;
+
+               #   - skicka den inledande taggen (oöversatt) och
+               #     resten av stycket (översatt) till utdata
+               $self->pushline(  "<p>"
+                               . $self->translate($paragraph,$pararef)
+                               );
+
+               next PARAGRAPH;
+           } else {
+               # Lägg till i paragrafen
+               $paragraph .= $line;
+               $pararef = $lref unless(length($pararef));
+           }
+
+           # Starta om slingan
+           ($line,$lref)=$self->shiftline();
+       }
+       # Fick du inte en definierad rad? Slut på inmatningsfilen.
+       return;
+   }
+ }
+När du har implementerat parse-funktionen kan du använda din dokumentklass med hjälp av det offentliga gränssnittet som presenteras i nästa avsnitt.
+Som standard läser din dokumentklass endast från den fil som användaren tillhandahåller. För att hantera filinkludering (t.ex. med \include i LaTeX eller liknande) måste du anropa C<read()> för varje fil som ska inkluderas. Se modulen Tex.pm för ett exempel på en överskriven C<read()>-funktion som inte bara laddar huvudfilen utan också söker efter inkluderingsförfrågningar och elegant lägger till de inkluderade filerna i raden av rader som ska analyseras. De inkluderade filerna infogas i det översatta dokumentet av modulen Tex.pm: allt innehåll placeras i det översatta dokumentet istället för att skapa separata filer för översättningen av inkluderade filer. Detta är något suboptimalt, särskilt om en inkluderad fil används i många filer, men att ändra detta skulle vara ganska komplicerat och ingen dokumentklass gör det hittills. Det skulle innebära att man överbelastar C<write()>-funktionen som ansvarar för att skriva innehållet till den producerade lokaliserade filen, men jag är inte säker på att användningsfördelen skulle vara värd kodkomplexiteten. Lokaliserade filer är värdelösa filer som kan tas bort från disken när dokumentkompileringen är klar, så slöseriet med utrymme är mycket diskutabelt.
+Observera att det är valfritt att använda C<read()> för att lägga till innehåll i listan och C<shiftline()> för att hämta detta innehåll. Modulen Sgml.pm använder till exempel inte denna mekanism, eftersom den istället använder en extern parser. Kontrollera funktionen C<read()> från Sgml.pm för att se hur filnamnen sparas i en privat array och hur C<parse()> sedan åsidosätts för att inte använda de klassiska parsningsfunktionerna utan istället en SGML-specifik C<parse_file()>. Den senare funktionen skiljer sig mycket från resten av po4a-kodbasen, eftersom allt grovjobb utförs av den externa binären C<onsgmls>.
+PUBLIC INTERFACE för skript som använder din parser
+Konstruktör
+process (%)
+Denna funktion kan göra allt du behöver göra med ett po4a-dokument i ett enda anrop. Dess argument måste packas som en hash. ÅTGÄRDER:
+a.
+Läser alla PO-filer som anges i po_in_name
+b.
+Läser alla originaldokument som anges i file_in_name
+c.
+Analyserar dokumentet
+d.
+Läser och tillämpar alla angivna tillägg
+e.
+Skriver det översatta dokumentet till file_out_name (om angivet)
+f.
+Skriver den extraherade PO-filen till po_out_name (om angivet)
+ARGUMENT, förutom de som accepteras av new() (med förväntad typ):
+fil_i_namn (@)
+Lista över filnamn där vi ska läsa in dokumentet.
+file_in_charset ($)
+Teckenuppsättning som används i indatadokumentet (om det inte anges, använd UTF-8).
+filnamn_ut ($)
+Filnamn där vi ska skriva ut dokumentet.
+file_out_charset ($)
+Teckenuppsättning som används i utdatadokumentet (om det inte anges, använd UTF-8).
+po_in_name (@)
+Lista över filnamn där vi ska läsa in PO-filerna, som innehåller översättningen som kommer att användas för att översätta dokumentet.
+po_out_name ($)
+Filnamn där vi ska skriva ut PO-filen, som innehåller strängarna som extraherats från indokumentet.
+addendum (@)
+Lista över filnamn där vi ska läsa tilläggen från.
+addendum_charset ($)
+Teckenuppsättning för tillägget.
+ny(%)
+Skapa ett nytt po4a-dokument. Godkända flaggor (i hash som skickas som parameter):
+verbos ($)
+Ställer in detaljeringsgraden.
+felsökning ($)
+Ställer in felsökningen.
+wrapcol ($)
+Den kolumn där vi ska bryta texten i utdatadokumentet (standard: 76).
+Det negativa värdet innebär att raderna inte ska brytas alls.
+Det accepterar också följande flaggor för underliggande Po-filer: B<porefs>, B<copyright-holder>, B<msgid-bugs-address>, B<package-name>, B<package-version>, B<wrap-po>.
+Manipulera dokumentfiler
+läs ($$$)
+Lägg till ytterligare ett indatadokument i slutet av den befintliga matrisen C<< @{$self->{TT}{doc_in}} >>.
+Denna funktion tar två obligatoriska argument och ett valfritt.
+ * Filnamnet som ska läsas på disken.
+ * Namnet som ska användas som filnamn när referensen skapas i PO-filen.
+ * Teckenuppsättningen som ska användas för att läsa filen (UTF-8 som standard)
+Denna matris C<< @{$self->{TT}{doc_in}} >> innehåller data från det inmatade dokumentet som en
+matris av strängar med alternerande betydelser.
+ * Strängen C<$textline> innehåller varje rad i den inmatade textdata.
+ * Strängen C<< $filename:$linenum >> innehåller dess plats och kallas
+   "referens" (C<linenum> börjar med 1).
+Observera att den inte analyserar något. Du bör använda funktionen parse() när du är klar med att packa inmatningsfilerna i dokumentet.
+Skriv det översatta dokumentet till det angivna filnamnet.
+Dessa översatta dokumentdata tillhandahålls av:
+ * C<< $self->docheader() >> som innehåller rubriktexten för tillägget, och
+ * C<< @{$self->{TT}{doc_out}} >> som innehåller varje rad av den huvudsakliga översatta texten i arrayen.
+Manipulera PO-filer
+readpo($)
+Lägg till innehållet i en fil (vars namn anges som argument) till den befintliga inmatnings-PO:n. Det gamla innehållet raderas inte.
+writepo($)
+Skriv den extraherade PO-filen till det angivna filnamnet.
+stats()
+Returnerar statistik om den översättning som hittills har gjorts. Observera att det inte är samma statistik som den som skrivs ut av msgfmt --statistic. Här är det statistik om den senaste användningen av PO-filen, medan msgfmt rapporterar filens status. Det är ett skalprogram till funktionen Locale::Po4a::Po::stats_get som tillämpas på den inmatade PO-filen. Exempel på användning:
+    [normal användning av po4a-dokumentet...]
+ 
+    ($percent,$hit,$queries) = $document->stats();
+    print "Vi hittade översättningar för $percent\% ($hit från $queries) av strängar.\n";
+Manipulering av tillägg
+addendum($)
+Se L<po4a(7)|po4a.7> för mer information om vad tillägg är och hur översättare ska skriva dem. För att tillämpa ett tillägg på det översatta dokumentet, skicka bara dess filnamn till denna funktion så är du klar ;)
+Denna funktion returnerar ett icke-null-heltal vid fel.
+Få input, ge output
+Fyra funktioner tillhandahålls för att hämta inmatning och returnera utdata. De liknar mycket shift/unshift och push/pop i Perl.
+ * Perl shift returnerar det första arrayelementet och tar bort det från arrayen.
+ * Perl unshift lägger till ett element i början av arrayen som det första arrayelementet.
+ * Perl pop returnerar det sista arrayelementet och tar bort det från arrayen.
+ * Perl push lägger till ett element i slutet av arrayen som det sista arrayelementet.
+Det första paret handlar om inmatning, medan det andra handlar om utmatning. Mnemoteknik: vid inmatning är du intresserad av den första raden, vad shift ger, och vid utmatning vill du lägga till ditt resultat i slutet, precis som push gör.
+shiftline()
+Denna funktion returnerar den första raden som ska analyseras och dess motsvarande referens (packad som en array) från arrayen C<< @{$self->{TT}{doc_in}} >> och tar bort dessa två första arrayelement. Här tillhandahålls referensen av en sträng C<< $filename:$linenum >>.
+unshiftline($$)
+Återställer den senast flyttade raden i indokumentet och dess motsvarande referens tillbaka till början av C<< {$self->{TT}{doc_in}} >>.
+pushline($)
+Skicka en ny rad till slutet av C<< {$self->{TT}{doc_out}} >>.
+popline()
+Ta bort den sista raden från slutet av C<< {$self->{TT}{doc_out}} >>.
+Markera strängar som översättningsbara
+En funktion tillhandahålls för att hantera texten som ska översättas.
+translate($$$)
+Obligatoriska argument:
+En sträng att översätta
+Referensen för denna sträng (dvs. position i inmatningsfilen)
+Denna strängs typ (dvs. den textuella beskrivningen av dess strukturella roll; används i Locale::Po4a::Po::gettextization(); se även L<po4a(7)|po4a.7>, avsnitt B<Gettextization: hur fungerar det?>)
+Denna funktion kan också ta några extra argument. De måste organiseras som en hash. Till exempel:
+  $self->translate("string","ref","type",
+                   'wrap' => 1);
+boolean som anger om vi kan anse att blanktecken i strängen inte är viktiga. Om ja, kanoniserar funktionen strängen innan den söker efter en översättning eller extraherar den, och radbryter översättningen.
+den kolumn där vi ska bryta (standard: värdet för B<wrapcol> som angavs vid skapandet av TransTractor eller 76).
+Det negativa värdet kommer att subtraheras från standardvärdet.
+en extra kommentar att lägga till i inlägget.
+Åtgärder:
+Skickar strängen, referensen och typen till po_out.
+Returnerar översättningen av strängen (som finns i po_in) så att parsern kan bygga doc_out.
+Hanterar teckenuppsättningarna för att omkodera strängarna innan de skickas till po_out och innan översättningarna returneras.
+Övriga funktioner
+verbose()
+Returnerar om flaggan verbose angavs vid skapandet av TransTractor.
+debug()
+Returnerar om felsökningsflaggan överfördes under skapandet av TransTractor.
+get_in_charset()
+Denna funktion returnerar det teckenuppsättningsformat som angavs som huvudteckenuppsättningsformat
+get_out_charset()
+Denna funktion returnerar den teckenuppsättning som ska användas i utdatadokumentet (vanligtvis användbart för att ersätta den teckenuppsättning som upptäckts i indatadokumentet där den har hittats).
+Den använder den teckenuppsättning som anges i kommandoraden. Om ingen teckenuppsättning anges används teckenuppsättningen i den inmatade PO:n, och om den inmatade PO:n har standardteckenuppsättningen "CHARSET" returneras teckenuppsättningen i det inmatade dokumentet, så att ingen kodning utförs.
+FRAMTIDA RIKTNINGAR
+En brist hos den nuvarande TransTractor är att den inte kan hantera översatta dokument som innehåller alla språk, såsom debconf-mallar eller .desktop-filer.
+För att lösa detta problem behövs endast följande gränssnittsändringar:
+ta en hash som po_in_name (en lista per språk)
+lägg till ett argument för översättning för att ange målspråket
+skapa en pushline_all-funktion, som skulle skapa en pushline av dess innehåll för alla språk, med hjälp av en kartliknande syntax:
+    $self->pushline_all({ "Description[".$langcode."]=".
+                          $self->translate($line,$ref,$langcode)
+                        });
+Vi får se om det räcker ;)
+ Denis Barbier <barbier@linuxfr.org>
+ Martin Quinson (mquinson#debian.org)
+ Jordi Vilalta <jvprat@gmail.com>
+Locale::Po4a::VimHelp – konvertera Vim-hjälpfiler från/till PO-filer
+C<Locale::Po4a::VimHelp> är en modul som hjälper till med översättningen av Vims hjälpfiler.  Se även L<Skriva hjälpfiler|https://vimhelp.org/helphelp.txt.html#help-writing> för dess syntax.
+Denna modul befinner sig i ett tidigt utvecklingsstadium. Den har testats med framgång på enkla filer som C<helphelp.txt>. Den har dock ännu inte testats på fullständiga hjälpfiler, och sättet den analyserar dem på kan komma att ändras för att åtgärda fel och förbättra funktionen, särskilt vad gäller radbrytning.
+UTVECKLING
+Det är svårt att analysera Vim-hjälpfiler för po4a. Här är några hinder som uppstod under utvecklingen av denna modul. Om du har en bättre idé är du välkommen att föreslå en patch (med ytterligare testfall).
+C<1. foo> låter som en ordnad lista
+Inte nödvändigtvis. Tänk på följande stycke:
+ Det finns två vandrande tanukis, inte
+ 1. Han använder sin kloningsteknik.
+Av samma anledning kan det som ser ut som en rubrik (t.ex. C<1.1 bar>) eller en osorterad lista (t.ex. C<o baz>) inte upptäckas.
+Röda taggar ska uteslutas från översättningsmålet
+Detta ämne är också svårt eftersom det rör språkskillnader i lokalisering.
+Tänk på följande exempel
+ Ett så vanligt och kort begrepp i vissa språk *taggar*
+vilket kan översättas till
+ De är okända, det finns inga motsvarande begrepp och *taggar*
+och det krävs en längre mening för att uttrycka dem på detta språk
+När detta händer måste du bestämma vid vilken punkt du vill lägga till en tagg I<nicely>.  Detta bör inte vara enkelt.  Vim-hjälpfilen har ett format med fast radbrytning, även för delar som inte är kodblock.
+Detsamma gäller taggreferenser som C<|ref|>.
+Utnyttja C<--wrapcol> för att övervaka textbredder
+Att använda flaggan C<--wrapcol> för att utfärda varningar när textbredden överskrider angivna gränser verkar vara en rimlig metod.  De officiella hjälpfilerna för Vim har en lägesrad, till exempel C<vim:tw=78:ts=8:noet:ft=help:norl:>, som visas i L<C<runtime/doc/if_perl.txt>|https://github.com/vim/vim/blob/04cc8975930b7b2c5d6753d3eddf57dab2816518/runtime/doc/if_perl.txt#L307>.  Det finns dock några utmaningar att ta hänsyn till:
+Filparsningsbeteende
+Om denna flagga implementeras skulle det vara idealiskt att först läsa hela filen, upptäcka om lägesraden finns och avgöra vilka avsnitt som påverkas. Tyvärr används inte den progressiva tolkningsmekanismen i detta fall.
+Standardvärden kontra anpassade värden
+Det generiska standardvärdet för C<--wrapcol> är 76, medan Vim-hjälpfiler vanligtvis använder 78.  I de flesta fall är värdet i de flaggor som skickas till denna modul standardinställt till 76, men det är oklart om detta värde har ställts in explicit eller tillämpats implicit.
+ Copyright © 2024, 2025 gemmaro.
+Locale::Po4a::Wml - konvertera WML-dokument (web markup language) från/till PO-filer
+Locale::Po4a::Wml är en modul som hjälper till att översätta WML-dokument till andra [mänskliga] språk. Blanda inte ihop det WML vi talar om här (web markup language) med det WAP-skräp som används på mobiltelefoner.
+Observera att detta modul är beroende av modulen Locale::Po4a::Xhtml, som i sin tur är beroende av modulen Locale::Po4a::Xml. Detta innebär att alla taggar för webbsidesuttryck antas vara skrivna i XHTML-syntax.
+Denna modul fungerar för vissa enkla dokument, men är fortfarande i sin linda. För närvarande är modulens största problem troligen att den inte kan hantera dokument som innehåller icke-XML-inline-taggar såsom <email "foo@example.org">, som ofta definieras i WML. Förbättringar kommer att läggas till i framtida versioner.
+ Martin Quinson (mquinson#debian.org)
+ Noriada Kobayashi <nori1@dolphin.c.u-tokyo.ac.jp>
+ Copyright © 2005 SPI, Inc.
+Locale::Po4a::Xhtml - konvertera XHTML-dokument från/till PO-filer
+Locale::Po4a::Xhtml är ett modul som hjälper till att översätta XHTML-dokument till andra [mänskliga] språk.
+B<includessi>[B<=>I<rootpath>]
+Inkludera filer som anges av ett inkluderingselement SSI (Server Side Includes) (t.ex. <!--#include virtual="/foo/bar.html" -->).
+B<Observera:> Du bör endast använda det för statiska filer.
+En ytterligare I<rootpath>-parameter kan anges. Den anger rotvägen för att hitta filer som ingår i ett B<virtual>-attribut.
+"Det fungerar för mig", vilket betyder att jag använder det framgångsrikt på min personliga webbplats. Men YMMV: vänligen meddela mig om något inte fungerar för dig.
+ Yves Rütschlé <po4a@rutschle.net>
+ Nicolas François <nicolas.francois@centraliens.net>
+ Copyright © 2004 Yves Rütschlé <po4a@rutschle.net>
+ Copyright © 2007-2008 Nicolas François <nicolas.francois@centraliens.net>
+Locale::Po4a::Xml - konvertera XML-dokument och derivat från/till PO-filer
+Locale::Po4a::Xml är ett modul som hjälper till att översätta XML-dokument till andra [mänskliga] språk. Det kan också användas som bas för att bygga moduler för XML-baserade dokument.
+ÖVERSÄTTNING MED PO4A::XML
+Denna modul kan användas direkt för att hantera generiska XML-dokument. Detta extraherar allt tagginnehåll, men inga attribut, eftersom det är där texten skrivs i de flesta XML-baserade dokument.
+Det finns några flaggor (beskrivna i nästa avsnitt) som kan anpassa detta beteende.  Om detta inte passar ditt dokumentformat uppmuntras du att skriva din egen modul som härrör från denna, för att beskriva detaljerna i ditt format.  Se avsnittet B<WRITING DERIVATE MODULES> nedan för en beskrivning av processen.
+Det globala felsökningsflaggan gör att denna modul visar de uteslutna strängarna, för att se om den hoppar över något viktigt.
+B<nostrip>
+Förhindrar att mellanslag runt de extraherade strängarna tas bort.
+Kanoniserar strängen som ska översättas, med hänsyn till att blanktecken inte är viktiga, och radbryter det översatta dokumentet. Denna flagga kan åsidosättas av anpassade taggflaggor. Se flaggan B<translated> nedan.
+B<unwrap_attributes>
+Attributvärden radbryts som standard. Det här alternativet stänger av radbrytningen.
+B<caseinsensitive>
+Det gör att sökningen efter taggar och attribut fungerar utan hänsyn till versaler och gemener.  Om det är definierat kommer det att behandla E<lt>BooKE<gt>laNG och E<lt>BOOKE<gt>Lang som E<lt>bookE<gt>lang.
+B<escapequotes>
+Undvik citattecken i utdatasträngar. Nödvändigt, till exempel för att skapa strängresurser för användning av Android-byggverktyg.
+Se även: https://developer.android.com/guide/topics/resources/string-resource.html
+B<includeexternal>
+När externa enheter definieras inkluderas de i det genererade (översatta) dokumentet och för extrahering av strängar. Om de inte definieras måste du översätta externa enheter separat som oberoende dokument.
+B<ontagerror>
+Den här flaggan definierar modulens beteende när den stöter på ogiltig XML-syntax (en avslutande tagg som inte matchar den sista öppnande taggen). Det kan ha följande värden:
+Detta är standardvärdet. Modulen avslutas med ett felmeddelande.
+I<warn>
+Modulen fortsätter och utfärdar en varning.
+I<silent>
+Modulen fortsätter utan några varningar.
+Var försiktig när du använder den här flaggan. Det rekommenderas generellt att fixa inmatningsfilen.
+B<tagsonly>
+Observera: Den här flaggan är föråldrad.
+Extraherar endast de angivna taggarna i alternativet B<tags>.  Annars extraheras alla taggar utom de angivna.
+B<doctype>
+Sträng som försöker matcha den första raden i dokumentets doctype (om sådan finns definierad). Om den inte matchar visas en varning om att dokumentet kan vara av fel typ.
+B<addlang>
+Sträng som anger sökvägen (t.ex. E<lt>bbbE<gt>E<lt>aaaE<gt>) till en tagg där attributet lang="..." ska läggas till. Språket definieras som basnamnet på PO-filen utan filändelsen .po.
+B<optionalclosingtag>
+Boolesk variabel som anger om slutetaggar är valfria (som i HTML). Som standard genererar saknade slutetaggar ett fel som hanteras enligt B<ontagerror>.
+B<tags>
+Observera: Den här flaggan är föråldrad.  Du bör istället använda flaggorna B<translated> och B<untranslated>.
+En lista med taggar som du vill översätta eller hoppa över, separerade med mellanslag.  Som standard kommer de angivna taggarna att exkluderas, men om du använder alternativet "tagsonly" kommer endast de angivna taggarna att inkluderas.  Taggarna måste ha formen E<lt>aaaE<gt>, men du kan slå ihop några (E<lt>bbbE<gt>E<lt>aaaE<gt>) för att ange att innehållet i taggen E<lt>aaaE<gt> endast ska översättas när det finns i en E<lt>bbbE<gt> tagg.
+Du kan också ange vissa taggflaggor genom att placera vissa tecken framför tagghierarkin. Du kan till exempel placera I<w> (bryt) eller I<W> (bryt inte)  för att åsidosätta standardbeteendet som anges av det globala flaggan B<wrap>.
+Exempel: WE<lt>chapterE<gt>E<lt>titleE<gt>
+En lista med taggattribut som du vill översätta, separerade med mellanslag.  Du kan ange attributen med deras namn (till exempel "lang"), men du kan också lägga till en tagghierarki framför namnet för att ange att attributet endast ska översättas när det finns i den angivna taggen. Till exempel: E<lt>bbbE<gt>E<lt>aaaE<gt>lang anger att attributet lang endast ska översättas om det finns i en E<lt>aaaE<gt> tagg och om det finns i en E<lt>bbbE<gt> tagg.
+B<foldattributes>
+Översätt inte attribut i inline-taggar.  Ersätt istället alla attribut i en tagg med po4a-id=<id>.
+Detta är användbart när attribut inte ska översättas, eftersom det förenklar strängarna för översättare och undviker stavfel.
+B<customtag>
+Mellanslagsavgränsad lista över taggar som inte ska behandlas som taggar. Dessa taggar behandlas som inline och behöver inte stängas.
+B<break>
+Lista med taggar separerade med mellanslag som ska bryta sekvensen. Som standard bryter alla taggar sekvensen.
+Taggarna måste ha formen <aaa>, men du kan sammanfoga några (<bbb><aaa>), om en tagg (<aaa>) endast ska beaktas när den finns inom en annan tagg (<bbb>).
+Observera att en tagg endast ska anges i en av inställningssträngarna B<break>, B<inline> B<placeholder> eller B<customtag>.
+Mellanslagsavgränsad lista över taggar som ska behandlas som inline. Som standard bryter alla taggar sekvensen.
+B<placeholder>
+Lista med taggar separerade med mellanslag som ska behandlas som platshållare. Platshållare bryter inte sekvensen, men innehållet i platshållarna översätts separat.
+Platshållarens placering i sitt block markeras med en sträng som liknar:
+  <placeholder type=\"footnote\" id=\"0\"/>
+B<break-pi>
+Som standard hanteras bearbetningsinstruktioner (dvs. C<E<lt>? ... ?E<gt>>-taggar) som inline-taggar.  Ange denna flagga om du vill att PI ska hanteras som brytande tagg.  Observera att obearbetade PHP-taggar hanteras som bearbetningsinstruktioner av tolkaren.
+B<nodefault>
+Lista med taggar separerade med mellanslag som modulen inte ska försöka ställa in som standard i någon kategori.
+Om du har en tagg som har sin standardinställning av underklassen för denna modul men du vill ställa in en alternativ inställning, måste du lista den taggen som en del av B<nodefault>-inställningssträngen.
+B<cpp>
+Stöd för C-preprocessordirektiv. När alternativet är aktiverat kommer po4a att betrakta preprocessordirektiv som styckeavgränsare. Detta är viktigt om XML-filen måste förbehandlas, eftersom direktiven annars kan infogas mitt i raderna om po4a anser att de tillhör det aktuella stycket, och de kommer då inte att kännas igen av preprocessorn.  Observera: preprocessordirektiven får endast förekomma mellan taggar (de får inte bryta en tagg).
+B<translated>
+En lista med taggar som du vill översätta, separerade med mellanslag.
+Du kan också ange vissa taggflaggor genom att placera vissa tecken framför tagghierarkin.  Detta åsidosätter standardbeteendet som anges av de globala flaggorna B<wrap> och B<defaulttranslateoption>.
+I<w>
+Taggarna bör översättas och innehållet kan omformuleras.
+I<W>
+Taggar ska översättas och innehållet ska inte omformateras.
+I<i>
+Taggar ska översättas inline.
+I<p>
+Taggar ska översättas som platshållare.
+Internt bryr sig XML-tolkaren endast om dessa fyra flaggor: I<w> I<W> I<i> I<p>.
+* Taggar som listas i B<break> ställs in på I<w> eller I<W> beroende på flaggan B<wrap>.
+* Taggar som listas i B<inline> är inställda på I<i>.
+* Taggar som anges i B<placeholder> är inställda på I<p>.
+* Taggar som listas i B<untranslated> har ingen av dessa flaggor inställda.
+Du kan verifiera det faktiska interna parametrarbeteendet genom att anropa B<po4a> med flaggan B<--debug>.
+Observera att en tagg ska anges i antingen B<translated> eller B<untranslated> inställningssträngen.
+Lista med taggar som du inte vill översätta, separerade med mellanslag.
+Observera att en översättningsbar inline-tagg i en icke översatt tagg behandlas som en översättningsbar brytande tagg, inställningen I<i> tas bort och I<w> eller I<W> ställs in beroende på flaggan B<wrap>.
+B<defaulttranslateoption>
+Standardkategorierna för taggar som inte finns i någon av kategorierna översatt, oöversatt, brytning, inline eller platshållare.
+Detta är en uppsättning bokstäver som definieras i B<translated> och denna inställning gäller endast för översättningsbara taggar.
+SKAPA HÄRDLEDDA MODULER
+DEFINIERA VILKA TAGGAR OCH ATTRIBUT SOM SKA ÖVERSÄTTAS
+Den enklaste anpassningen är att definiera vilka taggar och attribut du vill att parsern ska översätta. Detta bör göras i initialiseringsfunktionen. Först bör du anropa huvudinitialiseringen för att hämta kommandoradsflaggor och sedan lägga till dina anpassade definitioner till flagghashen.  Om du vill behandla några nya flaggor från kommandoraden bör du definiera dem innan du anropar huvudinitialiseringen:
+  $self->{options}{'new_option'}='';
+  $self->SUPER::initialize(%options);
+  $self->{options}{'_default_translated'}.=' <p> <head><title>';
+  $self->{options}{'attributes'}.=' <p>lang id';
+  $self->{options}{'_default_inline'}.=' <br>';
+  $self->treat_options;
+Du bör använda flaggorna B<_default_inline>, B<_default_break>, B<_default_placeholder>, B<_default_translated>, B<_default_untranslated> och B<_default_attributes> i derivatmoduler. Detta gör det möjligt för användare att åsidosätta standardbeteendet som definieras i din modul med kommandoradsflaggor.
+Om du inte gillar standardbeteendet för denna xml-modul och dess derivatmoduler kan du ange kommandoradsflaggor för att ändra deras beteende.
+Se L<Locale::Po4a::Docbook(3pm)|Locale::Po4a::Docbook>,
+ÖVERSKRIVNING AV FUNKTIONEN found_string
+Ett annat enkelt steg är att åsidosätta funktionen "found_string", som tar emot de extraherade strängarna från parsern, för att översätta dem. Där kan du styra vilka strängar du vill översätta och utföra transformationer på dem före eller efter själva översättningen.
+Den tar emot den extraherade texten, referensen till var den fanns och en hash som innehåller extra information för att styra vilka strängar som ska översättas, hur de ska översättas och för att generera kommentaren.
+Innehållet i dessa flaggor beror på vilken typ av sträng det är (specificerad i en post i denna hash):
+type="tag"
+Den hittade strängen är innehållet i en översättningsbar tagg. Posten "tag_options" innehåller alternativtecknen framför tagghierarkin i modulens alternativ "tags".
+type="attribute"
+Det betyder att den hittade strängen är värdet för ett översättningsbart attribut. Posten "attribute" innehåller attributets namn.
+Den måste returnera den text som ska ersätta originalet i det översatta dokumentet. Här är ett grundläggande exempel på denna funktion:
+  sub found_string {
+    my ($self,$text,$ref,$options)=@_;
+    $text = $self->translate($text,$ref,"type ".$options->{'type'},
+      'wrap'=>$self->{options}{'wrap'});
+    return $text;
+  }
+Det finns ett annat enkelt exempel i det nya Dia-modulet, som endast filtrerar vissa strängar.
+ÄNDRA TAGGTYPER (TODO)
+Detta är mer komplicerat, men möjliggör en (nästan) total anpassning. Det baseras på en lista med hashvärden, där varje värde definierar en taggtyps beteende. Listan bör sorteras så att de mest allmänna taggarna kommer efter de mest konkreta (sorterade först efter början och sedan efter slutet på nycklarna). För att definiera en taggtyp måste du skapa en hash med följande nycklar:
+B<beginning>
+Anger början på taggen, efter "E<lt>".
+B<end>
+Anger slutet på taggen, före "E<gt>".
+B<breaking>
+Det anger om detta är en brytande taggklass. En icke-brytande (inline) tagg är en tagg som kan betraktas som en del av innehållet i en annan tagg. Den kan ha värdena false (0), true (1) eller undefined. Om du lämnar detta odefinierat måste du definiera funktionen f_breaking som anger om en konkret tagg av denna klass är en brytande tagg eller inte.
+B<f_breaking>
+Det är en funktion som avgör om nästa tagg är en brytande tagg eller inte.  Den bör definieras om flaggan B<breaking> inte är det.
+B<f_extract>
+Om du lämnar denna nyckel odefinierad måste den generiska extraktionsfunktionen extrahera taggen själv. Det är användbart för taggar som kan innehålla andra taggar eller specialstrukturer, så att huvudparsern inte blir galen. Denna funktion tar emot ett booleskt värde som anger om taggen ska tas bort från inmatningsströmmen eller inte.
+B<f_translate>
+Denna funktion tar emot taggen (i formatet get_string_until()) och returnerar den översatta taggen (översatta attribut eller alla nödvändiga omvandlingar) som en enda sträng.
+ARBETA MED TAGGAR
+get_path()
+Denna funktion returnerar sökvägen till den aktuella taggen från dokumentets rot, i form av E<lt>htmlE<gt>E<lt>bodyE<gt>E<lt>pE<gt>.
+En ytterligare uppsättning taggar (utan vinkelparenteser) kan anges som argument. Dessa sökvägsdelar läggs till i slutet av den aktuella sökvägen.
+tag_type()
+Denna funktion returnerar indexet från listan tag_types som passar till nästa tagg i inmatningsströmmen, eller -1 om den är i slutet av inmatningsfilen.
+Här har taggen en struktur som börjar med E<lt> och slutar med E<gt> och den kan innehålla flera rader.
+Detta fungerar på arrayen C<< @{$self->{TT}{doc_in}} >> som innehåller indata från dokumentet och refererar indirekt via C<< $self->shiftline() >> och C<< $self->unshiftline($$) >>.
+extract_tag($$)
+Denna funktion returnerar nästa tagg från inmatningsströmmen utan början och slut, i form av en matris, för att behålla referenserna från inmatningsfilen. Den har två parametrar: taggtypen (som returneras av tag_type) och en boolesk variabel som anger om den ska tas bort från inmatningsströmmen.
+get_tag_name(@)
+Denna funktion returnerar namnet på taggen som skickats som argument, i den arrayform som returneras av extract_tag.
+breaking_tag()
+Denna funktion returnerar ett booleskt värde som anger om nästa tagg i inmatningsströmmen är en brytande tagg eller inte (inline-tagg). Den lämnar inmatningsströmmen intakt.
+treat_tag()
+Denna funktion översätter nästa tagg från inmatningsströmmen. Använder varje taggtyps anpassade översättningsfunktioner.
+tag_in_list($@)
+Denna funktion returnerar ett strängvärde som anger om det första argumentet (en tagghierarki) matchar någon av taggarna från det andra argumentet (en lista med taggar eller tagghierarkier). Om det inte matchar returneras 0. Annars returneras den matchade taggens flaggor (tecknen framför taggen) eller 1 (om den taggen inte har några flaggor).
+ARBETA MED ATTRIBUT
+treat_attributes(@)
+Denna funktion hanterar översättningen av taggarnas attribut. Den tar emot taggen utan början/slutmarkeringar, hittar attributen och översätter de som kan översättas (specificerade av moduloptionen B<attributes>).  Detta returnerar en vanlig sträng med den översatta taggen.
+ARBETA MED TAGGADE INNEHÅLL
+treat_content()
+Denna funktion hämtar texten fram till nästa brytningstagg (inte inline) från inmatningsströmmen. Översätt den med hjälp av varje taggtyps anpassade översättningsfunktioner.
+ARBETA MED MODULFLAGGORNA
+treat_options()
+Denna funktion fyller de interna strukturerna som innehåller taggar, attribut och inline-data med modulens flaggor (specificerade i kommandoraden eller i initialiseringsfunktionen).
+HÄMTA TEXT FRÅN INMATNINGSDOKUMENTET
+get_string_until($%)
+Denna funktion returnerar en array med raderna (och referenserna) från indokumentet tills den hittar det första argumentet. Det andra argumentet är en optionshash. Värdet 0 betyder inaktiverat (standard) och 1 betyder aktiverat.
+De giltiga flaggorna är:
+B<include>
+Detta gör att den returnerade matrisen innehåller den sökta texten
+B<remove>
+Detta tar bort den returnerade strömmen från ingången
+B<unquoted>
+Detta säkerställer att den sökta texten inte finns inom några citattecken
+B<regex>
+Detta betyder att det första argumentet är ett reguljärt uttryck snarare än en vanlig sträng
+skip_spaces(\@)
+Denna funktion tar emot referensen till ett stycke (i det format som returneras av get_string_until) som argument, hoppar över rubrikens blanksteg och returnerar dem som en enkel sträng.
+join_lines(@)
+Denna funktion returnerar en enkel sträng med texten från argumentmatrisen (referenserna kasseras).
+Denna modul kan översätta taggar och attribut.
+DOCTYPE (ENTITETER)
+Det finns ett minimalt stöd för översättning av enheter. De översätts som en helhet och taggar beaktas inte. Enheter med flera rader stöds inte och enheter omformateras alltid under översättningen.
+ÄNDRA TAGGTYPER FRÅN ARVADE MODULER (flytta tag_types-strukturen inuti $self-hash?)
+L<Locale::Po4a::TransTractor(3pm)|Locale::Po4a::TransTractor>, L<po4a(7)|po4a.7>
+ Jordi Vilalta <jvprat@gmail.com>
+ Nicolas François <nicolas.francois@centraliens.net>
+ Copyright © 2004 Jordi Vilalta  <jvprat@gmail.com>
+ Copyright © 2008-2009 Nicolas François <nicolas.francois@centraliens.net>
+Locale::Po4a::Yaml – konvertera YAML-filer från/till PO-filer
+Locale::Po4a::Yaml är ett modul som hjälper till att översätta Yaml-filer till andra [mänskliga] språk.
+Modulen extraherar värdet av YAML-hashar och -matriser. Hashnycklar extraheras inte.
+OBS: Denna modul analyserar YAML-filen med YAML::Tiny.
+B<keys>
+Mellanslagsavgränsad lista över hashnycklar som ska bearbetas för extrahering, alla andra nycklar hoppas över.  Nycklar matchas med skiftlägeskänslig matchning.  Om B<paths> och B<keys> används tillsammans inkluderas värden om de matchas av minst en av flaggorna.  Arrayvärden returneras alltid om inte flaggan B<skip_array> anges.
+B<paths>
+Kommaseparerad lista över hashvägar som ska bearbetas för extrahering, alla andra vägar hoppas över. Vägar matchas med en skiftlägeskänslig matchning.  Om B<paths> och B<keys> används tillsammans inkluderas värden om de matchas av minst en av flaggorna.  Arrayvärden returneras alltid om inte flaggan B<skip_array> anges.
+B<skip_array>
+Översätt inte arrayvärden.
+ Brian Exelbierd <bex@pobox.com>
+ Copyright © 2017 Brian Exelbierd.
+ Copyright © 2022 Martin Quinson <mquinson#debian.org>.
