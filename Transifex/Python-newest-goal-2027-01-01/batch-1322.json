@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:646eaae920c1854189207e053f4eaf11:l:sv",
+    "source": ":dfn:`Bytes literals` are always prefixed with '``b``' or '``B``'; they produce an instance of the :class:`bytes` type instead of the :class:`str` type. They may only contain ASCII characters; bytes with a numeric value of 128 or greater must be expressed with escape sequences (typically :ref:`string-escape-hex` or :ref:`string-escape-oct`):",
+    "previous": ":dfn:`Bytes-literaler` har alltid prefixet ’``b``’ eller ’``B``’; de producerar en instans av typen :class:`bytes` istället för typen :class:`str`. De får endast innehålla ASCII-tecken; byte med ett numeriskt värde på 128 eller högre måste uttryckas med escape-sekvenser (vanligtvis :ref:`string-escape-hex` eller :ref:`string-escape-oct`):",
+    "proposal": ":dfn:`bytesliteraler <Bytes literals>` har alltid prefixet ’``b``’ eller ’``B``’; de producerar en instans av typen :class:`bytes` i stället för typen :class:`str`. De får endast innehålla ASCII-tecken; byte med ett numeriskt värde på 128 eller högre måste uttryckas med escape-sekvenser (vanligtvis :ref:`string-escape-hex` eller :ref:`string-escape-oct`):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:886045139f6dcd99291bebed8e5204d1:l:sv",
+    "source": ">>> b'\\x89PNG\\r\\n\\x1a\\n'\nb'\\x89PNG\\r\\n\\x1a\\n'\n>>> list(b'\\x89PNG\\r\\n\\x1a\\n')\n[137, 80, 78, 71, 13, 10, 26, 10]",
+    "previous": ">>> b'\\x89PNG\\r\\n\\x1a\\n'\nb'\\x89PNG\\r\\n\\x1a\\n'\n>>> list(b'\\x89PNG\\r\\n\\x1a\\n')\n[137, 80, 78, 71, 13, 10, 26, 10]",
+    "proposal": ">>> b'\\x89PNG\\r\\n\\x1a\\n'\nb'\\x89PNG\\r\\n\\x1a\\n'\n>>> list(b'\\x89PNG\\r\\n\\x1a\\n')\n[137, 80, 78, 71, 13, 10, 26, 10]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:2ea1eb80310fd2ca531e9f5e6532ab49:l:sv",
+    "source": "Similarly, a zero byte must be expressed using an escape sequence (typically ``\\0`` or ``\\x00``).",
+    "previous": "På samma sätt måste en nollbyte uttryckas med hjälp av en escape-sekvens (typiskt \"0\" eller \"x00\").",
+    "proposal": "På samma sätt måste en nollbyte uttryckas med en escape-sekvens (vanligtvis ``\\0`` eller ``\\x00``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:95ed8e19632d0fefc77bb7276d7b3f8e:l:sv",
+    "source": "Raw string literals",
+    "previous": "Råa stränglitteraler",
+    "proposal": "Råa stränglitteraler",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:727667c8e4e4191610ec1433029de4d0:l:sv",
+    "source": "Both string and bytes literals may optionally be prefixed with a letter '``r``' or '``R``'; such constructs are called :dfn:`raw string literals` and :dfn:`raw bytes literals` respectively and treat backslashes as literal characters. As a result, in raw string literals, :ref:`escape sequences <escape-sequences>` are not treated specially:",
+    "previous": "Både sträng- och byte-literaler kan valfritt föregås av bokstaven ’``r``’ eller ’``R``’; sådana konstruktioner kallas :dfn:`rå strängliteraler` respektive :dfn:`raw bytes literals` och behandlar bakstreck som bokstavliga tecken. Som ett resultat behandlas :ref:`escapeseekvenser <escape-sequences>` inte på något speciellt sätt i råa strängliteraler:",
+    "proposal": "Både sträng- och byte-literaler kan valfritt föregås av bokstaven ’``r``’ eller ’``R``’; sådana konstruktioner kallas :dfn:`råa strängliteraler <raw string literals>` respektive :dfn:`råa bytesliteraler <raw bytes literals>` och behandlar bakstreck som bokstavliga tecken. Som ett resultat behandlas :ref:`escapeseekvenser <escape-sequences>` inte på något speciellt sätt i råa strängliteraler:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:dfd690c3cff8dfb75c7e72cd4eadcaed:l:sv",
+    "source": "Even in a raw literal, quotes can be escaped with a backslash, but the backslash remains in the result; for example, ``r\"\\\"\"`` is a valid string literal consisting of two characters: a backslash and a double quote; ``r\"\\\"`` is not a valid string literal (even a raw string cannot end in an odd number of backslashes).  Specifically, *a raw literal cannot end in a single backslash* (since the backslash would escape the following quote character).  Note also that a single backslash followed by a newline is interpreted as those two characters as part of the literal, *not* as a line continuation.",
+    "previous": "Även i en rå bokstav kan citattecken undkomma med ett backslash, men backslash kvarstår i resultatet; till exempel är ``r\"\\\"\"`` en giltig stränglitteral som består av två tecken: ett backslash och ett dubbelt citattecken; ``r\"\\\"`` är inte en giltig stränglitteral (även en rå sträng kan inte sluta med ett udda antal backslash).  Specifikt kan *en rå bokstav inte sluta med ett enda backslash* (eftersom backslash skulle undkomma det följande citattecknet).  Observera också att ett enkelt backslash följt av en ny rad tolkas som att de två tecknen är en del av den bokstavliga texten, *inte* som en radfortsättning.",
+    "proposal": "Även i en rå literal kan citattecken undkomma med ett omvänt snedstreck, men omvänt snedstreck kvarstår i resultatet; till exempel är ``r\"\\\"\"`` en giltig stränglitteral som består av två tecken: ett omvänt snedstreck och ett dubbelt citattecken; ``r\"\\\"`` är inte en giltig stränglitteral (även en rå sträng kan inte sluta med ett udda antal omvänt snedstreck).  Specifikt kan *en rå literal inte sluta med ett enda omvänt snedstreck* (eftersom omvänt snedstreck skulle undkomma det följande citattecknet).  Observera också att ett enkelt omvänt snedstreck följt av en ny rad tolkas som att de två tecknen är en del av den bokstavliga texten, *inte* som en radfortsättning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:b21c6b29f574536f03277dbf09c0ce4d:l:sv",
+    "source": "Many restrictions on expressions within f-strings have been removed. Notably, nested strings, comments, and backslashes are now permitted.",
+    "previous": "Många restriktioner för uttryck inom f-strängar har tagits bort. Bland annat är nästlade strängar, kommentarer och backslash nu tillåtna.",
+    "proposal": "Många restriktioner för uttryck inom f-strängar har tagits bort. Bland annat är nästlade strängar, kommentarer och omvända snedstreck nu tillåtna.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:3ba2b604af156d062e0066b055e1d016:l:sv",
+    "source": "Reusing the outer f-string quoting type inside a replacement field is permitted::",
+    "previous": "Det är tillåtet att återanvända den yttre citattypen f-string i ett ersättningsfält::",
+    "proposal": "Det är tillåtet att återanvända den yttre citattypen f-string i ett ersättningsfält::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:4e182b83ca8775de719fc0351158c7b4:l:sv",
+    "source": "Backslashes are also allowed in replacement fields and are evaluated the same way as in any other context::",
+    "previous": "Backslash är också tillåtet i ersättningsfält och utvärderas på samma sätt som i alla andra sammanhang::",
+    "proposal": "Backslash är också tillåtet i ersättningsfält och utvärderas på samma sätt som i alla andra sammanhang::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:79384ecf8dd4825fbefe51d7d8fb40cc:l:sv",
+    "source": ">>> a = [\"a\", \"b\", \"c\"]\n>>> print(f\"List a contains:\\n{\"\\n\".join(a)}\")\nList a contains:\na\nb\nc",
+    "previous": ">>> a = [\"a\", \"b\", \"c\"]\n>>> print(f\"List a contains:\\n{\"\\n\".join(a)}\")\nList a contains:\na\nb\nc",
+    "proposal": ">>> a = [\"a\", \"b\", \"c\"]\n>>> print(f\"List a contains:\\n{\"\\n\".join(a)}\")\nList a contains:\na\nb\nc",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:0dc50fcc79dd5f7c13a28b187acfad20:l:sv",
+    "source": "t-strings",
+    "previous": "t-strängar",
+    "proposal": "t-strängar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:5e0a52e933639e2cc1fc69eb80f79688:l:sv",
+    "source": "Numeric literals",
+    "previous": "Numeriska bokstäver",
+    "proposal": "Numeriska literaler",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:ae0eb1cda89d71ca84db6d53e4f65b01:l:sv",
+    "source": ":data:`~token.NUMBER` tokens represent numeric literals, of which there are three types: integers, floating-point numbers, and imaginary numbers.",
+    "previous": ":data:`~token.NUMBER`\\-tokens representerar numeriska literaler, av vilka det finns tre typer: heltal, flyttal och imaginära tal.",
+    "proposal": ":data:`~token.NUMBER`\\-tokens representerar numeriska literaler, av vilka det finns tre typer: heltal, flyttal och imaginära tal.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:6d828f5e3ba830f40345da4d7724fe68:l:sv",
+    "source": "The numeric value of a numeric literal is the same as if it were passed as a string to the :class:`int`, :class:`float` or :class:`complex` class constructor, respectively. Note that not all valid inputs for those constructors are also valid literals.",
+    "previous": "Det numeriska värdet för en numerisk litteral är detsamma som om den hade skickats som en sträng till klasskonstruktören :class:`int`, :class:`float` eller :class:`complex`. Observera att inte alla giltiga indata för dessa konstruktörer också är giltiga literaler.",
+    "proposal": "Det numeriska värdet för en numerisk literal är detsamma som om den hade skickats som en sträng till klasskonstruktorn :class:`int`, :class:`float` eller :class:`complex`. Observera att inte alla giltiga indata för dessa konstruktorer också är giltiga literaler.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:504f9af406b99e5c3c462cfd4f7ad4e6:l:sv",
+    "source": "Numeric literals do not include a sign; a phrase like ``-1`` is actually an expression composed of the unary operator '``-``' and the literal ``1``.",
+    "previous": "Numeriska bokstavstecken innehåller inte något tecken; en fras som ``\\-1`` är egentligen ett uttryck som består av den unära operatorn ``\\-`` och bokstavstecknet ``1``.",
+    "proposal": "Numeriska literaler innehåller inget tecken för positivt eller negativt värde. En fras som ``-1`` är egentligen ett uttryck som består av den unära operatorn ``-`` och literalen ``1``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:a10980c393191156427c5fb372d09048:l:sv",
+    "source": "Integer literals",
+    "previous": "Heltalslitteraler",
+    "proposal": "Heltalsliteraler",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:8eff6fa02ee25c7833547a6dc40bcc3b:l:sv",
+    "source": "Integer literals denote whole numbers. For example::",
+    "previous": "Heltalslitteraler betecknar hela tal. Till exempel::",
+    "proposal": "Heltalsliteraler betecknar heltal. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:571a1251fceca26b4a68e1f284d1f43e:l:sv",
+    "source": "Underscores can be used to group digits for enhanced readability, and are ignored for determining the numeric value of the literal. For example, the following literals are equivalent::",
+    "previous": "Underscores kan användas för att gruppera siffror för ökad läsbarhet, och ignoreras för att bestämma det numeriska värdet av literalen. Till exempel är följande literaler likvärdiga::",
+    "proposal": "Understreck kan användas för att gruppera siffror för ökad läsbarhet, och ignoreras för att bestämma det numeriska värdet av literalen. Till exempel är följande literaler likvärdiga::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:e9b78029f058da56d48c9bd601f5e4f7:l:sv",
+    "source": "Underscores can only occur between digits. For example, ``_123``, ``321_``, and ``123__321`` are *not* valid literals.",
+    "previous": "Underscores kan endast förekomma mellan siffror. Till exempel är ``_123``, ``321_`` och ``123__321`` *inte* giltiga bokstavstecken.",
+    "proposal": "Understreck kan endast förekomma mellan siffror. Till exempel är ``_123``, ``321_`` och ``123__321`` *inte* giltiga literaler.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:3c5f75d43a45ba1f5de73530618dd720:l:sv",
+    "source": "Integers can be specified in binary (base 2), octal (base 8), or hexadecimal (base 16) using the prefixes ``0b``, ``0o`` and ``0x``, respectively. Hexadecimal digits 10 through 15 are represented by letters ``A``-``F``, case-insensitive.  For example::",
+    "previous": "Heltal kan anges i binär (bas 2), oktal (bas 8) eller hexadecimal (bas 16) med hjälp av prefixen ``0b``, ``0o`` respektive ``0x``. De hexadecimala siffrorna 10 till 15 representeras av bokstäverna ``A``\\-``F``, utan hänsyn till skiftlägesskillnader.  Till exempel::",
+    "proposal": "Heltal kan anges i binär (bas 2), oktal (bas 8) eller hexadecimal (bas 16) med hjälp av prefixen ``0b``, ``0o`` respektive ``0x``. De hexadecimala siffrorna 10 till 15 representeras av bokstäverna ``A``\\-``F``, utan hänsyn till skiftlägesskillnader.  Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:9c253a4167ec87b1878289fb270d0029:l:sv",
+    "source": "0b100110111\n0b_1110_0101\n0o177\n0o377\n0xdeadbeef\n0xDead_Beef",
+    "previous": "0b100110111\n0b_1110_0101\n0o177\n0o377\n0xdeadbeef\n0xDead_Beef",
+    "proposal": "0b100110111\n0b_1110_0101\n0o177\n0o377\n0xdeadbeef\n0xDead_Beef",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:5e43e1214947500f800dbfc94211d3a1:l:sv",
+    "source": "An underscore can follow the base specifier. For example, ``0x_1f`` is a valid literal, but ``0_x1f`` and ``0x__1f`` are not.",
+    "previous": "Ett understreck kan följa basspecificeraren. Till exempel är ``0x_1f`` en giltig bokstav, men ``0_x1f`` och ``0x__1f`` är det inte.",
+    "proposal": "Ett understreck kan följa basspecificeraren. Till exempel är ``0x_1f`` en giltig literal, men ``0_x1f`` och ``0x__1f`` är det inte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:5630c3095d3717d25a19a347ba4411cd:l:sv",
+    "source": "Leading zeros in a non-zero decimal number are not allowed. For example, ``0123`` is not a valid literal. This is for disambiguation with C-style octal literals, which Python used before version 3.0.",
+    "previous": "Ledande nollor i ett decimaltal som inte är noll är inte tillåtna. Till exempel är ``0123`` inte en giltig bokstav. Detta är för disambiguering med C-stil oktala literaler, som Python använde före version 3.0.",
+    "proposal": "Ledande nollor i ett decimaltal som inte är noll är inte tillåtna. Till exempel är ``0123`` inte en giltig literal. Detta är för att skilja dem från oktala literaler av C-typ, som Python använde före version 3.0.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:597a3718dbdb64eb6c680257cc180750:l:sv",
+    "source": "Formally, integer literals are described by the following lexical definitions:",
+    "previous": "Formellt beskrivs heltalslitteraler med följande lexikala definitioner:",
+    "proposal": "Formellt beskrivs heltalsliteraler med följande lexikala definitioner:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:45cc0478da787ad73df0686d955c3e71:l:sv",
+    "source": "Underscores are now allowed for grouping purposes in literals.",
+    "previous": "Underscores är nu tillåtna för grupperingsändamål i literals.",
+    "proposal": "Understreck är nu tillåtna för gruppering i literaler.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:7ebed50d29911dad3ba24023752401d2:l:sv",
+    "source": "Floating-point literals",
+    "previous": "Flyttalslitteraler",
+    "proposal": "Flyttalsliteraler",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:973d88606720f720968640ccbd2348e0:l:sv",
+    "source": "Floating-point (float) literals, such as ``3.14`` or ``1.5``, denote :ref:`approximations of real numbers <datamodel-float>`.",
+    "previous": "Flyttal (float), t.ex. ``3,14`` eller ``1,5``, betecknar :ref:`approximationer av reella tal <datamodel-float>`.",
+    "proposal": "Flyttalsliteraler, t.ex. ``3.14`` eller ``1.5``, betecknar :ref:`approximationer av reella tal <datamodel-float>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:89e5f029ccf2633a99e58338579ca8ed:l:sv",
+    "source": "They consist of *integer* and *fraction* parts, each composed of decimal digits. The parts are separated by a decimal point, ``.``::",
+    "previous": "De består av *integer* och *fraction* delar, var och en sammansatt av decimalsiffror. Delarna är åtskilda av ett decimaltecken, ``.``::",
+    "proposal": "De består av *integer* och *fraction* delar, var och en sammansatt av decimalsiffror. Delarna är åtskilda av ett decimaltecken, ``.``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:93c1724fb242fc854f5b9242f1dab7b9:l:sv",
+    "source": "As in integer literals, single underscores may occur between digits to help readability::",
+    "previous": "Precis som i heltalslitteraler kan enkla understrykningar förekomma mellan siffrorna för att underlätta läsbarheten::",
+    "proposal": "Precis som i heltalsliteraler kan enkla understreck förekomma mellan siffrorna för att underlätta läsbarheten::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:68e3925e164a26eb2846d0b1035a62e0:l:sv",
+    "source": "Either of these parts, but not both, can be empty. For example::",
+    "previous": "Endera av dessa delar, men inte båda, kan vara tomma. Till exempel::",
+    "proposal": "Endera av dessa delar, men inte båda, kan vara tomma. Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:e3d557dce328704e8548303e14395f8e:l:sv",
+    "source": "10.  # (equivalent to 10.0)\n.001  # (equivalent to 0.001)",
+    "previous": "10.  # (motsvarande 10,0)\n.001 # (motsvarar 0,001)",
+    "proposal": "10.  # (motsvarande 10,0)\n.001 # (motsvarar 0,001)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:1ab900157da1160e45bf667017846ec1:l:sv",
+    "source": "Optionally, the integer and fraction may be followed by an *exponent*: the letter ``e`` or ``E``, followed by an optional sign, ``+`` or ``-``, and a number in the same format as the integer and fraction parts. The ``e`` or ``E`` represents \"times ten raised to the power of\"::",
+    "previous": "Eventuellt kan heltalet och bråket följas av en *exponent*: bokstaven ``e`` eller ``E``, följt av ett valfritt tecken, ``+`` eller ``\\-``, och ett tal i samma format som heltalet och bråket. Bokstaven ``e`` eller ``E`` representerar \"gånger tio upphöjt till en potens av\"::",
+    "proposal": "Eventuellt kan heltalet och bråket följas av en *exponent*: bokstaven ``e`` eller ``E``, följt av ett valfritt tecken, ``+`` eller ``\\-``, och ett tal i samma format som heltalet och bråket. Bokstaven ``e`` eller ``E`` representerar \"gånger tio upphöjt till en potens av\"::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:7a24db1d04ed8f43aa5a68cf3ebe9603:l:sv",
+    "source": "1.0e3  # (represents 1.0×10³, or 1000.0)\n1.166e-5  # (represents 1.166×10⁻⁵, or 0.00001166)\n6.02214076e+23  # (represents 6.02214076×10²³, or 602214076000000000000000.)",
+    "previous": "1.0e3 # (representerar 1,0×10³, eller 1000,0)\n1.166e-5 # (representerar 1,166×10-⁵, eller 0,00001166)\n6.02214076e+23 # (representerar 6,02214076×10²³, eller 602214076000000000000000.)",
+    "proposal": "1.0e3 # (representerar 1,0×10³, eller 1000,0)\n1.166e-5 # (representerar 1,166×10-⁵, eller 0,00001166)\n6.02214076e+23 # (representerar 6,02214076×10²³, eller 602214076000000000000000.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:637f040d1583e1b583bf7ef7c4323285:l:sv",
+    "source": "In floats with only integer and exponent parts, the decimal point may be omitted::",
+    "previous": "I flyttal med endast heltals- och exponentdelar kan decimaltecknet utelämnas::",
+    "proposal": "I flyttal med endast heltals- och exponentdelar kan decimaltecknet utelämnas::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:e34a9d21f97edc1464a7d4d2a344f4ad:l:sv",
+    "source": "1e3  # (equivalent to 1.e3 and 1.0e3)\n0e0  # (equivalent to 0.)",
+    "previous": "1e3 # (motsvarande 1.e3 och 1.0e3)\n0e0 # (motsvarar 0.)",
+    "proposal": "1e3 # (motsvarande 1.e3 och 1.0e3)\n0e0 # (motsvarar 0.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:d0e7b37e15cf8c9660e2a512e89e6a44:l:sv",
+    "source": "Formally, floating-point literals are described by the following lexical definitions:",
+    "previous": "Formellt beskrivs flyttalslitteraler med följande lexikala definitioner:",
+    "proposal": "Formellt beskrivs flyttalsliteraler med följande lexikala definitioner:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:096fd0a131ee979c0ffd5fc13497113b:l:sv",
+    "source": "Imaginary literals",
+    "previous": "Imaginära bokstäver",
+    "proposal": "Imaginära literaler",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:39c9cb2ce26b1734859cfbf76d6d06a6:l:sv",
+    "source": "Python has :ref:`complex number <typesnumeric>` objects, but no complex literals. Instead, *imaginary literals* denote complex numbers with a zero real part.",
+    "previous": "Python har :ref:`komplexa tal <typesnumeric>`\\-objekt, men inga komplexa litteraler. Istället betecknar *imaginära literaler* komplexa tal med en reell del på noll.",
+    "proposal": "Python har :ref:`komplexa tal <typesnumeric>`\\-objekt, men inga komplexa litteraler. Istället betecknar *imaginära literaler* komplexa tal med en reell del på noll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:6ec9261e30bfd633dd74932e0bb225c1:l:sv",
+    "source": "For example, in math, the complex number 3+4.2\\ *i* is written as the real number 3 added to the imaginary number 4.2\\ *i*. Python uses a similar syntax, except the imaginary unit is written as ``j`` rather than *i*::",
+    "previous": "I matematik skrivs till exempel det komplexa talet 3+4,2\\ *i* som det reella talet 3 adderat till det imaginära talet 4,2\\ *i*. Python använder en liknande syntax, förutom att den imaginära enheten skrivs som ``j`` i stället för *i*::",
+    "proposal": "I matematik skrivs till exempel det komplexa talet 3+4.2\\ *i* som det reella talet 3 adderat till det imaginära talet 4.2\\ *i*. Python använder en liknande syntax, förutom att den imaginära enheten skrivs som ``j`` i stället för *i*::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--lexical_analysis:s:e521f72ac52f4fc1d2423d740f03bbd9:l:sv",
+    "source": "3+4.2j",
+    "previous": "3+4.2j",
+    "proposal": "3+4.2j",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
