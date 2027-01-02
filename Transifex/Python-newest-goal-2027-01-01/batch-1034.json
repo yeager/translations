@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:b73b368309c5819c35b8cb1acb60c87c:l:sv",
+    "source": "The socket timeout is no longer reset each time bytes are received or sent. The socket timeout is now the maximum total duration of the handshake.",
+    "previous": "Timeout för socket återställs inte längre varje gång byte tas emot eller skickas. Timeouten för uttaget är nu den maximala totala varaktigheten för handskakningen.",
+    "proposal": "Socketens tidsgräns återställs inte längre varje gång byte tas emot eller skickas. Tidsgränsen anger nu den maximala totala tiden för handskakningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:8ebcd374b7e0d4fb9d57f278fd15ee0c:l:sv",
+    "source": "If there is no certificate for the peer on the other end of the connection, return ``None``.  If the SSL handshake hasn't been done yet, raise :exc:`ValueError`.",
+    "previous": "Om det inte finns något certifikat för motparten i den andra änden av anslutningen returneras ``None``.  Om SSL-handskakningen inte har gjorts ännu, returneras :exc:`ValueError`.",
+    "proposal": "Om det inte finns något certifikat för motparten i den andra änden av anslutningen returneras ``None``.  Om SSL-handskakningen inte har gjorts ännu, returneras :exc:`ValueError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:4104f07fdf58560aa21b1c21594666c6:l:sv",
+    "source": "If the ``binary_form`` parameter is :const:`False`, and a certificate was received from the peer, this method returns a :class:`dict` instance.  If the certificate was not validated, the dict is empty.  If the certificate was validated, it returns a dict with several keys, amongst them ``subject`` (the principal for which the certificate was issued) and ``issuer`` (the principal issuing the certificate).  If a certificate contains an instance of the *Subject Alternative Name* extension (see :rfc:`3280`), there will also be a ``subjectAltName`` key in the dictionary.",
+    "previous": "Om parametern ``binary_form`` är :const:`False`, och ett certifikat har mottagits från motparten, returnerar denna metod en :class:`dict`\\-instans.  Om certifikatet inte validerades är dict tomt.  Om certifikatet validerades returneras en dict med flera nycklar, bland annat ``subject`` (den huvudman för vilken certifikatet utfärdades) och ``issuer`` (den huvudman som utfärdar certifikatet).  Om ett certifikat innehåller en instans av tillägget *Subject Alternative Name* (se :rfc:`3280`), kommer det också att finnas en nyckel ``subjectAltName`` i ordlistan.",
+    "proposal": "Om parametern ``binary_form`` är :const:`False`, och ett certifikat har mottagits från motparten, returnerar denna metod en :class:`dict`\\-instans.  Om certifikatet inte validerades är dict tomt.  Om certifikatet validerades returneras en dict med flera nycklar, bland annat ``subject`` (den huvudman för vilken certifikatet utfärdades) och ``issuer`` (den huvudman som utfärdar certifikatet).  Om ett certifikat innehåller en instans av tillägget *Subject Alternative Name* (se :rfc:`3280`), kommer det också att finnas en nyckel ``subjectAltName`` i ordlistan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:2734b3e9106c73d9c1d5071077d60f09:l:sv",
+    "source": "The ``subject`` and ``issuer`` fields are tuples containing the sequence of relative distinguished names (RDNs) given in the certificate's data structure for the respective fields, and each RDN is a sequence of name-value pairs.  Here is a real-world example::",
+    "previous": "Fälten ``subject`` och ``issuer`` är tupler som innehåller den sekvens av RDN (relative distinguished names) som anges i certifikatets datastruktur för respektive fält, och varje RDN är en sekvens av namn-värdepar.  Här är ett exempel från den verkliga världen::",
+    "proposal": "Fälten ``subject`` och ``issuer`` är tupler som innehåller den sekvens av RDN (relative distinguished names) som anges i certifikatets datastruktur för respektive fält, och varje RDN är en sekvens av namn-värdepar.  Här är ett exempel från den verkliga världen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:1601d69caf8955d8d14b1dc0991b79ff:l:sv",
+    "source": "{'issuer': ((('countryName', 'IL'),),\n            (('organizationName', 'StartCom Ltd.'),),\n            (('organizationalUnitName',\n              'Secure Digital Certificate Signing'),),\n            (('commonName',\n              'StartCom Class 2 Primary Intermediate Server CA'),)),\n 'notAfter': 'Nov 22 08:15:19 2013 GMT',\n 'notBefore': 'Nov 21 03:09:52 2011 GMT',\n 'serialNumber': '95F0',\n 'subject': ((('description', '571208-SLe257oHY9fVQ07Z'),),\n             (('countryName', 'US'),),\n             (('stateOrProvinceName', 'California'),),\n             (('localityName', 'San Francisco'),),\n             (('organizationName', 'Electronic Frontier Foundation, Inc.'),),\n             (('commonName', '*.eff.org'),),\n             (('emailAddress', 'hostmaster@eff.org'),)),\n 'subjectAltName': (('DNS', '*.eff.org'), ('DNS', 'eff.org')),\n 'version': 3}",
+    "previous": "{'issuer': ((('countryName', 'IL'),),\n            (('organizationName', 'StartCom Ltd.'),),\n            (('organizationalUnitName',\n              'Säker digital certifikatsignering'),),\n            (('commonName',\n              'StartCom Class 2 Primary Intermediate Server CA'),)),\n 'notAfter': 'Nov 22 08:15:19 2013 GMT',\n 'notBefore': 'Nov 21 03:09:52 2011 GMT',\n 'serialNumber': '95F0',\n 'subject': ((('description', '571208-SLe257oHY9fVQ07Z'),),\n             (('countryName', 'US'),),\n             (('stateOrProvinceName', 'Kalifornien'),),\n             (('localityName', 'San Francisco'),),\n             (('organizationName', 'Electronic Frontier Foundation, Inc.'),),\n             (('commonName', '*.eff.org'),),\n             (('emailAddress', 'hostmaster@eff.org')),)),\n 'subjectAltName': (('DNS', '*.eff.org'), ('DNS', 'eff.org')),\n 'version': 3}",
+    "proposal": "{'issuer': ((('countryName', 'IL'),),\n            (('organizationName', 'StartCom Ltd.'),),\n            (('organizationalUnitName',\n              'Secure Digital Certificate Signing'),),\n            (('commonName',\n              'StartCom Class 2 Primary Intermediate Server CA'),)),\n 'notAfter': 'Nov 22 08:15:19 2013 GMT',\n 'notBefore': 'Nov 21 03:09:52 2011 GMT',\n 'serialNumber': '95F0',\n 'subject': ((('description', '571208-SLe257oHY9fVQ07Z'),),\n             (('countryName', 'US'),),\n             (('stateOrProvinceName', 'California'),),\n             (('localityName', 'San Francisco'),),\n             (('organizationName', 'Electronic Frontier Foundation, Inc.'),),\n             (('commonName', '*.eff.org'),),\n             (('emailAddress', 'hostmaster@eff.org'),)),\n 'subjectAltName': (('DNS', '*.eff.org'), ('DNS', 'eff.org')),\n 'version': 3}",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:6cbeaa4df7511c71bd1ee0086e75ead8:l:sv",
+    "source": "If the ``binary_form`` parameter is :const:`True`, and a certificate was provided, this method returns the DER-encoded form of the entire certificate as a sequence of bytes, or :const:`None` if the peer did not provide a certificate.  Whether the peer provides a certificate depends on the SSL socket's role:",
+    "previous": "Om parametern ``binary_form`` är :const:`True`` och ett certifikat har tillhandahållits, returnerar denna metod den DER-kodade formen av hela certifikatet som en sekvens av bytes, eller :const:`None` om motparten inte har tillhandahållit något certifikat.  Om motparten tillhandahåller ett certifikat beror på SSL-uttagets roll:",
+    "proposal": "Om parametern ``binary_form`` är :const:`True`` och ett certifikat har tillhandahållits, returnerar denna metod den DER-kodade formen av hela certifikatet som en sekvens av bytes, eller :const:`None` om motparten inte har tillhandahållit något certifikat.  Om motparten tillhandahåller ett certifikat beror på SSL-uttagets roll:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:028e081b1deb8a26796dcfc1282c8791:l:sv",
+    "source": "for a client SSL socket, the server will always provide a certificate, regardless of whether validation was required;",
+    "previous": "för ett SSL-uttag från en klient kommer servern alltid att tillhandahålla ett certifikat, oavsett om validering krävdes eller inte;",
+    "proposal": "för ett SSL-socket från en klient kommer servern alltid att tillhandahålla ett certifikat, oavsett om validering krävdes eller inte;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:99da6d216cc6332831b6c1ae170fc283:l:sv",
+    "source": "for a server SSL socket, the client will only provide a certificate when requested by the server; therefore :meth:`getpeercert` will return :const:`None` if you used :const:`CERT_NONE` (rather than :const:`CERT_OPTIONAL` or :const:`CERT_REQUIRED`).",
+    "previous": "för ett SSL-uttag på en server kommer klienten endast att tillhandahålla ett certifikat när servern begär det; därför kommer :meth:`getpeercert` att returnera :const:`None` om du använde :const:`CERT_NONE` (i stället för :const:`CERT_OPTIONAL` eller :const:`CERT_REQUIRED`).",
+    "proposal": "för ett SSL-socket på en server kommer klienten endast att tillhandahålla ett certifikat när servern begär det; därför kommer :meth:`getpeercert` att returnera :const:`None` om du använde :const:`CERT_NONE` (i stället för :const:`CERT_OPTIONAL` eller :const:`CERT_REQUIRED`).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:888d4fe2c5574af53714e38d250f80d3:l:sv",
+    "source": "See also :attr:`SSLContext.check_hostname`.",
+    "previous": "Se även :attr:`SSLContext.check_hostname`.",
+    "proposal": "Se även :attr:`SSLContext.check_hostname`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:f5337547cb9cff799853f64211798b3b:l:sv",
+    "source": "The returned dictionary includes additional items such as ``issuer`` and ``notBefore``.",
+    "previous": "Den returnerade ordlistan innehåller ytterligare objekt som ``issuer`` och ``notBefore``.",
+    "proposal": "Den returnerade ordlistan innehåller ytterligare objekt som ``issuer`` och ``notBefore``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:7c3bd07ee1d999ae52236757313f7bc9:l:sv",
+    "source": ":exc:`ValueError` is raised when the handshake isn't done. The returned dictionary includes additional X509v3 extension items   such as ``crlDistributionPoints``, ``caIssuers`` and ``OCSP`` URIs.",
+    "previous": ":exc:`ValueError` utlöses när handskakningen inte är klar. Den returnerade ordlistan innehåller ytterligare X509v3-tilläggsobjekt såsom ``crlDistributionPoints``, ``caIssuers`` och ``OCSP`` URI:er.",
+    "proposal": ":exc:`ValueError` utlöses när handskakningen inte är klar. Den returnerade ordlistan innehåller ytterligare X509v3-tilläggsobjekt såsom ``crlDistributionPoints``, ``caIssuers`` och ``OCSP`` URI:er.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:715e6efd75c0c744a4d7ef831bfef937:l:sv",
+    "source": "IPv6 address strings no longer have a trailing new line.",
+    "previous": "IPv6-adresssträngar har inte längre någon efterföljande ny rad.",
+    "proposal": "IPv6-adresssträngar har inte längre någon efterföljande ny rad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:72dcdb25c423d7d3f9c298407d803eb0:l:sv",
+    "source": "Returns verified certificate chain provided by the other end of the SSL channel as a list of DER-encoded bytes. If certificate verification was disabled method acts the same as :meth:`~SSLSocket.get_unverified_chain`.",
+    "previous": "Returnerar verifierad certifikatkedja som tillhandahålls av den andra änden av SSL-kanalen som en lista med DER-kodade byte. Om certifikatverifiering var inaktiverad fungerar metoden på samma sätt som :meth:`~SSLSocket.get_unverified_chain`.",
+    "proposal": "Returnerar verifierad certifikatkedja som tillhandahålls av den andra änden av SSL-kanalen som en lista med DER-kodade byte. Om certifikatverifiering var inaktiverad fungerar metoden på samma sätt som :meth:`~SSLSocket.get_unverified_chain`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:4b2b3771760b84b10e3842d5e07e59a5:l:sv",
+    "source": "Returns raw certificate chain provided by the other end of the SSL channel as a list of DER-encoded bytes.",
+    "previous": "Returnerar den råa certifikatkedjan som tillhandahålls av den andra änden av SSL-kanalen som en lista med DER-kodade byte.",
+    "proposal": "Returnerar den råa certifikatkedjan som tillhandahålls av den andra änden av SSL-kanalen som en lista med DER-kodade byte.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:b915e41b2869277ff83a2e0f9be8ea18:l:sv",
+    "source": "Returns a three-value tuple containing the name of the cipher being used, the version of the SSL protocol that defines its use, and the number of secret bits being used.  If no connection has been established, returns ``None``.",
+    "previous": "Returnerar en tupel med tre värden som innehåller namnet på det chiffer som används, den version av SSL-protokollet som definierar dess användning och antalet hemliga bitar som används.  Om ingen anslutning har upprättats, returneras ``None``.",
+    "proposal": "Returnerar en tupel med tre värden som innehåller namnet på det chiffer som används, den version av SSL-protokollet som definierar dess användning och antalet hemliga bitar som används.  Om ingen anslutning har upprättats, returneras ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:b267f170840e246494b1a55eaf5599b2:l:sv",
+    "source": "Return the list of ciphers available in both the client and server.  Each entry of the returned list is a three-value tuple containing the name of the cipher, the version of the SSL protocol that defines its use, and the number of secret bits the cipher uses.  :meth:`~SSLSocket.shared_ciphers` returns ``None`` if no connection has been established or the socket is a client socket.",
+    "previous": "Returnerar listan över chiffer som är tillgängliga i både klienten och servern.  Varje post i den returnerade listan är en tupel med tre värden som innehåller namnet på chiffret, den version av SSL-protokollet som definierar dess användning och antalet hemliga bitar som chiffret använder. :meth:`~SSLSocket.shared_ciphers` returnerar ``None`` om ingen anslutning har upprättats eller om uttaget är ett klientuttag.",
+    "proposal": "Returnerar listan över chiffer som är tillgängliga i både klienten och servern.  Varje post i den returnerade listan är en tupel med tre värden som innehåller namnet på chiffret, den version av SSL-protokollet som definierar dess användning och antalet hemliga bitar som chiffret använder. :meth:`~SSLSocket.shared_ciphers` returnerar ``None`` om ingen anslutning har upprättats eller om uttaget är ett klientuttag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:8e2b9a1efddf4b098118f1aecccb5e84:l:sv",
+    "source": "Return the compression algorithm being used as a string, or ``None`` if the connection isn't compressed.",
+    "previous": "Returnerar den komprimeringsalgoritm som används som en sträng, eller ``None`` om anslutningen inte komprimeras.",
+    "proposal": "Returnerar den komprimeringsalgoritm som används som en sträng, eller ``None`` om anslutningen inte komprimeras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:9df2a20812f5cc352216e2dd180a2bd7:l:sv",
+    "source": "If the higher-level protocol supports its own compression mechanism, you can use :data:`OP_NO_COMPRESSION` to disable SSL-level compression.",
+    "previous": "Om protokollet på högre nivå stöder sin egen komprimeringsmekanism kan du använda :data:`OP_NO_COMPRESSION` för att inaktivera komprimering på SSL-nivå.",
+    "proposal": "Om protokollet på högre nivå stöder sin egen komprimeringsmekanism kan du använda :data:`OP_NO_COMPRESSION` för att inaktivera komprimering på SSL-nivå.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:52b9c4011e99afc38389d19a9f7b9990:l:sv",
+    "source": "Get channel binding data for current connection, as a bytes object.  Returns ``None`` if not connected or the handshake has not been completed.",
+    "previous": "Hämta kanalbindningsdata för aktuell anslutning, som ett bytesobjekt.  Returnerar ``None`` om ingen anslutning finns eller om handskakningen inte har slutförts.",
+    "proposal": "Hämta kanalbindningsdata för aktuell anslutning, som ett bytesobjekt.  Returnerar ``None`` om ingen anslutning finns eller om handskakningen inte har slutförts.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:dbbc422a5d7ab3e318581b40823d0bee:l:sv",
+    "source": "The *cb_type* parameter allow selection of the desired channel binding type. Valid channel binding types are listed in the :data:`CHANNEL_BINDING_TYPES` list.  Currently only the 'tls-unique' channel binding, defined by :rfc:`5929`, is supported.  :exc:`ValueError` will be raised if an unsupported channel binding type is requested.",
+    "previous": "Parametern *cb_type* gör det möjligt att välja önskad kanalbindningstyp. Giltiga kanalbindningstyper listas i listan :data:`CHANNEL_BINDING_TYPES`.  För närvarande stöds endast kanalbindningen 'tls-unique', definierad av :rfc:`5929`. :exc:`ValueError` kommer att uppstå om en kanalbindningstyp som inte stöds begärs.",
+    "proposal": "Parametern *cb_type* gör det möjligt att välja önskad kanalbindningstyp. Giltiga kanalbindningstyper listas i listan :data:`CHANNEL_BINDING_TYPES`.  För närvarande stöds endast kanalbindningen 'tls-unique', definierad av :rfc:`5929`. :exc:`ValueError` kommer att uppstå om en kanalbindningstyp som inte stöds begärs.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:90831b1fac7871f35dfadad9f473bc2b:l:sv",
+    "source": "Return the protocol that was selected during the TLS handshake.  If :meth:`SSLContext.set_alpn_protocols` was not called, if the other party does not support ALPN, if this socket does not support any of the client's proposed protocols, or if the handshake has not happened yet, ``None`` is returned.",
+    "previous": "Returnerar det protokoll som valdes under TLS-handskakningen.  Om :meth:`SSLContext.set_alpn_protocols` inte anropades, om den andra parten inte stöder ALPN, om detta uttag inte stöder något av klientens föreslagna protokoll, eller om handskakningen inte har skett ännu, returneras ``None``.",
+    "proposal": "Returnerar det protokoll som valdes under TLS-handskakningen.  Om :meth:`SSLContext.set_alpn_protocols` inte anropades, om den andra parten inte stöder ALPN, om detta uttag inte stöder något av klientens föreslagna protokoll, eller om handskakningen inte har skett ännu, returneras ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:6dc867e8cd9ebd5a3e95131cdf077ab5:l:sv",
+    "source": "Return the higher-level protocol that was selected during the TLS/SSL handshake. If :meth:`SSLContext.set_npn_protocols` was not called, or if the other party does not support NPN, or if the handshake has not yet happened, this will return ``None``.",
+    "previous": "Returnerar det protokoll på högre nivå som valdes under TLS/SSL-handskakningen. Om :meth:`SSLContext.set_npn_protocols` inte anropades, eller om den andra parten inte stöder NPN, eller om handskakningen ännu inte har skett, kommer detta att returnera ``None``.",
+    "proposal": "Returnerar det protokoll på högre nivå som valdes under TLS/SSL-handskakningen. Om :meth:`SSLContext.set_npn_protocols` inte anropades, eller om den andra parten inte stöder NPN, eller om handskakningen ännu inte har skett, kommer detta att returnera ``None``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:a51917b19b3edf8800e2220c450b142a:l:sv",
+    "source": "NPN has been superseded by ALPN",
+    "previous": "NPN har ersatts av ALPN",
+    "proposal": "NPN har ersatts av ALPN",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:b5a0870450d88079afbc6334667e1946:l:sv",
+    "source": "Performs the SSL shutdown handshake, which removes the TLS layer from the underlying socket, and returns the underlying socket object.  This can be used to go from encrypted operation over a connection to unencrypted.  The returned socket should always be used for further communication with the other side of the connection, rather than the original socket.",
+    "previous": "Utför SSL-avstängningshandskakningen, som tar bort TLS-lagret från det underliggande uttaget, och returnerar det underliggande uttagsobjektet.  Detta kan användas för att gå från krypterad drift över en anslutning till okrypterad.  Det returnerade uttaget bör alltid användas för vidare kommunikation med den andra sidan av anslutningen, snarare än det ursprungliga uttaget.",
+    "proposal": "Utför SSL-avstängningshandskakningen, som tar bort TLS-lagret från det underliggande socketen, och returnerar det underliggande socketobjektet.  Detta kan användas för att gå från krypterad drift över en anslutning till okrypterad.  Det returnerade socketen bör alltid användas för vidare kommunikation med den andra sidan av anslutningen, snarare än det ursprungliga socketen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:077117390c1d50e550e9146fe41e1c7a:l:sv",
+    "source": "Requests post-handshake authentication (PHA) from a TLS 1.3 client. PHA can only be initiated for a TLS 1.3 connection from a server-side socket, after the initial TLS handshake and with PHA enabled on both sides, see :attr:`SSLContext.post_handshake_auth`.",
+    "previous": "Begär PHA (post-handshake authentication) från en TLS 1.3-klient. PHA kan endast initieras för en TLS 1.3-anslutning från ett server-sidesockel, efter den inledande TLS-handskakningen och med PHA aktiverat på båda sidor, se :attr:`SSLContext.post_handshake_auth`.",
+    "proposal": "Begär autentisering efter handskakningen (PHA) från en TLS 1.3-klient. PHA kan endast initieras för en TLS 1.3-anslutning från en serversocket efter den inledande TLS-handskakningen och med PHA aktiverat på båda sidor. Se :attr:`SSLContext.post_handshake_auth`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:70a580e8fa15c34ea78283688c24ad23:l:sv",
+    "source": "The method does not perform a cert exchange immediately. The server-side sends a CertificateRequest during the next write event and expects the client to respond with a certificate on the next read event.",
+    "previous": "Metoden utför inte ett cert-utbyte omedelbart. Serversidan skickar en CertificateRequest vid nästa skrivhändelse och förväntar sig att klienten svarar med ett certifikat vid nästa läshändelse.",
+    "proposal": "Metoden utför inte ett certifikatutbyte omedelbart. Serversidan skickar en CertificateRequest vid nästa skrivhändelse och förväntar sig att klienten svarar med ett certifikat vid nästa läshändelse.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:220368da5fb700e025798153ce37bdaa:l:sv",
+    "source": "If any precondition isn't met (e.g. not TLS 1.3, PHA not enabled), an :exc:`SSLError` is raised.",
+    "previous": "Om något förhandsvillkor inte uppfylls (t.ex. inte TLS 1.3, PHA inte aktiverat), utlöses ett :exc:`SSLError`.",
+    "proposal": "Om något förhandsvillkor inte uppfylls (t.ex. inte TLS 1.3, PHA inte aktiverat), utlöses ett :exc:`SSLError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:ff7fc6a89485f4f009892400d316ada0:l:sv",
+    "source": "Only available with OpenSSL 1.1.1 and TLS 1.3 enabled. Without TLS 1.3 support, the method raises :exc:`NotImplementedError`.",
+    "previous": "Endast tillgänglig med OpenSSL 1.1.1 och TLS 1.3 aktiverat. Utan stöd för TLS 1.3 ger metoden upphov till :exc:`NotImplementedError`.",
+    "proposal": "Endast tillgänglig med OpenSSL 1.1.1 och TLS 1.3 aktiverat. Utan stöd för TLS 1.3 ger metoden upphov till :exc:`NotImplementedError`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:f4d6a75526a89a599bb9e6bc72783e17:l:sv",
+    "source": "Return the actual SSL protocol version negotiated by the connection as a string, or ``None`` if no secure connection is established. As of this writing, possible return values include ``\"SSLv2\"``, ``\"SSLv3\"``, ``\"TLSv1\"``, ``\"TLSv1.1\"`` and ``\"TLSv1.2\"``. Recent OpenSSL versions may define more return values.",
+    "previous": "Returnerar den faktiska SSL-protokollversionen som förhandlats fram av anslutningen som en sträng, eller ``None`` om ingen säker anslutning upprättas. I skrivande stund inkluderar möjliga returvärden ``\"SSLv2\"``, ``\"SSLv3\"``, ``\"TLSv1\"``, ``\"TLSv1.1\"`` och ``\"TLSv1.2\"``. Nyare OpenSSL-versioner kan definiera fler returvärden.",
+    "proposal": "Returnerar den faktiska SSL-protokollversionen som förhandlats fram av anslutningen som en sträng, eller ``None`` om ingen säker anslutning upprättas. I skrivande stund inkluderar möjliga returvärden ``\"SSLv2\"``, ``\"SSLv3\"``, ``\"TLSv1\"``, ``\"TLSv1.1\"`` och ``\"TLSv1.2\"``. Nyare OpenSSL-versioner kan definiera fler returvärden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:a4720a6b7806d39c52d69e281b496575:l:sv",
+    "source": "Returns the number of already decrypted bytes available for read, pending on the connection.",
+    "previous": "Returnerar antalet redan dekrypterade bytes som är tillgängliga för läsning, i väntan på anslutningen.",
+    "proposal": "Returnerar antalet redan dekrypterade bytes som är tillgängliga för läsning, i väntan på anslutningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:5f899fe07267f33bd1ec2c082437f0e5:l:sv",
+    "source": "The :class:`SSLContext` object this SSL socket is tied to.",
+    "previous": "Det :class:`SSLContext`\\-objekt som detta SSL-uttag är knutet till.",
+    "proposal": "Det :class:`SSLContext`\\-objekt som detta SSL-socket är knutet till.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:d4bb3d069b4578a5e2e419690951a2c6:l:sv",
+    "source": "A boolean which is ``True`` for server-side sockets and ``False`` for client-side sockets.",
+    "previous": "En boolean som är ``True`` för server-sidans uttag och ``False`` för klient-sidans uttag.",
+    "proposal": "En boolean som är ``True`` för server-sidans uttag och ``False`` för klient-sidans uttag.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:4346dd0a290d123d42ffb64af8dd1f50:l:sv",
+    "source": "Hostname of the server: :class:`str` type, or ``None`` for server-side socket or if the hostname was not specified in the constructor.",
+    "previous": "Värdnamn för servern: :class:`str`\\-typ, eller ``None`` för server-side socket eller om värdnamnet inte angavs i konstruktören.",
+    "proposal": "Värdnamn för servern: :class:`str`\\-typ, eller ``None`` för server-side socket eller om värdnamnet inte angavs i konstruktören.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:203df92cdafec67b37d31a4e3bae0713:l:sv",
+    "source": "The attribute is now always ASCII text. When ``server_hostname`` is an internationalized domain name (IDN), this attribute now stores the A-label form (``\"xn--pythn-mua.org\"``), rather than the U-label form (``\"pythön.org\"``).",
+    "previous": "Attributet är nu alltid ASCII-text. När ``server_hostname`` är ett internationaliserat domännamn (IDN) lagrar detta attribut nu A-märkningsformen (``\"xn--pythn-mua.org\"``) i stället för U-märkningsformen (``\"pythön.org\"``).",
+    "proposal": "Attributet är nu alltid ASCII-text. När ``server_hostname`` är ett internationaliserat domännamn (IDN) lagrar detta attribut nu A-etikettformen (``\"xn--pythn-mua.org\"``) i stället för U-etikettformen (``\"pythön.org\"``).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:4ad91697832b23607642c3f72e4ab3bc:l:sv",
+    "source": "The :class:`SSLSession` for this SSL connection. The session is available for client and server side sockets after the TLS handshake has been performed. For client sockets the session can be set before :meth:`~SSLSocket.do_handshake` has been called to reuse a session.",
+    "previous": ":class:`SSLSession` för denna SSL-anslutning. Sessionen är tillgänglig för uttag på klient- och serversidan efter att TLS-handskakningen har utförts. För klientuttag kan sessionen ställas in innan :meth:`~SSLSocket.do_handshake` har anropats för att återanvända en session.",
+    "proposal": ":class:`SSLSession` för denna SSL-anslutning. Sessionen är tillgänglig för socketar på klient- och serversidan efter att TLS-handskakningen har utförts. För klientuttag kan sessionen ställas in innan :meth:`~SSLSocket.do_handshake` har anropats för att återanvända en session.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:96e898bff0c20f81e822b8ad44c74c49:l:sv",
+    "source": "An SSL context holds various data longer-lived than single SSL connections, such as SSL configuration options, certificate(s) and private key(s). It also manages a cache of SSL sessions for server-side sockets, in order to speed up repeated connections from the same clients.",
+    "previous": "En SSL-kontext innehåller olika data som är mer långlivade än enskilda SSL-anslutningar, t.ex. SSL-konfigurationsalternativ, certifikat och privata nycklar. Den hanterar också en cache för SSL-sessioner för uttag på serversidan, för att snabba upp upprepade anslutningar från samma klienter.",
+    "proposal": "En SSL-kontext innehåller olika data som är mer långlivade än enskilda SSL-anslutningar, t.ex. SSL-konfigurationsalternativ, certifikat och privata nycklar. Den hanterar också en cache för SSL-sessioner för socketar på serversidan, för att snabba upp upprepade anslutningar från samma klienter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:f77dd2427fd97a389ab5c3826bc7843a:l:sv",
+    "source": "Create a new SSL context.  You may pass *protocol* which must be one of the ``PROTOCOL_*`` constants defined in this module.  The parameter specifies which version of the SSL protocol to use.  Typically, the server chooses a particular protocol version, and the client must adapt to the server's choice.  Most of the versions are not interoperable with the other versions.  If not specified, the default is :data:`PROTOCOL_TLS`; it provides the most compatibility with other versions.",
+    "previous": "Skapa en ny SSL-kontext.  Du kan skicka *protocol* som måste vara en av ``PROTOCOL_*``\\-konstanterna som definieras i den här modulen.  Parametern anger vilken version av SSL-protokollet som ska användas.  Vanligtvis väljer servern en viss protokollversion och klienten måste anpassa sig till serverns val.  De flesta av versionerna är inte kompatibla med andra versioner.  Om inget anges är standardvärdet :data:`PROTOCOL_TLS`; det ger störst kompatibilitet med andra versioner.",
+    "proposal": "Skapa en ny SSL-kontext.  Du kan ange *protocol*, som måste vara en av ``PROTOCOL_*``\\-konstanterna som definieras i den här modulen.  Parametern anger vilken version av SSL-protokollet som ska användas.  Vanligtvis väljer servern en viss protokollversion och klienten måste anpassa sig till serverns val.  De flesta av versionerna är inte kompatibla med andra versioner.  Om inget anges är standardvärdet :data:`PROTOCOL_TLS`; det ger störst kompatibilitet med andra versioner.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:58f84cb1114adc0cf67d872a1b1087a4:l:sv",
+    "source": "Here's a table showing which versions in a client (down the side) can connect to which versions in a server (along the top):",
+    "previous": "Här är en tabell som visar vilka versioner i en klient (längst ned på sidan) som kan ansluta till vilka versioner i en server (längst upp):",
+    "proposal": "Här är en tabell som visar vilka versioner i en klient (längs vänsterkanten) kan ansluta till vilka versioner i en server (längs överkanten):",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:8d774ae67a3fe8bc3119c3f2a1b341f0:l:sv",
+    "source": "*client* / **server**",
+    "previous": "*klient* / **server**",
+    "proposal": "*klient* / **server**",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--ssl:s:0ff702029ed166a215a79bc5ae8e1e4a:l:sv",
+    "source": "**SSLv2**",
+    "previous": "**SSLv2**",
+    "proposal": "**SSLv2**",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
