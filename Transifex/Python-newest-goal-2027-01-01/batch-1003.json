@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:23e9d26a7d0819aa3c8f93f340a70d2c:l:sv",
+    "source": "A long-running calculation implemented purely in C (such as regular expression matching on a large body of text) may run uninterrupted for an arbitrary amount of time, regardless of any signals received.  The Python signal handlers will be called when the calculation finishes.",
+    "previous": "En långdragen beräkning som implementeras enbart i C (t.ex. matchning av reguljära uttryck i en stor textmassa) kan köras oavbrutet under godtycklig tid, oavsett vilka signaler som tas emot.  Pythons signalhanterare kommer att anropas när beräkningen är klar.",
+    "proposal": "En långdragen beräkning som implementeras enbart i C (t.ex. matchning av reguljära uttryck i en stor textmassa) kan köras oavbrutet under godtycklig tid, oavsett vilka signaler som tas emot.  Pythons signalhanterare kommer att anropas när beräkningen är klar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:de52731054348037de355bb069ac61c5:l:sv",
+    "source": "If the handler raises an exception, it will be raised \"out of thin air\" in the main thread. See the :ref:`note below <handlers-and-exceptions>` for a discussion.",
+    "previous": "Om hanteraren skapar ett undantag kommer det att skapas \"ur tomma intet\" i huvudtråden. Se :ref:`noten nedan <handlers-and-exceptions>` för en diskussion.",
+    "proposal": "Om hanteraren skapar ett undantag kommer det att skapas \"ur tomma intet\" i huvudtråden. Se :ref:`noten nedan <handlers-and-exceptions>` för en diskussion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:5c5e58bc43788e6c87e2aa69f0227871:l:sv",
+    "source": "Signals and threads",
+    "previous": "Signaler och trådar",
+    "proposal": "Signaler och trådar",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:2e5104b57dbad1c1cc5e7a991aa52ea1:l:sv",
+    "source": "Python signal handlers are always executed in the main Python thread of the main interpreter, even if the signal was received in another thread.  This means that signals can't be used as a means of inter-thread communication.  You can use the synchronization primitives from the :mod:`threading` module instead.",
+    "previous": "Pythons signalhanterare exekveras alltid i huvudtolkens Python-tråd, även om signalen mottogs i en annan tråd.  Detta innebär att signaler inte kan användas som ett medel för kommunikation mellan trådar.  Du kan använda synkroniseringsprimitiven från modulen :mod:`threading` istället.",
+    "proposal": "Pythons signalhanterare körs alltid i huvudtolkens huvudsakliga Python-tråd, även om signalen togs emot i en annan tråd. Det innebär att signaler inte kan användas för kommunikation mellan trådar. Använd i stället synkroniseringsprimitiverna i modulen :mod:`threading`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:d7a72e21756f340017868644bf35b2ea:l:sv",
+    "source": "Besides, only the main thread of the main interpreter is allowed to set a new signal handler.",
+    "previous": "Dessutom är det bara huvudtråden i huvudtolken som får ställa in en ny signalhanterare.",
+    "proposal": "Dessutom är det bara huvudtråden i huvudtolken som får ställa in en ny signalhanterare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:b024d3f63c914d36554f40c074dd4561:l:sv",
+    "source": "Module contents",
+    "previous": "Modulens innehåll",
+    "proposal": "Modulens innehåll",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:334389eb64d685ad884f919dbf775bc2:l:sv",
+    "source": "signal (SIG*), handler (:const:`SIG_DFL`, :const:`SIG_IGN`) and sigmask (:const:`SIG_BLOCK`, :const:`SIG_UNBLOCK`, :const:`SIG_SETMASK`) related constants listed below were turned into :class:`enums <enum.IntEnum>` (:class:`Signals`, :class:`Handlers` and :class:`Sigmasks` respectively). :func:`getsignal`, :func:`pthread_sigmask`, :func:`sigpending` and :func:`sigwait` functions return human-readable :class:`enums <enum.IntEnum>` as :class:`Signals` objects.",
+    "previous": "signal (SIG*), hanterare (:const:`SIG_DFL`, :const:`SIG_IGN`) och sigmask (:const:`SIG_BLOCK`, :const:`SIG_UNBLOCK`, :const:`SIG_SETMASK`) relaterade konstanter listade nedan omvandlades till :class:`enums <enum.IntEnum>` (:class:`Signals`, :class:`Handlers` respektive :class:`Sigmasks`). funktionerna :func:`getsignal`, :func:`pthread_sigmask`, :func:`sigpending` och :func:`sigwait` returnerar mänskligt läsbara :class:`enums <enum.IntEnum>` som :class:`Signals`\\-objekt.",
+    "proposal": "Konstanterna för signaler (SIG*), hanterare (:const:`SIG_DFL`, :const:`SIG_IGN`) och signalmasker (:const:`SIG_BLOCK`, :const:`SIG_UNBLOCK`, :const:`SIG_SETMASK`) som listas nedan omvandlades till :class:`uppräkningar <enum.IntEnum>` (respektive :class:`Signals`, :class:`Handlers` och :class:`Sigmasks`). Funktionerna :func:`getsignal`, :func:`pthread_sigmask`, :func:`sigpending` och :func:`sigwait` returnerar läsbara :class:`uppräkningar <enum.IntEnum>` som :class:`Signals`-objekt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:9218ed531cb09be4b4aea9154e15d0ad:l:sv",
+    "source": "The signal module defines three enums:",
+    "previous": "Signalmodulen definierar tre enumer:",
+    "proposal": "Signalmodulen definierar tre uppräkningar:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:aa3e820c2af1f4ccab145798b3f6ca8e:l:sv",
+    "source": ":class:`enum.IntEnum` collection of SIG* constants and the CTRL_* constants.",
+    "previous": ":class:`enum.IntEnum` samling av SIG*-konstanter och CTRL_*-konstanter.",
+    "proposal": ":class:`enum.IntEnum` med SIG*-konstanter och CTRL_*-konstanter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:8c751c4aab0db0b811cdfbddf0b4ea56:l:sv",
+    "source": "Availability",
+    "previous": "Tillgänglighet",
+    "proposal": "Tillgänglighet",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:5b154cb0f3bcde1ce161c597b3e17408:l:sv",
+    "source": "See the man page :manpage:`sigprocmask(2)` and :manpage:`pthread_sigmask(3)` for further information.",
+    "previous": "Se man-sidorna :manpage:`sigprocmask(2)` och :manpage:`pthread_sigmask(3)` för ytterligare information.",
+    "proposal": "Se man-sidorna :manpage:`sigprocmask(2)` och :manpage:`pthread_sigmask(3)` för ytterligare information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:0a3359be3997cb513cfd4688fd1baf3d:l:sv",
+    "source": "This is one of two standard signal handling options; it will simply perform the default function for the signal.  For example, on most systems the default action for :const:`SIGQUIT` is to dump core and exit, while the default action for :const:`SIGCHLD` is to simply ignore it.",
+    "previous": "Detta är ett av två standardalternativ för signalhantering; det kommer helt enkelt att utföra standardfunktionen för signalen.  På de flesta system är till exempel standardåtgärden för :const:`SIGQUIT` att dumpa kärnan och avsluta, medan standardåtgärden för :const:`SIGCHLD` är att helt enkelt ignorera den.",
+    "proposal": "Detta är ett av två standardalternativ för signalhantering. Det utför standardåtgärden för signalen. På de flesta system skapar standardåtgärden för :const:`SIGQUIT` en minnesdump och avslutar processen, medan standardåtgärden för :const:`SIGCHLD` är att ignorera signalen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:4c8f946a65344aa21a3ceee61c79aa2f:l:sv",
+    "source": "This is another standard signal handler, which will simply ignore the given signal.",
+    "previous": "Detta är en annan standardsignalhanterare, som helt enkelt ignorerar den givna signalen.",
+    "proposal": "Detta är en annan standardsignalhanterare, som helt enkelt ignorerar den givna signalen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:54cded7c6cad9510df85a92bebb7716d:l:sv",
+    "source": "Abort signal from :manpage:`abort(3)`.",
+    "previous": "Avbrottssignal från :manpage:`abort(3)`.",
+    "proposal": "Avbrottssignal från :manpage:`abort(3)`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:2f5cb02fc1937e11489359355cedfc54:l:sv",
+    "source": "Timer signal from :manpage:`alarm(2)`.",
+    "previous": "Timersignal från :manpage:`alarm(2)`.",
+    "proposal": "Timersignal från :manpage:`alarm(2)`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:eeca8b4d41934f007aff262ef895b19e:l:sv",
+    "source": "Interrupt from keyboard (CTRL + BREAK).",
+    "previous": "Avbrott från tangentbordet (CTRL + BREAK).",
+    "proposal": "Avbrott från tangentbordet (CTRL + BREAK).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:41368bc3027e9fdd262b248ba2046845:l:sv",
+    "source": "Bus error (bad memory access).",
+    "previous": "Bussfel (dålig minnesåtkomst).",
+    "proposal": "Bussfel (ogiltig minnesåtkomst).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:9d3cc7bcf6de9a7980f1bf458760c869:l:sv",
+    "source": "Child process stopped or terminated.",
+    "previous": "Barnprocessen stoppades eller avslutades.",
+    "proposal": "Barnprocessen stoppades eller avslutades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:7f4d74f706c6351e780cf1a6c09d65f5:l:sv",
+    "source": "Alias to :data:`SIGCHLD`.",
+    "previous": "Alias till :data:`SIGCHLD`.",
+    "proposal": "Alias till :data:`SIGCHLD`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:be31107a9d3b5f61a8275b39eeff7386:l:sv",
+    "source": "Continue the process if it is currently stopped",
+    "previous": "Fortsätt processen om den för närvarande är stoppad",
+    "proposal": "Fortsätt processen om den för närvarande är stoppad",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:6c72b409aa789d92405e0b2c6eae4ea8:l:sv",
+    "source": "Floating-point exception. For example, division by zero.",
+    "previous": "Undantag för flyttal. Till exempel division med noll.",
+    "proposal": "Undantag för flyttal. Till exempel division med noll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:facfd47f37a6e978889d89617f789bbf:l:sv",
+    "source": ":exc:`ZeroDivisionError` is raised when the second argument of a division or modulo operation is zero.",
+    "previous": ":exc:`ZeroDivisionError` uppstår när det andra argumentet i en divisions- eller modulooperation är noll.",
+    "proposal": ":exc:`ZeroDivisionError` uppstår när det andra argumentet i en divisions- eller modulooperation är noll.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:cc6b3eacc7c904e3ba1385321f4e6181:l:sv",
+    "source": "Hangup detected on controlling terminal or death of controlling process.",
+    "previous": "Upphängning upptäckt på styrande terminal eller död i styrande process.",
+    "proposal": "Frånkoppling upptäcktes på den styrande terminalen eller den styrande processen avslutades.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:d67b8f4db359bff3d12ba11b729f92a6:l:sv",
+    "source": "Illegal instruction.",
+    "previous": "Olaglig instruktion.",
+    "proposal": "Ogiltig instruktion.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:3674b481bdf9d8418dd20194456762b8:l:sv",
+    "source": "Interrupt from keyboard (CTRL + C).",
+    "previous": "Avbrott från tangentbordet (CTRL + C).",
+    "proposal": "Avbrott från tangentbordet (CTRL + C).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:ab91feaadb491f205f752775a6e9fb06:l:sv",
+    "source": "Default action is to raise :exc:`KeyboardInterrupt`.",
+    "previous": "Standardåtgärden är att skapa :exc:`KeyboardInterrupt`.",
+    "proposal": "Standardåtgärden är att utlösa :exc:`KeyboardInterrupt`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:269f2df1170c8ecf2f2732d692bc7782:l:sv",
+    "source": "Kill signal.",
+    "previous": "Dödssignal.",
+    "proposal": "Avslutningssignal.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:73428c8ac25734b829584b2470a5e93c:l:sv",
+    "source": "It cannot be caught, blocked, or ignored.",
+    "previous": "Den kan inte fångas, blockeras eller ignoreras.",
+    "proposal": "Den kan inte fångas, blockeras eller ignoreras.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:356900d7fffe4ea7161f12e66debc1a8:l:sv",
+    "source": "Broken pipe: write to pipe with no readers.",
+    "previous": "Trasigt rör: skriv till ett rör utan läsare.",
+    "proposal": "Trasigt rör: skriv till ett rör utan läsare.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:289c26e64153391f13aeddae862ffcbe:l:sv",
+    "source": "Default action is to ignore the signal.",
+    "previous": "Standardåtgärden är att ignorera signalen.",
+    "proposal": "Standardåtgärden är att ignorera signalen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:fefed5916b9427310a161fd37a022e7a:l:sv",
+    "source": "Segmentation fault: invalid memory reference.",
+    "previous": "Segmenteringsfel: ogiltig minnesreferens.",
+    "proposal": "Segmenteringsfel: ogiltig minnesreferens.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:2cae42749d6af22a3a1e98b580d57ec5:l:sv",
+    "source": "Stack fault on coprocessor. The Linux kernel does not raise this signal: it can only be raised in user space.",
+    "previous": "Stapelfel på coprocessor. Linuxkärnan ger inte ut den här signalen: den kan bara ges ut i användarutrymmet.",
+    "proposal": "Stackfel i hjälpprocessorn. Linuxkärnan utlöser inte denna signal. Den kan bara utlösas i användarutrymmet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:95c780842fb177b51c633fa2a6df01f5:l:sv",
+    "source": "On architectures where the signal is available. See the man page :manpage:`signal(7)` for further information.",
+    "previous": "På arkitekturer där signalen är tillgänglig. Se man-sidan :manpage:`signal(7)` för ytterligare information.",
+    "proposal": "På arkitekturer där signalen är tillgänglig. Se man-sidan :manpage:`signal(7)` för ytterligare information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:6d0070b332913879d3ed7520f24dc903:l:sv",
+    "source": "Termination signal.",
+    "previous": "Signal för avslutning.",
+    "proposal": "Signal för avslutning.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:61f030b8316214dc46681d768d450533:l:sv",
+    "source": "User-defined signal 1.",
+    "previous": "Användardefinierad signal 1.",
+    "proposal": "Användardefinierad signal 1.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:3d4d2a8f3a3579a840efb873a24c5332:l:sv",
+    "source": "User-defined signal 2.",
+    "previous": "Användardefinierad signal 2.",
+    "proposal": "Användardefinierad signal 2.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:bc69c55873ba9bdd65a3e05f6268c0ad:l:sv",
+    "source": "Window resize signal.",
+    "previous": "Signal för ändring av fönsterstorlek.",
+    "proposal": "Signal för ändring av fönsterstorlek.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:457f7306a7c2755803be87256c69b22d:l:sv",
+    "source": "The signal corresponding to the :kbd:`Ctrl+C` keystroke event. This signal can only be used with :func:`os.kill`.",
+    "previous": "Den signal som motsvarar händelsen :kbd:`Ctrl+C` tangenttryckning. Denna signal kan endast användas med :func:`os.kill`.",
+    "proposal": "Den signal som motsvarar tangenttryckningen :kbd:`Ctrl+C`. Signalen kan bara användas med :func:`os.kill`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:38f912d33f72e8c0687b5f4ceac2fdd7:l:sv",
+    "source": "The signal corresponding to the :kbd:`Ctrl+Break` keystroke event. This signal can only be used with :func:`os.kill`.",
+    "previous": "Den signal som motsvarar händelsen :kbd:`Ctrl+Break` tangenttryckning. Denna signal kan endast användas med :func:`os.kill`.",
+    "proposal": "Den signal som motsvarar tangenttryckningen :kbd:`Ctrl+Break`. Signalen kan bara användas med :func:`os.kill`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--signal:s:9ee04cff801ce522306c772949d8281d:l:sv",
+    "source": "One more than the number of the highest signal number. Use :func:`valid_signals` to get valid signal numbers.",
+    "previous": "Ett mer än numret på det högsta signalnumret. Använd :func:`valid_signals` för att få giltiga signalnummer.",
+    "proposal": "Ett mer än det högsta signalnumret. Använd :func:`valid_signals` för att få giltiga signalnummer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
