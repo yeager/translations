@@ -11,9 +11,9 @@ Status bygger på lokala ögonblicksbilder och dokumenterade återläsningar. We
 | fathom | 2603 / 2603 | Alla lokala rader granskade. 2 603 ändringar verifierade på Weblate. |
 | fsfe | 2028 / 2028 | Lokala rader granskade. Vissa komponenter låsta eller kräver förslag; en äldre återläsningsavvikelse återstår. |
 | gpaste | 416 / 416 | Alla 416 lokala rader granskade. 153 ändringar verifierade och 10 redan på plats vid återläsning. |
-| kairos | 343 / 344 | 343 av 344 rader granskade. 343 ändringar verifierade. Återstår en uppmaning om översättarkrediter, där inga namn har lagts till. |
+| kairos | 344 / 344 | 344 av 344 rader granskade. Krediteringsfältet lämnades tomt eftersom inga namn angavs. |
 | leap | 266 / 266 | 266 lokala rader granskade. 222 ändringar verifierade. |
-| nanokvm-os | 4066 / 4119 | 4 066 av 4 119 rader dokumenterade som granskade. 53 återstår. 2 937 ändringar verifierade i bulk; äldre individuella HTTP-fel finns i loggen. |
+| nanokvm-os | 4119 / 4119 | 4 119 av 4 119 rader granskade. 2 988 ändringar verifierade i senaste bulkkontrollen. |
 | open-shaders | 8452 / 8452 | 8 452 av 8 452 lokala rader granskade. Weblate avvisade 1 272 föreslagna ändringar eftersom komponenten är låst. |
 | portmod | 375 / 375 | 375 lokala rader granskade. 372 ändringar verifierade. |
 | privacyidea | 4650 / 4650 | 4 650 lokala rader granskade. De tre komponenterna är låsta för publicering med befintlig behörighet. |
@@ -36,11 +36,11 @@ Ingen fullständig radgranskning är dokumenterad för dessa projekt i del 2. Pu
 | openwrt | 14148 | 24 / 1 / 0 |
 | pikaos | 3359 | 2229 / 5 / 0 |
 | rethink-dns-firewall | 2362 | 5 / 28 / 0 |
-| rpgworldapp | 8075 | 35 / 0 / 0 |
+| rpgworldapp | 8075 | 2494 / 0 / 0 |
 | rust-coreutils | 2206 | 74 / 5 / 2 |
-| speakthat | 2108 | 45 / 0 / 0 |
+| speakthat | 2108 | 1999 / 0 / 0 |
 | stashix | 1237 | 1236 / 0 / 0 |
-| tinymediamanager | 3413 | 4 / 0 / 0 |
+| tinymediamanager | 3413 | 1910 / 0 / 0 |
 | weblate | 23792 | 14 / 0 / 0 |
 
 Del 3 har följande dokumenterade genomgångar. Återstående rader och publiceringshinder behöver följas upp i den chatten.
