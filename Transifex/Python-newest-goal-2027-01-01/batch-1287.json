@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:a7b2d018fef5e80c09541dae3774f61d:l:sv",
+    "source": "Class Binding",
+    "previous": "Klassbindning",
+    "proposal": "Klassbindning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:6b08273d42abda8cd8921364a4673bb1:l:sv",
+    "source": "If binding to a class, ``A.x`` is transformed into the call: ``A.__dict__['x'].__get__(None, A)``.",
+    "previous": "Om bindning sker till en klass omvandlas ``A.x`` till anropet: ``A.__dict__['x'].__get__(None, A)``.",
+    "proposal": "Om bindning sker till en klass omvandlas ``A.x`` till anropet: ``A.__dict__['x'].__get__(None, A)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:9466eb7d862d47fdc92f1b54e9d536cf:l:sv",
+    "source": "Super Binding",
+    "previous": "Super bindning",
+    "proposal": "Superbindning",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:2f2ade537219addf880e6f7bf6a37096:l:sv",
+    "source": "A dotted lookup such as ``super(A, a).x`` searches ``a.__class__.__mro__`` for a base class ``B`` following ``A`` and then returns ``B.__dict__['x'].__get__(a, A)``.  If not a descriptor, ``x`` is returned unchanged.",
+    "previous": "En prickad uppslagning som ``super(A, a).x`` söker i ``a.__class__.__mro__`` efter en basklass ``B`` efter ``A`` och returnerar sedan ``B.__dict__['x'].__get__(a, A)``.  Om det inte är en deskriptor returneras ``x`` oförändrad.",
+    "proposal": "En uppslagning med punktnotation som ``super(A, a).x`` söker i ``a.__class__.__mro__`` efter en basklass ``B`` efter ``A`` och returnerar sedan ``B.__dict__['x'].__get__(a, A)``.  Om det inte är en deskriptor returneras ``x`` oförändrad.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:89e8be5fbfc9063efac223c8370e2de2:l:sv",
+    "source": "For instance bindings, the precedence of descriptor invocation depends on which descriptor methods are defined.  A descriptor can define any combination of :meth:`~object.__get__`, :meth:`~object.__set__` and :meth:`~object.__delete__`.  If it does not define :meth:`!__get__`, then accessing the attribute will return the descriptor object itself unless there is a value in the object's instance dictionary.  If the descriptor defines :meth:`!__set__` and/or :meth:`!__delete__`, it is a data descriptor; if it defines neither, it is a non-data descriptor.  Normally, data descriptors define both :meth:`!__get__` and :meth:`!__set__`, while non-data descriptors have just the :meth:`!__get__` method.  Data descriptors with :meth:`!__get__` and :meth:`!__set__` (and/or :meth:`!__delete__`) defined always override a redefinition in an instance dictionary.  In contrast, non-data descriptors can be overridden by instances.",
+    "previous": "För instansbindningar beror företrädet för anrop av deskriptorer på vilka deskriptormetoder som är definierade.  En descriptor kan definiera valfri kombination av :meth:`~object.__get__`, :meth:`~object.__set__` och :meth:`~object.__delete__`.  Om den inte definierar :meth:`!__get__`, kommer åtkomst till attributet att returnera deskriptorobjektet självt om det inte finns ett värde i objektets instansordbok.  Om deskriptorn definierar :meth:`!__set__` och/eller :meth:`!__delete__` är den en datadeskriptor; om den inte definierar någotdera är den en icke-datadeskriptor.  Normalt definierar datadescriptorer både :meth:`!__get__` och :meth:`!__set__`, medan icke-datadescriptorer bara har metoden :meth:`!__get__`.  Databeskrivare med :meth:`!__get__` och :meth:`!__set__` (och/eller :meth:`!__delete__`) definierade åsidosätter alltid en omdefiniering i en instansordbok.  Däremot kan deskriptorer som inte är data åsidosättas av instanser.",
+    "proposal": "För instansbindningar beror företrädet för anrop av deskriptorer på vilka deskriptormetoder som är definierade.  En deskriptor kan definiera valfri kombination av :meth:`~object.__get__`, :meth:`~object.__set__` och :meth:`~object.__delete__`.  Om den inte definierar :meth:`!__get__`, kommer åtkomst till attributet att returnera deskriptorobjektet självt om det inte finns ett värde i objektets instansordbok.  Om deskriptorn definierar :meth:`!__set__` och/eller :meth:`!__delete__` är den en datadeskriptor; om den inte definierar någotdera är den en icke-datadeskriptor.  Normalt definierar datadeskriptorer både :meth:`!__get__` och :meth:`!__set__`, medan icke-datadeskriptorer bara har metoden :meth:`!__get__`.  Datadeskriptorer med :meth:`!__get__` och :meth:`!__set__` (och/eller :meth:`!__delete__`) definierade åsidosätter alltid en omdefiniering i en instansordbok.  Däremot kan icke-datadeskriptorer åsidosättas av instanser.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:0976872084a538524c5e5e3b92a4ec04:l:sv",
+    "source": "__slots__",
+    "previous": "__slots__",
+    "proposal": "__slots__",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:0459a9be76bbb47d9af2295772477130:l:sv",
+    "source": "*__slots__* allow us to explicitly declare data members (like properties) and deny the creation of :attr:`~object.__dict__` and *__weakref__* (unless explicitly declared in *__slots__* or available in a parent.)",
+    "previous": "*__slots__* tillåter oss att uttryckligen deklarera datamedlemmar (som egenskaper) och neka skapandet av :attr:`~object.__dict__` och *__weakref__* (om inte uttryckligen deklarerat i *__slots__* eller tillgängligt i en förälder.)",
+    "proposal": "*__slots__* tillåter oss att uttryckligen deklarera datamedlemmar (som egenskaper) och neka skapandet av :attr:`~object.__dict__` och *__weakref__* (om inte uttryckligen deklarerat i *__slots__* eller tillgängligt i en basklass.)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:e921defa07b42611df3572312a087c05:l:sv",
+    "source": "The space saved over using :attr:`~object.__dict__` can be significant. Attribute lookup speed can be significantly improved as well.",
+    "previous": "Det utrymme som sparas jämfört med att använda :attr:`~object.__dict__` kan vara betydande. Hastigheten för attributuppslagning kan också förbättras avsevärt.",
+    "proposal": "Det utrymme som sparas jämfört med att använda :attr:`~object.__dict__` kan vara betydande. Hastigheten för attributuppslagning kan också förbättras avsevärt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:9ae7eb5de64172d827545ae3925584ad:l:sv",
+    "source": "This class variable can be assigned a string, iterable, or sequence of strings with variable names used by instances.  *__slots__* reserves space for the declared variables and prevents the automatic creation of :attr:`~object.__dict__` and *__weakref__* for each instance.",
+    "previous": "Denna klassvariabel kan tilldelas en sträng, en iterabel eller en sekvens av strängar med variabelnamn som används av instanser.  *__slots__* reserverar utrymme för de deklarerade variablerna och förhindrar automatiskt skapande av :attr:`~object.__dict__` och *__weakref__* för varje instans.",
+    "proposal": "Denna klassvariabel kan tilldelas en sträng, en iterabel eller en sekvens av strängar med variabelnamn som används av instanser.  *__slots__* reserverar utrymme för de deklarerade variablerna och förhindrar automatiskt skapande av :attr:`~object.__dict__` och *__weakref__* för varje instans.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:87b793e04c0cc30cede1feb0cd125592:l:sv",
+    "source": "Notes on using *__slots__*:",
+    "previous": "Anvisningar för användning av *__slots__*:",
+    "proposal": "Anvisningar för användning av *__slots__*:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:e61212c43a8c3498e833501e8ce67757:l:sv",
+    "source": "When inheriting from a class without *__slots__*, the :attr:`~object.__dict__` and *__weakref__* attribute of the instances will always be accessible.",
+    "previous": "När du ärver från en klass utan *__slots__* kommer attributen :attr:`~object.__dict__` och *__weakref__* för instanserna alltid att vara tillgängliga.",
+    "proposal": "När du ärver från en klass utan *__slots__* kommer attributen :attr:`~object.__dict__` och *__weakref__* för instanserna alltid att vara tillgängliga.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:7d07e822a17a54e93919c7d3146cefef:l:sv",
+    "source": "Without a :attr:`~object.__dict__` variable, instances cannot be assigned new variables not listed in the *__slots__* definition.  Attempts to assign to an unlisted variable name raises :exc:`AttributeError`. If dynamic assignment of new variables is desired, then add ``'__dict__'`` to the sequence of strings in the *__slots__* declaration.",
+    "previous": "Utan variabeln :attr:`~object.__dict__` kan instanser inte tilldelas nya variabler som inte listas i *__slots__*-definitionen.  Försök att tilldela ett olistat variabelnamn ger upphov till :exc:`AttributeError`. Om dynamisk tilldelning av nya variabler önskas, lägg då till ``'__dict__'`` till sekvensen av strängar i *__slots__*-deklarationen.",
+    "proposal": "Utan variabeln :attr:`~object.__dict__` kan instanser inte tilldelas nya variabler som inte listas i *__slots__*-definitionen.  Försök att tilldela ett variabelnamn som inte finns med ger upphov till :exc:`AttributeError`. Om dynamisk tilldelning av nya variabler önskas, lägg då till ``'__dict__'`` till sekvensen av strängar i *__slots__*-deklarationen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:caf73b36b27f3761beaa8c363a070cbb:l:sv",
+    "source": "Without a *__weakref__* variable for each instance, classes defining *__slots__* do not support :mod:`weak references <weakref>` to its instances. If weak reference support is needed, then add ``'__weakref__'`` to the sequence of strings in the *__slots__* declaration.",
+    "previous": "Utan en *__weakref__*\\-variabel för varje instans stöder klasser som definierar *__slots__* inte :mod:`svaga referenser <weakref>` till sina instanser. Om stöd för svaga referenser behövs, lägg till ``'__weakref__'`` till sekvensen av strängar i *__slots__*\\-deklarationen.",
+    "proposal": "Utan en *__weakref__*\\-variabel för varje instans stöder klasser som definierar *__slots__* inte :mod:`svaga referenser <weakref>` för sina instanser. Om stöd för svaga referenser behövs, lägg till ``'__weakref__'`` till sekvensen av strängar i *__slots__*\\-deklarationen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:4d7c9657dd7caf2f0123ac9ecc0908cd:l:sv",
+    "source": "*__slots__* are implemented at the class level by creating :ref:`descriptors <descriptors>` for each variable name.  As a result, class attributes cannot be used to set default values for instance variables defined by *__slots__*; otherwise, the class attribute would overwrite the descriptor assignment.",
+    "previous": "*__slots__* implementeras på klassnivå genom att skapa :ref:`deskriptorer <descriptors>` för varje variabelnamn.  Därför kan klassattribut inte användas för att ange standardvärden för instansvariabler som definieras av *__slots__*; i annat fall skulle klassattributet skriva över deskriptortilldelningen.",
+    "proposal": "*__slots__* implementeras på klassnivå genom att skapa :ref:`deskriptorer <descriptors>` för varje variabelnamn.  Därför kan klassattribut inte användas för att ange standardvärden för instansvariabler som definieras av *__slots__*; i annat fall skulle klassattributet skriva över deskriptortilldelningen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:3aa3d7cd2839b03664f75f7f98788fe0:l:sv",
+    "source": "The action of a *__slots__* declaration is not limited to the class where it is defined.  *__slots__* declared in parents are available in child classes. However, instances of a child subclass will get a :attr:`~object.__dict__` and *__weakref__* unless the subclass also defines *__slots__* (which should only contain names of any *additional* slots).",
+    "previous": "Verkan av en *__slots__*-deklaration är inte begränsad till den klass där den är definierad.  *__slots__* som deklareras i föräldraklasser är tillgängliga i underordnade klasser. Instanser av en underordnad underklass kommer dock att få en :attr:`~object.__dict__` och *__weakref__* om inte underklassen också definierar *__slots__* (som bara bör innehålla namn på eventuella *ytterligare* slots).",
+    "proposal": "Verkan av en *__slots__*-deklaration är inte begränsad till den klass där den är definierad.  *__slots__* som deklareras i föräldraklasser är tillgängliga i underordnade klasser. Instanser av en underordnad underklass kommer dock att få en :attr:`~object.__dict__` och *__weakref__* om inte underklassen också definierar *__slots__* (som bara bör innehålla namn på eventuella *ytterligare* platser).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:5bab4fd7652255efa0837679e28cca10:l:sv",
+    "source": "If a class defines a slot also defined in a base class, the instance variable defined by the base class slot is inaccessible (except by retrieving its descriptor directly from the base class). This renders the meaning of the program undefined.  In the future, a check may be added to prevent this.",
+    "previous": "Om en klass definierar en slot som också definieras i en basklass, är den instansvariabel som definieras av basklassens slot otillgänglig (utom genom att hämta dess deskriptor direkt från basklassen). Detta gör programmets innebörd odefinierad.  I framtiden kan en kontroll läggas till för att förhindra detta.",
+    "proposal": "Om en klass definierar en slot som också definieras i en basklass, är den instansvariabel som definieras av basklassens slot otillgänglig (utom genom att hämta dess deskriptor direkt från basklassen). Detta gör programmets innebörd odefinierad.  I framtiden kan en kontroll läggas till för att förhindra detta.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:883630198827a360cfe4504ba754d793:l:sv",
+    "source": "Any non-string :term:`iterable` may be assigned to *__slots__*.",
+    "previous": "Alla icke-strängformade :term:`iterable` kan tilldelas *__slots__*.",
+    "proposal": "Alla icke-strängformade :term:`itererbart objekt <iterable>` kan tilldelas *__slots__*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:5278a0fece1a2e63fc1cc21af7561c56:l:sv",
+    "source": "If a :class:`dictionary <dict>` is used to assign *__slots__*, the dictionary keys will be used as the slot names. The values of the dictionary can be used to provide per-attribute docstrings that will be recognised by :func:`inspect.getdoc` and displayed in the output of :func:`help`.",
+    "previous": "Om en :class:`dictionary <dict>` används för att tilldela *__slots__*, kommer nycklarna i ordlistan att användas som slotnamn. Värdena i ordlistan kan användas för att tillhandahålla dokumentsträngar per attribut som kommer att identifieras av :func:`inspect.getdoc` och visas i utdata från :func:`help`.",
+    "proposal": "Om en :class:`dictionary <dict>` används för att tilldela *__slots__*, kommer nycklarna i ordboken att användas som slotnamn. Värdena i ordboken kan användas för att tillhandahålla dokumentationssträngar per attribut som kommer att identifieras av :func:`inspect.getdoc` och visas i utdata från :func:`help`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:2598d2fce1049b77dab48953d5aa5e16:l:sv",
+    "source": ":attr:`~object.__class__` assignment works only if both classes have the same *__slots__*.",
+    "previous": ":attr:`~object.__class__` fungerar endast om båda klasserna har samma *__slots__*.",
+    "proposal": ":attr:`~object.__class__`-tilldelning fungerar endast om båda klasserna har samma *__slots__*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:654df9f7077203d52d176bb2ce024315:l:sv",
+    "source": "If an :term:`iterator` is used for *__slots__* then a :term:`descriptor` is created for each of the iterator's values. However, the *__slots__* attribute will be an empty iterator.",
+    "previous": "Om en :term:`iterator` används för *__slots__* skapas en :term:`descriptor` för vart och ett av iteratorns värden. Attributet *__slots__* kommer dock att vara en tom iterator.",
+    "proposal": "Om en :term:`iterator` används för *__slots__* skapas en :term:`deskriptor <descriptor>` för vart och ett av iteratorns värden. Attributet *__slots__* kommer dock att vara en tom iterator.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:2cb5c29e49ff8ff7d090d6e136992762:l:sv",
+    "source": "Customizing class creation",
+    "previous": "Anpassa skapandet av klasser",
+    "proposal": "Anpassa skapandet av klasser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:a431363205e1f1d41fe805ba04b949ab:l:sv",
+    "source": "Whenever a class inherits from another class, :meth:`~object.__init_subclass__` is called on the parent class. This way, it is possible to write classes which change the behavior of subclasses. This is closely related to class decorators, but where class decorators only affect the specific class they're applied to, ``__init_subclass__`` solely applies to future subclasses of the class defining the method.",
+    "previous": "När en klass ärver från en annan klass anropas :meth:`~object.__init_subclass__` på moderklassen. På så sätt är det möjligt att skriva klasser som ändrar beteendet hos underklasser. Detta är nära besläktat med klassdekoratorer, men där klassdekoratorer endast påverkar den specifika klass som de tillämpas på, gäller ``__init_subclass__`` endast framtida subklasser av den klass som definierar metoden.",
+    "proposal": "När en klass ärver från en annan klass anropas :meth:`~object.__init_subclass__` på moderklassen. På så sätt är det möjligt att skriva klasser som ändrar beteendet hos underklasser. Detta är nära besläktat med klassdekoratorer, men där klassdekoratorer endast påverkar den specifika klass som de tillämpas på, gäller ``__init_subclass__`` endast framtida subklasser av den klass som definierar metoden.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:1380e76c89766079952f56068dc7d635:l:sv",
+    "source": "This method is called whenever the containing class is subclassed. *cls* is then the new subclass. If defined as a normal instance method, this method is implicitly converted to a class method.",
+    "previous": "Denna metod anropas när den innehållande klassen underklassas. *cls* är då den nya subklassen. Om den definieras som en normal instansmetod konverteras denna metod implicit till en klassmetod.",
+    "proposal": "Denna metod anropas när klassen får en underklass. *cls* är då den nya subklassen. Om den definieras som en normal instansmetod omvandlas denna metod implicit till en klassmetod.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:ab61020500a7310b8ae833ebbdb21d4a:l:sv",
+    "source": "Keyword arguments which are given to a new class are passed to the parent class's ``__init_subclass__``. For compatibility with other classes using ``__init_subclass__``, one should take out the needed keyword arguments and pass the others over to the base class, as in::",
+    "previous": "Nyckelordsargument som ges till en ny klass skickas till moderklassens ``__init_subclass__``. För kompatibilitet med andra klasser som använder ``__init_subclass__``, bör man ta ut de nyckelordsargument som behövs och skicka de andra till basklassen, som i::",
+    "proposal": "Nyckelordsargument som ges till en ny klass skickas till moderklassens ``__init_subclass__``. För kompatibilitet med andra klasser som använder ``__init_subclass__``, bör man ta ut de nyckelordsargument som behövs och skicka de andra till basklassen, som i::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:af8874bc2c38f0e806e29a5504faea34:l:sv",
+    "source": "class Philosopher:\n    def __init_subclass__(cls, /, default_name, **kwargs):\n        super().__init_subclass__(**kwargs)\n        cls.default_name = default_name\n\nclass AustralianPhilosopher(Philosopher, default_name=\"Bruce\"):\n    pass",
+    "previous": "class Philosopher:\n    def __init_subclass__(cls, /, default_name, **kwargs):\n        super().__init_subclass__(**kwargs)\n        cls.default_name = default_name\n\nclass AustralianPhilosopher(Philosopher, default_name=\"Bruce\"):\n    pass",
+    "proposal": "class Philosopher:\n    def __init_subclass__(cls, /, default_name, **kwargs):\n        super().__init_subclass__(**kwargs)\n        cls.default_name = default_name\n\nclass AustralianPhilosopher(Philosopher, default_name=\"Bruce\"):\n    pass",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:ce310879710a7742c5feaebf5268e562:l:sv",
+    "source": "The default implementation ``object.__init_subclass__`` does nothing, but raises an error if it is called with any arguments.",
+    "previous": "Standardimplementeringen ``object.__init_subclass__`` gör ingenting, men ger upphov till ett fel om den anropas med några argument.",
+    "proposal": "Standardimplementeringen ``object.__init_subclass__`` gör ingenting, men ger upphov till ett fel om den anropas med några argument.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:3178f6d9dcc5b9e621b61ef3a6881f72:l:sv",
+    "source": "The metaclass hint ``metaclass`` is consumed by the rest of the type machinery, and is never passed to ``__init_subclass__`` implementations. The actual metaclass (rather than the explicit hint) can be accessed as ``type(cls)``.",
+    "previous": "Metaklasstipset ``metaclass`` används av resten av typmaskineriet och skickas aldrig till implementationer av ``__init_subclass__``. Den faktiska metaklassen (snarare än den explicita ledtråden) kan nås som ``type(cls)``.",
+    "proposal": "Metaklassargumentet ``metaclass`` används av resten av typmekanismen och skickas aldrig till implementationer av ``__init_subclass__``. Den faktiska metaklassen (snarare än den uttryckliga argumentet) kan nås som ``type(cls)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:dd9ee1b9e3dfdb1222cbab1b2cd91ef4:l:sv",
+    "source": "Automatically called at the time the owning class *owner* is created. The object has been assigned to *name* in that class::",
+    "previous": "Anropas automatiskt när den ägande klassen *owner* skapas. Objektet har tilldelats *namn* i den klassen::",
+    "proposal": "Anropas automatiskt när den ägande klassen *owner* skapas. Objektet har tilldelats *name* i den klassen::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:ae58adeaeb8fd8745e1cdcf0d8b33abf:l:sv",
+    "source": "class A:\n    x = C()  # Automatically calls: x.__set_name__(A, 'x')",
+    "previous": "class A:\n    x = C()  # Anropar automatiskt: x.__set_name__(A, 'x')",
+    "proposal": "class A:\n    x = C()  # Anropar automatiskt: x.__set_name__(A, 'x')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:a5414f9227ce86fb381bf2a3c53a9931:l:sv",
+    "source": "If the class variable is assigned after the class is created, :meth:`__set_name__` will not be called automatically. If needed, :meth:`__set_name__` can be called directly::",
+    "previous": "Om klassvariabeln tilldelas efter att klassen har skapats, kommer :meth:`__set_name__` inte att anropas automatiskt. Om det behövs kan :meth:`__set_name__` anropas direkt::",
+    "proposal": "Om klassvariabeln tilldelas efter att klassen har skapats, kommer :meth:`__set_name__` inte att anropas automatiskt. Om det behövs kan :meth:`__set_name__` anropas direkt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:0dc4851beae5e806305ac8ce4abdc85a:l:sv",
+    "source": "class A:\n   pass\n\nc = C()\nA.x = c                  # The hook is not called\nc.__set_name__(A, 'x')   # Manually invoke the hook",
+    "previous": "class A:\n   pass\n\nc = C()\nA.x = c                  # The hook is not called\nc.__set_name__(A, 'x')   # Manually invoke the hook",
+    "proposal": "class A:\n   pass\n\nc = C()\nA.x = c                  # The hook is not called\nc.__set_name__(A, 'x')   # Manually invoke the hook",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:7c291ad18084bed026e4731715658dc4:l:sv",
+    "source": "See :ref:`class-object-creation` for more details.",
+    "previous": "Se :ref:`class-object-creation` för mer information.",
+    "proposal": "Se :ref:`class-object-creation` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:d5df0e93c52a6fe38c8e671f4401b4a1:l:sv",
+    "source": "Metaclasses",
+    "previous": "Metaklasser",
+    "proposal": "Metaklasser",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:64f616f526000feabee3c982ed0003c4:l:sv",
+    "source": "By default, classes are constructed using :func:`type`. The class body is executed in a new namespace and the class name is bound locally to the result of ``type(name, bases, namespace)``.",
+    "previous": "Som standard konstrueras klasser med hjälp av :func:`type`. Klassens kropp exekveras i ett nytt namnrymd och klassnamnet binds lokalt till resultatet av ``type(name, bases, namespace)``.",
+    "proposal": "Som standard konstrueras klasser med hjälp av :func:`type`. Klassens kropp exekveras i en ny namnrymd och klassnamnet binds lokalt till resultatet av ``type(name, bases, namespace)``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:1e3e2f44a5c286377e65fc59a29e5fd5:l:sv",
+    "source": "The class creation process can be customized by passing the ``metaclass`` keyword argument in the class definition line, or by inheriting from an existing class that included such an argument. In the following example, both ``MyClass`` and ``MySubclass`` are instances of ``Meta``::",
+    "previous": "Processen för att skapa klasser kan anpassas genom att skicka nyckelordsargumentet ``metaclass`` i klassdefinitionsraden, eller genom att ärva från en befintlig klass som innehåller ett sådant argument. I följande exempel är både ``MyClass`` och ``MySubclass`` instanser av ``Meta``::",
+    "proposal": "Processen för att skapa klasser kan anpassas genom att skicka nyckelordsargumentet ``metaclass`` i klassdefinitionsraden, eller genom att ärva från en befintlig klass som innehåller ett sådant argument. I följande exempel är både ``MyClass`` och ``MySubclass`` instanser av ``Meta``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:1c45a7c143bb0c74b28a8b953f30172d:l:sv",
+    "source": "class Meta(type):\n    pass\n\nclass MyClass(metaclass=Meta):\n    pass\n\nclass MySubclass(MyClass):\n    pass",
+    "previous": "class Meta(type):\n    pass\n\nclass MyClass(metaclass=Meta):\n    pass\n\nclass MySubclass(MyClass):\n    pass",
+    "proposal": "class Meta(type):\n    pass\n\nclass MyClass(metaclass=Meta):\n    pass\n\nclass MySubclass(MyClass):\n    pass",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:6c98fa9bd8963b4da9d381a13e6f5cfc:l:sv",
+    "source": "Any other keyword arguments that are specified in the class definition are passed through to all metaclass operations described below.",
+    "previous": "Alla andra nyckelordsargument som anges i klassdefinitionen skickas vidare till alla metaklassoperationer som beskrivs nedan.",
+    "proposal": "Alla andra nyckelordsargument som anges i klassdefinitionen skickas vidare till alla metaklassoperationer som beskrivs nedan.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:19a2685e0f304c5da0f2d680917436d6:l:sv",
+    "source": "When a class definition is executed, the following steps occur:",
+    "previous": "När en klassdefinition exekveras sker följande steg:",
+    "proposal": "När en klassdefinition exekveras sker följande steg:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:1a1d8eda45d982a2aff00bfc01763116:l:sv",
+    "source": "MRO entries are resolved;",
+    "previous": "MRO-posterna är åtgärdade;",
+    "proposal": "MRO-posterna löses upp;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:reference--datamodel:s:a55c87f316c2f334b7ae74acd51bb99c:l:sv",
+    "source": "the appropriate metaclass is determined;",
+    "previous": "bestäms vilken metaklass som är lämplig;",
+    "proposal": "bestäms vilken metaklass som är lämplig;",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
