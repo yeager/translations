@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:e3766c3b1ed502cbe0e462840dfeea98:l:sv",
+    "source": "A :ref:`constrained type variable <typing-constrained-typevar>`.",
+    "previous": "En :ref:`begränsad typvariabel <typing-constrained-typevar>`.",
+    "proposal": "En :ref:`begränsad typvariabel <typing-constrained-typevar>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:203d8d54656116989091b9d9ce3fb868:l:sv",
+    "source": "Definition::",
+    "previous": "Definition::",
+    "proposal": "Definition::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:fda38f0379175e4def72164ec9869849:l:sv",
+    "source": "AnyStr = TypeVar('AnyStr', str, bytes)",
+    "previous": "AnyStr = TypeVar('AnyStr', str, bytes)",
+    "proposal": "AnyStr = TypeVar('AnyStr', str, bytes)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:43113713d10dbe109405f67a6e02bbe0:l:sv",
+    "source": "``AnyStr`` is meant to be used for functions that may accept :class:`str` or :class:`bytes` arguments but cannot allow the two to mix.",
+    "previous": "``AnyStr`` är avsedd att användas för funktioner som kan acceptera :class:`str` eller :class:`bytes` argument men som inte kan tillåta att de två blandas.",
+    "proposal": "``AnyStr`` är avsedd att användas för funktioner som kan acceptera :class:`str` eller :class:`bytes` argument men som inte kan tillåta att de två blandas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:8c292bd00957271ecc1d292ce9b01647:l:sv",
+    "source": "For example::",
+    "previous": "Till exempel::",
+    "proposal": "Till exempel::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:215f147f287684c48fa3bea73ad37c2c:l:sv",
+    "source": "def concat(a: AnyStr, b: AnyStr) -> AnyStr:\n    return a + b\n\nconcat(\"foo\", \"bar\")    # OK, output has type 'str'\nconcat(b\"foo\", b\"bar\")  # OK, output has type 'bytes'\nconcat(\"foo\", b\"bar\")   # Error, cannot mix str and bytes",
+    "previous": "def concat(a: AnyStr, b: AnyStr) -> AnyStr:\n    returnerar a + b\n\nconcat(\"foo\", \"bar\") # OK, utdata har typen 'str'\nconcat(b\"foo\", b\"bar\") # OK, utdata har typen 'bytes'\nconcat(\"foo\", b\"bar\") # Fel, kan inte blanda str och bytes",
+    "proposal": "def concat(a: AnyStr, b: AnyStr) -> AnyStr:\n    return a + b\n\nconcat(\"foo\", \"bar\")    # OK, output has type 'str'\nconcat(b\"foo\", b\"bar\")  # OK, output has type 'bytes'\nconcat(\"foo\", b\"bar\")   # Error, cannot mix str and bytes",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:62b6a88e547a3aa97bbe6d38ba9f54ab:l:sv",
+    "source": "Note that, despite its name, ``AnyStr`` has nothing to do with the :class:`Any` type, nor does it mean \"any string\". In particular, ``AnyStr`` and ``str | bytes`` are different from each other and have different use cases::",
+    "previous": "Observera att trots sitt namn har ``AnyStr`` inget att göra med typen :class:`Any`` och betyder inte heller \"vilken sträng som helst\". I synnerhet skiljer sig ``AnyStr`` och ``str | bytes`` från varandra och har olika användningsområden::",
+    "proposal": "Observera att trots sitt namn har ``AnyStr`` inget att göra med typen :class:`Any` och betyder inte heller \"vilken sträng som helst\". I synnerhet skiljer sig ``AnyStr`` och ``str | bytes`` från varandra och har olika användningsområden::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:4dd62d59a9c3aad5846ed198d5291c81:l:sv",
+    "source": "# Invalid use of AnyStr:\n# The type variable is used only once in the function signature,\n# so cannot be \"solved\" by the type checker\ndef greet_bad(cond: bool) -> AnyStr:\n    return \"hi there!\" if cond else b\"greetings!\"\n\n# The better way of annotating this function:\ndef greet_proper(cond: bool) -> str | bytes:\n    return \"hi there!\" if cond else b\"greetings!\"",
+    "previous": "# Ogiltig användning av AnyStr:\n# Typvariabeln används bara en gång i funktionssignaturen,\n# så den kan inte \"lösas\" av typkontrollen\ndef greet_bad(cond: bool) -> AnyStr:\n    return \"hej där!\" if cond else b\"hälsningar!\"\n\n# Det bättre sättet att kommentera den här funktionen:\ndef greet_proper(cond: bool) -> str | bytes:\n    return \"hej där!\" if cond else b\"hälsningar!\"",
+    "proposal": "# Invalid use of AnyStr:\n# The type variable is used only once in the function signature,\n# so cannot be \"solved\" by the type checker\ndef greet_bad(cond: bool) -> AnyStr:\n    return \"hi there!\" if cond else b\"greetings!\"\n\n# The better way of annotating this function:\ndef greet_proper(cond: bool) -> str | bytes:\n    return \"hi there!\" if cond else b\"greetings!\"",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:3480e30a27462b192b2284eaf5bc6ffa:l:sv",
+    "source": "Deprecated in favor of the new :ref:`type parameter syntax <type-params>`. Use ``class A[T: (str, bytes)]: ...`` instead of importing ``AnyStr``. See :pep:`695` for more details.",
+    "previous": "Föråldrad till förmån för den nya :ref:`typ parametersyntaxen <type-params>`. Använd ``class A[T: (str, bytes)]: ...`` istället för att importera ``AnyStr``. Se :pep:`695` för mer information.",
+    "proposal": "Föråldrad till förmån för den nya :ref:`typ parametersyntaxen <type-params>`. Använd ``class A[T: (str, bytes)]: ...`` istället för att importera ``AnyStr``. Se :pep:`695` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:ebfc1ac519643b1c5face935521befa2:l:sv",
+    "source": "In Python 3.16, ``AnyStr`` will be removed from ``typing.__all__``, and deprecation warnings will be emitted at runtime when it is accessed or imported from ``typing``. ``AnyStr`` will be removed from ``typing`` in Python 3.18.",
+    "previous": "I Python 3.16 kommer ``AnyStr`` att tas bort från ``typing.__all__``, och deprecation-varningar kommer att utfärdas vid körning när den nås eller importeras från ``typing``. ``AnyStr`` kommer att tas bort från ``typing`` i Python 3.18.",
+    "proposal": "I Python 3.16 kommer ``AnyStr`` att tas bort från ``typing.__all__``, och varningar om utfasning kommer att utfärdas vid körning när den nås eller importeras från ``typing``. ``AnyStr`` kommer att tas bort från ``typing`` i Python 3.18.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:d9d15df9b12c2f0b476795a2748240b5:l:sv",
+    "source": "Special type that includes only literal strings.",
+    "previous": "Speciell typ som endast innehåller bokstavliga strängar.",
+    "proposal": "Speciell typ som endast innehåller bokstavliga strängar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:de62f8473840334b43ddba80575d0e60:l:sv",
+    "source": "Any string literal is compatible with ``LiteralString``, as is another ``LiteralString``. However, an object typed as just ``str`` is not. A string created by composing ``LiteralString``-typed objects is also acceptable as a ``LiteralString``.",
+    "previous": "Alla bokstavliga strängar är kompatibla med ``LiteralString``, liksom en annan ``LiteralString``. Men ett objekt typat som bara ``str`` är inte det. En sträng som skapas genom att komponera ``LiteralString``\\-typade objekt är också acceptabel som en ``LiteralString``.",
+    "proposal": "Alla bokstavliga strängar är kompatibla med ``LiteralString``, liksom en annan ``LiteralString``. Men ett objekt typat som bara ``str`` är inte det. En sträng som skapas genom att komponera ``LiteralString``\\-typade objekt är också acceptabel som en ``LiteralString``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:03f9e4c691cd0f8d7c84f0704a9f8a03:l:sv",
+    "source": "Example:",
+    "previous": "Exempel:",
+    "proposal": "Exempel:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:b00c265a90a1213c1bb4899b3b7bb506:l:sv",
+    "source": "def run_query(sql: LiteralString) -> None:\n    ...\n\ndef caller(arbitrary_string: str, literal_string: LiteralString) -> None:\n    run_query(\"SELECT * FROM students\")  # OK\n    run_query(literal_string)  # OK\n    run_query(\"SELECT * FROM \" + literal_string)  # OK\n    run_query(arbitrary_string)  # type checker error\n    run_query(  # type checker error\n        f\"SELECT * FROM students WHERE name = {arbitrary_string}\"\n    )",
+    "previous": "def run_query(sql: LiteralString) -> Ingen:\n    ...\n\ndef caller(arbitrary_string: str, literal_string: LiteralString) -> None:\n    run_query(\"SELECT * FROM studenter\") # OK\n    run_query(litteral_sträng) # OK\n    run_query(\"SELECT * FROM \" + literal_string) # OK\n    run_query(godtycklig_sträng) # typkontrollfel\n    run_query( # typkontrollfel\n        f\"SELECT * FROM studenter WHERE namn = {arbitrary_string}\"\n    )",
+    "proposal": "def run_query(sql: LiteralString) -> None:\n    ...\n\ndef caller(arbitrary_string: str, literal_string: LiteralString) -> None:\n    run_query(\"SELECT * FROM students\")  # OK\n    run_query(literal_string)  # OK\n    run_query(\"SELECT * FROM \" + literal_string)  # OK\n    run_query(arbitrary_string)  # type checker error\n    run_query(  # type checker error\n        f\"SELECT * FROM students WHERE name = {arbitrary_string}\"\n    )",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:a833fc908359f4d610c74db9b0b65c27:l:sv",
+    "source": "``LiteralString`` is useful for sensitive APIs where arbitrary user-generated strings could generate problems. For example, the two cases above that generate type checker errors could be vulnerable to an SQL injection attack.",
+    "previous": "``LiteralString`` är användbart för känsliga API:er där godtyckliga användargenererade strängar kan skapa problem. Till exempel kan de två fallen ovan som genererar typkontrollfel vara sårbara för en SQL-injektionsattack.",
+    "proposal": "``LiteralString`` är användbart för känsliga API:er där godtyckliga användargenererade strängar kan skapa problem. Till exempel kan de två fallen ovan som genererar typkontrollfel vara sårbara för en SQL-injektionsattack.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:fa87c66a89bace11b55f85af252be502:l:sv",
+    "source": "See :pep:`675` for more details.",
+    "previous": "Se :pep:`675` för mer information.",
+    "proposal": "Se :pep:`675` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:8fba8b2bf1f755bae983daa4ef6ff421:l:sv",
+    "source": ":data:`!Never` and :data:`!NoReturn` represent the `bottom type <https://en.wikipedia.org/wiki/Bottom_type>`_, a type that has no members.",
+    "previous": ":data:`!Never` och :data:`!NoReturn` representerar `bottentypen <https://en.wikipedia.org/wiki/Bottom_type>`_, en typ som inte har några medlemmar.",
+    "proposal": ":data:`!Never` och :data:`!NoReturn` representerar `bottentypen <https://en.wikipedia.org/wiki/Bottom_type>`_, en typ som inte har några medlemmar.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:e40aa68cc3719a45f710bd906aeec4e5:l:sv",
+    "source": "They can be used to indicate that a function never returns, such as :func:`sys.exit`::",
+    "previous": "De kan användas för att ange att en funktion aldrig återkommer, t.ex. :func:`sys.exit`::",
+    "proposal": "De kan användas för att ange att en funktion aldrig återkommer, t.ex. :func:`sys.exit`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:0f82699cd900f85ae7f9d6b7c93897f4:l:sv",
+    "source": "from typing import Never  # or NoReturn\n\ndef stop() -> Never:\n    raise RuntimeError('no way')",
+    "previous": "from typing import Never  # or NoReturn\n\ndef stop() -> Never:\n    raise RuntimeError('no way')",
+    "proposal": "from typing import Never  # or NoReturn\n\ndef stop() -> Never:\n    raise RuntimeError('no way')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:964c7a435831f24c65b5d8d0151e848f:l:sv",
+    "source": "Or to define a function that should never be called, as there are no valid arguments, such as :func:`assert_never`::",
+    "previous": "Eller för att definiera en funktion som aldrig ska anropas, eftersom det inte finns några giltiga argument, t.ex. :func:`assert_never`::",
+    "proposal": "Eller för att definiera en funktion som aldrig ska anropas, eftersom det inte finns några giltiga argument, t.ex. :func:`assert_never`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:4984d52d9ab232472973fafa1b928140:l:sv",
+    "source": "from typing import Never  # or NoReturn\n\ndef never_call_me(arg: Never) -> None:\n    pass\n\ndef int_or_str(arg: int | str) -> None:\n    never_call_me(arg)  # type checker error\n    match arg:\n        case int():\n            print(\"It's an int\")\n        case str():\n            print(\"It's a str\")\n        case _:\n            never_call_me(arg)  # OK, arg is of type Never (or NoReturn)",
+    "previous": "from typing import Never  # or NoReturn\n\ndef never_call_me(arg: Never) -> None:\n    pass\n\ndef int_or_str(arg: int | str) -> None:\n    never_call_me(arg)  # type checker error\n    match arg:\n        case int():\n            print(\"It's an int\")\n        case str():\n            print(\"It's a str\")\n        case _:\n            never_call_me(arg)  # OK, arg is of type Never (or NoReturn)",
+    "proposal": "from typing import Never  # or NoReturn\n\ndef never_call_me(arg: Never) -> None:\n    pass\n\ndef int_or_str(arg: int | str) -> None:\n    never_call_me(arg)  # type checker error\n    match arg:\n        case int():\n            print(\"It's an int\")\n        case str():\n            print(\"It's a str\")\n        case _:\n            never_call_me(arg)  # OK, arg is of type Never (or NoReturn)",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:d7f27ee320098f3c55ba67d605308811:l:sv",
+    "source": ":data:`!Never` and :data:`!NoReturn` have the same meaning in the type system and static type checkers treat both equivalently.",
+    "previous": ":data:`!Never` och :data:`!NoReturn` har samma betydelse i typsystemet och statiska typkontroller behandlar båda likvärdigt.",
+    "proposal": ":data:`!Never` och :data:`!NoReturn` har samma betydelse i typsystemet och statiska typkontroller behandlar båda likvärdigt.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:ffa0c39948cf740a617fcb09d39d82f3:l:sv",
+    "source": "Added :data:`NoReturn`.",
+    "previous": "Lagt till :data:`NoReturn`.",
+    "proposal": "Lagt till :data:`NoReturn`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:ca7e91974d986817f777a22173b34dfb:l:sv",
+    "source": "Added :data:`Never`.",
+    "previous": "Lagt till :data:`Never`.",
+    "proposal": "Lagt till :data:`Never`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:c3562308db639a555d108066ac09362f:l:sv",
+    "source": "Special type to represent the current enclosed class.",
+    "previous": "Speciell typ för att representera den aktuella inneslutna klassen.",
+    "proposal": "Speciell typ för att representera den aktuella inneslutna klassen.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:27b9aeda4f51addca080139e1b7ef130:l:sv",
+    "source": "from typing import Self, reveal_type\n\nclass Foo:\n    def return_self(self) -> Self:\n        ...\n        return self\n\nclass SubclassOfFoo(Foo): pass\n\nreveal_type(Foo().return_self())  # Revealed type is \"Foo\"\nreveal_type(SubclassOfFoo().return_self())  # Revealed type is \"SubclassOfFoo\"",
+    "previous": "from typing import Self, reveal_type\n\nclass Foo:\n    def return_self(self) -> Self:\n        ...\n        return self\n\nclass SubclassOfFoo(Foo): pass\n\nreveal_type(Foo().return_self())  # Revealed type is \"Foo\"\nreveal_type(SubclassOfFoo().return_self())  # Revealed type is \"SubclassOfFoo\"",
+    "proposal": "from typing import Self, reveal_type\n\nclass Foo:\n    def return_self(self) -> Self:\n        ...\n        return self\n\nclass SubclassOfFoo(Foo): pass\n\nreveal_type(Foo().return_self())  # Revealed type is \"Foo\"\nreveal_type(SubclassOfFoo().return_self())  # Revealed type is \"SubclassOfFoo\"",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:eea223d3dd5186cfe3d13449b7328008:l:sv",
+    "source": "This annotation is semantically equivalent to the following, albeit in a more succinct fashion::",
+    "previous": "Denna annotation är semantiskt likvärdig med följande, om än på ett mer kortfattat sätt::",
+    "proposal": "Denna annotation är semantiskt likvärdig med följande, om än på ett mer kortfattat sätt::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:bce036da624428a40c96e00ec6d6ce5c:l:sv",
+    "source": "from typing import TypeVar\n\nSelf = TypeVar(\"Self\", bound=\"Foo\")\n\nclass Foo:\n    def return_self(self: Self) -> Self:\n        ...\n        return self",
+    "previous": "from typing import TypeVar\n\nSelf = TypeVar(\"Self\", bound=\"Foo\")\n\nclass Foo:\n    def return_self(self: Self) -> Self:\n        ...\n        return self",
+    "proposal": "from typing import TypeVar\n\nSelf = TypeVar(\"Self\", bound=\"Foo\")\n\nclass Foo:\n    def return_self(self: Self) -> Self:\n        ...\n        return self",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:563d5c602b27b71f9c704eaa2777ae40:l:sv",
+    "source": "In general, if something returns ``self``, as in the above examples, you should use ``Self`` as the return annotation. If ``Foo.return_self`` was annotated as returning ``\"Foo\"``, then the type checker would infer the object returned from ``SubclassOfFoo.return_self`` as being of type ``Foo`` rather than ``SubclassOfFoo``.",
+    "previous": "I allmänhet, om något returnerar ``self``, som i exemplen ovan, bör du använda ``Self`` som returannotering. Om ``Foo.return_self`` annoterades som att returnera ``\"Foo\"``, skulle typkontrollen härleda objektet som returneras från ``SubclassOfFoo.return_self`` som att vara av typen ``Foo`` snarare än ``SubclassOfFoo``.",
+    "proposal": "I allmänhet, om något returnerar ``self``, som i exemplen ovan, bör du använda ``Self`` som returannotering. Om ``Foo.return_self`` annoterades som att returnera ``\"Foo\"``, skulle typkontrollen härleda objektet som returneras från ``SubclassOfFoo.return_self`` som att vara av typen ``Foo`` snarare än ``SubclassOfFoo``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:a0fa360bebb142b0c1a276b8582608d0:l:sv",
+    "source": "Other common use cases include:",
+    "previous": "Andra vanliga användningsområden är t.ex:",
+    "proposal": "Andra vanliga användningsområden är t.ex:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:eb03c51e0084ecd62bf2d9a06b5d54f2:l:sv",
+    "source": ":class:`classmethod`\\s that are used as alternative constructors and return instances of the ``cls`` parameter.",
+    "previous": ":class:`classmethod` som används som alternativa konstruktörer och returnerar instanser av parametern ``cls``.",
+    "proposal": ":class:`classmethod` som används som alternativa konstruktörer och returnerar instanser av parametern ``cls``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:9615e930148dad5b49857e5abb001bfd:l:sv",
+    "source": "Annotating an :meth:`~object.__enter__` method which returns self.",
+    "previous": "Anteckna en :meth:`~object.__enter__`\\-metod som returnerar self.",
+    "proposal": "Anteckna en :meth:`~object.__enter__`\\-metod som returnerar self.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:0cb249940cbe88e3c57d6be604f42b2c:l:sv",
+    "source": "You should not use ``Self`` as the return annotation if the method is not guaranteed to return an instance of a subclass when the class is subclassed::",
+    "previous": "Du bör inte använda ``Self`` som returannotering om metoden inte garanterat returnerar en instans av en underklass när klassen är underklassad::",
+    "proposal": "Du bör inte använda ``Self`` som returannotering om metoden inte garanterat returnerar en instans av en underklass när klassen är underklassad::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:8092ea7e28102707de0b80a486f0fc33:l:sv",
+    "source": "class Eggs:\n    # Self would be an incorrect return annotation here,\n    # as the object returned is always an instance of Eggs,\n    # even in subclasses\n    def returns_eggs(self) -> \"Eggs\":\n        return Eggs()",
+    "previous": "class Eggs:\n    # Self would be an incorrect return annotation here,\n    # as the object returned is always an instance of Eggs,\n    # even in subclasses\n    def returns_eggs(self) -> \"Eggs\":\n        return Eggs()",
+    "proposal": "class Eggs:\n    # Self would be an incorrect return annotation here,\n    # as the object returned is always an instance of Eggs,\n    # even in subclasses\n    def returns_eggs(self) -> \"Eggs\":\n        return Eggs()",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:2683c45f0a8d68a49de094eac0374801:l:sv",
+    "source": "See :pep:`673` for more details.",
+    "previous": "Se :pep:`673` för mer information.",
+    "proposal": "Se :pep:`673` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:6572e03cb4464922d67527af19784991:l:sv",
+    "source": "Special annotation for explicitly declaring a :ref:`type alias <type-aliases>`.",
+    "previous": "Särskild annotering för att explicit deklarera en :ref:`typ alias <type-aliases>`.",
+    "proposal": "Särskild annotering för att explicit deklarera en :ref:`typ alias <type-aliases>`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:e2b5a9aed0e39e26a2e627e44c8f9ed5:l:sv",
+    "source": "from typing import TypeAlias\n\nFactors: TypeAlias = list[int]",
+    "previous": "from typing import TypeAlias\n\nFactors: TypeAlias = list[int]",
+    "proposal": "from typing import TypeAlias\n\nFactors: TypeAlias = list[int]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:27e1c80154cc7634e7cf886cffc88309:l:sv",
+    "source": "``TypeAlias`` is particularly useful on older Python versions for annotating aliases that make use of forward references, as it can be hard for type checkers to distinguish these from normal variable assignments:",
+    "previous": "``TypeAlias`` är särskilt användbart på äldre Python-versioner för att annotera alias som använder sig av framåtriktade referenser, eftersom det kan vara svårt för typkontrollanter att skilja dessa från normala variabeltilldelningar:",
+    "proposal": "``TypeAlias`` är särskilt användbart på äldre Python-versioner för att annotera alias som använder sig av framåtriktade referenser, eftersom det kan vara svårt för typkontrollanter att skilja dessa från normala variabeltilldelningar:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:ec88cbc934adfd46961948ee3af05568:l:sv",
+    "source": "from typing import Generic, TypeAlias, TypeVar\n\nT = TypeVar(\"T\")\n\n# \"Box\" does not exist yet,\n# so we have to use quotes for the forward reference on Python <3.12.\n# Using ``TypeAlias`` tells the type checker that this is a type alias declaration,\n# not a variable assignment to a string.\nBoxOfStrings: TypeAlias = \"Box[str]\"\n\nclass Box(Generic[T]):\n    @classmethod\n    def make_box_of_strings(cls) -> BoxOfStrings: ...",
+    "previous": "from typing import Generic, TypeAlias, TypeVar\n\nT = TypeVar(\"T\")\n\n# \"Box\" does not exist yet,\n# so we have to use quotes for the forward reference on Python <3.12.\n# Using ``TypeAlias`` tells the type checker that this is a type alias declaration,\n# not a variable assignment to a string.\nBoxOfStrings: TypeAlias = \"Box[str]\"\n\nclass Box(Generic[T]):\n    @classmethod\n    def make_box_of_strings(cls) -> BoxOfStrings: ...",
+    "proposal": "from typing import Generic, TypeAlias, TypeVar\n\nT = TypeVar(\"T\")\n\n# \"Box\" does not exist yet,\n# so we have to use quotes for the forward reference on Python <3.12.\n# Using ``TypeAlias`` tells the type checker that this is a type alias declaration,\n# not a variable assignment to a string.\nBoxOfStrings: TypeAlias = \"Box[str]\"\n\nclass Box(Generic[T]):\n    @classmethod\n    def make_box_of_strings(cls) -> BoxOfStrings: ...",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--typing:s:8e00d3ac7b30f07ed7ff070558c4ea0d:l:sv",
+    "source": "See :pep:`613` for more details.",
+    "previous": "Se :pep:`613` för mer information.",
+    "proposal": "Se :pep:`613` för mer information.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
