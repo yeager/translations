@@ -1,0 +1,282 @@
+[
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:6e2d9fbdc8abc9621d9f5d24ce08f411:l:sv",
+    "source": "The exactness carries over into arithmetic.  In decimal floating point, ``0.1 + 0.1 + 0.1 - 0.3`` is exactly equal to zero.  In binary floating point, the result is ``5.5511151231257827e-017``.  While near to zero, the differences prevent reliable equality testing and differences can accumulate. For this reason, decimal is preferred in accounting applications which have strict equality invariants.",
+    "previous": "Exaktheten överförs till aritmetik.  I decimal flyttal är ``0.1 + 0.1 + 0.1 - 0.3`` exakt lika med noll.  I binär flyttal blir resultatet ``5.5511151231257827e-017``.  Även om skillnaderna är nära noll förhindrar de tillförlitlig jämlikhetstestning och skillnaderna kan ackumuleras. Av denna anledning föredras decimal i bokföringsapplikationer som har strikta jämlikhetsinvarianter.",
+    "proposal": "Exaktheten överförs till aritmetik.  I decimal flyttal är ``0.1 + 0.1 + 0.1 - 0.3`` exakt lika med noll.  I binär flyttal blir resultatet ``5.5511151231257827e-017``.  Även om skillnaderna är nära noll förhindrar de tillförlitlig jämlikhetstestning och skillnaderna kan ackumuleras. Av denna anledning föredras decimal i bokföringsapplikationer som har strikta jämlikhetsinvarianter.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:6ea1ff8e21ae9da159fb38aa157f9162:l:sv",
+    "source": "The decimal module incorporates a notion of significant places so that ``1.30 + 1.20`` is ``2.50``.  The trailing zero is kept to indicate significance. This is the customary presentation for monetary applications. For multiplication, the \"schoolbook\" approach uses all the figures in the multiplicands.  For instance, ``1.3 * 1.2`` gives ``1.56`` while ``1.30 * 1.20`` gives ``1.5600``.",
+    "previous": "Decimalmodulen innehåller ett begrepp om signifikanta ställen så att ``1,30 + 1,20`` är ``2,50``.  Den efterföljande nollan behålls för att indikera signifikans. Detta är den gängse presentationen för monetära tillämpningar. Vid multiplikation används enligt \"skolboken\" alla siffror i multiplikanden.  Till exempel ger ``1,3 * 1,2`` ``1,56`` medan ``1,30 * 1,20`` ger ``1,5600``.",
+    "proposal": "Decimalmodulen tar hänsyn till antalet signifikanta siffror, så att ``1.30 + 1.20`` blir ``2.50``. Den avslutande nollan behålls för att ange precisionen. Detta är den vanliga presentationen för monetära tillämpningar. Vid multiplikation används enligt den vanliga skolboksmetoden alla siffror i faktorerna. Exempelvis ger ``1.3 * 1.2`` resultatet ``1.56``, medan ``1.30 * 1.20`` ger ``1.5600``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:f101362dbf81dc516f1379d7b371dcae:l:sv",
+    "source": "Unlike hardware based binary floating point, the decimal module has a user alterable precision (defaulting to 28 places) which can be as large as needed for a given problem:",
+    "previous": "Till skillnad från maskinvarubaserad binär flyttalsräkning har decimalmodulen en precision som kan ändras av användaren (standard är 28 enheter) och som kan vara så stor som behövs för ett visst problem:",
+    "proposal": "Till skillnad från maskinvarubaserad binär flyttalsräkning har decimalmodulen en precision som kan ändras av användaren (standard är 28 siffror) och som kan vara så stor som behövs för ett visst problem:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:341ffe87f6b4fa7581811c83074d7800:l:sv",
+    "source": "Both binary and decimal floating point are implemented in terms of published standards.  While the built-in float type exposes only a modest portion of its capabilities, the decimal module exposes all required parts of the standard. When needed, the programmer has full control over rounding and signal handling. This includes an option to enforce exact arithmetic by using exceptions to block any inexact operations.",
+    "previous": "Både binär och decimal flyttal implementeras i enlighet med publicerade standarder.  Medan den inbyggda float-typen bara visar en blygsam del av sina möjligheter, visar decimalmodulen alla nödvändiga delar av standarden. När det behövs har programmeraren full kontroll över avrundning och signalhantering. Detta inkluderar ett alternativ för att genomdriva exakt aritmetik genom att använda undantag för att blockera alla inexakta operationer.",
+    "proposal": "Både binära och decimala flyttal implementeras enligt publicerade standarder. Den inbyggda typen float exponerar bara en begränsad del av sina möjligheter, medan decimalmodulen exponerar alla delar av standarden som behövs. Vid behov har programmeraren full kontroll över avrundning och signalhantering. Det går också att kräva exakt aritmetik genom att använda undantag för att stoppa inexakta operationer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:a27d7842ad859be8c33e32b37ce39d3d:l:sv",
+    "source": "The decimal module was designed to support \"without prejudice, both exact unrounded decimal arithmetic (sometimes called fixed-point arithmetic) and rounded floating-point arithmetic.\"  -- excerpt from the decimal arithmetic specification.",
+    "previous": "Decimalmodulen utformades för att \"utan fördomar stödja både exakt oavrundad decimalaritmetik (ibland kallad fastpunktsaritmetik) och avrundad flyttalsaritmetik\"  -- Utdrag ur specifikationen för decimalaritmetik.",
+    "proposal": "Decimalmodulen utformades för att \"utan fördomar stödja både exakt oavrundad decimalaritmetik (ibland kallad fastpunktsaritmetik) och avrundad flyttalsaritmetik\"  -- Utdrag ur specifikationen för decimalaritmetik.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:6a8d3c4e934ccae30430c776812f745e:l:sv",
+    "source": "The module design is centered around three concepts:  the decimal number, the context for arithmetic, and signals.",
+    "previous": "Modulens design är centrerad kring tre koncept: decimaltalet, sammanhanget för aritmetik och signaler.",
+    "proposal": "Modulens design är centrerad kring tre koncept: decimaltalet, sammanhanget för aritmetik och signaler.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:fd94fe5109f2fa096248676f2f9fdd25:l:sv",
+    "source": "A decimal number is immutable.  It has a sign, coefficient digits, and an exponent.  To preserve significance, the coefficient digits do not truncate trailing zeros.  Decimals also include special values such as ``Infinity``, ``-Infinity``, and ``NaN``.  The standard also differentiates ``-0`` from ``+0``.",
+    "previous": "Ett decimaltal är oföränderligt.  Det har ett tecken, koefficientsiffror och en exponent.  För att bevara signifikansen trunkeras inte nollorna i koefficientsiffrorna.  Decimaltal innehåller också specialvärden som ``Infinity``, ``\\-Infinity`` och ``NaN``.  Standarden skiljer också mellan ``\\-0`` och ``+0``.",
+    "proposal": "Ett decimaltal är oföränderligt.  Det har ett tecken, koefficientsiffror och en exponent.  För att bevara signifikansen trunkeras inte nollorna i koefficientsiffrorna.  Decimaltal innehåller också specialvärden som ``Infinity``, ``\\-Infinity`` och ``NaN``.  Standarden skiljer också mellan ``\\-0`` och ``+0``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:455123352c7a1bb26befaf029536cfae:l:sv",
+    "source": "The context for arithmetic is an environment specifying precision, rounding rules, limits on exponents, flags indicating the results of operations, and trap enablers which determine whether signals are treated as exceptions.  Rounding options include :const:`ROUND_CEILING`, :const:`ROUND_DOWN`, :const:`ROUND_FLOOR`, :const:`ROUND_HALF_DOWN`, :const:`ROUND_HALF_EVEN`, :const:`ROUND_HALF_UP`, :const:`ROUND_UP`, and :const:`ROUND_05UP`.",
+    "previous": "Kontexten för aritmetik är en miljö som anger precision, avrundningsregler, gränser för exponenter, flaggor som anger resultatet av operationer och trap enablers som avgör om signaler ska behandlas som undantag.  Avrundningsalternativ inkluderar :const:`ROUND_CEILING`, :const:`ROUND_DOWN`, :const:`ROUND_FLOOR`, :const:`ROUND_HALF_DOWN`, :const:`ROUND_HALF_EVEN`, :const:`ROUND_HALF_UP`, :const:`ROUND_UP` och :const:`ROUND_05UP`.",
+    "proposal": "Kontexten för aritmetik är en miljö som anger precision, avrundningsregler, gränser för exponenter, flaggor som anger resultatet av operationer och aktiveringsflaggor för undantag som avgör om signaler ska behandlas som undantag.  Avrundningsalternativ inkluderar :const:`ROUND_CEILING`, :const:`ROUND_DOWN`, :const:`ROUND_FLOOR`, :const:`ROUND_HALF_DOWN`, :const:`ROUND_HALF_EVEN`, :const:`ROUND_HALF_UP`, :const:`ROUND_UP` och :const:`ROUND_05UP`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:a60b0eb3aa9dcc4aa6f2493a081cff28:l:sv",
+    "source": "Signals are groups of exceptional conditions arising during the course of computation.  Depending on the needs of the application, signals may be ignored, considered as informational, or treated as exceptions. The signals in the decimal module are: :const:`Clamped`, :const:`InvalidOperation`, :const:`DivisionByZero`, :const:`Inexact`, :const:`Rounded`, :const:`Subnormal`, :const:`Overflow`, :const:`Underflow` and :const:`FloatOperation`.",
+    "previous": "Signaler är grupper av exceptionella förhållanden som uppstår under beräkningarnas gång.  Beroende på applikationens behov kan signaler ignoreras, betraktas som information eller behandlas som undantag. Signalerna i decimalmodulen är: :const:`Clamped`, :const:`InvalidOperation`, :const:`DivisionByZero`, :const:`Inexact`, :const:`Rounded`, :const:`Subnormal`, :const:`Overflow`, :const:`Underflow` och :const:`FloatOperation`.",
+    "proposal": "Signaler är grupper av exceptionella förhållanden som uppstår under beräkningarnas gång.  Beroende på applikationens behov kan signaler ignoreras, betraktas som information eller behandlas som undantag. Signalerna i decimalmodulen är: :const:`Clamped`, :const:`InvalidOperation`, :const:`DivisionByZero`, :const:`Inexact`, :const:`Rounded`, :const:`Subnormal`, :const:`Overflow`, :const:`Underflow` och :const:`FloatOperation`.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:cbbbc8eab03e4e94d5358165437473ac:l:sv",
+    "source": "For each signal there is a flag and a trap enabler.  When a signal is encountered, its flag is set to one, then, if the trap enabler is set to one, an exception is raised.  Flags are sticky, so the user needs to reset them before monitoring a calculation.",
+    "previous": "För varje signal finns det en flagga och en fällaktiverare.  När en signal påträffas sätts dess flagga till ett, och om trap enabler sätts till ett utlöses ett undantag.  Flaggor är \"sticky\", så användaren måste återställa dem innan han/hon övervakar en beräkning.",
+    "proposal": "För varje signal finns en flagga och en aktiveringsflagga för undantag. När en signal påträffas sätts dess flagga till ett. Om undantaget är aktiverat utlöses det. Flaggorna förblir satta, så användaren måste återställa dem innan en beräkning övervakas.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:12076e852c4822d80e0ac8310617f02b:l:sv",
+    "source": "IBM's General Decimal Arithmetic Specification, `The General Decimal Arithmetic Specification <https://speleotrove.com/decimal/decarith.html>`_.",
+    "previous": "IBM:s allmänna decimalaritmetiska specifikation, `The General Decimal Arithmetic Specification <https://speleotrove.com/decimal/decarith.html>`_.",
+    "proposal": "IBM:s allmänna decimalaritmetiska specifikation, `The General Decimal Arithmetic Specification <https://speleotrove.com/decimal/decarith.html>`_.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:076edc7bebab9e319be8dade333bd2f4:l:sv",
+    "source": "Quick-start tutorial",
+    "previous": "Handledning för snabbstart",
+    "proposal": "Handledning för snabbstart",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:c85d0eff0290291d3c7c0dd8c800ffa8:l:sv",
+    "source": "The usual start to using decimals is importing the module, viewing the current context with :func:`getcontext` and, if necessary, setting new values for precision, rounding, or enabled traps::",
+    "previous": "Den vanliga starten för att använda decimaler är att importera modulen, se den aktuella kontexten med :func:`getcontext` och, om nödvändigt, ange nya värden för precision, avrundning eller aktiverade fällor::",
+    "proposal": "Den vanliga starten för att använda decimaler är att importera modulen, se den aktuella kontexten med :func:`getcontext` och, om nödvändigt, ange nya värden för precision, avrundning eller aktiverade fällor::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:49f7f75cb8fcf9c4aa0daf216b8db46e:l:sv",
+    "source": ">>> from decimal import *\n>>> getcontext()\nContext(prec=28, rounding=ROUND_HALF_EVEN, Emin=-999999, Emax=999999,\n        capitals=1, clamp=0, flags=[], traps=[Overflow, DivisionByZero,\n        InvalidOperation])\n\n>>> getcontext().prec = 7       # Set a new precision",
+    "previous": ">>> from decimal import *\n>>> getcontext()\nContext(prec=28, rounding=ROUND_HALF_EVEN, Emin=-999999, Emax=999999,\n        capitals=1, clamp=0, flags=[], traps=[Overflow, DivisionByZero,\n        InvalidOperation])\n\n>>> getcontext().prec = 7       # Set a new precision",
+    "proposal": ">>> from decimal import *\n>>> getcontext()\nContext(prec=28, rounding=ROUND_HALF_EVEN, Emin=-999999, Emax=999999,\n        capitals=1, clamp=0, flags=[], traps=[Overflow, DivisionByZero,\n        InvalidOperation])\n\n>>> getcontext().prec = 7       # Set a new precision",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:ca0e6256931bb89eb19abf4943446c90:l:sv",
+    "source": "Decimal instances can be constructed from integers, strings, floats, or tuples. Construction from an integer or a float performs an exact conversion of the value of that integer or float.  Decimal numbers include special values such as ``NaN`` which stands for \"Not a number\", positive and negative ``Infinity``, and ``-0``::",
+    "previous": "Decimalinstanser kan konstrueras från heltal, strängar, flyttal eller tupler. Konstruktion från ett heltal eller en float utför en exakt konvertering av värdet för det heltalet eller floaten.  Decimaltal innehåller specialvärden som ``NaN`` som står för \"Not a number\", positiva och negativa ``Infinity``, och ``\\-0``::",
+    "proposal": "Decimalinstanser kan konstrueras från heltal, strängar, flyttal eller tupler. Konstruktion från ett heltal eller en float utför en exakt konvertering av värdet för det heltalet eller floaten.  Decimaltal innehåller specialvärden som ``NaN`` som står för \"Not a number\", positiva och negativa ``Infinity``, och ``\\-0``::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:63d32d952418d7fe8bb563fae1de5b3f:l:sv",
+    "source": ">>> getcontext().prec = 28\n>>> Decimal(10)\nDecimal('10')\n>>> Decimal('3.14')\nDecimal('3.14')\n>>> Decimal(3.14)\nDecimal('3.140000000000000124344978758017532527446746826171875')\n>>> Decimal((0, (3, 1, 4), -2))\nDecimal('3.14')\n>>> Decimal(str(2.0 ** 0.5))\nDecimal('1.4142135623730951')\n>>> Decimal(2) ** Decimal('0.5')\nDecimal('1.414213562373095048801688724')\n>>> Decimal('NaN')\nDecimal('NaN')\n>>> Decimal('-Infinity')\nDecimal('-Infinity')",
+    "previous": ">>> getcontext().prec = 28\n>>> Decimal(10)\nDecimal('10')\n>>> Decimal('3.14')\nDecimal('3.14')\n>>> Decimal(3.14)\nDecimal('3.140000000000000124344978758017532527446746826171875')\n>>> Decimal((0, (3, 1, 4), -2))\nDecimal('3.14')\n>>> Decimal(str(2.0 ** 0.5))\nDecimal('1.4142135623730951')\n>>> Decimal(2) ** Decimal('0.5')\nDecimal('1.414213562373095048801688724')\n>>> Decimal('NaN')\nDecimal('NaN')\n>>> Decimal('-Infinity')\nDecimal('-Infinity')",
+    "proposal": ">>> getcontext().prec = 28\n>>> Decimal(10)\nDecimal('10')\n>>> Decimal('3.14')\nDecimal('3.14')\n>>> Decimal(3.14)\nDecimal('3.140000000000000124344978758017532527446746826171875')\n>>> Decimal((0, (3, 1, 4), -2))\nDecimal('3.14')\n>>> Decimal(str(2.0 ** 0.5))\nDecimal('1.4142135623730951')\n>>> Decimal(2) ** Decimal('0.5')\nDecimal('1.414213562373095048801688724')\n>>> Decimal('NaN')\nDecimal('NaN')\n>>> Decimal('-Infinity')\nDecimal('-Infinity')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:0c673965800e6afae06ece6e9656aff6:l:sv",
+    "source": "If the :exc:`FloatOperation` signal is trapped, accidental mixing of decimals and floats in constructors or ordering comparisons raises an exception::",
+    "previous": "Om signalen :exc:`FloatOperation` är fångad, kommer oavsiktlig blandning av decimaler och flyttal i konstruktörer eller orderjämförelser att ge upphov till ett undantag::",
+    "proposal": "Om signalen :exc:`FloatOperation` är fångad, kommer oavsiktlig blandning av decimaler och flyttal i konstruktörer eller ordningsjämförelser att ge upphov till ett undantag::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:045b7d69dc4ccf2c1241462ea0435b61:l:sv",
+    "source": ">>> c = getcontext()\n>>> c.traps[FloatOperation] = True\n>>> Decimal(3.14)\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\ndecimal.FloatOperation: [<class 'decimal.FloatOperation'>]\n>>> Decimal('3.5') < 3.7\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\ndecimal.FloatOperation: [<class 'decimal.FloatOperation'>]\n>>> Decimal('3.5') == 3.5\nTrue",
+    "previous": ">>> c = getcontext()\n>>> c.traps[FloatOperation] = True\n>>> Decimal(3.14)\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\ndecimal.FloatOperation: [<class 'decimal.FloatOperation'>]\n>>> Decimal('3.5') < 3.7\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\ndecimal.FloatOperation: [<class 'decimal.FloatOperation'>]\n>>> Decimal('3.5') == 3.5\nTrue",
+    "proposal": ">>> c = getcontext()\n>>> c.traps[FloatOperation] = True\n>>> Decimal(3.14)\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\ndecimal.FloatOperation: [<class 'decimal.FloatOperation'>]\n>>> Decimal('3.5') < 3.7\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\ndecimal.FloatOperation: [<class 'decimal.FloatOperation'>]\n>>> Decimal('3.5') == 3.5\nTrue",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:94f6b0d93a9852402d284fd603cf2024:l:sv",
+    "source": "The significance of a new Decimal is determined solely by the number of digits input.  Context precision and rounding only come into play during arithmetic operations.",
+    "previous": "Betydelsen av en ny decimal bestäms enbart av antalet inmatade siffror.  Kontextens precision och avrundning spelar bara in under aritmetiska operationer.",
+    "proposal": "Betydelsen av en ny decimal bestäms enbart av antalet inmatade siffror.  Kontextens precision och avrundning spelar bara in under aritmetiska operationer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:19b3e8ec6e932d0684517a9fe1e257bd:l:sv",
+    "source": ">>> getcontext().prec = 6\n>>> Decimal('3.0')\nDecimal('3.0')\n>>> Decimal('3.1415926535')\nDecimal('3.1415926535')\n>>> Decimal('3.1415926535') + Decimal('2.7182818285')\nDecimal('5.85987')\n>>> getcontext().rounding = ROUND_UP\n>>> Decimal('3.1415926535') + Decimal('2.7182818285')\nDecimal('5.85988')",
+    "previous": ">>> getcontext().prec = 6\n>>> Decimal('3.0')\nDecimal('3.0')\n>>> Decimal('3.1415926535')\nDecimal('3.1415926535')\n>>> Decimal('3.1415926535') + Decimal('2.7182818285')\nDecimal('5.85987')\n>>> getcontext().rounding = ROUND_UP\n>>> Decimal('3.1415926535') + Decimal('2.7182818285')\nDecimal('5.85988')",
+    "proposal": ">>> getcontext().prec = 6\n>>> Decimal('3.0')\nDecimal('3.0')\n>>> Decimal('3.1415926535')\nDecimal('3.1415926535')\n>>> Decimal('3.1415926535') + Decimal('2.7182818285')\nDecimal('5.85987')\n>>> getcontext().rounding = ROUND_UP\n>>> Decimal('3.1415926535') + Decimal('2.7182818285')\nDecimal('5.85988')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:707975c9e79152f7b2103fff8deded01:l:sv",
+    "source": "If the internal limits of the C version are exceeded, constructing a decimal raises :class:`InvalidOperation`::",
+    "previous": "Om de interna gränserna för C-versionen överskrids, ger konstruktionen av en decimal :class:`InvalidOperation`::",
+    "proposal": "Om de interna gränserna för C-versionen överskrids, ger konstruktionen av en decimal :class:`InvalidOperation`::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:432002c1fb9ab07cf9eef10b2f9bbc8f:l:sv",
+    "source": ">>> Decimal(\"1e9999999999999999999\")\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\ndecimal.InvalidOperation: [<class 'decimal.InvalidOperation'>]",
+    "previous": ">>> Decimal(\"1e9999999999999999999\")\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\ndecimal.InvalidOperation: [<class 'decimal.InvalidOperation'>]",
+    "proposal": ">>> Decimal(\"1e9999999999999999999\")\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\ndecimal.InvalidOperation: [<class 'decimal.InvalidOperation'>]",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:75f9f548988992843f47b8efb29e8d08:l:sv",
+    "source": "Decimals interact well with much of the rest of Python.  Here is a small decimal floating-point flying circus:",
+    "previous": "Decimaler samverkar bra med mycket av resten av Python.  Här är en liten flygande cirkus med decimala flyttal:",
+    "proposal": "Decimaler samverkar bra med mycket av resten av Python.  Här är en liten flygande cirkus med decimala flyttal:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:db27a706c4cee3bb8f1d7011693468cc:l:sv",
+    "source": ">>> data = list(map(Decimal, '1.34 1.87 3.45 2.35 1.00 0.03 9.25'.split()))\n>>> max(data)\nDecimal('9.25')\n>>> min(data)\nDecimal('0.03')\n>>> sorted(data)\n[Decimal('0.03'), Decimal('1.00'), Decimal('1.34'), Decimal('1.87'),\n Decimal('2.35'), Decimal('3.45'), Decimal('9.25')]\n>>> sum(data)\nDecimal('19.29')\n>>> a,b,c = data[:3]\n>>> str(a)\n'1.34'\n>>> float(a)\n1.34\n>>> round(a, 1)\nDecimal('1.3')\n>>> int(a)\n1\n>>> a * 5\nDecimal('6.70')\n>>> a * b\nDecimal('2.5058')\n>>> c % a\nDecimal('0.77')",
+    "previous": ">>> data = list(map(Decimal, '1.34 1.87 3.45 2.35 1.00 0.03 9.25'.split()))\n>>> max(data)\nDecimal('9.25')\n>>> min(data)\nDecimal('0.03')\n>>> sorted(data)\n[Decimal('0.03'), Decimal('1.00'), Decimal('1.34'), Decimal('1.87'),\n Decimal('2.35'), Decimal('3.45'), Decimal('9.25')]\n>>> sum(data)\nDecimal('19.29')\n>>> a,b,c = data[:3]\n>>> str(a)\n'1.34'\n>>> float(a)\n1.34\n>>> round(a, 1)\nDecimal('1.3')\n>>> int(a)\n1\n>>> a * 5\nDecimal('6.70')\n>>> a * b\nDecimal('2.5058')\n>>> c % a\nDecimal('0.77')",
+    "proposal": ">>> data = list(map(Decimal, '1.34 1.87 3.45 2.35 1.00 0.03 9.25'.split()))\n>>> max(data)\nDecimal('9.25')\n>>> min(data)\nDecimal('0.03')\n>>> sorted(data)\n[Decimal('0.03'), Decimal('1.00'), Decimal('1.34'), Decimal('1.87'),\n Decimal('2.35'), Decimal('3.45'), Decimal('9.25')]\n>>> sum(data)\nDecimal('19.29')\n>>> a,b,c = data[:3]\n>>> str(a)\n'1.34'\n>>> float(a)\n1.34\n>>> round(a, 1)\nDecimal('1.3')\n>>> int(a)\n1\n>>> a * 5\nDecimal('6.70')\n>>> a * b\nDecimal('2.5058')\n>>> c % a\nDecimal('0.77')",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:fa511c6cfa6ff9776942b37be10bee87:l:sv",
+    "source": "And some mathematical functions are also available to Decimal:",
+    "previous": "Och vissa matematiska funktioner är också tillgängliga för Decimal:",
+    "proposal": "Och vissa matematiska funktioner är också tillgängliga för Decimal:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:1e8e4faaf7ded498086743b20589d81f:l:sv",
+    "source": "The :meth:`~Decimal.quantize` method rounds a number to a fixed exponent.  This method is useful for monetary applications that often round results to a fixed number of places:",
+    "previous": "Metoden :meth:`~Decimal.quantize` avrundar ett tal till en fast exponent.  Denna metod är användbar för monetära applikationer som ofta avrundar resultat till ett fast antal enheter:",
+    "proposal": "Metoden :meth:`~Decimal.quantize` avrundar ett tal till en fast exponent.  Denna metod är användbar för monetära applikationer som ofta avrundar resultat till ett fast antal decimaler:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:6b10e2cf90e8f471cfe8265beaa8cee8:l:sv",
+    "source": "As shown above, the :func:`getcontext` function accesses the current context and allows the settings to be changed.  This approach meets the needs of most applications.",
+    "previous": "Som visas ovan får funktionen :func:`getcontext` tillgång till det aktuella sammanhanget och gör det möjligt att ändra inställningarna.  Detta tillvägagångssätt uppfyller behoven i de flesta applikationer.",
+    "proposal": "Som visas ovan får funktionen :func:`getcontext` tillgång till det aktuella sammanhanget och gör det möjligt att ändra inställningarna.  Detta tillvägagångssätt uppfyller behoven i de flesta applikationer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:427aca16d0a7dc04ebc108f09587ce4a:l:sv",
+    "source": ">>> myothercontext = Context(prec=60, rounding=ROUND_HALF_DOWN)\n>>> setcontext(myothercontext)\n>>> Decimal(1) / Decimal(7)\nDecimal('0.142857142857142857142857142857142857142857142857142857142857')\n\n>>> ExtendedContext\nContext(prec=9, rounding=ROUND_HALF_EVEN, Emin=-999999, Emax=999999,\n        capitals=1, clamp=0, flags=[], traps=[])\n>>> setcontext(ExtendedContext)\n>>> Decimal(1) / Decimal(7)\nDecimal('0.142857143')\n>>> Decimal(42) / Decimal(0)\nDecimal('Infinity')\n\n>>> setcontext(BasicContext)\n>>> Decimal(42) / Decimal(0)\nTraceback (most recent call last):\n  File \"<pyshell#143>\", line 1, in -toplevel-\n    Decimal(42) / Decimal(0)\nDivisionByZero: x / 0",
+    "previous": ">>> myothercontext = Context(prec=60, rounding=ROUND_HALF_DOWN)\n>>> setcontext(myothercontext)\n>>> Decimal(1) / Decimal(7)\nDecimal('0.142857142857142857142857142857142857142857142857142857142857')\n\n>>> ExtendedContext\nContext(prec=9, rounding=ROUND_HALF_EVEN, Emin=-999999, Emax=999999,\n        capitals=1, clamp=0, flags=[], traps=[])\n>>> setcontext(ExtendedContext)\n>>> Decimal(1) / Decimal(7)\nDecimal('0.142857143')\n>>> Decimal(42) / Decimal(0)\nDecimal('Infinity')\n\n>>> setcontext(BasicContext)\n>>> Decimal(42) / Decimal(0)\nTraceback (most recent call last):\n  File \"<pyshell#143>\", line 1, in -toplevel-\n    Decimal(42) / Decimal(0)\nDivisionByZero: x / 0",
+    "proposal": ">>> myothercontext = Context(prec=60, rounding=ROUND_HALF_DOWN)\n>>> setcontext(myothercontext)\n>>> Decimal(1) / Decimal(7)\nDecimal('0.142857142857142857142857142857142857142857142857142857142857')\n\n>>> ExtendedContext\nContext(prec=9, rounding=ROUND_HALF_EVEN, Emin=-999999, Emax=999999,\n        capitals=1, clamp=0, flags=[], traps=[])\n>>> setcontext(ExtendedContext)\n>>> Decimal(1) / Decimal(7)\nDecimal('0.142857143')\n>>> Decimal(42) / Decimal(0)\nDecimal('Infinity')\n\n>>> setcontext(BasicContext)\n>>> Decimal(42) / Decimal(0)\nTraceback (most recent call last):\n  File \"<pyshell#143>\", line 1, in -toplevel-\n    Decimal(42) / Decimal(0)\nDivisionByZero: x / 0",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:8777f67757926d39e6194c7b4c52e384:l:sv",
+    "source": "Contexts also have signal flags for monitoring exceptional conditions encountered during computations.  The flags remain set until explicitly cleared, so it is best to clear the flags before each set of monitored computations by using the :meth:`~Context.clear_flags` method. ::",
+    "previous": "Kontexter har också signalflaggor för övervakning av exceptionella förhållanden som uppstår under beräkningar.  Flaggorna förblir inställda tills de uttryckligen rensas, så det är bäst att rensa flaggorna före varje uppsättning av övervakade beräkningar genom att använda metoden :meth:`~Context.clear_flags`. ::",
+    "proposal": "Kontexter har också signalflaggor för övervakning av exceptionella förhållanden som uppstår under beräkningar.  Flaggorna förblir inställda tills de uttryckligen rensas, så det är bäst att rensa flaggorna före varje uppsättning av övervakade beräkningar genom att använda metoden :meth:`~Context.clear_flags`. ::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:d76ef44a4130f5c5ec7fe10e169c1419:l:sv",
+    "source": ">>> setcontext(ExtendedContext)\n>>> getcontext().clear_flags()\n>>> Decimal(355) / Decimal(113)\nDecimal('3.14159292')\n>>> getcontext()\nContext(prec=9, rounding=ROUND_HALF_EVEN, Emin=-999999, Emax=999999,\n        capitals=1, clamp=0, flags=[Inexact, Rounded], traps=[])",
+    "previous": ">>> setcontext(ExtendedContext)\n>>> getcontext().clear_flags()\n>>> Decimal(355) / Decimal(113)\nDecimal('3.14159292')\n>>> getcontext()\nContext(prec=9, rounding=ROUND_HALF_EVEN, Emin=-999999, Emax=999999,\n        capitals=1, clamp=0, flags=[Inexact, Rounded], traps=[])",
+    "proposal": ">>> setcontext(ExtendedContext)\n>>> getcontext().clear_flags()\n>>> Decimal(355) / Decimal(113)\nDecimal('3.14159292')\n>>> getcontext()\nContext(prec=9, rounding=ROUND_HALF_EVEN, Emin=-999999, Emax=999999,\n        capitals=1, clamp=0, flags=[Inexact, Rounded], traps=[])",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:9aca0a9c47302797505c6d23148954d2:l:sv",
+    "source": "The *flags* entry shows that the rational approximation to pi was rounded (digits beyond the context precision were thrown away) and that the result is inexact (some of the discarded digits were non-zero).",
+    "previous": "Posten *flags* visar att den rationella approximationen av pi avrundades (siffror utanför kontextprecisionen kastades bort) och att resultatet är inexakt (några av de bortkastade siffrorna var andra än noll).",
+    "proposal": "Posten *flags* visar att den rationella approximationen av pi avrundades (siffror utanför kontextprecisionen kastades bort) och att resultatet är inexakt (några av de bortkastade siffrorna var andra än noll).",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:c6baae6c000798878c2ca10e2d8f08e8:l:sv",
+    "source": "Individual traps are set using the dictionary in the :attr:`~Context.traps` attribute of a context:",
+    "previous": "Enskilda fällor ställs in med hjälp av ordlistan i attributet :attr:`~Context.traps` i en kontext:",
+    "proposal": "Enskilda fällor ställs in med hjälp av ordlistan i attributet :attr:`~Context.traps` i en kontext:",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:735d60c0cc3d0bb052512074a44b08f7:l:sv",
+    "source": ">>> setcontext(ExtendedContext)\n>>> Decimal(1) / Decimal(0)\nDecimal('Infinity')\n>>> getcontext().traps[DivisionByZero] = 1\n>>> Decimal(1) / Decimal(0)\nTraceback (most recent call last):\n  File \"<pyshell#112>\", line 1, in -toplevel-\n    Decimal(1) / Decimal(0)\nDivisionByZero: x / 0",
+    "previous": ">>> setcontext(ExtendedContext)\n>>> Decimal(1) / Decimal(0)\nDecimal('Infinity')\n>>> getcontext().traps[DivisionByZero] = 1\n>>> Decimal(1) / Decimal(0)\nTraceback (most recent call last):\n  File \"<pyshell#112>\", line 1, in -toplevel-\n    Decimal(1) / Decimal(0)\nDivisionByZero: x / 0",
+    "proposal": ">>> setcontext(ExtendedContext)\n>>> Decimal(1) / Decimal(0)\nDecimal('Infinity')\n>>> getcontext().traps[DivisionByZero] = 1\n>>> Decimal(1) / Decimal(0)\nTraceback (most recent call last):\n  File \"<pyshell#112>\", line 1, in -toplevel-\n    Decimal(1) / Decimal(0)\nDivisionByZero: x / 0",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:03dcb1f35c65f798ec399ec3be88bfa7:l:sv",
+    "source": "Most programs adjust the current context only once, at the beginning of the program.  And, in many applications, data is converted to :class:`Decimal` with a single cast inside a loop.  With context set and decimals created, the bulk of the program manipulates the data no differently than with other Python numeric types.",
+    "previous": "De flesta program justerar den aktuella kontexten endast en gång, i början av programmet.  Och i många applikationer konverteras data till :class:`Decimal` med en enda cast inuti en loop.  När kontexten är inställd och decimaler skapade, manipulerar huvuddelen av programmet data på samma sätt som med andra numeriska Python-typer.",
+    "proposal": "De flesta program justerar den aktuella kontexten bara en gång, i början av programmet. I många tillämpningar konverteras också data till :class:`Decimal` med en enda typkonvertering inuti en loop. När kontexten har ställts in och decimaltalen skapats hanterar huvuddelen av programmet data på samma sätt som för andra numeriska Python-typer.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:61a1f06dadfd2fdbaf5c71c64991d9dd:l:sv",
+    "source": "Decimal objects",
+    "previous": "Decimala objekt",
+    "proposal": "Decimala objekt",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:72b380ccee80e8173741afbfa4b8ce52:l:sv",
+    "source": "Construct a new :class:`Decimal` object based from *value*.",
+    "previous": "Konstruera ett nytt :class:`Decimal`\\-objekt baserat på *värde*.",
+    "proposal": "Konstruera ett nytt :class:`Decimal`\\-objekt baserat på *value*.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:f352093ea63b09e70c3734e1ba053975:l:sv",
+    "source": "*value* can be an integer, string, tuple, :class:`float`, or another :class:`Decimal` object. If no *value* is given, returns ``Decimal('0')``.  If *value* is a string, it should conform to the decimal numeric string syntax after leading and trailing whitespace characters, as well as underscores throughout, are removed::",
+    "previous": "*value* kan vara ett heltal, en sträng, en tupel, :class:`float` eller ett annat :class:`Decimal`\\-objekt. Om inget *värde* anges returneras ``Decimal('0')``.  Om *värde* är en sträng bör den överensstämma med den decimala numeriska strängsyntaxen efter att inledande och avslutande blankstegstecken, samt understrykningstecken, har tagits bort::",
+    "proposal": "*value* kan vara ett heltal, en sträng, en tupel, :class:`float` eller ett annat :class:`Decimal`\\-objekt. Om inget *value* anges returneras ``Decimal('0')``.  Om *value* är en sträng bör den överensstämma med den decimala numeriska strängsyntaxen efter att inledande och avslutande blankstegstecken, samt understrykningstecken, har tagits bort::",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:d8535b8a8c432a30e5234aa97f8208dc:l:sv",
+    "source": "sign           ::=  '+' | '-'\ndigit          ::=  '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9'\nindicator      ::=  'e' | 'E'\ndigits         ::=  digit [digit]...\ndecimal-part   ::=  digits '.' [digits] | ['.'] digits\nexponent-part  ::=  indicator [sign] digits\ninfinity       ::=  'Infinity' | 'Inf'\nnan            ::=  'NaN' [digits] | 'sNaN' [digits]\nnumeric-value  ::=  decimal-part [exponent-part] | infinity\nnumeric-string ::=  [sign] numeric-value | [sign] nan",
+    "previous": "tecken ::= '+' | '-'\nsiffra ::= '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9'\nindikator ::= 'e' | 'E'\nsiffror ::= siffra [siffra]...\ndecimal-del ::= siffror '.' [siffror] | ['.'] siffror\nexponent-del ::= indikator [tecken] siffror\ninfinity ::= 'Oändlighet' | 'Inf'\nnan ::= 'NaN' [siffror] | 'sNaN' [siffror]\nnumeriskt värde ::= decimaldel [exponentdel] | oändlighet\nnumerisk-sträng ::= [tecken] numeriskt-värde | [tecken] nan",
+    "proposal": "sign           ::=  '+' | '-'\ndigit          ::=  '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9'\nindicator      ::=  'e' | 'E'\ndigits         ::=  digit [digit]...\ndecimal-part   ::=  digits '.' [digits] | ['.'] digits\nexponent-part  ::=  indicator [sign] digits\ninfinity       ::=  'Infinity' | 'Inf'\nnan            ::=  'NaN' [digits] | 'sNaN' [digits]\nnumeric-value  ::=  decimal-part [exponent-part] | infinity\nnumeric-string ::=  [sign] numeric-value | [sign] nan",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:61947ffb2745b2c2be8f4f28dbbfdae5:l:sv",
+    "source": "Other Unicode decimal digits are also permitted where ``digit`` appears above.  These include decimal digits from various other alphabets (for example, Arabic-Indic and Devanāgarī digits) along with the fullwidth digits ``'\\uff10'`` through ``'\\uff19'``. Case is not significant, so, for example, ``inf``, ``Inf``, ``INFINITY``, and ``iNfINity`` are all acceptable spellings for positive infinity.",
+    "previous": "Andra Unicode decimalsiffror är också tillåtna där ``digit`` visas ovan.  Dessa inkluderar decimalsiffror från olika andra alfabet (till exempel arabisk-indiska och Devanāgarī-siffror) tillsammans med fullbreddssiffrorna ``'\\uff10`` till ``'\\uff19``. Versal är inte signifikant, så till exempel ``inf``, ``Inf``, ``INFINITY`` och ``iNfINity`` är alla acceptabla stavningar för positiv oändlighet.",
+    "proposal": "Andra Unicode decimalsiffror är också tillåtna där ``digit`` visas ovan.  Dessa inkluderar decimalsiffror från olika andra alfabet (till exempel arabisk-indiska och Devanāgarī-siffror) tillsammans med fullbreddssiffrorna ``'\\uff10'`` till ``'\\uff19'``. Skillnad mellan stora och små bokstäver saknar betydelse, så till exempel ``inf``, ``Inf``, ``INFINITY`` och ``iNfINity`` är alla acceptabla stavningar för positiv oändlighet.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  },
+  {
+    "id": "o:python-doc:p:python-newest:r:library--decimal:s:a4bf5a9b8b49fb833b32535d64a9a57a:l:sv",
+    "source": "If *value* is a :class:`tuple`, it should have three components, a sign (``0`` for positive or ``1`` for negative), a :class:`tuple` of digits, and an integer exponent. For example, ``Decimal((0, (1, 4, 1, 4), -3))`` returns ``Decimal('1.414')``.",
+    "previous": "Om *värde* är en :class:`tuple` ska den ha tre komponenter, ett tecken (``0`` för positiv eller ``1`` för negativ), en :class:`tuple` av siffror och en heltalsexponent. Till exempel ger ``Decimal((0, (1, 4, 1, 4), -3))`` ``Decimal('1.414')``.",
+    "proposal": "Om *value* är en :class:`tuple` ska den ha tre komponenter, ett tecken (``0`` för positiv eller ``1`` för negativ), en :class:`tuple` av siffror och en heltalsexponent. Till exempel ger ``Decimal((0, (1, 4, 1, 4), -3))`` ``Decimal('1.414')``.",
+    "assessment": "Källtext och måltext jämförda radvis."
+  }
+]
