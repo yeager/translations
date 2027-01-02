@@ -1,0 +1,9 @@
+[Unit]
+Description=Reuse exact and line-wrapped local Swedish DDTP comparisons
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Dokument/ChatGPT/Ubuntu
+ExecStart=/usr/bin/python3 -u %h/Dokument/ChatGPT/Ubuntu/ddtp_offline_review.py --mode reuse
+Nice=15
+TimeoutStartSec=20min
