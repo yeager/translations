@@ -32,7 +32,7 @@ Ingen fullständig radgranskning är dokumenterad för dessa projekt i del 2. Pu
 | gameplane | 4685 | 4684 / 1 / 0 |
 | kicad | 37688 | 219 / 0 / 0 |
 | limusic | 4610 | 4483 / 8 / 0 |
-| opensudokuce | 907 | 52 / 38 / 0 |
+| opensudokuce | 907 / 907 | Fortsatt radgranskning. 894 matchar Weblate, 13 skrivskyddade. Två kompletta komponentfiler skickade via webbläsaren. Se opensudokuce-reviewed.tar.gz. |
 | openwrt | 14148 | 24 / 1 / 0 |
 | pikaos | 3359 | 2229 / 5 / 0 |
 | rethink-dns-firewall | 2362 | 497 / 30 / 0 |

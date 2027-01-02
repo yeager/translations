@@ -22,3 +22,5 @@ Låsta komponenter och komponenter med ofullständig granskning skickades inte s
 NanoKVM/web: 4 119 behandlade, 4 108 överhoppade, 0 okända, 10 uppdaterade.
 
 Open Web Calendar: 13 komponentfiler skickade. Weblate rapporterade 59 uppdaterade strängar. Efter återläsning matchar 542 av 575 granskade rader, 33 är skrivskyddade.
+
+OpenSudokuCE: appfil 904 behandlade, 41 uppdaterade; butikstexter 3 behandlade, 1 uppdaterad. Återläsning visar 894 matchande och 13 skrivskyddade rader.
